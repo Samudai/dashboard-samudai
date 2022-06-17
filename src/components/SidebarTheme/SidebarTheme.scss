@@ -1,0 +1,64 @@
+@import '@styles/mixins.scss';
+@import '@styles/vars.scss';
+
+.sidebar-theme {
+  margin: 0 auto;
+  background: #2b2e31;
+  border-radius: 35px;
+  padding: 4.5px 5px;
+  display: flex;
+}
+.sidebar-theme__inner {
+  max-width: 100%;
+  width: 100%;
+  justify-content: space-between;
+  position: relative;
+  border-radius: inherit;
+  display: flex;
+}
+.sidebar-theme__thumb {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  background: #52585e;
+  border-radius: inherit;
+  width: 50%;
+  height: 100%;
+  transition: transform $app-transition;
+}
+.sidebar-theme__btn {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  padding: 9.5px 24px;
+
+  svg {
+    max-width: 24px;
+    max-height: 24px;
+    width: 100%;
+    .svg-stroke {
+      stroke: #52585e;
+      transition: stroke $app-transition;
+    }
+  }
+
+  span {
+    transform: translateY(.07em);
+    margin-left: 8px;
+    font: 600 14px/1.492 $lato;
+    color: #52585E;
+    transition: color $app-transition;
+  }
+
+  &.active {
+    svg .svg-stroke {
+      stroke: #F9F9F9;
+    }
+    span {
+      color: #F9F9F9;
+    }
+  }
+}

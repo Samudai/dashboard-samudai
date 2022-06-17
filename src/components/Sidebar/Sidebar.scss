@@ -1,0 +1,56 @@
+@import '@styles/mixins.scss';
+@import '@styles/vars.scss';
+
+.sidebar {
+  max-width: 414px;
+  height: auto;
+  width: 100%;
+  background: #1f2123;
+  border-right: 1px solid #52585e;
+  padding: 61px 17px 30px 33px;
+}
+
+.sidebar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  img {
+    max-width: 38px;
+    max-height: 38px;
+    width: 100%;
+  }
+}
+.sidebar__toggle {
+  transform: translateX(17px);
+  width: 39px;
+  height: 48px;
+  background: #2b2e31;
+  border-radius: 12px 0px 0px 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  > svg {
+    max-width: 9px;
+  }
+}
+
+.sidebar__search {
+  margin-top: 32px;
+}
+
+.sidebar__overview {
+  margin-top: 71px;
+}
+
+.sidebar__newproject {
+  margin: 75px 0;
+}
+
+.sidebar__theme {
+  margin-top: auto;
+  display: flex;
+  justify-content: center;
+}

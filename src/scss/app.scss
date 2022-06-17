@@ -12,3 +12,18 @@
 
   display: flex;
 }
+
+.app-sidebar {
+  max-width: 414px;
+  width: 100%;
+  max-height: 100%;
+  overflow: hidden auto;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sidebar {
+    min-height: 100%;
+  }
+}

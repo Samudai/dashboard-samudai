@@ -7,6 +7,7 @@
     "@hooks": "${workspaceRoot}/src/hooks",
     "@pages": "${workspaceRoot}/src/pages",
     "@styles": "${workspaceRoot}/src/scss",
+    "@ui": "${workspaceRoot}/src/UI",
     "@/": "${workspaceRoot}/src"
   }
 }

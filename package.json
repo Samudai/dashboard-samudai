@@ -23,6 +23,7 @@
     "@babel/plugin-proposal-private-methods": "^7.16.11",
     "@babel/plugin-transform-regenerator": "^7.16.7",
     "@babel/polyfill": "^7.12.1",
+    "classnames": "^2.3.1",
     "clean-webpack-plugin": "^4.0.0",
     "copy-webpack-plugin": "^10.2.2",
     "cross-env": "^7.0.3",
