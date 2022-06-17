@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "target": "es6",
+    "jsx": "react",
+    "skipLibCheck": true,
+    "module": "commonjs",
+    "baseUrl": "./src",
+    "paths": {
+      "@components/*": ["components/*"],
+      "@images/*": ["assets/images/*"],
+      "@fonts/*": ["assets/fonts/*"],
+      "@media/*": ["assets/media/*"],
+      "@hooks/*": ["hooks/*"],
+      "@pages/*": ["pages/*"],
+      "@styles/*": ["scss/*"],
+      "@/*": ["./*"]
+    },
+  }, 
+  "exclude": ["node_modules"],  
+}

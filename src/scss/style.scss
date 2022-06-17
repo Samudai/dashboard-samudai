@@ -1,0 +1,46 @@
+@import './vars.scss';
+@import './reset.scss';
+@import './mixins.scss';
+@import './fonts.scss';
+@import './app.scss';
+
+*,
+*::after,
+*::before {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: rgba(#616161, 0.8);
+    border-radius: 8px;
+  }
+  &::-webkit-scrollbar-track {
+    background: #111111;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background: #616161;
+  }
+}
+
+.container {
+  // max-width: 1385px;
+  width: 100%;
+  padding: 0 25px;
+  margin: 0 auto;
+}
+
+@media (max-width: 991px) {
+  .container {
+    padding: 0 15px;
+  }
+}

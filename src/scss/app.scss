@@ -1,0 +1,14 @@
+.app {
+  background: #161819;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.app-container {
+  max-height: 100vh;
+  flex-grow: 1;
+
+  display: flex;
+}
