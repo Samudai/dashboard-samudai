@@ -14,6 +14,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  position: relative;
 
   img {
     max-width: 38px;
@@ -53,4 +54,33 @@
   margin-top: auto;
   display: flex;
   justify-content: center;
+}
+
+.sidebar.mini {
+  max-width: 95px;
+  padding: 61px 19px 30px;
+  display: flex;
+  flex-direction: column;
+
+  .sidebar__header {
+    justify-content: center;
+  }
+
+  .sidebar__toggle {
+    position: absolute;
+    left: calc(100% + 19px);
+    top: 50%;
+    transform: translateY(-50%) scaleX(-1);
+  }
+
+  .sidebar__overview {
+    margin-top: 90px;
+  }
+
+  .sidebar__newproject {
+    margin: auto 0;
+  }
+  .sidebar__theme {
+    margin-top: 0;
+  }
 }

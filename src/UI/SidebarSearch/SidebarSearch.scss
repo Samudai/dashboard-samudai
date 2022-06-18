@@ -29,3 +29,10 @@
     color: #52585e;
   }
 }
+
+.sidebar-search.mini {
+  padding: 12px 16.5px;
+  .sidebar-search__input {
+    display: none;
+  }
+}

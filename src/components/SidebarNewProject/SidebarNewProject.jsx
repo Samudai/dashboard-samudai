@@ -1,9 +1,10 @@
 import React from 'react';
+import cn from 'classnames';
 import './SidebarNewProject.scss';
 
-const SidebarNewProject = (props) => {
+const SidebarNewProject = ({ mini, ...props }) => {
   return (
-    <button {...props} className="sidebar-newproject">
+    <button {...props} className={cn('sidebar-newproject', { mini })}>
       <div className="sidebar-newproject__wrap">
         <div className="sidebar-newproject__plus">
           <svg viewBox="0 0 15 16" fill="none" xmlns="http://www.w3.org/2000/svg">

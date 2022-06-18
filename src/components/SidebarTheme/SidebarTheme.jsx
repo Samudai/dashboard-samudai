@@ -1,22 +1,24 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { useSelector, useDispatch } from 'react-redux';
 import cn from 'classnames';
 import Moon from '@ui/SVG/Moon';
 import Sun from '@ui/SVG/Sun';
 import themes from '@/themes';
+import { changeTheme } from '@/store/features/app/appSlice';
 import './SidebarTheme.scss';
 
-const SidebarTheme = (props) => {
-  const [themeActive, setThemeActive] = useState(themes.dark);
-  const transform = `translateX(${themeActive === themes.dark ? '0' : '100%'})`;
+const SidebarTheme = ({ mini }) => {
+  const { theme: themeActive } = useSelector(state => state.app);
+  const dispatch = useDispatch();
 
   const onChange = (theme) => {
-    setThemeActive(theme);
+    dispatch(changeTheme(theme));
   };
 
   return (
-    <div className="sidebar-theme">
+    <div className={cn('sidebar-theme', themeActive, { mini })}>
       <div className="sidebar-theme__inner">
-        <span className="sidebar-theme__thumb" style={{ transform }}></span>
+        <span className='sidebar-theme__thumb'></span>
         <button
           className={cn('sidebar-theme__btn sidebar-theme__btn_dark', { active: themeActive === themes.dark })}
           onClick={onChange.bind(null, themes.dark)}
