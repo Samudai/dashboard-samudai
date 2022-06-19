@@ -1,11 +1,12 @@
 import React from 'react';
 import cn from 'classnames';
 
-const BlockScrollable = ({className, children, ...props}) => {
+const BlockScrollable = ({className, children, component, ...props}) => {
+  const Tag = component ?? "div";
   return (
-    <div {...props} className={cn("block-scrollable", className)}>
+    <Tag {...props} className={cn("block-scrollable", className)}>
       {children}
-    </div>
+    </Tag>
   );
 }
 

@@ -1,8 +1,10 @@
 import React from 'react';
 import Block from '@components/Block/Block';
 import Button from '@ui/Button/Button';
-import './Proposals.scss';
 import PlusIcon from '@ui/SVG/PlusIcon';
+import proposalsData from '@/mockup/proposals.json';
+import './Proposals.scss';
+import ProposalsItem from './ProposalsItem';
 
 const Proposals = (props) => {
   return (
@@ -17,8 +19,8 @@ const Proposals = (props) => {
           <Block.Detail />
         </div>
       </Block.Header>
-      <Block.Scrollable>
-
+      <Block.Scrollable className="proposals__list" component="ul">
+        {proposalsData.map(ProposalsItem)}
       </Block.Scrollable>
     </Block>
   );
