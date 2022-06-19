@@ -24,6 +24,7 @@
     "@babel/plugin-transform-regenerator": "^7.16.7",
     "@babel/polyfill": "^7.12.1",
     "@reduxjs/toolkit": "^1.8.2",
+    "chart.js": "^3.8.0",
     "classnames": "^2.3.1",
     "clean-webpack-plugin": "^4.0.0",
     "copy-webpack-plugin": "^10.2.2",

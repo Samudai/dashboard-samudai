@@ -1,0 +1,12 @@
+@import '@styles/mixins.scss';
+@import '@styles/vars.scss';
+
+.route-header {
+  display: flex;
+  align-items: center;
+  padding: 20px 0;
+}
+.route-header__title {
+  font: 700 28px/1.29 $lato;
+  color: #DEDEDE;
+}

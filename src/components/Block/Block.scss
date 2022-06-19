@@ -1,0 +1,90 @@
+@import '@styles/mixins.scss';
+@import '@styles/vars.scss';
+
+.block {
+  background: $app-block-bg-dark;
+  border-radius: 35px;
+
+  display: flex;
+  flex-direction: column;
+
+  &__dev { // Delete
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-transform: uppercase;
+    h2 {
+      font: 700 25px/1 $lato;
+      color: rgba(#fff, .8);
+      margin: auto;
+    }
+  }
+}
+/* 
+  Header
+*/
+.block-header {
+  
+}
+/* 
+  Title
+*/
+.block-title {
+  font: 600 24px/1.125 $lato;
+  color: #DEDEDE;
+
+  &:is(h1, h2, h6) {
+    display: none;
+  }
+  &:is(h3) {}
+  &:is(h4) {
+    font-size: 14px;
+    font-weight: 400;
+    color: #52585E;
+  }
+  &:is(h5) {}
+}
+.block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.block-scrollable {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+/* 
+  Detail
+*/
+.block-detail {
+  position: relative;
+  flex-shrink: 0;
+
+  button {
+    width: 24px;
+    height: 24px;
+
+    svg {
+      max-width: 100%;
+      width: 100%;
+
+      .svg-stroke {
+        stroke: #52585E;
+        transition: $app-transition;
+        transition-property: stroke;
+      }
+    }
+
+    &:hover svg .svg-stroke {
+      stroke: #b9b9b9;
+    }
+  }
+}
+/* 
+  Scrollable
+*/
+.block-scrollable {
+
+}

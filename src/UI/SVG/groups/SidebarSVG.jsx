@@ -42,7 +42,7 @@ const SidebarSVG = ({ icon, ...svgProps }) => {
           />
         </svg>
       );
-    case sidebarSvgIcons.jobsBoard:
+    case sidebarSvgIcons.projectBoard:
       return (
         <svg viewBox="0 0 24 24" fill="none" {...svgProps} xmlns="http://www.w3.org/2000/svg">
           <path
@@ -121,7 +121,7 @@ const SidebarSVG = ({ icon, ...svgProps }) => {
           />
         </svg>
       );
-    case sidebarSvgIcons.projectBoard:
+    case sidebarSvgIcons.jobsBoard:
       return (
         <svg viewBox="0 0 24 24" fill="none" {...svgProps} xmlns="http://www.w3.org/2000/svg">
           <path

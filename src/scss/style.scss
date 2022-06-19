@@ -34,10 +34,16 @@ body {
 }
 
 .container {
-  // max-width: 1385px;
+  max-width: 1305px;
   width: 100%;
-  padding: 0 25px;
+  padding: 0 40px;
   margin: 0 auto;
+}
+
+@media (max-width: 1180px){
+  .container {
+    padding: 0 25px;
+  }
 }
 
 @media (max-width: 991px) {
