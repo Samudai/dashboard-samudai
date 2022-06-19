@@ -5,7 +5,7 @@
   padding: 26px 21px 21px 27px;
 }
 .proposals__header {
-  padding-right: 5px;
+  padding-right: 9px;
 }
 .proposals__header-right {
   display: flex;
@@ -43,20 +43,17 @@
   &-progress {
     width: 42%;
 
-    display: flex;
+    align-items: stretch;
     justify-content: space-around;
   }
   &-status {
     width: 14.9%;
-    display: flex;
     justify-content: center;
   }
   &-controls {
     flex-grow: 1;
     padding-right: 0;
 
-    display: flex;
-    align-items: center;
     justify-content: flex-end;
   }
 }
@@ -77,23 +74,6 @@
 
   display: flex;
   flex-direction: column;
-
-  .progress {
-    width: 100%;
-    height: 8px;
-    background: rgba(#52585e, 0.4);
-    border-radius: 8px;
-    position: relative;
-  }
-
-  .progress-line {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 60%;
-    height: 100%;
-    border-radius: inherit;
-  }
 
   p {
     margin-top: 8px;

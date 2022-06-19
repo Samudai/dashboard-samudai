@@ -1,0 +1,78 @@
+{
+  "progress": [
+    {
+      "idx": 0,
+      "name": "Upod - Podcast App",
+      "start_date": "May 6, 2022",
+      "end_date": "June 19, 2022",
+      "progress": "48%",
+      "icon": "upod",
+      "color": "#DDC3F5"
+    },
+    {
+      "idx": 1,
+      "name": "User flow for fitness app",
+      "start_date": "May 6, 2022",
+      "end_date": "June 19, 2022",
+      "progress": "68%",
+      "icon": "user_flow",
+      "color": "#B2FFC3"
+    },
+    {
+      "idx": 2,
+      "name": "Night mode for sleep app",
+      "start_date": "May 6, 2022",
+      "end_date": "June 19, 2022",
+      "progress": "20%",
+      "icon": "night_mode",
+      "color": "#AED4FF"
+    },
+    {
+      "idx": 3,
+      "name": "Smart watch design",
+      "start_date": "May 6, 2022",
+      "end_date": "June 19, 2022",
+      "progress": "47%",
+      "icon": "smart_watch",
+      "color": "#FFE78C"
+    },
+    {
+      "idx": 4,
+      "name": "Upod - Podcast App",
+      "start_date": "May 6, 2022",
+      "end_date": "June 19, 2022",
+      "progress": "52%",
+      "icon": "upod",
+      "color": "#FDC087"
+    }
+  ],
+  "upcoming": [
+    {
+      "idx": 0,
+      "name": "Upod - Podcast App",
+      "start_date": "May 6, 2022",
+      "end_date": "June 19, 2022",
+      "progress": "48%",
+      "icon": "upod",
+      " color": "#DDC3F5"
+    },
+    {
+      "idx": 2,
+      "name": "Night mode for sleep app",
+      "start_date": "May 6, 2022",
+      "end_date": "June 19, 2022",
+      "progress": "20%",
+      "icon": "night_mode",
+      "color": "#AED4FF"
+    },
+    {
+      "idx": 3,
+      "name": "Smart watch design",
+      "start_date": "May 6, 2022",
+      "end_date": "June 19, 2022",
+      "progress": "47%",
+      "icon": "smart_watch",
+      "color": "#FFE78C"
+    }
+  ]
+}

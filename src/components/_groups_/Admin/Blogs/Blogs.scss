@@ -1,0 +1,46 @@
+@import '@styles/mixins.scss';
+@import '@styles/vars.scss';
+
+.blogs {
+  padding: 31px 30px 15px 32px;
+}
+.blogs__list {
+  margin: 33px -20px 0;
+  display: flex;
+}
+
+// Item
+.blogs-item {
+  padding: 0 20px;
+}
+.blogs-item__anchor {}
+.blogs-item__img {
+  width: 100%;
+  padding-bottom: 53.7%;
+  border-radius: 15px;
+  position: relative;
+
+  img {
+    border-radius: inherit;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    object-position: center;
+  }
+}
+.blogs-item__title {
+  margin-top: 17px;
+
+  font: 500 16px/1.25 $lato;
+  color: $clr-gray;
+}
+.blogs-item__text {
+  margin-top: 15px;
+  font: 400 14px/1.25 $lato;
+  color: #52585E;
+  max-height: 2.5em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

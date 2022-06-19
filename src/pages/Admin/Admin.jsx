@@ -4,6 +4,8 @@ import './Admin.scss';
 import Chart from '@components/_groups_/Admin/Chart/Chart';
 import Calendar from '@components/_groups_/Admin/Calendar/Calendar';
 import Proposals from '@components/_groups_/Admin/Proposals/Proposals';
+import Blogs from '@components/_groups_/Admin/Blogs/Blogs';
+import Projects from '@components/_groups_/Admin/Projects/Projects';
 
 const Admin = ({}) => {
   return (
@@ -17,8 +19,8 @@ const Admin = ({}) => {
             <Chart />
             <Calendar />
             <Proposals />
-            {/* <Blogs /> */}
-            {/* <Projects /> */}
+            <Blogs />
+            <Projects />
             {/* <ContributorProfiles /> */}
           </div>
           <div className="p-admin__col p-admin__col_medium">

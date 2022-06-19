@@ -1,0 +1,83 @@
+@import '@styles/mixins.scss';
+@import '@styles/vars.scss';
+
+.projects {
+  padding: 23px 30px 10px 35px;
+}
+.projects__tabs {
+  margin-top: 23px;
+  display: flex;
+}
+.projects__tabs-btn {
+  font: 600 18px/1.22 $lato;
+  color: $clr-gray-dark;
+  transition: color $app-transition;
+
+  + .projects__tabs-btn {
+    margin-left: 24px;
+  }
+
+  &.active {
+    color: $clr-white;
+  }
+}
+.projects__list {
+  margin-top: 15.6px;
+}
+
+// Item
+.projects-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 13.25px 0 22.75px;
+  &:not(:last-child, &_title) {
+    border-bottom: 1px solid $clr-black;
+  }
+  &_title {
+    padding-bottom: 10px;
+  }
+}
+.projects-item__col {
+  display: flex;
+  align-items: center;
+  padding-right: 10px;
+
+  &_name {
+    width: 43.6%;
+  }
+  &_start-date {
+    width: 14.8%;
+  }
+  &_end-date {
+    width: 18.2%;
+  }
+  &_progress {
+    flex-grow: 1;
+    padding-right: 0;
+  }
+}
+.projects-item__svg {
+  max-width: 48px;
+  width: 100%;
+}
+.projects-item__title,
+.projects-item__name,
+.projects-item__date,
+.projects-item__number {
+  font: 400 14px/1.25 $lato;
+  color: $clr-gray;
+}
+.projects-item__title {
+  color: $clr-gray-dark;
+  padding-left: 4px;
+}
+.projects-item__name {
+  margin-left: 12px;
+}
+.projects-item__date {}
+.projects-item__number {
+  margin-right: 3px;
+}
+.projects-item__progress {
+  max-width: 138px;
+}

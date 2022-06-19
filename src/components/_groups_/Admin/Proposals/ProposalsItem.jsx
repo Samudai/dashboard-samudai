@@ -1,6 +1,8 @@
 import React from 'react';
 import cn from 'classnames';
 import ArrowDownIcon from '@ui/SVG/ArrowDownIcon';
+import Progress from '@ui/Progress/Progress';
+import constantColor from '@/constants/color.json';
 
 const ProposalsItem = ({
   idx, img, action, votesFor, 
@@ -14,15 +16,17 @@ const ProposalsItem = ({
       </div>
       <div className="proposals-item__col proposals-item__col-progress">
         <div className="proposals-item__progress proposals-item__progress_for">
-          <div className="progress">
-            <span className="progress-line"></span>
-          </div>
+          <Progress 
+            color={constantColor.green}
+            percent={(votesFor / ((votesFor + votesAgainst) || 1) * 100) + "%"}
+          />
           <p><strong>{votesFor}</strong> votes for</p>
         </div>
         <div className="proposals-item__progress proposals-item__progress_against">
-          <div className="progress">
-            <span className="progress-line"></span>
-          </div>
+          <Progress 
+            color={constantColor.orange}
+            percent={(votesAgainst / ((votesFor + votesAgainst) || 1) * 100) + "%"}
+          />
           <p><strong>{votesAgainst}</strong> votes against</p>
         </div>
       </div>
