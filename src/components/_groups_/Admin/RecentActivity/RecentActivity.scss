@@ -1,0 +1,78 @@
+@import '@styles/mixins.scss';
+@import '@styles/vars.scss';
+
+.activity {
+  padding: 30px 17px 0 27px;
+  border-radius: 25px;
+}
+.activity__list {
+  margin-top: 18px;
+  max-height: 314px;
+}
+
+// Item
+.recent-activity-item {
+  display: flex;
+  position: relative;
+  padding: 18px 0;
+
+  &::before {
+    content: '';
+    display: block;
+    flex-shrink: 0;
+    position: absolute;
+    top: 0;
+    left: 6px;
+    z-index: 2;
+    height: 100%;
+    border-left: 1px dashed $clr-gray-dark;
+  }
+
+  &:first-child::before {
+    top: auto;
+    bottom: 0;
+    height: 50%;
+  }
+
+  &:last-child::before {
+    height: 50%;
+  }
+}
+.recent-activity-item__point {
+  display: flex;
+  align-items: center;
+  position: relative;
+
+  &::after {
+    content: '';
+    display: block;
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: $clr-orange;
+    z-index: 3;
+  }
+}
+.recent-activity-item__user {
+  margin-left: 24px;
+
+  img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+}
+.recent-activity-item__content {
+  padding-left: 16px;
+}
+.recent-activity-item__action {
+  font: 600 16px/1.25 $nunito;
+  color: $clr-gray-dark;
+}
+.recent-activity-item__time {
+  margin-top: 10px;
+  font: 400 14px/1.14 $lato;
+  color: $clr-gray-dark;
+}

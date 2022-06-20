@@ -1,0 +1,23 @@
+[
+  {
+    "idx": 0,
+    "event": "Google job interview",
+    "start_date": "May 2022",
+    "start_time": "09.00",
+    "color": "#E6CCFF"
+  },
+  {
+    "idx": 1,
+    "event": "Google job interview",
+    "start_date": "May 2022",
+    "start_time": "09.00",
+    "color": "#FFCA98"
+  },
+  {
+    "idx": 2,
+    "event": "Google job interview",
+    "start_date": "May 2022",
+    "start_time": "09.00",
+    "color": "#B2FFC3"
+  }
+]

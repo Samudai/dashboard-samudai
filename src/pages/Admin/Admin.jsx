@@ -12,14 +12,14 @@ import Projects from '@components/_groups_/Admin/Projects/Projects';
 import ContributorProfiles from '@components/_groups_/Admin/ContributorProfiles/ContributorProfiles';
 import AboutDao from '@components/_groups_/Admin/AboutDao/AboutDao';
 import Reviews from '@components/_groups_/Admin/Reviews/Reviews';
+import ExpectedEvents from '@components/_groups_/Admin/ExpectedEvents/ExpectedEvents';
+import RecentActivity from '@components/_groups_/Admin/RecentActivity/RecentActivity';
 
 const Admin = ({}) => {
   return (
-    <div className='p-admin'>
+    <div className="p-admin">
       <div className="container p-admin__container">
-        <RouteHeader
-          title="DAO1 Activity Dashboard"
-        >
+        <RouteHeader title="DAO1 Activity Dashboard">
           <div className="p-admin__header-right">
             <button className="p-admin__header-btn-remove">
               <TrashIcon />
@@ -42,8 +42,8 @@ const Admin = ({}) => {
           <div className="p-admin__col p-admin__col_medium">
             <AboutDao />
             <Reviews />
-            {/* <ExpectedEvents /> */}
-            {/* <RecentActivity /> */}
+            <ExpectedEvents mini />
+            <RecentActivity />
             {/* <Twitter /> */}
             {/* <Mountly Plan /> */}
           </div>
@@ -52,17 +52,13 @@ const Admin = ({}) => {
             {/* <TotalBalance /> */}
             {/* <Tokens /> */}
           </div>
-          <div className="p-admin__col p-admin__col_big">
-            {/* <RecentTransactions /> */}
-          </div>
+          <div className="p-admin__col p-admin__col_big">{/* <RecentTransactions /> */}</div>
 
           <div className="p-admin__col p-admin__col_big">
             {/* <Portfolio /> */}
             {/* <NotificationCenter /> */}
           </div>
-          <div className="p-admin__col p-admin__col_medium">
-            {/* <Discussion /> */}
-          </div>
+          <div className="p-admin__col p-admin__col_medium">{/* <Discussion /> */}</div>
         </div>
 
         {/* <div className="p-admin__dashboard p-admin__dashboard_2">
@@ -73,6 +69,6 @@ const Admin = ({}) => {
       </div>
     </div>
   );
-}
+};
 
 export default Admin;
