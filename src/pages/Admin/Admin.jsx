@@ -1,11 +1,15 @@
 import React from 'react';
 import RouteHeader from '@ui/RouteHeader/RouteHeader';
+import TrashIcon from '@ui/SVG/TrashIcon';
+import Button from '@ui/Button/Button';
+import PlusIcon from '@ui/SVG/PlusIcon';
 import './Admin.scss';
 import Chart from '@components/_groups_/Admin/Chart/Chart';
 import Calendar from '@components/_groups_/Admin/Calendar/Calendar';
 import Proposals from '@components/_groups_/Admin/Proposals/Proposals';
 import Blogs from '@components/_groups_/Admin/Blogs/Blogs';
 import Projects from '@components/_groups_/Admin/Projects/Projects';
+import ContributorProfiles from '@components/_groups_/Admin/ContributorProfiles/ContributorProfiles';
 
 const Admin = ({}) => {
   return (
@@ -13,7 +17,17 @@ const Admin = ({}) => {
       <div className="container p-admin__container">
         <RouteHeader
           title="DAO1 Activity Dashboard"
-        />
+        >
+          <div className="p-admin__header-right">
+            <button className="p-admin__header-btn-remove">
+              <TrashIcon />
+            </button>
+            <Button className="p-admin__header-btn-widget">
+              <PlusIcon />
+              Add Widget
+            </Button>
+          </div>
+        </RouteHeader>
         <div className="p-admin__dashboard">
           <div className="p-admin__col p-admin__col_big">
             <Chart />
@@ -21,7 +35,7 @@ const Admin = ({}) => {
             <Proposals />
             <Blogs />
             <Projects />
-            {/* <ContributorProfiles /> */}
+            <ContributorProfiles />
           </div>
           <div className="p-admin__col p-admin__col_medium">
             {/* <AboutDao /> */}

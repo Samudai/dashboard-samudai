@@ -1,3 +1,4 @@
+@import "~swiper/css";
 @import './vars.scss';
 @import './reset.scss';
 @import './mixins.scss';
@@ -38,6 +39,10 @@ body {
   width: 100%;
   padding: 0 40px;
   margin: 0 auto;
+}
+
+.img-cover {
+  @include imgCover;
 }
 
 @media (max-width: 1180px){

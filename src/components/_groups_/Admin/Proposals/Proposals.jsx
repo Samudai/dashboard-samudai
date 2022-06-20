@@ -3,8 +3,8 @@ import Block from '@components/Block/Block';
 import Button from '@ui/Button/Button';
 import PlusIcon from '@ui/SVG/PlusIcon';
 import proposalsData from '@/mockup/proposals.json';
-import './Proposals.scss';
 import ProposalsItem from './ProposalsItem';
+import './Proposals.scss';
 
 const Proposals = (props) => {
   return (
