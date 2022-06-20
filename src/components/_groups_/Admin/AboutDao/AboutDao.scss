@@ -1,0 +1,14 @@
+@import '@styles/mixins.scss';
+@import '@styles/vars.scss';
+
+.about-dao {
+  padding: 30px 31px 45px;
+  border-radius: 25px;
+}
+.about-dao__content{
+  margin-top: 28px;
+}
+.about-dao__text {
+  font: 400 14px/1.25 $lato;
+  color: $clr-gray-dark;
+}

@@ -25,7 +25,6 @@ const Projects = ({}) => {
     <Block className="projects">
       <Block.Header>
         <Block.Title>Projects</Block.Title>
-        <Block.Detail />
       </Block.Header>
       <div className="projects__tabs">
         <button

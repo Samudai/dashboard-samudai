@@ -10,6 +10,8 @@ import Proposals from '@components/_groups_/Admin/Proposals/Proposals';
 import Blogs from '@components/_groups_/Admin/Blogs/Blogs';
 import Projects from '@components/_groups_/Admin/Projects/Projects';
 import ContributorProfiles from '@components/_groups_/Admin/ContributorProfiles/ContributorProfiles';
+import AboutDao from '@components/_groups_/Admin/AboutDao/AboutDao';
+import Reviews from '@components/_groups_/Admin/Reviews/Reviews';
 
 const Admin = ({}) => {
   return (
@@ -38,8 +40,8 @@ const Admin = ({}) => {
             <ContributorProfiles />
           </div>
           <div className="p-admin__col p-admin__col_medium">
-            {/* <AboutDao /> */}
-            {/* <Reviews /> */}
+            <AboutDao />
+            <Reviews />
             {/* <ExpectedEvents /> */}
             {/* <RecentActivity /> */}
             {/* <Twitter /> */}

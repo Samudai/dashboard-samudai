@@ -24,7 +24,6 @@ const ContributorProfiles = ({}) => {
     <Block className="cb-profiles">
       <Block.Header>
         <Block.Title>Profiles of Top Contributors</Block.Title>
-        <Block.Detail />
       </Block.Header>
       <Block.Scrollable className="cb-profiles__slider">
         <Swiper className="cb-profiles__swiper" {...settings}>

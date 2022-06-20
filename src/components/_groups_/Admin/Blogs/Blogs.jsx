@@ -9,7 +9,6 @@ const Blogs = (props) => {
     <Block className="blogs">
       <Block.Header className="blogs__header">
         <Block.Title>Websites / Blogs</Block.Title>
-        <Block.Detail></Block.Detail>
       </Block.Header>
       <Block.Scrollable component="ul" className="blogs__list">
         {blogsData.map(BlogsItem)}
