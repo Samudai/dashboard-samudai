@@ -19,6 +19,9 @@ import MonthlyPlan from '@components/_groups_/Admin/MonthlyPlan/MonthlyPlan';
 import TotalBalance from '@components/_groups_/Admin/TotalBalance/TotalBalance';
 import Tokens from '@components/_groups_/Admin/Tokens/Tokens';
 import Transactions from '@components/_groups_/Admin/Transactions/Transactions';
+import Portfolio from '@components/_groups_/Admin/Portfolio/Portfolio';
+import Notifications from '@components/_groups_/Admin/NotificationCenter/Notifications';
+import Discussions from '@components/_groups_/Admin/Discussions/Discussions';
 
 const Admin = ({}) => {
   return (
@@ -62,17 +65,13 @@ const Admin = ({}) => {
           </div>
 
           <div className="p-admin__col p-admin__col_big">
-            {/* <Portfolio /> */}
-            {/* <NotificationCenter /> */}
+            <Portfolio />
+            <Notifications />
           </div>
-          <div className="p-admin__col p-admin__col_medium">{/* <Discussion /> */}</div>
+          <div className="p-admin__col p-admin__col_medium">
+            <Discussions />
+          </div>
         </div>
-
-        {/* <div className="p-admin__dashboard p-admin__dashboard_2">
-        </div>
-        
-        <div className="p-admin__dashboard p-admin__dashboard_3">
-        </div> */}
       </div>
     </div>
   );
