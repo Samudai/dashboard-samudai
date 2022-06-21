@@ -31,13 +31,13 @@ const BlockTwitterItem = ({
       </header>
       <div className="block-twitter-item__content">
         <p className="block-twitter-item__text">{text}</p>
-        {links.map((link) => (
-          <a className="block-twitter-item__link" href={link}>
+        {links.map((link, i) => (
+          <a className="block-twitter-item__link" href={link} key={link}>
             {' '}{link}
           </a>
         ))}
         {hashTags.map((tag) => (
-          <span className="block-twitter-item__tag">{' '}{tag}</span>
+          <span className="block-twitter-item__tag" key={tag}>{' '}{tag}</span>
         ))}
       </div>
       <p className="block-twitter-item__date">{date}</p>

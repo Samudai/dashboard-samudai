@@ -30,7 +30,7 @@
         "timestamp": "May 12, 2022"
       },
       {
-        "idx": 2,
+        "idx": 3,
         "user": {
           "name": "Phyllis Hall",
           "color": "#B2FFC3"
@@ -62,7 +62,7 @@
         "timestamp": "May 12, 2022"
       },
       {
-        "idx": 0,
+        "idx": 2,
         "user": {
           "name": "Phyllis Hall",
           "color": "#B2FFC3"
@@ -133,7 +133,7 @@
     ]
   },
   {
-    "room": "A simple and detailed guide to POAP NFT 2",
+    "room": "A simple and detailed guide to POAP NFT 3",
     "messages": [
       {
         "idx": 0,

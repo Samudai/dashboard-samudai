@@ -27,7 +27,7 @@ const DiscussionsItem = ({ room, messages = [] }, id) => {
   }, [active]);
 
   return (
-    <li className={cn("discussions-item", {active})} ref={mainRef} idx={room}>
+    <li className={cn("discussions-item", {active})} ref={mainRef} key={room}>
       <div className="discussions-item__wrapper">
         <button className="discussions-item__btn" onClick={onClickBtn}>
           <span className="discussions-item__btn-circle" style={getDiscussionCircleBackground(id)}></span>
