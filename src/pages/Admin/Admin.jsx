@@ -16,6 +16,9 @@ import ExpectedEvents from '@components/_groups_/Admin/ExpectedEvents/ExpectedEv
 import RecentActivity from '@components/_groups_/Admin/RecentActivity/RecentActivity';
 import Twitter from '@components/_groups_/Admin/Twitter/BlockTwitter';
 import MonthlyPlan from '@components/_groups_/Admin/MonthlyPlan/MonthlyPlan';
+import TotalBalance from '@components/_groups_/Admin/TotalBalance/TotalBalance';
+import Tokens from '@components/_groups_/Admin/Tokens/Tokens';
+import Transactions from '@components/_groups_/Admin/Transactions/Transactions';
 
 const Admin = ({}) => {
   return (
@@ -51,10 +54,12 @@ const Admin = ({}) => {
           </div>
 
           <div className="p-admin__col p-admin__col_medium">
-            {/* <TotalBalance /> */}
-            {/* <Tokens /> */}
+            <TotalBalance />
+            <Tokens />
           </div>
-          <div className="p-admin__col p-admin__col_big">{/* <RecentTransactions /> */}</div>
+          <div className="p-admin__col p-admin__col_big">
+            <Transactions />
+          </div>
 
           <div className="p-admin__col p-admin__col_big">
             {/* <Portfolio /> */}
