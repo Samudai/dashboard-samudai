@@ -56,12 +56,14 @@
 }
 .recent-activity-item__user {
   margin-left: 24px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
 
   img {
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    flex-shrink: 0;
   }
 }
 .recent-activity-item__content {
@@ -72,7 +74,7 @@
   color: $clr-gray-dark;
 }
 .recent-activity-item__time {
-  margin-top: 10px;
+  margin-top: 8px;
   font: 400 14px/1.14 $lato;
   color: $clr-gray-dark;
 }

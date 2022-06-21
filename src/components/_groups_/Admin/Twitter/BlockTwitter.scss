@@ -1,0 +1,125 @@
+@import '@styles/mixins.scss';
+@import '@styles/vars.scss';
+
+.block-twitter {
+  padding: 26px 24px 20px;
+  border-radius: 25px;
+}
+.block-twitter__list {
+  margin-top: 10px;
+}
+
+// Item
+.block-twitter-item {
+  padding: 24px 0;
+}
+.block-twitter-item__header {
+  display: flex;
+}
+.block-twitter-item__img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.block-twitter-item__user {
+  padding-left: 16px;
+}
+.block-twitter-item__name {
+  font: 600 16px/1.25 $nunito;
+  color: $clr-white;
+
+  display: flex;
+  align-items: center;
+
+  svg {
+    margin-left: 8.3px;
+    max-width: 16px;
+    width: 100%;
+  }
+}
+.block-twitter-item__id {
+  margin-top: 4px;
+  font: 400 14px/1.36 $nunito;
+  color: $clr-gray-dark;
+}
+.block-twitter-item__socials {
+  display: flex;
+  align-items: flex-start;
+  margin-left: auto;
+}
+.block-twitter-item__socials-btn {
+  width: 20px;
+
+  svg {
+    max-width: 100%;
+    width: 100%;
+
+    .svg-fill {
+      fill: $clr-blue;
+    }
+  }
+
+  + .block-twitter-item__socials-btn {
+    margin-left: 10px;
+  }
+}
+.block-twitter-item__content {
+  margin-top: 16px;
+
+  > * {
+    display: inline;
+    font: 400 14px/1.25 $lato;
+    word-break: break-all;
+  }
+}
+.block-twitter-item__text {
+  color: $clr-white;
+}
+.block-twitter-item__link {
+  color: $clr-blue;
+}
+.block-twitter-item__tag {
+  color: $clr-blue;
+}
+.block-twitter-item__date {
+  margin-top: 16px;
+  text-align: center;
+  font: 400 14px/1.36 $nunito;
+  color: $clr-gray-dark;
+}
+.block-twitter-item__info {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.block-twitter-item__info-item {
+  display: flex;
+  align-items: center;
+  font: 400 14px/1.14 $lato;
+  color: #fff;
+
+  + .block-twitter-item__info-item {
+    margin-left: 10px;
+  }
+  svg {
+    max-width: 16px;
+    width: 100%;
+    margin-right: 5.3px;
+    .svg-stroke {
+      stroke: $clr-gray-dark;
+      transition: $app-transition;
+      transition-property: fill, stroke;
+    }
+  }
+  &_comments {
+  }
+  &_shared {
+  }
+  &_likes {
+  }
+  &:hover .svg-stroke {
+    stroke: #fff;
+  }
+}

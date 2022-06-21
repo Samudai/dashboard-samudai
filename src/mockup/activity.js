@@ -41,11 +41,11 @@ export default [
   },
   {
     "idx": 5,
-    "img": require('./contributors/item-3.png'),
-    "name": "Phyllis Hall",
+    "img": require('./contributors/item-1.png'),
+    "name": "Alena Williams",
     "action": "posted a job",
-    "time": "3.12 pm",
-    "color": "#B2FFC3"
+    "time": "3 min ago",
+    "color": "#DDC3F5"
   },
   {
     "idx": 6,

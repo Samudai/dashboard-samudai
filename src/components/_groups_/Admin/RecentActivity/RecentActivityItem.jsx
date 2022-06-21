@@ -11,7 +11,7 @@ const RecentActivityItem = ({ idx, img, name, action, time, color }) => {
         <p className="recent-activity-item__action">
           <strong style={{color}}>{name}</strong> {action}
         </p>
-        <span className="recent-activity-item__time">{time}</span>
+        <p className="recent-activity-item__time">{time}</p>
       </div>
     </li>
   );

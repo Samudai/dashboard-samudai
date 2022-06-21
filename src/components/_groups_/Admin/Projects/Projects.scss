@@ -2,7 +2,7 @@
 @import '@styles/vars.scss';
 
 .projects {
-  padding: 23px 21px 10px 35px;
+  padding: 23px 21px 12.5px 35px;
 }
 .projects__tabs {
   margin-top: 23px;
@@ -22,7 +22,7 @@
   }
 }
 .projects__list {
-  margin-top: 15.6px;
+  margin-top: 23px;
 }
 
 // Item
@@ -35,6 +35,14 @@
   }
   &_title {
     padding-bottom: 10px;
+  }
+
+  &:first-child {
+    padding-top: 0;
+  }
+
+  &:last-child {
+    padding-bottom: 0;
   }
 }
 .projects-item__col {

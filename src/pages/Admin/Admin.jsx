@@ -14,6 +14,8 @@ import AboutDao from '@components/_groups_/Admin/AboutDao/AboutDao';
 import Reviews from '@components/_groups_/Admin/Reviews/Reviews';
 import ExpectedEvents from '@components/_groups_/Admin/ExpectedEvents/ExpectedEvents';
 import RecentActivity from '@components/_groups_/Admin/RecentActivity/RecentActivity';
+import Twitter from '@components/_groups_/Admin/Twitter/BlockTwitter';
+import MonthlyPlan from '@components/_groups_/Admin/MonthlyPlan/MonthlyPlan';
 
 const Admin = ({}) => {
   return (
@@ -44,8 +46,8 @@ const Admin = ({}) => {
             <Reviews />
             <ExpectedEvents mini />
             <RecentActivity />
-            {/* <Twitter /> */}
-            {/* <Mountly Plan /> */}
+            <Twitter />
+            <MonthlyPlan />
           </div>
 
           <div className="p-admin__col p-admin__col_medium">
