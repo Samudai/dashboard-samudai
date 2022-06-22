@@ -69,6 +69,7 @@ export class CircleProgressBar {
 
     ctx.clearRect(0, 0, config.width, config.height);
 
+    ctx.save();
     // Back line
     ctx.lineWidth = styles.back.lineWidth;
     ctx.strokeStyle = styles.back.strokeStyle;
@@ -90,6 +91,8 @@ export class CircleProgressBar {
     this.label.drawText({
       percentage: this.getPercentage(),
     });
+
+    ctx.restore();
   }
   static run(...args) {
     if (!(args[0] instanceof HTMLCanvasElement)) {

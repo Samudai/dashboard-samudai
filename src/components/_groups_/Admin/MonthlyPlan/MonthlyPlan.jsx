@@ -8,7 +8,7 @@ const MonthlyPlan = (props) => {
   const textRef = useRef();
   const targetData = {
     value: 70,
-    duration: 2000,
+    duration: 2400,
     styles: {
       back: {
         lineWidth: 4,

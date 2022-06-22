@@ -1,6 +1,62 @@
+@import '@styles/mixins.scss';
+@import '@styles/vars.scss';
+
 .chart {
-  height: 336px;
+  display: flex;
+  border: none;
+  background: transparent;
+}
+.chart__tabs {
+  margin-left: -18px;
+  margin-right: 24px;
+  max-width: 201px;
+  flex-shrink: 0;
+}
+.chart__content {
+}
+
+// Tab
+.chart-tab {
+  border-bottom: 1px solid $clr-black;
+  transition: border $app-transition;
+}
+.chart-tab__btn {
   width: 100%;
-  background: #1F2123;
-  border-radius: 25px;
+  padding: 11px 34px;
+  padding-left: 20px;
+  border-radius: 12px;
+  display: flex;
+  transition: background $app-transition;
+}
+.chart-tab__ai {
+  flex-shrink: 0;
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+.chart-tab__content {
+  text-align: left;
+  padding-left: 16px;
+}
+.chart-tab__name {
+  font: 400 14px/1.25 $lato;
+  color: $clr-white;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chart-tab__value {
+  margin-top: 4px;
+  font: 600 16px/1.38 $lato;
+  color: $clr-gray-dark;
+}
+
+.chart-tab.active {
+  border-color: transparent;
+
+  .chart-tab__btn {
+    pointer-events: none;
+    background: $clr-black;
+  }
 }

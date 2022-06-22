@@ -1,9 +1,0 @@
-{
-    "version": 3,
-    "mappings": "AA+BA,AAAA,KAAK,CAAA;EACH,OAAO,CAAA,gBAAC;CACT",
-    "sources": [
-        "vars.scss"
-    ],
-    "names": [],
-    "file": "vars.css"
-}
