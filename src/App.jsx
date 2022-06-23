@@ -1,12 +1,10 @@
 import React from 'react';
 import cn from 'classnames';
-import { Routes, Route, Navigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { toggleSidebar } from './store/features/app/appSlice';
-import routes from './routes';
 import Sidebar from '@components/Sidebar/Sidebar';
 import Header from '@components/Header/Header';
-import Admin from '@pages/Admin/Admin';
+import Routing from './router/Routing';
 
 const App = ({}) => {
   const { sidebarActive } = useSelector((state) => state.app);
@@ -26,13 +24,7 @@ const App = ({}) => {
       </div>
       <div className="app-content">
         <Header />
-        <Routes>
-          <Route path={routes.admin} element={<Admin />} />
-          <Route path={routes.projectBoard} element={<span style={{ color: '#fff' }}>Project Board</span>} />
-          <Route path={routes.jobsBoard} element={<span style={{ color: '#fff' }}>Jobs Board</span>} />
-          <Route path={routes.team} element={<span style={{ color: '#fff' }}>Team</span>} />
-          <Route path="*" element={<Navigate to={routes.admin} />} />
-        </Routes>
+        <Routing />
       </div>
     </div>
   );

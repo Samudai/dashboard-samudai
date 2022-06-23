@@ -3,7 +3,7 @@ import cn from 'classnames';
 import { useDispatch } from 'react-redux';
 import { sidebarSvgIcons } from '@ui/SVG/groups/SidebarSVG';
 import { toggleSidebar } from '@/store/features/app/appSlice';
-import routes from '@/routes';
+import routes from '@/router/routes';
 import RouteLink from '@ui/RouteLink';
 import './SidebarOverview.scss';
 

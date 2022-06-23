@@ -1,26 +1,47 @@
 import React, { useState } from 'react';
+import cn from 'classnames';
 import ChartSVG, { chartSvgIcons } from '@ui/SVG/groups/ChartSVG';
 import chartData from '@/mockup/chartdata';
 import Block from '@components/Block/Block';
 import ChartTab from './ChartTab';
 import ChartTooltip from './ChartTooltip';
-import { ResponsiveContainer, AreaChart, XAxis, YAxis, Tooltip, Area, CartesianGrid } from 'recharts';
-import { parseISO, format } from 'date-fns';
+// import { ResponsiveContainer, AreaChart, XAxis, YAxis, Tooltip, Area, CartesianGrid } from 'recharts';
+import { chartValueFomatter, chartDateFormatter } from './chartHelpers';
 import chartValues from './data';
 import colors from '@/constants/color.json';
+import {
+  Chart as ChartJS,
+  CategoryScale,
+  LinearScale,
+  PointElement,
+  LineElement,
+  Title,
+  Tooltip,
+  Filler,
+} from 'chart.js';
+import { Line } from 'react-chartjs-2';
 import './Chart.scss';
 
-const chartValueFomatter = (number) => {
-  return (number / 1000).toFixed(0) + 'k';
-};
+ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Filler);
 
-const chartDateFormatter = (dateStr) => {
-  let date = parseISO(dateStr);
-  return format(date, 'MMMM d');
+const showCountData = [
+  { name: '1W', value: 7 },
+  { name: '1M', value: 31 },
+  { name: '1Y', value: 365 },
+];
+
+function gradient(s) {
+  const ctx = document.createElement('canvas').getContext('2d');
+  let gradient = ctx.createLinearGradient(0, 0, 0, 200);
+  gradient.addColorStop(0, 'rgba(174, 212, 255, .5)');
+  gradient.addColorStop(.8625, 'rgba(31, 33, 35, 0)');
+
+  return gradient;
 };
 
 const Chart = ({}) => {
   const [activeTab, setActiveTab] = useState(chartData.tabs[0].type);
+  const [showCount, setShowCount] = useState(showCountData[1].value);
 
   const onChangeTab = (tab) => {
     setActiveTab(tab);
@@ -36,19 +57,18 @@ const Chart = ({}) => {
       <Block className="chart__content">
         <Block.Header className="chart__header">
           <div className="chart__header-status">
-            <ChartTooltip />
+            <ChartTooltip active payload={[{ value: 15 }]} />
           </div>
           <div className="chart__controls">
             <div className="chart__controls-period">
-              <button className="chart__controls-period-btn active">
-                <span>1W</span>
-              </button>
-              <button className="chart__controls-period-btn">
-                <span>1M</span>
-              </button>
-              <button className="chart__controls-period-btn">
-                <span>1Y</span>
-              </button>
+              {showCountData.map(({ name, value }) => (
+                <button
+                  className={cn('chart__controls-period-btn', { active: value === showCount })}
+                  onClick={() => setShowCount(value)}
+                >
+                  <span>{name}</span>
+                </button>
+              ))}
             </div>
             <div className="chart__controls-type">
               <button className="chart__controls-type-btn active">
@@ -60,36 +80,66 @@ const Chart = ({}) => {
             </div>
           </div>
         </Block.Header>
-        <ResponsiveContainer width="100%" height="100%" className="chart__el">
-          <AreaChart data={chartValues.slice(0, 7)}>
-            <defs>
-              <linearGradient id="chartFillColor" x1={0} y={0} x2={0} y2={1}>
-                <stop stopColor="rgb(174, 212, 255)" stop-opacity="0.35" offset="0%" />
-                <stop stopColor="rgb(31, 33, 35)" stop-opacity="0" offset="86.25%" />
-              </linearGradient>
-            </defs>
-            <CartesianGrid stroke={colors.black} vertical={false} />
-            <Area type="monotone" dataKey="value" fill="url(#chartFillColor)" strokeWidth={1.5} stroke={colors.blue} />
-            <YAxis
-              dataKey="value"
-              axisLine={false}
-              tickLine={false}
-              tickFormatter={chartValueFomatter}
-              width={20}
-              domain={['dataMin']}
-            />
-            <XAxis
-              dataKey="date"
-              axisLine={false}
-              tickLine={false}
-              domain={['dataMin']}
-              tickFormatter={chartDateFormatter}
-              padding={{left: 20}}
-              tickMargin={10}
-            />
-            <Tooltip />
-          </AreaChart>
-        </ResponsiveContainer>
+        <div className="chart__container">
+          <Line
+            data={{
+              labels: chartValues.slice(0, showCount).map(({ date }) => chartDateFormatter(date)),
+              datasets: [
+                {
+                  cubicInterpolationMode: 'monotone',
+                  data: chartValues.slice(0, showCount).map(({ value }) => value),
+                  borderColor: 'rgb(53, 162, 235)',
+                  borderWidth: 2,
+                  fill: true,
+                  backgroundColor: gradient,
+                  pointRadius: 0,
+                },
+              ],
+            }}
+            options={{
+              responsive: true,              
+              scales: {
+                y: {
+                  ticks: {
+                    beginAtZero: false,
+                    stepSize: 1000,
+                    font: {
+                      family: 'Lato',
+                      size: 14,
+                      style: colors.darkGray,
+                    },
+                    callback(value) {
+                      return chartValueFomatter(value);
+                    },
+                  },
+                  grid: {
+                    drawBorder: false,
+                    drawTicks: false,
+                    borderDash: [4, 2],
+                    color: colors.black,
+                    borderWidth: 1,
+                  },
+                },
+                x: {
+                  ticks: {
+                    font: {
+                      family: 'Lato',
+                      size: 14,
+                      style: colors.darkGray,
+                      lineHeight: 3,
+                    },
+                    autoSkipPadding: 20,
+                  },
+                  grid: {
+                    drawOnChartArea: false,
+                    drawBorder: false,
+                    drawTicks: false,
+                  },
+                },
+              },
+            }}
+          />
+        </div>
       </Block>
     </Block>
   );

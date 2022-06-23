@@ -90,7 +90,7 @@
   height: auto;
   flex-grow: 1;
   border-radius: 25px;
-  padding: 24px 21px 20px;
+  padding: 24px 21px 0;
 }
 .chart__header {
 }
@@ -144,7 +144,7 @@
   }
 
   &.active {
-    svg .svg-stroke{
+    svg .svg-stroke {
       stroke: $clr-blue;
     }
   }
@@ -153,7 +153,7 @@
     margin-left: 14px;
   }
 }
-
-.chart__el {
+.chart__container {
   margin-top: 24px;
+  flex-grow: 1;
 }
