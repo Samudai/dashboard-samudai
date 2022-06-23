@@ -6,6 +6,9 @@ export const chartSvgIcons = {
   tokens: 2,
   totalAmount: 3,
   expectedIncome: 4,
+  increase: 5,
+  barChart: 6,
+  lineChart: 7,
 };
 
 const ChartSVG = ({ icon, strokeColor, ...props }) => {
@@ -84,7 +87,7 @@ const ChartSVG = ({ icon, strokeColor, ...props }) => {
             className="svg-stroke"
             stroke={strokeColor}
             strokeWidth="1.5"
-            stroke-miterlimit="10"
+            strokeMiterlimit="10"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
@@ -172,6 +175,96 @@ const ChartSVG = ({ icon, strokeColor, ...props }) => {
           />
           <path
             d="M22 2L17 7"
+            className="svg-stroke"
+            stroke={strokeColor}
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+    case chartSvgIcons.increase:
+      return (
+        <svg {...props} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M11 6.33301L8.2 9.13301L7.13333 7.53301L5 9.66634"
+            className="svg-stroke"
+            stroke={strokeColor}
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M9.6665 6.33301H10.9998V7.66634"
+            className="svg-stroke"
+            stroke={strokeColor}
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M6.00016 14.6663H10.0002C13.3335 14.6663 14.6668 13.333 14.6668 9.99967V5.99967C14.6668 2.66634 13.3335 1.33301 10.0002 1.33301H6.00016C2.66683 1.33301 1.3335 2.66634 1.3335 5.99967V9.99967C1.3335 13.333 2.66683 14.6663 6.00016 14.6663Z"
+            className="svg-stroke"
+            stroke={strokeColor}
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+    case chartSvgIcons.lineChart:
+      return (
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M2 2V19C2 20.66 3.34 22 5 22H22"
+            className="svg-stroke"
+            stroke={strokeColor}
+            strokeWidth="1.5"
+            strokeMiterlimit="10"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M5 17L9.59 11.64C10.35 10.76 11.7 10.7 12.52 11.53L13.47 12.48C14.29 13.3 15.64 13.25 16.4 12.37L21 7"
+            className="svg-stroke"
+            stroke={strokeColor}
+            strokeWidth="1.5"
+            strokeMiterlimit="10"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+    case chartSvgIcons.barChart:
+      return (
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M2 22H22"
+            className="svg-stroke"
+            stroke={strokeColor}
+            strokeWidth="1.5"
+            strokeMiterlimit="10"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M9.75 4V22H14.25V4C14.25 2.9 13.8 2 12.45 2H11.55C10.2 2 9.75 2.9 9.75 4Z"
+            className="svg-stroke"
+            stroke={strokeColor}
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M3 10V22H7V10C7 8.9 6.6 8 5.4 8H4.6C3.4 8 3 8.9 3 10Z"
+            className="svg-stroke"
+            stroke={strokeColor}
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M17 15V22H21V15C21 13.9 20.6 13 19.4 13H18.6C17.4 13 17 13.9 17 15Z"
             className="svg-stroke"
             stroke={strokeColor}
             strokeWidth="1.5"
