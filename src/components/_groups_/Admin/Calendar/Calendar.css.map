@@ -1,9 +1,0 @@
-{
-    "version": 3,
-    "mappings": "AAAA,AAAA,SAAS,CAAC;EACR,MAAM,EAAE,KAAK;CACd",
-    "sources": [
-        "Calendar.scss"
-    ],
-    "names": [],
-    "file": "Calendar.css"
-}

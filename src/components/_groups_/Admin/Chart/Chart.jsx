@@ -34,10 +34,10 @@ function gradient(s) {
   const ctx = document.createElement('canvas').getContext('2d');
   let gradient = ctx.createLinearGradient(0, 0, 0, 200);
   gradient.addColorStop(0, 'rgba(174, 212, 255, .5)');
-  gradient.addColorStop(.8625, 'rgba(31, 33, 35, 0)');
+  gradient.addColorStop(0.8625, 'rgba(31, 33, 35, 0)');
 
   return gradient;
-};
+}
 
 const Chart = ({}) => {
   const [activeTab, setActiveTab] = useState(chartData.tabs[0].type);
@@ -51,7 +51,12 @@ const Chart = ({}) => {
     <Block className="chart">
       <Block.Scrollable className="chart__tabs" component="ul">
         {chartData.tabs.map((tab) => (
-          <ChartTab {...tab} key={tab.type} active={tab.type === activeTab} onChangeTab={onChangeTab} /* New Line */ />
+          <ChartTab
+            {...tab}
+            key={tab.type}
+            active={tab.type === activeTab}
+            onChangeTab={onChangeTab} /* New Line */
+          />
         ))}
       </Block.Scrollable>
       <Block className="chart__content">
@@ -65,6 +70,7 @@ const Chart = ({}) => {
                 <button
                   className={cn('chart__controls-period-btn', { active: value === showCount })}
                   onClick={() => setShowCount(value)}
+                  key={name}
                 >
                   <span>{name}</span>
                 </button>
@@ -97,7 +103,7 @@ const Chart = ({}) => {
               ],
             }}
             options={{
-              responsive: true,              
+              responsive: true,
               scales: {
                 y: {
                   ticks: {

@@ -1,9 +1,9 @@
 import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 import routes from './routes';
 import Admin from '@pages/Admin/Admin';
 import Login from '@pages/Login/Login';
-import { useSelector } from 'react-redux';
 
 const Routing = ({}) => {
   const { isAuth } = useSelector((state) => state.user);

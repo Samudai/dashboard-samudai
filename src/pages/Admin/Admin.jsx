@@ -5,7 +5,7 @@ import Button from '@ui/Button/Button';
 import PlusIcon from '@ui/SVG/PlusIcon';
 import './Admin.scss';
 import Chart from '@components/_groups_/Admin/Chart/Chart';
-import Calendar from '@components/_groups_/Admin/Calendar/Calendar';
+import BlockCalendar from '@components/_groups_/Admin/BlockCalendar/BlockCalendar';
 import Proposals from '@components/_groups_/Admin/Proposals/Proposals';
 import Blogs from '@components/_groups_/Admin/Blogs/Blogs';
 import Projects from '@components/_groups_/Admin/Projects/Projects';
@@ -41,7 +41,7 @@ const Admin = ({}) => {
         <div className="p-admin__dashboard">
           <div className="p-admin__col p-admin__col_big">
             <Chart />
-            <Calendar />
+            <BlockCalendar />
             <Proposals />
             <Blogs />
             <Projects />
