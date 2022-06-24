@@ -35,6 +35,10 @@
 
   > svg {
     max-width: 9px;
+
+    .svg-stroke {
+      stroke: $clr-white;
+    }
   }
 }
 

@@ -23,7 +23,8 @@ const Login = (props) => {
   }
 
   useEffect(() => {
-    setTimeout(tryLogin, 500);
+    // setTimeout(tryLogin, 500);
+    dispatch(userLogin())
   }, [attempt]);
 
   return null;

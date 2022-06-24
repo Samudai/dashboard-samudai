@@ -16,7 +16,12 @@
 
 // Tab
 .chart-tab {
-  border-bottom: 1px solid $clr-black;
+  &:not(:first-child) {
+    border-top: 1px solid $clr-black;
+  }
+  &:last-child {
+    border-bottom: 1px solid $clr-black;
+  }
   transition: border $app-transition;
 }
 .chart-tab__btn {
@@ -52,7 +57,16 @@
 }
 
 .chart-tab.active {
-  border-color: transparent;
+  &,
+  & + .chart-tab {
+    border-color: transparent;
+    &:last-child {
+      border-bottom-color: $clr-black;
+    }
+  }
+  &:last-child {
+    border-color: transparent;
+  }
 
   .chart-tab__btn {
     pointer-events: none;

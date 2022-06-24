@@ -3,10 +3,10 @@ import cn from 'classnames';
 import ChartSVG from '@ui/SVG/groups/ChartSVG';
 
 const ChartTab = ({
-  type, name, icon, color, value, active, onChangeTab
+  type, name, icon, color, value, active, onChangeTab, className
 }) => {
   return (
-    <li className={cn("chart-tab", {active})}>
+    <li className={cn("chart-tab", className, {active})}>
       <button className="chart-tab__btn" onClick={() => onChangeTab(type)}>
         <div className="chart-tab__ai">
           <ChartSVG icon={icon} strokeColor={color} />

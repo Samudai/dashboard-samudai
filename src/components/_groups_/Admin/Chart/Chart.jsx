@@ -55,7 +55,7 @@ const Chart = ({}) => {
             {...tab}
             key={tab.type}
             active={tab.type === activeTab}
-            onChangeTab={onChangeTab} /* New Line */
+            onChangeTab={onChangeTab}
           />
         ))}
       </Block.Scrollable>
@@ -104,6 +104,11 @@ const Chart = ({}) => {
             }}
             options={{
               responsive: true,
+              interaction: {
+                mode: 'nearest',
+                axis: 'x',
+                intersect: false
+              },
               scales: {
                 y: {
                   ticks: {
@@ -129,6 +134,7 @@ const Chart = ({}) => {
                 x: {
                   ticks: {
                     color: colors.darkGray,
+                    maxRotation: 0,
                     font: {
                       family: 'Lato',
                       size: 14,
@@ -144,6 +150,27 @@ const Chart = ({}) => {
                 },
               },
             }}
+            plugins={[
+              {
+                afterDraw: (chart) => {
+                  if (chart.tooltip?._active?.length) {
+                    let x = chart.tooltip._active[0].element.x;
+                    let top = chart.tooltip.caretY;
+                    let bottom = chart.scales.y.bottom;
+                    let ctx = chart.ctx;
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.moveTo(x, top);
+                    ctx.lineTo(x, bottom);
+                    ctx.lineWidth = 1;
+                    ctx.setLineDash([5,2])
+                    ctx.strokeStyle = '#AED4FF';
+                    ctx.stroke();
+                    ctx.restore();
+                  }
+                },
+              },
+            ]}
           />
         </div>
       </Block>
