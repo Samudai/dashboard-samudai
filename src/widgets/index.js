@@ -6,14 +6,14 @@ const widgets = {
 const getWidget = (widgetType, widgetId) => {
   let currentWidgets = widgets[widgetType];
 
-  if (!widgetId) {
+  if (isNaN(widgetId)) {
     return currentWidgets;
   }
   return currentWidgets.find((widget) => widgetId === widget.id) || null;
 };
-const getLayout = (arr, layoutName) => {
+const getLayout = (arr, layoutId) => {
   return arr
-    .filter((widget) => (widget.layout = layoutName))
+    .filter((widget) => (widget.layout === layoutId))
     .sort((w1, w2) => w1.order - w2.order);
 };
 

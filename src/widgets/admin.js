@@ -41,111 +41,93 @@ export const adminWidgetTypes = {
 
 export default [
   {
-    
     id: adminWidgetTypes.aboutDao,
     name: 'About DAO',
-    component: AboutDao,
+    Component: AboutDao,
   },
   {
-    
     id: adminWidgetTypes.expectedEvents,
     name: 'Expected Events',
-    component: ExpectedEvents,
+    Component: ExpectedEvents,
   },
   {
-    
     id: adminWidgetTypes.calendar,
     name: 'Сalendar',
-    component: BlockCalendar,
+    Component: BlockCalendar,
   },
   {
-    
     id: adminWidgetTypes.reviews,
     name: 'Reviews',
-    component: Reviews,
+    Component: Reviews,
   },
   {
-    
     id: adminWidgetTypes.projects,
     name: 'Projects',
-    component: Projects,
+    Component: Projects,
   },
   {
-    
     id: adminWidgetTypes.twitter,
     name: 'Twitter',
-    component: Twitter,
+    Component: Twitter,
   },
   {
-    
     id: adminWidgetTypes.activity,
     name: 'Recent Activity',
-    component: RecentActivity,
+    Component: RecentActivity,
   },
   {
-    
     id: adminWidgetTypes.profilesContributors,
     name: 'Profiles of Top Contributors',
-    component: ContributorProfiles,
+    Component: ContributorProfiles,
   },
   {
-    
     id: adminWidgetTypes.mounthlyPlan,
     name: 'Monthly Plan',
-    component: MonthlyPlan,
+    Component: MonthlyPlan,
   },
   {
-    
     id: adminWidgetTypes.totalBalance,
     name: 'Total balance',
-    component: TotalBalance,
+    Component: TotalBalance,
   },
   {
-    
     id: adminWidgetTypes.portfolio,
     name: 'Portfolio',
-    component: Portfolio,
+    Component: Portfolio,
   },
   {
-    
     id: adminWidgetTypes.notifications,
     name: 'Notification Center',
-    component: Notifications,
+    Component: Notifications,
   },
   {
-    
     id: adminWidgetTypes.discussions,
     name: 'Discussions',
-    component: Discussions,
+    Component: Discussions,
   },
   {
-    
     id: adminWidgetTypes.transactions,
     name: 'Recent Transactions',
-    component: Transactions,
+    Component: Transactions,
   },
   {
-    
     id: adminWidgetTypes.chart,
     name: 'Chart',
-    component: Chart,
+    Component: Chart,
   },
   {
-    
     id: adminWidgetTypes.proposals,
     name: 'Proposals',
-    component: Proposals,
+    Component: Proposals,
   },
   {
-    
     id: adminWidgetTypes.blogs,
     name: 'Blogs',
-    component: Blogs,
+    Component: Blogs,
   },
   {
-    
     id: adminWidgetTypes.tokens,
     name: 'Tokens',
-    component: Tokens,
+    Component: Tokens,
   },
 ];

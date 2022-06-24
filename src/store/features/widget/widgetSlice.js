@@ -16,7 +16,7 @@ export const widgetSlice = createSlice({
       let widgetId = action.payload
       
       state.items = state.items.map((widget) => {
-        if(widget.id === widgetId) {
+        if(widget.widgetId === widgetId) {
           return {...widget, active: !widget.active};
         }
         return widget;

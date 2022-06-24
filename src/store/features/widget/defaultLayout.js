@@ -36,7 +36,7 @@ export default [
     isMini: false,
     isDraggable: false,
     active: true,
-  },,
+  },
   {
     layout: 0, 
     order: 4,
@@ -45,7 +45,7 @@ export default [
     isMini: false,
     isDraggable: true,
     active: true,
-  },,
+  },
   {
     layout: 0, 
     order: 5,
