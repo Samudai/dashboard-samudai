@@ -1,0 +1,69 @@
+@import '@styles/mixins.scss';
+@import '@styles/vars.scss';
+
+.addwidget {
+  min-width: 236px;
+  background: #17191a;
+
+  border: 1px solid #2b2e31;
+  box-shadow: 0px 36px 36px rgba(15, 16, 17, 0.35);
+  border-radius: 25px;
+}
+.addwidget__list {
+  padding: 21.5px 25.5px;
+}
+.addwidget__btn {
+  padding: 8px 0;
+  span {
+    font: 400 14px/1.25 $lato;
+    color: $clr-white;
+    transition: color $app-transition;
+  }
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: $clr-orange;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+    transition: background $app-transition;
+  }
+}
+.addwidget__item {
+  &.inactive .addwidget__btn {
+    span {
+      color: rgba($clr-white, 0.5);
+    }
+    &::before {
+      background: $clr-gray-dark;
+    }
+  }
+}
+
+// animation
+
+.addwidget-enter-active,
+.addwidget-exit-active {
+  transition: 0.25s ease-in-out;
+  transition-property: transform, opacity;
+  transform-origin: center top;
+}
+
+.addwidget-enter {
+  opacity: 0;
+  transform: scaleY(0);
+}
+.addwidget-enter-active {
+  opacity: 1;
+  transform: scaleY(1);
+}
+.addwidget-exit {
+  opacity: 1;
+  transform: scaleY(1);
+}
+.addwidget-exit-active {
+  opacity: 0;
+  transform: scaleY(0);
+}

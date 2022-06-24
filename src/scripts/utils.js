@@ -13,6 +13,9 @@ export const isFunction = (fn) => {
       ({}).toString.call(fn) === '[object Function]'
   );
 }
+export const isBool = (...args) => {
+  return [...args].every(arg => typeof arg === 'boolean');
+}
 export const getDayFromMonday = (date) => {
   let day = dateFns.getDay(date) - 1;
   if(day === -1) day = 6;

@@ -39,7 +39,7 @@ function gradient(s) {
   return gradient;
 }
 
-const Chart = ({}) => {
+const Chart = (props) => {
   const [activeTab, setActiveTab] = useState(chartData.tabs[0].type);
   const [showCount, setShowCount] = useState(showCountData[1].value);
 
@@ -99,6 +99,7 @@ const Chart = ({}) => {
                   fill: true,
                   backgroundColor: gradient,
                   pointRadius: 0,
+                  pointHoverRadius: 0
                 },
               ],
             }}
@@ -107,7 +108,7 @@ const Chart = ({}) => {
               interaction: {
                 mode: 'nearest',
                 axis: 'x',
-                intersect: false
+                intersect: false,
               },
               scales: {
                 y: {
@@ -155,13 +156,13 @@ const Chart = ({}) => {
                 afterDraw: (chart) => {
                   if (chart.tooltip?._active?.length) {
                     let x = chart.tooltip._active[0].element.x;
-                    let top = chart.tooltip.caretY;
+                    let top = chart.tooltip.caretY + 2;
                     let bottom = chart.scales.y.bottom;
                     let ctx = chart.ctx;
                     ctx.save();
                     ctx.beginPath();
-                    ctx.moveTo(x, top);
-                    ctx.lineTo(x, bottom);
+                    ctx.moveTo(x, bottom);
+                    ctx.lineTo(x, top);
                     ctx.lineWidth = 1;
                     ctx.setLineDash([5,2])
                     ctx.strokeStyle = '#AED4FF';

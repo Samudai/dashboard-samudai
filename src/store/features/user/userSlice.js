@@ -4,11 +4,11 @@ export const userSlice = createSlice({
   name: "user",
   initialState: {
     data: {},
-    isAuth: false
+    isAuth: false,
   },
   reducers: {
-    userLogin(state, payload) {
-      state.data = payload;
+    userLogin(state, action) {
+      state.data = action.payload;
       state.isAuth = true;
     },
     userLogout(state) {

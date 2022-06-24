@@ -12,7 +12,7 @@ import * as dateFns from 'date-fns';
 import './BlockCalendar.scss';
 import { getActiveWeek } from '@/scripts/utils';
 
-const BlockCalendar = ({}) => {
+const BlockCalendar = (props) => {
   const [data, setData] = useState(calendarData);
   const [month, setMonth] = useState(new Date());
 

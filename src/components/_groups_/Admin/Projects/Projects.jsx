@@ -7,7 +7,7 @@ import Block from '@components/Block/Block';
 import ProjectsItem from './ProjectsItem';
 import './Projects.scss';
 
-const Projects = ({}) => {
+const Projects = (props) => {
   const dispatch = useDispatch();
   const { type, items } = useSelector((state) => state.projects);
 

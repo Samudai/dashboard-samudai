@@ -6,7 +6,7 @@ import './ContributorProfiles.scss';
 import ContributorProfilesSlide from './ContributorProfilesSlide';
 import ArrowLeft from '@ui/SVG/ArrowLeft';
 
-const ContributorProfiles = ({}) => {
+const ContributorProfiles = (props) => {
   const [swiper, setSwiper] = useState(null);
   const settings = {
     loop: true,

@@ -1,9 +1,13 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { useDispatch } from 'react-redux';
+import { setWidgets, unsetWidgets } from '@/store/features/widget/widgetSlice';
+import { toggleAddWidget } from '@/store/features/popup/popupSlice';
+import { adminWidgetTypes, getWidget } from '@/widgets';
+import defaultLayout from '@/store/features/widget/defaultLayout';
 import RouteHeader from '@ui/RouteHeader/RouteHeader';
 import TrashIcon from '@ui/SVG/TrashIcon';
 import Button from '@ui/Button/Button';
 import PlusIcon from '@ui/SVG/PlusIcon';
-import './Admin.scss';
 import Chart from '@components/_groups_/Admin/Chart/Chart';
 import BlockCalendar from '@components/_groups_/Admin/BlockCalendar/BlockCalendar';
 import Proposals from '@components/_groups_/Admin/Proposals/Proposals';
@@ -22,25 +26,41 @@ import Transactions from '@components/_groups_/Admin/Transactions/Transactions';
 import Portfolio from '@components/_groups_/Admin/Portfolio/Portfolio';
 import Notifications from '@components/_groups_/Admin/NotificationCenter/Notifications';
 import Discussions from '@components/_groups_/Admin/Discussions/Discussions';
+import AddWidget from '@components/_popups_/AddWidget/AddWidget';
+import './Admin.scss';
 
 const Admin = ({}) => {
+  const dispatch = useDispatch();
+
+  const onClickWidgetBtn = () => {
+    dispatch(toggleAddWidget());
+  };
+
+  useEffect(() => {
+    dispatch(setWidgets(defaultLayout));
+    return () => dispatch(unsetWidgets());
+  }, []);
+
   return (
     <div className="p-admin">
       <div className="container p-admin__container">
-        <RouteHeader title="DAO1 Activity Dashboard">
+        <RouteHeader className="p-admin__header" title="DAO1 Activity Dashboard">
           <div className="p-admin__header-right">
             <button className="p-admin__header-btn-remove">
               <TrashIcon />
             </button>
-            <Button className="p-admin__header-btn-widget">
-              <PlusIcon />
-              Add Widget
-            </Button>
+            <div className="p-admin__widget">
+              <Button className="p-admin__widget-btn" onClick={onClickWidgetBtn}>
+                <PlusIcon />
+                Add Widget
+              </Button>
+              <AddWidget className="p-admin__widget-popup" />
+            </div>
           </div>
         </RouteHeader>
         <div className="p-admin__dashboard">
           <div className="p-admin__col p-admin__col_big">
-            <Chart />
+            {getWidget("admin", adminWidgetTypes.chart).component()}
             <BlockCalendar />
             <Proposals />
             <Blogs />

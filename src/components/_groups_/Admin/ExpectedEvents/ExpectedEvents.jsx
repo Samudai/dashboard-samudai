@@ -5,7 +5,9 @@ import eventsData from '@/mockup/expected-events.json';
 import ExpectedEventsItem from './ExpectedEventsItem';
 import './ExpectedEvents.scss';
 
-const ExpectedEvents = ({ mini }) => {
+const ExpectedEvents = (props) => {
+  const {mini} = props;
+  
   return (
     <Block className={cn('expected-events', { mini })}>
       <Block.Header className="expected-events__header">

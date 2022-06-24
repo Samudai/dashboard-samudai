@@ -6,7 +6,7 @@ import Rating from '@ui/Rating/Rating';
 import ReviewsItem from './ReviewsItem';
 import './Reviews.scss';
 
-const Reviews = ({  }) => {
+const Reviews = (props) => {
   const averageRating = reviewsData.reduce((acc, { rating }) => acc + rating, 0) / reviewsData.length;
 
   return (

@@ -4,7 +4,7 @@ import discussionsData from '@/mockup/discussions.json';
 import DiscussionsItem from './DiscussionsItem';
 import './Discussions.scss';
 
-const Discussions = ({}) => {
+const Discussions = (props) => {
   return (
     <Block className="discussions">
       <Block.Header>

@@ -2,7 +2,7 @@ import Block from '@components/Block/Block';
 import React from 'react';
 import './TotalBalance.scss';
 
-const TotalBalance = ({}) => {
+const TotalBalance = (props) => {
   return (
     <Block className="total-balance">
       <Block.Header>

@@ -27,6 +27,9 @@
     max-width: 30.2%;
   }
 }
+.p-admin__header {
+  position: relative;
+}
 .p-admin__header-right {
   display: flex;
   align-items: center;
@@ -42,8 +45,18 @@
     }
   }
 }
-.p-admin__header-btn-widget {
+// Header widget
+.p-admin__widget {
+}
+.p-admin__widget-btn {
   .svg-stroke {
     stroke: $clr-black; 
   }
+}
+.p-admin__widget-popup {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  z-index: 500;
+  margin: auto;
 }

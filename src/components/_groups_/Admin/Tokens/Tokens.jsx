@@ -4,7 +4,7 @@ import tokensData from '@/mockup/tokens.json';
 import TokensItem from './TokensItem';
 import './Tokens.scss';
 
-const Tokens = ({}) => {
+const Tokens = (props) => {
   return (
     <Block className="tokens">
       <Block.Header>
