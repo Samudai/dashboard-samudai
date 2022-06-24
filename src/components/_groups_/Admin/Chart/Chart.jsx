@@ -109,10 +109,10 @@ const Chart = ({}) => {
                   ticks: {
                     beginAtZero: false,
                     stepSize: 1000,
+                    color: colors.darkGray,
                     font: {
                       family: 'Lato',
                       size: 14,
-                      style: colors.darkGray,
                     },
                     callback(value) {
                       return chartValueFomatter(value);
@@ -128,10 +128,10 @@ const Chart = ({}) => {
                 },
                 x: {
                   ticks: {
+                    color: colors.darkGray,
                     font: {
                       family: 'Lato',
                       size: 14,
-                      style: colors.darkGray,
                       lineHeight: 3,
                     },
                     autoSkipPadding: 20,

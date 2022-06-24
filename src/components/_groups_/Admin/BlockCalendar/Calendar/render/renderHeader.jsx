@@ -1,26 +1,38 @@
 import React from 'react';
 import * as dateFns from 'date-fns';
+import { isFunction } from '../utils';
 
 export const renderHeader = ({
-  renderLabel,
-  renderPrevBtn,
-  renderNextBtn,
+  elementLabel,
+  elementPrevBtn,
+  elementNextBtn,
   currentMonth,
   setCurrentMonth,
+  onChangeMonth,
 }) => {
   const formattedDate = dateFns.format(currentMonth, 'MMM yyyy');
 
   const onPrev = () => {
-    setCurrentMonth(dateFns.subMonths(currentMonth, 1));
+    let prevMonth = dateFns.subMonths(currentMonth, 1);
+    setCurrentMonth(prevMonth);
+
+    if (isFunction(onChangeMonth)) {
+      onChangeMonth(prevMonth);
+    }
   };
 
   const onNext = () => {
-    setCurrentMonth(dateFns.addMonths(currentMonth, 1));
+    let nextMonth = dateFns.addMonths(currentMonth, 1);
+    setCurrentMonth(nextMonth);
+
+    if (isFunction(onChangeMonth)) {
+      onChangeMonth(nextMonth);
+    }
   };
 
   const prevBtn = (props) => {
-    if (typeof renderPrevBtn === 'function') {
-      return renderPrevBtn(props);
+    if (isFunction(elementPrevBtn)) {
+      return elementPrevBtn(props);
     }
     return (
       <button className="calendar-header-btn calendar-header-prev-btn" onClick={props.onPrev}>
@@ -30,8 +42,8 @@ export const renderHeader = ({
   };
 
   const nextBtn = (props) => {
-    if (typeof renderNextBtn === 'function') {
-      return renderNextBtn(props);
+    if (isFunction(elementNextBtn)) {
+      return elementNextBtn(props);
     }
     return (
       <button className="calendar-header-btn calendar-header-next-btn" onClick={props.onNext}>
@@ -41,8 +53,8 @@ export const renderHeader = ({
   };
 
   const label = (props) => {
-    if (typeof renderLabel === 'function') {
-      return renderLabel(props);
+    if (isFunction(elementLabel)) {
+      return elementLabel(props);
     }
     return <p className="calendar-header-month-label">{props.formattedDate}</p>;
   };

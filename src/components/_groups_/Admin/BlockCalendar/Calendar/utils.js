@@ -1,6 +1,13 @@
 import * as dateFns from 'date-fns';
 import ruLocale from 'date-fns/locale/ru';
 
+export const isFunction = (fn) => {
+  return (
+    typeof fn === 'function' &&
+      ({}).toString.call(fn) === '[object Function]'
+  );
+}
+
 export const defaultLocale = { locale: ruLocale };
 
 export const getDays = (currentMonth) => {
@@ -35,19 +42,39 @@ export const getCells = (currentMonth, selectedDate) => {
     rows.push(days);
     days = [];
   }
-  console.log(rows)
 
   return rows;
 };
 
 export const getWeekNames = () => {
   return [
-    "Mon",
-    "Tue",
-    "Wed",
-    "Thu",
-    "Fri",
-    "Sat",
-    "Sun",
+    {
+      day: 0,
+      name: "Mon"
+    },
+    {
+      day: 1,
+      name: "Tue"
+    },
+    {
+      day: 2,
+      name: "Wed"
+    },
+    {
+      day: 3,
+      name: "Thu"
+    },
+    {
+      day: 4,
+      name: "Fri"
+    },
+    {
+      day: 5,
+      name: "Sat"
+    },
+    {
+      day: 6,
+      name: "Sun"
+    },
   ]
 }

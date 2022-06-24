@@ -156,4 +156,8 @@
 .chart__container {
   margin-top: 24px;
   flex-grow: 1;
+
+  canvas {
+    max-width: 100%;
+  }
 }

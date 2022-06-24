@@ -1,41 +1,46 @@
 import React, { useState } from 'react';
 import cn from 'classnames';
 import { renderHeader } from './render/renderHeader';
-import { renderDays } from './render/renderDays';
-import { renderCells } from './render/renderCells';
+import { renderBody } from './render/renderBody';
 
 const Calendar = ({
   className,
   value,
-  renderLabel,
-  renderPrevBtn,
-  renderNextBtn,
-  renderCell,
+  monthValue,
+  elementLabel,
+  elementPrevBtn,
+  elementNextBtn,
+  elementCell,
+  elementTitle,
   hideOtherMonths,
+  onChange,
+  onChangeMonth,
 }) => {
-  let date = value || new Date();
-  const [currentMonth, setCurrentMonth] = useState(date);
-  const [selectedDate, setSelectedDate] = useState(date);
+  let date = new Date();
+  const [currentMonth, setCurrentMonth] = useState(monthValue || date);
+  const [selectedDate, setSelectedDate] = useState(value || date);
 
   return (
     <div className={cn('calendar', className)}>
       {renderHeader({
-        renderLabel,
-        renderPrevBtn,
-        renderNextBtn,
+        elementLabel,
+        elementPrevBtn,
+        elementNextBtn,
         currentMonth,
         selectedDate,
         setCurrentMonth,
         setSelectedDate,
+        onChangeMonth
       })}
-      {/* {renderDays({ currentMonth, selectedDate, setCurrentMonth, setSelectedDate })} */}
-      {renderCells({
+      {renderBody({
         hideOtherMonths,
-        renderCell,
+        elementCell,
+        elementTitle,
         currentMonth,
         selectedDate,
         setCurrentMonth,
         setSelectedDate,
+        onChange
       })}
     </div>
   );
