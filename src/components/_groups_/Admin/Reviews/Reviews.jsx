@@ -1,4 +1,5 @@
 import React from 'react';
+import cn from 'classnames';
 import Block from '@components/Block/Block';
 import colors from '@/constants/color.json';
 import reviewsData from '@/mockup/reviews/data';
@@ -6,11 +7,12 @@ import Rating from '@ui/Rating/Rating';
 import ReviewsItem from './ReviewsItem';
 import './Reviews.scss';
 
-const Reviews = (props) => {
+const Reviews = (props = {}) => {
+  const {mini, className, ...restProps} = props;
   const averageRating = reviewsData.reduce((acc, { rating }) => acc + rating, 0) / reviewsData.length;
 
   return (
-    <Block className="reviews">
+    <Block {...restProps} className={cn("reviews", className)}>
       <Block.Header>
         <Block.Title>Reviews</Block.Title>
       </Block.Header>

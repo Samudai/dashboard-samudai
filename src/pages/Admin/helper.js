@@ -1,4 +1,5 @@
 import { getLayout, getWidget } from '@/widgets';
+import { testLayout } from '@/store/features/widget/defaultLayout';
 
 export const getPopupWidgets = (widgets) => {
   return widgets
@@ -10,10 +11,22 @@ export const getPopupWidgets = (widgets) => {
     .sort((w1, w2) => w1.orderInPopup - w2.orderInPopup);
 };
 
-export const getLayoutWidgets = (items, layoutId) => {
-  return getLayout(items, layoutId)
-    .map((userWidget) => {
-      let widget = getWidget("admin", userWidget.widgetId);
-      return {...userWidget, ...widget}; 
-    });
+export const getLayouts = (items) => {
+  let itemsWithWidget = items.map(item => {
+    let widget = getWidget('admin', item.widgetId);
+    return {...item, ...widget};
+  });
+  let layouts = [];
+ 
+  let row, col, rowIndex, colIndex;
+  for(let item of itemsWithWidget) {
+    [rowIndex, colIndex = 0] = Array.isArray(item.layout) ? item.layout : [item.layout];
+    row = layouts[rowIndex] || [];
+    col = row[colIndex] || [];
+    col[item.order] = item;
+    row[colIndex] = col;
+    layouts[rowIndex] = row;
+  }
+  return layouts;
 };
+

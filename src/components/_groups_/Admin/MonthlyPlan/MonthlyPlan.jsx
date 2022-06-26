@@ -1,11 +1,12 @@
-import React, { useRef, useState } from 'react';
+import React from 'react';
+import cn from 'classnames';
 import Block from '@components/Block/Block';
 import ProgressBar from '@components/ProgressBar/ProgressBar';
 import colors from '@/constants/color.json';
 import './MonthlyPlan.scss';
 
-const MonthlyPlan = (props) => {
-  const textRef = useRef();
+const MonthlyPlan = (props = {}) => {
+  const {mini, className, ...restProps} = props;
   const targetData = {
     value: 70,
     duration: 2400,
@@ -47,7 +48,7 @@ const MonthlyPlan = (props) => {
   };
 
   return (
-    <Block className="mountly-plan">
+    <Block {...restProps} className={cn("mountly-plan", className)}>
       <Block.Header>
         <Block.Title>Mountly Plan</Block.Title>
       </Block.Header>

@@ -1,12 +1,14 @@
 import React from 'react';
+import cn from 'classnames';
 import Block from '@components/Block/Block';
 import twitterData from '@/mockup/block-twitter';
 import BlockTwitterItem from './BlockTwitterItem';
 import './BlockTwitter.scss';
 
-const BlockTwitter = (props) => {
+const BlockTwitter = (props = {}) => {
+  const {mini, className, ...restProps} = props;
   return (
-    <Block className="block-twitter">
+    <Block {...restProps} className={cn("block-twitter", className)}>
       <Block.Header>
         <Block.Title>Twitter</Block.Title>
       </Block.Header>

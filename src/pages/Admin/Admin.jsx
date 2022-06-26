@@ -1,5 +1,6 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { getLayouts } from './helper';
 import { setWidgets, unsetWidgets } from '@/store/features/widget/widgetSlice';
 import { toggleAddWidget } from '@/store/features/popup/popupSlice';
 import defaultLayout from '@/store/features/widget/defaultLayout';
@@ -8,24 +9,31 @@ import TrashIcon from '@ui/SVG/TrashIcon';
 import Button from '@ui/Button/Button';
 import PlusIcon from '@ui/SVG/PlusIcon';
 import AddWidget from '@components/_popups_/AddWidget/AddWidget';
-import { getLayoutWidgets } from './helper';
+import CustomTransition from '@components/CustomTransition/CustomTransition';
 import './Admin.scss';
-
-let date = performance.now();
+import DraggableWidget from './DraggableWidget';
 
 const Admin = ({}) => {
   const dispatch = useDispatch();
-  const {
-    widgets: { items },
-  } = useSelector((state) => state);
+  const { items } = useSelector((state) => state.widgets);
+  const currentWidgetState = useState(null);
+  const allowDragState = useState(false);
 
   const onClickWidgetBtn = () => {
     dispatch(toggleAddWidget());
   };
 
-  useEffect(() => {
-    console.log((performance.now() - date) / 1000)
-  })
+  const reoderItems = (w1Id, w2Id) => {
+    let newItems = items.map((widget) => {
+      if (widget.widgetId === w1Id) {
+        return { ...widget, widgetId: w2Id };
+      } else if (widget.widgetId === w2Id) {
+        return { ...widget, widgetId: w1Id };
+      }
+      return widget;
+    });
+    dispatch(setWidgets(newItems));
+  };
 
   useEffect(() => {
     dispatch(setWidgets(defaultLayout));
@@ -50,50 +58,31 @@ const Admin = ({}) => {
           </div>
         </RouteHeader>
         <div className="p-admin__dashboard">
-          <div className="p-admin__col p-admin__col_big">
-            {getLayoutWidgets(items, 0).map(({ Component, name, active, isMini }) => (
-              <React.Fragment key={name}>
-                {active && <Component mini={isMini} />}
-              </React.Fragment>
-            ))}
-          </div>
-          <div className="p-admin__col p-admin__col_medium">
-            {getLayoutWidgets(items, 1).map(({ Component, name, active, isMini }) => (
-              <React.Fragment key={name}>
-                {active && <Component mini={isMini} />}
-              </React.Fragment>
-            ))}
-          </div>
-
-          <div className="p-admin__col p-admin__col_medium">
-            {getLayoutWidgets(items, 2).map(({ Component, name, active, isMini }) => (
-              <React.Fragment key={name}>
-                {active && <Component mini={isMini} />}
-              </React.Fragment>
-            ))}
-          </div>
-          <div className="p-admin__col p-admin__col_big">
-            {getLayoutWidgets(items, 3).map(({ Component, name, active, isMini }) => (
-              <React.Fragment key={name}>
-                {active && <Component mini={isMini} />}
-              </React.Fragment>
-            ))}
-          </div>
-
-          <div className="p-admin__col p-admin__col_big">
-            {getLayoutWidgets(items, 4).map(({ Component, name, active, isMini }) => (
-              <React.Fragment key={name}>
-                {active && <Component mini={isMini} />}
-              </React.Fragment>
-            ))}
-          </div>
-          <div className="p-admin__col p-admin__col_medium">
-            {getLayoutWidgets(items, 5).map(({ Component, name, active, isMini }) => (
-              <React.Fragment key={name}>
-                {active && <Component mini={isMini} />}
-              </React.Fragment>
-            ))}
-          </div>
+          {getLayouts(items).map((row, rowId) => (
+            <div className={`p-admin__row p-admin__row_${rowId}`} key={rowId}>
+              {row.map((col, colId) => (
+                <div className="p-admin__col" key={colId}>
+                  {col.map(({ Component, ...widget }) => (
+                    <CustomTransition
+                      classNames="block"
+                      timeout={250}
+                      key={widget.name}
+                      in={widget.active}
+                    >
+                      <DraggableWidget
+                        allowDragState={allowDragState}
+                        currentWidgetState={currentWidgetState}
+                        onReorder={reoderItems}
+                        widget={widget}
+                      >
+                        <Component mini={widget.isMini} />
+                      </DraggableWidget>
+                    </CustomTransition>
+                  ))}
+                </div>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
     </div>

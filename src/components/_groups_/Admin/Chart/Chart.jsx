@@ -39,7 +39,8 @@ function gradient(s) {
   return gradient;
 }
 
-const Chart = (props) => {
+const Chart = (props = {}) => {
+  const {mini, className, ...restProps} = props;
   const [activeTab, setActiveTab] = useState(chartData.tabs[0].type);
   const [showCount, setShowCount] = useState(showCountData[1].value);
 
@@ -48,7 +49,7 @@ const Chart = (props) => {
   };
 
   return (
-    <Block className="chart">
+    <Block {...restProps} className={cn("chart", className)}>
       <Block.Scrollable className="chart__tabs" component="ul">
         {chartData.tabs.map((tab) => (
           <ChartTab

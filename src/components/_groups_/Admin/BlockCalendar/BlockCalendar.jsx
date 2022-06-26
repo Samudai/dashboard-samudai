@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import cn from 'classnames';
 import Block from '@components/Block/Block';
 import Calendar from './Calendar/Calendar';
 import calendarData from '@/mockup/calendar';
@@ -8,18 +9,18 @@ import {
   CalendarTitle,
   CalendarCell,
 } from './BlockCalendarElements';
-import * as dateFns from 'date-fns';
-import './BlockCalendar.scss';
 import { getActiveWeek } from '@/scripts/utils';
+import './BlockCalendar.scss';
 
-const BlockCalendar = (props) => {
+const BlockCalendar = (props = {}) => {
+  const {mini, className, ...restProps} = props;
   const [data, setData] = useState(calendarData);
   const [month, setMonth] = useState(new Date());
 
   let activeWeeks = getActiveWeek(data, month);
 
   return (
-    <Block className="block-calendar">
+    <Block {...restProps} className={cn("block-calendar", className)}>
       <Block.Header className="lock-calendar__header">
         <Block.Title>Calendar</Block.Title>
       </Block.Header>

@@ -1,10 +1,12 @@
 import React from 'react';
 import Block from '@components/Block/Block';
+import cn from 'classnames';
 import './AboutDao.scss';
 
-const AboutDao = (props) => {
+const AboutDao = (props = {}) => {
+  const {mini, className, ...restProps} = props;
   return (
-    <Block className="about-dao">
+    <Block {...restProps} className={cn("about-dao", className)}>
       <Block.Header>
         <Block.Title>About DAO</Block.Title>
       </Block.Header>

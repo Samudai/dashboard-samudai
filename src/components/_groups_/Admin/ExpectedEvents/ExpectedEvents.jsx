@@ -5,11 +5,11 @@ import eventsData from '@/mockup/expected-events.json';
 import ExpectedEventsItem from './ExpectedEventsItem';
 import './ExpectedEvents.scss';
 
-const ExpectedEvents = (props) => {
-  const {mini} = props;
+const ExpectedEvents = (props = {}) => {
+  const {mini, className, ...restProps} = props;
   
   return (
-    <Block className={cn('expected-events', { mini })}>
+    <Block {...restProps} className={cn('expected-events', className, { mini })}>
       <Block.Header className="expected-events__header">
         <Block.Title>Expected Events</Block.Title>
       </Block.Header>

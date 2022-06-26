@@ -1,10 +1,12 @@
-import Block from '@components/Block/Block';
 import React from 'react';
+import cn from 'classnames';
+import Block from '@components/Block/Block';
 import './TotalBalance.scss';
 
-const TotalBalance = (props) => {
+const TotalBalance = (props = {}) => {
+  const {mini, className, ...restProps} = props;
   return (
-    <Block className="total-balance">
+    <Block {...restProps} className={cn("total-balance", className)}>
       <Block.Header>
         <Block.Title type="h4">Total Balance</Block.Title>
       </Block.Header>

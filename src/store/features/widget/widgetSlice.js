@@ -1,7 +1,7 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice } from '@reduxjs/toolkit';
 
 export const widgetSlice = createSlice({
-  name: "widgets",
+  name: 'widgets',
   initialState: {
     items: [],
   },
@@ -13,17 +13,16 @@ export const widgetSlice = createSlice({
       state.items = [];
     },
     toggleWidget(state, action) {
-      let widgetId = action.payload
-      
+      let widgetId = action.payload;
       state.items = state.items.map((widget) => {
-        if(widget.widgetId === widgetId) {
-          return {...widget, active: !widget.active};
+        if (widget.widgetId === widgetId) {
+          return { ...widget, active: !widget.active };
         }
         return widget;
-      })
+      });
     },
-  }
+  },
 });
 
-export const { setWidgets, toggleWidget, unsetWidgets } = widgetSlice.actions;
+export const { setWidgets, toggleWidget, unsetWidgets, reorderWidgets } = widgetSlice.actions;
 export default widgetSlice.reducer;

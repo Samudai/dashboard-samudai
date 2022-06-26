@@ -2,7 +2,7 @@ import { adminWidgetTypes } from "@/widgets";
 
 export default [
   {
-    layout: 0, 
+    layout: [0, 0], 
     order: 0,
     widgetId: adminWidgetTypes.chart,
     orderInPopup: null,
@@ -11,7 +11,7 @@ export default [
     active: true,
   },
   {
-    layout: 0, 
+    layout: [0, 0], 
     order: 1,
     widgetId: adminWidgetTypes.calendar,
     orderInPopup: 2,
@@ -20,7 +20,7 @@ export default [
     active: true,
   },
   {
-    layout: 0, 
+    layout: [0, 0], 
     order: 2,
     widgetId: adminWidgetTypes.proposals,
     orderInPopup: null,
@@ -29,7 +29,7 @@ export default [
     active: true,
   },
   {
-    layout: 0, 
+    layout: [0, 0], 
     order: 3,
     widgetId: adminWidgetTypes.blogs,
     orderInPopup: null,
@@ -38,7 +38,7 @@ export default [
     active: true,
   },
   {
-    layout: 0, 
+    layout: [0, 0], 
     order: 4,
     widgetId: adminWidgetTypes.projects,
     orderInPopup: 4,
@@ -47,7 +47,7 @@ export default [
     active: true,
   },
   {
-    layout: 0, 
+    layout: [0, 0], 
     order: 5,
     widgetId: adminWidgetTypes.profilesContributors,
     orderInPopup: 7,
@@ -56,7 +56,7 @@ export default [
     active: true,
   },
   {
-    layout: 1, 
+    layout: [0, 1], 
     order: 0,
     widgetId: adminWidgetTypes.aboutDao,
     orderInPopup: 0,
@@ -65,7 +65,7 @@ export default [
     active: true,
   },
   {
-    layout: 1, 
+    layout: [0, 1], 
     order: 1,
     widgetId: adminWidgetTypes.reviews,
     orderInPopup: 3,
@@ -74,7 +74,7 @@ export default [
     active: true,
   },
   {
-    layout: 1, 
+    layout: [0, 1], 
     order: 2,
     widgetId: adminWidgetTypes.expectedEvents,
     orderInPopup: 1,
@@ -83,7 +83,7 @@ export default [
     active: true,
   },
   {
-    layout: 1, 
+    layout: [0, 1], 
     order: 3,
     widgetId: adminWidgetTypes.activity,
     orderInPopup: 6,
@@ -92,7 +92,7 @@ export default [
     active: true,
   },
   {
-    layout: 1, 
+    layout: [0, 1], 
     order: 4,
     widgetId: adminWidgetTypes.twitter,
     orderInPopup: 5,
@@ -101,7 +101,7 @@ export default [
     active: true,
   },
   {
-    layout: 1, 
+    layout: [0, 1], 
     order: 5,
     widgetId: adminWidgetTypes.mounthlyPlan,
     orderInPopup: 8,
@@ -110,7 +110,7 @@ export default [
     active: true,
   },
   {
-    layout: 2, 
+    layout: [1, 0], 
     order: 0,
     widgetId: adminWidgetTypes.totalBalance,
     orderInPopup: 9,
@@ -119,7 +119,7 @@ export default [
     active: true,
   },
   {
-    layout: 2, 
+    layout: [1, 0], 
     order: 1,
     widgetId: adminWidgetTypes.tokens,
     orderInPopup: null,
@@ -128,7 +128,7 @@ export default [
     active: true,
   },
   {
-    layout: 3, 
+    layout: [1, 1], 
     order: 0,
     widgetId: adminWidgetTypes.transactions,
     orderInPopup: 13,
@@ -137,7 +137,7 @@ export default [
     active: true,
   },
   {
-    layout: 4, 
+    layout: [2, 0], 
     order: 0,
     widgetId: adminWidgetTypes.portfolio,
     orderInPopup: 10,
@@ -146,7 +146,7 @@ export default [
     active: true,
   },
   {
-    layout: 4, 
+    layout: [2, 0], 
     order: 1,
     widgetId: adminWidgetTypes.notifications,
     orderInPopup: 11,
@@ -155,7 +155,7 @@ export default [
     active: true,
   },
   {
-    layout: 5, 
+    layout: [2, 1], 
     order: 0,
     widgetId: adminWidgetTypes.discussions,
     orderInPopup: 12,

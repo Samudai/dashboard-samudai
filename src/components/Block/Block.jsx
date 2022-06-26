@@ -6,9 +6,9 @@ import BlockDetail from './comps/BlockDetail';
 import BlockScrollable from './comps/BlockScrollable';
 import './Block.scss';
 
-const Block = ({ className, children }) => {
+const Block = ({ className, children, ...props }) => {
   return (
-    <div className={cn("block", className)}>
+    <div {...props} className={cn("block", className)}>
       {children}
     </div>
   );

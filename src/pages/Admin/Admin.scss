@@ -8,23 +8,36 @@
 }
 .p-admin__dashboard {
   margin-top: -20px;
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
 
   .block + .block {
     margin-top: 35px;
   }
 }
-.p-admin__col {
+.p-admin__row {
+  display: flex;
+  justify-content: space-between;
   width: 100%;
-  margin-top: 35px;
 
-  &_big {
-    max-width: 64.9%;
+  .p-admin__col {
+    margin-top: 35px;
+    width: 100%;
+    &:first-child {
+      max-width: 64.9%;
+    }
+    &:last-child {
+      max-width: 30.2%;
+    }
   }
-  &_medium {
-    max-width: 30.2%;
+
+  &_1 {
+    .p-admin__col {
+      &:first-child {
+        max-width: 30.2%;
+      }
+      &:last-child {
+        max-width: 64.9%;
+      }
+    }
   }
 }
 .p-admin__header {
@@ -37,7 +50,7 @@
 .p-admin__header-btn-remove {
   width: 24px;
   height: 24px;
-  margin-right: 29px; 
+  margin-right: 29px;
   svg {
     width: 100%;
     .svg-fill {
@@ -50,7 +63,7 @@
 }
 .p-admin__widget-btn {
   .svg-stroke {
-    stroke: $clr-black; 
+    stroke: $clr-black;
   }
 }
 .p-admin__widget-popup {
