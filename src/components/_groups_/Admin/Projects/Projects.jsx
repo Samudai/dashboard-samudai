@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import cn from 'classnames';
+import { useDispatch, useSelector } from 'react-redux';
 import { fetchProjects } from '@/store/features/project/projectAsync';
 import { projectTypes } from '@/store/features/project/projectTypes';
 import Block from '@components/Block/Block';
@@ -8,7 +8,7 @@ import ProjectsItem from './ProjectsItem';
 import './Projects.scss';
 
 const Projects = (props = {}) => {
-  const {mini, className, ...restProps} = props;
+  const { mini, className, ...restProps } = props;
   const dispatch = useDispatch();
   const { type, items } = useSelector((state) => state.projects);
 
@@ -23,7 +23,7 @@ const Projects = (props = {}) => {
   }, []);
 
   return (
-    <Block {...restProps} className={cn("projects", className)}>
+    <Block {...restProps} className={cn('projects', {mini}, className)}>
       <Block.Header>
         <Block.Title>Projects</Block.Title>
       </Block.Header>

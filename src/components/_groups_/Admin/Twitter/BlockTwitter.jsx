@@ -8,7 +8,7 @@ import './BlockTwitter.scss';
 const BlockTwitter = (props = {}) => {
   const {mini, className, ...restProps} = props;
   return (
-    <Block {...restProps} className={cn("block-twitter", className)}>
+    <Block {...restProps} className={cn("block-twitter", {mini}, className)}>
       <Block.Header>
         <Block.Title>Twitter</Block.Title>
       </Block.Header>

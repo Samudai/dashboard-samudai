@@ -9,7 +9,7 @@ export const fetchProjects = createAsyncThunk(`projects/fetchProjects`, async (t
     throw Error('Incorrect Type');
   }
 
-  const { data } = await axios.get('../../../mockup/projects.json');;
+  const { data } = await axios.get('./mockup/projects.json');
   const items = data[type];
 
   return {

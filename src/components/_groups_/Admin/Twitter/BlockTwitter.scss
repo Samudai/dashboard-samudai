@@ -7,11 +7,25 @@
 }
 .block-twitter__list {
   margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
 }
 
 // Item
 .block-twitter-item {
-  padding: 24px 0;
+  height: auto;
+  display: flex;
+  flex: 0 0 calc(50% - 12px);
+}
+.block-twitter-item__wrapper {
+  height: auto;
+  padding: 34.5px 18.5px;
+  background: $clr-black;
+  border-radius: 15px;
+
+  display: flex;
+  flex-direction: column;
 }
 .block-twitter-item__header {
   display: flex;
@@ -65,7 +79,7 @@
   }
 }
 .block-twitter-item__content {
-  margin-top: 16px;
+  margin: 16px 0;
 
   > * {
     display: inline;
@@ -83,7 +97,7 @@
   color: $clr-blue;
 }
 .block-twitter-item__date {
-  margin-top: 16px;
+  margin-top: auto;
   text-align: center;
   font: 400 14px/1.36 $nunito;
   color: $clr-gray-dark;
@@ -121,5 +135,17 @@
   }
   &:hover .svg-stroke {
     stroke: #fff;
+  }
+}
+
+// Mini
+.block-twitter.mini {
+  .block-twitter__list {
+    flex-direction: column;
+  }
+  .block-twitter-item__wrapper {
+    height: auto;
+    padding: 24px 0;
+    background-color: transparent;
   }
 }

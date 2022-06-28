@@ -89,3 +89,32 @@
 .projects-item__progress {
   max-width: 138px;
 }
+
+.projects.mini {
+  padding: 28px 24px 0 28px;
+  border-radius: 25px;
+  .projects__list { 
+    max-height: 245px;
+    margin-top: 15px;
+    padding-bottom: 15px;
+  }
+  .projects-item {
+    padding: 9px 0 8px;
+  }
+  .projects-item_title,
+  .projects-item__col_start-date,
+  .projects-item__col_end-date,
+  .projects-item__progress {
+    display: none;
+  }
+  .projects-item__col {
+    &_name {
+      width: auto;
+      flex-grow: 1;
+    }
+    &_progress {
+      width: auto;
+      flex-grow: 0;
+    }
+  }
+}
