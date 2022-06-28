@@ -1,6 +1,6 @@
 import { adminWidgetTypes } from "@/widgets";
 
-export default [
+const defaultLayout = [
   {
     layout: [0, 0], 
     order: 0,
@@ -25,7 +25,7 @@ export default [
     widgetId: adminWidgetTypes.proposals,
     orderInPopup: null,
     isMini: false,
-    isDraggable: true,
+    isDraggable: false,
     active: true,
   },
   {
@@ -40,7 +40,7 @@ export default [
   {
     layout: [0, 0], 
     order: 4,
-    widgetId: adminWidgetTypes.projects,
+    widgetId: adminWidgetTypes.twitter,
     orderInPopup: 4,
     isMini: false,
     isDraggable: true,
@@ -94,10 +94,10 @@ export default [
   {
     layout: [0, 1], 
     order: 4,
-    widgetId: adminWidgetTypes.twitter,
+    widgetId: adminWidgetTypes.projects,
     orderInPopup: 5,
     isMini: true,
-    isDraggable: false,
+    isDraggable: true,
     active: true,
   },
   {
@@ -163,4 +163,6 @@ export default [
     isDraggable: false,
     active: true,
   },
-]
+];
+
+export default defaultLayout;

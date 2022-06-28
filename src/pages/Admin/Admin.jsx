@@ -45,9 +45,9 @@ const Admin = ({}) => {
       <div className="container p-admin__container">
         <RouteHeader className="p-admin__header" title="DAO1 Activity Dashboard">
           <div className="p-admin__header-right">
-            <button className="p-admin__header-btn-remove">
+            {/* <button className="p-admin__header-btn-remove">
               <TrashIcon />
-            </button>
+            </button> */}
             <div className="p-admin__widget">
               <Button className="p-admin__widget-btn" onClick={onClickWidgetBtn}>
                 <PlusIcon />

@@ -20,9 +20,9 @@ const BlockCalendar = (props = {}) => {
   let activeWeeks = getActiveWeek(data, month);
 
   return (
-    <Block {...restProps} className={cn("block-calendar", className)}>
-      <Block.Header className="lock-calendar__header">
-        <Block.Title>Calendar</Block.Title>
+    <Block {...restProps} className={cn("block-calendar", {mini}, className)}>
+      <Block.Header className="block-calendar__header">
+        <Block.Title className="block-calendar__header-title">Calendar</Block.Title>
       </Block.Header>
       <Calendar
         monthValue={month}

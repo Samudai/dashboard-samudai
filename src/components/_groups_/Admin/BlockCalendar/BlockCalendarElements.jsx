@@ -24,9 +24,9 @@ export const CalendarTitle = ({ day, name, data }) => {
   const getBackground = (bool) => bool ? { backgroundColor: color } : {};
 
   return (
-    <div className={cn('block-calendar__title', { today: isToday })}>
-      <span style={getBackground(isToday)} className="block-calendar__title-day">{name}</span>
-      <span style={getBackground(isActive)} className="block-calendar__title-circle"></span>
+    <div className={cn('bc-title', { today: isToday })}>
+      <span style={getBackground(isToday)} className="bc-title-day">{name}</span>
+      <span style={getBackground(isActive)} className="bc-title-circle"></span>
     </div>
   );
 };
@@ -46,15 +46,15 @@ export const CalendarCell = ({ date, formattedDay, data, setData, isOtherMonth, 
   };
 
   return (
-    <button className={cn('block-calendar__day-btn', { active: sameDate })} onClick={onClick}>
-      <div className="block-calendar__day-btn-inner">
-        <span className="block-calendar__day-btn-day">{formattedDay}</span>
+    <button className={cn('bc-day-btn', { active: sameDate })} onClick={onClick}>
+      <div className="bc-day-btn-inner">
+        <span className="bc-day-btn-day">{formattedDay}</span>
         {sameDate && (
-          <span className="block-calendar__day-btn-meeting">
+          <span className="bc-day-btn-meeting">
             {sameDate.meetings.length} meeting
           </span>
         )}
-        <PlusIcon className="block-calendar__day-btn-plus" />
+        <PlusIcon className="bc-day-btn-plus" />
       </div>
     </button>
   );
@@ -63,7 +63,7 @@ export const CalendarCell = ({ date, formattedDay, data, setData, isOtherMonth, 
 export const CalendarArrows = ({ type, onClick }) => {
   return (
     <button
-      className={`block-calendar__header-arrow block-calendar__header-arrow_${type}`}
+      className={`bc-header-arrow bc-header-arrow_${type}`}
       onClick={onClick}
     >
       <ArrowLeft />
@@ -75,7 +75,7 @@ export const CalendarLabel = ({ date, formattedDate }) => {
   let formatArr = formattedDate.split(' ');
 
   return (
-    <p className="block-calendar__header-label">
+    <p className="bc-header-label">
       <span>{formatArr[0]}</span>
       {formatArr[1]}
     </p>
