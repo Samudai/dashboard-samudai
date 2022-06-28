@@ -1,14 +1,12 @@
 import React from 'react';
-import cn from 'classnames';
 import Block from '@components/Block/Block';
 import discussionsData from '@/mockup/discussions.json';
 import DiscussionsItem from './DiscussionsItem';
 import './Discussions.scss';
 
 const Discussions = (props = {}) => {
-  const {mini, className, ...restProps} = props;
   return (
-    <Block {...restProps} className={cn("discussions", className)}>
+    <Block {...props} className="discussions">
       <Block.Header>
         <Block.Title>Discussions</Block.Title>
       </Block.Header>
@@ -17,6 +15,6 @@ const Discussions = (props = {}) => {
       </Block.Scrollable>
     </Block>
   );
-}
+};
 
 export default Discussions;

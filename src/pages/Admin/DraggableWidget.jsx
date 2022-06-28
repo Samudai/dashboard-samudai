@@ -1,22 +1,15 @@
-import React, { useEffect } from 'react';
-import cn from 'classnames';
+import React from 'react';
 
 const DraggableWidget = ({
-  children, currentWidgetState, allowDragState, onReorder, widget
+  children,
+  currentWidgetState,
+  allowDrag,
+  toggleDrag,
+  onReorder,
+  widget,
 }) => {
-  const [currentWidget, setCurrentWidget] = currentWidgetState; 
-  const [allowDrag, setAllowDrag] = allowDragState;
-  const {isDraggable, widgetId} = widget;
-
-  const dblClickHandler = (e) => {
-    setAllowDrag(!allowDrag);
-  };
-
-  const clickOutsideHandler = (e) => {
-    if(!e.target.closest('.block') && allowDrag) {
-      setAllowDrag(false);
-    }
-  }
+  const [currentWidget, setCurrentWidget] = currentWidgetState;
+  const { isDraggable, widgetId } = widget;
 
   const startHandler = (e) => {
     setCurrentWidget(widget);
@@ -25,43 +18,43 @@ const DraggableWidget = ({
 
   const overHandler = (e) => {
     e.preventDefault();
-    if(currentWidget?.widgetId === widgetId) return;
-    let closest = e.target.closest('.block')
-    if(closest) {
-      closest.classList.add("over");
+    if (currentWidget?.widgetId === widgetId) return;
+    let closest = e.target.closest('.block');
+    if (closest) {
+      closest.classList.add('over');
     }
   };
 
   const leaveHandler = (e) => {
-    e.target.classList.remove("over");
-  }
+    e.target.classList.remove('over');
+  };
 
   const endHandler = (e) => {
     setCurrentWidget(null);
-    e.currentTarget.style.opacity = "";
+    e.currentTarget.style.opacity = '';
   };
 
   const dropHandler = (e) => {
     e.preventDefault();
     onReorder(currentWidget.widgetId, widgetId);
-    setAllowDrag(false);
   };
 
-  useEffect(() => {
-    window.addEventListener("click", clickOutsideHandler);
-    return () => window.removeEventListener("click", clickOutsideHandler);
-  });
-  
-  return React.cloneElement(children, isDraggable ? {
-    draggable: allowDrag,
-    className: allowDrag && "can-drag",
-    onDoubleClick: dblClickHandler,
-    onDragStart: startHandler,
-    onDragEnd: endHandler,
-    onDragOver: overHandler,
-    onDragLeave: leaveHandler,
-    onDrop: dropHandler
-  } : null);
-}
+  return React.cloneElement(
+    children,
+    isDraggable
+      ? {
+          draggable: allowDrag,
+          extraClass: allowDrag && 'can-drag',
+          isDraggableActive: allowDrag,
+          onClickDrag: toggleDrag,
+          onDragStart: startHandler,
+          onDragEnd: endHandler,
+          onDragOver: overHandler,
+          onDragLeave: leaveHandler,
+          onDrop: dropHandler,
+        }
+      : null,
+  );
+};
 
 export default DraggableWidget;

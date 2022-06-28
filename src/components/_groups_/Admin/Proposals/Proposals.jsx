@@ -1,5 +1,4 @@
 import React from 'react';
-import cn from 'classnames';
 import Block from '@components/Block/Block';
 import Button from '@ui/Button/Button';
 import PlusIcon from '@ui/SVG/PlusIcon';
@@ -8,9 +7,8 @@ import ProposalsItem from './ProposalsItem';
 import './Proposals.scss';
 
 const Proposals = (props = {}) => {
-  const {mini, className, ...restProps} = props;
   return (
-    <Block {...restProps} className={cn("proposals", className)}>
+    <Block {...props} className="proposals">
       <Block.Header className="proposals__header">
         <Block.Title>Recent Proposals</Block.Title>
         <Button className="proposals__header-btn">

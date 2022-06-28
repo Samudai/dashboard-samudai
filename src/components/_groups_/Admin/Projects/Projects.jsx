@@ -8,7 +8,6 @@ import ProjectsItem from './ProjectsItem';
 import './Projects.scss';
 
 const Projects = (props = {}) => {
-  const { mini, className, ...restProps } = props;
   const dispatch = useDispatch();
   const { type, items } = useSelector((state) => state.projects);
 
@@ -23,7 +22,7 @@ const Projects = (props = {}) => {
   }, []);
 
   return (
-    <Block {...restProps} className={cn('projects', {mini}, className)}>
+    <Block {...props} className="projects">
       <Block.Header>
         <Block.Title>Projects</Block.Title>
       </Block.Header>

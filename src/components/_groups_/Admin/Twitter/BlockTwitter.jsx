@@ -1,14 +1,12 @@
 import React from 'react';
-import cn from 'classnames';
 import Block from '@components/Block/Block';
 import twitterData from '@/mockup/block-twitter';
 import BlockTwitterItem from './BlockTwitterItem';
 import './BlockTwitter.scss';
 
 const BlockTwitter = (props = {}) => {
-  const {mini, className, ...restProps} = props;
   return (
-    <Block {...restProps} className={cn("block-twitter", {mini}, className)}>
+    <Block {...props} className="block-twitter">
       <Block.Header>
         <Block.Title>Twitter</Block.Title>
       </Block.Header>
@@ -17,6 +15,6 @@ const BlockTwitter = (props = {}) => {
       </Block.Scrollable>
     </Block>
   );
-}
+};
 
 export default BlockTwitter;

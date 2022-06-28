@@ -1,14 +1,12 @@
-import Block from '@components/Block/Block';
-import cn from 'classnames';
 import React from 'react';
+import Block from '@components/Block/Block';
 import activityData from '@/mockup/activity';
 import RecentActivityItem from './RecentActivityItem';
 import './RecentActivity.scss';
 
 const RecentActivity = (props = {}) => {
-  const {mini, className, ...restProps} = props;
   return (
-    <Block {...restProps} className={cn("activity", className)}>
+    <Block {...props} className="activity">
       <Block.Header>
         <Block.Title>Recent Activity</Block.Title>
       </Block.Header>
@@ -17,6 +15,6 @@ const RecentActivity = (props = {}) => {
       </Block.Scrollable>
     </Block>
   );
-}
+};
 
 export default RecentActivity;

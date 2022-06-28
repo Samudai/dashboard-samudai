@@ -40,7 +40,7 @@ const defaultLayout = [
   {
     layout: [0, 0], 
     order: 4,
-    widgetId: adminWidgetTypes.twitter,
+    widgetId: adminWidgetTypes.projects,
     orderInPopup: 4,
     isMini: false,
     isDraggable: true,
@@ -94,7 +94,7 @@ const defaultLayout = [
   {
     layout: [0, 1], 
     order: 4,
-    widgetId: adminWidgetTypes.projects,
+    widgetId: adminWidgetTypes.twitter,
     orderInPopup: 5,
     isMini: true,
     isDraggable: true,

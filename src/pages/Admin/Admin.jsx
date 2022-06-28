@@ -17,10 +17,14 @@ const Admin = ({}) => {
   const dispatch = useDispatch();
   const { items } = useSelector((state) => state.widgets);
   const currentWidgetState = useState(null);
-  const allowDragState = useState(false);
+  const [allowDrag, setAllowDrag] = useState(false);
 
   const onClickWidgetBtn = () => {
     dispatch(toggleAddWidget());
+  };
+
+  const toggleDrag = () => {
+    setAllowDrag(!allowDrag);
   };
 
   const reoderItems = (w1Id, w2Id) => {
@@ -70,12 +74,13 @@ const Admin = ({}) => {
                       in={widget.active}
                     >
                       <DraggableWidget
-                        allowDragState={allowDragState}
+                        allowDrag={allowDrag}
                         currentWidgetState={currentWidgetState}
+                        toggleDrag={toggleDrag}
                         onReorder={reoderItems}
                         widget={widget}
                       >
-                        <Component mini={widget.isMini} />
+                        <Component mini={widget.isMini} isDraggable={widget.isDraggable} />
                       </DraggableWidget>
                     </CustomTransition>
                   ))}

@@ -1,12 +1,10 @@
 import React from 'react';
-import cn from 'classnames';
 import Block from '@components/Block/Block';
 import ProgressBar from '@components/ProgressBar/ProgressBar';
 import colors from '@/constants/color.json';
 import './MonthlyPlan.scss';
 
 const MonthlyPlan = (props = {}) => {
-  const {mini, className, ...restProps} = props;
   const targetData = {
     value: 70,
     duration: 2400,
@@ -48,7 +46,7 @@ const MonthlyPlan = (props = {}) => {
   };
 
   return (
-    <Block {...restProps} className={cn("mountly-plan", className)}>
+    <Block {...props} className="mountly-plan">
       <Block.Header>
         <Block.Title>Mountly Plan</Block.Title>
       </Block.Header>

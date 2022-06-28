@@ -22,7 +22,15 @@ import {
 import { Line } from 'react-chartjs-2';
 import './Chart.scss';
 
-ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Filler);
+ChartJS.register(
+  CategoryScale,
+  LinearScale,
+  PointElement,
+  LineElement,
+  Title,
+  Tooltip,
+  Filler,
+);
 
 const showCountData = [
   { name: '1W', value: 7 },
@@ -40,7 +48,6 @@ function gradient(s) {
 }
 
 const Chart = (props = {}) => {
-  const {mini, className, ...restProps} = props;
   const [activeTab, setActiveTab] = useState(chartData.tabs[0].type);
   const [showCount, setShowCount] = useState(showCountData[1].value);
 
@@ -49,7 +56,7 @@ const Chart = (props = {}) => {
   };
 
   return (
-    <Block {...restProps} className={cn("chart", className)}>
+    <Block {...props} className="chart">
       <Block.Scrollable className="chart__tabs" component="ul">
         {chartData.tabs.map((tab) => (
           <ChartTab
@@ -90,7 +97,9 @@ const Chart = (props = {}) => {
         <div className="chart__container">
           <Line
             data={{
-              labels: chartValues.slice(0, showCount).map(({ date }) => chartDateFormatter(date)),
+              labels: chartValues
+                .slice(0, showCount)
+                .map(({ date }) => chartDateFormatter(date)),
               datasets: [
                 {
                   cubicInterpolationMode: 'monotone',
@@ -100,7 +109,7 @@ const Chart = (props = {}) => {
                   fill: true,
                   backgroundColor: gradient,
                   pointRadius: 0,
-                  pointHoverRadius: 0
+                  pointHoverRadius: 0,
                 },
               ],
             }}
@@ -165,7 +174,7 @@ const Chart = (props = {}) => {
                     ctx.moveTo(x, bottom);
                     ctx.lineTo(x, top);
                     ctx.lineWidth = 1;
-                    ctx.setLineDash([5,2])
+                    ctx.setLineDash([5, 2]);
                     ctx.strokeStyle = '#AED4FF';
                     ctx.stroke();
                     ctx.restore();

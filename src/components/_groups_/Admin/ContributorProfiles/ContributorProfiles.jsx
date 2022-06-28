@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import cn from 'classnames';
 import cbData from '@/mockup/contributors/data';
 import Block from '@components/Block/Block';
 import ContributorProfilesSlide from './ContributorProfilesSlide';
@@ -8,7 +7,6 @@ import ArrowLeft from '@ui/SVG/ArrowLeft';
 import './ContributorProfiles.scss';
 
 const ContributorProfiles = (props = {}) => {
-  const {mini, className, ...restProps} = props;
   const [swiper, setSwiper] = useState(null);
   const settings = {
     loop: true,
@@ -18,12 +16,12 @@ const ContributorProfiles = (props = {}) => {
   };
 
   const onClickNextBtn = () => {
-    if(!swiper) return;
+    if (!swiper) return;
     swiper.slideNext();
-  }
+  };
 
   return (
-    <Block {...restProps} className={cn("cb-profiles", className)}>
+    <Block {...props} className="cb-profiles">
       <Block.Header>
         <Block.Title>Profiles of Top Contributors</Block.Title>
       </Block.Header>

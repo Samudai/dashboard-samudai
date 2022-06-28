@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import cn from 'classnames';
 import Block from '@components/Block/Block';
 import Calendar from './Calendar/Calendar';
 import calendarData from '@/mockup/calendar';
@@ -13,14 +12,13 @@ import { getActiveWeek } from '@/scripts/utils';
 import './BlockCalendar.scss';
 
 const BlockCalendar = (props = {}) => {
-  const {mini, className, ...restProps} = props;
   const [data, setData] = useState(calendarData);
   const [month, setMonth] = useState(new Date());
 
   let activeWeeks = getActiveWeek(data, month);
 
   return (
-    <Block {...restProps} className={cn("block-calendar", {mini}, className)}>
+    <Block {...props} className="block-calendar">
       <Block.Header className="block-calendar__header">
         <Block.Title className="block-calendar__header-title">Calendar</Block.Title>
       </Block.Header>
@@ -28,7 +26,9 @@ const BlockCalendar = (props = {}) => {
         monthValue={month}
         onChangeMonth={setMonth}
         elementTitle={(titleProps) => <CalendarTitle {...titleProps} data={activeWeeks} />}
-        elementCell={(cellProps) => <CalendarCell {...cellProps} data={data} setData={setData} />}
+        elementCell={(cellProps) => (
+          <CalendarCell {...cellProps} data={data} setData={setData} />
+        )}
         elementPrevBtn={({ onPrev }) => <CalendarArrows onClick={onPrev} type="prev" />}
         elementNextBtn={({ onNext }) => <CalendarArrows onClick={onNext} type="next" />}
         elementLabel={CalendarLabel}
