@@ -3,7 +3,7 @@ import cn from 'classnames';
 import requestsData from '@/mockup/requests';
 import transactionData from '@/mockup/transactions.json';
 import Block from '@components/Block/Block';
-import NotificationsRequest from './notificationsRequest';
+import NotificationsRequest from './NotificationsRequest';
 import NotificationsTransaction from './NotificationsTransaction';
 import './Notifications.scss';
 

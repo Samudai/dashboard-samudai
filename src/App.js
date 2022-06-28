@@ -4,7 +4,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { toggleSidebar } from './store/features/app/appSlice';
 import Sidebar from '@components/Sidebar/Sidebar';
 import Header from '@components/Header/Header';
-import Routing from './router/Routing';
+import Routing from '@/router/Routing';
 
 const App = ({}) => {
   const { sidebarActive } = useSelector((state) => state.app);

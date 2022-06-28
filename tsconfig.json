@@ -1,10 +1,6 @@
 {
   "compilerOptions": {
-    "target": "es6",
-    "jsx": "react",
-    "skipLibCheck": true,
-    "module": "commonjs",
-    "baseUrl": "./src",
+    "baseUrl": "src",
     "paths": {
       "@components/*": ["components/*"],
       "@images/*": ["assets/images/*"],
@@ -14,8 +10,7 @@
       "@pages/*": ["pages/*"],
       "@styles/*": ["scss/*"],
       "@ui/*": ["UI/*"],
-      "@/*": ["./*"],
-    },
-  }, 
-  "exclude": ["node_modules"],  
+      "@/*": ["./*"]
+    }
+  }
 }
