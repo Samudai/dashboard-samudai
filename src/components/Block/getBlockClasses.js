@@ -5,9 +5,10 @@ export default function getBlockClasses({
   extraClass,
   mini,
   isDraggable,
+  mediaClasses,
   initial,
 }) {
-  return cn(initial, extraClass, className, {
+  return cn(initial, extraClass, mediaClasses, className, {
     mini,
     draggable: isDraggable,
   });

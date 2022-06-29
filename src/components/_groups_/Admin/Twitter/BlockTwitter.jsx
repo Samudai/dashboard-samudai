@@ -5,8 +5,11 @@ import BlockTwitterItem from './BlockTwitterItem';
 import './BlockTwitter.scss';
 
 const BlockTwitter = (props = {}) => {
+  const media = {
+    "< 400": "small"
+  };
   return (
-    <Block {...props} className="block-twitter">
+    <Block {...props} media={media} className="block-twitter">
       <Block.Header>
         <Block.Title>Twitter</Block.Title>
       </Block.Header>

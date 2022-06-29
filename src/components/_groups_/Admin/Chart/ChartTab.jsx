@@ -2,12 +2,11 @@ import React from 'react';
 import cn from 'classnames';
 import ChartSVG from '@ui/SVG/groups/ChartSVG';
 
-const ChartTab = ({
-  type, name, icon, color, value, active, onChangeTab, className
-}) => {
+const ChartTab = (tab) => {
+  const { name, icon, color, value, active, onChangeTab, className } = tab;
   return (
-    <li className={cn("chart-tab", className, {active})}>
-      <button className="chart-tab__btn" onClick={() => onChangeTab(type)}>
+    <li className={cn('chart-tab', className, { active })}>
+      <button className="chart-tab__btn" onClick={() => onChangeTab(tab)}>
         <div className="chart-tab__ai">
           <ChartSVG icon={icon} strokeColor={color} />
         </div>
@@ -18,6 +17,6 @@ const ChartTab = ({
       </button>
     </li>
   );
-}
+};
 
 export default ChartTab;

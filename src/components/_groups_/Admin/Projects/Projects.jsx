@@ -11,6 +11,10 @@ const Projects = (props = {}) => {
   const dispatch = useDispatch();
   const { type, items } = useSelector((state) => state.projects);
 
+  const media = {
+    "< 400": "small"
+  };
+
   const onClick = (type) => {
     return (e) => {
       dispatch(fetchProjects(type));
@@ -22,7 +26,7 @@ const Projects = (props = {}) => {
   }, []);
 
   return (
-    <Block {...props} className="projects">
+    <Block {...props} media={media} className="projects">
       <Block.Header>
         <Block.Title>Projects</Block.Title>
       </Block.Header>

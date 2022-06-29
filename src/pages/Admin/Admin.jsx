@@ -80,7 +80,7 @@ const Admin = ({}) => {
                         onReorder={reoderItems}
                         widget={widget}
                       >
-                        <Component mini={widget.isMini} isDraggable={widget.isDraggable} />
+                        <Component isDraggable={widget.isDraggable} />
                       </DraggableWidget>
                     </CustomTransition>
                   ))}

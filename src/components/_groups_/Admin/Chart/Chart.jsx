@@ -1,14 +1,11 @@
 import React, { useState } from 'react';
 import cn from 'classnames';
 import ChartSVG, { chartSvgIcons } from '@ui/SVG/groups/ChartSVG';
-import chartData from '@/mockup/chartdata';
+import { chartTabs, chartPeriod } from '@/data/chart';
 import Block from '@components/Block/Block';
 import ChartTab from './ChartTab';
 import ChartTooltip from './ChartTooltip';
-// import { ResponsiveContainer, AreaChart, XAxis, YAxis, Tooltip, Area, CartesianGrid } from 'recharts';
-import { chartValueFomatter, chartDateFormatter } from './chartHelpers';
 import chartValues from './data';
-import colors from '@/constants/color.json';
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -19,7 +16,7 @@ import {
   Tooltip,
   Filler,
 } from 'chart.js';
-import { Line } from 'react-chartjs-2';
+import Line from './types/Line';
 import './Chart.scss';
 
 ChartJS.register(
@@ -32,24 +29,9 @@ ChartJS.register(
   Filler,
 );
 
-const showCountData = [
-  { name: '1W', value: 7 },
-  { name: '1M', value: 31 },
-  { name: '1Y', value: 365 },
-];
-
-function gradient(s) {
-  const ctx = document.createElement('canvas').getContext('2d');
-  let gradient = ctx.createLinearGradient(0, 0, 0, 200);
-  gradient.addColorStop(0, 'rgba(174, 212, 255, .5)');
-  gradient.addColorStop(0.8625, 'rgba(31, 33, 35, 0)');
-
-  return gradient;
-}
-
 const Chart = (props = {}) => {
-  const [activeTab, setActiveTab] = useState(chartData.tabs[0].type);
-  const [showCount, setShowCount] = useState(showCountData[1].value);
+  const [activeTab, setActiveTab] = useState(chartTabs[0]);
+  const [activePeriod, setActivePeriod] = useState(chartPeriod[0]);
 
   const onChangeTab = (tab) => {
     setActiveTab(tab);
@@ -58,11 +40,11 @@ const Chart = (props = {}) => {
   return (
     <Block {...props} className="chart">
       <Block.Scrollable className="chart__tabs" component="ul">
-        {chartData.tabs.map((tab) => (
+        {chartTabs.map((tab) => (
           <ChartTab
             {...tab}
             key={tab.type}
-            active={tab.type === activeTab}
+            active={tab.type === activeTab.type}
             onChangeTab={onChangeTab}
           />
         ))}
@@ -74,13 +56,15 @@ const Chart = (props = {}) => {
           </div>
           <div className="chart__controls">
             <div className="chart__controls-period">
-              {showCountData.map(({ name, value }) => (
+              {chartPeriod.map((period) => (
                 <button
-                  className={cn('chart__controls-period-btn', { active: value === showCount })}
-                  onClick={() => setShowCount(value)}
-                  key={name}
+                  className={cn('chart__controls-period-btn', {
+                    active: period.value === activePeriod.value,
+                  })}
+                  onClick={setActivePeriod.bind(null, period)}
+                  key={period.name}
                 >
-                  <span>{name}</span>
+                  <span>{period.name}</span>
                 </button>
               ))}
             </div>
@@ -96,92 +80,10 @@ const Chart = (props = {}) => {
         </Block.Header>
         <div className="chart__container">
           <Line
-            data={{
-              labels: chartValues
-                .slice(0, showCount)
-                .map(({ date }) => chartDateFormatter(date)),
-              datasets: [
-                {
-                  cubicInterpolationMode: 'monotone',
-                  data: chartValues.slice(0, showCount).map(({ value }) => value),
-                  borderColor: 'rgb(53, 162, 235)',
-                  borderWidth: 2,
-                  fill: true,
-                  backgroundColor: gradient,
-                  pointRadius: 0,
-                  pointHoverRadius: 0,
-                },
-              ],
-            }}
-            options={{
-              responsive: true,
-              interaction: {
-                mode: 'nearest',
-                axis: 'x',
-                intersect: false,
-              },
-              scales: {
-                y: {
-                  ticks: {
-                    beginAtZero: false,
-                    stepSize: 1000,
-                    color: colors.darkGray,
-                    font: {
-                      family: 'Lato',
-                      size: 14,
-                    },
-                    callback(value) {
-                      return chartValueFomatter(value);
-                    },
-                  },
-                  grid: {
-                    drawBorder: false,
-                    drawTicks: false,
-                    borderDash: [4, 2],
-                    color: colors.black,
-                    borderWidth: 1,
-                  },
-                },
-                x: {
-                  ticks: {
-                    color: colors.darkGray,
-                    maxRotation: 0,
-                    font: {
-                      family: 'Lato',
-                      size: 14,
-                      lineHeight: 3,
-                    },
-                    autoSkipPadding: 20,
-                  },
-                  grid: {
-                    drawOnChartArea: false,
-                    drawBorder: false,
-                    drawTicks: false,
-                  },
-                },
-              },
-            }}
-            plugins={[
-              {
-                afterDraw: (chart) => {
-                  if (chart.tooltip?._active?.length) {
-                    let x = chart.tooltip._active[0].element.x;
-                    let top = chart.tooltip.caretY + 2;
-                    let bottom = chart.scales.y.bottom;
-                    let ctx = chart.ctx;
-                    ctx.save();
-                    ctx.beginPath();
-                    ctx.moveTo(x, bottom);
-                    ctx.lineTo(x, top);
-                    ctx.lineWidth = 1;
-                    ctx.setLineDash([5, 2]);
-                    ctx.strokeStyle = '#AED4FF';
-                    ctx.stroke();
-                    ctx.restore();
-                  }
-                },
-              },
-            ]}
+            values={chartValues}
+            showCount={activePeriod.value}
+            gradient={activeTab.gradient}
+            color={activeTab.color}
           />
         </div>
       </Block>

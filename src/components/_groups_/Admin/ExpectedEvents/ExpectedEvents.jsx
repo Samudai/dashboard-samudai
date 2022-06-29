@@ -5,8 +5,11 @@ import ExpectedEventsItem from './ExpectedEventsItem';
 import './ExpectedEvents.scss';
 
 const ExpectedEvents = (props = {}) => {
+  const media = {
+    "< 400": "small"
+  };
   return (
-    <Block {...props} className="expected-events">
+    <Block {...props} media={media} className="expected-events">
       <Block.Header className="expected-events__header">
         <Block.Title>Expected Events</Block.Title>
       </Block.Header>

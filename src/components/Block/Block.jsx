@@ -1,11 +1,13 @@
-import React from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import BlockHeader from './comps/BlockHeader';
 import BlockTitle from './comps/BlockTitle';
 import BlockDetail from './comps/BlockDetail';
 import BlockScrollable from './comps/BlockScrollable';
-import getBlockClasses from './getBlockClasses';
-import './Block.scss';
 import BlockDragButton from './comps/BlockDragButton';
+import getBlockClasses from './getBlockClasses';
+import { createResizer } from '@/scripts/resizer';
+import { getMediaClasses } from '../../scripts/breakpoint/getMediaClasses';
+import './Block.scss';
 
 const Block = ({
   className,
@@ -15,13 +17,30 @@ const Block = ({
   isDraggableActive,
   onClickDrag,
   children,
+  media,
   ...props
 }) => {
-  console.log(onClickDrag)
-  const cls = { className, mini, extraClass, isDraggable, initial: 'block' };
+  const blockRef = useRef();
+  const [mediaClasses, setMediaClasses] = useState(null);
+  const cls = { className, mini, extraClass, isDraggable, mediaClasses, initial: 'block' };
+
+  const onResize = (width) => {
+    const cls = getMediaClasses(media, width);
+    console.log('re', cls, mediaClasses)
+    if(cls !== mediaClasses) {
+      setMediaClasses(cls);
+    }
+  };
+
+  useEffect(() => {
+    if(!media) return;
+    const resizeObserver = createResizer(onResize);
+    resizeObserver.observe(blockRef.current);
+    return () => resizeObserver.disconnect();
+  }, [media, mediaClasses]);
 
   return (
-    <div {...props} className={getBlockClasses(cls)}>
+    <div ref={blockRef} {...props} className={getBlockClasses(cls)}>
       <BlockDragButton
         isDraggable={isDraggable}
         onClickDrag={onClickDrag}

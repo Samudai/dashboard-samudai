@@ -13,6 +13,9 @@ export function isFunction(fn) {
 export function isBool(...args) {
   return [...args].every((arg) => typeof arg === 'boolean');
 }
+export function isObject(...args) {
+  return [...args].every((obj) => ({}.toString.call(obj) === '[object Object]'));
+}
 export function getDayFromMonday(date) {
   let day = dateFns.getDay(date) - 1;
   if (day === -1) day = 6;

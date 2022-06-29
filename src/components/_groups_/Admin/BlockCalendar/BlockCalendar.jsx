@@ -15,10 +15,14 @@ const BlockCalendar = (props = {}) => {
   const [data, setData] = useState(calendarData);
   const [month, setMonth] = useState(new Date());
 
+  const media = {
+    "< 400": "small"
+  };
+
   let activeWeeks = getActiveWeek(data, month);
 
   return (
-    <Block {...props} className="block-calendar">
+    <Block {...props} media={media} className="block-calendar">
       <Block.Header className="block-calendar__header">
         <Block.Title className="block-calendar__header-title">Calendar</Block.Title>
       </Block.Header>
