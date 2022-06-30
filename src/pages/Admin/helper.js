@@ -1,5 +1,4 @@
-import { getLayout, getWidget } from '@/widgets';
-import { testLayout } from '@/store/features/widget/defaultLayout';
+import { getWidget } from '@/widgets';
 
 export const getPopupWidgets = (widgets) => {
   return widgets
@@ -12,14 +11,14 @@ export const getPopupWidgets = (widgets) => {
 };
 
 export const getLayouts = (items) => {
-  let itemsWithWidget = items.map(item => {
+  let itemsWithWidget = items.map((item) => {
     let widget = getWidget('admin', item.widgetId);
-    return {...item, ...widget};
+    return { ...item, ...widget };
   });
   let layouts = [];
- 
+
   let row, col, rowIndex, colIndex;
-  for(let item of itemsWithWidget) {
+  for (let item of itemsWithWidget) {
     [rowIndex, colIndex = 0] = Array.isArray(item.layout) ? item.layout : [item.layout];
     row = layouts[rowIndex] || [];
     col = row[colIndex] || [];
@@ -30,3 +29,13 @@ export const getLayouts = (items) => {
   return layouts;
 };
 
+export function replaceWidgets(w1, w2, items) {
+  return items.map((widget) => {
+    if (widget.widgetId === w1) {
+      return { ...widget, widgetId: w2 };
+    } else if (widget.widgetId === w2) {
+      return { ...widget, widgetId: w1 };
+    }
+    return widget;
+  });
+}

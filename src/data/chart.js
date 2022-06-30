@@ -9,7 +9,7 @@ export const chartPeriod = [
 
 export const chartTabs = [
   {
-    type: 'users',
+    type: 'chart-users',
     name: 'Daily Active users',
     icon: chartSvgIcons.users,
     color: colors.blue,
@@ -20,7 +20,7 @@ export const chartTabs = [
     value: '122',
   },
   {
-    type: 'contributors',
+    type: 'chart-contributors',
     name: 'Active contributors',
     icon: chartSvgIcons.contributors,
     color: colors.orange,
@@ -31,7 +31,7 @@ export const chartTabs = [
     value: '57',
   },
   {
-    type: 'tokens',
+    type: 'chart-tokens',
     name: 'Owners tokens',
     icon: chartSvgIcons.tokens,
     color: colors.lavender,
@@ -42,7 +42,7 @@ export const chartTabs = [
     value: '90',
   },
   {
-    type: 'totalAmount',
+    type: 'chart-total-amount',
     name: 'Total amount',
     icon: chartSvgIcons.totalAmount,
     color: colors.yellow,
@@ -53,7 +53,7 @@ export const chartTabs = [
     value: '$500,236.00',
   },
   {
-    type: 'expectedIncome',
+    type: 'chart-expected-income',
     name: 'Expected income',
     icon: chartSvgIcons.expectedIncome,
     color: colors.green,

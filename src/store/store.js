@@ -1,16 +1,20 @@
-import { configureStore } from "@reduxjs/toolkit";
-import appReducer from "./features/app/appSlice";
-import projectReducer from "./features/project/projectSlice";
+import { configureStore, combineReducers } from '@reduxjs/toolkit';
+import appReducer from './features/app/appSlice';
+import projectReducer from './features/project/projectSlice';
 import userReducer from './features/user/userSlice';
-import widgetReducer from './features/widget/widgetSlice';
+import adminWidgetReducer from './features/adminWidget/adminWidgetSlice';
 import popupReducer from './features/popup/popupSlice';
+import testReducer from './testSlice';
 
 export default configureStore({
   reducer: {
     app: appReducer,
     projects: projectReducer,
     user: userReducer,
-    widgets: widgetReducer,
-    popups: popupReducer
-  }
+    adminWidget: adminWidgetReducer,
+    popups: popupReducer,
+    widgets: combineReducers({
+      test: testReducer,
+    }),
+  },
 });

@@ -1,15 +1,14 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect } from 'react';
 import cn from 'classnames';
 import { useDispatch, useSelector } from 'react-redux';
 import { CSSTransition } from 'react-transition-group';
-import { toggleWidget } from '@/store/features/widget/widgetSlice';
+import { toggleWidget } from '@/store/features/adminWidget/adminWidgetSlice';
 import { toggleAddWidget } from '@/store/features/popup/popupSlice';
 import { addWidgetSelector } from '@/store/selectors';
 import { getPopupWidgets } from '@pages/Admin/helper';
-import './AddWidget.scss'; 
+import './AddWidget.scss';
 
 const AddWidget = ({ className }) => {
-  const mainRef = useRef();
   const dispatch = useDispatch();
   const { widgets, isAddWidget } = useSelector(addWidgetSelector);
 
@@ -18,16 +17,17 @@ const AddWidget = ({ className }) => {
   };
 
   const onClickOutside = ({ target }) => {
-    let { current } = mainRef;
-    if (target.closest(`.addwidget`) !== current && isAddWidget) {
+    let isCurrentPopup = target.closest('.addwidget');
+    let isOpenButton = target.closest('.p-admin__widget-btn');
+    if (!isCurrentPopup && !isOpenButton && isAddWidget) {
       dispatch(toggleAddWidget(false));
     }
   };
 
   useEffect(() => {
     if (!isAddWidget) return;
-    window.addEventListener('click', onClickOutside, true);
-    return () => window.removeEventListener('click', onClickOutside, true);
+    window.addEventListener('click', onClickOutside);
+    return () => window.removeEventListener('click', onClickOutside);
   });
 
   return (
@@ -38,7 +38,7 @@ const AddWidget = ({ className }) => {
       mountOnEnter
       unmountOnExit
     >
-      <div className={cn('addwidget', className)} ref={mainRef}>
+      <div className={cn('addwidget', className)}>
         <ul className="addwidget__list">
           {getPopupWidgets(widgets).map((widget) => (
             <li

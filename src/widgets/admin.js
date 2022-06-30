@@ -1,4 +1,3 @@
-import React from 'react';
 import Chart from '@components/_groups_/Admin/Chart/Chart';
 import BlockCalendar from '@components/_groups_/Admin/BlockCalendar/BlockCalendar';
 import Proposals from '@components/_groups_/Admin/Proposals/Proposals';

@@ -50,7 +50,7 @@ const Chart = (props = {}) => {
         ))}
       </Block.Scrollable>
       <Block className="chart__content">
-        <Block.Header className="chart__header">
+        <Block.Header className={cn("chart__header", activeTab.type)}>
           <div className="chart__header-status">
             <ChartTooltip active payload={[{ value: 15 }]} />
           </div>

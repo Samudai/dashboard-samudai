@@ -1,21 +1,21 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { getLayouts } from './helper';
-import { setWidgets, unsetWidgets } from '@/store/features/widget/widgetSlice';
+import { getLayouts, replaceWidgets } from './helper';
+import { setWidgets, unsetWidgets } from '@/store/features/adminWidget/adminWidgetSlice';
 import { toggleAddWidget } from '@/store/features/popup/popupSlice';
-import defaultLayout from '@/store/features/widget/defaultLayout';
+import defaultLayout from '@/store/features/adminWidget/defaultLayout';
 import RouteHeader from '@ui/RouteHeader/RouteHeader';
 import TrashIcon from '@ui/SVG/TrashIcon';
 import Button from '@ui/Button/Button';
 import PlusIcon from '@ui/SVG/PlusIcon';
 import AddWidget from '@components/_popups_/AddWidget/AddWidget';
 import CustomTransition from '@components/CustomTransition/CustomTransition';
-import './Admin.scss';
 import DraggableWidget from './DraggableWidget';
+import './Admin.scss';
 
 const Admin = ({}) => {
   const dispatch = useDispatch();
-  const { items } = useSelector((state) => state.widgets);
+  const { items } = useSelector((state) => state.adminWidget);
   const currentWidgetState = useState(null);
   const [allowDrag, setAllowDrag] = useState(false);
 
@@ -27,15 +27,8 @@ const Admin = ({}) => {
     setAllowDrag(!allowDrag);
   };
 
-  const reoderItems = (w1Id, w2Id) => {
-    let newItems = items.map((widget) => {
-      if (widget.widgetId === w1Id) {
-        return { ...widget, widgetId: w2Id };
-      } else if (widget.widgetId === w2Id) {
-        return { ...widget, widgetId: w1Id };
-      }
-      return widget;
-    });
+  const reoderItems = (w1, w2) => {
+    let newItems = replaceWidgets(w1, w2, items);
     dispatch(setWidgets(newItems));
   };
 

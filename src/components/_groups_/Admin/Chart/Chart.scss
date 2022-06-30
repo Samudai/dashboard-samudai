@@ -87,15 +87,10 @@
     width: 16px;
     height: 16px;
     flex-shrink: 0;
-
-    .svg-stroke {
-      stroke: $clr-blue;
-    }
   }
   span {
     margin-left: 4px;
     font: 400 14px/1.25 $lato;
-    color: $clr-blue;
   }
 }
 
@@ -105,8 +100,6 @@
   flex-grow: 1;
   border-radius: 25px;
   padding: 24px 21px 0;
-}
-.chart__header {
 }
 .chart__header-status {
 }
@@ -137,12 +130,6 @@
     color: $clr-gray-dark;
     transition: color $app-transition;
   }
-
-  &.active {
-    span {
-      color: $clr-blue;
-    }
-  }
 }
 .chart__controls-type {
 }
@@ -157,12 +144,6 @@
     }
   }
 
-  &.active {
-    svg .svg-stroke {
-      stroke: $clr-blue;
-    }
-  }
-
   + .chart__controls-type-btn {
     margin-left: 14px;
   }
@@ -173,5 +154,38 @@
 
   canvas {
     max-width: 100%;
+  }
+}
+
+// Active
+.chart__header {
+  $modifiers: (
+    chart-users: $clr-blue,
+    chart-contributors: $clr-orange,
+    chart-tokens: $clr-lavender,
+    chart-total-amount: $clr-yellow,
+    chart-expected-income: $clr-green,
+  );
+  @each $mod, $color in $modifiers {
+    &.#{$mod} {
+      .chart-tooltip {
+        svg .svg-stroke {
+          stroke: $color;
+        }
+        span {
+          color: $color;
+        }
+      }
+      .chart__controls-period-btn.active {
+        span {
+          color: $color;
+        }
+      }
+      .chart__controls-type-btn.active {
+        svg .svg-stroke {
+          stroke: $color;
+        }
+      }
+    }
   }
 }

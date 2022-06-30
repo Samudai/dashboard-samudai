@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-export const widgetSlice = createSlice({
+export const adminWidgetSlice = createSlice({
   name: 'widgets',
   initialState: {
     items: [],
@@ -24,5 +24,5 @@ export const widgetSlice = createSlice({
   },
 });
 
-export const { setWidgets, toggleWidget, unsetWidgets, reorderWidgets } = widgetSlice.actions;
-export default widgetSlice.reducer;
+export const { setWidgets, toggleWidget, unsetWidgets, reorderWidgets } = adminWidgetSlice.actions;
+export default adminWidgetSlice.reducer;
