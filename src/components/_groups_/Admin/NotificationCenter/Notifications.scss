@@ -77,6 +77,18 @@
     filter: brightness(0.9);
   }
 }
+.notifications-request {
+  &:nth-child(2n + 1) {
+    .notifications-request__user-name {
+      color: $clr-green;
+    }
+  }
+  &:nth-child(2n + 2) {
+    .notifications-request__user-name {
+      color: $clr-lavender;
+    }
+  }
+}
 
 // Transaction Item
 .notifications-transcation {

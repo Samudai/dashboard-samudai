@@ -19,7 +19,6 @@ const ReviewsItem = ({
         <Rating 
           className="reviews-item__rating"
           rate={rating}
-          color={color}
         />
         <div className="reviews-item__message">
           <p>{overflowText(text, 97)}</p>

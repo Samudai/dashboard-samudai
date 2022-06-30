@@ -138,6 +138,24 @@
   }
 }
 
+.block-twitter-item {
+  $colors: $clr-lavender, $clr-green, $clr-yellow, $clr-blue, $clr-orange;
+  
+  @for $i from 1 through length($colors) {
+    &:nth-child(#{$i}) {
+      .block-twitter-item__name {
+        $color: nth($colors, $i);
+        span {
+          color: $color;
+        }
+        svg .svg-stroke {
+          stroke: $color;
+        }
+      }
+    }
+  }
+}
+
 // Mini
 .block-twitter.small {
   .block-twitter__list {

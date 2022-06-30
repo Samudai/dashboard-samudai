@@ -11,9 +11,16 @@ const Rating = ({ color = colors.darkGray, rate = 0, className, ...props }) => {
     <div {...props} className={cn('rating', className)}>
       {Array.from({ length: 5 })
         .map((_, idx) => idx + 1)
-        .map((idx) => (
-          <Star key={idx} className="rating__star" color={countFilled >= idx ? color : colors.darkGray} />
-        ))}
+        .map((idx) => {
+          let isActive = countFilled >= idx;
+          return (
+            <Star
+              key={idx}
+              className={cn("rating__star", {"filled": isActive})}
+              color={isActive ? color : colors.darkGray}
+            />
+          );
+        })}
     </div>
   );
 };

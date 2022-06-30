@@ -78,3 +78,15 @@
   font: 400 14px/1.14 $lato;
   color: $clr-gray-dark;
 }
+
+.recent-activity-item {
+  $colors: $clr-lavender, $clr-yellow, $clr-green, $clr-orange, $clr-blue;
+
+  @for $i from 1 through length($colors) {
+    &:nth-child(5n + #{$i}) {
+      .recent-activity-item__action strong {
+        color: nth($colors, $i);
+      }
+    }
+  }
+}

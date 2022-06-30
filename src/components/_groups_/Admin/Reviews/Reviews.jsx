@@ -1,14 +1,24 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { getReviewsState } from '@/store/widgetFeatures/selectors';
+import { fetchReviews } from '@/store/widgetFeatures/reviews/reviewsAsync';
+import { clearReviewsData } from '@/store/widgetFeatures/reviews/reviewsSlice';
 import Block from '@components/Block/Block';
 import colors from '@/constants/color.json';
-import reviewsData from '@/mockup/reviews/data';
 import Rating from '@ui/Rating/Rating';
 import ReviewsItem from './ReviewsItem';
+import getRating from './getRating';
 import './Reviews.scss';
 
 const Reviews = (props = {}) => {
-  const averageRating =
-    reviewsData.reduce((acc, { rating }) => acc + rating, 0) / reviewsData.length;
+  const { data } = useSelector(getReviewsState);
+  const dispatch = useDispatch();
+  const averageRating = getRating(data);
+
+  useEffect(() => {
+    dispatch(fetchReviews());
+    return () => dispatch(clearReviewsData());
+  }, []);
 
   return (
     <Block {...props} className="reviews">
@@ -23,10 +33,10 @@ const Reviews = (props = {}) => {
           rate={averageRating}
           color={colors.green}
         />
-        <span className="reviews-info__info-votes">{reviewsData.length} Votes</span>
+        <span className="reviews-info__info-votes">{data.length} Votes</span>
       </div>
       <Block.Scrollable component="ul" className="reviews__list">
-        {reviewsData.map(ReviewsItem)}
+        {data.map(ReviewsItem)}
       </Block.Scrollable>
     </Block>
   );

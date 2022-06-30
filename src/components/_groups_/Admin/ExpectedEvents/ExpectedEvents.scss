@@ -31,7 +31,7 @@
     display: block;
     width: 4px;
     height: 45px;
-    background: var(--lineColor);
+    background: $clr-lavender;
     flex-shrink: 0;
   }
 }
@@ -148,6 +148,17 @@
       height: 24px;
       .svg-stroke {
         stroke: $clr-green;
+      }
+    }
+  }
+  .expected-events-item {
+    $colors: $clr-lavender, $clr-yellow, $clr-green, $clr-orange, $clr-blue;
+
+    @for $i from 1 through length($colors) {
+      &:nth-child(5n + #{$i}) {
+        .expected-events-item__content::before {
+          background-color: nth($colors, $i);
+        }
       }
     }
   }

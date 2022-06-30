@@ -27,8 +27,8 @@ const BlockTwitterItem = ({
           </div>
           <div className="block-twitter-item__user">
             <h4 className="block-twitter-item__name">
-              <span style={{ color }}>{name}</span>
-              {confirmed && <ConfirmIcon strokeColor={color} />}
+              <span>{name}</span>
+              {confirmed && <ConfirmIcon />}
             </h4>
             <span className="block-twitter-item__id">@{idx}</span>
           </div>

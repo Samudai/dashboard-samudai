@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import data from './data.json';
 import Block from '@components/Block/Block';
-import discussionsData from '@/mockup/discussions.json';
 import DiscussionsItem from './DiscussionsItem';
 import './Discussions.scss';
 
@@ -11,7 +11,7 @@ const Discussions = (props = {}) => {
         <Block.Title>Discussions</Block.Title>
       </Block.Header>
       <Block.Scrollable component="ul" className="discussions__list">
-        {discussionsData.map(DiscussionsItem)}
+        {data.map(DiscussionsItem)}
       </Block.Scrollable>
     </Block>
   );

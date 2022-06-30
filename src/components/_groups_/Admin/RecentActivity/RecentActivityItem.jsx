@@ -1,6 +1,6 @@
 import React from 'react';
 
-const RecentActivityItem = ({ idx, img, name, action, time, color }) => {
+const RecentActivityItem = ({ idx, img, name, action, time }) => {
   return (
     <li className="recent-activity-item" key={idx}>
       <div className="recent-activity-item__point"></div>
@@ -9,7 +9,7 @@ const RecentActivityItem = ({ idx, img, name, action, time, color }) => {
       </div>
       <div className="recent-activity-item__content">
         <p className="recent-activity-item__action">
-          <strong style={{color}}>{name}</strong> {action}
+          <strong>{name}</strong> {action}
         </p>
         <p className="recent-activity-item__time">{time}</p>
       </div>

@@ -4,7 +4,7 @@ import { fetchContrProfiles } from '@/store/widgetFeatures/contributorProfiles/c
 import { getContrProfilesState } from '@/store/widgetFeatures/selectors';
 import { clearContrProfilesData } from '@/store/widgetFeatures/contributorProfiles/contrProfilesSlice';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import Block from '@components/Block/Block';
+import Block from '@components/Block/Block'; 
 import ContributorProfilesSlide from './ContributorProfilesSlide';
 import ArrowLeft from '@ui/SVG/ArrowLeft';
 import './ContributorProfiles.scss';

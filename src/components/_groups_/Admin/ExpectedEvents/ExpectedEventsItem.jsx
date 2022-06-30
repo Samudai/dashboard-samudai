@@ -9,7 +9,7 @@ const ExpectedEventsItem = ({
 }) => {
   return (
     <li className="expected-events-item">
-      <div className="expected-events-item__content" style={{ "--lineColor": mini ? color : colors.lavender}}>
+      <div className="expected-events-item__content">
         <div className="expected-events-item__name">
           <p className="expected-events-item__event">{event}</p>
         </div>

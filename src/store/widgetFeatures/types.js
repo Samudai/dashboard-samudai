@@ -14,7 +14,7 @@ const types = {
   "tokens": "tokens",
   "recentTransactions": "recentTransactions",
   "portfolio": "portfolio",
-  "notificationCenter": "notificationCenter",
+  "requests": "requests",
   "discussions": "discussions",
 };
 
