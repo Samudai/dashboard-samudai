@@ -30,7 +30,6 @@ export default combineReducers({
   [types.totalBalance]: balanceReducer,
   [types.tokens]: tokensReducer,
   [types.recentTransactions]: transactionsReducer,
-  [types.portfolio]: null,
   [types.requests]: requestsReducer,
   [types.discussions]: discussionsReducer,
 });

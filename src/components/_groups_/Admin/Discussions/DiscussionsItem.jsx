@@ -1,13 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import cn from 'classnames';
 import ArrowLeft from '@ui/SVG/ArrowLeft';
-import { getDiscussionCircleBackground } from './disussionHelpers';
 import DiscussionsMessage from './DiscussionsMessage';
 
-const DiscussionsItem = ({ room, messages = [] }, id) => {
+const DiscussionsItem = ({ room, messages = [] }) => {
+  const [active, setActive] = useState(false);
   const mainRef = useRef();
   const contentRef = useRef();
-  const [active, setActive] = useState(false);
 
   const onClickBtn = () => {
     setActive(!active);
@@ -27,10 +26,10 @@ const DiscussionsItem = ({ room, messages = [] }, id) => {
   }, [active]);
 
   return (
-    <li className={cn("discussions-item", {active})} ref={mainRef} key={room}>
+    <li className={cn("discussions-item", {active})} ref={mainRef}>
       <div className="discussions-item__wrapper">
         <button className="discussions-item__btn" onClick={onClickBtn}>
-          <span className="discussions-item__btn-circle" style={getDiscussionCircleBackground(id)}></span>
+          <span className="discussions-item__btn-circle"></span>
           <p className="discussions-item__btn-topic">{room}</p>
           <div className="discussions-item__btn-arrow">
             <ArrowLeft />

@@ -5,7 +5,6 @@ import { setWidgets, unsetWidgets } from '@/store/features/adminWidget/adminWidg
 import { toggleAddWidget } from '@/store/features/popup/popupSlice';
 import defaultLayout from '@/store/features/adminWidget/defaultLayout';
 import RouteHeader from '@ui/RouteHeader/RouteHeader';
-import TrashIcon from '@ui/SVG/TrashIcon';
 import Button from '@ui/Button/Button';
 import PlusIcon from '@ui/SVG/PlusIcon';
 import AddWidget from '@components/_popups_/AddWidget/AddWidget';
@@ -37,14 +36,13 @@ const Admin = ({}) => {
     return () => dispatch(unsetWidgets());
   }, []);
 
+  if(!items.length) return null;
+
   return (
     <div className="p-admin">
       <div className="container p-admin__container">
         <RouteHeader className="p-admin__header" title="DAO1 Activity Dashboard">
           <div className="p-admin__header-right">
-            {/* <button className="p-admin__header-btn-remove">
-              <TrashIcon />
-            </button> */}
             <div className="p-admin__widget">
               <Button className="p-admin__widget-btn" onClick={onClickWidgetBtn}>
                 <PlusIcon />

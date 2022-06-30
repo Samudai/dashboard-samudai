@@ -1,7 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 export const adminWidgetSlice = createSlice({
-  name: 'widgets',
+  name: 'adminWidgets',
   initialState: {
     items: [],
   },
