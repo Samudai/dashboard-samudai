@@ -1,12 +1,17 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchContrProfiles } from '@/store/widgetFeatures/contributorProfiles/contrProfilesAsync';
+import { getContrProfilesState } from '@/store/widgetFeatures/selectors';
+import { clearContrProfilesData } from '@/store/widgetFeatures/contributorProfiles/contrProfilesSlice';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import cbData from '@/mockup/contributors/data';
 import Block from '@components/Block/Block';
 import ContributorProfilesSlide from './ContributorProfilesSlide';
 import ArrowLeft from '@ui/SVG/ArrowLeft';
 import './ContributorProfiles.scss';
 
 const ContributorProfiles = (props = {}) => {
+  const { data } = useSelector(getContrProfilesState);
+  const dispatch = useDispatch();
   const [swiper, setSwiper] = useState(null);
   const settings = {
     loop: true,
@@ -20,6 +25,11 @@ const ContributorProfiles = (props = {}) => {
     swiper.slideNext();
   };
 
+  useEffect(() => {
+    dispatch(fetchContrProfiles());
+    return () => dispatch(clearContrProfilesData());
+  }, []);
+
   return (
     <Block {...props} className="cb-profiles">
       <Block.Header>
@@ -27,7 +37,7 @@ const ContributorProfiles = (props = {}) => {
       </Block.Header>
       <Block.Scrollable className="cb-profiles__slider">
         <Swiper className="cb-profiles__swiper" {...settings}>
-          {cbData.map((item) => (
+          {data.map((item) => (
             <SwiperSlide className="cb-profiles__swiper-slide" key={item.idx}>
               <ContributorProfilesSlide {...item} />
             </SwiperSlide>

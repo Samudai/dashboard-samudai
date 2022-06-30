@@ -1,7 +1,10 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchCalendar } from '@/store/widgetFeatures/calendar/calendarAsync';
+import { clearCalendarData } from '@/store/widgetFeatures/calendar/calendarSlice';
+import { getCalendarState } from '@/store/widgetFeatures/selectors';
 import Block from '@components/Block/Block';
 import Calendar from './Calendar/Calendar';
-import calendarData from '@/mockup/calendar';
 import {
   CalendarArrows,
   CalendarLabel,
@@ -12,14 +15,20 @@ import { getActiveWeek } from '@/scripts/utils';
 import './BlockCalendar.scss';
 
 const BlockCalendar = (props = {}) => {
-  const [data, setData] = useState(calendarData);
+  const { data } = useSelector(getCalendarState);
+  const dispatch = useDispatch();
   const [month, setMonth] = useState(new Date());
 
   const media = {
-    "< 400": "small"
+    '< 400': 'small',
   };
 
   let activeWeeks = getActiveWeek(data, month);
+
+  useEffect(() => {
+    dispatch(fetchCalendar());
+    return () => dispatch(clearCalendarData());
+  }, []);
 
   return (
     <Block {...props} media={media} className="block-calendar">
@@ -27,11 +36,11 @@ const BlockCalendar = (props = {}) => {
         <Block.Title className="block-calendar__header-title">Calendar</Block.Title>
       </Block.Header>
       <Calendar
-        monthValue={month}
+        monthValue={month} 
         onChangeMonth={setMonth}
         elementTitle={(titleProps) => <CalendarTitle {...titleProps} data={activeWeeks} />}
         elementCell={(cellProps) => (
-          <CalendarCell {...cellProps} data={data} setData={setData} />
+          <CalendarCell {...cellProps} data={data} />
         )}
         elementPrevBtn={({ onPrev }) => <CalendarArrows onClick={onPrev} type="prev" />}
         elementNextBtn={({ onNext }) => <CalendarArrows onClick={onNext} type="next" />}

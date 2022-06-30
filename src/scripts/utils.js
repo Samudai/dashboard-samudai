@@ -26,11 +26,11 @@ export function getActiveWeek(dates, month) {
   let weeks = [];
 
   dates.forEach(({ date }) => {
+    date = new Date(date);
     let isSameMonth = dateFns.isSameYear(date, month) && dateFns.isSameMonth(date, month);
 
     if (isSameMonth) {
       let dayWeek = getDayFromMonday(date);
-
       if (!weeks.includes(dayWeek)) {
         weeks.push(dayWeek);
       }

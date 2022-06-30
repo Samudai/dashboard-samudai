@@ -8,6 +8,13 @@ export const projectsSlice = createSlice({
     items: [],
     loading: false,
   },
+  reducers: {
+    clearProjectItems(state) {
+      state.type = null;
+      state.items = [];
+      state.loading = false;
+    }
+  },
   extraReducers: {
     [fetchProjects.pending]: (state) => {
       state.loading = true;
@@ -24,5 +31,5 @@ export const projectsSlice = createSlice({
     },
   }
 });
-
+export const { clearProjectItems } = projectsSlice.actions;
 export default projectsSlice.reducer;

@@ -1,18 +1,20 @@
 import React, { useEffect } from 'react';
 import cn from 'classnames';
 import { useDispatch, useSelector } from 'react-redux';
-import { fetchProjects } from '@/store/features/project/projectAsync';
-import { projectTypes } from '@/store/features/project/projectTypes';
+import { fetchProjects } from '@/store/widgetFeatures/projects/projectAsync';
+import { clearProjectItems } from '@/store/widgetFeatures/projects/projectSlice.js';
+import { getProjectsState } from '@/store/widgetFeatures/selectors';
+import { projectTypes } from '@/store/widgetFeatures/projects/projectTypes';
 import Block from '@components/Block/Block';
 import ProjectsItem from './ProjectsItem';
 import './Projects.scss';
 
 const Projects = (props = {}) => {
   const dispatch = useDispatch();
-  const { type, items } = useSelector((state) => state.projects);
+  const { type, items } = useSelector(getProjectsState);
 
   const media = {
-    "< 400": "small"
+    '< 400': 'small',
   };
 
   const onClick = (type) => {
@@ -23,6 +25,7 @@ const Projects = (props = {}) => {
 
   useEffect(() => {
     dispatch(fetchProjects(projectTypes.progress));
+    return () => dispatch(clearProjectItems());
   }, []);
 
   return (

@@ -32,7 +32,7 @@ export const CalendarTitle = ({ day, name, data }) => {
 };
 
 export const CalendarCell = ({ date, formattedDay, data, setData, isOtherMonth, ...props }) => {
-  let sameDate = data.find((d) => dataFns.isSameDay(d.date, date));
+  let sameDate = data.find((d) => dataFns.isSameDay(new Date(d.date), date));
   const onClick = () => {
     if (sameDate) return null;
 

@@ -26,7 +26,6 @@ const Block = ({
 
   const onResize = (width) => {
     const cls = getMediaClasses(media, width);
-    console.log('re', cls, mediaClasses)
     if(cls !== mediaClasses) {
       setMediaClasses(cls);
     }

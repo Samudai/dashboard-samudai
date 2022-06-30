@@ -1,11 +1,14 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import cn from 'classnames';
-import ChartSVG, { chartSvgIcons } from '@ui/SVG/groups/ChartSVG';
+import { useSelector, useDispatch } from 'react-redux';
+import { getChartState } from '@/store/widgetFeatures/selectors';
+import { fetchChart } from '@/store/widgetFeatures/chart/chartAsync';
 import { chartTabs, chartPeriod } from '@/data/chart';
+import ChartSVG, { chartSvgIcons } from '@ui/SVG/groups/ChartSVG';
+import { clearChartData } from '@/store/widgetFeatures/chart/chartSlice';
 import Block from '@components/Block/Block';
 import ChartTab from './ChartTab';
 import ChartTooltip from './ChartTooltip';
-import chartValues from './data';
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -30,12 +33,19 @@ ChartJS.register(
 );
 
 const Chart = (props = {}) => {
+  const { data } = useSelector(getChartState);
+  const dispatch = useDispatch();
   const [activeTab, setActiveTab] = useState(chartTabs[0]);
   const [activePeriod, setActivePeriod] = useState(chartPeriod[0]);
 
   const onChangeTab = (tab) => {
     setActiveTab(tab);
   };
+
+  useEffect(() => {
+    dispatch(fetchChart(activePeriod.value));
+    return () => dispatch(clearChartData());
+  }, [activeTab, activePeriod]);
 
   return (
     <Block {...props} className="chart">
@@ -80,7 +90,7 @@ const Chart = (props = {}) => {
         </Block.Header>
         <div className="chart__container">
           <Line
-            values={chartValues}
+            values={data }
             showCount={activePeriod.value}
             gradient={activeTab.gradient}
             color={activeTab.color}

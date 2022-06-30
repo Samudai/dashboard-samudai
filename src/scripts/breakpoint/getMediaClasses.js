@@ -6,7 +6,6 @@ function checkIsBreakpoint(breakpoint, width) {
   const { value, equal, type } = breakpoint;
 
   if(type === mediaTypes.less) {
-    console.log(width )
     return equal ? width <= value : width < value;
   }
   if(type === mediaTypes.more) {
