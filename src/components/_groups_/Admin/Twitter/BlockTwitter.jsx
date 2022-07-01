@@ -1,23 +1,23 @@
-import React, { useEffect } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
-import { getTwitterState } from '@/store/widgetFeatures/selectors';
-import { clearTwitterData } from '@/store/widgetFeatures/twitter/twitterSlice'; 
-import { fetchTwitter } from '@/store/widgetFeatures/twitter/twitterAsync';
+import React, { useEffect, useState } from 'react';
 import Block from '@components/Block/Block';
 import BlockTwitterItem from './BlockTwitterItem';
+import { $get } from '@/http/$axios';
 import './BlockTwitter.scss';
 
 const BlockTwitter = (props = {}) => {
-  const { data } = useSelector(getTwitterState);
-  const dispatch = useDispatch();
+  const [data, setData] = useState([]);
 
   const media = {
     "< 400": "small"
   };
 
+  const fetchTwitter = async () => {
+    const {data} = await $get('./mockup/twitter.json');
+    setData(data);
+  };
+
   useEffect(() => {
-    dispatch(fetchTwitter());
-    return () => dispatch(clearTwitterData());
+    fetchTwitter();
   }, []);
 
   return (

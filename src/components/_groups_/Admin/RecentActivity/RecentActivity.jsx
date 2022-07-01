@@ -1,21 +1,21 @@
-import React, { useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { getActivityState } from '@/store/widgetFeatures/selectors';
-import { fetchActivity } from '@/store/widgetFeatures/activity/activityAsync';
-import { clearActivityData } from '@/store/widgetFeatures/activity/activitySlice';
+import React, { useEffect, useState } from 'react';
 import Block from '@components/Block/Block';
 import RecentActivityItem from './RecentActivityItem';
+import { $get } from '@/http/$axios';
 import './RecentActivity.scss';
 
 const RecentActivity = (props = {}) => {
-  const { data } = useSelector(getActivityState);
-  const dispatch = useDispatch();
+  const [data, setData] = useState([]);
+
+  const fetchActivity = async () => {
+    const { data } = await $get('./mockup/activity.json');
+    setData(data);
+  };
 
   useEffect(() => {
-    dispatch(fetchActivity());
-    return () => dispatch(clearActivityData());
+    fetchActivity();
   }, []);
-  
+
   return (
     <Block {...props} className="activity">
       <Block.Header>

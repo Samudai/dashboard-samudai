@@ -3,7 +3,7 @@ import appReducer from './features/app/appSlice';
 import userReducer from './features/user/userSlice';
 import adminWidgetReducer from './features/adminWidget/adminWidgetSlice';
 import popupReducer from './features/popup/popupSlice';
-import widgetsReducer from './widgetFeatures';
+import notifications from './notifications';
 
 export default configureStore({
   reducer: {
@@ -11,6 +11,6 @@ export default configureStore({
     user: userReducer,
     adminWidget: adminWidgetReducer,
     popups: popupReducer,
-    widgets: widgetsReducer
+    notifications: notifications
   },
 });

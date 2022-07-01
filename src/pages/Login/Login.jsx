@@ -24,7 +24,12 @@ const Login = (props) => {
 
   useEffect(() => {
     // setTimeout(tryLogin, 500);
-    dispatch(userLogin());
+    dispatch(userLogin({ 
+      img: './mockup/img/header-avatar.png',
+      balance: {
+        btc: 0.5896645219248219
+      } 
+    }));
   }, [attempt]);
 
   return null;

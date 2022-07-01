@@ -1,11 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import cn from 'classnames';
-import { useSelector, useDispatch } from 'react-redux';
-import { getChartState } from '@/store/widgetFeatures/selectors';
-import { fetchChart } from '@/store/widgetFeatures/chart/chartAsync';
 import { chartTabs, chartPeriod } from '@/data/chart';
 import ChartSVG, { chartSvgIcons } from '@ui/SVG/groups/ChartSVG';
-import { clearChartData } from '@/store/widgetFeatures/chart/chartSlice';
 import Block from '@components/Block/Block';
 import ChartTab from './ChartTab';
 import ChartTooltip from './ChartTooltip';
@@ -20,6 +16,7 @@ import {
   Filler,
 } from 'chart.js';
 import Line from './types/Line';
+import { $get } from '@/http/$axios';
 import './Chart.scss';
 
 ChartJS.register(
@@ -33,8 +30,7 @@ ChartJS.register(
 );
 
 const Chart = (props = {}) => {
-  const { data } = useSelector(getChartState);
-  const dispatch = useDispatch();
+  const [data, setData] = useState([]);
   const [activeTab, setActiveTab] = useState(chartTabs[0]);
   const [activePeriod, setActivePeriod] = useState(chartPeriod[0]);
 
@@ -42,9 +38,13 @@ const Chart = (props = {}) => {
     setActiveTab(tab);
   };
 
+  const fetchData = async (period = 7) => {
+    const {data} = await $get('./mockup/chart.json');
+    setData(data.slice(0, period));
+  };
+
   useEffect(() => {
-    dispatch(fetchChart(activePeriod.value));
-    return () => dispatch(clearChartData());
+    fetchData(activePeriod.value);
   }, [activeTab, activePeriod]);
 
   return (

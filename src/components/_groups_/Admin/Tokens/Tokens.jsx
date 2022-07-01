@@ -1,19 +1,19 @@
-import React, { useEffect } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
-import { getTokensState } from '@/store/widgetFeatures/selectors';
-import { fetchTokens } from '@/store/widgetFeatures/tokens/tokensAsync';
-import { clearTokensData } from '@/store/widgetFeatures/tokens/tokensSlice';
+import React, { useEffect, useState } from 'react';
 import Block from '@components/Block/Block';
 import TokensItem from './TokensItem';
+import { $get } from '@/http/$axios';
 import './Tokens.scss';
 
 const Tokens = (props = {}) => {
-  const { data } = useSelector(getTokensState);
-  const dispatch = useDispatch();
+  const [data, setData] = useState([]);
+
+  const fetchTokens = async () => {
+    const { data } = await $get('./mockup/tokens.json');
+    setData(data);
+  };
 
   useEffect(() => {
-    dispatch(fetchTokens());
-    return () => dispatch(clearTokensData());
+    fetchTokens();
   }, []);
 
   return (

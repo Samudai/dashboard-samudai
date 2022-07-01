@@ -1,9 +1,12 @@
 import React from 'react';
+import { useSelector } from 'react-redux';
+import { getUserState } from '@/store/selectors';
 import Settings from '@ui/SVG/Settings';
 import Notification from '@ui/SVG/Notification';
 import './Header.scss';
 
 const Header = ({}) => {
+  const { data, isAuth } = useSelector(getUserState);
   return (
     <header className="header">
       <div className="container header__container">
@@ -23,7 +26,7 @@ const Header = ({}) => {
           </div>
           <div className="header__user">
             <div className="header__user-image">
-              <img src={require('../../mockup/header-avatar.png')} alt="avatar" />
+              {isAuth && <img src={data.img} alt="avatar" />}
             </div>
           </div>
         </div>

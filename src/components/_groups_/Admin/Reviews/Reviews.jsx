@@ -1,23 +1,23 @@
-import React, { useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { getReviewsState } from '@/store/widgetFeatures/selectors';
-import { fetchReviews } from '@/store/widgetFeatures/reviews/reviewsAsync';
-import { clearReviewsData } from '@/store/widgetFeatures/reviews/reviewsSlice';
+import React, { useEffect, useState } from 'react';
 import Block from '@components/Block/Block';
 import colors from '@/constants/color.json';
 import Rating from '@ui/Rating/Rating';
 import ReviewsItem from './ReviewsItem';
 import getRating from './getRating';
+import { $get } from '@/http/$axios';
 import './Reviews.scss';
 
 const Reviews = (props = {}) => {
-  const { data } = useSelector(getReviewsState);
-  const dispatch = useDispatch();
+  const [data, setData] = useState([]);
   const averageRating = getRating(data);
 
+  const fetchReviews = async () => {
+    const { data } = await $get('./mockup/reviews.json');
+    setData(data);
+  };
+
   useEffect(() => {
-    dispatch(fetchReviews());
-    return () => dispatch(clearReviewsData());
+    fetchReviews();
   }, []);
 
   return (

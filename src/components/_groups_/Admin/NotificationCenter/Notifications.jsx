@@ -1,10 +1,6 @@
-import React, { useEffect } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
-import { getRequestsState, getTransactionsState } from '@/store/widgetFeatures/selectors';
-import { fetchRequests } from '@/store/widgetFeatures/requests/requestsAsync';
-import { fetchTransactions } from '@/store/widgetFeatures/transactions/transactionsAsync';
-import { clearRequestsData } from '@/store/widgetFeatures/requests/requestsSlice';
-import { clearTransactionsData } from '@/store/widgetFeatures/transactions/transactionsSlice';
+import React from 'react';
+import { useSelector } from 'react-redux';
+import { getRequestsState, getTransactionsState } from '@/store/selectors';
 import Block from '@components/Block/Block';
 import NotificationsRequest from './NotificationsRequest';
 import NotificationsTransaction from './NotificationsTransaction';
@@ -15,28 +11,6 @@ const Notifications = (props = {}) => {
     transactions: getTransactionsState(state),
     requests: getRequestsState(state)
   }));
-  const dispatch = useDispatch();
-
-  useEffect(() => {
-    let hasTransactions = true;
-    let hasRequests = true;
-
-    if(!transactions.data.length) {
-      dispatch(fetchTransactions());
-    }
-    if(!requests.data.length) {
-      dispatch(fetchRequests());
-    }
-
-    return () => {
-      if(!hasTransactions) {
-        dispatch(clearTransactionsData());
-      }
-      if(!hasRequests) {
-        dispatch(clearRequestsData());
-      }
-    }
-  }, []);
 
   return (
     <Block {...props} className="notifications">

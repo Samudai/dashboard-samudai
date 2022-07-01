@@ -1,23 +1,23 @@
-import React, { useEffect } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
-import { getEventsState } from '@/store/widgetFeatures/selectors';
-import { fetchEvents } from '@/store/widgetFeatures/expectedEvents/expectedEventsAsync';
-import { clearEventsData } from '@/store/widgetFeatures/expectedEvents/expectedEventsSlice';
+import React, { useEffect, useState } from 'react';
 import Block from '@components/Block/Block';
 import ExpectedEventsItem from './ExpectedEventsItem';
+import { $get } from '@/http/$axios';
 import './ExpectedEvents.scss';
 
 const ExpectedEvents = (props = {}) => {
-  const { data } = useSelector(getEventsState);
-  const dispatch = useDispatch();
+  const [data, setData] = useState([]);
 
   const media = {
     "< 400": "small"
   };
   
+  const fetchData = async () => {
+    const { data } = await $get('./mockup/expected-events.json');
+    setData(data);
+  };
+
   useEffect(() => {
-    dispatch(fetchEvents());
-    return () => dispatch(clearEventsData());
+    fetchData();
   }, []);
 
   return (

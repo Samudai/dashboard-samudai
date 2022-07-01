@@ -1,20 +1,12 @@
-import React, { useEffect } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
-import { getTransactionsState } from '@/store/widgetFeatures/selectors';
-import { fetchTransactions } from '@/store/widgetFeatures/transactions/transactionsAsync';
-import { clearTransactionsData } from '@/store/widgetFeatures/transactions/transactionsSlice';
+import React from 'react';
+import { useSelector } from 'react-redux';
+import { getTransactionsState } from '@/store/selectors';
 import Block from '@components/Block/Block';
 import TransactionsItem from './TransactionsItem';
 import './Transactions.scss';
 
 const Transactions = (props = {}) => {
   const { data } = useSelector(getTransactionsState);
-  const dispatch = useDispatch();
-  
-  useEffect(() => {
-    dispatch(fetchTransactions());
-    return () => dispatch(clearTransactionsData());
-  }, []);
 
   return (
     <Block {...props} className="transactions">

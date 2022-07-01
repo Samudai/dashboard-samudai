@@ -1,19 +1,19 @@
-import React, { useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { getBlogsState } from '@/store/widgetFeatures/selectors';
-import { clearBlogsData } from '@/store/widgetFeatures/blogs/blogsSlice';
-import { fetchBlogs } from '@/store/widgetFeatures/blogs/blogsAsync';
+import React, { useEffect, useState } from 'react';
 import Block from '@components/Block/Block';
 import BlogsItem from './BlogsItem';
+import { $get } from '@/http/$axios';
 import './Blogs.scss';
 
 const Blogs = (props = {}) => {
-  const { data } = useSelector(getBlogsState);
-  const dispatch = useDispatch();
+  const [data, setData] = useState([]);
+
+  const fetchBlogs = async () => {
+    const {data} = await $get('./mockup/blogs.json');
+    setData(data);
+  };
 
   useEffect(() => {
-    dispatch(fetchBlogs());
-    return () => dispatch(clearBlogsData());
+    fetchBlogs();
   }, []);
   
   return (

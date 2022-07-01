@@ -1,0 +1,32 @@
+[
+  {
+    "idx": 0,
+    "title": "Crust",
+    "icon": "crust"
+  },
+  {
+    "idx": 1,
+    "title": "Hydradx",
+    "icon": "hydradx"
+  },
+  {
+    "idx": 2,
+    "title": "Sakura",
+    "icon": "sakura"
+  },
+  {
+    "idx": 3,
+    "title": "Clover",
+    "icon": "clover"
+  },
+  {
+    "idx": 4,
+    "title": "Basilisk",
+    "icon": "basilisk"
+  },
+  {
+    "idx": 5,
+    "title": "Clover",
+    "icon": "clover"
+  }
+]

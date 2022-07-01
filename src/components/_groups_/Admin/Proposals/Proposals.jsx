@@ -1,21 +1,21 @@
-import React, { useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { fetchProposals } from '@/store/widgetFeatures/proposals/proposalsAsync';
-import { clearProposalsData } from '@/store/widgetFeatures/proposals/proposalsSlice';
-import { getProposalsState } from '@/store/widgetFeatures/selectors';
+import React, { useEffect, useState } from 'react';
 import Block from '@components/Block/Block';
 import Button from '@ui/Button/Button';
 import PlusIcon from '@ui/SVG/PlusIcon';
 import ProposalsItem from './ProposalsItem';
+import { $get } from '@/http/$axios';
 import './Proposals.scss';
 
 const Proposals = (props = {}) => {
-  const { data } = useSelector(getProposalsState);
-  const dispatch = useDispatch();
+  const [data, setData] = useState([]);
+
+  const fetchProposals = async () => {
+    const {data} = await $get('./mockup/proposals.json');
+    setData(data);
+  };
 
   useEffect(() => {
-    dispatch(fetchProposals());
-    return () => dispatch(clearProposalsData());
+    fetchProposals();
   }, []);
 
   return (

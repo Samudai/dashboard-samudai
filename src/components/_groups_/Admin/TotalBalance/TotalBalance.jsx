@@ -1,19 +1,16 @@
-import React, { useEffect } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
-import { getBalanceState } from '@/store/widgetFeatures/selectors';
-import { clearBalanceData } from '@/store/widgetFeatures/balance/balanceSlice';
-import { fetchBalance } from '@/store/widgetFeatures/balance/balanceAsync';
+import React from 'react';
+import { useSelector } from 'react-redux';
+import { getUserState } from '@/store/selectors';
 import Block from '@components/Block/Block';
 import './TotalBalance.scss';
 
 const TotalBalance = (props = {}) => {
-  const { data } = useSelector(getBalanceState);
-  const dispatch = useDispatch();
+  const { data } = useSelector(getUserState);
 
-  useEffect(() => {
-    dispatch(fetchBalance());
-    return () => dispatch(clearBalanceData());
-  }, []);
+  const convertToUSD = (value) => {
+    if (isNaN(value)) return 0;
+    return value * 19330.2;
+  };
 
   return (
     <Block {...props} className="total-balance">
@@ -22,13 +19,15 @@ const TotalBalance = (props = {}) => {
       </Block.Header>
       <Block.Scrollable className="total-balance__content">
         <div className="total-balance__sum">
-          <h2 className="total-balance__sum-token">{data && (data.amount).toFixed(8)}</h2>
-          <h3 className="total-balance__sum-dollar">${data && data.dollar}</h3>
+          <h2 className="total-balance__sum-token">{data && data.balance.btc.toFixed(8)}</h2>
+          <h3 className="total-balance__sum-dollar">
+            ${data && convertToUSD(data.balance.btc).toFixed(2)}
+          </h3>
         </div>
         <div className="total-balance__token">BTC</div>
       </Block.Scrollable>
     </Block>
   );
-}
+};
 
 export default TotalBalance;

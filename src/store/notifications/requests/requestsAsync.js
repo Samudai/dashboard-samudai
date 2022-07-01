@@ -1,7 +1,7 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import axios from 'axios';
+import { $get } from '@/http/$axios';
 
 export const fetchRequests = createAsyncThunk(`requests/fetchRequests`, async () => {
-  const { data } = await axios.get('./mockup/requests.json');
+  const { data } = await $get('./mockup/requests.json');
   return data;
 });

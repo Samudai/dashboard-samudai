@@ -1,19 +1,19 @@
-import React, { useEffect } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
-import { getDiscussionsState } from '@/store/widgetFeatures/selectors';
-import { clearDiscussionsData } from '@/store/widgetFeatures/discussions/discussionsSlice';
-import { fetchDiscussions } from '@/store/widgetFeatures/discussions/discussionsAsync';
+import React, { useEffect, useState } from 'react';
 import Block from '@components/Block/Block';
 import DiscussionsItem from './DiscussionsItem';
+import { $get } from '@/http/$axios';
 import './Discussions.scss';
 
 const Discussions = (props = {}) => {
-  const dispatch = useDispatch();
-  const { data } = useSelector(getDiscussionsState);
+  const [data, setData] = useState([]);
+
+  const fetchDiscussions = async () => {
+    const { data } = await $get('./mockup/discussions.json');
+    setData(data);
+  };
 
   useEffect(() => {
-    dispatch(fetchDiscussions());
-    return () => dispatch(clearDiscussionsData());
+    fetchDiscussions();
   }, []);
 
   return (
