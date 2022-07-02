@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { userLogin } from '@/store/features/user/userSlice';
+import { fetchUser } from '@/store/features/user/userAsync';
 import './Login.scss';
 
 const log = "USER1_LOG";
@@ -15,7 +15,7 @@ const Login = (props) => {
     let uPass = prompt("Password");
 
     if(uLog.trim() === log && uPass.trim() === pass) {
-      dispatch(userLogin());
+      dispatch(fetchUser());
     } else {
       alert("Not valid data");
       setAttempt(attempt + 1);
@@ -24,12 +24,7 @@ const Login = (props) => {
 
   useEffect(() => {
     // setTimeout(tryLogin, 500);
-    dispatch(userLogin({ 
-      img: './mockup/img/header-avatar.png',
-      balance: {
-        btc: 0.5896645219248219
-      } 
-    }));
+    dispatch(fetchUser());
   }, [attempt]);
 
   return null;

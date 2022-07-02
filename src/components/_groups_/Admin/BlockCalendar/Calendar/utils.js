@@ -1,4 +1,5 @@
 import * as dateFns from 'date-fns';
+import moment from 'moment';
 import ruLocale from 'date-fns/locale/ru';
 
 export const isFunction = (fn) => {
@@ -22,10 +23,21 @@ export const getDays = (currentMonth) => {
 };
 
 export const getCells = (currentMonth, selectedDate) => {
+  const startMonth =  moment(currentMonth).startOf('month');
+  const endMonth = moment(currentMonth).endOf('month');
+  const dateStart = moment(startMonth).startOf('week');
+  const dateEnd = moment(endMonth).endOf('week');
   const monthStart = dateFns.startOfMonth(currentMonth);
   const monthEnd = dateFns.endOfMonth(monthStart);
   const startDate = dateFns.startOfWeek(monthStart, defaultLocale);
   const endDate = dateFns.endOfWeek(monthEnd, defaultLocale);
+  console.log("-----")
+  console.log(startMonth.format('DD/MM/Y'), monthStart)
+  console.log(endMonth.format('DD/MM/Y'), monthEnd)
+  console.log(dateStart.format('DD/MM/Y'), startDate)
+  console.log(dateEnd.format('DD/MM/Y'), endDate)
+  console.log("========")
+
 
   let date = startDate;
   let rows = [];

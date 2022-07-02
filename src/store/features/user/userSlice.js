@@ -1,9 +1,10 @@
 import { createSlice } from "@reduxjs/toolkit";
+import { fetchUser } from "./userAsync";
 
 export const userSlice = createSlice({
   name: "user",
   initialState: {
-    data: {},
+    data: null,
     isAuth: false,
   },
   reducers: {
@@ -13,6 +14,16 @@ export const userSlice = createSlice({
     },
     userLogout(state) {
       state.data = {};
+      state.isAuth = false;
+    }
+  },
+  extraReducers: {
+    [fetchUser.fulfilled]: (state, { payload }) => {
+      state.data = payload;
+      state.isAuth = true;
+    },
+    [fetchUser.rejected]: (state) => {
+      state.data = null;
       state.isAuth = false;
     }
   }

@@ -1,0 +1,39 @@
+@import '@styles/mixins.scss';
+@import '@styles/vars.scss';
+
+.user-extra {
+  display: flex;
+  justify-content: center;
+}
+.user-extra__box {
+  width: 100%;
+  max-width: 240px;
+}
+.user-extra__tabs {
+  display: flex;
+  align-items: center;
+}
+.user-extra__tab-btn {
+  font: 400 14px/1 $lato;
+  color: $clr-gray-dark;
+  transition: color $app-transition;
+
+  &.active {
+    color: $clr-white;
+  }
+
+  + .user-extra__tab-btn{
+    margin-left: 24px;
+  }
+}
+.user-extra__content {
+  margin-top: 30px;
+}
+
+// Details
+// About
+.user-about__text {
+  font: 400 14px/1.25 $lato;
+  color: $clr-gray-dark;
+}
+// Groups

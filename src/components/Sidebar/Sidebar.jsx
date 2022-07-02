@@ -2,9 +2,9 @@ import React, { useState } from 'react';
 import cn from 'classnames';
 import ArrowLeft from '@ui/SVG/ArrowLeft';
 import SidebarSearch from '@ui/SidebarSearch/SidebarSearch';
-import SidebarOverview from '@components/SidebarOverview/SidebarOverview';
-import SidebarNewProject from '@components/SidebarNewProject/SidebarNewProject';
-import SidebarTheme from '@components/SidebarTheme/SidebarTheme';
+import SidebarOverview from './SidebarOverview/SidebarOverview';
+import SidebarNewProject from './SidebarNewProject/SidebarNewProject';
+import SidebarTheme from './SidebarTheme/SidebarTheme';
 import './Sidebar.scss';
 
 const Sidebar = ({ mini, className, onToggle }) => {

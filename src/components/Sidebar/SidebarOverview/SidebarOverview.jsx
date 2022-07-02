@@ -17,7 +17,7 @@ const SidebarOverview = ({ mini }) => {
       <nav className="sidebar-overview__nav">
         <RouteLink
           onClick={onClick}
-          to={routes.projectBoard}
+          to={routes.dashboard}
           icon={sidebarSvgIcons.dashboard}
           title="Dashboard" /* Prettier Next Line */
         />

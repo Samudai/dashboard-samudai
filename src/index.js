@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client';
 import { Provider } from 'react-redux';
 import { BrowserRouter as Router } from 'react-router-dom';
 import '@styles/style.scss';
+import './scripts/register';
 import App from './App';
 import store from './store/store';
 import deviceApple from './scripts/deviceApple';

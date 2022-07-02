@@ -1,0 +1,11 @@
+@import '@styles/mixins.scss';
+@import '@styles/vars.scss';
+
+.page-dashboard {
+  display: flex;
+}
+.page-dashboard__profile {
+}
+.page-dashboard__content {
+  flex-grow: 1;
+}

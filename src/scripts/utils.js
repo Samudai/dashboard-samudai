@@ -1,4 +1,5 @@
 import * as dateFns from 'date-fns';
+import moment from 'moment';
 
 export function tryRandomInt(min, max) {
   return Math.floor(min + Math.random() * (max - min));
@@ -17,9 +18,7 @@ export function isObject(...args) {
   return [...args].every((obj) => ({}.toString.call(obj) === '[object Object]'));
 }
 export function getDayFromMonday(date) {
-  let day = dateFns.getDay(date) - 1;
-  if (day === -1) day = 6;
-
+  let day = moment(date).weekday();
   return day;
 }
 export function getActiveWeek(dates, month) {

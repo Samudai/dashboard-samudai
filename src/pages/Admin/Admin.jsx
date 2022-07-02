@@ -3,18 +3,21 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getLayouts, replaceWidgets } from './helper';
 import { setWidgets, unsetWidgets } from '@/store/features/adminWidget/adminWidgetSlice';
 import { toggleAddWidget } from '@/store/features/popup/popupSlice';
+import { getUserState } from '@/store/selectors';
 import defaultLayout from '@/store/features/adminWidget/defaultLayout';
 import RouteHeader from '@ui/RouteHeader/RouteHeader';
 import Button from '@ui/Button/Button';
 import PlusIcon from '@ui/SVG/PlusIcon';
+import Header from '@components/Header/Header';
 import AddWidget from '@components/_popups_/AddWidget/AddWidget';
 import CustomTransition from '@components/CustomTransition/CustomTransition';
 import DraggableWidget from './DraggableWidget';
 import './Admin.scss';
 
 const Admin = ({}) => {
-  const dispatch = useDispatch();
+  const { data: user } = useSelector(getUserState);
   const { items } = useSelector((state) => state.adminWidget);
+  const dispatch = useDispatch();
   const currentWidgetState = useState(null);
   const [allowDrag, setAllowDrag] = useState(false);
 
@@ -36,52 +39,55 @@ const Admin = ({}) => {
     return () => dispatch(unsetWidgets());
   }, []);
 
-  if(!items.length) return null;
+  if (!items.length) return null;
 
   return (
-    <div className="p-admin">
-      <div className="container p-admin__container">
-        <RouteHeader className="p-admin__header" title="DAO1 Activity Dashboard">
-          <div className="p-admin__header-right">
-            <div className="p-admin__widget">
-              <Button className="p-admin__widget-btn" onClick={onClickWidgetBtn}>
-                <PlusIcon />
-                Add Widget
-              </Button>
-              <AddWidget className="p-admin__widget-popup" />
+    <React.Fragment>
+      <Header hello />
+      <div className="page-admin">
+        <div className="container page-admin__container">
+          <RouteHeader className="page-admin__header" title="DAO1 Activity Dashboard">
+            <div className="page-admin__header-right">
+              <div className="page-admin__widget">
+                <Button className="page-admin__widget-btn" onClick={onClickWidgetBtn}>
+                  <PlusIcon />
+                  Add Widget
+                </Button>
+                <AddWidget className="page-admin__widget-popup" />
+              </div>
             </div>
-          </div>
-        </RouteHeader>
-        <div className="p-admin__dashboard">
-          {getLayouts(items).map((row, rowId) => (
-            <div className={`p-admin__row p-admin__row_${rowId}`} key={rowId}>
-              {row.map((col, colId) => (
-                <div className="p-admin__col" key={colId}>
-                  {col.map(({ Component, ...widget }) => (
-                    <CustomTransition
-                      classNames="block"
-                      timeout={250}
-                      key={widget.name}
-                      in={widget.active}
-                    >
-                      <DraggableWidget
-                        allowDrag={allowDrag}
-                        currentWidgetState={currentWidgetState}
-                        toggleDrag={toggleDrag}
-                        onReorder={reoderItems}
-                        widget={widget}
+          </RouteHeader>
+          <div className="page-admin__dashboard">
+            {getLayouts(items).map((row, rowId) => (
+              <div className={`page-admin__row page-admin__row_${rowId}`} key={rowId}>
+                {row.map((col, colId) => (
+                  <div className="page-admin__col" key={colId}>
+                    {col.map(({ Component, ...widget }) => (
+                      <CustomTransition
+                        classNames="block"
+                        timeout={250}
+                        key={widget.name}
+                        in={widget.active}
                       >
-                        <Component isDraggable={widget.isDraggable} />
-                      </DraggableWidget>
-                    </CustomTransition>
-                  ))}
-                </div>
-              ))}
-            </div>
-          ))}
+                        <DraggableWidget
+                          allowDrag={allowDrag}
+                          currentWidgetState={currentWidgetState}
+                          toggleDrag={toggleDrag}
+                          onReorder={reoderItems}
+                          widget={widget}
+                        >
+                          <Component isDraggable={widget.isDraggable} />
+                        </DraggableWidget>
+                      </CustomTransition>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
-    </div>
+    </React.Fragment>
   );
 };
 

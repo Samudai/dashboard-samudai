@@ -1,0 +1,54 @@
+@import '@styles/mixins.scss';
+@import '@styles/vars.scss';
+
+.user-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+.user-controls__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 183px;
+  border-radius: 15px;
+  padding: 15px;
+  transition: filter $app-transition;
+
+  svg {
+    width: 13.33px;
+    flex-shrink: 0;
+  }
+  span {
+    margin-left: 8px;
+    white-space: nowrap;
+    font: 600 14px/1.43 $lato;
+  }
+
+  + .user-controls__btn {
+    margin-top: 18px;
+  }
+
+  &:hover {
+    filter: brightness(.9);
+  }
+}
+.user-controls__btn_call {
+  background: $clr-green;
+  svg .svg-stroke {
+    stroke: #242635;
+  }
+  span {
+    color: #242635;
+  }
+}
+.user-controls__btn_feed {
+  background: $clr-black;
+  svg .svg-stroke {
+    stroke: $clr-green;
+  }
+  span {
+    color: $clr-white;
+  }
+}

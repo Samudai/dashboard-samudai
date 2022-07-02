@@ -2,11 +2,10 @@ import React, { useEffect } from 'react';
 import cn from 'classnames';
 import { useSelector, useDispatch } from 'react-redux';
 import { toggleSidebar } from './store/features/app/appSlice';
-import Sidebar from '@components/Sidebar/Sidebar';
-import Header from '@components/Header/Header';
-import Routing from '@/router/Routing';
 import { getUserState } from './store/selectors';
 import { fetchNotifications } from './store/notifications/fetchNotifications';
+import Routing from '@/router/Routing';
+import Sidebar from '@components/Sidebar/Sidebar';
 
 const App = ({}) => {
   const { isAuth } = useSelector(getUserState);
@@ -31,7 +30,6 @@ const App = ({}) => {
         <Sidebar onToggle={onToggle} mini />
       </div>
       <div className="app-content">
-        <Header />
         <Routing />
       </div>
     </div>

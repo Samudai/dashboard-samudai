@@ -1,7 +1,7 @@
 export default {
   "login": "/login",
   "admin": "/admin",
-  "projectBoard": "/project-board",
+  "dashboard": "/dashboard",
   "jobsBoard": "/jobs-board",
   "team": "/team",
 };

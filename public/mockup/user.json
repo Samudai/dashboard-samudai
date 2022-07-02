@@ -1,0 +1,17 @@
+{
+  "id": 0,
+  "firstName": "Alex",
+  "lastName": "Alorem",
+  "location": "San Francisco, California",
+  "img": "./mockup/img/header-avatar.png",
+  "rating": "A+",
+  "education": "Stanford University",
+  "langs": ["English", "Spanish"],
+  "about": "I live in any area that drives experience — whether it’s initial exploration, critically refining user flows and functionality, or polishing the visuals. I help businesses develop their product and iterate quickly to deliver meaningful, successful results.",
+  "private": true,
+  "openForJobs": true,
+  "balance": {
+    "btc": 0.58966452
+  },
+  "createdAt": 1651438800000
+}

@@ -1,24 +1,24 @@
 @import '@styles/mixins.scss';
 @import '@styles/vars.scss';
 
-.p-admin {
+.page-admin {
   padding-bottom: 111px;
 }
-.p-admin__container {
+.page-admin__container {
 }
-.p-admin__dashboard {
+.page-admin__dashboard {
   margin-top: -20px;
 
   .block + .block {
     margin-top: 35px;
   }
 }
-.p-admin__row {
+.page-admin__row {
   display: flex;
   justify-content: space-between;
   width: 100%;
 
-  .p-admin__col {
+  .page-admin__col {
     margin-top: 35px;
     width: 100%;
     &:first-child {
@@ -30,7 +30,7 @@
   }
 
   &_1 {
-    .p-admin__col {
+    .page-admin__col {
       &:first-child {
         max-width: 30.2%;
       }
@@ -40,14 +40,14 @@
     }
   }
 }
-.p-admin__header {
+.page-admin__header {
   position: relative;
 }
-.p-admin__header-right {
+.page-admin__header-right {
   display: flex;
   align-items: center;
 }
-.p-admin__header-btn-remove {
+.page-admin__header-btn-remove {
   width: 24px;
   height: 24px;
   margin-right: 29px;
@@ -59,14 +59,14 @@
   }
 }
 // Header widget
-.p-admin__widget {
+.page-admin__widget {
 }
-.p-admin__widget-btn {
+.page-admin__widget-btn {
   .svg-stroke {
     stroke: $clr-black;
   }
 }
-.p-admin__widget-popup {
+.page-admin__widget-popup {
   position: absolute;
   right: 0;
   top: 100%;
