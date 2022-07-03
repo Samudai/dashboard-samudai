@@ -1,5 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { fetchData, fetchStack, fetchProjects } from './userAsync';
+import { fetchData, fetchStack, fetchProjects, fetchTasks } from './userAsync';
 
 export const userSlice = createSlice({
   name: 'user',
@@ -7,6 +7,7 @@ export const userSlice = createSlice({
     data: null,
     stack: null,
     projects: null,
+    tasks: null,
     isAuth: false,
   },
   reducers: {
@@ -45,6 +46,12 @@ export const userSlice = createSlice({
     },
     [fetchProjects.rejected]: (state) => {
       state.projects = null;
+    },
+    [fetchTasks.fulfilled]: (state, { payload }) => {
+      state.tasks = payload;
+    },
+    [fetchTasks.rejected]: (state) => {
+      state.tasks = null;
     }
   },
 });

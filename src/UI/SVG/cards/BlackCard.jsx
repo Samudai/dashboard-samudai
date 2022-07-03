@@ -51,7 +51,7 @@ const BlackCard = (props) => {
           gradientUnits="userSpaceOnUse"
         >
           <stop stopColor="#E6CCFF" />
-          <stop offset="1" stopColor="#2B2E31" stop-opacity="0" />
+          <stop offset="1" stopColor="#2B2E31" stopOpacity="0" />
         </linearGradient>
         <clipPath id="clip0_847_17833">
           <rect width="252" height="163" rx="25" fill="white" />

@@ -8,8 +8,8 @@ const Members = ({ className, users = [],  max = 4 }) => {
   return (
     <div className={cn("members", className)}>
       <ul className="members__list">
-        {users.slice(0, max).map(user => (
-          <li className="members__item">
+        {users.slice(0, max).map((user, id) => (
+          <li className="members__item" key={id}>
             <img src={user} alt="user" />
           </li>
         ))}

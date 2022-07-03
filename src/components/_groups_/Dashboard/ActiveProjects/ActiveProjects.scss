@@ -28,12 +28,15 @@
   margin-top: 23px;
 }
 .active-projects__swiper {
+  width: 100%;
+  max-width: 100%;
 }
 .active-projects__slide {
 }
 .active-projects__slide-content {
   display: flex;
   align-items: center;
+  width: 100%;
 }
 
 // Card

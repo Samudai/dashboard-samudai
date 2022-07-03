@@ -1,0 +1,121 @@
+@import '@styles/mixins.scss';
+@import '@styles/vars.scss';
+
+.tasks {
+  margin-top: 52px;
+  border-radius: 0;
+  background: none;
+}
+.tasks__btn-new {
+  svg {
+    .svg-stroke {
+      stroke: $app-block-bg-dark;
+    }
+  }
+}
+.tasks__list {
+  margin-top: 21px;
+}
+
+// Item
+.tasks__item {
+  padding: 12px 0;
+}
+.tasks-item {
+  display: flex;
+  align-items: center;
+}
+.tasks-item__icon {
+  font-size: 16px;
+  width: 3.625em;
+  height: 3.625em;
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    position: relative;
+    z-index: 2;
+    max-width: 26px;
+    width: 100%;
+  }
+}
+.tasks-item__icon-border {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+.tasks-item__content {
+  padding-left: 16px;
+}
+.tasks-item__title {
+  font: 500 16px/1.25 $lato;
+  color: #dedede;
+}
+.tasks-item__info {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+}
+.tasks-item__info-item {
+  display: flex;
+  align-items: center;
+  + .tasks-item__info-item {
+    margin-left: 17.33px;
+  }
+}
+.tasks-item__info-icon {
+  max-width: 16px;
+  width: 100%;
+  .svg-stroke {
+    stroke: $clr-gray-dark;
+  }
+  .svg-fill {
+    fill: $clr-gray-dark;
+  }
+}
+.tasks-item__info-name,
+.tasks-item__info-value {
+  font: 400 14px/1 $lato;
+}
+.tasks-item__info-name {
+  margin-left: 4px;
+  color: $clr-white;
+}
+.tasks-item__info-ext {
+  margin-left: 4px;
+  color: $clr-gray-dark;
+}
+.tasks-item__time {
+  padding-top: 5px;
+  margin-left: auto;
+  padding-left: 15px;
+  align-self: flex-start;
+  text-align: right;
+}
+.tasks-item__info-fromnow {
+  font: 400 14px/1 $lato;
+  color: $clr-gray-dark;
+}
+
+.tasks__item { 
+  $colors: $clr-green, $clr-lavender, $clr-lavender, $clr-yellow, $clr-green, $clr-lavender;
+  $angles: 12deg, 192deg, 90deg, 200deg, 200deg, 192deg;
+  $len: length($colors);
+
+  @for $i from 1 through $len {
+    &:nth-child(#{$len}n + #{$i}) {
+      $color: nth($colors, $i);
+      $angle: nth($angles, $i);
+      .tasks-item__icon-border span {
+        transform: rotate(#{$angle});
+        border-left-color: $color;
+        border-top-color: $color;
+      }
+    }
+  }
+}

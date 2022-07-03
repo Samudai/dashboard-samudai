@@ -5,7 +5,7 @@ import './Progress.scss';
 const Progress = ({ percent, color, className, ...props }) => {
   return (
     <div {...props} className={cn("progress", className)}>
-      <span className="progress-line" style={{ backgroundColor: color, width: percent }}></span>
+      <span className="progress-line" style={{ backgroundColor: color, width: `${percent}%` }}></span>
     </div>
   );
 };

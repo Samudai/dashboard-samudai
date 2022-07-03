@@ -7,6 +7,7 @@ import Porfolio from '@components/_groups_/Dashboard/Porfolio/Porfolio';
 import Skills from '@components/_groups_/Dashboard/Skills/Skills';
 import Bounty from '@components/_groups_/Dashboard/Bounty/Bounty';
 import ActiveProjects from '@components/_groups_/Dashboard/ActiveProjects/ActiveProjects';
+import Tasks from '@components/_groups_/Dashboard/Tasks/Tasks';
 
 const Dashboard = (props) => {
   return (
@@ -27,6 +28,7 @@ const Dashboard = (props) => {
               </div>
               <div className="page-dashboard__col">
                 <ActiveProjects />
+                <Tasks />
               </div>
             </div>
             <div className="page-dashboard__row page-dashboard__row_2"></div>

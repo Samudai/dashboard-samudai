@@ -5,8 +5,6 @@ import Progress from '@ui/Progress/Progress';
 const ActiveProjectsInfo = ({ members, tasks, done }) => {
   const percent = Math.floor((done / tasks) * 100);
 
-  console.log(done, tasks);
-
   return (
     <div className="active-projects-info">
       <h3 className="active-projects-info__title">Team Members</h3>
