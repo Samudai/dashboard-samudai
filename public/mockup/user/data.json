@@ -21,9 +21,5 @@
     "behance": "/#behance",
     "dribbble": "/#dribbble"
   },
-  "stack": {
-    "skills": ["Adobe illustrator", "Sketch", "Figma", "Photoshop", "Adobe Xd"],
-    "tech": ["Product Design", "Design Systems", "UI Design", "User Research", "User Flow"]
-  },
   "createdAt": 1651438800000
 }

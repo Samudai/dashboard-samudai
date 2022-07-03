@@ -1,0 +1,27 @@
+.pagination {
+  display: flex;
+  align-items: center;
+
+  .swiper-pagination-bullet {
+    margin: 0 4px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: $clr-black;
+
+    transition: $app-transition;
+    transition-property: width, border-radius, background, transform;
+
+    &-active {
+      width: 17px;
+      border-radius: 10px;
+      background-color: $clr-gray-dark;
+      cursor: initial;
+    }
+
+    &:not(.swiper-pagination-bullet-active):hover {
+      transition-duration: .4s;
+      transform: scale(1.5);
+    }
+  }
+}

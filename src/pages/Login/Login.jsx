@@ -15,7 +15,7 @@ const Login = (props) => {
     let uPass = prompt("Password");
 
     if(uLog.trim() === log && uPass.trim() === pass) {
-      dispatch(fetchUser());
+      fetchUser(dispatch);
     } else {
       alert("Not valid data");
       setAttempt(attempt + 1);
@@ -23,8 +23,8 @@ const Login = (props) => {
   }
 
   useEffect(() => {
-    setTimeout(tryLogin, 500);
-    // dispatch(fetchUser());
+    // setTimeout(tryLogin, 500);
+    fetchUser(dispatch);
   }, [attempt]);
 
   return null;

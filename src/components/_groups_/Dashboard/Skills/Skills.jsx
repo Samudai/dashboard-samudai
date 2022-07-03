@@ -16,7 +16,7 @@ const getIcon = (name) => {
 };
 
 const Skills = (props) => {
-  const { data: user } = useSelector(getUserState);
+  const { stack } = useSelector(getUserState);
 
   return (
     <Block className="dashboard-skills">
@@ -27,7 +27,7 @@ const Skills = (props) => {
         </button>
       </Block.Header>
       <Block.Scrollable className="dashboard-skills__tech" component="ul">
-        {user.stack.tech.map((skill, id) => {
+        {stack.tech.map((skill, id) => {
           const Icon = techIcons[id % techIcons.length];
           return (
             <li className="dashboard-skills__tech-item" key={skill}>
@@ -44,7 +44,7 @@ const Skills = (props) => {
         </li>
       </Block.Scrollable>
       <Block.Scrollable className="dashboard-skills__skills" component="ul">
-        {user.stack.skills.map((skill) => {
+        {stack.skills.map((skill) => {
           const Icon = getIcon(skill);
           if (!Icon) return null;
           return (

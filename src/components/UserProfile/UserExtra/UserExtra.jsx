@@ -8,7 +8,7 @@ import './UserExtra.scss';
 
 const UserExtra = ({ user }) => {
   const [currentTab, setCurrentTab] = useState(tabs[0]);
-  console.log(user);
+  
   return (
     <div className="user-extra">
       <div className="user-extra__box">

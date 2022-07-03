@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Design Project",
+    "tasks": 54,
+    "done": 26,
+    "hours": 150,
+    "members": [
+      "./mockup/img/user-1.png",
+      "./mockup/img/user-2.png",
+      "./mockup/img/user-3.png",
+      "./mockup/img/user-4.png",
+      "./mockup/img/user-1.png",
+      "./mockup/img/user-2.png",
+      "./mockup/img/user-3.png",
+      "./mockup/img/user-4.png",
+      "./mockup/img/user-1.png"
+    ]
+  },
+  {
+    "name": "Develop Project",
+    "tasks": 222,
+    "done": 154,
+    "hours": 1180,
+    "members": [
+      "./mockup/img/user-1.png",
+      "./mockup/img/user-2.png",
+      "./mockup/img/user-3.png"
+    ]
+  },
+  {
+    "name": "Animation Project",
+    "tasks": 504,
+    "done": 500,
+    "hours": 3751,
+    "members": [
+      "./mockup/img/user-1.png",
+      "./mockup/img/user-2.png",
+      "./mockup/img/user-3.png",
+      "./mockup/img/user-1.png",
+      "./mockup/img/user-2.png",
+      "./mockup/img/user-3.png"
+    ]
+  }
+]
