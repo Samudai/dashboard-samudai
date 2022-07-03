@@ -1,4 +1,4 @@
-import { parseISO, format } from 'date-fns';
+import moment from "moment";
 
 export function chartValueFomatter(number) {
   let value = (number / 1000).toFixed(1);
@@ -7,8 +7,7 @@ export function chartValueFomatter(number) {
 }
 
 export function chartDateFormatter(dateStr) {
-  let date = parseISO(dateStr);
-  return format(date, 'LLL d');
+  return moment(dateStr).format('MMM D')
 }
 
 export function getGradient(arrColors) {

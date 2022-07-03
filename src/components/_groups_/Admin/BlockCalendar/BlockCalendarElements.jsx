@@ -1,6 +1,6 @@
 import React from 'react';
 import cn from 'classnames';
-import * as dataFns from 'date-fns';
+import moment from 'moment';
 import ArrowLeft from '@ui/SVG/ArrowLeft';
 import { getDayFromMonday, tryRandomInt } from '@/scripts/utils';
 import PlusIcon from '@ui/SVG/PlusIcon';
@@ -32,7 +32,7 @@ export const CalendarTitle = ({ day, name, data }) => {
 };
 
 export const CalendarCell = ({ date, formattedDay, data, setData, isOtherMonth, ...props }) => {
-  let sameDate = data.find((d) => dataFns.isSameDay(new Date(d.date), date));
+  let sameDate = data.find((d) => moment(d.date).isSame(date))
   const onClick = () => {
     if (sameDate) return null;
 

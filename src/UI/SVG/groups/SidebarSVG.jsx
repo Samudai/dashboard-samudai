@@ -199,9 +199,9 @@ const SidebarSVG = ({ icon, ...svgProps }) => {
           />
         </svg>
       );
+      default: return null;
   }
 
-  return null;
 };
 
 export default SidebarSVG;

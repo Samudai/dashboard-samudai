@@ -8,10 +8,22 @@
   "education": "Stanford University",
   "langs": ["English", "Spanish"],
   "about": "I live in any area that drives experience — whether it’s initial exploration, critically refining user flows and functionality, or polishing the visuals. I help businesses develop their product and iterate quickly to deliver meaningful, successful results.",
-  "private": true,
+  "private": false,
   "openForJobs": true,
   "balance": {
     "btc": 0.58966452
+  },
+  "socials": {
+    "twitter": "/#twitter",
+    "discord": "/#discord",
+    "linkedin": "/#linkedin",
+    "github": "/#github",
+    "behance": "/#behance",
+    "dribbble": "/#dribbble"
+  },
+  "stack": {
+    "skills": ["Adobe illustrator", "Sketch", "Figma", "Photoshop", "Adobe Xd"],
+    "tech": ["Product Design", "Design Systems", "UI Design", "User Research", "User Flow"]
   },
   "createdAt": 1651438800000
 }

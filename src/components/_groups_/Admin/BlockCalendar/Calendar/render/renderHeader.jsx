@@ -1,5 +1,5 @@
 import React from 'react';
-import * as dateFns from 'date-fns';
+import moment from 'moment';
 import { isFunction } from '../utils';
 
 export const renderHeader = ({
@@ -10,10 +10,10 @@ export const renderHeader = ({
   setCurrentMonth,
   onChangeMonth,
 }) => {
-  const formattedDate = dateFns.format(currentMonth, 'MMM yyyy');
+  const formattedDate = moment(currentMonth).format('MMM Y');
 
   const onPrev = () => {
-    let prevMonth = dateFns.subMonths(currentMonth, 1);
+    let prevMonth = moment(currentMonth).subtract(1, 'M')
     setCurrentMonth(prevMonth);
 
     if (isFunction(onChangeMonth)) {
@@ -22,7 +22,7 @@ export const renderHeader = ({
   };
 
   const onNext = () => {
-    let nextMonth = dateFns.addMonths(currentMonth, 1);
+    let nextMonth = moment(currentMonth).add(1, 'M');
     setCurrentMonth(nextMonth);
 
     if (isFunction(onChangeMonth)) {

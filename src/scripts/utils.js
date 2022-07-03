@@ -1,4 +1,3 @@
-import * as dateFns from 'date-fns';
 import moment from 'moment';
 
 export function tryRandomInt(min, max) {
@@ -25,8 +24,8 @@ export function getActiveWeek(dates, month) {
   let weeks = [];
 
   dates.forEach(({ date }) => {
-    date = new Date(date);
-    let isSameMonth = dateFns.isSameYear(date, month) && dateFns.isSameMonth(date, month);
+    let momentDate = moment(date);
+    let isSameMonth = momentDate.isSame(month, 'year') && momentDate.isSame(month, 'M');
 
     if (isSameMonth) {
       let dayWeek = getDayFromMonday(date);

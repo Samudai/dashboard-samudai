@@ -1,5 +1,4 @@
 import React from 'react';
-import './EducationIcon.scss';
 
 const EducationIcon = (props) => {
   return (

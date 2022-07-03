@@ -24,7 +24,7 @@ const Routing = ({}) => {
       <Route path={routes.dashboard} element={<Dashboard />} />
       <Route path={routes.jobsBoard} element={<span style={{ color: '#fff' }}>Jobs Board</span>} />
       <Route path={routes.team} element={<span style={{ color: '#fff' }}>Team</span>} />
-      <Route path="*" element={<Navigate to={routes.admin} />} />
+      <Route path="*" element={<Navigate to={routes.dashboard} />} />
     </Routes>
   );
 };

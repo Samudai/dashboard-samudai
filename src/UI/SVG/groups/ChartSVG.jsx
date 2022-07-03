@@ -273,8 +273,8 @@ const ChartSVG = ({ icon, strokeColor, ...props }) => {
           />
         </svg>
       );
+    default: return null;
   }
-  return null;
 };
 
 export default ChartSVG;

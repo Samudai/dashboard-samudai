@@ -3,9 +3,47 @@
 
 .page-dashboard {
   display: flex;
+
+  .header__container {
+    max-width: 960px;
+  }
+}
+.page-dashboard__container {
+  max-width: 960px;
 }
 .page-dashboard__profile {
+  .user-profile {
+    position: sticky;
+    top: 0;
+    left: 0;
+  }
 }
 .page-dashboard__content {
   flex-grow: 1;
+  padding-bottom: 96px;
+}
+.page-dashboard__table {
+  padding-top: 60px;
+}
+.page-dashboard__row {
+  display: flex;
+  justify-content: space-between;
+}
+.page-dashboard__row_1 {
+  .page-dashboard__col:first-child {
+    width: 40%;
+  }
+  .page-dashboard__col:last-child {
+    width: 51.5%;
+  }
+}
+.page-dashboard__row_2 {
+}
+.page-dashboard__row_3 {
+  .page-dashboard__col:first-child {
+    width: 51.94%;
+  }
+  .page-dashboard__col:last-child {
+    width: 41.5%;
+  }
 }

@@ -1,7 +1,8 @@
 import React from 'react';
 import moment from 'moment';
-
-window.moment = moment
+import SidebarSvg, { sidebarSvgIcons } from '@ui/SVG/groups/SidebarSVG';
+import EducationIcon from '@ui/SVG/EducationIcon';
+import LangIcon from '@ui/SVG/LangIcon';
 
 const UserExtraDetails = ({ createdAt, education, langs }) => {
   const date = moment(createdAt);
@@ -11,21 +12,27 @@ const UserExtraDetails = ({ createdAt, education, langs }) => {
   return (
     <ul className="user-details__list">
       <li className="user-details__item">
-        <div className="user-details__icon"></div>
+        <div className="user-details__icon">
+          <SidebarSvg icon={sidebarSvgIcons.dashboard} className="user-details__icon_dashboard" />
+        </div>
         <div className="user-details__info">
-          <h4></h4>
+          <h4>Join Date</h4>
           <p>{dateFromNow}, on {dateFormatted}</p>
         </div>
       </li>
       <li className="user-details__item">
-        <div className="user-details__icon"></div>
+        <div className="user-details__icon">
+          <EducationIcon className="user-details__icon_education" />
+        </div>
         <div className="user-details__info">
-          <h4></h4>
+          <h4>Education</h4>
           <p>{education}</p>
         </div>
       </li>
       <li className="user-details__item">
-        <div className="user-details__icon"></div>
+        <div className="user-details__icon">
+          <LangIcon className="user-details__icon_langs" />
+        </div>
         <div className="user-details__info">
           <h4>Languages</h4>
           <p>{langs.join(", ")}</p>

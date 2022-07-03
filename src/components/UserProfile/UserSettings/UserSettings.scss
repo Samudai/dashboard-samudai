@@ -1,0 +1,23 @@
+@import '@styles/mixins.scss';
+@import '@styles/vars.scss';
+
+.user-settings {
+}
+.user-settings__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  + .user-settings__item {
+    margin-top: 14px;
+  }
+
+  &.active .user-settings__name {
+    color: $clr-green;
+    transition: color $app-transition;
+  }
+}
+.user-settings__name {
+  font: 600 14px/1.43 $lato;
+  color: $clr-white;
+}

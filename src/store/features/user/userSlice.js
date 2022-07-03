@@ -1,8 +1,8 @@
-import { createSlice } from "@reduxjs/toolkit";
-import { fetchUser } from "./userAsync";
+import { createSlice } from '@reduxjs/toolkit';
+import { fetchUser } from './userAsync';
 
 export const userSlice = createSlice({
-  name: "user",
+  name: 'user',
   initialState: {
     data: null,
     isAuth: false,
@@ -15,6 +15,12 @@ export const userSlice = createSlice({
     userLogout(state) {
       state.data = {};
       state.isAuth = false;
+    },
+    userToggleJobs(state) {
+      state.data.openForJobs = !state.data.openForJobs;
+    },
+    userTogglePrivate(state) {
+      state.data.private = !state.data.private;
     }
   },
   extraReducers: {
@@ -25,9 +31,9 @@ export const userSlice = createSlice({
     [fetchUser.rejected]: (state) => {
       state.data = null;
       state.isAuth = false;
-    }
-  }
+    },
+  },
 });
 
-export const { userLogin, userLogout } = userSlice.actions;
+export const { userLogin, userLogout, userToggleJobs, userTogglePrivate } = userSlice.actions;
 export default userSlice.reducer;

@@ -1,7 +1,11 @@
 import React from 'react';
+import './Dashboard.scss';
 import UserProfile from '@components/UserProfile/UserProfile';
 import Header from '@components/Header/Header';
-import './Dashboard.scss';
+import EarnedBadges from '@components/_groups_/Dashboard/EarnedBadges/EarnedBadges';
+import Porfolio from '@components/_groups_/Dashboard/Porfolio/Porfolio';
+import Skills from '@components/_groups_/Dashboard/Skills/Skills';
+import Bounty from '@components/_groups_/Dashboard/Bounty/Bounty';
 
 const Dashboard = (props) => {
   return (
@@ -11,20 +15,27 @@ const Dashboard = (props) => {
       </div>
       <div className="page-dashboard__content">
         <Header hello />
-        <div className="page-dashboard__table">
-          <div className="page-dashboard__row">
-            <div className="page-dashboard__col"></div>
-            <div className="page-dashboard__col"></div>
-          </div>
-          <div className="page-dashboard__row"></div>
-          <div className="page-dashboard__row">
-            <div className="page-dashboard__col"></div>
-            <div className="page-dashboard__col"></div>
+        <div className="container page-dashboard__container">
+          <div className="page-dashboard__table">
+            <div className="page-dashboard__row page-dashboard__row_1">
+              <div className="page-dashboard__col">
+                <EarnedBadges />
+                <Porfolio />
+                <Skills />
+                <Bounty />
+              </div>
+              <div className="page-dashboard__col"></div>
+            </div>
+            <div className="page-dashboard__row page-dashboard__row_2"></div>
+            <div className="page-dashboard__row page-dashboard__row_3">
+              <div className="page-dashboard__col"></div>
+              <div className="page-dashboard__col"></div>
+            </div>
           </div>
         </div>
       </div>
     </div>
   );
-}
+};
 
 export default Dashboard;

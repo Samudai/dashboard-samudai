@@ -1,0 +1,32 @@
+@import '@styles/mixins.scss';
+@import '@styles/vars.scss';
+
+.dashboard-portfolio {
+  margin-top: 43px;
+  border-radius: 0;
+  background: transparent;
+}
+.dashboard-portfolio__content {
+  margin-top: 32px;
+}
+.dashboard-portfolio__list {
+  display: flex;
+  margin: 0 -11.5px;
+}
+.dashboard-portfolio__item {
+  margin: 0 11.5px;
+  a {
+    width: 36px;
+    height: 36px;
+
+    svg {
+      width: 100%;
+      .svg-fill {
+        fill: $clr-white;
+      }
+      .svg-back {
+        fill: $clr-black;
+      }
+    }
+  }
+}
