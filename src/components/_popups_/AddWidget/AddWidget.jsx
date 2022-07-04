@@ -20,8 +20,8 @@ const AddWidget = ({ className }) => {
   };
 
   const onClickOutside = ({ target }) => {
-    let isCurrentPopup = target.closest('.addwidget');
-    let isOpenButton = target.closest('.page-admin__widget-btn');
+    let isCurrentPopup = target.closest('#addwidget-popup');
+    let isOpenButton = target.closest('#addwidget-btn');
     if (!isCurrentPopup && !isOpenButton && isAddWidget) {
       dispatch(toggleAddWidget(false));
     }
@@ -41,7 +41,7 @@ const AddWidget = ({ className }) => {
       mountOnEnter
       unmountOnExit
     >
-      <div className={cn('addwidget', className)}>
+      <div id="addwidget-popup" className={cn('addwidget', className)}>
         <ul className="addwidget__list">
           {getPopupWidgets(widgets).map((widget) => (
             <li

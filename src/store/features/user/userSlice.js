@@ -1,5 +1,12 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { fetchData, fetchStack, fetchProjects, fetchTasks, fetchJobs } from './userAsync';
+import {
+  fetchData,
+  fetchStack,
+  fetchProjects,
+  fetchTasks,
+  fetchJobs,
+  fetchDaos,
+} from './userAsync';
 
 export const userSlice = createSlice({
   name: 'user',
@@ -9,6 +16,7 @@ export const userSlice = createSlice({
     projects: null,
     tasks: null,
     jobs: null,
+    daos: null,
     isAuth: false,
   },
   reducers: {
@@ -18,6 +26,7 @@ export const userSlice = createSlice({
       state.projects = null;
       state.tasks = null;
       state.jobs = null;
+      state.daos = null;
       state.isAuth = false;
     },
     userToggleJobs(state) {
@@ -44,6 +53,9 @@ export const userSlice = createSlice({
     [fetchJobs.fulfilled]: (state, { payload }) => {
       state.jobs = payload;
     },
+    [fetchDaos.fulfilled]: (state, { payload }) => {
+      state.daos = payload;
+    },
     [fetchData.rejected]: (state) => {
       state.data = null;
       state.isAuth = false;
@@ -59,7 +71,10 @@ export const userSlice = createSlice({
     },
     [fetchJobs.rejected]: (state) => {
       state.jobs = null;
-    }
+    },
+    [fetchDaos.rejected]: (state) => {
+      state.daos = null;
+    },
   },
 });
 

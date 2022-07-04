@@ -48,7 +48,11 @@ const Admin = ({}) => {
           <RouteHeader className="page-admin__header" title="DAO1 Activity Dashboard">
             <div className="page-admin__header-right">
               <div className="page-admin__widget">
-                <Button className="page-admin__widget-btn" onClick={onClickWidgetBtn}>
+                <Button
+                  id="addwidget-btn"
+                  className="page-admin__widget-btn"
+                  onClick={onClickWidgetBtn}
+                >
                   <PlusIcon />
                   Add Widget
                 </Button>

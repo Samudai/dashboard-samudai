@@ -22,14 +22,19 @@ const ProjectsSVG = ({ icon, strokeColor, ...props }) => {
             <circle cx="23.5" cy="23.75" r="21.75" stroke="#6A7177" strokeWidth="1.5" />
             <path
               d="M43.0932 13.7223C45.4742 18.6296 46.0687 24.2009 44.7679 29.4163C43.467 34.6318 40.3578 39.1424 36.0094 42.1225C31.6611 45.1026 26.3645 46.3527 21.0893 45.6441C15.8141 44.9355 10.9132 42.3155 7.28385 38.2637"
-              className="svg-half-circle"
+              className="svg-stroke"
               stroke={strokeColor}
               strokeWidth="3"
             />
             <rect x="15" y="16.25" width="16" height="16" fill="url(#pattern0)" />
           </g>
           <defs>
-            <pattern id="pattern0" patternContentUnits="objectBoundingBox" width="1" height="1">
+            <pattern
+              id="pattern0"
+              patternContentUnits="objectBoundingBox"
+              width="1"
+              height="1"
+            >
               <use xlinkHref="#image0_627_12096" transform="scale(0.00625)" />
             </pattern>
             <clipPath id="clip0_627_12096">
@@ -57,14 +62,19 @@ const ProjectsSVG = ({ icon, strokeColor, ...props }) => {
             <circle cx="24.5" cy="23.75" r="21.75" stroke="#6A7177" strokeWidth="1.5" />
             <path
               d="M43.7637 35.1412C40.5178 39.6933 35.8223 42.9821 30.5369 44.4055C25.2514 45.8289 19.7295 45.2916 14.9821 42.8921C10.2347 40.4926 6.57936 36.3914 4.68528 31.3392C2.79119 26.2871 2.78506 20.622 4.66803 15.381"
-              className="svg-half-circle"
+              className="svg-stroke"
               stroke={strokeColor}
               strokeWidth="3"
             />
             <rect x="15" y="12" width="23" height="23" fill="url(#pattern0)" />
           </g>
           <defs>
-            <pattern id="pattern0" patternContentUnits="objectBoundingBox" width="1" height="1">
+            <pattern
+              id="pattern0"
+              patternContentUnits="objectBoundingBox"
+              width="1"
+              height="1"
+            >
               <use xlinkHref="#image0_627_12100" transform="scale(0.00625)" />
             </pattern>
             <clipPath id="clip0_627_12100">
@@ -92,14 +102,19 @@ const ProjectsSVG = ({ icon, strokeColor, ...props }) => {
             <circle cx="24.5" cy="23.5" r="21.75" stroke="#6A7177" strokeWidth="1.5" />
             <path
               d="M39.7598 38.6076C35.7439 42.2986 30.5786 44.4694 25.2093 44.7225C19.8401 44.9756 14.6261 43.294 10.522 39.9857C6.41781 36.6774 3.69803 31.9637 2.86052 26.7074C2.02302 21.4511 3.12382 16.004 5.96141 11.3632"
-              className="svg-half-circle"
+              className="svg-stroke"
               stroke={strokeColor}
               strokeWidth="3"
             />
             <rect x="15" y="14" width="16" height="16" fill="url(#pattern0)" />
           </g>
           <defs>
-            <pattern id="pattern0" patternContentUnits="objectBoundingBox" width="1" height="1">
+            <pattern
+              id="pattern0"
+              patternContentUnits="objectBoundingBox"
+              width="1"
+              height="1"
+            >
               <use xlinkHref="#image0_627_12104" transform="scale(0.00625)" />
             </pattern>
             <clipPath id="clip0_627_12104">
@@ -127,14 +142,19 @@ const ProjectsSVG = ({ icon, strokeColor, ...props }) => {
             <circle cx="24.5" cy="24.75" r="21.75" stroke="#6A7177" strokeWidth="1.5" />
             <path
               d="M7.25861 38.4996C4.07192 34.0729 2.53156 28.6858 2.91952 23.3246C3.30747 17.9634 5.5978 12.9867 9.3712 9.30564C13.1446 5.62454 18.1486 3.4853 23.4672 3.27954C28.7858 3.07378 34.0632 4.81527 38.3331 8.18519"
-              className="svg-half-circle"
+              className="svg-stroke"
               stroke={strokeColor}
               strokeWidth="3"
             />
             <rect x="11" y="12" width="26" height="26" fill="url(#pattern0)" />
           </g>
           <defs>
-            <pattern id="pattern0" patternContentUnits="objectBoundingBox" width="1" height="1">
+            <pattern
+              id="pattern0"
+              patternContentUnits="objectBoundingBox"
+              width="1"
+              height="1"
+            >
               <use xlinkHref="#image0_627_12108" transform="scale(0.00625)" />
             </pattern>
             <clipPath id="clip0_627_12108">
@@ -149,9 +169,9 @@ const ProjectsSVG = ({ icon, strokeColor, ...props }) => {
           </defs>
         </svg>
       );
+    default:
+      return null;
   }
-
-  return null;
 };
 
 export default ProjectsSVG;

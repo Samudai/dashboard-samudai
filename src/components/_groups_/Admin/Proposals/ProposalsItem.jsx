@@ -2,12 +2,8 @@ import React from 'react';
 import cn from 'classnames';
 import ArrowDownIcon from '@ui/SVG/ArrowDownIcon';
 import Progress from '@ui/Progress/Progress';
-import constantColor from '@/constants/color.json';
 
-const ProposalsItem = ({
-  idx, img, action, votesFor, 
-  votesAgainst, status
-}) => {
+const ProposalsItem = ({ idx, img, action, votesFor, votesAgainst, status }) => {
   return (
     <li className="proposals-item" key={idx}>
       <div className="proposals-item__col proposals-item__col-info">
@@ -16,22 +12,20 @@ const ProposalsItem = ({
       </div>
       <div className="proposals-item__col proposals-item__col-progress">
         <div className="proposals-item__progress proposals-item__progress_for">
-          <Progress 
-            color={constantColor.green}
-            percent={(votesFor / ((votesFor + votesAgainst) || 1) * 100) + "%"}
-          />
-          <p><strong>{votesFor}</strong> votes for</p>
+          <Progress percent={(votesFor / (votesFor + votesAgainst || 1)) * 100} />
+          <p>
+            <strong>{votesFor}</strong> votes for
+          </p>
         </div>
         <div className="proposals-item__progress proposals-item__progress_against">
-          <Progress 
-            color={constantColor.orange}
-            percent={(votesAgainst / ((votesFor + votesAgainst) || 1) * 100) + "%"}
-          />
-          <p><strong>{votesAgainst}</strong> votes against</p>
+          <Progress percent={(votesAgainst / (votesFor + votesAgainst || 1)) * 100} />
+          <p>
+            <strong>{votesAgainst}</strong> votes against
+          </p>
         </div>
       </div>
       <div className="proposals-item__col proposals-item__col-status">
-        <div className={cn("proposals-item__status", status)}>{status}</div>
+        <div className={cn('proposals-item__status', status)}>{status}</div>
       </div>
       <div className="proposals-item__col proposals-item__col-controls">
         <button className="proposals-item__btn">
@@ -43,6 +37,6 @@ const ProposalsItem = ({
       </div>
     </li>
   );
-}
+};
 
 export default ProposalsItem;

@@ -92,24 +92,40 @@
   position: relative;
   flex-shrink: 0;
 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
   button {
     width: 24px;
     height: 24px;
+    transition: filter $app-transition;
 
     svg {
       max-width: 100%;
       width: 100%;
 
       .svg-stroke {
-        stroke: #52585E;
-        transition: $app-transition;
-        transition-property: stroke;
+        stroke: $clr-gray-dark;
+      }
+      .svg-fill {
+        fill: $clr-gray-dark;
       }
     }
 
     &:hover svg .svg-stroke {
       stroke: #909090;
     }
+  }
+
+  &.vertical {
+    svg {
+      max-width: 5px;
+    }
+  }
+
+  &:hover {
+    filter: brightness(1.2);
   }
 }
 /* 

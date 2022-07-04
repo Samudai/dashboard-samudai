@@ -1,12 +1,12 @@
-import DetailIcon from '@ui/SVG/DetailIcon';
+import DotsIcon from '@ui/SVG/DotsIcon';
 import cn from 'classnames';
 import React from 'react';
 
-const BlockDetail = ({ className, button, ...props }) => {
+const BlockDetail = ({ className, button, type, ...props }) => {
   return (
-    <div className={cn('block-detail', className)}>
+    <div className={cn('block-detail', type, className)}>
       <button {...props}>
-        <DetailIcon />
+        <DotsIcon type={type} />
       </button>
     </div>
   );

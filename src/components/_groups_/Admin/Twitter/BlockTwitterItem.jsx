@@ -1,7 +1,7 @@
 import React from 'react';
 import PostsSVG, { postsSvgIcons } from '@ui/SVG/groups/PostsSVG';
 import SocialsSVG, { socialsSvgIcon } from '@ui/SVG/groups/SocialsSVG';
-import ConfirmIcon from '@ui/SVG/ConfirmIcon';
+import VerifyIcon from '@ui/SVG/VerifyIcon';
 import { NavLink } from 'react-router-dom';
 
 const BlockTwitterItem = ({
@@ -12,23 +12,22 @@ const BlockTwitterItem = ({
   links,
   hashTags,
   date,
-  confirmed,
+  verified,
   comments,
   shared,
   likes,
-  color,
 }) => {
   return (
     <li className="block-twitter-item" key={idx}>
       <div className="block-twitter-item__wrapper">
         <header className="block-twitter-item__header">
           <div className="block-twitter-item__img">
-            <img className="img-cover" src={img} alt="user" /> 
+            <img className="img-cover" src={img} alt="user" />
           </div>
           <div className="block-twitter-item__user">
             <h4 className="block-twitter-item__name">
               <span>{name}</span>
-              {confirmed && <ConfirmIcon />}
+              {verified && <VerifyIcon />}
             </h4>
             <span className="block-twitter-item__id">@{idx}</span>
           </div>

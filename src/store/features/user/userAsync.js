@@ -21,15 +21,21 @@ export const fetchTasks = createAsyncThunk('user/fetchTasks', async (id) => {
   return data;
 });
 
-export const fetchJobs = createAsyncThunk('user/fetchJobs', async ({_limit = 2}) => {
+export const fetchJobs = createAsyncThunk('user/fetchJobs', async ({ _limit = 2 }) => {
   const { data } = await $get('./mockup/jobs.json');
   return data.slice(0, _limit);
-})
+});
 
-export const fetchUser = (dispatch, id = 0) => {
-  dispatch(fetchData(id));
-  dispatch(fetchStack(id));
-  dispatch(fetchProjects(id));
-  dispatch(fetchTasks(id));
+export const fetchDaos = createAsyncThunk('user/fetchDaos', async (id) => {
+  const { data } = await $get('./mockup/user/favoriteDao.json');
+  return data;
+});
+
+export const fetchUser = (dispatch) => {
+  dispatch(fetchData());
+  dispatch(fetchStack());
+  dispatch(fetchProjects());
+  dispatch(fetchTasks());
   dispatch(fetchJobs({ _limit: 2 }));
+  dispatch(fetchDaos());
 };

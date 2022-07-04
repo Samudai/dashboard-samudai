@@ -82,18 +82,37 @@
 .projects-item__name {
   margin-left: 12px;
 }
-.projects-item__date {}
+.projects-item__date {
+}
 .projects-item__number {
   margin-right: 3px;
 }
 .projects-item__progress {
   max-width: 138px;
 }
+// Mod
+.projects-item {
+  $colors: $clr-lavender, $clr-green, $clr-blue, $clr-yellow, $clr-orange;
+  $len: length($colors);
 
+  @for $i from 1 through $len {
+    $color: nth($colors, $i);
+    &:nth-child(#{$len}n + #{$i}) {
+      .projects-item__svg .svg-stroke {
+        stroke: $color;
+      }
+      .projects-item__progress .progress-line {
+        background: $color;
+      }
+    }
+  }
+}
+
+// Small
 .projects.small {
   padding: 28px 24px 0 28px;
   border-radius: 25px;
-  .projects__list { 
+  .projects__list {
     max-height: 245px;
     margin-top: 15px;
     padding-bottom: 15px;

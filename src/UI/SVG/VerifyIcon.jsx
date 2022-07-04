@@ -1,7 +1,7 @@
 import React from 'react';
 import colors from '@/constants/color.json';
 
-const ConfirmIcon = ({ strokeColor, ...props }) => {
+const VerifyIcon = ({ strokeColor, ...props }) => {
   return (
     <svg viewBox="0 0 16 16" fill="none" {...props} xmlns="http://www.w3.org/2000/svg">
       <path
@@ -20,4 +20,4 @@ const ConfirmIcon = ({ strokeColor, ...props }) => {
   );
 };
 
-export default ConfirmIcon;
+export default VerifyIcon;
