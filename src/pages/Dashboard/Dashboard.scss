@@ -3,6 +3,7 @@
 
 .page-dashboard {
   display: flex;
+  
   .header__container {
     max-width: 960px;
   }
@@ -11,6 +12,7 @@
   max-width: 960px;
 }
 .page-dashboard__profile {
+  width: 320px;
   .user-profile {
     position: sticky;
     top: 0;
@@ -18,7 +20,8 @@
   }
 }
 .page-dashboard__content {
-  flex-grow: 1;
+  max-width: calc(100% - 320px);
+  width: 100%;
   padding-bottom: 96px;
 }
 .page-dashboard__table {

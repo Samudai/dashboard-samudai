@@ -1,0 +1,305 @@
+@import '@styles/mixins.scss';
+@import '@styles/vars.scss';
+
+.meeting-calendar {
+  border-radius: 0;
+  background: none;
+}
+
+.calendar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.meeting-calendar__day-btn {
+  min-width: 124px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+// Calendar header
+.calendar-header {
+  display: flex;
+  align-items: center;
+  padding-bottom: 15px;
+}
+
+.meeting-calendar__title {
+  display: flex;
+  align-items: center;
+
+  &-day {
+    padding: 4px 16px;
+    border-radius: 16px;
+  }
+  &-circle {
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-left: 8px;
+  }
+}
+
+// Header
+.meeting-calendar__header-label {
+  padding: 0 24px;
+  font: 400 20px/0.88 $lato;
+  color: $clr-gray-dark;
+
+  span {
+    color: $clr-white;
+    margin-right: 8px;
+  }
+}
+.meeting-calendar__header-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid $clr-gray-dark;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    max-width: 25%;
+    max-height: 50%;
+    width: 100%;
+
+    .svg-stroke {
+      stroke: $clr-white;
+    }
+  }
+
+  &_next {
+    transform: scaleX(-1);
+  }
+}
+
+// Calendar body
+.calendar-body {
+  max-width: 100%;
+  max-height: 280px;
+  overflow: auto;
+  padding-bottom: 20px;
+
+  &::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-corner {
+    display: none;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    width: 8px;
+    height: 8px;
+    border-radius: 8px;
+
+    &:hover {
+      background: rgba(#fff, 0.25);
+    }
+  }
+}
+// Row
+.calendar-row {
+  display: flex;
+
+  &-title {
+    position: relative;
+    padding-bottom: 19.5px;
+    width: max-content;
+    margin-bottom: 17px;
+
+    &:after {
+      content: '';
+      display: block;
+      width: 100%;
+      height: 1px;
+      background: $clr-black;
+      position: absolute;
+      left: 0;
+      bottom: 0;
+    }
+  }
+}
+// Cell
+.calendar-cell {
+  margin: 8px 2px 0;
+  height: auto;
+
+  &-title {
+    padding-left: 4.5px;
+    min-width: 124px;
+    font: 400 16px/1.09 $lato;
+    color: $clr-gray-dark;
+  }
+}
+
+.calendar-cell:not(.calendar-cell-title) {
+  .meeting-calendar__day-btn {
+    &-inner {
+      background: $clr-black;
+    }
+
+    &.active {
+      .meeting-calendar__day-btn-inner {
+        background: $clr-green;
+      }
+    }
+  }
+}
+
+.calendar-cell-day {
+  $hoverTransition: 0.1s ease-in-out;
+  .meeting-calendar__day-btn {
+    min-height: 95px;
+    padding: 4px 4.5px;
+    border-radius: 12px;
+    transition: outline $hoverTransition;
+
+    &-inner {
+      padding: 14px 17px 11px;
+      border-radius: inherit;
+      width: 100%;
+      flex-grow: 1;
+      position: relative;
+
+      text-align: left;
+
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      transition: background $hoverTransition;
+    }
+
+    &-day {
+      font: 700 20px/1 $lato;
+      color: $clr-gray-dark;
+      margin-bottom: 15px;
+      position: relative;
+      z-index: 2;
+    }
+
+    &-meeting {
+      margin-top: auto;
+      font: 400 14px/1.14 $lato;
+      color: #48ad5e;
+      position: relative;
+      z-index: 2;
+
+      display: flex;
+      align-items: center;
+
+      &::before {
+        content: '';
+        display: block;
+        width: 6px;
+        height: 6px;
+        background: #48ad5e;
+        border-radius: 50%;
+        flex-shrink: 0;
+        margin-right: 8px;
+      }
+    }
+
+    &-plus {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      max-width: 20.9%;
+      width: 100%;
+      transform: translate(-50%, -50%);
+      transition: $hoverTransition;
+      transition-property: opacity, visibility;
+      opacity: 0;
+      visibility: hidden;
+      z-index: 4;
+
+      .svg-stroke {
+        stroke: #a772da;
+      }
+    }
+  }
+}
+
+.calendar-cell-day:hover {
+  .meeting-calendar__day-btn:not(.active) {
+    outline: 2px dashed #a772da;
+    .meeting-calendar__day-btn-inner {
+      background: #f9f2ff;
+      .meeting-calendar__day-btn-plus {
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+  }
+}
+
+// Small
+.meeting-calendar.small {
+  .calendar-body {
+    max-height: none;
+    padding-bottom: 15px;
+    width: 100%;
+  }
+  .calendar-row {
+    justify-content: space-between;
+  }
+  .calendar-row-title {
+    width: 100%;
+    padding-bottom: 0;
+    margin-bottom: 6px;
+    &:after {
+      display: none;
+    }
+  }
+  .meeting-calendar__title-day {
+    padding: 0;
+    background: none !important;
+  }
+  .meeting-calendar__title-circle {
+    display: none;
+  }
+  .meeting-calendar__day-btn,
+  .calendar-cell-title {
+    min-height: auto;
+    min-width: auto;
+    width: 36px;
+    height: 36px;
+    padding: 3px;
+    border-radius: 8px;
+  }
+  .calendar-cell-title {
+    height: auto;
+  }
+  .meeting-calendar__day-btn-inner {
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+  }
+  .calendar-cell-day {
+    .meeting-calendar__day-btn-day {
+      margin: 0;
+      font-size: 17px;
+    }
+    .meeting-calendar__day-btn-meeting {
+      display: none;
+    }
+    &:hover {
+      .meeting-calendar__day-btn:not(.active) {
+        .meeting-calendar__day-btn-inner {
+          .meeting-calendar__day-btn-plus {
+            opacity: 0;
+          }
+        }
+      }
+    }
+  }
+}

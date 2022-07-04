@@ -8,6 +8,7 @@ import Skills from '@components/_groups_/Dashboard/Skills/Skills';
 import Bounty from '@components/_groups_/Dashboard/Bounty/Bounty';
 import ActiveProjects from '@components/_groups_/Dashboard/ActiveProjects/ActiveProjects';
 import Tasks from '@components/_groups_/Dashboard/Tasks/Tasks';
+import BlockCalendar from '@components/_groups_/Admin/BlockCalendar/BlockCalendar';
 
 const Dashboard = (props) => {
   return (
@@ -31,7 +32,8 @@ const Dashboard = (props) => {
                 <Tasks />
               </div>
             </div>
-            <div className="page-dashboard__row page-dashboard__row_2"></div>
+            <div className="page-dashboard__row page-dashboard__row_2">
+            </div>
             <div className="page-dashboard__row page-dashboard__row_3">
               <div className="page-dashboard__col"></div>
               <div className="page-dashboard__col"></div>
