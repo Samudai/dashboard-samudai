@@ -1,8 +1,8 @@
 import React from 'react';
 import cn from 'classnames';
 import { useDispatch } from 'react-redux';
-import { sidebarSvgIcons } from '@ui/SVG/groups/SidebarSVG';
 import { toggleSidebar } from '@/store/features/app/appSlice';
+import SidebarIcons from '@ui/SVG/sidebar';
 import routes from '@/router/routes';
 import RouteLink from '@ui/RouteLink';
 import './SidebarOverview.scss';
@@ -18,26 +18,26 @@ const SidebarOverview = ({ mini }) => {
         <RouteLink
           onClick={onClick}
           to={routes.dashboard}
-          icon={sidebarSvgIcons.dashboard}
-          title="Dashboard" /* Prettier Next Line */
+          icon={SidebarIcons.Dashboard}
+          title="Dashboard"
         />
         <RouteLink
           onClick={onClick}
           to={routes.admin}
-          icon={sidebarSvgIcons.projectBoard}
+          icon={SidebarIcons.ProjectBoard}
           amount={2}
           title="Project Board"
         />
         <RouteLink
           onClick={onClick}
           to={routes.jobsBoard}
-          icon={sidebarSvgIcons.jobsBoard}
-          title="Jobs Boards" /* Prettier Next Line */
+          icon={SidebarIcons.JobsBoard}
+          title="Jobs Boards"
         />
         <RouteLink
           onClick={onClick}
           to={routes.team}
-          icon={sidebarSvgIcons.team}
+          icon={SidebarIcons.Team}
           amount={55}
           title="Team"
           amountSmall

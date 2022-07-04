@@ -5,20 +5,13 @@ import Github from './Github';
 import Behance from './Behance';
 import Dribbble from './Dribbble';
 
-export const socialTypes = {
-  twitter: "twitter",
-  discord: "discord",
-  linkedIn: "linkedin",
-  github: "github",
-  behance: "behance",
-  dribbble: "dribbble"
-};
+const SocialIcons = Object.assign(() => null, {
+  Twitter,
+  Discord,
+  LinkedIn,
+  Github,
+  Behance,
+  Dribbble,
+});
 
-export const socialIcons = {
-  [socialTypes.twitter]: Twitter,
-  [socialTypes.discord]: Discord,
-  [socialTypes.linkedIn]: LinkedIn,
-  [socialTypes.github]: Github,
-  [socialTypes.behance]: Behance,
-  [socialTypes.dribbble]: Dribbble,
-};
+export default SocialIcons;

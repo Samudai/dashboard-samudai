@@ -6,7 +6,7 @@
       "start_date": "May 6, 2022",
       "end_date": "June 19, 2022",
       "progress": 48,
-      "icon": "upod"
+      "icon": "./mockup/img/tasks/heart.png"
     },
     {
       "idx": 1,
@@ -14,7 +14,7 @@
       "start_date": "May 6, 2022",
       "end_date": "June 19, 2022",
       "progress": 68,
-      "icon": "user_flow"
+      "icon": "./mockup/img/tasks/runner.png"
     },
     {
       "idx": 2,
@@ -22,7 +22,7 @@
       "start_date": "May 6, 2022",
       "end_date": "June 19, 2022",
       "progress": 20,
-      "icon": "night_mode"
+      "icon": "./mockup/img/tasks/moon.png"
     },
     {
       "idx": 3,
@@ -30,7 +30,7 @@
       "start_date": "May 6, 2022",
       "end_date": "June 19, 2022",
       "progress": 47,
-      "icon": "smart_watch"
+      "icon": "./mockup/img/tasks/clock.png"
     },
     {
       "idx": 4,
@@ -38,7 +38,7 @@
       "start_date": "May 6, 2022",
       "end_date": "June 19, 2022",
       "progress": 52,
-      "icon": "upod"
+      "icon": "./mockup/img/tasks/heart.png"
     }
   ],
   "upcoming": [
@@ -48,7 +48,7 @@
       "start_date": "May 6, 2022",
       "end_date": "June 19, 2022",
       "progress": 48,
-      "icon": "upod"
+      "icon": "./mockup/img/tasks/heart.png"
     },
     {
       "idx": 2,
@@ -56,7 +56,7 @@
       "start_date": "May 6, 2022",
       "end_date": "June 19, 2022",
       "progress": 20,
-      "icon": "night_mode"
+      "icon": "./mockup/img/tasks/moon.png"
     },
     {
       "idx": 3,
@@ -64,7 +64,7 @@
       "start_date": "May 6, 2022",
       "end_date": "June 19, 2022",
       "progress": 47,
-      "icon": "smart_watch"
+      "icon": "./mockup/img/tasks/clock.png"
     }
   ]
 }

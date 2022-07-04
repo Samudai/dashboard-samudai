@@ -1,6 +1,6 @@
 import React from 'react';
 import moment from 'moment';
-import SidebarSvg, { sidebarSvgIcons } from '@ui/SVG/groups/SidebarSVG';
+import SidebarIcons from '@ui/SVG/sidebar';
 import EducationIcon from '@ui/SVG/EducationIcon';
 import LangIcon from '@ui/SVG/LangIcon';
 
@@ -13,7 +13,7 @@ const UserExtraDetails = ({ createdAt, education, langs }) => {
     <ul className="user-details__list">
       <li className="user-details__item">
         <div className="user-details__icon">
-          <SidebarSvg icon={sidebarSvgIcons.dashboard} className="user-details__icon_dashboard" />
+          <SidebarIcons.Dashboard className="user-details__icon_dashboard" />
         </div>
         <div className="user-details__info">
           <h4>Join Date</h4>

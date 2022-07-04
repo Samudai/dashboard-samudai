@@ -1,9 +1,9 @@
-import GreenCard from '@ui/SVG/cards/GreenCard.jsx';
-import BlackCard from '@ui/SVG/cards/BlackCard.jsx';
-import GrayCard from '@ui/SVG/cards/GrayCard.jsx';
+import CardIcons from '@ui/SVG/cards';
 
-export default [
-  GreenCard,
-  BlackCard,
-  GrayCard
+const cards = [
+  CardIcons.Green,
+  CardIcons.Black,
+  CardIcons.Gray
 ];
+
+export default cards;

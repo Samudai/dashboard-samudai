@@ -1,12 +1,14 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
 import { getUserState } from '@/store/selectors';
-import { socialIcons } from '@ui/SVG/socials';
+import iconTypes from './icons';
 import Block from '@components/Block/Block';
 import './Porfolio.scss';
 
 const Porfolio = (props) => {
-  const { data: user } = useSelector(getUserState);
+  const {
+    data: { socials },
+  } = useSelector(getUserState);
 
   return (
     <Block className="dashboard-portfolio">
@@ -15,15 +17,15 @@ const Porfolio = (props) => {
       </Block.Header>
       <Block.Scrollable className="dashboard-portfolio__content">
         <ul className="dashboard-portfolio__list">
-          {Object.entries(user.socials).map(([type, link]) => {
-            let Icon = socialIcons[type];
-            return (
-              <li className="dashboard-portfolio__item" key={type}>
+          {Object.entries(socials).map(([type, link]) => {
+            const Icon = iconTypes[type];
+            return Icon ? (
+              <li className="dashboard-portfolio__item">
                 <a href={link} className={`icon-${type}`} target="_blank" rel="noreferrer">
                   <Icon />
                 </a>
               </li>
-            );
+            ) : null;
           })}
         </ul>
       </Block.Scrollable>

@@ -1,12 +1,15 @@
 import React from 'react';
-import ProjectsSVG from '@ui/SVG/groups/ProjectsSVG';
+import RoundBorder from '@ui/RoundBorder/RoundBorder';
 import Progress from '@ui/Progress/Progress';
 
 const ProjectsItem = ({ idx, name, start_date, end_date, progress, icon }) => {
   return (
     <li className="projects-item" key={idx}>
       <div className="projects-item__col projects-item__col_name">
-        <ProjectsSVG className="projects-item__svg" icon={icon} />
+        <div className="projects-item__icon">
+          <RoundBorder />
+          <img src={icon} alt="icon" />
+        </div>
         <h4 className="projects-item__name">{name}</h4>
       </div>
       <div className="projects-item__col projects-item__col_start-date">
