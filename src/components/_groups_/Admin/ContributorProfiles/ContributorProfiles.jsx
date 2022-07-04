@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import Block from '@components/Block/Block'; 
+import Block from '@components/Block/Block';
 import ContributorProfilesSlide from './ContributorProfilesSlide';
-import ArrowLeft from '@ui/SVG/ArrowLeft';
+import NavButton from '@ui/NavButton/NavButton';
 import { $get } from '@/http/$axios';
 import './ContributorProfiles.scss';
 
@@ -43,9 +43,11 @@ const ContributorProfiles = (props = {}) => {
             </SwiperSlide>
           ))}
         </Swiper>
-        <button className="cb-profiles__swiper-next" onClick={onClickNextBtn}>
-          <ArrowLeft />
-        </button>
+        <NavButton
+          type="next"
+          className="cb-profiles__swiper-next"
+          onClick={onClickNextBtn}
+        />
       </Block.Scrollable>
     </Block>
   );

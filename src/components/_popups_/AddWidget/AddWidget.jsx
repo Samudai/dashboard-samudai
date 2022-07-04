@@ -4,13 +4,16 @@ import { useDispatch, useSelector } from 'react-redux';
 import { CSSTransition } from 'react-transition-group';
 import { toggleWidget } from '@/store/features/adminWidget/adminWidgetSlice';
 import { toggleAddWidget } from '@/store/features/popup/popupSlice';
-import { addWidgetSelector } from '@/store/selectors';
+import { adminWidgetSelector, popupSelector } from '@/store/selectors';
 import { getPopupWidgets } from '@pages/Admin/helper';
 import './AddWidget.scss';
 
 const AddWidget = ({ className }) => {
+  const [widgets, isAddWidget] = useSelector(state => ([
+    adminWidgetSelector(state).items,
+    popupSelector(state).isAddWidget
+  ]));
   const dispatch = useDispatch();
-  const { widgets, isAddWidget } = useSelector(addWidgetSelector);
 
   const toggleWidgetActivity = (id) => {
     dispatch(toggleWidget(id));
@@ -18,7 +21,7 @@ const AddWidget = ({ className }) => {
 
   const onClickOutside = ({ target }) => {
     let isCurrentPopup = target.closest('.addwidget');
-    let isOpenButton = target.closest('.p-admin__widget-btn');
+    let isOpenButton = target.closest('.page-admin__widget-btn');
     if (!isCurrentPopup && !isOpenButton && isAddWidget) {
       dispatch(toggleAddWidget(false));
     }

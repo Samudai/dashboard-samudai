@@ -22,7 +22,6 @@ export function getDayFromMonday(date) {
 }
 export function getActiveWeek(dates, month) {
   let weeks = [];
-
   dates.forEach(({ date }) => {
     let momentDate = moment(date);
     let isSameMonth = momentDate.isSame(month, 'year') && momentDate.isSame(month, 'M');
@@ -34,6 +33,8 @@ export function getActiveWeek(dates, month) {
       }
     }
   });
-
   return weeks;
+}
+export function numberWithCommas(x) {
+  return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 }

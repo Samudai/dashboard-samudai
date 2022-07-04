@@ -153,39 +153,7 @@
   align-items: center;
   justify-content: space-between;
 }
-.active-projects__btn {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid $clr-gray-dark;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  transition: background $app-transition;
-
-  svg {
-    max-width: 32.888%;
-    max-height: 54.44444%;
-    width: 100%;
-    .svg-stroke {
-      stroke: $clr-white;
-    }
-  }
-
-  &:hover {
-    background: rgba($clr-gray-dark, .1);
-  }
-
-  &_prev {
-  }
-  &_next {
-    svg {
-      transform: scaleX(-1);
-    }
-  }
-}
+.active-projects__btn {}
 .active-projects__pagination {
 }
 .pagination {

@@ -30,6 +30,11 @@
 .page-dashboard__row {
   display: flex;
   justify-content: space-between;
+  width: 100%;
+
+  + .page-dashboard__row  {
+    margin-top: 75px;
+  }
 }
 .page-dashboard__row_1 {
   .page-dashboard__col:first-child {

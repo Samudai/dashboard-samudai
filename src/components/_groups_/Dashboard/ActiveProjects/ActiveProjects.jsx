@@ -4,6 +4,7 @@ import { Pagination, Navigation } from 'swiper';
 import { useSelector } from 'react-redux';
 import { getUserState } from '@/store/selectors';
 import ArrowLeft from '@ui/SVG/ArrowLeft';
+import NavButton from '@ui/NavButton/NavButton';
 import Block from '@components/Block/Block';
 import ActiveProjectsCard from './ActiveProjectsCard';
 import ActiveProjectsInfo from './ActiveProjectsInfo';
@@ -20,7 +21,7 @@ const ActiveProjects = (props) => {
     pagination: {
       clickable: true,
       el: '.active-projects__pagination',
-      bulletElement: "button",
+      bulletElement: 'button',
       type: 'bullets',
     },
     navigation: {
@@ -50,13 +51,9 @@ const ActiveProjects = (props) => {
           ))}
         </Swiper>
         <div className="active-projects__controls">
-          <button className="active-projects__btn active-projects__btn_prev">
-            <ArrowLeft />
-          </button>
+          <NavButton className="active-projects__btn active-projects__btn_prev" />
           <div className="active-projects__pagination pagination"></div>
-          <button className="active-projects__btn active-projects__btn_next">
-            <ArrowLeft />
-          </button>
+          <NavButton className="active-projects__btn active-projects__btn_next" type="next" />
         </div>
       </Block.Scrollable>
     </Block>

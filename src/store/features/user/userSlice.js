@@ -1,5 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { fetchData, fetchStack, fetchProjects, fetchTasks } from './userAsync';
+import { fetchData, fetchStack, fetchProjects, fetchTasks, fetchJobs } from './userAsync';
 
 export const userSlice = createSlice({
   name: 'user',
@@ -8,15 +8,16 @@ export const userSlice = createSlice({
     stack: null,
     projects: null,
     tasks: null,
+    jobs: null,
     isAuth: false,
   },
   reducers: {
-    userLogin(state, action) {
-      state.data = action.payload;
-      state.isAuth = true;
-    },
     userLogout(state) {
-      state.data = {};
+      state.data = null;
+      state.stack = null;
+      state.projects = null;
+      state.tasks = null;
+      state.jobs = null;
       state.isAuth = false;
     },
     userToggleJobs(state) {
@@ -31,27 +32,33 @@ export const userSlice = createSlice({
       state.data = payload;
       state.isAuth = true;
     },
-    [fetchData.rejected]: (state) => {
-      state.data = null;
-      state.isAuth = false;
-    },
     [fetchStack.fulfilled]: (state, { payload }) => {
       state.stack = payload;
-    },
-    [fetchStack.rejected]: (state) => {
-      state.stack = null;
     },
     [fetchProjects.fulfilled]: (state, { payload }) => {
       state.projects = payload;
     },
-    [fetchProjects.rejected]: (state) => {
-      state.projects = null;
-    },
     [fetchTasks.fulfilled]: (state, { payload }) => {
       state.tasks = payload;
     },
+    [fetchJobs.fulfilled]: (state, { payload }) => {
+      state.jobs = payload;
+    },
+    [fetchData.rejected]: (state) => {
+      state.data = null;
+      state.isAuth = false;
+    },
+    [fetchStack.rejected]: (state) => {
+      state.stack = null;
+    },
+    [fetchProjects.rejected]: (state) => {
+      state.projects = null;
+    },
     [fetchTasks.rejected]: (state) => {
       state.tasks = null;
+    },
+    [fetchJobs.rejected]: (state) => {
+      state.jobs = null;
     }
   },
 });

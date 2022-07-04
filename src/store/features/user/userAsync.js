@@ -21,9 +21,15 @@ export const fetchTasks = createAsyncThunk('user/fetchTasks', async (id) => {
   return data;
 });
 
+export const fetchJobs = createAsyncThunk('user/fetchJobs', async ({_limit = 2}) => {
+  const { data } = await $get('./mockup/jobs.json');
+  return data.slice(0, _limit);
+})
+
 export const fetchUser = (dispatch, id = 0) => {
   dispatch(fetchData(id));
   dispatch(fetchStack(id));
   dispatch(fetchProjects(id));
   dispatch(fetchTasks(id));
+  dispatch(fetchJobs({ _limit: 2 }));
 };

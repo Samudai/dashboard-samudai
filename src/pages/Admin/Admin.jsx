@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getLayouts, replaceWidgets } from './helper';
 import { setWidgets, unsetWidgets } from '@/store/features/adminWidget/adminWidgetSlice';
 import { toggleAddWidget } from '@/store/features/popup/popupSlice';
-import { getUserState } from '@/store/selectors';
+import { adminWidgetSelector } from '@/store/selectors';
 import defaultLayout from '@/store/features/adminWidget/defaultLayout';
 import RouteHeader from '@ui/RouteHeader/RouteHeader';
 import Button from '@ui/Button/Button';
@@ -15,8 +15,7 @@ import DraggableWidget from './DraggableWidget';
 import './Admin.scss';
 
 const Admin = ({}) => {
-  const { data: user } = useSelector(getUserState);
-  const { items } = useSelector((state) => state.adminWidget);
+  const { items } = useSelector(adminWidgetSelector);
   const dispatch = useDispatch();
   const currentWidgetState = useState(null);
   const [allowDrag, setAllowDrag] = useState(false);

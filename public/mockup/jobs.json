@@ -1,0 +1,22 @@
+[
+  {
+    "id": 0,
+    "name": "Product Designer",
+    "stack": {
+      "tech": [0, 3]
+    },
+    "bounty": 12000,
+    "experience": 2,
+    "type": "remote"
+  },
+  {
+    "id": 1,
+    "name": "Product Designer",
+    "stack": {
+      "tech": [0, 2, 3]
+    },
+    "bounty": 15000,
+    "experience": 2,
+    "type": "remote"
+  }
+]

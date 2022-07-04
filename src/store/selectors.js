@@ -1,8 +1,10 @@
-export const addWidgetSelector = (state) => {
-  let widgets = state.adminWidget.items;
-  let { isAddWidget } = state.popups;
-  return { widgets, isAddWidget };
+export const adminWidgetSelector = (state) => {
+  return state.adminWidget;
 };
+
+export const popupSelector = (state) => {
+  return state.popups;
+}
 
 export const getUserState = (state) => {
   return state.user;

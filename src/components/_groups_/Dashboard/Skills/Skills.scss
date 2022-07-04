@@ -42,7 +42,7 @@
     background: transparent;
   }
 
-  > svg {
+  > img {
     max-width: 16px;
     width: 100%;
   }
@@ -51,23 +51,6 @@
     margin-left: 4px;
     font: 400 14px/1 $lato;
     color: $clr-white;
-  }
-
-  $colors: $clr-yellow, $clr-orange, $clr-lavender, $clr-green, $clr-blue;
-  $len: length($colors);
-
-  @for $i from 1 through $len {
-    &:nth-child(#{$len}n + #{$i}) {
-      > svg {
-        $color: nth($colors, $i);
-        .svg-stroke {
-          stroke: $color;
-        }
-        .svg-fill {
-          fill: $color;
-        }
-      }
-    }
   }
 }
 
@@ -102,25 +85,8 @@
 .dashboard-skills__skills-item {
   margin: 0 12px;
 
-  svg {
+  img {
     max-width: 36px;
     width: 100%;
-  }
-
-  $colors: $clr-orange, $clr-yellow, $clr-green, $clr-blue, $clr-lavender;
-  $len: length($colors);
-
-  @for $i from 1 through $len {
-    $color: nth($colors, $i);
-    &:nth-child(#{$len}n + #{$i}) {
-      svg {
-        .svg-stroke {
-          stroke: $color;
-        }
-        .svg-fill {
-          fill: $color;
-        }
-      }
-    }
   }
 }

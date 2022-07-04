@@ -1,19 +1,11 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
 import { getUserState } from '@/store/selectors';
-import { techIcons, skillIcons } from './icons';
+import { getSkillItem } from '@/data/stack';
 import PlusIcon from '@ui/SVG/PlusIcon';
 import PenIcon from '@ui/SVG/PenIcon';
 import Block from '@components/Block/Block';
 import './Skills.scss';
-
-const getIcon = (name) => {
-  for (let { type, icon } of skillIcons) {
-    if (name.toLowerCase().includes(type.toLowerCase())) {
-      return icon;
-    }
-  }
-};
 
 const Skills = (props) => {
   const { stack } = useSelector(getUserState);
@@ -27,14 +19,14 @@ const Skills = (props) => {
         </button>
       </Block.Header>
       <Block.Scrollable className="dashboard-skills__tech" component="ul">
-        {stack.tech.map((skill, id) => {
-          const Icon = techIcons[id % techIcons.length];
-          return (
-            <li className="dashboard-skills__tech-item" key={skill}>
-              <Icon />
-              <span>{skill}</span>
+        {stack.tech.map((skillId) => {
+          const item = getSkillItem(skillId);
+          return item ? (
+            <li className="dashboard-skills__tech-item" key={item.id}>
+              <img src={item.icon} alt="icon" />
+              <span>{item.name}</span>
             </li>
-          );
+          ) : null;
         })}
         <li className="dashboard-skills__tech-item dashboard-skills__tech-item_add">
           <button className="dashboard-skills__teck-btn">
@@ -44,14 +36,13 @@ const Skills = (props) => {
         </li>
       </Block.Scrollable>
       <Block.Scrollable className="dashboard-skills__skills" component="ul">
-        {stack.skills.map((skill) => {
-          const Icon = getIcon(skill);
-          if (!Icon) return null;
-          return (
-            <li className="dashboard-skills__skills-item" key={skill}>
-              <Icon />
+        {stack.skills.map((skillId) => {
+          const item = getSkillItem(skillId);
+          return item ? (
+            <li className="dashboard-skills__skills-item" key={item.id}>
+              <img src={item.icon} alt="icon" />
             </li>
-          );
+          ) : null;
         })}
       </Block.Scrollable>
     </Block>

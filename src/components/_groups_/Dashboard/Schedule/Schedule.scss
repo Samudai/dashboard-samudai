@@ -1,0 +1,13 @@
+@import '@styles/mixins.scss';
+@import '@styles/vars.scss';
+
+.schedule {
+  padding: 34px 28px;
+}
+.schedule__meetings {
+  margin-top: -30px;
+
+  .calendar-header {
+    align-self: flex-end;
+  }
+}
