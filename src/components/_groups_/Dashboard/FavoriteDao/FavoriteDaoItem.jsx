@@ -1,6 +1,6 @@
 import React from 'react';
 import VerifyIcon from '@ui/SVG/VerifyIcon';
-import HeartIcon from '@ui/SVG/posts/HeartIcon';
+import HeartIcon from '@ui/SVG/HeartIcon';
 
 const FavoriteDaoItem = ({ img, name, id, verified }) => {
   return (

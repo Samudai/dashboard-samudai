@@ -1,8 +1,10 @@
 import React from 'react';
-import PostsSVG, { postsSvgIcons } from '@ui/SVG/groups/PostsSVG';
-import SocialsSVG, { socialsSvgIcon } from '@ui/SVG/groups/SocialsSVG';
-import VerifyIcon from '@ui/SVG/VerifyIcon';
 import { NavLink } from 'react-router-dom';
+import HeartIcon from '@ui/SVG/HeartIcon';
+import CommentsIcon from '@ui/SVG/CommentsIcon';
+import SharedIcon from '@ui/SVG/SharedIcon';
+import Twitter from '@ui/SVG/socials/Twitter';
+import VerifyIcon from '@ui/SVG/VerifyIcon';
 
 const BlockTwitterItem = ({
   idx,
@@ -33,7 +35,7 @@ const BlockTwitterItem = ({
           </div>
           <div className="block-twitter-item__socials">
             <button className="block-twitter-item__socials-btn">
-              <SocialsSVG icon={socialsSvgIcon.twitter} />
+              <Twitter />
             </button>
           </div>
         </header>
@@ -58,21 +60,21 @@ const BlockTwitterItem = ({
             to="#"
             className="block-twitter-item__info-item block-twitter-item__info-item_comments"
           >
-            <PostsSVG icon={postsSvgIcons.comments} />
+            <CommentsIcon />
             {comments}
           </NavLink>
           <NavLink
             to="#"
             className="block-twitter-item__info-item block-twitter-item__info-item_shared"
           >
-            <PostsSVG icon={postsSvgIcons.shared} />
+            <SharedIcon />
             {shared}
           </NavLink>
           <NavLink
             to="#"
             className="block-twitter-item__info-item block-twitter-item__info-item_likes"
           >
-            <PostsSVG icon={postsSvgIcons.likes} />
+            <HeartIcon />
             {likes}
           </NavLink>
         </div>

@@ -19,7 +19,7 @@ const Porfolio = (props) => {
             let Icon = socialIcons[type];
             return (
               <li className="dashboard-portfolio__item" key={type}>
-                <a href={link}>
+                <a href={link} className={`icon-${type}`} target="_blank" rel="noreferrer">
                   <Icon />
                 </a>
               </li>

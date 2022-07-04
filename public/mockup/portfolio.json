@@ -2,31 +2,31 @@
   {
     "idx": 0,
     "title": "Crust",
-    "icon": "crust"
+    "icon": "./img/portfolio/crust.svg"
   },
   {
     "idx": 1,
     "title": "Hydradx",
-    "icon": "hydradx"
+    "icon": "./img/portfolio/hydradx.svg"
   },
   {
     "idx": 2,
     "title": "Sakura",
-    "icon": "sakura"
+    "icon": "./img/portfolio/sakura.svg"
   },
   {
     "idx": 3,
     "title": "Clover",
-    "icon": "clover"
+    "icon": "./img/portfolio/clover.svg"
   },
   {
     "idx": 4,
     "title": "Basilisk",
-    "icon": "basilisk"
+    "icon": "./img/portfolio/basilisk.svg"
   },
   {
     "idx": 5,
     "title": "Clover",
-    "icon": "clover"
+    "icon": "./img/portfolio/clover.svg"
   }
 ]

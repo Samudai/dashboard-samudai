@@ -8,6 +8,7 @@
 }
 .dashboard-portfolio__content {
   margin-top: 32px;
+  overflow: visible;
 }
 .dashboard-portfolio__list {
   display: flex;
@@ -15,9 +16,37 @@
 }
 .dashboard-portfolio__item {
   margin: 0 11.5px;
+  transition: transform $app-transition;
+
   a {
     width: 36px;
     height: 36px;
+    border-radius: 50%;
+    background: $clr-black;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    svg {
+      max-width: 55.555%;
+      .svg-fill {
+        fill: #DADADA;
+      }
+    }
+
+    // Mod
+    &.icon-twitter svg {
+      max-width: 48.5%;
+    }
+    &.icon-discord svg {
+      max-width: 52.777%;
+    }
+    &.icon-github svg {
+      max-width: 80%;
+      align-self: flex-end;
+    }
 
     svg {
       width: 100%;
@@ -28,5 +57,9 @@
         fill: $clr-black;
       }
     }
+  }
+
+  &:hover {
+    transform: scale(1.2);
   }
 }

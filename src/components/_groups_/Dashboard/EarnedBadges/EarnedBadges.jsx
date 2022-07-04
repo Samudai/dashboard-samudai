@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import Block from '@components/Block/Block';
-import EarnedBadgesSVG from '@ui/SVG/groups/EarnedBadgesSVG';
 import { $get } from '@/http/$axios';
 import './EarnedBadges.scss';
 
@@ -24,8 +23,8 @@ const EarnedBadges = (props) => {
       <Block.Scrollable className="earned-badges__content">
         <ul className="earned-badges__list">
           {data.map((item) => (
-            <li className="earned-badges__item" key={item.icon}>
-              <EarnedBadgesSVG icon={item.icon} />
+            <li className="earned-badges__item" key={item.id}>
+              <img src={item.icon} alt="icon" />
               <p className="earned-badges__value">{item.value}</p>
             </li>
           ))}

@@ -67,8 +67,9 @@
 .job-item__info-item {
   display: flex;
   align-items: center;
-  &_location {
-    margin-left: 15px;
+
+  + .job-item__info-item {
+    margin-left: 10px;
   }
 }
 .job-item__info-name,
