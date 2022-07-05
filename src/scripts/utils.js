@@ -38,3 +38,19 @@ export function getActiveWeek(dates, month) {
 export function numberWithCommas(x) {
   return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 }
+export function getMilliseconds(time) {
+  const ms = 1;
+  const s = 1000;
+  const m = s * 60;
+  const h = m * 60;
+  const d = h * 24;
+  const number = parseInt(time);
+  const factor = +(time.match(/[a-z]+/)?.toString() || "ms")
+    .replace('ms', ms)
+    .replace('s', s)
+    .replace('m', m)
+    .replace('h', h)
+    .replace('d', d);
+  
+  return number * factor;
+}

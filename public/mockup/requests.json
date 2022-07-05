@@ -2,7 +2,7 @@
   { 
     "idx": 0,
     "user": {
-      "img": "./mockup/img/user-1.png",
+      "img": "/mockup/img/user-1.png",
       "name": "Phyllis Hall"
     },
     "timestamp": "14:50 PM",
@@ -11,7 +11,7 @@
   { 
     "idx": 1,
     "user": {
-      "img": "./mockup/img/user-2.png",
+      "img": "/mockup/img/user-2.png",
       "name": "Alena Williams"
     },
     "timestamp": "14:50 PM",

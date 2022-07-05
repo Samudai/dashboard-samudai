@@ -10,7 +10,7 @@ const Proposals = (props = {}) => {
   const [data, setData] = useState([]);
 
   const fetchProposals = async () => {
-    const {data} = await $get('./mockup/proposals.json');
+    const {data} = await $get('/mockup/proposals.json');
     setData(data);
   };
 

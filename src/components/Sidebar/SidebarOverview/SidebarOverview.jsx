@@ -23,7 +23,7 @@ const SidebarOverview = ({ mini }) => {
         />
         <RouteLink
           onClick={onClick}
-          to={routes.admin}
+          to={routes.projectBoard}
           icon={SidebarIcons.ProjectBoard}
           amount={2}
           title="Project Board"

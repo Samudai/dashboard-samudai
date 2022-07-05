@@ -8,7 +8,7 @@ const Discussions = (props = {}) => {
   const [data, setData] = useState([]);
 
   const fetchDiscussions = async () => {
-    const { data } = await $get('./mockup/discussions.json');
+    const { data } = await $get('/mockup/discussions.json');
     setData(data);
   };
 

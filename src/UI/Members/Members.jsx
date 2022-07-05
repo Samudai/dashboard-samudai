@@ -15,7 +15,7 @@ const Members = ({ className, users = [],  max = 4 }) => {
         ))}
       </ul>
       {diff > 0 && (
-        <button className="members__more">
+        <button className="members__item members__more">
           <span>+{diff}</span>
         </button>
       )}

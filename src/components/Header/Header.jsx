@@ -1,5 +1,7 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
+import { NavLink } from 'react-router-dom';
+import routes from '@/router/routes';
 import { getUserState } from '@/store/selectors';
 import Settings from '@ui/SVG/Settings';
 import Notification from '@ui/SVG/Notification';
@@ -28,9 +30,9 @@ const Header = ({ title, hello }) => {
             </button>
           </div>
           <div className="header__user">
-            <div className="header__user-image">
+            <NavLink to={routes.daoActivity} className="header__user-image">
               {isAuth && <img src={user.img} alt="avatar" />}
-            </div>
+            </NavLink>
           </div>
         </div>
       </div>

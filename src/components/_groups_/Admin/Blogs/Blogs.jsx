@@ -8,7 +8,7 @@ const Blogs = (props = {}) => {
   const [data, setData] = useState([]);
 
   const fetchBlogs = async () => {
-    const {data} = await $get('./mockup/blogs.json');
+    const {data} = await $get('/mockup/blogs.json');
     setData(data);
   };
 

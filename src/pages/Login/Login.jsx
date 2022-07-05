@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { fetchUser } from '@/store/features/user/userAsync';
+import { getMilliseconds } from '@/scripts/utils';
 import './Login.scss';
 
 const log = 'USER1_LOG';
@@ -27,9 +28,9 @@ const Login = (props) => {
   useEffect(() => {
     const token = localStorage.getItem('token');
     const isRequestAuth = !token;
-    const timeoutToken = token && (Date.now() - +token) > 86400000;
-    
-    if(isRequestAuth || timeoutToken) {
+    const isTimeoutToken = token && (Date.now() - +token) > getMilliseconds('3d');
+      
+    if(isRequestAuth || isTimeoutToken) {
       setTimeout(tryLogin, 500);
     } else {
       fetchUser(dispatch);

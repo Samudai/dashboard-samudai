@@ -12,7 +12,7 @@ const Reviews = (props = {}) => {
   const averageRating = getRating(data);
 
   const fetchReviews = async () => {
-    const { data } = await $get('./mockup/reviews.json');
+    const { data } = await $get('/mockup/reviews.json');
     setData(data);
   };
 

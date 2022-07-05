@@ -3,6 +3,7 @@ import cn from 'classnames';
 import ArchiveIcon from '@ui/SVG/ArchiveIcon';
 import LocationIcon from '@ui/SVG/LocationIcon';
 import { getSkillItem } from '@/data/stack';
+import { numberWithCommas } from '@/scripts/utils.js';
 import './JobItem.scss';
 
 const JobItem = ({
@@ -48,7 +49,7 @@ const JobItem = ({
           <span className="job-item__info-name">Bounty</span>
           <span className="job-item__info-value">
             <span>$</span>
-            {bounty}
+            {numberWithCommas(bounty)}
           </span>
         </li>
         <li className="job-item__info-item job-item__info-item_location">

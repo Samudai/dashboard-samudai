@@ -20,7 +20,7 @@ const Porfolio = (props) => {
           {Object.entries(socials).map(([type, link]) => {
             const Icon = iconTypes[type];
             return Icon ? (
-              <li className="dashboard-portfolio__item">
+              <li className="dashboard-portfolio__item" key={type}>
                 <a href={link} className={`icon-${type}`} target="_blank" rel="noreferrer">
                   <Icon />
                 </a>

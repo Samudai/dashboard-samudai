@@ -10,6 +10,10 @@ export const getUserState = (state) => {
   return state.user;
 }
 
+export const getProjectsState = (state) => {
+  return state.projects;
+};
+
 export const getTransactionsState = (state) => {
   return state.notifications.transactions;
 };

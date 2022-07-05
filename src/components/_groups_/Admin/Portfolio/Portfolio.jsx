@@ -8,7 +8,7 @@ const Portfolio = (props = {}) => {
   const [data, setData] = useState([]);
 
   const fetchItems = async () => {
-    const { data } = await $get('./mockup/portfolio.json');
+    const { data } = await $get('/mockup/portfolio.json');
     setData(data);
   };
 

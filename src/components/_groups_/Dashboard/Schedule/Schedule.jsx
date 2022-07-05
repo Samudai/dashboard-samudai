@@ -9,7 +9,7 @@ const Schedule = (props) => {
   const [month, setMonth] = useState(Date.now());
 
   const fetchSchedule = async () => {
-    const { data } = await $get('./mockup/calendar.json');
+    const { data } = await $get('/mockup/calendar.json');
     setData(data);
   };
 

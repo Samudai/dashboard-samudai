@@ -13,7 +13,7 @@ const BlockCalendar = (props) => {
   };
 
   const fetchData = async () => {
-    const { data } = await $get('./mockup/calendar.json');
+    const { data } = await $get('/mockup/calendar.json');
     setData(data);
   };
 

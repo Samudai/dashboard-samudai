@@ -4,6 +4,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { toggleSidebar } from './store/features/app/appSlice';
 import { getUserState } from './store/selectors';
 import { fetchNotifications } from './store/notifications/fetchNotifications';
+import { fetchProjects } from './store/features/projects/projectsAsync';
 import Routing from '@/router/Routing';
 import Sidebar from '@components/Sidebar/Sidebar';
 
@@ -17,8 +18,9 @@ const App = ({}) => {
   };
 
   useEffect(() => {
-    if(!isAuth) return;
+    if (!isAuth) return;
     fetchNotifications(dispatch);
+    dispatch(fetchProjects());
   }, [isAuth]);
 
   return (

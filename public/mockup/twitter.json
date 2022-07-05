@@ -2,7 +2,7 @@
   {
     "idx": "alenawilliams01",
     "name": "Alena Williams",
-    "img": "./mockup/img/user-1.png",
+    "img": "/mockup/img/user-1.png",
     "text": "Free Embedded Tweets for Sketch!",
     "links": ["https://gum.co/tweets-sketch"],
     "hashTags": ["#sketch", "#free", "#freebies", "#download"],
@@ -15,7 +15,7 @@
   {
     "idx": "alenawilliams02",
     "name": "Phyllis Hall",
-    "img": "./mockup/img/user-2.png",
+    "img": "/mockup/img/user-2.png",
     "text": "I live in any area that drives experience — whether it’s some other text",
     "links": ["https://gum.co/tweets-sketch"],
     "hashTags": ["#sketch", "#free", "#freebies", "#download"],

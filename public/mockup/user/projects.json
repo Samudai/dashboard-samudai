@@ -5,15 +5,15 @@
     "done": 26,
     "hours": 150,
     "members": [
-      "./mockup/img/user-1.png",
-      "./mockup/img/user-2.png",
-      "./mockup/img/user-3.png",
-      "./mockup/img/user-4.png",
-      "./mockup/img/user-1.png",
-      "./mockup/img/user-2.png",
-      "./mockup/img/user-3.png",
-      "./mockup/img/user-4.png",
-      "./mockup/img/user-1.png"
+      "/mockup/img/user-1.png",
+      "/mockup/img/user-2.png",
+      "/mockup/img/user-3.png",
+      "/mockup/img/user-4.png",
+      "/mockup/img/user-1.png",
+      "/mockup/img/user-2.png",
+      "/mockup/img/user-3.png",
+      "/mockup/img/user-4.png",
+      "/mockup/img/user-1.png"
     ]
   },
   {
@@ -22,9 +22,9 @@
     "done": 154,
     "hours": 1180,
     "members": [
-      "./mockup/img/user-1.png",
-      "./mockup/img/user-2.png",
-      "./mockup/img/user-3.png"
+      "/mockup/img/user-1.png",
+      "/mockup/img/user-2.png",
+      "/mockup/img/user-3.png"
     ]
   },
   {
@@ -33,12 +33,12 @@
     "done": 500,
     "hours": 3751,
     "members": [
-      "./mockup/img/user-1.png",
-      "./mockup/img/user-2.png",
-      "./mockup/img/user-3.png",
-      "./mockup/img/user-1.png",
-      "./mockup/img/user-2.png",
-      "./mockup/img/user-3.png"
+      "/mockup/img/user-1.png",
+      "/mockup/img/user-2.png",
+      "/mockup/img/user-3.png",
+      "/mockup/img/user-1.png",
+      "/mockup/img/user-2.png",
+      "/mockup/img/user-3.png"
     ]
   }
 ]

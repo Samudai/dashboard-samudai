@@ -1,0 +1,75 @@
+@import '@styles/mixins.scss';
+@import '@styles/vars.scss';
+
+.board-card {
+  display: flex;
+  flex-direction: column;
+  padding: 23px 17px;
+  border-radius: 20px;
+  background: $app-block-bg-dark;
+}
+.board-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.board-card__name {
+  font: 600 18px/1 $lato;
+  color: $clr-white;
+}
+.board-card__settings {
+  max-width: 24px;
+  width: 100%;
+
+  svg {
+    width: 100%;
+    .svg-stroke {
+      stroke: $clr-gray-dark;
+    }
+  }
+}
+.board-card__members {
+  margin-top: 45.5px;
+  .members__list {
+    font-size: 13.33333px;
+  }
+}
+.board-card__info {
+  margin-top: 17.5px;
+  display: flex;
+  align-items: center;
+}
+.board-card__info-item {
+  display: flex;
+  align-items: center;
+  &_files {
+    .board-card__info-icon {
+      max-width: 20px;
+    }
+  }
+  &_comments {
+    .board-card__info-icon {
+      max-width: 16px;
+    }
+  }
+  + .board-card__info-item {
+    margin-left: 16px;
+  }
+}
+.board-card__info-icon {
+  width: 100%;
+  .svg-full {
+    stroke: $clr-gray-dark;
+  }
+  .svg-fill {
+    fill: $clr-gray-dark;
+  }
+}
+.board-card__info-value {
+  margin-left: 4px;
+  font: 400 14px/1 $lato;
+  color: #FFF;
+  span {
+    color: $clr-gray-dark;
+  }
+}

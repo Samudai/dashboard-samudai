@@ -9,10 +9,11 @@
 .members__list {
   display: flex;
   align-items: center;
+  font-size: 16px;
 }
 .members__item {
-  width: 36px;
-  height: 36px;
+  width: 2.25em;
+  height: 2.25em;
   border-radius: 50%;
 
   img {
@@ -24,10 +25,7 @@
   }
 }
 .members__more {
-  font-size: 16px;
-  margin-left: 24px;
-  width: 2.25em;
-  height: 2.25em;
+  margin-left: 1.5em;
   border-radius: 50%;
   border: 0.0625em dashed $clr-orange;
   transition: background $app-transition;

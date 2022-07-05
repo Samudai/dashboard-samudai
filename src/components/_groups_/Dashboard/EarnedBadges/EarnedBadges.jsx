@@ -7,7 +7,7 @@ const EarnedBadges = (props) => {
   const [data, setData] = useState([]);
 
   const fetchBadges = async () => {
-    const { data } = await $get('./mockup/earned-badges.json');
+    const { data } = await $get('/mockup/earned-badges.json');
     setData(data);
   };
 

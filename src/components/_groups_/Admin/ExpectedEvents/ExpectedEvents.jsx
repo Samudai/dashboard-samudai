@@ -12,7 +12,7 @@ const ExpectedEvents = (props = {}) => {
   };
   
   const fetchData = async () => {
-    const { data } = await $get('./mockup/expected-events.json');
+    const { data } = await $get('/mockup/expected-events.json');
     setData(data);
   };
 

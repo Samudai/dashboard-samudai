@@ -26,7 +26,7 @@
   }
 
   &.active {
-    pointer-events: none;
+    // pointer-events: none;
 
     .sidebar-overview__link-svg .svg-stroke {
       stroke: #94fcb8;

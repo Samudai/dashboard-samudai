@@ -1,0 +1,153 @@
+[
+  {
+    "id": 0,
+    "title": "To-Do",
+    "items": [
+      {
+        "id": 0,
+        "name": "Sleep app project",
+        "startDate": "2022-07-04",
+        "endDate": "2022-07-07",
+        "members": [
+          "/mockup/img/user-1.png",
+          "/mockup/img/user-2.png",
+          "/mockup/img/user-3.png",
+          "/mockup/img/user-4.png",
+          "/mockup/img/user-5.png",
+          "/mockup/img/user-1.png",
+          "/mockup/img/user-2.png",
+          "/mockup/img/user-3.png",
+          "/mockup/img/user-4.png"
+        ],
+        "files": [0],
+        "comments": 56,
+        "progress": 48
+      },
+      {
+        "id": 1,
+        "name": "Design Project",
+        "startDate": "2022-07-06",
+        "endDate": "2022-07-09",
+        "members": [
+          "/mockup/img/user-1.png",
+          "/mockup/img/user-2.png",
+          "/mockup/img/user-3.png"
+        ],
+        "files": [0],
+        "comments": 35,
+        "progress": 48
+      }
+    ]
+  },
+  {
+    "id": 1,
+    "title": "In Progress",
+    "items": [
+      {
+        "id": 0,
+        "name": "Fitness app Project",
+        "startDate": "2022-07-06",
+        "endDate": "2022-07-09",
+        "members": ["/mockup/img/user-1.png", "/mockup/img/user-2.png"],
+        "files": [0],
+        "comments": 155,
+        "progress": 67
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "On approval",
+    "items": [
+      {
+        "id": 0,
+        "name": "Design Project",
+        "startDate": "2022-07-05",
+        "endDate": "2022-07-08",
+        "members": [
+          "/mockup/img/user-1.png",
+          "/mockup/img/user-2.png",
+          "/mockup/img/user-3.png",
+          "/mockup/img/user-4.png",
+          "/mockup/img/user-5.png",
+          "/mockup/img/user-1.png",
+          "/mockup/img/user-2.png",
+          "/mockup/img/user-3.png",
+          "/mockup/img/user-4.png"
+        ],
+        "files": [0],
+        "comments": 224,
+        "progress": 88
+      },
+      {
+        "id": 1,
+        "name": "Design Project",
+        "startDate": "2022-07-03",
+        "endDate": "2022-07-06",
+        "members": [
+          "/mockup/img/user-1.png",
+          "/mockup/img/user-2.png",
+          "/mockup/img/user-3.png",
+          "/mockup/img/user-4.png"
+        ],
+        "files": [0],
+        "comments": 104,
+        "progress": 78
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Done",
+    "items": [
+      {
+        "id": 0,
+        "name": "Design Project",
+        "startDate": "2022-07-01",
+        "endDate": "2022-07-04",
+        "members": [
+          "/mockup/img/user-1.png",
+          "/mockup/img/user-2.png",
+          "/mockup/img/user-3.png",
+          "/mockup/img/user-4.png",
+          "/mockup/img/user-1.png",
+          "/mockup/img/user-2.png",
+          "/mockup/img/user-3.png",
+          "/mockup/img/user-4.png",
+          "/mockup/img/user-5.png"
+        ],
+        "files": [0],
+        "comments": 104,
+        "progress": 100
+      },
+      {
+        "id": 1,
+        "name": "Design Project",
+        "startDate": "2022-07-06",
+        "endDate": "2022-07-09",
+        "members": [
+          "/mockup/img/user-1.png",
+          "/mockup/img/user-2.png",
+          "/mockup/img/user-3.png"
+        ],
+        "files": [0],
+        "comments": 104,
+        "progress": 100
+      },
+      {
+        "id": 2,
+        "name": "Design Project",
+        "startDate": "2022-07-06",
+        "endDate": "2022-07-10",
+        "members": [
+          "/mockup/img/user-1.png",
+          "/mockup/img/user-2.png",
+          "/mockup/img/user-3.png"
+        ],
+        "files": [0],
+        "comments": 104,
+        "progress": 100
+      }
+    ]
+  }
+]

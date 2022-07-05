@@ -39,7 +39,7 @@ const Chart = (props = {}) => {
   };
 
   const fetchData = async (period = 7) => {
-    const {data} = await $get('./mockup/chart.json');
+    const {data} = await $get('/mockup/chart.json');
     setData(data.slice(0, period));
   };
 

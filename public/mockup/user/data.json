@@ -3,7 +3,7 @@
   "firstName": "Alex",
   "lastName": "Alorem",
   "location": "San Francisco, California",
-  "img": "./mockup/img/header-avatar.png",
+  "img": "/mockup/img/header-avatar.png",
   "rating": "A+",
   "education": "Stanford University",
   "langs": ["English", "Spanish"],

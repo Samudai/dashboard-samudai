@@ -8,7 +8,7 @@ const Tokens = (props = {}) => {
   const [data, setData] = useState([]);
 
   const fetchTokens = async () => {
-    const { data } = await $get('./mockup/tokens.json');
+    const { data } = await $get('/mockup/tokens.json');
     setData(data);
   };
 

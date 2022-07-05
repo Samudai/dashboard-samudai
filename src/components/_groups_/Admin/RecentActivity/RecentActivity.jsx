@@ -8,7 +8,7 @@ const RecentActivity = (props = {}) => {
   const [data, setData] = useState([]);
 
   const fetchActivity = async () => {
-    const { data } = await $get('./mockup/activity.json');
+    const { data } = await $get('/mockup/activity.json');
     setData(data);
   };
 

@@ -22,7 +22,7 @@ const ContributorProfiles = (props = {}) => {
   };
 
   const fetchProfiles = async () => {
-    const { data } = await $get('./mockup/contributor-profiles.json');
+    const { data } = await $get('/mockup/contributor-profiles.json');
     setData(data);
   };
 

@@ -15,7 +15,7 @@ const Projects = (props = {}) => {
   };
 
   const fetchProjects = async (type) => {
-    const { data } = await $get('./mockup/projects.json');
+    const { data } = await $get('/mockup/projects.json');
     setData(data[type]);
   };
 

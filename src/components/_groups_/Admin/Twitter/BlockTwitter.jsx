@@ -12,7 +12,7 @@ const BlockTwitter = (props = {}) => {
   };
 
   const fetchTwitter = async () => {
-    const {data} = await $get('./mockup/twitter.json');
+    const {data} = await $get('/mockup/twitter.json');
     setData(data);
   };
 
