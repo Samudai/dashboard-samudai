@@ -4,7 +4,6 @@ import PenIcon from '@ui/SVG/PenIcon';
 const ActiveProjectsCard = ({ card, name, tasks, hours }) => {
   return (
     <div className="active-projects-card">
-      {card && card({ className: "active-projects-card__back" })}
       <div className="active-projects-card__content">
         <header className="active-projects-card__header">
           <h3 className="active-projects-card__name">{name}</h3>

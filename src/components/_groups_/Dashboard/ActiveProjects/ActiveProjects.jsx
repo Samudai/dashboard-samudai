@@ -8,7 +8,6 @@ import NavButton from '@ui/NavButton/NavButton';
 import Block from '@components/Block/Block';
 import ActiveProjectsCard from './ActiveProjectsCard';
 import ActiveProjectsInfo from './ActiveProjectsInfo';
-import cards from './cards';
 import './ActiveProjects.scss';
 
 const ActiveProjects = (props) => {
@@ -44,7 +43,7 @@ const ActiveProjects = (props) => {
           {projects.map((project, id) => (
             <SwiperSlide className="active-projects__slide" key={project.name}>
               <div className="active-projects__slide-content">
-                <ActiveProjectsCard card={cards[id % cards.length]} {...project} />
+                <ActiveProjectsCard {...project} />
                 <ActiveProjectsInfo {...project} />
               </div>
             </SwiperSlide>

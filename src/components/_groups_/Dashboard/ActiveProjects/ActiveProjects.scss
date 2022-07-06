@@ -153,18 +153,21 @@
   align-items: center;
   justify-content: space-between;
 }
-.active-projects__btn {}
+.active-projects__btn {
+}
 .active-projects__pagination {
 }
 .pagination {
 }
 
 // Mod
-.active-projects__slide {
-  &:nth-child(n + 2) {
-    .active-projects-card__name,
-    .active-projects-card__stats-value {
-      color: $clr-white;
+.active-projects .swiper-slide {
+  $cards: $card-green, $card-violet, $card-orange, $card-lavender;
+  $len: length($cards);
+
+  @for $i from 1 through $len {
+    &:nth-child(#{$len}n + #{$i}) .active-projects-card {
+      background: nth($cards, $i);
     }
   }
 }

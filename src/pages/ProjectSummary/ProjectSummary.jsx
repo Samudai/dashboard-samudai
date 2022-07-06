@@ -1,27 +1,23 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
 import { getProjectsState } from '@/store/selectors';
+import { countTotalProjects, sliceProjectItems } from '@/scripts/utils/projects';
 import ChartSVG, { chartSvgIcons } from '@ui/SVG/groups/ChartSVG';
 import RouteHeader from '@ui/RouteHeader/RouteHeader';
 import Header from '@components/Header/Header';
 import ProjectCategories from '@components/ProjectCategories/ProjectCategories';
+import ProjectCards from '@components/ProjectCards/ProjectCards';
 import './ProjectSummary.scss';
 
 const ProjectSummary = (props) => {
   const { data: projects } = useSelector(getProjectsState);
-
-  const getTotalProjects = (items) => {
-    return items.reduce((sum, project) => {
-      return sum + project.items.length;
-    }, 0);
-  };
 
   return (
     <div className="page-summary">
       <Header hello />
       <div className="page-summary__content">
         <div className="container page-summary__container">
-          <RouteHeader title={getTotalProjects(projects) + ' Total Projects'}>
+          <RouteHeader title={countTotalProjects(projects) + ' Total Projects'}>
             <div className="page-summary__rate">
               <p className="page-summary__rate-name">On time completed rate</p>
               <p className="page-summary__rate-value">90%</p>
@@ -33,6 +29,9 @@ const ProjectSummary = (props) => {
           </RouteHeader>
           <div className="page-summary__categories">
             <ProjectCategories projects={projects} /> 
+          </div>
+          <div className="page-summary__cards">
+            <ProjectCards projects={sliceProjectItems(projects, 6)} />
           </div>
         </div>
       </div>

@@ -1,0 +1,139 @@
+@import '@styles/mixins.scss';
+@import '@styles/vars.scss';
+
+.project-cards {
+}
+.project-cards__header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.project-cards__btn-new {
+}
+.project-cards__btn-view {
+  margin-left: 24px;
+  font: 600 14px/1 $lato;
+  color: $clr-orange;
+}
+.project-card__body {
+  margin-top: 39px;
+  padding-bottom: 28px;
+  max-width: 100%;
+  overflow: auto;
+}
+.projects-card__list {
+  display: flex;
+  margin: 0 -18px;
+}
+// Projects Card
+.project-cards-item {
+  height: auto;
+  padding: 0 18px;
+}
+.project-cards-item__wrapper {
+  min-width: 341px;
+  min-height: 181px;
+  padding: 22px 19px 30px;
+  border-radius: 25px;
+}
+.project-cards-item__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.project-cards-item__name {
+  font: 600 18px/1 $lato;
+  color: $app-block-bg-dark;
+}
+.project-cards-item__btn {
+  margin-left: 15px;
+  max-width: 24px;
+  width: 100%;
+
+  svg {
+    width: 100%;
+    .svg-stroke {
+      stroke: $app-block-bg-dark;
+    }
+  }
+}
+.project-cards-item__progress-title,
+.project-cards-item__progress-value,
+.project-cards-item__info-value {
+  font: 400 14px/1 $lato;
+  color: $app-block-bg-dark;
+}
+.project-cards-item__progress-title {
+  margin-top: 21px;
+}
+.project-cards-item__progress {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+
+  .progress {
+    margin-left: 3px;
+    max-width: 116px;
+    background-color: rgba($clr-black, .25);
+  }
+}
+.project-cards-item__info {
+  margin-top: 26px;
+  display: flex;
+  align-items: center;
+}
+.project-cards-item__info-item {
+  display: flex;
+  align-items: center;
+  position: relative;
+  
+  + .project-cards-item__info-item {
+    margin-left: 10px;
+  }
+
+  &.active {
+    &::after {
+      content: "";
+      display: block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      position: absolute;
+      left: 100%;
+      bottom: 100%;
+    }
+  }
+}
+.project-cards-item__info-icon {
+  max-width: 16px;
+  width: 100%;
+  .svg-stroke, .svg-full {
+    stroke: $clr-black;
+  }
+}
+.project-cards-item__info-value {
+  margin-left: 4px;
+  color: $clr-black;
+}
+
+// Mod
+.project-cards-item {
+  $cards: $card-violet, $card-green, $card-orange, $card-lavender;
+  $colors: #A772DA, #6AE384, #FFA44F, #C391F2;
+  $len: length($cards);
+
+  @for $i from 1 through $len {
+    $color: nth($colors, $i);
+    &:nth-child(#{$len}n + #{$i}) {
+      .project-cards-item__wrapper {
+        background: nth($cards, $i);
+      }
+      .project-cards-item__progress .progress-line {
+        background: $color;
+      }
+      .project-cards-item__info-item.active:after {
+        background-color: $color;
+      }
+    }
+  }
+}
