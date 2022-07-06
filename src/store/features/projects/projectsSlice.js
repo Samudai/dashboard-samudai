@@ -4,14 +4,14 @@ import { fetchProjects } from './projectsAsync';
 export const userSlice = createSlice({
   name: 'projects',
   initialState: {
-    data: null,
+    data: [],
     isLoading: false,
   },
   reducers: {},
   extraReducers: {
     [fetchProjects.pending]: (state) => {
       state.isLoading = true;
-      state.data = null;
+      state.data = [];
     },
     [fetchProjects.fulfilled]: (state, { payload }) => {
       state.isLoading = false;
@@ -19,10 +19,9 @@ export const userSlice = createSlice({
     },
     [fetchProjects.rejected]: (state) => {
       state.isLoading = false;
-      state.data = null;
+      state.data = [];
     },
   },
 });
 
-export const {} = userSlice.actions;
 export default userSlice.reducer;

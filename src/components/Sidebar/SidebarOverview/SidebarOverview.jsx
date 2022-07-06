@@ -23,7 +23,7 @@ const SidebarOverview = ({ mini }) => {
         />
         <RouteLink
           onClick={onClick}
-          to={routes.projectBoard}
+          to={routes.projectSummary}
           icon={SidebarIcons.ProjectBoard}
           amount={2}
           title="Project Board"
@@ -41,6 +41,12 @@ const SidebarOverview = ({ mini }) => {
           amount={55}
           title="Team"
           amountSmall
+        />
+        <RouteLink 
+          onClick={onClick}
+          to={routes.rewards}
+          icon={SidebarIcons.Rewards}
+          title="Rewards"
         />
       </nav>
     </div>

@@ -11,7 +11,7 @@ const UserInfo = ({ user, call, feed }) => {
         {user.firstName} {user.lastName.substr(0, 1)}
       </h3>
       <p className="user-info__location">
-        <img src="./mockup/img/us.png" alt="us" />
+        <img src="/mockup/img/us.png" alt="us" />
         <span>{user.location}</span>
       </p>
       <p className="user-info__rating">

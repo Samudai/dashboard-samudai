@@ -7,12 +7,12 @@
 .sidebar-overview__title {
   font: 400 14px/1 $lato;
   text-transform: uppercase;
-  color: #52585e;
+  color: $clr-gray-dark;
 }
 .sidebar-overview__nav {
   margin-top: 20px;
   padding-bottom: 53px;
-  border-bottom: 1px solid #52585e;
+  border-bottom: 1px solid $clr-gray-dark;
 }
 .sidebar-overview__link {
   display: flex;
@@ -49,7 +49,7 @@
 .sidebar-overview__link-text {
   margin-left: 16px;
   font: 400 16px/1.5 $lato;
-  color: #52585e;
+  color: $clr-gray-dark;
   transition: color $app-transition;
   flex-shrink: 0;
   white-space: nowrap;

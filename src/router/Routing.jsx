@@ -5,7 +5,10 @@ import routes from './routes';
 import Login from '@pages/Login/Login';
 import Admin from '@pages/Admin/Admin';
 import Dashboard from '@pages/Dashboard/Dashboard';
-import ProjectsBoard from '@pages/ProjectsBoard/ProjectsBoard';
+import ProjectBoard from '@pages/ProjectBoard/ProjectBoard';
+import ProjectSummary from '@pages/ProjectSummary/ProjectSummary';
+
+const TemporaryRoute = ({ title }) => <span style={{ color: '#fff' }}>{title}</span>;
 
 const Routing = ({}) => {
   const { isAuth } = useSelector((state) => state.user);
@@ -23,13 +26,12 @@ const Routing = ({}) => {
     <Routes>
       <Route path={routes.dashboard} element={<Admin />} />
       <Route path={routes.daoActivity} element={<Dashboard />} />
-      <Route path={routes.projectBoard} element={<ProjectsBoard />} />
-      <Route
-        path={routes.jobsBoard}
-        element={<span style={{ color: '#fff' }}>Jobs Board</span>}
-      />
-      <Route path={routes.team} element={<span style={{ color: '#fff' }}>Team</span>} />
-      <Route path="*" element={<Navigate to={routes.projectBoard} />} />
+      <Route path={routes.projectSummary} element={<ProjectSummary />} />
+      <Route path={routes.projectBoard} element={<ProjectBoard />} />
+      <Route path={routes.rewards} element={<TemporaryRoute title="Rewards" />} />
+      <Route path={routes.jobsBoard} element={<TemporaryRoute title="Jobs Board" />} />
+      <Route path={routes.team} element={<TemporaryRoute title="Team" />} />
+      <Route path="*" element={<Navigate to={routes.projectSummary} />} />
     </Routes>
   );
 };

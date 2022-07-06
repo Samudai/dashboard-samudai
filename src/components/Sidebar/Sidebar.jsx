@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import cn from 'classnames';
 import ArrowLeft from '@ui/SVG/ArrowLeft';
-import SidebarSearch from '@ui/SidebarSearch/SidebarSearch';
+import SidebarSearch from './SidebarSearch/SidebarSearch';
 import SidebarOverview from './SidebarOverview/SidebarOverview';
 import SidebarNewProject from './SidebarNewProject/SidebarNewProject';
 import SidebarTheme from './SidebarTheme/SidebarTheme';

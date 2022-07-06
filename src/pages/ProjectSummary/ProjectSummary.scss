@@ -1,0 +1,47 @@
+@import '@styles/mixins.scss';
+@import '@styles/vars.scss';
+
+.page-summary {
+}
+.page-summary__content {
+  padding-top: 23px;
+}
+.page-summary__rate {
+  display: flex;
+  align-items: center;
+}
+.page-summary__rate-name,
+.page-summary__rate-value,
+.page-summary__rate-stat span {
+  font: 400 14px/1.25 $lato;
+}
+.page-summary__rate-name {
+  color: $clr-gray-dark;
+}
+.page-summary__rate-value {
+  margin-left: 22px;
+  color: $clr-white;
+}
+.page-summary__rate-stat {
+  margin-left: 13px;
+  display: flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 15px;
+  background: $app-block-bg-dark;
+
+  svg {
+    max-width: 13.33px;
+    width: 100%;
+    .svg-stroke {
+      stroke: $clr-green;
+    }
+  }
+  span {
+    margin-left: 4px;
+    color: $clr-green;
+  }
+}
+.page-summary__categories {
+  margin-top: 48px;
+}

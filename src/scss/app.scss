@@ -12,7 +12,7 @@
   flex: 1 1 auto;
   position: relative;
   z-index: 20;
-  // max-width: 100%;
+  margin-left: -39px;
   max-width: calc(100% - 95px);
 }
 
@@ -20,7 +20,7 @@
 .app-sidebar-extended {
   min-height: 100vh;
   max-height: 100vh;
-  overflow-y: auto;
+  overflow: hidden auto;
 
   &::-webkit-scrollbar {
     display: none;
@@ -28,10 +28,10 @@
 }
 
 .app-sidebar {
-  flex: 0 0 95px;
+  flex: 0 0 134px;
+  padding-right: 39px;
   width: 100%;
   position: sticky;
-  overflow: visible;
   left: 0;
   top: 0;
   z-index: 25;

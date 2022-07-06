@@ -31,7 +31,12 @@
 }
 
 .sidebar-search.mini {
-  padding: 12px 16.5px;
+  padding: 5px;
+  max-width: 57px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   .sidebar-search__input {
     display: none;
   }
