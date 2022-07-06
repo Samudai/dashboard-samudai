@@ -6,7 +6,7 @@ import CommentsIcon from '@ui/SVG/CommentsIcon';
 import NotificationIcon from '@ui/SVG/Notification';
 
 const ProjectCardsItem = ({ project }) => {
-  const { name, progress, files, comments } = project;
+  const { name, progress, members, comments } = project;
   return (
     <li className="project-cards-item">
       <div className="project-cards-item__wrapper">
@@ -24,7 +24,7 @@ const ProjectCardsItem = ({ project }) => {
         <div className="project-cards-item__info">
           <button className="project-cards-item__info-item">
             <PeopleIcon className="project-cards-item__info-icon" />
-            <p className="project-cards-item__info-value">{files.length}</p>
+            <p className="project-cards-item__info-value">{members.length}</p>
           </button>
           <button className="project-cards-item__info-item">
             <CommentsIcon className="project-cards-item__info-icon" />
