@@ -24,8 +24,7 @@
               "/mockup/img/user-4.png"
             ],
             "files": 1,
-            "comments": 56,
-            "progress": 0
+            "comments": 56
           },
           {
             "id": 1,
@@ -37,8 +36,7 @@
               "/mockup/img/user-3.png"
             ],
             "files": 5,
-            "comments": 135,
-            "progress": 0
+            "comments": 135
           }
         ]
       },
@@ -51,8 +49,7 @@
             "name": "Stylegiude Updates",
             "members": ["/mockup/img/user-1.png", "/mockup/img/user-2.png"],
             "files": 2,
-            "comments": 9,
-            "progress": 25
+            "comments": 9
           }
         ]
       },
@@ -65,8 +62,7 @@
             "name": "Wireframig",
             "members": ["/mockup/img/user-1.png"],
             "files": 2,
-            "comments": 9,
-            "progress": 85
+            "comments": 9
           },
           {
             "id": 4,
@@ -76,8 +72,7 @@
             "startDate": "2022-07-05",
             "endDate": "2022-07-09",
             "files": 12,
-            "comments": 41,
-            "progress": 74
+            "comments": 41
           }
         ]
       },
@@ -100,8 +95,7 @@
               "/mockup/img/user-4.png"
             ],
             "files": 2,
-            "comments": 9,
-            "progress": 100
+            "comments": 9
           },
           {
             "id": 6,
@@ -113,8 +107,7 @@
               "/mockup/img/user-3.png"
             ],
             "files": 12,
-            "comments": 41,
-            "progress": 100
+            "comments": 41
           },
           {
             "id": 7,
@@ -126,8 +119,7 @@
               "/mockup/img/user-3.png"
             ],
             "files": 12,
-            "comments": 41,
-            "progress": 100
+            "comments": 41
           }
         ]
       }
@@ -158,21 +150,7 @@
               "/mockup/img/user-4.png"
             ],
             "files": 1,
-            "comments": 56,
-            "progress": 0
-          },
-          {
-            "id": 1,
-            "category": "Presentation",
-            "name": "Mockups",
-            "members": [
-              "/mockup/img/user-1.png",
-              "/mockup/img/user-2.png",
-              "/mockup/img/user-3.png"
-            ],
-            "files": 5,
-            "comments": 135,
-            "progress": 0
+            "comments": 56
           }
         ]
       },
@@ -185,8 +163,7 @@
             "name": "Stylegiude Updates",
             "members": ["/mockup/img/user-1.png", "/mockup/img/user-2.png"],
             "files": 2,
-            "comments": 9,
-            "progress": 34
+            "comments": 9
           }
         ]
       },
@@ -199,8 +176,7 @@
             "name": "Wireframig",
             "members": ["/mockup/img/user-1.png"],
             "files": 2,
-            "comments": 9,
-            "progress": 79
+            "comments": 9
           },
           {
             "id": 4,
@@ -210,8 +186,7 @@
             "startDate": "2022-07-05",
             "endDate": "2022-07-09",
             "files": 12,
-            "comments": 41,
-            "progress": 89
+            "comments": 41
           }
         ]
       },
@@ -234,8 +209,7 @@
               "/mockup/img/user-4.png"
             ],
             "files": 2,
-            "comments": 9,
-            "progress": 100
+            "comments": 9
           },
           {
             "id": 6,
@@ -247,8 +221,7 @@
               "/mockup/img/user-3.png"
             ],
             "files": 12,
-            "comments": 41,
-            "progress": 100
+            "comments": 41
           },
           {
             "id": 7,
@@ -260,8 +233,31 @@
               "/mockup/img/user-3.png"
             ],
             "files": 12,
-            "comments": 41,
-            "progress": 100
+            "comments": 41
+          },
+          {
+            "id": 8,
+            "category": "Presentation",
+            "name": "Animationd",
+            "members": [
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png"
+            ],
+            "files": 12,
+            "comments": 41
+          },
+          {
+            "id": 9,
+            "category": "Presentation",
+            "name": "Animationd",
+            "members": [
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png"
+            ],
+            "files": 12,
+            "comments": 41
           }
         ]
       }
@@ -275,79 +271,15 @@
     "tasks": [
       {
         "status": "Not Started",
-        "items": [
-          {
-            "id": 0,
-            "category": "Design",
-            "name": "UI Design",
-            "members": [
-              "/mockup/img/user-1.png",
-              "/mockup/img/user-2.png",
-              "/mockup/img/user-3.png",
-              "/mockup/img/user-4.png",
-              "/mockup/img/user-5.png",
-              "/mockup/img/user-1.png",
-              "/mockup/img/user-2.png",
-              "/mockup/img/user-3.png",
-              "/mockup/img/user-4.png"
-            ],
-            "files": 1,
-            "comments": 56,
-            "progress": 0
-          },
-          {
-            "id": 1,
-            "category": "Presentation",
-            "name": "Mockups",
-            "members": [
-              "/mockup/img/user-1.png",
-              "/mockup/img/user-2.png",
-              "/mockup/img/user-3.png"
-            ],
-            "files": 5,
-            "comments": 135,
-            "progress": 0
-          }
-        ]
+        "items": []
       },
       {
         "status": "In Work",
-        "items": [
-          {
-            "id": 2,
-            "category": "Styleguide",
-            "name": "Stylegiude Updates",
-            "members": ["/mockup/img/user-1.png", "/mockup/img/user-2.png"],
-            "files": 2,
-            "comments": 9,
-            "progress": 88
-          }
-        ]
+        "items": []
       },
       {
         "status": "Review",
-        "items": [
-          {
-            "id": 3,
-            "category": "Design",
-            "name": "Wireframig",
-            "members": ["/mockup/img/user-1.png"],
-            "files": 2,
-            "comments": 9,
-            "progress": 85
-          },
-          {
-            "id": 4,
-            "category": "Presentation",
-            "name": "Animationd",
-            "members": ["/mockup/img/user-1.png", "/mockup/img/user-2.png"],
-            "startDate": "2022-07-05",
-            "endDate": "2022-07-09",
-            "files": 12,
-            "comments": 41,
-            "progress": 96
-          }
-        ]
+        "items": []
       },
       {
         "status": "Done",
@@ -368,8 +300,7 @@
               "/mockup/img/user-4.png"
             ],
             "files": 2,
-            "comments": 9,
-            "progress": 100
+            "comments": 9
           },
           {
             "id": 6,
@@ -381,8 +312,7 @@
               "/mockup/img/user-3.png"
             ],
             "files": 12,
-            "comments": 41,
-            "progress": 100
+            "comments": 41
           },
           {
             "id": 7,
@@ -394,8 +324,7 @@
               "/mockup/img/user-3.png"
             ],
             "files": 12,
-            "comments": 41,
-            "progress": 100
+            "comments": 41
           }
         ]
       }
@@ -426,8 +355,7 @@
               "/mockup/img/user-4.png"
             ],
             "files": 1,
-            "comments": 56,
-            "progress": 0
+            "comments": 56
           },
           {
             "id": 1,
@@ -439,8 +367,21 @@
               "/mockup/img/user-3.png"
             ],
             "files": 5,
-            "comments": 135,
-            "progress": 0
+            "comments": 135
+          },
+          {
+            "id": 2,
+            "category": "Presentation",
+            "name": "Mockups",
+            "members": [
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png",
+              "/mockup/img/user-4.png",
+              "/mockup/img/user-5.png"
+            ],
+            "files": 5,
+            "comments": 135
           }
         ]
       },
@@ -453,8 +394,7 @@
             "name": "Stylegiude Updates",
             "members": ["/mockup/img/user-1.png", "/mockup/img/user-2.png"],
             "files": 2,
-            "comments": 9,
-            "progress": 44
+            "comments": 9
           }
         ]
       },
@@ -467,8 +407,7 @@
             "name": "Wireframig",
             "members": ["/mockup/img/user-1.png"],
             "files": 2,
-            "comments": 9,
-            "progress": 91
+            "comments": 9
           },
           {
             "id": 4,
@@ -478,8 +417,7 @@
             "startDate": "2022-07-05",
             "endDate": "2022-07-09",
             "files": 12,
-            "comments": 41,
-            "progress": 66
+            "comments": 41
           }
         ]
       },
@@ -502,8 +440,7 @@
               "/mockup/img/user-4.png"
             ],
             "files": 2,
-            "comments": 9,
-            "progress": 100
+            "comments": 9
           },
           {
             "id": 6,
@@ -515,8 +452,7 @@
               "/mockup/img/user-3.png"
             ],
             "files": 12,
-            "comments": 41,
-            "progress": 100
+            "comments": 41
           },
           {
             "id": 7,
@@ -528,8 +464,7 @@
               "/mockup/img/user-3.png"
             ],
             "files": 12,
-            "comments": 41,
-            "progress": 100
+            "comments": 41
           }
         ]
       }
@@ -543,54 +478,11 @@
     "tasks": [
       {
         "status": "Not Started",
-        "items": [
-          {
-            "id": 0,
-            "category": "Design",
-            "name": "UI Design",
-            "members": [
-              "/mockup/img/user-1.png",
-              "/mockup/img/user-2.png",
-              "/mockup/img/user-3.png",
-              "/mockup/img/user-4.png",
-              "/mockup/img/user-5.png",
-              "/mockup/img/user-1.png",
-              "/mockup/img/user-2.png",
-              "/mockup/img/user-3.png",
-              "/mockup/img/user-4.png"
-            ],
-            "files": 1,
-            "comments": 56,
-            "progress": 0
-          },
-          {
-            "id": 1,
-            "category": "Presentation",
-            "name": "Mockups",
-            "members": [
-              "/mockup/img/user-1.png",
-              "/mockup/img/user-2.png",
-              "/mockup/img/user-3.png"
-            ],
-            "files": 5,
-            "comments": 135,
-            "progress": 0
-          }
-        ]
+        "items": []
       },
       {
         "status": "In Work",
-        "items": [
-          {
-            "id": 2,
-            "category": "Styleguide",
-            "name": "Stylegiude Updates",
-            "members": ["/mockup/img/user-1.png", "/mockup/img/user-2.png"],
-            "files": 2,
-            "comments": 9,
-            "progress": 12
-          }
-        ]
+        "items": []
       },
       {
         "status": "Review",
@@ -601,19 +493,7 @@
             "name": "Wireframig",
             "members": ["/mockup/img/user-1.png"],
             "files": 2,
-            "comments": 9,
-            "progress": 76
-          },
-          {
-            "id": 4,
-            "category": "Presentation",
-            "name": "Animationd",
-            "members": ["/mockup/img/user-1.png", "/mockup/img/user-2.png"],
-            "startDate": "2022-07-05",
-            "endDate": "2022-07-09",
-            "files": 12,
-            "comments": 41,
-            "progress": 74
+            "comments": 9
           }
         ]
       },
@@ -636,8 +516,7 @@
               "/mockup/img/user-4.png"
             ],
             "files": 2,
-            "comments": 9,
-            "progress": 100
+            "comments": 9
           },
           {
             "id": 6,
@@ -649,8 +528,7 @@
               "/mockup/img/user-3.png"
             ],
             "files": 12,
-            "comments": 41,
-            "progress": 100
+            "comments": 41
           },
           {
             "id": 7,
@@ -662,8 +540,7 @@
               "/mockup/img/user-3.png"
             ],
             "files": 12,
-            "comments": 41,
-            "progress": 100
+            "comments": 41
           }
         ]
       }

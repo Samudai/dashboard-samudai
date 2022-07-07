@@ -1,4 +1,5 @@
 import React from 'react';
+import { getProjectStats } from '@/scripts/utils/projects';
 import ProgressBar from '@ui/Progress/Progress';
 import PenIcon from '@ui/SVG/PenIcon';
 import PeopleIcon from '@ui/SVG/PeopleIcon';
@@ -6,12 +7,12 @@ import CommentsIcon from '@ui/SVG/CommentsIcon';
 import NotificationIcon from '@ui/SVG/Notification';
 
 const ProjectCardsItem = ({ project }) => {
-  const { name, progress, members, comments } = project;
+  const { members, progress, comments } = getProjectStats(project);
   return (
     <li className="project-cards-item">
       <div className="project-cards-item__wrapper">
         <div className="project-cards-item__header">
-          <h4 className="project-cards-item__name">{name}</h4>
+          <h4 className="project-cards-item__name">{project.title}</h4>
           <button className="project-cards-item__btn">
             <PenIcon />
           </button>
@@ -24,7 +25,7 @@ const ProjectCardsItem = ({ project }) => {
         <div className="project-cards-item__info">
           <button className="project-cards-item__info-item">
             <PeopleIcon className="project-cards-item__info-icon" />
-            <p className="project-cards-item__info-value">{members.length}</p>
+            <p className="project-cards-item__info-value">{members}</p>
           </button>
           <button className="project-cards-item__info-item">
             <CommentsIcon className="project-cards-item__info-icon" />

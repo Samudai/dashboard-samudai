@@ -32,7 +32,7 @@ const ProjectSummary = (props) => {
             <ProjectCategories projects={countProjectProgress(projects)} /> 
           </div>
           <div className="page-summary__cards">
-            <ProjectCards projects={sliceProjectItems(projects, 6)} />
+            <ProjectCards projects={projects.slice(0, 6)} />
           </div>
           <CalendarSummary />
         </div>
