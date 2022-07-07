@@ -2,10 +2,10 @@ import React from 'react';
 import cn from 'classnames';
 import moment from 'moment';
 
-const ProjectCalendarCell = ({ renderBlock, currentRef, data, date }) => {
+const ProjectCalendarCell = ({ renderBlock, data, date }) => {
+  const rowLength = Math.max(data.length, 10);
   const currentDay = moment(date);
   const isToday = moment(date).isSame(new Date());
-  const rowLength = Math.max(data.length, 10);
 
   return (
     <div className={cn('project-calendar-cell', { today: isToday })}>
@@ -18,7 +18,6 @@ const ProjectCalendarCell = ({ renderBlock, currentRef, data, date }) => {
       <div className="project-calendar-cell__table">
         {Array.from({ length: rowLength }).map((_, id) => (
           <div className="project-calendar-cell__row" key={id}>
-
           </div>
         ))}
       </div>
