@@ -1,46 +1,57 @@
 import React, { useState, useEffect, useRef } from 'react';
-import BlockHeader from './comps/BlockHeader';
-import BlockTitle from './comps/BlockTitle';
-import BlockDetail from './comps/BlockDetail';
-import BlockScrollable from './comps/BlockScrollable';
-import BlockDragButton from './comps/BlockDragButton';
+import Header from './comps/BlockHeader';
+import Title from './comps/BlockTitle';
+import Detail from './comps/BlockDetail';
+import Scrollable from './comps/BlockScrollable';
+import DragButton from './comps/BlockDragButton';
 import getBlockClasses from './getBlockClasses';
 import { createResizer } from '@/scripts/resizer';
 import { getMediaClasses } from '../../scripts/breakpoint/getMediaClasses';
 import './Block.scss';
 
-const Block = ({
-  className,
-  mini,
-  extraClass,
-  isDraggable,
-  isDraggableActive,
-  onClickDrag,
-  children,
-  media,
-  ...props
-}) => {
+const Block = React.forwardRef((props, ref) => {
+  const {
+    className,
+    extraClass,
+    isDraggable,
+    isDraggableActive,
+    onClickDrag,
+    children,
+    media,
+    ...restProps
+  } = props;
   const blockRef = useRef();
   const [mediaClasses, setMediaClasses] = useState(null);
-  const cls = { className, mini, extraClass, isDraggable, mediaClasses, initial: 'block' };
+  const blockClasses = getBlockClasses({
+    className,
+    extraClass,
+    isDraggable,
+    mediaClasses,
+    initial: 'block',
+  });
 
   const onResize = (width) => {
     const cls = getMediaClasses(media, width);
-    if(cls !== mediaClasses) {
+    if (cls !== mediaClasses) {
       setMediaClasses(cls);
     }
   };
 
+  const setRefs = (node) => {
+    if (ref) ref.current = node;
+    blockRef.current = node;
+  };
+
   useEffect(() => {
-    if(!media) return;
+    if (!media) return;
     const resizeObserver = createResizer(onResize);
     resizeObserver.observe(blockRef.current);
     return () => resizeObserver.disconnect();
   }, [media, mediaClasses]);
 
   return (
-    <div ref={blockRef} {...props} className={getBlockClasses(cls)}>
-      <BlockDragButton
+    <div {...restProps} ref={setRefs} className={blockClasses}>
+      <DragButton
         isDraggable={isDraggable}
         onClickDrag={onClickDrag}
         isDraggableActive={isDraggableActive}
@@ -48,11 +59,13 @@ const Block = ({
       {children}
     </div>
   );
-};
+});
 
-Block.Title = BlockTitle;
-Block.Header = BlockHeader;
-Block.Detail = BlockDetail;
-Block.Scrollable = BlockScrollable;
+Object.assign(Block, {
+  Header,
+  Title,
+  Detail,
+  Scrollable,
+});
 
 export default Block;

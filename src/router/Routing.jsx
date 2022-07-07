@@ -27,7 +27,7 @@ const Routing = ({}) => {
       <Route path={routes.dashboard} element={<Admin />} />
       <Route path={routes.daoActivity} element={<Dashboard />} />
       <Route path={routes.projectSummary} element={<ProjectSummary />} />
-      <Route path={routes.projectBoard} element={<ProjectBoard />} />
+      {/* <Route path={routes.projectBoard} element={<ProjectBoard />} /> */}
       <Route path={routes.rewards} element={<TemporaryRoute title="Rewards" />} />
       <Route path={routes.jobsBoard} element={<TemporaryRoute title="Jobs Board" />} />
       <Route path={routes.team} element={<TemporaryRoute title="Team" />} />

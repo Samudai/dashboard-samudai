@@ -1,0 +1,132 @@
+@import '@styles/mixins.scss';
+@import '@styles/vars.scss';
+
+.project-calendar {
+  // Scrollbar
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: $clr-blue;
+    background-clip: padding-box;
+    border-radius: 16px;
+  }
+  ::-webkit-scrollbar-track {
+    margin-top: 82px;
+    margin-bottom: -15px;
+    margin-right: -5px;
+    background-color: $clr-black;
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-corner {
+    display: none;
+    opacity: 0;
+  }
+  // Scrollbar end
+  .calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .calendar-body {
+    margin-top: 39px;
+    overflow: auto;
+    padding: 0;
+    position: relative;
+  }
+  .calendar-row {
+    display: flex;
+  }
+  .calendar-cells {
+    display: flex;
+    max-height: 637px;
+  }
+  .calendar-cell {
+  }
+}
+
+// Custom
+.project-calendar-cell {
+  min-width: 122px;
+}
+.project-calendar-cell__head {
+  margin-bottom: 27px;
+  display: flex;
+  position: sticky;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  background: $app-block-bg-dark;
+}
+.project-calendar-cell__title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%);
+  padding: 8px;
+  border-radius: 15px;
+
+  strong {
+    font: 700 20px/1 $lato;
+    color: $clr-white;
+  }
+  span {
+    margin-top: 16px;
+    font: 400 16px/1.09 $lato;
+    color: $clr-gray-dark;
+  }
+}
+.project-calendar-cell__table {
+}
+.project-calendar-cell__row {
+  position: relative;
+  width: 100%;
+  min-height: 73px;
+  border-top: 2px dashed $clr-black;
+
+  &::before {
+    content: "";
+    display: block;
+    width: 2px;
+    height: 100%;
+    background: $clr-black;
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 2;
+  }
+
+  + .project-calendar-cell__row {
+    margin-top: -2px;
+  }
+}
+
+// Mod
+.project-calendar {
+  .calendar-cell-current {
+    .project-calendar-cell__title {
+      background-color: $clr-orange;
+      strong {
+        color: $clr-black;
+      }
+    }
+    .project-calendar-cell__row {
+      &::before {
+        width: 3px;
+        background-color: $clr-orange;
+      }
+    }
+  }
+}
+.project-calendar {
+  .calendar-row {
+    &:first-child {
+      .calendar-cell:first-child {
+        .project-calendar-cell__title {
+          transform: translateX(0);
+        }
+      }
+    }
+  }
+}

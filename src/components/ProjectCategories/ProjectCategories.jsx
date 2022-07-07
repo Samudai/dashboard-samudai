@@ -1,5 +1,4 @@
 import React from 'react';
-import BorderCard from '@ui/SVG/BorderCard';
 import ProjectCategoriesItem from './ProjectCategoriesItem';
 import './ProjectCategories.scss';
 
@@ -8,11 +7,11 @@ const ProjectCategories = ({ projects }) => {
   return (
     <div className="project-categories">
       <ul className="project-categories__list">
-        {projects.map((project) => (
+        {Object.entries(projects).map(([projectName, count]) => (
           <ProjectCategoriesItem
-            key={project.id}
-            title={project.title}
-            count={project.items.length}
+            key={projectName}
+            title={projectName}
+            count={count}
             maxWidth={maxWidth}
           />
         ))}

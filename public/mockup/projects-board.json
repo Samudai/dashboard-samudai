@@ -1,152 +1,671 @@
 [
   {
     "id": 0,
-    "title": "To-Do",
-    "items": [
+    "title": "Sleep app project",
+    "startDate": "2022-07-04",
+    "endDate": "2022-07-07",
+    "tasks": [
       {
-        "id": 0,
-        "name": "Sleep app project",
-        "startDate": "2022-07-04",
-        "endDate": "2022-07-07",
-        "members": [
-          "/mockup/img/user-1.png",
-          "/mockup/img/user-2.png",
-          "/mockup/img/user-3.png",
-          "/mockup/img/user-4.png",
-          "/mockup/img/user-5.png",
-          "/mockup/img/user-1.png",
-          "/mockup/img/user-2.png",
-          "/mockup/img/user-3.png",
-          "/mockup/img/user-4.png"
-        ],
-        "files": [0],
-        "comments": 56,
-        "progress": 48
+        "status": "Not Started",
+        "items": [
+          {
+            "id": 0,
+            "category": "Design",
+            "name": "UI Design",
+            "members": [
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png",
+              "/mockup/img/user-4.png",
+              "/mockup/img/user-5.png",
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png",
+              "/mockup/img/user-4.png"
+            ],
+            "files": 1,
+            "comments": 56,
+            "progress": 0
+          },
+          {
+            "id": 1,
+            "category": "Presentation",
+            "name": "Mockups",
+            "members": [
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png"
+            ],
+            "files": 5,
+            "comments": 135,
+            "progress": 0
+          }
+        ]
       },
       {
-        "id": 1,
-        "name": "Design Project",
-        "startDate": "2022-07-06",
-        "endDate": "2022-07-09",
-        "members": [
-          "/mockup/img/user-1.png",
-          "/mockup/img/user-2.png",
-          "/mockup/img/user-3.png"
-        ],
-        "files": [0],
-        "comments": 35,
-        "progress": 48
+        "status": "In Work",
+        "items": [
+          {
+            "id": 2,
+            "category": "Styleguide",
+            "name": "Stylegiude Updates",
+            "members": ["/mockup/img/user-1.png", "/mockup/img/user-2.png"],
+            "files": 2,
+            "comments": 9,
+            "progress": 25
+          }
+        ]
+      },
+      {
+        "status": "Review",
+        "items": [
+          {
+            "id": 3,
+            "category": "Design",
+            "name": "Wireframig",
+            "members": ["/mockup/img/user-1.png"],
+            "files": 2,
+            "comments": 9,
+            "progress": 85
+          },
+          {
+            "id": 4,
+            "category": "Presentation",
+            "name": "Animationd",
+            "members": ["/mockup/img/user-1.png", "/mockup/img/user-2.png"],
+            "startDate": "2022-07-05",
+            "endDate": "2022-07-09",
+            "files": 12,
+            "comments": 41,
+            "progress": 74
+          }
+        ]
+      },
+      {
+        "status": "Done",
+        "items": [
+          {
+            "id": 5,
+            "category": "Design",
+            "name": "Wireframig",
+            "members": [
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png",
+              "/mockup/img/user-4.png",
+              "/mockup/img/user-5.png",
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png",
+              "/mockup/img/user-4.png"
+            ],
+            "files": 2,
+            "comments": 9,
+            "progress": 100
+          },
+          {
+            "id": 6,
+            "category": "Presentation",
+            "name": "Animationd",
+            "members": [
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png"
+            ],
+            "files": 12,
+            "comments": 41,
+            "progress": 100
+          },
+          {
+            "id": 7,
+            "category": "Presentation",
+            "name": "Animationd",
+            "members": [
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png"
+            ],
+            "files": 12,
+            "comments": 41,
+            "progress": 100
+          }
+        ]
       }
     ]
   },
   {
     "id": 1,
-    "title": "In Progress",
-    "items": [
+    "title": "Fitness app Project",
+    "startDate": "2022-07-02",
+    "endDate": "2022-07-06",
+    "tasks": [
       {
-        "id": 0,
-        "name": "Fitness app Project",
-        "startDate": "2022-07-06",
-        "endDate": "2022-07-09",
-        "members": ["/mockup/img/user-1.png", "/mockup/img/user-2.png"],
-        "files": [0],
-        "comments": 155,
-        "progress": 67
+        "status": "Not Started",
+        "items": [
+          {
+            "id": 0,
+            "category": "Design",
+            "name": "UI Design",
+            "members": [
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png",
+              "/mockup/img/user-4.png",
+              "/mockup/img/user-5.png",
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png",
+              "/mockup/img/user-4.png"
+            ],
+            "files": 1,
+            "comments": 56,
+            "progress": 0
+          },
+          {
+            "id": 1,
+            "category": "Presentation",
+            "name": "Mockups",
+            "members": [
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png"
+            ],
+            "files": 5,
+            "comments": 135,
+            "progress": 0
+          }
+        ]
+      },
+      {
+        "status": "In Work",
+        "items": [
+          {
+            "id": 2,
+            "category": "Styleguide",
+            "name": "Stylegiude Updates",
+            "members": ["/mockup/img/user-1.png", "/mockup/img/user-2.png"],
+            "files": 2,
+            "comments": 9,
+            "progress": 34
+          }
+        ]
+      },
+      {
+        "status": "Review",
+        "items": [
+          {
+            "id": 3,
+            "category": "Design",
+            "name": "Wireframig",
+            "members": ["/mockup/img/user-1.png"],
+            "files": 2,
+            "comments": 9,
+            "progress": 79
+          },
+          {
+            "id": 4,
+            "category": "Presentation",
+            "name": "Animationd",
+            "members": ["/mockup/img/user-1.png", "/mockup/img/user-2.png"],
+            "startDate": "2022-07-05",
+            "endDate": "2022-07-09",
+            "files": 12,
+            "comments": 41,
+            "progress": 89
+          }
+        ]
+      },
+      {
+        "status": "Done",
+        "items": [
+          {
+            "id": 5,
+            "category": "Design",
+            "name": "Wireframig",
+            "members": [
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png",
+              "/mockup/img/user-4.png",
+              "/mockup/img/user-5.png",
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png",
+              "/mockup/img/user-4.png"
+            ],
+            "files": 2,
+            "comments": 9,
+            "progress": 100
+          },
+          {
+            "id": 6,
+            "category": "Presentation",
+            "name": "Animationd",
+            "members": [
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png"
+            ],
+            "files": 12,
+            "comments": 41,
+            "progress": 100
+          },
+          {
+            "id": 7,
+            "category": "Presentation",
+            "name": "Animationd",
+            "members": [
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png"
+            ],
+            "files": 12,
+            "comments": 41,
+            "progress": 100
+          }
+        ]
       }
     ]
   },
   {
     "id": 2,
-    "title": "On approval",
-    "items": [
+    "title": "Design Project",
+    "startDate": "2022-07-14",
+    "endDate": "2022-07-20",
+    "tasks": [
       {
-        "id": 0,
-        "name": "Design Project",
-        "startDate": "2022-07-05",
-        "endDate": "2022-07-08",
-        "members": [
-          "/mockup/img/user-1.png",
-          "/mockup/img/user-2.png",
-          "/mockup/img/user-3.png",
-          "/mockup/img/user-4.png",
-          "/mockup/img/user-5.png",
-          "/mockup/img/user-1.png",
-          "/mockup/img/user-2.png",
-          "/mockup/img/user-3.png",
-          "/mockup/img/user-4.png"
-        ],
-        "files": [0],
-        "comments": 224,
-        "progress": 88
+        "status": "Not Started",
+        "items": [
+          {
+            "id": 0,
+            "category": "Design",
+            "name": "UI Design",
+            "members": [
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png",
+              "/mockup/img/user-4.png",
+              "/mockup/img/user-5.png",
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png",
+              "/mockup/img/user-4.png"
+            ],
+            "files": 1,
+            "comments": 56,
+            "progress": 0
+          },
+          {
+            "id": 1,
+            "category": "Presentation",
+            "name": "Mockups",
+            "members": [
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png"
+            ],
+            "files": 5,
+            "comments": 135,
+            "progress": 0
+          }
+        ]
       },
       {
-        "id": 1,
-        "name": "Design Project",
-        "startDate": "2022-07-03",
-        "endDate": "2022-07-06",
-        "members": [
-          "/mockup/img/user-1.png",
-          "/mockup/img/user-2.png",
-          "/mockup/img/user-3.png",
-          "/mockup/img/user-4.png"
-        ],
-        "files": [0],
-        "comments": 104,
-        "progress": 78
+        "status": "In Work",
+        "items": [
+          {
+            "id": 2,
+            "category": "Styleguide",
+            "name": "Stylegiude Updates",
+            "members": ["/mockup/img/user-1.png", "/mockup/img/user-2.png"],
+            "files": 2,
+            "comments": 9,
+            "progress": 88
+          }
+        ]
+      },
+      {
+        "status": "Review",
+        "items": [
+          {
+            "id": 3,
+            "category": "Design",
+            "name": "Wireframig",
+            "members": ["/mockup/img/user-1.png"],
+            "files": 2,
+            "comments": 9,
+            "progress": 85
+          },
+          {
+            "id": 4,
+            "category": "Presentation",
+            "name": "Animationd",
+            "members": ["/mockup/img/user-1.png", "/mockup/img/user-2.png"],
+            "startDate": "2022-07-05",
+            "endDate": "2022-07-09",
+            "files": 12,
+            "comments": 41,
+            "progress": 96
+          }
+        ]
+      },
+      {
+        "status": "Done",
+        "items": [
+          {
+            "id": 5,
+            "category": "Design",
+            "name": "Wireframig",
+            "members": [
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png",
+              "/mockup/img/user-4.png",
+              "/mockup/img/user-5.png",
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png",
+              "/mockup/img/user-4.png"
+            ],
+            "files": 2,
+            "comments": 9,
+            "progress": 100
+          },
+          {
+            "id": 6,
+            "category": "Presentation",
+            "name": "Animationd",
+            "members": [
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png"
+            ],
+            "files": 12,
+            "comments": 41,
+            "progress": 100
+          },
+          {
+            "id": 7,
+            "category": "Presentation",
+            "name": "Animationd",
+            "members": [
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png"
+            ],
+            "files": 12,
+            "comments": 41,
+            "progress": 100
+          }
+        ]
       }
     ]
   },
   {
     "id": 3,
-    "title": "Done",
-    "items": [
+    "title": "Fitness app Project",
+    "startDate": "2022-07-11",
+    "endDate": "2022-07-25",
+    "tasks": [
       {
-        "id": 0,
-        "name": "Design Project",
-        "startDate": "2022-07-01",
-        "endDate": "2022-07-04",
-        "members": [
-          "/mockup/img/user-1.png",
-          "/mockup/img/user-2.png",
-          "/mockup/img/user-3.png",
-          "/mockup/img/user-4.png",
-          "/mockup/img/user-1.png",
-          "/mockup/img/user-2.png",
-          "/mockup/img/user-3.png",
-          "/mockup/img/user-4.png",
-          "/mockup/img/user-5.png"
-        ],
-        "files": [0],
-        "comments": 104,
-        "progress": 100
+        "status": "Not Started",
+        "items": [
+          {
+            "id": 0,
+            "category": "Design",
+            "name": "UI Design",
+            "members": [
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png",
+              "/mockup/img/user-4.png",
+              "/mockup/img/user-5.png",
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png",
+              "/mockup/img/user-4.png"
+            ],
+            "files": 1,
+            "comments": 56,
+            "progress": 0
+          },
+          {
+            "id": 1,
+            "category": "Presentation",
+            "name": "Mockups",
+            "members": [
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png"
+            ],
+            "files": 5,
+            "comments": 135,
+            "progress": 0
+          }
+        ]
       },
       {
-        "id": 1,
-        "name": "Design Project",
-        "startDate": "2022-07-06",
-        "endDate": "2022-07-09",
-        "members": [
-          "/mockup/img/user-1.png",
-          "/mockup/img/user-2.png",
-          "/mockup/img/user-3.png"
-        ],
-        "files": [0],
-        "comments": 104,
-        "progress": 100
+        "status": "In Work",
+        "items": [
+          {
+            "id": 2,
+            "category": "Styleguide",
+            "name": "Stylegiude Updates",
+            "members": ["/mockup/img/user-1.png", "/mockup/img/user-2.png"],
+            "files": 2,
+            "comments": 9,
+            "progress": 44
+          }
+        ]
       },
       {
-        "id": 2,
-        "name": "Design Project",
-        "startDate": "2022-07-06",
-        "endDate": "2022-07-10",
-        "members": [
-          "/mockup/img/user-1.png",
-          "/mockup/img/user-2.png",
-          "/mockup/img/user-3.png"
-        ],
-        "files": [0],
-        "comments": 104,
-        "progress": 100
+        "status": "Review",
+        "items": [
+          {
+            "id": 3,
+            "category": "Design",
+            "name": "Wireframig",
+            "members": ["/mockup/img/user-1.png"],
+            "files": 2,
+            "comments": 9,
+            "progress": 91
+          },
+          {
+            "id": 4,
+            "category": "Presentation",
+            "name": "Animationd",
+            "members": ["/mockup/img/user-1.png", "/mockup/img/user-2.png"],
+            "startDate": "2022-07-05",
+            "endDate": "2022-07-09",
+            "files": 12,
+            "comments": 41,
+            "progress": 66
+          }
+        ]
+      },
+      {
+        "status": "Done",
+        "items": [
+          {
+            "id": 5,
+            "category": "Design",
+            "name": "Wireframig",
+            "members": [
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png",
+              "/mockup/img/user-4.png",
+              "/mockup/img/user-5.png",
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png",
+              "/mockup/img/user-4.png"
+            ],
+            "files": 2,
+            "comments": 9,
+            "progress": 100
+          },
+          {
+            "id": 6,
+            "category": "Presentation",
+            "name": "Animationd",
+            "members": [
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png"
+            ],
+            "files": 12,
+            "comments": 41,
+            "progress": 100
+          },
+          {
+            "id": 7,
+            "category": "Presentation",
+            "name": "Animationd",
+            "members": [
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png"
+            ],
+            "files": 12,
+            "comments": 41,
+            "progress": 100
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Fitness app Project",
+    "startDate": "2022-07-16",
+    "endDate": "2022-07-20",
+    "tasks": [
+      {
+        "status": "Not Started",
+        "items": [
+          {
+            "id": 0,
+            "category": "Design",
+            "name": "UI Design",
+            "members": [
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png",
+              "/mockup/img/user-4.png",
+              "/mockup/img/user-5.png",
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png",
+              "/mockup/img/user-4.png"
+            ],
+            "files": 1,
+            "comments": 56,
+            "progress": 0
+          },
+          {
+            "id": 1,
+            "category": "Presentation",
+            "name": "Mockups",
+            "members": [
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png"
+            ],
+            "files": 5,
+            "comments": 135,
+            "progress": 0
+          }
+        ]
+      },
+      {
+        "status": "In Work",
+        "items": [
+          {
+            "id": 2,
+            "category": "Styleguide",
+            "name": "Stylegiude Updates",
+            "members": ["/mockup/img/user-1.png", "/mockup/img/user-2.png"],
+            "files": 2,
+            "comments": 9,
+            "progress": 12
+          }
+        ]
+      },
+      {
+        "status": "Review",
+        "items": [
+          {
+            "id": 3,
+            "category": "Design",
+            "name": "Wireframig",
+            "members": ["/mockup/img/user-1.png"],
+            "files": 2,
+            "comments": 9,
+            "progress": 76
+          },
+          {
+            "id": 4,
+            "category": "Presentation",
+            "name": "Animationd",
+            "members": ["/mockup/img/user-1.png", "/mockup/img/user-2.png"],
+            "startDate": "2022-07-05",
+            "endDate": "2022-07-09",
+            "files": 12,
+            "comments": 41,
+            "progress": 74
+          }
+        ]
+      },
+      {
+        "status": "Done",
+        "items": [
+          {
+            "id": 5,
+            "category": "Design",
+            "name": "Wireframig",
+            "members": [
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png",
+              "/mockup/img/user-4.png",
+              "/mockup/img/user-5.png",
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png",
+              "/mockup/img/user-4.png"
+            ],
+            "files": 2,
+            "comments": 9,
+            "progress": 100
+          },
+          {
+            "id": 6,
+            "category": "Presentation",
+            "name": "Animationd",
+            "members": [
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png"
+            ],
+            "files": 12,
+            "comments": 41,
+            "progress": 100
+          },
+          {
+            "id": 7,
+            "category": "Presentation",
+            "name": "Animationd",
+            "members": [
+              "/mockup/img/user-1.png",
+              "/mockup/img/user-2.png",
+              "/mockup/img/user-3.png"
+            ],
+            "files": 12,
+            "comments": 41,
+            "progress": 100
+          }
+        ]
       }
     ]
   }

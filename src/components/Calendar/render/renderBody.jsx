@@ -9,14 +9,15 @@ export const renderBody = ({
   setSelectedDate,
   elementCell,
   elementTitle,
-  hideOtherMonths,
-  onChange
+  onlyCurrentMonth,
+  onChange,
 }) => {
+  const isRenderTItle = elementTitle !== false;
 
   const onClickDate = (date) => {
     setSelectedDate(date);
 
-    if(isFunction(onChange)) {
+    if (isFunction(onChange)) {
       onChange(date);
     }
   };
@@ -39,8 +40,8 @@ export const renderBody = ({
 
   return (
     <div className="calendar-body">
-      {renderTitle({ titleElement })}
-      {renderCells({ selectedDate, currentMonth, cellElement })}
+      {renderTitle({ titleElement, isRenderTItle })}
+      {renderCells({ selectedDate, currentMonth, onlyCurrentMonth, cellElement })}
     </div>
   );
 };

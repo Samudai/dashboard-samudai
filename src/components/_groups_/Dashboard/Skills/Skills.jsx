@@ -1,7 +1,6 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
 import { getUserState } from '@/store/selectors';
-import { getSkillItem } from '@/data/stack';
 import PlusIcon from '@ui/SVG/PlusIcon';
 import PenIcon from '@ui/SVG/PenIcon';
 import Block from '@components/Block/Block';
@@ -19,15 +18,12 @@ const Skills = (props) => {
         </button>
       </Block.Header>
       <Block.Scrollable className="dashboard-skills__tech" component="ul">
-        {stack.tech.map((skillId) => {
-          const item = getSkillItem(skillId);
-          return item ? (
-            <li className="dashboard-skills__tech-item" key={item.id}>
-              <img src={item.icon} alt="icon" />
-              <span>{item.name}</span>
-            </li>
-          ) : null;
-        })}
+        {stack.tech.map((tech) => (
+          <li className="dashboard-skills__tech-item" key={tech.id}>
+            <img src={tech.icon} alt="icon" />
+            <span>{tech.name}</span>
+          </li>
+        ))}
         <li className="dashboard-skills__tech-item dashboard-skills__tech-item_add">
           <button className="dashboard-skills__teck-btn">
             <PlusIcon />
@@ -36,14 +32,11 @@ const Skills = (props) => {
         </li>
       </Block.Scrollable>
       <Block.Scrollable className="dashboard-skills__skills" component="ul">
-        {stack.skills.map((skillId) => {
-          const item = getSkillItem(skillId);
-          return item ? (
-            <li className="dashboard-skills__skills-item" key={item.id}>
-              <img src={item.icon} alt="icon" />
-            </li>
-          ) : null;
-        })}
+        {stack.skills.map((skill) => (
+          <li className="dashboard-skills__skills-item" key={skill.id}>
+            <img src={skill.icon} alt="icon" />
+          </li>
+        ))}
       </Block.Scrollable>
     </Block>
   );

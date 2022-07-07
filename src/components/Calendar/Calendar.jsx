@@ -12,7 +12,7 @@ const Calendar = ({
   elementNextBtn,
   elementCell,
   elementTitle,
-  hideOtherMonths,
+  onlyCurrentMonth,
   onChange,
   onChangeMonth,
 }) => {
@@ -33,7 +33,7 @@ const Calendar = ({
         onChangeMonth
       })}
       {renderBody({
-        hideOtherMonths,
+        onlyCurrentMonth,
         elementCell,
         elementTitle,
         currentMonth,

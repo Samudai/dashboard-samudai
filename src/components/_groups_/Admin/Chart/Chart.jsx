@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import cn from 'classnames';
-import { chartTabs, chartPeriod } from '@/data/chart';
+import { chartTabs, chartPeriod } from './types/settings';
 import ChartSVG, { chartSvgIcons } from '@ui/SVG/groups/ChartSVG';
 import Block from '@components/Block/Block';
 import ChartTab from './ChartTab';

@@ -1,18 +1,25 @@
-export const countTotalProjects = (projects) => {
-  return projects.reduce((sum, project) => {
-    return sum + project.items.length;
-  }, 0);
-};
-
-export const sliceProjectItems = (projects, count) => {
+export const sliceProjectItems = (projects, count = 0) => {
   let items = [];
-  for (let project of projects) {
-    for (let item of project.items) {
-      if (items.length === count) {
-        return items;
+  for (let { tasks } of projects) {
+    for (let task of tasks) {
+      if (/((Not Started)|(Done))/.test(task.status)) continue;
+      for (let item of task.items) {
+        if (count > 0 && items.length === count) {
+          return items;
+        }
+        items.push(item);
       }
-      items.push(item);
     }
   }
   return items;
+};
+
+export const countProjectProgress = (projects = []) => {
+  const result = {};
+  for (let { tasks } of projects) {
+    for (let task of tasks) {
+      result[task.status] = (result[task.status] || 0) + task.items.length;
+    }
+  }
+  return result;
 };

@@ -2,7 +2,6 @@ import React from 'react';
 import cn from 'classnames';
 import ArchiveIcon from '@ui/SVG/ArchiveIcon';
 import LocationIcon from '@ui/SVG/LocationIcon';
-import { getSkillItem } from '@/data/stack';
 import { numberWithCommas } from '@/scripts/utils.js';
 import './JobItem.scss';
 
@@ -29,15 +28,12 @@ const JobItem = ({
       </header>
       <div className="job-item__stack">
         <ul className="job-item__stack-list">
-          {stack.tech?.map((skillId) => {
-            const item = getSkillItem(skillId);
-            return item ? (
-              <li className="job-item__stack-item" key={item.id}>
-                <img src={item.icon} alt="item.name" />
-                <span>{item.name}</span>
+          {stack.tech?.map((tech) => (
+              <li className="job-item__stack-item" key={tech.id}>
+                <img src={tech.icon} alt="item.name" />
+                <span>{tech.name}</span>
               </li>
-            ) : null;
-          })}
+            ))}
         </ul>
       </div>
       <ul className="job-item__info">
