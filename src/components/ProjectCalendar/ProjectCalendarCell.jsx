@@ -1,24 +1,31 @@
 import React from 'react';
 import cn from 'classnames';
-import moment from 'moment';
+import ProjectCalenderRow from './ProjectCalenderRow';
 
-const ProjectCalendarCell = ({ renderBlock, data, date }) => {
-  const rowLength = Math.max(data.length, 10);
-  const currentDay = moment(date);
-  const isToday = moment(date).isSame(new Date());
-
+const ProjectCalendarCell = ({
+  renderBlock: RenderBlock,
+  data,
+  isToday,
+  date,
+  placeholder,
+}) => {
   return (
     <div className={cn('project-calendar-cell', { today: isToday })}>
       <div className="project-calendar-cell__head">
         <h4 className="project-calendar-cell__title">
-          <strong>{currentDay.format('DD')}</strong>
-          <span>{currentDay.format('ddd')}</span>
+          <strong>{placeholder ? 0 : date.format('DD')}</strong>
+          <span>{placeholder ? 0 : date.format('ddd')}</span>
         </h4>
       </div>
       <div className="project-calendar-cell__table">
-        {Array.from({ length: rowLength }).map((_, id) => (
-          <div className="project-calendar-cell__row" key={id}>
-          </div>
+        {data.map((project, id) => (
+          <ProjectCalenderRow
+            key={id}
+            project={project}
+            date={date}
+            placeholder={placeholder}
+            RenderBlock={RenderBlock}
+          />
         ))}
       </div>
     </div>

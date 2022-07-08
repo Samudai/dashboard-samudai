@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 import { getProjectsState } from '@/store/selectors';
 import Block from '@components/Block/Block';
 import ProjectCalendar from '@components/ProjectCalendar/ProjectCalendar';
-import RenderBlockSummury from './render/RenderBlockSummury';
+import RenderBlockSummury from '@components/ProjectCalendar/render/RenderBlockSummury';
 import './SummaryCalendar.scss';
 
 const SummaryCalendar = (props) => {

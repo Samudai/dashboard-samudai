@@ -14,25 +14,30 @@ export const getDays = (currentMonth) => {
 };
 window.moment = moment;
 
-export const getCells = (currentMonth, selectedDate, onlyCurrentMonth) => {
-  const startMonth = moment(currentMonth).startOf('month');
-  const endMonth = moment(currentMonth).endOf('month');
+export const getCells = ({month, selected, onlyMonth}) => {
+  const startMonth = moment(month).startOf('month');
+  const endMonth = moment(month).endOf('month');
   const startWeek = moment(startMonth).startOf('week');
   const endWeek = moment(endMonth).endOf('week');
-  const dateStart = onlyCurrentMonth ? startMonth : startWeek;
-  const dateEnd = onlyCurrentMonth ? endMonth : endWeek;
+  const dateStart = onlyMonth ? startMonth : startWeek;
+  const dateEnd = onlyMonth ? endMonth : endWeek;
 
   let date = dateStart;
   let rows = [];
   let days = [];
-  let isCurrentDate, isOtherMonth;
+  let isCurrentDate = false, 
+      isOtherMonth = false,
+      isToday = false;
   
   while (date < dateEnd) {
     for (let i = 0; i < 7; i++) {
       if(date > dateEnd) break;
-      isOtherMonth = moment(date).diff(startMonth, 'M');
-      isCurrentDate = !isOtherMonth && moment(date).isSame(selectedDate, 'day');
-      days.push({ date, isCurrentDate, isOtherMonth });
+      if(selected) {
+        isOtherMonth = moment(date).diff(startMonth, 'M');
+        isCurrentDate = !isOtherMonth && moment(date).isSame(selected, 'day');
+      }
+      isToday = moment(date).isSame(moment(), 'day');
+      days.push({ date, isCurrentDate, isOtherMonth, isToday });
       date = moment(date).add(1, 'day');
     }
     rows.push(days);

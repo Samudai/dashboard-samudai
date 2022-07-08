@@ -13,7 +13,7 @@
     border-radius: 16px;
   }
   ::-webkit-scrollbar-track {
-    margin-top: 82px;
+    margin-top: 95px;
     margin-bottom: -15px;
     margin-right: -5px;
     background-color: $clr-black;
@@ -23,30 +23,32 @@
     display: none;
     opacity: 0;
   }
-  // Scrollbar end
-  .calendar-header {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+}
+.project-calendar__header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.project-calendar__header-btn {}
+.project-calendar__header-label {
+  margin: 0 24px;
+  font: 400 20px/0.88 $lato;
+  strong {
+    color: $clr-white;
   }
-  .calendar-body {
-    margin-top: 39px;
-    overflow: auto;
-    padding: 0;
-    position: relative;
-  }
-  .calendar-row {
-    display: flex;
-  }
-  .calendar-cells {
-    display: flex;
-    max-height: 637px;
-  }
-  .calendar-cell {
+  span {
+    color: $clr-gray-dark;
   }
 }
-
-// Custom
+.project-calendar__body {
+  margin-top: 54px;
+  max-height: 500px;
+  max-width: 100%;
+  overflow: auto;
+}
+.project-calendar__cells {
+  display: flex;
+}
 .project-calendar-cell {
   min-width: 122px;
 }
@@ -77,16 +79,16 @@
     color: $clr-gray-dark;
   }
 }
-.project-calendar-cell__table {
-}
+.project-calendar-cell__table {}
 .project-calendar-cell__row {
   position: relative;
   width: 100%;
   min-height: 73px;
   border-top: 2px dashed $clr-black;
+  display: flex;
 
   &::before {
-    content: "";
+    content: '';
     display: block;
     width: 2px;
     height: 100%;
@@ -101,10 +103,17 @@
     margin-top: -2px;
   }
 }
-
-// Mod
-.project-calendar {
-  .calendar-cell-current {
+// Modificator
+.project-calendar-cell {
+  &:first-child {
+    .project-calendar-cell__head {
+      opacity: 0;
+    }
+    .project-calendar-cell__row::before {
+      display: none;
+    }
+  }
+  &.today {
     .project-calendar-cell__title {
       background-color: $clr-orange;
       strong {
@@ -118,15 +127,8 @@
       }
     }
   }
-}
-.project-calendar {
-  .calendar-row {
-    &:first-child {
-      .calendar-cell:first-child {
-        .project-calendar-cell__title {
-          transform: translateX(0);
-        }
-      }
-    }
+  &:first-child,
+  &:last-child {
+    min-width: 35px;
   }
 }

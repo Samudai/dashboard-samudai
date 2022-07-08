@@ -6,15 +6,15 @@ export const renderHeader = ({
   elementLabel,
   elementPrevBtn,
   elementNextBtn,
-  currentMonth,
-  setCurrentMonth,
+  month,
+  setMonth,
   onChangeMonth,
 }) => {
-  const formattedDate = moment(currentMonth).format('MMM Y');
+  const formattedDate = moment(month).format('MMM Y');
 
   const onPrev = () => {
-    let prevMonth = moment(currentMonth).subtract(1, 'M')
-    setCurrentMonth(prevMonth);
+    let prevMonth = moment(month).subtract(1, 'M')
+    setMonth(prevMonth);
 
     if (isFunction(onChangeMonth)) {
       onChangeMonth(prevMonth);
@@ -22,8 +22,8 @@ export const renderHeader = ({
   };
 
   const onNext = () => {
-    let nextMonth = moment(currentMonth).add(1, 'M');
-    setCurrentMonth(nextMonth);
+    let nextMonth = moment(month).add(1, 'M');
+    setMonth(nextMonth);
 
     if (isFunction(onChangeMonth)) {
       onChangeMonth(nextMonth);
@@ -62,7 +62,7 @@ export const renderHeader = ({
   return (
     <header className="calendar-header">
       <div className="calendar-header-prev">{prevBtn({ onPrev })}</div>
-      <div className="calendar-header-month">{label({ date: currentMonth, formattedDate })}</div>
+      <div className="calendar-header-month">{label({ date: month, formattedDate })}</div>
       <div className="calendar-header-next">{nextBtn({ onNext })}</div>
     </header>
   );

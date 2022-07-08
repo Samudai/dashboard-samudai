@@ -4,18 +4,18 @@ import { isFunction } from '../utils';
 import { renderCells } from './renderCells';
 
 export const renderBody = ({
-  currentMonth,
-  selectedDate,
-  setSelectedDate,
+  month,
+  selected,
+  setSelected,
   elementCell,
   elementTitle,
-  onlyCurrentMonth,
+  onlyMonth,
   onChange,
 }) => {
   const isRenderTItle = elementTitle !== false;
 
   const onClickDate = (date) => {
-    setSelectedDate(date);
+    setSelected(date);
 
     if (isFunction(onChange)) {
       onChange(date);
@@ -41,7 +41,7 @@ export const renderBody = ({
   return (
     <div className="calendar-body">
       {renderTitle({ titleElement, isRenderTItle })}
-      {renderCells({ selectedDate, currentMonth, onlyCurrentMonth, cellElement })}
+      {renderCells({ selected, month, onlyMonth, cellElement })}
     </div>
   );
 };

@@ -17,8 +17,8 @@ const Calendar = ({
   onChangeMonth,
 }) => {
   let date = new Date();
-  const [currentMonth, setCurrentMonth] = useState(monthValue || date);
-  const [selectedDate, setSelectedDate] = useState(value || date);
+  const [month, setMonth] = useState(monthValue || date);
+  const [selected, setSelected] = useState(value || date);
 
   return (
     <div className={cn('calendar', className)}>
@@ -26,20 +26,20 @@ const Calendar = ({
         elementLabel,
         elementPrevBtn,
         elementNextBtn,
-        currentMonth,
-        selectedDate,
-        setCurrentMonth,
-        setSelectedDate,
+        month,
+        selected,
+        setMonth,
+        setSelected,
         onChangeMonth
       })}
       {renderBody({
         onlyCurrentMonth,
         elementCell,
         elementTitle,
-        currentMonth,
-        selectedDate,
-        setCurrentMonth,
-        setSelectedDate,
+        month,
+        selected,
+        setMonth,
+        setSelected,
         onChange
       })}
     </div>

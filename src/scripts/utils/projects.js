@@ -1,8 +1,8 @@
 export const getProjectStats = (project) => {
-  let members = 0, comments = 0, progress = 0;
+  let members = [], comments = 0, progress = 0;
   for (let { status, items } of project.tasks) {
     for (let task of items) {
-      members += task.members.length;
+      members.push(...task.members);
       comments += task.comments;
     }
     progress += items.length;

@@ -25,7 +25,7 @@ const ProjectCardsItem = ({ project }) => {
         <div className="project-cards-item__info">
           <button className="project-cards-item__info-item">
             <PeopleIcon className="project-cards-item__info-icon" />
-            <p className="project-cards-item__info-value">{members}</p>
+            <p className="project-cards-item__info-value">{members.length}</p>
           </button>
           <button className="project-cards-item__info-item">
             <CommentsIcon className="project-cards-item__info-icon" />

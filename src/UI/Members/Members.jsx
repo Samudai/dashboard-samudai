@@ -2,7 +2,7 @@ import React from 'react';
 import cn from 'classnames';
 import './Members.scss';
 
-const Members = ({ className, users = [],  max = 4 }) => {
+const Members = ({ className, users = [],  max = 4, hideMore }) => {
   let diff = Math.max(0, users.length - max);
 
   return (
@@ -14,7 +14,7 @@ const Members = ({ className, users = [],  max = 4 }) => {
           </li>
         ))}
       </ul>
-      {diff > 0 && (
+      {diff > 0 && !hideMore && (
         <button className="members__item members__more">
           <span>+{diff}</span>
         </button>
