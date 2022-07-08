@@ -22,7 +22,7 @@ const RenderBlockSummury = ({ cols, project, isOver }) => {
           <h4 className="project-block-sum__title">{title}</h4>
           <p className="project-block-sum__time">
             <TimerIcon />
-            <span>{moment(project.startDate).format("DD MMM") + " - " + moment(endDate).format("DD MMM")}</span>
+            <span>{moment(endDate).format("DD MMM")}</span>
           </p>
         </div>
         <div className="project-block-sum__col project-block-sum__col_progress">
