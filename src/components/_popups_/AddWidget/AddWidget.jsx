@@ -6,6 +6,7 @@ import { toggleWidget } from '@/store/features/adminWidget/adminWidgetSlice';
 import { toggleAddWidget } from '@/store/features/popup/popupSlice';
 import { adminWidgetSelector, popupSelector } from '@/store/selectors';
 import { getPopupWidgets } from '@pages/Admin/helper';
+import Switch from '@ui/Switch/Switch';
 import './AddWidget.scss';
 
 const AddWidget = ({ className }) => {
@@ -54,6 +55,7 @@ const AddWidget = ({ className }) => {
                 onClick={() => toggleWidgetActivity(widget.widgetId)}
               >
                 <span>{widget.name}</span>
+                <Switch component="div" active={widget.active}/>
               </button>
             </li>
           ))}

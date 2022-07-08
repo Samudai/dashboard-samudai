@@ -10,25 +10,24 @@
   border-radius: 25px;
 }
 .addwidget__list {
-  padding: 21.5px 25.5px;
+  padding: 21.5px 13px;
+  padding-left: 20px;
 }
 .addwidget__btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   padding: 8px 0;
-  span {
+
+  > span {
     font: 400 14px/1.25 $lato;
     color: $clr-white;
     transition: color $app-transition;
   }
-  &::before {
-    content: '';
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    background: $clr-orange;
-    border-radius: 50%;
-    margin-right: 8px;
-    vertical-align: middle;
-    transition: background $app-transition;
+  .switch {
+    margin-left: 8px;
+    font-size: 8px;
   }
 }
 .addwidget__item {
