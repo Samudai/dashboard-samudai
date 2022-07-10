@@ -1,4 +1,9 @@
-const data = [
+export interface TeamGroupData {
+  name: string;
+  members: string[]
+  messages: string[]
+}
+const data: TeamGroupData[] = [
   {
     name: "Team name",
     members: [

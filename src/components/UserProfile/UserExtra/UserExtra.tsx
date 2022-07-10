@@ -1,12 +1,15 @@
 import React, { useState } from 'react';
-import cn from 'classnames';
+import clsx from 'clsx';
+import { useTypedSelector } from '@hooks/useStore';
+import { selectUserData } from '@store/features/user/userSlice';
 import UserExtraDetails from './UserExtraDetails';
 import UserExtraAbout from './UserExtraAbout';
-import UserExtraGroups from './UserExtraGroups';
+import UserExtraGroups from './UserExtraGroups.tsx';
 import { tabs, isSameTab } from './tabs';
 import './UserExtra.scss';
 
-const UserExtra = ({ user }) => {
+const UserExtra: React.FC = () => {
+  const user = useTypedSelector(selectUserData);
   const [currentTab, setCurrentTab] = useState(tabs[0]);
   
   return (
@@ -16,7 +19,7 @@ const UserExtra = ({ user }) => {
           {tabs.map((tab) => (
             <button
               key={tab.name}
-              className={cn('user-extra__tab-btn', { active: currentTab.id === tab.id })}
+              className={clsx('user-extra__tab-btn', { active: currentTab.id === tab.id })}
               onClick={() => setCurrentTab(tab)}
             >
               {tab.name}

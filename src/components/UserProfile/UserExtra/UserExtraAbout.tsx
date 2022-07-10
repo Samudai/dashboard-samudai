@@ -1,6 +1,4 @@
-import React from 'react';
-
-const UserExtraAbout = (props) => {
+const UserExtraAbout = () => {
   return (
     <p className="user-about__text">
       I live in any area that drives experience — whether it’s initial exploration, critically

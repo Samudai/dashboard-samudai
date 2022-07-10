@@ -1,27 +1,27 @@
 import React, { useEffect } from 'react';
 import cn from 'classnames';
-import { useSelector, useDispatch } from 'react-redux';
-import { toggleSidebar } from './store/features/app/appSlice';
-import { getUserState } from './store/selectors';
+import { selectUserData } from '@store/features/user/userSlice';
+import { useTypedDispatch, useTypedSelector } from '@hooks/useStore';
+import { selectApp, toggleSidebar } from '@store/features/app/appSlice';
 import { fetchNotifications } from './store/notifications/fetchNotifications';
 import { fetchProjects } from './store/features/projects/projectsAsync';
 import Routing from '@/router/Routing';
 import Sidebar from '@components/Sidebar/Sidebar';
 
-const App = ({}) => {
-  const { isAuth } = useSelector(getUserState);
-  const { sidebarActive } = useSelector((state) => state.app);
-  const dispatch = useDispatch();
+const App = () => {
+  const user = useTypedSelector(selectUserData);
+  const { sidebarActive } = useTypedSelector(selectApp);
+  const dispatch = useTypedDispatch();
 
   const onToggle = () => {
     dispatch(toggleSidebar());
   };
 
   useEffect(() => {
-    if (!isAuth) return;
+    if (!user) return;
     fetchNotifications(dispatch);
     dispatch(fetchProjects());
-  }, [isAuth]);
+  }, [user]);
 
   return (
     <div className="app-container">

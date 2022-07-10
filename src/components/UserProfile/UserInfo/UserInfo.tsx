@@ -1,8 +1,11 @@
-import React from 'react';
 import './UserInfo.scss';
+import { useTypedSelector } from '@hooks/useStore';
+import { selectUserData } from '@store/features/user/userSlice';
 
-const UserInfo = ({ user, call, feed }) => {
-  return (
+const UserInfo: React.FC = () => {
+  const user = useTypedSelector(selectUserData);
+
+  return user ? (
     <div className="user-info">
       <div className="user-info__image">
         <img src={user.img} alt="avatar" />
@@ -19,7 +22,7 @@ const UserInfo = ({ user, call, feed }) => {
         <strong>{user.rating}</strong>
       </p>
     </div>
-  );
+  ) : null;
 };
 
 export default UserInfo;

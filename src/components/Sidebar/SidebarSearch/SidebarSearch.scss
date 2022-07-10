@@ -29,15 +29,3 @@
     color: #52585e;
   }
 }
-
-.sidebar-search.mini {
-  padding: 5px;
-  max-width: 57px;
-  min-height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  .sidebar-search__input {
-    display: none;
-  }
-}

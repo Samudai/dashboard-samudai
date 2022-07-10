@@ -2,7 +2,7 @@ import React from 'react';
 import cn from 'classnames';
 import ArchiveIcon from '@ui/SVG/ArchiveIcon';
 import LocationIcon from '@ui/SVG/LocationIcon';
-import { numberWithCommas } from '@/scripts/utils.js';
+import { numberWithCommas } from '@/scripts/utils';
 import './JobItem.scss';
 
 const JobItem = ({

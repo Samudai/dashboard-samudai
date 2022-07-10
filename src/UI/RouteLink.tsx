@@ -1,8 +1,18 @@
 import React from 'react';
 import cn from 'classnames';
-import { NavLink } from 'react-router-dom';
+import { NavLink, NavLinkProps } from 'react-router-dom';
 
-const RouteLink = ({
+type RouteLinkProps = NavLinkProps & React.RefAttributes<HTMLAnchorElement> & {
+  to: string;
+  icon: (p: any) => JSX.Element
+  title: string;
+  children?: React.ReactNode;
+  amount?: string | number;
+  className?: string;
+  amountSmall?: boolean;
+};
+
+const RouteLink: React.FC<RouteLinkProps> = ({
   to,
   icon,
   title,
@@ -12,14 +22,14 @@ const RouteLink = ({
   amountSmall,
   ...props
 }) => {
-  const rootClasses = cn('sidebar-overview__link', { [className]: !!className });
+  const rootClasses = cn('sidebar-overview__link', className);
   const amountClasses = cn('sidebar-overview__link-amount', {
     'sidebar-overview__link-amount_small': amountSmall,
   });
 
   return (
     <NavLink {...props} to={to} className={rootClasses}>
-      {icon && icon({ className: "sidebar-overview__link-svg" })}
+      {icon && icon({ className: 'sidebar-overview__link-svg' })}
       <span className="sidebar-overview__link-text">{title}</span>
       {typeof amount === 'string' ||
         (typeof amount === 'number' && <strong className={amountClasses}>{amount}</strong>)}

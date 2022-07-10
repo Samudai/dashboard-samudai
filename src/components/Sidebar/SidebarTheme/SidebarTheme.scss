@@ -72,39 +72,3 @@
     }
   }
 }
-
-.sidebar-theme.mini {
-  width: 48px;
-  height: 48px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  overflow: hidden;
-  padding: 0;
-
-  .sidebar-theme__thumb {
-    display: none;
-  }
-
-  .sidebar-theme__btn {
-    padding: 10px;
-    width: 100%;
-    justify-content: center;
-    flex-shrink: 0;
-    transition: transform $app-transition;
-
-    span {
-      display: none;
-    }
-
-    svg {
-      min-width: 24px;
-    }
-  }
-
-  &.dark .sidebar-theme__btn {
-    transform: translateX(-100%);
-  }
-  &.light .sidebar-theme__btn {
-    transform: translateX(0);
-  }
-}

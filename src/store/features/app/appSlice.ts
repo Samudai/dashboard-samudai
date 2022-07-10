@@ -1,6 +1,6 @@
 import { RootState } from './../../store';
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import Themes from '@/themes';
+import Themes from '@/Themes';
 
 export interface AppSliceState {
   theme: Themes;

@@ -1,10 +1,10 @@
-import React from 'react';
 import moment from 'moment';
 import SidebarIcons from '@ui/SVG/sidebar';
 import EducationIcon from '@ui/SVG/EducationIcon';
 import LangIcon from '@ui/SVG/LangIcon';
+import { UserData } from '@store/features/user/userTypes';
 
-const UserExtraDetails = ({ createdAt, education, langs }) => {
+const UserExtraDetails: React.FC<UserData> = ({ createdAt, education, langs }) => {
   const date = moment(createdAt);
   const dateFormatted = date.format('DD/MM/Y');
   const dateFromNow = date.fromNow();

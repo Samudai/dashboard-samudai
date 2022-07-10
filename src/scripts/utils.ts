@@ -1,11 +1,11 @@
-import moment from 'moment';
+import moment, { MomentInput } from 'moment';
 
-export function tryRandomInt(min, max) {
+export function tryRandomInt(min: number, max: number) {
   return Math.floor(min + Math.random() * (max - min));
 }
-export function tryRandomFloat(min, max, fixed) {
+export function tryRandomFloat(min: number, max: number, fixed?: number) {
   let number = min + Math.random() * (max - min);
-  return isNaN(fixed) ? number : +number.toFixed(fixed);
+  return fixed !== undefined ? number : +number.toFixed(fixed);
 }
 export function isFunction(fn) {
   return typeof fn === 'function' && {}.toString.call(fn) === '[object Function]';
@@ -16,7 +16,7 @@ export function isBool(...args) {
 export function isObject(...args) {
   return [...args].every((obj) => ({}.toString.call(obj) === '[object Object]'));
 }
-export function getDayFromMonday(date) {
+export function getDayFromMonday(date: MomentInput) {
   let day = moment(date).weekday();
   return day;
 }

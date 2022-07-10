@@ -7,15 +7,23 @@ import SidebarNewProject from './SidebarNewProject/SidebarNewProject';
 import SidebarTheme from './SidebarTheme/SidebarTheme';
 import './Sidebar.scss';
 
-const Sidebar = ({ mini, className, onToggle }) => {
+interface SidebarProps {
+  mini?: boolean;
+  className?: string;
+  onToggle?: (e: React.MouseEvent<HTMLButtonElement>) => void;
+}
+
+const Sidebar: React.FC<SidebarProps> = ({ mini, className, onToggle }) => {
   const [searchValue, setSearchValue] = useState('');
-  const onChangeSearchValue = ({ target: { value } }) => setSearchValue(value);
+  const onChangeSearchValue = ({ target: { value } }: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchValue(value);
+  };
 
   return (
-    <aside className={cn('sidebar', { [className]: !!className, mini })}>
+    <aside className={cn('sidebar', className, { mini })}>
       <header className="sidebar__header">
         <img src={require('@images/logo.png')} alt="logo" />
-        <button className="sidebar__toggle" onClick={onToggle}>
+        <button className="sidebar__toggle" onClick={(e) => onToggle && onToggle(e)}>
           <ArrowLeft />
         </button>
       </header>
@@ -25,17 +33,16 @@ const Sidebar = ({ mini, className, onToggle }) => {
           name="search"
           value={searchValue}
           onChange={onChangeSearchValue}
-          mini={mini}
         />
       </div>
       <div className="sidebar__overview">
-        <SidebarOverview mini={mini} />
+        <SidebarOverview />
       </div>
       <div className="sidebar__newproject">
-        <SidebarNewProject mini={mini} />
+        <SidebarNewProject />
       </div>
       <div className="sidebar__theme">
-        <SidebarTheme mini={mini} />
+        <SidebarTheme />
       </div>
     </aside>
   );

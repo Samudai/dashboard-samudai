@@ -1,18 +1,17 @@
 import React from 'react';
-import cn from 'classnames';
-import { useDispatch } from 'react-redux';
+import { useTypedDispatch } from '@hooks/useStore';
 import { toggleSidebar } from '@/store/features/app/appSlice';
 import SidebarIcons from '@ui/SVG/sidebar';
 import routes from '@/router/routes';
 import RouteLink from '@ui/RouteLink';
 import './SidebarOverview.scss';
 
-const SidebarOverview = ({ mini }) => {
-  const dispatch = useDispatch();
-  const onClick = () => dispatch(toggleSidebar(false));
+const SidebarOverview = () => {
+  const dispatch = useTypedDispatch();
+  const onClick = () => dispatch(toggleSidebar());
 
   return (
-    <div className={cn('sidebar-overview', { mini })}>
+    <div className="sidebar-overview">
       <h4 className="sidebar-overview__title">Overview</h4>
       <nav className="sidebar-overview__nav">
         <RouteLink
@@ -42,7 +41,7 @@ const SidebarOverview = ({ mini }) => {
           title="Team"
           amountSmall
         />
-        <RouteLink 
+        <RouteLink
           onClick={onClick}
           to={routes.rewards}
           icon={SidebarIcons.Rewards}

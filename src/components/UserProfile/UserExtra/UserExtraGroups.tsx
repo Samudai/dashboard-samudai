@@ -1,9 +1,8 @@
-import React from 'react';
 import Members from '@ui/Members/Members';
 import CommentsIcon from '@ui/SVG/CommentsIcon';
 import data from './tempGroups';
 
-const UserExtraGroups = (props) => {
+const UserExtraGroups = () => {
   return (
     <ul className="user-groups">
       {data.map(team => (

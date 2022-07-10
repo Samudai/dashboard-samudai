@@ -1,10 +1,10 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import routes from '@/router/routes.js';
+import routes from '@/router/routes';
 import Button from '@ui/Button/Button';
 import PlusIcon from '@ui/SVG/PlusIcon';
-import './ProjectCards.scss';
 import ProjectCardsItem from './ProjectCardsItem';
+import './ProjectCards.scss';
 
 const ProjectCards = ({ projects }) => {
   return (

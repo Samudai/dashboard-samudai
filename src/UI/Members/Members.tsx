@@ -1,12 +1,18 @@
-import React from 'react';
-import cn from 'classnames';
+import clsx from 'clsx';
 import './Members.scss';
 
-const Members = ({ className, users = [],  max = 4, hideMore }) => {
+interface MembersProps {
+  className?: string;
+  users: string[];
+  max?: number;
+  hideMore?: boolean;
+}
+
+const Members: React.FC<MembersProps> = ({ className, users = [],  max = 4, hideMore }) => {
   let diff = Math.max(0, users.length - max);
 
   return (
-    <div className={cn("members", className)}>
+    <div className={clsx("members", className)}>
       <ul className="members__list">
         {users.slice(0, max).map((user, id) => (
           <li className="members__item" key={id}>

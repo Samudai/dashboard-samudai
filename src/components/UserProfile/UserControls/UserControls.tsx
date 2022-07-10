@@ -3,7 +3,12 @@ import CallIcon from '@ui/SVG/CallIcon';
 import LinkIcon from '@ui/SVG/LinkIcon';
 import './UserControls.scss';
 
-const UserControls = ({call, feed}) => {
+interface UserInfoProps {
+  call?: boolean;
+  feed?: boolean;
+}
+
+const UserControls: React.FC<UserInfoProps> = ({ call, feed }) => {
   return (
     <div className="user-controls">
       {call && (

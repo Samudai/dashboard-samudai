@@ -3,9 +3,13 @@ import cn from 'classnames';
 import Magnifier from '@ui/SVG/Magnifier';
 import './SidebarSearch.scss';
 
-const SidebarSearch = ({ className, mini, ...inputProps }) => {
+type SidebarSearchProps = React.InputHTMLAttributes<HTMLInputElement> & {
+  className?: string;
+};
+
+const SidebarSearch: React.FC<SidebarSearchProps> = ({ className, ...inputProps }) => {
   return (
-    <div className={cn('sidebar-search', { [className]: !!className, mini })}>
+    <div className={cn('sidebar-search', className)}>
       <Magnifier className="sidebar-search__magnifier" />
       <input type="text" className="sidebar-search__input" {...inputProps} />
     </div>
