@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, Ref } from 'react';
 import Header from './comps/BlockHeader';
 import Title from './comps/BlockTitle';
 import Detail from './comps/BlockDetail';
@@ -7,9 +7,10 @@ import DragButton from './comps/BlockDragButton';
 import getBlockClasses from './getBlockClasses';
 import { createResizer } from '@/scripts/resizer';
 import { getMediaClasses } from '../../scripts/breakpoint/getMediaClasses';
+import { BlockProps } from './types';
 import './Block.scss';
 
-const Block = React.forwardRef((props, ref) => {
+const Block = React.forwardRef<HTMLDivElement, BlockProps>((props, ref) => {
   const {
     className,
     extraClass,
@@ -20,8 +21,8 @@ const Block = React.forwardRef((props, ref) => {
     media,
     ...restProps
   } = props;
-  const blockRef = useRef();
-  const [mediaClasses, setMediaClasses] = useState(null);
+  const blockRef = useRef<HTMLDivElement>(null);
+  const [mediaClasses, setMediaClasses] = useState<string | null>(null);
   const blockClasses = getBlockClasses({
     className,
     extraClass,
@@ -30,27 +31,34 @@ const Block = React.forwardRef((props, ref) => {
     initial: 'block',
   });
 
-  const onResize = (width) => {
-    const cls = getMediaClasses(media, width);
-    if (cls !== mediaClasses) {
-      setMediaClasses(cls);
+  const onResize = (width: number) => {
+    if (media) {
+      const cls = getMediaClasses(media, width);
+      if (cls !== mediaClasses) {
+        setMediaClasses(cls);
+      }
     }
   };
 
-  const setRefs = (node) => {
-    if (ref) ref.current = node;
-    blockRef.current = node;
-  };
+  useEffect(() => {
+    if (ref && blockRef.current) {
+      if (typeof ref === 'function') {
+        ref(blockRef.current);
+      } else {
+        ref.current = blockRef.current;
+      }
+    }
+  }, [blockRef.current]);
 
   useEffect(() => {
-    if (!media) return;
+    if (!media || !blockRef.current) return;
     const resizeObserver = createResizer(onResize);
     resizeObserver.observe(blockRef.current);
     return () => resizeObserver.disconnect();
   }, [media, mediaClasses]);
 
   return (
-    <div {...restProps} ref={setRefs} className={blockClasses}>
+    <div {...restProps} ref={blockRef} className={blockClasses}>
       <DragButton
         isDraggable={isDraggable}
         onClickDrag={onClickDrag}
@@ -61,11 +69,4 @@ const Block = React.forwardRef((props, ref) => {
   );
 });
 
-Object.assign(Block, {
-  Header,
-  Title,
-  Detail,
-  Scrollable,
-});
-
-export default Block;
+export default Object.assign(Block, { Title, Header, Detail, Scrollable });

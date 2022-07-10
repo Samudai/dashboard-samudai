@@ -1,13 +1,13 @@
 import {
   MediaOperators,
-  ParseMediaObject,
+  MediaObject,
   ParseMediaBreakPoint,
   ParseMediaCheckRule,
 } from './types';
 
 const regex = /(?<n1>\d+)?\s?(((?<less>\<)|(?<more>\>))(?<eq>=)?)\s?(?<n2>\d+)?/;
 
-export function parseMedia(mediaQueries: ParseMediaObject) {
+export function parseMedia(mediaQueries: MediaObject) {
   const breakpoints: ParseMediaBreakPoint[] = [];
 
   for (let [expr, className] of Object.entries(mediaQueries)) {

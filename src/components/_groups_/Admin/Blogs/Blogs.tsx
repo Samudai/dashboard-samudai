@@ -1,21 +1,21 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
+import axios from 'axios';
 import Block from '@components/Block/Block';
 import BlogsItem from './BlogsItem';
-import { $get } from '@/http/$axios';
 import './Blogs.scss';
 
 const Blogs = (props = {}) => {
   const [data, setData] = useState([]);
 
   const fetchBlogs = async () => {
-    const {data} = await $get('/mockup/blogs.json');
+    const { data } = await axios.get('/mockup/blogs.json');
     setData(data);
   };
 
   useEffect(() => {
     fetchBlogs();
   }, []);
-  
+
   return (
     <Block {...props} className="blogs">
       <Block.Header className="blogs__header">

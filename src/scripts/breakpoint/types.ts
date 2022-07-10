@@ -1,4 +1,4 @@
-export type ParseMediaObject = Record<string, string>;
+export type MediaObject = Record<string, string>;
 export enum MediaOperators {
   LESS,
   MORE,

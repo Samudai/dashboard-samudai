@@ -1,4 +1,5 @@
-import cn from 'classnames';
+import clsx from 'clsx';
+import { BlockClasses } from './types';
 
 export default function getBlockClasses({
   className,
@@ -7,8 +8,8 @@ export default function getBlockClasses({
   isDraggable,
   mediaClasses,
   initial,
-}) {
-  return cn(initial, extraClass, mediaClasses, className, {
+}: BlockClasses) {
+  return clsx(initial, extraClass, mediaClasses, className, {
     mini,
     draggable: isDraggable,
   });

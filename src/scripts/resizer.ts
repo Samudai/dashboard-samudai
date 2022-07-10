@@ -1,6 +1,4 @@
-import { isFunction } from "./utils";
-
-type CreateResizerFn = (arg1?: number) => void;
+type CreateResizerFn = (width: number) => void;
 
 export function createResizer(fn?: CreateResizerFn): ResizeObserver {
   const observer = new ResizeObserver(entries => {

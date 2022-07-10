@@ -1,4 +1,4 @@
-import { MediaOperators, ParseMediaBreakPoint, ParseMediaCheckRule, ParseMediaObject } from './types';  
+import { MediaOperators, ParseMediaBreakPoint, ParseMediaCheckRule, MediaObject } from './types';  
 import { parseMedia } from './parseMedia';
 
 function checkIsBreakpoint(check: ParseMediaCheckRule, width: number) {
@@ -11,7 +11,7 @@ function checkIsBreakpoint(check: ParseMediaCheckRule, width: number) {
   }
 }
 
-export function getMediaClasses(mediaQuaries: ParseMediaObject, width: number): string | null {
+export function getMediaClasses(mediaQuaries: MediaObject, width: number): string | null {
   const breakpoints: ParseMediaBreakPoint[] = parseMedia(mediaQuaries);
   const cls: string[] = [];
   for (let breakpoint of breakpoints) {
