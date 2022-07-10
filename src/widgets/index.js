@@ -1,4 +1,4 @@
-import adminWidgets, { adminWidgetTypes } from './admin';
+import adminWidgets, { AdminWidgetTypes } from './admin';
 
 const widgets = {
   admin: adminWidgets,
@@ -17,4 +17,4 @@ const getLayout = (arr, layoutId) => {
     .sort((w1, w2) => w1.order - w2.order);
 };
 
-export { getWidget, getLayout, adminWidgetTypes };
+export { getWidget, getLayout, AdminWidgetTypes };

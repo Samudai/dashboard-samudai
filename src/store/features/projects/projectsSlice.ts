@@ -1,0 +1,37 @@
+import { RootState } from './../../store';
+import { Project } from './projectsTypes';
+import { createSlice } from '@reduxjs/toolkit';
+import { fetchProjects } from './projectsAsync';
+
+export interface ProjectsSliceState {
+  data: Project[];
+  isLoading: boolean;
+}
+
+const initialState: ProjectsSliceState = {
+  data: [],
+  isLoading: false,
+};
+
+export const userSlice = createSlice({
+  name: 'projects',
+  initialState,
+  reducers: {},
+  extraReducers: (builder) => {
+    builder.addCase(fetchProjects.pending, (state) => {
+      state.isLoading = true;
+      state.data = [];
+    });
+    builder.addCase(fetchProjects.fulfilled, (state, action) => {
+      state.isLoading = false;
+      state.data = action.payload;
+    });
+    builder.addCase(fetchProjects.rejected, (state) => {
+      state.isLoading = false;
+      state.data = []
+    });
+  },
+});
+
+export const selectProjects = (state: RootState) => state.projects;
+export default userSlice.reducer;

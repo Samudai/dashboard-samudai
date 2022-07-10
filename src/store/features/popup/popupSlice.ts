@@ -1,3 +1,4 @@
+import { RootState } from '@store/store';
 import { createSlice } from "@reduxjs/toolkit";
 import initialState from "./initialState";
 import reducers from "./reducers";
@@ -8,5 +9,6 @@ export const popupSlice = createSlice({
   reducers
 });
 
+export const selectPopups = (state: RootState) => state.popups;
 export const { toggleAddWidget } = popupSlice.actions;
 export default popupSlice.reducer;

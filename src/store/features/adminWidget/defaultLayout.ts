@@ -1,10 +1,19 @@
-import { adminWidgetTypes } from '@/widgets';
+import { AdminWidgetTypes } from '@/widgets';
 
-const defaultLayout = [
+export interface AdminWidget {
+  layout: number[] | number;
+  order: number;
+  widgetId: AdminWidgetTypes;
+  orderInPopup: number | null;
+  isDraggable: boolean;
+  active: boolean;
+}
+
+const defaultLayout: AdminWidget[] = [
   {
     layout: [0, 0],
     order: 0,
-    widgetId: adminWidgetTypes.chart,
+    widgetId: AdminWidgetTypes.Chart,
     orderInPopup: null,
     isDraggable: false,
     active: true,
@@ -12,7 +21,7 @@ const defaultLayout = [
   {
     layout: [0, 0],
     order: 1,
-    widgetId: adminWidgetTypes.calendar,
+    widgetId: AdminWidgetTypes.Calendar,
     orderInPopup: 2,
     isDraggable: true,
     active: true,
@@ -20,7 +29,7 @@ const defaultLayout = [
   {
     layout: [0, 0],
     order: 2,
-    widgetId: adminWidgetTypes.proposals,
+    widgetId: AdminWidgetTypes.Proposals,
     orderInPopup: null,
     isDraggable: false,
     active: true,
@@ -28,7 +37,7 @@ const defaultLayout = [
   {
     layout: [0, 0],
     order: 3,
-    widgetId: adminWidgetTypes.blogs,
+    widgetId: AdminWidgetTypes.Blogs,
     orderInPopup: null,
     isDraggable: false,
     active: true,
@@ -36,7 +45,7 @@ const defaultLayout = [
   {
     layout: [0, 0],
     order: 4,
-    widgetId: adminWidgetTypes.projects,
+    widgetId: AdminWidgetTypes.Projects,
     orderInPopup: 4,
     isDraggable: true,
     active: true,
@@ -44,7 +53,7 @@ const defaultLayout = [
   {
     layout: [0, 0],
     order: 5,
-    widgetId: adminWidgetTypes.profilesContributors,
+    widgetId: AdminWidgetTypes.ContributorProfiles,
     orderInPopup: 7,
     isDraggable: false,
     active: true,
@@ -52,7 +61,7 @@ const defaultLayout = [
   {
     layout: [0, 1],
     order: 0,
-    widgetId: adminWidgetTypes.aboutDao,
+    widgetId: AdminWidgetTypes.AboutDao,
     orderInPopup: 0,
     isDraggable: false,
     active: true,
@@ -60,7 +69,7 @@ const defaultLayout = [
   {
     layout: [0, 1],
     order: 1,
-    widgetId: adminWidgetTypes.reviews,
+    widgetId: AdminWidgetTypes.Reviews,
     orderInPopup: 3,
     isDraggable: false,
     active: true,
@@ -68,7 +77,7 @@ const defaultLayout = [
   {
     layout: [0, 1],
     order: 2,
-    widgetId: adminWidgetTypes.expectedEvents,
+    widgetId: AdminWidgetTypes.ExpectedEvents,
     orderInPopup: 1,
     isDraggable: true,
     active: true,
@@ -76,7 +85,7 @@ const defaultLayout = [
   {
     layout: [0, 1],
     order: 3,
-    widgetId: adminWidgetTypes.activity,
+    widgetId: AdminWidgetTypes.RecentActivity,
     orderInPopup: 6,
     isDraggable: false,
     active: true,
@@ -84,7 +93,7 @@ const defaultLayout = [
   {
     layout: [0, 1],
     order: 4,
-    widgetId: adminWidgetTypes.twitter,
+    widgetId: AdminWidgetTypes.Twitter,
     orderInPopup: 5,
     isDraggable: true,
     active: true,
@@ -92,7 +101,7 @@ const defaultLayout = [
   {
     layout: [0, 1],
     order: 5,
-    widgetId: adminWidgetTypes.mounthlyPlan,
+    widgetId: AdminWidgetTypes.MonthlyPlan,
     orderInPopup: 8,
     isDraggable: false,
     active: true,
@@ -100,7 +109,7 @@ const defaultLayout = [
   {
     layout: [1, 0],
     order: 0,
-    widgetId: adminWidgetTypes.totalBalance,
+    widgetId: AdminWidgetTypes.TotalBalance,
     orderInPopup: 9,
     isDraggable: false,
     active: true,
@@ -108,7 +117,7 @@ const defaultLayout = [
   {
     layout: [1, 0],
     order: 1,
-    widgetId: adminWidgetTypes.tokens,
+    widgetId: AdminWidgetTypes.Tokens,
     orderInPopup: null,
     isDraggable: false,
     active: true,
@@ -116,7 +125,7 @@ const defaultLayout = [
   {
     layout: [1, 1],
     order: 0,
-    widgetId: adminWidgetTypes.transactions,
+    widgetId: AdminWidgetTypes.Transactions,
     orderInPopup: 13,
     isDraggable: false,
     active: true,
@@ -124,7 +133,7 @@ const defaultLayout = [
   {
     layout: [2, 0],
     order: 0,
-    widgetId: adminWidgetTypes.portfolio,
+    widgetId: AdminWidgetTypes.Portfolio,
     orderInPopup: 10,
     isDraggable: false,
     active: true,
@@ -132,7 +141,7 @@ const defaultLayout = [
   {
     layout: [2, 0],
     order: 1,
-    widgetId: adminWidgetTypes.notifications,
+    widgetId: AdminWidgetTypes.Notifications,
     orderInPopup: 11,
     isDraggable: false,
     active: true,
@@ -140,7 +149,7 @@ const defaultLayout = [
   {
     layout: [2, 1],
     order: 0,
-    widgetId: adminWidgetTypes.discussions,
+    widgetId: AdminWidgetTypes.Discussions,
     orderInPopup: 12,
     isDraggable: false,
     active: true,

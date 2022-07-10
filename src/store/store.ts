@@ -6,7 +6,7 @@ import popupReducer from './features/popup/popupSlice';
 import projectsReducer from './features/projects/projectsSlice';
 import notificationsReducer from './notifications';
 
-export default configureStore({
+const store = configureStore({
   reducer: {
     app: appReducer,
     user: userReducer,
@@ -16,3 +16,7 @@ export default configureStore({
     notifications: notificationsReducer
   },
 });
+
+export type RootState = ReturnType<typeof store.getState>;
+export type AppDispatch = typeof store.dispatch;
+export default store;

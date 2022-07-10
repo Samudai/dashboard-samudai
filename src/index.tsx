@@ -13,7 +13,14 @@ import supportWebp from './scripts/supportWebp';
 deviceApple();
 supportWebp();
 
-const root = ReactDOM.createRoot(document.getElementById('app'));
+const rootElement = document.getElementById('app');
+
+if(!rootElement) {
+  throw Error("Not found root element");
+}
+
+const root = ReactDOM.createRoot(rootElement);
+
 root.render(
   <React.StrictMode>
     <Provider store={store}>

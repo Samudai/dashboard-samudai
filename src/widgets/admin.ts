@@ -17,116 +17,124 @@ import Portfolio from '@components/_groups_/Admin/Portfolio/Portfolio';
 import Notifications from '@components/_groups_/Admin/NotificationCenter/Notifications';
 import Discussions from '@components/_groups_/Admin/Discussions/Discussions.jsx';
 
-export const adminWidgetTypes = {
-  aboutDao: 0,
-  expectedEvents: 1,
-  calendar: 2,
-  reviews: 3,
-  projects: 4,
-  twitter: 5,
-  activity: 6,
-  profilesContributors: 7,
-  mounthlyPlan: 8,
-  totalBalance: 9,
-  portfolio: 10,
-  notifications: 11,
-  discussions: 12,
-  transactions: 13,
-  chart: 14,
-  proposals: 15,
-  blogs: 16,
-  tokens: 17,
+export enum AdminWidgetTypes{
+  AboutDao,
+  ExpectedEvents,
+  Calendar,
+  Reviews, 
+  Projects,
+  Twitter,
+  RecentActivity,
+  ContributorProfiles,
+  MonthlyPlan,
+  TotalBalance,
+  Portfolio,
+  Notifications,
+  Discussions,
+  Transactions,
+  Chart,
+  Proposals,
+  Blogs,
+  Tokens
 };
 
-export default [
+export interface AdminWidgetRender {
+  id: AdminWidgetTypes;
+  name: string;
+  Component: () => JSX.Element;
+} 
+
+const adminWidgets: AdminWidgetRender[] = [
   {
-    id: adminWidgetTypes.aboutDao,
+    id: AdminWidgetTypes.AboutDao,
     name: 'About DAO',
     Component: AboutDao,
   },
   {
-    id: adminWidgetTypes.expectedEvents,
+    id: AdminWidgetTypes.ExpectedEvents,
     name: 'Expected Events',
     Component: ExpectedEvents,
   },
   {
-    id: adminWidgetTypes.calendar,
+    id: AdminWidgetTypes.Calendar,
     name: 'Сalendar',
     Component: BlockCalendar,
   },
   {
-    id: adminWidgetTypes.reviews,
+    id: AdminWidgetTypes.Reviews,
     name: 'Reviews',
     Component: Reviews,
   },
   {
-    id: adminWidgetTypes.projects,
+    id: AdminWidgetTypes.Projects,
     name: 'Projects',
     Component: Projects,
   },
   {
-    id: adminWidgetTypes.twitter,
+    id: AdminWidgetTypes.Twitter,
     name: 'Twitter',
     Component: Twitter,
   },
   {
-    id: adminWidgetTypes.activity,
+    id: AdminWidgetTypes.RecentActivity,
     name: 'Recent Activity',
     Component: RecentActivity,
   },
   {
-    id: adminWidgetTypes.profilesContributors,
+    id: AdminWidgetTypes.ContributorProfiles,
     name: 'Profiles of Top Contributors',
     Component: ContributorProfiles,
   },
   {
-    id: adminWidgetTypes.mounthlyPlan,
+    id: AdminWidgetTypes.MonthlyPlan,
     name: 'Monthly Plan',
     Component: MonthlyPlan,
   },
   {
-    id: adminWidgetTypes.totalBalance,
+    id: AdminWidgetTypes.TotalBalance,
     name: 'Total balance',
     Component: TotalBalance,
   },
   {
-    id: adminWidgetTypes.portfolio,
+    id: AdminWidgetTypes.Portfolio,
     name: 'Portfolio',
     Component: Portfolio,
   },
   {
-    id: adminWidgetTypes.notifications,
+    id: AdminWidgetTypes.Notifications,
     name: 'Notification Center',
     Component: Notifications,
   },
   {
-    id: adminWidgetTypes.discussions,
+    id: AdminWidgetTypes.Discussions,
     name: 'Discussions',
     Component: Discussions,
   },
   {
-    id: adminWidgetTypes.transactions,
+    id: AdminWidgetTypes.Transactions,
     name: 'Recent Transactions',
     Component: Transactions,
   },
   {
-    id: adminWidgetTypes.chart,
+    id: AdminWidgetTypes.Chart,
     name: 'Chart',
     Component: Chart,
   },
   {
-    id: adminWidgetTypes.proposals,
+    id: AdminWidgetTypes.Proposals,
     name: 'Proposals',
     Component: Proposals,
   },
   {
-    id: adminWidgetTypes.blogs,
+    id: AdminWidgetTypes.Blogs,
     name: 'Blogs',
     Component: Blogs,
   },
   {
-    id: adminWidgetTypes.tokens,
+    id: AdminWidgetTypes.Tokens,
     name: 'Tokens',
     Component: Tokens,
   },
 ];
+
+export default adminWidgets;

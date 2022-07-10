@@ -1,0 +1,16 @@
+{
+  // ... settings
+  "path-intellisense.mappings": {
+    "@components/": "${workspaceRoot}/src/components",
+    "@images/": "${workspaceRoot}/src/assets/images",
+    "@fonts/": "${workspaceRoot}/src/assets/fonts",
+    "@media/": "${workspaceRoot}/src/assets/media",
+    "@hooks/": "${workspaceRoot}/src/hooks",
+    "@pages/": "${workspaceRoot}/src/pages",
+    "@styles/": "${workspaceRoot}/src/scss",
+    "@store/": "${workspaceRoot}/src/store",
+    "@ui/": "${workspaceRoot}/src/UI",
+    "@/": "${workspaceRoot}/src"
+  },
+  "javascript.updateImportsOnFileMove.enabled": "always"
+}

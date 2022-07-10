@@ -19,7 +19,7 @@ const Admin = ({}) => {
   const dispatch = useDispatch();
   const currentWidgetState = useState(null);
   const [allowDrag, setAllowDrag] = useState(false);
-
+  
   const onClickWidgetBtn = () => {
     dispatch(toggleAddWidget());
   };

@@ -1,19 +1,20 @@
 import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
-import { useSelector } from 'react-redux';
 import routes from './routes';
 import Login from '@pages/Login/Login';
 import Admin from '@pages/Admin/Admin';
 import Dashboard from '@pages/Dashboard/Dashboard';
 import ProjectBoard from '@pages/ProjectBoard/ProjectBoard';
 import ProjectSummary from '@pages/ProjectSummary/ProjectSummary';
+import { useTypedSelector } from '@hooks/useStore';
+import { selectUserData } from '@store/features/user/userSlice';
 
 const TemporaryRoute = ({ title }) => <span style={{ color: '#fff' }}>{title}</span>;
 
 const Routing = ({}) => {
-  const { isAuth } = useSelector((state) => state.user);
+  const user = useTypedSelector(selectUserData);
 
-  if (!isAuth) {
+  if (!user) {
     return (
       <Routes>
         <Route path={routes.login} element={<Login />} />
@@ -31,7 +32,7 @@ const Routing = ({}) => {
       <Route path={routes.rewards} element={<TemporaryRoute title="Rewards" />} />
       <Route path={routes.jobsBoard} element={<TemporaryRoute title="Jobs Board" />} />
       <Route path={routes.team} element={<TemporaryRoute title="Team" />} />
-      <Route path="*" element={<Navigate to={routes.projectSummary} />} />
+      <Route path="*" element={<Navigate to={routes.dashboard} />} />
     </Routes>
   );
 };

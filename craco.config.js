@@ -11,6 +11,7 @@ module.exports = {
       '@hooks': path.resolve(__dirname, src, 'hooks'),
       '@pages': path.resolve(__dirname, src, 'pages'),
       '@styles': path.resolve(__dirname, src, 'scss'),
+      '@store': path.resolve(__dirname, src, 'store'), 
       '@ui': path.resolve(__dirname, src, 'UI'),
     },
   },
