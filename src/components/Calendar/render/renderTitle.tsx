@@ -1,8 +1,8 @@
 import React from 'react';
 import { getWeekNames } from '../utils';
 
-const renderTitle = ({ titleElement, isRenderTItle }) => {
-  return isRenderTItle ? (
+const renderTitle = ({ titleElement, isRenderTitle }) => {
+  return isRenderTitle ? (
     <div className="calendar-title">
       <ul className="calendar-row calendar-row-title">
         {getWeekNames().map((week) => (

@@ -1,10 +1,10 @@
 import React from 'react';
-import cn from 'classnames';
+import clsx from 'clsx';
 import { getCells } from '../utils';
 
 export const renderCells = ({ month, selected, onlyMonth, cellElement }) => {
   const dayClasess = ({ isCurrentDate, isOtherMonth }) => {
-    return cn('calendar-cell calendar-cell-day', {
+    return clsx('calendar-cell calendar-cell-day', {
       'calendar-cell-disabled': isCurrentDate || isOtherMonth,
       'calendar-cell-current': isCurrentDate,
       'calendar-cell-other-month': isOtherMonth,

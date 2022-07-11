@@ -1,10 +1,13 @@
 import React from 'react';
+import { Moment } from 'moment';
 import renderTitle from './renderTitle';
 import { isFunction } from '../utils';
 import { renderCells } from './renderCells';
+import { CalendarRenderBodyProps } from '../types';
 
-export const renderBody = ({
+export const renderBody: React.FC<CalendarRenderBodyProps> = ({
   month,
+  setMonth,
   selected,
   setSelected,
   elementCell,
@@ -12,12 +15,11 @@ export const renderBody = ({
   onlyMonth,
   onChange,
 }) => {
-  const isRenderTItle = elementTitle !== false;
+  const isRenderTitle = elementTitle !== false;
 
-  const onClickDate = (date) => {
+  const onClickDate = (date: Moment) => {
     setSelected(date);
-
-    if (isFunction(onChange)) {
+    if (onChange) {
       onChange(date);
     }
   };
@@ -40,7 +42,7 @@ export const renderBody = ({
 
   return (
     <div className="calendar-body">
-      {renderTitle({ titleElement, isRenderTItle })}
+      {renderTitle({ titleElement, isRenderTitle })}
       {renderCells({ selected, month, onlyMonth, cellElement })}
     </div>
   );
