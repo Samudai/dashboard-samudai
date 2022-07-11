@@ -3,10 +3,11 @@ import Block from '@components/Block/Block';
 import MeetingCalendar from '@components/MeetingCalendar/MeetingCalendar';
 import { $get } from '@/http/$axios';
 import './BlockCalendar.scss';
+import moment from 'moment';
 
 const BlockCalendar = (props) => {
   const [data, setData] = useState([]);
-  const [currentMonth, setCurrentMonth] = useState(Date.now());
+  const [currentMonth, setCurrentMonth] = useState(moment());
 
   const media = {
     '< 400': 'small',

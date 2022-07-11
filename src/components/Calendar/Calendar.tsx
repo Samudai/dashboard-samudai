@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
-import cn from 'classnames';
+import clsx from 'clsx';
 import { renderHeader } from './render/renderHeader';
 import { renderBody } from './render/renderBody';
+import { CalendarProps } from './types';
+import moment, { Moment } from 'moment';
 
-const Calendar = ({
+const Calendar: React.FC<CalendarProps> = ({
   className,
   value,
   monthValue,
@@ -12,16 +14,16 @@ const Calendar = ({
   elementNextBtn,
   elementCell,
   elementTitle,
-  onlyCurrentMonth,
+  onlyMonth = false,
   onChange,
   onChangeMonth,
 }) => {
   let date = new Date();
-  const [month, setMonth] = useState(monthValue || date);
-  const [selected, setSelected] = useState(value || date);
+  const [month, setMonth] = useState<Moment>(moment(monthValue || date));
+  const [selected, setSelected] = useState<Moment>(moment(value || date));
 
   return (
-    <div className={cn('calendar', className)}>
+    <div className={clsx('calendar', className)}>
       {renderHeader({
         elementLabel,
         elementPrevBtn,
@@ -30,17 +32,17 @@ const Calendar = ({
         selected,
         setMonth,
         setSelected,
-        onChangeMonth
+        onChangeMonth,
       })}
       {renderBody({
-        onlyCurrentMonth,
+        onlyMonth,
         elementCell,
         elementTitle,
         month,
         selected,
         setMonth,
         setSelected,
-        onChange
+        onChange,
       })}
     </div>
   );
