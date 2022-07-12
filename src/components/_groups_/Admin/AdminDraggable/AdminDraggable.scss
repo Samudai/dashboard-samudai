@@ -1,0 +1,9 @@
+@import '@styles/mixins.scss';
+@import '@styles/vars.scss';
+
+.admin-draggable {
+  position: relative;
+  + .admin-draggable {
+    margin-top: 35px;
+  }
+}

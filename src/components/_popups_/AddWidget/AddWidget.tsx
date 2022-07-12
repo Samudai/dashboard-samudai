@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
 import clsx from 'clsx';
+import { useEffect } from 'react';
 import { CSSTransition } from 'react-transition-group';
 import { useTypedDispatch, useTypedSelector } from '@hooks/useStore';
 import {
@@ -7,7 +7,7 @@ import {
   toggleWidget,
 } from '@store/features/adminLayout/adminLayout';
 import { selectPopups, toggleAddWidget } from '@/store/features/popup/popupSlice';
-import { getPopupWidgets } from '@pages/Admin/helper';
+import { getPopupLayoutWidgets } from '@/layouts/admin/utils';
 import Switch from '@ui/Switch/Switch';
 import './AddWidget.scss';
 
@@ -49,7 +49,7 @@ const AddWidget: React.FC<AddWidgetProps> = ({ className }) => {
     >
       <div id="addwidget-popup" className={clsx('addwidget', className)}>
         <ul className="addwidget__list">
-          {getPopupWidgets(widgets).map((widget) => (
+          {getPopupLayoutWidgets(widgets).map((widget) => (
             <li
               className={clsx('addwidget__item', { inactive: !widget.active })}
               key={widget.name}
@@ -57,7 +57,7 @@ const AddWidget: React.FC<AddWidgetProps> = ({ className }) => {
               <button
                 className="addwidget__btn"
                 type="button"
-                onClick={() => toggleWidgetActivity(widget.widgetId)}
+                onClick={() => toggleWidgetActivity(widget.id)}
               >
                 <span>{widget.name}</span>
                 <Switch component="div" active={widget.active} />

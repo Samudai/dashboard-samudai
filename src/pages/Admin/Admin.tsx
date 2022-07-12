@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { useTypedDispatch, useTypedSelector } from '@hooks/useStore';
 import {
   selectAdminWidgets,
@@ -6,12 +6,14 @@ import {
   unsetLayout,
 } from '@store/features/adminLayout/adminLayout';
 import { toggleAddWidget } from '@/store/features/popup/popupSlice';
+import { createLayout, getWidgetComponent } from '@/layouts/admin/utils';
 import defaultLayout from '@/layouts/admin/layout';
 import RouteHeader from '@ui/RouteHeader/RouteHeader';
 import Button from '@ui/Button/Button';
 import PlusIcon from '@ui/SVG/PlusIcon';
 import Header from '@components/Header/Header';
-import { createLayout, getWidgetComponent } from '@/layouts/admin/utils';
+import AddWidget from '@components/_popups_/AddWidget/AddWidget';
+import AdminWidget from '@components/_groups_/Admin/AdminWidget';
 import './Admin.scss';
 
 const Admin = ({}) => {
@@ -47,7 +49,7 @@ const Admin = ({}) => {
                   <PlusIcon />
                   Add Widget
                 </Button>
-                {/* <AddWidget className="page-admin__widget-popup" /> */}
+                <AddWidget className="page-admin__widget-popup" />
               </div>
             </div>
           </RouteHeader>
@@ -56,10 +58,7 @@ const Admin = ({}) => {
               <div className={`page-admin__row page-admin__row_${rowId}`} key={rowId}>
                 {row.map((col, colId) => (
                   <div className="page-admin__col" key={colId}>
-                    {col.map((widget) => {
-                      const Widget = getWidgetComponent(widget.id);
-                      return Widget && <Widget key={widget.name} />;
-                    })}
+                    {col.map((widget) => <AdminWidget widget={widget} key={widget.name}  />)}
                   </div>
                 ))}
               </div>

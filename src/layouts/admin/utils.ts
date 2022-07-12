@@ -9,7 +9,7 @@ export const sortWidgetByOrder = (widgets: WidgetData[]) => {
   return widgets.slice().sort((a, b) => a.order - b.order);
 };
 
-export const sortByFirstIdx = ([a]: [number, ...any], [b]: [number, ...any]) => a - b; 
+export const sortByFirstIdx = ([a]: [number, ...any], [b]: [number, ...any]) => a - b;
 
 export const createLayout = (widgets: WidgetData[]) => {
   const rows = new Map<number, ColsMap>();
@@ -47,9 +47,14 @@ export const createLayout = (widgets: WidgetData[]) => {
   return Array.from(rows.entries())
     .sort(sortByFirstIdx)
     .map(([, cols]) => {
-      return Array
-        .from(cols.entries())
+      return Array.from(cols.entries())
         .sort(sortByFirstIdx)
         .map(([, col]) => col);
     });
+};
+
+export const getPopupLayoutWidgets = (widgets: WidgetData[]) => {
+  return widgets
+    .filter((widget) => widget.popup_id !== -1)
+    .sort((a, b) => a.popup_id - b.popup_id);
 };

@@ -27,6 +27,7 @@ export interface WidgetData {
   row_id: number;
   col_id: number;
   order: number;
+  popup_id: number;
 }
 
 export interface WidgetComponent {

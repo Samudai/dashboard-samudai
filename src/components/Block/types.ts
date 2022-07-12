@@ -8,5 +8,6 @@ export type BlockProps = BlockClasses & React.HTMLAttributes<HTMLDivElement> & {
 export interface BlockClasses {
   className?: string | undefined;
   mediaClasses?: string | undefined | null;
+  additionalClass?: string;
   initial?: string | undefined;
 }
