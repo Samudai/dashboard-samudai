@@ -58,3 +58,26 @@ export const getPopupLayoutWidgets = (widgets: WidgetData[]) => {
     .filter((widget) => widget.popup_id !== -1)
     .sort((a, b) => a.popup_id - b.popup_id);
 };
+
+export const replaceWidgets = (widgets: WidgetData[], w1: WidgetData, w2: WidgetData) => {
+  let selected = Object.assign({}, w1);
+  let dropped = Object.assign({}, w2);
+  return widgets.slice().map((widget) => {
+    if (widget.id === selected.id) {
+      return {
+        ...widget,
+        col_id: dropped.col_id,
+        row_id: dropped.row_id,
+        order: dropped.order,
+      };
+    } else if (widget.id === dropped.id) {
+      return {
+        ...widget,
+        col_id: selected.col_id,
+        row_id: selected.row_id,
+        order: selected.order,
+      };
+    }
+    return widget;
+  });
+};

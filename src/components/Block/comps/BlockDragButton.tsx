@@ -4,7 +4,7 @@ import MoveHandIcon from '@ui/SVG/MoveHandIcon';
 interface BlockDragButtonProps {
   isDraggable?: boolean;
   isDraggableActive?: boolean;
-  onClickDrag?: () => void;
+  onClickDrag?: (e: React.MouseEvent<HTMLButtonElement>) => void;
 }
 
 const BlockDragButton: React.FC<BlockDragButtonProps> = ({

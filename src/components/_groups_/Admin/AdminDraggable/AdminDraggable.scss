@@ -3,7 +3,20 @@
 
 .admin-draggable {
   position: relative;
+
   + .admin-draggable {
     margin-top: 35px;
+  }
+
+  & > .block.over {
+    background-color: lighten($app-block-bg-dark, 10%);
+  }
+  &.draggable > .block {
+    outline: 2px dashed $clr-lavender;
+    cursor: grab;
+
+    &::after {
+      display: block;
+    }
   }
 }

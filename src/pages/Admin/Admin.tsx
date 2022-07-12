@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTypedDispatch, useTypedSelector } from '@hooks/useStore';
 import {
   selectAdminWidgets,
@@ -6,7 +6,8 @@ import {
   unsetLayout,
 } from '@store/features/adminLayout/adminLayout';
 import { toggleAddWidget } from '@/store/features/popup/popupSlice';
-import { createLayout, getWidgetComponent } from '@/layouts/admin/utils';
+import { createLayout, getWidgetComponent, replaceWidgets } from '@/layouts/admin/utils';
+import { WidgetData } from '@/layouts/admin/types';
 import defaultLayout from '@/layouts/admin/layout';
 import RouteHeader from '@ui/RouteHeader/RouteHeader';
 import Button from '@ui/Button/Button';
@@ -17,11 +18,18 @@ import AdminWidget from '@components/_groups_/Admin/AdminWidget';
 import './Admin.scss';
 
 const Admin = ({}) => {
+  const [isDraggable, setDraggable] = useState<boolean>(false);
+  const [currentWidget, setCurrentWidget] = useState<WidgetData | null>(null);
   const { items: widgets } = useTypedSelector(selectAdminWidgets);
   const dispatch = useTypedDispatch();
 
   const onClickWidgetBtn = () => {
     dispatch(toggleAddWidget());
+  };
+
+  const onReplaceWidgets = (w1: WidgetData, w2: WidgetData) => {
+    const layout = replaceWidgets(widgets, w1, w2);
+    dispatch(setLayout(layout));
   };
 
   useEffect(() => {
@@ -58,7 +66,17 @@ const Admin = ({}) => {
               <div className={`page-admin__row page-admin__row_${rowId}`} key={rowId}>
                 {row.map((col, colId) => (
                   <div className="page-admin__col" key={colId}>
-                    {col.map((widget) => <AdminWidget widget={widget} key={widget.name}  />)}
+                    {col.map((widget) => (
+                      <AdminWidget
+                        currentWidget={currentWidget}
+                        setCurrentWidget={setCurrentWidget}
+                        isDraggable={isDraggable}
+                        setDraggable={setDraggable}
+                        onDrop={onReplaceWidgets}
+                        widget={widget}
+                        key={widget.name}
+                      />
+                    ))}
                   </div>
                 ))}
               </div>

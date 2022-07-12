@@ -4,6 +4,7 @@ import Header from './comps/BlockHeader';
 import Title from './comps/BlockTitle';
 import Detail from './comps/BlockDetail';
 import Scrollable from './comps/BlockScrollable';
+import DragButton from './comps/BlockDragButton';
 import { createResizer } from '@/scripts/resizer';
 import { getMediaClasses } from '../../scripts/breakpoint/getMediaClasses';
 import { BlockProps } from './types';
@@ -52,4 +53,4 @@ const Block = React.forwardRef<HTMLDivElement, BlockProps>(
   },
 );
 
-export default Object.assign(Block, { Title, Header, Detail, Scrollable });
+export default Object.assign(Block, { Title, Header, Detail, Scrollable, DragButton });

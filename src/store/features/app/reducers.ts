@@ -7,10 +7,10 @@ const reducers = {
     state.theme = payload;
   },
   toggleSidebar: (state: AppSliceState, { payload }: PayloadAction<boolean | undefined>) => {
-    if(!payload) {
-      state.sidebarActive = !state.sidebarActive;
-    } else {
+    if(payload !== undefined) {
       state.sidebarActive = payload;
+    } else {
+      state.sidebarActive = !state.sidebarActive;
     }
   },
 };

@@ -36,18 +36,6 @@
     transform: translate(-50%, -50%);
     z-index: 100;
   }
-
-  &.can-drag {
-    outline: 2px dashed $clr-lavender;
-    cursor: grab;
-
-    &::after {
-      display: block;
-    }
-  }
-  &.over {
-    background-color: lighten($app-block-bg-dark, 10%);
-  }
 }
 /* 
   Header

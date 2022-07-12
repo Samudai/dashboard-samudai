@@ -1,68 +1,6 @@
 @import '@styles/mixins.scss';
 @import '@styles/vars.scss';
 
-// // Small
-// .meeting-calendar.small {
-//   .calendar-body {
-//     max-height: none;
-//     padding-bottom: 15px;
-//     width: 100%;
-//   }
-//   .calendar-row {
-//     justify-content: space-between;
-//   }
-//   .calendar-row-title {
-//     width: 100%;
-//     padding-bottom: 0;
-//     margin-bottom: 6px;
-//     &:after {
-//       display: none;
-//     }
-//   }
-//   .meeting-calendar__title-day {
-//     padding: 0;
-//     background: none !important;
-//   }
-//   .meeting-calendar__title-circle {
-//     display: none;
-//   }
-//   .meeting-calendar__day-btn,
-//   .calendar-cell-title {
-//     min-height: auto;
-//     min-width: auto;
-//     width: 36px;
-//     height: 36px;
-//     padding: 3px;
-//     border-radius: 8px;
-//   }
-//   .calendar-cell-title {
-//     height: auto;
-//   }
-//   .meeting-calendar__day-btn-inner {
-//     padding: 0;
-//     align-items: center;
-//     justify-content: center;
-//   }
-//   .calendar-cell-day {
-//     .meeting-calendar__day-btn-day {
-//       margin: 0;
-//       font-size: 17px;
-//     }
-//     .meeting-calendar__day-btn-meeting {
-//       display: none;
-//     }
-//     &:hover {
-//       .meeting-calendar__day-btn:not(.active) {
-//         .meeting-calendar__day-btn-inner {
-//           .meeting-calendar__day-btn-plus {
-//             opacity: 0;
-//           }
-//         }
-//       }
-//     }
-//   }
-// }
-
 .meeting-calendar {
   border-radius: none;
   background: none;

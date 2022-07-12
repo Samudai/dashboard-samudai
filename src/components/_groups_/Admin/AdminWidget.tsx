@@ -2,18 +2,33 @@ import { WidgetData } from '@/layouts/admin/types';
 import { getWidgetComponent } from '@/layouts/admin/utils';
 import React from 'react';
 import AdminDraggable from './AdminDraggable/AdminDraggable';
+import { AdminDraggableExtraProps } from './AdminDraggable/types';
 
-interface AdminWidgetProps {
+type AdminWidgetProps = AdminDraggableExtraProps & {
   widget: WidgetData;
-}
+};
 
-const AdminWidget: React.FC<AdminWidgetProps> = ({ widget }) => {
+const AdminWidget: React.FC<AdminWidgetProps> = ({
+  widget,
+  currentWidget,
+  isDraggable,
+  setDraggable,
+  setCurrentWidget,
+  onDrop
+}) => {
   const Widget = getWidgetComponent(widget.id);
 
   if (!widget.active || !Widget) return null;
 
   return (
-    <AdminDraggable>
+    <AdminDraggable
+      widget={widget}
+      currentWidget={currentWidget}
+      setCurrentWidget={setCurrentWidget}
+      isDraggable={isDraggable}
+      setDraggable={setDraggable}
+      onDrop={onDrop}
+    >
       <Widget />
     </AdminDraggable>
   );

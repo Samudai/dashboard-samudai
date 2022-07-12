@@ -7,7 +7,7 @@ $colors: $clr-green, $clr-yellow, $clr-blue, $clr-orange, $clr-green, $clr-laven
   position: sticky;
   top: 0;
   z-index: 10;
-  background: $app-block-bg-dark;
+  background: inherit;
   width: fit-content;
 
   .meeting-calendar__cell {

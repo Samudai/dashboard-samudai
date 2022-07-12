@@ -6,10 +6,10 @@ const reducers = {
     state: typeof initialState,
     { payload }: PayloadAction<boolean | undefined>,
   ) => {
-    if(!payload) {
-      state.isAddWidget = !state.isAddWidget;
-    } else {
+    if(payload !== undefined) {
       state.isAddWidget = payload;
+    } else {
+      state.isAddWidget = !state.isAddWidget;
     }
   },
 };
