@@ -1,72 +1,74 @@
+import { ChartOptions, Plugin } from 'chart.js';
 import colors from '@/constants/color.json';
+import ChartIcons from '@ui/SVG/chart';
 import { chartValueFomatter } from './utils';
-import { chartSvgIcons } from '@ui/SVG/groups/ChartSVG';
+import { ChartPeriodType, ChartTabType } from '../types';
 
-export const chartPeriod = [
+export const chartPeriod: ChartPeriodType[] = [
   { name: '1W', value: 7 },
   { name: '1M', value: 31 },
   { name: '1Y', value: 365 },
 ];
 
-export const chartTabs = [
+export const chartTabs: ChartTabType[] = [
   {
     type: 'chart-users',
     name: 'Daily Active users',
-    icon: chartSvgIcons.users,
     color: colors.blue,
     gradient: [
       { offset: 0, color: 'rgba(174, 212, 255, .5)' },
       { offset: 0.8625, color: 'rgba(31, 33, 35, 0)' },
     ],
-    value: '122',
+    value: 122,
+    icon: ChartIcons.User,
   },
   {
     type: 'chart-contributors',
     name: 'Active contributors',
-    icon: chartSvgIcons.contributors,
     color: colors.orange,
     gradient: [
       { offset: 0, color: 'rgba(253, 192, 135, .5)' },
       { offset: 0.8625, color: 'rgba(31, 33, 35, 0)' },
     ],
-    value: '57',
+    value: 57,
+    icon: ChartIcons.Contributors,
   },
   {
     type: 'chart-tokens',
     name: 'Owners tokens',
-    icon: chartSvgIcons.tokens,
     color: colors.lavender,
     gradient: [
       { offset: 0, color: 'rgba(221, 195, 245, .5)' },
       { offset: 0.8625, color: 'rgba(31, 33, 35, 0)' },
     ],
-    value: '90',
+    value: 90,
+    icon: ChartIcons.Tokens,
   },
   {
     type: 'chart-total-amount',
     name: 'Total amount',
-    icon: chartSvgIcons.totalAmount,
     color: colors.yellow,
     gradient: [
       { offset: 0, color: 'rgba(255, 231, 140, .5)' },
       { offset: 0.8625, color: 'rgba(31, 33, 35, 0)' },
     ],
     value: '$500,236.00',
+    icon: ChartIcons.TotalAmount,
   },
   {
     type: 'chart-expected-income',
     name: 'Expected income',
-    icon: chartSvgIcons.expectedIncome,
     color: colors.green,
     gradient: [
       { offset: 0, color: 'rgba(178, 255, 195, .5)' },
       { offset: 0.8625, color: 'rgba(31, 33, 35, 0)' },
     ],
     value: '$122,236.00',
+    icon: ChartIcons.ExpectedIncome,
   },
 ];
 
-export function getLineOptions({ color }) {
+export function getLineOptions(tab: ChartTabType): ChartOptions<'line'> | any {
   return {
     responsive: true,
     interaction: {
@@ -76,20 +78,19 @@ export function getLineOptions({ color }) {
     },
     plugins: {
       verticalLine: {
-        color,
+        color: tab.color,
       },
     },
     scales: {
       y: {
         ticks: {
-          suggestedMin: 1000,
           stepSize: 1000,
-          color: colors.grayDark,
+          color: colors.darkGray,
           font: {
             family: 'Lato',
             size: 14,
           },
-          callback(value) {
+          callback(value: number) {
             return chartValueFomatter(value);
           },
         },
@@ -103,7 +104,7 @@ export function getLineOptions({ color }) {
       },
       x: {
         ticks: {
-          color: colors.grayDark,
+          color: colors.darkGray,
           maxRotation: 0,
           font: {
             family: 'Lato',
@@ -122,12 +123,12 @@ export function getLineOptions({ color }) {
   };
 }
 
-export const tooltipVerticalLine = {
+export const tooltipVerticalLine: Plugin = {
   id: 'verticalLine',
   afterDraw: (chart, args, options) => {
     const { color } = options;
-    if (chart.tooltip?._active?.length) {
-      let x = chart.tooltip._active[0].element.x;
+    if (chart.tooltip?.opacity) {
+      let x = chart.tooltip.caretX;
       let top = chart.tooltip.caretY + 2;
       let bottom = chart.scales.y.bottom;
       let ctx = chart.ctx;
@@ -137,7 +138,7 @@ export const tooltipVerticalLine = {
       ctx.lineTo(x, top);
       ctx.lineWidth = 1;
       ctx.setLineDash([5, 2]);
-      ctx.strokeStyle = color;
+      ctx.strokeStyle = `${color}`;
       ctx.stroke();
       ctx.restore();
     }

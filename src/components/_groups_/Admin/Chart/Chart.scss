@@ -158,14 +158,14 @@
 }
 
 // Active
+$modifiers: (
+  chart-users: $clr-blue,
+  chart-contributors: $clr-orange,
+  chart-tokens: $clr-lavender,
+  chart-total-amount: $clr-yellow,
+  chart-expected-income: $clr-green,
+);
 .chart__header {
-  $modifiers: (
-    chart-users: $clr-blue,
-    chart-contributors: $clr-orange,
-    chart-tokens: $clr-lavender,
-    chart-total-amount: $clr-yellow,
-    chart-expected-income: $clr-green,
-  );
   @each $mod, $color in $modifiers {
     &.#{$mod} {
       .chart-tooltip {
@@ -185,6 +185,17 @@
         svg .svg-stroke {
           stroke: $color;
         }
+      }
+    }
+  }
+}
+.chart__tabs {
+  $len: length($modifiers);
+  @each $name, $color in $modifiers {
+    $i: index($modifiers, $name $color);
+    .chart-tab:nth-child(#{$len}n + #{$i}) {
+      .svg-stroke {
+        stroke: $color;
       }
     }
   }

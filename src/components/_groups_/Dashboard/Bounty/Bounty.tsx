@@ -1,6 +1,6 @@
 import Block from '@components/Block/Block';
+import ChartIcons from '@ui/SVG/chart';
 import CoinIcon from '@ui/SVG/CoinIcon';
-import ChartSVG, { chartSvgIcons } from '@ui/SVG/groups/ChartSVG';
 import './Bounty.scss';
 
 const Bounty = () => {
@@ -22,7 +22,7 @@ const Bounty = () => {
         <li className="dashboard-bounty__item">
           <h3 className="dashboard-bounty__item-title">From Yesterday</h3>
           <p className="dashboard-bounty__item-value">
-            <ChartSVG icon={chartSvgIcons.increase} className="green" />
+            <ChartIcons.Increase className="green" />
             <span>+12%</span>
           </p>
         </li>

@@ -1,10 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import clsx from 'clsx';
-import { chartTabs, chartPeriod } from './types/settings';
-import ChartSVG, { chartSvgIcons } from '@ui/SVG/groups/ChartSVG';
-import Block from '@components/Block/Block';
-import ChartTab from './ChartTab';
-import ChartTooltip from './ChartTooltip';
+import axios from 'axios';
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -15,9 +11,14 @@ import {
   Tooltip,
   Filler,
 } from 'chart.js';
-import Line from './types/Line';
-import { $get } from '@/http/$axios';
+import { ChartTabType, ChartPeriodType } from './types';
+import { chartTabs, chartPeriod } from './components/settings';
+import Block from '@components/Block/Block';
+import ChartTab from './ChartTab';
+import ChartTooltip from './ChartTooltip';
+import Line from './components/Line';
 import './Chart.scss';
+import ChartIcons from '@ui/SVG/chart';
 
 ChartJS.register(
   CategoryScale,
@@ -29,17 +30,17 @@ ChartJS.register(
   Filler,
 );
 
-const Chart = (props = {}) => {
-  const [data, setData] = useState([]);
-  const [activeTab, setActiveTab] = useState(chartTabs[0]);
-  const [activePeriod, setActivePeriod] = useState(chartPeriod[0]);
+const Chart = () => {
+  const [data, setData] = useState<any[]>([]);
+  const [activeTab, setActiveTab] = useState<ChartTabType>(chartTabs[0]);
+  const [activePeriod, setActivePeriod] = useState<ChartPeriodType>(chartPeriod[0]);
 
-  const onChangeTab = (tab) => {
+  const onChangeTab = (tab: ChartTabType) => {
     setActiveTab(tab);
   };
 
-  const fetchData = async (period = 7) => {
-    const {data} = await $get('/mockup/chart.json');
+  const fetchData = async (period: number = 7) => {
+    const { data } = await axios.get<any[]>('/mockup/chart.json');
     setData(data.slice(0, period));
   };
 
@@ -48,11 +49,11 @@ const Chart = (props = {}) => {
   }, [activeTab, activePeriod]);
 
   return (
-    <Block {...props} className="chart">
+    <Block className="chart">
       <Block.Scrollable className="chart__tabs" component="ul">
         {chartTabs.map((tab) => (
           <ChartTab
-            {...tab}
+            tab={tab}
             key={tab.type}
             active={tab.type === activeTab.type}
             onChangeTab={onChangeTab}
@@ -60,7 +61,7 @@ const Chart = (props = {}) => {
         ))}
       </Block.Scrollable>
       <Block className="chart__content">
-        <Block.Header className={clsx("chart__header", activeTab.type)}>
+        <Block.Header className={clsx('chart__header', activeTab.type)}>
           <div className="chart__header-status">
             <ChartTooltip active payload={[{ value: 15 }]} />
           </div>
@@ -80,20 +81,19 @@ const Chart = (props = {}) => {
             </div>
             <div className="chart__controls-type">
               <button className="chart__controls-type-btn active">
-                <ChartSVG icon={chartSvgIcons.lineChart} />
+                <ChartIcons.LineChart />
               </button>
               <button className="chart__controls-type-btn">
-                <ChartSVG icon={chartSvgIcons.barChart} />
+                <ChartIcons.BarChart />
               </button>
             </div>
           </div>
         </Block.Header>
         <div className="chart__container">
           <Line
-            values={data }
-            showCount={activePeriod.value}
-            gradient={activeTab.gradient}
-            color={activeTab.color}
+            values={data}
+            period={activePeriod}
+            tab={activeTab}
           />
         </div>
       </Block>
