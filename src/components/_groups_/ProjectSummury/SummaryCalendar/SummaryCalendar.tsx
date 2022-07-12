@@ -6,7 +6,7 @@ import RenderBlockSummury from '@components/ProjectCalendar/render/RenderBlockSu
 import './SummaryCalendar.scss';
 
 const SummaryCalendar = () => {
-  const projects = useTypedSelector(selectProjects);
+  const { data: projects } = useTypedSelector(selectProjects);
   return (
     <Block className="summary-calendar">
       <Block.Header>

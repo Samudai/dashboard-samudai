@@ -1,49 +1,9 @@
 import Block from '@components/Block/Block';
 import ProgressBar from '@components/ProgressBar/ProgressBar';
-import colors from '@/constants/color.json';
+import { targetData, doneData } from './data';
 import './MonthlyPlan.scss';
 
 const MonthlyPlan = () => {
-  const targetData = {
-    value: 70,
-    duration: 2400,
-    styles: {
-      back: {
-        lineWidth: 4,
-        strokeStyle: 'rgba(253, 192, 135, .35)',
-      },
-      progress: {
-        lineWidth: 6,
-        strokeStyle: colors.orange,
-      },
-    },
-  };
-
-  const doneData = {
-    value: 52,
-    duration: 2500,
-    label: '#progress% Progress', 
-    styles: {
-      back: {
-        lineWidth: 4,
-        strokeStyle: 'rgba(178, 255, 195, .35)',
-      },
-      progress: {
-        lineWidth: 6,
-        strokeStyle: colors.green,
-      },
-      text: {
-        color: "#fff",
-        x: 'center',
-        y: 'center',
-        align: "center",
-        baseline: "middle",
-        font: '400 14px Lato',
-        maxWidth: 53
-      }
-    },
-  };
-
   return (
     <Block className="mountly-plan">
       <Block.Header>

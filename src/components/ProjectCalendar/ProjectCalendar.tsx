@@ -1,14 +1,19 @@
 import React, { useState } from 'react';
 import clsx from 'clsx';
-import moment from 'moment';
+import moment, { Moment } from 'moment';
 import { getCells } from '@/scripts/calendar';
 import Block from '@components/Block/Block';
 import NavButton from '@ui/NavButton/NavButton';
 import ProjectCalendarCell from './ProjectCalendarCell';
 import './ProjectCalendar.scss';
+import { ProjectCalendarProps } from './types';
 
-const ProjectCalendar = ({ className, renderBlock, projects }) => {
-  const [month, setMonth] = useState(moment());
+const ProjectCalendar: React.FC<ProjectCalendarProps> = ({
+  className,
+  renderBlock,
+  projects,
+}) => {
+  const [month, setMonth] = useState<Moment>(moment());
 
   const onPrevMonth = () => {
     const prev = moment(month).subtract(1, 'month');
@@ -46,7 +51,7 @@ const ProjectCalendar = ({ className, renderBlock, projects }) => {
             .flat()
             .map((cell) => (
               <ProjectCalendarCell
-                {...cell}
+                cell={cell}
                 key={cell.date.format()}
                 data={currentMonthProjects}
                 renderBlock={renderBlock}

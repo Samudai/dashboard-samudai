@@ -1,12 +1,13 @@
+import { CircleProgressBarConfig } from './CircleProgressConfig';
 import { getLines } from './utils';
 
 export class CircleProgressBarLabel {
-  constructor(ctx, text, config) {
-    this.ctx = ctx;
-    this.text = text;
-    this.config = config;
-  }
-  getPosition(posX, posY) {
+  constructor(
+    public ctx: CanvasRenderingContext2D,
+    public text: string,
+    public config: CircleProgressBarConfig,
+  ) {}
+  getPosition(posX: number | string, posY: number | string) {
     let x, y;
 
     if (typeof posX === 'string') {
@@ -19,40 +20,42 @@ export class CircleProgressBarLabel {
         y = 0;
       }
     } else {
-      x = parseFloat(posX) || 0;
+      x = posX;
     }
 
     if (typeof posY === 'string') {
       if (posY.includes('%')) {
         let p = parseFloat(posY) / 100;
         y = this.config.height * p;
-      } else if (posX.includes('center')) {
+      } else if (posY.includes('center')) {
         y = this.config.height * 0.5;
       } else {
         y = 0;
       }
     } else {
-      y = parseFloat(posY) || 0;
+      y = posY;
     }
 
     return { x, y };
   }
-  replaceText({ percentage }) {
-    return this.text.replaceAll(/\#\w+/g, percentage || 0);
+  replaceText(percentage: number) {
+    return this.text.replaceAll(/\#\w+/g, (percentage || 0).toString());
   }
-  drawText(data = {}) {
+  drawText({ percentage }: { percentage: number }) {
     const { ctx, config } = this;
+
+    if(!ctx || !config) return;
     const styles = config.styles.text;
-    const { x, y } = this.getPosition(styles.x, styles.y);
+    const { x, y } = this.getPosition(styles.x!, styles.y!);
 
     ctx.save();
-    ctx.font = styles.font;
-    ctx.fillStyle = styles.color;
-    ctx.textAlign = styles.align;
-    ctx.textBaseline = styles.baseline;
+    ctx.font = styles.font!;
+    ctx.fillStyle = styles.color!;
+    ctx.textAlign = styles.align!;
+    ctx.textBaseline = styles.baseline!;
 
-    let text = this.replaceText(data);
-    let { lines, lineHeight } = getLines(ctx, text, styles.maxWidth);
+    let text = this.replaceText(percentage);
+    let { lines, lineHeight } = getLines(ctx, text, styles.maxWidth!);
     let height = ((lineHeight / 2) * lines.length) / 2;
     let offset = 0;
 
@@ -64,7 +67,7 @@ export class CircleProgressBarLabel {
         posY = y + offset - height;
       }
 
-      ctx.fillText(line, posX, posY);
+      ctx.fillText(line, Number(posX), Number(posY));
 
       offset += lineHeight;
     }

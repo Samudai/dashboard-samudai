@@ -1,20 +1,20 @@
 import React from 'react';
 import clsx from 'clsx';
 import ProjectCalenderRow from './ProjectCalenderRow';
+import { ProjectCalendarCellProps } from './types';
 
-const ProjectCalendarCell = ({
-  renderBlock: RenderBlock,
+const ProjectCalendarCell: React.FC<ProjectCalendarCellProps> = ({
+  renderBlock,
   data,
-  isToday,
-  date,
+  cell,
   placeholder,
 }) => {
   return (
-    <div className={clsx('project-calendar-cell', { today: isToday })}>
+    <div className={clsx('project-calendar-cell', { today: cell?.isToday })}>
       <div className="project-calendar-cell__head">
         <h4 className="project-calendar-cell__title">
-          <strong>{placeholder ? 0 : date.format('DD')}</strong>
-          <span>{placeholder ? 0 : date.format('ddd')}</span>
+          <strong>{placeholder ? 0 : cell?.date.format('DD')}</strong>
+          <span>{placeholder ? 0 : cell?.date.format('ddd')}</span>
         </h4>
       </div>
       <div className="project-calendar-cell__table">
@@ -22,9 +22,9 @@ const ProjectCalendarCell = ({
           <ProjectCalenderRow
             key={id}
             project={project}
-            date={date}
+            date={cell?.date}
             placeholder={placeholder}
-            RenderBlock={RenderBlock}
+            renderBlock={renderBlock}
           />
         ))}
       </div>
