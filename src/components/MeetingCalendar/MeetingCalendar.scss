@@ -83,10 +83,20 @@
   }
 }
 .meeting-calendar__row {
+  min-width: 100%;
   display: flex;
   position: relative;
   z-index: 5;
 }
 .meeting-calendar__cell {
   min-width: 128px;
+}
+
+.meeting-calendar.small {
+  .meeting-calendar__cell {
+    min-width: 38px;
+  }
+  .meeting-calendar__row {
+    justify-content: space-between;
+  }
 }

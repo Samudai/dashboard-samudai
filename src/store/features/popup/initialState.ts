@@ -1,7 +1,5 @@
-export type PopupsSliceState = Record<string, boolean>;
-
-const initialState: PopupsSliceState = {
-  isAddWidget: false
-}
+const initialState = {
+  isAddWidget: false,
+};
 
 export default initialState;

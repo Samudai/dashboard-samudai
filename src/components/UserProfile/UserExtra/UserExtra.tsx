@@ -4,14 +4,16 @@ import { useTypedSelector } from '@hooks/useStore';
 import { selectUserData } from '@store/features/user/userSlice';
 import UserExtraDetails from './UserExtraDetails';
 import UserExtraAbout from './UserExtraAbout';
-import UserExtraGroups from './UserExtraGroups.tsx';
+import UserExtraGroups from './UserExtraGroups';
 import { tabs, isSameTab } from './tabs';
 import './UserExtra.scss';
 
 const UserExtra: React.FC = () => {
   const user = useTypedSelector(selectUserData);
   const [currentTab, setCurrentTab] = useState(tabs[0]);
-  
+
+  if (!user) return null;
+
   return (
     <div className="user-extra">
       <div className="user-extra__box">
@@ -28,8 +30,8 @@ const UserExtra: React.FC = () => {
         </div>
         <div className="user-extra__content">
           {isSameTab(currentTab, tabs[0]) && <UserExtraDetails {...user} />}
-          {isSameTab(currentTab, tabs[1]) && <UserExtraAbout {...user} />}
-          {isSameTab(currentTab, tabs[2]) && <UserExtraGroups {...user} />}
+          {isSameTab(currentTab, tabs[1]) && <UserExtraAbout />}
+          {isSameTab(currentTab, tabs[2]) && <UserExtraGroups />}
         </div>
       </div>
     </div>

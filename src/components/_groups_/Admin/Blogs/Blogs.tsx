@@ -4,7 +4,7 @@ import Block from '@components/Block/Block';
 import BlogsItem from './BlogsItem';
 import './Blogs.scss';
 
-const Blogs = (props = {}) => {
+const Blogs: React.FC = (props = {}) => {
   const [data, setData] = useState([]);
 
   const fetchBlogs = async () => {

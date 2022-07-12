@@ -2,7 +2,7 @@ import clsx from 'clsx';
 import { FC } from 'react';
 import { formatDateToDay, getCurrentDateProject } from './utils';
 import { CalendarProjects } from '../types';
-import { CalendarCell } from '@components/Calendar/utils';
+import { CalendarCell } from '@/scripts/calendar';
 import PlusIcon from '@ui/SVG/PlusIcon';
 
 type CellItemProps = CalendarCell & {

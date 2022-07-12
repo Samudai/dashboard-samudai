@@ -1,5 +1,5 @@
 import React from 'react';
-import cn from 'classnames';
+import clsx from 'clsx';
 import DotsIcon from '@ui/SVG/DotsIcon';
 import AttachmentIcon from '@ui/SVG/AttachmentIcon';
 import CommentsIcon from '@ui/SVG/CommentsIcon';
@@ -9,7 +9,7 @@ import './BoardCard.scss';
 const BoardCard = ({ item, className }) => {
   const { name, members, files, comments } = item;
   return (
-    <div className={cn("board-card", className)}>
+    <div className={clsx("board-card", className)}>
       <div className="board-card__header">
         <h5 className="board-card__name">{name}</h5>
         <button className="board-card__settings">

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import cn from 'classnames';
+import clsx from 'clsx';
 import { chartTabs, chartPeriod } from './types/settings';
 import ChartSVG, { chartSvgIcons } from '@ui/SVG/groups/ChartSVG';
 import Block from '@components/Block/Block';
@@ -60,7 +60,7 @@ const Chart = (props = {}) => {
         ))}
       </Block.Scrollable>
       <Block className="chart__content">
-        <Block.Header className={cn("chart__header", activeTab.type)}>
+        <Block.Header className={clsx("chart__header", activeTab.type)}>
           <div className="chart__header-status">
             <ChartTooltip active payload={[{ value: 15 }]} />
           </div>
@@ -68,7 +68,7 @@ const Chart = (props = {}) => {
             <div className="chart__controls-period">
               {chartPeriod.map((period) => (
                 <button
-                  className={cn('chart__controls-period-btn', {
+                  className={clsx('chart__controls-period-btn', {
                     active: period.value === activePeriod.value,
                   })}
                   onClick={setActivePeriod.bind(null, period)}

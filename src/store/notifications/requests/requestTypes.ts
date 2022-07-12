@@ -1,8 +1,8 @@
 export interface UserRequestSlice {
-  data: UserRequest[];
+  data: RequestData[];
   loading: boolean;
 }
-export interface UserRequest {
+export interface RequestData {
   idx: number;
   user: {
     img: string;

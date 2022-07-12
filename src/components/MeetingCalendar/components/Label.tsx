@@ -10,7 +10,7 @@ const Label: React.FC<LabelProps> = ({ date }) => {
   return (
     <p className="meeting-calendar-label">
       <strong>{date.format('MMM')}</strong>{" "}
-      <span>{date.format("DD")}</span>
+      <span>{date.format("Y")}</span>
     </p>
   );
 };

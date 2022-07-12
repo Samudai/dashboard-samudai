@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import cn from 'classnames';
+import clsx from 'clsx';
 import moment from 'moment';
-import { getCells } from '@components/Calendar/utils';
+import { getCells } from '@/scripts/calendar';
 import Block from '@components/Block/Block';
 import NavButton from '@ui/NavButton/NavButton';
 import ProjectCalendarCell from './ProjectCalendarCell';
@@ -26,7 +26,7 @@ const ProjectCalendar = ({ className, renderBlock, projects }) => {
   );
 
   return (
-    <Block className={cn('project-calendar', className)}>
+    <Block className={clsx('project-calendar', className)}>
       <div className="project-calendar__header">
         <NavButton className="project-calendar__header-btn" onClick={onPrevMonth} />
         <h3 className="project-calendar__header-label">

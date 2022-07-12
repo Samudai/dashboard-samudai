@@ -15,7 +15,7 @@ import Tokens from '@components/_groups_/Admin/Tokens/Tokens';
 import Transactions from '@components/_groups_/Admin/Transactions/Transactions';
 import Portfolio from '@components/_groups_/Admin/Portfolio/Portfolio';
 import Notifications from '@components/_groups_/Admin/NotificationCenter/Notifications';
-import Discussions from '@components/_groups_/Admin/Discussions/Discussions.jsx';
+import Discussions from '@components/_groups_/Admin/Discussions/Discussions';
 
 export enum AdminWidgetTypes{
   AboutDao,

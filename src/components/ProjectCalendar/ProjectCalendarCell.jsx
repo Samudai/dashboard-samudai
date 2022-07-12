@@ -1,5 +1,5 @@
 import React from 'react';
-import cn from 'classnames';
+import clsx from 'clsx';
 import ProjectCalenderRow from './ProjectCalenderRow';
 
 const ProjectCalendarCell = ({
@@ -10,7 +10,7 @@ const ProjectCalendarCell = ({
   placeholder,
 }) => {
   return (
-    <div className={cn('project-calendar-cell', { today: isToday })}>
+    <div className={clsx('project-calendar-cell', { today: isToday })}>
       <div className="project-calendar-cell__head">
         <h4 className="project-calendar-cell__title">
           <strong>{placeholder ? 0 : date.format('DD')}</strong>

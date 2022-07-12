@@ -1,5 +1,5 @@
 import React from 'react';
-import cn from 'classnames';
+import clsx from 'clsx';
 import { getProjectStats } from '@/scripts/utils/projects';
 import Members from '@ui/Members/Members';
 import TimerIcon from '@ui/SVG/TimerIcon';
@@ -13,7 +13,7 @@ const RenderBlockSummury = ({ cols, project, isOver }) => {
   const { progress, members } = getProjectStats(project);
 
   return (
-    <div className={cn('project-block-sum', { over: isOver })} style={{ width }}>
+    <div className={clsx('project-block-sum', { over: isOver })} style={{ width }}>
       <ul className="project-block-sum__list">
         <div className="project-block-sum__col">
           <Members users={members} hideMore />

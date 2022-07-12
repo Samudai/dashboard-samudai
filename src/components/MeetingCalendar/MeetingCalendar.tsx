@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import clsx from 'clsx';
 import moment, { Moment, MomentInput } from 'moment';
 import { CalendarProjects } from './types';
@@ -14,7 +14,7 @@ interface MeetingCalendarProps {
   data: CalendarProjects;
   month: MomentInput;
   className?: string;
-  onChangeMonth: (date: MomentInput) => void;
+  onChangeMonth: (date: React.SetStateAction<Moment>) => void;
 }
 
 const MeetingCalendar: React.FC<MeetingCalendarProps> = ({

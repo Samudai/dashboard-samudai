@@ -7,38 +7,14 @@ export function tryRandomFloat(min: number, max: number, fixed?: number) {
   let number = min + Math.random() * (max - min);
   return fixed !== undefined ? number : +number.toFixed(fixed);
 }
-export function isFunction(fn) {
-  return typeof fn === 'function' && {}.toString.call(fn) === '[object Function]';
-}
-export function isBool(...args) {
-  return [...args].every((arg) => typeof arg === 'boolean');
-}
-export function isObject(...args) {
-  return [...args].every((obj) => ({}.toString.call(obj) === '[object Object]'));
-}
 export function getDayFromMonday(date: MomentInput) {
   let day = moment(date).weekday();
   return day;
 }
-export function getActiveWeek(dates, month) {
-  let weeks = [];
-  dates.forEach(({ date }) => {
-    let momentDate = moment(date);
-    let isSameMonth = momentDate.isSame(month, 'year') && momentDate.isSame(month, 'M');
-
-    if (isSameMonth) {
-      let dayWeek = getDayFromMonday(date);
-      if (!weeks.includes(dayWeek)) {
-        weeks.push(dayWeek);
-      }
-    }
-  });
-  return weeks;
-}
-export function numberWithCommas(x) {
+export function numberWithCommas(x: string | number) {
   return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 }
-export function getMilliseconds(time) {
+export function getMilliseconds(time: string) {
   const ms = 1;
   const s = 1000;
   const m = s * 60;
@@ -46,11 +22,11 @@ export function getMilliseconds(time) {
   const d = h * 24;
   const number = parseInt(time);
   const factor = +(time.match(/[a-z]+/)?.toString() || "ms")
-    .replace('ms', ms)
-    .replace('s', s)
-    .replace('m', m)
-    .replace('h', h)
-    .replace('d', d);
+    .replace('ms', ms.toString())
+    .replace('s', s.toString())
+    .replace('m', m.toString())
+    .replace('h', h.toString())
+    .replace('d', d.toString());
   
   return number * factor;
 }

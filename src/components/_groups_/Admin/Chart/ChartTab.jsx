@@ -1,11 +1,11 @@
 import React from 'react';
-import cn from 'classnames';
+import clsx from 'clsx';
 import ChartSVG from '@ui/SVG/groups/ChartSVG';
 
 const ChartTab = (tab) => {
   const { name, icon, color, value, active, onChangeTab, className } = tab;
   return (
-    <li className={cn('chart-tab', className, { active })}>
+    <li className={clsx('chart-tab', className, { active })}>
       <button className="chart-tab__btn" onClick={() => onChangeTab(tab)}>
         <div className="chart-tab__ai">
           <ChartSVG icon={icon} strokeColor={color} />

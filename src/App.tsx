@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import cn from 'classnames';
+import clsx from 'clsx';
 import { selectUserData } from '@store/features/user/userSlice';
 import { useTypedDispatch, useTypedSelector } from '@hooks/useStore';
 import { selectApp, toggleSidebar } from '@store/features/app/appSlice';
@@ -25,7 +25,7 @@ const App = () => {
 
   return (
     <div className="app-container">
-      <div className={cn('app-sidebar-extended', { active: sidebarActive })}>
+      <div className={clsx('app-sidebar-extended', { active: sidebarActive })}>
         <Sidebar onToggle={onToggle} />
       </div>
       <div className="app-sidebar">

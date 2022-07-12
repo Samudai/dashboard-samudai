@@ -1,5 +1,5 @@
 import React from 'react';
-import cn from 'classnames';
+import clsx from 'clsx';
 import { NavLink, NavLinkProps } from 'react-router-dom';
 
 type RouteLinkProps = NavLinkProps & React.RefAttributes<HTMLAnchorElement> & {
@@ -22,8 +22,8 @@ const RouteLink: React.FC<RouteLinkProps> = ({
   amountSmall,
   ...props
 }) => {
-  const rootClasses = cn('sidebar-overview__link', className);
-  const amountClasses = cn('sidebar-overview__link-amount', {
+  const rootClasses = clsx('sidebar-overview__link', className);
+  const amountClasses = clsx('sidebar-overview__link-amount', {
     'sidebar-overview__link-amount_small': amountSmall,
   });
 
