@@ -5,7 +5,7 @@ import { useTypedDispatch, useTypedSelector } from '@hooks/useStore';
 import {
   selectAdminWidgets,
   toggleWidget,
-} from '@/store/features/adminWidget/adminWidgetSlice';
+} from '@store/features/adminLayout/adminLayout';
 import { selectPopups, toggleAddWidget } from '@/store/features/popup/popupSlice';
 import { getPopupWidgets } from '@pages/Admin/helper';
 import Switch from '@ui/Switch/Switch';

@@ -1,0 +1,55 @@
+import { ColsMap, WidgetData, WidgetTypes } from './types';
+import { widgets } from './widgets';
+
+export const getWidgetComponent = (id: WidgetTypes) => {
+  return widgets.find((widget) => widget.id === id)?.component;
+};
+
+export const sortWidgetByOrder = (widgets: WidgetData[]) => {
+  return widgets.slice().sort((a, b) => a.order - b.order);
+};
+
+export const sortByFirstIdx = ([a]: [number, ...any], [b]: [number, ...any]) => a - b; 
+
+export const createLayout = (widgets: WidgetData[]) => {
+  const rows = new Map<number, ColsMap>();
+
+  for (let widget of sortWidgetByOrder(widgets)) {
+    if (rows.has(widget.row_id)) {
+      let row = rows.get(widget.row_id);
+      if (row?.has(widget.col_id)) {
+        row.get(widget.col_id)?.push(widget);
+      } else {
+        row?.set(widget.col_id, [widget]);
+      }
+    } else {
+      let cols: ColsMap = new Map();
+      cols.set(widget.col_id, [widget]);
+      rows.set(widget.row_id, cols);
+    }
+  }
+
+  /* 
+    Getting all rows and columns, 
+    sorting and extracting values.
+    Perfomance ~ 0.0002-0.0005ms.
+    -----
+    Data: 
+    [
+      [ - Row
+        [WidgetData,...], - Col
+        [WidgetData,...]  - Col
+      ],
+      ...
+    ]
+    -----
+  */
+  return Array.from(rows.entries())
+    .sort(sortByFirstIdx)
+    .map(([, cols]) => {
+      return Array
+        .from(cols.entries())
+        .sort(sortByFirstIdx)
+        .map(([, col]) => col);
+    });
+};

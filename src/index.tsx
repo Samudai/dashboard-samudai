@@ -4,7 +4,7 @@ import { Provider } from 'react-redux';
 import { BrowserRouter as Router } from 'react-router-dom';
 import 'swiper/css';
 import '@styles/style.scss';
-import './scripts/register';
+import './scripts/scriptsRegister';
 import App from './App';
 import store from './store/store';
 import deviceApple from './scripts/deviceApple';

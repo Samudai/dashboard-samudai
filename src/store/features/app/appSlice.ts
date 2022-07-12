@@ -1,28 +1,12 @@
-import { RootState } from './../../store';
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import Themes from '@/Themes';
-
-export interface AppSliceState {
-  theme: Themes;
-  sidebarActive: boolean;
-}
-
-const initialState: AppSliceState = {
-  theme: Themes.DARK,
-  sidebarActive: false
-};
+import { RootState } from '@store/store';
+import { createSlice } from '@reduxjs/toolkit';
+import { initialState } from './initialState';
+import reducers from './reducers';
 
 export const appSlice = createSlice({
   name: 'app',
   initialState,
-  reducers: {
-    changeTheme: (state, action: PayloadAction<Themes>) => {
-      state.theme = action.payload;
-    },
-    toggleSidebar: (state) => {
-      state.sidebarActive = !state.sidebarActive;
-    },
-  },
+  reducers,
 });
 
 export const selectApp = (state: RootState) => state.app;

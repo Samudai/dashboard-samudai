@@ -8,7 +8,7 @@ import './SidebarOverview.scss';
 
 const SidebarOverview = () => {
   const dispatch = useTypedDispatch();
-  const onClick = () => dispatch(toggleSidebar());
+  const onClick = () => dispatch(toggleSidebar(false));
 
   return (
     <div className="sidebar-overview">
