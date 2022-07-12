@@ -1,6 +1,14 @@
+import { AdminWidget } from '@store/features/adminWidget/defaultLayout';
 import { getWidget } from '@/widgets';
 
-export const getPopupWidgets = (widgets) => {
+export const getPopupWidgets = (widgets: AdminWidget[]) => {
+  const result: AdminWidget[] = [];
+  
+  for(let widget of widgets) {
+    if(!widget.orderInPopup) continue;
+    let {name} = getWidget('name', widget.widgetId);
+
+  }
   return widgets
     .filter((widget) => widget.orderInPopup !== null)
     .map((widget) => {
