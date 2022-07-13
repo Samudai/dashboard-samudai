@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useEffect, useState } from 'react';
+import { useTypedDispatch } from '@hooks/useStore';
 import { fetchUser } from '@/store/features/user/userAsync';
 import { getMilliseconds } from '@/scripts/utils';
 import './Login.scss';
@@ -7,14 +7,14 @@ import './Login.scss';
 const log = 'USER1_LOG';
 const pass = 'USER1_PASS';
 
-const Login = (props) => {
-  const [attempt, setAttempt] = useState(0);
-  const dispatch = useDispatch();
+const Login = () => {
+  const [attempt, setAttempt] = useState<number>(0);
+  const dispatch = useTypedDispatch();
 
   const tryLogin = () => {
 
-    let uLog = prompt('Login');
-    let uPass = prompt('Password');
+    let uLog = prompt('Login') || "";
+    let uPass = prompt('Password') || "";
 
     if (uLog.trim() === log && uPass.trim() === pass) {
       localStorage.setItem('token', Date.now().toString());

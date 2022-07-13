@@ -1,7 +1,7 @@
 
 import { useTypedSelector } from '@hooks/useStore';
 import { selectProjects } from '@store/features/projects/projectsSlice';
-import { sliceProjectItems, countProjectProgress } from '@/scripts/utils/projects';
+import { countProjectProgress } from '@/scripts/utils/projects';
 import RouteHeader from '@ui/RouteHeader/RouteHeader';
 import Header from '@components/Header/Header';
 import ProjectCategories from '@components/ProjectCategories/ProjectCategories';

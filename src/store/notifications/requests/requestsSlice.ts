@@ -1,6 +1,6 @@
 import { RootState } from '@store/store';
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { UserRequest, UserRequestSlice } from './requestTypes';
+import { RequestData, UserRequestSlice } from './requestTypes';
 import { fetchRequests } from './requestsAsync';
 
 const initialState = {
@@ -21,7 +21,7 @@ export const requestsSlice = createSlice({
     builder.addCase(fetchRequests.pending, (state) => {
       state.loading = true;
     });
-    builder.addCase(fetchRequests.fulfilled, (state, { payload }: PayloadAction<UserRequest[]>) => {
+    builder.addCase(fetchRequests.fulfilled, (state, { payload }: PayloadAction<RequestData[]>) => {
       state.data = payload;
       state.loading = false;
     });

@@ -27,7 +27,7 @@ export interface UserData {
   createdAt: number;
 }
 export interface UserStack {
-  skill: UserSkill[];
+  skills: UserSkill[];
   tech: UserSkill[];
 }
 export interface UserSkill {
@@ -42,14 +42,14 @@ export interface UserTask {
   comments: number[];
   createdAt: number;
 }
-export interface UserJob<T = any> {
+export interface UserJob {
   id: 0;
   name: string;
   bounty: number;
   experience: number;
   type: "remote";
   stack: {
-    [K in keyof T]: T[K];
+    [K in keyof UserStack]: UserStack[K];
   }
 }
 export interface UserProject {

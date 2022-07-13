@@ -12,7 +12,7 @@ import SavedJobs from '@components/_groups_/Dashboard/SavedJobs/SavedJobs';
 import FavoriteDao from '@components/_groups_/Dashboard/FavoriteDao/FavoriteDao';
 import './Dashboard.scss';
 
-const Dashboard = (props) => {
+const Dashboard = () => {
   return (
     <div className="page-dashboard">
       <div className="page-dashboard__profile">

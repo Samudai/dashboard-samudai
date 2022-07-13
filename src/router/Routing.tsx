@@ -8,7 +8,7 @@ import ProjectSummary from '@pages/ProjectSummary/ProjectSummary';
 import { useTypedSelector } from '@hooks/useStore';
 import { selectUserData } from '@store/features/user/userSlice';
 
-const TemporaryRoute = ({ title }) => <span style={{ color: '#fff' }}>{title}</span>;
+const TemporaryRoute = ({ title }: { title?: string }) => <span style={{ color: '#fff' }}>{title}</span>;
 
 const Routing = ({}) => {
   const user = useTypedSelector(selectUserData);

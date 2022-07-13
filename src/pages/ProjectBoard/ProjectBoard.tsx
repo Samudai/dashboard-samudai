@@ -22,7 +22,7 @@ const ProjectBoard = () => {
           </RouteHeader>
         </div>
         <div className="container page-pb__body">
-          <Board data={data} />
+          <Board data={data[0]} />
         </div>
       </div>
     </div>

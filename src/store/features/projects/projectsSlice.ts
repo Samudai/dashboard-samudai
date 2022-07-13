@@ -28,10 +28,12 @@ export const userSlice = createSlice({
     });
     builder.addCase(fetchProjects.rejected, (state) => {
       state.isLoading = false;
-      state.data = []
+      state.data = [];
     });
   },
 });
 
+export const selectProjectById = (id: number) => (state: RootState) =>
+  state.projects.data.find((project) => project.id === id);
 export const selectProjects = (state: RootState) => state.projects;
 export default userSlice.reducer;
