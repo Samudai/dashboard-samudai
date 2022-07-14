@@ -5,7 +5,7 @@ import {
   ParseMediaCheckRule,
 } from './types';
 
-const regex = /(?<n1>\d+)?\s?(((?<less>\<)|(?<more>\>))(?<eq>=)?)\s?(?<n2>\d+)?/;
+const regex = /(?<n1>\d+)?\s?(((?<less><)|(?<more>>))(?<eq>=)?)\s?(?<n2>\d+)?/;
 
 export function parseMedia(mediaQueries: MediaObject) {
   const breakpoints: ParseMediaBreakPoint[] = [];

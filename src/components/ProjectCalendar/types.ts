@@ -1,5 +1,5 @@
 import { Moment } from 'moment';
-import { CalendarCell } from "@/scripts/calendar";
+import { CalendarCell } from "@/utils/calendar";
 import { Project } from "@store/features/projects/projectsTypes";
 
 export type RenderBlockType = (props: RenderBlockProps) => JSX.Element;

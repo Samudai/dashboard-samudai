@@ -39,6 +39,11 @@
 }
 .reviews-info__info-rating {
   margin-left: 14px;
+  .rating__star.filled {
+    .svg-fill {
+      fill: $clr-green;
+    }
+  }
 }
 .reviews-info__info-votes {
   margin-left: 14px;

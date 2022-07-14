@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { overflowText } from '@/scripts/overflowText';
+import { formatOverflowText } from '@/utils/format';
 import Rating from '@ui/Rating/Rating';
 
 const ReviewsItem: React.FC<any> = ({ idx, img, name, rating, text }) => {
@@ -14,7 +14,7 @@ const ReviewsItem: React.FC<any> = ({ idx, img, name, rating, text }) => {
         <h4 className="reviews-item__name">{name}</h4>
         <Rating className="reviews-item__rating" rate={rating} />
         <div className="reviews-item__message">
-          <p>{overflowText(text, 97)}</p>
+          <p>{formatOverflowText(text, 97)}</p>
         </div>
       </div>
     </li>

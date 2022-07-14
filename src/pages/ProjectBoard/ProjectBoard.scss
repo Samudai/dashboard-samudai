@@ -9,7 +9,71 @@
 }
 .page-pb__container {
 }
+
+.page-pb__under-header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: -5px;
+}
 .page-pb__header-btn {
+}
+.page-pb__header-updated {
+  display: flex;
+  align-items: center;
+
+  font: 400 14px/1.16 $lato;
+  color: $clr-gray-dark;
+
+  &::before {
+    content: "";
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: $clr-orange;
+    margin-right: 8px;
+  }
+}
+.page-pb__urls {
+}
+.page-pb__urls-current {
+  font: 400 14px/1.14 $lato;
+  color: $clr-gray-dark;
+  &:not(:last-child)::after {
+    content: " > ";
+  }
+}
+.page-pb__back {
+  margin-left: 27px;
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+}
+.page-pb__back-icon {
+  width: 24px;
+  height: 24px;
+  border: 2px solid $clr-orange;
+  border-radius: 7px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    max-width: 60%;
+    max-height: 60%;
+
+    .svg-stroke {
+      stroke: $clr-orange;
+      stroke-width: 2px;
+    }
+  }
+}
+.page-pb__back-title {
+  margin-left: 5px;
+  font: 600 14px/1 $lato;
+  color: $clr-orange;
 }
 .page-pb__body {
   margin-top: 28px;

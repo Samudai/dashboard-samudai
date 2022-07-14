@@ -5,8 +5,8 @@ import Title from './comps/BlockTitle';
 import Detail from './comps/BlockDetail';
 import Scrollable from './comps/BlockScrollable';
 import DragButton from './comps/BlockDragButton';
-import { createResizer } from '@/scripts/resizer';
-import { getMediaClasses } from '../../scripts/breakpoint/getMediaClasses';
+import { createResizer } from '@/utils/device/resizer';
+import { getMediaClasses } from '@/utils/breakpoint/getMediaClasses';
 import { BlockProps } from './types';
 import './Block.scss';
 

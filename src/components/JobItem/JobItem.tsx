@@ -2,8 +2,8 @@ import React from 'react';
 import clsx from 'clsx';
 import ArchiveIcon from '@ui/SVG/ArchiveIcon';
 import LocationIcon from '@ui/SVG/LocationIcon';
-import { numberWithCommas } from '@/scripts/utils';
-import { UserJob, UserStack } from '@store/features/user/userTypes';
+import { UserJob } from '@store/features/user/userTypes';
+import { formatNumberWithCommas } from '@/utils/format';
 import './JobItem.scss';
 
 type JobItemProps = UserJob & {
@@ -51,7 +51,7 @@ const JobItem: React.FC<JobItemProps> = ({
           <span className="job-item__info-name">Bounty</span>
           <span className="job-item__info-value">
             <span>$</span>
-            {numberWithCommas(bounty)}
+            {formatNumberWithCommas(bounty)}
           </span>
         </li>
         <li className="job-item__info-item job-item__info-item_location">

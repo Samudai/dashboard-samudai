@@ -1,5 +1,5 @@
 import React from 'react';
-import { getProjectStats } from '@/scripts/utils/projects';
+import { getProjectStats } from '@/utils/comps/project';
 import ProgressBar from '@ui/Progress/Progress';
 import PenIcon from '@ui/SVG/PenIcon';
 import PeopleIcon from '@ui/SVG/PeopleIcon';

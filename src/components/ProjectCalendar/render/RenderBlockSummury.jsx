@@ -1,19 +1,22 @@
 import React from 'react';
 import clsx from 'clsx';
-import { getProjectStats } from '@/scripts/utils/projects';
+import { getProjectStats } from '@/utils/comps/project';
+import { NavLink } from 'react-router-dom';
 import Members from '@ui/Members/Members';
 import TimerIcon from '@ui/SVG/TimerIcon';
 import MarkIcon from '@ui/SVG/MarkIcon';
 import moment from 'moment';
 import './RenderBlockSummury.scss';
+import routes from '@/router/routes';
 
 const RenderBlockSummury = ({ cols, project, isOver }) => {
   const width = cols * 100 + '%';
   const { title, endDate } = project;
   const { progress, members } = getProjectStats(project);
+  const href = routes.projectBoard.replace(":id", project.id)
 
   return (
-    <div className={clsx('project-block-sum', { over: isOver })} style={{ width }}>
+    <NavLink to={href} className={clsx('project-block-sum', { over: isOver })} style={{ width }}>
       <ul className="project-block-sum__list">
         <div className="project-block-sum__col">
           <Members users={members} hideMore />
@@ -35,7 +38,7 @@ const RenderBlockSummury = ({ cols, project, isOver }) => {
           )}
         </div>
       </ul>
-    </div>
+    </NavLink>
   );
 };
 

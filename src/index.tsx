@@ -4,11 +4,11 @@ import { Provider } from 'react-redux';
 import { BrowserRouter as Router } from 'react-router-dom';
 import 'swiper/css';
 import '@styles/style.scss';
-import './scripts/scriptsRegister';
+import './utils/device/scriptsRegister';
 import App from './App';
 import store from './store/store';
-import deviceApple from './scripts/deviceApple';
-import supportWebp from './scripts/supportWebp';
+import deviceApple from './utils/device/deviceApple';
+import supportWebp from './utils/device/supportWebp';
 
 deviceApple();
 supportWebp();
@@ -22,11 +22,9 @@ if(!rootElement) {
 const root = ReactDOM.createRoot(rootElement);
 
 root.render(
-  <React.StrictMode>
-    <Provider store={store}>
-      <Router>
-        <App />
-      </Router>
-    </Provider>
-  </React.StrictMode>,
+  <Provider store={store}>
+    <Router>
+      <App />
+    </Router>
+  </Provider>
 );

@@ -1,4 +1,4 @@
-import { MediaObject } from "@/scripts/breakpoint/types";
+import { MediaObject } from "@/utils/breakpoint/types";
 
 export type BlockProps = BlockClasses & React.HTMLAttributes<HTMLDivElement> & {
   children?: React.ReactNode;

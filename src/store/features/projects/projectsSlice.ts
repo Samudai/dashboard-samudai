@@ -1,6 +1,6 @@
-import { RootState } from './../../store';
+import { RootState } from '@store/store';
 import { Project } from './projectsTypes';
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { fetchProjects } from './projectsAsync';
 
 export interface ProjectsSliceState {
@@ -13,10 +13,22 @@ const initialState: ProjectsSliceState = {
   isLoading: false,
 };
 
-export const userSlice = createSlice({
+export const projectsSlice = createSlice({
   name: 'projects',
   initialState,
-  reducers: {},
+  reducers: {
+    setProjects(state: ProjectsSliceState, { payload }: PayloadAction<Project[]>) {
+      state.data = payload;
+    },
+    changeProject(state: ProjectsSliceState, { payload }: PayloadAction<Project>) {
+      state.data = state.data.map((project) => {
+        if (project.id === payload.id) {
+          return payload;
+        }
+        return project;
+      });
+    },
+  },
   extraReducers: (builder) => {
     builder.addCase(fetchProjects.pending, (state) => {
       state.isLoading = true;
@@ -36,4 +48,5 @@ export const userSlice = createSlice({
 export const selectProjectById = (id: number) => (state: RootState) =>
   state.projects.data.find((project) => project.id === id);
 export const selectProjects = (state: RootState) => state.projects;
-export default userSlice.reducer;
+export const { setProjects, changeProject } = projectsSlice.actions;
+export default projectsSlice.reducer;

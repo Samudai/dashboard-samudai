@@ -1,7 +1,7 @@
 
 import { useTypedSelector } from '@hooks/useStore';
 import { selectProjects } from '@store/features/projects/projectsSlice';
-import { countProjectProgress } from '@/scripts/utils/projects';
+import { countProjectStatuses } from '@/utils/comps/project';
 import RouteHeader from '@ui/RouteHeader/RouteHeader';
 import Header from '@components/Header/Header';
 import ProjectCategories from '@components/ProjectCategories/ProjectCategories';
@@ -29,7 +29,7 @@ const ProjectSummary = () => {
             </div>
           </RouteHeader>
           <div className="page-summary__categories">
-            <ProjectCategories projects={countProjectProgress(projects)} />
+            <ProjectCategories projects={countProjectStatuses(projects)} />
           </div>
           <div className="page-summary__cards">
             <ProjectCards projects={projects.slice(0, 6)} />

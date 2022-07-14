@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTypedDispatch } from '@hooks/useStore';
 import { fetchUser } from '@/store/features/user/userAsync';
-import { getMilliseconds } from '@/scripts/utils';
+import { formatTimeFromString } from '@/utils/format';
 import './Login.scss';
 
 const log = 'USER1_LOG';
@@ -12,9 +12,8 @@ const Login = () => {
   const dispatch = useTypedDispatch();
 
   const tryLogin = () => {
-
-    let uLog = prompt('Login') || "";
-    let uPass = prompt('Password') || "";
+    let uLog = prompt('Login') || '';
+    let uPass = prompt('Password') || '';
 
     if (uLog.trim() === log && uPass.trim() === pass) {
       localStorage.setItem('token', Date.now().toString());
@@ -27,10 +26,10 @@ const Login = () => {
 
   useEffect(() => {
     const token = localStorage.getItem('token');
+    const isTimeoutToken = token && Date.now() - +token > formatTimeFromString('3d');
     const isRequestAuth = !token;
-    const isTimeoutToken = token && (Date.now() - +token) > getMilliseconds('3d');
-      
-    if(isRequestAuth || isTimeoutToken) {
+
+    if (isRequestAuth || isTimeoutToken) {
       setTimeout(tryLogin, 500);
     } else {
       fetchUser(dispatch);

@@ -3,7 +3,7 @@ import React from 'react';
 const DetailIcon = ({
   type = 'horizontal',
   ...props
-}: React.SVGProps<SVGSVGElement> & { type: 'horizontal' | 'vertical' }) => {
+}: React.SVGProps<SVGSVGElement> & { type?: 'horizontal' | 'vertical' }) => {
   if (type === 'horizontal') {
     return (
       <svg {...props} viewBox="0 0 20 6" fill="none" xmlns="http://www.w3.org/2000/svg">

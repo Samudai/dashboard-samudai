@@ -1,7 +1,7 @@
 import { FC } from 'react';
 import { Moment } from 'moment';
 import { CalendarProjects } from '../types';
-import { getCells } from '@/scripts/calendar';
+import { getCells } from '@/utils/calendar';
 import CellItem from './CellItem';
 import './Cells.scss';
 
