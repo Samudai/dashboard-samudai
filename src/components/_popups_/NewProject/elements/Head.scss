@@ -1,0 +1,33 @@
+@import '@styles/mixins.scss';
+@import '@styles/vars.scss';
+
+.new-project__head {
+  margin-top: -15px;
+}
+.new-project__dates {
+  margin-top: 36px;
+  display: flex;
+  justify-content: space-between;
+}
+// Inputs
+.new-project__input-name {
+  margin-top: 29px;
+}
+.new-project__input-date {
+  max-width: 47%;
+}
+.new-project__calendar-btn {
+  flex-shrink: 0;
+  svg {
+    max-width: 24px;
+    width: 100%;
+    .svg-stroke {
+      stroke: $clr-gray-dark;
+    }
+  }
+}
+.new-project__field-title {
+  margin-top: 36px;
+  font: 600 16px/1.25 $lato;
+  color: $clr-gray-dark;
+}

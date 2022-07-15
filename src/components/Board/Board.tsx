@@ -3,7 +3,7 @@ import PlusIcon from '@ui/SVG/PlusIcon';
 import BoardCard from '@components/BoardCard/BoardCard';
 import { Project } from '@store/features/projects/projectsTypes';
 import { scrollToStart } from '@/utils/scrollToStart';
-import { DragDropContext, Droppable, DropResult } from 'react-beautiful-dnd';
+import { DragDropContext, Droppable, DropResult, ResponderProvided } from 'react-beautiful-dnd';
 import { replaceCards } from '@/utils/comps/project';
 import { useTypedDispatch } from '@hooks/useStore';
 import { changeProject } from '@store/features/projects/projectsSlice';
@@ -23,7 +23,6 @@ const Board: React.FC<BoardProps> = ({ project }) => {
 
   const onDragEnd = ({ source, destination }: DropResult) => {
     if (destination) {
-      console.log('dragend')
       dispatch(changeProject(replaceCards(project, source, destination)));
     }
   };

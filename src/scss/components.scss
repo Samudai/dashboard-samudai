@@ -1,6 +1,7 @@
 @import '@styles/mixins.scss';
 @import '@styles/vars.scss';
 
+// Pagination
 .pagination {
   display: flex;
   align-items: center;
@@ -23,12 +24,27 @@
     }
 
     &:not(.swiper-pagination-bullet-active):hover {
-      transition-duration: .4s;
+      transition-duration: 0.4s;
       transform: scale(1.5);
     }
   }
 }
-
+// Scrollbar
+.custom-scrollbar {
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: rgba(#616161, 0.8);
+    border-radius: 8px;
+  }
+  &::-webkit-scrollbar-track {
+    background: #111111;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background: #616161;
+  }
+}
 .no-scrollbar {
   &::-webkit-scrollbar {
     display: none;

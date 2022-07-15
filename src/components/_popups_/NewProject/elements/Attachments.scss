@@ -1,0 +1,76 @@
+@import '@styles/mixins.scss';
+@import '@styles/vars.scss';
+
+
+// Attachment
+.new-project-attachment {
+  margin-top: 24px;
+  max-width: 100%;
+  display: flex;
+}
+.new-project-attachment__list {
+  margin-left: 18px;
+  display: flex;
+  overflow: auto;
+}
+.new-project-attachment__item {
+  position: relative;
+  cursor: pointer;
+  + .new-project-attachment__item {
+    margin-left: 18px;
+  }
+}
+.new-project-attachment__block {
+  width: 132px;
+  height: 94px;
+  border-radius: 14px;
+  border: 1px dashed #FDC087;
+  position: relative;
+  overflow: hidden;
+
+  svg {
+    max-width: 24px;
+    width: 100%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    .svg-stroke {
+      stroke: $clr-orange
+    }
+  }
+}
+.new-project-attachment__text {
+  margin-top: 8px;
+  font: 400 14px/1.14 $lato;
+  color: $clr-orange;
+}
+.new-project-attachment__input {
+  display: none;
+}
+.new-project-attachment__remove {
+  max-width: 10px;
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  z-index: 5;
+
+  svg .svg-fill {
+    fill: $app-block-bg-dark;
+  }
+}
+// Mod
+.new-project-attachment__item_file {
+  .new-project-attachment__block {
+    border: none;
+    border-radius: 15px;
+    background: rgb(94, 94, 94);
+  }
+  .new-project-attachment__text {
+    font: 400 14px/1.14 $lato;
+    color: $clr-white;
+    span {
+      color: $clr-gray-dark;
+    }
+  }
+}

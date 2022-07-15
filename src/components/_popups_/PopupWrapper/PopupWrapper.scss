@@ -1,0 +1,14 @@
+@import '@styles/mixins.scss';
+@import '@styles/vars.scss';
+
+.popup-wrapper {
+
+}
+.popup-wrapper__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.popup-wrapper__close {
+  margin-left: auto;
+}

@@ -1,0 +1,39 @@
+@import '@styles/mixins.scss';
+@import '@styles/vars.scss';
+
+.search {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.search__title,
+.search__input {
+  font: 600 16px/1.25 $lato;
+  color: $clr-gray-dark;
+}
+.search__title {
+  margin-bottom: 24px;
+}
+.search__field {
+  background: $app-block-bg-dark;
+  border-radius: 15px;
+  display: flex;
+  padding: 0 15px;
+}
+.search__input {
+  border: none;
+  background: none;
+  outline: none;
+  max-width: 100%;
+  min-height: 53px;
+  width: 100%;
+  height: 100%;
+  padding: 0 5px;
+  color: $clr-white;
+
+  &::placeholder,
+  &:disabled {
+    user-select: none;
+    color: $clr-gray-dark;
+  }
+}
