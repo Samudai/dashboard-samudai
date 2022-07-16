@@ -2,12 +2,6 @@
 @import '@styles/vars.scss';
 
 .activity-task-status {
-  p strong.status {
-    color: $clr-blue;
-    &::before {
-      background: $clr-blue;
-    }
-  }
 }
 .activity-task-status__task {
   margin-top: 16px;

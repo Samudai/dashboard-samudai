@@ -34,6 +34,26 @@
   border-left: 1px dashed $clr-gray-dark;
 }
 
+$colors: $clr-green, $clr-lavender, $clr-blue, $clr-yellow, $clr-yellow, $clr-lavender;
+$len: length($colors);
+
+.activity-popup__period {
+  @for $i from 1 through $len {
+    $color: nth($colors, $i);
+    .activity-notification:nth-child(#{$len}n + #{$i}) {
+      .activity-header__action {
+        strong.name,
+        strong.status {
+          color: $color;
+          &::before {
+            background-color: $color;
+          }
+        }
+      }
+    }
+  }
+}
+
 // Animation
 .popup-enter {
   .activity-popup__wrapper {
