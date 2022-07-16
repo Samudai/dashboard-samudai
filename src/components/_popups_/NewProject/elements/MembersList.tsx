@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import clsx from 'clsx';
 import axios from 'axios';
 import { MembersFetchData, MembersProps } from '../types';
@@ -83,14 +83,18 @@ const MembersList: React.FC<MembersProps> = ({ members, setMembers }) => {
           />
           {activeHint && (
             <div className="new-project__candidats">
-              <ul className="new-project__candidats-list">
+              <ul className="new-project__candidats-list blue-scrollbar">
                 {candidats.map((user) => {
-                  const regex = new RegExp(`^${memberValue}`, 'i');
-                  const test = regex.test(user.name);
-                  const clearName = user.name.replace(regex, '');
-                  const active = members.find(m => m.id === user.id)
+                  let regex = new RegExp(memberValue, 'i');
+                  let test = regex.test(user.name);
+                  if(!test) {
+                    return null;
+                  }                  
+                  let active = members.find(m => m.id === user.id)
+                  let partsName = user.name.split(regex);
+                  let length = partsName.length - 1;
 
-                  return test ? (
+                  return(
                     <li
                       className={clsx('new-project__candidats-item', { active })}
                       key={user.id}
@@ -98,14 +102,18 @@ const MembersList: React.FC<MembersProps> = ({ members, setMembers }) => {
                     >
                       <img src={user.img} alt="img" className="new-project__candidats-img" />
                       <p className="new-project__candidats-name">
-                        <strong>{memberValue}</strong>
-                        {clearName}
+                        {partsName.map((part, id) => (
+                          <React.Fragment>
+                            {part}
+                            {length !== id && <strong>{memberValue}</strong>}
+                          </React.Fragment>
+                        ))}
                       </p>
                       <div className="new-project__candidats-toggle">
                         <MarkIcon />
                       </div>
                     </li>
-                  ) : null;
+                  );
                 })}
               </ul>
             </div>

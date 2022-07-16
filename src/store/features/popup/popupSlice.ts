@@ -10,5 +10,5 @@ export const popupSlice = createSlice({
 });
 
 export const selectPopups = (state: RootState) => state.popups;
-export const { toggleAddWidget, toggleNewProject } = popupSlice.actions;
+export const { toggleAddWidget, toggleNewProject, toggleActivity } = popupSlice.actions;
 export default popupSlice.reducer;

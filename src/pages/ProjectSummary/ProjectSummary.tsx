@@ -38,7 +38,6 @@ const ProjectSummary = () => {
           <CalendarSummary />
         </div>
       </div>
-      <NewProject />
     </div>
   );
 };

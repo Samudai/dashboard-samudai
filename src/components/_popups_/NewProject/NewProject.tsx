@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { useTypedDispatch, useTypedSelector } from '@hooks/useStore';
 import { selectPopups, toggleNewProject } from '@store/features/popup/popupSlice';
 import Popup from '../Popup/Popup';
@@ -15,12 +15,12 @@ const NewProject: React.FC = () => {
     dispatch(toggleNewProject(false));
   };
 
-  useEffect(() => {
-    document.body.style.overflow = newProject ? 'hidden' : '';
-  }, [newProject]);
-
   return (
-    <Popup className="new-project__popup" active={newProject}>
+    <Popup
+      className="new-project__popup"
+      scrollableClass="new-project__scrollable"
+      active={newProject}
+    >
       <PopupWrapper className="new-project" onClose={onClose}>
         <NewProjectHead />
         <NewProjectForm />

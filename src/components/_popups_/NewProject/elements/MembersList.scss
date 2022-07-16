@@ -16,6 +16,8 @@
   box-shadow: 0 5px 5px rgba($app-block-bg-dark, .2);
 }
 .new-project__candidats-list {
+  max-height: 175px;
+  overflow: auto;
 }
 .new-project__candidats-item {
   display: flex;

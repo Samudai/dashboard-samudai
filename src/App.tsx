@@ -7,6 +7,7 @@ import { fetchNotifications } from './store/notifications/fetchNotifications';
 import { fetchProjects } from './store/features/projects/projectsAsync';
 import Routing from '@/router/Routing';
 import Sidebar from '@components/Sidebar/Sidebar';
+import RootPopups from '@components/_popups_/root';
 
 const App = () => {
   const user = useTypedSelector(selectUserData);
@@ -34,6 +35,7 @@ const App = () => {
       <div className="app-content">
         <Routing />
       </div>
+      <RootPopups />
     </div>
   );
 };

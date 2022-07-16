@@ -29,7 +29,7 @@ const AddWidget: React.FC<AddWidgetProps> = ({ className }) => {
     let isCurrentPopup = target.closest('#addwidget-popup');
     let isOpenButton = target.closest('#addwidget-btn');
     if (!isCurrentPopup && !isOpenButton && isAddWidget) {
-      dispatch(toggleAddWidget());
+      dispatch(toggleAddWidget(false));
     }
   };
 

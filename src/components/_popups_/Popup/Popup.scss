@@ -11,12 +11,10 @@
   background: rgba(#000, 0.5);
   display: flex;
   flex-direction: column;
-  overflow: auto;
+  overflow: hidden auto;
 }
 .popup__scrollable {
-  padding: 70px 0;
-  display: flex;
-  justify-content: center;
+  flex-grow: 1;
 }
 .popup__head {
   display: flex;
@@ -38,33 +36,17 @@
 }
 
 // Animation
-$animation-duration: .35s;
-
 .popup-enter {
   background: transparent;
-  .popup__scrollable {
-    transform: translateY(-100%);
-  }
 }
 .popup-enter-active {
   background: rgba(#000, .5);
-  transition: background $animation-duration;
-  .popup__scrollable {
-    transform: translate(0);
-    transition: transform $animation-duration;
-  }
+  transition: background $popup-duration;
 }
 .popup-exit {
   background: rgba(#000, .5);
-  .popup__scrollable {
-    transform: translate(0);
-  }
 }
 .popup-exit-active {
   background: transparent;
-  transition: background $animation-duration;
-  .popup__scrollable {
-    transform: translateY(-100%);
-    transition: transform $animation-duration;
-  }
+  transition: background $popup-duration;
 }

@@ -5,7 +5,7 @@ import {
   setLayout,
   unsetLayout,
 } from '@store/features/adminLayout/adminLayout';
-import { toggleAddWidget } from '@/store/features/popup/popupSlice';
+import { selectPopups, toggleAddWidget } from '@/store/features/popup/popupSlice';
 import { createLayout, getWidgetComponent, replaceWidgets } from '@/layouts/admin/utils';
 import { WidgetData } from '@/layouts/admin/types';
 import defaultLayout from '@/layouts/admin/layout';
@@ -21,10 +21,11 @@ const Admin = ({}) => {
   const [isDraggable, setDraggable] = useState<boolean>(false);
   const [currentWidget, setCurrentWidget] = useState<WidgetData | null>(null);
   const { items: widgets } = useTypedSelector(selectAdminWidgets);
+  const { isAddWidget } = useTypedSelector(selectPopups);
   const dispatch = useTypedDispatch();
 
   const onClickWidgetBtn = () => {
-    dispatch(toggleAddWidget());
+    dispatch(toggleAddWidget(!isAddWidget));
   };
 
   const onReplaceWidgets = (w1: WidgetData, w2: WidgetData) => {

@@ -1,10 +1,11 @@
 import { NavLink } from 'react-router-dom';
-import { useTypedSelector } from '@hooks/useStore';
+import { useTypedDispatch, useTypedSelector } from '@hooks/useStore';
 import { selectUserData } from '@store/features/user/userSlice';
 import routes from '@/router/routes';
 import Settings from '@ui/SVG/Settings';
 import Notification from '@ui/SVG/Notification';
 import './Header.scss';
+import { toggleActivity } from '@store/features/popup/popupSlice';
 
 interface HeaderProps {
   title?: string | (() => JSX.Element);
@@ -13,6 +14,11 @@ interface HeaderProps {
 
 const Header: React.FC<HeaderProps> = ({ title, hello }) => {
   const user = useTypedSelector(selectUserData);
+  const dispatch = useTypedDispatch();
+
+  const openActivity = () => {
+    dispatch(toggleActivity(true));
+  };
 
   return (
     <header className="header">
@@ -26,12 +32,12 @@ const Header: React.FC<HeaderProps> = ({ title, hello }) => {
         </h2>
         <div className="header__bar">
           <div className="header__controls">
-            <button className="header__controls-btn active">
+            <button className="header__controls-btn active" onClick={openActivity}>
               <div className="header__controls-btn-wrap">
                 <Notification />
               </div>
             </button>
-            <button className="header__controls-btn">
+            <button className="header__controls-btn" >
               <div className="header__controls-btn-wrap">
                 <Settings />
               </div>

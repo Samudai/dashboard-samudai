@@ -1,0 +1,59 @@
+@import '@styles/mixins.scss';
+@import '@styles/vars.scss';
+
+.activity-popup {
+}
+.activity-popup__scrollable {
+  padding: 0;
+  display: flex;
+  justify-content: flex-end;
+}
+.activity-popup__wrapper {
+  max-width: 533px;
+  padding: 45px 65px;
+  flex-grow: 1;
+  background: #1F2123;
+  position: relative;
+}
+.activity-popup__close {
+  position: absolute;
+  right: 25px;
+  top: 25px;
+}
+.activity-popup__title {
+  font: 700 20px/1.8 $lato;
+  color: $clr-white;
+  transform: translateX(-6.5px);
+
+  &_period {
+    margin: 44px 0 33px;
+  }
+}
+.activity-popup__body {
+  margin-top: 24px;
+  border-left: 1px dashed $clr-gray-dark;
+}
+
+// Animation
+.popup-enter {
+  .activity-popup__wrapper {
+    transform: translateX(100%);
+  }
+}
+.popup-enter-active {
+  .activity-popup__wrapper {
+    transform: translate(0);
+    transition: transform $popup-duration;
+  }
+}
+.popup-exit {
+  .activity-popup__wrapper {
+    transform: translate(0);
+  }
+}
+.popup-exit-active {
+  .activity-popup__wrapper {
+    transform: translateX(100%);
+    transition: transform $popup-duration;
+  }
+}

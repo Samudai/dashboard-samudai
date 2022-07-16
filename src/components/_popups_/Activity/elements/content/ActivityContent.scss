@@ -1,0 +1,41 @@
+@import '@styles/mixins.scss';
+@import '@styles/vars.scss';
+
+.activity-header {
+  display: flex;
+}
+.activity-header__img {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+.activity-header__content {
+  padding-left: 16px;
+}
+.activity-header__action {
+  font: 600 16px/1.25 $nunito;
+  color: $clr-gray-dark;
+
+  strong.name {
+    color: $clr-green;
+  }
+  strong.action {
+    color: $clr-white;
+  }
+  strong.status {
+    &::before {
+      transform: translateY(-2px);
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin: 0 4px;
+    }
+  }
+}
+.activity-header__time {
+  margin-top: 8px;
+  font: 400 14px/1 $lato;
+  color: $clr-gray-dark;
+}

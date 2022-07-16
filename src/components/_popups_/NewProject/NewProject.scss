@@ -12,6 +12,11 @@
   background: #17191a;
   border: 1px solid $clr-black;
 }
+.new-project__scrollable {
+  padding: 70px 0;
+  display: flex;
+  justify-content: center;
+}
 // Members
 .new-project__members {
   margin-top: 24px;
@@ -28,4 +33,27 @@
   margin-top: 36px;
   margin-left: auto;
   padding: 14px 20px;
+}
+// Animation
+.popup-enter {
+  .new-project__scrollable {
+    transform: translateY(-100%);
+  }
+}
+.popup-enter-active {
+  .new-project__scrollable {
+    transform: translate(0);
+    transition: transform $popup-duration;
+  }
+}
+.popup-exit {
+  .new-project__scrollable {
+    transform: translate(0);
+  }
+}
+.popup-exit-active {
+  .new-project__scrollable {
+    transform: translateY(-100%);
+    transition: transform $popup-duration;
+  }
 }

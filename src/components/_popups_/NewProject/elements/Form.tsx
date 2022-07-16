@@ -44,7 +44,7 @@ const Form: React.FC = () => {
 
   const onSubmit = (ev: React.FormEvent<HTMLFormElement>) => {
     ev.preventDefault();
-    
+    // Rules
     const formData = new FormData();
     for(let file of attachments) {
       formData.append("files[]", file);
