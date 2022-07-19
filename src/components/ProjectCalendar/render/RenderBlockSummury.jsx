@@ -1,6 +1,6 @@
 import React from 'react';
 import clsx from 'clsx';
-import { getProjectStats } from 'root/utils/comps/project';
+import { getProjectStats } from 'utils/comps/project';
 import { NavLink } from 'react-router-dom';
 import Members from 'ui/Members/Members';
 import TimerIcon from 'ui/SVG/TimerIcon';

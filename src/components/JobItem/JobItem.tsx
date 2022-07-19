@@ -3,7 +3,7 @@ import clsx from 'clsx';
 import ArchiveIcon from 'ui/SVG/ArchiveIcon';
 import LocationIcon from 'ui/SVG/LocationIcon';
 import { UserJob } from 'store/features/user/userTypes';
-import { formatNumberWithCommas } from 'root/utils/format';
+import { formatNumberWithCommas } from 'utils/format';
 import './JobItem.scss';
 
 type JobItemProps = UserJob & {

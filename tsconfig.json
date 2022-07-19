@@ -30,6 +30,7 @@
       "styles/*": ["scss/*"],
       "store/*": ["store/*"],
       "ui/*": ["UI/*"],
+      "utils/*": ["utils/*"],
       "root/*": ["./*"],
     }
   }

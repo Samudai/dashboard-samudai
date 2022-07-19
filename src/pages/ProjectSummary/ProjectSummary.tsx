@@ -1,14 +1,13 @@
-
-import { useTypedSelector } from 'hooks/useStore';
+import { countProjectStatuses } from 'utils/comps/project';
 import { selectProjects } from 'store/features/projects/projectsSlice';
-import { countProjectStatuses } from 'root/utils/comps/project';
+import { useTypedSelector } from 'hooks/useStore';
+import Header from 'components/Header/Header';
+import ProjectCards from 'components/ProjectCards/ProjectCards';
+import ProjectCategories from 'components/ProjectCategories/ProjectCategories';
+import { NewProject } from 'components/@popups';
+import { SummaryCalendar } from 'components/@widgets';
 import RouteHeader from 'ui/RouteHeader/RouteHeader';
 import ChartIcons from 'ui/SVG/chart';
-import Header from 'components/Header/Header';
-import ProjectCategories from 'components/ProjectCategories/ProjectCategories';
-import ProjectCards from 'components/ProjectCards/ProjectCards';
-import CalendarSummary from 'components/_groups_/ProjectSummury/SummaryCalendar/SummaryCalendar';
-import NewProject from 'components/_popups_/NewProject/NewProject';
 import './ProjectSummary.scss';
 
 const ProjectSummary = () => {
@@ -35,9 +34,10 @@ const ProjectSummary = () => {
           <div className="page-summary__cards">
             <ProjectCards projects={projects.slice(0, 6)} />
           </div>
-          <CalendarSummary />
+          <SummaryCalendar />
         </div>
       </div>
+      <NewProject />
     </div>
   );
 };

@@ -1,13 +1,13 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
+import { fetchProjects } from './store/features/projects/projectsAsync';
+import { fetchNotifications } from './store/notifications/fetchNotifications';
 import clsx from 'clsx';
+import Routing from 'root/router/Routing';
+import { selectApp, toggleSidebar } from 'store/features/app/appSlice';
 import { selectUserData } from 'store/features/user/userSlice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import { selectApp, toggleSidebar } from 'store/features/app/appSlice';
-import { fetchNotifications } from './store/notifications/fetchNotifications';
-import { fetchProjects } from './store/features/projects/projectsAsync';
-import Routing from 'root/router/Routing';
 import Sidebar from 'components/Sidebar/Sidebar';
-import RootPopups from 'components/_popups_/root';
+import { Activity } from 'components/@popups';
 
 const App = () => {
   const user = useTypedSelector(selectUserData);
@@ -35,7 +35,7 @@ const App = () => {
       <div className="app-content">
         <Routing />
       </div>
-      <RootPopups />
+      <Activity />
     </div>
   );
 };

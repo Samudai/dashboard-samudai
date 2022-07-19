@@ -9,7 +9,8 @@ export const sortWidgetByOrder = (widgets: WidgetData[]) => {
   return widgets.slice().sort((a, b) => a.order - b.order);
 };
 
-export const sortByFirstIdx = ([a]: [number, ...any], [b]: [number, ...any]) => a - b;
+export const sortByFirstIdx = ([a]: [number, ...any], [b]: [number, ...any]) =>
+  a - b;
 
 export const createLayout = (widgets: WidgetData[]) => {
   const rows = new Map<number, ColsMap>();
@@ -59,7 +60,11 @@ export const getPopupLayoutWidgets = (widgets: WidgetData[]) => {
     .sort((a, b) => a.popup_id - b.popup_id);
 };
 
-export const replaceWidgets = (widgets: WidgetData[], w1: WidgetData, w2: WidgetData) => {
+export const replaceWidgets = (
+  widgets: WidgetData[],
+  w1: WidgetData,
+  w2: WidgetData
+) => {
   let selected = Object.assign({}, w1);
   let dropped = Object.assign({}, w2);
   return widgets.slice().map((widget) => {

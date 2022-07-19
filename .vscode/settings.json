@@ -6,6 +6,7 @@
     "media/": "${workspaceRoot}/src/assets/media",
     "hooks/": "${workspaceRoot}/src/hooks",
     "pages/": "${workspaceRoot}/src/pages",
+    "utils/": "${workspaceRoot}/src/utils",
     "styles/": "${workspaceRoot}/src/scss",
     "store/": "${workspaceRoot}/src/store",
     "ui/": "${workspaceRoot}/src/UI",

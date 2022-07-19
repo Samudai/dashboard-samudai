@@ -4,7 +4,7 @@ import UserExtra from './UserExtra/UserExtra';
 import UserSettings from './UserSettings/UserSettings';
 import './UserProfile.scss';
 
-const UserProfile = () => {
+const UserProfile: React.FC = () => {
   return (
     <div className="user-profile">
       <div className="user-profile__wrapper">

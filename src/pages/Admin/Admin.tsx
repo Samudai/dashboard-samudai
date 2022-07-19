@@ -1,20 +1,23 @@
 import React, { useEffect, useState } from 'react';
-import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import defaultLayout from 'root/layouts/admin/layout';
+import { WidgetData } from 'root/layouts/admin/types';
+import { createLayout, replaceWidgets } from 'root/layouts/admin/utils';
+import {
+  selectPopups,
+  toggleAddWidget,
+} from 'root/store/features/popup/popupSlice';
 import {
   selectAdminWidgets,
   setLayout,
   unsetLayout,
 } from 'store/features/adminLayout/adminLayout';
-import { selectPopups, toggleAddWidget } from 'root/store/features/popup/popupSlice';
-import { createLayout, getWidgetComponent, replaceWidgets } from 'root/layouts/admin/utils';
-import { WidgetData } from 'root/layouts/admin/types';
-import defaultLayout from 'root/layouts/admin/layout';
-import RouteHeader from 'ui/RouteHeader/RouteHeader';
-import Button from 'ui/Button/Button';
-import PlusIcon from 'ui/SVG/PlusIcon';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import AdminWidget from 'components/AdminWidget';
 import Header from 'components/Header/Header';
-import AddWidget from 'components/_popups_/AddWidget/AddWidget';
-import AdminWidget from 'components/_groups_/Admin/AdminWidget';
+import {AddWidget} from 'components/@popups';
+import Button from 'ui/Button/Button';
+import RouteHeader from 'ui/RouteHeader/RouteHeader';
+import PlusIcon from 'ui/SVG/PlusIcon';
 import './Admin.scss';
 
 const Admin = ({}) => {
@@ -47,7 +50,10 @@ const Admin = ({}) => {
       <Header hello />
       <div className="page-admin">
         <div className="container page-admin__container">
-          <RouteHeader className="page-admin__header" title="DAO1 Activity Dashboard">
+          <RouteHeader
+            className="page-admin__header"
+            title="DAO1 Activity Dashboard"
+          >
             <div className="page-admin__header-right">
               <div className="page-admin__widget">
                 <Button
@@ -64,7 +70,10 @@ const Admin = ({}) => {
           </RouteHeader>
           <div className="page-admin__dashboard">
             {createLayout(widgets).map((row, rowId) => (
-              <div className={`page-admin__row page-admin__row_${rowId}`} key={rowId}>
+              <div
+                className={`page-admin__row page-admin__row_${rowId}`}
+                key={rowId}
+              >
                 {row.map((col, colId) => (
                   <div className="page-admin__col" key={colId}>
                     {col.map((widget) => (
