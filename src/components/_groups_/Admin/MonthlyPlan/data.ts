@@ -1,5 +1,5 @@
-import { ProgressBarData } from '@components/ProgressBar/types';
-import colors from '@/constants/color.json';
+import { ProgressBarData } from 'components/ProgressBar/types';
+import colors from 'root/constants/color.json';
 
 export const targetData: ProgressBarData = {
   value: 70,

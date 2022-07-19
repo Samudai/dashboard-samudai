@@ -1,14 +1,14 @@
 
-import { useTypedSelector } from '@hooks/useStore';
-import { selectProjects } from '@store/features/projects/projectsSlice';
-import { countProjectStatuses } from '@/utils/comps/project';
-import RouteHeader from '@ui/RouteHeader/RouteHeader';
-import ChartIcons from '@ui/SVG/chart';
-import Header from '@components/Header/Header';
-import ProjectCategories from '@components/ProjectCategories/ProjectCategories';
-import ProjectCards from '@components/ProjectCards/ProjectCards';
-import CalendarSummary from '@components/_groups_/ProjectSummury/SummaryCalendar/SummaryCalendar';
-import NewProject from '@components/_popups_/NewProject/NewProject';
+import { useTypedSelector } from 'hooks/useStore';
+import { selectProjects } from 'store/features/projects/projectsSlice';
+import { countProjectStatuses } from 'root/utils/comps/project';
+import RouteHeader from 'ui/RouteHeader/RouteHeader';
+import ChartIcons from 'ui/SVG/chart';
+import Header from 'components/Header/Header';
+import ProjectCategories from 'components/ProjectCategories/ProjectCategories';
+import ProjectCards from 'components/ProjectCards/ProjectCards';
+import CalendarSummary from 'components/_groups_/ProjectSummury/SummaryCalendar/SummaryCalendar';
+import NewProject from 'components/_popups_/NewProject/NewProject';
 import './ProjectSummary.scss';
 
 const ProjectSummary = () => {

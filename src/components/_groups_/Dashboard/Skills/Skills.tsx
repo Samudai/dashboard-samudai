@@ -1,8 +1,8 @@
-import { useTypedSelector } from '@hooks/useStore';
-import { selectUserStack } from '@store/features/user/userSlice';
-import PlusIcon from '@ui/SVG/PlusIcon';
-import PenIcon from '@ui/SVG/PenIcon';
-import Block from '@components/Block/Block';
+import { useTypedSelector } from 'hooks/useStore';
+import { selectUserStack } from 'store/features/user/userSlice';
+import PlusIcon from 'ui/SVG/PlusIcon';
+import PenIcon from 'ui/SVG/PenIcon';
+import Block from 'components/Block/Block';
 import './Skills.scss';
 
 const Skills = () => {

@@ -1,5 +1,5 @@
-import VerifyIcon from '@ui/SVG/VerifyIcon';
-import HeartIcon from '@ui/SVG/HeartIcon';
+import VerifyIcon from 'ui/SVG/VerifyIcon';
+import HeartIcon from 'ui/SVG/HeartIcon';
 
 const FavoriteDaoItem: React.FC<any> = ({ img, name, id, verified }) => {
   return (

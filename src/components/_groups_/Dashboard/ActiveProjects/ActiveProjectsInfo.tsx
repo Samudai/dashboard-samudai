@@ -1,5 +1,5 @@
-import Members from '@ui/Members/Members';
-import Progress from '@ui/Progress/Progress';
+import Members from 'ui/Members/Members';
+import Progress from 'ui/Progress/Progress';
 
 const ActiveProjectsInfo: React.FC<any> = ({ members, tasks, done }) => {
   const percent = Math.floor((done / tasks) * 100);

@@ -1,4 +1,4 @@
-import DotsIcon from '@ui/SVG/DotsIcon';
+import DotsIcon from 'ui/SVG/DotsIcon';
 import clsx from 'clsx';
 
 export type BlockDetailProps = React.HTMLAttributes<HTMLButtonElement> & {

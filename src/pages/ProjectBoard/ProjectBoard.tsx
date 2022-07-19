@@ -1,13 +1,13 @@
-import { useTypedSelector } from '@hooks/useStore';
-import { selectProjectById } from '@store/features/projects/projectsSlice';
-import RouteHeader from '@ui/RouteHeader/RouteHeader';
-import Button from '@ui/Button/Button';
-import PlusIcon from '@ui/SVG/PlusIcon';
-import Header from '@components/Header/Header';
-import Board from '@components/Board/Board';
+import { useTypedSelector } from 'hooks/useStore';
+import { selectProjectById } from 'store/features/projects/projectsSlice';
+import RouteHeader from 'ui/RouteHeader/RouteHeader';
+import Button from 'ui/Button/Button';
+import PlusIcon from 'ui/SVG/PlusIcon';
+import Header from 'components/Header/Header';
+import Board from 'components/Board/Board';
 import { NavLink, useParams } from 'react-router-dom';
-import routes from '@/router/routes';
-import ArrowLeft from '@ui/SVG/ArrowLeft';
+import routes from 'root/router/routes';
+import ArrowLeft from 'ui/SVG/ArrowLeft';
 import './ProjectBoard.scss';
 
 const ProjectBoard = () => {

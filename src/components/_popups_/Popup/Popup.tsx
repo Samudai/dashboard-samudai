@@ -1,11 +1,11 @@
 import { useEffect } from 'react';
 import { CSSTransition } from 'react-transition-group';
-import { toggleScroll } from '@/utils/use';
-import { useTypedSelector } from '@hooks/useStore';
-import { selectPopups } from '@store/features/popup/popupSlice';
+import { toggleScroll } from 'root/utils/use';
+import { useTypedSelector } from 'hooks/useStore';
+import { selectPopups } from 'store/features/popup/popupSlice';
 import clsx from 'clsx';
 import './Popup.scss';
-import { getStatusPopup } from '@store/features/popup/handlers';
+import { getStatusPopup } from 'store/features/popup/handlers';
 
 interface PopupProps {
   active: boolean;

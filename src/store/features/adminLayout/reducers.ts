@@ -1,4 +1,4 @@
-import { WidgetData, WidgetTypes } from '@/layouts/admin/types';
+import { WidgetData, WidgetTypes } from 'root/layouts/admin/types';
 import { PayloadAction } from '@reduxjs/toolkit';
 import { AdminLayoutSliceState } from './initialState';
 

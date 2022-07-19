@@ -1,6 +1,6 @@
-import { useTypedSelector } from '@hooks/useStore';
-import { selectNotificationTransaction } from '@store/notifications/transactions/transactionsSlice';
-import Block from '@components/Block/Block';
+import { useTypedSelector } from 'hooks/useStore';
+import { selectNotificationTransaction } from 'store/notifications/transactions/transactionsSlice';
+import Block from 'components/Block/Block';
 import TransactionsItem from './TransactionsItem';
 import './Transactions.scss';
 

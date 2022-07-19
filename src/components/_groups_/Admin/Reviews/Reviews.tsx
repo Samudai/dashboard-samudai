@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
-import Block from '@components/Block/Block';
-import Rating from '@ui/Rating/Rating';
+import Block from 'components/Block/Block';
+import Rating from 'ui/Rating/Rating';
 import ReviewsItem from './ReviewsItem';
 import getRating from './getRating';
 import './Reviews.scss';

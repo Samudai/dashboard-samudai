@@ -1,6 +1,6 @@
 import React from 'react';
-import CallIcon from '@ui/SVG/CallIcon';
-import LinkIcon from '@ui/SVG/LinkIcon';
+import CallIcon from 'ui/SVG/CallIcon';
+import LinkIcon from 'ui/SVG/LinkIcon';
 import './UserControls.scss';
 
 interface UserInfoProps {

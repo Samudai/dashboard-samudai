@@ -1,20 +1,20 @@
 import React, { useEffect, useState } from 'react';
-import { useTypedDispatch, useTypedSelector } from '@hooks/useStore';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import {
   selectAdminWidgets,
   setLayout,
   unsetLayout,
-} from '@store/features/adminLayout/adminLayout';
-import { selectPopups, toggleAddWidget } from '@/store/features/popup/popupSlice';
-import { createLayout, getWidgetComponent, replaceWidgets } from '@/layouts/admin/utils';
-import { WidgetData } from '@/layouts/admin/types';
-import defaultLayout from '@/layouts/admin/layout';
-import RouteHeader from '@ui/RouteHeader/RouteHeader';
-import Button from '@ui/Button/Button';
-import PlusIcon from '@ui/SVG/PlusIcon';
-import Header from '@components/Header/Header';
-import AddWidget from '@components/_popups_/AddWidget/AddWidget';
-import AdminWidget from '@components/_groups_/Admin/AdminWidget';
+} from 'store/features/adminLayout/adminLayout';
+import { selectPopups, toggleAddWidget } from 'root/store/features/popup/popupSlice';
+import { createLayout, getWidgetComponent, replaceWidgets } from 'root/layouts/admin/utils';
+import { WidgetData } from 'root/layouts/admin/types';
+import defaultLayout from 'root/layouts/admin/layout';
+import RouteHeader from 'ui/RouteHeader/RouteHeader';
+import Button from 'ui/Button/Button';
+import PlusIcon from 'ui/SVG/PlusIcon';
+import Header from 'components/Header/Header';
+import AddWidget from 'components/_popups_/AddWidget/AddWidget';
+import AdminWidget from 'components/_groups_/Admin/AdminWidget';
 import './Admin.scss';
 
 const Admin = ({}) => {

@@ -1,6 +1,6 @@
 import React from 'react';
-import RoundBorder from '@ui/RoundBorder/RoundBorder';
-import Progress from '@ui/Progress/Progress';
+import RoundBorder from 'ui/RoundBorder/RoundBorder';
+import Progress from 'ui/Progress/Progress';
 
 const ProjectsItem = ({ idx, name, start_date, end_date, progress, icon }: any) => {
   return (

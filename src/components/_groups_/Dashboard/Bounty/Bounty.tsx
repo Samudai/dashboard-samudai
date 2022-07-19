@@ -1,6 +1,6 @@
-import Block from '@components/Block/Block';
-import ChartIcons from '@ui/SVG/chart';
-import CoinIcon from '@ui/SVG/CoinIcon';
+import Block from 'components/Block/Block';
+import ChartIcons from 'ui/SVG/chart';
+import CoinIcon from 'ui/SVG/CoinIcon';
 import './Bounty.scss';
 
 const Bounty = () => {

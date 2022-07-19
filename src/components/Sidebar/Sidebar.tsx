@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import clsx from 'clsx';
-import ArrowLeft from '@ui/SVG/ArrowLeft';
+import ArrowLeft from 'ui/SVG/ArrowLeft';
 import SidebarSearch from './SidebarSearch/SidebarSearch';
 import SidebarOverview from './SidebarOverview/SidebarOverview';
 import SidebarNewProject from './SidebarNewProject/SidebarNewProject';
@@ -22,7 +22,7 @@ const Sidebar: React.FC<SidebarProps> = ({ mini, className, onToggle }) => {
   return (
     <aside className={clsx('sidebar', className, { mini })}>
       <header className="sidebar__header">
-        <img src={require('@images/logo.png')} alt="logo" />
+        <img src={require('images/logo.png')} alt="logo" />
         <button className="sidebar__toggle" onClick={(e) => onToggle && onToggle(e)}>
           <ArrowLeft />
         </button>

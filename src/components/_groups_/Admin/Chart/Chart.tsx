@@ -13,12 +13,12 @@ import {
 } from 'chart.js';
 import { ChartTabType, ChartPeriodType } from './types';
 import { chartTabs, chartPeriod } from './components/settings';
-import Block from '@components/Block/Block';
+import Block from 'components/Block/Block';
 import ChartTab from './ChartTab';
 import ChartTooltip from './ChartTooltip';
 import Line from './components/Line';
 import './Chart.scss';
-import ChartIcons from '@ui/SVG/chart';
+import ChartIcons from 'ui/SVG/chart';
 
 ChartJS.register(
   CategoryScale,

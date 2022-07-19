@@ -1,4 +1,4 @@
-import Themes from '@/Themes';
+import Themes from 'root/Themes';
 
 export interface AppSliceState {
   theme: Themes;

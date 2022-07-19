@@ -1,7 +1,7 @@
-import { getFileExt, getImageByFilename } from '@/utils/comps/attachments';
-import { formatOverflowText } from '@/utils/format';
-import CloseButton from '@ui/CloseButton/CloseButton';
-import PlusIcon from '@ui/SVG/PlusIcon';
+import { getFileExt, getImageByFilename } from 'root/utils/comps/attachments';
+import { formatOverflowText } from 'root/utils/format';
+import CloseButton from 'ui/CloseButton/CloseButton';
+import PlusIcon from 'ui/SVG/PlusIcon';
 import { AttachmentsProps } from '../types';
 import './Attachments.scss';
 

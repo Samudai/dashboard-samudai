@@ -6,19 +6,19 @@ interface AttachmentType {
 export const AttachmentPlaceholders: AttachmentType[] = [
   {
     type: 'fig,mp4,mov,wmv,avi,avchd,flv,f4v,swf,mkv,webm,mpeg-2,mp3',
-    image: require('@images/ext_types/video.png'),
+    image: require('images/ext_types/video.png'),
   },
   {
     type: 'tif,tiff,bmp,jpg,jpeg,gif,png,eps,webp',
-    image: require('@images/ext_types/image.png'),
+    image: require('images/ext_types/image.png'),
   },
   {
     type: 'fig',
-    image: require('@images/ext_types/figma.png'),
+    image: require('images/ext_types/figma.png'),
   },
   {
     type: 'svg',
-    image: require('@images/ext_types/svg.png'),
+    image: require('images/ext_types/svg.png'),
   },
 ];
 

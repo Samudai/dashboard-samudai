@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import moment, { Moment } from 'moment';
 import { MembersFetchData, ProjectCalendarButtonProps, ProjectData } from '../types';
-import Search from '@ui/Search/Search';
+import Search from 'ui/Search/Search';
 import clsx from 'clsx';
-import CalendarIcon from '@ui/SVG/CalendarIcon';
-import Button from '@ui/Button/Button';
+import CalendarIcon from 'ui/SVG/CalendarIcon';
+import Button from 'ui/Button/Button';
 import NewProjectAttachments from './Attachments';
 import NewProjectMembers from './MembersList';
 

@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import clsx from 'clsx';
 import moment, { Moment } from 'moment';
-import { getCells } from '@/utils/calendar';
-import Block from '@components/Block/Block';
-import NavButton from '@ui/NavButton/NavButton';
+import { getCells } from 'root/utils/calendar';
+import Block from 'components/Block/Block';
+import NavButton from 'ui/NavButton/NavButton';
 import ProjectCalendarCell from './ProjectCalendarCell';
 import './ProjectCalendar.scss';
 import { ProjectCalendarProps } from './types';

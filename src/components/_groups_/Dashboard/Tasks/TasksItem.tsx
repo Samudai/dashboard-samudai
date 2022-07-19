@@ -1,6 +1,6 @@
-import AttachmentIcon from '@ui/SVG/AttachmentIcon';
-import CommentsIcon from '@ui/SVG/CommentsIcon';
-import RoundBorder from '@ui/RoundBorder/RoundBorder';
+import AttachmentIcon from 'ui/SVG/AttachmentIcon';
+import CommentsIcon from 'ui/SVG/CommentsIcon';
+import RoundBorder from 'ui/RoundBorder/RoundBorder';
 import moment from 'moment';
 
 const TasksItem: React.FC<any> = ({ title, files, comments, icon, createdAt }) => {

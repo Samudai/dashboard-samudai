@@ -1,11 +1,11 @@
 import { NavLink } from 'react-router-dom';
-import { useTypedDispatch, useTypedSelector } from '@hooks/useStore';
-import { selectUserData } from '@store/features/user/userSlice';
-import routes from '@/router/routes';
-import Settings from '@ui/SVG/Settings';
-import Notification from '@ui/SVG/Notification';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import { selectUserData } from 'store/features/user/userSlice';
+import routes from 'root/router/routes';
+import Settings from 'ui/SVG/Settings';
+import Notification from 'ui/SVG/Notification';
 import './Header.scss';
-import { toggleActivity } from '@store/features/popup/popupSlice';
+import { toggleActivity } from 'store/features/popup/popupSlice';
 
 interface HeaderProps {
   title?: string | (() => JSX.Element);

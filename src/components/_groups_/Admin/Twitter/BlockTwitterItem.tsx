@@ -1,9 +1,9 @@
 import { NavLink } from 'react-router-dom';
-import HeartIcon from '@ui/SVG/HeartIcon';
-import CommentsIcon from '@ui/SVG/CommentsIcon';
-import SharedIcon from '@ui/SVG/SharedIcon';
-import Twitter from '@ui/SVG/socials/Twitter';
-import VerifyIcon from '@ui/SVG/VerifyIcon';
+import HeartIcon from 'ui/SVG/HeartIcon';
+import CommentsIcon from 'ui/SVG/CommentsIcon';
+import SharedIcon from 'ui/SVG/SharedIcon';
+import Twitter from 'ui/SVG/socials/Twitter';
+import VerifyIcon from 'ui/SVG/VerifyIcon';
 
 const BlockTwitterItem: React.FC<any> = ({
   idx,

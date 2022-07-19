@@ -1,5 +1,5 @@
 import React from 'react';
-import Block from '@components/Block/Block';
+import Block from 'components/Block/Block';
 import './AboutDao.scss';
 
 const AboutDao: React.FC = () => {

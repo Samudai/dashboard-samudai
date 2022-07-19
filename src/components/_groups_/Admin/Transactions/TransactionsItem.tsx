@@ -1,4 +1,4 @@
-import RoundedDollarIcon from '@ui/SVG/RoundedDollarIcon';
+import RoundedDollarIcon from 'ui/SVG/RoundedDollarIcon';
 
 const TransactionsItem: React.FC<any> = ({
   idx, name, datestamp, amount, status

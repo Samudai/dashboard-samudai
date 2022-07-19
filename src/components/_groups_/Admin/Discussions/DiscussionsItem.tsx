@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
-import ArrowLeft from '@ui/SVG/ArrowLeft';
+import ArrowLeft from 'ui/SVG/ArrowLeft';
 import DiscussionsMessage from './DiscussionsMessage';
 
 const DiscussionsItem: React.FC<any> = ({ room, messages = [] }) => {

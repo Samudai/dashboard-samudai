@@ -3,7 +3,7 @@ import './Head.scss';
 const Head: React.FC = () => (
   <div className="new-project__head popup__head">
     <img
-      src={require('@images/icons/handshake.png')}
+      src={require('images/icons/handshake.png')}
       alt="handshake"
       className="popup__icon"
     />

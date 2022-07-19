@@ -2,8 +2,8 @@ import clsx from 'clsx';
 import { FC } from 'react';
 import { formatDateToDay, getCurrentDateProject } from './utils';
 import { CalendarProjects } from '../types';
-import { CalendarCell } from '@/utils/calendar';
-import PlusIcon from '@ui/SVG/PlusIcon';
+import { CalendarCell } from 'root/utils/calendar';
+import PlusIcon from 'ui/SVG/PlusIcon';
 
 type CellItemProps = CalendarCell & {
   currentProjects: CalendarProjects;

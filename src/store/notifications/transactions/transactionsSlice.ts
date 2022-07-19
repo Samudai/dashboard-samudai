@@ -1,4 +1,4 @@
-import { RootState } from '@store/store';
+import { RootState } from 'store/store';
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { TransactionData, TransactionSliceState } from './transactionsTypes';
 import { fetchTransactions } from './transactionsAsync';

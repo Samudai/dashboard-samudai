@@ -1,6 +1,6 @@
 import { ChartOptions, Plugin } from 'chart.js';
-import colors from '@/constants/color.json';
-import ChartIcons from '@ui/SVG/chart';
+import colors from 'root/constants/color.json';
+import ChartIcons from 'ui/SVG/chart';
 import { chartValueFomatter } from './utils';
 import { ChartPeriodType, ChartTabType } from '../types';
 

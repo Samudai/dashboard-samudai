@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import Star from '@ui/SVG/Star';
+import Star from 'ui/SVG/Star';
 import './Rating.scss';
 
 interface RatingProps {

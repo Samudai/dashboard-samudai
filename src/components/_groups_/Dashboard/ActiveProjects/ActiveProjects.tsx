@@ -1,10 +1,10 @@
 import { Swiper, SwiperProps, SwiperSlide } from 'swiper/react';
 import { Pagination, Navigation } from 'swiper';
-import { useTypedSelector } from '@hooks/useStore';
-import { selectUserProjects } from '@store/features/user/userSlice';
-import ArrowLeft from '@ui/SVG/ArrowLeft';
-import NavButton from '@ui/NavButton/NavButton';
-import Block from '@components/Block/Block';
+import { useTypedSelector } from 'hooks/useStore';
+import { selectUserProjects } from 'store/features/user/userSlice';
+import ArrowLeft from 'ui/SVG/ArrowLeft';
+import NavButton from 'ui/NavButton/NavButton';
+import Block from 'components/Block/Block';
 import ActiveProjectsCard from './ActiveProjectsCard';
 import ActiveProjectsInfo from './ActiveProjectsInfo';
 import './ActiveProjects.scss';

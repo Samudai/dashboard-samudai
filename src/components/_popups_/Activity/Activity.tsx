@@ -1,6 +1,6 @@
-import { useTypedDispatch, useTypedSelector } from '@hooks/useStore';
-import { selectPopups, toggleActivity } from '@store/features/popup/popupSlice';
-import CloseButton from '@ui/CloseButton/CloseButton';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import { selectPopups, toggleActivity } from 'store/features/popup/popupSlice';
+import CloseButton from 'ui/CloseButton/CloseButton';
 import Popup from '../Popup/Popup';
 import ActivityNotification from './elements/ActivityNotification';
 import Request from './components/request/Request';

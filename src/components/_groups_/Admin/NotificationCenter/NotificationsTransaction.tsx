@@ -1,4 +1,4 @@
-import { TransactionData } from '@store/notifications/transactions/transactionsTypes';
+import { TransactionData } from 'store/notifications/transactions/transactionsTypes';
 import React from 'react';
 
 const NotificationsTransaction: React.FC<TransactionData> = ({

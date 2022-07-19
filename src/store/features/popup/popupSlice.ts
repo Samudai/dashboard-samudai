@@ -1,4 +1,4 @@
-import { RootState } from '@store/store';
+import { RootState } from 'store/store';
 import { createSlice } from "@reduxjs/toolkit";
 import initialState from "./initialState";
 import reducers from "./reducers";

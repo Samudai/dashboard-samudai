@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import MoveHandIcon from '@ui/SVG/MoveHandIcon';
+import MoveHandIcon from 'ui/SVG/MoveHandIcon';
 
 interface BlockDragButtonProps {
   isDraggable?: boolean;

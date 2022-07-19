@@ -1,5 +1,5 @@
-import Block from '@components/Block/Block';
-import ProgressBar from '@components/ProgressBar/ProgressBar';
+import Block from 'components/Block/Block';
+import ProgressBar from 'components/ProgressBar/ProgressBar';
 import { targetData, doneData } from './data';
 import './MonthlyPlan.scss';
 

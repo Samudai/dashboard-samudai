@@ -1,18 +1,22 @@
 const path = require('path');
 const src = "src";
+
+const includePath = (...segments) => path.resolve(__dirname, src, ...segments);
+
 module.exports = {
   webpack: {
     alias: {
-      '@': path.resolve(__dirname, src),
-      '@images': path.resolve(__dirname, src, 'assets', 'images'),
-      '@fonts': path.resolve(__dirname, src, 'assets', 'fonts'),
-      '@media': path.resolve(__dirname, src, 'assets', 'media'),
-      '@components': path.resolve(__dirname, src, 'components'),
-      '@hooks': path.resolve(__dirname, src, 'hooks'),
-      '@pages': path.resolve(__dirname, src, 'pages'),
-      '@styles': path.resolve(__dirname, src, 'scss'),
-      '@store': path.resolve(__dirname, src, 'store'), 
-      '@ui': path.resolve(__dirname, src, 'UI'),
+      'images': includePath('assets', 'images'),
+      'fonts': includePath('assets', 'fonts'),
+      'media': includePath('assets', 'media'),
+      'components': includePath('components'),
+      'hooks': includePath('hooks'),
+      'pages': includePath('pages'),
+      'styles': includePath('scss'),
+      'store': includePath('store'), 
+      'ui': includePath('UI'),
+      'types': includePath('@types'),
+      'root': includePath(),
     },
   },
 };

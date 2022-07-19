@@ -1,6 +1,6 @@
 import React from 'react';
-import ChartIcons from '@ui/SVG/chart';
-import BorderCard from '@ui/SVG/BorderCard';
+import ChartIcons from 'ui/SVG/chart';
+import BorderCard from 'ui/SVG/BorderCard';
 
 const ProjectCategoriesItem = ({ title, count, maxWidth }) => {
   return (

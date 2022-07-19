@@ -1,5 +1,5 @@
-import { WidgetData } from '@/layouts/admin/types';
-import { getWidgetComponent } from '@/layouts/admin/utils';
+import { WidgetData } from 'root/layouts/admin/types';
+import { getWidgetComponent } from 'root/layouts/admin/utils';
 import React from 'react';
 import AdminDraggable from './AdminDraggable/AdminDraggable';
 import { AdminDraggableExtraProps } from './AdminDraggable/types';

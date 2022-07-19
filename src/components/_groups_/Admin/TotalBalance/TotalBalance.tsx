@@ -1,6 +1,6 @@
-import { useTypedSelector } from '@hooks/useStore';
-import { selectUserData } from '@store/features/user/userSlice';
-import Block from '@components/Block/Block';
+import { useTypedSelector } from 'hooks/useStore';
+import { selectUserData } from 'store/features/user/userSlice';
+import Block from 'components/Block/Block';
 import './TotalBalance.scss';
 
 const TotalBalance = (props = {}) => {

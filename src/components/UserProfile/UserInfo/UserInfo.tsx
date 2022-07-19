@@ -1,6 +1,6 @@
 import './UserInfo.scss';
-import { useTypedSelector } from '@hooks/useStore';
-import { selectUserData } from '@store/features/user/userSlice';
+import { useTypedSelector } from 'hooks/useStore';
+import { selectUserData } from 'store/features/user/userSlice';
 
 const UserInfo: React.FC = () => {
   const user = useTypedSelector(selectUserData);

@@ -1,4 +1,4 @@
-import { WidgetData } from '@/layouts/admin/types';
+import { WidgetData } from 'root/layouts/admin/types';
 
 export enum DragClasses {
   over = 'over',

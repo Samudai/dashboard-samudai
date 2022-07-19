@@ -1,4 +1,4 @@
-import CloseButton from '@ui/CloseButton/CloseButton';
+import CloseButton from 'ui/CloseButton/CloseButton';
 import clsx from 'clsx';
 import './PopupWrapper.scss';
 

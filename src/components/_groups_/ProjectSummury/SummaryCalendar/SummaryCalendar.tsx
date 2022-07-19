@@ -1,8 +1,8 @@
-import { useTypedSelector } from '@hooks/useStore';
-import { selectProjects } from '@store/features/projects/projectsSlice';
-import Block from '@components/Block/Block';
-import ProjectCalendar from '@components/ProjectCalendar/ProjectCalendar';
-import RenderBlockSummury from '@components/ProjectCalendar/render/RenderBlockSummury';
+import { useTypedSelector } from 'hooks/useStore';
+import { selectProjects } from 'store/features/projects/projectsSlice';
+import Block from 'components/Block/Block';
+import ProjectCalendar from 'components/ProjectCalendar/ProjectCalendar';
+import RenderBlockSummury from 'components/ProjectCalendar/render/RenderBlockSummury';
 import './SummaryCalendar.scss';
 
 const SummaryCalendar = () => {

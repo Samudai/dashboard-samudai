@@ -1,6 +1,6 @@
-import { useTypedSelector } from '@hooks/useStore';
-import { selectUserDaos } from '@store/features/user/userSlice';
-import Block from '@components/Block/Block';
+import { useTypedSelector } from 'hooks/useStore';
+import { selectUserDaos } from 'store/features/user/userSlice';
+import Block from 'components/Block/Block';
 import FavoriteDaoItem from './FavoriteDaoItem';
 import './FavoriteDao.scss';
 

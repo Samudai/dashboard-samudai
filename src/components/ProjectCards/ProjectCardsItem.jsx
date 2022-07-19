@@ -1,10 +1,10 @@
 import React from 'react';
-import { getProjectStats } from '@/utils/comps/project';
-import ProgressBar from '@ui/Progress/Progress';
-import PenIcon from '@ui/SVG/PenIcon';
-import PeopleIcon from '@ui/SVG/PeopleIcon';
-import CommentsIcon from '@ui/SVG/CommentsIcon';
-import NotificationIcon from '@ui/SVG/Notification';
+import { getProjectStats } from 'root/utils/comps/project';
+import ProgressBar from 'ui/Progress/Progress';
+import PenIcon from 'ui/SVG/PenIcon';
+import PeopleIcon from 'ui/SVG/PeopleIcon';
+import CommentsIcon from 'ui/SVG/CommentsIcon';
+import NotificationIcon from 'ui/SVG/Notification';
 
 const ProjectCardsItem = ({ project }) => {
   const { members, progress, comments } = getProjectStats(project);

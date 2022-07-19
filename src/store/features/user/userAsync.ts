@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { dispatchType } from '@hooks/useStore';
+import { dispatchType } from 'hooks/useStore';
 import { UserData, UserStack, UserProject, UserTask, UserJob, UserDao } from './userTypes';
 import { createAsyncThunk } from '@reduxjs/toolkit';
 

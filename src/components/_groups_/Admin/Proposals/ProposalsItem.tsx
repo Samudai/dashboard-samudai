@@ -1,7 +1,7 @@
 import React from 'react';
 import clsx from 'clsx';
-import ArrowDownIcon from '@ui/SVG/ArrowDownIcon';
-import Progress from '@ui/Progress/Progress';
+import ArrowDownIcon from 'ui/SVG/ArrowDownIcon';
+import Progress from 'ui/Progress/Progress';
 
 const ProposalsItem = ({ idx, img, action, votesFor, votesAgainst, status }: any) => {
   return (

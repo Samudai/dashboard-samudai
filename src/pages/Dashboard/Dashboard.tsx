@@ -1,15 +1,15 @@
 import React from 'react';
-import UserProfile from '@components/UserProfile/UserProfile';
-import Header from '@components/Header/Header';
-import EarnedBadges from '@components/_groups_/Dashboard/EarnedBadges/EarnedBadges';
-import Porfolio from '@components/_groups_/Dashboard/Porfolio/Porfolio';
-import Skills from '@components/_groups_/Dashboard/Skills/Skills';
-import Bounty from '@components/_groups_/Dashboard/Bounty/Bounty';
-import ActiveProjects from '@components/_groups_/Dashboard/ActiveProjects/ActiveProjects';
-import Tasks from '@components/_groups_/Dashboard/Tasks/Tasks';
-import Schedule from '@components/_groups_/Dashboard/Schedule/Schedule';
-import SavedJobs from '@components/_groups_/Dashboard/SavedJobs/SavedJobs';
-import FavoriteDao from '@components/_groups_/Dashboard/FavoriteDao/FavoriteDao';
+import UserProfile from 'components/UserProfile/UserProfile';
+import Header from 'components/Header/Header';
+import EarnedBadges from 'components/_groups_/Dashboard/EarnedBadges/EarnedBadges';
+import Porfolio from 'components/_groups_/Dashboard/Porfolio/Porfolio';
+import Skills from 'components/_groups_/Dashboard/Skills/Skills';
+import Bounty from 'components/_groups_/Dashboard/Bounty/Bounty';
+import ActiveProjects from 'components/_groups_/Dashboard/ActiveProjects/ActiveProjects';
+import Tasks from 'components/_groups_/Dashboard/Tasks/Tasks';
+import Schedule from 'components/_groups_/Dashboard/Schedule/Schedule';
+import SavedJobs from 'components/_groups_/Dashboard/SavedJobs/SavedJobs';
+import FavoriteDao from 'components/_groups_/Dashboard/FavoriteDao/FavoriteDao';
 import './Dashboard.scss';
 
 const Dashboard = () => {

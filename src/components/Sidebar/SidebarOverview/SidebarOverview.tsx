@@ -1,9 +1,9 @@
 import React from 'react';
-import { useTypedDispatch } from '@hooks/useStore';
-import { toggleSidebar } from '@/store/features/app/appSlice';
-import SidebarIcons from '@ui/SVG/sidebar';
-import routes from '@/router/routes';
-import RouteLink from '@ui/RouteLink';
+import { useTypedDispatch } from 'hooks/useStore';
+import { toggleSidebar } from 'root/store/features/app/appSlice';
+import SidebarIcons from 'ui/SVG/sidebar';
+import routes from 'root/router/routes';
+import RouteLink from 'ui/RouteLink';
 import './SidebarOverview.scss';
 
 const SidebarOverview = () => {

@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
-import Block from '@components/Block/Block';
-import Button from '@ui/Button/Button';
-import PlusIcon from '@ui/SVG/PlusIcon';
+import Block from 'components/Block/Block';
+import Button from 'ui/Button/Button';
+import PlusIcon from 'ui/SVG/PlusIcon';
 import ProposalsItem from './ProposalsItem';
 import './Proposals.scss';
 

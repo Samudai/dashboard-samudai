@@ -1,13 +1,13 @@
 import React from 'react';
 import clsx from 'clsx';
-import { getProjectStats } from '@/utils/comps/project';
+import { getProjectStats } from 'root/utils/comps/project';
 import { NavLink } from 'react-router-dom';
-import Members from '@ui/Members/Members';
-import TimerIcon from '@ui/SVG/TimerIcon';
-import MarkIcon from '@ui/SVG/MarkIcon';
+import Members from 'ui/Members/Members';
+import TimerIcon from 'ui/SVG/TimerIcon';
+import MarkIcon from 'ui/SVG/MarkIcon';
 import moment from 'moment';
 import './RenderBlockSummury.scss';
-import routes from '@/router/routes';
+import routes from 'root/router/routes';
 
 const RenderBlockSummury = ({ cols, project, isOver }) => {
   const width = cols * 100 + '%';

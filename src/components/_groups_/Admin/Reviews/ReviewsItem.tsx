@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router-dom';
-import { formatOverflowText } from '@/utils/format';
-import Rating from '@ui/Rating/Rating';
+import { formatOverflowText } from 'root/utils/format';
+import Rating from 'ui/Rating/Rating';
 
 const ReviewsItem: React.FC<any> = ({ idx, img, name, rating, text }) => {
   return (

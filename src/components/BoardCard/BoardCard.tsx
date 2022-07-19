@@ -1,10 +1,10 @@
 import React from 'react';
 import clsx from 'clsx';
-import DotsIcon from '@ui/SVG/DotsIcon';
-import AttachmentIcon from '@ui/SVG/AttachmentIcon';
-import CommentsIcon from '@ui/SVG/CommentsIcon';
-import Members from '@ui/Members/Members';
-import { Task } from '@store/features/projects/projectsTypes';
+import DotsIcon from 'ui/SVG/DotsIcon';
+import AttachmentIcon from 'ui/SVG/AttachmentIcon';
+import CommentsIcon from 'ui/SVG/CommentsIcon';
+import Members from 'ui/Members/Members';
+import { Task } from 'store/features/projects/projectsTypes';
 import './BoardCard.scss';
 import { Draggable } from 'react-beautiful-dnd';
 

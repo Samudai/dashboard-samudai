@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react';
 import { Swiper, SwiperProps, SwiperSlide } from 'swiper/react';
 import SwiperCore from 'swiper';
 import axios from 'axios';
-import Block from '@components/Block/Block';
+import Block from 'components/Block/Block';
 import ContributorProfilesSlide from './ContributorProfilesSlide';
-import NavButton from '@ui/NavButton/NavButton';
+import NavButton from 'ui/NavButton/NavButton';
 import './ContributorProfiles.scss';
 
 const ContributorProfiles: React.FC = () => {

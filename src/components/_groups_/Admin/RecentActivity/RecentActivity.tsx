@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
-import Block from '@components/Block/Block';
+import Block from 'components/Block/Block';
 import RecentActivityItem from './RecentActivityItem';
 import './RecentActivity.scss';
 

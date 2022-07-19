@@ -1,14 +1,14 @@
 import clsx from 'clsx';
 import { useEffect } from 'react';
 import { CSSTransition } from 'react-transition-group';
-import { useTypedDispatch, useTypedSelector } from '@hooks/useStore';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import {
   selectAdminWidgets,
   toggleWidget,
-} from '@store/features/adminLayout/adminLayout';
-import { selectPopups, toggleAddWidget } from '@/store/features/popup/popupSlice';
-import { getPopupLayoutWidgets } from '@/layouts/admin/utils';
-import Switch from '@ui/Switch/Switch';
+} from 'store/features/adminLayout/adminLayout';
+import { selectPopups, toggleAddWidget } from 'root/store/features/popup/popupSlice';
+import { getPopupLayoutWidgets } from 'root/layouts/admin/utils';
+import Switch from 'ui/Switch/Switch';
 import './AddWidget.scss';
 
 interface AddWidgetProps {

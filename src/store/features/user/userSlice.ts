@@ -8,7 +8,7 @@ import {
   fetchJobs,
   fetchDaos,
 } from './userAsync';
-import { RootState } from '@store/store';
+import { RootState } from 'store/store';
 
 const initialState = {
   data: null,

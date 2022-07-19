@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import ArrowLeft from '@ui/SVG/ArrowLeft';
+import ArrowLeft from 'ui/SVG/ArrowLeft';
 import './NavButton.scss';
 
 type NavButtonProps = {

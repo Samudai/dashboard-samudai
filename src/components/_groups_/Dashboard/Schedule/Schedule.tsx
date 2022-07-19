@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import moment, { Moment } from 'moment';
-import Block from '@components/Block/Block';
-import MeetingCalendar from '@components/MeetingCalendar/MeetingCalendar';
+import Block from 'components/Block/Block';
+import MeetingCalendar from 'components/MeetingCalendar/MeetingCalendar';
 import './Schedule.scss';
 import axios from 'axios';
 

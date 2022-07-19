@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import clsx from 'clsx';
 import axios from 'axios';
 import { ProjectStatuses } from './types';
-import Block from '@components/Block/Block';
+import Block from 'components/Block/Block';
 import ProjectsItem from './ProjectsItem';
 import './Projects.scss';
 

@@ -1,4 +1,4 @@
-import { formatOverflowText } from '@/utils/format';
+import { formatOverflowText } from 'root/utils/format';
 
 const BlogsItem = ({ idx, img, title, text }: any) => {
   return (

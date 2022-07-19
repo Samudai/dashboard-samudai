@@ -21,16 +21,16 @@
     "jsx": "react-jsx",
     "baseUrl": "./src",
     "paths": {
-      "@components/*": ["components/*"],
-      "@images/*": ["assets/images/*"],
-      "@fonts/*": ["assets/fonts/*"],
-      "@media/*": ["assets/media/*"],
-      "@hooks/*": ["hooks/*"],
-      "@pages/*": ["pages/*"],
-      "@styles/*": ["scss/*"],
-      "@store/*": ["store/*"],
-      "@ui/*": ["UI/*"],
-      "@/*": ["./*"],
+      "components/*": ["components/*"],
+      "images/*": ["assets/images/*"],
+      "fonts/*": ["assets/fonts/*"],
+      "media/*": ["assets/media/*"],
+      "hooks/*": ["hooks/*"],
+      "pages/*": ["pages/*"],
+      "styles/*": ["scss/*"],
+      "store/*": ["store/*"],
+      "ui/*": ["UI/*"],
+      "root/*": ["./*"],
     }
   }
 }

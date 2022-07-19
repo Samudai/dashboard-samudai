@@ -1,4 +1,4 @@
-import PenIcon from '@ui/SVG/PenIcon';
+import PenIcon from 'ui/SVG/PenIcon';
 
 const ActiveProjectsCard: React.FC<any> = ({ card, name, tasks, hours }) => {
   return (

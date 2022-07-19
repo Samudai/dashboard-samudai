@@ -2,12 +2,12 @@ import React, { useEffect, useState } from 'react';
 import clsx from 'clsx';
 import axios from 'axios';
 import { MembersFetchData, MembersProps } from '../types';
-import Button from '@ui/Button/Button';
-import Members from '@ui/Members/Members';
-import Search from '@ui/Search/Search';
-import PlusIcon from '@ui/SVG/PlusIcon';
-import MarkIcon from '@ui/SVG/MarkIcon';
-import useDelayedSearch from '@hooks/useDelayedSearch';
+import Button from 'ui/Button/Button';
+import Members from 'ui/Members/Members';
+import Search from 'ui/Search/Search';
+import PlusIcon from 'ui/SVG/PlusIcon';
+import MarkIcon from 'ui/SVG/MarkIcon';
+import useDelayedSearch from 'hooks/useDelayedSearch';
 import './MembersList.scss';
 
 const MembersList: React.FC<MembersProps> = ({ members, setMembers }) => {

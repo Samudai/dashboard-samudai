@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import moment, { Moment } from 'moment';
 import axios from 'axios';
-import Block from '@components/Block/Block';
-import MeetingCalendar from '@components/MeetingCalendar/MeetingCalendar';
+import Block from 'components/Block/Block';
+import MeetingCalendar from 'components/MeetingCalendar/MeetingCalendar';
 import './BlockCalendar.scss';
 
 const BlockCalendar: React.FC = () => {

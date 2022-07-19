@@ -1,6 +1,6 @@
-import RoundBorder from '@ui/RoundBorder/RoundBorder';
-import AttachmentIcon from '@ui/SVG/AttachmentIcon';
-import CommentsIcon from '@ui/SVG/CommentsIcon';
+import RoundBorder from 'ui/RoundBorder/RoundBorder';
+import AttachmentIcon from 'ui/SVG/AttachmentIcon';
+import CommentsIcon from 'ui/SVG/CommentsIcon';
 import clsx from 'clsx';
 import './AcitivityTask.scss';
 

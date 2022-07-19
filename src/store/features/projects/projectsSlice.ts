@@ -1,4 +1,4 @@
-import { RootState } from '@store/store';
+import { RootState } from 'store/store';
 import { Project } from './projectsTypes';
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { fetchProjects } from './projectsAsync';

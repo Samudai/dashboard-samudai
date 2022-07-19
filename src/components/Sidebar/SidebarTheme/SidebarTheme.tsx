@@ -1,10 +1,10 @@
 import React from 'react';
-import { useTypedDispatch, useTypedSelector } from '@hooks/useStore';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import clsx from 'clsx';
-import Moon from '@ui/SVG/Moon';
-import Sun from '@ui/SVG/Sun';
-import themes from '@/Themes';
-import { changeTheme, selectApp } from '@/store/features/app/appSlice';
+import Moon from 'ui/SVG/Moon';
+import Sun from 'ui/SVG/Sun';
+import themes from 'root/Themes';
+import { changeTheme, selectApp } from 'root/store/features/app/appSlice';
 import './SidebarTheme.scss';
 
 

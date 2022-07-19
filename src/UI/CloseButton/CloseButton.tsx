@@ -1,4 +1,4 @@
-import CloseIcon from '@ui/SVG/CloseIcon';
+import CloseIcon from 'ui/SVG/CloseIcon';
 import clsx from 'clsx';
 import './CloseButton.scss';
 

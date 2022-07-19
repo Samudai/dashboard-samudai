@@ -1,8 +1,8 @@
 import React from 'react';
 import clsx from 'clsx';
-import { WidgetData } from '@/layouts/admin/types';
+import { WidgetData } from 'root/layouts/admin/types';
 import { AdminDraggableProps, DragClasses } from './types';
-import Block from '@components/Block/Block';
+import Block from 'components/Block/Block';
 import './AdminDraggable.scss';
 
 const AdminDraggable: React.FC<AdminDraggableProps> = ({

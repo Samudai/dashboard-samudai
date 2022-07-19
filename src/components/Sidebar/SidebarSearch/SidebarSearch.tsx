@@ -1,6 +1,6 @@
 import React from 'react';
 import clsx from 'clsx';
-import Magnifier from '@ui/SVG/Magnifier';
+import Magnifier from 'ui/SVG/Magnifier';
 import './SidebarSearch.scss';
 
 type SidebarSearchProps = React.InputHTMLAttributes<HTMLInputElement> & {

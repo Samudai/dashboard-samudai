@@ -1,11 +1,11 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import Button from '@ui/Button/Button';
-import PlusIcon from '@ui/SVG/PlusIcon';
+import Button from 'ui/Button/Button';
+import PlusIcon from 'ui/SVG/PlusIcon';
 import ProjectCardsItem from './ProjectCardsItem';
 import './ProjectCards.scss';
-import { useTypedDispatch } from '@hooks/useStore';
-import { toggleNewProject } from '@store/features/popup/popupSlice';
+import { useTypedDispatch } from 'hooks/useStore';
+import { toggleNewProject } from 'store/features/popup/popupSlice';
 
 const ProjectCards = ({ projects }) => {
   const dispatch = useTypedDispatch();

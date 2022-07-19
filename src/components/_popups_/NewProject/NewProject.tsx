@@ -1,6 +1,6 @@
 import React from 'react';
-import { useTypedDispatch, useTypedSelector } from '@hooks/useStore';
-import { selectPopups, toggleNewProject } from '@store/features/popup/popupSlice';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import { selectPopups, toggleNewProject } from 'store/features/popup/popupSlice';
 import Popup from '../Popup/Popup';
 import PopupWrapper from '../PopupWrapper/PopupWrapper';
 import NewProjectHead from './elements/Head';

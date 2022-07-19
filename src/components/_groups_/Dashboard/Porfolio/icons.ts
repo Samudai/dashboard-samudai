@@ -1,4 +1,4 @@
-import SocialIcons from '@ui/SVG/socials';
+import SocialIcons from 'ui/SVG/socials';
 
 interface IconsType {
   [key: string]: (props: React.SVGProps<SVGSVGElement>) => JSX.Element;
