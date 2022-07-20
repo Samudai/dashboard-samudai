@@ -5,6 +5,12 @@
   padding: 22px 30px;
   padding-right: 21px;
 }
+.cb-profiles__controls {
+  display: flex;
+  button + button {
+    margin-left: 8px;
+  }
+}
 .cb-profiles__slider {
   display: flex;
   align-items: center;
@@ -12,12 +18,13 @@
   margin-top: 28px;
 }
 .cb-profiles__swiper {
-  margin-left: -12px;
+  margin: 0 -12px;
 }
 .cb-profiles__swiper-slide {
   padding: 0 12px;
 }
 .cb-profiles__swiper-next {
+
 }
 
 // Slide

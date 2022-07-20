@@ -1,0 +1,14 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+.textarea {
+  outline: none;
+  background: none;
+  overflow: hidden;
+  resize: none;
+  border: none;
+  width: 100%;
+
+  font: 400 14px/1.25 $lato;
+  color: $clr-gray-dark;
+}

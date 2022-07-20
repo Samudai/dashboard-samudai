@@ -37,14 +37,14 @@ const ProposalsItem = ({
       <div className="proposals-item__col proposals-item__col-status">
         <div className={clsx('proposals-item__status', status)}>{status}</div>
       </div>
-      <div className="proposals-item__col proposals-item__col-controls">
+      {/* <div className="proposals-item__col proposals-item__col-controls">
         <button className="proposals-item__btn">
           <ArrowDownIcon />
         </button>
         <button className="proposals-item__btn">
           <ArrowDownIcon />
         </button>
-      </div>
+      </div> */}
     </li>
   );
 };

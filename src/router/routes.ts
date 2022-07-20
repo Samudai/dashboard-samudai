@@ -2,7 +2,7 @@ enum routes {
   login           = '/login',
   projectSummary  = '/projects',
   projectBoard    = '/projects/:id',
-  dashboard       = '/dashboard',
+  dashboardAdmin  = '/dashboard/admin',
   daoActivity     = '/dashboard/dao1-activity',
   jobsBoard       = '/jobs-board',
   rewards         = '/rewards',

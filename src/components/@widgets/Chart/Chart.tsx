@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import Line from './components/Line';
-import { chartPeriod, chartTabs } from './components/settings';
+import Line from './elements/Line';
+import { chartPeriod, chartTabs } from './elements/settings';
 import axios from 'axios';
 import {
   CategoryScale,

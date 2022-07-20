@@ -2,13 +2,21 @@
 @import 'styles/vars.scss';
 
 .about-dao {
-  padding: 30px 31px 45px;
+  padding: 30px 31px 35px;
   border-radius: 25px;
 }
 .about-dao__content{
   margin-top: 28px;
+  overflow: visible;
 }
-.about-dao__text {
-  font: 400 14px/1.25 $lato;
-  color: $clr-gray-dark;
+.about-dao__wrapper {
+  margin: -10px -5px 0;
+  padding: 5px;
+  border: 2px solid transparent;
+  transition: $app-transition;
+
+  &.editable {
+    border-radius: 10px;
+    border-color: rgb(55, 55, 55);
+  }
 }

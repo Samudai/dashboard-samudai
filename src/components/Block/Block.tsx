@@ -1,56 +1,42 @@
-import React, { useState, useEffect, useRef } from 'react';
-import clsx from 'clsx';
-import Header from './comps/BlockHeader';
-import Title from './comps/BlockTitle';
+import React, { useEffect } from 'react';
 import Detail from './comps/BlockDetail';
-import Scrollable from './comps/BlockScrollable';
 import DragButton from './comps/BlockDragButton';
-import { createResizer } from 'utils/device/resizer';
+import Header from './comps/BlockHeader';
+import Scrollable from './comps/BlockScrollable';
+import Title from './comps/BlockTitle';
+import clsx from 'clsx';
+import { useResize } from 'hooks/useResize';
 import { getMediaClasses } from 'utils/breakpoint/getMediaClasses';
 import { BlockProps } from './types';
 import './Block.scss';
 
 const Block = React.forwardRef<HTMLDivElement, BlockProps>(
   ({ className, media, additionalClass, children, ...props }, ref) => {
-    const blockRef = useRef<HTMLDivElement>(null);
-    const [mediaClasses, setMediaClasses] = useState<string | null>(null);
-
-    const onResize = (width: number) => {
-      if (media) {
-        const cls = getMediaClasses(media, width);
-        if (cls !== mediaClasses) {
-          setMediaClasses(cls);
-        }
-      }
-    };
+    const { elementRef, contentSize } = useResize<HTMLDivElement>();
+    const mediaClasses = getMediaClasses(media || {}, contentSize.width);
 
     useEffect(() => {
-      if (ref && blockRef.current) {
-        if (typeof ref === 'function') {
-          ref(blockRef.current);
-        } else {
-          ref.current = blockRef.current;
-        }
+      if (ref && typeof ref === 'object') {
+        ref.current = elementRef.current;
       }
-    }, [blockRef.current]);
-
-    useEffect(() => {
-      if (!media || !blockRef.current) return;
-      const resizeObserver = createResizer(onResize);
-      resizeObserver.observe(blockRef.current);
-      return () => resizeObserver.disconnect();
-    }, [media, mediaClasses]);
+    }, [elementRef.current]);
 
     return (
       <div
         {...props}
-        ref={blockRef}
+        ref={elementRef}
         className={clsx('block', className, additionalClass, mediaClasses)}
       >
         {children}
       </div>
     );
-  },
+  }
 );
 
-export default Object.assign(Block, { Title, Header, Detail, Scrollable, DragButton });
+export default Object.assign(Block, {
+  Title,
+  Header,
+  Detail,
+  Scrollable,
+  DragButton,
+});

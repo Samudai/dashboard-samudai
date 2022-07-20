@@ -1,19 +1,19 @@
-import { CSSProperties } from "react";
-
-export function css(element: HTMLElement, styles: CSSProperties) {
+export function css(
+  element: HTMLElement,
+  styles: Partial<CSSStyleDeclaration>
+) {
   Object.assign(element.style, styles);
 }
 
 export const toggleScroll = (bool: boolean) => {
-  css(document.body, { overflow: "", paddingRight: "" });
+  css(document.body, { overflow: '', paddingRight: '' });
 
   if (bool) {
     let paddingRight =
-      window.innerWidth -
-      document.body.getBoundingClientRect().width + "px";
+      window.innerWidth - document.body.getBoundingClientRect().width + 'px';
     css(document.body, {
       overflow: 'hidden',
       paddingRight,
     });
-  } 
+  }
 };

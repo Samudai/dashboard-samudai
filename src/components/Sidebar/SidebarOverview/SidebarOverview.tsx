@@ -16,7 +16,7 @@ const SidebarOverview = () => {
       <nav className="sidebar-overview__nav">
         <RouteLink
           onClick={onClick}
-          to={routes.dashboard}
+          to={routes.dashboardAdmin}
           icon={SidebarIcons.Dashboard}
           title="Dashboard"
         />

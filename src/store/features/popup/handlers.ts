@@ -1,10 +1,13 @@
-import { popupStateType } from "./reducers";
+import { popupStateType } from './reducers';
 
 export const getStatusPopup = (state: popupStateType) => {
-  for (let popup of Object.values(state)) {
-    if (popup) {
+  const excludes = [
+    'isAddWidget'
+  ];
+  for (let [name, value] of Object.entries(state)) {
+    if (!excludes.includes(name) && value) {
       return true;
     }
   }
   return false;
-}
+};
