@@ -1,0 +1,10 @@
+.root {
+  margin-top: 32px;
+  span {
+    height: 72px;
+    border-radius: 12px;
+    + span {
+      margin-top: 16px;
+    }
+  }
+}

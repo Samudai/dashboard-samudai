@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
+import ProposalsSkeleton from './elements/ProposalsSkeleton';
 import axios from 'axios';
+import useRequest from 'hooks/useRequest';
 import Block from 'components/Block/Block';
 import Button from 'ui/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';
@@ -8,14 +10,14 @@ import './Proposals.scss';
 
 const Proposals: React.FC = () => {
   const [data, setData] = useState<any[]>([]);
-
-  const fetchProposals = async () => {
+  const [fetchData, loading] = useRequest(async function () {
+    await new Promise((res) => {});
     const { data } = await axios.get('/mockup/proposals.json');
     setData(data);
-  };
+  });
 
   useEffect(() => {
-    fetchProposals();
+    fetchData();
   }, []);
 
   return (
@@ -27,8 +29,12 @@ const Proposals: React.FC = () => {
           Add new
         </Button>
       </Block.Header>
-      <Block.Scrollable className="proposals__list" component="ul">
-        {data.map(ProposalsItem)}
+      <Block.Scrollable>
+        {loading ? (
+          <ProposalsSkeleton />
+        ) : (
+          <ul className="proposals__list">{data.map(ProposalsItem)}</ul>
+        )}
       </Block.Scrollable>
     </Block>
   );

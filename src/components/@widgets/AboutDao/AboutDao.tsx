@@ -1,20 +1,20 @@
 import React, { useEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
+import useRequest from 'hooks/useRequest';
 import { Block } from 'components';
 import TextArea from 'ui/TextArea/TextArea';
-import AboutDaoSkeleton from './AdoutDaoSkeleton';
+import AboutDaoSkeleton from './elements/AboutDaoSkeleton';
 import data from './data';
 import './AboutDao.scss';
-import useRequest from 'hooks/useRequest';
-import { delay } from 'utils/dev';
 
 const AboutDao: React.FC = () => {
   const ref = useRef<HTMLTextAreaElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
-  const [text, setText] = useState<string>("");
-  const [value, setValue] = useState<string>("");
+  const [text, setText] = useState<string>('');
+  const [value, setValue] = useState<string>('');
   const [isEditable, setEditable] = useState<boolean>(false);
-  const [fetchData, loading] = useRequest(async function() {
+  const [fetchData, loading] = useRequest(async function () {
+    await new Promise(res => {});
     setText(data);
     setValue(data);
   });

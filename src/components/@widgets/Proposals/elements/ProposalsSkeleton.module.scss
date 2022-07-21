@@ -1,0 +1,37 @@
+.img {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  max-width: 34px;
+  border-radius: 50%;
+}
+.title-container {
+  flex-grow: 1;
+  padding-left: 16px;
+}
+.title {
+  max-width: 160px;
+  height: 14px;
+  border-radius: 10px;
+}
+.subtitle {
+  margin-top: 5px;
+  max-width: 100px;
+}
+.line,
+.text {
+  height: 11px;
+  border-radius: 8px;
+}
+.line {
+  max-width: 120px;
+}
+.text {
+  max-width: 100px;
+  margin-top: 8px;
+}
+.status {
+  max-width: 90px;
+  height: 30px;
+  border-radius: 20px;
+}

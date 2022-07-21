@@ -1,7 +1,9 @@
 @import 'styles/mixins.scss';
 @import 'styles/vars.scss';
 
-// Pagination
+/* 
+  Pagination 
+*/
 .pagination {
   display: flex;
   align-items: center;
@@ -29,7 +31,9 @@
     }
   }
 }
-// Scrollbar
+/* 
+   Scrollbar 
+*/
 .custom-scrollbar {
   &::-webkit-scrollbar {
     width: 8px;

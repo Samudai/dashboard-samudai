@@ -1,0 +1,48 @@
+.overall {
+  margin-top: 19px;
+  max-width: 96px;
+  height: 18px;
+  border-radius: 10px;
+}
+.number,
+.rating,
+.votes {
+  height: 18px;
+  border-radius: 10px;
+  width: 100%;
+}
+.number {
+  max-width: 30px;
+  + .rating {
+    margin-left: 10px;
+  }
+}
+.rating {
+  max-width: 74px;
+}
+.votes {
+  max-width: 63px;
+  margin-left: 10px;
+}
+.user {
+  flex-shrink: 0;
+  min-width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.name {
+  max-width: 155px;
+  margin-top: 5px;
+  height: 14px;
+  border-radius: 10px;
+
+  + .rating {
+    margin-top: 6px;
+    height: 14px;
+  }
+}
+.message {
+  margin-top: 16px;
+  border-radius: 0 15px 15px 15px;
+  height: 77px;
+}

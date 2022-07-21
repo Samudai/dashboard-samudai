@@ -1,11 +1,8 @@
 {
   "compilerOptions": {
     "target": "es5",
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "esnext"
-    ],
+    "plugins": [{ "name": "typescript-plugin-css-modules" }],
+    "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "skipLibCheck": true,
     "esModuleInterop": true,
@@ -31,7 +28,7 @@
       "store/*": ["store/*"],
       "ui/*": ["UI/*"],
       "utils/*": ["utils/*"],
-      "root/*": ["./*"],
+      "root/*": ["./*"]
     }
   }
 }

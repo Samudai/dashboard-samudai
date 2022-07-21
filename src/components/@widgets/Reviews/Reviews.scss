@@ -70,6 +70,7 @@
 }
 .reviews-item__content {
   padding-left: 16px;
+  flex-grow: 1;
 }
 .reviews-item__name {
   font: 600 16px/1.25 $lato;

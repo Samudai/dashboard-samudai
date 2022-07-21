@@ -1,0 +1,18 @@
+.root {
+  span {
+    height: 11px;
+    border-radius: 12px;
+
+    &:nth-child(2) {
+      width: 93.3%;
+    }
+
+    &:last-child {
+      width: 81.6%;
+    }
+
+    + span {
+      margin-top: 12px;
+    }
+  }
+}
