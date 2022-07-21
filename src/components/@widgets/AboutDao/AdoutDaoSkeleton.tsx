@@ -13,10 +13,10 @@ const AdoutDaoSkeleton: React.FC = (props) => (
     preserveAspectRatio="none"
     {...props}
   >
-    <rect x="0" y="0" rx="5" ry="5" width="300" height="9" />
-    <rect x="0" y="18" rx="5" ry="5" width="280" height="9" />
-    <rect x="0" y="36" rx="5" ry="5" width="300" height="9" />
-    <rect x="0" y="54" rx="5" ry="5" width="245" height="9" />
+    <rect x="0" y="0" rx="5" ry="5" width="100%" height="9" />
+    <rect x="0" y="18" rx="5" ry="5" width="93.3%" height="9" />
+    <rect x="0" y="36" rx="5" ry="5" width="100%" height="9" />
+    <rect x="0" y="54" rx="5" ry="5" width="81.6%" height="9" />
   </ContentLoader>
 );
 

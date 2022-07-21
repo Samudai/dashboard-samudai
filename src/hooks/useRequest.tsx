@@ -1,0 +1,23 @@
+import { useCallback, useState } from 'react';
+
+type useRequestPropsCallback<T = any> = (payload: T) => Promise<any>;
+type useRequestOutput<T> = [useRequestPropsCallback<T>, boolean];
+
+function useRequest<T = void>(
+  callback: useRequestPropsCallback<T>
+): useRequestOutput<T> {
+  const [loading, setLoading] = useState<boolean>(false);
+
+  const callbackFunction = useCallback(
+    async (payload: T) => {
+      setLoading(true);
+      await callback(payload);
+      setLoading(false);
+    },
+    [callback]
+  );
+
+  return [callbackFunction, loading];
+}
+
+export default useRequest;

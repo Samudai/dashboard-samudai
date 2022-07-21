@@ -5,13 +5,19 @@ import TextArea from 'ui/TextArea/TextArea';
 import AboutDaoSkeleton from './AdoutDaoSkeleton';
 import data from './data';
 import './AboutDao.scss';
+import useRequest from 'hooks/useRequest';
+import { delay } from 'utils/dev';
 
 const AboutDao: React.FC = () => {
   const ref = useRef<HTMLTextAreaElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
-  const [text, setText] = useState<string | null>(null);
-  const [value, setValue] = useState<string | null>(null);
+  const [text, setText] = useState<string>("");
+  const [value, setValue] = useState<string>("");
   const [isEditable, setEditable] = useState<boolean>(false);
+  const [fetchData, loading] = useRequest(async function() {
+    setText(data);
+    setValue(data);
+  });
 
   const onChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setValue(e.target.value);
@@ -42,10 +48,7 @@ const AboutDao: React.FC = () => {
   }, [isEditable, value]);
 
   useEffect(() => {
-    setTimeout(() => {
-      setText(data);
-      setValue(data);
-    }, 2000);
+    fetchData();
   }, []);
 
   return (
@@ -54,7 +57,7 @@ const AboutDao: React.FC = () => {
         <Block.Title>About DAO</Block.Title>
       </Block.Header>
       <Block.Scrollable className="about-dao__content">
-        {value === null ? (
+        {loading ? (
           <AboutDaoSkeleton />
         ) : (
           <div

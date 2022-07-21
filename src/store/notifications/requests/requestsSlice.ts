@@ -31,6 +31,7 @@ export const requestsSlice = createSlice({
     });
   },
 });
+
 export const selectNotificationRequest = (state: RootState) => state.notifications.requests;
 export const { clearRequestsData } = requestsSlice.actions;
 export default requestsSlice.reducer;
