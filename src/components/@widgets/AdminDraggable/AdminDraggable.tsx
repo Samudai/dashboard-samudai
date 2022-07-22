@@ -1,7 +1,7 @@
 import React from 'react';
 import clsx from 'clsx';
 import { WidgetData } from 'root/layouts/admin/types';
-import Block from 'components/Block/Block';
+import { Block } from 'components';
 import { AdminDraggableProps, DragClasses } from './types';
 import './AdminDraggable.scss';
 

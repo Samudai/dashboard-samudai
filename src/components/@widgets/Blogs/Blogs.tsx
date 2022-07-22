@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import BlogsSkeleton from './elements/BlogsSkeleton';
 import axios from 'axios';
 import useRequest from 'hooks/useRequest';
-import { Block, SkeletonContainer } from 'components';
+import { Block, Skeleton } from 'components';
 import BlogsItem from './BlogsItem';
 import './Blogs.scss';
 
@@ -24,14 +24,14 @@ const Blogs: React.FC = (props = {}) => {
         <Block.Title>Websites / Blogs</Block.Title>
       </Block.Header>
       <Block.Scrollable>
-        <SkeletonContainer
+        <Skeleton
           className="blogs__list"
           component="ul"
           loading={loading}
           skeleton={<BlogsSkeleton />}
         >
           {data.map(BlogsItem)}
-        </SkeletonContainer>
+        </Skeleton>
       </Block.Scrollable>
     </Block>
   );

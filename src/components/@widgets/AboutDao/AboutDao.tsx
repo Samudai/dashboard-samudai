@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import AboutDaoSkeleton from './elements/AboutDaoSkeleton';
 import clsx from 'clsx';
 import useRequest from 'hooks/useRequest';
-import { Block, SkeletonContainer } from 'components';
+import { Block, Skeleton } from 'components';
 import TextArea from 'ui/TextArea/TextArea';
 import data from './data';
 import './AboutDao.scss';
@@ -57,7 +57,7 @@ const AboutDao: React.FC = () => {
         <Block.Title>About DAO</Block.Title>
       </Block.Header>
       <Block.Scrollable>
-        <SkeletonContainer
+        <Skeleton
           className="about-dao__content"
           loading={loading}
           skeleton={<AboutDaoSkeleton />}
@@ -75,7 +75,7 @@ const AboutDao: React.FC = () => {
               disabled={!isEditable}
             />
           </div>
-        </SkeletonContainer>
+        </Skeleton>
       </Block.Scrollable>
     </Block>
   );

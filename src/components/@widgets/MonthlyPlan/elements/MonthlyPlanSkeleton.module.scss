@@ -1,15 +1,8 @@
 @import 'styles/mixins.scss';
 @import 'styles/vars.scss';
 
-.root {
-  span:not(.progressbar) {
-    height: $skeleton-text;
-    border-radius: $skeleton-radius;
-  }
-}
 .status {
   max-width: 110px;
-  width: 100%;
 }
 .point {
   &::before {
@@ -17,8 +10,7 @@
   }
 }
 .marker {
-  max-width: $skeleton-text;
-  height: $skeleton-text;
+  max-width: 12px;
   border-radius: 50%;
 }
 .title {

@@ -1,11 +1,13 @@
+import { Skeleton } from 'components';
+import React from 'react';
 import styles from './ExpectedEventsSkeleton.module.scss';
 
 const ExpectedEventsSkeleton: React.FC = () => (
-  <div className={styles.root}>
-    <span></span>
-    <span></span>
-    <span></span>
-  </div>
+  <React.Fragment>
+    <Skeleton.Block className={styles.block} />
+    <Skeleton.Block className={styles.block} />
+    <Skeleton.Block className={styles.block} />
+  </React.Fragment>
 );
 
 export default ExpectedEventsSkeleton;

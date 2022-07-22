@@ -1,19 +1,6 @@
 @import 'styles/mixins.scss';
 @import 'styles/vars.scss';
 
-.root {
-  span:not(.icon) {
-    border-radius: $skeleton-radius;
-    height: $skeleton-text;
-  }
-}
-.icon {
-  flex-shrink: 0;
-  max-width: 44px;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-}
 .title {
   margin-left: 16px;
   flex-grow: 1;

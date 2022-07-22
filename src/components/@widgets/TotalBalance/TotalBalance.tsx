@@ -2,7 +2,7 @@ import TotalBalanceSkeleton from './elements/TotalBalanceSkeleton';
 import { selectUserData } from 'store/features/user/userSlice';
 import useRequest from 'hooks/useRequest';
 import { useTypedSelector } from 'hooks/useStore';
-import { Block, SkeletonContainer } from 'components';
+import { Block, Skeleton } from 'components';
 import './TotalBalance.scss';
 import { useEffect } from 'react';
 
@@ -27,7 +27,7 @@ const TotalBalance: React.FC = (props = {}) => {
         <Block.Title type="h4">Total Balance</Block.Title>
       </Block.Header>
       <Block.Scrollable>
-        <SkeletonContainer
+        <Skeleton
           className="total-balance__content"
           loading={loading}
           skeleton={<TotalBalanceSkeleton />}
@@ -41,7 +41,7 @@ const TotalBalance: React.FC = (props = {}) => {
             </h3>
           </div>
           <div className="total-balance__token">BTC</div>
-        </SkeletonContainer>
+        </Skeleton>
       </Block.Scrollable>
     </Block>
   );

@@ -4,18 +4,6 @@
 $app-transition: .15s ease-in-out;
 $popup-duration: .35s;
 
-// Skeleton
-$skeleton-title: 16px;
-$skeleton-title-m: 14px;
-$skeleton-text: 12px;
-$skeleton-radius: 10px;
-
-@mixin skeletonBtn {
-  width: 105px;
-  height: 34px;
-  border-radius: 20px;  
-}
-
 // Colors
 $app-block-bg-dark: #1F2123;
 

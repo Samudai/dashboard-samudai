@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import RecentActivitySkeleton from './elements/ReactActivitySkeleton';
 import axios from 'axios';
 import useRequest from 'hooks/useRequest';
-import { Block, SkeletonContainer } from 'components';
+import { Block, Skeleton } from 'components';
 import RecentActivityItem from './RecentActivityItem';
 import './RecentActivity.scss';
 
@@ -24,14 +24,14 @@ const RecentActivity: React.FC = (props = {}) => {
         <Block.Title>Recent Activity</Block.Title>
       </Block.Header>
       <Block.Scrollable>
-        <SkeletonContainer
+        <Skeleton
           className="activity__list"
           component="ul"
           loading={loading}
           skeleton={<RecentActivitySkeleton />}
         >
           {data.map(RecentActivityItem)}
-        </SkeletonContainer>
+        </Skeleton>
       </Block.Scrollable>
     </Block>
   );

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Skeleton } from 'components';
 import styles from './ReactActivitySkeleton.module.scss';
 
 const ReactActivitySkeleton: React.FC = () => (
@@ -9,11 +10,11 @@ const ReactActivitySkeleton: React.FC = () => (
           <span></span>
         </div>
         <div className="recent-activity-item__user">
-          <span className={styles.img}></span>
+          <Skeleton.Avatar className={styles.img} />
         </div>
         <div className="recent-activity-item__content">
-          <span className={styles.text}></span>
-          <span className={styles.time}></span>
+          <Skeleton.Text className={styles.text} />
+          <Skeleton.Text className={styles.time} />
         </div>
       </li>
     ))}

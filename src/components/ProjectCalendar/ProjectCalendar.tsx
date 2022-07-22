@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import clsx from 'clsx';
 import moment, { Moment } from 'moment';
 import { getCells } from 'utils/calendar';
-import Block from 'components/Block/Block';
+import { Block } from 'components';
 import NavButton from 'ui/NavButton/NavButton';
 import ProjectCalendarCell from './ProjectCalendarCell';
 import './ProjectCalendar.scss';

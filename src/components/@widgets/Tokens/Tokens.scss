@@ -5,9 +5,12 @@
   padding: 25px 34px 0 29px;
   border-radius: 25px;
 }
-.tokens__list {
+.tokens__content {
   margin-top: 26px;
   max-height: 295px;
+  padding-bottom: 20px;
+}
+.tokens__list {
 }
 
 // Item
@@ -38,13 +41,13 @@
     padding-left: 10px;
   }
   &_price {
-  } 
+  }
   &_amount {
     text-align: center;
-  } 
+  }
   &_total {
     text-align: right;
-  } 
+  }
 }
 .tokens-item.active {
   .tokens-item__col span {

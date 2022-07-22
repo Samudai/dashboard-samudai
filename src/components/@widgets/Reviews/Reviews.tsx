@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import ReviewsSkeleton from './elements/ReviewsSkeleton';
 import axios from 'axios';
 import useRequest from 'hooks/useRequest';
-import { Block, SkeletonContainer } from 'components';
+import { Block, Skeleton } from 'components';
 import Rating from 'ui/Rating/Rating';
 import ReviewsItem from './ReviewsItem';
 import getRating from './getRating';
@@ -27,7 +27,7 @@ const Reviews: React.FC = (props = {}) => {
         <Block.Title>Reviews</Block.Title>
       </Block.Header>
       <Block.Scrollable>
-        <SkeletonContainer loading={loading} skeleton={<ReviewsSkeleton />}>
+        <Skeleton loading={loading} skeleton={<ReviewsSkeleton />}>
           <h4 className="reviews__suptitle">Overall rating</h4>
           <div className="reviews__info">
             <span className="reviews-info__info-average">{averageRating}</span>
@@ -40,7 +40,7 @@ const Reviews: React.FC = (props = {}) => {
             </span>
           </div>
           <ul className="reviews__list">{data.map(ReviewsItem)}</ul>
-        </SkeletonContainer>
+        </Skeleton>
       </Block.Scrollable>
     </Block>
   );

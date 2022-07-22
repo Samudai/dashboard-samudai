@@ -1,7 +1,7 @@
 import { selectNotificationRequest } from 'store/notifications/requests/requestsSlice';
 import { selectNotificationTransaction } from 'store/notifications/transactions/transactionsSlice';
 import { useTypedSelector } from 'hooks/useStore';
-import Block from 'components/Block/Block';
+import { Block } from 'components';
 import NotificationsRequest from './NotificationsRequest';
 import NotificationsTransaction from './NotificationsTransaction';
 import './Notifications.scss';

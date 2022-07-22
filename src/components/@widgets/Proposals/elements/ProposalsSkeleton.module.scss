@@ -2,11 +2,9 @@
 @import 'styles/vars.scss';
 
 .img {
-  flex-shrink: 0;
   width: 34px;
   height: 34px;
   max-width: 34px;
-  border-radius: 50%;
 }
 .title-container {
   flex-grow: 1;
@@ -14,17 +12,11 @@
 }
 .title {
   max-width: 160px;
-  height: $skeleton-title-m;
-  border-radius: $skeleton-radius;
-}
-.subtitle {
-  margin-top: 5px;
-  max-width: 100px;
-}
-.line,
-.text {
-  height: $skeleton-text;
-  border-radius: $skeleton-radius;
+
+  + .title {
+    margin-top: 5px;
+    max-width: 100px;
+  }
 }
 .line {
   max-width: 120px;
@@ -36,5 +28,4 @@
 .status {
   max-width: 90px;
   height: 30px;
-  border-radius: 20px;
 }

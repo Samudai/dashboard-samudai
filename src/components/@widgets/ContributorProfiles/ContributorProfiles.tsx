@@ -4,7 +4,7 @@ import axios from 'axios';
 import { Navigation } from 'swiper';
 import { Swiper, SwiperProps, SwiperSlide } from 'swiper/react';
 import useRequest from 'hooks/useRequest';
-import { Block, SkeletonContainer } from 'components';
+import { Block, Skeleton } from 'components';
 import NavButton from 'ui/NavButton/NavButton';
 import ContributorProfilesSlide from './ContributorProfilesSlide';
 import './ContributorProfiles.scss';
@@ -50,7 +50,7 @@ const ContributorProfiles: React.FC = () => {
         </div>
       </Block.Header>
       <Block.Scrollable>
-        <SkeletonContainer
+        <Skeleton
           className="cb-profiles__slider"
           loading={loading}
           skeleton={<ContributorProfilesSkeleton />}
@@ -62,7 +62,7 @@ const ContributorProfiles: React.FC = () => {
               </SwiperSlide>
             ))}
           </Swiper>
-        </SkeletonContainer>
+        </Skeleton>
       </Block.Scrollable>
     </Block>
   );

@@ -1,4 +1,4 @@
-import Block from 'components/Block/Block';
+import { Block } from 'components';
 import CoinIcon from 'ui/SVG/CoinIcon';
 import ChartIcons from 'ui/SVG/chart';
 import './Bounty.scss';

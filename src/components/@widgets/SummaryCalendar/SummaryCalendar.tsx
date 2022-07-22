@@ -1,6 +1,6 @@
 import { selectProjects } from 'store/features/projects/projectsSlice';
 import { useTypedSelector } from 'hooks/useStore';
-import Block from 'components/Block/Block';
+import { Block } from 'components';
 import ProjectCalendar from 'components/ProjectCalendar/ProjectCalendar';
 import RenderBlockSummury from 'components/ProjectCalendar/render/RenderBlockSummury';
 import './SummaryCalendar.scss';

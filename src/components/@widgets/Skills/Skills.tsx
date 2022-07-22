@@ -1,6 +1,6 @@
 import { selectUserStack } from 'store/features/user/userSlice';
 import { useTypedSelector } from 'hooks/useStore';
-import Block from 'components/Block/Block';
+import { Block } from 'components';
 import PenIcon from 'ui/SVG/PenIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import './Skills.scss';

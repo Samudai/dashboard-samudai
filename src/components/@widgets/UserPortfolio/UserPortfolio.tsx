@@ -1,6 +1,6 @@
 import { selectUserData } from 'store/features/user/userSlice';
 import { useTypedSelector } from 'hooks/useStore';
-import Block from 'components/Block/Block';
+import { Block } from 'components';
 import icons from './icons';
 import './UserPortfolio.scss';
 

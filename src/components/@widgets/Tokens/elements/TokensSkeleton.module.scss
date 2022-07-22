@@ -1,0 +1,12 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+.value {
+  max-width: 70px;
+}
+.center {
+  margin: 0 auto;
+}
+.right {
+  margin-left: auto;
+}

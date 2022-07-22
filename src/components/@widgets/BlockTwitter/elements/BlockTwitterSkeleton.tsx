@@ -1,3 +1,4 @@
+import { Skeleton } from 'components';
 import React from 'react';
 import styles from './BlockTwitterSkeleton.module.scss';
 
@@ -8,32 +9,32 @@ const BlockTwitterSkeleton: React.FC = () => (
           <div className="block-twitter-item__wrapper">
             <header className="block-twitter-item__header">
               <div className="block-twitter-item__img">
-                <span className={styles.img}></span>
+                <Skeleton.Avatar />
               </div>
               <div className="block-twitter-item__user">
                 <h4 className="block-twitter-item__name">
-                  <span className={styles.name}></span>
+                  <Skeleton.Title className={styles.name} />
                 </h4>
-                <span className={styles.id}></span>
+                <Skeleton.Text className={styles.id}/>
               </div>
               <div className="block-twitter-item__socials">
-                <span className={styles.twitter}></span>
+                <Skeleton.Title className={styles.twitter} />
               </div>
             </header>
             <div className="block-twitter-item__content">
-              <span className={styles.text}></span>
-              <span className={styles.text}></span>
+              <Skeleton.Text className={styles.text} />
+              <Skeleton.Text className={styles.text} />
             </div>
             <span className={styles.date}></span>
             <div className="block-twitter-item__info">
               <div className="block-twitter-item__info-item block-twitter-item__info-item_comments">
-                <span className={styles['info-item']}></span>
+                <Skeleton.Title className={styles['info-item']} />
               </div>
               <div className="block-twitter-item__info-item block-twitter-item__info-item_shared">
-                <span className={styles['info-item']}></span>
+                <Skeleton.Title className={styles['info-item']} />
               </div>
               <div className="block-twitter-item__info-item block-twitter-item__info-item_likes">
-                <span className={styles['info-item']}></span>
+                <Skeleton.Title className={styles['info-item']} />
               </div>
             </div>
           </div>

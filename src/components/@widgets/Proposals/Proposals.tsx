@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import ProposalsSkeleton from './elements/ProposalsSkeleton';
 import axios from 'axios';
 import useRequest from 'hooks/useRequest';
-import { Block, SkeletonContainer } from 'components';
+import { Block, Skeleton } from 'components';
 import Button from 'ui/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import ProposalsItem from './ProposalsItem';
@@ -30,14 +30,14 @@ const Proposals: React.FC = () => {
         </Button>
       </Block.Header>
       <Block.Scrollable>
-        <SkeletonContainer
+        <Skeleton
           className="proposals__list"
           component="ul"
           loading={loading}
           skeleton={<ProposalsSkeleton />}
         >
           {data.map(ProposalsItem)}
-        </SkeletonContainer>
+        </Skeleton>
       </Block.Scrollable>
     </Block>
   );

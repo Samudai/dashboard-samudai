@@ -1,4 +1,5 @@
 import React from 'react';
+import { Skeleton } from 'components';
 import styles from './BlogsSkeleton.module.scss';
 
 const BlogsSkeleton: React.FC = (props) => (
@@ -7,11 +8,11 @@ const BlogsSkeleton: React.FC = (props) => (
       <li className="blogs-item" key={id}>
         <div className="blogs-item__anchor">
           <div className="blogs-item__img">
-            <span className={styles.img}></span>
+            <Skeleton.Block className={styles.img} />
           </div>
-          <span className={styles.title}></span>
-          <span className={styles.text}></span>
-          <span className={styles.text}></span>
+          <Skeleton.Title className={styles.title} />
+          <Skeleton.Text className={styles.text} />
+          <Skeleton.Text className={styles.text} />
         </div>
       </li>
     ))}

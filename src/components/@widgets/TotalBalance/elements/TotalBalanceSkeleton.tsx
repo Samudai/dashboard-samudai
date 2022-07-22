@@ -1,18 +1,19 @@
 import React from 'react';
+import { Skeleton } from 'components';
 import styles from './TotalBalanceSkeleton.module.scss';
 
 const TotalBalanceSkeleton: React.FC = () => (
-  <React.Fragment>
-    <div className="total-balance__sum">
+  <div className={styles.root}>
+    <div className=" total-balance__sum">
       <h2 className="total-balance__sum-token">
-        <span className={styles.token}></span>
+        <Skeleton.Block className={styles.token}/>
       </h2>
       <h3 className="total-balance__sum-dollar">
-        <span className={styles.sum}></span>
+        <Skeleton.Title className={styles.sum}/>
       </h3>
     </div>
-    <span className={styles.currency}></span>
-  </React.Fragment>
+        <Skeleton.Button className={styles.currency}/>
+  </div>
 );
 
 export default TotalBalanceSkeleton;

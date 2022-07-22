@@ -1,26 +1,27 @@
 import React from 'react';
+import { Skeleton } from 'components';
 import styles from './ProjectsSkeleton.module.scss';
 
 const ProjectsSkeleton: React.FC = () => (
   <React.Fragment>
     {Array.from({ length: 4 }).map((_, id) => (
-      <li className={`projects-item ${styles.root}`} key={id}>
+      <li className="projects-item" key={id}>
         <div className="projects-item__col projects-item__col_name">
-          <span className={styles.icon}></span>
+          <Skeleton.Avatar />
           <div className={styles.title}>
-            <span className={styles.name}></span>
-            <span className={styles.name}></span>
+            <Skeleton.Text className={styles.name} />
+            <Skeleton.Text className={styles.name} />
           </div>
         </div>
         <div className="projects-item__col projects-item__col_start-date">
-          <span className={styles.time}></span>
+          <Skeleton.Text className={styles.time} />
         </div>
         <div className="projects-item__col projects-item__col_end-date">
-          <span className={styles.time}></span>
+          <Skeleton.Text className={styles.time} />
         </div>
         <div className="projects-item__col projects-item__col_progress">
-          <span className={styles.value}></span>
-          <span className={styles.line}></span>
+          <Skeleton.Text className={styles.value} />
+          <Skeleton.Text className={styles.line} />
         </div>
       </li>
     ))}

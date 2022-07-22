@@ -1,31 +1,8 @@
 @import 'styles/mixins.scss';
 @import 'styles/vars.scss';
 
-.root {
-  span:not(.img, .name, .info-item, .verify, .twitter) {
-    height: $skeleton-text;
-    border-radius: $skeleton-radius;
-  }
-}
-.img {
-  min-width: 44px;
-  max-width: 44px;
-  height: 44px;
-  flex-shrink: 50%;
-  border-radius: 50%;
-}
 .name {
-  height: $skeleton-title;
-  border-radius: $skeleton-radius;
   max-width: 150px;
-}
-.verify {
-  margin-left: 7px;
-  flex-shrink: 0;
-  width: 16px;
-  max-width: 16px;
-  height: 16px;
-  border-radius: 50%;
 }
 .id {
   margin-top: 4px;
@@ -35,7 +12,6 @@
   flex-shrink: 0;
   min-width: 25px;
   height: 20px;
-  border-radius: $skeleton-radius;
 }
 .text {
   + .text {
@@ -43,12 +19,6 @@
     max-width: 80%;
   }
 }
-.date {
-  margin: 0 auto;
-  max-width: 100%;
-}
 .info-item {
   min-width: 40px;
-  height: $skeleton-title;
-  border-radius: $skeleton-radius;
 }

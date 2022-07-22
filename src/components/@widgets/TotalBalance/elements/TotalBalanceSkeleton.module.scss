@@ -1,17 +1,18 @@
 @import 'styles/mixins.scss';
 @import 'styles/vars.scss';
 
+.root {
+  display: flex;
+  width: 100%;
+}
 .token {
   max-width: 197px;
   height: 34px;
   border-radius: 15px;
 }
 .currency {
-  @include skeletonBtn;
   max-width: 105px;
 }
 .sum {
   max-width: 120px;
-  height: $skeleton-title;
-  border-radius: $skeleton-radius;
 }

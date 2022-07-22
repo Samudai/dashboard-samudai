@@ -1,4 +1,4 @@
-import Block from 'components/Block/Block';
+import { Block } from 'components';
 import JobItem from 'components/JobItem/JobItem';
 import { useTypedSelector } from 'hooks/useStore';
 import { selectUserJobs } from 'store/features/user/userSlice';

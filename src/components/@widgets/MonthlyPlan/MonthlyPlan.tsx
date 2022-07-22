@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import MonthlyPlanSkeleton from './elements/MonthlyPlanSkeleton';
 import useRequest from 'hooks/useRequest';
-import { Block, SkeletonContainer } from 'components';
+import { Block, Skeleton } from 'components';
 import ProgressBar from 'components/ProgressBar/ProgressBar';
 import { doneData, targetData } from './data';
 import './MonthlyPlan.scss';
@@ -21,7 +21,7 @@ const MonthlyPlan: React.FC = () => {
         <Block.Title>Mountly Plan</Block.Title>
       </Block.Header>
       <Block.Scrollable>
-        <SkeletonContainer
+        <Skeleton
           className="mountly-plan__content"
           loading={loading}
           skeleton={<MonthlyPlanSkeleton />}
@@ -53,7 +53,7 @@ const MonthlyPlan: React.FC = () => {
               />
             </div>
           </div>
-        </SkeletonContainer>
+        </Skeleton>
       </Block.Scrollable>
     </Block>
   );

@@ -10,18 +10,13 @@
 }
 .title {
   margin-top: 17px;
-  height: $skeleton-title;
-  border-radius: $skeleton-radius;
   max-width: 98%;
 }
 .text,
 .subtext {
   margin-top: 16px;
-  height: $skeleton-text;
-  border-radius: $skeleton-radius;
 }
 .text {
-  display: block;
   max-width: 90%; 
   + .text {
     margin-top: 5px;

@@ -1,17 +1,18 @@
 import { Swiper, SwiperProps, SwiperSlide } from 'swiper/react';
+import { Skeleton } from 'components';
 import styles from './ContributorProfilesSkeleton.module.scss';
 
 const ContributorProfilesSkeleton: React.FC = () => {
   const settings: SwiperProps = {
     slidesPerView: 4,
-    allowTouchMove: false
+    allowTouchMove: false,
   };
   return (
     <div className={styles.root}>
       <Swiper className={styles.container} {...settings}>
         {Array.from({ length: 4 }).map((_, id) => (
           <SwiperSlide className={styles.slide} key={id}>
-            <span className={styles.card}></span>
+            <Skeleton.Block className={styles.card} />
           </SwiperSlide>
         ))}
       </Swiper>

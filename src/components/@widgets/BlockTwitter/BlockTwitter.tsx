@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import BlockTwitterSkeleton from './elements/BlockTwitterSkeleton';
 import axios from 'axios';
 import useRequest from 'hooks/useRequest';
-import {Block, SkeletonContainer} from 'components';
+import {Block, Skeleton} from 'components';
 import BlockTwitterItem from './BlockTwitterItem';
 import './BlockTwitter.scss';
 
@@ -26,14 +26,14 @@ const BlockTwitter: React.FC = () => {
         <Block.Title>Twitter</Block.Title>
       </Block.Header>
       <Block.Scrollable>
-        <SkeletonContainer
+        <Skeleton
           className="block-twitter__list"
           component="ul"
           loading={loading}
           skeleton={<BlockTwitterSkeleton />}
         >
           {data.map(BlockTwitterItem)}
-        </SkeletonContainer>
+        </Skeleton>
       </Block.Scrollable>
     </Block>
   );

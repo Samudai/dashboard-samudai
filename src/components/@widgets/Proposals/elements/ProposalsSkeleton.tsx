@@ -1,4 +1,5 @@
 import React from 'react';
+import { Skeleton } from 'components';
 import styles from './ProposalsSkeleton.module.scss';
 
 const ProposalsSkeleton: React.FC = () => (
@@ -6,24 +7,24 @@ const ProposalsSkeleton: React.FC = () => (
     {Array.from({ length: 4 }).map((_, id) => (
       <li className="proposals-item" key={id}>
         <div className="proposals-item__col proposals-item__col-info">
-          <span className={styles.img}></span>
+          <Skeleton.Avatar className={styles.img} />
           <div className={styles['title-container']}>
-            <span className={styles.title}></span>
-            <span className={`${styles.title} ${styles.subtitle}`}></span>
+            <Skeleton.Text className={styles.title} />
+            <Skeleton.Text className={styles.title} />
           </div>
         </div>
         <div className="proposals-item__col proposals-item__col-progress">
           <div className="proposals-item__progress proposals-item__progress_for">
-            <span className={styles.line}></span>
-            <span className={styles.text}></span>
+            <Skeleton.Text className={styles.line} />
+            <Skeleton.Text className={styles.text} />
           </div>
           <div className="proposals-item__progress proposals-item__progress_against">
-            <span className={styles.line}></span>
-            <span className={styles.text}></span>
+            <Skeleton.Text className={styles.line} />
+            <Skeleton.Text className={styles.text} />
           </div>
         </div>
         <div className="proposals-item__col proposals-item__col-status">
-          <span className={styles.status}></span>
+          <Skeleton.Button className={styles.status} />
         </div>
       </li>
     ))}

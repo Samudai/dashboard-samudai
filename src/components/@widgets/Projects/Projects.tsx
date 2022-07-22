@@ -3,7 +3,7 @@ import ProjectsSkeleton from './elements/ProjectsSkeleton';
 import axios from 'axios';
 import clsx from 'clsx';
 import useRequest from 'hooks/useRequest';
-import { Block, SkeletonContainer } from 'components';
+import { Block, Skeleton } from 'components';
 import ProjectsItem from './ProjectsItem';
 import { ProjectStatuses } from './types';
 import './Projects.scss';
@@ -51,7 +51,7 @@ const Projects: React.FC = () => {
         </button>
       </div>
       <Block.Scrollable>
-        <SkeletonContainer
+        <Skeleton
           className="projects__list"
           component="ul"
           loading={loading}
@@ -74,7 +74,7 @@ const Projects: React.FC = () => {
           </>}
         >
           {data.map(ProjectsItem)}
-        </SkeletonContainer>
+        </Skeleton>
       </Block.Scrollable>
     </Block>
   );

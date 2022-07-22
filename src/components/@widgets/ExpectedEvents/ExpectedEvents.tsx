@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import ExpectedEventsSkeleton from './elements/ExpectedEventsSkeleton';
 import axios from 'axios';
 import useRequest from 'hooks/useRequest';
-import { Block, SkeletonContainer } from 'components';
+import { Block, Skeleton } from 'components';
 import ExpectedEventsItem from './ExpectedEventsItem';
 import './ExpectedEvents.scss';
 
@@ -26,7 +26,7 @@ const ExpectedEvents: React.FC = () => {
         <Block.Title>Expected Events</Block.Title>
       </Block.Header>
       <Block.Scrollable>
-        <SkeletonContainer
+        <Skeleton
           className="expected-events__list"
           component="ul"
           loading={loading}
@@ -35,7 +35,7 @@ const ExpectedEvents: React.FC = () => {
           {data.map((item) => (
             <ExpectedEventsItem {...item} key={item.idx} />
           ))}
-        </SkeletonContainer>
+        </Skeleton>
       </Block.Scrollable>
     </Block>
   );

@@ -13,7 +13,7 @@ import {
   Tooltip,
 } from 'chart.js';
 import clsx from 'clsx';
-import Block from 'components/Block/Block';
+import { Block } from 'components';
 import ChartIcons from 'ui/SVG/chart';
 import ChartTab from './ChartTab';
 import ChartTooltip from './ChartTooltip';

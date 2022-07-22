@@ -5,15 +5,11 @@
   background: #333333 !important;
 }
 .img { 
-  flex-shrink: 0;
   min-width: 36px;
   height: 36px;
-  border-radius: 50%;
 }
 .text,
 .time {
-  border-radius: $skeleton-radius;
-  height: $skeleton-text;
   max-width: 180px;
 }
 .text { 

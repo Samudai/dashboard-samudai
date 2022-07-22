@@ -12,4 +12,4 @@ export { default as ProjectCategories } from './ProjectCategories/ProjectCategor
 export { default as Sidebar } from './Sidebar/Sidebar';
 export { default as UserProfile } from './UserProfile/UserProfile';
 export { default as AdminWidget } from './AdminWidget';
-export { default as SkeletonContainer } from './SkeletonContainer/SkeletonContainer';
+export { default as Skeleton } from './Skeleton/Skeleton';

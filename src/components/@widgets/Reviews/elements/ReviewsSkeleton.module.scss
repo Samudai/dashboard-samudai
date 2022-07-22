@@ -1,18 +1,11 @@
 @import 'styles/mixins.scss';
 @import 'styles/vars.scss';
 
-.overall {
-  margin-top: 19px;
-  max-width: 96px;
-  height: $skeleton-title;
-  border-radius: $skeleton-radius;
+.head {
+  margin-top: 23px;
 }
-.number,
-.rating,
-.votes {
-  height: $skeleton-title;
-  border-radius: $skeleton-radius;
-  width: 100%;
+.overall {
+  max-width: 96px;
 }
 .number {
   max-width: 30px;
@@ -23,25 +16,19 @@
 .rating {
   max-width: 74px;
 }
+.user {
+  min-width: 44px;
+}
 .votes {
   max-width: 63px;
   margin-left: 10px;
 }
-.user {
-  flex-shrink: 0;
-  min-width: 44px;
-  height: 44px;
-  border-radius: 50%;
-}
 .name {
   max-width: 155px;
   margin-top: 5px;
-  height: $skeleton-text;
-  border-radius: $skeleton-radius;
 
   + .rating {
     margin-top: 6px;
-    height: $skeleton-text;
   }
 }
 .message {

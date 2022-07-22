@@ -1,6 +1,6 @@
 import { selectNotificationTransaction } from 'store/notifications/transactions/transactionsSlice';
 import { useTypedSelector } from 'hooks/useStore';
-import Block from 'components/Block/Block';
+import { Block } from 'components';
 import TransactionsItem from './TransactionsItem';
 import './Transactions.scss';
 
