@@ -1,5 +1,3 @@
-import RoundedDollarIcon from 'ui/SVG/RoundedDollarIcon';
-
 const TransactionsItem: React.FC<any> = ({
   idx,
   name,
@@ -10,13 +8,8 @@ const TransactionsItem: React.FC<any> = ({
   return (
     <li className="transactions-item" key={idx}>
       <div className="transactions-item__col transactions-item__col_transaction">
-        <div className="transactions-item__logo">
-          <RoundedDollarIcon />
-        </div>
-        <div className="transactions-item__transaction">
-          <h4 className="transactions-item__name">{name}</h4>
-          <p className="transactions-item__id">AD {idx}</p>
-        </div>
+        <h4 className="transactions-item__name">{name}</h4>
+        <p className="transactions-item__id">AD {idx}</p>
       </div>
       <div className="transactions-item__col transactions-item__col_date">
         <p className="transactions-item__date">{datestamp}</p>

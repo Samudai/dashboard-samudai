@@ -1,19 +1,21 @@
 import { useEffect, useState } from 'react';
+import DiscussionsSkeleton from './elements/DiscussionsSkeleton';
 import axios from 'axios';
-import { Block } from 'components';
+import useRequest from 'hooks/useRequest';
+import { Block, Skeleton } from 'components';
 import DiscussionsItem from './DiscussionsItem';
 import './Discussions.scss';
 
 const Discussions: React.FC = () => {
   const [data, setData] = useState<any[]>([]);
-
-  const fetchDiscussions = async () => {
+  const [fetchData, loading] = useRequest(async function () {
+    await new Promise((res) => {});
     const { data } = await axios.get<any[]>('/mockup/discussions.json');
     setData(data);
-  };
+  });
 
   useEffect(() => {
-    fetchDiscussions();
+    fetchData();
   }, []);
 
   return (
@@ -21,10 +23,17 @@ const Discussions: React.FC = () => {
       <Block.Header>
         <Block.Title>Discussions</Block.Title>
       </Block.Header>
-      <Block.Scrollable component="ul" className="discussions__list">
-        {data.map((item) => (
-          <DiscussionsItem {...item} key={item.room} />
-        ))}
+      <Block.Scrollable className='discussions__content'>
+        <Skeleton
+          className="discussions__list"
+          component="ul"
+          loading={loading}
+          skeleton={<DiscussionsSkeleton />}
+        >
+          {data.map((item) => (
+            <DiscussionsItem {...item} key={item.room} />
+          ))}
+        </Skeleton>
       </Block.Scrollable>
     </Block>
   );

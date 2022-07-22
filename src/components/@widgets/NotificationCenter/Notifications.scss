@@ -33,6 +33,7 @@
 }
 .notifications-request__user-data {
   padding-left: 16px;
+  flex-grow: 1;
 }
 .notifications-request__user-name {
   font: 600 16px/1.25 $lato;
@@ -102,6 +103,7 @@
   }
 }
 .notifications-transcation__transaction {
+  flex-grow: 1;
 }
 .notifications-transcation__name,
 .notifications-transcation__amount {

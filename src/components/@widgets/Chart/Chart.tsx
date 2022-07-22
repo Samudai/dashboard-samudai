@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import TabsSkeleton from './elements/ChartSkeleton/TabsSkeleton';
 import Line from './elements/Line';
 import { chartPeriod, chartTabs } from './elements/settings';
 import axios from 'axios';
@@ -13,12 +14,14 @@ import {
   Tooltip,
 } from 'chart.js';
 import clsx from 'clsx';
-import { Block } from 'components';
+import useRequest from 'hooks/useRequest';
+import { Block, Skeleton } from 'components';
 import ChartIcons from 'ui/SVG/chart';
 import ChartTab from './ChartTab';
 import ChartTooltip from './ChartTooltip';
 import { ChartPeriodType, ChartTabType } from './types';
 import './Chart.scss';
+import ChartSkeleton from './elements/ChartSkeleton/ChartSkeleton';
 
 ChartJS.register(
   CategoryScale,
@@ -36,14 +39,14 @@ const Chart: React.FC = () => {
   const [activePeriod, setActivePeriod] = useState<ChartPeriodType>(
     chartPeriod[0]
   );
+  let [fetchData, loading] = useRequest(async function (period: number) {
+    const { data } = await axios.get<any[]>('/mockup/chart.json');
+    setData(data.slice(0, period));
+  });
+  loading = true;
 
   const onChangeTab = (tab: ChartTabType) => {
     setActiveTab(tab);
-  };
-
-  const fetchData = async (period: number = 7) => {
-    const { data } = await axios.get<any[]>('/mockup/chart.json');
-    setData(data.slice(0, period));
   };
 
   useEffect(() => {
@@ -52,7 +55,12 @@ const Chart: React.FC = () => {
 
   return (
     <Block className="chart">
-      <Block.Scrollable className="chart__tabs" component="ul">
+      <Skeleton
+        className="chart__tabs"
+        component="ul"
+        loading={loading}
+        skeleton={<TabsSkeleton />}
+      >
         {chartTabs.map((tab) => (
           <ChartTab
             tab={tab}
@@ -61,39 +69,45 @@ const Chart: React.FC = () => {
             onChangeTab={onChangeTab}
           />
         ))}
-      </Block.Scrollable>
+      </Skeleton>
       <Block className="chart__content">
-        <Block.Header className={clsx('chart__header', activeTab.type)}>
-          <div className="chart__header-status">
-            <ChartTooltip active payload={[{ value: 15 }]} />
-          </div>
-          <div className="chart__controls">
-            <div className="chart__controls-period">
-              {chartPeriod.map((period) => (
-                <button
-                  className={clsx('chart__controls-period-btn', {
-                    active: period.value === activePeriod.value,
-                  })}
-                  onClick={setActivePeriod.bind(null, period)}
-                  key={period.name}
-                >
-                  <span>{period.name}</span>
+        <Skeleton
+          className="chart__box"
+          loading={loading}
+          skeleton={<ChartSkeleton />}
+        >
+          <Block.Header className={clsx('chart__header', activeTab.type)}>
+            <div className="chart__header-status">
+              <ChartTooltip active payload={[{ value: 15 }]} />
+            </div>
+            <div className="chart__controls">
+              <div className="chart__controls-period">
+                {chartPeriod.map((period) => (
+                  <button
+                    className={clsx('chart__controls-period-btn', {
+                      active: period.value === activePeriod.value,
+                    })}
+                    onClick={setActivePeriod.bind(null, period)}
+                    key={period.name}
+                  >
+                    <span>{period.name}</span>
+                  </button>
+                ))}
+              </div>
+              <div className="chart__controls-type">
+                <button className="chart__controls-type-btn active">
+                  <ChartIcons.LineChart />
                 </button>
-              ))}
+                <button className="chart__controls-type-btn">
+                  <ChartIcons.BarChart />
+                </button>
+              </div>
             </div>
-            <div className="chart__controls-type">
-              <button className="chart__controls-type-btn active">
-                <ChartIcons.LineChart />
-              </button>
-              <button className="chart__controls-type-btn">
-                <ChartIcons.BarChart />
-              </button>
-            </div>
+          </Block.Header>
+          <div className="chart__container">
+            <Line values={data} period={activePeriod} tab={activeTab} />
           </div>
-        </Block.Header>
-        <div className="chart__container">
-          <Line values={data} period={activePeriod} tab={activeTab} />
-        </div>
+        </Skeleton>
       </Block>
     </Block>
   );

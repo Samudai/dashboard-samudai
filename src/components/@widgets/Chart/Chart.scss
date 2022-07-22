@@ -8,7 +8,6 @@
   background: transparent;
 }
 .chart__tabs {
-  margin-left: -18px;
   margin-right: 24px;
   max-width: 201px;
   flex-shrink: 0;
@@ -26,7 +25,7 @@
 }
 .chart-tab__btn {
   width: 100%;
-  padding: 11px 34px;
+  padding: 13px 34px;
   padding-left: 20px;
   border-radius: 12px;
   display: flex;
@@ -99,7 +98,15 @@
   height: auto;
   flex-grow: 1;
   border-radius: 25px;
+}
+.chart__box {
+  flex-grow: 1;
+  border-radius: inherit;
   padding: 24px 21px 0;
+  position: relative;
+}
+.chart__header {
+  width: 100%;
 }
 .chart__header-status {
 }
