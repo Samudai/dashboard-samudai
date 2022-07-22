@@ -13,6 +13,11 @@
   align-items: center;
   justify-content: center;
   transition: background $app-transition;
+
+  &:disabled {
+    opacity: 0.3;
+    pointer-events: none;
+  }
 }
 .nav-button svg {
   max-width: 28%;

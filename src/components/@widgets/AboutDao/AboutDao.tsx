@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
+import AboutDaoSkeleton from './elements/AboutDaoSkeleton';
 import clsx from 'clsx';
 import useRequest from 'hooks/useRequest';
-import { Block } from 'components';
+import { Block, SkeletonContainer } from 'components';
 import TextArea from 'ui/TextArea/TextArea';
-import AboutDaoSkeleton from './elements/AboutDaoSkeleton';
 import data from './data';
 import './AboutDao.scss';
 
@@ -14,7 +14,7 @@ const AboutDao: React.FC = () => {
   const [value, setValue] = useState<string>('');
   const [isEditable, setEditable] = useState<boolean>(false);
   const [fetchData, loading] = useRequest(async function () {
-    await new Promise(res => {});
+    await new Promise((res) => {});
     setText(data);
     setValue(data);
   });
@@ -56,10 +56,12 @@ const AboutDao: React.FC = () => {
       <Block.Header>
         <Block.Title>About DAO</Block.Title>
       </Block.Header>
-      <Block.Scrollable className="about-dao__content">
-        {loading ? (
-          <AboutDaoSkeleton />
-        ) : (
+      <Block.Scrollable>
+        <SkeletonContainer
+          className="about-dao__content"
+          loading={loading}
+          skeleton={<AboutDaoSkeleton />}
+        >
           <div
             ref={wrapperRef}
             className={clsx('about-dao__wrapper', { editable: isEditable })}
@@ -73,7 +75,7 @@ const AboutDao: React.FC = () => {
               disabled={!isEditable}
             />
           </div>
-        )}
+        </SkeletonContainer>
       </Block.Scrollable>
     </Block>
   );

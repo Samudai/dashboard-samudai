@@ -32,6 +32,28 @@
   }
 }
 /* 
+  Skeleton
+*/
+.shimmer {
+  animation: skeleton-loading 2s linear infinite;
+  background-image: linear-gradient(
+    to Right,
+    #333333 0%,
+    #666666 20%,
+    #333333 40%
+  );
+  background-size: 200% 100%;
+}
+@keyframes skeleton-loading {
+  0% {
+    background-position: 100%;
+  }
+  50%,
+  100% {
+    background-position: -100%;
+  }
+}
+/* 
    Scrollbar 
 */
 .custom-scrollbar {

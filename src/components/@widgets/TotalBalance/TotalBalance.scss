@@ -12,6 +12,7 @@
   justify-content: space-between;
 }
 .total-balance__sum {
+  flex-grow: 1;
 }
 .total-balance__sum-token {
   font: 700 36px/.97 $lato;

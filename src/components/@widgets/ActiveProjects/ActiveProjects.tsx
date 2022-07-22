@@ -53,7 +53,7 @@ const ActiveProjects: React.FC = () => {
           <div className="active-projects__pagination pagination"></div>
           <NavButton
             className="active-projects__btn active-projects__btn_next"
-            type="next"
+            variant="next"
           />
         </div>
       </Block.Scrollable>

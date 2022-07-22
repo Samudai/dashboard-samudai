@@ -1,14 +1,17 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
 .overall {
   margin-top: 19px;
   max-width: 96px;
-  height: 18px;
-  border-radius: 10px;
+  height: $skeleton-title;
+  border-radius: $skeleton-radius;
 }
 .number,
 .rating,
 .votes {
-  height: 18px;
-  border-radius: 10px;
+  height: $skeleton-title;
+  border-radius: $skeleton-radius;
   width: 100%;
 }
 .number {
@@ -33,12 +36,12 @@
 .name {
   max-width: 155px;
   margin-top: 5px;
-  height: 14px;
-  border-radius: 10px;
+  height: $skeleton-text;
+  border-radius: $skeleton-radius;
 
   + .rating {
     margin-top: 6px;
-    height: 14px;
+    height: $skeleton-text;
   }
 }
 .message {

@@ -68,6 +68,7 @@
 }
 .recent-activity-item__content {
   padding-left: 16px;
+  flex-grow: 1;
 }
 .recent-activity-item__action {
   font: 600 16px/1.25 $nunito;

@@ -1,24 +1,28 @@
 import { useEffect, useState } from 'react';
+import ProjectsSkeleton from './elements/ProjectsSkeleton';
 import axios from 'axios';
 import clsx from 'clsx';
-import Block from 'components/Block/Block';
+import useRequest from 'hooks/useRequest';
+import { Block, SkeletonContainer } from 'components';
 import ProjectsItem from './ProjectsItem';
 import { ProjectStatuses } from './types';
 import './Projects.scss';
 
 const Projects: React.FC = () => {
   const [type, setType] = useState<ProjectStatuses>(ProjectStatuses.Progress);
-  const [data, setData] = useState([]);
+  const [data, setData] = useState<any[]>([]);
+  const [fetchData, loading] = useRequest(async function (
+    type: ProjectStatuses
+  ) {
+    await new Promise((res) => {});
+    const { data } = await axios.get('/mockup/projects.json');
+    setData(data[type]);
+  });
 
   const media = { '< 400': 'small' };
 
-  const fetchProjects = async (type: ProjectStatuses) => {
-    const { data } = await axios.get('/mockup/projects.json');
-    setData(data[type]);
-  };
-
   useEffect(() => {
-    fetchProjects(type);
+    fetchData(type);
   }, [type]);
 
   return (
@@ -31,6 +35,7 @@ const Projects: React.FC = () => {
           className={clsx('projects__tabs-btn', {
             active: type === ProjectStatuses.Progress,
           })}
+          disabled={loading && type !== ProjectStatuses.Progress}
           onClick={setType.bind(null, ProjectStatuses.Progress)}
         >
           On Progress
@@ -39,27 +44,37 @@ const Projects: React.FC = () => {
           className={clsx('projects__tabs-btn', {
             active: type === ProjectStatuses.Upcoming,
           })}
+          disabled={loading && type !== ProjectStatuses.Upcoming}
           onClick={setType.bind(null, ProjectStatuses.Upcoming)}
         >
           Upcoming
         </button>
       </div>
-      <Block.Scrollable component="ul" className="projects__list">
-        <li className="projects-item projects-item_title">
-          <div className="projects-item__col projects-item__col_name">
-            <h5 className="projects-item__title">Project Name</h5>
-          </div>
-          <div className="projects-item__col projects-item__col_start-date">
-            <h5 className="projects-item__title">Start Date</h5>
-          </div>
-          <div className="projects-item__col projects-item__col_end-date">
-            <h5 className="projects-item__title">End Date</h5>
-          </div>
-          <div className="projects-item__col projects-item__col_progress">
-            <h5 className="projects-item__title">Project Progress</h5>
-          </div>
-        </li>
-        {data.map(ProjectsItem)}
+      <Block.Scrollable>
+        <SkeletonContainer
+          className="projects__list"
+          component="ul"
+          loading={loading}
+          skeleton={<ProjectsSkeleton />}
+          afterStart={<>
+            <li className="projects-item projects-item_title">
+              <div className="projects-item__col projects-item__col_name">
+                <h5 className="projects-item__title">Project Name</h5>
+              </div>
+              <div className="projects-item__col projects-item__col_start-date">
+                <h5 className="projects-item__title">Start Date</h5>
+              </div>
+              <div className="projects-item__col projects-item__col_end-date">
+                <h5 className="projects-item__title">End Date</h5>
+              </div>
+              <div className="projects-item__col projects-item__col_progress">
+                <h5 className="projects-item__title">Project Progress</h5>
+              </div>
+            </li>
+          </>}
+        >
+          {data.map(ProjectsItem)}
+        </SkeletonContainer>
       </Block.Scrollable>
     </Block>
   );

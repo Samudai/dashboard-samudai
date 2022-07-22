@@ -1,3 +1,6 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
 .img {
   flex-shrink: 0;
   width: 34px;
@@ -11,8 +14,8 @@
 }
 .title {
   max-width: 160px;
-  height: 14px;
-  border-radius: 10px;
+  height: $skeleton-title-m;
+  border-radius: $skeleton-radius;
 }
 .subtitle {
   margin-top: 5px;
@@ -20,8 +23,8 @@
 }
 .line,
 .text {
-  height: 11px;
-  border-radius: 8px;
+  height: $skeleton-text;
+  border-radius: $skeleton-radius;
 }
 .line {
   max-width: 120px;

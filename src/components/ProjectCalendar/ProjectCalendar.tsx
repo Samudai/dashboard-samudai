@@ -40,7 +40,7 @@ const ProjectCalendar: React.FC<ProjectCalendarProps> = ({
         </h3>
         <NavButton
           className="project-calendar__header-btn"
-          type="next"
+          variant="next"
           onClick={onNextMonth}
         />
       </div>

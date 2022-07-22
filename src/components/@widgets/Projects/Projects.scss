@@ -12,6 +12,7 @@
   font: 600 18px/1.22 $lato;
   color: $clr-gray-dark;
   transition: color $app-transition;
+  user-select: none;
 
   + .projects__tabs-btn {
     margin-left: 24px;
@@ -19,6 +20,11 @@
 
   &.active {
     color: $clr-white;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    pointer-events: none;
   }
 }
 .projects__list {

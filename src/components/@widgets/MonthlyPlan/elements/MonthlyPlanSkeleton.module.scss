@@ -1,0 +1,38 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+.root {
+  span:not(.progressbar) {
+    height: $skeleton-text;
+    border-radius: $skeleton-radius;
+  }
+}
+.status {
+  max-width: 110px;
+  width: 100%;
+}
+.point {
+  &::before {
+    display: none !important;
+  }
+}
+.marker {
+  max-width: $skeleton-text;
+  height: $skeleton-text;
+  border-radius: 50%;
+}
+.title {
+  margin-left: 5px;
+  max-width: 44px;
+}
+.value {
+  margin-left: 5px;
+  max-width: 25px;
+}
+.progressbar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  height: 100%;
+}

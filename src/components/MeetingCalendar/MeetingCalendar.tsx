@@ -50,7 +50,7 @@ const MeetingCalendar: React.FC<MeetingCalendarProps> = ({
       <header className="meeting-calendar__header">
         <NavButton onClick={onClickPrev} />
         <Label date={currentMonth} />
-        <NavButton type="next" onClick={onClickNext} />
+        <NavButton variant="next" onClick={onClickNext} />
       </header>
       <div className="meeting-calendar__body">
         <Title currentWeeks={currentWeeks} />

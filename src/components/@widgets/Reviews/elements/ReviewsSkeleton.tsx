@@ -1,8 +1,8 @@
-import { SkeletonContainer } from 'components';
+import React from 'react';
 import styles from './ReviewsSkeleton.module.scss';
 
 const ReviewsSkeleton: React.FC = () => (
-  <SkeletonContainer>
+  <React.Fragment>
       <span className={styles.overall}></span>
       <div className="reviews__info">
         <span className={styles.number}></span>
@@ -23,7 +23,7 @@ const ReviewsSkeleton: React.FC = () => (
           </li>
         ))}
       </ul>
-  </SkeletonContainer>
+  </React.Fragment>
 );
 
 export default ReviewsSkeleton;
