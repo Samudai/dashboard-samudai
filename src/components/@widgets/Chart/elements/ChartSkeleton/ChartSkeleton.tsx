@@ -41,7 +41,7 @@ const ChartSkeleton: React.FC = () => (
           <rect x="284" y="46" width="45" height="170" rx="5" />
           <rect x="355" y="78" width="45" height="138" rx="5" />
           <rect x="426" y="33" width="45" height="183" rx="5" />
-          <rect x="497" y="66" width="45" height="160" rx="5" />
+          <rect x="497" y="66" width="45" height="150" rx="5" />
         </clipPath>
       </svg>
     </div>

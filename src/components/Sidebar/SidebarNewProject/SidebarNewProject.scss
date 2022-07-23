@@ -4,7 +4,8 @@
 .sidebar-newproject {
   max-width: 350px;
   width: 100%;
-  height: 160px;
+  max-height: 160px;
+  padding: 15px;
   border: 2px dashed #52585e;
   border-radius: 25px;
   background: #2b2e31;

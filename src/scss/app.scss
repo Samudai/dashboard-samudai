@@ -17,9 +17,8 @@
 
 .app-sidebar,
 .app-sidebar-extended {
-  min-height: 100vh;
+  overflow: hidden;
   max-height: 100vh;
-  overflow: hidden auto;
 
   &::-webkit-scrollbar {
     display: none;
