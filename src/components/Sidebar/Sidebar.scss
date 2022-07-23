@@ -198,9 +198,11 @@
 @media (max-height: 921px) {
   .sidebar,
   .sidebar.mini {
-    .sidebar__search,
-    .sidebar__overview {
+    .sidebar__search {
       margin-top: 40px;
+    }
+    .sidebar__overview {
+      margin-top: 60px;
     }
   }
 }

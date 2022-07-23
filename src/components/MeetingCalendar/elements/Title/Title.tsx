@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { titleDays } from './utils';
+import { titleDays } from '../utils';
 import moment from 'moment';
 import clsx from 'clsx';
 import './Title.scss';

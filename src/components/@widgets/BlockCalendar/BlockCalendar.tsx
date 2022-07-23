@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import moment, { Moment } from 'moment';
+import useRequest from 'hooks/useRequest';
 import { Block } from 'components';
 import MeetingCalendar from 'components/MeetingCalendar/MeetingCalendar';
 import './BlockCalendar.scss';
@@ -8,13 +9,13 @@ import './BlockCalendar.scss';
 const BlockCalendar: React.FC = () => {
   const [data, setData] = useState<any[]>([]);
   const [currentMonth, setCurrentMonth] = useState<Moment>(moment());
-
-  const media = { '< 400': 'small' };
-
-  const fetchData = async () => {
+  const [fetchData, loading] = useRequest(async function () {
+    await new Promise(res => {});
     const { data } = await axios.get('/mockup/calendar.json');
     setData(data);
-  };
+  });
+
+  const media = { '< 400': 'small' };
 
   useEffect(() => {
     fetchData();
@@ -30,6 +31,7 @@ const BlockCalendar: React.FC = () => {
       <MeetingCalendar
         data={data}
         month={currentMonth}
+        loading={loading}
         onChangeMonth={setCurrentMonth}
         className="block-calendar__calendar"
       />

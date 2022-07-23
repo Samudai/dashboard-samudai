@@ -1,0 +1,31 @@
+import { Skeleton } from 'components';
+import styles from './MeetingCalendarSkeleton.module.scss';
+
+const MeetingCalendarSkeleton: React.FC = (props) => {
+  return (
+    <div className={styles.root}>
+      <div className={styles.header}>
+        <div className={styles.row}>
+          {Array.from({ length: 7 }).map((_, id) => (
+            <div className={styles.cell}>
+              <Skeleton.Title className={styles['cell-title']} key={id} />
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className={styles.body}>
+        {Array.from({ length: 6 }).map((_, rowId) => (
+          <div className={styles.row} key={rowId}>
+            {Array.from({ length: 7 }).map((_, colId) => (
+              <div className={styles.cell} key={colId}>
+                <Skeleton.Block className={styles.day} />
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default MeetingCalendarSkeleton;

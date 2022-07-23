@@ -4,18 +4,19 @@
 .meetings-calendar-cells {
   padding-top: 22.5px;
   .meeting-calendar__cell {
-    padding: 2.5px;
+    padding: 2px;
+    overflow: hidden;
   }
 }
 .meeting-calendar__cell-wrapper {
   width: 100%;
-  padding: 4px;
+  padding: 2.5px;
   border-radius: 12px;
   transition: outline $app-transition;
 }
 .meeting-calendar__cell-content {
-  min-height: 87px;
-  padding: 14px 17px 11px;
+  min-height: 76px;
+  padding: 14px 12px 10px;
   width: 100%;
   border-radius: inherit;
 
@@ -56,6 +57,7 @@
   color: #48ad5e;
   position: relative;
   z-index: 2;
+  white-space: nowrap;
 
   display: flex;
   align-items: center;
@@ -68,7 +70,7 @@
     background: #48ad5e;
     border-radius: 50%;
     flex-shrink: 0;
-    margin-right: 8px;
+    margin-right: 6px;
   }
 }
 
