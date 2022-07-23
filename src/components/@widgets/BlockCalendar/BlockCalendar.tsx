@@ -10,7 +10,6 @@ const BlockCalendar: React.FC = () => {
   const [data, setData] = useState<any[]>([]);
   const [currentMonth, setCurrentMonth] = useState<Moment>(moment());
   const [fetchData, loading] = useRequest(async function () {
-    await new Promise(res => {});
     const { data } = await axios.get('/mockup/calendar.json');
     setData(data);
   });

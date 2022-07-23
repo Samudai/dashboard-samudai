@@ -9,9 +9,7 @@ import './Transactions.scss';
 
 const Transactions: React.FC = () => {
   const { data } = useTypedSelector(selectNotificationTransaction);
-  const [fetchData, loading] = useRequest(async function () {
-    await new Promise((res) => {});
-  });
+  const [fetchData, loading] = useRequest(async function () {});
 
   useEffect(() => {
     fetchData();

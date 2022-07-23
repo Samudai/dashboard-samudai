@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import ChartSkeleton from './elements/ChartSkeleton/ChartSkeleton';
 import TabsSkeleton from './elements/ChartSkeleton/TabsSkeleton';
 import Line from './elements/Line';
 import { chartPeriod, chartTabs } from './elements/settings';
@@ -21,7 +22,6 @@ import ChartTab from './ChartTab';
 import ChartTooltip from './ChartTooltip';
 import { ChartPeriodType, ChartTabType } from './types';
 import './Chart.scss';
-import ChartSkeleton from './elements/ChartSkeleton/ChartSkeleton';
 
 ChartJS.register(
   CategoryScale,
@@ -39,11 +39,10 @@ const Chart: React.FC = () => {
   const [activePeriod, setActivePeriod] = useState<ChartPeriodType>(
     chartPeriod[0]
   );
-  let [fetchData, loading] = useRequest(async function (period: number) {
+  const [fetchData, loading] = useRequest(async function (period: number) {
     const { data } = await axios.get<any[]>('/mockup/chart.json');
     setData(data.slice(0, period));
   });
-  loading = true;
 
   const onChangeTab = (tab: ChartTabType) => {
     setActiveTab(tab);

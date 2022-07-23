@@ -22,7 +22,6 @@ const ContributorProfiles: React.FC = () => {
     },
   };
   const [fetchData, loading] = useRequest(async function () {
-    await new Promise((res) => {});
     const { data } = await axios.get<any[]>(
       '/mockup/contributor-profiles.json'
     );

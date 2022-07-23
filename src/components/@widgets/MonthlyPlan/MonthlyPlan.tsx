@@ -7,9 +7,7 @@ import { doneData, targetData } from './data';
 import './MonthlyPlan.scss';
 
 const MonthlyPlan: React.FC = () => {
-  const [fetchData, loading] = useRequest(async function () {
-    await new Promise((res) => {});
-  });
+  const [fetchData, loading] = useRequest(async function () {});
 
   useEffect(() => {
     fetchData();

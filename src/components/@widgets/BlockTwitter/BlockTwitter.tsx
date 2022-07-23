@@ -2,14 +2,13 @@ import { useEffect, useState } from 'react';
 import BlockTwitterSkeleton from './elements/BlockTwitterSkeleton';
 import axios from 'axios';
 import useRequest from 'hooks/useRequest';
-import {Block, Skeleton} from 'components';
+import { Block, Skeleton } from 'components';
 import BlockTwitterItem from './BlockTwitterItem';
 import './BlockTwitter.scss';
 
 const BlockTwitter: React.FC = () => {
   const [data, setData] = useState<any[]>([]);
   const [fetchData, loading] = useRequest(async function () {
-    await new Promise((res) => {});
     const { data } = await axios.get<any[]>('/mockup/twitter.json');
     setData(data);
   });

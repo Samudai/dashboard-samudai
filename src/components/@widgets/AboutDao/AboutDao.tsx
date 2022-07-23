@@ -14,7 +14,6 @@ const AboutDao: React.FC = () => {
   const [value, setValue] = useState<string>('');
   const [isEditable, setEditable] = useState<boolean>(false);
   const [fetchData, loading] = useRequest(async function () {
-    await new Promise((res) => {});
     setText(data);
     setValue(data);
   });

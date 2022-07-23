@@ -14,7 +14,6 @@ const Projects: React.FC = () => {
   const [fetchData, loading] = useRequest(async function (
     type: ProjectStatuses
   ) {
-    await new Promise((res) => {});
     const { data } = await axios.get('/mockup/projects.json');
     setData(data[type]);
   });
@@ -56,22 +55,24 @@ const Projects: React.FC = () => {
           component="ul"
           loading={loading}
           skeleton={<ProjectsSkeleton />}
-          afterStart={<>
-            <li className="projects-item projects-item_title">
-              <div className="projects-item__col projects-item__col_name">
-                <h5 className="projects-item__title">Project Name</h5>
-              </div>
-              <div className="projects-item__col projects-item__col_start-date">
-                <h5 className="projects-item__title">Start Date</h5>
-              </div>
-              <div className="projects-item__col projects-item__col_end-date">
-                <h5 className="projects-item__title">End Date</h5>
-              </div>
-              <div className="projects-item__col projects-item__col_progress">
-                <h5 className="projects-item__title">Project Progress</h5>
-              </div>
-            </li>
-          </>}
+          afterStart={
+            <>
+              <li className="projects-item projects-item_title">
+                <div className="projects-item__col projects-item__col_name">
+                  <h5 className="projects-item__title">Project Name</h5>
+                </div>
+                <div className="projects-item__col projects-item__col_start-date">
+                  <h5 className="projects-item__title">Start Date</h5>
+                </div>
+                <div className="projects-item__col projects-item__col_end-date">
+                  <h5 className="projects-item__title">End Date</h5>
+                </div>
+                <div className="projects-item__col projects-item__col_progress">
+                  <h5 className="projects-item__title">Project Progress</h5>
+                </div>
+              </li>
+            </>
+          }
         >
           {data.map(ProjectsItem)}
         </Skeleton>

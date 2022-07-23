@@ -1,16 +1,14 @@
+import { useEffect } from 'react';
 import TotalBalanceSkeleton from './elements/TotalBalanceSkeleton';
 import { selectUserData } from 'store/features/user/userSlice';
 import useRequest from 'hooks/useRequest';
 import { useTypedSelector } from 'hooks/useStore';
 import { Block, Skeleton } from 'components';
 import './TotalBalance.scss';
-import { useEffect } from 'react';
 
 const TotalBalance: React.FC = (props = {}) => {
   const user = useTypedSelector(selectUserData);
-  const [fetchData, loading] = useRequest(async function () {
-    await new Promise(res => {});
-  });
+  const [fetchData, loading] = useRequest(async function () {});
 
   const convertToUSD = (value: number) => {
     if (isNaN(value)) return 0;
@@ -19,7 +17,7 @@ const TotalBalance: React.FC = (props = {}) => {
 
   useEffect(() => {
     fetchData();
-  }, [])
+  }, []);
 
   return (
     <Block className="total-balance">

@@ -12,7 +12,6 @@ const Reviews: React.FC = (props = {}) => {
   const [data, setData] = useState<any[]>([]);
   const averageRating = getRating(data);
   const [fetchData, loading] = useRequest(async () => {
-    await new Promise((res) => {});
     const { data } = await axios.get<any[]>('/mockup/reviews.json');
     setData(data);
   });

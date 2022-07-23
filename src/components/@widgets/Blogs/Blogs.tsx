@@ -9,7 +9,6 @@ import './Blogs.scss';
 const Blogs: React.FC = (props = {}) => {
   const [data, setData] = useState([]);
   const [fetchData, loading] = useRequest(async function () {
-    await new Promise((res) => {});
     const { data } = await axios.get('/mockup/blogs.json');
     setData(data);
   });

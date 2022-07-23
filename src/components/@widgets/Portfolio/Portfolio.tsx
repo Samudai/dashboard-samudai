@@ -9,7 +9,6 @@ import './Portfolio.scss';
 const Portfolio: React.FC = () => {
   const [data, setData] = useState<any>([]);
   const [fetchData, loading] = useRequest(async function () {
-    await new Promise((res) => {});
     const { data } = await axios.get<any>('/mockup/portfolio.json');
     setData(data);
   });

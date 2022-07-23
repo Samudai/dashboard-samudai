@@ -9,7 +9,6 @@ import './Tokens.scss';
 const Tokens: React.FC = () => {
   const [data, setData] = useState<any[]>([]);
   const [fetchData, loading] = useRequest(async () => {
-    await new Promise((res) => {});
     const { data } = await axios.get<any[]>('/mockup/tokens.json');
     setData(data);
   });

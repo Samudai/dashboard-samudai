@@ -17,8 +17,6 @@ const NotificationsCenter: React.FC = (props = {}) => {
     selectNotificationTransaction
   );
 
-  requestLoading = transactionsLoading = true;
-
   return (
     <Block {...props} className="notifications">
       <Block.Header>

@@ -24,7 +24,7 @@ const MeetingCalendar: React.FC<MeetingCalendarProps> = ({
   className,
   month,
   onChangeMonth,
-  loading = true,
+  loading = false,
   data = [],
 }) => {
   const [currentMonth, setCurrentMonth] = useState<Moment>(moment());

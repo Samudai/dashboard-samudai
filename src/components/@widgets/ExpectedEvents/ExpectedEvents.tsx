@@ -9,7 +9,6 @@ import './ExpectedEvents.scss';
 const ExpectedEvents: React.FC = () => {
   const [data, setData] = useState<any[]>([]);
   const [fetchData, loading] = useRequest(async function () {
-    await new Promise((res) => {});
     const { data } = await axios.get<any[]>('/mockup/expected-events.json');
     setData(data);
   });
