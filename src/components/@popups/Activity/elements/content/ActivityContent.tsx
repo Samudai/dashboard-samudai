@@ -1,4 +1,4 @@
-import { Moment } from 'moment';
+import dayjs from 'dayjs';
 import './ActivityContent.scss';
 
 interface ActivityContentProps {
@@ -6,7 +6,7 @@ interface ActivityContentProps {
     img: string;
     name: string
   }
-  time: Moment;
+  time: dayjs.Dayjs;
   header: JSX.Element;
   children?: React.ReactNode;
 }

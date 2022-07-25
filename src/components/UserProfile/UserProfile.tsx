@@ -1,6 +1,6 @@
-import UserInfo from './UserInfo/UserInfo';
 import UserControls from './UserControls/UserControls';
 import UserExtra from './UserExtra/UserExtra';
+import UserInfo from './UserInfo/UserInfo';
 import UserSettings from './UserSettings/UserSettings';
 import './UserProfile.scss';
 

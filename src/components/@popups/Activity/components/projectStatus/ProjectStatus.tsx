@@ -1,4 +1,4 @@
-import moment from 'moment';
+import dayjs from 'dayjs';
 import ActivityContent from '../../elements/content/ActivityContent';
 import './ProjectStatus.scss';
 
@@ -10,7 +10,7 @@ const ProjectStatus: React.FC = (props) => {
           img: '/mockup/img/user-3.png',
           name: 'Phyllis Hall',
         }}
-        time={moment().subtract(3, 'day').subtract(3, 'hour')}
+        time={dayjs().subtract(3, 'day').subtract(3, 'hour')}
         header={
           <>
             set the status of <strong className="action">Sleep app project</strong> to{' '}

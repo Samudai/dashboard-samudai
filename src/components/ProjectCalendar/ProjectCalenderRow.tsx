@@ -1,5 +1,5 @@
 import React from 'react';
-import moment from 'moment';
+import dayjs from 'dayjs';
 import { ProjectCalenderRowProps } from './types';
 
 const ProjectCalenderRow: React.FC<ProjectCalenderRowProps> = ({
@@ -8,16 +8,19 @@ const ProjectCalenderRow: React.FC<ProjectCalenderRowProps> = ({
   date,
   placeholder,
 }) => {
-  const isSameDay = date && moment(project.startDate).isSame(date, 'day');
+  const isSameDay = date && dayjs(project.startDate).isSame(date, 'day');
 
   if (placeholder || !isSameDay) {
     return <div className="project-calendar-cell__row"></div>;
   }
 
   const { startDate, endDate } = project;
-  let lastMonth = moment(date).endOf('month');
-  let cols = Math.abs(moment(endDate).diff(startDate, 'd'));
-  let maxCols = Math.abs(moment(lastMonth).diff(startDate, 'd'));
+  const start = dayjs(startDate);
+  const end = dayjs(endDate);
+  const lastMonth = date.endOf('month');
+
+  let cols = Math.abs(end.diff(start, 'day'));
+  let maxCols = Math.abs(lastMonth.diff(start, 'day'));
 
   return (
     <div className="project-calendar-cell__row">

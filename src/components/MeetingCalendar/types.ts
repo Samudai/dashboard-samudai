@@ -1,7 +1,6 @@
-import { MomentInput } from 'moment';
-
+import dayjs from 'dayjs';
 export interface ProjectItem {
-  date: MomentInput;
+  date: dayjs.ConfigType;
   meetings: null[];
 }
 export type CalendarProjects = ProjectItem[];

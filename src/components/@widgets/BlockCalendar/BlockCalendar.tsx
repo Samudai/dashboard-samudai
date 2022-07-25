@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import moment, { Moment } from 'moment';
+import dayjs from 'dayjs';
 import useRequest from 'hooks/useRequest';
 import { Block } from 'components';
 import MeetingCalendar from 'components/MeetingCalendar/MeetingCalendar';
@@ -8,7 +8,7 @@ import './BlockCalendar.scss';
 
 const BlockCalendar: React.FC = () => {
   const [data, setData] = useState<any[]>([]);
-  const [currentMonth, setCurrentMonth] = useState<Moment>(moment());
+  const [currentMonth, setCurrentMonth] = useState<dayjs.Dayjs>(dayjs());
   const [fetchData, loading] = useRequest(async function () {
     const { data } = await axios.get('/mockup/calendar.json');
     setData(data);

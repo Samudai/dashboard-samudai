@@ -1,6 +1,8 @@
 import './UserInfo.scss';
 import { useTypedSelector } from 'hooks/useStore';
 import { selectUserData } from 'store/features/user/userSlice';
+import PlanetIcon from 'ui/SVG/PlanetIcon';
+import { UserSocials } from 'components';
 
 const UserInfo: React.FC = () => {
   const user = useTypedSelector(selectUserData);
@@ -17,10 +19,15 @@ const UserInfo: React.FC = () => {
         <img src="/mockup/img/us.png" alt="us" />
         <span>{user.location}</span>
       </p>
+      <p className="user-info__timezone">
+        <PlanetIcon />
+        <span>UTC +4</span>
+      </p>
       <p className="user-info__rating">
         <span>Rating</span>
         <strong>{user.rating}</strong>
       </p>
+      <UserSocials className="user-info__socials" />
     </div>
   ) : null;
 };

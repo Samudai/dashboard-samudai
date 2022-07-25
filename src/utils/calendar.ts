@@ -1,32 +1,32 @@
-import moment, { Moment, MomentInput } from 'moment';
-
+import dayjs from 'dayjs';
 interface CalendarCellsProps {
-  month: MomentInput;
-  selected?: MomentInput;
+  month: dayjs.ConfigType;
+  selected?: dayjs.ConfigType;
   onlyMonth?: boolean;
 }
 
 export interface CalendarCell {
-  date: Moment;
+  date: dayjs.Dayjs;
   isCurrentDate: boolean;
   isOtherMonth: boolean;
   isToday: boolean;
 }
 
-export const getDays = (currentMonth: MomentInput) => {
-  const days: Moment[] = [];
-  let startDate = moment(currentMonth).startOf('week');
+export const getDays = (currentMonth: dayjs.ConfigType) => {
+  const days: dayjs.Dayjs[] = [];
+  let startDate = dayjs(currentMonth).startOf('week');
   for (let i = 0; i < 7; i++) {
-    days.push(moment(startDate).add(i, 'w'));
+    days.push(startDate.add(i, 'week'));
   }
   return days;
 };
 
 export const getCells = ({ month, selected, onlyMonth }: CalendarCellsProps) => {
-  const startMonth = moment(month).startOf('month');
-  const endMonth = moment(month).endOf('month');
-  const startWeek = moment(startMonth).startOf('week');
-  const endWeek = moment(endMonth).endOf('week');
+  const currentMonth = dayjs(month);
+  const startMonth = currentMonth.startOf('month');
+  const endMonth = currentMonth.endOf('month');
+  const startWeek = startMonth.startOf('week');
+  const endWeek = endMonth.endOf('week');
   const dateStart = onlyMonth ? startMonth : startWeek;
   const dateEnd = onlyMonth ? endMonth : endWeek;
 
@@ -40,13 +40,13 @@ export const getCells = ({ month, selected, onlyMonth }: CalendarCellsProps) => 
   while (date < dateEnd) {
     for (let i = 0; i < 7; i++) {
       if (date > dateEnd) break;
-      isOtherMonth = moment(date).diff(startMonth, 'M') !== 0;
-      isToday = moment(date).isSame(moment(), 'day');
-      if (selected) {
-        isCurrentDate = !isOtherMonth && moment(date).isSame(selected, 'day');
+      isOtherMonth = !date.isSame(startMonth, 'month');
+      isToday = date.isSame(dayjs(), 'day');
+      if (selected && !isOtherMonth) {
+        isCurrentDate = date.isSame(dayjs(selected), 'day'); 
       }
       days.push({ date, isCurrentDate, isOtherMonth, isToday });
-      date = moment(date).add(1, 'day');
+      date = date.add(1, 'day');
     }
     rows.push(days);
     days = [];

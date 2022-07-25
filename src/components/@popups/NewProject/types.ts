@@ -1,4 +1,4 @@
-import { Moment } from "moment";
+import dayjs from "dayjs";
 
 export interface MembersFetchData {
   id: number;
@@ -8,8 +8,8 @@ export interface MembersFetchData {
 
 export interface ProjectData {
   name: string;
-  startDate: Moment;
-  endDate: Moment;
+  startDate: dayjs.Dayjs;
+  endDate: dayjs.Dayjs;
   members: MembersFetchData[];
 }
 

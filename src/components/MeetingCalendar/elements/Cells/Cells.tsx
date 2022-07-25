@@ -1,16 +1,18 @@
-import { FC } from 'react';
-import { Moment } from 'moment';
 import { CalendarProjects } from '../../types';
+import dayjs from 'dayjs';
 import { getCells } from 'utils/calendar';
 import CellItem from './CellItem';
 import './Cells.scss';
 
 interface MeetingCalendarCellsProps {
-  date: Moment;
+  date: dayjs.Dayjs;
   currentProjects: CalendarProjects;
 }
 
-const Cells: FC<MeetingCalendarCellsProps> = ({ date, currentProjects }) => {
+const Cells: React.FC<MeetingCalendarCellsProps> = ({
+  date,
+  currentProjects,
+}) => {
   return (
     <div className="meetings-calendar-cells">
       {getCells({ month: date }).map((row, rowId) => (

@@ -1,16 +1,15 @@
 import React from 'react';
-import { Moment } from 'moment';
+import dayjs from 'dayjs';
 import './Label.scss';
 
 interface LabelProps {
-  date: Moment;
+  date: dayjs.Dayjs;
 }
 
 const Label: React.FC<LabelProps> = ({ date }) => {
   return (
     <p className="meeting-calendar-label">
-      <strong>{date.format('MMM')}</strong>{" "}
-      <span>{date.format("Y")}</span>
+      <strong>{date.format('MMM')}</strong> <span>{date.format('YYYY')}</span>
     </p>
   );
 };

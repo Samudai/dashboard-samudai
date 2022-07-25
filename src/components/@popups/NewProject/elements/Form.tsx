@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import moment, { Moment } from 'moment';
+import dayjs from 'dayjs';
 import { MembersFetchData, ProjectCalendarButtonProps, ProjectData } from '../types';
 import Search from 'ui/Search/Search';
 import clsx from 'clsx';
@@ -21,8 +21,8 @@ const Form: React.FC = () => {
   const [attachments, setAttachments] = useState<File[]>([]);
   const [state, setState] = useState<ProjectData>({
     name: '',
-    startDate: moment(),
-    endDate: moment().add(1, 'day'),
+    startDate: dayjs(),
+    endDate: dayjs().add(1, 'day'),
     members: [],
   });
 
@@ -32,10 +32,10 @@ const Form: React.FC = () => {
   const onChangeName = (ev: React.ChangeEvent<HTMLInputElement>) => {
     setState((prev) => ({ ...prev, name: ev.target.value }));
   };
-  const onChangeStartDate = (value: Moment) => {
+  const onChangeStartDate = (value: dayjs.Dayjs) => {
     setState((prev) => ({ ...prev, startDate: value }));
   };
-  const onChangeEndDate = (value: Moment) => {
+  const onChangeEndDate = (value: dayjs.Dayjs) => {
     setState((prev) => ({ ...prev, endDate: value }));
   };
   const onChangeMembers = (value: MembersFetchData[]) => {

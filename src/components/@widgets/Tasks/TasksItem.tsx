@@ -1,9 +1,15 @@
+import dayjs from 'dayjs';
+import RoundBorder from 'ui/RoundBorder/RoundBorder';
 import AttachmentIcon from 'ui/SVG/AttachmentIcon';
 import CommentsIcon from 'ui/SVG/CommentsIcon';
-import RoundBorder from 'ui/RoundBorder/RoundBorder';
-import moment from 'moment';
 
-const TasksItem: React.FC<any> = ({ title, files, comments, icon, createdAt }) => {
+const TasksItem: React.FC<any> = ({
+  title,
+  files,
+  comments,
+  icon,
+  createdAt,
+}) => {
   return (
     <li className="tasks__item tasks-item">
       <div className="tasks-item__icon">
@@ -20,12 +26,16 @@ const TasksItem: React.FC<any> = ({ title, files, comments, icon, createdAt }) =
           </button>
           <button className="tasks-item__info-item">
             <CommentsIcon className="tasks-item__info-icon" />
-            <span className="tasks-item__info-name">{comments.length} comments</span>
+            <span className="tasks-item__info-name">
+              {comments.length} comments
+            </span>
           </button>
         </div>
       </div>
       <div className="tasks-item__time">
-        <span className="tasks-item__info-fromnow">{moment(createdAt).fromNow()}</span>
+        <span className="tasks-item__info-fromnow">
+          {dayjs(createdAt).fromNow()}
+        </span>
       </div>
     </li>
   );

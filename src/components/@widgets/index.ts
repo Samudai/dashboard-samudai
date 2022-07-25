@@ -22,7 +22,6 @@ export { default as ActiveProjects } from './ActiveProjects/ActiveProjects';
 export { default as Bounty } from './Bounty/Bounty';
 export { default as EarnedBadges } from './EarnedBadges/EarnedBadges';
 export { default as FavoriteDao } from './FavoriteDao/FavoriteDao';
-export { default as UserPortfolio } from './UserPortfolio/UserPortfolio';
 export { default as SavedJobs } from './SavedJobs/SavedJobs';
 export { default as Schedule } from './Schedule/Schedule';
 export { default as Skills } from './Skills/Skills';

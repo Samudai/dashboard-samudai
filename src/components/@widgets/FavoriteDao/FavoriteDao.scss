@@ -1,6 +1,9 @@
 @import 'styles/mixins.scss';
 @import 'styles/vars.scss';
 
+.block + .favorite-dao {
+  margin-top: 53px;
+}
 .favorite-dao {
   border-radius: 0;
   background: none;

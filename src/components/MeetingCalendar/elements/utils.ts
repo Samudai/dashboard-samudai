@@ -1,4 +1,4 @@
-import moment, { Moment } from 'moment';
+import dayjs from 'dayjs';
 import { CalendarProjects } from '../types';
 
 export const titleDays = [
@@ -11,14 +11,14 @@ export const titleDays = [
   { id: 6, name: 'Sun' },
 ];
 
-export const formatDateToDay = (date: Moment) => {
+export const formatDateToDay = (date: dayjs.Dayjs) => {
   return date.format('DD');
 };
 
-export const getCurrentWeeks = (currentMonth: Moment, projects: CalendarProjects) => {
+export const getCurrentWeeks = (currentMonth: dayjs.Dayjs, projects: CalendarProjects) => {
   const days: number[] = [];
   for (let project of projects) {
-    let date = moment(project.date);
+    let date = dayjs(project.date);
     if (!currentMonth.isSame(date, 'month')) {
       continue;
     }
@@ -30,18 +30,18 @@ export const getCurrentWeeks = (currentMonth: Moment, projects: CalendarProjects
   return days;
 };
 
-export const getCurrentProjects = (currentMonth: Moment, projects: CalendarProjects) => {
+export const getCurrentProjects = (currentMonth: dayjs.Dayjs, projects: CalendarProjects) => {
   return projects.filter((project) => {
-    if (!moment(project.date).isSame(currentMonth, 'month')) {
+    if (!dayjs(project.date).isSame(currentMonth, 'month')) {
       return false;
     }
     return true;
   });
 };
 
-export const getCurrentDateProject = (currentDate: Moment, projects: CalendarProjects) => {
+export const getCurrentDateProject = (currentDate: dayjs.Dayjs, projects: CalendarProjects) => {
   return projects.find((project) => {
-    if (moment(project.date).isSame(currentDate)) {
+    if (dayjs(project.date).isSame(currentDate)) {
       return project;
     }
   });

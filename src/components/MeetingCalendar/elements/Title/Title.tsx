@@ -1,15 +1,16 @@
-import { FC } from 'react';
-import { titleDays } from '../utils';
-import moment from 'moment';
+import React from 'react';
 import clsx from 'clsx';
+import dayjs from 'dayjs';
+import { titleDays } from '../utils';
 import './Title.scss';
 
 interface CalendarMeetingTitleProps {
   currentWeeks: number[];
 }
 
-const Title: FC<CalendarMeetingTitleProps> = ({ currentWeeks }) => {
-  const todayId = moment().weekday();
+const Title: React.FC<CalendarMeetingTitleProps> = ({ currentWeeks }) => {
+  const todayId = dayjs().weekday();
+
   return (
     <div className="meeting-calendar__row meeting-calendar__row_title">
       {titleDays.map((day) => (

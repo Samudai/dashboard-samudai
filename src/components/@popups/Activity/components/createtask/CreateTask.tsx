@@ -1,4 +1,4 @@
-import moment from 'moment';
+import dayjs from 'dayjs';
 import ActivityContent from '../../elements/content/ActivityContent';
 import AcitivityTask from '../../elements/task/AcitivityTask';
 import './CreateTask.scss';
@@ -11,7 +11,7 @@ const CreateTask: React.FC = (props) => {
           img: '/mockup/img/user-2.png',
           name: 'Alena Williams',
         }}
-        time={moment().subtract(2, 'hour')}
+        time={dayjs().subtract(2, 'hour')}
         header={
           <>
             <strong className="action"> is creating new task in Smart watch project</strong>

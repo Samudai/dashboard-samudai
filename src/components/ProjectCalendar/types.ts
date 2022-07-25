@@ -1,9 +1,8 @@
-import { Moment } from 'moment';
-import { CalendarCell } from "root/utils/calendar";
-import { Project } from "store/features/projects/projectsTypes";
+import dayjs from 'dayjs';
+import { CalendarCell } from 'root/utils/calendar';
+import { Project } from 'store/features/projects/projectsTypes';
 
 export type RenderBlockType = (props: RenderBlockProps) => JSX.Element;
-
 export interface RenderBlockProps {
   cols: number;
   isOver: boolean;
@@ -13,12 +12,12 @@ export interface RenderBlockProps {
 export interface ProjectCalendarProps {
   className?: string;
   renderBlock?: RenderBlockType;
-  projects: Project[]; 
+  projects: Project[];
 }
 
 export interface ProjectCalenderRowProps {
   project: Project;
-  date?: Moment;
+  date?: dayjs.Dayjs;
   placeholder?: boolean;
   renderBlock?: RenderBlockType;
 }

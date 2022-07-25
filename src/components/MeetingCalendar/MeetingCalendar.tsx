@@ -5,19 +5,19 @@ import MeetingCalendarSkeleton from './elements/Skeleton/MeetingCalendarSkeleton
 import Title from './elements/Title/Title';
 import { getCurrentProjects, getCurrentWeeks } from './elements/utils';
 import clsx from 'clsx';
-import moment, { Moment, MomentInput } from 'moment';
+import dayjs from 'dayjs';
 import { Block, Skeleton } from 'components';
 import NavButton from 'ui/NavButton/NavButton';
 import { CalendarProjects } from './types';
-import './MeetingCalendar.scss';
 import skeletonStyles from './elements/Skeleton/MeetingCalendarSkeleton.module.scss';
+import './MeetingCalendar.scss';
 
 interface MeetingCalendarProps {
   data: CalendarProjects;
-  month: MomentInput;
+  month: dayjs.ConfigType;
   loading?: boolean;
   className?: string;
-  onChangeMonth: (date: React.SetStateAction<Moment>) => void;
+  onChangeMonth: (date: React.SetStateAction<dayjs.Dayjs>) => void;
 }
 
 const MeetingCalendar: React.FC<MeetingCalendarProps> = ({
@@ -27,14 +27,14 @@ const MeetingCalendar: React.FC<MeetingCalendarProps> = ({
   loading = false,
   data = [],
 }) => {
-  const [currentMonth, setCurrentMonth] = useState<Moment>(moment());
+  const [currentMonth, setCurrentMonth] = useState<dayjs.Dayjs>(dayjs());
 
   const media = { '< 400': 'small' };
   const currentWeeks = getCurrentWeeks(currentMonth, data);
   const currentProjects = getCurrentProjects(currentMonth, data);
 
   const onClickPrev = () => {
-    const prevMonth = moment(currentMonth).subtract(1, 'month');
+    const prevMonth = currentMonth.subtract(1, 'month');
     setCurrentMonth(prevMonth);
     if (onChangeMonth) {
       onChangeMonth(prevMonth);
@@ -42,7 +42,7 @@ const MeetingCalendar: React.FC<MeetingCalendarProps> = ({
   };
 
   const onClickNext = () => {
-    const nextMonth = moment(currentMonth).add(1, 'month');
+    const nextMonth = currentMonth.add(1, 'month');
     setCurrentMonth(nextMonth);
     if (onChangeMonth) {
       onChangeMonth(nextMonth);

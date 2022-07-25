@@ -1,4 +1,4 @@
-import moment from 'moment';
+import dayjs from 'dayjs';
 import ActivityContent from '../../elements/content/ActivityContent';
 import './Request.scss';
 
@@ -10,7 +10,7 @@ const Request: React.FC = () => {
           img: '/mockup/img/user-1.png',
           name: 'Phyllis Hall',
         }}
-        time={moment().subtract(1, 'hour')}
+        time={dayjs().subtract(1, 'hour')}
         header={
           <>
             sent you a <strong className="action">connection request</strong>

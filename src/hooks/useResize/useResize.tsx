@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createResizer } from './resizer';
 
-interface ContentSizeType {
+export interface ContentSizeType {
   width: number;
   height: number;
 }

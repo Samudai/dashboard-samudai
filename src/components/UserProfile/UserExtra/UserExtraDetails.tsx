@@ -1,11 +1,15 @@
-import moment from 'moment';
-import SidebarIcons from 'ui/SVG/sidebar';
+import dayjs from 'dayjs';
+import { UserData } from 'store/features/user/userTypes';
 import EducationIcon from 'ui/SVG/EducationIcon';
 import LangIcon from 'ui/SVG/LangIcon';
-import { UserData } from 'store/features/user/userTypes';
+import SidebarIcons from 'ui/SVG/sidebar';
 
-const UserExtraDetails: React.FC<UserData> = ({ createdAt, education, langs }) => {
-  const date = moment(createdAt);
+const UserExtraDetails: React.FC<UserData> = ({
+  createdAt,
+  education,
+  langs,
+}) => {
+  const date = dayjs(createdAt);
   const dateFormatted = date.format('DD/MM/Y');
   const dateFromNow = date.fromNow();
 
@@ -17,7 +21,9 @@ const UserExtraDetails: React.FC<UserData> = ({ createdAt, education, langs }) =
         </div>
         <div className="user-details__info">
           <h4>Join Date</h4>
-          <p>{dateFromNow}, on {dateFormatted}</p>
+          <p>
+            {dateFromNow}, on {dateFormatted}
+          </p>
         </div>
       </li>
       <li className="user-details__item">
@@ -35,7 +41,7 @@ const UserExtraDetails: React.FC<UserData> = ({ createdAt, education, langs }) =
         </div>
         <div className="user-details__info">
           <h4>Languages</h4>
-          <p>{langs.join(", ")}</p>
+          <p>{langs.join(', ')}</p>
         </div>
       </li>
     </ul>

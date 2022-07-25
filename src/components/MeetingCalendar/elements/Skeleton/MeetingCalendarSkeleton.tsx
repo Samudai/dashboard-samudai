@@ -7,8 +7,8 @@ const MeetingCalendarSkeleton: React.FC = (props) => {
       <div className={styles.header}>
         <div className={styles.row}>
           {Array.from({ length: 7 }).map((_, id) => (
-            <div className={styles.cell}>
-              <Skeleton.Title className={styles['cell-title']} key={id} />
+            <div className={styles.cell} key={id}>
+              <Skeleton.Title className={styles['cell-title']} />
             </div>
           ))}
         </div>

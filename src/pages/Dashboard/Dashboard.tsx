@@ -1,5 +1,9 @@
-import Header from 'components/Header/Header';
-import UserProfile from 'components/UserProfile/UserProfile';
+import { useState } from 'react';
+import { headerTabs } from './deps/headerTabs';
+import DashboardClans from './subpages/DashboardClans/DashboardClans';
+import DashboardProfile from './subpages/DashboardProfile/DashboardProfile';
+import DashboardProjects from './subpages/DashboardProjects/DashboardProjects';
+import clsx from 'clsx';
 import {
   ActiveProjects,
   Bounty,
@@ -9,44 +13,62 @@ import {
   Schedule,
   Skills,
   Tasks,
-  UserPortfolio,
 } from 'components/@widgets';
+import Header from 'components/Header/Header';
+import UserProfile from 'components/UserProfile/UserProfile';
+import Button from 'ui/Button/Button';
+import PenIcon from 'ui/SVG/PenIcon';
+import PlusIcon from 'ui/SVG/PlusIcon';
+import TabNavigation from 'ui/TabNavigation/TabNavigation';
 import './Dashboard.scss';
 
 const Dashboard = () => {
+  const [tabActive, setTabActive] = useState<string>(headerTabs.Profile);
+
+  const onChangeTab = (tab: string) => {
+    setTabActive(tab);
+  };
+
+  const isActiveTab = (tab: string) => {
+    return tab === tabActive;
+  };
+
+  const getSidebarActive = () => {
+    return isActiveTab(headerTabs.Profile);
+  };
+
   return (
-    <div className="page-dashboard">
-      <div className="page-dashboard__profile">
+    <div
+      className={clsx('page-dashboard', getSidebarActive() && 'sidebar-active')}
+    >
+      <div className={'page-dashboard__profile'}>
         <UserProfile />
       </div>
       <div className="page-dashboard__content">
         <Header hello />
         <div className="container page-dashboard__container">
-          <div className="page-dashboard__table">
-            <div className="page-dashboard__row page-dashboard__row_1">
-              <div className="page-dashboard__col">
-                <EarnedBadges />
-                <UserPortfolio />
-                <Skills />
-                <Bounty />
-              </div>
-              <div className="page-dashboard__col">
-                <ActiveProjects />
-                <Tasks />
-              </div>
-            </div>
-            <div className="page-dashboard__row page-dashboard__row_2">
-              <Schedule />
-            </div>
-            <div className="page-dashboard__row page-dashboard__row_3">
-              <div className="page-dashboard__col">
-                <SavedJobs />
-              </div>
-              <div className="page-dashboard__col">
-                <FavoriteDao />
-              </div>
-            </div>
-          </div>
+          <header className="page-dashboard__header">
+            <TabNavigation
+              data={Object.keys(headerTabs)}
+              value={tabActive}
+              onChange={onChangeTab}
+            />
+            {isActiveTab(headerTabs.Profile) && (
+              <Button color="green">
+                <PenIcon />
+                <span>Edit Profile</span>
+              </Button>
+            )}
+            {isActiveTab(headerTabs.Projects) && (
+              <Button color="green">
+                <PlusIcon />
+                <span>New Project</span>
+              </Button>
+            )}
+          </header>
+          {isActiveTab(headerTabs.Profile) && <DashboardProfile />}
+          {isActiveTab(headerTabs.Projects) && <DashboardProjects />}
+          {isActiveTab(headerTabs.Clans) && <DashboardClans />}
         </div>
       </div>
     </div>

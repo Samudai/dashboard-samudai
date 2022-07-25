@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
-import moment, { Moment } from 'moment';
+import dayjs from 'dayjs';
 import { Block } from 'components';
 import MeetingCalendar from 'components/MeetingCalendar/MeetingCalendar';
 import './Schedule.scss';
 
 const Schedule: React.FC = () => {
   const [data, setData] = useState<any[]>([]);
-  const [month, setMonth] = useState<Moment>(moment());
+  const [month, setMonth] = useState<dayjs.Dayjs>(dayjs());
 
   const fetchSchedule = async () => {
     const { data } = await axios.get<any[]>('/mockup/calendar.json');

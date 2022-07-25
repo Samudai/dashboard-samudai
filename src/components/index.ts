@@ -13,3 +13,4 @@ export { default as Sidebar } from './Sidebar/Sidebar';
 export { default as UserProfile } from './UserProfile/UserProfile';
 export { default as AdminWidget } from './AdminWidget';
 export { default as Skeleton } from './Skeleton/Skeleton';
+export { default as UserSocials } from './UserSocials/UserSocials';

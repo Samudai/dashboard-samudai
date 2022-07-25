@@ -1,26 +1,23 @@
 @import 'styles/mixins.scss';
 @import 'styles/vars.scss';
 
-.user-portfolio {
-  margin-top: 43px;
-  border-radius: 0;
-  background: transparent;
+.user-socials {
+
 }
-.user-portfolio__content {
-  margin-top: 32px;
-  overflow: visible;
-}
-.user-portfolio__list {
+.user-socials__list {
+  max-width: 180px;
   display: flex;
-  margin: 0 -11.5px;
+  justify-content: space-between;
+  margin: 0 -5px;
 }
-.user-portfolio__item {
-  margin: 0 11.5px;
+.user-socials__item {
+  margin: 0 5px;
+
   transition: transform $app-transition;
 
   a {
-    width: 36px;
-    height: 36px;
+    width: 21px;
+    height: 21px;
     border-radius: 50%;
     background: $clr-black;
     overflow: hidden;

@@ -1,4 +1,4 @@
-import moment, { MomentInput } from 'moment';
+import dayjs from 'dayjs';
 import { ChartGradientType } from '../types';
 
 export function chartValueFomatter(number: number): string {
@@ -12,8 +12,8 @@ export function chartValueFomatter(number: number): string {
   return `${output}.${decimal}k`;
 }
 
-export function chartDateFormatter(date: MomentInput) {
-  return moment(date).format('MMM D');
+export function chartDateFormatter(date: dayjs.ConfigType) {
+  return dayjs(date).format('MMM D');
 }
 
 export function getGradient(arrColors: ChartGradientType[]) {

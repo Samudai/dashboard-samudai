@@ -4,6 +4,7 @@
   "private": true,
   "dependencies": {
     "@craco/craco": "^6.4.3",
+    "@emoji-mart/data": "^1.0.3",
     "@reduxjs/toolkit": "^1.8.2",
     "@testing-library/jest-dom": "^5.16.4",
     "@testing-library/react": "^13.3.0",
@@ -15,8 +16,9 @@
     "axios": "^0.27.2",
     "chart.js": "^3.8.0",
     "clsx": "^1.2.1",
+    "dayjs": "^1.11.4",
+    "emoji-mart": "^5.1.0",
     "gateway-consumer-types": "^0.0.3",
-    "moment": "^2.29.3",
     "react": "^18.2.0",
     "react-beautiful-dnd": "^13.1.0",
     "react-chartjs-2": "^4.2.0",

@@ -1,4 +1,4 @@
-import moment from 'moment';
+import dayjs from 'dayjs';
 import ActivityContent from '../../elements/content/ActivityContent';
 import AcitivityTask from '../../elements/task/AcitivityTask';
 import './TaskStatus.scss';
@@ -11,7 +11,7 @@ const TaskStatus: React.FC = (props) => {
           img: '/mockup/img/user-4.png',
           name: 'Alena Williams',
         }}
-        time={moment().subtract(4, 'day').subtract(10, 'hour')}
+        time={dayjs().subtract(4, 'day').subtract(10, 'hour')}
         header={
           <>
             set the status <strong className="action">of task</strong>
