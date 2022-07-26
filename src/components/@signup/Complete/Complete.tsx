@@ -3,8 +3,16 @@ import { ControlButton, ModalTitle } from '../elements';
 import { CompleteProps } from '../types';
 import './Complete.scss';
 import MarkIcon from 'ui/SVG/MarkIcon';
+import { useNavigate } from 'react-router-dom';
+import routes from 'root/router/routes';
 
-const Complete: React.FC<CompleteProps> = ({ onChangeModal }) => {
+const Complete: React.FC<CompleteProps> = () => {
+  const navigate = useNavigate();
+
+  const onClickControl = () => {
+    navigate(routes.daoActivity)
+  }
+  
   return (
     <Modal className="modal-complete">
       <ModalTitle 
@@ -29,7 +37,7 @@ const Complete: React.FC<CompleteProps> = ({ onChangeModal }) => {
         <ControlButton
           className="--green"
           title="Complete"
-          onClick={onChangeModal}
+          onClick={onClickControl}
         />
       </div>
     </Modal>

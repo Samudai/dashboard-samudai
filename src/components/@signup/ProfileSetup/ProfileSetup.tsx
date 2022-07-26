@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import Modal from '../Modal/Modal';
-import { ControlButton, ModalTitle } from '../elements';
+import { ControlButton } from '../elements';
 import {
   ChangeBiographyType,
   ChangeImageType,
@@ -37,33 +37,12 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({
     }
   };
 
-  const onChangeBiography: ChangeBiographyType = ({ target: { value } }) => {
-    setState((prev) => ({ ...prev, biography: value }));
-  };
-
-  const onChangeSkills = () => {};
-
-  const onChangeSocials: ChangeSocialsType = (type, value) => {
-    setState((prev) => ({ ...prev, [type]: value }));
-  };
-
   return (
     <Modal className="profile-setup">
-      <ModalTitle
-        icon={require('../icons/setup.png')}
-        suptitle={`step ${step}/5`}
-        title="Profile Set-up"
-      />
-      {renderCurrent(
-        1,
-        <SetupImgName
-          state={state}
-          setState={setState}
-        />
-      )}
-      {renderCurrent(2, <SetupBiography />)}
-      {renderCurrent(3, <SetupSkills />)}
-      {renderCurrent(4, <SetupSocials />)}
+      {renderCurrent(1, <SetupImgName state={state} setState={setState} />)}
+      {renderCurrent(2, <SetupBiography state={state} setState={setState} />)}
+      {renderCurrent(3, <SetupSkills state={state} setState={setState} />)}
+      {renderCurrent(4, <SetupSocials state={state} setState={setState} />)}
       <div className="modal-controls profile-setup__controls">
         <ControlButton title="Skip" onClick={onChangeStep} variant="outline" />
         <ControlButton title="Next" onClick={onChangeStep} />

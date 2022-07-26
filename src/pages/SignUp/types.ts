@@ -1,12 +1,11 @@
-import { SkillData } from 'data/skills';
+import { SkillData } from 'data/skills/types';
 
 export enum SignUpModals {
   ConnectWallet,
   StartAs,
   ConnectApps,
   ProfileSetup,
-  Complete,
-  Jobs
+  Complete
 };
 
 export interface SignUpState {
@@ -17,7 +16,7 @@ export interface SignUpState {
   twitter: string;
   behance: string;
   dribbble: string;
-  unknown: string;
+  mirror: string;
 }
 
 export interface SignUpStateGetSet {

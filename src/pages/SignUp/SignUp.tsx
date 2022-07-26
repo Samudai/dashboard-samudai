@@ -6,7 +6,6 @@ import {
   Complete,
   ConnectApps,
   ConnectWallet,
-  Jobs,
   ProfileSetup,
   StartAs,
 } from 'components/@signup';
@@ -21,12 +20,12 @@ const initialState: SignUpState = {
   twitter: '',
   behance: '',
   dribbble: '',
-  unknown: '',
+  mirror: '',
 };
 
 const SignUp: React.FC = () => {
   const [state, setState] = useState<SignUpState>(initialState);
-  const [modal, setModal] = useState<SignUpModals>(SignUpModals.ProfileSetup);
+  const [modal, setModal] = useState<SignUpModals>(SignUpModals.ConnectWallet);
   const dispatch = useTypedDispatch();
 
   const getActiveModal = (current: SignUpModals, element: JSX.Element) => {
@@ -79,11 +78,8 @@ const SignUp: React.FC = () => {
             )}
             {getActiveModal(
               SignUpModals.Complete,
-              <Complete
-                // onChangeModal={() => onChangeModal(SignUpModals.Jobs)}
-              />
+              <Complete />
             )}
-            {/* {getActiveModal(SignUpModals.Jobs, <Jobs />)} */}
           </div>
         </CSSTransition>
       </SwitchTransition>

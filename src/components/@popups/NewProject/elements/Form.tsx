@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import dayjs from 'dayjs';
 import { MembersFetchData, ProjectCalendarButtonProps, ProjectData } from '../types';
-import Search from 'ui/Search/Search';
+import Search from 'ui/Search/Input';
 import clsx from 'clsx';
 import CalendarIcon from 'ui/SVG/CalendarIcon';
 import Button from 'ui/Button/Button';

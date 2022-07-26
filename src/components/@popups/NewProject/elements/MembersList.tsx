@@ -4,7 +4,7 @@ import axios from 'axios';
 import { MembersFetchData, MembersProps } from '../types';
 import Button from 'ui/Button/Button';
 import Members from 'ui/Members/Members';
-import Search from 'ui/Search/Search';
+import Search from 'ui/Search/Input';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import MarkIcon from 'ui/SVG/MarkIcon';
 import useDelayedSearch from 'hooks/useDelayedSearch';

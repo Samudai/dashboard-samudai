@@ -1,7 +1,7 @@
 import clsx from 'clsx';
-import './Search.scss';
+import './Input.scss';
 
-interface SearchProps {
+interface InputProps {
   value: string;
   title?: string;
   className?: string;
@@ -9,7 +9,7 @@ interface SearchProps {
   controls?: JSX.Element;
 }
 
-const Search: React.FC<SearchProps> = ({
+const Input: React.FC<InputProps> = ({
   title,
   value,
   className,
@@ -17,13 +17,13 @@ const Search: React.FC<SearchProps> = ({
   controls,
 }) => {
   return (
-    <div className={clsx('search', className)}>
-      {title && <h5 className="search__title">{title}</h5>}
-      <div className="search__field">
+    <div className={clsx('ui-input', className)}>
+      {title && <h5 className="ui-input__title">{title}</h5>}
+      <div className="ui-input__field">
         <input
           {...inputProps}
           value={value}
-          className="search__input"
+          className="ui-input__input"
           type="text"
         />
         {controls}
@@ -32,4 +32,4 @@ const Search: React.FC<SearchProps> = ({
   );
 };
 
-export default Search;
+export default Input;

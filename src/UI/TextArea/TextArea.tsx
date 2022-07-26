@@ -17,6 +17,7 @@ const TextArea = React.forwardRef<HTMLTextAreaElement, TextAreaType>(
       const textarea = elementRef.current;
       if (textarea) {
         textarea.style.height = '';
+        console.log(textarea.scrollHeight)
         textarea.style.height = `${textarea.scrollHeight}px`;
       }
     });

@@ -1,26 +1,26 @@
 @import 'styles/mixins.scss';
 @import 'styles/vars.scss';
 
-.search {
+.ui-input {
   display: flex;
   flex-direction: column;
   width: 100%;
 }
-.search__title,
-.search__input {
+.ui-input__title,
+.ui-input__input {
   font: 600 16px/1.25 $lato;
   color: $clr-gray-dark;
 }
-.search__title {
+.ui-input__title {
   margin-bottom: 24px;
 }
-.search__field {
+.ui-input__field {
   background: $app-block-bg-dark;
   border-radius: 15px;
   display: flex;
   padding: 0 15px;
 }
-.search__input {
+.ui-input__input {
   border: none;
   background: none;
   outline: none;

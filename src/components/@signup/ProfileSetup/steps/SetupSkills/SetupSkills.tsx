@@ -1,9 +1,22 @@
+import { ModalTitle } from 'components/@signup/elements';
+import { SignUpStateGetSet } from 'pages/SignUp/types';
+import React from 'react';
 import './SetupSkills.scss';
 
-const SetupSkills: React.FC = (props) => {
+const SetupSkills: React.FC<SignUpStateGetSet> = ({
+  state,
+  setState
+}) => {
+  
   return (
-    <div>SetupSkills Component</div>
+    <React.Fragment>
+      <ModalTitle
+        icon={require('components/@signup/icons/setup.png')}
+        suptitle={`step 3/5`}
+        title="Your skills"
+      />
+    </React.Fragment>
   );
-}
+};
 
 export default SetupSkills;

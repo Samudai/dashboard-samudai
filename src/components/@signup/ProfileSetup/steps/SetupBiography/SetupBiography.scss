@@ -1,3 +1,14 @@
 @import 'styles/mixins.scss';
 @import 'styles/vars.scss';
 
+.setup-biography__title {
+  margin-top: 19px;
+}
+.profile-setup__textarea {
+  margin-top: 16px;
+  min-height: 124px;
+  padding: 18px 24px;
+  background: $app-block-bg-dark; 
+  border-radius: 15px;
+  caret-color: $clr-green;
+}

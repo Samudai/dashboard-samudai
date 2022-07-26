@@ -4,6 +4,8 @@ import clsx from 'clsx';
 import { SignUpStateGetSet } from 'pages/SignUp/types';
 import GalleryIcon from 'ui/SVG/GalleryIcon';
 import './SetupImgName.scss';
+import Input from 'ui/Search/Input';
+import { ModalTitle } from 'components/@signup/elements';
 
 const SetupImgName: React.FC<SignUpStateGetSet> = ({ state, setState }) => {
   const onChangeImageInput = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -17,7 +19,12 @@ const SetupImgName: React.FC<SignUpStateGetSet> = ({ state, setState }) => {
 
   return (
     <React.Fragment>
-      <h4 className="setup-img__title">Add your profile picture</h4>
+      <ModalTitle
+        icon={require('../../../icons/setup.png')}
+        suptitle={`step 1/5`}
+        title="Profile Set-up"
+      />
+      <h4 className="setup-img__title profile-setup__title">Add your profile picture</h4>
       <div className="setup-img__upload">
         <button className="setup-img__upload-input">
           <label htmlFor="upload-image" className="setup-img__upload-block">
@@ -58,7 +65,15 @@ const SetupImgName: React.FC<SignUpStateGetSet> = ({ state, setState }) => {
           </div>
         </button>
       </div>
-      <h4 className="setup-img__title">Add Alias</h4>
+      <h4 className="setup-img__title profile-setup__title">Add Alias</h4>
+      <Input 
+        className="setup-img__input"
+        value={state.nickname}
+        inputProps={{
+          onChange: onChangeName,
+          placeholder: "Enter your nickname"
+        }}
+      />
     </React.Fragment>
   );
 };
