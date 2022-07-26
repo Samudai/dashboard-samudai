@@ -18,13 +18,6 @@ const DashboardProfile: React.FC = (props) => (
       <SavedJobs />
       <FavoriteDao />
     </div>
-    {/* <div className="page-dashboard__col">
-      <ActiveProjects />
-      <Tasks />
-    </div>  */}
-    {/* <div className="page-dashboard__row page-dashboard__row_2">
-    <Schedule /> 
-  </div> */}
   </div>
 );
 

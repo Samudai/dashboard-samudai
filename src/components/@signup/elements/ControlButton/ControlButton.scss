@@ -1,0 +1,29 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+.modal-control-btn {
+  padding: 14px;
+  min-width: 129px;
+  text-align: center;
+  border-radius: 20px;
+  transition: filter $app-transition;
+  span {
+    font: 600 14px/1 $lato;
+    color: $app-block-bg-dark;
+  }
+  &.--filled {
+    background: $clr-orange;
+    &.--green {
+      background: $clr-green;
+    }
+  }
+  &.--outline {
+    border: 1px solid $clr-orange;
+    span {
+      color: $clr-orange;
+    }
+  }
+  &:hover {
+    filter: brightness(0.75);
+  }
+}

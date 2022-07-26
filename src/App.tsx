@@ -3,19 +3,21 @@ import { fetchProjects } from './store/features/projects/projectsAsync';
 import { fetchNotifications } from './store/notifications/fetchNotifications';
 import clsx from 'clsx';
 import Routing from 'root/router/Routing';
-import { selectApp, toggleSidebar } from 'store/features/app/appSlice';
+import { selectApp, toggleExtendedSidebar } from 'store/features/app/appSlice';
 import { selectUserData } from 'store/features/user/userSlice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import Sidebar from 'components/Sidebar/Sidebar';
 import { Activity } from 'components/@popups';
+import Sidebar from 'components/Sidebar/Sidebar';
+
+// Styles in ./src/scss/app.scss
 
 const App = () => {
   const user = useTypedSelector(selectUserData);
-  const { sidebarActive } = useTypedSelector(selectApp);
+  const { extendedSidebarActive, sidebarActive } = useTypedSelector(selectApp);
   const dispatch = useTypedDispatch();
 
   const onToggle = () => {
-    dispatch(toggleSidebar());
+    dispatch(toggleExtendedSidebar());
   };
 
   useEffect(() => {
@@ -25,8 +27,12 @@ const App = () => {
   }, [user]);
 
   return (
-    <div className="app-container">
-      <div className={clsx('app-sidebar-extended', { active: sidebarActive })}>
+    <div className={clsx('app-container', sidebarActive && 'sidebar-active')}>
+      <div
+        className={clsx('app-sidebar-extended', {
+          active: extendedSidebarActive,
+        })}
+      >
         <Sidebar onToggle={onToggle} />
       </div>
       <div className="app-sidebar">

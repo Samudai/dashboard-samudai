@@ -1,0 +1,29 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+.startas__sign {
+  margin-top: 29px;
+  display: flex;
+  justify-content: space-between;
+}
+.startas__btn {
+  flex: 0 0 48%;
+  padding: 16.5px;
+  border: 1px solid transparent;
+  background: $app-block-bg-dark;
+  border-radius: 15px;
+  transition: border $app-transition;
+  text-align: center;
+
+  span {
+    font: 500 16px/1.25 $lato;
+    color: $clr-white;
+  }
+
+  &:hover {
+    border-color: $clr-orange;
+  }
+}
+.startas__controls {
+  margin-top: 67px;
+}

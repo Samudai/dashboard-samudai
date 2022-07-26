@@ -1,0 +1,14 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+.connect-wallet__subtitle {
+  margin-top: 34px;
+  font: 500 16px/1.25 $lato;
+  color: $clr-white;
+}
+.connect-wallet__connects {
+  margin-top: 25px;
+}
+.connect-wallet__controls {
+  margin-top: 14px;
+}

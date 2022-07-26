@@ -6,13 +6,16 @@ const reducers = {
   changeTheme: (state: AppSliceState, {payload}: PayloadAction<Themes>) => {
     state.theme = payload;
   },
-  toggleSidebar: (state: AppSliceState, { payload }: PayloadAction<boolean | undefined>) => {
+  toggleExtendedSidebar: (state: AppSliceState, { payload }: PayloadAction<boolean | undefined>) => {
     if(payload !== undefined) {
-      state.sidebarActive = payload;
+      state.extendedSidebarActive = payload;
     } else {
-      state.sidebarActive = !state.sidebarActive;
+      state.extendedSidebarActive = !state.extendedSidebarActive;
     }
   },
+  toggleSidebar: (state: AppSliceState, { payload }: PayloadAction<boolean>) => {
+    state.sidebarActive = payload;
+  }
 };
 
 export default reducers;

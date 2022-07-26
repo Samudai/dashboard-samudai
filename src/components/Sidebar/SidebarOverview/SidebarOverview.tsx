@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTypedDispatch } from 'hooks/useStore';
-import { toggleSidebar } from 'root/store/features/app/appSlice';
+import { toggleExtendedSidebar } from 'root/store/features/app/appSlice';
 import SidebarIcons from 'ui/SVG/sidebar';
 import routes from 'root/router/routes';
 import RouteLink from 'ui/RouteLink';
@@ -8,7 +8,7 @@ import './SidebarOverview.scss';
 
 const SidebarOverview = () => {
   const dispatch = useTypedDispatch();
-  const onClick = () => dispatch(toggleSidebar(false));
+  const onClick = () => dispatch(toggleExtendedSidebar(false));
 
   return (
     <div className="sidebar-overview">

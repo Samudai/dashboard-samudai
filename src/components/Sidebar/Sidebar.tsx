@@ -6,6 +6,8 @@ import SidebarOverview from './SidebarOverview/SidebarOverview';
 import SidebarNewProject from './SidebarNewProject/SidebarNewProject';
 import SidebarTheme from './SidebarTheme/SidebarTheme';
 import './Sidebar.scss';
+import { useTypedSelector } from 'hooks/useStore';
+import { selectApp } from 'store/features/app/appSlice';
 
 interface SidebarProps {
   mini?: boolean;
@@ -15,11 +17,12 @@ interface SidebarProps {
 
 const Sidebar: React.FC<SidebarProps> = ({ mini, className, onToggle }) => {
   const [searchValue, setSearchValue] = useState('');
+  const { sidebarActive } = useTypedSelector(selectApp);
   const onChangeSearchValue = ({ target: { value } }: React.ChangeEvent<HTMLInputElement>) => {
     setSearchValue(value);
   };
 
-  return (
+  return sidebarActive ? (
     <aside className={clsx('sidebar', className, { mini })}>
       <header className="sidebar__header">
         <img src={require('images/logo.png')} alt="logo" />
@@ -45,7 +48,7 @@ const Sidebar: React.FC<SidebarProps> = ({ mini, className, onToggle }) => {
         <SidebarTheme />
       </div>
     </aside>
-  );
+  ) : null;
 };
 
 export default Sidebar;

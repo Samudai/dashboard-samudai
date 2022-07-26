@@ -7,6 +7,7 @@ enum routes {
   jobsBoard       = '/jobs-board',
   rewards         = '/rewards',
   team            = '/team',
+  signUp          = '/sign-up'
 };
 
 export default routes;

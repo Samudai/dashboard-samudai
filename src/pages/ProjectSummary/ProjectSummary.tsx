@@ -9,6 +9,8 @@ import { SummaryCalendar } from 'components/@widgets';
 import RouteHeader from 'ui/RouteHeader/RouteHeader';
 import ChartIcons from 'ui/SVG/chart';
 import './ProjectSummary.scss';
+import LayoutGridIcon from 'ui/SVG/LayoutGridIcon';
+import LayoutRowIcon from 'ui/SVG/LayoutRowIcon';
 
 const ProjectSummary = () => {
   const { data: projects } = useTypedSelector(selectProjects);
@@ -25,6 +27,14 @@ const ProjectSummary = () => {
               <div className="page-summary__rate-stat">
                 <ChartIcons.Increase />
                 <span>3.1%</span>
+              </div>
+              <div className="page-summary__layout-control">
+                <button className="page-summary__layout-btn active">
+                  <LayoutGridIcon />
+                </button>
+                <button className="page-summary__layout-btn">
+                  <LayoutRowIcon />
+                </button>
               </div>
             </div>
           </RouteHeader>

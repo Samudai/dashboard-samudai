@@ -1,0 +1,39 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+.sign-up {
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.sign-up__modal {
+  width: 100%;
+}
+
+.modal-wrapper-enter .modal {
+  opacity: 0;
+  transform: translateX(100%);
+}
+.modal-wrapper-enter-active .modal {
+  opacity: 1;
+  transform: translate(0);
+  transition: ease-in-out 500ms;
+  transition-property: opacity, transform;
+}
+.modal-wrapper-exit .modal {
+  transform: translate(0);
+  opacity: 1;
+}
+.modal-wrapper-exit-active .modal {
+  transform: translateX(-100%);
+  opacity: 0;
+  transition: ease-in-out 500ms;
+  transition-property: opacity, transform;
+}

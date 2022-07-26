@@ -1,0 +1,12 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+.profile-setup {
+  display: flex;
+  flex-direction: column;
+  min-height: 540px;
+}
+.profile-setup__controls {
+  margin-top: auto;
+  padding-top: 29px;
+}

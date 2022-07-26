@@ -28,7 +28,8 @@
       "store/*": ["store/*"],
       "ui/*": ["UI/*"],
       "utils/*": ["utils/*"],
-      "root/*": ["./*"]
+      "root/*": ["./*"],
+      "types/*": ["./@types/*"]
     }
   }
 }

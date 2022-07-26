@@ -7,6 +7,7 @@ import ProjectBoard from 'pages/ProjectBoard/ProjectBoard';
 import ProjectSummary from 'pages/ProjectSummary/ProjectSummary';
 import { useTypedSelector } from 'hooks/useStore';
 import { selectUserData } from 'store/features/user/userSlice';
+import SignUp from 'pages/SignUp/SignUp';
 
 const TemporaryRoute = ({ title }: { title?: string }) => <span style={{ color: '#fff' }}>{title}</span>;
 
@@ -24,6 +25,7 @@ const Routing = () => {
 
   return (
     <Routes>
+      <Route path={routes.signUp} element={<SignUp />} />
       <Route path={routes.dashboardAdmin} element={<Admin />} />
       <Route path={routes.daoActivity} element={<Dashboard />} />
       <Route path={routes.projectSummary} element={<ProjectSummary />} />
@@ -31,7 +33,7 @@ const Routing = () => {
       <Route path={routes.rewards} element={<TemporaryRoute title="Rewards" />} />
       <Route path={routes.jobsBoard} element={<TemporaryRoute title="Jobs Board" />} />
       <Route path={routes.team} element={<TemporaryRoute title="Team" />} />
-      <Route path="*" element={<Navigate to={routes.daoActivity} />} />
+      <Route path="*" element={<Navigate to={routes.signUp} />} />
     </Routes>
   );
 };

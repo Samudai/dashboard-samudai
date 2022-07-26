@@ -43,6 +43,32 @@
     color: $clr-green;
   }
 }
+.page-summary__layout-control {
+  margin-left: 30px;
+  display: flex;
+  align-items: center;
+}
+.page-summary__layout-btn {
+  max-width: 20px;
+  width: 100%;
+  svg {
+    width: 100%;
+    .svg-stroke {
+      stroke: $clr-gray-dark;
+      transition: stroke $app-transition;
+    }
+  }
+  + .page-summary__layout-btn {
+    margin-left: 15px;
+  }
+  &.active {
+    svg {
+      .svg-stroke {
+        stroke: $clr-white;
+      }
+    }
+  }
+}
 .page-summary__categories {
   margin-top: 28px;
 }
