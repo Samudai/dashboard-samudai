@@ -18,11 +18,11 @@ const Highlighter: React.FC<HighlighterProps> = ({
   return (
     <React.Fragment>
       {highlight && partials
-        ? partials.map((part, id, arr) => (
-            <React.Fragment>
+        ? partials.map((part, id) => (
+            <React.Fragment key={id}>
               {part}
-              {id < arr.length - 1 && (
-                <span className={highlightClass}>{highlight}</span>
+              {highlight[id] && (
+                <span className={highlightClass}>{highlight[id]}</span>
               )}
             </React.Fragment>
           ))

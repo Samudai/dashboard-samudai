@@ -34,7 +34,7 @@ const Select: React.FC<SelectProps> = ({
   useEffect(() => {
     const list = elementRef.current;
     if (maxShow && list) {
-      const childrenCountEls = React.Children.count(children);
+      const childrenCountEls = React.Children.toArray(children).length;
       const countShowEls =
         childrenCountEls / Math.min(childrenCountEls, maxShow);
       list.style.height = '';

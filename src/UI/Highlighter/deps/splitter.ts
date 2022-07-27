@@ -1,6 +1,6 @@
 interface SplitterResult {
   text: string;
-  highlight: string | null;
+  highlight: string[] | null;
   partials: string[] | null;
 }
 export function splitter(content: string, search: string | RegExp) {
@@ -9,12 +9,13 @@ export function splitter(content: string, search: string | RegExp) {
     highlight: null,
     partials: null,
   };
-  const Regex = search instanceof RegExp ? search : new RegExp(search, 'i');
+  const Regex = search instanceof RegExp ? search : new RegExp(search, 'ig');
   const match = content.match(Regex);
+  console.log(match)
   if (!match) {
     return result;
   }
   result.partials = content.split(Regex);
-  result.highlight = match.toString();
+  result.highlight = match;
   return result;
 }

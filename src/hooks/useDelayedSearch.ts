@@ -3,7 +3,7 @@ import { useCallback, useRef } from 'react';
 type CallbackType<T> = (props: T) => void;
 type ExecuteType = () => void;
 
-const useDelayedSearch = <T = any>(callback: CallbackType<T>, delay: number) => {
+const useDelayedSearch = <T = void>(callback: CallbackType<T>, delay: number) => {
   const disabled = useRef<boolean>(false);
   const execute = useRef<ExecuteType | null>(null);
 
