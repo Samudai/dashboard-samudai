@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import Modal from '../Modal/Modal';
+import BackButton from '../elements/BackButton/BackButton';
 import { ControlButton } from '../elements';
 import {
   ChangeBiographyType,
@@ -19,26 +20,28 @@ import './ProfileSetup.scss';
 const ProfileSetup: React.FC<ProfileSetupProps> = ({
   state,
   setState,
-  onChangeModal,
+  onNextModal,
 }) => {
   const [step, setStep] = useState<number>(1);
-
-  const isLastStep = step === 4;
 
   const renderCurrent = (current: number, element: JSX.Element) => {
     return current === step ? element : null;
   };
 
+  const onPrevStep = () => {
+    setStep(Math.max(1, step - 1));
+  };
+
   const onChangeStep = () => {
-    if (isLastStep) {
-      onChangeModal?.();
-    } else {
-      setStep(step + 1);
-    }
+    if (step === 4) { onNextModal?.(); } 
+    else { setStep(step + 1); }
   };
 
   return (
     <Modal className="profile-setup">
+      <header className="profile-setup__header">
+        {step !== 1 && <BackButton onClick={onPrevStep} />}
+      </header>
       {renderCurrent(1, <SetupImgName state={state} setState={setState} />)}
       {renderCurrent(2, <SetupBiography state={state} setState={setState} />)}
       {renderCurrent(3, <SetupSkills state={state} setState={setState} />)}

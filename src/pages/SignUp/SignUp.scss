@@ -18,23 +18,23 @@
   padding: 50px 25px;
 }
 
-.modal-wrapper-enter .modal {
+.modal-enter .modal {
   opacity: 0;
   transform: translateX(100%);
 }
-.modal-wrapper-enter-active .modal {
+.modal-enter-active .modal {
   opacity: 1;
   transform: translate(0);
   transition: ease-in-out 500ms;
   transition-property: opacity, transform;
 }
-.modal-wrapper-exit .modal {
+.modal-exit .modal {
   transform: translate(0);
   opacity: 1;
 }
-.modal-wrapper-exit-active .modal {
-  transform: translateX(-100%);
+.modal-exit-active .modal{
   opacity: 0;
+  transform: translateX(-100%);
   transition: ease-in-out 500ms;
   transition-property: opacity, transform;
 }

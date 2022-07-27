@@ -14,6 +14,7 @@ import './SignUp.scss';
 
 const initialState: SignUpState = {
   img: null,
+  account_type: null,
   nickname: '',
   biography: '',
   skills: [],
@@ -25,7 +26,7 @@ const initialState: SignUpState = {
 
 const SignUp: React.FC = () => {
   const [state, setState] = useState<SignUpState>(initialState);
-  const [modal, setModal] = useState<SignUpModals>(SignUpModals.ProfileSetup);
+  const [modal, setModal] = useState<SignUpModals>(SignUpModals.ConnectWallet);
   const dispatch = useTypedDispatch();
 
   const getActiveModal = (current: SignUpModals, element: JSX.Element) => {
@@ -33,10 +34,9 @@ const SignUp: React.FC = () => {
       return element;
     }
   };
-
-  const onChangeModal = (modal: SignUpModals) => {
+  const onNextModal = (modal: SignUpModals) => {
     setModal(modal);
-  };
+  }
 
   useEffect(() => {
     dispatch(toggleSidebar(false));
@@ -48,24 +48,26 @@ const SignUp: React.FC = () => {
   return (
     <div className="sign-up">
       <SwitchTransition mode="out-in">
-        <CSSTransition key={modal} classNames="modal-wrapper" timeout={500}>
+        <CSSTransition key={modal} classNames="modal" timeout={500}>
           <div className="sign-up__modal">
             {getActiveModal(
               SignUpModals.ConnectWallet,
               <ConnectWallet
-                onChangeModal={() => onChangeModal(SignUpModals.StartAs)}
+                onNextModal={() => onNextModal(SignUpModals.StartAs)}
               />
             )}
             {getActiveModal(
               SignUpModals.StartAs,
               <StartAs
-                onChangeModal={() => onChangeModal(SignUpModals.ConnectApps)}
+                state={state}
+                setState={setState}
+                onNextModal={() => onNextModal(SignUpModals.ConnectApps)}
               />
             )}
             {getActiveModal(
               SignUpModals.ConnectApps,
               <ConnectApps
-                onChangeModal={() => onChangeModal(SignUpModals.ProfileSetup)}
+                onNextModal={() => onNextModal(SignUpModals.ProfileSetup)}
               />
             )}
             {getActiveModal(
@@ -73,7 +75,7 @@ const SignUp: React.FC = () => {
               <ProfileSetup
                 state={state}
                 setState={setState}
-                onChangeModal={() => onChangeModal(SignUpModals.Complete)}
+                onNextModal={() => onNextModal(SignUpModals.Complete)}
               />
             )}
             {getActiveModal(

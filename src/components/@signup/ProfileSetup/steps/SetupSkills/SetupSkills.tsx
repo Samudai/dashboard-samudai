@@ -1,11 +1,11 @@
 import React from 'react';
 import SetupSkillsInput from './elements/SetupSkillsInput';
 import SetupSkillsSelected from './elements/SetupSkillsSelected';
-import { SignUpStateGetSet } from 'pages/SignUp/types';
 import { ModalTitle } from 'components/@signup/elements';
+import { BasicStepProps } from 'components/@signup/types';
 import './SetupSkills.scss';
 
-const SetupSkills: React.FC<SignUpStateGetSet> = ({ state, setState }) => {
+const SetupSkills: React.FC<BasicStepProps> = ({ state, setState }) => {
   const onAddSkill = (name: string) => {
     setState((prev) => ({ ...prev, skills: state.skills.concat([name]) }));
   };
@@ -36,10 +36,7 @@ const SetupSkills: React.FC<SignUpStateGetSet> = ({ state, setState }) => {
         Add new skill
       </h3>
 
-      <SetupSkillsInput
-        selectedSkills={state.skills}
-        onAddSkill={onAddSkill}
-      />
+      <SetupSkillsInput selectedSkills={state.skills} onAddSkill={onAddSkill} />
     </React.Fragment>
   );
 };

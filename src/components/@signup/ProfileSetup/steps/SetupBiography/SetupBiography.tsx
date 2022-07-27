@@ -1,10 +1,10 @@
 import { ModalTitle } from 'components/@signup/elements';
-import { SignUpStateGetSet } from 'pages/SignUp/types';
+import { BasicStepProps } from 'components/@signup/types';
 import React from 'react';
 import TextArea from 'ui/TextArea/TextArea';
 import './SetupBiography.scss';
 
-const SetupBiography: React.FC<SignUpStateGetSet> = ({
+const SetupBiography: React.FC<BasicStepProps> = ({
   state,
   setState
 }) => {

@@ -1,13 +1,12 @@
 import React from 'react';
-import { ChangeNameType } from '../../../types';
+import { BasicStepProps, ChangeNameType } from '../../../types';
 import clsx from 'clsx';
-import { SignUpStateGetSet } from 'pages/SignUp/types';
-import GalleryIcon from 'ui/SVG/GalleryIcon';
-import './SetupImgName.scss';
-import Input from 'ui/Search/Input';
 import { ModalTitle } from 'components/@signup/elements';
+import GalleryIcon from 'ui/SVG/GalleryIcon';
+import Input from 'ui/Search/Input';
+import './SetupImgName.scss';
 
-const SetupImgName: React.FC<SignUpStateGetSet> = ({ state, setState }) => {
+const SetupImgName: React.FC<BasicStepProps> = ({ state, setState }) => {
   const onChangeImageInput = (e: React.ChangeEvent<HTMLInputElement>) => {
     const img = (e.target.files && e.target.files[0]) || null;
     setState((prev) => ({ ...prev, img }));
@@ -24,7 +23,9 @@ const SetupImgName: React.FC<SignUpStateGetSet> = ({ state, setState }) => {
         suptitle={`step 1/5`}
         title="Profile Set-up"
       />
-      <h4 className="setup-img__title profile-setup__title">Add your profile picture</h4>
+      <h4 className="setup-img__title profile-setup__title">
+        Add your profile picture
+      </h4>
       <div className="setup-img__upload">
         <button className="setup-img__upload-input">
           <label htmlFor="upload-image" className="setup-img__upload-block">
@@ -33,6 +34,7 @@ const SetupImgName: React.FC<SignUpStateGetSet> = ({ state, setState }) => {
               name="file"
               id="upload-image"
               onChange={onChangeImageInput}
+              accept="image/*"
             />
             <div
               className={clsx('setup-img__upload-img', {
@@ -56,22 +58,21 @@ const SetupImgName: React.FC<SignUpStateGetSet> = ({ state, setState }) => {
               })}
             >
               <GalleryIcon />
-              {typeof state.img === "string" && (
+              {typeof state.img === 'string' && (
                 <img src={state.img} alt="img" />
               )}
             </div>
             <p className="setup-img__upload-text">Use NFT</p>
-
           </div>
         </button>
       </div>
       <h4 className="setup-img__title profile-setup__title">Add Alias</h4>
-      <Input 
+      <Input
         className="setup-img__input"
         value={state.nickname}
         inputProps={{
           onChange: onChangeName,
-          placeholder: "Enter your nickname"
+          placeholder: 'Enter your nickname',
         }}
       />
     </React.Fragment>

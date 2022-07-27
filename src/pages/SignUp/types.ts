@@ -10,6 +10,7 @@ export interface SignUpState {
   img: File | string | null;
   nickname: string;
   biography: string;
+  account_type: "contributor" | "admin" | null;
   skills: string[],
   twitter: string;
   behance: string;

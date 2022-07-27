@@ -6,6 +6,13 @@
   flex-direction: column;
   min-height: 540px;
 }
+.profile-setup__header {
+  position: relative;
+  z-index: 5;
+  button {
+    margin: -20px 0;
+  }
+}
 .profile-setup__controls {
   margin-top: auto;
   padding-top: 29px;

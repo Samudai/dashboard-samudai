@@ -6,7 +6,7 @@ import { ConnectList, ControlButton, ModalTitle } from '../elements';
 import { ConnectAppsProps } from '../types';
 import './ConnectApps.scss';
 
-const ConnectApps: React.FC<ConnectAppsProps> = ({ onChangeModal }) => {
+const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
   return (
     <Modal>
       <ModalTitle
@@ -31,7 +31,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onChangeModal }) => {
         />
       </ConnectList>
       <div className="modal-controls connect-apps__controls">
-        <ControlButton title="Next" onClick={onChangeModal} />
+        <ControlButton title="Next" onClick={onNextModal} />
       </div>
     </Modal>
   );

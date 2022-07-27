@@ -3,7 +3,7 @@ import { ConnectList, ControlButton, ModalTitle } from '../elements';
 import { ConnectWalletProps } from '../types';
 import './ConnectWallet.scss';
 
-const ConnectWallet: React.FC<ConnectWalletProps> = ({ onChangeModal }) => {
+const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal }) => {
   return (
     <Modal>
       <ModalTitle
@@ -29,7 +29,7 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({ onChangeModal }) => {
         />
       </ConnectList>
       <div className="modal-controls connect-wallet__controls">
-        <ControlButton title="Next" onClick={onChangeModal} />
+        <ControlButton title="Next" onClick={onNextModal} />
       </div>
     </Modal>
   );

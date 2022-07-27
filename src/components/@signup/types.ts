@@ -1,11 +1,11 @@
 import { SignUpStateGetSet } from "pages/SignUp/types";
-
 export interface BasicModalProps {
-  onChangeModal?: () => void;
+  onNextModal?: () => void;
 }
+export type BasicStepProps = SignUpStateGetSet;
 
 export type ConnectWalletProps = BasicModalProps;
-export type StartAsProps = BasicModalProps;
+export type StartAsProps = BasicModalProps & SignUpStateGetSet;
 export type ConnectAppsProps = BasicModalProps;
 export type ProfileSetupProps = BasicModalProps & SignUpStateGetSet;
 export type CompleteProps = BasicModalProps;
