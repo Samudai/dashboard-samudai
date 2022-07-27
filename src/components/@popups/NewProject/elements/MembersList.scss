@@ -47,7 +47,7 @@
   font: 600 16px/1.25 $nunito;
   color: $clr-gray-dark;
   text-transform: capitalize;
-  strong {
+  strong, span {
     color: $clr-white;
   }
 }

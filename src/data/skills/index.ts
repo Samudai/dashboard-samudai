@@ -1,2 +1,2 @@
 export { default as data } from './data';
-export { getSkills, getTechSkills } from './getters';
+export { getSkillsByType, getSkillByName } from './getters';

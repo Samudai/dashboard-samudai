@@ -25,7 +25,7 @@ const initialState: SignUpState = {
 
 const SignUp: React.FC = () => {
   const [state, setState] = useState<SignUpState>(initialState);
-  const [modal, setModal] = useState<SignUpModals>(SignUpModals.ConnectWallet);
+  const [modal, setModal] = useState<SignUpModals>(SignUpModals.ProfileSetup);
   const dispatch = useTypedDispatch();
 
   const getActiveModal = (current: SignUpModals, element: JSX.Element) => {

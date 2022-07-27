@@ -9,6 +9,7 @@ import PlusIcon from 'ui/SVG/PlusIcon';
 import MarkIcon from 'ui/SVG/MarkIcon';
 import useDelayedSearch from 'hooks/useDelayedSearch';
 import './MembersList.scss';
+import Highlighter from 'ui/Highlighter/Highlighter';
 
 const MembersList: React.FC<MembersProps> = ({ members, setMembers }) => {
   const [memberValue, setMemberValue] = useState<string>('');
@@ -91,8 +92,6 @@ const MembersList: React.FC<MembersProps> = ({ members, setMembers }) => {
                     return null;
                   }                  
                   let active = members.find(m => m.id === user.id)
-                  let partsName = user.name.split(regex);
-                  let length = partsName.length - 1;
 
                   return(
                     <li
@@ -102,12 +101,10 @@ const MembersList: React.FC<MembersProps> = ({ members, setMembers }) => {
                     >
                       <img src={user.img} alt="img" className="new-project__candidats-img" />
                       <p className="new-project__candidats-name">
-                        {partsName.map((part, id) => (
-                          <React.Fragment>
-                            {part}
-                            {length !== id && <strong>{memberValue}</strong>}
-                          </React.Fragment>
-                        ))}
+                        <Highlighter 
+                          text={user.name}
+                          search={memberValue}
+                        />
                       </p>
                       <div className="new-project__candidats-toggle">
                         <MarkIcon />

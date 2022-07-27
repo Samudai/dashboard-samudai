@@ -1,3 +1,97 @@
 @import 'styles/mixins.scss';
 @import 'styles/vars.scss';
 
+.setup-skills__title-skills {
+  margin-top: 32px;
+}
+.setup-skills__title-input {
+  margin-top: 40px;
+}
+.profile-setup__input-wrapper {
+  margin-top: 16px;
+  position: relative;
+}
+.profile-setup__input {
+}
+.profile-setup__select {
+  position: absolute;
+  left: 0;
+  z-index: 50;
+  top: calC(100% + 11px);
+}
+// Select Item
+.profile-setup-si {
+  display: flex;
+  align-items: center;
+  padding: 8px 0;
+  padding-left: 10px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background $app-transition;
+  
+  &:hover {
+    background: rgba($clr-gray-dark, .1);
+  }
+}
+.profile-setup-si__icon {
+  width: 13.5px;
+  height: 13.5px;
+  flex-shrink: 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+  }
+}
+.profile-setup-si__name {
+  margin-left: 8px;
+  font: 400 14px/1 $lato;
+  color: $clr-white;
+}
+// Skills 
+.setup-skills__skills-selected {
+  margin-top: 16px;
+}
+.setup-skills__skills-list {
+  margin: -18px -4px 0;
+  display: flex;
+  flex-wrap: wrap;
+}
+.setup-skills__skills-item {
+  margin: 18px 4px 0;
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: $clr-black;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.setup-skills__skills-icon {
+  flex-shrink: 0;
+  img {
+    max-width: 16px;
+    max-height: 16px;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+.setup-skills__skills-name {
+  margin-left: 4px;
+  font: 400 14px/1 $lato;
+  color: $clr-white;
+}
+
+/// Test
+.testing {
+  margin-top: 20px;
+  font: 400 16px/1 $lato;
+  color: $clr-gray-dark;
+  
+  span {
+    font-weight: 600;
+    color: $clr-white;
+  }
+}

@@ -1,0 +1,27 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+.ui-select {
+  width: 100%;
+  background: $app-block-bg-dark;
+  border-radius: 15px;
+  padding: 10px 14px;
+}
+.ui-select__list {
+  padding-right: 8px;
+  overflow: auto;
+  &::-webkit-scrollbar {
+    // background: #2b2e31;
+    width: 8px;
+  }
+  &::-webkit-scrollbar-thumb {
+    border-radius: inherit;
+    background: $clr-blue;
+    border-radius: 10px;
+  }
+  &::-webkit-scrollbar-track {
+    border-radius: inherit;
+    background: $clr-black;
+    border-radius: 10px;
+  }
+}
