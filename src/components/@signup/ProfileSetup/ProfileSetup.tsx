@@ -24,7 +24,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({
   onNextModal,
 }) => {
   const [step, setStep] = useState<number>(1);
-  const [openOpensea, setOpenOpensea] = useState<boolean>(true);
+  const [openOpensea, setOpenOpensea] = useState<boolean>(false);
 
   const stepComponent = (current: number, element: JSX.Element) => {
     return current === step ? element : null;
