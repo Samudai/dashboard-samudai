@@ -6,7 +6,11 @@ import GalleryIcon from 'ui/SVG/GalleryIcon';
 import Input from 'ui/Search/Input';
 import './SetupImgName.scss';
 
-const SetupImgName: React.FC<BasicStepProps> = ({ state, setState }) => {
+type SetupImgNameProps = BasicStepProps & {
+  onOpenOpensea: () => void;
+}
+
+const SetupImgName: React.FC<SetupImgNameProps> = ({ state, setState, onOpenOpensea }) => {
   const onChangeImageInput = (e: React.ChangeEvent<HTMLInputElement>) => {
     const img = (e.target.files && e.target.files[0]) || null;
     setState((prev) => ({ ...prev, img }));
@@ -50,7 +54,7 @@ const SetupImgName: React.FC<BasicStepProps> = ({ state, setState }) => {
           </label>
         </button>
         <p className="setup-img__upload-or">or</p>
-        <button className="setup-img__upload-input">
+        <button className="setup-img__upload-input" onClick={onOpenOpensea}>
           <div className="setup-img__upload-block">
             <div
               className={clsx('setup-img__upload-img', {
