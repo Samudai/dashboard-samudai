@@ -3,13 +3,7 @@ import Modal from '../Modal/Modal';
 import BackButton from '../elements/BackButton/BackButton';
 import SetupOpensea from './steps/SetupOpensea/SetupOpensea';
 import { ControlButton } from '../elements';
-import {
-  ChangeBiographyType,
-  ChangeImageType,
-  ChangeNameType,
-  ChangeSocialsType,
-  ProfileSetupProps,
-} from '../types';
+import { ProfileSetupProps } from '../types';
 import {
   SetupBiography,
   SetupImgName,
