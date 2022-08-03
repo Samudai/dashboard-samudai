@@ -1,0 +1,21 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+.dev-modals__wrapper {
+  min-height: 100vh;
+}
+
+.dev-modals {
+  padding: 60px 0;
+}
+
+.dev-modals__title {
+  font: 700 40px/1 $lato;
+  color: $clr-white;
+  text-align: center;
+}
+.dev-modals__list {
+  margin-top: 50px;
+  display: flex;
+  flex-wrap: wrap;
+}

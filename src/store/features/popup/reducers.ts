@@ -3,6 +3,11 @@ import initialState from './initialState';
 
 export type popupStateType = typeof initialState;
 
+interface CreateEditEventPayload {
+  data: any;
+  type: "create" | "edit" | "none";
+}
+
 const reducers = {
   toggleAddWidget: (state: popupStateType, { payload }: PayloadAction<boolean>) => {
     state.isAddWidget = payload;
@@ -12,6 +17,9 @@ const reducers = {
   },
   toggleActivity: (state: popupStateType, { payload }: PayloadAction<boolean>) => {
     state.activity = payload;
+  },
+  toggleCreateEditEvent: (state: popupStateType, { payload }: PayloadAction<CreateEditEventPayload>) => {
+    state.createEditEvent = payload;
   },
 };
 

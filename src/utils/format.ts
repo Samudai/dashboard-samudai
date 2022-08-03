@@ -21,3 +21,6 @@ export function formatTimeFromString(time: string) {
   
   return number * factor;
 }
+export function formatCapitalizeFirst(text: string) {
+  return text.charAt(0).toUpperCase() + "" + text.slice(1); 
+}

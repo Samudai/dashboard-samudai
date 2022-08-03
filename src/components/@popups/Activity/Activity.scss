@@ -2,18 +2,25 @@
 @import 'styles/vars.scss';
 
 .activity-popup {
-}
-.activity-popup__scrollable {
-  padding: 0;
-  display: flex;
-  justify-content: flex-end;
+  .popup__header {
+    position: absolute;
+    right: 25px;
+    top: 25px;
+  }
+  .popup-box__scrollable {
+    padding: 0;
+    display: flex;
+    justify-content: flex-end;
+  }
 }
 .activity-popup__wrapper {
   max-width: 533px;
   padding: 45px 65px;
   flex-grow: 1;
-  background: #1F2123;
+  background: #1f2123;
   position: relative;
+  border-radius: 0;
+  border: none;
 }
 .activity-popup__close {
   position: absolute;
@@ -34,7 +41,8 @@
   border-left: 1px dashed $clr-gray-dark;
 }
 
-$colors: $clr-green, $clr-lavender, $clr-blue, $clr-yellow, $clr-yellow, $clr-lavender;
+$colors: $clr-green, $clr-lavender, $clr-blue, $clr-yellow, $clr-yellow,
+  $clr-lavender;
 $len: length($colors);
 
 .activity-popup__period {
@@ -75,5 +83,31 @@ $len: length($colors);
   .activity-popup__wrapper {
     transform: translateX(100%);
     transition: transform $popup-duration;
+  }
+}
+
+
+
+// Animation
+.activity-popup.popup-box-enter {
+  .activity-popup__wrapper {
+    transform: translateX(100%);
+  }
+}
+.activity-popup.popup-box-enter-active {
+  .activity-popup__wrapper {
+    transition: transform $popup-duration;
+    transform: translateX(0);
+  }
+}
+.activity-popup.popup-box-exit {
+  .activity-popup__wrapper {
+    transform: translateX(0);
+  }
+}
+.activity-popup.popup-box-exit-active {
+  .activity-popup__wrapper {
+    transition: transform $popup-duration;
+    transform: translateX(100%);
   }
 }

@@ -1,12 +1,13 @@
-import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import { selectPopups, toggleActivity } from 'store/features/popup/popupSlice';
-import CloseButton from 'ui/CloseButton/CloseButton';
 import Popup from '../Popup/Popup';
-import ActivityNotification from './elements/ActivityNotification';
-import Request from './components/request/Request';
+import PopupBox from '../Popup/PopupBox';
 import CreateTask from './components/createtask/CreateTask';
 import ProjectStatus from './components/projectStatus/ProjectStatus';
+import Request from './components/request/Request';
 import TaskStatus from './components/taskStatus/TaskStatus';
+import ActivityNotification from './elements/ActivityNotification';
+import { selectPopups, toggleActivity } from 'store/features/popup/popupSlice';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import CloseButton from 'ui/CloseButton/CloseButton';
 import './Activity.scss';
 
 const Activity: React.FC = (props) => {
@@ -18,13 +19,12 @@ const Activity: React.FC = (props) => {
   };
 
   return (
-    <Popup
+    <PopupBox
       active={activity}
       className="activity-popup"
-      scrollableClass="activity-popup__scrollable"
+      popupClassName="activity-popup__popup"
     >
-      <div className="activity-popup__wrapper">
-        <CloseButton className="activity-popup__close" onClick={onClose} />
+      <Popup className="activity-popup__wrapper" onClose={onClose}>
         <h3 className="activity-popup__title">Latest Activity</h3>
         <div className="activity-popup__body">
           <div className="activity-popup__period">
@@ -36,17 +36,19 @@ const Activity: React.FC = (props) => {
             </ActivityNotification>
           </div>
           <div className="activity-popup__period">
-            <h3 className="activity-popup__title activity-popup__title_period">This week</h3>
+            <h3 className="activity-popup__title activity-popup__title_period">
+              This week
+            </h3>
             <ActivityNotification>
               <ProjectStatus />
             </ActivityNotification>
-            <ActivityNotification >
+            <ActivityNotification>
               <TaskStatus />
             </ActivityNotification>
           </div>
         </div>
-      </div>
-    </Popup>
+      </Popup>
+    </PopupBox>
   );
 };
 

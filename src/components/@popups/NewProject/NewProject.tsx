@@ -1,10 +1,13 @@
 import React from 'react';
-import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import { selectPopups, toggleNewProject } from 'store/features/popup/popupSlice';
-import Popup from '../Popup/Popup';
-import PopupWrapper from '../Popup/PopupWrapper';
-import NewProjectHead from './elements/Head';
+import PopupWrapper from '../Popup/Popup';
+import Popup from '../Popup/PopupBox';
 import NewProjectForm from './elements/Form';
+import {
+  selectPopups,
+  toggleNewProject,
+} from 'store/features/popup/popupSlice';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import PopupTitle from 'ui/PopupTitle/PopupTitle';
 import './NewProject.scss';
 
 const NewProject: React.FC = () => {
@@ -16,13 +19,17 @@ const NewProject: React.FC = () => {
   };
 
   return (
-    <Popup
-      className="new-project__popup"
-      scrollableClass="new-project__scrollable"
-      active={newProject}
-    >
+    <Popup className="new-project__popup" active={newProject}>
       <PopupWrapper className="new-project" onClose={onClose}>
-        <NewProjectHead />
+        <PopupTitle
+          className="new-project__head"
+          icon="/img/icons/handshake.png"
+          title={
+            <>
+              Add <span>New</span> Project
+            </>
+          }
+        />
         <NewProjectForm />
       </PopupWrapper>
     </Popup>

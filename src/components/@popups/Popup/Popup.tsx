@@ -1,45 +1,43 @@
-import { useEffect } from 'react';
-import { CSSTransition } from 'react-transition-group';
+import { useEffect, useRef } from 'react';
 import clsx from 'clsx';
-import { toggleScroll } from 'utils/use';
-import { getStatusPopup } from 'store/features/popup/handlers';
-import { selectPopups } from 'store/features/popup/popupSlice';
-import { useTypedSelector } from 'hooks/useStore';
+import CloseButton from 'ui/CloseButton/CloseButton';
 import './Popup.scss';
 
 interface PopupProps {
-  active: boolean;
-  children: React.ReactNode;
-  scrollableClass?: string;
   className?: string;
+  children: React.ReactNode;
+  onClose: () => void;
+  header?: () => JSX.Element;
 }
 
 const Popup: React.FC<PopupProps> = ({
-  active,
-  children,
   className,
-  scrollableClass,
+  children,
+  header: Header,
+  onClose,
 }) => {
-  const popups = useTypedSelector(selectPopups);
+  const ref = useRef<HTMLDivElement>(null);
+
+  const onClickOutside = (e: MouseEvent) => {
+    const popup = ref.current;
+    if(popup && !e.composedPath().includes(popup)) {
+      onClose();
+    }
+  };
 
   useEffect(() => {
-    toggleScroll(getStatusPopup(popups));
-  }, [popups]);
+    window.addEventListener("click", onClickOutside, true);
+    return () => window.removeEventListener("click", onClickOutside, true);
+  }, []);
 
   return (
-    <CSSTransition
-      classNames="popup"
-      timeout={350}
-      in={active}
-      mountOnEnter
-      unmountOnExit
-    >
-      <div className={clsx('popup custom-scrollbar', className)}>
-        <div className={clsx('popup__scrollable', scrollableClass)}>
-          {children}
-        </div>
-      </div>
-    </CSSTransition>
+    <div className={clsx('popup', className)} ref={ref}>
+      <header className="popup__header">
+        {Header && <Header />}
+        <CloseButton className="popup__close" onClick={onClose} />
+      </header>
+      <div className="popup__body">{children}</div>
+    </div>
   );
 };
 

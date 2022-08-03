@@ -4,13 +4,12 @@
 .new-project__popup {
 }
 .new-project {
-  max-width: 500px;
   width: 100%;
   height: 100%;
   padding: 40px 31px 30px;
-  border-radius: 25px;
-  background: #17191a;
-  border: 1px solid $clr-black;
+}
+.new-project__head {
+  margin-top: -15px;
 }
 .new-project__scrollable {
   padding: 70px 0;
@@ -34,26 +33,30 @@
   margin-left: auto;
   padding: 14px 20px;
 }
-// Animation
-.popup-enter {
-  .new-project__scrollable {
-    transform: translateY(-100%);
+.new-project__dates {
+  margin-top: 36px;
+  display: flex;
+  justify-content: space-between;
+}
+// Inputs
+.new-project__input-name {
+  margin-top: 29px;
+}
+.new-project__input-date {
+  max-width: 47%;
+}
+.new-project__calendar-btn {
+  flex-shrink: 0;
+  svg {
+    max-width: 24px;
+    width: 100%;
+    .svg-stroke {
+      stroke: $clr-gray-dark;
+    }
   }
 }
-.popup-enter-active {
-  .new-project__scrollable {
-    transform: translate(0);
-    transition: transform $popup-duration;
-  }
-}
-.popup-exit {
-  .new-project__scrollable {
-    transform: translate(0);
-  }
-}
-.popup-exit-active {
-  .new-project__scrollable {
-    transform: translateY(-100%);
-    transition: transform $popup-duration;
-  }
+.new-project__field-title {
+  margin-top: 36px;
+  font: 600 16px/1.25 $lato;
+  color: $clr-gray-dark;
 }

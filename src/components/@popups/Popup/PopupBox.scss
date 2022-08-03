@@ -1,0 +1,69 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+.popup-box {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 200;
+  width: 100%;
+  height: 100%;
+  background: rgba(#000, 0.5);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden auto;
+}
+.popup-box__scrollable {
+  padding: 50px 25px;
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
+}
+.popup-box__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.popup-box__icon {
+  max-width: 45px;
+  width: 100%;
+}
+.popup-box__title {
+  margin-top: 16px;
+  font: 600 24px/1.12 $lato;
+  color: $clr-white;
+  span {
+    color: $clr-orange;
+  }
+}
+
+// Animation
+.popup-box-enter {
+  background: transparent;
+  .popup-box__fade {
+    opacity: 0;
+  }
+}
+.popup-box-enter-active {
+  background: rgba(#000, 0.5);
+  transition: background $popup-duration;
+  .popup-box__fade {
+    transition: opacity $popup-duration;
+    opacity: 1;
+  }
+}
+.popup-box-exit {
+  background: rgba(#000, 0.5);
+  .popup-box__fade {
+    opacity: 1;
+  }
+}
+.popup-box-exit-active {
+  background: transparent;
+  transition: background $popup-duration;
+  .popup-box__fade {
+    transition: opacity $popup-duration;
+    opacity: 0;
+  }
+}
