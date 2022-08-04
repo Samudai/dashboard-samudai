@@ -11,8 +11,7 @@ export function splitter(content: string, search: string | RegExp) {
   };
   const Regex = search instanceof RegExp ? search : new RegExp(search, 'ig');
   const match = content.match(Regex);
-  console.log(match)
-  if (!match) {
+  if (!match || search === "") {
     return result;
   }
   result.partials = content.split(Regex);

@@ -159,15 +159,3 @@
 }
 .pagination {
 }
-
-// Mod
-.active-projects .swiper-slide {
-  $cards: $card-green, $card-violet, $card-orange, $card-lavender;
-  $len: length($cards);
-
-  @for $i from 1 through $len {
-    &:nth-child(#{$len}n + #{$i}) .active-projects-card {
-      background: nth($cards, $i);
-    }
-  }
-}

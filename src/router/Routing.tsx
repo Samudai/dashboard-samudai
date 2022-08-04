@@ -15,14 +15,14 @@ const TemporaryRoute = ({ title }: { title?: string }) => <span style={{ color: 
 const Routing = () => {
   const user = useTypedSelector(selectUserData);
 
-  // if (!user) {
-  //   return (
-  //     <Routes>
-  //       <Route path={routes.login} element={<Login />} />
-  //       <Route path="*" element={<Navigate to={routes.login} />} />
-  //     </Routes>
-  //   );
-  // }
+  if (!user) {
+    return (
+      <Routes>
+        <Route path={routes.login} element={<Login />} />
+        <Route path="*" element={<Navigate to={routes.login} />} />
+      </Routes>
+    );
+  }
 
   return (
     <Routes>

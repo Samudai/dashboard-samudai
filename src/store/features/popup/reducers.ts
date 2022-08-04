@@ -1,12 +1,10 @@
+import { TypeOf } from 'types/index';
 import { PayloadAction } from '@reduxjs/toolkit';
 import initialState from './initialState';
 
-export type popupStateType = typeof initialState;
+type CEEventPayload = TypeOf<typeof initialState, 'createEditEvent'>;
 
-interface CreateEditEventPayload {
-  data: any;
-  type: "create" | "edit" | "none";
-}
+export type popupStateType = typeof initialState;
 
 const reducers = {
   toggleAddWidget: (state: popupStateType, { payload }: PayloadAction<boolean>) => {
@@ -18,9 +16,15 @@ const reducers = {
   toggleActivity: (state: popupStateType, { payload }: PayloadAction<boolean>) => {
     state.activity = payload;
   },
-  toggleCreateEditEvent: (state: popupStateType, { payload }: PayloadAction<CreateEditEventPayload>) => {
+  toggleCreateEditEvent: (state: popupStateType, { payload }: PayloadAction<CEEventPayload>) => {
     state.createEditEvent = payload;
   },
+  toggleProjectInvite: (state: popupStateType, { payload }: PayloadAction<boolean>) => {
+    state.projectInvite = payload;
+  },
+  toggleDiscordRole: (state: popupStateType, { payload }: PayloadAction<boolean>) => {
+    state.discordRole = payload;
+  }
 };
 
 export default reducers;

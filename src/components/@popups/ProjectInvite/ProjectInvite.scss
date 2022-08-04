@@ -1,0 +1,85 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+.project-invite {
+  padding: 40px 31.5px 35px;
+  min-height: 536px;
+}
+.project-invite__title {
+  max-width: 230px;
+  text-align: center;
+  margin: 0 auto;
+}
+.project-invite__invite {
+  margin-top: 43px;
+  padding: 23px 28px;
+  border-radius: 25px;
+  background: $app-block-bg-dark;
+  margin-bottom: 15px;  
+}
+.project-invite__input {
+  .ui-input__field {
+    background: #17191a;
+  }
+  input {
+    color: $clr-green;
+  }
+}
+.project-invite__btn {
+  margin-top: auto;
+  margin-left: auto;
+  padding: 14px;
+  min-width: 129px;
+  justify-content: center;
+}
+.project-invite__select {
+  margin-top: 5px;
+  padding: 0;
+}
+// Item
+.project-invite__select-item {
+  padding: 6.5px 0;
+  cursor: pointer;
+
+  &:hover {
+    .project-invite__select-wrapper {
+      background: $clr-black;
+    }
+  }
+}
+.project-invite__select-wrapper {
+  display: flex;
+  align-items: center;
+  padding: 8.5px 16px;
+  border-radius: 15px;
+  transition: background .1s ease-out;
+}
+.project-invite__select-user {
+  display: flex;
+  align-items: center;
+}
+.project-invite__select-img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+
+  img {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+    object-position: center;
+  }
+}
+.project-invite__select-name {
+  margin-left: 16px;
+  font: 500 16px/1.25 $lato;
+  color: $clr-gray-dark;
+
+  span {
+    color: $clr-white;
+  }
+}
+.project-invite__select-checkbox {
+  margin-left: auto;
+}

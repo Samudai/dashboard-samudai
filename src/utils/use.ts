@@ -17,3 +17,7 @@ export const toggleScroll = (bool: boolean) => {
     });
   }
 };
+
+export const includeValue = (str1: string, str2: string) => {
+  return str1.toLowerCase().includes(str2.toLocaleLowerCase());
+}

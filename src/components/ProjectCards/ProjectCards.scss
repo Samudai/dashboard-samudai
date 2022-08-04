@@ -115,25 +115,3 @@
   margin-left: 4px;
   color: $clr-black;
 }
-
-// Mod
-.project-cards-item {
-  $cards: $card-violet, $card-green, $card-orange, $card-lavender;
-  $colors: #A772DA, #6AE384, #FFA44F, #C391F2;
-  $len: length($cards);
-
-  @for $i from 1 through $len {
-    $color: nth($colors, $i);
-    &:nth-child(#{$len}n + #{$i}) {
-      .project-cards-item__wrapper {
-        background: nth($cards, $i);
-      }
-      .project-cards-item__progress .progress-line {
-        background: $color;
-      }
-      .project-cards-item__info-item.active:after {
-        background-color: $color;
-      }
-    }
-  }
-}

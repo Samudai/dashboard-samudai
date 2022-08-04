@@ -5,11 +5,23 @@ import { toggleSidebar } from 'store/features/app/appSlice';
 import { getStatusPopup } from 'store/features/popup/handlers';
 import {
   selectPopups,
+  toggleActivity,
   toggleCreateEditEvent,
+  toggleDiscordRole,
+  toggleNewProject,
+  toggleProjectInvite,
 } from 'store/features/popup/popupSlice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import {
+  Activity,
+  CreateEditEvent,
+  DiscordRole,
+  NewProject,
+  ProjectInvite,
+} from 'components/@popups';
 import './DevModals.scss';
-import CreateEditEvent from 'components/@popups/CreateEditEvent/CreateEditEvent';
+import { NavLink } from 'react-router-dom';
+import ArrowLeft from 'ui/SVG/ArrowLeft';
 
 const DevModals: React.FC = () => {
   const popups = useTypedSelector(selectPopups);
@@ -17,17 +29,17 @@ const DevModals: React.FC = () => {
 
   useEffect(() => {
     dispatch(toggleSidebar(false));
+
+    return () => {
+      dispatch(toggleSidebar(true))
+    };
   }, []);
 
   const openCreateEvent = () => {
     dispatch(
       toggleCreateEditEvent({
         type: 'create',
-        data: {
-          title: 'Google job interview',
-          time: '09:00 AM',
-          location: 'Zoom meeting',
-        },
+        data: null,
       })
     );
   };
@@ -36,9 +48,30 @@ const DevModals: React.FC = () => {
     dispatch(
       toggleCreateEditEvent({
         type: 'edit',
-        data: null,
+        data: {
+          id: 1,
+          title: 'Google job interview',
+          time: '09:00 AM',
+          location: 'Zoom meeting',
+        },
       })
     );
+  };
+
+  const openProjectInvite = () => {
+    dispatch(toggleProjectInvite(true));
+  };
+
+  const openDiscordRole = () => {
+    dispatch(toggleDiscordRole(true));
+  };
+
+  const openActivity = () => {
+    dispatch(toggleActivity(true));
+  };
+
+  const openNewProject = () => {
+    dispatch(toggleNewProject(true));
   };
 
   return (
@@ -49,14 +82,35 @@ const DevModals: React.FC = () => {
     >
       <div className="container">
         <div className="dev-modals">
-          <h1 className="dev-modals__title">DEV Page | Modals</h1>
+          <div className="dev-modals__header">
+            <NavLink
+              className="dev-modals__back"
+              to="/dashboard/admin"
+            >
+              <div className="dev-modals__back-arrow">
+                <ArrowLeft />
+              </div>
+              <p className="dev-modals__back-text">
+                Back to Dashboard
+              </p>
+            </NavLink>
+            <h1 className="dev-modals__title">DEV Page | Modals</h1>
+          </div>
           <ul className="dev-modals__list">
+            <Button onClick={openActivity} title="Activity" />
+            <Button onClick={openNewProject} title="New Project" />
             <Button onClick={openCreateEvent} title="Create event" />
             <Button onClick={openEditEvent} title="Edit event" />
+            <Button onClick={openProjectInvite} title="Invite" />
+            <Button onClick={openDiscordRole} title="Discord Role" />
           </ul>
         </div>
       </div>
+      <Activity />
+      <NewProject />
       <CreateEditEvent />
+      <ProjectInvite />
+      <DiscordRole />
     </div>
   );
 };

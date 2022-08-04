@@ -1,0 +1,17 @@
+[debug] [2022-08-04T13:38:06.554Z] ----------------------------------------------------------------------
+[debug] [2022-08-04T13:38:06.556Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\ikono\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy
+[debug] [2022-08-04T13:38:06.557Z] CLI Version:   11.0.1
+[debug] [2022-08-04T13:38:06.557Z] Platform:      win32
+[debug] [2022-08-04T13:38:06.557Z] Node Version:  v18.3.0
+[debug] [2022-08-04T13:38:06.558Z] Time:          Thu Aug 04 2022 16:38:06 GMT+0300 (Москва, стандартное время)
+[debug] [2022-08-04T13:38:06.558Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2022-08-04T13:38:06.625Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2022-08-04T13:38:06.626Z] > authorizing via signed-in user (ikonotopchick@gmail.com)
+[debug] [2022-08-04T13:38:06.626Z] [iam] checking project samudai-dao-app for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2022-08-04T13:38:06.627Z] > refreshing access token with scopes: []
+[debug] [2022-08-04T13:38:06.628Z] >>> HTTP REQUEST POST https://www.googleapis.com/oauth2/v3/token  
+ <request body omitted>
+[debug] [2022-08-04T13:38:06.868Z] <<< HTTP RESPONSE 200 {"expires":"Mon, 01 Jan 1990 00:00:00 GMT","pragma":"no-cache","cache-control":"no-cache, no-store, max-age=0, must-revalidate","date":"Thu, 04 Aug 2022 13:38:07 GMT","content-type":"application/json; charset=utf-8","vary":"X-Origin, Referer, Origin,Accept-Encoding","server":"scaffolding on HTTPServer2","x-xss-protection":"0","x-frame-options":"SAMEORIGIN","x-content-type-options":"nosniff","alt-svc":"h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000,h3-Q050=\":443\"; ma=2592000,h3-Q046=\":443\"; ma=2592000,h3-Q043=\":443\"; ma=2592000,quic=\":443\"; ma=2592000; v=\"46,43\"","accept-ranges":"none","transfer-encoding":"chunked"}
+[debug] [2022-08-04T13:38:06.880Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/samudai-dao-app:testIamPermissions [none]
+[debug] [2022-08-04T13:38:06.881Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/samudai-dao-app:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}

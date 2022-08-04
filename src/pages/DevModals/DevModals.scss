@@ -8,7 +8,9 @@
 .dev-modals {
   padding: 60px 0;
 }
-
+.dev-modals__header {
+  position: relative;
+}
 .dev-modals__title {
   font: 700 40px/1 $lato;
   color: $clr-white;
@@ -18,4 +20,36 @@
   margin-top: 50px;
   display: flex;
   flex-wrap: wrap;
+}
+.dev-modals__back {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.dev-modals__back-arrow {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  border: 1px solid $clr-orange;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    max-width: 100%;
+    max-height: 50%;
+    .svg-stroke {
+      stroke: $clr-orange;
+      stroke-width: 3px;
+    }
+  }
+}
+.dev-modals__back-text {
+  margin-left: 16px;
+  font: 500 16px/1 $lato;
+  color: $clr-orange;
 }

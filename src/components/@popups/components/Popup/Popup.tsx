@@ -26,8 +26,8 @@ const Popup: React.FC<PopupProps> = ({
   };
 
   useEffect(() => {
-    window.addEventListener("click", onClickOutside, true);
-    return () => window.removeEventListener("click", onClickOutside, true);
+    window.addEventListener("mousedown", onClickOutside, true);
+    return () => window.removeEventListener("mousedown", onClickOutside, true);
   }, []);
 
   return (

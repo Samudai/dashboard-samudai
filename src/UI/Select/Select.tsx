@@ -23,6 +23,7 @@ const Select: React.FC<SelectProps> = ({
 }) => {
   const selectRef = useRef<HTMLDivElement>(null);
   const { elementRef } = useResize<HTMLUListElement>();
+  const childrenCountEls = React.Children.toArray(children).length;
 
   const onClickOutsideSelect = (e: MouseEvent) => {
     const selectEl = selectRef.current;
@@ -34,13 +35,12 @@ const Select: React.FC<SelectProps> = ({
   useEffect(() => {
     const list = elementRef.current;
     if (maxShow && list) {
-      const childrenCountEls = React.Children.toArray(children).length;
       const countShowEls =
         childrenCountEls / Math.min(childrenCountEls, maxShow);
       list.style.height = '';
       list.style.height = list.scrollHeight / countShowEls + 'px';
     }
-  });
+  }, [className, maxShow, active, childrenCountEls]);
 
   useEffect(() => {
     if (onClickOut && selectRef.current) {

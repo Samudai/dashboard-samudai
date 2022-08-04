@@ -1,5 +1,3 @@
-import Popup from '../Popup/Popup';
-import PopupBox from '../Popup/PopupBox';
 import CreateTask from './components/createtask/CreateTask';
 import ProjectStatus from './components/projectStatus/ProjectStatus';
 import Request from './components/request/Request';
@@ -7,7 +5,7 @@ import TaskStatus from './components/taskStatus/TaskStatus';
 import ActivityNotification from './elements/ActivityNotification';
 import { selectPopups, toggleActivity } from 'store/features/popup/popupSlice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import CloseButton from 'ui/CloseButton/CloseButton';
+import { Popup, PopupBox } from '../components';
 import './Activity.scss';
 
 const Activity: React.FC = (props) => {

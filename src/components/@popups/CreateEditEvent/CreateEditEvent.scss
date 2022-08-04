@@ -1,3 +1,63 @@
 @import 'styles/mixins.scss';
 @import 'styles/vars.scss';
 
+.ce-event__popup {
+}
+.ce-event {
+  padding: 30px;
+}
+.ce-event__subtitle {
+  &_title {
+    margin-top: 25px;
+  }
+  &_cover {
+    margin-top: 29px;
+  }
+}
+.ce-event__input {
+  margin-top: 14px;
+}
+.ce-event__covers {
+  margin-top: 30px;
+  display: flex;
+  align-items: center;
+}
+.ce-event__swiper {
+  margin: 0 5px;
+}
+.ce-event__horizontal {
+  margin-top: 54px;
+  display: flex;
+  justify-content: space-between;
+}
+.ce-event__col {
+  flex: 0 0 48%;
+
+  h3 {
+    margin-bottom: 14px;
+  }
+}
+.ce-event__time {
+  .ui-input__field {
+    display: flex;
+    align-items: center;
+
+    svg {
+      max-width: 21.5px;
+      max-height: 21.5px;
+      width: 100%;
+
+      .svg-stroke {
+        stroke: $clr-gray-dark;
+      }
+    }
+  }
+}
+.ce-event__submit {
+  margin-top: 79px;
+  margin-left: auto;
+  padding: 14px;
+  min-width: 129px;
+  text-align: center;
+  justify-content: center;
+}

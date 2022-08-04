@@ -1,36 +1,19 @@
-import PopupBox from '../Popup/PopupBox';
-import PopupWrapper from '../Popup/Popup';
-import {
-  selectCEEvent,
-  toggleCreateEditEvent,
-} from 'store/features/popup/popupSlice';
-import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import PopupTitle from 'ui/PopupTitle/PopupTitle';
-import { formatCapitalizeFirst } from 'utils/format';
+import React from 'react';
+import { selectCEEvent } from 'store/features/popup/popupSlice';
+import { useTypedSelector } from 'hooks/useStore';
+import { PopupBox } from '../components';
+import CreateEditPopup from './CreateEditPopup';
 import './CreateEditEvent.scss';
 
 const CreateEditEvent: React.FC = () => {
-  const { type, data } = useTypedSelector(selectCEEvent);
-  const dispatch = useTypedDispatch();
-
-  const onClose = () => {
-    dispatch(toggleCreateEditEvent({ data: null, type: 'none' }));
-  };
-
-  const onCreateEvent = () => {};
-  const onEditEvent = () => {};
+  const { type } = useTypedSelector(selectCEEvent);
 
   return (
     <PopupBox
       className="ce-event__popup"
       active={['create', 'edit'].includes(type)}
     >
-      <PopupWrapper className="ce-event" onClose={onClose}>
-        <PopupTitle
-          title={formatCapitalizeFirst(type) + ' Event'}
-          icon="/img/icons/wall-clock.png"
-        />
-      </PopupWrapper>
+      <CreateEditPopup />
     </PopupBox>
   );
 };

@@ -3,9 +3,12 @@
 
 .popup {
   max-width: 500px;
+  width: 100%;
   border-radius: 25px;
   background: #17191a;
   border: 1px solid $clr-black;
+  display: flex;
+  flex-direction: column;
 }
 .popup__header {
   display: flex;
@@ -16,4 +19,9 @@
 }
 .popup__close {
   margin-left: auto;
+}
+.popup__body {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
 }
