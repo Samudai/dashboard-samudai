@@ -35,7 +35,7 @@ const Routing = () => {
       <Route path={routes.jobsBoard} element={<TemporaryRoute title="Jobs Board" />} />
       <Route path={routes.team} element={<TemporaryRoute title="Team" />} />
       <Route path="dev-modals" element={<DevModals />} />
-      <Route path="*" element={<Navigate to="dev-modals" />} />
+      <Route path="*" element={<Navigate to={routes.dashboardAdmin} />} />
     </Routes>
   );
 };

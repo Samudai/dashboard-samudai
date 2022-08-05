@@ -8,7 +8,7 @@ export function css(
 export const toggleScroll = (bool: boolean) => {
   css(document.body, { overflow: '', paddingRight: '' });
 
-  if (bool) {
+  if (!bool) {
     let paddingRight =
       window.innerWidth - document.body.getBoundingClientRect().width + 'px';
     css(document.body, {
