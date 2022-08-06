@@ -6,7 +6,7 @@ import './Popup.scss';
 interface PopupProps {
   className?: string;
   children: React.ReactNode;
-  onClose: () => void;
+  onClose?: () => void;
   header?: () => JSX.Element;
 }
 
@@ -20,7 +20,7 @@ const Popup: React.FC<PopupProps> = ({
 
   const onClickOutside = (e: MouseEvent) => {
     const popup = ref.current;
-    if(popup && !e.composedPath().includes(popup)) {
+    if(popup && !e.composedPath().includes(popup) && onClose) {
       onClose();
     }
   };
@@ -34,7 +34,7 @@ const Popup: React.FC<PopupProps> = ({
     <div className={clsx('popup', className)} ref={ref}>
       <header className="popup__header">
         {Header && <Header />}
-        <CloseButton className="popup__close" onClick={onClose} />
+        {onClose && <CloseButton className="popup__close" onClick={onClose} />}
       </header>
       <div className="popup__body">{children}</div>
     </div>

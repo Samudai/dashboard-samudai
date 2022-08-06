@@ -1,6 +1,7 @@
 import { TypeOf } from 'types/index';
 import { PayloadAction } from '@reduxjs/toolkit';
 import initialState from './initialState';
+import { DeleteViewType } from './types';
 
 type CEEventPayload = TypeOf<typeof initialState, 'createEditEvent'>;
 
@@ -24,6 +25,9 @@ const reducers = {
   },
   toggleDiscordRole: (state: popupStateType, { payload }: PayloadAction<boolean>) => {
     state.discordRole = payload;
+  },
+  toggleDeleteView: (state: popupStateType, { payload }: PayloadAction<DeleteViewType>) => {
+    state.deleteView = payload;
   }
 };
 

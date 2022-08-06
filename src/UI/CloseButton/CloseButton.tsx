@@ -4,7 +4,7 @@ import './CloseButton.scss';
 
 interface CloseButtonProps {
   className?: string;
-  onClick: () => void;
+  onClick?: () => void;
 }
 
 const CloseButton: React.FC<CloseButtonProps> = ({

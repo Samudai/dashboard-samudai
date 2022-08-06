@@ -11,7 +11,7 @@ const CreateEditEvent: React.FC = () => {
   return (
     <PopupBox
       className="ce-event__popup"
-      active={['create', 'edit'].includes(type)}
+      active={['create', 'edit'].includes(type || "none")}
     >
       <CreateEditPopup />
     </PopupBox>

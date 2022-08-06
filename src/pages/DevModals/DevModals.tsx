@@ -40,6 +40,7 @@ const DevModals: React.FC = () => {
       toggleCreateEditEvent({
         type: 'create',
         data: null,
+        active: true
       })
     );
   };
@@ -47,6 +48,7 @@ const DevModals: React.FC = () => {
   const openEditEvent = () => {
     dispatch(
       toggleCreateEditEvent({
+        active: true,
         type: 'edit',
         data: {
           id: 1,

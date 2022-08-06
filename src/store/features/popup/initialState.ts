@@ -1,12 +1,4 @@
-import { iEvent } from 'types/iEvent';
-
-const createEditEvent: {
-  type: 'create' | 'edit' | 'none';
-  data: iEvent | null;
-} = {
-  type: 'none',
-  data: null,
-};
+import { CreateEditEventType, DeleteViewType } from './types';
 
 const initialState = {
   isAddWidget: false,
@@ -14,7 +6,15 @@ const initialState = {
   activity: false,
   projectInvite: false,
   discordRole: false,
-  createEditEvent,
+  createEditEvent: {
+    active: false,
+    data: null,
+    type: null
+  } as CreateEditEventType,
+  deleteView: {
+    active: false,
+    view: null,
+  } as DeleteViewType,
 };
 
 export default initialState;

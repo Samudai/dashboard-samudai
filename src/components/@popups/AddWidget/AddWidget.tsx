@@ -1,13 +1,16 @@
-import clsx from 'clsx';
 import { useEffect } from 'react';
 import { CSSTransition } from 'react-transition-group';
-import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import {
-  selectAdminWidgets,
-  toggleWidget,
-} from 'store/features/adminLayout/adminLayout';
-import { selectPopups, toggleAddWidget } from 'root/store/features/popup/popupSlice';
+import clsx from 'clsx';
 import { getPopupLayoutWidgets } from 'root/layouts/admin/utils';
+import {
+  selectPopups,
+  toggleAddWidget,
+} from 'root/store/features/popup/popupSlice';
+import {
+  selectDaoViewActive,
+  toggleActiveWidget,
+} from 'store/features/dao/slice';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Switch from 'ui/Switch/Switch';
 import './AddWidget.scss';
 
@@ -16,12 +19,17 @@ interface AddWidgetProps {
 }
 
 const AddWidget: React.FC<AddWidgetProps> = ({ className }) => {
-  const { items: widgets } = useTypedSelector(selectAdminWidgets);
+  const { id, widgets } = useTypedSelector(selectDaoViewActive);
   const { isAddWidget } = useTypedSelector(selectPopups);
   const dispatch = useTypedDispatch();
 
-  const toggleWidgetActivity = (id: number) => {
-    dispatch(toggleWidget(id));
+  const toggleWidgetActivity = (widgetId: number) => {
+    dispatch(
+      toggleActiveWidget({
+        viewId: id,
+        widgetId,
+      })
+    );
   };
 
   const onClickOutside = (event: MouseEvent) => {

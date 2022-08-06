@@ -3,6 +3,7 @@ import { WidgetData } from 'root/layouts/admin/types';
 import { getWidgetComponent } from 'root/layouts/admin/utils';
 import { AdminDraggable } from 'components/@widgets';
 import { AdminDraggableExtraProps } from 'components/@widgets/AdminDraggable/types';
+import { CSSTransition } from 'react-transition-group';
 
 type AdminWidgetProps = AdminDraggableExtraProps & {
   widget: WidgetData;
@@ -18,19 +19,27 @@ const AdminWidget: React.FC<AdminWidgetProps> = ({
 }) => {
   const Widget = getWidgetComponent(widget.id);
 
-  if (!widget.active || !Widget) return null;
+  if (!Widget) return null;
 
   return (
-    <AdminDraggable
-      widget={widget}
-      currentWidget={currentWidget}
-      setCurrentWidget={setCurrentWidget}
-      isDraggable={isDraggable}
-      setDraggable={setDraggable}
-      onDrop={onDrop}
+    <CSSTransition
+      in={widget.active}
+      timeout={350}
+      classNames="widget"
+      unmountOnExit
+      mountOnEnter
     >
-      <Widget />
-    </AdminDraggable>
+      <AdminDraggable
+        widget={widget}
+        currentWidget={currentWidget}
+        setCurrentWidget={setCurrentWidget}
+        isDraggable={isDraggable}
+        setDraggable={setDraggable}
+        onDrop={onDrop}
+      >
+        <Widget />
+      </AdminDraggable>
+    </CSSTransition>
   );
 };
 

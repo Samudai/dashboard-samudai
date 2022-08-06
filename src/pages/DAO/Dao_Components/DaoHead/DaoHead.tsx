@@ -1,0 +1,52 @@
+import {
+  selectDaoViewActive,
+  togglePrivateView,
+} from 'store/features/dao/slice';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import { AddWidget } from 'components/@popups';
+import Button from 'ui/Button/Button';
+import RouteHeader from 'ui/RouteHeader/RouteHeader';
+import PlusIcon from 'ui/SVG/PlusIcon';
+import Switch from 'ui/Switch/Switch';
+import './DaoHead.scss';
+import DaoView from '../DaoViewBtn/DaoViewBtn';
+
+interface DaoHeadProps {
+  onClickWidgetBtn: () => void;
+}
+
+const DaoHead: React.FC<DaoHeadProps> = ({ onClickWidgetBtn }) => {
+  const { id, is_private } = useTypedSelector(selectDaoViewActive);
+  const dispatch = useTypedDispatch();
+
+  const onTogglePrivate = () => {
+    dispatch(togglePrivateView(id));
+  };
+
+  return (
+    <RouteHeader className="page-dao__header" title="DAO1 Activity Dashboard">
+      <div className="page-dao__header-center">
+        <DaoView />
+        <div className="page-dao-view__switch" onClick={onTogglePrivate}>
+          <p>Private</p>
+          <Switch active={is_private} />
+        </div>
+      </div>
+      <div className="page-dao__header-right">
+        <div className="page-dao__widget">
+          <Button
+            id="addwidget-btn"
+            className="page-dao__widget-btn"
+            onClick={onClickWidgetBtn}
+          >
+            <PlusIcon />
+            Add Widget
+          </Button>
+          <AddWidget className="page-dao__widget-popup" />
+        </div>
+      </div>
+    </RouteHeader>
+  );
+};
+
+export default DaoHead;

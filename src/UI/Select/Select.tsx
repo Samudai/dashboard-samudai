@@ -9,15 +9,17 @@ import './Select.scss';
 interface SelectProps {
   className?: string;
   maxShow?: number;
+  beforeEnd?: JSX.Element;
   active: boolean;
   children: React.ReactNode;
-  onClickOut?: () => void;
+  onClickOut?: (e: MouseEvent) => void;
 }
 
 const Select: React.FC<SelectProps> = ({
   className,
   maxShow,
   active,
+  beforeEnd,
   children,
   onClickOut,
 }) => {
@@ -28,7 +30,7 @@ const Select: React.FC<SelectProps> = ({
   const onClickOutsideSelect = (e: MouseEvent) => {
     const selectEl = selectRef.current;
     if (selectEl && onClickOut && !e.composedPath().includes(selectEl)) {
-      onClickOut();
+      onClickOut(e);
     }
   };
 
@@ -44,8 +46,8 @@ const Select: React.FC<SelectProps> = ({
 
   useEffect(() => {
     if (onClickOut && selectRef.current) {
-      window.addEventListener("click", onClickOutsideSelect, true);
-      return () => window.removeEventListener("click", onClickOutsideSelect, true);
+      document.addEventListener("click", onClickOutsideSelect, true);
+      return () => document.removeEventListener("click", onClickOutsideSelect, true);
     }
   });
 
@@ -54,6 +56,7 @@ const Select: React.FC<SelectProps> = ({
       <ul className="ui-select__list" ref={elementRef}>
         {children}
       </ul>
+      {beforeEnd}
     </div>
   ) : null;
 };

@@ -5,25 +5,26 @@ import NavButton from 'ui/NavButton/NavButton';
 import { Popup, PopupSubtitle, PopupTitle } from '../components';
 import ClockIcon from 'ui/SVG/ClockIcon';
 import Input from 'ui/Search/Input';
-import { formatCapitalizeFirst } from 'utils/format';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { iEvent } from 'root/@types/iEvent';
 import { selectCEEvent, toggleCreateEditEvent } from 'store/features/popup/popupSlice';
 import covers_data from './covers_data';
+import { CreateEditEventType } from 'store/features/popup/types';
 
 const CreateEditPopup: React.FC = (props) => {
-  const { type, data } = useTypedSelector(selectCEEvent);
+  const [popupData, setPopupData] = useState<CreateEditEventType | null>(null);
+  const popup = useTypedSelector(selectCEEvent);
   const [formData, setFormData] = useState<iEvent>({
     id: Date.now(),
-    location: data?.location || '',
-    time: data?.time || '02:00 PM',
-    title: data?.title || '',
+    location: popup.data?.location || '',
+    time: popup.data?.time || '02:00 PM',
+    title: popup.data?.title || '',
   });
   const dispatch = useTypedDispatch();
 
   const onClose = () => {
-    dispatch(toggleCreateEditEvent({ data: null, type: 'none' }));
+    dispatch(toggleCreateEditEvent({ data: null, type: null, active: false }));
   };
 
   const coverSlider: SwiperProps = {
@@ -53,11 +54,18 @@ const CreateEditPopup: React.FC = (props) => {
   const onChangeTime = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData((prev) => ({ ...prev, time: e.target.value }));
   };
+
+  useEffect(() => {
+    if(popup.active) {
+      setPopupData(popup);
+    }
+  }, [popup]);
+
   return (
     <Popup className="ce-event" onClose={onClose}>
       <form className="ce-event__form">
         <PopupTitle
-          title={formatCapitalizeFirst(type) + ' Event'}
+          title={popupData?.type + ' Event'}
           icon="/img/icons/wall-clock.png"
         />
 
@@ -120,7 +128,7 @@ const CreateEditPopup: React.FC = (props) => {
           </div>
         </div>
 
-        {type === 'create' ? (
+        {popupData?.type === 'create' ? (
           <Button
             className="ce-event__submit"
             color="lavender"

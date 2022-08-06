@@ -8,7 +8,6 @@
   padding: 10px 14px;
 }
 .ui-select__list {
-  padding-right: 8px;
   overflow: auto;
   &::-webkit-scrollbar {
     // background: #2b2e31;
@@ -24,4 +23,7 @@
     background: $clr-black;
     border-radius: 10px;
   }
+}
+.ui-select-item {
+  overflow-x: hidden;
 }

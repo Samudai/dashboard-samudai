@@ -8,6 +8,7 @@ import SidebarTheme from './SidebarTheme/SidebarTheme';
 import './Sidebar.scss';
 import { useTypedSelector } from 'hooks/useStore';
 import { selectApp } from 'store/features/app/appSlice';
+import SidebarDao from './SidebarDao/SidebarDao';
 
 interface SidebarProps {
   mini?: boolean;
@@ -37,6 +38,9 @@ const Sidebar: React.FC<SidebarProps> = ({ mini, className, onToggle }) => {
           value={searchValue}
           onChange={onChangeSearchValue}
         />
+      </div>
+      <div className="sidebar__dao">
+        <SidebarDao />
       </div>
       <div className="sidebar__overview">
         <SidebarOverview />

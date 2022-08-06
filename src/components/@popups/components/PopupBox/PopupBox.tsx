@@ -23,7 +23,7 @@ const PopupBox: React.FC<PopupBoxProps> = ({
   const popups = useTypedSelector(selectPopups);
 
   useEffect(() => {
-    toggleScroll(getStatusPopup(popups));
+    toggleScroll(!getStatusPopup(popups));
   }, [popups]);
 
   return (

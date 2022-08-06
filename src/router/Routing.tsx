@@ -1,7 +1,7 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import routes from './routes';
 import Login from 'pages/Login/Login';
-import Admin from 'pages/Admin/Admin';
+import Admin from 'pages/DAO/DAO';
 import Dashboard from 'pages/Dashboard/Dashboard';
 import ProjectBoard from 'pages/ProjectBoard/ProjectBoard';
 import ProjectSummary from 'pages/ProjectSummary/ProjectSummary';
