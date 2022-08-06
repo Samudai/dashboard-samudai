@@ -105,6 +105,14 @@
 
 // Mini
 .sidebar.mini {
+  .sidebar-dao:not(.active) {
+    .sidebar-dao__btn {
+      &-icon {
+        background-color: $app-block-bg-dark;
+        color: $clr-orange;
+      }
+    }
+  }
   .sidebar-dao__btn {
     padding: 6px;
     flex-direction: column;

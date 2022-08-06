@@ -199,19 +199,9 @@
     }
   }
 }
-@media (max-height: 921px) {
+@media (max-height: 1000px) {
   .sidebar,
   .sidebar.mini {
-    .sidebar__search {
-      margin-top: 40px;
-    }
-    .sidebar__overview {
-      margin-top: 60px;
-    }
-  }
-}
-@media (max-height: 870px) {
-  .sidebar:not(.sidebar.mini) {
     .sidebar__search,
     .sidebar__overview {
       margin-top: 30px;
@@ -220,6 +210,11 @@
       margin-top: 10px;
       padding-bottom: 20px;
     }
+    .sidebar__dao {
+      margin-top: 30px;
+    }
+  }
+  .sidebar:not(.sidebar.mini) {
     .sidebar-overview__link {
       + .sidebar-overview__link {
         margin-top: 0;
@@ -228,12 +223,9 @@
     .sidebar__newproject {
       margin-bottom: 31px;
     }
-    .sidebar__dao {
-      margin-top: 30px;
-    }
   }
 }
-@media (max-height: 740px) {
+@media (max-height: 825px) {
   .sidebar {
     .sidebar-overview__link {
       padding: 11px 0;
