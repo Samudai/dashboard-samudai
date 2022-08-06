@@ -70,9 +70,26 @@
   }
 }
 .page-dao-view__create-view {
+  margin-left: 2px;
   font: 400 14px/1.25 $lato;
   color: $clr-orange;
   margin-top: 6.5px;
+
+  display: flex;
+  align-items: center;
+
+  svg {
+    transform: translateY(-2px);
+    width: 11px;
+    flex-shrink: 0;
+    .svg-stroke {
+      stroke: $clr-orange;
+    }
+  }
+
+  span {
+    margin-left: 6px;
+  }
 }
 .page-dao-view__switch {
   margin-left: 24px;

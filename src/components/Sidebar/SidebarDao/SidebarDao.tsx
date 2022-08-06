@@ -1,22 +1,15 @@
 import { useRef, useState } from 'react';
 import clsx from 'clsx';
-import {
-  changeActiveView,
-  selectDaoViewActive,
-  selectDaoViews,
-} from 'store/features/dao/slice';
-import { DaoView } from 'store/features/dao/types';
-import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import ArrowLeft from 'ui/SVG/ArrowLeft';
 import Select from 'ui/Select/Select';
+import data, { DAOType } from './data';
 import './SidebarDao.scss';
+
 
 const SidebarDao: React.FC = () => {
   const [activeSelect, setActiveSelect] = useState<boolean>(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const { id, name } = useTypedSelector(selectDaoViewActive);
-  const views = useTypedSelector(selectDaoViews);
-  const dispatch = useTypedDispatch();
+  const [activeDAO, setActiveDAO] = useState<DAOType>(data[0]);
 
   const onToggleSelect = () => {
     setActiveSelect(!activeSelect);
@@ -28,10 +21,10 @@ const SidebarDao: React.FC = () => {
     }
   }
 
-  const onChangeDao = (view: DaoView) => {
-    if (view.id !== id) {
-      dispatch(changeActiveView(view.id));
-      onToggleSelect();
+  const onChangeDao = (dao: DAOType) => {
+    if (dao.id !== activeDAO.id) {
+      setActiveDAO(dao);
+      setActiveSelect(false);
     }
   };
 
@@ -43,7 +36,7 @@ const SidebarDao: React.FC = () => {
         onClick={onToggleSelect}
       >
         <div className="sidebar-dao__btn-icon">D</div>
-        <p className="sidebar-dao__btn-name">{name}</p>
+        <p className="sidebar-dao__btn-name">{activeDAO.name}</p>
         <div className="sidebar-dao__btn-arrow">
           <ArrowLeft />
         </div>
@@ -61,16 +54,16 @@ const SidebarDao: React.FC = () => {
           </div>
         }
       >
-        {views.map((view) => (
+        {data.map((dao) => (
           <Select.Item
             className={clsx('sidebar-dao__select-item', {
-              active: view.id === id,
+              active: dao.id === activeDAO.id,
             })}
-            key={view.id}
-            onClick={() => onChangeDao(view)}
+            key={dao.id}
+            onClick={() => onChangeDao(dao)}
           >
             <div className="sidebar-dao__btn-icon">D</div>
-            <p className="sidebar-dao__btn-name">{view.name}</p>
+            <p className="sidebar-dao__btn-name">{dao.name}</p>
           </Select.Item>
         ))}
       </Select>

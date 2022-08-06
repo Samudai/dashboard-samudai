@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import clsx from 'clsx';
 import {
   addView,
@@ -14,9 +14,11 @@ import Radio from 'ui/Radio/Radio';
 import ArrowLeft from 'ui/SVG/ArrowLeft';
 import Select from 'ui/Select/Select';
 import './DaoViewBtn.scss';
+import PlusIcon from 'ui/SVG/PlusIcon';
 
 const DaoViewBtn: React.FC = () => {
   const [activeSelect, setActiveSelect] = useState<boolean>(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
   const { id, name } = useTypedSelector(selectDaoViewActive);
   const { deleteView } = useTypedSelector(selectPopups);
   const views = useTypedSelector(selectDaoViews);
@@ -26,10 +28,10 @@ const DaoViewBtn: React.FC = () => {
     setActiveSelect(!activeSelect);
   };
 
-  const onClickOut = () => {
-    if(!deleteView.active) {
-      setActiveSelect(false);
-    }
+  const onClickOut = (e: MouseEvent) => {
+    if(deleteView.active) return;
+    if(buttonRef.current && e.composedPath().includes(buttonRef.current)) return;
+    setActiveSelect(false);
   }
 
   const onCreateView = () => {
@@ -55,6 +57,7 @@ const DaoViewBtn: React.FC = () => {
   return (
     <div className="page-dao-view__views">
       <button
+        ref={buttonRef}
         className={clsx('page-dao-view__btn', { active: activeSelect })}
         onClick={onToggleSelect}
       >
@@ -69,7 +72,8 @@ const DaoViewBtn: React.FC = () => {
         onClickOut={onClickOut}
         beforeEnd={
           <button className="page-dao-view__create-view" onClick={onCreateView}>
-            Create view
+            <PlusIcon /> 
+            <span>Create</span>
           </button>
         }
       >

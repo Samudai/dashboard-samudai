@@ -3,13 +3,13 @@ import { WidgetData, WidgetTypes } from './types';
 const layout: WidgetData[] = [
   {
     id: WidgetTypes.Chart,
-    name: "Chart",
+    name: "DAO Stats",
     active: true,
     draggable: false,
     col_id: 0,
     row_id: 0,
     order: 0,
-    popup_id: -1
+    popup_id: 0
   }, {
     id: WidgetTypes.Calendar,
     name: "Calendar",
@@ -18,7 +18,7 @@ const layout: WidgetData[] = [
     col_id: 0,
     row_id: 0,
     order: 1,
-    popup_id: 2
+    popup_id: 3
   }, {
     id: WidgetTypes.Proposals,
     name: "Recent Proposals",
@@ -27,7 +27,7 @@ const layout: WidgetData[] = [
     col_id: 0,
     row_id: 0,
     order: 2,
-    popup_id: 6
+    popup_id: 7
   }, {
     id: WidgetTypes.Blogs,
     name: "Websites / Blogs",
@@ -36,7 +36,7 @@ const layout: WidgetData[] = [
     col_id: 0,
     row_id: 0,
     order: 3,
-    popup_id: 5
+    popup_id: 6
   }, {
     id: WidgetTypes.Projects,
     name: "Projects",
@@ -45,7 +45,7 @@ const layout: WidgetData[] = [
     col_id: 0,
     row_id: 0,
     order: 4,
-    popup_id: 4
+    popup_id: 5
   }, {
     id: WidgetTypes.ContributorProfiles,
     name: "Profiles of Top Contributors",
@@ -54,7 +54,7 @@ const layout: WidgetData[] = [
     col_id: 0,
     row_id: 0,
     order: 5,
-    popup_id: 9
+    popup_id: 10
   }, {
     id: WidgetTypes.AboutDao,
     name: "About DAO",
@@ -63,7 +63,7 @@ const layout: WidgetData[] = [
     col_id: 1,
     row_id: 0,
     order: 0,
-    popup_id: 0
+    popup_id: 1
   }, {
     id: WidgetTypes.Reviews,
     name: "Reviews",
@@ -72,7 +72,7 @@ const layout: WidgetData[] = [
     col_id: 1,
     row_id: 0,
     order: 1,
-    popup_id: 3
+    popup_id: 4
   }, {
     id: WidgetTypes.ExpectedEvents,
     name: "Expected Events",
@@ -81,7 +81,7 @@ const layout: WidgetData[] = [
     col_id: 1,
     row_id: 0,
     order: 2,
-    popup_id: 1
+    popup_id: 2
   }, {
     id: WidgetTypes.RecentActivity,
     name: "Recent Activity",
@@ -90,7 +90,7 @@ const layout: WidgetData[] = [
     col_id: 1,
     row_id: 0,
     order: 3,
-    popup_id: 8
+    popup_id: 9
   }, {
     id: WidgetTypes.Twitter,
     name: "Twitter",
@@ -99,7 +99,7 @@ const layout: WidgetData[] = [
     col_id: 1,
     row_id: 0,
     order: 4,
-    popup_id: 7
+    popup_id: 8
   }, {
     id: WidgetTypes.MonthlyPlan,
     name: "Monthly Plan",
@@ -108,7 +108,7 @@ const layout: WidgetData[] = [
     col_id: 1,
     row_id: 0,
     order: 5,
-    popup_id: 10
+    popup_id: 11
   }, {
     id: WidgetTypes.TotalBalance,
     name: "Total Balance",
@@ -117,7 +117,7 @@ const layout: WidgetData[] = [
     col_id: 0,
     row_id: 1,
     order: 0,
-    popup_id: 11
+    popup_id: 12
   }, {
     id: WidgetTypes.Tokens,
     name: "Tokens",
@@ -126,7 +126,7 @@ const layout: WidgetData[] = [
     col_id: 0,
     row_id: 1,
     order: 1,
-    popup_id: 15
+    popup_id: 16
   }, {
     id: WidgetTypes.Transactions,
     name: "Recent Transaction",
@@ -135,7 +135,7 @@ const layout: WidgetData[] = [
     col_id: 1,
     row_id: 1,
     order: 0,
-    popup_id: 16
+    popup_id: 17
   }, {
     id: WidgetTypes.Portfolio,
     name: "Portfolio",
@@ -144,7 +144,7 @@ const layout: WidgetData[] = [
     col_id: 0,
     row_id: 2,
     order: 0,
-    popup_id: 12
+    popup_id: 13
   }, {
     id: WidgetTypes.Notifications,
     name: "Notification Center",
@@ -153,7 +153,7 @@ const layout: WidgetData[] = [
     col_id: 0,
     row_id: 2,
     order: 1,
-    popup_id: 13
+    popup_id: 14
   }, {
     id: WidgetTypes.Discussions,
     name: "Discussions",
@@ -162,7 +162,7 @@ const layout: WidgetData[] = [
     col_id: 1,
     row_id: 2,
     order: 0,
-    popup_id: 14
+    popup_id: 15
   }
 ];
 
