@@ -7,7 +7,7 @@ import './Login.scss';
 const log = 'USER1_LOG';
 const pass = 'USER1_PASS';
 
-const Login = () => {
+const Login: React.FC = () => {
   const [attempt, setAttempt] = useState<number>(0);
   const dispatch = useTypedDispatch();
 

@@ -1,21 +1,31 @@
-import RequestsSkeleton from './elements/RequestsSkeleton';
-import TransactionsSkeleton from './elements/TransactionsSkeleton';
-import { selectNotificationRequest } from 'store/notifications/requests/requestsSlice';
-import { selectNotificationTransaction } from 'store/notifications/transactions/transactionsSlice';
-import { useTypedSelector } from 'hooks/useStore';
+import { useEffect, useState } from 'react';
+import RequestsSkeleton from './partials/RequestsSkeleton';
+import TransactionsSkeleton from './partials/TransactionsSkeleton';
+import axios from 'axios';
+import useRequest from 'hooks/useRequest';
 import { Block, Skeleton } from 'components';
 import NotificationsRequest from './NotificationsRequest';
 import NotificationsTransaction from './NotificationsTransaction';
-import styles from './elements/RequestsSkeleton.module.scss';
 import './Notifications.scss';
+import styles from './partials/RequestsSkeleton.module.scss';
 
 const NotificationsCenter: React.FC = (props = {}) => {
-  let { data: requests, loading: requestLoading } = useTypedSelector(
-    selectNotificationRequest
-  );
-  let { data: transactions, loading: transactionsLoading } = useTypedSelector(
-    selectNotificationTransaction
-  );
+  const [requests, setRequests] = useState<any[]>([]);
+  const [transactions, setTransactions] = useState<any[]>([]);
+
+  const [fetchRequests, loadingRequests] = useRequest(async () => {
+    const { data } = await axios.get('/mockup/requests.json');
+    setRequests(data);
+  });
+  const [fetchTransactions, loadingTransactions] = useRequest(async () => {
+    const { data } = await axios.get('/mockup/transactions.json');
+    setTransactions(data);
+  });
+
+  useEffect(() => {
+    fetchTransactions();
+    fetchRequests();
+  }, []);
 
   return (
     <Block {...props} className="notifications">
@@ -25,7 +35,7 @@ const NotificationsCenter: React.FC = (props = {}) => {
       <Block.Scrollable className="notifications__content">
         <div className="notifications__col notifications__col_requests">
           <h3 className="notifications__title">
-            {requestLoading ? (
+            {loadingRequests ? (
               <Skeleton.Title className={styles.title} />
             ) : (
               'Incoming requests'
@@ -34,7 +44,7 @@ const NotificationsCenter: React.FC = (props = {}) => {
           <Skeleton
             className="notifications__list"
             component="ul"
-            loading={requestLoading}
+            loading={loadingRequests}
             skeleton={<RequestsSkeleton />}
           >
             {requests.map(NotificationsRequest)}
@@ -42,7 +52,7 @@ const NotificationsCenter: React.FC = (props = {}) => {
         </div>
         <div className="notifications__col notifications__col_payments">
           <h3 className="notifications__title">
-            {transactionsLoading ? (
+            {loadingTransactions ? (
               <Skeleton.Title className={styles.title} />
             ) : (
               'Payments pending receipt'
@@ -51,7 +61,7 @@ const NotificationsCenter: React.FC = (props = {}) => {
           <Skeleton
             className="notifications__list"
             component="ul"
-            loading={transactionsLoading}
+            loading={loadingTransactions}
             skeleton={<TransactionsSkeleton />}
           >
             {transactions.map(NotificationsTransaction)}

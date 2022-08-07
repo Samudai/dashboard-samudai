@@ -7,7 +7,7 @@ import ClockIcon from 'ui/SVG/ClockIcon';
 import Input from 'ui/Search/Input';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { useEffect, useState } from 'react';
-import { iEvent } from 'root/@types/iEvent';
+import { IEvent } from 'root/@types/Event';
 import { selectCEEvent, toggleCreateEditEvent } from 'store/features/popup/slice';
 import covers_data from './covers_data';
 import { CreateEditEventType } from 'store/features/popup/types';
@@ -15,7 +15,7 @@ import { CreateEditEventType } from 'store/features/popup/types';
 const CreateEditPopup: React.FC = (props) => {
   const [popupData, setPopupData] = useState<CreateEditEventType | null>(null);
   const popup = useTypedSelector(selectCEEvent);
-  const [formData, setFormData] = useState<iEvent>({
+  const [formData, setFormData] = useState<IEvent>({
     id: Date.now(),
     location: popup.data?.location || '',
     time: popup.data?.time || '02:00 PM',

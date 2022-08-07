@@ -1,8 +1,8 @@
-import { WidgetData, WidgetTypes } from './types';
+import { IWidget, WidgetList } from 'types/DAO';
 
-const layout: WidgetData[] = [
+const layout: IWidget[] = [
   {
-    id: WidgetTypes.Chart,
+    id: WidgetList.Chart,
     name: "DAO Stats",
     active: true,
     draggable: false,
@@ -11,7 +11,7 @@ const layout: WidgetData[] = [
     order: 0,
     popup_id: 0
   }, {
-    id: WidgetTypes.Calendar,
+    id: WidgetList.Calendar,
     name: "Calendar",
     active: true,
     draggable: true,
@@ -20,7 +20,7 @@ const layout: WidgetData[] = [
     order: 1,
     popup_id: 3
   }, {
-    id: WidgetTypes.Proposals,
+    id: WidgetList.Proposals,
     name: "Recent Proposals",
     active: true,
     draggable: false,
@@ -29,7 +29,7 @@ const layout: WidgetData[] = [
     order: 2,
     popup_id: 7
   }, {
-    id: WidgetTypes.Blogs,
+    id: WidgetList.Blogs,
     name: "Websites / Blogs",
     active: true,
     draggable: false,
@@ -38,7 +38,7 @@ const layout: WidgetData[] = [
     order: 3,
     popup_id: 6
   }, {
-    id: WidgetTypes.Projects,
+    id: WidgetList.Projects,
     name: "Projects",
     active: true,
     draggable: true,
@@ -47,7 +47,7 @@ const layout: WidgetData[] = [
     order: 4,
     popup_id: 5
   }, {
-    id: WidgetTypes.ContributorProfiles,
+    id: WidgetList.ContributorProfiles,
     name: "Profiles of Top Contributors",
     active: true,
     draggable: false,
@@ -56,7 +56,7 @@ const layout: WidgetData[] = [
     order: 5,
     popup_id: 10
   }, {
-    id: WidgetTypes.AboutDao,
+    id: WidgetList.AboutDao,
     name: "About DAO",
     active: true,
     draggable: true,
@@ -65,7 +65,7 @@ const layout: WidgetData[] = [
     order: 0,
     popup_id: 1
   }, {
-    id: WidgetTypes.Reviews,
+    id: WidgetList.Reviews,
     name: "Reviews",
     active: true,
     draggable: false,
@@ -74,7 +74,7 @@ const layout: WidgetData[] = [
     order: 1,
     popup_id: 4
   }, {
-    id: WidgetTypes.ExpectedEvents,
+    id: WidgetList.ExpectedEvents,
     name: "Expected Events",
     active: true,
     draggable: true,
@@ -83,7 +83,7 @@ const layout: WidgetData[] = [
     order: 2,
     popup_id: 2
   }, {
-    id: WidgetTypes.RecentActivity,
+    id: WidgetList.RecentActivity,
     name: "Recent Activity",
     active: true,
     draggable: false,
@@ -92,7 +92,7 @@ const layout: WidgetData[] = [
     order: 3,
     popup_id: 9
   }, {
-    id: WidgetTypes.Twitter,
+    id: WidgetList.Twitter,
     name: "Twitter",
     active: true,
     draggable: true,
@@ -101,7 +101,7 @@ const layout: WidgetData[] = [
     order: 4,
     popup_id: 8
   }, {
-    id: WidgetTypes.MonthlyPlan,
+    id: WidgetList.MonthlyPlan,
     name: "Monthly Plan",
     active: true,
     draggable: false,
@@ -110,7 +110,7 @@ const layout: WidgetData[] = [
     order: 5,
     popup_id: 11
   }, {
-    id: WidgetTypes.TotalBalance,
+    id: WidgetList.TotalBalance,
     name: "Total Balance",
     active: true,
     draggable: false,
@@ -119,7 +119,7 @@ const layout: WidgetData[] = [
     order: 0,
     popup_id: 12
   }, {
-    id: WidgetTypes.Tokens,
+    id: WidgetList.Tokens,
     name: "Tokens",
     active: true,
     draggable: false,
@@ -128,7 +128,7 @@ const layout: WidgetData[] = [
     order: 1,
     popup_id: 16
   }, {
-    id: WidgetTypes.Transactions,
+    id: WidgetList.Transactions,
     name: "Recent Transaction",
     active: true,
     draggable: false,
@@ -137,7 +137,7 @@ const layout: WidgetData[] = [
     order: 0,
     popup_id: 17
   }, {
-    id: WidgetTypes.Portfolio,
+    id: WidgetList.Portfolio,
     name: "Portfolio",
     active: true,
     draggable: false,
@@ -146,7 +146,7 @@ const layout: WidgetData[] = [
     order: 0,
     popup_id: 13
   }, {
-    id: WidgetTypes.Notifications,
+    id: WidgetList.Notifications,
     name: "Notification Center",
     active: true,
     draggable: false,
@@ -155,7 +155,7 @@ const layout: WidgetData[] = [
     order: 1,
     popup_id: 14
   }, {
-    id: WidgetTypes.Discussions,
+    id: WidgetList.Discussions,
     name: "Discussions",
     active: true,
     draggable: false,

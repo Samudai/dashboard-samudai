@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import BlockTwitterSkeleton from './elements/BlockTwitterSkeleton';
+import BlockTwitterSkeleton from './partials/BlockTwitterSkeleton';
 import axios from 'axios';
 import useRequest from 'hooks/useRequest';
 import { Block, Skeleton } from 'components';

@@ -5,7 +5,7 @@ import styles from './BlockTwitterSkeleton.module.scss';
 const BlockTwitterSkeleton: React.FC = () => (
   <React.Fragment>
       {Array.from({ length: 2 }).map((_, id) => (
-        <li className={`block-twitter-item ${styles.root}`} key={id}>
+        <li className="block-twitter-item" key={id}>
           <div className="block-twitter-item__wrapper">
             <header className="block-twitter-item__header">
               <div className="block-twitter-item__img">
@@ -25,7 +25,7 @@ const BlockTwitterSkeleton: React.FC = () => (
               <Skeleton.Text className={styles.text} />
               <Skeleton.Text className={styles.text} />
             </div>
-            <span className={styles.date}></span>
+            <span></span>
             <div className="block-twitter-item__info">
               <div className="block-twitter-item__info-item block-twitter-item__info-item_comments">
                 <Skeleton.Title className={styles['info-item']} />

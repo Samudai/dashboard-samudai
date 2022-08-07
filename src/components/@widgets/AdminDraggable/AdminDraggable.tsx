@@ -1,6 +1,6 @@
 import React from 'react';
 import clsx from 'clsx';
-import { WidgetData } from 'root/layouts/admin/types';
+import { IWidget } from 'types/DAO';
 import { Block } from 'components';
 import { AdminDraggableProps, DragClasses } from './types';
 import './AdminDraggable.scss';
@@ -18,7 +18,7 @@ const AdminDraggable: React.FC<AdminDraggableProps> = ({
 
   const startHandler = (
     e: React.DragEvent<HTMLDivElement>,
-    widget: WidgetData
+    widget: IWidget
   ) => {
     setCurrentWidget(widget);
     e.currentTarget.style.opacity = '0.4';
@@ -26,7 +26,7 @@ const AdminDraggable: React.FC<AdminDraggableProps> = ({
 
   const overHandler = (
     e: React.DragEvent<HTMLDivElement>,
-    widget: WidgetData
+    widget: IWidget
   ) => {
     e.preventDefault();
     if (currentWidget?.id === widget.id) return;
@@ -50,7 +50,7 @@ const AdminDraggable: React.FC<AdminDraggableProps> = ({
 
   const dropHandler = (
     e: React.DragEvent<HTMLDivElement>,
-    widget: WidgetData
+    widget: IWidget
   ) => {
     e.preventDefault();
     if (currentWidget) {

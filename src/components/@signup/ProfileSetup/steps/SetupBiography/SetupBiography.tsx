@@ -1,4 +1,3 @@
-import { ModalTitle } from 'components/@signup/elements';
 import { BasicStepProps } from 'components/@signup/types';
 import React from 'react';
 import TextArea from 'ui/TextArea/TextArea';
@@ -14,11 +13,6 @@ const SetupBiography: React.FC<BasicStepProps> = ({
 
   return (
     <React.Fragment>
-      <ModalTitle
-        icon={require('components/@signup/icons/setup.png')}
-        suptitle={`step 2/5`}
-        title="Write a short bio"
-      />
       <h3 className="profile-setup__title setup-biography__title">
         About
       </h3>

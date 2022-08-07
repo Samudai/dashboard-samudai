@@ -3,7 +3,7 @@ import styles from './AboutDaoSkeleton.module.scss';
 import { Skeleton } from 'components'
 
 const AdoutDaoSkeleton: React.FC = () => (
-  <div className={styles.root}>
+  <div>
     <Skeleton.Text className={styles.text} />
     <Skeleton.Text className={styles.text} />
     <Skeleton.Text className={styles.text} />

@@ -1,20 +1,20 @@
 import { useRef, useState } from 'react';
 import clsx from 'clsx';
+import { IView } from 'types/DAO';
 import {
   addView,
   changeActiveView,
   selectDaoViewActive,
   selectDaoViews,
 } from 'store/features/dao/slice';
-import { DaoView } from 'store/features/dao/types';
 import { selectPopups, toggleDeleteView } from 'store/features/popup/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import CloseButton from 'ui/CloseButton/CloseButton';
 import Radio from 'ui/Radio/Radio';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
+import PlusIcon from 'ui/SVG/PlusIcon';
 import Select from 'ui/Select/Select';
 import './DaoViewBtn.scss';
-import PlusIcon from 'ui/SVG/PlusIcon';
 
 const DaoViewBtn: React.FC = () => {
   const [activeSelect, setActiveSelect] = useState<boolean>(false);
@@ -29,10 +29,10 @@ const DaoViewBtn: React.FC = () => {
   };
 
   const onClickOut = (e: MouseEvent) => {
-    if(deleteView.active) return;
-    if(buttonRef.current && e.composedPath().includes(buttonRef.current)) return;
+    if (deleteView.active) return;
+    if (buttonRef.current && e.composedPath().includes(buttonRef.current)) return;
     setActiveSelect(false);
-  }
+  };
 
   const onCreateView = () => {
     dispatch(addView());
@@ -45,7 +45,7 @@ const DaoViewBtn: React.FC = () => {
     }
   };
 
-  const onRemoveView = (view: DaoView) => {
+  const onRemoveView = (view: IView) => {
     dispatch(
       toggleDeleteView({
         active: true,
@@ -72,7 +72,7 @@ const DaoViewBtn: React.FC = () => {
         onClickOut={onClickOut}
         beforeEnd={
           <button className="page-dao-view__create-view" onClick={onCreateView}>
-            <PlusIcon /> 
+            <PlusIcon />
             <span>Create</span>
           </button>
         }

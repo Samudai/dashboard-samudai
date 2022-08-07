@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import ReactDOM from 'react-dom';
 import { CSSTransition } from 'react-transition-group';
 import clsx from 'clsx';
 import { getStatusPopup } from 'store/features/popup/handlers';
@@ -26,7 +27,7 @@ const PopupBox: React.FC<PopupBoxProps> = ({
     toggleScroll(!getStatusPopup(popups));
   }, [popups]);
 
-  return (
+  const Children = (
     <CSSTransition
       classNames="popup-box"
       timeout={350}
@@ -36,16 +37,18 @@ const PopupBox: React.FC<PopupBoxProps> = ({
     >
       <div className={clsx('popup-box custom-scrollbar', className)}>
         <div
-          className={clsx(
-            'popup-box__scrollable',
-            popupClassName || 'popup-box__fade'
-          )}
+          className={clsx('popup-box__scrollable', popupClassName || 'popup-box__fade')}
         >
           {children}
         </div>
       </div>
     </CSSTransition>
   );
+  const container = document.getElementById('app');
+
+  return container 
+    ? ReactDOM.createPortal(Children, container) 
+    : null;
 };
 
 export default PopupBox;

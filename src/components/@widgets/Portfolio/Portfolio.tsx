@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import PortfolioSkeleton from './elements/PortfolioSkeleton';
+import PortfolioSkeleton from './partials/PortfolioSkeleton';
 import axios from 'axios';
 import useRequest from 'hooks/useRequest';
 import { Block, Skeleton } from 'components';

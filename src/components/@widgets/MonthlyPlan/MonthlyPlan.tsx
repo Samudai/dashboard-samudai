@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import MonthlyPlanSkeleton from './elements/MonthlyPlanSkeleton';
+import MonthlyPlanSkeleton from './partials/MonthlyPlanSkeleton';
 import useRequest from 'hooks/useRequest';
 import { Block, Skeleton } from 'components';
 import ProgressBar from 'components/ProgressBar/ProgressBar';

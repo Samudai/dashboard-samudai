@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { CSSTransition } from 'react-transition-group';
 import clsx from 'clsx';
-import { getPopupLayoutWidgets } from 'root/layouts/admin/utils';
+import { getPopupLayoutWidgets } from 'data/view/utils';
 import {
   selectPopups,
   toggleAddWidget,

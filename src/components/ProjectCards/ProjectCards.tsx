@@ -7,7 +7,7 @@ import './ProjectCards.scss';
 import { useTypedDispatch } from 'hooks/useStore';
 import { toggleNewProject } from 'store/features/popup/slice';
 
-const ProjectCards = ({ projects }) => {
+const ProjectCards = ({ projects }: { projects: any[] }) => {
   const dispatch = useTypedDispatch();
 
   const onNewProject = () => {

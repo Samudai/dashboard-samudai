@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import DiscussionsSkeleton from './elements/DiscussionsSkeleton';
+import DiscussionsSkeleton from './partials/DiscussionsSkeleton';
 import axios from 'axios';
 import useRequest from 'hooks/useRequest';
 import { Block, Skeleton } from 'components';

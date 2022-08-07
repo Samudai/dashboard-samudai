@@ -1,9 +1,9 @@
-import { iEvent } from 'root/@types/iEvent';
-import { DaoView } from 'store/features/dao/types'
+import { IEvent } from 'root/@types/Event';
+import { IView } from 'types/DAO'
 
 export type DeleteViewType = {
   active: true;
-  view: DaoView;
+  view: IView;
 } | {
   active: false;
   view: null;
@@ -11,6 +11,6 @@ export type DeleteViewType = {
 
 export type CreateEditEventType = {
   type: 'create' | 'edit' | null;
-  data: iEvent | null;
+  data: IEvent | null;
   active: boolean;
 }

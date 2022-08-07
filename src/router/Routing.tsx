@@ -1,17 +1,21 @@
-import { Routes, Route, Navigate } from 'react-router-dom';
-import routes from './routes';
-import Login from 'pages/Login/Login';
-import Admin from 'pages/DAO/DAO';
-import Dashboard from 'pages/Dashboard/Dashboard';
-import ProjectBoard from 'pages/ProjectBoard/ProjectBoard';
-import ProjectSummary from 'pages/ProjectSummary/ProjectSummary';
-import { useTypedSelector } from 'hooks/useStore';
+import React from 'react';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import { selectUserData } from 'store/features/user/slice';
-import SignUp from 'pages/SignUp/SignUp';
-import DevModals from 'pages/DevModals/DevModals';
-import Payments from 'pages/Payments/Payments';
+import { useTypedSelector } from 'hooks/useStore';
+import routes from './routes';
 
-const TemporaryRoute = ({ title }: { title?: string }) => <span style={{ color: '#fff' }}>{title}</span>;
+const Login = React.lazy(() => import('pages/Login/Login'));
+const DAO = React.lazy(() => import('pages/DAO/DAO'));
+const Dashboard = React.lazy(() => import('pages/Dashboard/Dashboard'));
+const ProjectBoard = React.lazy(() => import('pages/ProjectBoard/ProjectBoard'));
+const ProjectSummary = React.lazy(() => import('pages/ProjectSummary/ProjectSummary'));
+const DevModals = React.lazy(() => import('pages/DevModals/DevModals'));
+const SignUp = React.lazy(() => import('pages/SignUp/SignUp'));
+const Payments = React.lazy(() => import('pages/Payments/Payments'));
+
+const TemporaryRoute = ({ title }: { title?: string }) => (
+  <span style={{ color: '#fff' }}>{title}</span>
+);
 
 const Routing = () => {
   const user = useTypedSelector(selectUserData);
@@ -28,7 +32,7 @@ const Routing = () => {
   return (
     <Routes>
       <Route path={routes.signUp} element={<SignUp />} />
-      <Route path={routes.dao} element={<Admin />} />
+      <Route path={routes.dao} element={<DAO />} />
       <Route path={routes.daoProfile} element={<Dashboard />} />
       <Route path={routes.projects} element={<ProjectSummary />} />
       <Route path={routes.projectsBoard} element={<ProjectBoard />} />

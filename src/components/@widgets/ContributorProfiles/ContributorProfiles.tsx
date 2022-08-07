@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import ContributorProfilesSkeleton from './elements/ContributorProfilesSkeleton';
+import ContributorProfilesSkeleton from './partials/ContributorProfilesSkeleton';
 import axios from 'axios';
 import { Navigation } from 'swiper';
 import { Swiper, SwiperProps, SwiperSlide } from 'swiper/react';

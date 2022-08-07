@@ -1,6 +1,5 @@
-import { useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import { fetchProjects } from './store/features/projects/async';
-import { fetchNotifications } from './store/notifications/fetchNotifications';
 import clsx from 'clsx';
 import Routing from 'root/router/Routing';
 import { selectApp, toggleExtendedSidebar } from 'store/features/app/slice';
@@ -22,7 +21,6 @@ const App = () => {
 
   useEffect(() => {
     if (!user) return;
-    fetchNotifications(dispatch);
     dispatch(fetchProjects());
   }, [user]);
 
@@ -39,7 +37,9 @@ const App = () => {
         <Sidebar onToggle={onToggle} mini />
       </div>
       <div className="app-content">
-        <Routing />
+        <Suspense fallback={<>LOADING</>}>
+          <Routing />
+        </Suspense>
       </div>
       <Activity />
     </div>

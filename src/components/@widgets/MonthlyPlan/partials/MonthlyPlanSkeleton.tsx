@@ -4,7 +4,7 @@ import styles from './MonthlyPlanSkeleton.module.scss';
 
 const MonthlyPlanSkeleton: React.FC = () => (
   <React.Fragment>
-    <div className={`mountly-plan__info ${styles.root}`}>
+    <div className="mountly-plan__info">
       <Skeleton.Title className={styles.status} />
       <ul className="mountly-plan__values">
         <li className={`mountly-plan__value orange ${styles.point}`}>
@@ -19,7 +19,7 @@ const MonthlyPlanSkeleton: React.FC = () => (
         </li>
       </ul>
     </div>
-    <div className={`mountly-plan__progress ${styles.root}`}>
+    <div className="mountly-plan__progress">
       <div className="mountly-plan__progress-box">
         <Skeleton.Block className={styles.progressbar} />
       </div>

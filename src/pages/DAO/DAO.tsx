@@ -1,16 +1,10 @@
 import React, { useState } from 'react';
 import DaoHead from './Dao_Components/DaoHead/DaoHead';
 import DaoTabButton from './Dao_Components/DaoTabButton/DaoTabButton';
-import { WidgetData } from 'root/layouts/admin/types';
-import { createLayout, replaceWidgets } from 'root/layouts/admin/utils';
-import {
-  selectPopups,
-  toggleAddWidget,
-} from 'store/features/popup/slice';
-import {
-  selectDaoViewActive,
-  updateLayoutView,
-} from 'store/features/dao/slice';
+import { createLayout, replaceWidgets } from 'data/view/utils';
+import { IWidget } from 'types/DAO';
+import { selectDaoViewActive, updateLayoutView } from 'store/features/dao/slice';
+import { selectPopups, toggleAddWidget } from 'store/features/popup/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import DeleteView from 'components/@popups/DeleteView/DeleteView';
 import AdminWidget from 'components/AdminWidget';
@@ -20,9 +14,9 @@ import ChartIcons from 'ui/SVG/chart';
 import TeamIcon from 'ui/SVG/sidebar/TeamIcon';
 import './DAO.scss';
 
-const Admin = () => {
+const DAO = () => {
   const [isDraggable, setDraggable] = useState<boolean>(false);
-  const [currentWidget, setCurrentWidget] = useState<WidgetData | null>(null);
+  const [currentWidget, setCurrentWidget] = useState<IWidget | null>(null);
   const { isAddWidget } = useTypedSelector(selectPopups);
   const { id, widgets } = useTypedSelector(selectDaoViewActive);
   const dispatch = useTypedDispatch();
@@ -31,7 +25,7 @@ const Admin = () => {
     dispatch(toggleAddWidget(!isAddWidget));
   };
 
-  const onReplaceWidgets = (w1: WidgetData, w2: WidgetData) => {
+  const onReplaceWidgets = (w1: IWidget, w2: IWidget) => {
     const layout = replaceWidgets(widgets, w1, w2);
     dispatch(
       updateLayoutView({
@@ -68,10 +62,7 @@ const Admin = () => {
           </div>
           <div className="page-dao__dashboard">
             {createLayout(widgets).map((row, rowId) => (
-              <div
-                className={`page-dao__row page-dao__row_${rowId}`}
-                key={rowId}
-              >
+              <div className={`page-dao__row page-dao__row_${rowId}`} key={rowId}>
                 {row.map((col, colId) => (
                   <div className="page-dao__col" key={colId}>
                     {col.map((widget) => (
@@ -97,4 +88,4 @@ const Admin = () => {
   );
 };
 
-export default Admin;
+export default DAO;

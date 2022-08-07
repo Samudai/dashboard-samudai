@@ -1,4 +1,4 @@
-export enum WidgetTypes{
+export enum WidgetList{
   AboutDao,
   ExpectedEvents,
   Calendar,
@@ -19,8 +19,8 @@ export enum WidgetTypes{
   Tokens
 };
 
-export interface WidgetData {
-  id: WidgetTypes;
+export interface IWidget {
+  id: WidgetList;
   name: string;
   draggable: boolean;
   active: boolean;
@@ -30,9 +30,9 @@ export interface WidgetData {
   popup_id: number;
 }
 
-export interface WidgetComponent {
-  id: WidgetTypes;
-  component: (() => JSX.Element) | React.FC<{}>;
+export interface IView {
+  id: number;
+  name: string;
+  is_private: boolean;
+  widgets: IWidget[];
 }
-
-export type ColsMap = Map<number, WidgetData[]>;

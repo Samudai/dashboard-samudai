@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import AboutDaoSkeleton from './elements/AboutDaoSkeleton';
+import AboutDaoSkeleton from './partials/AboutDaoSkeleton';
 import clsx from 'clsx';
 import useRequest from 'hooks/useRequest';
 import { Block, Skeleton } from 'components';

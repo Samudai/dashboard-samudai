@@ -2,7 +2,7 @@ import React from 'react';
 import ChartIcons from 'ui/SVG/chart';
 import BorderCard from 'ui/SVG/BorderCard';
 
-const ProjectCategoriesItem = ({ title, count, maxWidth }) => {
+const ProjectCategoriesItem = ({ title, count, maxWidth }: any) => {
   return (
     <li className="project-categories-item" style={{ maxWidth }}>
       <BorderCard className="project-categories-item__border" />

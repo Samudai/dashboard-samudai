@@ -6,7 +6,7 @@ import PeopleIcon from 'ui/SVG/PeopleIcon';
 import CommentsIcon from 'ui/SVG/CommentsIcon';
 import NotificationIcon from 'ui/SVG/Notification';
 
-const ProjectCardsItem = ({ project }) => {
+const ProjectCardsItem = ({ project }: any) => {
   const { members, progress, comments } = getProjectStats(project);
   return (
     <li className="project-cards-item">

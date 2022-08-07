@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import BlogsSkeleton from './elements/BlogsSkeleton';
+import BlogsSkeleton from './partials/BlogsSkeleton';
 import axios from 'axios';
 import useRequest from 'hooks/useRequest';
 import { Block, Skeleton } from 'components';

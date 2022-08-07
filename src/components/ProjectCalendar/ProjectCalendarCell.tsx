@@ -10,7 +10,7 @@ const ProjectCalendarCell: React.FC<ProjectCalendarCellProps> = ({
   placeholder,
 }) => {
   return (
-    <div className={clsx('project-calendar-cell', { today: cell?.isToday })}>
+    <div className={clsx('project-calendar-cell', { today: cell?.detail.is_today })}>
       <div className="project-calendar-cell__head">
         <h4 className="project-calendar-cell__title">
           <strong>{placeholder ? 0 : cell?.date.format('DD')}</strong>

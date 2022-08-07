@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import ProjectsSkeleton from './elements/ProjectsSkeleton';
+import ProjectsSkeleton from './partials/ProjectsSkeleton';
 import axios from 'axios';
 import clsx from 'clsx';
 import useRequest from 'hooks/useRequest';

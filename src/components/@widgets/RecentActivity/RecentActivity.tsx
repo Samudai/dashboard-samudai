@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import RecentActivitySkeleton from './elements/ReactActivitySkeleton';
+import RecentActivitySkeleton from './partials/ReactActivitySkeleton';
 import axios from 'axios';
 import useRequest from 'hooks/useRequest';
 import { Block, Skeleton } from 'components';

@@ -2,7 +2,7 @@ import React from 'react';
 import ProjectCategoriesItem from './ProjectCategoriesItem';
 import './ProjectCategories.scss';
 
-const ProjectCategories = ({ projects }) => {
+const ProjectCategories = ({ projects }: any) => {
   const maxWidth = 100 / projects.length + '%';
   return (
     <div className="project-categories">

@@ -1,15 +1,8 @@
-import { WidgetData } from 'root/layouts/admin/types';
-
-export interface DaoView {
-  id: number;
-  name: string;
-  is_private: boolean;
-  widgets: WidgetData[];
-}
+import { IWidget } from 'types/DAO';
 
 export type ChangeLayoutViewType = {
   id: number;
-  widgets: WidgetData[];
+  widgets: IWidget[];
 }
 
 export type ToggleActiveWidgetType = {
@@ -19,5 +12,5 @@ export type ToggleActiveWidgetType = {
 
 export type UpdateLayoutViewType = {
   viewId: number;
-  widgets: WidgetData[]
+  widgets: IWidget[]
 }

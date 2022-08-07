@@ -1,18 +1,19 @@
-import { ColsMap, WidgetData, WidgetTypes } from './types';
+import { IWidget, WidgetList } from 'types/DAO';
+import { ColsMap } from './types';
 import { widgets } from './widgets';
 
-export const getWidgetComponent = (id: WidgetTypes) => {
+export const getWidgetComponent = (id: WidgetList) => {
   return widgets.find((widget) => widget.id === id)?.component;
 };
 
-export const sortWidgetByOrder = (widgets: WidgetData[]) => {
+export const sortWidgetByOrder = (widgets: IWidget[]) => {
   return widgets.slice().sort((a, b) => a.order - b.order);
 };
 
 export const sortByFirstIdx = ([a]: [number, ...any], [b]: [number, ...any]) =>
   a - b;
 
-export const createLayout = (widgets: WidgetData[]) => {
+export const createLayout = (widgets: IWidget[]) => {
   const rows = new Map<number, ColsMap>();
 
   for (let widget of sortWidgetByOrder(widgets)) {
@@ -54,16 +55,16 @@ export const createLayout = (widgets: WidgetData[]) => {
     });
 };
 
-export const getPopupLayoutWidgets = (widgets: WidgetData[]) => {
+export const getPopupLayoutWidgets = (widgets: IWidget[]) => {
   return widgets
     .filter((widget) => widget.popup_id !== -1)
     .sort((a, b) => a.popup_id - b.popup_id);
 };
 
 export const replaceWidgets = (
-  widgets: WidgetData[],
-  w1: WidgetData,
-  w2: WidgetData
+  widgets: IWidget[],
+  w1: IWidget,
+  w2: IWidget
 ) => {
   let selected = Object.assign({}, w1);
   let dropped = Object.assign({}, w2);

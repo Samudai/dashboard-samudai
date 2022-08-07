@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import ChartSkeleton from './elements/ChartSkeleton/ChartSkeleton';
-import TabsSkeleton from './elements/ChartSkeleton/TabsSkeleton';
-import Line from './elements/Line';
-import { chartPeriod, chartTabs } from './elements/settings';
+import ChartSkeleton from './partials/ChartSkeleton/ChartSkeleton';
+import TabsSkeleton from './partials/ChartSkeleton/TabsSkeleton';
+import Line from './partials/Line';
+import { chartPeriod, chartTabs } from './partials/settings';
 import axios from 'axios';
 import {
   CategoryScale,

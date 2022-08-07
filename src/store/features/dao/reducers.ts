@@ -1,19 +1,12 @@
 import { PayloadAction } from '@reduxjs/toolkit';
-import layout from 'root/layouts/admin/layout';
-import { WidgetData } from 'root/layouts/admin/types';
+import layout from 'data/view/layout';
 import { DaoSliceState } from './state';
-import {
-  ChangeLayoutViewType,
-  DaoView,
-  ToggleActiveWidgetType,
-  UpdateLayoutViewType,
-} from './types';
+import { ToggleActiveWidgetType, UpdateLayoutViewType } from './types';
 
 const reducers = {
   addView: (state: DaoSliceState) => {
     const maxViewId =
-      state.views.reduce((acc, view) => (acc > view.id ? acc : view.id), 0) ||
-      0;
+      state.views.reduce((acc, view) => (acc > view.id ? acc : view.id), 0) || 0;
     const newId = maxViewId + 1;
     state.views.push({
       id: newId,
@@ -25,23 +18,14 @@ const reducers = {
   removeView: (state: DaoSliceState, { payload }: PayloadAction<number>) => {
     state.views = state.views.filter((view) => view.id !== payload);
   },
-  changeActiveView: (
-    state: DaoSliceState,
-    { payload }: PayloadAction<number>
-  ) => {
+  changeActiveView: (state: DaoSliceState, { payload }: PayloadAction<number>) => {
     state.activeViewId = payload;
   },
   // New
-  toggleActiveView: (
-    state: DaoSliceState,
-    { payload }: PayloadAction<number>
-  ) => {
+  toggleActiveView: (state: DaoSliceState, { payload }: PayloadAction<number>) => {
     state.activeViewId = payload;
   },
-  togglePrivateView: (
-    state: DaoSliceState,
-    { payload }: PayloadAction<number>
-  ) => {
+  togglePrivateView: (state: DaoSliceState, { payload }: PayloadAction<number>) => {
     state.views = state.views.map((view) => {
       if (view.id === payload) {
         view.is_private = !view.is_private;

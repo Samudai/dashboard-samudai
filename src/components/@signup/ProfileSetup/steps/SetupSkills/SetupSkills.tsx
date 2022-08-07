@@ -17,12 +17,6 @@ const SetupSkills: React.FC<BasicStepProps> = ({ state, setState }) => {
 
   return (
     <React.Fragment>
-      <ModalTitle
-        icon={require('components/@signup/icons/setup.png')}
-        suptitle={`step 3/5`}
-        title="Your skills"
-      />
-
       <h3 className="profile-setup__title setup-skills__title-skills">
         Select relevant skills
       </h3>

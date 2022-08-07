@@ -1,12 +1,12 @@
 import React from 'react';
-import { WidgetData } from 'root/layouts/admin/types';
-import { getWidgetComponent } from 'root/layouts/admin/utils';
+import { CSSTransition } from 'react-transition-group';
+import { getWidgetComponent } from 'data/view/utils';
+import { IWidget } from 'types/DAO';
 import { AdminDraggable } from 'components/@widgets';
 import { AdminDraggableExtraProps } from 'components/@widgets/AdminDraggable/types';
-import { CSSTransition } from 'react-transition-group';
 
 type AdminWidgetProps = AdminDraggableExtraProps & {
-  widget: WidgetData;
+  widget: IWidget;
 };
 
 const AdminWidget: React.FC<AdminWidgetProps> = ({
@@ -19,9 +19,7 @@ const AdminWidget: React.FC<AdminWidgetProps> = ({
 }) => {
   const Widget = getWidgetComponent(widget.id);
 
-  if (!Widget) return null;
-
-  return (
+  return Widget ? (
     <CSSTransition
       in={widget.active}
       timeout={350}
@@ -40,7 +38,7 @@ const AdminWidget: React.FC<AdminWidgetProps> = ({
         <Widget />
       </AdminDraggable>
     </CSSTransition>
-  );
+  ) : null;
 };
 
 export default AdminWidget;

@@ -35,6 +35,8 @@
   min-height: 181px;
   padding: 22px 19px 30px;
   border-radius: 25px;
+  background: $clr-black-main;
+  box-shadow: 0px 36px 36px rgba(15, 16, 17, 0.5);
 }
 .project-cards-item__header {
   display: flex;
@@ -43,7 +45,7 @@
 }
 .project-cards-item__name {
   font: 600 18px/1 $lato;
-  color: $clr-black-main;
+  color: #FFF;
 }
 .project-cards-item__btn {
   margin-left: 15px;
@@ -53,7 +55,7 @@
   svg {
     width: 100%;
     .svg-stroke {
-      stroke: $clr-black-main;
+      stroke: $clr-gray-dark;
     }
   }
 }
@@ -61,7 +63,7 @@
 .project-cards-item__progress-value,
 .project-cards-item__info-value {
   font: 400 14px/1 $lato;
-  color: $clr-black-main;
+  color: $clr-gray-dark;
 }
 .project-cards-item__progress-title {
   margin-top: 21px;
@@ -74,7 +76,7 @@
   .progress {
     margin-left: 3px;
     max-width: 116px;
-    background-color: rgba($clr-black, .25);
+    background-color: $clr-green;
   }
 }
 .project-cards-item__info {
@@ -108,10 +110,10 @@
   max-width: 16px;
   width: 100%;
   .svg-stroke, .svg-full {
-    stroke: $clr-black;
+    stroke: $clr-gray-dark;
   }
 }
 .project-cards-item__info-value {
   margin-left: 4px;
-  color: $clr-black;
+  color: #FFF;
 }

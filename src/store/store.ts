@@ -3,7 +3,6 @@ import appReducer from './features/app/slice';
 import userReducer from './features/user/slice';
 import popupReducer from './features/popup/slice';
 import projectsReducer from './features/projects/slice';
-import notificationsReducer from './notifications';
 import daoReducer from './features/dao/slice';
 
 const store = configureStore({
@@ -12,7 +11,6 @@ const store = configureStore({
     user: userReducer,
     popups: popupReducer,
     projects: projectsReducer,
-    notifications: notificationsReducer,
     dao: daoReducer
   },
 });
