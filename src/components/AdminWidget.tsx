@@ -1,8 +1,8 @@
 import React from 'react';
 import { CSSTransition } from 'react-transition-group';
+import AdminDraggable from './@widgets/AdminDraggable/AdminDraggable';
 import { getWidgetComponent } from 'data/view/utils';
 import { IWidget } from 'types/DAO';
-import { AdminDraggable } from 'components/@widgets';
 import { AdminDraggableExtraProps } from 'components/@widgets/AdminDraggable/types';
 
 type AdminWidgetProps = AdminDraggableExtraProps & {

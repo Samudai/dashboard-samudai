@@ -3,8 +3,9 @@ import TotalBalanceSkeleton from './partials/TotalBalanceSkeleton';
 import { selectUserData } from 'store/features/user/slice';
 import useRequest from 'hooks/useRequest';
 import { useTypedSelector } from 'hooks/useStore';
-import { Block, Skeleton } from 'components';
 import './TotalBalance.scss';
+import Block from 'components/Block/Block';
+import Skeleton from 'components/Skeleton/Skeleton';
 
 const TotalBalance: React.FC = (props = {}) => {
   const user = useTypedSelector(selectUserData);

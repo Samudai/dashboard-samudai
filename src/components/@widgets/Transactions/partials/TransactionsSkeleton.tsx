@@ -1,5 +1,5 @@
+import Skeleton from 'components/Skeleton/Skeleton';
 import React from 'react';
-import { Skeleton } from 'components';
 import styles from './TransactionsSkeleton.module.scss';
 
 const TransactionsSkeleton: React.FC = (props) => (

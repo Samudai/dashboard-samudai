@@ -5,7 +5,7 @@ import Routing from 'root/router/Routing';
 import { selectApp, toggleExtendedSidebar } from 'store/features/app/slice';
 import { selectUserData } from 'store/features/user/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import { Activity } from 'components/@popups';
+import Activity from 'components/@popups/Activity/Activity';
 import Sidebar from 'components/Sidebar/Sidebar';
 
 // Styles in ./src/scss/app.scss

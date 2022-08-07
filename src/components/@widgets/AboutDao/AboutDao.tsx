@@ -2,10 +2,11 @@ import React, { useEffect, useRef, useState } from 'react';
 import AboutDaoSkeleton from './partials/AboutDaoSkeleton';
 import clsx from 'clsx';
 import useRequest from 'hooks/useRequest';
-import { Block, Skeleton } from 'components';
 import TextArea from 'ui/TextArea/TextArea';
 import data from './data';
 import './AboutDao.scss';
+import Block from 'components/Block/Block';
+import Skeleton from 'components/Skeleton/Skeleton';
 
 const AboutDao: React.FC = () => {
   const ref = useRef<HTMLTextAreaElement>(null);

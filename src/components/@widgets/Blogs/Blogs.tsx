@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react';
 import BlogsSkeleton from './partials/BlogsSkeleton';
 import axios from 'axios';
 import useRequest from 'hooks/useRequest';
-import { Block, Skeleton } from 'components';
 import BlogsItem from './BlogsItem';
 import './Blogs.scss';
+import Block from 'components/Block/Block';
+import Skeleton from 'components/Skeleton/Skeleton';
 
 const Blogs: React.FC = (props = {}) => {
   const [data, setData] = useState([]);

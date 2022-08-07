@@ -1,4 +1,4 @@
-import { Skeleton } from 'components';
+import Skeleton from 'components/Skeleton/Skeleton';
 import React from 'react';
 import styles from './ExpectedEventsSkeleton.module.scss';
 

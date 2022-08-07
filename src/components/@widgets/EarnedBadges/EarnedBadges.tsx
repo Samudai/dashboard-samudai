@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
-import { Block } from 'components';
 import './EarnedBadges.scss';
+import Block from 'components/Block/Block';
 
 const EarnedBadges: React.FC = () => {
   const [data, setData] = useState<any[]>([]);

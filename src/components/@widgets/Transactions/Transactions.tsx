@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react';
 import TransactionsSkeleton from './partials/TransactionsSkeleton';
 import axios from 'axios';
 import useRequest from 'hooks/useRequest';
-import { Block, Skeleton } from 'components';
 import TransactionsItem from './TransactionsItem';
 import './Transactions.scss';
+import Block from 'components/Block/Block';
+import Skeleton from 'components/Skeleton/Skeleton';
 
 const Transactions: React.FC = () => {
   const [data, setData] = useState<any[]>([]);

@@ -2,12 +2,12 @@ import { Navigation, Pagination } from 'swiper';
 import { Swiper, SwiperProps, SwiperSlide } from 'swiper/react';
 import { selectUserProjects } from 'store/features/user/slice';
 import { useTypedSelector } from 'hooks/useStore';
-import { Block } from 'components';
 import NavButton from 'ui/NavButton/NavButton';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import ActiveProjectsCard from './ActiveProjectsCard';
 import ActiveProjectsInfo from './ActiveProjectsInfo';
 import './ActiveProjects.scss';
+import Block from 'components/Block/Block';
 
 const ActiveProjects: React.FC = () => {
   const projects = useTypedSelector(selectUserProjects);

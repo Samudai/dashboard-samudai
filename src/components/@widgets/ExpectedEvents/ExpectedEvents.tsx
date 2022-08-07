@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react';
 import ExpectedEventsSkeleton from './partials/ExpectedEventsSkeleton';
 import axios from 'axios';
 import useRequest from 'hooks/useRequest';
-import { Block, Skeleton } from 'components';
 import ExpectedEventsItem from './ExpectedEventsItem';
 import './ExpectedEvents.scss';
+import Block from 'components/Block/Block';
+import Skeleton from 'components/Skeleton/Skeleton';
 
 const ExpectedEvents: React.FC = () => {
   const [data, setData] = useState<any[]>([]);

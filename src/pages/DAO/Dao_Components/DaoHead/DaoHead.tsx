@@ -6,13 +6,13 @@ import {
   togglePrivateView,
 } from 'store/features/dao/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import { AddWidget } from 'components/@popups';
 import Button from 'ui/Button/Button';
 import RouteHeader from 'ui/RouteHeader/RouteHeader';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import WalletIcon from 'ui/SVG/WalletIcon';
 import Switch from 'ui/Switch/Switch';
 import './DaoHead.scss';
+import AddWidget from 'components/@popups/AddWidget/AddWidget';
 
 interface DaoHeadProps {
   onClickWidgetBtn: () => void;

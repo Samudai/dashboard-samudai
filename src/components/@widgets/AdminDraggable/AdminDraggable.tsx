@@ -1,9 +1,9 @@
 import React from 'react';
 import clsx from 'clsx';
 import { IWidget } from 'types/DAO';
-import { Block } from 'components';
 import { AdminDraggableProps, DragClasses } from './types';
 import './AdminDraggable.scss';
+import Block from 'components/Block/Block';
 
 const AdminDraggable: React.FC<AdminDraggableProps> = ({
   widget,

@@ -16,12 +16,13 @@ import {
 } from 'chart.js';
 import clsx from 'clsx';
 import useRequest from 'hooks/useRequest';
-import { Block, Skeleton } from 'components';
 import ChartIcons from 'ui/SVG/chart';
 import ChartTab from './ChartTab';
 import ChartTooltip from './ChartTooltip';
 import { ChartPeriodType, ChartTabType } from './types';
 import './Chart.scss';
+import Block from 'components/Block/Block';
+import Skeleton from 'components/Skeleton/Skeleton';
 
 ChartJS.register(
   CategoryScale,

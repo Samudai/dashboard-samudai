@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react';
 import RecentActivitySkeleton from './partials/ReactActivitySkeleton';
 import axios from 'axios';
 import useRequest from 'hooks/useRequest';
-import { Block, Skeleton } from 'components';
 import RecentActivityItem from './RecentActivityItem';
 import './RecentActivity.scss';
+import Block from 'components/Block/Block';
+import Skeleton from 'components/Skeleton/Skeleton';
 
 const RecentActivity: React.FC = (props = {}) => {
   const [data, setData] = useState<any[]>([]);

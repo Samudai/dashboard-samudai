@@ -1,16 +1,16 @@
-import { countProjectStatuses } from 'utils/comps/project';
 import { selectProjects } from 'store/features/projects/slice';
 import { useTypedSelector } from 'hooks/useStore';
+import NewProject from 'components/@popups/NewProject/NewProject';
+import SummaryCalendar from 'components/@widgets/SummaryCalendar/SummaryCalendar';
 import Header from 'components/Header/Header';
 import ProjectCards from 'components/ProjectCards/ProjectCards';
 import ProjectCategories from 'components/ProjectCategories/ProjectCategories';
-import { NewProject } from 'components/@popups';
-import { SummaryCalendar } from 'components/@widgets';
 import RouteHeader from 'ui/RouteHeader/RouteHeader';
-import ChartIcons from 'ui/SVG/chart';
-import './ProjectSummary.scss';
 import LayoutGridIcon from 'ui/SVG/LayoutGridIcon';
 import LayoutRowIcon from 'ui/SVG/LayoutRowIcon';
+import ChartIcons from 'ui/SVG/chart';
+import { countProjectStatuses } from 'utils/comps/project';
+import './ProjectSummary.scss';
 
 const ProjectSummary = () => {
   const { data: projects } = useTypedSelector(selectProjects);

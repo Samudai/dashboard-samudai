@@ -1,10 +1,11 @@
 import { useEffect } from 'react';
 import MonthlyPlanSkeleton from './partials/MonthlyPlanSkeleton';
 import useRequest from 'hooks/useRequest';
-import { Block, Skeleton } from 'components';
 import ProgressBar from 'components/ProgressBar/ProgressBar';
 import { doneData, targetData } from './data';
 import './MonthlyPlan.scss';
+import Block from 'components/Block/Block';
+import Skeleton from 'components/Skeleton/Skeleton';
 
 const MonthlyPlan: React.FC = () => {
   const [fetchData, loading] = useRequest(async function () {});

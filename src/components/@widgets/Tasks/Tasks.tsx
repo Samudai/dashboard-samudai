@@ -1,10 +1,10 @@
 import { selectUserTasks } from 'store/features/user/slice';
 import { useTypedSelector } from 'hooks/useStore';
-import { Block } from 'components';
 import Button from 'ui/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import TasksItem from './TasksItem';
 import './Tasks.scss';
+import Block from 'components/Block/Block';
 
 const Tasks: React.FC = () => {
   const tasks = useTypedSelector(selectUserTasks);

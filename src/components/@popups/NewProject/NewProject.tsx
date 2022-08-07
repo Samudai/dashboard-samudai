@@ -5,8 +5,10 @@ import {
   toggleNewProject,
 } from 'store/features/popup/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import { Popup, PopupBox, PopupTitle } from '../components';
 import './NewProject.scss';
+import Popup from '../components/Popup/Popup';
+import PopupBox from '../components/PopupBox/PopupBox';
+import PopupTitle from '../components/PopupTitle/PopupTitle';
 
 const NewProject: React.FC = () => {
   const { newProject } = useTypedSelector(selectPopups);

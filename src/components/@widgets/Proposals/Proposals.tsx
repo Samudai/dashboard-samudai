@@ -2,11 +2,12 @@ import { useEffect, useState } from 'react';
 import ProposalsSkeleton from './partials/ProposalsSkeleton';
 import axios from 'axios';
 import useRequest from 'hooks/useRequest';
-import { Block, Skeleton } from 'components';
 import Button from 'ui/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import ProposalsItem from './ProposalsItem';
 import './Proposals.scss';
+import Block from 'components/Block/Block';
+import Skeleton from 'components/Skeleton/Skeleton';
 
 const Proposals: React.FC = () => {
   const [data, setData] = useState<any[]>([]);

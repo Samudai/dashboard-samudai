@@ -1,6 +1,6 @@
 import React from 'react';
 import styles from './AboutDaoSkeleton.module.scss';
-import { Skeleton } from 'components'
+import Skeleton from 'components/Skeleton/Skeleton';
 
 const AdoutDaoSkeleton: React.FC = () => (
   <div>

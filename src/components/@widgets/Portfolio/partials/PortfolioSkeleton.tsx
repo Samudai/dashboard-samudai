@@ -1,5 +1,5 @@
+import Skeleton from 'components/Skeleton/Skeleton';
 import React from 'react';
-import { Skeleton } from 'components';
 import styles from './PortfolioSkeleton.module.scss';
 
 const PortfolioSkeleton: React.FC = () => (

@@ -5,8 +5,9 @@ import TaskStatus from './components/taskStatus/TaskStatus';
 import ActivityNotification from './elements/ActivityNotification';
 import { selectPopups, toggleActivity } from 'store/features/popup/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import { Popup, PopupBox } from '../components';
 import './Activity.scss';
+import Popup from '../components/Popup/Popup';
+import PopupBox from '../components/PopupBox/PopupBox';
 
 const Activity: React.FC = (props) => {
   const { activity } = useTypedSelector(selectPopups);

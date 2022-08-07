@@ -1,4 +1,4 @@
-import { Skeleton } from 'components';
+import Skeleton from 'components/Skeleton/Skeleton';
 import styles from './MeetingCalendarSkeleton.module.scss';
 
 const MeetingCalendarSkeleton: React.FC = (props) => {

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Skeleton } from 'components';
+import Skeleton from 'components/Skeleton/Skeleton';
 import styles from './ChartSkeleton.module.scss';
 
 const TabsSkeleton: React.FC = () => (

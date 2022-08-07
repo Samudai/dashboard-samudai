@@ -1,7 +1,7 @@
-import { Block } from 'components';
 import CoinIcon from 'ui/SVG/CoinIcon';
 import ChartIcons from 'ui/SVG/chart';
 import './Bounty.scss';
+import Block from 'components/Block/Block';
 
 const Bounty: React.FC = () => {
   return (

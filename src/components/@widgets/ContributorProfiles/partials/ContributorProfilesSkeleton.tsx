@@ -1,5 +1,5 @@
 import { Swiper, SwiperProps, SwiperSlide } from 'swiper/react';
-import { Skeleton } from 'components';
+import Skeleton from 'components/Skeleton/Skeleton';
 import styles from './ContributorProfilesSkeleton.module.scss';
 
 const ContributorProfilesSkeleton: React.FC = () => {

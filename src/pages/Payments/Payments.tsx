@@ -1,9 +1,7 @@
-import {
-  Header,
-  PaymentsHistory,
-  PaymentsProviders,
-  PaymentsWallets,
-} from 'components';
+import Header from 'components/Header/Header';
+import PaymentsHistory from 'components/PaymentsHistory/PaymentsHistory';
+import PaymentsProviders from 'components/PaymentsProviders/PaymentsProviders';
+import PaymentsWallets from 'components/PaymentsWallets/PaymentsWallets';
 import './Payments.scss';
 
 const Payments: React.FC = (props) => {

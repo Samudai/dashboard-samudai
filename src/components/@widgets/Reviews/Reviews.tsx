@@ -2,11 +2,12 @@ import { useEffect, useState } from 'react';
 import ReviewsSkeleton from './partials/ReviewsSkeleton';
 import axios from 'axios';
 import useRequest from 'hooks/useRequest';
-import { Block, Skeleton } from 'components';
 import Rating from 'ui/Rating/Rating';
 import ReviewsItem from './ReviewsItem';
 import getRating from './getRating';
 import './Reviews.scss';
+import Block from 'components/Block/Block';
+import Skeleton from 'components/Skeleton/Skeleton';
 
 const Reviews: React.FC = (props = {}) => {
   const [data, setData] = useState<any[]>([]);

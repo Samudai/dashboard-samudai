@@ -1,5 +1,6 @@
 import React from 'react';
-import { Block, Skeleton } from 'components';
+import Skeleton from 'components/Skeleton/Skeleton';
+import Block from 'components/Block/Block';
 import styles from './ChartSkeleton.module.scss';
 
 const ChartSkeleton: React.FC = () => (

@@ -3,11 +3,12 @@ import RequestsSkeleton from './partials/RequestsSkeleton';
 import TransactionsSkeleton from './partials/TransactionsSkeleton';
 import axios from 'axios';
 import useRequest from 'hooks/useRequest';
-import { Block, Skeleton } from 'components';
 import NotificationsRequest from './NotificationsRequest';
 import NotificationsTransaction from './NotificationsTransaction';
 import './Notifications.scss';
 import styles from './partials/RequestsSkeleton.module.scss';
+import Block from 'components/Block/Block';
+import Skeleton from 'components/Skeleton/Skeleton';
 
 const NotificationsCenter: React.FC = (props = {}) => {
   const [requests, setRequests] = useState<any[]>([]);

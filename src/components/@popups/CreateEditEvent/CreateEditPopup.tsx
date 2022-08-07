@@ -2,7 +2,6 @@ import { Navigation } from 'swiper';
 import { Swiper, SwiperProps, SwiperSlide } from 'swiper/react';
 import Button from 'ui/Button/Button';
 import NavButton from 'ui/NavButton/NavButton';
-import { Popup, PopupSubtitle, PopupTitle } from '../components';
 import ClockIcon from 'ui/SVG/ClockIcon';
 import Input from 'ui/Search/Input';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
@@ -11,6 +10,9 @@ import { IEvent } from 'root/@types/Event';
 import { selectCEEvent, toggleCreateEditEvent } from 'store/features/popup/slice';
 import covers_data from './covers_data';
 import { CreateEditEventType } from 'store/features/popup/types';
+import Popup from '../components/Popup/Popup';
+import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
+import PopupTitle from '../components/PopupTitle/PopupTitle';
 
 const CreateEditPopup: React.FC = (props) => {
   const [popupData, setPopupData] = useState<CreateEditEventType | null>(null);
