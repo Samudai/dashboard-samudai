@@ -51,15 +51,15 @@
     max-width: 30px;
     width: 100%;
     .svg-fill {
-      fill: $app-block-bg-dark;
+      fill: $clr-black-main;
       stroke-width: 1px;
-      stroke: $app-block-bg-dark;
+      stroke: $clr-black-main;
     }
   }
 }
 .modal-complete__congratulations {
   margin-top: 16px;
-  font: 400 14px/1.25 $lato;
+  font: $fontMedium;
   color: $clr-white;
 }
 .modal-complete__controls {

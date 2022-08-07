@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import clsx from 'clsx';
-import ArrowLeft from 'ui/SVG/ArrowLeft';
+import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import SidebarSearch from './SidebarSearch/SidebarSearch';
 import SidebarOverview from './SidebarOverview/SidebarOverview';
 import SidebarNewProject from './SidebarNewProject/SidebarNewProject';
 import SidebarTheme from './SidebarTheme/SidebarTheme';
 import './Sidebar.scss';
 import { useTypedSelector } from 'hooks/useStore';
-import { selectApp } from 'store/features/app/appSlice';
+import { selectApp } from 'store/features/app/slice';
 import SidebarDao from './SidebarDao/SidebarDao';
 
 interface SidebarProps {
@@ -28,7 +28,7 @@ const Sidebar: React.FC<SidebarProps> = ({ mini, className, onToggle }) => {
       <header className="sidebar__header">
         <img src={require('images/logo.png')} alt="logo" />
         <button className="sidebar__toggle" onClick={(e) => onToggle && onToggle(e)}>
-          <ArrowLeft />
+          <ArrowLeftIcon />
         </button>
       </header>
       <div className="sidebar__search">

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { toggleDiscordRole } from 'store/features/popup/popupSlice';
+import { toggleDiscordRole } from 'store/features/popup/slice';
 import { useTypedDispatch } from 'hooks/useStore';
 import Magnifier from 'ui/SVG/Magnifier';
 import { Popup, PopupTitle } from '../components';

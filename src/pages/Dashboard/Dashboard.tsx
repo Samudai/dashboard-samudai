@@ -1,19 +1,9 @@
 import { useState } from 'react';
-import { headerTabs } from './deps/headerTabs';
-import DashboardClans from './subpages/DashboardClans/DashboardClans';
-import DashboardProfile from './subpages/DashboardProfile/DashboardProfile';
-import DashboardProjects from './subpages/DashboardProjects/DashboardProjects';
+import { headerTabs } from './Dashboard_Components/headerTabs';
+import DashboardClans from './Dashboard_Components/subpages/DashboardClans/DashboardClans';
+import DashboardProfile from './Dashboard_Components/subpages/DashboardProfile/DashboardProfile';
+import DashboardProjects from './Dashboard_Components/subpages/DashboardProjects/DashboardProjects';
 import clsx from 'clsx';
-import {
-  ActiveProjects,
-  Bounty,
-  EarnedBadges,
-  FavoriteDao,
-  SavedJobs,
-  Schedule,
-  Skills,
-  Tasks,
-} from 'components/@widgets';
 import Header from 'components/Header/Header';
 import UserProfile from 'components/UserProfile/UserProfile';
 import Button from 'ui/Button/Button';
@@ -48,11 +38,17 @@ const Dashboard = () => {
         <Header hello />
         <div className="container page-dashboard__container">
           <header className="page-dashboard__header">
-            <TabNavigation
-              data={Object.keys(headerTabs)}
-              value={tabActive}
-              onChange={onChangeTab}
-            />
+            <TabNavigation>
+              {Object.values(headerTabs).map(tab => (
+                <TabNavigation.Button
+                  key={tab}
+                  active={tabActive === tab}
+                  onClick={() => setTabActive(tab)}
+                >
+                  {tab}
+                </TabNavigation.Button>
+              ))}
+            </TabNavigation>
             {isActiveTab(headerTabs.Profile) && (
               <Button color="green">
                 <PenIcon />

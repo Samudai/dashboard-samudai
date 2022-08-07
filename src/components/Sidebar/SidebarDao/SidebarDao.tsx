@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import clsx from 'clsx';
-import ArrowLeft from 'ui/SVG/ArrowLeft';
+import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import Select from 'ui/Select/Select';
 import data, { DAOType } from './data';
 import './SidebarDao.scss';
@@ -38,7 +38,7 @@ const SidebarDao: React.FC = () => {
         <div className="sidebar-dao__btn-icon">D</div>
         <p className="sidebar-dao__btn-name">{activeDAO.name}</p>
         <div className="sidebar-dao__btn-arrow">
-          <ArrowLeft />
+          <ArrowLeftIcon />
         </div>
       </button>
       <Select
@@ -50,7 +50,7 @@ const SidebarDao: React.FC = () => {
             className="sidebar-dao__select-arrow-mobile"
             onClick={onToggleSelect}
           >
-            <ArrowLeft />
+            <ArrowLeftIcon />
           </div>
         }
       >

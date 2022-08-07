@@ -16,7 +16,7 @@
 .discord-role__search {
   margin-top: 48px;
   padding: 0 20px;
-  background: $app-block-bg-dark;
+  background: $clr-black-main;
   border-radius: 25px;
   display: flex;
   align-items: center;
@@ -39,7 +39,7 @@
   max-width: 100%;
   width: 100%;
 
-  font: 400 14px/1.25 $lato;
+  font: $fontMedium;
   color: $clr-white;
 
   &::placeholder {
@@ -64,7 +64,7 @@
 }
 .discord-role__role-name {
   margin-left: 16px;
-  font: 400 14px/1.25 $lato;
+  font: $fontMedium;
   color: $clr-white;
 
   &::first-letter {

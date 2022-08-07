@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import ArrowLeft from 'ui/SVG/ArrowLeft';
+import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import './BackButton.scss';
 
 interface BackButtonProps {
@@ -11,7 +11,7 @@ const BackButton: React.FC<BackButtonProps> = ({ className, onClick }) => {
   return (
     <button className={clsx('modal-back-btn', className)} onClick={onClick}>
       <div className="modal-back-btn__icon">
-        <ArrowLeft />
+        <ArrowLeftIcon />
       </div>
       <p className="modal-back-btn__title">Back</p>
     </button>

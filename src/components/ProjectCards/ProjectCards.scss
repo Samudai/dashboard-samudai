@@ -43,7 +43,7 @@
 }
 .project-cards-item__name {
   font: 600 18px/1 $lato;
-  color: $app-block-bg-dark;
+  color: $clr-black-main;
 }
 .project-cards-item__btn {
   margin-left: 15px;
@@ -53,7 +53,7 @@
   svg {
     width: 100%;
     .svg-stroke {
-      stroke: $app-block-bg-dark;
+      stroke: $clr-black-main;
     }
   }
 }
@@ -61,7 +61,7 @@
 .project-cards-item__progress-value,
 .project-cards-item__info-value {
   font: 400 14px/1 $lato;
-  color: $app-block-bg-dark;
+  color: $clr-black-main;
 }
 .project-cards-item__progress-title {
   margin-top: 21px;

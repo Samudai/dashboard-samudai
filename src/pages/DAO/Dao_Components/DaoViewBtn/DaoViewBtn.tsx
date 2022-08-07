@@ -7,11 +7,11 @@ import {
   selectDaoViews,
 } from 'store/features/dao/slice';
 import { DaoView } from 'store/features/dao/types';
-import { selectPopups, toggleDeleteView } from 'store/features/popup/popupSlice';
+import { selectPopups, toggleDeleteView } from 'store/features/popup/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import CloseButton from 'ui/CloseButton/CloseButton';
 import Radio from 'ui/Radio/Radio';
-import ArrowLeft from 'ui/SVG/ArrowLeft';
+import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import Select from 'ui/Select/Select';
 import './DaoViewBtn.scss';
 import PlusIcon from 'ui/SVG/PlusIcon';
@@ -63,7 +63,7 @@ const DaoViewBtn: React.FC = () => {
       >
         <span>{name}</span>
         <div className="page-dao-view__arrow">
-          <ArrowLeft />
+          <ArrowLeftIcon />
         </div>
       </button>
       <Select

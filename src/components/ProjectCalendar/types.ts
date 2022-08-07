@@ -1,6 +1,6 @@
 import dayjs from 'dayjs';
 import { CalendarCell } from 'root/utils/calendar';
-import { Project } from 'store/features/projects/projectsTypes';
+import { Project } from 'store/features/projects/types';
 
 export type RenderBlockType = (props: RenderBlockProps) => JSX.Element;
 export interface RenderBlockProps {

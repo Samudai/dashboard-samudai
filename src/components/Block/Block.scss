@@ -2,7 +2,7 @@
 @import 'styles/vars.scss';
 
 .block {
-  background: $app-block-bg-dark;
+  background: $clr-black-main;
   border-radius: 35px;
   max-width: 100%;
   width: 100%;
@@ -48,7 +48,7 @@
 */
 .block-title {
   font: 600 24px/1.125 $lato;
-  color: #DEDEDE;
+  color: $clr-gray;
 
   &:is(h1, h2, h6) {
     display: none;

@@ -12,7 +12,7 @@ const RenderBlockSummury = ({ cols, project, isOver }) => {
   const width = cols * 100 + '%';
   const { title, endDate } = project;
   const { progress, members } = getProjectStats(project);
-  const href = routes.projectBoard.replace(':id', project.id);
+  const href = routes.projectsBoard.replace(':id', project.id);
 
   return (
     <NavLink

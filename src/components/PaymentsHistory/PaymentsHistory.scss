@@ -1,0 +1,22 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+.payments-history {
+  margin-top: 43px;
+}
+.payments-history__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.payments-history__header-nav {
+  .tab-nav-btn  {
+    padding: 13.5px 71.5px;
+  }
+}
+.payments-history__header-btn {
+  margin-left: 20px;
+}
+.payments-history__table {
+  margin-top: 64px;
+}

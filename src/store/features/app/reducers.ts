@@ -1,6 +1,6 @@
 import Themes from "root/Themes";
 import { PayloadAction } from "@reduxjs/toolkit";
-import { AppSliceState } from "./initialState";
+import { AppSliceState } from "./state";
 
 const reducers = {
   changeTheme: (state: AppSliceState, {payload}: PayloadAction<Themes>) => {

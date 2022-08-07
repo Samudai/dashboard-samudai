@@ -13,13 +13,13 @@
   padding-right: 12px;
   box-shadow: 0px 36px 36px rgba(15, 16, 17, 0.5);
   border-radius: 10px;
-  background: $app-block-bg-dark;
+  background: $clr-black-main;
 
   span {
     text-align: left;
     min-width: 103px;
     padding-right: 10px;
-    font: 400 14px/1.25 $lato;
+    font: $fontMedium;
     color: $clr-orange;
   }
 
@@ -71,7 +71,7 @@
 }
 .page-dao-view__create-view {
   margin-left: 2px;
-  font: 400 14px/1.25 $lato;
+  font: $fontMedium;
   color: $clr-orange;
   margin-top: 6.5px;
 
@@ -97,7 +97,7 @@
   align-items: center;
 
   p {
-    font: 400 14px/1.25 $lato;
+    font: $fontMedium;
     color: $clr-white;
   }
   .switch {
@@ -116,7 +116,7 @@
   }
   > span {
     margin-left: 8px;
-    font: 400 14px/1.25 $lato;
+    font: $fontMedium;
     color: $clr-white;
   }
 }

@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
-import { fetchProjects } from './store/features/projects/projectsAsync';
+import { fetchProjects } from './store/features/projects/async';
 import { fetchNotifications } from './store/notifications/fetchNotifications';
 import clsx from 'clsx';
 import Routing from 'root/router/Routing';
-import { selectApp, toggleExtendedSidebar } from 'store/features/app/appSlice';
-import { selectUserData } from 'store/features/user/userSlice';
+import { selectApp, toggleExtendedSidebar } from 'store/features/app/slice';
+import { selectUserData } from 'store/features/user/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { Activity } from 'components/@popups';
 import Sidebar from 'components/Sidebar/Sidebar';

@@ -42,7 +42,7 @@
 }
 .new-project-attachment__text {
   margin-top: 8px;
-  font: 400 14px/1.14 $lato;
+  font: $fontSmall;
   color: $clr-orange;
 }
 .new-project-attachment__input {
@@ -56,7 +56,7 @@
   z-index: 5;
 
   svg .svg-fill {
-    fill: $app-block-bg-dark;
+    fill: $clr-black-main;
   }
 }
 // Mod
@@ -67,7 +67,7 @@
     background: rgb(94, 94, 94);
   }
   .new-project-attachment__text {
-    font: 400 14px/1.14 $lato;
+    font: $fontSmall;
     color: $clr-white;
     span {
       color: $clr-gray-dark;

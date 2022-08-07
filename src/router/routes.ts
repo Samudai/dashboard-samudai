@@ -1,13 +1,14 @@
 enum routes {
   login           = '/login',
-  projectSummary  = '/projects',
-  projectBoard    = '/projects/:id',
-  dashboardAdmin  = '/dashboard/admin',
-  daoActivity     = '/dashboard/dao1-activity',
-  jobsBoard       = '/jobs-board',
+  projects        = '/projects',
+  projectsBoard   = '/projects/:id',
+  dao             = '/dao',
+  daoProfile      = '/dao/profile',
+  jobs            = '/jobs',
   rewards         = '/rewards',
   team            = '/team',
-  signUp          = '/sign-up'
+  signUp          = '/signup',
+  payments        = '/payments'
 };
 
 export default routes;

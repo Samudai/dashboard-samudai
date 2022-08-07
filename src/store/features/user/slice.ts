@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { UserSliceState, UserData, UserStack, UserProject, UserTask, UserJob, UserDao } from './userTypes';
+import { UserSliceState, UserData, UserStack, UserProject, UserTask, UserJob, UserDao } from './types';
 import {
   fetchData,
   fetchStack,
@@ -7,7 +7,7 @@ import {
   fetchTasks,
   fetchJobs,
   fetchDaos,
-} from './userAsync';
+} from './async';
 import { RootState } from 'store/store';
 
 const initialState = {

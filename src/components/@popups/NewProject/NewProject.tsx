@@ -3,7 +3,7 @@ import NewProjectForm from './elements/Form';
 import {
   selectPopups,
   toggleNewProject,
-} from 'store/features/popup/popupSlice';
+} from 'store/features/popup/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { Popup, PopupBox, PopupTitle } from '../components';
 import './NewProject.scss';

@@ -1,4 +1,4 @@
-import { selectUserStack } from 'store/features/user/userSlice';
+import { selectUserStack } from 'store/features/user/slice';
 import { useTypedSelector } from 'hooks/useStore';
 import { Block } from 'components';
 import PenIcon from 'ui/SVG/PenIcon';

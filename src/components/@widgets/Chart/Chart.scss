@@ -43,7 +43,7 @@
   padding-left: 16px;
 }
 .chart-tab__name {
-  font: 400 14px/1.25 $lato;
+  font: $fontMedium;
   color: $clr-white;
   white-space: nowrap;
   overflow: hidden;
@@ -89,7 +89,7 @@
   }
   span {
     margin-left: 4px;
-    font: 400 14px/1.25 $lato;
+    font: $fontMedium;
   }
 }
 
@@ -133,7 +133,7 @@
   }
 
   span {
-    font: 400 14px/1.25 $lato;
+    font: $fontMedium;
     color: $clr-gray-dark;
     transition: color $app-transition;
   }

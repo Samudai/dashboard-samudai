@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
-import ArrowLeft from 'ui/SVG/ArrowLeft';
+import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import DiscussionsMessage from './DiscussionsMessage';
 
 const DiscussionsItem: React.FC<any> = ({ room, messages = [] }) => {
@@ -35,7 +35,7 @@ const DiscussionsItem: React.FC<any> = ({ room, messages = [] }) => {
           <span className="discussions-item__btn-circle"></span>
           <p className="discussions-item__btn-topic">{room}</p>
           <div className="discussions-item__btn-arrow">
-            <ArrowLeft />
+            <ArrowLeftIcon />
           </div>
         </button>
         <div className="discussions-item__messages" ref={contentRef}>

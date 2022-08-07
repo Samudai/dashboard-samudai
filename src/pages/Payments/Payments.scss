@@ -1,0 +1,12 @@
+.page-payments__container {
+  padding-bottom: 51px;
+}
+.page-payments__hr {
+  margin-top: 22px;
+  display: flex;
+  justify-content: space-between;
+
+  .payments-desk {
+    max-width: calc(50% - 30px);
+  }
+}

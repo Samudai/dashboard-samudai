@@ -5,7 +5,7 @@ import { getPopupLayoutWidgets } from 'root/layouts/admin/utils';
 import {
   selectPopups,
   toggleAddWidget,
-} from 'root/store/features/popup/popupSlice';
+} from 'store/features/popup/slice';
 import {
   selectDaoViewActive,
   toggleActiveWidget,

@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import Button from './components/DevModalsButton';
 import clsx from 'clsx';
-import { toggleSidebar } from 'store/features/app/appSlice';
+import { toggleSidebar } from 'store/features/app/slice';
 import { getStatusPopup } from 'store/features/popup/handlers';
 import {
   selectPopups,
@@ -10,7 +10,7 @@ import {
   toggleDiscordRole,
   toggleNewProject,
   toggleProjectInvite,
-} from 'store/features/popup/popupSlice';
+} from 'store/features/popup/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import {
   Activity,
@@ -21,7 +21,7 @@ import {
 } from 'components/@popups';
 import './DevModals.scss';
 import { NavLink } from 'react-router-dom';
-import ArrowLeft from 'ui/SVG/ArrowLeft';
+import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 
 const DevModals: React.FC = () => {
   const popups = useTypedSelector(selectPopups);
@@ -90,7 +90,7 @@ const DevModals: React.FC = () => {
               to="/dashboard/admin"
             >
               <div className="dev-modals__back-arrow">
-                <ArrowLeft />
+                <ArrowLeftIcon />
               </div>
               <p className="dev-modals__back-text">
                 Back to Dashboard

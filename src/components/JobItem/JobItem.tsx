@@ -2,7 +2,7 @@ import React from 'react';
 import clsx from 'clsx';
 import ArchiveIcon from 'ui/SVG/ArchiveIcon';
 import LocationIcon from 'ui/SVG/LocationIcon';
-import { UserJob } from 'store/features/user/userTypes';
+import { UserJob } from 'store/features/user/types';
 import { formatNumberWithCommas } from 'utils/format';
 import './JobItem.scss';
 

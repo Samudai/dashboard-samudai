@@ -21,7 +21,7 @@
   padding: 8px 0;
 
   > span {
-    font: 400 14px/1.25 $lato;
+    font: $fontMedium;
     color: $clr-white;
     transition: color $app-transition;
   }

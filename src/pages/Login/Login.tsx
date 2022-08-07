@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTypedDispatch } from 'hooks/useStore';
-import { fetchUser } from 'root/store/features/user/userAsync';
+import { fetchUser } from 'store/features/user/async';
 import { formatTimeFromString } from 'utils/format';
 import './Login.scss';
 

@@ -5,7 +5,7 @@ $app-transition: .15s ease-in-out;
 $popup-duration: .35s;
 
 // Colors
-$app-block-bg-dark: #1F2123;
+$clr-black-main: #1F2123;
 
 $clr-yellow: #FFE78C;
 $clr-orange: #FDC087;
@@ -35,7 +35,14 @@ $clr-white: #F9F9F9;
 $lato: "Lato", sans-serif;
 $nunito: "Nunito", sans-serif;
 
-// CSS Variables
+// Group
+$fontSmall: 400 14px/1.14 $lato;
+$fontMedium: 400 14px/1.25 $lato;
+$fontBold: 700 28px/1.29 $lato;
+
+/* 
+  CSS Variables
+*/ 
 :root{
   --index: calc(1vw + 1vh);
 }

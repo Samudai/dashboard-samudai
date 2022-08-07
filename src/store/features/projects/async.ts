@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { Project } from './projectsTypes';
+import { Project } from './types';
 
 export const fetchProjects = createAsyncThunk(
   'projects/fetchProjects',

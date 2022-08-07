@@ -1,5 +1,5 @@
 import { countProjectStatuses } from 'utils/comps/project';
-import { selectProjects } from 'store/features/projects/projectsSlice';
+import { selectProjects } from 'store/features/projects/slice';
 import { useTypedSelector } from 'hooks/useStore';
 import Header from 'components/Header/Header';
 import ProjectCards from 'components/ProjectCards/ProjectCards';

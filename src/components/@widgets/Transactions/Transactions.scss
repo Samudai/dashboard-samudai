@@ -65,7 +65,7 @@
 .transactions-item__id,
 .transactions-item__amount,
 .transactions-item__date {
-  font: 400 14px/1.25 $lato;
+  font: $fontMedium;
   color: $clr-white;
 }
 .transactions-item__name {

@@ -5,7 +5,7 @@ import PlusIcon from 'ui/SVG/PlusIcon';
 import ProjectCardsItem from './ProjectCardsItem';
 import './ProjectCards.scss';
 import { useTypedDispatch } from 'hooks/useStore';
-import { toggleNewProject } from 'store/features/popup/popupSlice';
+import { toggleNewProject } from 'store/features/popup/slice';
 
 const ProjectCards = ({ projects }) => {
   const dispatch = useTypedDispatch();

@@ -1,7 +1,7 @@
 import useDelayedSearch from "hooks/useDelayedSearch";
 import { useTypedDispatch } from "hooks/useStore";
 import { useState } from "react";
-import { toggleProjectInvite } from "store/features/popup/popupSlice";
+import { toggleProjectInvite } from "store/features/popup/slice";
 import Button from "ui/Button/Button";
 import Checkbox from "ui/Checkbox/Checkbox";
 import Highlighter from "ui/Highlighter/Highlighter";

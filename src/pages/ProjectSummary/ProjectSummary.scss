@@ -14,7 +14,7 @@
 .page-summary__rate-name,
 .page-summary__rate-value,
 .page-summary__rate-stat span {
-  font: 400 14px/1.25 $lato;
+  font: $fontMedium;
 }
 .page-summary__rate-name {
   color: $clr-gray-dark;
@@ -29,7 +29,7 @@
   align-items: center;
   padding: 4px 8px;
   border-radius: 15px;
-  background: $app-block-bg-dark;
+  background: $clr-black-main;
 
   svg {
     max-width: 13.33px;

@@ -1,5 +1,5 @@
 import React from 'react';
-import { selectCEEvent } from 'store/features/popup/popupSlice';
+import { selectCEEvent } from 'store/features/popup/slice';
 import { useTypedSelector } from 'hooks/useStore';
 import { PopupBox } from '../components';
 import CreateEditPopup from './CreateEditPopup';

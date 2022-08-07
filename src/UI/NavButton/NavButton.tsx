@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import ArrowLeft from 'ui/SVG/ArrowLeft';
+import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import './NavButton.scss';
 
 type NavButtonProps = React.DetailedHTMLProps<
@@ -17,7 +17,7 @@ const NavButton: React.FC<NavButtonProps> = ({
 }) => {
   return (
     <button {...props} className={clsx('nav-button', variant, className)}>
-      <ArrowLeft />
+      <ArrowLeftIcon />
     </button>
   );
 };

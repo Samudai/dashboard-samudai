@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { CSSTransition, SwitchTransition } from 'react-transition-group';
-import { toggleSidebar } from 'store/features/app/appSlice';
+import { toggleSidebar } from 'store/features/app/slice';
 import { useTypedDispatch } from 'hooks/useStore';
 import {
   Complete,

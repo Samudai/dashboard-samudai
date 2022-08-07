@@ -40,12 +40,12 @@
 }
 .notifications-request__user-timestamp {
   margin-top: 8px;
-  font: 400 14px/1.14 $lato;
+  font: $fontSmall;
   color: $clr-gray-dark;
 }
 .notifications-request__text {
   margin-top: 16px;
-  font: 400 14px/1.14 $lato;
+  font: $fontSmall;
   color: $clr-gray-dark;
 }
 .notifications-request__controls {
@@ -107,21 +107,21 @@
 }
 .notifications-transcation__name,
 .notifications-transcation__amount {
-  font: 400 14px/1.25 $lato;
+  font: $fontMedium;
   color: $clr-white;
 }
 .notifications-transcation__name {
 }
 .notifications-transcation__id {
   margin-top: 4px;
-  font: 400 14px/1.14 $lato;
+  font: $fontSmall;
   color: $clr-gray-dark;
 }
 .notifications-transcation__sum {
   padding-left: 10px;
 }
 .notifications-transcation__amount {
-  font: 400 14px/1.25 $lato;
+  font: $fontMedium;
 
   strong {
     color: $clr-gray-dark;

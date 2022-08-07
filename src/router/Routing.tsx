@@ -6,9 +6,10 @@ import Dashboard from 'pages/Dashboard/Dashboard';
 import ProjectBoard from 'pages/ProjectBoard/ProjectBoard';
 import ProjectSummary from 'pages/ProjectSummary/ProjectSummary';
 import { useTypedSelector } from 'hooks/useStore';
-import { selectUserData } from 'store/features/user/userSlice';
+import { selectUserData } from 'store/features/user/slice';
 import SignUp from 'pages/SignUp/SignUp';
 import DevModals from 'pages/DevModals/DevModals';
+import Payments from 'pages/Payments/Payments';
 
 const TemporaryRoute = ({ title }: { title?: string }) => <span style={{ color: '#fff' }}>{title}</span>;
 
@@ -27,15 +28,16 @@ const Routing = () => {
   return (
     <Routes>
       <Route path={routes.signUp} element={<SignUp />} />
-      <Route path={routes.dashboardAdmin} element={<Admin />} />
-      <Route path={routes.daoActivity} element={<Dashboard />} />
-      <Route path={routes.projectSummary} element={<ProjectSummary />} />
-      <Route path={routes.projectBoard} element={<ProjectBoard />} />
+      <Route path={routes.dao} element={<Admin />} />
+      <Route path={routes.daoProfile} element={<Dashboard />} />
+      <Route path={routes.projects} element={<ProjectSummary />} />
+      <Route path={routes.projectsBoard} element={<ProjectBoard />} />
+      <Route path={routes.payments} element={<Payments />} />
       <Route path={routes.rewards} element={<TemporaryRoute title="Rewards" />} />
-      <Route path={routes.jobsBoard} element={<TemporaryRoute title="Jobs Board" />} />
+      <Route path={routes.jobs} element={<TemporaryRoute title="Jobs Board" />} />
       <Route path={routes.team} element={<TemporaryRoute title="Team" />} />
       <Route path="dev-modals" element={<DevModals />} />
-      <Route path="*" element={<Navigate to={routes.dashboardAdmin} />} />
+      <Route path="*" element={<Navigate to={routes.payments} />} />
     </Routes>
   );
 };

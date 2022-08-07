@@ -1,5 +1,5 @@
 import React from 'react';
-import { selectPopups } from 'store/features/popup/popupSlice';
+import { selectPopups } from 'store/features/popup/slice';
 import { useTypedSelector } from 'hooks/useStore';
 import { PopupBox } from '../components';
 import ProjectInvitePopup from './ProjectInvitePopup';

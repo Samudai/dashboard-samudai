@@ -68,7 +68,7 @@
 }
 .active-projects-card__name {
   font: 600 18px/1.11 $lato;
-  color: $app-block-bg-dark;
+  color: $clr-black-main;
 }
 .active-projects-card__edit {
   margin-left: 15px;
@@ -98,7 +98,7 @@
 .active-projects-card__stats-value {
   margin-top: 10px;
   font: 900 24px/0.83 $lato;
-  color: $app-block-bg-dark;
+  color: $clr-black-main;
   position: relative;
 }
 .active-projects-card__stats-item.active {

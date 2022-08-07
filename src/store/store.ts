@@ -1,8 +1,8 @@
 import { configureStore } from '@reduxjs/toolkit';
-import appReducer from './features/app/appSlice';
-import userReducer from './features/user/userSlice';
-import popupReducer from './features/popup/popupSlice';
-import projectsReducer from './features/projects/projectsSlice';
+import appReducer from './features/app/slice';
+import userReducer from './features/user/slice';
+import popupReducer from './features/popup/slice';
+import projectsReducer from './features/projects/slice';
 import notificationsReducer from './notifications';
 import daoReducer from './features/dao/slice';
 

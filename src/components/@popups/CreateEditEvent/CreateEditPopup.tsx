@@ -8,7 +8,7 @@ import Input from 'ui/Search/Input';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { useEffect, useState } from 'react';
 import { iEvent } from 'root/@types/iEvent';
-import { selectCEEvent, toggleCreateEditEvent } from 'store/features/popup/popupSlice';
+import { selectCEEvent, toggleCreateEditEvent } from 'store/features/popup/slice';
 import covers_data from './covers_data';
 import { CreateEditEventType } from 'store/features/popup/types';
 

@@ -1,4 +1,4 @@
-import { selectUserTasks } from 'store/features/user/userSlice';
+import { selectUserTasks } from 'store/features/user/slice';
 import { useTypedSelector } from 'hooks/useStore';
 import { Block } from 'components';
 import Button from 'ui/Button/Button';

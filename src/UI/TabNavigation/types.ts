@@ -1,9 +1,17 @@
+
+import { ContentSizeType } from 'hooks/useResize/useResize';
 export interface TabNavigationProps {
-  data: string[];
-  value: string;
-  onChange: (tab: string) => void;
+  className?: string;
+  children: React.ReactNode;
 }
 
+export interface TabNavigationButtonProps {
+  active: boolean;
+  children: React.ReactNode;
+  contentSize?: ContentSizeType;
+  onClick?: () => void;
+  onSetBackgroundWidth?: (styles: TabBackground) => void;
+}
 export interface TabBackground {
   width: string | number;
   left: string | number;

@@ -38,7 +38,7 @@
 .page-pb__urls {
 }
 .page-pb__urls-current {
-  font: 400 14px/1.14 $lato;
+  font: $fontSmall;
   color: $clr-gray-dark;
   &:not(:last-child)::after {
     content: " > ";

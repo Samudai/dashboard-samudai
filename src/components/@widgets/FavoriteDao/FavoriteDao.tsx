@@ -1,4 +1,4 @@
-import { selectUserDaos } from 'store/features/user/userSlice';
+import { selectUserDaos } from 'store/features/user/slice';
 import { useTypedSelector } from 'hooks/useStore';
 import { Block } from 'components';
 import FavoriteDaoItem from './FavoriteDaoItem';

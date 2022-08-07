@@ -19,7 +19,7 @@
 }
 .mountly-plan__status {
   font: 600 16px/1.25 $lato;
-  color: #dedede;
+  color: $clr-gray;
   white-space: nowrap;
 }
 .mountly-plan__values {
@@ -50,7 +50,7 @@
 
   strong {
     margin-left: 10px;
-    color: #dedede;
+    color: $clr-gray;
   }
 
   + .mountly-plan__value {

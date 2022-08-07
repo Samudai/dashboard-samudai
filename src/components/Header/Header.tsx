@@ -1,11 +1,11 @@
 import { NavLink } from 'react-router-dom';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import { selectUserData } from 'store/features/user/userSlice';
+import { selectUserData } from 'store/features/user/slice';
 import routes from 'root/router/routes';
 import Settings from 'ui/SVG/Settings';
 import Notification from 'ui/SVG/Notification';
 import './Header.scss';
-import { toggleActivity } from 'store/features/popup/popupSlice';
+import { toggleActivity } from 'store/features/popup/slice';
 
 interface HeaderProps {
   title?: string | (() => JSX.Element);
@@ -44,7 +44,7 @@ const Header: React.FC<HeaderProps> = ({ title, hello }) => {
             </button>
           </div>
           <div className="header__user">
-            <NavLink to={routes.daoActivity} className="header__user-image">
+            <NavLink to={routes.daoProfile} className="header__user-image">
               {user && <img src={user.img} alt="avatar" />}
             </NavLink>
           </div>

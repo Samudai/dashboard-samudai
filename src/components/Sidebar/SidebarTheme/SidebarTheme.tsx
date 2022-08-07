@@ -4,7 +4,7 @@ import clsx from 'clsx';
 import Moon from 'ui/SVG/Moon';
 import Sun from 'ui/SVG/Sun';
 import themes from 'root/Themes';
-import { changeTheme, selectApp } from 'root/store/features/app/appSlice';
+import { changeTheme, selectApp } from 'store/features/app/slice';
 import './SidebarTheme.scss';
 
 

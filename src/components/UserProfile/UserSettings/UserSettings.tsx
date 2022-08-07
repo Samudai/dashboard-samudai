@@ -1,7 +1,7 @@
 
 import { useTypedSelector, useTypedDispatch } from 'hooks/useStore';
-import { selectUserData } from 'store/features/user/userSlice';
-import { userToggleJobs, userTogglePrivate } from 'root/store/features/user/userSlice';
+import { selectUserData } from 'store/features/user/slice';
+import { userToggleJobs, userTogglePrivate } from 'store/features/user/slice';
 import clsx from 'clsx';
 import Switch from 'ui/Switch/Switch';
 import './UserSettings.scss';

@@ -1,3 +1,6 @@
+import { NavLink } from 'react-router-dom';
+import DaoView from '../DaoViewBtn/DaoViewBtn';
+import routes from 'root/router/routes';
 import {
   selectDaoViewActive,
   togglePrivateView,
@@ -7,9 +10,9 @@ import { AddWidget } from 'components/@popups';
 import Button from 'ui/Button/Button';
 import RouteHeader from 'ui/RouteHeader/RouteHeader';
 import PlusIcon from 'ui/SVG/PlusIcon';
+import WalletIcon from 'ui/SVG/WalletIcon';
 import Switch from 'ui/Switch/Switch';
 import './DaoHead.scss';
-import DaoView from '../DaoViewBtn/DaoViewBtn';
 
 interface DaoHeadProps {
   onClickWidgetBtn: () => void;
@@ -44,6 +47,9 @@ const DaoHead: React.FC<DaoHeadProps> = ({ onClickWidgetBtn }) => {
           </Button>
           <AddWidget className="page-dao__widget-popup" />
         </div>
+        <NavLink to={routes.payments} className="page-dao__header-payments">
+          <WalletIcon />
+        </NavLink>
       </div>
     </RouteHeader>
   );

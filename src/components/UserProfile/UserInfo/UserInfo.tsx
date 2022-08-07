@@ -1,6 +1,6 @@
 import './UserInfo.scss';
 import { useTypedSelector } from 'hooks/useStore';
-import { selectUserData } from 'store/features/user/userSlice';
+import { selectUserData } from 'store/features/user/slice';
 import PlanetIcon from 'ui/SVG/PlanetIcon';
 import { UserSocials } from 'components';
 

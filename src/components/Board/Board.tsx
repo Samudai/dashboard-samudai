@@ -1,12 +1,12 @@
 import { useEffect } from 'react';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import BoardCard from 'components/BoardCard/BoardCard';
-import { Project } from 'store/features/projects/projectsTypes';
+import { Project } from 'store/features/projects/types';
 import { scrollToStart } from 'utils/scrollToStart';
 import { DragDropContext, Droppable, DropResult, ResponderProvided } from 'react-beautiful-dnd';
 import { replaceCards } from 'utils/comps/project';
 import { useTypedDispatch } from 'hooks/useStore';
-import { changeProject } from 'store/features/projects/projectsSlice';
+import { changeProject } from 'store/features/projects/slice';
 import './Board.scss';
 
 interface BoardProps {

@@ -8,6 +8,26 @@
   display: flex;
   align-items: center;
 }
+.page-dao__header-payments {
+  margin-left: 16px;
+  width: 28px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    width: 100%;
+  }
+  
+  .svg-fill {
+    fill: $clr-orange;
+  }
+  .svg-stroke {
+    stroke: $clr-orange;
+  }
+}
 .page-dao__header-btn-remove {
   width: 24px;
   height: 24px;
@@ -21,8 +41,12 @@
 }
 // Header widget
 .page-dao__widget {
+  flex-shrink: 0;
 }
 .page-dao__widget-btn {
+  white-space: nowrap;
+  svg {
+  }
   .svg-stroke {
     stroke: $clr-black;
   }

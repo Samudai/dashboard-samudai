@@ -4,7 +4,7 @@ import { DaoView } from 'store/features/dao/types';
 import {
   selectPopups,
   toggleDeleteView,
-} from 'store/features/popup/popupSlice';
+} from 'store/features/popup/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Button from 'ui/Button/Button';
 import { Popup, PopupTitle } from '../components';

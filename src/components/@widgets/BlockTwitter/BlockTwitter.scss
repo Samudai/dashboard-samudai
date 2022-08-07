@@ -85,7 +85,7 @@
 
   > * {
     display: inline;
-    font: 400 14px/1.25 $lato;
+    font: $fontMedium;
     word-break: break-all;
   }
 }
@@ -113,7 +113,7 @@
 .block-twitter-item__info-item {
   display: flex;
   align-items: center;
-  font: 400 14px/1.14 $lato;
+  font: $fontSmall;
   color: #fff;
 
   + .block-twitter-item__info-item {

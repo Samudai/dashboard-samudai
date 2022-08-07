@@ -3,7 +3,7 @@ import ProjectStatus from './components/projectStatus/ProjectStatus';
 import Request from './components/request/Request';
 import TaskStatus from './components/taskStatus/TaskStatus';
 import ActivityNotification from './elements/ActivityNotification';
-import { selectPopups, toggleActivity } from 'store/features/popup/popupSlice';
+import { selectPopups, toggleActivity } from 'store/features/popup/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { Popup, PopupBox } from '../components';
 import './Activity.scss';

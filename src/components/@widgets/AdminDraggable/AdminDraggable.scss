@@ -9,7 +9,7 @@
   }
 
   & > .block.over {
-    background-color: lighten($app-block-bg-dark, 10%);
+    background-color: lighten($clr-black-main, 10%);
   }
   &.draggable > .block {
     outline: 2px dashed $clr-lavender;

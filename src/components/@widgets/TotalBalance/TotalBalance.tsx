@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import TotalBalanceSkeleton from './elements/TotalBalanceSkeleton';
-import { selectUserData } from 'store/features/user/userSlice';
+import { selectUserData } from 'store/features/user/slice';
 import useRequest from 'hooks/useRequest';
 import { useTypedSelector } from 'hooks/useStore';
 import { Block, Skeleton } from 'components';

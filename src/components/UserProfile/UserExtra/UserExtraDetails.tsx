@@ -1,5 +1,5 @@
 import dayjs from 'dayjs';
-import { UserData } from 'store/features/user/userTypes';
+import { UserData } from 'store/features/user/types';
 import EducationIcon from 'ui/SVG/EducationIcon';
 import LangIcon from 'ui/SVG/LangIcon';
 import SidebarIcons from 'ui/SVG/sidebar';

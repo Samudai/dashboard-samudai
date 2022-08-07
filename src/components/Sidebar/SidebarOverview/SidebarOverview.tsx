@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTypedDispatch } from 'hooks/useStore';
-import { toggleExtendedSidebar } from 'root/store/features/app/appSlice';
+import { toggleExtendedSidebar } from 'store/features/app/slice';
 import SidebarIcons from 'ui/SVG/sidebar';
 import routes from 'root/router/routes';
 import RouteLink from 'ui/RouteLink';
@@ -16,20 +16,20 @@ const SidebarOverview = () => {
       <nav className="sidebar-overview__nav">
         <RouteLink
           onClick={onClick}
-          to={routes.dashboardAdmin}
+          to={routes.dao}
           icon={SidebarIcons.Dashboard}
           title="Dashboard"
         />
         <RouteLink
           onClick={onClick}
-          to={routes.projectSummary}
+          to={routes.projects}
           icon={SidebarIcons.ProjectBoard}
           amount={2}
           title="Project Board"
         />
         <RouteLink
           onClick={onClick}
-          to={routes.jobsBoard}
+          to={routes.jobs}
           icon={SidebarIcons.JobsBoard}
           title="Jobs Boards"
         />

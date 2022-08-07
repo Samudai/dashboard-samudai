@@ -15,7 +15,7 @@
   width: 100%;
   min-height: 136px;
   height: auto;
-  background: $app-block-bg-dark;
+  background: $clr-black-main;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -60,7 +60,7 @@
   span {
     margin-left: 16px;
     font: 500 16px/1.25 $lato;
-    color: #dedede;
+    color: $clr-gray;
   }
 }
 

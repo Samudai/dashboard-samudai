@@ -32,7 +32,7 @@
 }
 .reviews-info__info-average,
 .reviews-info__info-votes {
-  font: 400 14px/1.25 $lato;
+  font: $fontMedium;
 }
 .reviews-info__info-average {
   color: $clr-green;
@@ -87,7 +87,7 @@
   background: $clr-black;
 
   p {
-    font: 400 14px/1.25 $lato;
+    font: $fontMedium;
     color: $clr-gray-dark;
   }
 }

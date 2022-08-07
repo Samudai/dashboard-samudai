@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import clsx from 'clsx';
 import { useTypedSelector } from 'hooks/useStore';
-import { selectUserData } from 'store/features/user/userSlice';
+import { selectUserData } from 'store/features/user/slice';
 import UserExtraDetails from './UserExtraDetails';
 import UserExtraAbout from './UserExtraAbout';
 import UserExtraGroups from './UserExtraGroups';

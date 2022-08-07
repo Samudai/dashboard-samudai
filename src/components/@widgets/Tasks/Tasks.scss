@@ -9,7 +9,7 @@
 .tasks__btn-new {
   svg {
     .svg-stroke {
-      stroke: $app-block-bg-dark;
+      stroke: $clr-black-main;
     }
   }
 }
@@ -49,7 +49,7 @@
 }
 .tasks-item__title {
   font: 500 16px/1.25 $lato;
-  color: #dedede;
+  color: $clr-gray;
 }
 .tasks-item__info {
   margin-top: 8px;

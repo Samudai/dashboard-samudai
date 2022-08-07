@@ -1,10 +1,10 @@
 import { Navigation, Pagination } from 'swiper';
 import { Swiper, SwiperProps, SwiperSlide } from 'swiper/react';
-import { selectUserProjects } from 'store/features/user/userSlice';
+import { selectUserProjects } from 'store/features/user/slice';
 import { useTypedSelector } from 'hooks/useStore';
 import { Block } from 'components';
 import NavButton from 'ui/NavButton/NavButton';
-import ArrowLeft from 'ui/SVG/ArrowLeft';
+import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import ActiveProjectsCard from './ActiveProjectsCard';
 import ActiveProjectsInfo from './ActiveProjectsInfo';
 import './ActiveProjects.scss';
@@ -34,7 +34,7 @@ const ActiveProjects: React.FC = () => {
         <Block.Title>Active Projects</Block.Title>
         <button className="active-projects__btn-all">
           <span>View all Projects</span>
-          <ArrowLeft />
+          <ArrowLeftIcon />
         </button>
       </Block.Header>
       <Block.Scrollable className="active-projects__scrollable">

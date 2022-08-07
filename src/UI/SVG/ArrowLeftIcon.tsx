@@ -1,6 +1,6 @@
 import React from 'react';
 
-const ArrowLeft = (props: React.SVGProps<SVGSVGElement>) => {
+const ArrowLeftIcon = (props: React.SVGProps<SVGSVGElement>) => {
   return (
     <svg viewBox="0 0 9 18" fill="none" {...props} xmlns="http://www.w3.org/2000/svg">
       <path
@@ -15,4 +15,4 @@ const ArrowLeft = (props: React.SVGProps<SVGSVGElement>) => {
   );
 };
 
-export default ArrowLeft;
+export default ArrowLeftIcon;

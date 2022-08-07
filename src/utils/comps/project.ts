@@ -1,4 +1,4 @@
-import { Project } from 'store/features/projects/projectsTypes';
+import { Project } from 'store/features/projects/types';
 import { DraggableLocation } from 'react-beautiful-dnd';
 
 export const getProjectStats = (project: Project) => {

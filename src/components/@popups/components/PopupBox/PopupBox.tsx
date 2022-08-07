@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { CSSTransition } from 'react-transition-group';
 import clsx from 'clsx';
 import { getStatusPopup } from 'store/features/popup/handlers';
-import { selectPopups } from 'store/features/popup/popupSlice';
+import { selectPopups } from 'store/features/popup/slice';
 import { useTypedSelector } from 'hooks/useStore';
 import { toggleScroll } from 'utils/use';
 import './PopupBox.scss';

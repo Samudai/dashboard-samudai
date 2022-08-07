@@ -1,4 +1,4 @@
-import { selectProjects } from 'store/features/projects/projectsSlice';
+import { selectProjects } from 'store/features/projects/slice';
 import { useTypedSelector } from 'hooks/useStore';
 import { Block } from 'components';
 import ProjectCalendar from 'components/ProjectCalendar/ProjectCalendar';

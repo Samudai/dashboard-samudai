@@ -10,7 +10,7 @@ const Complete: React.FC<CompleteProps> = () => {
   const navigate = useNavigate();
 
   const onClickControl = () => {
-    navigate(routes.daoActivity);
+    navigate(routes.daoProfile);
   };
 
   return (

@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { RootState } from 'store/store';
-import initialState from './initialState';
+import initialState from './state';
 import reducers from './reducers';
 
 export const popupSlice = createSlice({

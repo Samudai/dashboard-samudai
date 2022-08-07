@@ -14,3 +14,7 @@ export { default as UserProfile } from './UserProfile/UserProfile';
 export { default as AdminWidget } from './AdminWidget';
 export { default as Skeleton } from './Skeleton/Skeleton';
 export { default as UserSocials } from './UserSocials/UserSocials';
+export { default as PaymentsProviders } from './PaymentsProviders/PaymentsProviders';
+export { default as PaymentsWallets } from './PaymentsWallets/PaymentsWallets';
+export { default as PaymentsHistory } from './PaymentsHistory/PaymentsHistory';
+export { default as PaymentsTable } from './PaymentsTable/PaymentsTable';

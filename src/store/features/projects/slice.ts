@@ -1,7 +1,7 @@
 import { RootState } from 'store/store';
-import { Project } from './projectsTypes';
+import { Project } from './types';
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { fetchProjects } from './projectsAsync';
+import { fetchProjects } from './async';
 
 export interface ProjectsSliceState {
   data: Project[];

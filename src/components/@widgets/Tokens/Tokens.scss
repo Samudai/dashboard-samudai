@@ -23,7 +23,7 @@
     position: sticky;
     left: 0;
     top: 0;
-    background: $app-block-bg-dark;
+    background: $clr-black-main;
     padding-bottom: 18px;
 
     .tokens-item__col span {
@@ -34,7 +34,7 @@
 .tokens-item__col {
   width: (100% / 3);
   span {
-    font: 400 14px/1.25 $lato;
+    font: $fontMedium;
     color: $clr-white;
   }
   + .tokens-item__col {

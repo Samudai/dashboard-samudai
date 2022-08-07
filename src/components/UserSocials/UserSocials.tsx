@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 import { useTypedSelector } from 'hooks/useStore';
-import { selectUserData } from 'store/features/user/userSlice';
+import { selectUserData } from 'store/features/user/slice';
 import icons from './icons';
 import './UserSocials.scss';
 

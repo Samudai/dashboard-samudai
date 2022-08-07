@@ -1,7 +1,7 @@
 import { Block } from 'components';
 import JobItem from 'components/JobItem/JobItem';
 import { useTypedSelector } from 'hooks/useStore';
-import { selectUserJobs } from 'store/features/user/userSlice';
+import { selectUserJobs } from 'store/features/user/slice';
 import './SavedJobs.scss';
 
 const SavedJobs: React.FC = () => {
