@@ -5,6 +5,7 @@ import LocationIcon from 'ui/SVG/LocationIcon';
 import { UserJob } from 'store/features/user/types';
 import { formatNumberWithCommas } from 'utils/format';
 import './JobItem.scss';
+import UserSkill from 'ui/UserSkill/UserSkill';
 
 type JobItemProps = UserJob & {
   className?: string;
@@ -15,7 +16,7 @@ type JobItemProps = UserJob & {
 const JobItem: React.FC<JobItemProps> = ({
   className,
   name,
-  stack,
+  skills,
   bounty,
   experience,
   type,
@@ -34,11 +35,12 @@ const JobItem: React.FC<JobItemProps> = ({
       </header>
       <div className="job-item__stack">
         <ul className="job-item__stack-list">
-          {stack.tech.map((tech) => (
-              <li className="job-item__stack-item" key={tech.id}>
-                <img src={tech.icon} alt="item.name" />
-                <span>{tech.name}</span>
-              </li>
+          {skills.map((skill) => (
+              <UserSkill 
+                className='job-item__stack-item'
+                key={skill.id}
+                skill={skill}
+              />
             ))}
         </ul>
       </div>

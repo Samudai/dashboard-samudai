@@ -20,7 +20,7 @@
     filter: brightness(1.1);
   }
 }
-.dashboard-skills__tech {
+.dashboard-skills__list {
   margin-top: 25px;
   padding: 9px 17px 25px;
   border-radius: 20px;
@@ -28,35 +28,15 @@
   display: flex;
   flex-wrap: wrap;
 }
-.dashboard-skills__tech-item {
+.dashboard-skills__list-item {
   margin: 16px 4px 0;
-  padding: 8px 14px;
-  border-radius: 20px;
-  background: $clr-black;
-
-  display: flex;
-  align-items: center;
-
-  &_add {
-    border-radius: 0;
-    background: transparent;
-  }
-
-  > img {
-    max-width: 16px;
-    width: 100%;
-  }
-
-  > span {
-    margin-left: 4px;
-    font: 400 14px/1 $lato;
-    color: $clr-white;
-  }
 }
 
 .dashboard-skills__teck-btn {
   display: flex;
   align-items: center;
+  padding: 8px 14px;
+  border-radius: 20px;
 
   > svg {
     max-width: 14px;

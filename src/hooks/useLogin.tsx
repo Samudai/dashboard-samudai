@@ -16,7 +16,7 @@ const useLogin = () => {
     if (isRequestAuth || isTimeoutToken) {
       navigate(routes.login);
     } else {
-      fetchUser(dispatch);
+      dispatch(fetchUser());
     }
   };
 

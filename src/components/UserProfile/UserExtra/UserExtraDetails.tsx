@@ -1,10 +1,10 @@
 import dayjs from 'dayjs';
-import { UserData } from 'store/features/user/types';
+import { IUser } from 'store/features/user/types';
 import EducationIcon from 'ui/SVG/EducationIcon';
 import LangIcon from 'ui/SVG/LangIcon';
 import SidebarIcons from 'ui/SVG/sidebar';
 
-const UserExtraDetails: React.FC<UserData> = ({
+const UserExtraDetails: React.FC<IUser> = ({
   createdAt,
   education,
   langs,

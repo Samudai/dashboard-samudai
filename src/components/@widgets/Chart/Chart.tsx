@@ -16,13 +16,13 @@ import {
 } from 'chart.js';
 import clsx from 'clsx';
 import useRequest from 'hooks/useRequest';
+import Block from 'components/Block/Block';
+import Skeleton from 'components/Skeleton/Skeleton';
 import ChartIcons from 'ui/SVG/chart';
 import ChartTab from './ChartTab';
 import ChartTooltip from './ChartTooltip';
 import { ChartPeriodType, ChartTabType } from './types';
 import './Chart.scss';
-import Block from 'components/Block/Block';
-import Skeleton from 'components/Skeleton/Skeleton';
 
 ChartJS.register(
   CategoryScale,
@@ -37,9 +37,7 @@ ChartJS.register(
 const Chart: React.FC = () => {
   const [data, setData] = useState<any[]>([]);
   const [activeTab, setActiveTab] = useState<ChartTabType>(chartTabs[0]);
-  const [activePeriod, setActivePeriod] = useState<ChartPeriodType>(
-    chartPeriod[0]
-  );
+  const [activePeriod, setActivePeriod] = useState<ChartPeriodType>(chartPeriod[0]);
   const [fetchData, loading] = useRequest(async function (period: number) {
     const { data } = await axios.get<any[]>('/mockup/chart.json');
     setData(data.slice(0, period));
@@ -71,11 +69,7 @@ const Chart: React.FC = () => {
         ))}
       </Skeleton>
       <Block className="chart__content">
-        <Skeleton
-          className="chart__box"
-          loading={loading}
-          skeleton={<ChartSkeleton />}
-        >
+        <Skeleton className="chart__box" loading={loading} skeleton={<ChartSkeleton />}>
           <Block.Header className={clsx('chart__header', activeTab.type)}>
             <div className="chart__header-status">
               <ChartTooltip active payload={[{ value: 15 }]} />

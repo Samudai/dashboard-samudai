@@ -1,12 +1,13 @@
-import { selectUserStack } from 'store/features/user/slice';
+import { selectUserData } from 'store/features/user/slice';
 import { useTypedSelector } from 'hooks/useStore';
 import Block from 'components/Block/Block';
 import PenIcon from 'ui/SVG/PenIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import './Skills.scss';
+import UserSkill from 'ui/UserSkill/UserSkill';
 
 const Skills: React.FC = () => {
-  const stack = useTypedSelector(selectUserStack);
+  const data = useTypedSelector(selectUserData);
 
   return (
     <Block className="dashboard-skills">
@@ -16,12 +17,13 @@ const Skills: React.FC = () => {
           <PenIcon />
         </button>
       </Block.Header>
-      <Block.Scrollable className="dashboard-skills__tech" component="ul">
-        {stack?.tech.map((tech) => (
-          <li className="dashboard-skills__tech-item" key={tech.id}>
-            <img src={tech.icon} alt="icon" />
-            <span>{tech.name}</span>
-          </li>
+      <Block.Scrollable className="dashboard-skills__list">
+        {data?.skills.map((skill) => (
+          <UserSkill 
+            className="dashboard-skills__list-item"
+            key={skill.id}
+            skill={skill}
+          />
         ))}
         <li className="dashboard-skills__tech-item dashboard-skills__tech-item_add">
           <button className="dashboard-skills__teck-btn">

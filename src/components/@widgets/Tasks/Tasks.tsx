@@ -1,4 +1,4 @@
-import { selectUserTasks } from 'store/features/user/slice';
+import { selectUserData } from 'store/features/user/slice';
 import { useTypedSelector } from 'hooks/useStore';
 import Button from 'ui/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';
@@ -7,7 +7,7 @@ import './Tasks.scss';
 import Block from 'components/Block/Block';
 
 const Tasks: React.FC = () => {
-  const tasks = useTypedSelector(selectUserTasks);
+  const data = useTypedSelector(selectUserData);
 
   return (
     <Block className="tasks">
@@ -19,7 +19,7 @@ const Tasks: React.FC = () => {
         </Button>
       </Block.Header>
       <Block.Scrollable className="tasks__list" component="ul">
-        {tasks.map((task) => (
+        {data?.tasks.map((task) => (
           <TasksItem {...task} key={task.createdAt} />
         ))}
       </Block.Scrollable>

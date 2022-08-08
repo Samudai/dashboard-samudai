@@ -1,0 +1,176 @@
+{
+  "id": 0,
+  "firstName": "Alex",
+  "lastName": "Alorem",
+  "location": "San Francisco, California",
+  "img": "/mockup/img/header-avatar.png",
+  "rating": "A+",
+  "education": "Stanford University",
+  "langs": ["English", "Spanish"],
+  "about": "I live in any area that drives experience — whether it’s initial exploration, critically refining user flows and functionality, or polishing the visuals. I help businesses develop their product and iterate quickly to deliver meaningful, successful results.",
+  "private": false,
+  "openForJobs": true,
+  "balance": {
+    "btc": 0.58966452
+  },
+  "socials": {
+    "discord": "/#discord",
+    "linkedin": "/#linkedin",
+    "github": "/#github",
+    "behance": "/#behance",
+    "dribbble": "/#dribbble"
+  },
+  "createdAt": 1651438800000, 
+  "favorite_dao": [
+    {
+      "id": "alenawilliams01",
+      "img": "/mockup/img/user-1.png",
+      "name": "Alena Williams",
+      "verified": true
+    },
+    {
+      "id": "alenawilliams02",
+      "img": "/mockup/img/user-2.png",
+      "name": "Alena Williams",
+      "verified": true
+    },
+    {
+      "id": "alenawilliams03",
+      "img": "/mockup/img/user-3.png",
+      "name": "Alena Williams",
+      "verified": true
+    },
+    {
+      "id": "alenawilliams04",
+      "img": "/mockup/img/user-4.png",
+      "name": "Alena Williams",
+      "verified": true
+    },
+    {
+      "id": "alenawilliams05",
+      "img": "/mockup/img/user-5.png",
+      "name": "Alena Williams",
+      "verified": true
+    }
+  ], 
+  "projects": [
+    {
+      "name": "Design Project",
+      "tasks": 54,
+      "done": 26,
+      "hours": 150,
+      "members": [
+        "/mockup/img/user-1.png",
+        "/mockup/img/user-2.png",
+        "/mockup/img/user-3.png",
+        "/mockup/img/user-4.png",
+        "/mockup/img/user-1.png",
+        "/mockup/img/user-2.png",
+        "/mockup/img/user-3.png",
+        "/mockup/img/user-4.png",
+        "/mockup/img/user-1.png"
+      ]
+    },
+    {
+      "name": "Develop Project",
+      "tasks": 222,
+      "done": 154,
+      "hours": 1180,
+      "members": [
+        "/mockup/img/user-1.png",
+        "/mockup/img/user-2.png",
+        "/mockup/img/user-3.png"
+      ]
+    },
+    {
+      "name": "Animation Project",
+      "tasks": 504,
+      "done": 500,
+      "hours": 3751,
+      "members": [
+        "/mockup/img/user-1.png",
+        "/mockup/img/user-2.png",
+        "/mockup/img/user-3.png",
+        "/mockup/img/user-1.png",
+        "/mockup/img/user-2.png",
+        "/mockup/img/user-3.png"
+      ]
+    }
+  ],
+  "skills": [
+    { "id": 1, "name": "Product Design", "icon": "/img/skills/product.svg" },
+    { "id": 2, "name": "Design systems", "icon": "/img/skills/systems.svg" },
+    { "id": 3, "name": "UI Design", "icon": "/img/skills/ui.svg" },
+    { "id": 4, "name": "User Flow", "icon": "/img/skills/user_flow.svg" },
+    { "id": 5, "name": "User Research", "icon": "/img/skills/user_research.svg" }
+  ],
+  "tasks": [
+    {
+      "title": "Smart watch screen design",
+      "icon": "/mockup/img/tasks/clock.png",
+      "files": ["../null"],
+      "comments": [0,1,2],
+      "createdAt": 1656885246089
+    },
+    {
+      "title": "New social post",
+      "icon": "/mockup/img/tasks/heart.png",
+      "files": ["../null"],
+      "comments": [0,1,2],
+      "createdAt": 1656885213249
+    },
+    {
+      "title": "User flow for fitness app",
+      "icon": "/mockup/img/tasks/runner.png",
+      "files": ["../null"],
+      "comments": [0,1,2],
+      "createdAt": 1656883242459
+    },
+    {
+      "title": "Night mode for sleep app",
+      "icon": "/mockup/img/tasks/laptop.png",
+      "files": ["../null"],
+      "comments": [0,1,2],
+      "createdAt": 1656885146039
+    },
+    {
+      "title": "Night mode for sleep app",
+      "icon": "/mockup/img/tasks/moon.png",
+      "files": ["../null"],
+      "comments": [0,1,2],
+      "createdAt": 1656885246189
+    },
+    {
+      "title": "User flow for fitness app",
+      "icon": "/mockup/img/tasks/runner.png",
+      "files": ["../null"],
+      "comments": [0,1,2],
+      "createdAt": 1656885241249
+    }
+  ],
+  "jobs": [
+    {
+      "id": 0,
+      "name": "Product Designer",
+      "skills": [
+        { "id": 0, "name": "Product Design", "icon": "/img/skills/product.svg" },
+        { "id": 3, "name": "User Flow", "icon": "/img/skills/user_flow.svg" }
+      ],
+      "bounty": 12000,
+      "experience": 2,
+      "type": "remote"
+    },
+    {
+      "id": 1,
+      "name": "Product Designer",
+      "skills": [
+        { "id": 0, "name": "Product Design", "icon": "/img/skills/product.svg" },
+        { "id": 2, "name": "UI Design", "icon": "/img/skills/ui.svg" },
+        { "id": 3, "name": "User Flow", "icon": "/img/skills/user_flow.svg" }
+      ],
+      "bounty": 15000,
+      "experience": 2,
+      "type": "remote"
+    }
+  ]
+}

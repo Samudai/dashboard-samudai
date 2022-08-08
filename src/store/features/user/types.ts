@@ -1,12 +1,9 @@
-export interface UserSliceState {
-  data: UserData | null;
-  stack: UserStack | null;
-  projects: UserProject[];
-  tasks: UserTask[];
-  jobs: UserJob[];
-  daos: UserDao[];
+import { ISkill } from 'types/User';
+
+export type UserSliceState = {
+  data: IUser | null;
 }
-export interface UserData {
+export interface IUser {
   id: number;
   firstName: string;
   lastName: string;
@@ -25,16 +22,12 @@ export interface UserData {
     [key: string]: string;
   };
   createdAt: number;
-}
-export interface UserStack {
-  skills: UserSkill[];
-  tech: UserSkill[];
-}
-export interface UserSkill {
-  id: number;
-  name: string;
-  icon: string;
-}
+  favorite_dao: UserDao[]
+  skills: ISkill[]
+  jobs: UserJob[]
+  projects: UserProject[];
+  tasks: UserTask[];
+};
 export interface UserTask {
   title: string;
   icon: string;
@@ -48,9 +41,7 @@ export interface UserJob {
   bounty: number;
   experience: number;
   type: "remote";
-  stack: {
-    [K in keyof UserStack]: UserStack[K];
-  }
+  skills: ISkill[];
 }
 export interface UserProject {
   name: string;

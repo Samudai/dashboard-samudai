@@ -26,7 +26,7 @@ const Routing = () => {
   useEffect(() => {
     checkAuth();
   }, []);
-
+  
   return (
     <Routes>
       <Route path={routes.signUp} element={<SignUp />} />

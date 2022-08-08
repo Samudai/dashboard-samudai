@@ -36,6 +36,9 @@ const DaoHead: React.FC<DaoHeadProps> = ({ onClickWidgetBtn }) => {
         </div>
       </div>
       <div className="page-dao__header-right">
+        <NavLink to={routes.payments} className="page-dao__header-payments">
+          <WalletIcon />
+        </NavLink>
         <div className="page-dao__widget">
           <Button
             id="addwidget-btn"
@@ -47,9 +50,6 @@ const DaoHead: React.FC<DaoHeadProps> = ({ onClickWidgetBtn }) => {
           </Button>
           <AddWidget className="page-dao__widget-popup" />
         </div>
-        <NavLink to={routes.payments} className="page-dao__header-payments">
-          <WalletIcon />
-        </NavLink>
       </div>
     </RouteHeader>
   );

@@ -1,6 +1,6 @@
 import { Navigation, Pagination } from 'swiper';
 import { Swiper, SwiperProps, SwiperSlide } from 'swiper/react';
-import { selectUserProjects } from 'store/features/user/slice';
+import { selectUserData } from 'store/features/user/slice';
 import { useTypedSelector } from 'hooks/useStore';
 import NavButton from 'ui/NavButton/NavButton';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
@@ -10,7 +10,7 @@ import './ActiveProjects.scss';
 import Block from 'components/Block/Block';
 
 const ActiveProjects: React.FC = () => {
-  const projects = useTypedSelector(selectUserProjects);
+  const data = useTypedSelector(selectUserData);
 
   const swiperSettings: SwiperProps = {
     slidesPerView: 1,
@@ -39,7 +39,7 @@ const ActiveProjects: React.FC = () => {
       </Block.Header>
       <Block.Scrollable className="active-projects__scrollable">
         <Swiper className="active-projects__swiper" {...swiperSettings}>
-          {projects.map((project, id) => (
+          {data?.projects.map((project) => (
             <SwiperSlide className="active-projects__slide" key={project.name}>
               <div className="active-projects__slide-content">
                 <ActiveProjectsCard {...project} />

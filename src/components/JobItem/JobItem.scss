@@ -41,22 +41,6 @@
 }
 .job-item__stack-item {
   margin: 8px 4px 0;
-  padding: 8px 14px;
-  border-radius: 20px;
-  background: $clr-black;
-  display: flex;
-  align-items: center;
-
-  img {
-    max-width: 16px;
-    width: 100%;
-  }
-
-  span {
-    margin-left: 8px;
-    font: 400 14px/1 $lato;
-    color: $clr-white;
-  }
 }
 .job-item__info {
   margin-top: 23px;

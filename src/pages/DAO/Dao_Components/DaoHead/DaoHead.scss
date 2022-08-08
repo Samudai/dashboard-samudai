@@ -9,7 +9,6 @@
   align-items: center;
 }
 .page-dao__header-payments {
-  margin-left: 16px;
   width: 28px;
   flex-shrink: 0;
 
@@ -42,6 +41,7 @@
 // Header widget
 .page-dao__widget {
   flex-shrink: 0;
+  margin-left: 16px;
 }
 .page-dao__widget-btn {
   white-space: nowrap;

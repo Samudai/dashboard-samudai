@@ -1,11 +1,11 @@
-import { selectUserJobs } from 'store/features/user/slice';
+import { selectUserData } from 'store/features/user/slice';
 import { useTypedSelector } from 'hooks/useStore';
 import Block from 'components/Block/Block';
 import JobItem from 'components/JobItem/JobItem';
 import './SavedJobs.scss';
 
 const SavedJobs: React.FC = () => {
-  const jobs = useTypedSelector(selectUserJobs);
+  const data = useTypedSelector(selectUserData);
 
   return (
     <Block className="saved-jobs">
@@ -13,7 +13,7 @@ const SavedJobs: React.FC = () => {
         <Block.Title>Saved Jobs</Block.Title>
       </Block.Header>
       <Block.Scrollable className="saved-jobs__list" component="ul">
-        {jobs.map((job) => (
+        {data?.jobs.map((job) => (
           <JobItem {...job} saved key={job.id} />
         ))}
       </Block.Scrollable>
