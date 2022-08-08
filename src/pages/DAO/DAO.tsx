@@ -12,9 +12,9 @@ import Header from 'components/Header/Header';
 import CommandIcon from 'ui/SVG/CommandIcon';
 import ChartIcons from 'ui/SVG/chart';
 import TeamIcon from 'ui/SVG/sidebar/TeamIcon';
-import './DAO.scss';
+import './Dao.scss';
 
-const DAO = () => {
+const Dao = () => {
   const [isDraggable, setDraggable] = useState<boolean>(false);
   const [currentWidget, setCurrentWidget] = useState<IWidget | null>(null);
   const { isAddWidget } = useTypedSelector(selectPopups);
@@ -88,4 +88,4 @@ const DAO = () => {
   );
 };
 
-export default DAO;
+export default Dao;

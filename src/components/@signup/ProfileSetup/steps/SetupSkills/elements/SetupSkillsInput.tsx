@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { sameSkill } from '../utils/sameSkill';
-import { createCustomSkill, getSkillsByType } from 'root/data/skills/getters';
-import { SkillData } from 'root/data/skills/types';
+import { skillData } from 'root/data/skills';
+import { createCustomSkill } from 'root/data/skills/getters';
+import { ISkill } from 'types/User';
 import useDelayedSearch from 'hooks/useDelayedSearch';
 import Input from 'ui/Search/Input';
 import Select from 'ui/Select/Select';
-import UserSkill from 'ui/SkillIcon/UserSkill';
+import UserSkill from 'ui/UserSkill/UserSkill';
 
 interface SetupSkillsInputType {
   selectedSkills: string[];
@@ -18,11 +19,11 @@ const SetupSkillsInput: React.FC<SetupSkillsInputType> = ({
   const [activeSelect, setActiveSelect] = useState<boolean>(false);
   const [value, setValue] = useState<string>('');
   const delaySearch = useDelayedSearch(getSimilarSkills, 200);
-  const [skills, setSkills] = useState<SkillData[]>(getSkillsByType("skill"));
+  const [skills, setSkills] = useState<ISkill[]>(skillData);
 
   function getSimilarSkills(value: string) {
     setSkills(
-      getSkillsByType('skill', selectedSkills).filter(({ name }) =>
+      skillData.filter(({ name }) =>
         name.toLowerCase().includes(value.toLowerCase())
       )
     );

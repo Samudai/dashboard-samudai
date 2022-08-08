@@ -1,6 +1,7 @@
 import { IWidget, WidgetList } from 'types/DAO';
-import { ColsMap } from './types';
 import { widgets } from './widgets';
+
+export type ColsMap = Map<number, IWidget[]>;
 
 export const getWidgetComponent = (id: WidgetList) => {
   return widgets.find((widget) => widget.id === id)?.component;

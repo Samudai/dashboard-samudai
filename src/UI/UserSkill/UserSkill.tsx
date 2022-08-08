@@ -1,15 +1,12 @@
 import { getColorClass } from './utils/findColorClass';
 import clsx from 'clsx';
-import { SkillData } from 'root/data/skills/types';
+import { ISkill } from 'types/User';
 import './UserSkill.scss';
 
 type UserSkillProps = {
-  skill: SkillData;
+  skill: ISkill;
   placeholder?: string;
-} & React.DetailedHTMLProps<
-  React.HTMLAttributes<HTMLDivElement>,
-  HTMLDivElement
->;
+} & React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>;
 
 const UserSkill: React.FC<UserSkillProps> = ({
   className,
@@ -21,7 +18,7 @@ const UserSkill: React.FC<UserSkillProps> = ({
   return (
     <div {...props} className={clsx('ui-user-skill', className)}>
       <div className="ui-user-skill__container">
-        {skill.type === 'custom' ? (
+        {skill.icon === null && (
           <div
             className={clsx(
               'ui-user-skill__icon',
@@ -31,14 +28,15 @@ const UserSkill: React.FC<UserSkillProps> = ({
           >
             <span>{firstLetter}</span>
           </div>
-        ) : (
+        )}
+        {skill.icon !== null && (
           <div className="ui-user-skill__icon">
             <img src={skill.icon} alt="icon" />
           </div>
         )}
         <p className="ui-user-skill__name">
           {skill.name}
-          {placeholder && <i>{" "}{placeholder}</i>}
+          {placeholder && <i> {placeholder}</i>}
         </p>
       </div>
     </div>

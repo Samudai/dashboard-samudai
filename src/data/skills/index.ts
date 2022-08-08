@@ -1,2 +1,2 @@
-export { default as data } from './data';
-export { getSkillsByType, getSkillByName } from './getters';
+export { getSkillByName, createCustomSkill, getSkillsByName } from './getters';
+export { default as skillData } from './data';

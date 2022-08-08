@@ -1,4 +1,4 @@
-import { SkillData } from 'root/data/skills/types';
+import { ISkill } from 'types/User';
 import data from './data';
 
 export function getSkillByName(name: string) {
@@ -8,35 +8,20 @@ export function getSkillByName(name: string) {
   );
 }
 
-export function createCustomSkill(name: string): SkillData {
+export function createCustomSkill(name: string): ISkill {
   return {
-    type: "custom",
+    id: Date.now(),
     icon: null,
     name,
   }
 }
 
-export function getSkillsByName(names: string[]): SkillData[] {
-  const res: SkillData[] = [];
-  for (let name of names) {
+export function getSkillsByName(names: string[]): ISkill[] {
+  return names.map(name => {
     const skill = getSkillByName(name);
-    if (skill == null) {
-      res.push(createCustomSkill(name));
-      continue;
+    if(skill === null) {
+      return createCustomSkill(name);
     }
-    res.push(skill);
-  }
-  return res;
-}
-
-export function getSkillsByType(type: string, exclude?: string[]): SkillData[] {
-  return data.filter((skill) => {
-    if (skill.type !== type) {
-      return false;
-    }
-    if (exclude && exclude.includes(skill.name)) {
-      return false;
-    }
-    return true;
-  });
+    return skill;
+  })
 }

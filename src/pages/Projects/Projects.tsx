@@ -10,9 +10,9 @@ import LayoutGridIcon from 'ui/SVG/LayoutGridIcon';
 import LayoutRowIcon from 'ui/SVG/LayoutRowIcon';
 import ChartIcons from 'ui/SVG/chart';
 import { countProjectStatuses } from 'utils/comps/project';
-import './ProjectSummary.scss';
+import './Projects.scss';
 
-const ProjectSummary = () => {
+const Projects = () => {
   const { data: projects } = useTypedSelector(selectProjects);
 
   return (
@@ -52,4 +52,4 @@ const ProjectSummary = () => {
   );
 };
 
-export default ProjectSummary;
+export default Projects;

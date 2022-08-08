@@ -8,9 +8,9 @@ import Board from 'components/Board/Board';
 import { NavLink, useParams } from 'react-router-dom';
 import routes from 'root/router/routes';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
-import './ProjectBoard.scss';
+import './ProjectsBoard.scss';
 
-const ProjectBoard = () => {
+const ProjectsBoard = () => {
   const { id } = useParams();
   const project = useTypedSelector(selectProjectById(Number(id)));
 
@@ -46,4 +46,4 @@ const ProjectBoard = () => {
   );
 };
 
-export default ProjectBoard;
+export default ProjectsBoard;

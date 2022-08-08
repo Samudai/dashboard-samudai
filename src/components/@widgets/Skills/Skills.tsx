@@ -30,13 +30,6 @@ const Skills: React.FC = () => {
           </button>
         </li>
       </Block.Scrollable>
-      <Block.Scrollable className="dashboard-skills__skills" component="ul">
-        {stack?.skills.map((skill) => (
-          <li className="dashboard-skills__skills-item" key={skill.id}>
-            <img src={skill.icon} alt="icon" />
-          </li>
-        ))}
-      </Block.Scrollable>
     </Block>
   );
 };

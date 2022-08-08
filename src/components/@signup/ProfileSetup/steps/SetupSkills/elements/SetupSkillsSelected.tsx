@@ -1,5 +1,5 @@
 import { getSkillsByName } from "root/data/skills/getters";
-import UserSkill from "ui/SkillIcon/UserSkill";
+import UserSkill from "ui/UserSkill/UserSkill";
 
 interface SetupSkillsSelectedType {
   skills: string[];

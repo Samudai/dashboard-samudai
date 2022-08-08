@@ -1,4 +1,4 @@
-import { WidgetList } from 'types/DAO';
+import { IWidget, WidgetList } from 'types/DAO';
 import AboutDao from 'components/@widgets/AboutDao/AboutDao';
 import BlockCalendar from 'components/@widgets/BlockCalendar/BlockCalendar';
 import BlockTwitter from 'components/@widgets/BlockTwitter/BlockTwitter';
@@ -17,7 +17,10 @@ import Tokens from 'components/@widgets/Tokens/Tokens';
 import TotalBalance from 'components/@widgets/TotalBalance/TotalBalance';
 import Transactions from 'components/@widgets/Transactions/Transactions';
 import NotificationCenter from 'components/@widgets/NotificationCenter/NotificationsCenter';
-import { WidgetComponent } from './types';
+interface WidgetComponent {
+  id: WidgetList;
+  component: (() => JSX.Element) | React.FC<{}>;
+}
 
 export const widgets: WidgetComponent[] = [
   { id: WidgetList.Chart, component: Chart },

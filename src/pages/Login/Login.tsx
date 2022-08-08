@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTypedDispatch } from 'hooks/useStore';
 import { fetchUser } from 'store/features/user/async';
-import { formatTimeFromString } from 'utils/format';
 import './Login.scss';
 
 const log = 'USER1_LOG';
@@ -25,15 +24,7 @@ const Login: React.FC = () => {
   };
 
   useEffect(() => {
-    const token = localStorage.getItem('token');
-    const isTimeoutToken = token && Date.now() - +token > formatTimeFromString('3d');
-    const isRequestAuth = !token;
-
-    if (isRequestAuth || isTimeoutToken) {
-      setTimeout(tryLogin, 500);
-    } else {
-      fetchUser(dispatch);
-    }
+    setTimeout(tryLogin, 500);
   }, [attempt]);
 
   return null;
