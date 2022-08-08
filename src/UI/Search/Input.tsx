@@ -21,10 +21,10 @@ const Input: React.FC<InputProps> = ({
       {title && <h5 className="ui-input__title">{title}</h5>}
       <div className="ui-input__field">
         <input
+          type="text"
           {...inputProps}
           value={value}
           className="ui-input__input"
-          type="text"
         />
         {controls}
       </div>
