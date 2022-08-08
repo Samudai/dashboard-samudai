@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import ChartSkeleton from './elements/ChartSkeleton/ChartSkeleton';
-import TabsSkeleton from './elements/ChartSkeleton/TabsSkeleton';
-import Line from './elements/Line';
-import { chartPeriod, chartTabs } from './elements/settings';
+import ChartSkeleton from './partials/ChartSkeleton/ChartSkeleton';
+import TabsSkeleton from './partials/ChartSkeleton/TabsSkeleton';
+import Line from './partials/Line';
+import { chartPeriod, chartTabs } from './partials/settings';
 import axios from 'axios';
 import {
   CategoryScale,
@@ -16,12 +16,13 @@ import {
 } from 'chart.js';
 import clsx from 'clsx';
 import useRequest from 'hooks/useRequest';
-import { Block, Skeleton } from 'components';
 import ChartIcons from 'ui/SVG/chart';
 import ChartTab from './ChartTab';
 import ChartTooltip from './ChartTooltip';
 import { ChartPeriodType, ChartTabType } from './types';
 import './Chart.scss';
+import Block from 'components/Block/Block';
+import Skeleton from 'components/Skeleton/Skeleton';
 
 ChartJS.register(
   CategoryScale,

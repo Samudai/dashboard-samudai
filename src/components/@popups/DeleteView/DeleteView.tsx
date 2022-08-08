@@ -1,8 +1,8 @@
 import { selectPopups } from 'store/features/popup/slice';
 import { useTypedSelector } from 'hooks/useStore';
-import { PopupBox } from '../components';
 import DeleteViewPopup from './DeleteViewPopup';
 import './DeleteView.scss';
+import PopupBox from '../components/PopupBox/PopupBox';
 
 const Deleteview: React.FC = () => {
   const { deleteView } = useTypedSelector(selectPopups);

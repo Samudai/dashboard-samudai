@@ -19,7 +19,7 @@ const StartAs: React.FC<StartAsProps> = ({ state, setState, onNextModal }) => {
 
   return (
     <Modal>
-      <ModalTitle icon={require('../icons/user.png')} title="Start as..." />
+      <ModalTitle icon='/img/icons/user-laptop.png' title="Start as..." />
       <div className="startas__sign">
         <button
           className={clsx('startas__btn', getActiveBtn('contributor'))}

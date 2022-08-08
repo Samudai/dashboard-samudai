@@ -1,4 +1,5 @@
 import dayjs from 'dayjs';
+
 interface CalendarCellsProps {
   month: dayjs.ConfigType;
   selected?: dayjs.ConfigType;
@@ -7,9 +8,11 @@ interface CalendarCellsProps {
 
 export interface CalendarCell {
   date: dayjs.Dayjs;
-  isCurrentDate: boolean;
-  isOtherMonth: boolean;
-  isToday: boolean;
+  detail: {
+    current_date: boolean;
+    other_month: boolean;
+    is_today: boolean;
+  };
 }
 
 export const getDays = (currentMonth: dayjs.ConfigType) => {
@@ -33,19 +36,24 @@ export const getCells = ({ month, selected, onlyMonth }: CalendarCellsProps) => 
   let date = dateStart;
   let rows: CalendarCell[][] = [];
   let days: CalendarCell[] = [];
-  let isCurrentDate = false,
-    isOtherMonth = false,
-    isToday = false;
 
   while (date < dateEnd) {
     for (let i = 0; i < 7; i++) {
       if (date > dateEnd) break;
-      isOtherMonth = !date.isSame(startMonth, 'month');
-      isToday = date.isSame(dayjs(), 'day');
-      if (selected && !isOtherMonth) {
-        isCurrentDate = date.isSame(dayjs(selected), 'day'); 
-      }
-      days.push({ date, isCurrentDate, isOtherMonth, isToday });
+
+      let is_today = date.isSame(dayjs(), 'day');
+      let other_month = !date.isSame(startMonth, 'month');
+      let current_date = date.isSame(dayjs(selected), 'day');
+
+      days.push({
+        date,
+        detail: {
+          other_month,
+          is_today,
+          current_date,
+        },
+      });
+
       date = date.add(1, 'day');
     }
     rows.push(days);

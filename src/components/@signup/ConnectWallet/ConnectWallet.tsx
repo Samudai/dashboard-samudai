@@ -7,7 +7,7 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal }) => {
   return (
     <Modal>
       <ModalTitle
-        icon={require('../icons/wallet.png')}
+        icon='/img/icons/wallet.png'
         title="Connect Wallet"
       />
       <h4 className="connect-wallet__subtitle">Sign in with:</h4>

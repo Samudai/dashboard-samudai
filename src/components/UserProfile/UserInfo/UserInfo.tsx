@@ -2,7 +2,7 @@ import './UserInfo.scss';
 import { useTypedSelector } from 'hooks/useStore';
 import { selectUserData } from 'store/features/user/slice';
 import PlanetIcon from 'ui/SVG/PlanetIcon';
-import { UserSocials } from 'components';
+import UserSocials from 'components/UserSocials/UserSocials';
 
 const UserInfo: React.FC = () => {
   const user = useTypedSelector(selectUserData);

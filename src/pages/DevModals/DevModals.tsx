@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { NavLink } from 'react-router-dom';
 import Button from './components/DevModalsButton';
 import clsx from 'clsx';
 import { toggleSidebar } from 'store/features/app/slice';
@@ -12,16 +13,13 @@ import {
   toggleProjectInvite,
 } from 'store/features/popup/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import {
-  Activity,
-  CreateEditEvent,
-  DiscordRole,
-  NewProject,
-  ProjectInvite,
-} from 'components/@popups';
-import './DevModals.scss';
-import { NavLink } from 'react-router-dom';
+import Activity from 'components/@popups/Activity/Activity';
+import CreateEditEvent from 'components/@popups/CreateEditEvent/CreateEditEvent';
+import DiscordRole from 'components/@popups/DiscordRole/DiscordRole';
+import NewProject from 'components/@popups/NewProject/NewProject';
+import ProjectInvite from 'components/@popups/ProjectInvite/ProjectInvite';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
+import './DevModals.scss';
 
 const DevModals: React.FC = () => {
   const popups = useTypedSelector(selectPopups);
@@ -31,7 +29,7 @@ const DevModals: React.FC = () => {
     dispatch(toggleSidebar(false));
 
     return () => {
-      dispatch(toggleSidebar(true))
+      dispatch(toggleSidebar(true));
     };
   }, []);
 
@@ -40,7 +38,7 @@ const DevModals: React.FC = () => {
       toggleCreateEditEvent({
         type: 'create',
         data: null,
-        active: true
+        active: true,
       })
     );
   };
@@ -85,16 +83,11 @@ const DevModals: React.FC = () => {
       <div className="container">
         <div className="dev-modals">
           <div className="dev-modals__header">
-            <NavLink
-              className="dev-modals__back"
-              to="/dashboard/admin"
-            >
+            <NavLink className="dev-modals__back" to="/dashboard/admin">
               <div className="dev-modals__back-arrow">
                 <ArrowLeftIcon />
               </div>
-              <p className="dev-modals__back-text">
-                Back to Dashboard
-              </p>
+              <p className="dev-modals__back-text">Back to Dashboard</p>
             </NavLink>
             <h1 className="dev-modals__title">DEV Page | Modals</h1>
           </div>

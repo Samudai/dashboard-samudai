@@ -5,7 +5,7 @@ import './PaymentsHistory.scss';
 import Button from 'ui/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import payments_data, { iPaymentData } from './data';
-import { PaymentsTable } from '..';
+import PaymentsTable from '../PaymentsTable/PaymentsTable'
 
 const PaymentsHistory: React.FC = () => {
   const [data, setData] = useState<iPaymentData[]>([]);

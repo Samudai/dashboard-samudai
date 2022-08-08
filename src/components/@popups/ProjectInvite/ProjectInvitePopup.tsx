@@ -8,7 +8,8 @@ import Highlighter from "ui/Highlighter/Highlighter";
 import Input from "ui/Search/Input";
 import Select from "ui/Select/Select";
 import { includeValue } from "utils/use";
-import { Popup, PopupTitle } from "../components";
+import Popup from "../components/Popup/Popup";
+import PopupTitle from "../components/PopupTitle/PopupTitle";
 import data from "./data";
 
 interface iUser {

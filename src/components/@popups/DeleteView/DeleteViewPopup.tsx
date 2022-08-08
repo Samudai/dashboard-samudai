@@ -1,16 +1,17 @@
 import { useEffect, useState } from 'react';
 import { removeView } from 'store/features/dao/slice';
-import { DaoView } from 'store/features/dao/types';
+import { IView } from 'types/DAO';
 import {
   selectPopups,
   toggleDeleteView,
 } from 'store/features/popup/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Button from 'ui/Button/Button';
-import { Popup, PopupTitle } from '../components';
+import Popup from '../components/Popup/Popup';
+import PopupTitle from '../components/PopupTitle/PopupTitle';
 
 const DeleteViewPopup: React.FC = () => {
-  const [view, setView] = useState<DaoView | null>(null);
+  const [view, setView] = useState<IView | null>(null);
   const { deleteView } = useTypedSelector(selectPopups);
   const dispatch = useTypedDispatch();
 

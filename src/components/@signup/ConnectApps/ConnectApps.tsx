@@ -10,7 +10,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
   return (
     <Modal>
       <ModalTitle
-        icon={require('../icons/apps.png')}
+        icon='/img/icons/apps.png'
         title="Connect to different Apps"
       />
       <ConnectList className="connect-apps__list">

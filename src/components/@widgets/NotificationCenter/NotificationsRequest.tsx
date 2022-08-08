@@ -1,6 +1,4 @@
-import { RequestData } from 'store/notifications/requests/requestTypes';
-
-const NotificationsRequest: React.FC<RequestData> = ({
+const NotificationsRequest: React.FC<any> = ({
   idx,
   user,
   text,

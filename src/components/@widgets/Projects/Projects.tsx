@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
-import ProjectsSkeleton from './elements/ProjectsSkeleton';
+import ProjectsSkeleton from './partials/ProjectsSkeleton';
 import axios from 'axios';
 import clsx from 'clsx';
 import useRequest from 'hooks/useRequest';
-import { Block, Skeleton } from 'components';
 import ProjectsItem from './ProjectsItem';
 import { ProjectStatuses } from './types';
 import './Projects.scss';
+import Block from 'components/Block/Block';
+import Skeleton from 'components/Skeleton/Skeleton';
 
 const Projects: React.FC = () => {
   const [type, setType] = useState<ProjectStatuses>(ProjectStatuses.Progress);

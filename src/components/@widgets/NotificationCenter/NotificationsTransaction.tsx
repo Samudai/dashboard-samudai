@@ -1,7 +1,6 @@
 import React from 'react';
-import { TransactionData } from 'store/notifications/transactions/transactionsTypes';
 
-const NotificationsTransaction: React.FC<TransactionData> = ({
+const NotificationsTransaction: React.FC<any> = ({
   idx,
   name,
   amount,

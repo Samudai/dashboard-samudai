@@ -1,5 +1,4 @@
 import React from 'react';
-import { ModalTitle } from 'components/@signup/elements';
 import { BasicStepProps } from 'components/@signup/types';
 import Socials from 'ui/SVG/socials';
 import SetupSocialsItem from './SetupSocialsItem';
@@ -14,11 +13,6 @@ const SetupSocials: React.FC<BasicStepProps> = ({ state, setState }) => {
 
   return (
     <React.Fragment>
-      <ModalTitle
-        icon={require('components/@signup/icons/setup.png')}
-        suptitle={`step 4/5`}
-        title="Add Portfolio Links"
-      />
       <div className="setup-socials">
         <SetupSocialsItem
           modifier="--twitter"

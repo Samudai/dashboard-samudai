@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import TokensSkeleton from './elements/TokensSkeleton';
+import TokensSkeleton from './partials/TokensSkeleton';
 import axios from 'axios';
 import useRequest from 'hooks/useRequest';
-import { Block, Skeleton } from 'components';
 import TokensItem from './TokensItem';
 import './Tokens.scss';
+import Block from 'components/Block/Block';
+import Skeleton from 'components/Skeleton/Skeleton';
 
 const Tokens: React.FC = () => {
   const [data, setData] = useState<any[]>([]);

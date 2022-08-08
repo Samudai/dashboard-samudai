@@ -1,8 +1,8 @@
 import { useTypedSelector } from 'hooks/useStore';
 import { selectPopups } from 'store/features/popup/slice';
-import { PopupBox } from '../components';
 import DiscordRolePopup from './DiscordRolePopup';
 import './DiscordRole.scss';
+import PopupBox from '../components/PopupBox/PopupBox';
 
 const DiscordRole: React.FC = (props) => {
   const { discordRole } = useTypedSelector(selectPopups);

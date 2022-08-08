@@ -1,4 +1,4 @@
-import { WidgetData } from 'root/layouts/admin/types';
+import { IWidget } from 'types/DAO';
 
 export enum DragClasses {
   over = 'over',
@@ -8,15 +8,15 @@ export enum DragClasses {
 
 export interface AdminDraggableDefaultProps {
   children: React.ReactNode;
-  widget: WidgetData;
+  widget: IWidget;
 }
 
 export interface AdminDraggableExtraProps {
   isDraggable: boolean;
-  currentWidget: WidgetData | null;
+  currentWidget: IWidget | null;
   setDraggable: (arg: React.SetStateAction<boolean>) => void;
-  setCurrentWidget: (arg: React.SetStateAction<WidgetData | null>) => void;
-  onDrop: (w1: WidgetData, w2: WidgetData) => void;
+  setCurrentWidget: (arg: React.SetStateAction<IWidget | null>) => void;
+  onDrop: (w1: IWidget, w2: IWidget) => void;
 }
 
 export type AdminDraggableProps = AdminDraggableDefaultProps & AdminDraggableExtraProps

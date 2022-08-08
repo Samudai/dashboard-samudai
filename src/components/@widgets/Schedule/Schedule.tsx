@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import dayjs from 'dayjs';
-import { Block } from 'components';
 import MeetingCalendar from 'components/MeetingCalendar/MeetingCalendar';
 import './Schedule.scss';
+import Block from 'components/Block/Block';
 
 const Schedule: React.FC = () => {
   const [data, setData] = useState<any[]>([]);

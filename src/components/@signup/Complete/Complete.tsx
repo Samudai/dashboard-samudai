@@ -16,7 +16,7 @@ const Complete: React.FC<CompleteProps> = () => {
   return (
     <Modal className="modal-complete">
       <ModalTitle
-        icon={require('../icons/complete.png')}
+        icon='/img/icons/complete.png'
         title="Complete"
         suptitle="Step 5/5"
       />

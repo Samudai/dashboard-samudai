@@ -1,4 +1,4 @@
-import Themes from "root/Themes";
+import Themes from "root/data/Themes";
 import { PayloadAction } from "@reduxjs/toolkit";
 import { AppSliceState } from "./state";
 

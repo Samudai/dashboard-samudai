@@ -1,15 +1,18 @@
-import { useEffect } from 'react';
-import TransactionsSkeleton from './elements/TransactionsSkeleton';
-import { selectNotificationTransaction } from 'store/notifications/transactions/transactionsSlice';
+import { useEffect, useState } from 'react';
+import TransactionsSkeleton from './partials/TransactionsSkeleton';
+import axios from 'axios';
 import useRequest from 'hooks/useRequest';
-import { useTypedSelector } from 'hooks/useStore';
-import { Block, Skeleton } from 'components';
 import TransactionsItem from './TransactionsItem';
 import './Transactions.scss';
+import Block from 'components/Block/Block';
+import Skeleton from 'components/Skeleton/Skeleton';
 
 const Transactions: React.FC = () => {
-  const { data } = useTypedSelector(selectNotificationTransaction);
-  const [fetchData, loading] = useRequest(async function () {});
+  const [data, setData] = useState<any[]>([]);
+  const [fetchData, loading] = useRequest(async () => {
+    const { data } = await axios.get('/mockup/transactions.json');
+    setData(data);
+  });
 
   useEffect(() => {
     fetchData();

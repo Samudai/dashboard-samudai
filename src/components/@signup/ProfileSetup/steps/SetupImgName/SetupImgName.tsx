@@ -1,7 +1,6 @@
 import React from 'react';
 import { BasicStepProps, ChangeNameType } from '../../../types';
 import clsx from 'clsx';
-import { ModalTitle } from 'components/@signup/elements';
 import GalleryIcon from 'ui/SVG/GalleryIcon';
 import Input from 'ui/Search/Input';
 import './SetupImgName.scss';
@@ -22,11 +21,6 @@ const SetupImgName: React.FC<SetupImgNameProps> = ({ state, setState, onOpenOpen
 
   return (
     <React.Fragment>
-      <ModalTitle
-        icon={require('../../../icons/setup.png')}
-        suptitle={`step 1/5`}
-        title="Profile Set-up"
-      />
       <h4 className="setup-img__title profile-setup__title">
         Add your profile picture
       </h4>

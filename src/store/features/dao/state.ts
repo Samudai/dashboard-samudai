@@ -1,9 +1,8 @@
-import layout from 'root/layouts/admin/layout';
-import { DaoView } from './types';
-
+import layout from 'root/data/view/layout';
+import { IView } from 'types/DAO';
 // Remove in prod (and from initial state).
 // It will fetch from database
-const initialView: DaoView = {
+const initialView: IView = {
   id: 1,
   is_private: false,
   name: "View 1",
@@ -12,7 +11,7 @@ const initialView: DaoView = {
 
 const initialState = {
   activeViewId: 1,
-  views: [initialView] as DaoView[]
+  views: [initialView] as IView[]
 }
 
 export type DaoSliceState = typeof initialState;

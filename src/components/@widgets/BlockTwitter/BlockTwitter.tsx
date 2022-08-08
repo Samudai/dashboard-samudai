@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import BlockTwitterSkeleton from './elements/BlockTwitterSkeleton';
+import BlockTwitterSkeleton from './partials/BlockTwitterSkeleton';
 import axios from 'axios';
 import useRequest from 'hooks/useRequest';
-import { Block, Skeleton } from 'components';
 import BlockTwitterItem from './BlockTwitterItem';
 import './BlockTwitter.scss';
+import Block from 'components/Block/Block';
+import Skeleton from 'components/Skeleton/Skeleton';
 
 const BlockTwitter: React.FC = () => {
   const [data, setData] = useState<any[]>([]);
