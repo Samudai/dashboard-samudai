@@ -21,7 +21,6 @@ const TemporaryRoute = ({ title }: { title?: string }) => (
 const Routing = () => {
   const user = useTypedSelector(selectUserData);
   const { checkAuth } = useLogin();
-  const token = localStorage.getItem('token');
 
   useEffect(() => {
     checkAuth();
@@ -38,7 +37,7 @@ const Routing = () => {
       <Route path={routes.rewards} element={<TemporaryRoute title="Rewards" />} />
       <Route path={routes.jobs} element={<TemporaryRoute title="Jobs Board" />} />
       <Route path={routes.team} element={<TemporaryRoute title="Team" />} />
-      {!user && !token && (
+      {!user && (
         <Route path={routes.login} element={<Login />} />
       )}
       <Route path="dev-modals" element={<DevModals />} />

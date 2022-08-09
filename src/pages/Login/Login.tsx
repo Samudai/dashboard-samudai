@@ -25,7 +25,7 @@ const Login: React.FC = () => {
 
     if(loginValue === log && passwordValue === pass) {
       dispatch(fetchUser());
-      localStorage.setItem('token', Date.now().toString());
+      localStorage.setItem('access_token', Date.now().toString());
     } else {
       setPassword("");
     }

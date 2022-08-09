@@ -9,11 +9,12 @@ const useLogin = () => {
   const navigate = useNavigate();
 
   const checkAuth = () => {
-    const token = localStorage.getItem('token');
+    const token = localStorage.getItem('access_token');
     const isTimeoutToken = token && Date.now() - +token > formatTimeFromString('3d');
     const isRequestAuth = !token;
 
     if (isRequestAuth || isTimeoutToken) {
+      localStorage.removeItem('access_token');
       navigate(routes.login);
     } else {
       dispatch(fetchUser());
