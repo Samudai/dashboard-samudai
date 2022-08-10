@@ -1,0 +1,71 @@
+import { useEffect, useRef, useState } from 'react';
+import { CSSTransition } from 'react-transition-group';
+import clsx from 'clsx';
+import DetailIcon from 'ui/SVG/DotsIcon';
+import Item from './SettingsDropdownItem';
+import './SettingsDropdown.scss';
+
+interface SettingsDropdownProps {
+  className?: string;
+  children?: React.ReactNode;
+  button?: JSX.Element;
+}
+
+const SettingsDropdown: React.FC<SettingsDropdownProps> = ({
+  button,
+  className,
+  children,
+}) => {
+  const [active, setActive] = useState<boolean>(false);
+  const selectRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  const onClickOutsideSelect = (e: MouseEvent) => {
+    const selectEl = selectRef.current;
+    const buttonEl = buttonRef.current;
+    if (
+      selectEl &&
+      !e.composedPath().includes(selectEl) &&
+      buttonEl &&
+      !e.composedPath().includes(buttonEl)
+    ) {
+      setActive(false);
+    }
+  };
+
+  const onClickButton = () => {
+    setActive(!active);
+  };
+
+  useEffect(() => {
+    if (selectRef.current) {
+      document.addEventListener('click', onClickOutsideSelect, true);
+      return () => document.removeEventListener('click', onClickOutsideSelect, true);
+    }
+  });
+
+  return (
+    <div className={clsx('settings-dropdown', { '--dots': !button }, className)}>
+      <button
+        className="settings-dropdown__button"
+        onClick={onClickButton}
+        ref={buttonRef}
+      >
+        {button || <DetailIcon type="vertical" />}
+      </button>
+      <CSSTransition
+        classNames="settings-dropdown"
+        in={active}
+        timeout={150}
+        unmountOnExit
+        mountOnEnter
+      >
+        <div className="settings-dropdown__select" ref={selectRef}>
+          <div className="settings-dropdown__select-container">{children}</div>
+        </div>
+      </CSSTransition>
+    </div>
+  );
+};
+
+export default Object.assign(SettingsDropdown, { Item });

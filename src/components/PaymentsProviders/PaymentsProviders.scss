@@ -69,20 +69,18 @@
   color: $clr-gray;
 }
 .payments-desk__settings {
+  position: relative;
 }
-.payments-desk__settings-btn {
-  width: 24px;
-  height: 24px;
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  svg {
-    max-width: 4px;
-
-    .svg-fill {
-      fill: #66657a;
-    }
+.payments-desk__settings-switch {
+  margin-left: 54px;
+  &.switch {
+    font-size: 11px;
   }
+  .switch__track {
+    background: $clr-gray-dark;
+  }
+}
+.payments-desk__settings-item {
+  justify-content: space-between;
 }

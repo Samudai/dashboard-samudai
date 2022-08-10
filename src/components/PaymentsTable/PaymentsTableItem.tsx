@@ -3,6 +3,7 @@ import dayjs from 'dayjs';
 import { iPaymentData } from 'components/PaymentsHistory/data';
 import Checkbox from 'ui/Checkbox/Checkbox';
 import DetailIcon from 'ui/SVG/DotsIcon';
+import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 
 const PaymentsTableItem: React.FC<iPaymentData> = ({
   amount,
@@ -49,11 +50,16 @@ const PaymentsTableItem: React.FC<iPaymentData> = ({
         <div className="payments-table__col payments-table__col_status">
           <div className={clsx('payments-table__status', `--${status}`)}>
             <span className="payments-table__status-label">{status}</span>
-            <div className="payments-table__dropdown">
-              <div className="payments-table__dropdown-btn">
-                <DetailIcon type="vertical" />
-              </div>
-            </div>
+            <SettingsDropdown
+              className='payments-table__settings'
+            >
+              <SettingsDropdown.Item className='payments-table__settings-item'>
+                <span>Delete Payment</span>
+              </SettingsDropdown.Item>
+              <SettingsDropdown.Item className='payments-table__settings-item'>
+                <span>Edit Payment</span>
+              </SettingsDropdown.Item>
+            </SettingsDropdown>
           </div>
         </div>
       </div>

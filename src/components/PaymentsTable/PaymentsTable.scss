@@ -24,7 +24,6 @@
     &:hover {
       box-shadow: 0px 25px 50px rgba(13, 13, 14, 0.25);
       background: $clr-black-main;
-      cursor: pointer;
     }
   }
 }
@@ -141,23 +140,9 @@
   }
 }
 // Dropdown
-.payments-table__dropdown {
-  position: relative;
+.payments-table__settings {
 }
-.payments-table__dropdown-btn {
-  width: 24px;
-  height: 24px;
-  
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  svg {
-    max-width: 3.5px;
-    .svg-fill {
-      fill: #66657A;;
-    }
-  }
+.payments-table__settings-item {
 }
 
 // Item animation
