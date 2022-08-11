@@ -7,6 +7,7 @@ import { selectDaoViewActive, updateLayoutView } from 'store/features/dao/slice'
 import { selectPopups, toggleAddWidget } from 'store/features/popup/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import DeleteView from 'components/@popups/DeleteView/DeleteView';
+import ProposalsPopup from 'components/@popups/ProposalsPopup/ProposalsPopup';
 import AdminWidget from 'components/AdminWidget';
 import Header from 'components/Header/Header';
 import CommandIcon from 'ui/SVG/CommandIcon';

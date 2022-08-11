@@ -1,25 +1,24 @@
 @import 'styles/mixins.scss';
 @import 'styles/vars.scss';
 
-.user-socials {
+.socials {
 
 }
-.user-socials__list {
-  max-width: 180px;
+.socials__list {
   display: flex;
   justify-content: space-between;
   margin: 0 -5px;
 }
-.user-socials__item {
+.socials__item {
   margin: 0 5px;
 
   transition: transform $app-transition;
 
   a {
-    width: 21px;
-    height: 21px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
-    background: $clr-black;
+    background: #35383C;
     overflow: hidden;
 
     display: flex;

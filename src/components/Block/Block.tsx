@@ -4,6 +4,7 @@ import DragButton from './comps/BlockDragButton';
 import Header from './comps/BlockHeader';
 import Scrollable from './comps/BlockScrollable';
 import Title from './comps/BlockTitle';
+import Link from './comps/BlockLink';
 import clsx from 'clsx';
 import { useResize } from 'hooks/useResize';
 import { getMediaClasses } from 'utils/breakpoint/getMediaClasses';
@@ -39,4 +40,5 @@ export default Object.assign(Block, {
   Detail,
   Scrollable,
   DragButton,
+  Link
 });

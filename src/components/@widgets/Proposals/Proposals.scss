@@ -18,6 +18,9 @@
 .proposals__list {
   margin-top: 11px;
 }
+.proposals__header-link {
+  margin-left: 21.5px;
+}
 
 // Item
 .proposals-item {
@@ -36,7 +39,6 @@
 
   &-info {
     padding-left: 0;
-    // width: 30%;
     flex-grow: 1;
   }
   &-progress {
@@ -59,14 +61,7 @@
     justify-content: flex-end;
   }
 }
-.proposals-item__img {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
 .proposals-item__action {
-  margin-left: 16px;
   font: 400 14px/1.29 $lato;
   color: $clr-gray;
 }

@@ -16,7 +16,7 @@ const SidebarOverview = () => {
       <nav className="sidebar-overview__nav">
         <RouteLink
           onClick={onClick}
-          to={routes.dao}
+          to={routes.dao.replace(':id', '1')}
           icon={SidebarIcons.Dashboard}
           title="Dashboard"
         />

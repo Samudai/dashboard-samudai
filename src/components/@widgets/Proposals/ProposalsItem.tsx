@@ -13,7 +13,6 @@ const ProposalsItem = ({
   return (
     <li className="proposals-item" key={idx}>
       <div className="proposals-item__col proposals-item__col-info">
-        <img className="proposals-item__img" style={{ backgroundColor: img }} />
         <p className="proposals-item__action">{action}</p>
       </div>
       <div className="proposals-item__col proposals-item__col-progress">

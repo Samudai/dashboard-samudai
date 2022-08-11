@@ -24,6 +24,10 @@ const PopupBox: React.FC<PopupBoxProps> = ({
   const popups = useTypedSelector(selectPopups);
 
   useEffect(() => {
+    console.log(
+      getStatusPopup(popups),
+      active
+    )
     toggleScroll(!getStatusPopup(popups));
   }, [popups]);
 
@@ -46,9 +50,7 @@ const PopupBox: React.FC<PopupBoxProps> = ({
   );
   const container = document.getElementById('app');
 
-  return container 
-    ? ReactDOM.createPortal(Children, container) 
-    : null;
+  return container ? ReactDOM.createPortal(Children, container) : null;
 };
 
 export default PopupBox;

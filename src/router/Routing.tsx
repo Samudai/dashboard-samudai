@@ -7,7 +7,7 @@ import useLogin from 'hooks/useLogin';
 
 const Login = React.lazy(() => import('pages/Login/Login'));
 const Dao = React.lazy(() => import('pages/Dao/Dao'));
-const DaoProfile = React.lazy(() => import('pages/DaoProfile/DaoProfile'));
+const Profile = React.lazy(() => import('pages/Profile/Profile'));
 const ProjectsBoard = React.lazy(() => import('pages/ProjectsBoard/ProjectsBoard'));
 const Projects = React.lazy(() => import('pages/Projects/Projects'));
 const DevModals = React.lazy(() => import('pages/DevModals/DevModals'));
@@ -30,7 +30,7 @@ const Routing = () => {
     <Routes>
       <Route path={routes.signUp} element={<SignUp />} />
       <Route path={routes.dao} element={<Dao />} />
-      <Route path={routes.daoProfile} element={<DaoProfile />} />
+      <Route path={routes.profile} element={<Profile />} />
       <Route path={routes.projects} element={<Projects />} />
       <Route path={routes.projectsBoard} element={<ProjectsBoard />} />
       <Route path={routes.payments} element={<Payments />} />

@@ -2,21 +2,21 @@ import clsx from 'clsx';
 import { useTypedSelector } from 'hooks/useStore';
 import { selectUserData } from 'store/features/user/slice';
 import icons from './icons';
-import './UserSocials.scss';
+import './Socials.scss';
 
-interface UserSocialsProps {
+interface SocialsProps {
   className?: string;
 }
 
-const UserSocials: React.FC<UserSocialsProps> = ({ className }) => {
+const Socials: React.FC<SocialsProps> = ({ className }) => {
   const user = useTypedSelector(selectUserData);
   return user && (
-    <div className={clsx('user-socials', className)}>
-      <ul className="user-socials__list">
+    <div className={clsx('socials', className)}>
+      <ul className="socials__list">
         {Object.entries(user.socials).map(([type, link]) => {
           const Icon = icons[type];
           return (
-            <li className="user-socials__item" key={type}>
+            <li className="socials__item" key={type}>
             <a
               href={link}
               className={`icon-${type}`}
@@ -33,4 +33,4 @@ const UserSocials: React.FC<UserSocialsProps> = ({ className }) => {
     </div>
   );
 };
-export default UserSocials;
+export default Socials;

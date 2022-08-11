@@ -149,6 +149,25 @@
 }
 
 /* 
+  Link
+*/
+.block-link {
+  width: 17px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  svg {
+    width: 100%;
+    .svg-stroke {
+      storke: $clr-gray-dark;
+    }
+  }
+}
+
+/* 
   Animation
 */
 

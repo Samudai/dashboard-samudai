@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { headerTabs } from './DaoProfile_Components/headerTabs';
-import DashboardClans from './DaoProfile_Components/subpages/DashboardClans/DashboardClans';
-import DashboardProfile from './DaoProfile_Components/subpages/DashboardProfile/DashboardProfile';
-import DashboardProjects from './DaoProfile_Components/subpages/DashboardProjects/DashboardProjects';
+import { headerTabs } from './Profile_Components/headerTabs';
+import DashboardClans from './Profile_Components/subpages/DashboardClans/DashboardClans';
+import DashboardProfile from './Profile_Components/subpages/DashboardProfile/DashboardProfile';
+import DashboardProjects from './Profile_Components/subpages/DashboardProjects/DashboardProjects';
 import clsx from 'clsx';
 import Header from 'components/Header/Header';
 import UserProfile from 'components/UserProfile/UserProfile';
@@ -10,9 +10,9 @@ import Button from 'ui/Button/Button';
 import PenIcon from 'ui/SVG/PenIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
-import './DaoProfile.scss';
+import './Profile.scss';
 
-const Dashboard = () => {
+const Profile = () => {
   const [tabActive, setTabActive] = useState<string>(headerTabs.Profile);
 
   const onChangeTab = (tab: string) => {
@@ -71,4 +71,4 @@ const Dashboard = () => {
   );
 };
 
-export default Dashboard;
+export default Profile;

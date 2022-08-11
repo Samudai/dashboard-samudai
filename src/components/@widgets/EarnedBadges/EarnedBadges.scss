@@ -11,9 +11,12 @@
 .earned-badges__list {
   margin: 0 -8px;
   display: flex;
+  justify-content: space-between;
 }
 .earned-badges__item {
   margin: 0 8px;
+  max-width: 90px;
+  width: 100%;
   padding: 8.5px 11px;
   border-radius: 10px;
   background: $clr-black-main;

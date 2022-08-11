@@ -2,7 +2,6 @@ import './UserInfo.scss';
 import { useTypedSelector } from 'hooks/useStore';
 import { selectUserData } from 'store/features/user/slice';
 import PlanetIcon from 'ui/SVG/PlanetIcon';
-import UserSocials from 'components/UserSocials/UserSocials';
 
 const UserInfo: React.FC = () => {
   const user = useTypedSelector(selectUserData);
@@ -27,7 +26,6 @@ const UserInfo: React.FC = () => {
         <span>Rating</span>
         <strong>{user.rating}</strong>
       </p>
-      <UserSocials className="user-info__socials" />
     </div>
   ) : null;
 };

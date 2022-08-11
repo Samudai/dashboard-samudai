@@ -18,6 +18,7 @@ export const {
   toggleCreateEditEvent,
   toggleProjectInvite,
   toggleDiscordRole,
-  toggleDeleteView
+  toggleDeleteView,
+  toggleProposalsPopup
 } = popupSlice.actions;
 export default popupSlice.reducer;

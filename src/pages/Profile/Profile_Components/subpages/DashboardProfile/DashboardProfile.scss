@@ -1,0 +1,43 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+.page-dashboard-profile__table {
+  max-width: 960px;
+  width: 100%;
+  padding-top: 46px;
+  display: flex;
+  justify-content: space-between;
+}
+.page-dashboard-profile__left {
+  width: 40%;
+}
+.page-dashboard-profile__right {
+  width: 51.5%;
+}
+.page-dashboard-profile__left,
+.page-dashboard-profile__right {
+  .block + .block {
+    margin-top: 48px;
+  }
+}
+
+// Widgets
+.profile-reviews {
+  background: transparent;
+  border-radius: none;
+  padding: 0;
+  .reviews__header {}
+  .reviews__content {
+    margin-top: 24px;
+    background: $clr-black-main;
+    border-radius: 25px;
+    padding: 23px;
+  }
+  .reviews-info__info-average {
+    color: $clr-orange;
+  }
+  .reviews-item:nth-child(n) .reviews-item__rating svg.filled .svg-fill,
+  .reviews-info__info-rating .rating__star.filled .svg-fill {
+    fill: $clr-orange;
+  }
+}

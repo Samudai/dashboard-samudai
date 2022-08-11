@@ -1,0 +1,7 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+.widget-title {
+  font: 500 24px/1.12 $lato;
+  color: $clr-white; 
+}

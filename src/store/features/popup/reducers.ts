@@ -28,6 +28,9 @@ const reducers = {
   },
   toggleDeleteView: (state: popupStateType, { payload }: PayloadAction<DeleteViewType>) => {
     state.deleteView = payload;
+  },
+  toggleProposalsPopup: (state: popupStateType, { payload }: PayloadAction<boolean>) => {
+    state.proposals = payload;
   }
 };
 

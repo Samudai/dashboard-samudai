@@ -11,7 +11,7 @@ const FavoriteDao: React.FC = () => {
     <Block className="favorite-dao">
       <Block.Header>
         <Block.Title>Favorite DAOs</Block.Title>
-        <Block.Detail type="vertical"></Block.Detail>
+        <Block.Link />
       </Block.Header>
       <Block.Scrollable className="favorite-dao__list" component="ul">
         {data?.favorite_dao.map((dao) => (

@@ -44,7 +44,7 @@ const Header: React.FC<HeaderProps> = ({ title, hello }) => {
             </button>
           </div>
           <div className="header__user">
-            <NavLink to={routes.daoProfile} className="header__user-image">
+            <NavLink to={routes.profile.replace(":id", "me")} className="header__user-image">
               {user && <img src={user.img} alt="avatar" />}
             </NavLink>
           </div>
