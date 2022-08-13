@@ -1,3 +1,98 @@
 @import 'styles/mixins.scss';
 @import 'styles/vars.scss';
 
+.add-payments__popup {
+}
+.add-payments {
+  padding: 30px;
+}
+.add-payments__address {
+  margin-top: 36px;
+  .ui-input__title {
+    margin-bottom: 14px;
+  }
+}
+.add-payments__submit {
+  margin-top: 56px;
+  margin-left: auto;
+  min-width: 129px;
+  justify-content: center;
+  padding: 14px;
+}
+.add-payments__select {
+  margin-top: 48px;
+}
+.add-payments__select-btn {
+}
+.add-payments__select-content {
+  display: flex;
+  align-items: center;
+}
+.add-payments__select-img {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.add-payments__select-name {
+  font: $fontMedium;
+  color: $clr-white;
+  margin-left: 7px;
+}
+.add-payments__select-list {
+  padding: 0;
+  padding-top: 20px;
+  top: calc(100% - 20px);
+}
+.add-payments__select-item {
+  padding: 20px 21px;
+  cursor: pointer;
+  transition: background 0.1s ease-in;
+
+  &:hover {
+    background: lighten($clr-black-main, 2%);
+  }
+}
+// Complete
+.add-payments_complete {
+  .popup__body {
+    align-items: center;
+  }
+}
+.add-payments__mark {
+  margin-top: 53px;
+  flex-shrink: 0;
+  width: 57px;
+  height: 57px;
+  border-radius: 50%;
+  background: $clr-green;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    width: 24px;
+    .svg-fill {
+      stroke-width: 2px;
+      stroke: $clr-black-main;
+      fill: $clr-black-main;
+    }
+  }
+}
+.add-payments__thx {
+  margin-top: 16px;
+  text-align: center;
+  font: $fontMedium;
+  color: #fff;
+  strong {
+    color: $clr-orange;
+    text-transform: capitalize;
+  }
+}
+.add-payments__complete-btn {
+  margin-top: 124px;
+  margin-left: auto;
+  padding: 14px;
+  min-width: 124px;
+  justify-content: center;
+}

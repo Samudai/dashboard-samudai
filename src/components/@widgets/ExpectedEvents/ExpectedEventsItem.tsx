@@ -1,6 +1,7 @@
 import CalendarIcon from 'ui/SVG/CalendarIcon';
 import ClockIcon from 'ui/SVG/ClockIcon';
 import TicketStarIcon from 'ui/SVG/TicketStarIcon';
+import './ExpectedEventsItem.scss';
 
 const ExpectedEventsItem: React.FC<any> = ({
   idx,

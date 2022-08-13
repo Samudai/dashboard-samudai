@@ -1,14 +1,14 @@
 import React from 'react';
-import ProjectCategoriesItem from './ProjectCategoriesItem';
-import './ProjectCategories.scss';
+import ProjectsProgressItem from './ProjectsProgressItem';
+import './ProjectsProgress.scss';
 
-const ProjectCategories = ({ projects }: any) => {
+const ProjectsProgress = ({ projects }: any) => {
   const maxWidth = 100 / projects.length + '%';
   return (
-    <div className="project-categories">
-      <ul className="project-categories__list">
+    <div className="projects-progress">
+      <ul className="projects-progress__list">
         {Object.entries(projects).map(([projectName, count]) => (
-          <ProjectCategoriesItem
+          <ProjectsProgressItem
             key={projectName}
             title={projectName}
             count={count}
@@ -20,4 +20,4 @@ const ProjectCategories = ({ projects }: any) => {
   );
 };
 
-export default ProjectCategories;
+export default ProjectsProgress;

@@ -31,6 +31,12 @@ const reducers = {
   },
   toggleProposalsPopup: (state: popupStateType, { payload }: PayloadAction<boolean>) => {
     state.proposals = payload;
+  },
+  toggleAddProvider: (state: popupStateType, { payload }: PayloadAction<boolean>) => {
+    state.addProvider = payload;
+  },
+  toggleAddWallet: (state: popupStateType, { payload }: PayloadAction<boolean>) => {
+    state.addWallet = payload;
   }
 };
 

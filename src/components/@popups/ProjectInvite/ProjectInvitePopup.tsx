@@ -6,7 +6,7 @@ import Button from "ui/Button/Button";
 import Checkbox from "ui/Checkbox/Checkbox";
 import Highlighter from "ui/Highlighter/Highlighter";
 import Input from "ui/Search/Input";
-import Select from "ui/Select/Select";
+import SelectBody from "ui/SelectBody/SelectBody";
 import { includeValue } from "utils/use";
 import Popup from "../components/Popup/Popup";
 import PopupTitle from "../components/PopupTitle/PopupTitle";
@@ -69,14 +69,14 @@ const ProjectInvitePopup: React.FC = (props) => {
             onChange,
           }}
         />
-        <Select
+        <SelectBody
           className="project-invite__select"
           active={activeSelect && candidats.length > 0}
           maxShow={3}
           onClickOut={onHideSelect}
         >
           {candidats.map((user, id) => (
-            <Select.Item
+            <SelectBody.Item
               key={id}
               className="project-invite__select-item"
               onClick={() => onInvite(user)}
@@ -101,9 +101,9 @@ const ProjectInvitePopup: React.FC = (props) => {
                   variant="outlined"
                 />
               </div>
-            </Select.Item>
+            </SelectBody.Item>
           ))}
-        </Select>
+        </SelectBody>
       </div>
       <Button className="project-invite__btn" onClick={onSubmit}>
         <span>Invite</span>

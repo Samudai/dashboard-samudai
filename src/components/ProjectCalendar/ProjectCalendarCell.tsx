@@ -3,11 +3,13 @@ import clsx from 'clsx';
 import ProjectCalenderRow from './ProjectCalenderRow';
 import { ProjectCalendarCellProps } from './types';
 
-const ProjectCalendarCell: React.FC<ProjectCalendarCellProps> = ({
+type ProjectCalendarCellType = ProjectCalendarCellProps;
+
+const ProjectCalendarCell: React.FC<ProjectCalendarCellType> = ({
   renderBlock,
   data,
   cell,
-  placeholder,
+  placeholder
 }) => {
   return (
     <div className={clsx('project-calendar-cell', { today: cell?.detail.is_today })}>

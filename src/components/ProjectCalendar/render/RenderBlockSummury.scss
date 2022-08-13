@@ -5,7 +5,8 @@
   width: 100%;
   height: auto;
   border-radius: 45px;
-  background: $clr-blue;
+  background: $clr-black;
+  border: 1px solid $clr-gray-dark;
   z-index: 3;
   flex-shrink: 0;
   overflow: hidden;
@@ -34,6 +35,8 @@
   &_time {
     padding-left: 14px;
     max-width: 100%;
+    display: flex;
+    align-items: center;
   }
   &_progress {
     padding-left: 10px;
@@ -44,14 +47,25 @@
     justify-content: center;
   }
 }
+.project-block-sum__book {
+  width: 24px;
+  flex-shrink: 0;
+
+  svg {
+    width: 100%;
+  }
+}
+.project-block-sum__info {
+  margin-left: 14px;
+}
 .project-block-sum__title {
   font: 600 18px/1 $lato;
-  color: $clr-black;
+  color: $clr-white;
   white-space: nowrap;
   overflow: hidden;
   max-width: 100%;
   width: 100%;
-  text-overflow: ellipsis;
+  text-overflow: ellipsis;;
 }
 .project-block-sum__time {
   margin-top: 10px;
@@ -61,13 +75,13 @@
     max-width: 18px;
     width: 100%;
     .svg-stroke {
-      stroke: #292D32;
+      stroke: $clr-white;
     }
   }
   span {
     margin-left: 4px;
     font: $fontMedium;
-    color: $clr-black;
+    color: $clr-white;
   }
 }
 .project-block-sum__complete {
@@ -75,37 +89,33 @@
   height: 33px;
   padding: 4px;
   border-radius: 50%;
-  border: 2px solid #000;
+  border: 2px solid $clr-green;
 
   svg {
     max-width: 100%;
     width: 100%;
 
     .svg-fill {
-      fill: #000;
+      fill: #fff;;
     }
   }
 }
 .project-block-sum__progress {
   font: 900 24px/.83 $lato;
-  color: $clr-black;
+  color: $clr-green;
 }
+
 
 // Mod
 .project-calendar-cell__row {
-  $colors: $clr-blue, $clr-orange, $clr-green, $clr-orange, $clr-lavender, $clr-yellow,
-    $clr-green;
+  $colors: $clr-green, $clr-orange, $clr-lavender;
   $len: length($colors);
 
   @for $i from 1 through $len {
     $color: nth($colors, $i);
     &:nth-child(#{$len}n + #{$i}) {
-      .project-block-sum {
-        background-color: $color;
-
-        &.over {
-          box-shadow: 35px 0 $color;
-        }
+      .project-block-sum__book .svg-fill {
+        fill: $color;
       }
     }
   }

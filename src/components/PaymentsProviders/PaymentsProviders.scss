@@ -39,7 +39,7 @@
   align-items: center;
   justify-content: space-between;
 
-  &:last-child {
+  &:not(:nth-child(even)):last-child {
     margin-right: auto;
   }
 }

@@ -7,6 +7,7 @@ import MarkIcon from 'ui/SVG/MarkIcon';
 import TimerIcon from 'ui/SVG/TimerIcon';
 import { getProjectStats } from 'utils/comps/project';
 import './RenderBlockSummury.scss';
+import BookIcon from 'ui/SVG/BookIcon';
 
 const RenderBlockSummury = ({ cols, project, isOver }) => {
   const width = cols * 100 + '%';
@@ -25,11 +26,14 @@ const RenderBlockSummury = ({ cols, project, isOver }) => {
           <Members users={members} hideMore />
         </div>
         <div className="project-block-sum__col project-block-sum__col_time">
-          <h4 className="project-block-sum__title">{title}</h4>
-          <p className="project-block-sum__time">
-            <TimerIcon />
-            <span>{dayjs(endDate).format('DD MMM')}</span>
-          </p>
+          <BookIcon className='project-block-sum__book' />
+          <div className="project-block-sum__info">
+            <h4 className="project-block-sum__title">{title}</h4>
+            <p className="project-block-sum__time">
+              <TimerIcon />
+              <span>{dayjs(endDate).format('DD MMM')}</span>
+            </p>
+          </div>
         </div>
         <div className="project-block-sum__col project-block-sum__col_progress">
           {progress === 100 ? (

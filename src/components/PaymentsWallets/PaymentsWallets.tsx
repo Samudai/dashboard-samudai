@@ -1,17 +1,15 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
+import { IPaymentsWallet } from 'types/Payments';
+import { toggleAddWallet } from 'store/features/popup/slice';
+import { useTypedDispatch } from 'hooks/useStore';
+import AddWallet from 'components/@popups/AddWallet/AddWallet';
 import Button from 'ui/Button/Button';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import Switch from 'ui/Switch/Switch';
 import './PaymentsWallets.scss';
+import clsx from 'clsx';
 
-interface TempData {
-  id: number;
-  icon: string;
-  name: string;
-  address: string;
-}
-
-const tempData: TempData[] = [
+const tempData: IPaymentsWallet[] = [
   {
     id: 1,
     icon: '/img/tokens/eth.svg',
@@ -21,49 +19,61 @@ const tempData: TempData[] = [
 ];
 
 const PaymentsWallets: React.FC = () => {
-  const [main, setMain] = useState<TempData>(tempData[0]);
-  const [data, setData] = useState<TempData[]>(tempData.slice());
+  const dispatch = useTypedDispatch();
+  const [main, setMain] = useState<IPaymentsWallet>(tempData[0]);
+  const [data, setData] = useState<IPaymentsWallet[]>(tempData.slice());
+
+  const handleTogglePopup = () => {
+    dispatch(toggleAddWallet(true));
+  };
+
+  const handleAddWallet = (wallet: IPaymentsWallet) => {
+    setData([...data, wallet]);
+  };
 
   return (
-    <div className="payments-desk payments-desk_wallets">
-      <div className="payments-desk__header">
-        <h3 className="payments-desk__header-title">Added Wallets</h3>
-        <Button className="payments-desk__header-btn">
-          <span>Add Wallets</span>
-        </Button>
-      </div>
-      <ul className="payments-desk__list">
-        {data.map((item) => (
-          <li className="payments-desk__item" key={item.id}>
-            <div className="payments-desk__label">
-              <div className="payments-desk__icon">
-                <img src={item.icon} alt="token" />
+    <React.Fragment>
+      <div className="payments-desk payments-desk_wallets">
+        <div className="payments-desk__header">
+          <h3 className="payments-desk__header-title">Added Wallets</h3>
+          <Button className="payments-desk__header-btn" onClick={handleTogglePopup}>
+            <span>Add Wallets</span>
+          </Button>
+        </div>
+        <ul className="payments-desk__list">
+          {data.map((item) => (
+            <li className="payments-desk__item" key={item.id}>
+              <div className="payments-desk__label">
+                <div className="payments-desk__icon">
+                  <img src={item.icon} alt="token" />
+                </div>
+                <p className={
+                  clsx("payments-desk__name", { "--main": item.id === main.id })
+                }>{item.name}</p>
               </div>
-              <p className="payments-desk__name">{item.name}</p>
-            </div>
-            <div className="payments-desk__settings">
-              <SettingsDropdown
-                className="payments-desk__settings-dropdown"
-              >
-                <SettingsDropdown.Item className="payments-desk__settings-item">
-                  <span>Make it the main</span>
-                  <Switch
-                    className="payments-desk__settings-switch"
-                    active={main.id === item.id}
-                  />
-                </SettingsDropdown.Item>
-                <SettingsDropdown.Item className="payments-desk__settings-item">
-                  <span>Delete Wallet</span>
-                </SettingsDropdown.Item>
-                <SettingsDropdown.Item className="payments-desk__settings-item">
-                  <span>Change address</span>
-                </SettingsDropdown.Item>
-              </SettingsDropdown>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </div>
+              <div className="payments-desk__settings">
+                <SettingsDropdown className="payments-desk__settings-dropdown">
+                  <SettingsDropdown.Item className="payments-desk__settings-item">
+                    <span>Make it the main</span>
+                    <Switch
+                      className="payments-desk__settings-switch"
+                      active={main.id === item.id}
+                    />
+                  </SettingsDropdown.Item>
+                  <SettingsDropdown.Item className="payments-desk__settings-item">
+                    <span>Delete Wallet</span>
+                  </SettingsDropdown.Item>
+                  <SettingsDropdown.Item className="payments-desk__settings-item">
+                    <span>Change address</span>
+                  </SettingsDropdown.Item>
+                </SettingsDropdown>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <AddWallet onSubmit={handleAddWallet} />
+    </React.Fragment>
   );
 };
 

@@ -14,6 +14,11 @@ const ProjectCalendar: React.FC<ProjectCalendarProps> = ({
   projects,
 }) => {
   const [month, setMonth] = useState<dayjs.Dayjs>(dayjs());
+  const [today, setToday] = useState<HTMLDivElement | null>(null);
+
+  const onSetCurrentDay = (node: HTMLDivElement) => {
+    setToday(node);
+  };
 
   const onPrevMonth = () => {
     const prev = month.subtract(1, 'month');
@@ -35,7 +40,7 @@ const ProjectCalendar: React.FC<ProjectCalendarProps> = ({
       <div className="project-calendar__header">
         <NavButton className="project-calendar__header-btn" onClick={onPrevMonth} />
         <h3 className="project-calendar__header-label">
-          <strong>{month.format('MMM')}</strong> <span>{month.format('Y')}</span>
+          <strong>{month.format('MMM')}</strong> <span>{month.format('YYYY')}</span>
         </h3>
         <NavButton
           className="project-calendar__header-btn"

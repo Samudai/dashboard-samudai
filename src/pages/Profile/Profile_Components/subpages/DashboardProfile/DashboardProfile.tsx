@@ -5,6 +5,7 @@ import Reviews from 'components/@widgets/Reviews/Reviews';
 import SavedJobs from 'components/@widgets/SavedJobs/SavedJobs';
 import Skills from 'components/@widgets/Skills/Skills';
 import SocialPortfolio from 'components/@widgets/SocialPortfolio/SocialPortfolio';
+import UpcomingEvents from 'components/@widgets/UpcomingEvents/UpcomingEvents';
 import './DashboardProfile.scss';
 
 const DashboardProfile: React.FC = (props) => (
@@ -12,6 +13,7 @@ const DashboardProfile: React.FC = (props) => (
     <div className="page-dashboard-profile__left">
       <SocialPortfolio />
       <Skills />
+      <UpcomingEvents />
       <SavedJobs />
       <Bounty />
     </div>

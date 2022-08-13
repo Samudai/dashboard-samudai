@@ -1,64 +1,74 @@
-import { useEffect } from 'react';
-import React from 'react';
-import { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import Button from './Select_components/SelectButton';
+import Item from './Select_components/SelectItem';
+import List from './Select_components/SelectList';
 import clsx from 'clsx';
-import { useResize } from 'hooks/useResize';
-import Item from './SelectItem';
 import './Select.scss';
 
 interface SelectProps {
+  closeClickOuside?: boolean;
+  closeClickItem?: boolean;
   className?: string;
-  maxShow?: number;
-  beforeEnd?: JSX.Element;
-  active: boolean;
-  children: React.ReactNode;
-  onClickOut?: (e: MouseEvent) => void;
+  children?: React.ReactNode;
 }
+
+type onClickButtonType = (e: React.MouseEvent<HTMLButtonElement>) => void;
 
 const Select: React.FC<SelectProps> = ({
   className,
-  maxShow,
-  active,
-  beforeEnd,
   children,
-  onClickOut,
+  closeClickItem,
+  closeClickOuside,
 }) => {
+  const [active, setActive] = useState<boolean>(false);
   const selectRef = useRef<HTMLDivElement>(null);
-  const { elementRef } = useResize<HTMLUListElement>();
-  const childrenCountEls = React.Children.toArray(children).length;
 
-  const onClickOutsideSelect = (e: MouseEvent) => {
+  const handleCloseList = () => {
+    setActive(false);
+  };
+
+  const handleToggleList = () => {
+    setActive(!active);
+  };
+
+  const handleClickOuside = (e: MouseEvent) => {
     const selectEl = selectRef.current;
-    if (selectEl && onClickOut && !e.composedPath().includes(selectEl)) {
-      onClickOut(e);
+    if (selectEl && !e.composedPath().includes(selectEl)) {
+      handleCloseList();
     }
   };
 
-  useEffect(() => {
-    const list = elementRef.current;
-    if (maxShow && list) {
-      const countShowEls =
-        childrenCountEls / Math.min(childrenCountEls, maxShow);
-      list.style.height = '';
-      list.style.height = list.scrollHeight / countShowEls + 'px';
-    }
-  }, [className, maxShow, active, childrenCountEls]);
+  const handleClickButton = (handler?: onClickButtonType) => {
+    return (e: React.MouseEvent<HTMLButtonElement>) => {
+      if (handler) handler(e);
+      handleToggleList();
+    };
+  };
 
-  useEffect(() => {
-    if (onClickOut && selectRef.current) {
-      document.addEventListener("click", onClickOutsideSelect, true);
-      return () => document.removeEventListener("click", onClickOutsideSelect, true);
-    }
+  const childs = React.Children.map(children, (child) => {
+    if (!React.isValidElement(child)) return null;
+
+    if (child.type === List)
+      return React.cloneElement(child, {
+        onClickOutside: closeClickOuside && handleClickOuside,
+        onCloseList: handleCloseList,
+        closeClickItem,
+        active,
+      });
+
+    if (child.type === Button)
+      return React.cloneElement(child, {
+        onClick: handleClickButton(child.props.onClick),
+      });
+
+    return null;
   });
 
-  return active ? (
-    <div className={clsx('ui-select', className)} ref={selectRef}>
-      <ul className="ui-select__list" ref={elementRef}>
-        {children}
-      </ul>
-      {beforeEnd}
+  return (
+    <div className={clsx('ui-select', { active }, className)} ref={selectRef}>
+      {childs}
     </div>
-  ) : null;
+  );
 };
 
-export default Object.assign(Select, { Item });
+export default Object.assign(Select, { Item, List, Button });

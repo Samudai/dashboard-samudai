@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import clsx from 'clsx';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
-import Select from 'ui/Select/Select';
+import SelectBody from 'ui/SelectBody/SelectBody';
 import data, { DAOType } from './data';
 import './SidebarDao.scss';
 
@@ -41,7 +41,7 @@ const SidebarDao: React.FC = () => {
           <ArrowLeftIcon />
         </div>
       </button>
-      <Select
+      <SelectBody
         className="sidebar-dao__select"
         active={activeSelect}
         onClickOut={onClickOut}
@@ -55,7 +55,7 @@ const SidebarDao: React.FC = () => {
         }
       >
         {data.map((dao) => (
-          <Select.Item
+          <SelectBody.Item
             className={clsx('sidebar-dao__select-item', {
               active: dao.id === activeDAO.id,
             })}
@@ -64,9 +64,9 @@ const SidebarDao: React.FC = () => {
           >
             <div className="sidebar-dao__btn-icon">D</div>
             <p className="sidebar-dao__btn-name">{dao.name}</p>
-          </Select.Item>
+          </SelectBody.Item>
         ))}
-      </Select>
+      </SelectBody>
     </div>
   );
 };

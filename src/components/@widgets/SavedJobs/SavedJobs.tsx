@@ -1,8 +1,8 @@
 import { selectUserData } from 'store/features/user/slice';
 import { useTypedSelector } from 'hooks/useStore';
 import Block from 'components/Block/Block';
-import './SavedJobs.scss';
 import SavedJobsCard from './SavedJobsCard';
+import './SavedJobs.scss';
 
 const SavedJobs: React.FC = () => {
   const data = useTypedSelector(selectUserData);
@@ -15,11 +15,8 @@ const SavedJobs: React.FC = () => {
       </Block.Header>
       <Block.Scrollable className="saved-jobs__content">
         <ul className="saved-jobs__list">
-          {data?.jobs.map(job => (
-            <SavedJobsCard 
-              key={job.id}
-              {...job}
-            />
+          {data?.jobs.map((job) => (
+            <SavedJobsCard key={job.id} {...job} />
           ))}
         </ul>
       </Block.Scrollable>

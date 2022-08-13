@@ -5,7 +5,7 @@ import { createCustomSkill } from 'root/data/skills/getters';
 import { ISkill } from 'types/User';
 import useDelayedSearch from 'hooks/useDelayedSearch';
 import Input from 'ui/Search/Input';
-import Select from 'ui/Select/Select';
+import SelectBody from 'ui/SelectBody/SelectBody';
 import UserSkill from 'ui/UserSkill/UserSkill';
 
 interface SetupSkillsInputType {
@@ -74,14 +74,14 @@ const SetupSkillsInput: React.FC<SetupSkillsInputType> = ({
           onClick: onShowSelect,
         }}
       />
-      <Select
+      <SelectBody
         className="profile-setup__select"
         active={activeSelect}
         onClickOut={onHideSelect}
         maxShow={3}
       >
         {value.trim() && !sameSkill(value) ? (
-          <Select.Item
+          <SelectBody.Item
             className="profile-setup-si"
             onClick={() => onClickSkill(value)}
           >
@@ -90,18 +90,18 @@ const SetupSkillsInput: React.FC<SetupSkillsInputType> = ({
               placeholder={'(custom)'}
               className="profile-setup-si__skill"
             />
-          </Select.Item>
+          </SelectBody.Item>
         ) : null}
         {skills.map((item) => (
-          <Select.Item
+          <SelectBody.Item
             className="profile-setup-si"
             key={item.name}
             onClick={() => onClickSkill(item.name)}
           >
             <UserSkill skill={item} className="profile-setup-si__skill" />
-          </Select.Item>
+          </SelectBody.Item>
         ))}
-      </Select>
+      </SelectBody>
     </div>
   );
 };

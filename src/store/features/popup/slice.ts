@@ -11,6 +11,7 @@ export const popupSlice = createSlice({
 
 export const selectPopups = (state: RootState) => state.popups;
 export const selectCEEvent = (state: RootState) => state.popups.createEditEvent;
+
 export const {
   toggleAddWidget,
   toggleNewProject,
@@ -19,6 +20,9 @@ export const {
   toggleProjectInvite,
   toggleDiscordRole,
   toggleDeleteView,
-  toggleProposalsPopup
+  toggleProposalsPopup,
+  toggleAddProvider,
+  toggleAddWallet
 } = popupSlice.actions;
+
 export default popupSlice.reducer;

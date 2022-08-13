@@ -7,6 +7,8 @@ const initialState = {
   projectInvite: false,
   discordRole: false,
   proposals: false,
+  addProvider: false,
+  addWallet: false,
   createEditEvent: {
     active: false,
     data: null,

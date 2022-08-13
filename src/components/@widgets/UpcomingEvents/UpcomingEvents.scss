@@ -1,0 +1,10 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+.block.upcoming-events {
+  background: transparent;
+  border: none;
+}
+.upcoming-events__content {
+  margin-top: 24px;
+}

@@ -1,30 +1,30 @@
 @import 'styles/mixins.scss';
 @import 'styles/vars.scss';
 
-.project-categories {
+.projects-progress {
 }
-.project-categories__list {
+.projects-progress__list {
   display: flex;
   justify-content: space-between;
 }
 // Item
-.project-categories-item {
+.projects-progress-item {
   padding: 20px;
   padding-left: 26px;
   border-radius: 25px;
   width: 100%;
-  min-height: 136px;
+  min-height: 101px;
   height: auto;
   background: $clr-black-main;
   position: relative;
   display: flex;
   flex-direction: column;
 
-  + .project-categories-item {
+  + .projects-progress-item {
     margin-left: 63px;
   }
 }
-.project-categories-item__border {
+.projects-progress-item__border {
   max-width: 96%;
   max-height: 84.5%;
   width: 100%;
@@ -35,21 +35,25 @@
   transform: translate(-50%, -50%);
   z-index: 2;
 }
-.project-categories-item__wrapper {
+.projects-progress-item__wrapper {
   flex-grow: 1;
   position: relative;
   z-index: 5;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
+  align-items: center;
 }
-.project-categories-item__icon {
+.projects-progress-item__content {
+  display: flex;
+  align-items: center;
+}
+.projects-progress-item__icon {
   max-width: 24px;
   width: 100%;
+  transform: translateY(-2px);
 }
-.project-categories-item__info {
+.projects-progress-item__info {
+  margin-left: 16px;
   padding-left: 3px;
-  margin-top: 16px;
   display: flex;
   align-items: center;
 
@@ -58,28 +62,28 @@
     color: $clr-white;
   }
   span {
-    margin-left: 16px;
+    margin-left: 8px;
     font: 500 16px/1.25 $lato;
     color: $clr-gray;
   }
 }
 
 // Mod
-.project-categories-item {
-  $colors: $clr-lavender, $clr-green, $clr-blue, $clr-yellow;
+.projects-progress-item {
+  $colors: $clr-orange, $clr-lavender, $clr-orange, $clr-green;
   $len: length($colors);
 
   @for $i from 1 through $len {
     $color: nth($colors, $i);
     &:nth-child(#{$len}n + #{$i}) {
-      .project-categories-item__border .svg-stroke,
-      .project-categories-item__icon .svg-stroke {
+      .projects-progress-item__border .svg-stroke,
+      .projects-progress-item__icon .svg-stroke {
         stroke: $color;
       }
     }
   }
   &:nth-child(4n + 2) {
-    .project-categories-item__border {
+    .projects-progress-item__border {
       transform: translate(-50%, -50%) scaleX(-1);
     }
   }

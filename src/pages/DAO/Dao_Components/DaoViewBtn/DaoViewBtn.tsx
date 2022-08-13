@@ -13,7 +13,7 @@ import CloseButton from 'ui/CloseButton/CloseButton';
 import Radio from 'ui/Radio/Radio';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
-import Select from 'ui/Select/Select';
+import SelectBody from 'ui/SelectBody/SelectBody';
 import './DaoViewBtn.scss';
 
 const DaoViewBtn: React.FC = () => {
@@ -66,7 +66,7 @@ const DaoViewBtn: React.FC = () => {
           <ArrowLeftIcon />
         </div>
       </button>
-      <Select
+      <SelectBody
         className="page-dao-view__select"
         active={activeSelect}
         onClickOut={onClickOut}
@@ -80,7 +80,7 @@ const DaoViewBtn: React.FC = () => {
         {views.map((view) => {
           const active = view.id === id;
           return (
-            <Select.Item
+            <SelectBody.Item
               className={clsx('page-dao-view__select-item', { active })}
               key={view.id}
             >
@@ -97,10 +97,10 @@ const DaoViewBtn: React.FC = () => {
                   onClick={() => onRemoveView(view)}
                 />
               )}
-            </Select.Item>
+            </SelectBody.Item>
           );
         })}
-      </Select>
+      </SelectBody>
     </div>
   );
 };

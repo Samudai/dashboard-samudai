@@ -4,7 +4,7 @@ type SelectItem = React.DetailedHTMLProps<React.LiHTMLAttributes<HTMLLIElement>,
 
 const SelectItem: React.FC<SelectItem> = ({ className, children, ...props }) => {
   return (
-    <li className={clsx("ui-select-item", className)} {...props}>
+    <li className={clsx("ui-select-body-item", className)} {...props}>
       {children}
     </li>
   );

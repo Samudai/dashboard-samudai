@@ -1,0 +1,144 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+.project-card {
+  height: auto;
+  padding: 0 18px;
+}
+.project-card__wrapper {
+  padding: 22px 19px 30px;
+  border-radius: 25px;
+  background: $clr-black-main;
+  box-shadow: 0px 36px 36px rgba(15, 16, 17, 0.5);
+
+  display: flex;
+  flex-direction: column;
+}
+.project-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.project-card__header-left {
+  display: flex;
+  align-items: center;
+}
+.project-card__header-icon {
+  width: 24px;
+  flex-shrink: 0;
+
+  .svg-fill {
+    fill: $clr-orange;
+  }
+}
+.project-card__header-name {
+  margin-left: 8px;
+  font: 600 18px/1 $lato;
+  color: #fff;
+}
+.project-card__btn {
+  margin-left: 15px;
+  max-width: 24px;
+  width: 100%;
+
+  svg {
+    width: 100%;
+    .svg-stroke {
+      stroke: $clr-gray-dark;
+    }
+  }
+}
+.project-card__info {
+  margin-top: 68px;
+  display: flex;
+}
+.project-card__info-item {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+
+  + .project-card__info-item {
+    margin-left: 42px;
+  }
+
+  &.active {
+    &::after {
+      content: '';
+      display: block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      position: absolute;
+      left: 100%;
+      bottom: 100%;
+    }
+  }
+
+  &:last-child {
+    padding-left: 20px;
+    margin-left: auto;
+
+    .project-card__progress {
+      margin-top: 14px;
+    }
+  }
+}
+.project-card__info-name {
+  font: 400 14px/1 $lato;
+  color: $clr-white;
+}
+.project-card__info-value {
+  margin-top: 10px;
+  > span {
+    font: 900 24px/0.83 $lato;
+    color: #fff;
+  }
+}
+.project-card__info-item.--active {
+  .project-card__info-value {
+    position: relative;
+    &::after {
+      content: '';
+      display: block;
+      width: 8px;
+      height: 8px;
+      background: $clr-orange;
+      border-radius: 50%;
+      position: absolute;
+      left: 100%;
+      bottom: 100%;
+    }
+  }
+}
+.project-card__progress {
+  display: flex;
+  align-items: center;
+}
+.project-card__progress-value {
+  font: 400 14px/1 $lato;
+  color: #fff;
+}
+.project-card__progress-bar {
+  margin-left: 8px;
+  min-width: 116px;
+  .progress-line {
+    background: $clr-green;
+  }
+}
+
+// Row
+// .project-card.--row {
+//   .project-card__wrapper {
+//     flex-direction: row;
+//     padding: 27px 22px;
+//   }
+//   .project-card__info {
+//     margin-top: 0;
+//     flex-grow: 1;
+//   }
+//   .project-card__info-item {
+//     &.--item-task {}
+//     &.--item-hours {}
+//     &.--item-progress {}
+//   }
+// }
