@@ -18,7 +18,6 @@
     "clsx": "^1.2.1",
     "dayjs": "^1.11.4",
     "emoji-mart": "^5.1.0",
-    "gateway-consumer-types": "^0.0.3",
     "react": "^18.2.0",
     "react-beautiful-dnd": "^13.1.0",
     "react-chartjs-2": "^4.2.0",

@@ -28,14 +28,6 @@ const Projects = () => {
                 <ChartIcons.Increase />
                 <span>3.1%</span>
               </div>
-              <div className="page-summary__layout-control">
-                <button className="page-summary__layout-btn active">
-                  <LayoutGridIcon />
-                </button>
-                <button className="page-summary__layout-btn">
-                  <LayoutRowIcon />
-                </button>
-              </div>
             </div>
           </RouteHeader>
           <div className="page-summary__categories">
