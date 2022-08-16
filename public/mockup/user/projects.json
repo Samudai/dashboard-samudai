@@ -2,6 +2,7 @@
   {
     "id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
     "dao_id": "237fh588b-24-4c4c-a0c3-jj37r791e",
+    "icon": "/img/icons/moon.png",
     "start_date": "2022-08-15",
     "end_date": "2022-08-28",
     "is_complete": false,
@@ -254,6 +255,7 @@
   {
     "id": "6b40768b-2919-4c4c-a0c3-182dca528ed2",
     "dao_id": "237fh588b-24-4c4c-a0c3-jj37r791e",
+    "icon": "/img/icons/heart.png",
     "start_date": "2022-08-08",
     "end_date": "2022-08-29",
     "is_complete": false,
@@ -432,6 +434,7 @@
   {
     "id": "6b40768b-2919-4c4c-a0c3-182dca528ed3",
     "dao_id": "237fh588b-24-4c4c-a0c3-jj37r791e",
+    "icon": "/img/icons/runner.png",
     "start_date": "2022-08-04",
     "end_date": "2022-08-08",
     "is_complete": false,
@@ -610,6 +613,7 @@
   {
     "id": "6b40768b-2919-4c4c-a0c3-182dca528ed4",
     "dao_id": "237fh588b-24-4c4c-a0c3-jj37r791e",
+    "icon": "/img/icons/hand-clock.png",
     "start_date": "2022-08-04",
     "end_date": "2022-08-08",
     "is_complete": false,
@@ -788,6 +792,7 @@
   {
     "id": "6b40768b-2919-4c4c-a0c3-182dca528ed5",
     "dao_id": "237fh588b-24-4c4c-a0c3-jj37r791e",
+    "icon": "/img/icons/user-laptop.png",
     "start_date": "2022-08-01",
     "end_date": "2022-08-15",
     "is_complete": false,
@@ -1040,6 +1045,7 @@
   {
     "id": "6b40768b-2919-4c4c-a0c3-182dca528ed6",
     "dao_id": "237fh588b-24-4c4c-a0c3-jj37r791e",
+    "icon": "/img/icons/iphone.png",
     "start_date": "2022-08-11",
     "end_date": "2022-08-22",
     "is_complete": true,
@@ -1224,6 +1230,7 @@
   {
     "id": "6b40768b-2919-4c4c-a0c3-182dca528ed7",
     "dao_id": "237fh588b-24-4c4c-a0c3-jj37r791e",
+    "icon": "/img/icons/books.png",
     "start_date": "2022-08-02",
     "end_date": "2022-08-15",
     "is_complete": true,
@@ -1368,6 +1375,7 @@
   {
     "id": "6b40768b-2919-4c4c-a0c3-182dca528ed8",
     "dao_id": "237fh588b-24-4c4c-a0c3-jj37r791e",
+    "icon": "/img/icons/heart.png",
     "start_date": "2022-07-27",
     "end_date": "2022-08-02",
     "is_complete": false,
@@ -1512,6 +1520,7 @@
   {
     "id": "6b40768b-2919-4c4c-a0c3-182dca528ed9",
     "dao_id": "237fh588b-24-4c4c-a0c3-jj37r791e",
+    "icon": "/img/icons/heart.png",
     "start_date": "2022-07-27",
     "end_date": "2022-09-11",
     "is_complete": false,

@@ -3,13 +3,11 @@
 
 .project-card {
   height: auto;
-  padding: 0 18px;
 }
 .project-card__wrapper {
   padding: 22px 19px 30px;
   border-radius: 25px;
   background: $clr-black-main;
-  box-shadow: 0px 36px 36px rgba(15, 16, 17, 0.5);
 
   display: flex;
   flex-direction: column;
@@ -35,6 +33,21 @@
   margin-left: 8px;
   font: 600 18px/1 $lato;
   color: #fff;
+
+  &.--no-mg {
+    margin-left: 0;
+  }
+}
+.project-card__lock {
+  width: 24px;
+  flex-shrink: 0;
+
+  svg {
+    width: 100%;
+  }
+  svg .svg-stroke {
+    stroke: $clr-orange
+  }
 }
 .project-card__btn {
   margin-left: 15px;
@@ -74,7 +87,7 @@
     }
   }
 
-  &:last-child {
+  &.--item-progress {
     padding-left: 20px;
     margin-left: auto;
 

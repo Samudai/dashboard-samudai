@@ -20,6 +20,9 @@ const ProjectsBoard = () => {
       <div className="page-pb__content">
         <div className="container page-pb__container">
           <RouteHeader className="page-pb__header" title={project?.title || ''}>
+            <div className="page-pb__header-icon">
+              <img src={project?.icon} alt="icon" />
+            </div>
             <NavLink to={routes.projects} className="page-pb__back">
               <div className="page-pb__back-icon">
                 <ArrowLeftIcon />

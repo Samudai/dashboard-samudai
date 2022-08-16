@@ -2,6 +2,7 @@ import { ISkill } from 'types/User';
 
 export interface IProject {
   id: string;
+  icon: string;
   title: string;
   start_date: string;
   end_date: string;

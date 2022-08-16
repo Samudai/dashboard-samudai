@@ -1,3 +1,4 @@
+import ActiveProjects from 'components/@widgets/ActiveProjects/ActiveProjects';
 import Bounty from 'components/@widgets/Bounty/Bounty';
 import EarnedBadges from 'components/@widgets/EarnedBadges/EarnedBadges';
 import FavoriteDao from 'components/@widgets/FavoriteDao/FavoriteDao';
@@ -19,6 +20,7 @@ const DashboardProfile: React.FC = (props) => (
     </div>
     <div className="page-dashboard-profile__right">
       <EarnedBadges />
+      <ActiveProjects />
       <Reviews className='profile-reviews' />
       <FavoriteDao />
     </div>

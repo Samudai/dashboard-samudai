@@ -1,12 +1,13 @@
 import React from 'react';
+import { Draggable } from 'react-beautiful-dnd';
 import clsx from 'clsx';
-import DotsIcon from 'ui/SVG/DotsIcon';
+import { ITask } from 'types/Project';
+import { FileAPI } from 'root/api/FileAPI';
+import Members from 'ui/Members/Members';
 import AttachmentIcon from 'ui/SVG/AttachmentIcon';
 import CommentsIcon from 'ui/SVG/CommentsIcon';
-import Members from 'ui/Members/Members';
+import PenIcon from 'ui/SVG/PenIcon';
 import './BoardCard.scss';
-import { Draggable } from 'react-beautiful-dnd';
-import { ITask } from 'types/Project';
 
 interface BoardCardProps {
   item: ITask;
@@ -28,22 +29,28 @@ const BoardCard: React.FC<BoardCardProps> = ({ item, index, className }) => {
           <div className="board-card__header">
             <h5 className="board-card__name">{title}</h5>
             <button className="board-card__settings">
-              <DotsIcon />
+              <PenIcon />
             </button>
           </div>
           <div className="board-card__members">
-            <Members users={contributors.map(c => c.avatar)} />
+            <Members users={contributors.map((c) => c.avatar)} />
           </div>
           <div className="board-card__info">
             <button className="board-card__info-item board-card__info-item_files">
               <AttachmentIcon className="board-card__info-icon" />
               <p className="board-card__info-value">
-                {attachments.length} <span>fig</span>
+                {attachments.length > 1 && attachments.length}
+                {attachments.length === 1 && (
+                  <>
+                    1 files.<span>{FileAPI.getFileExt(attachments[0])}</span>
+                  </>
+                )}
+                {attachments.length === 0 && <span>0</span>}
               </p>
             </button>
             <button className="board-card__info-item board-card__info-item_comments">
               <CommentsIcon className="board-card__info-icon" />
-              <p className="board-card__info-value">{comments}</p>
+              <p className="board-card__info-value">{comments.length} comments</p>
             </button>
           </div>
         </div>

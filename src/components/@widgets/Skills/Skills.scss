@@ -69,3 +69,20 @@
     width: 100%;
   }
 }
+
+// Tools
+.dashboard-skills__tools {
+  margin-top: 48px;
+  padding: 24px 25.5px;
+  border-radius: 20px;
+  background: $clr-black-main;
+}
+.dashboard-skills__tools-list {
+  margin: 0 -5px;
+
+  display: flex;
+  justify-content: space-between;
+}
+.dashboard-skills__tools-item {
+  margin: 0 5px;
+}

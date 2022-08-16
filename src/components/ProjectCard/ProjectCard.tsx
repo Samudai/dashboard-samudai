@@ -1,8 +1,9 @@
 import React from 'react';
 import clsx from 'clsx';
-import { IProject } from 'types/Project';
+import { IProject, ProjectVisibilty } from 'types/Project';
 import ProgressBar from 'ui/Progress/Progress';
 import BookIcon from 'ui/SVG/BookIcon';
+import LockIcon from 'ui/SVG/LockIcon';
 import PenIcon from 'ui/SVG/PenIcon';
 import { getProjectData } from 'utils/comps/project';
 import './ProjectCard.scss';
@@ -11,23 +12,42 @@ interface ProjectCardProps {
   className?: string;
   variant?: 'row' | 'block';
   project: IProject;
+  visibility?: ProjectVisibilty;
 }
 
-const ProjectCard: React.FC<ProjectCardProps> = ({ className, variant, project }) => {
+const ProjectCard: React.FC<ProjectCardProps> = ({
+  className,
+  project,
+  variant = 'block',
+  visibility = ProjectVisibilty.PUBLIC,
+}) => {
   const { hours, all_contributors, progress } = getProjectData(project);
+
+  const isPrivate = visibility === ProjectVisibilty.MEMBER;
 
   return (
     <div className={clsx('project-card', `--${variant}`, className)}>
       <div className="project-card__wrapper">
-        <div className="project-card__header">
-          <div className="project-card__header-left">
-            <BookIcon className="project-card__header-icon" />
-            <h4 className="project-card__header-name">{project.title}</h4>
+        {isPrivate && (
+          <div className="project-card__header">
+            <h4 className="project-card__header-name --no-mg">DAO name</h4>
+            <div className="project-card__lock">
+              <LockIcon />
+            </div>
           </div>
-          <button className="project-card__btn">
-            <PenIcon />
-          </button>
-        </div>
+        )}
+        {!isPrivate && (
+          <div className="project-card__header">
+            <div className="project-card__header-left">
+              <BookIcon className="project-card__header-icon" />
+              <h4 className="project-card__header-name">{project.title}</h4>
+            </div>
+            <button className="project-card__btn">
+              <PenIcon />
+            </button>
+          </div>
+        )}
+
         <div className="project-card__info">
           <li className={clsx('project-card__info-item --item-task --active')}>
             <h5 className="project-card__info-name">Task</h5>
@@ -41,18 +61,20 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ className, variant, project }
               <span>{hours}</span>
             </p>
           </li>
-          <li className="project-card__info-item --item-progress">
-            <h5 className="project-card__info-name">Progect Progress</h5>
-            <div className="project-card__progress">
-              <strong className="project-card__progress-value">
-                {progress.toFixed(0)}%
-              </strong>
-              <ProgressBar
-                className="project-card__progress-bar"
-                percent={+progress.toFixed(0)}
-              />
-            </div>
-          </li>
+          {!isPrivate && (
+            <li className="project-card__info-item --item-progress">
+              <h5 className="project-card__info-name">Progect Progress</h5>
+              <div className="project-card__progress">
+                <strong className="project-card__progress-value">
+                  {progress.toFixed(0)}%
+                </strong>
+                <ProgressBar
+                  className="project-card__progress-bar"
+                  percent={+progress.toFixed(0)}
+                />
+              </div>
+            </li>
+          )}
         </div>
       </div>
     </div>

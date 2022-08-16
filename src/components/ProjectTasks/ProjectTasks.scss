@@ -1,0 +1,35 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+// .project-tasks {
+//   display: flex;
+//   flex-direction: column;
+//   align-items: center;
+// }
+
+.project-tasks-board {
+  margin-top: 115px;
+
+  .project-board {
+    margin-left: -29.5px;
+  }
+}
+.project-tasks-board__header {
+}
+.project-tasks-board__new {
+
+}
+.project-tasks-board__select {
+
+}
+.project-tasks-board__select-btn {
+}
+.project-tasks-board__select-list {
+}
+.project-tasks-board__select-item {
+  width: 24px;
+
+  svg {
+    width: 100%;
+  }
+}

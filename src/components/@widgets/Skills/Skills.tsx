@@ -6,6 +6,14 @@ import PlusIcon from 'ui/SVG/PlusIcon';
 import './Skills.scss';
 import UserSkill from 'ui/UserSkill/UserSkill';
 
+const tools = [
+  '/img/skills/illustrator.svg',
+  '/img/skills/sketch.svg',
+  '/img/skills/figma.svg',
+  '/img/skills/photoshop.svg',
+  '/img/skills/adobeXd.svg'
+];
+
 const Skills: React.FC = () => {
   const data = useTypedSelector(selectUserData);
 
@@ -31,6 +39,15 @@ const Skills: React.FC = () => {
             <span>Add tech stack</span>
           </button>
         </li>
+      </Block.Scrollable>
+      <Block.Scrollable className='dashboard-skills__tools'>
+        <ul className="dashboard-skills__tools-list">
+          {tools.map((tool, id) => (
+            <li className='dashboard-skills__tools-item' key={id}>
+              <img src={tool} alt="tool" />
+            </li>
+          ))}
+        </ul>
       </Block.Scrollable>
     </Block>
   );

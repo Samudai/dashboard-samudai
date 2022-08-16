@@ -2,8 +2,8 @@ import React, { useEffect, useRef } from 'react';
 import { CSSTransition } from 'react-transition-group';
 import clsx from 'clsx';
 import { useResize } from 'hooks/useResize';
-import './SelectList.scss';
 import Item from './SelectItem';
+import './SelectList.scss';
 
 interface SelectListProps {
   className?: string;
@@ -26,7 +26,7 @@ const SelectList: React.FC<SelectListProps> = ({
   children,
   onClickOutside,
   closeClickItem,
-  onCloseList
+  onCloseList,
 }) => {
   const listRef = useRef<HTMLDivElement>(null);
   const { elementRef } = useResize<HTMLUListElement>();
@@ -64,17 +64,18 @@ const SelectList: React.FC<SelectListProps> = ({
 
   const items = React.Children.map(children, (child) => {
     if (!React.isValidElement(child)) return null;
-    if (child.type === Item) return React.cloneElement(child, {
-      onClick: handleClickButton(child.props.onClick)
-    })
+    if (child.type === Item)
+      return React.cloneElement(child, {
+        onClick: handleClickButton(child.props.onClick),
+      });
     return null;
-  })
+  });
 
   return (
     <CSSTransition
       in={active}
       timeout={150}
-      classNames={"ui-select-list"}
+      classNames={'ui-select-list'}
       unmountOnExit
       mountOnEnter
     >

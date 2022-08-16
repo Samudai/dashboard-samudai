@@ -81,7 +81,12 @@ const ProjectCards: React.FC<ProjectCardsProps> = ({ projects }) => {
       <div className="project-card__body">
         <ul className={clsx('projects-card__list', `--${variant}`)}>
           {projects.slice(0, maxView).map((project, id) => (
-            <ProjectCard variant={variant} project={project} key={id} />
+            <ProjectCard
+              className="projects-card__card"
+              variant={variant}
+              project={project}
+              key={id}
+            />
           ))}
         </ul>
       </div>

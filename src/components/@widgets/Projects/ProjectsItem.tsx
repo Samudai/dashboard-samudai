@@ -21,7 +21,7 @@ const ProjectsItem: React.FC<{ project: IProject }> = ({ project }) => {
       <div className="projects-item__col projects-item__col_name">
         <div className="projects-item__icon">
           <RoundBorder />
-          {/* <img src={icon} alt="icon" /> */}
+          <img src={project.icon} alt="icon" />
         </div>
         <h4 className="projects-item__name">{project.title}</h4>
       </div>
