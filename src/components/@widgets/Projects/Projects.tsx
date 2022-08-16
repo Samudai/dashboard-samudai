@@ -1,29 +1,23 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import ProjectsSkeleton from './partials/ProjectsSkeleton';
-import axios from 'axios';
 import clsx from 'clsx';
-import useRequest from 'hooks/useRequest';
 import ProjectsItem from './ProjectsItem';
 import { ProjectStatuses } from './types';
 import './Projects.scss';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
+import { useTypedSelector } from 'hooks/useStore';
+import { selectProjects } from 'store/features/projects/slice';
 
 const Projects: React.FC = () => {
+  const { data, isLoading } = useTypedSelector(selectProjects);
   const [type, setType] = useState<ProjectStatuses>(ProjectStatuses.Progress);
-  const [data, setData] = useState<any[]>([]);
-  const [fetchData, loading] = useRequest(async function (
-    type: ProjectStatuses
-  ) {
-    const { data } = await axios.get('/mockup/projects.json');
-    setData(data[type]);
-  });
 
   const media = { '< 400': 'small' };
 
-  useEffect(() => {
-    fetchData(type);
-  }, [type]);
+  const isCompleted = ProjectStatuses.Completed === type;
+
+  const items = data.filter(p => p.is_complete === isCompleted);
 
   return (
     <Block media={media} className="projects">
@@ -35,26 +29,26 @@ const Projects: React.FC = () => {
           className={clsx('projects__tabs-btn', {
             active: type === ProjectStatuses.Progress,
           })}
-          disabled={loading && type !== ProjectStatuses.Progress}
+          disabled={isLoading && type !== ProjectStatuses.Progress}
           onClick={setType.bind(null, ProjectStatuses.Progress)}
         >
           On Progress
         </button>
         <button
           className={clsx('projects__tabs-btn', {
-            active: type === ProjectStatuses.Upcoming,
+            active: type === ProjectStatuses.Completed,
           })}
-          disabled={loading && type !== ProjectStatuses.Upcoming}
-          onClick={setType.bind(null, ProjectStatuses.Upcoming)}
+          disabled={isLoading && type !== ProjectStatuses.Completed}
+          onClick={setType.bind(null, ProjectStatuses.Completed)}
         >
-          Upcoming
+          Completed
         </button>
       </div>
       <Block.Scrollable>
         <Skeleton
           className="projects__list"
           component="ul"
-          loading={loading}
+          loading={isLoading}
           skeleton={<ProjectsSkeleton />}
           afterStart={
             <>
@@ -75,7 +69,12 @@ const Projects: React.FC = () => {
             </>
           }
         >
-          {data.map(ProjectsItem)}
+          {items.slice(0, 5).map(project => (
+            <ProjectsItem 
+              key={project.id}  
+              project={project}
+            />
+          ))}
         </Skeleton>
       </Block.Scrollable>
     </Block>

@@ -1,29 +1,29 @@
 import dayjs from 'dayjs';
+import { IProject } from 'types/Project';
 import { CalendarCell } from 'root/utils/calendar';
-import { Project } from 'store/features/projects/types';
 
-export type RenderBlockType = (props: RenderBlockProps) => JSX.Element;
+export type RenderBlockType = React.FC<RenderBlockProps>;
 export interface RenderBlockProps {
   cols: number;
   isOver: boolean;
-  project: Project;
+  project: IProject;
 }
 
 export interface ProjectCalendarProps {
   className?: string;
   renderBlock?: RenderBlockType;
-  projects: Project[];
+  projects: IProject[];
 }
 
 export interface ProjectCalenderRowProps {
-  project: Project;
+  project: IProject;
   date?: dayjs.Dayjs;
   placeholder?: boolean;
   renderBlock?: RenderBlockType;
 }
 
 export interface ProjectCalendarCellProps {
-  data: Project[];
+  data: IProject[];
   cell?: CalendarCell;
   placeholder?: boolean;
   renderBlock?: RenderBlockType;

@@ -1,18 +1,23 @@
 import React from 'react';
+import { getTotalProjectData } from 'utils/comps/project';
 import ProjectsProgressItem from './ProjectsProgressItem';
 import './ProjectsProgress.scss';
 
-const ProjectsProgress = ({ projects }: any) => {
-  const maxWidth = 100 / projects.length + '%';
+interface ProjectsProgressProps {
+  statistic: ReturnType<typeof getTotalProjectData>;
+}
+
+const ProjectsProgress: React.FC<ProjectsProgressProps> = ({ statistic }) => {
+  const items = Object.entries(statistic.status_group);
+
   return (
     <div className="projects-progress">
       <ul className="projects-progress__list">
-        {Object.entries(projects).map(([projectName, count]) => (
-          <ProjectsProgressItem
-            key={projectName}
-            title={projectName}
-            count={count}
-            maxWidth={maxWidth}
+        {items.map(([projectName, count]) => (
+          <ProjectsProgressItem 
+            key={projectName} 
+            title={projectName} 
+            count={count} 
           />
         ))}
       </ul>

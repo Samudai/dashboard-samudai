@@ -1,8 +1,16 @@
 import ChartIcons from 'ui/SVG/chart';
 
-const ProjectsProgressItem = ({ title, count, maxWidth }: any) => {
+interface ProjectsProgressItemProps {
+  title: string;
+  count: string | number;
+}
+
+const ProjectsProgressItem: React.FC<ProjectsProgressItemProps> = ({
+  title,
+  count,
+}) => {
   return (
-    <li className="projects-progress-item" style={{ maxWidth }}>
+    <li className="projects-progress-item">
       <div className="projects-progress-item__wrapper">
         <div className="projects-progress-item__content">
           <ChartIcons.FavoriteChart className="projects-progress-item__icon" />

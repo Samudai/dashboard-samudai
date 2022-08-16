@@ -6,10 +6,8 @@ import Header from 'components/Header/Header';
 import ProjectCards from 'components/ProjectCards/ProjectCards';
 import ProjectsProgress from 'components/ProjectsProgress/ProjectsProgress';
 import RouteHeader from 'ui/RouteHeader/RouteHeader';
-import LayoutGridIcon from 'ui/SVG/LayoutGridIcon';
-import LayoutRowIcon from 'ui/SVG/LayoutRowIcon';
 import ChartIcons from 'ui/SVG/chart';
-import { countProjectStatuses } from 'utils/comps/project';
+import { getTotalProjectData } from 'utils/comps/project';
 import './Projects.scss';
 
 const Projects = () => {
@@ -31,7 +29,7 @@ const Projects = () => {
             </div>
           </RouteHeader>
           <div className="page-summary__categories">
-            <ProjectsProgress projects={countProjectStatuses(projects)} />
+            <ProjectsProgress statistic={getTotalProjectData(projects)} />
           </div>
           <div className="page-summary__cards">
             <ProjectCards projects={projects.slice(0, 6)} />

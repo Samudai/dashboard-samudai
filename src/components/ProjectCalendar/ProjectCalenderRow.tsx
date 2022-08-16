@@ -8,15 +8,15 @@ const ProjectCalenderRow: React.FC<ProjectCalenderRowProps> = ({
   date,
   placeholder,
 }) => {
-  const isSameDay = date && dayjs(project.startDate).isSame(date, 'day');
+  const isSameDay = date && dayjs(project.start_date).isSame(date, 'day');
 
   if (placeholder || !isSameDay) {
     return <div className="project-calendar-cell__row"></div>;
   }
 
-  const { startDate, endDate } = project;
-  const start = dayjs(startDate);
-  const end = dayjs(endDate);
+  const { start_date, end_date } = project;
+  const start = dayjs(start_date);
+  const end = dayjs(end_date);
   const lastMonth = date.endOf('month');
 
   let cols = Math.abs(end.diff(start, 'day'));

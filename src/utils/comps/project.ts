@@ -1,49 +1,62 @@
-import { Project } from 'store/features/projects/types';
-import { DraggableLocation } from 'react-beautiful-dnd';
+import { IProject, IUser, TaskStatus } from 'types/Project';
+import dayjs from 'dayjs';
 
-export const getProjectStats = (project: Project) => {
-  let members: string[] = [],
-    comments = 0,
-    progress = 0;
-  for (let { status, items } of project.tasks) {
-    for (let task of items) {
-      members.push(...task.members);
-      comments += task.comments;
-    }
-    progress += items.length;
-    if (status === 'Done') {
-      progress = +((items.length / progress) * 100).toFixed(0);
-    }
-  }
-  return { members, comments, progress };
-};
+export const getProjectData = (project: IProject) => {
+  let all_contributors: IUser[] = [];
+  let all_comments: string[] = [];
+  let total_tasks = 0;
+  let progress = 0;
+  let hours = 0;
 
-export const countProjectStatuses = (projects: Project[] = []) => {
-  const result = {
-    'Not Started': 0,
-    'In Work': 0,
-    Review: 0,
-    Done: 0,
+  let status_group = {
+    'To-Do': 0,
+    'In Progress': 0,
+    'On Approval': 0,
+    'Done': 0,
   };
-  for (let { tasks } of projects) {
-    for (let task of tasks) {
-      result[task.status] += task.items.length;
-    }
+
+  for (let { comments, status, contributors } of project.tasks) {
+    all_comments = [...all_comments, ...comments];
+    all_contributors = [...all_contributors, ...contributors];
+    total_tasks++;
+
+    if (status === TaskStatus.NOT_STARTED) status_group['To-Do']++;
+    else if (status === TaskStatus.IN_WORK) status_group['In Progress']++;
+    else if (status === TaskStatus.REVIEW) status_group['On Approval']++;
+    else status_group['Done']++;
   }
-  return result;
+
+  progress = (status_group['Done'] / project.tasks.length) * 100;
+  hours = dayjs().diff(project.start_date, 'h');
+
+  return {
+    all_contributors,
+    all_comments,
+    total_tasks,
+    status_group,
+    progress,
+    hours
+  };
 };
 
-export function replaceCards(
-  project: Project,
-  source: DraggableLocation,
-  destination: DraggableLocation,
-) {
-  project = JSON.parse(JSON.stringify(project));
-  let destGroup = project.tasks.find(tasks => tasks.status === destination.droppableId);
-  let srcGroup = project.tasks.find(tasks => tasks.status === source.droppableId);
-  if(destGroup && srcGroup) {
-    let [element] = srcGroup.items.splice(source.index, 1);
-    destGroup.items.splice(destination.index, 0, element);
+export const getTotalProjectData = (projects: IProject[]) => {
+  const status_group = {
+    'To-Do': 0,
+    'In Progress': 0,
+    'On Approval': 0,
+    'Done': 0,
+  };
+
+  for (let project of projects) {
+    for (let { status } of project.tasks) {
+      if (status === TaskStatus.NOT_STARTED) status_group['To-Do']++;
+      else if (status === TaskStatus.IN_WORK) status_group['In Progress']++;
+      else if (status === TaskStatus.REVIEW) status_group['On Approval']++;
+      else status_group['Done']++;
+    }
   }
-  return project;
-}
+
+  return {
+    status_group,
+  };
+};

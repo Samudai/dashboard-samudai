@@ -1,29 +1,29 @@
-import { useEffect } from 'react';
-import PlusIcon from 'ui/SVG/PlusIcon';
-import BoardCard from 'components/BoardCard/BoardCard';
-import { Project } from 'store/features/projects/types';
-import { scrollToStart } from 'utils/scrollToStart';
-import { DragDropContext, Droppable, DropResult, ResponderProvided } from 'react-beautiful-dnd';
-import { replaceCards } from 'utils/comps/project';
+import { DragDropContext, DropResult, Droppable } from 'react-beautiful-dnd';
+import { IProject } from 'root/@types/Project';
+import { KanbanAPI } from 'root/api/KanbanAPI';
+import { updateItem } from 'store/features/projects/slice';
 import { useTypedDispatch } from 'hooks/useStore';
-import { changeProject } from 'store/features/projects/slice';
+import BoardCard from 'components/BoardCard/BoardCard';
+import PlusIcon from 'ui/SVG/PlusIcon';
 import './Board.scss';
 
 interface BoardProps {
-  project: Project;
+  project: IProject;
 }
 
 const Board: React.FC<BoardProps> = ({ project }) => {
   const dispatch = useTypedDispatch();
-  const width = 100 / project.tasks.length + '%';
+  const list = KanbanAPI.getListItems(project.tasks);
 
-  useEffect(() => {
-    scrollToStart();
-  }, []);
-
-  const onDragEnd = ({ source, destination }: DropResult) => {
-    if (destination) {
-      dispatch(changeProject(replaceCards(project, source, destination)));
+  const onDragEnd = (dropResult: DropResult) => {
+    const newItem = KanbanAPI.insertItem(list, dropResult);
+    if (newItem) {
+      dispatch(
+        updateItem({
+          project_id: project.id,
+          task: newItem,
+        })
+      );
     }
   };
 
@@ -31,38 +31,35 @@ const Board: React.FC<BoardProps> = ({ project }) => {
     <DragDropContext onDragEnd={onDragEnd}>
       <div className="project-board">
         <div className="project-board__container">
-          {project.tasks.map((col) => {
-            return (
-              <Droppable droppableId={col.status} key={col.status}>
-                {(provided) => (
-                  <div
-                    {...provided.droppableProps}
-                    ref={provided.innerRef}
-                    className="project-board__col"
-                    style={{ width }}
-                  >
-                    <header className="project-board__header">
-                      <h4 className="project-board__header-title">{col.status}</h4>
-                      <button className="project-board__header-btn">
-                        <PlusIcon />
-                      </button>
-                    </header>
-                    <div className="project-board__cards">
-                      {col.items.map((item, idx) => (
-                        <BoardCard
-                          className="project-board__cards-item"
-                          item={item}
-                          index={idx}
-                          key={item.id}
-                        />
-                      ))}
-                      {provided.placeholder}
-                    </div>
+          {list.map((col) => (
+            <Droppable droppableId={col.name} key={col.name}>
+              {(provided) => (
+                <div
+                  {...provided.droppableProps}
+                  ref={provided.innerRef}
+                  className="project-board__col"
+                >
+                  <header className="project-board__header">
+                    <h4 className="project-board__header-title">{col.name}</h4>
+                    <button className="project-board__header-btn">
+                      <PlusIcon />
+                    </button>
+                  </header>
+                  <div className="project-board__cards">
+                    {col.items.map((item, idx) => (
+                      <BoardCard
+                        className="project-board__cards-item"
+                        item={item}
+                        index={idx}
+                        key={item.id}
+                      />
+                    ))}
+                    {provided.placeholder}
                   </div>
-                )}
-              </Droppable>
-            );
-          })}
+                </div>
+              )}
+            </Droppable>
+          ))}
         </div>
       </div>
     </DragDropContext>

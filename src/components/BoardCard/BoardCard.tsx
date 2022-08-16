@@ -4,18 +4,18 @@ import DotsIcon from 'ui/SVG/DotsIcon';
 import AttachmentIcon from 'ui/SVG/AttachmentIcon';
 import CommentsIcon from 'ui/SVG/CommentsIcon';
 import Members from 'ui/Members/Members';
-import { Task } from 'store/features/projects/types';
 import './BoardCard.scss';
 import { Draggable } from 'react-beautiful-dnd';
+import { ITask } from 'types/Project';
 
 interface BoardCardProps {
-  item: Task;
+  item: ITask;
   index: number;
   className?: string;
 }
 
 const BoardCard: React.FC<BoardCardProps> = ({ item, index, className }) => {
-  const { name, members, files, comments } = item;
+  const { title, contributors, attachments, comments } = item;
   return (
     <Draggable draggableId={item.id.toString()} index={index} key={item.id}>
       {(provided) => (
@@ -26,19 +26,19 @@ const BoardCard: React.FC<BoardCardProps> = ({ item, index, className }) => {
           className={clsx('board-card', className)}
         >
           <div className="board-card__header">
-            <h5 className="board-card__name">{name}</h5>
+            <h5 className="board-card__name">{title}</h5>
             <button className="board-card__settings">
               <DotsIcon />
             </button>
           </div>
           <div className="board-card__members">
-            <Members users={members} />
+            <Members users={contributors.map(c => c.avatar)} />
           </div>
           <div className="board-card__info">
             <button className="board-card__info-item board-card__info-item_files">
               <AttachmentIcon className="board-card__info-icon" />
               <p className="board-card__info-value">
-                {files} <span>fig</span>
+                {attachments.length} <span>fig</span>
               </p>
             </button>
             <button className="board-card__info-item board-card__info-item_comments">

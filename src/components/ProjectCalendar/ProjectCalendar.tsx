@@ -31,8 +31,8 @@ const ProjectCalendar: React.FC<ProjectCalendarProps> = ({
   };
 
   const currentMonthProjects = projects.filter(
-    ({ startDate, endDate }) =>
-      month.isSame(dayjs(startDate), 'month') && month.isSame(dayjs(endDate), 'month')
+    ({ start_date, end_date }) =>
+      month.isSame(start_date, 'month') && month.isSame(end_date, 'month')
   );
 
   return (

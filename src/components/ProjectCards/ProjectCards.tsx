@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import clsx from 'clsx';
+import { IProject } from 'types/Project';
 import { toggleNewProject } from 'store/features/popup/slice';
 import { useTypedDispatch } from 'hooks/useStore';
 import ProjectCard from 'components/ProjectCard/ProjectCard';
@@ -15,7 +16,11 @@ enum LayoutType {
   ROWS,
 }
 
-const ProjectCards = ({ projects }: { projects: any[] }) => {
+interface ProjectCardsProps {
+  projects: IProject[];
+}
+
+const ProjectCards: React.FC<ProjectCardsProps> = ({ projects }) => {
   const [cardLayout, setCardLayout] = useState<LayoutType>(LayoutType.BLOCKS);
   const [maxView, setMaxView] = useState<number>(3);
   const dispatch = useTypedDispatch();
@@ -32,7 +37,7 @@ const ProjectCards = ({ projects }: { projects: any[] }) => {
     setCardLayout(layout);
   };
 
-  const variant = cardLayout === LayoutType.ROWS ? "row" : "block";
+  const variant = cardLayout === LayoutType.ROWS ? 'row' : 'block';
 
   return (
     <div className="project-cards">
@@ -57,7 +62,7 @@ const ProjectCards = ({ projects }: { projects: any[] }) => {
         </div>
         <div className="project-cards__header-nav">
           <NavLink to="#" className="project-cards__btn-view" onClick={handleShowMore}>
-            <span>{maxView === 3 ? 'View All' : 'Collapse'}</span>
+            <span>{maxView === 3 ? 'View All' : 'Show Less'}</span>
           </NavLink>
           <Button
             className="project-cards__btn-new"
@@ -74,7 +79,7 @@ const ProjectCards = ({ projects }: { projects: any[] }) => {
         </div>
       </header>
       <div className="project-card__body">
-        <ul className={clsx("projects-card__list", `--${variant}`)}>
+        <ul className={clsx('projects-card__list', `--${variant}`)}>
           {projects.slice(0, maxView).map((project, id) => (
             <ProjectCard variant={variant} project={project} key={id} />
           ))}

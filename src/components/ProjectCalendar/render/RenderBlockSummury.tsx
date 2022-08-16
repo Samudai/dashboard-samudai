@@ -3,16 +3,17 @@ import clsx from 'clsx';
 import dayjs from 'dayjs';
 import routes from 'root/router/routes';
 import Members from 'ui/Members/Members';
+import BookIcon from 'ui/SVG/BookIcon';
 import MarkIcon from 'ui/SVG/MarkIcon';
 import TimerIcon from 'ui/SVG/TimerIcon';
-import { getProjectStats } from 'utils/comps/project';
+import { getProjectData } from 'utils/comps/project';
+import { RenderBlockProps } from '../types';
 import './RenderBlockSummury.scss';
-import BookIcon from 'ui/SVG/BookIcon';
 
-const RenderBlockSummury = ({ cols, project, isOver }) => {
+const RenderBlockSummury: React.FC<RenderBlockProps> = ({ cols, project, isOver }) => {
   const width = cols * 100 + '%';
-  const { title, endDate } = project;
-  const { progress, members } = getProjectStats(project);
+  const { title, end_date } = project;
+  const { progress, all_contributors } = getProjectData(project);
   const href = routes.projectsBoard.replace(':id', project.id);
 
   return (
@@ -23,15 +24,15 @@ const RenderBlockSummury = ({ cols, project, isOver }) => {
     >
       <ul className="project-block-sum__list">
         <div className="project-block-sum__col">
-          <Members users={members} hideMore />
+          <Members users={all_contributors.map((c) => c.avatar)} hideMore />
         </div>
         <div className="project-block-sum__col project-block-sum__col_time">
-          <BookIcon className='project-block-sum__book' />
+          <BookIcon className="project-block-sum__book" />
           <div className="project-block-sum__info">
             <h4 className="project-block-sum__title">{title}</h4>
             <p className="project-block-sum__time">
               <TimerIcon />
-              <span>{dayjs(endDate).format('DD MMM')}</span>
+              <span>{dayjs(end_date).format('DD MMM')}</span>
             </p>
           </div>
         </div>
@@ -41,7 +42,7 @@ const RenderBlockSummury = ({ cols, project, isOver }) => {
               <MarkIcon />
             </div>
           ) : (
-            <div className="project-block-sum__progress">{progress}%</div>
+            <div className="project-block-sum__progress">{progress.toFixed(0)}%</div>
           )}
         </div>
       </ul>

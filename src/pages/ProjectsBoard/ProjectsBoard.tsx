@@ -12,7 +12,7 @@ import './ProjectsBoard.scss';
 
 const ProjectsBoard = () => {
   const { id } = useParams();
-  const project = useTypedSelector(selectProjectById(Number(id)));
+  const project = useTypedSelector(selectProjectById(id || ""));
 
   return (
     <div className="page-pb">
