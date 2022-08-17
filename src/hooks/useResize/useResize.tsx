@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { createResizer } from './resizer';
+import { resizer } from './resizer';
 
 export interface ContentSizeType {
   width: number;
@@ -8,20 +8,20 @@ export interface ContentSizeType {
 
 function useResize<E extends HTMLElement>() {
   const elementRef = useRef<E>(null);
+  
   const [contentSize, setContentSize] = useState<ContentSizeType>({
     width: 0,
     height: 0,
   });
 
   useEffect(() => {
-    if (elementRef.current) {
-      let observer = createResizer((data) => {
+    const element = elementRef.current;
+    if (element) {
+      resizer.observe(element, (data) => {
         setContentSize(data);
       });
-      observer.observe(elementRef.current);
-
       return () => {
-        observer.disconnect();
+        resizer.unobserve(element);
       };
     }
   }, [elementRef.current]);

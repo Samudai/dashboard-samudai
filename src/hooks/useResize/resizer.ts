@@ -1,16 +1,56 @@
-export type createResizerArg = (arg: { width: number, height: number }) => void;
+export type createResizerArg = (arg: { width: number; height: number }) => void;
 
-export function createResizer(fn?: createResizerArg): ResizeObserver {
-  const observer = new ResizeObserver(entries => {
-    for(let entry of entries) {
-      if(fn !== undefined) {
+export type HandlerType = ({ width, height }: { width: number; height: number }) => void;
+
+export type HandlerObjectType = {
+  handler: HandlerType;
+  element: HTMLElement;
+};
+
+export const resizer = new class {
+  private handlers: HandlerObjectType[] = [];
+  private resizer: ResizeObserver;
+
+  constructor() {
+    this.resizer = new ResizeObserver((entries) => {
+      for (let entry of entries) {
         let data = entry.borderBoxSize[0];
-        fn({
-          width: data.inlineSize,
-          height: data.blockSize
-        });
+        let target = entry.target;
+        let objHandler = this.handlers.find((obj) => obj.element === target);
+        
+        if (!objHandler) return;
+
+        objHandler.handler({ width: data.inlineSize, height: data.blockSize });
+      }
+    });
+
+    setInterval(() => console.table(this.handlers), 10000)
+  }
+
+  get observer () {
+    return this.resizer;
+  }
+
+  observe(element: HTMLElement, handler: HandlerType) {
+    this.handlers.push({ element, handler });
+    this.resizer.observe(element);
+
+    return true;
+  }
+
+  unobserve(element: HTMLElement) {
+    for(let i = 0; i < this.handlers.length; i++) {
+      let objHandler = this.handlers[i];
+      if(objHandler.element === element) {
+        this.resizer.unobserve(objHandler.element);
+        this.handlers.splice(i, 1);
+        return true;
       }
     }
-  })
-  return observer;
-}
+    return false;
+  }
+
+  destroy() {
+    this.resizer.disconnect();  
+  }
+}();
