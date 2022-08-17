@@ -1,12 +1,13 @@
 import React from 'react';
 import clsx from 'clsx';
 import { IProject, ProjectVisibilty } from 'types/Project';
+import { ProjectAPI } from 'root/api/ProjectAPI';
 import ProgressBar from 'ui/Progress/Progress';
 import BookIcon from 'ui/SVG/BookIcon';
 import LockIcon from 'ui/SVG/LockIcon';
 import PenIcon from 'ui/SVG/PenIcon';
-import { getProjectData } from 'utils/comps/project';
 import './ProjectCard.scss';
+import TextOverflow from 'ui/TextOverflow/TextOverflow';
 
 interface ProjectCardProps {
   className?: string;
@@ -21,7 +22,9 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   variant = 'block',
   visibility = ProjectVisibilty.PUBLIC,
 }) => {
-  const { hours, all_contributors, progress } = getProjectData(project);
+  const contributors = ProjectAPI.getContributorsAll(project);
+  const progress = ProjectAPI.getProgress(project);
+  const hours = ProjectAPI.getHours(project);
 
   const isPrivate = visibility === ProjectVisibilty.MEMBER;
 
@@ -40,7 +43,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
           <div className="project-card__header">
             <div className="project-card__header-left">
               <BookIcon className="project-card__header-icon" />
-              <h4 className="project-card__header-name">{project.title}</h4>
+              <TextOverflow className="project-card__header-name">{project.title}</TextOverflow>
             </div>
             <button className="project-card__btn">
               <PenIcon />
@@ -52,7 +55,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
           <li className={clsx('project-card__info-item --item-task --active')}>
             <h5 className="project-card__info-name">Task</h5>
             <p className="project-card__info-value">
-              <span>{all_contributors.length}</span>
+              <span>{contributors.length}</span>
             </p>
           </li>
           <li className="project-card__info-item --item-hours">

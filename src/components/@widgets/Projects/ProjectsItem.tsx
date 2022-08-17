@@ -1,20 +1,17 @@
 import React from 'react';
 import dayjs from 'dayjs';
 import { IProject } from 'root/@types/Project';
+import { ProjectAPI } from 'root/api/ProjectAPI';
 import Progress from 'ui/Progress/Progress';
 import RoundBorder from 'ui/RoundBorder/RoundBorder';
-import { getProjectData } from 'utils/comps/project';
 
 const ProjectsItem: React.FC<{ project: IProject }> = ({ project }) => {
-  const { progress } = getProjectData(project);
+  const progress = ProjectAPI.getProgress(project);
 
   const startDate = dayjs(project.start_date).format('MMM D, YYYY');
   const endDate = dayjs(project.end_date).format('MMM D, YYYY');
 
-  console.log(
-    startDate, project.start_date,
-    endDate, project.end_date
-  )
+  console.log(startDate, project.start_date, endDate, project.end_date);
 
   return (
     <li className="projects-item">

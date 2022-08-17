@@ -65,3 +65,20 @@
   display: flex;
   align-items: center;
 }
+// Switch
+.page-dao-view__switch {
+  align-items: center;
+  display: flex;
+  margin-left: 24px;
+
+  p {
+    color: #f9f9f9;
+    font: 400 14px/1.25 Lato,sans-serif
+  }
+
+  .switch {
+    font-size: 11.7px;
+    margin-left: 8px
+  }
+  
+}

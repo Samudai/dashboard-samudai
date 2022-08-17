@@ -1,7 +1,7 @@
 import { selectProjects } from 'store/features/projects/slice';
 import { useTypedSelector } from 'hooks/useStore';
 import Block from 'components/Block/Block';
-import ProfileProjects from 'components/ProfileProjects/ProfileProjects';
+import ProjectList from 'components/ProjectList/ProjectList';
 import './ActiveProjects.scss';
 
 const ActiveProjects: React.FC = () => {
@@ -13,7 +13,7 @@ const ActiveProjects: React.FC = () => {
         <Block.Title>Active Projects</Block.Title>
       </Block.Header>
       <Block.Scrollable className="active-projects__scrollable">
-        <ProfileProjects
+        <ProjectList
           className="active-projects__projects"
           projects={data.filter((project) => !project.is_complete)}
         />

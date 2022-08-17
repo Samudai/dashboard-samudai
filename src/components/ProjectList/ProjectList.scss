@@ -1,10 +1,10 @@
 @import 'styles/mixins.scss';
 @import 'styles/vars.scss';
 
-.profile-projects {
+.project-list {
   margin-top: -12px;
 }
-.profile-projects__list {
+.project-list__list {
   max-height: 440px;
   overflow: hidden auto;
   padding-right: 42px;
@@ -13,6 +13,6 @@
     margin: 12px 0;
   }
 }
-.profile-projects__item {
+.project-list__item {
   padding: 12px 0;
 }

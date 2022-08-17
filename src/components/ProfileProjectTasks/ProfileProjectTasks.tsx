@@ -8,9 +8,9 @@ import CalendarIcon from 'ui/SVG/CalendarIcon';
 import PenIcon from 'ui/SVG/PenIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import Select from 'ui/Select/Select';
-import './ProjectTasks.scss';
+import './ProfileProjectTasks.scss';
 
-interface ProjectTasksProps {
+interface ProfileProjectTasksProps {
   project: IProject;
 }
 
@@ -30,7 +30,7 @@ const calendarVariants: CalendarVariant[] = [
   },
 ];
 
-const ProjectTasks: React.FC<ProjectTasksProps> = ({ project }) => {
+const ProfileProjectTasks: React.FC<ProfileProjectTasksProps> = ({ project }) => {
   const [variant, setVariant] = useState<CalendarVariant>(calendarVariants[0]);
 
   const handleClickType = (item: CalendarVariant) => {
@@ -70,4 +70,4 @@ const ProjectTasks: React.FC<ProjectTasksProps> = ({ project }) => {
   );
 };
 
-export default ProjectTasks;
+export default ProfileProjectTasks;

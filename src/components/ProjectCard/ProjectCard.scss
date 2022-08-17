@@ -20,6 +20,7 @@
 .project-card__header-left {
   display: flex;
   align-items: center;
+  flex-grow: 1;
 }
 .project-card__header-icon {
   width: 24px;
@@ -33,6 +34,7 @@
   margin-left: 8px;
   font: 600 18px/1 $lato;
   color: #fff;
+  background-color: $clr-black-main;
 
   &.--no-mg {
     margin-left: 0;
@@ -53,6 +55,7 @@
   margin-left: 15px;
   max-width: 24px;
   width: 100%;
+  flex-shrink: 0;
 
   svg {
     width: 100%;

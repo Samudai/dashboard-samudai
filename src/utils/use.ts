@@ -1,5 +1,5 @@
-export function css(
-  element: HTMLElement,
+export function css<T extends HTMLElement>(
+  element: T,
   styles: Partial<CSSStyleDeclaration>
 ) {
   Object.assign(element.style, styles);

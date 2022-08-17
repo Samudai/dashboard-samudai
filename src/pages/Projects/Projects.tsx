@@ -1,3 +1,4 @@
+import { ProjectAPI } from 'root/api/ProjectAPI';
 import { selectProjects } from 'store/features/projects/slice';
 import { useTypedSelector } from 'hooks/useStore';
 import NewProject from 'components/@popups/NewProject/NewProject';
@@ -7,7 +8,6 @@ import ProjectCards from 'components/ProjectCards/ProjectCards';
 import ProjectsProgress from 'components/ProjectsProgress/ProjectsProgress';
 import RouteHeader from 'ui/RouteHeader/RouteHeader';
 import ChartIcons from 'ui/SVG/chart';
-import { getTotalProjectData } from 'utils/comps/project';
 import './Projects.scss';
 
 const Projects = () => {
@@ -29,7 +29,7 @@ const Projects = () => {
             </div>
           </RouteHeader>
           <div className="page-summary__categories">
-            <ProjectsProgress statistic={getTotalProjectData(projects)} />
+            <ProjectsProgress statistic={ProjectAPI.countStatusesAll(projects)} />
           </div>
           <div className="page-summary__cards">
             <ProjectCards projects={projects.slice(0, 6)} />

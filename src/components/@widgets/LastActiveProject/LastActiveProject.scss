@@ -1,0 +1,24 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+.block.last-active-project {
+  background: none;
+  border: none;
+}
+.last-active-project__header {}
+.last-active-project__title {}
+.last-active-project__content {
+  margin-top: 24px;
+  display: flex;
+}
+.last-active-project__card {
+  max-width: 252px;
+  width: 100%;
+  
+  .project-card__info-item.--item-progress {
+    display: none;
+  }
+
+  .project-card__header-name {
+  }
+}

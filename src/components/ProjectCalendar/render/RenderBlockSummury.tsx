@@ -1,19 +1,21 @@
 import { NavLink } from 'react-router-dom';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
+import { ProjectAPI } from 'root/api/ProjectAPI';
 import routes from 'root/router/routes';
 import Members from 'ui/Members/Members';
 import BookIcon from 'ui/SVG/BookIcon';
 import MarkIcon from 'ui/SVG/MarkIcon';
 import TimerIcon from 'ui/SVG/TimerIcon';
-import { getProjectData } from 'utils/comps/project';
 import { RenderBlockProps } from '../types';
 import './RenderBlockSummury.scss';
+import TextOverflow from 'ui/TextOverflow/TextOverflow';
 
 const RenderBlockSummury: React.FC<RenderBlockProps> = ({ cols, project, isOver }) => {
   const width = cols * 100 + '%';
   const { title, end_date } = project;
-  const { progress, all_contributors } = getProjectData(project);
+  const progress = ProjectAPI.getProgress(project);
+  const contributors = ProjectAPI.getContributorsAll(project);
   const href = routes.projectsBoard.replace(':id', project.id);
 
   return (
@@ -24,12 +26,13 @@ const RenderBlockSummury: React.FC<RenderBlockProps> = ({ cols, project, isOver 
     >
       <ul className="project-block-sum__list">
         <div className="project-block-sum__col">
-          <Members users={all_contributors.map((c) => c.avatar)} hideMore />
+          <Members users={contributors.map((c) => c.avatar)} hideMore />
         </div>
         <div className="project-block-sum__col project-block-sum__col_time">
           <BookIcon className="project-block-sum__book" />
           <div className="project-block-sum__info">
-            <h4 className="project-block-sum__title">{title}</h4>
+            {/* <h4 className="project-block-sum__title">{title}</h4> */}
+            <TextOverflow className="project-block-sum__title">{title}</TextOverflow>
             <p className="project-block-sum__time">
               <TimerIcon />
               <span>{dayjs(end_date).format('DD MMM')}</span>

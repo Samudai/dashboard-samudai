@@ -1,0 +1,75 @@
+import dayjs from 'dayjs';
+import { IProject, ITask, TaskStatus } from 'types/Project';
+import { TypeOf } from 'types/index';
+
+const createStatuses = (): Record<TaskStatus, number> => {
+  return {
+    [TaskStatus.NOT_STARTED]: 0,
+    [TaskStatus.IN_WORK]: 0,
+    [TaskStatus.REVIEW]: 0,
+    [TaskStatus.DONE]: 0,
+  };
+};
+
+export class ProjectAPI {
+  /* 
+    GETTERS
+  */
+
+  // Sort all tasks by status and count.
+  static countStatusesAll(projects: IProject[]) {
+    const statuses = createStatuses();
+
+    for (let project of projects) {
+      for (let { status } of project.tasks) {
+        if (status in statuses) {
+          statuses[status]++;
+        }
+      }
+    }
+
+    return statuses;
+  }
+
+  // Get hours
+  static getHours(project: IProject) {
+    return dayjs().diff(project.start_date, 'h');
+  }
+
+  // Get project progress
+  static getProgress(project: IProject) {
+    let tasks_length = project.tasks.length;
+    let done_length = project.tasks.reduce(
+      (sum, task) => (task.status === TaskStatus.DONE ? sum + 1 : sum),
+      0
+    );
+
+    return (done_length * 100) / tasks_length;
+  }
+
+  // Concat all comments
+  static getCommentsAll(project: IProject) {
+    let comments: TypeOf<ITask, 'comments'> = [];
+
+    for (let task of project.tasks) {
+      comments = [...comments, ...task.comments];
+    }
+
+    return comments;
+  }
+
+  // Concat all contributors
+  static getContributorsAll(project: IProject) {
+    let contributors: TypeOf<ITask, 'contributors'> = [];
+
+    for (let task of project.tasks) {
+      contributors = [...contributors, ...task.contributors];
+    }
+
+    return contributors;
+  }
+
+  static countTasks(projects: IProject[]) {
+    return projects.reduce((len, project) => len + project.tasks.length, 0);
+  }
+}

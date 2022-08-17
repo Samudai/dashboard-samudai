@@ -1,19 +1,19 @@
 import { IProject } from 'types/Project';
 import ProjectCard from 'components/ProjectCard/ProjectCard';
-import './ProfileProjects.scss';
+import './ProjectList.scss';
 import clsx from 'clsx';
 
-interface ProfileProjectsProps {
+interface ProjectListProps {
   projects: IProject[];
   className?: string;
 }
 
-const ProfileProjects: React.FC<ProfileProjectsProps> = ({ projects, className }) => {
+const ProjectList: React.FC<ProjectListProps> = ({ projects, className }) => {
   return (
-    <div className={clsx("profile-projects", className)}>
-      <ul className="profile-projects__list orange-scrollbar">
+    <div className={clsx("project-list", className)}>
+      <ul className="project-list__list orange-scrollbar">
         {projects.map((project) => (
-          <div className="profile-projects__item">
+          <div className="project-list__item">
             <ProjectCard
               key={project.id}
               project={project}
@@ -26,4 +26,4 @@ const ProfileProjects: React.FC<ProfileProjectsProps> = ({ projects, className }
   );
 };
 
-export default ProfileProjects;
+export default ProjectList;

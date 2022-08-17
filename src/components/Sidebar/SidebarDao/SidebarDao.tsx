@@ -1,14 +1,14 @@
 import { useRef, useState } from 'react';
 import clsx from 'clsx';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
-import SelectBody from 'ui/SelectBody/SelectBody';
+import Select from 'ui/Select/Select';
 import data, { DAOType } from './data';
 import './SidebarDao.scss';
 
 const SidebarDao: React.FC = () => {
   const [activeSelect, setActiveSelect] = useState<boolean>(false);
-  const buttonRef = useRef<HTMLButtonElement>(null);
   const [activeDAO, setActiveDAO] = useState<DAOType>(data[0]);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   const handleToggleSelect = () => {
     setActiveSelect(!activeSelect);
@@ -36,18 +36,13 @@ const SidebarDao: React.FC = () => {
           <ArrowLeftIcon />
         </div>
       </button>
-      <SelectBody
+      <Select.List
         className="sidebar-dao__select"
         active={activeSelect}
-        onClickOut={handleClickOut}
-        beforeEnd={
-          <div className="sidebar-dao__select-arrow-mobile" onClick={handleToggleSelect}>
-            <ArrowLeftIcon />
-          </div>
-        }
+        onClickOutside={handleClickOut}
       >
         {data.map((dao) => (
-          <SelectBody.Item
+          <Select.Item
             className={clsx('sidebar-dao__select-item', {
               active: dao.id === activeDAO.id,
             })}
@@ -56,9 +51,14 @@ const SidebarDao: React.FC = () => {
           >
             <div className="sidebar-dao__btn-icon">D</div>
             <p className="sidebar-dao__btn-name">{dao.name}</p>
-          </SelectBody.Item>
+          </Select.Item>
         ))}
-      </SelectBody>
+        <Select.After className="sidebar-dao__select-after">
+          <div className="sidebar-dao__select-arrow-mobile" onClick={handleToggleSelect}>
+            <ArrowLeftIcon />
+          </div>
+        </Select.After>
+      </Select.List>
     </div>
   );
 };

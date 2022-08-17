@@ -37,6 +37,7 @@
     max-width: 100%;
     display: flex;
     align-items: center;
+    flex-grow: 1;
   }
   &_progress {
     padding-left: 10px;
@@ -57,15 +58,15 @@
 }
 .project-block-sum__info {
   margin-left: 14px;
+  flex-grow: 1;
 }
 .project-block-sum__title {
   font: 600 18px/1 $lato;
   color: $clr-white;
   white-space: nowrap;
-  overflow: hidden;
   max-width: 100%;
   width: 100%;
-  text-overflow: ellipsis;;
+  background: $clr-black;
 }
 .project-block-sum__time {
   margin-top: 10px;

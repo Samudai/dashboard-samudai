@@ -1,0 +1,14 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+.profile-project-info {
+  margin-top: 58px;
+  display: flex;
+}
+.profile-project-info__left {
+  flex-grow: 1;
+}
+.profile-project-info__right {
+  max-width: 365px;
+  width: 100%;
+}
