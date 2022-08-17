@@ -1,4 +1,5 @@
 import clsx from 'clsx';
+import React from 'react';
 import './Input.scss';
 
 interface InputProps {
@@ -9,15 +10,15 @@ interface InputProps {
   controls?: JSX.Element;
 }
 
-const Input: React.FC<InputProps> = ({
+const Input = React.forwardRef<HTMLDivElement, InputProps>(({
   title,
   value,
   className,
   inputProps,
   controls,
-}) => {
+}, ref) => {
   return (
-    <div className={clsx('ui-input', className)}>
+    <div ref={ref} className={clsx('ui-input', className)}>
       {title && <h5 className="ui-input__title">{title}</h5>}
       <div className="ui-input__field">
         <input
@@ -30,6 +31,6 @@ const Input: React.FC<InputProps> = ({
       </div>
     </div>
   );
-};
+});
 
 export default Input;

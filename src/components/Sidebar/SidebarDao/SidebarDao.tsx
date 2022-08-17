@@ -5,23 +5,22 @@ import SelectBody from 'ui/SelectBody/SelectBody';
 import data, { DAOType } from './data';
 import './SidebarDao.scss';
 
-
 const SidebarDao: React.FC = () => {
   const [activeSelect, setActiveSelect] = useState<boolean>(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const [activeDAO, setActiveDAO] = useState<DAOType>(data[0]);
 
-  const onToggleSelect = () => {
+  const handleToggleSelect = () => {
     setActiveSelect(!activeSelect);
   };
 
-  const onClickOut = (e: MouseEvent) => {
-    if(buttonRef.current && !e.composedPath().includes(buttonRef.current)) {
+  const handleClickOut = (e: MouseEvent) => {
+    if (buttonRef.current && !e.composedPath().includes(buttonRef.current)) {
       setActiveSelect(false);
     }
-  }
+  };
 
-  const onChangeDao = (dao: DAOType) => {
+  const handleChangeDao = (dao: DAOType) => {
     if (dao.id !== activeDAO.id) {
       setActiveDAO(dao);
       setActiveSelect(false);
@@ -30,11 +29,7 @@ const SidebarDao: React.FC = () => {
 
   return (
     <div className={clsx('sidebar-dao', { active: activeSelect })}>
-      <button
-        className="sidebar-dao__btn"
-        ref={buttonRef}
-        onClick={onToggleSelect}
-      >
+      <button className="sidebar-dao__btn" ref={buttonRef} onClick={handleToggleSelect}>
         <div className="sidebar-dao__btn-icon">D</div>
         <p className="sidebar-dao__btn-name">{activeDAO.name}</p>
         <div className="sidebar-dao__btn-arrow">
@@ -44,12 +39,9 @@ const SidebarDao: React.FC = () => {
       <SelectBody
         className="sidebar-dao__select"
         active={activeSelect}
-        onClickOut={onClickOut}
+        onClickOut={handleClickOut}
         beforeEnd={
-          <div
-            className="sidebar-dao__select-arrow-mobile"
-            onClick={onToggleSelect}
-          >
+          <div className="sidebar-dao__select-arrow-mobile" onClick={handleToggleSelect}>
             <ArrowLeftIcon />
           </div>
         }
@@ -60,7 +52,7 @@ const SidebarDao: React.FC = () => {
               active: dao.id === activeDAO.id,
             })}
             key={dao.id}
-            onClick={() => onChangeDao(dao)}
+            onClick={() => handleChangeDao(dao)}
           >
             <div className="sidebar-dao__btn-icon">D</div>
             <p className="sidebar-dao__btn-name">{dao.name}</p>

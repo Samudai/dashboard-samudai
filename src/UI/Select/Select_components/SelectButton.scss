@@ -20,13 +20,10 @@
 .ui-select-button__arrow {
   flex-shrink: 0;
   width: 18px;
-  height: 18px;
   transition: transform .15s ease-in;
 
   svg {
-    max-width: 9px;
     width: 100%;
-    transform: rotate(-90deg);
     .svg-stroke {
       stroke: $clr-gray-dark;
     }

@@ -1,16 +1,16 @@
-import useDelayedSearch from "hooks/useDelayedSearch";
-import { useTypedDispatch } from "hooks/useStore";
-import { useState } from "react";
-import { toggleProjectInvite } from "store/features/popup/slice";
-import Button from "ui/Button/Button";
-import Checkbox from "ui/Checkbox/Checkbox";
-import Highlighter from "ui/Highlighter/Highlighter";
-import Input from "ui/Search/Input";
-import SelectBody from "ui/SelectBody/SelectBody";
-import { includeValue } from "utils/use";
-import Popup from "../components/Popup/Popup";
-import PopupTitle from "../components/PopupTitle/PopupTitle";
-import data from "./data";
+import { useState } from 'react';
+import Popup from '../components/Popup/Popup';
+import PopupTitle from '../components/PopupTitle/PopupTitle';
+import { toggleProjectInvite } from 'store/features/popup/slice';
+import useDelayedSearch from 'hooks/useDelayedSearch';
+import { useTypedDispatch } from 'hooks/useStore';
+import Button from 'ui/Button/Button';
+import Checkbox from 'ui/Checkbox/Checkbox';
+import Highlighter from 'ui/Highlighter/Highlighter';
+import Input from 'ui/Search/Input';
+import Select from 'ui/Select/Select';
+import { includeValue } from 'utils/use';
+import data from './data';
 
 interface iUser {
   name: string;
@@ -24,11 +24,11 @@ const ProjectInvitePopup: React.FC = (props) => {
   const [inviteList, setInviteList] = useState<iUser[]>([]);
   const delayedSearch = useDelayedSearch<string>(searchCandidats, 200);
 
-  function searchCandidats (value: string) {
-    const cands = data.filter(u => includeValue(u.name, value));
+  function searchCandidats(value: string) {
+    const cands = data.filter((u) => includeValue(u.name, value));
     setCandidats(cands);
-    if(cands.length > 0) setActiveSelect(true);
-  };
+    if (cands.length > 0) setActiveSelect(true);
+  }
 
   const onClosePopup = () => {
     dispatch(toggleProjectInvite(false));
@@ -69,14 +69,14 @@ const ProjectInvitePopup: React.FC = (props) => {
             onChange,
           }}
         />
-        <SelectBody
+        <Select.List
           className="project-invite__select"
           active={activeSelect && candidats.length > 0}
           maxShow={3}
-          onClickOut={onHideSelect}
+          onClickOutside={onHideSelect}
         >
           {candidats.map((user, id) => (
-            <SelectBody.Item
+            <Select.Item
               key={id}
               className="project-invite__select-item"
               onClick={() => onInvite(user)}
@@ -87,10 +87,7 @@ const ProjectInvitePopup: React.FC = (props) => {
                     <img src={user.img} alt="img" />
                   </div>
                   <p className="project-invite__select-name">
-                    <Highlighter 
-                      search={value}
-                      text={user.name}
-                    />
+                    <Highlighter search={value} text={user.name} />
                   </p>
                 </div>
                 <Checkbox
@@ -101,9 +98,9 @@ const ProjectInvitePopup: React.FC = (props) => {
                   variant="outlined"
                 />
               </div>
-            </SelectBody.Item>
+            </Select.Item>
           ))}
-        </SelectBody>
+        </Select.List>
       </div>
       <Button className="project-invite__btn" onClick={onSubmit}>
         <span>Invite</span>

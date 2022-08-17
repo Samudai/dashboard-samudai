@@ -35,6 +35,10 @@
 .project-invite__select {
   margin-top: 5px;
   padding: 0;
+  position: relative;
+  left: auto;
+  top: auto;
+  border-radius: 0;
 }
 // Item
 .project-invite__select-item {

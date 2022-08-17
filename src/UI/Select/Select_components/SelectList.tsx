@@ -1,14 +1,15 @@
 import React, { useEffect, useRef } from 'react';
 import { CSSTransition } from 'react-transition-group';
 import clsx from 'clsx';
+import { ReactChildType } from 'types/index';
 import { useResize } from 'hooks/useResize';
+import After from './SelectAfter';
 import Item from './SelectItem';
 import './SelectList.scss';
 
 interface SelectListProps {
   className?: string;
   maxShow?: number;
-  beforeEnd?: JSX.Element;
   active?: boolean;
   children: React.ReactNode;
   closeClickItem?: boolean;
@@ -22,7 +23,6 @@ const SelectList: React.FC<SelectListProps> = ({
   className,
   maxShow,
   active,
-  beforeEnd,
   children,
   onClickOutside,
   closeClickItem,
@@ -39,10 +39,10 @@ const SelectList: React.FC<SelectListProps> = ({
     }
   };
 
-  const handleClickButton = (handler?: onClickItemType) => {
+  const handleClickButton = (handler?: onClickItemType, disabled?: boolean) => {
     return (e: React.MouseEvent<HTMLLIElement>) => {
       if (handler) handler(e);
-      if (closeClickItem && onCloseList) onCloseList();
+      if (closeClickItem && onCloseList && !disabled) onCloseList();
     };
   };
 
@@ -62,12 +62,22 @@ const SelectList: React.FC<SelectListProps> = ({
     }
   });
 
+  let after: ReactChildType | null = null;
+
   const items = React.Children.map(children, (child) => {
     if (!React.isValidElement(child)) return null;
-    if (child.type === Item)
+
+    if (child.type === After) {
+      after = child;
+      return null;
+    }
+
+    if (child.type === Item) {
       return React.cloneElement(child, {
-        onClick: handleClickButton(child.props.onClick),
+        onClick: handleClickButton(child.props.onClick, child.props.disabled),
       });
+    }
+
     return null;
   });
 
@@ -83,7 +93,7 @@ const SelectList: React.FC<SelectListProps> = ({
         <ul className="ui-select-list__list" ref={elementRef}>
           {items}
         </ul>
-        {beforeEnd}
+        {after}
       </div>
     </CSSTransition>
   );

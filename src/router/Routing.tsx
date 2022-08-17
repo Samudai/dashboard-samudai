@@ -41,7 +41,7 @@ const Routing = () => {
         <Route path={routes.login} element={<Login />} />
       )}
       <Route path="dev-modals" element={<DevModals />} />
-      <Route path="*" element={<Navigate to={routes.dao} />} />
+      <Route path="*" element={<Navigate to={routes.dao.replace(':id', '1')} />} />
     </Routes>
   );
 };

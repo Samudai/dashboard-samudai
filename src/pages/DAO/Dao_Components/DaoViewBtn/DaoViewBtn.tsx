@@ -11,82 +11,72 @@ import { selectPopups, toggleDeleteView } from 'store/features/popup/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import CloseButton from 'ui/CloseButton/CloseButton';
 import Radio from 'ui/Radio/Radio';
-import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
-import SelectBody from 'ui/SelectBody/SelectBody';
+import Select from 'ui/Select/Select';
 import './DaoViewBtn.scss';
 
 const DaoViewBtn: React.FC = () => {
+  const selectRef = useRef<HTMLDivElement>(null);
   const [activeSelect, setActiveSelect] = useState<boolean>(false);
-  const buttonRef = useRef<HTMLButtonElement>(null);
   const { id, name } = useTypedSelector(selectDaoViewActive);
   const { deleteView } = useTypedSelector(selectPopups);
   const views = useTypedSelector(selectDaoViews);
   const dispatch = useTypedDispatch();
 
-  const onToggleSelect = () => {
-    setActiveSelect(!activeSelect);
-  };
-
-  const onClickOut = (e: MouseEvent) => {
-    if (deleteView.active) return;
-    if (buttonRef.current && e.composedPath().includes(buttonRef.current)) return;
-    setActiveSelect(false);
-  };
-
-  const onCreateView = () => {
+  const handleCreateView = () => {
     dispatch(addView());
   };
 
-  const onChangeView = (viewId: number) => {
+  const handleChangeView = (viewId: number) => {
     if (viewId !== id) {
       dispatch(changeActiveView(viewId));
-      onToggleSelect();
     }
   };
 
-  const onRemoveView = (view: IView) => {
-    dispatch(
-      toggleDeleteView({
-        active: true,
-        view,
-      })
-    );
+  const handleRemoveView = (view: IView) => {
+    dispatch(toggleDeleteView({ active: true, view }));
+  };
+
+  const handleToggleSelect = () => {
+    setActiveSelect(!activeSelect);
+  };
+
+  const handleCloseOutside = (e: MouseEvent) => {
+    if (deleteView.active) return;
+    const selectEl = selectRef.current;
+    if (selectEl && !e.composedPath().includes(selectEl)) {
+      setActiveSelect(false);
+    }
   };
 
   return (
-    <div className="page-dao-view__views">
-      <button
-        ref={buttonRef}
-        className={clsx('page-dao-view__btn', { active: activeSelect })}
-        onClick={onToggleSelect}
+    <div
+      className={clsx('page-dao-view__select', activeSelect && 'active')}
+      ref={selectRef}
+    >
+      <Select.Button
+        className="page-dao-view__select-btn"
+        onClick={handleToggleSelect}
+        arrow
       >
         <span>{name}</span>
-        <div className="page-dao-view__arrow">
-          <ArrowLeftIcon />
-        </div>
-      </button>
-      <SelectBody
-        className="page-dao-view__select"
+      </Select.Button>
+      <Select.List
+        className="page-dao-view__select-list"
         active={activeSelect}
-        onClickOut={onClickOut}
-        beforeEnd={
-          <button className="page-dao-view__create-view" onClick={onCreateView}>
-            <PlusIcon />
-            <span>Create</span>
-          </button>
-        }
+        onClickOutside={handleCloseOutside}
       >
         {views.map((view) => {
           const active = view.id === id;
+
           return (
-            <SelectBody.Item
+            <Select.Item
               className={clsx('page-dao-view__select-item', { active })}
               key={view.id}
             >
               <div
                 className="page-dao-view__select-item-content"
-                onClick={() => onChangeView(view.id)}
+                onClick={() => handleChangeView(view.id)}
               >
                 <Radio value={view.id} checked={active} />
                 <span>{view.name}</span>
@@ -94,13 +84,19 @@ const DaoViewBtn: React.FC = () => {
               {!active && (
                 <CloseButton
                   className="page-dao-view__select-remove"
-                  onClick={() => onRemoveView(view)}
+                  onClick={() => handleRemoveView(view)}
                 />
               )}
-            </SelectBody.Item>
+            </Select.Item>
           );
         })}
-      </SelectBody>
+        <Select.After className="page-dao-view__after">
+          <button className="page-dao-view__create-view" onClick={handleCreateView}>
+            <PlusIcon />
+            <span>Create</span>
+          </button>
+        </Select.After>
+      </Select.List>
     </div>
   );
 };
