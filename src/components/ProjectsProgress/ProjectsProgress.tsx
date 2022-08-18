@@ -5,7 +5,7 @@ import ProjectsProgressItem from './ProjectsProgressItem';
 import './ProjectsProgress.scss';
 
 interface ProjectsProgressProps {
-  statistic: ReturnType<typeof ProjectAPI.countStatusesAll>;
+  statistic: ReturnType<typeof ProjectAPI.countStatusAll>;
 }
 
 const replaceName = (status: string) => {

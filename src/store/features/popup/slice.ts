@@ -22,7 +22,8 @@ export const {
   toggleDeleteView,
   toggleProposalsPopup,
   toggleAddProvider,
-  toggleAddWallet
+  toggleAddWallet,
+  toggleEventInfo
 } = popupSlice.actions;
 
 export default popupSlice.reducer;

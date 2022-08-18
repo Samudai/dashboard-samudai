@@ -13,7 +13,7 @@ const ProjectList: React.FC<ProjectListProps> = ({ projects, className }) => {
     <div className={clsx("project-list", className)}>
       <ul className="project-list__list orange-scrollbar">
         {projects.map((project) => (
-          <div className="project-list__item">
+          <div className="project-list__item" key={project.id}>
             <ProjectCard
               key={project.id}
               project={project}

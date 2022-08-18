@@ -17,7 +17,7 @@ import PopupTitle from '../components/PopupTitle/PopupTitle';
 const CreateEditPopup: React.FC = (props) => {
   const [popupData, setPopupData] = useState<CreateEditEventType | null>(null);
   const popup = useTypedSelector(selectCEEvent);
-  const [formData, setFormData] = useState<IEvent>({
+  const [formData, setFormData] = useState<any>({
     id: Date.now(),
     location: popup.data?.location || '',
     time: popup.data?.time || '02:00 PM',
@@ -48,13 +48,13 @@ const CreateEditPopup: React.FC = (props) => {
   };
 
   const onChangeLocation = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData((prev) => ({ ...prev, location: e.target.value }));
+    setFormData((prev: any) => ({ ...prev, location: e.target.value }));
   };
   const onChangeTitle = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData((prev) => ({ ...prev, title: e.target.value }));
+    setFormData((prev: any) => ({ ...prev, title: e.target.value }));
   };
   const onChangeTime = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData((prev) => ({ ...prev, time: e.target.value }));
+    setFormData((prev: any) => ({ ...prev, time: e.target.value }));
   };
 
   useEffect(() => {

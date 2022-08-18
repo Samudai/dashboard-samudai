@@ -9,8 +9,4 @@ export type DeleteViewType = {
   view: null;
 }
 
-export type CreateEditEventType = {
-  type: 'create' | 'edit' | null;
-  data: IEvent | null;
-  active: boolean;
-}
+export type CreateEditEventType = any

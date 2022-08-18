@@ -29,7 +29,7 @@ const Projects = () => {
             </div>
           </RouteHeader>
           <div className="page-summary__categories">
-            <ProjectsProgress statistic={ProjectAPI.countStatusesAll(projects)} />
+            <ProjectsProgress statistic={ProjectAPI.countStatusAll(projects)} />
           </div>
           <div className="page-summary__cards">
             <ProjectCards projects={projects.slice(0, 6)} />

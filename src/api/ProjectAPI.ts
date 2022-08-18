@@ -17,7 +17,7 @@ export class ProjectAPI {
   */
 
   // Sort all tasks by status and count.
-  static countStatusesAll(projects: IProject[]) {
+  static countStatusAll(projects: IProject[]) {
     const statuses = createStatuses();
 
     for (let project of projects) {
@@ -26,6 +26,16 @@ export class ProjectAPI {
           statuses[status]++;
         }
       }
+    }
+
+    return statuses;
+  }
+
+  static countStatus(project: IProject) {
+    const statuses = createStatuses();
+
+    for (let { status } of project.tasks) {
+      statuses[status]++;
     }
 
     return statuses;

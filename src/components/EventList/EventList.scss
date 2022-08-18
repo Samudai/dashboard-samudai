@@ -1,0 +1,33 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+.block.event-list {
+  background: none;;
+  border-radius: 0;
+}
+.event-list__content {
+}
+.event-list__list {
+  max-height: 300px;
+  overflow: hidden auto;
+
+  &.--pd {
+    padding-right: 21px;
+  }
+
+  &::-webkit-scrollbar-track {
+    margin-top: 42px;
+  }
+}
+.event-list__item {
+  + .event-list__item {
+    margin-top: 25px;
+  }
+}
+.event-list__item-date {
+  font: $fontSmall;
+  color: $clr-gray-dark;
+}
+.event-list__item-list {
+  margin-top: 25px;
+}
