@@ -5,10 +5,10 @@ const DiscussionsMessage: React.FC<any> = ({
   timestamp,
 }) => {
   return (
-    <li className="discussions-message" key={idx}>
-      <p className="discussions-message__user-name">{name}</p>
-      <p className="discussions-message__text">{text}</p>
-      <p className="discussions-message__timestamp">{timestamp}</p>
+    <li className="dao-discussions-message" key={idx}>
+      <p className="dao-discussions-message__user-name">{name}</p>
+      <p className="dao-discussions-message__text">{text}</p>
+      <p className="dao-discussions-message__timestamp">{timestamp}</p>
     </li>
   );
 };

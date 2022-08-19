@@ -14,7 +14,7 @@ const DiscussionsItem: React.FC<any> = ({ room, messages = [] }) => {
 
   const onClickOutside = (event: MouseEvent) => {
     const target = event.target as Element;
-    if (target.closest('.discussions-item') !== mainRef.current && active) {
+    if (target.closest('.dao-discussions-item') !== mainRef.current && active) {
       setActive(false);
     }
   };
@@ -29,17 +29,17 @@ const DiscussionsItem: React.FC<any> = ({ room, messages = [] }) => {
   }, [active]);
 
   return (
-    <li className={clsx('discussions-item', { active })} ref={mainRef}>
-      <div className="discussions-item__wrapper">
-        <button className="discussions-item__btn" onClick={onClickBtn}>
-          <span className="discussions-item__btn-circle"></span>
-          <p className="discussions-item__btn-topic">{room}</p>
-          <div className="discussions-item__btn-arrow">
+    <li className={clsx('dao-discussions-item', { active })} ref={mainRef}>
+      <div className="dao-discussions-item__wrapper">
+        <button className="dao-discussions-item__btn" onClick={onClickBtn}>
+          <span className="dao-discussions-item__btn-circle"></span>
+          <p className="dao-discussions-item__btn-topic">{room}</p>
+          <div className="dao-discussions-item__btn-arrow">
             <ArrowLeftIcon />
           </div>
         </button>
-        <div className="discussions-item__messages" ref={contentRef}>
-          <ul className="discussions-item__messages-list">
+        <div className="dao-discussions-item__messages" ref={contentRef}>
+          <ul className="dao-discussions-item__messages-list">
             {messages.map(DiscussionsMessage)}
           </ul>
         </div>

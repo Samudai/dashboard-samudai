@@ -10,6 +10,7 @@ const initialState = {
   addProvider: false,
   addWallet: false,
   eventInfo: false,
+  events: false,
   createEditEvent: {
     active: false,
     data: null,

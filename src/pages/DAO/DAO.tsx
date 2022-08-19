@@ -14,6 +14,7 @@ import CommandIcon from 'ui/SVG/CommandIcon';
 import ChartIcons from 'ui/SVG/chart';
 import TeamIcon from 'ui/SVG/sidebar/TeamIcon';
 import './Dao.scss';
+import EventPopup from 'components/@popups/EventPopup/EventPopup';
 
 const Dao = () => {
   const [isDraggable, setDraggable] = useState<boolean>(false);
@@ -85,6 +86,7 @@ const Dao = () => {
         </div>
         <DeleteView />
       </div>
+      <EventPopup />
     </React.Fragment>
   );
 };

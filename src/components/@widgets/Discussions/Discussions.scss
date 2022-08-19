@@ -1,47 +1,47 @@
 @import 'styles/mixins.scss';
 @import 'styles/vars.scss';
 
-.discussions {
+.block.dao-discussions {
   padding: 24px 20.5px 0;
   border-radius: 25px;
   height: 100%;
 }
-.discussions__content {
+.dao-discussions__content {
   padding-bottom: 25px;
 }
-.discussions__list {
+.dao-discussions__list {
   margin-top: 22px;
   max-height: 700px;
 }
 
 // Discussion Item
-.discussions-item {
+.dao-discussions-item {
   padding: 12px 0;
 }
-.discussions-item__wrapper {
+.dao-discussions-item__wrapper {
   border-radius: 15px;
   background: $clr-black;
 }
-.discussions-item__btn {
+.dao-discussions-item__btn {
   width: 100%;
   padding: 22px 22px 20px;
   display: flex;
   align-items: center;
 }
-.discussions-item__btn-circle {
+.dao-discussions-item__btn-circle {
   width: 8px;
   height: 8px;
   border-radius: 50%;
   flex-shrink: 0;
 }
-.discussions-item__btn-topic {
+.dao-discussions-item__btn-topic {
   margin-left: 8px;
   font: 500 16px/1.25 $lato;
   color: $clr-white;
   text-align: left;
   margin-right: 20px;
 }
-.discussions-item__btn-arrow {
+.dao-discussions-item__btn-arrow {
   margin-left: auto;
   width: 18px;
   height: 18px;
@@ -60,7 +60,7 @@
     }
   }
 }
-.discussions-item__messages {
+.dao-discussions-item__messages {
   transition: $app-transition;
   transition-duration: .3s;
   transition-property: height, opacity;
@@ -68,15 +68,15 @@
   height: 0;
   opacity: 0;
 }
-.discussions-item__messages-list {
+.dao-discussions-item__messages-list {
   padding: 12px 22px 4px;
 } 
-.discussions-item {
+.dao-discussions-item {
   $colors: $clr-blue, $clr-orange, $clr-green, $clr-lavender, $clr-yellow;
 
   @for $i from 1 through length($colors) {
     &:nth-child(5n + #{$i}) {
-      .discussions-item__btn-circle {
+      .dao-discussions-item__btn-circle {
         background-color: nth($colors, $i);
       }
     }
@@ -84,44 +84,44 @@
 }
 
 // Discussion Item Message
-.discussions-message {
+.dao-discussions-message {
   padding: 6px 0;
 }
-.discussions-message__timestamp,
-.discussions-message__user-name {
+.dao-discussions-message__timestamp,
+.dao-discussions-message__user-name {
   font: 600 16px/1.25 $nunito;
 }
-.discussions-message__user-name {
+.dao-discussions-message__user-name {
 
 }
-.discussions-message__text {
+.dao-discussions-message__text {
   margin-top: 8px;
   font: $fontMedium;
   color: $clr-white;
 }
-.discussions-message__timestamp {
+.dao-discussions-message__timestamp {
   margin-top: 8px;
   color: $clr-gray-dark;
 }
 
-.discussions-item.active {
-  .discussions-item__messages {
+.dao-discussions-item.active {
+  .dao-discussions-item__messages {
     opacity: 1;
   }
-  .discussions-item__btn-arrow {
+  .dao-discussions-item__btn-arrow {
     transform: scaleY(-1);
   }
 }
 
-.discussions-message {
+.dao-discussions-message {
   &:nth-child(2n + 1) {
-    .discussions-message__user-name {
+    .dao-discussions-message__user-name {
       color: $clr-green;
     }
   }
   
   &:nth-child(2n + 2) {
-    .discussions-message__user-name {
+    .dao-discussions-message__user-name {
       color: $clr-lavender;
     }
   }

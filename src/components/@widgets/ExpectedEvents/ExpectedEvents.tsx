@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'react';
 import ExpectedEventsSkeleton from './partials/ExpectedEventsSkeleton';
 import axios from 'axios';
+import { toggleEvents } from 'store/features/popup/slice';
 import useRequest from 'hooks/useRequest';
-import ExpectedEventsItem from './ExpectedEventsItem';
-import './ExpectedEvents.scss';
+import { useTypedDispatch } from 'hooks/useStore';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
+import ExpectedEventsItem from './ExpectedEventsItem';
+import './ExpectedEvents.scss';
 
 const ExpectedEvents: React.FC = () => {
+  const dispatch = useTypedDispatch();
   const [data, setData] = useState<any[]>([]);
   const [fetchData, loading] = useRequest(async function () {
     const { data } = await axios.get<any[]>('/mockup/expected-events.json');
@@ -15,6 +18,10 @@ const ExpectedEvents: React.FC = () => {
   });
 
   const media = { '< 400': 'small' };
+
+  const handleOpenEvents = () => {
+    dispatch(toggleEvents(true));
+  };
 
   useEffect(() => {
     fetchData();
@@ -24,6 +31,7 @@ const ExpectedEvents: React.FC = () => {
     <Block media={media} className="expected-events">
       <Block.Header className="expected-events__header">
         <Block.Title>Expected Events</Block.Title>
+        <Block.Link onClick={handleOpenEvents} />
       </Block.Header>
       <Block.Scrollable>
         <Skeleton
