@@ -1,3 +1,132 @@
 @import 'styles/mixins.scss';
 @import 'styles/vars.scss';
 
+$colors: $clr-green, $clr-orange, $clr-blue, $clr-lavender, $clr-yellow, $clr-lavender, $clr-lavender;
+$len: length($colors);
+$border: 1px solid $clr-black;
+
+.events-schedule {
+}
+.events-schedule__schedule {
+}
+.events-schedule__row {
+  display: flex;
+
+  &.--title {
+    margin-bottom: 31px;
+  }
+
+  &:not(.--title) {
+    border-top: $border;
+    background: $clr-black-main;
+
+    &:last-child {
+      border-bottom: $border;
+    }
+  }
+}
+.events-schedule__week {
+  width: (100% / 7);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  span {
+    display: block;
+
+    font: 400 16px/1.09 $lato;
+    color: $clr-gray-dark;
+  }
+
+  &.--today {
+    span {
+      padding: 4px 16px;
+      border-radius: 35px;
+      background: $clr-orange;
+      color: $clr-black;
+    }
+  }
+
+  &.--active::after {
+    content: "";
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-left: 8px;
+  }
+}
+.events-schedule__cell {
+  width: (100% / 7);
+  height: 103px;
+  border-left: $border;
+
+  display: flex;
+  flex-direction: column;
+
+  &.--other > * {
+    opacity: 0.3;
+  }
+
+  &:last-child {
+    border-right: $border;
+  }
+}
+.events-schedule__day {
+  padding-top: 11px;
+  padding-right: 14px;
+  font: 700 16px/1.25 $lato;
+  color: $clr-gray-dark;
+  text-align: right;
+}
+// Events
+.events-schedule__events {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+.events-schedule__events-list {
+  margin: auto 0;
+  width: 100%;
+  padding: 2px;
+}
+.events-schedule__events-item {
+  padding: 2px 4px;
+  border-radius: 5px;
+  overflow: hidden;
+
+  span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    font: 500 10px/1.6 $lato;
+    color: $clr-black-main;
+  }
+
+  + .events-schedule__events-item {
+    margin-top: 2px;
+  }
+  @for $i from 1 through $len {
+    &:nth-child(#{$len}n + #{$i}) {
+      background-color: nth($colors, $i)
+    }
+  }
+}
+
+// Modifiers
+.events-schedule__week {
+  &.--active.--today {
+    &::after {
+      background-color: $clr-orange;
+    }
+  }
+  &.--active:not(.--today) {
+    @for $i from 1 through $len {
+      &:nth-child(#{$len}n + #{$i}):after {
+        background-color: nth($colors, $i)
+      }
+    }
+  }
+}

@@ -66,7 +66,7 @@ const AddWalletPopup: React.FC<AddWalletProps> = ({ onSubmit }) => {
   return (
     <React.Fragment>
       {!complete ? (
-        <Popup onClose={handleClose} className="add-payments">
+        <Popup className="add-payments">
           <PopupTitle
             className="add-payments__title"
             icon="/img/icons/magnifier.png"
@@ -122,7 +122,7 @@ const AddWalletPopup: React.FC<AddWalletProps> = ({ onSubmit }) => {
           </form>
         </Popup>
       ) : (
-        <Popup onClose={handleClose} className="add-payments add-payments_complete">
+        <Popup className="add-payments add-payments_complete">
           <PopupTitle
             className="add-payments__title"
             icon="/img/icons/complete.png"

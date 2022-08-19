@@ -30,3 +30,13 @@
 1. Refactor Total projects page
 2. Change colors in project calendar blocks
 3. Added Payment popups
+
+## №7 (18.08.2022)
+1. Added widgets in Contributor Profile - Projects
+2. Added widget and types for Upcoming Events
+3. Refactor Select component
+4. Refactor Block, useResizer, resizer (ResizeObserver object)
+
+## №8 (19.08.2022)
+1. Added Discussions page
+2. Added Events popup

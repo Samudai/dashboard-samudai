@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { toggleDiscordRole } from 'store/features/popup/slice';
-import { useTypedDispatch } from 'hooks/useStore';
-import Magnifier from 'ui/SVG/Magnifier';
-import Radio from 'ui/Radio/Radio';
-import clsx from 'clsx';
-import Button from 'ui/Button/Button';
 import Popup from '../components/Popup/Popup';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
+import clsx from 'clsx';
+import { toggleDiscordRole } from 'store/features/popup/slice';
+import { useTypedDispatch } from 'hooks/useStore';
+import Button from 'ui/Button/Button';
+import Radio from 'ui/Radio/Radio';
+import Magnifier from 'ui/SVG/Magnifier';
 
 const Roles = {
   Admin: 'admin',
@@ -20,7 +20,7 @@ const DiscordRolePopup: React.FC = () => {
   const [selectedRole, setSelectedRole] = useState<string>(Roles.Admin);
   const dispatch = useTypedDispatch();
 
-  const onClose = () => {
+  const handleClose = () => {
     dispatch(toggleDiscordRole(false));
   };
 
@@ -33,7 +33,7 @@ const DiscordRolePopup: React.FC = () => {
   };
 
   return (
-    <Popup className="discord-role" onClose={onClose}>
+    <Popup onClose={handleClose} className="discord-role">
       <PopupTitle
         className="discord-role__title"
         icon="/img/icons/star.png"
@@ -55,28 +55,21 @@ const DiscordRolePopup: React.FC = () => {
 
           return (
             <li
-              className={clsx("discord-role__role-item", { checked })}
+              className={clsx('discord-role__role-item', { checked })}
               key={role}
               onClick={onChangeRole.bind(null, role)}
             >
-              <Radio 
-                checked={checked}
-                value={role}
-              />
+              <Radio checked={checked} value={role} />
               <p className="discord-role__role-name">{role}</p>
             </li>
-          )
+          );
         })}
       </ul>
       <div className="discord-role__controls">
-        <Button
-          className='discord-role__btn discord-role__btn_cancel'
-        >
+        <Button className="discord-role__btn discord-role__btn_cancel">
           <span>Cancel</span>
         </Button>
-        <Button
-          className='discord-role__btn discord-role__btn_apply'
-        >
+        <Button className="discord-role__btn discord-role__btn_apply">
           <span>Apply</span>
         </Button>
       </div>

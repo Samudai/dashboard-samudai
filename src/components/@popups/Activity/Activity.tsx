@@ -1,3 +1,5 @@
+import Popup from '../components/Popup/Popup';
+import PopupBox from '../components/PopupBox/PopupBox';
 import CreateTask from './components/createtask/CreateTask';
 import ProjectStatus from './components/projectStatus/ProjectStatus';
 import Request from './components/request/Request';
@@ -6,8 +8,6 @@ import ActivityNotification from './elements/ActivityNotification';
 import { selectPopups, toggleActivity } from 'store/features/popup/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import './Activity.scss';
-import Popup from '../components/Popup/Popup';
-import PopupBox from '../components/PopupBox/PopupBox';
 
 const Activity: React.FC = (props) => {
   const { activity } = useTypedSelector(selectPopups);
@@ -22,8 +22,9 @@ const Activity: React.FC = (props) => {
       active={activity}
       className="activity-popup"
       popupClassName="activity-popup__popup"
+      onClose={onClose}
     >
-      <Popup className="activity-popup__wrapper" onClose={onClose}>
+      <Popup className="activity-popup__wrapper">
         <h3 className="activity-popup__title">Latest Activity</h3>
         <div className="activity-popup__body">
           <div className="activity-popup__period">

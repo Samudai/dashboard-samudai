@@ -11,12 +11,12 @@ const ProposalsContent: React.FC<{ children: React.ReactNode; }> = ({
 }) => {
   const dispatch = useTypedDispatch();
 
-  const onClose = () => {
+  const handleClose = () => {
     dispatch(toggleProposalsPopup(false));
   };
 
   return (
-    <Popup className="proposals-popup" onClose={onClose}>
+    <Popup className="proposals-popup" onClose={handleClose}>
       <Block className="proposals-popup__block">
         <Block.Header className="proposals-popup__header">
           <Block.Title>Recent Proposals</Block.Title>

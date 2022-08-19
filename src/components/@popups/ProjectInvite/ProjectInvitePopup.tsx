@@ -30,20 +30,20 @@ const ProjectInvitePopup: React.FC = (props) => {
     if (cands.length > 0) setActiveSelect(true);
   }
 
-  const onClosePopup = () => {
+  const handleClose = () => {
     dispatch(toggleProjectInvite(false));
   };
 
-  const onHideSelect = () => {
+  const handleHideSelect = () => {
     setActiveSelect(false);
   };
 
-  const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setValue(e.target.value);
     delayedSearch(e.target.value.trim());
   };
 
-  const onSubmit = () => {};
+  const handleSubmit = () => {};
 
   const onInvite = (value: iUser) => {
     if (inviteList.includes(value)) {
@@ -54,7 +54,7 @@ const ProjectInvitePopup: React.FC = (props) => {
   };
 
   return (
-    <Popup className="project-invite" onClose={onClosePopup}>
+    <Popup className="project-invite" onClose={handleClose}>
       <PopupTitle
         className="project-invite__title"
         icon="/img/icons/woman-wave.png"
@@ -66,14 +66,14 @@ const ProjectInvitePopup: React.FC = (props) => {
           value={value}
           inputProps={{
             placeholder: 'Invite a member',
-            onChange,
+            onChange: handleChange,
           }}
         />
         <Select.List
           className="project-invite__select"
           active={activeSelect && candidats.length > 0}
           maxShow={3}
-          onClickOutside={onHideSelect}
+          onClickOutside={handleHideSelect}
         >
           {candidats.map((user, id) => (
             <Select.Item
@@ -102,7 +102,7 @@ const ProjectInvitePopup: React.FC = (props) => {
           ))}
         </Select.List>
       </div>
-      <Button className="project-invite__btn" onClick={onSubmit}>
+      <Button className="project-invite__btn" onClick={handleSubmit}>
         <span>Invite</span>
       </Button>
     </Popup>

@@ -18,18 +18,6 @@ const Popup: React.FC<PopupProps> = ({
 }) => {
   const ref = useRef<HTMLDivElement>(null);
 
-  const onClickOutside = (e: MouseEvent) => {
-    const popup = ref.current;
-    if(popup && !e.composedPath().includes(popup) && onClose) {
-      onClose();
-    }
-  };
-
-  useEffect(() => {
-    window.addEventListener("mousedown", onClickOutside, true);
-    return () => window.removeEventListener("mousedown", onClickOutside, true);
-  }, []);
-
   return (
     <div className={clsx('popup', className)} ref={ref}>
       <header className="popup__header">

@@ -6,6 +6,11 @@ interface DataBaseProps {
   updated_at?: string;
 }
 
+export interface GroupByDayResult<T> {
+  date: string;
+  items: T[];
+}
+
 type OrderByType = 'ASC' | 'DESC';
 
 export function groupByDay<T extends DataBaseProps, K extends keyof DataBaseProps>(
@@ -13,20 +18,32 @@ export function groupByDay<T extends DataBaseProps, K extends keyof DataBaseProp
   sortProp: K,
   orderBy?: OrderByType
 ) {
-  const result: Record<string, T[]> = {};
-  const order = orderBy ? (orderBy === 'ASC' ? 1 : -1) : 1;
+  const str_format = 'YYYY-MM-DD';
+  const order = orderBy ? (orderBy === 'ASC' ? -1 : 1) : -1;
+  const items = [...data].sort((a, b) => {
+    return dayjs(a[sortProp]).isAfter(b[sortProp]) ? 1 * order : 1 * -order;
+  });
 
-  for (let item of data) {
-    const format = dayjs(item[sortProp]).format('YYYY-MM-DD');
+  const result: GroupByDayResult<T>[] = [];
+  
+  let group: GroupByDayResult<T> = {
+    date: dayjs(items[items.length - 1].date).format(str_format),
+    items: [],
+  };
 
-    if (format in result) {
-      result[format].push(item);
+  while (items.length) {
+    let item = items.pop();
+    if (!item) continue;
+    let date = dayjs(item.date).format(str_format);
+    if (group.date === date) {
+      group.items.push(item);
     } else {
-      result[format] = [item];
+      result.push(group);
+      group = { date, items: [item] };
     }
   }
 
-  return Object.entries(result).sort(([a], [b]) =>
-    dayjs(a).isAfter(b) ? 1 * order : 1 * -order
-  );
+  result.push(group)
+
+  return result;
 }

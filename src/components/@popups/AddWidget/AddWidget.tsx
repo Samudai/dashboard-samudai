@@ -2,14 +2,8 @@ import { useEffect } from 'react';
 import { CSSTransition } from 'react-transition-group';
 import clsx from 'clsx';
 import { getPopupLayoutWidgets } from 'data/view/utils';
-import {
-  selectPopups,
-  toggleAddWidget,
-} from 'store/features/popup/slice';
-import {
-  selectDaoViewActive,
-  toggleActiveWidget,
-} from 'store/features/dao/slice';
+import { selectDaoViewActive, toggleActiveWidget } from 'store/features/dao/slice';
+import { selectPopups, toggleAddWidget } from 'store/features/popup/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Switch from 'ui/Switch/Switch';
 import './AddWidget.scss';

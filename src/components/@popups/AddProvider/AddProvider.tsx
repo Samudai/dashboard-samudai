@@ -1,8 +1,8 @@
 import React from 'react';
 import PopupBox from '../components/PopupBox/PopupBox';
 import { IPaymentsProvider } from 'root/@types/Payments';
-import { selectPopups } from 'store/features/popup/slice';
-import { useTypedSelector } from 'hooks/useStore';
+import { selectPopups, toggleAddProvider } from 'store/features/popup/slice';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import AddProviderPopup from './AddProviderPopup';
 import './AddProvider.scss';
 
@@ -13,8 +13,13 @@ export interface AddProviderProps {
 const AddProvider: React.FC<AddProviderProps> = ({ onSubmit }) => {
   const { addProvider } = useTypedSelector(selectPopups);
 
+  const dispatch = useTypedDispatch();
+  const handleClose = () => {
+    dispatch(toggleAddProvider(false));
+  };
+
   return (
-    <PopupBox active={addProvider} className="add-payments__popup">
+    <PopupBox onClose={handleClose} active={addProvider} className="add-payments__popup">
       <AddProviderPopup onSubmit={onSubmit} />
     </PopupBox>
   );

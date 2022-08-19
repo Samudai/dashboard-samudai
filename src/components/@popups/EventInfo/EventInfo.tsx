@@ -25,8 +25,8 @@ const EventInfo: React.FC<{ event: IEvent }> = ({ event }) => {
   const diff = +event.time_to.split(':')[0] - +event.time_from.split(':')[0];
 
   return (
-    <PopupBox className="event-info" active={eventInfo}>
-      <Popup className="event-info__popup" onClose={handleClose}>
+    <PopupBox className="event-info" active={eventInfo} onClose={handleClose}>
+      <Popup className="event-info__popup">
         <ModalTitle
           className="event-info__title"
           icon="/img/icons/wall-clock.png"

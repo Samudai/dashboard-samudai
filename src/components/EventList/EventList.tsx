@@ -54,13 +54,13 @@ const EventList: React.FC<EventListProps> = ({ events, className }) => {
               '--pd': overflow,
             })}
           >
-            {list.map(([date, items]) => (
-              <li className="event-list__item" key={date}>
+            {list.map((group) => (
+              <li className="event-list__item" key={group.date}>
                 <p className="event-list__item-date">
-                  {dayjs(date).format('DD MMM, YYYY')}
+                  {dayjs(group.date).format('DD MMM, YYYY')}
                 </p>
                 <ul className="event-list__item-list">
-                  {items.map((item) => (
+                  {group.items.map((item) => (
                     <EventListItem
                       key={item.id}
                       item={item}
