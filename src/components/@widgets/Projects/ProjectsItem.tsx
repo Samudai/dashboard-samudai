@@ -11,8 +11,6 @@ const ProjectsItem: React.FC<{ project: IProject }> = ({ project }) => {
   const startDate = dayjs(project.start_date).format('MMM D, YYYY');
   const endDate = dayjs(project.end_date).format('MMM D, YYYY');
 
-  console.log(startDate, project.start_date, endDate, project.end_date);
-
   return (
     <li className="projects-item">
       <div className="projects-item__col projects-item__col_name">

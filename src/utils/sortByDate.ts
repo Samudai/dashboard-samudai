@@ -18,6 +18,9 @@ export function groupByDay<T extends DataBaseProps, K extends keyof DataBaseProp
   sortProp: K,
   orderBy?: OrderByType
 ) {
+  if (data.length === 0) {
+    return [] as GroupByDayResult<T>[];
+  }
   const str_format = 'YYYY-MM-DD';
   const order = orderBy ? (orderBy === 'ASC' ? -1 : 1) : -1;
   const items = [...data].sort((a, b) => {
@@ -25,7 +28,7 @@ export function groupByDay<T extends DataBaseProps, K extends keyof DataBaseProp
   });
 
   const result: GroupByDayResult<T>[] = [];
-  
+
   let group: GroupByDayResult<T> = {
     date: dayjs(items[items.length - 1].date).format(str_format),
     items: [],
@@ -43,7 +46,7 @@ export function groupByDay<T extends DataBaseProps, K extends keyof DataBaseProp
     }
   }
 
-  result.push(group)
+  result.push(group);
 
   return result;
 }

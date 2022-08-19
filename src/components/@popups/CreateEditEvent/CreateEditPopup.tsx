@@ -44,7 +44,6 @@ const CreateEditPopup: React.FC = (props) => {
   };
   const onEditEvent = (e: React.FormEvent<HTMLButtonElement>) => {
     e.preventDefault();
-    console.log(formData.id);
   };
 
   const onChangeLocation = (e: React.ChangeEvent<HTMLInputElement>) => {

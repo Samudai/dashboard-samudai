@@ -23,8 +23,6 @@ export const resizer = new class {
         objHandler.handler({ width: data.inlineSize, height: data.blockSize });
       }
     });
-
-    setInterval(() => console.table(this.handlers), 10000)
   }
 
   get observer () {
