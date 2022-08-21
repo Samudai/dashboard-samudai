@@ -62,7 +62,8 @@
 }
 .projects-card__card {
   margin-top: 60px;
-  flex: 0 0 33.333333333%;
+  width: 100%;
+  max-width: calc(100% / 3);
   padding: 0 18px;
   
   .project-card__wrapper {
