@@ -1,0 +1,55 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+.root {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+}
+.connections {
+}
+.item {
+  padding: 10px;
+  border-radius: 15px;
+  background: $clr-black;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  + .item {
+    margin-top: 8px;
+  }
+}
+.itemContent {
+  display: flex;
+  align-items: center;
+}
+.itemImg {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+.itemName {
+  margin-left: 8px;
+  font: $fontSmall;
+  color: $clr-white;
+}
+.itemBtn {
+  margin-left: 10px;
+  width: 20px;
+  flex-shrink: 0;
+
+  svg {
+    width: 100%;
+    :global(.svg-fill) {
+      fill: $clr-orange;
+    }
+  }
+}
+.showAll {
+  margin-top: 16px;
+  margin-left: auto;
+  font: $fontSmall;
+  color: $clr-orange;
+}

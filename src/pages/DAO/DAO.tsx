@@ -7,6 +7,7 @@ import { selectDaoViewActive, updateLayoutView } from 'store/features/dao/slice'
 import { selectPopups, toggleAddWidget } from 'store/features/popup/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import DeleteView from 'components/@popups/DeleteView/DeleteView';
+import EventPopup from 'components/@popups/EventPopup/EventPopup';
 import ProposalsPopup from 'components/@popups/ProposalsPopup/ProposalsPopup';
 import AdminWidget from 'components/AdminWidget';
 import Header from 'components/Header/Header';
@@ -14,7 +15,7 @@ import CommandIcon from 'ui/SVG/CommandIcon';
 import ChartIcons from 'ui/SVG/chart';
 import TeamIcon from 'ui/SVG/sidebar/TeamIcon';
 import './Dao.scss';
-import EventPopup from 'components/@popups/EventPopup/EventPopup';
+import EventCreate from 'components/@popups/EventCreate/EventCreate';
 
 const Dao = () => {
   const [isDraggable, setDraggable] = useState<boolean>(false);
@@ -87,6 +88,7 @@ const Dao = () => {
         <DeleteView />
       </div>
       <EventPopup />
+      <EventCreate />
     </React.Fragment>
   );
 };

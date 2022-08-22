@@ -43,6 +43,9 @@ const reducers = {
   },
   toggleEvents: (state: popupStateType, { payload }: PayloadAction<boolean>) => {
     state.events = payload;
+  },
+  toggleEventCreate: (state: popupStateType, { payload }: PayloadAction<boolean>) => {
+    state.eventCreate = payload;
   }
 };
 

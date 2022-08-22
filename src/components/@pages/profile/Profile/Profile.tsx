@@ -7,24 +7,24 @@ import SavedJobs from 'components/@widgets/SavedJobs/SavedJobs';
 import Skills from 'components/@widgets/Skills/Skills';
 import SocialPortfolio from 'components/@widgets/SocialPortfolio/SocialPortfolio';
 import UpcomingEvents from 'components/@widgets/UpcomingEvents/UpcomingEvents';
-import './DashboardProfile.scss';
+import styles from './Profile.module.scss';
 
-const DashboardProfile: React.FC = (props) => (
-  <div className="page-dashboard-profile__table">
-    <div className="page-dashboard-profile__left">
+const Profile: React.FC = (props) => (
+  <div className={styles.table}>
+    <div className={styles.tableLeft}>
       <SocialPortfolio />
       <Skills />
       <UpcomingEvents />
       <SavedJobs />
       <Bounty />
     </div>
-    <div className="page-dashboard-profile__right">
+    <div className={styles.tableRight}>
       <EarnedBadges />
       <ActiveProjects />
-      <Reviews className='profile-reviews' />
+      <Reviews className={styles.profileReviews} />
       <FavoriteDao />
     </div>
   </div>
 );
 
-export default DashboardProfile;
+export default Profile;

@@ -4,7 +4,7 @@ import PopupBox from '../components/PopupBox/PopupBox';
 import axios from 'axios';
 import dayjs from 'dayjs';
 import { IEvent } from 'root/@types/Event';
-import { selectPopups, toggleEvents } from 'store/features/popup/slice';
+import { selectPopups, toggleEventCreate, toggleEvents } from 'store/features/popup/slice';
 import useRequest from 'hooks/useRequest';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import EventList from 'components/EventList/EventList';
@@ -26,6 +26,10 @@ const EventPopup: React.FC = () => {
   });
 
   const isCurrentMonth = month.isSame(dayjs(), 'M');
+
+  const handleOpenCreatePopup = () => {
+    dispatch(toggleEventCreate(true))
+  };
 
   const handleClose = () => {
     dispatch(toggleEvents(false));
@@ -58,7 +62,7 @@ const EventPopup: React.FC = () => {
             </p>
             <NavButton onClick={handleNextMonth} variant="next" />
           </div>
-          <Button className="events-popup__header-btn">
+          <Button className="events-popup__header-btn" onClick={handleOpenCreatePopup}>
             <PlusIcon />
             <span>Add Event</span>
           </Button>

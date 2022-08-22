@@ -1,0 +1,18 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+.root {
+  display: flex;
+}
+.sidebar {
+  max-width: 320px;
+  :global(.user-profile) {
+    position: sticky;
+    left: 0;
+    top: 0;
+  }
+}
+.content {
+  flex-grow: 1;
+  max-width: 100%;
+}

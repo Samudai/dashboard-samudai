@@ -1,17 +1,19 @@
 import React, { useState } from "react";
 
-type useInputOutput = [
+type useInputOutput<T> = [
   string,
-  (e: React.ChangeEvent<HTMLInputElement>) => void,
+  (e: React.ChangeEvent<T>) => void,
   string
 ];
 
-function useInput(value: string): useInputOutput {
+type Input = HTMLInputElement | HTMLTextAreaElement;
+
+function useInput<T extends Input = HTMLInputElement>(value: string): useInputOutput<T> {
   const [data, setData] = useState<string>(value);
 
   const clearData = data.trim();
 
-  const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const onChange = (e: React.ChangeEvent<T>) => {
     setData(e.target.value);
   };
 

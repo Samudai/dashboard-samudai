@@ -9,7 +9,8 @@ enum routes {
   team            = '/team',
   signUp          = '/signup',
   payments        = '/payments',
-  dicussions      = '/discussions'
+  dicussions      = '/discussions',
+  connections     = '/connections'
 };
 
 export default routes;

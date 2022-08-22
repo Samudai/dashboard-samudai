@@ -24,6 +24,7 @@ export const {
   toggleAddProvider,
   toggleAddWallet,
   toggleEventInfo,
+  toggleEventCreate,
   toggleEvents
 } = popupSlice.actions;
 

@@ -1,73 +1,64 @@
 import { useState } from 'react';
-import { headerTabs } from './Profile_Components/headerTabs';
-import DashboardClans from './Profile_Components/subpages/DashboardClans/DashboardClans';
-import DashboardProfile from './Profile_Components/subpages/DashboardProfile/DashboardProfile';
-import DashboardProjects from './Profile_Components/subpages/DashboardProjects/DashboardProjects';
 import clsx from 'clsx';
+import ContributorLayout from 'root/layouts/ContributorLayout/ContributorLayout';
+import ClansSection from 'components/@pages/profile/Clans/Clans';
+import ProfileSection from 'components/@pages/profile/Profile/Profile';
+import ProjectsSection from 'components/@pages/profile/Projects/Projects';
 import Header from 'components/Header/Header';
-import UserProfile from 'components/UserProfile/UserProfile';
 import Button from 'ui/Button/Button';
 import PenIcon from 'ui/SVG/PenIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
-import './Profile.scss';
+import styles from './Profile.module.scss';
+
+const Tabs = {
+  Profile: 'Profile',
+  Projects: 'Projects',
+  Clans: 'Clans',
+};
 
 const Profile = () => {
-  const [tabActive, setTabActive] = useState<string>(headerTabs.Profile);
+  const [tabActive, setTabActive] = useState<string>(Tabs.Profile);
 
-  const onChangeTab = (tab: string) => {
-    setTabActive(tab);
-  };
-
-  const isActiveTab = (tab: string) => {
-    return tab === tabActive;
-  };
-
-  const getSidebarActive = () => {
-    return isActiveTab(headerTabs.Profile);
-  };
+  const isProfile = tabActive === Tabs.Profile;
 
   return (
-    <div
-      className={clsx('page-dashboard', getSidebarActive() && 'sidebar-active')}
+    <ContributorLayout
+      className={isProfile && styles.withSidebar}
+      hideSidebar={!isProfile}
     >
-      <div className={'page-dashboard__profile'}>
-        <UserProfile />
+      <Header hello />
+      <div className={clsx('container', styles.container)}>
+        <header className={styles.header}>
+          <TabNavigation>
+            {Object.values(Tabs).map((tab) => (
+              <TabNavigation.Button
+                key={tab}
+                active={tabActive === tab}
+                onClick={() => setTabActive(tab)}
+              >
+                {tab}
+              </TabNavigation.Button>
+            ))}
+          </TabNavigation>
+          {tabActive === Tabs.Profile && (
+            <Button color="green">
+              <PenIcon />
+              <span>Edit Profile</span>
+            </Button>
+          )}
+          {tabActive === Tabs.Projects && (
+            <Button color="green">
+              <PlusIcon />
+              <span>New Project</span>
+            </Button>
+          )}
+        </header>
+        {tabActive === Tabs.Profile && <ProfileSection />}
+        {tabActive === Tabs.Projects && <ProjectsSection />}
+        {tabActive === Tabs.Clans && <ClansSection />}
       </div>
-      <div className="page-dashboard__content">
-        <Header hello />
-        <div className="container page-dashboard__container">
-          <header className="page-dashboard__header">
-            <TabNavigation>
-              {Object.values(headerTabs).map(tab => (
-                <TabNavigation.Button
-                  key={tab}
-                  active={tabActive === tab}
-                  onClick={() => setTabActive(tab)}
-                >
-                  {tab}
-                </TabNavigation.Button>
-              ))}
-            </TabNavigation>
-            {isActiveTab(headerTabs.Profile) && (
-              <Button color="green">
-                <PenIcon />
-                <span>Edit Profile</span>
-              </Button>
-            )}
-            {isActiveTab(headerTabs.Projects) && (
-              <Button color="green">
-                <PlusIcon />
-                <span>New Project</span>
-              </Button>
-            )}
-          </header>
-          {isActiveTab(headerTabs.Profile) && <DashboardProfile />}
-          {isActiveTab(headerTabs.Projects) && <DashboardProjects />}
-          {isActiveTab(headerTabs.Clans) && <DashboardClans />}
-        </div>
-      </div>
-    </div>
+    </ContributorLayout>
   );
 };
 

@@ -7,11 +7,12 @@
 }
 .user-extra__box {
   width: 100%;
-  max-width: 240px;
+  max-width: 262px;
 }
 .user-extra__tabs {
   display: flex;
   align-items: center;
+  justify-content: space-between;
 }
 .user-extra__tab-btn {
   font: 400 14px/1 $lato;
@@ -23,7 +24,7 @@
   }
 
   + .user-extra__tab-btn {
-    margin-left: 24px;
+    margin-left: 16px;
   }
 }
 .user-extra__content {
@@ -111,7 +112,7 @@
     max-width: 20px;
     width: 100%;
   }
-  svg .svg-stroke {
+  svg .svg-full {
     stroke: $clr-gray-dark;
     transition: stroke $app-transition;
   }

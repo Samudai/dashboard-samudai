@@ -18,10 +18,6 @@ const UserInfo: React.FC = () => {
         <img src="/mockup/img/us.png" alt="us" />
         <span>{user.location}</span>
       </p>
-      <p className="user-info__timezone">
-        <PlanetIcon />
-        <span>UTC +4</span>
-      </p>
       <p className="user-info__rating">
         <span>Rating</span>
         <strong>{user.rating}</strong>

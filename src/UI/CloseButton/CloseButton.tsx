@@ -12,7 +12,7 @@ const CloseButton: React.FC<CloseButtonProps> = ({
   onClick
 }) => {
   return (
-    <button className={clsx("close-button", className)} onClick={onClick}>
+    <button type='button' className={clsx("close-button", className)} onClick={onClick}>
       <CloseIcon />
     </button>
   );

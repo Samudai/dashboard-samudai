@@ -14,6 +14,7 @@ const DevModals = React.lazy(() => import('pages/DevModals/DevModals'));
 const SignUp = React.lazy(() => import('pages/SignUp/SignUp'));
 const Payments = React.lazy(() => import('pages/Payments/Payments'));
 const Discussions = React.lazy(() => import('pages/Discussions/Discussions'));
+const Connections = React.lazy(() => import('pages/Connections/Connections'));
 
 const TemporaryRoute = ({ title }: { title?: string }) => (
   <span style={{ color: '#fff' }}>{title}</span>
@@ -36,6 +37,7 @@ const Routing = () => {
       <Route path={routes.projectsBoard} element={<ProjectsBoard />} />
       <Route path={routes.payments} element={<Payments />} />
       <Route path={routes.dicussions} element={<Discussions />} />
+      <Route path={routes.connections} element={<Connections />} />
       <Route path={routes.rewards} element={<TemporaryRoute title="Rewards" />} />
       <Route path={routes.jobs} element={<TemporaryRoute title="Jobs Board" />} />
       <Route path={routes.team} element={<TemporaryRoute title="Team" />} />

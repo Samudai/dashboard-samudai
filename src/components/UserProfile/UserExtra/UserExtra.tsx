@@ -1,16 +1,21 @@
 import React, { useState } from 'react';
 import clsx from 'clsx';
-import { useTypedSelector } from 'hooks/useStore';
 import { selectUserData } from 'store/features/user/slice';
+import { useTypedSelector } from 'hooks/useStore';
+import UserExtraConnections from './UserExtraConnections';
 import UserExtraDetails from './UserExtraDetails';
-import UserExtraAbout from './UserExtraAbout';
 import UserExtraGroups from './UserExtraGroups';
-import { tabs, isSameTab } from './tabs';
 import './UserExtra.scss';
+
+const Tabs = {
+  Connections: 'Connections',
+  Clans: 'Clans',
+  Details: 'Additional details',
+};
 
 const UserExtra: React.FC = () => {
   const user = useTypedSelector(selectUserData);
-  const [currentTab, setCurrentTab] = useState(tabs[0]);
+  const [currentTab, setCurrentTab] = useState<string>(Tabs.Connections);
 
   if (!user) return null;
 
@@ -18,20 +23,20 @@ const UserExtra: React.FC = () => {
     <div className="user-extra">
       <div className="user-extra__box">
         <div className="user-extra__tabs">
-          {tabs.map((tab) => (
+          {Object.values(Tabs).map((tab) => (
             <button
-              key={tab.name}
-              className={clsx('user-extra__tab-btn', { active: currentTab.id === tab.id })}
+              key={tab}
               onClick={() => setCurrentTab(tab)}
+              className={clsx('user-extra__tab-btn', currentTab === tab && 'active')}
             >
-              {tab.name}
+              {tab}
             </button>
           ))}
         </div>
         <div className="user-extra__content">
-          {isSameTab(currentTab, tabs[0]) && <UserExtraDetails {...user} />}
-          {isSameTab(currentTab, tabs[1]) && <UserExtraAbout />}
-          {isSameTab(currentTab, tabs[2]) && <UserExtraGroups />}
+          {currentTab === Tabs.Connections && <UserExtraConnections />}
+          {currentTab === Tabs.Clans && <UserExtraGroups />}
+          {currentTab === Tabs.Details && <UserExtraDetails {...user} />}
         </div>
       </div>
     </div>

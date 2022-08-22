@@ -11,6 +11,7 @@ const initialState = {
   addWallet: false,
   eventInfo: false,
   events: false,
+  eventCreate: false,
   createEditEvent: {
     active: false,
     data: null,

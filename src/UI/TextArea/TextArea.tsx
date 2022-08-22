@@ -4,16 +4,19 @@ import clsx from 'clsx';
 import { useResize } from 'hooks/useResize';
 import './TextArea.scss';
 
-type TextAreaType = TextareaHTMLAttributes<HTMLTextAreaElement>;
+type TextAreaType = TextareaHTMLAttributes<HTMLTextAreaElement> & {
+  cancelAutoHeight?: boolean;
+};
 
 const TextArea = React.forwardRef<HTMLTextAreaElement, TextAreaType>(
-  ({ className, ...props }, ref) => {
+  ({ className, cancelAutoHeight, ...props }, ref) => {
     const { elementRef } = useResize<HTMLTextAreaElement>();
 
     useEffect(() => {
       if (ref && typeof ref === 'object') {
         ref.current = elementRef.current;
       }
+      if(cancelAutoHeight) return;
       const textarea = elementRef.current;
       if (textarea) {
         textarea.style.height = '';

@@ -7,6 +7,7 @@ interface InputProps {
   title?: string;
   className?: string;
   inputProps?: React.DetailedHTMLProps<React.InputHTMLAttributes<HTMLInputElement>, HTMLInputElement>;
+  icon?: JSX.Element;
   controls?: JSX.Element;
 }
 
@@ -15,12 +16,14 @@ const Input = React.forwardRef<HTMLDivElement, InputProps>(({
   value,
   className,
   inputProps,
+  icon,
   controls,
 }, ref) => {
   return (
     <div ref={ref} className={clsx('ui-input', className)}>
       {title && <h5 className="ui-input__title">{title}</h5>}
       <div className="ui-input__field">
+        {icon}
         <input
           type="text"
           {...inputProps}
