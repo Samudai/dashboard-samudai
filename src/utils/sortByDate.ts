@@ -30,14 +30,14 @@ export function groupByDay<T extends DataBaseProps, K extends keyof DataBaseProp
   const result: GroupByDayResult<T>[] = [];
 
   let group: GroupByDayResult<T> = {
-    date: dayjs(items[items.length - 1].date).format(str_format),
+    date: dayjs(items[items.length - 1][sortProp]).format(str_format),
     items: [],
   };
 
   while (items.length) {
     let item = items.pop();
     if (!item) continue;
-    let date = dayjs(item.date).format(str_format);
+    let date = dayjs(item[sortProp]).format(str_format);
     if (group.date === date) {
       group.items.push(item);
     } else {

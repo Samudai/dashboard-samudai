@@ -83,6 +83,10 @@
   max-width: 100px;
   width: 100%;
   justify-content: center;
+
+  &:hover {
+    filter: none;
+  }
   + .controlsButton {
     margin-top: 11px;
   }

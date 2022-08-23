@@ -87,10 +87,10 @@ const Connections: React.FC = () => {
                   controls={
                     <div className={styles.controls}>
                       <Button color="green" className={styles.controlsButton}>
-                        <span>Confirm</span>
+                        <span>Profile</span>
                       </Button>
                       <Button className={styles.controlsButton}>
-                        <span>Message</span>
+                        <span>Confirm</span>
                       </Button>
                     </div>
                   }

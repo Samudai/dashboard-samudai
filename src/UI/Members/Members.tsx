@@ -13,15 +13,15 @@ const Members: React.FC<MembersProps> = ({ className, users = [],  max = 4, hide
 
   return (
     <div className={clsx("members", className)}>
-      <ul className="members__list">
+      <ul className="members__list" data-role="list">
         {users.slice(0, max).map((user, id) => (
-          <li className="members__item" key={id}>
+          <li className="members__item" key={id} data-role="item">
             <img src={user} alt="user" />
           </li>
         ))}
       </ul>
       {diff > 0 && !hideMore && (
-        <button className="members__item members__more">
+        <button className="members__item members__more" data-role="more">
           <span>+{diff}</span>
         </button>
       )}

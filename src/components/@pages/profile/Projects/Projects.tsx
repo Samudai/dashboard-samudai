@@ -1,17 +1,71 @@
-import React from 'react';
+import React, { useState } from 'react';
+import clsx from 'clsx';
 import { selectProjects } from 'store/features/projects/slice';
 import { useTypedSelector } from 'hooks/useStore';
+import Board from 'components/Board/Board';
 import ProfileProjectInfo from 'components/ProfileProjectInfo/ProfileProjectInfo';
-import ProfileProjectTasks from 'components/ProfileProjectTasks/ProfileProjectTasks';
+import Button from 'ui/Button/Button';
+import RouteHeader from 'ui/RouteHeader/RouteHeader';
+import CalendarIcon from 'ui/SVG/CalendarIcon';
+import GridCalendarIcon from 'ui/SVG/GridCalendarIcon';
+import PlusIcon from 'ui/SVG/PlusIcon';
+import Select from 'ui/Select/Select';
 import styles from './Projects.module.scss';
+import TaskCalendar from 'components/TaskCalendar/TaskCalendar';
+
+type viewType = {
+  type: 'kanban' | 'calendar';
+  icon: JSX.Element;
+};
+
+const defaultViews: Record<'Kanban' | 'Calendar', viewType> = {
+  Kanban: { type: 'kanban', icon: <CalendarIcon /> },
+  Calendar: { type: 'calendar', icon: <GridCalendarIcon /> },
+};
 
 const Projects: React.FC = () => {
+  const [view, setView] = useState<viewType>(defaultViews.Calendar);
   const { data } = useTypedSelector(selectProjects);
+
+  const handleClickType = (view: viewType) => {
+    setView(view);
+  };
+
+  const project = data[0];
 
   return (
     <React.Fragment>
-      <ProfileProjectInfo project={data[0]} />
-      <ProfileProjectTasks project={data[0]} />
+      <ProfileProjectInfo project={project} />
+      <div
+        className={clsx(styles.view, defaultViews.Calendar === view && styles.calendar)}
+      >
+        <RouteHeader title="Project Tasks" className={styles.header}>
+          <Select className={styles.select} closeClickItem closeClickOuside>
+            <Select.Button className={styles.selectBtn} arrow>
+              <div className={styles.selectContent}>{view.icon}</div>
+            </Select.Button>
+            <Select.List className={styles.selectList}>
+              {Object.values(defaultViews).map((item) => (
+                <Select.Item
+                  key={item.type}
+                  disabled={item.type === view.type}
+                  onClick={() => handleClickType(item)}
+                >
+                  <div className={styles.selectContent}>{item.icon}</div>
+                </Select.Item>
+              ))}
+            </Select.List>
+          </Select>
+          {view === defaultViews.Kanban && (
+            <Button className={styles.newTask}>
+              <PlusIcon />
+              <span>New Task</span>
+            </Button>
+          )}
+        </RouteHeader>
+        {view === defaultViews.Kanban && <Board project={project} />}
+        {view === defaultViews.Calendar && <TaskCalendar className={styles.taskCalendar} project={project} />}
+      </div>
     </React.Fragment>
   );
 };
