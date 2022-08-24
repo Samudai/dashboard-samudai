@@ -11,7 +11,7 @@ interface ProjectListProps {
 const ProjectList: React.FC<ProjectListProps> = ({ projects, className }) => {
   return (
     <div className={clsx("project-list", className)}>
-      <ul className="project-list__list orange-scrollbar">
+      <ul className="project-list__list orange-scrollbar" data-role="list">
         {projects.map((project) => (
           <div className="project-list__item" key={project.id}>
             <ProjectCard

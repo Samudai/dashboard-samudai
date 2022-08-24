@@ -2,8 +2,9 @@ import React, { useState } from 'react';
 import clsx from 'clsx';
 import { selectProjects } from 'store/features/projects/slice';
 import { useTypedSelector } from 'hooks/useStore';
+import ProjectsInfo from 'components/@pages/profile/ProjectsInfo/ProjectsInfo';
 import Board from 'components/Board/Board';
-import ProfileProjectInfo from 'components/ProfileProjectInfo/ProfileProjectInfo';
+import TaskCalendar from 'components/TaskCalendar/TaskCalendar';
 import Button from 'ui/Button/Button';
 import RouteHeader from 'ui/RouteHeader/RouteHeader';
 import CalendarIcon from 'ui/SVG/CalendarIcon';
@@ -11,7 +12,6 @@ import GridCalendarIcon from 'ui/SVG/GridCalendarIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import Select from 'ui/Select/Select';
 import styles from './Projects.module.scss';
-import TaskCalendar from 'components/TaskCalendar/TaskCalendar';
 
 type viewType = {
   type: 'kanban' | 'calendar';
@@ -24,7 +24,7 @@ const defaultViews: Record<'Kanban' | 'Calendar', viewType> = {
 };
 
 const Projects: React.FC = () => {
-  const [view, setView] = useState<viewType>(defaultViews.Calendar);
+  const [view, setView] = useState<viewType>(defaultViews.Kanban);
   const { data } = useTypedSelector(selectProjects);
 
   const handleClickType = (view: viewType) => {
@@ -35,7 +35,7 @@ const Projects: React.FC = () => {
 
   return (
     <React.Fragment>
-      <ProfileProjectInfo project={project} />
+      <ProjectsInfo project={project} />
       <div
         className={clsx(styles.view, defaultViews.Calendar === view && styles.calendar)}
       >
@@ -64,7 +64,9 @@ const Projects: React.FC = () => {
           )}
         </RouteHeader>
         {view === defaultViews.Kanban && <Board project={project} />}
-        {view === defaultViews.Calendar && <TaskCalendar className={styles.taskCalendar} project={project} />}
+        {view === defaultViews.Calendar && (
+          <TaskCalendar className={styles.taskCalendar} project={project} />
+        )}
       </div>
     </React.Fragment>
   );

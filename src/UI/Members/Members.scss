@@ -16,6 +16,10 @@
   height: 2.25em;
   border-radius: 50%;
 
+  &:not(.members__more) {
+    border: 2px solid #161819;
+  }
+
   img {
     @include imgCover;
     @include imgQuality;

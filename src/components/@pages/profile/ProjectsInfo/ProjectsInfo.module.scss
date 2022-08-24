@@ -1,14 +1,14 @@
 @import 'styles/mixins.scss';
 @import 'styles/vars.scss';
 
-.profile-project-info {
+.root {
   margin-top: 58px;
   display: flex;
 }
-.profile-project-info__left {
+.left {
   flex-grow: 1;
 }
-.profile-project-info__right {
+.right {
   max-width: 365px;
   width: 100%;
 }

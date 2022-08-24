@@ -53,6 +53,12 @@ const Profile = () => {
               <span>New Project</span>
             </Button>
           )}
+          {tabActive === Tabs.Clans && (
+            <Button color="green">
+              <PlusIcon />
+              <span>Create Clan</span>
+            </Button>
+          )}
         </header>
         {tabActive === Tabs.Profile && <ProfileSection />}
         {tabActive === Tabs.Projects && <ProjectsSection />}

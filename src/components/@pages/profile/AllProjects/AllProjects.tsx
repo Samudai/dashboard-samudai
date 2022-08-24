@@ -2,19 +2,19 @@ import Block from 'components/Block/Block';
 import ProjectList from 'components/ProjectList/ProjectList';
 import { useTypedSelector } from 'hooks/useStore';
 import { selectProjects } from 'store/features/projects/slice';
-import './AllProjects.scss';
+import styles from './AllProjects.module.scss';
 
 const AllProjects: React.FC = (props) => {
   const { data } = useTypedSelector(selectProjects);
   
   return (
-    <Block className='all-projects'>
-      <Block.Header className='all-projects__header'>
-        <Block.Title className='all-projects__title'>All Projects</Block.Title>
+    <Block className={styles.root}>
+      <Block.Header className={styles.header}>
+        <Block.Title className={styles.title}>All Projects</Block.Title>
       </Block.Header>
-      <Block.Scrollable className='all-projects__content'>
+      <Block.Scrollable className={styles.content}>
         <ProjectList 
-          className='all-rojects__list'
+          className={styles.list}
           projects={data}
         />      
       </Block.Scrollable>

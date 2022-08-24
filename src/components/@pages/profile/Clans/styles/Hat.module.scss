@@ -1,0 +1,65 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+.root {
+  // padding: 16px 0 16px 62px;
+  padding: 16px 31px;
+  border-radius: 10px;
+  background: $clr-black;
+  min-height: 82px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.left, .right {
+  display: flex;
+  align-items: center;
+}
+.img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.info {
+  padding-left: 19px;
+}
+.name {
+  font: 600 24px/1.12 $lato;
+  color: $clr-gray;
+}
+.members {
+  margin-top: 6px;
+  font: $fontSmall;
+  color: #52585D;
+}
+.right {
+  justify-content: flex-end;
+}
+.chatBtn {
+  display: flex;
+  align-items: center;
+  margin-right: 31px;
+  white-space: nowrap;
+
+  svg {
+    width: 20px;
+    flex-shrink: 0;
+    [data-role="stroke"] {
+      stroke: $clr-green;
+    }
+  }
+
+  span {
+    margin-left: 4px;
+    font: 600 14px/1 $lato;
+    color: $clr-green;
+  }
+}
+.settings {
+  &:global(.settings-dropdown.--dots .settings-dropdown__button svg .svg-fill) {
+    fill: transparent;
+    stroke-width: 1.5px;
+    stroke: $clr-gray-dark;
+  }
+}

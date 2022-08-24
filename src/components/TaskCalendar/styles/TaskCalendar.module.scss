@@ -129,7 +129,7 @@ $length: length($hatColors);
     }
   }
 }
-.headBtn {
+.headBtn:global(.button) {
   border: 1px solid $clr-gray-dark;
   padding: 7.5px 16px;
 

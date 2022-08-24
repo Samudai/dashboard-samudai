@@ -1,20 +1,25 @@
 @import 'styles/mixins.scss';
 @import 'styles/vars.scss';
 
-.block.all-projects {
+.root {
   background: none;
   border: none;
 }
-.all-projects__header {
+.header {
 }
-.all-projects__title {
+.title {
 }
-.all-projects__content {
+.content {
   margin-top: 27px;
+  overflow: visible;
 }
-.all-rojects__list {
-  .project-list__list {
+.list {
+  [data-role='list'] {
     padding-right: 16px;
     max-height: 220px;
+
+    &::-webkit-scrollbar-track {
+      // margin-top: 15px;
+    }
   }
 }

@@ -8,6 +8,11 @@
   max-height: 440px;
   overflow: hidden auto;
   padding-right: 42px;
+
+  &::-webkit-scrollbar-track {
+    margin-top: 13px;
+    margin-bottom: 13px;
+  }
 }
 .project-list__item {
   padding: 12px 0;
