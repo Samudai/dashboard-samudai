@@ -7,6 +7,7 @@ export interface IProject {
   start_date: string;
   end_date: string;
   is_complete: boolean;
+  department: string;
   visibility: ProjectVisibilty;
   dao_id: string;
   tasks: ITask[]

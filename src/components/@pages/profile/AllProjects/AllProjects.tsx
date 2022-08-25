@@ -4,14 +4,24 @@ import { useTypedSelector } from 'hooks/useStore';
 import { selectProjects } from 'store/features/projects/slice';
 import styles from './AllProjects.module.scss';
 
-const AllProjects: React.FC = (props) => {
+interface AllProjectsProps {
+  showProjects: boolean;
+  setShowProjects: () => void;
+}
+
+const AllProjects: React.FC<AllProjectsProps> = ({
+  setShowProjects,
+  showProjects
+}) => {
   const { data } = useTypedSelector(selectProjects);
   
   return (
     <Block className={styles.root}>
       <Block.Header className={styles.header}>
         <Block.Title className={styles.title}>All Projects</Block.Title>
-        <button className={styles.showMore}>Show More</button>
+        <button onClick={setShowProjects} className={styles.showMore}>
+          {showProjects ? "Show Less" : "Show More"}
+        </button>
       </Block.Header>
       <Block.Scrollable className={styles.content}>
         <ProjectList 

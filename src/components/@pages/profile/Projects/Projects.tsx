@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
+import AllProjects from '../AllProjects/AllProjects';
 import clsx from 'clsx';
 import { selectProjects } from 'store/features/projects/slice';
 import { useTypedSelector } from 'hooks/useStore';
-import ProjectsInfo from 'components/@pages/profile/ProjectsInfo/ProjectsInfo';
+import LastActiveProject from 'components/@widgets/LastActiveProject/LastActiveProject';
 import Board from 'components/Board/Board';
+import ProjectCard from 'components/ProjectCard/ProjectCard';
 import TaskCalendar from 'components/TaskCalendar/TaskCalendar';
 import Button from 'ui/Button/Button';
 import RouteHeader from 'ui/RouteHeader/RouteHeader';
@@ -19,23 +21,58 @@ type viewType = {
 };
 
 const defaultViews: Record<'Kanban' | 'Calendar', viewType> = {
-  Kanban: { type: 'kanban', icon: <CalendarIcon /> },
-  Calendar: { type: 'calendar', icon: <GridCalendarIcon /> },
+  Kanban: { type: 'kanban', icon: <GridCalendarIcon /> },
+  Calendar: { type: 'calendar', icon: <CalendarIcon /> },
 };
 
 const Projects: React.FC = () => {
   const [view, setView] = useState<viewType>(defaultViews.Kanban);
+  const [showProjects, setShowProjects] = useState<boolean>(false);
   const { data } = useTypedSelector(selectProjects);
 
   const handleClickType = (view: viewType) => {
     setView(view);
   };
 
+  const handleShowProjects = () => {
+    setShowProjects(!showProjects);
+  };
+
   const project = data[0];
 
   return (
     <React.Fragment>
-      <ProjectsInfo project={project} />
+      {/* Projecs */}
+      <div className={styles.projects}>
+        <div className={styles.projectsInfo}>
+          <div className={styles.projectsInfoLeft}>
+            <LastActiveProject project={project} />
+          </div>
+          <div className={styles.projectsInfoRight}>
+            <AllProjects
+              showProjects={showProjects}
+              setShowProjects={handleShowProjects}
+            />
+          </div>
+        </div>
+        {showProjects && (
+          <div className={styles.projectsContent}>
+            <ul className={styles.projectsList}>
+              {data.map((project) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  className={styles.projectsListItem}
+                  variant="row"
+                  department
+                  visibility={project.visibility}
+                />
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+      {/* Calendar / Board */}
       <div
         className={clsx(styles.view, defaultViews.Calendar === view && styles.calendar)}
       >

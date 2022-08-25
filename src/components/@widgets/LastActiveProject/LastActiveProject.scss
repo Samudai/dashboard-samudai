@@ -20,7 +20,7 @@
   max-width: 252px;
   width: 100%;
 
-  .project-card__info-item.--item-progress {
+  [data-role="info-progress"] {
     display: none;
   }
 
@@ -42,18 +42,10 @@
 .last-active-project__data-title_progress {
   margin-top: 36px;
 }
-.last-active-project__progress {
-  margin-top: 12px;
-  display: flex;
-  align-items: center;
-}
-.last-active-project__progress-value {
-  font: $fontSmall;
-  color: $clr-white;
-}
 .last-active-project__progress-line {
+  margin-top: 12px;
   margin-left: 4px;
-  .progress-line {
+  [data-role="progress-line"] {
     background-color: $clr-green;
   }
 }

@@ -1,6 +1,15 @@
 @import 'styles/mixins.scss';
 @import 'styles/vars.scss';
 
+.root {
+  display: flex;
+  align-items: center;
+}
+.progressText {
+  margin-right: 4px;
+  font: $fontSmall;
+  color: $clr-white;
+}
 .progress {
   max-width: 100%;
   width: 100%;
@@ -10,7 +19,7 @@
   position: relative;
 }
 
-.progress-line {
+.progressLine {
   position: absolute;
   left: 0;
   top: 0;

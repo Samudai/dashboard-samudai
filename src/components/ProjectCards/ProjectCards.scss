@@ -51,14 +51,14 @@
   flex-wrap: wrap;
   margin: -60px -18px 0;
 
-  // &.--row {
-  //   flex-direction: column;
-  //   margin-top: -14px;
-  //   .project-card {
-  //     margin-top: 14px;
-  //     flex-basis: 100%;
-  //   }
-  // }
+  &.--row {
+    flex-direction: column;
+    margin-top: -14px;
+    .projects-card__card {
+      margin-top: 14px;
+      max-width: 100%;
+    }
+  }
 }
 .projects-card__card {
   margin-top: 60px;

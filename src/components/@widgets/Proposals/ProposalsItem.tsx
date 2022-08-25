@@ -1,15 +1,7 @@
 import clsx from 'clsx';
 import Progress from 'ui/Progress/Progress';
-import ArrowDownIcon from 'ui/SVG/ArrowDownIcon';
 
-const ProposalsItem = ({
-  idx,
-  img,
-  action,
-  votesFor,
-  votesAgainst,
-  status,
-}: any) => {
+const ProposalsItem = ({ idx, img, action, votesFor, votesAgainst, status }: any) => {
   return (
     <li className="proposals-item" key={idx}>
       <div className="proposals-item__col proposals-item__col-info">
@@ -18,6 +10,7 @@ const ProposalsItem = ({
       <div className="proposals-item__col proposals-item__col-progress">
         <div className="proposals-item__progress proposals-item__progress_for">
           <Progress
+            hideText
             percent={(votesFor / (votesFor + votesAgainst || 1)) * 100}
           />
           <p>
@@ -26,6 +19,7 @@ const ProposalsItem = ({
         </div>
         <div className="proposals-item__progress proposals-item__progress_against">
           <Progress
+            hideText
             percent={(votesAgainst / (votesFor + votesAgainst || 1)) * 100}
           />
           <p>

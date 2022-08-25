@@ -1,6 +1,30 @@
 @import 'styles/mixins.scss';
 @import 'styles/vars.scss';
 
+.projects {
+  margin-top: 58px;
+}
+.projectsInfo {
+  display: flex;
+}
+.projectsInfoLeft {
+  flex-grow: 1;
+}
+.projectsInfoRight {
+  max-width: 365px;
+  width: 100%;
+}
+.projectsContent {
+  margin-top: 75px;
+}
+.projectsList {
+}
+.projectsListItem {
+  + .projectsListItem {
+    margin-top: 14px;
+  }
+}
+
 .view {
   margin-top: 66px;
   padding: 30px 0 43px;
@@ -14,7 +38,8 @@
   padding: 30px 38px 43px;
   background: $clr-black-main;
 }
-.header {}
+.header {
+}
 .select {
   margin-right: auto;
   margin-left: 30px;
@@ -57,7 +82,8 @@
     }
   }
 }
-.newTask {}
+.newTask {
+}
 .taskCalendar {
   margin-top: -55px;
 }

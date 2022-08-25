@@ -33,24 +33,19 @@ const LastActiveProject: React.FC<LastActiveProjectProps> = ({ project }) => {
           <p className="last-active-project__data-title last-active-project__data-title_progress">
             Project Progress
           </p>
-          <div className="last-active-project__progress">
-            <span className="last-active-project__progress-value">
-              {progress.toFixed()}%
-            </span>
-            <Progress percent={progress} className="last-active-project__progress-line" />
-          </div>
+          <Progress percent={progress} className="last-active-project__progress-line" />
         </div>
         <ul className="last-active-project__statuses">
           <li className="last-active-project__status">
             <div className="last-active-project__status-icon">
-              <ChartIcons.FavoriteChart className='--violet' />
+              <ChartIcons.FavoriteChart className="--violet" />
             </div>
             <h3 className="last-active-project__status-total">{status['In Work']}</h3>
             <p className="last-active-project__status-desc">In Progress Tasks</p>
           </li>
           <li className="last-active-project__status">
             <div className="last-active-project__status-icon">
-              <CopySuccess className='--green' />
+              <CopySuccess className="--green" />
             </div>
             <h3 className="last-active-project__status-total">{status.Done}</h3>
             <p className="last-active-project__status-desc">Completed Tasks</p>

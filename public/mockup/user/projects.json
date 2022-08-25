@@ -7,6 +7,7 @@
     "end_date": "2022-08-28",
     "is_complete": false,
     "visibility": "public",
+    "department": "Sport",
     "title": "Fitness app project",
     "tasks": [
       {
@@ -68,11 +69,7 @@
         "labels": [],
         "status": "In Work",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Presentation.fig",
-          "Refence.jpeg",
-          "User Flow.fig"
-        ],
+        "attachments": ["Presentation.fig", "Refence.jpeg", "User Flow.fig"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-18",
         "created_at": "2022-08-18"
@@ -90,9 +87,7 @@
         "labels": [],
         "status": "Not Started",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Presentation.fig"
-        ],
+        "attachments": ["Presentation.fig"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-19",
         "created_at": "2022-08-18"
@@ -121,9 +116,7 @@
         "labels": [],
         "status": "Review",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Presentation.fig"
-        ],
+        "attachments": ["Presentation.fig"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-25",
         "created_at": "2022-08-22"
@@ -157,10 +150,7 @@
         "pos": 65536,
         "status": "Done",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Presentation.fig",
-          "Reference.mp4"
-        ],
+        "attachments": ["Presentation.fig", "Reference.mp4"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-16",
         "created_at": "2022-08-16"
@@ -194,10 +184,7 @@
         "pos": 131072,
         "status": "Done",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Presentation.fig",
-          "Reference.mp4"
-        ],
+        "attachments": ["Presentation.fig", "Reference.mp4"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-19",
         "created_at": "2022-08-19"
@@ -241,9 +228,7 @@
         "labels": [],
         "status": "Done",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Reference.mp4"
-        ],
+        "attachments": ["Reference.mp4"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-24",
         "created_at": "2022-08-24"
@@ -260,6 +245,7 @@
     "end_date": "2022-08-29",
     "is_complete": false,
     "visibility": "public",
+    "department": "Design",
     "title": "Design project",
     "tasks": [
       {
@@ -321,11 +307,7 @@
         "labels": [],
         "status": "In Work",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Presentation.fig",
-          "Refence.jpeg",
-          "User Flow.fig"
-        ],
+        "attachments": ["Presentation.fig", "Refence.jpeg", "User Flow.fig"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-18",
         "created_at": "2022-08-18"
@@ -343,9 +325,7 @@
         "labels": [],
         "status": "Not Started",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Presentation.fig"
-        ],
+        "attachments": ["Presentation.fig"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-19",
         "created_at": "2022-08-18"
@@ -374,9 +354,7 @@
         "labels": [],
         "status": "Review",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Presentation.fig"
-        ],
+        "attachments": ["Presentation.fig"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-25",
         "created_at": "2022-08-22"
@@ -420,9 +398,7 @@
         "labels": [],
         "status": "Done",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Reference.mp4"
-        ],
+        "attachments": ["Reference.mp4"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-24",
         "created_at": "2022-08-24"
@@ -439,6 +415,7 @@
     "end_date": "2022-08-07",
     "is_complete": false,
     "visibility": "member",
+    "department": "sport",
     "title": "Sleep app project",
     "tasks": [
       {
@@ -500,11 +477,7 @@
         "labels": [],
         "status": "In Work",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Presentation.fig",
-          "Refence.jpeg",
-          "User Flow.fig"
-        ],
+        "attachments": ["Presentation.fig", "Refence.jpeg", "User Flow.fig"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-18",
         "created_at": "2022-08-18"
@@ -522,9 +495,7 @@
         "labels": [],
         "status": "Not Started",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Presentation.fig"
-        ],
+        "attachments": ["Presentation.fig"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-19",
         "created_at": "2022-08-18"
@@ -553,9 +524,7 @@
         "labels": [],
         "status": "Review",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Presentation.fig"
-        ],
+        "attachments": ["Presentation.fig"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-25",
         "created_at": "2022-08-22"
@@ -599,9 +568,7 @@
         "labels": [],
         "status": "Done",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Reference.mp4"
-        ],
+        "attachments": ["Reference.mp4"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-24",
         "created_at": "2022-08-24"
@@ -618,6 +585,7 @@
     "end_date": "2022-08-08",
     "is_complete": false,
     "visibility": "member",
+    "department": "sport",
     "title": "Sleep app project",
     "tasks": [
       {
@@ -679,11 +647,7 @@
         "labels": [],
         "status": "In Work",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Presentation.fig",
-          "Refence.jpeg",
-          "User Flow.fig"
-        ],
+        "attachments": ["Presentation.fig", "Refence.jpeg", "User Flow.fig"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-18",
         "created_at": "2022-08-18"
@@ -701,9 +665,7 @@
         "labels": [],
         "status": "Not Started",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Presentation.fig"
-        ],
+        "attachments": ["Presentation.fig"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-19",
         "created_at": "2022-08-18"
@@ -732,9 +694,7 @@
         "labels": [],
         "status": "Review",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Presentation.fig"
-        ],
+        "attachments": ["Presentation.fig"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-25",
         "created_at": "2022-08-22"
@@ -778,9 +738,7 @@
         "labels": [],
         "status": "Done",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Reference.mp4"
-        ],
+        "attachments": ["Reference.mp4"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-24",
         "created_at": "2022-08-24"
@@ -797,6 +755,7 @@
     "end_date": "2022-08-15",
     "is_complete": false,
     "visibility": "public",
+    "department": "Development",
     "title": "Develop app project",
     "tasks": [
       {
@@ -858,11 +817,7 @@
         "labels": [],
         "status": "In Work",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Presentation.fig",
-          "Refence.jpeg",
-          "User Flow.fig"
-        ],
+        "attachments": ["Presentation.fig", "Refence.jpeg", "User Flow.fig"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-18",
         "created_at": "2022-08-18"
@@ -880,9 +835,7 @@
         "labels": [],
         "status": "Not Started",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Presentation.fig"
-        ],
+        "attachments": ["Presentation.fig"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-19",
         "created_at": "2022-08-18"
@@ -911,9 +864,7 @@
         "labels": [],
         "status": "Review",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Presentation.fig"
-        ],
+        "attachments": ["Presentation.fig"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-25",
         "created_at": "2022-08-22"
@@ -947,10 +898,7 @@
         "labels": [],
         "status": "Done",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Presentation.fig",
-          "Reference.mp4"
-        ],
+        "attachments": ["Presentation.fig", "Reference.mp4"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-16",
         "created_at": "2022-08-16"
@@ -984,10 +932,7 @@
         "labels": [],
         "status": "Done",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Presentation.fig",
-          "Reference.mp4"
-        ],
+        "attachments": ["Presentation.fig", "Reference.mp4"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-19",
         "created_at": "2022-08-19"
@@ -1031,9 +976,7 @@
         "labels": [],
         "status": "Done",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Reference.mp4"
-        ],
+        "attachments": ["Reference.mp4"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-24",
         "created_at": "2022-08-24"
@@ -1050,6 +993,7 @@
     "end_date": "2022-08-22",
     "is_complete": true,
     "visibility": "public",
+    "department": "Development",
     "title": "Develop app project",
     "tasks": [
       {
@@ -1111,11 +1055,7 @@
         "labels": [],
         "status": "Done",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Presentation.fig",
-          "Refence.jpeg",
-          "User Flow.fig"
-        ],
+        "attachments": ["Presentation.fig", "Refence.jpeg", "User Flow.fig"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-18",
         "created_at": "2022-08-18"
@@ -1133,9 +1073,7 @@
         "labels": [],
         "status": "Done",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Presentation.fig"
-        ],
+        "attachments": ["Presentation.fig"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-19",
         "created_at": "2022-08-18"
@@ -1169,10 +1107,7 @@
         "labels": [],
         "status": "Done",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Presentation.fig",
-          "Reference.mp4"
-        ],
+        "attachments": ["Presentation.fig", "Reference.mp4"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-19",
         "created_at": "2022-08-19"
@@ -1216,9 +1151,7 @@
         "labels": [],
         "status": "Done",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Reference.mp4"
-        ],
+        "attachments": ["Reference.mp4"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-24",
         "created_at": "2022-08-24"
@@ -1235,6 +1168,7 @@
     "end_date": "2022-08-15",
     "is_complete": true,
     "visibility": "public",
+    "department": "Design",
     "title": "Design app project",
     "tasks": [
       {
@@ -1256,11 +1190,7 @@
         "labels": [],
         "status": "Done",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Presentation.fig",
-          "Refence.jpeg",
-          "User Flow.fig"
-        ],
+        "attachments": ["Presentation.fig", "Refence.jpeg", "User Flow.fig"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-18",
         "created_at": "2022-08-18"
@@ -1278,9 +1208,7 @@
         "labels": [],
         "status": "Done",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Presentation.fig"
-        ],
+        "attachments": ["Presentation.fig"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-19",
         "created_at": "2022-08-18"
@@ -1314,10 +1242,7 @@
         "labels": [],
         "status": "Done",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Presentation.fig",
-          "Reference.mp4"
-        ],
+        "attachments": ["Presentation.fig", "Reference.mp4"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-19",
         "created_at": "2022-08-19"
@@ -1361,9 +1286,7 @@
         "labels": [],
         "status": "Done",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Reference.mp4"
-        ],
+        "attachments": ["Reference.mp4"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-24",
         "created_at": "2022-08-24"
@@ -1380,6 +1303,7 @@
     "end_date": "2022-08-02",
     "is_complete": false,
     "visibility": "public",
+    "department": "Design",
     "title": "Design app project",
     "tasks": [
       {
@@ -1401,11 +1325,7 @@
         "labels": [],
         "status": "Done",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Presentation.fig",
-          "Refence.jpeg",
-          "User Flow.fig"
-        ],
+        "attachments": ["Presentation.fig", "Refence.jpeg", "User Flow.fig"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-18",
         "created_at": "2022-08-18"
@@ -1423,9 +1343,7 @@
         "labels": [],
         "status": "Review",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Presentation.fig"
-        ],
+        "attachments": ["Presentation.fig"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-19",
         "created_at": "2022-08-18"
@@ -1459,10 +1377,7 @@
         "labels": [],
         "status": "Not Started",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Presentation.fig",
-          "Reference.mp4"
-        ],
+        "attachments": ["Presentation.fig", "Reference.mp4"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-19",
         "created_at": "2022-08-19"
@@ -1506,9 +1421,7 @@
         "labels": [],
         "status": "Done",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Reference.mp4"
-        ],
+        "attachments": ["Reference.mp4"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-24",
         "created_at": "2022-08-24"
@@ -1525,6 +1438,7 @@
     "end_date": "2022-09-11",
     "is_complete": false,
     "visibility": "member",
+    "department": "Sport",
     "title": "Run app project",
     "tasks": [
       {
@@ -1546,11 +1460,7 @@
         "labels": [],
         "status": "Done",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Presentation.fig",
-          "Refence.jpeg",
-          "User Flow.fig"
-        ],
+        "attachments": ["Presentation.fig", "Refence.jpeg", "User Flow.fig"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-18",
         "created_at": "2022-08-18"
@@ -1568,9 +1478,7 @@
         "labels": [],
         "status": "Review",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Presentation.fig"
-        ],
+        "attachments": ["Presentation.fig"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-19",
         "created_at": "2022-08-18"
@@ -1604,10 +1512,7 @@
         "labels": [],
         "status": "Not Started",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Presentation.fig",
-          "Reference.mp4"
-        ],
+        "attachments": ["Presentation.fig", "Reference.mp4"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-19",
         "created_at": "2022-08-19"
@@ -1651,9 +1556,7 @@
         "labels": [],
         "status": "Done",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": [
-          "Reference.mp4"
-        ],
+        "attachments": ["Reference.mp4"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-08-24",
         "created_at": "2022-08-24"

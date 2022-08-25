@@ -87,13 +87,13 @@
   }
 
   &_for {
-    .progress-line {
+    [data-role="progress-line"] {
       background-color: $clr-green;
     }
   }
 
   &_against {
-    .progress-line {
+    [data-role="progress-line"] {
       background-color: $clr-orange;
     }
   }

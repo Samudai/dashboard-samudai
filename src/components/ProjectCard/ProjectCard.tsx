@@ -2,16 +2,20 @@ import React from 'react';
 import clsx from 'clsx';
 import { IProject, ProjectVisibilty } from 'types/Project';
 import { ProjectAPI } from 'root/api/ProjectAPI';
-import ProgressBar from 'ui/Progress/Progress';
+import ProgressLine from 'ui/Progress/Progress';
 import BookIcon from 'ui/SVG/BookIcon';
+import CommentsIcon from 'ui/SVG/CommentsIcon';
 import LockIcon from 'ui/SVG/LockIcon';
+import Notification from 'ui/SVG/Notification';
 import PenIcon from 'ui/SVG/PenIcon';
-import './ProjectCard.scss';
+import PeopleIcon from 'ui/SVG/PeopleIcon';
 import TextOverflow from 'ui/TextOverflow/TextOverflow';
+import styles from './ProjectCard.module.scss';
 
 interface ProjectCardProps {
   className?: string;
   variant?: 'row' | 'block';
+  department?: boolean;
   project: IProject;
   visibility?: ProjectVisibilty;
 }
@@ -20,67 +24,150 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   className,
   project,
   variant = 'block',
+  department,
   visibility = ProjectVisibilty.PUBLIC,
 }) => {
   const contributors = ProjectAPI.getContributorsAll(project);
+  const comments = ProjectAPI.getCommentsAll(project);
   const progress = ProjectAPI.getProgress(project);
   const hours = ProjectAPI.getHours(project);
 
   const isPrivate = visibility === ProjectVisibilty.MEMBER;
 
   return (
-    <div className={clsx('project-card', `--${variant}`, className)}>
-      <div className="project-card__wrapper">
-        {isPrivate && (
-          <div className="project-card__header">
-            <h4 className="project-card__header-name --no-mg">DAO name</h4>
-            <div className="project-card__lock">
-              <LockIcon />
-            </div>
-          </div>
-        )}
-        {!isPrivate && (
-          <div className="project-card__header">
-            <div className="project-card__header-left">
-              <BookIcon className="project-card__header-icon" />
-              <TextOverflow className="project-card__header-name">{project.title}</TextOverflow>
-            </div>
-            <button className="project-card__btn">
-              <PenIcon />
-            </button>
-          </div>
-        )}
-
-        <div className="project-card__info">
-          <li className={clsx('project-card__info-item --item-task --active')}>
-            <h5 className="project-card__info-name">Task</h5>
-            <p className="project-card__info-value">
-              <span>{contributors.length}</span>
-            </p>
-          </li>
-          <li className="project-card__info-item --item-hours">
-            <h5 className="project-card__info-name">Hours</h5>
-            <p className="project-card__info-value">
-              <span>{hours}</span>
-            </p>
-          </li>
-          {!isPrivate && (
-            <li className="project-card__info-item --item-progress">
-              <h5 className="project-card__info-name">Progect Progress</h5>
-              <div className="project-card__progress">
-                <strong className="project-card__progress-value">
-                  {progress.toFixed(0)}%
-                </strong>
-                <ProgressBar
-                  className="project-card__progress-bar"
-                  percent={+progress.toFixed(0)}
-                />
+    <li
+      className={clsx(
+        styles.root,
+        variant === 'block' ? styles.rootBlock : styles.rootRow,
+        className
+      )}
+    >
+      <div className={styles.wrapper} data-role="wrapper">
+        {variant === 'block' ? (
+          <React.Fragment>
+            {isPrivate && (
+              <div className={styles.header} data-role="header">
+                <h4 className={clsx(styles.headerName, styles.headerNameNoMg)}>
+                  DAO name
+                </h4>
+                <LockIcon className={styles.lock} />
               </div>
-            </li>
-          )}
-        </div>
+            )}
+            {!isPrivate && (
+              <div className={styles.header} data-role="header">
+                <div className={styles.headerLeft}>
+                  <BookIcon className={styles.headerIcon} />
+                  <TextOverflow className={styles.headerName}>
+                    {project.title}
+                  </TextOverflow>
+                </div>
+                <button className={styles.btn}>
+                  <PenIcon />
+                </button>
+              </div>
+            )}
+
+            <div className={styles.info} data-role="info">
+              <li
+                className={clsx(
+                  styles.infoItem,
+                  styles.infoItemTasks,
+                  styles.infoItemActive
+                )}
+                data-role="info-task"
+              >
+                <h5 className={styles.infoName}>Task</h5>
+                <p className={styles.infoValue}>
+                  <span>{project.tasks.length}</span>
+                </p>
+              </li>
+              <li
+                className={clsx(styles.infoItem, styles.infoItemHours)}
+                data-role="info-hours"
+              >
+                <h5 className={styles.infoName}>Hours</h5>
+                <p className={styles.infoValue}>
+                  <span>{hours}</span>
+                </p>
+              </li>
+              {!isPrivate && (
+                <li
+                  className={clsx(styles.infoItem, styles.infoItemProgress)}
+                  data-role="info-progress"
+                >
+                  <h5 className={styles.infoName}>Progect Progress</h5>
+                  <ProgressLine
+                    className={styles.progressLine}
+                    percent={+progress.toFixed(0)}
+                  />
+                </li>
+              )}
+            </div>
+          </React.Fragment>
+        ) : (
+          <React.Fragment>
+            <div className={styles.left} data-role="left">
+              <BookIcon className={styles.headerIcon} />
+              <TextOverflow className={styles.headerName}>{project.title}</TextOverflow>
+              <button className={styles.btn}>
+                <PenIcon />
+              </button>
+            </div>
+            <div className={styles.center} data-role="center">
+              <ul
+                className={clsx(
+                  styles.rowInfo,
+                  department && styles.rowInfoWithDepartment,
+                  isPrivate && styles.rowInfoPrivate
+                )}
+              >
+                {!isPrivate ? (
+                  <>
+                    <li className={clsx(styles.rowInfoItem, styles.rowInfoItemProgress)}>
+                      <p className={styles.rowInfoText}>Project Progress</p>
+                      <ProgressLine
+                        className={styles.rowInfoProgressLine}
+                        percent={progress}
+                      />
+                    </li>
+                    {department && (
+                      <li
+                        className={clsx(styles.rowInfoItem, styles.rowInfoItemDepartment)}
+                      >
+                        <p className={clsx(styles.rowInfoText, styles.rowInfoTextName)}>
+                          Department
+                        </p>
+                        <p className={styles.rowInfoText}>{project.department}</p>
+                      </li>
+                    )}
+                  </>
+                ) : (
+                  <li className={clsx(styles.rowInfoItem, styles.rowInfoItemDepartment)}>
+                    <LockIcon className={styles.lock} />
+                    <p className={styles.private}>Private</p>
+                  </li>
+                )}
+              </ul>
+            </div>
+            <div className={styles.right} data-role="right">
+              <ul className={styles.rowStats}>
+                <li className={styles.rowStatsItem}>
+                  <PeopleIcon className={styles.rowStatsIcon} />
+                  <p className={styles.rowStatsValue}>{contributors.length}</p>
+                </li>
+                <li className={styles.rowStatsItem}>
+                  <CommentsIcon className={styles.rowStatsIcon} />
+                  <p className={styles.rowStatsValue}>{comments.length}</p>
+                </li>
+                <li className={clsx(styles.rowStatsItem, styles.rowStatsItemActive)}>
+                  <Notification className={styles.rowStatsIcon} />
+                </li>
+              </ul>
+            </div>
+          </React.Fragment>
+        )}
       </div>
-    </div>
+    </li>
   );
 };
 
