@@ -1,6 +1,7 @@
 import React from 'react';
 import CallIcon from 'ui/SVG/CallIcon';
 import LinkIcon from 'ui/SVG/LinkIcon';
+import PersonAddIcon from 'ui/SVG/PersonAddIcon';
 import './UserControls.scss';
 
 interface UserInfoProps {
@@ -13,8 +14,8 @@ const UserControls: React.FC<UserInfoProps> = ({ call, feed }) => {
     <div className="user-controls">
       {call && (
         <button className="user-controls__btn user-controls__btn_call">
-          <CallIcon />
-          <span>Book a call</span>
+          <PersonAddIcon />
+          <span>Connect</span>
         </button>
       )}
       {feed && (

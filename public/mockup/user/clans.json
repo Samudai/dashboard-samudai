@@ -178,7 +178,10 @@
         }
       ]
     },
-    "total_bounty": 80,
+    "total_bounty": {
+      "value": 80,
+      "data": [10, 20, 40, 32, 24]
+    },
     "chat": []
   },
   {
@@ -346,7 +349,10 @@
         }
       ]
     },
-    "total_bounty": 55,
+    "total_bounty": {
+      "value": 63,
+      "data": [24, 12, 33, 38, 22]
+    },
     "chat": []
   },
   {
@@ -526,7 +532,10 @@
         }
       ]
     },
-    "total_bounty": 80,
+    "total_bounty": {
+      "value": 88,
+      "data": [10, 20, 40, 32, 24]
+    },
     "chat": []
   },
   {
@@ -694,7 +703,10 @@
         }
       ]
     },
-    "total_bounty": 55,
+    "total_bounty": {
+      "value": 55,
+      "data": [22, 13, 14, 18, 20]
+    },
     "chat": []
   }
 ]

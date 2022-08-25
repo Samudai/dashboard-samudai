@@ -11,6 +11,7 @@ const AllProjects: React.FC = (props) => {
     <Block className={styles.root}>
       <Block.Header className={styles.header}>
         <Block.Title className={styles.title}>All Projects</Block.Title>
+        <button className={styles.showMore}>Show More</button>
       </Block.Header>
       <Block.Scrollable className={styles.content}>
         <ProjectList 

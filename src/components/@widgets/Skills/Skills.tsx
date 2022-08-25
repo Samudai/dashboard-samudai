@@ -33,12 +33,12 @@ const Skills: React.FC = () => {
             skill={skill}
           />
         ))}
-        <li className="dashboard-skills__tech-item dashboard-skills__tech-item_add">
+        <div className="dashboard-skills__list-item dashboard-skills__list-item_add">
           <button className="dashboard-skills__teck-btn">
             <PlusIcon />
             <span>Add tech stack</span>
           </button>
-        </li>
+        </div>
       </Block.Scrollable>
       <Block.Scrollable className='dashboard-skills__tools'>
         <ul className="dashboard-skills__tools-list">

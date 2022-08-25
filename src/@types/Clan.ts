@@ -14,8 +14,12 @@ export interface IClanInfo {
   skills: ISkill[];
   reviews: IClanInfoReview;
   applications: IClanInfoApplication[];
-  total_bounty: number;
+  total_bounty: IClanInfoBounty;
   chat: any[];
+}
+export interface IClanInfoBounty {
+  value: number;
+  data: number[];
 }
 export interface IClanInfoProject {
   id: string;

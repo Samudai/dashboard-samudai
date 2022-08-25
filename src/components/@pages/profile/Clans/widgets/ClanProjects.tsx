@@ -5,6 +5,7 @@ import { IClanInfoProject } from 'root/@types/Clan';
 import LinkArrowIcon from 'ui/SVG/LinkArrowIcon';
 import styles from '../styles/Widgets.module.scss';
 import BookIcon from 'ui/SVG/BookIcon';
+import MarkIcon from 'ui/SVG/MarkIcon';
 
 interface ProjectsProps {
   projects: {
@@ -51,7 +52,8 @@ const Projects: React.FC<ProjectsProps> = ({ projects }) => {
             <li className={styles.projectItem} key={project.id}>
               <BookIcon className={styles.projectBook} />
               <p className={styles.projectName}>{project.title}</p>
-              <p className={styles.projectProgress}>{project.progress}%</p>
+              {project.progress < 100 && <p className={styles.projectProgress}>{project.progress}%</p>}
+              {project.progress === 100 && <MarkIcon className={styles.projectMark} />}
             </li>
           ))}
         </ul>

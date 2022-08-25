@@ -2,7 +2,6 @@
 @import 'styles/vars.scss';
 
 .socials {
-
 }
 .socials__list {
   display: flex;
@@ -12,13 +11,12 @@
 .socials__item {
   margin: 0 5px;
 
-  transition: transform $app-transition;
-
-  a {
+  a,
+  div {
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background: #35383C;
+    background: #35383c;
     overflow: hidden;
 
     display: flex;
@@ -27,9 +25,6 @@
 
     svg {
       max-width: 55.555%;
-      .svg-fill {
-        fill: #DADADA;
-      }
     }
 
     // Mod
@@ -47,15 +42,11 @@
     svg {
       width: 100%;
       .svg-fill {
-        fill: $clr-white;
-      }
-      .svg-back {
-        fill: $clr-black;
+        fill: $clr-gray-dark;
       }
     }
   }
-
-  &:hover {
-    transform: scale(1.2);
+  a svg .svg-fill {
+    fill: $clr-green;
   }
 }

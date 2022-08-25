@@ -8,6 +8,7 @@ import ClanMembers from '../widgets/ClanMembers';
 import ClanSkills from '../widgets/ClanSkills';
 import ClanApplications from '../widgets/ClanApplications';
 import ClanReviews from '../widgets/ClanReviews';
+import ClanBounty from '../widgets/ClanBounty';
 
 interface ContentProps {
   clan: IClanInfo;
@@ -34,7 +35,9 @@ const Content: React.FC<ContentProps> = ({ clan }) => {
                 members={clan.members}
               />
             </div>
-            <div className={styles.col}></div>
+            <div className={styles.col}>
+              <ClanBounty bounty={clan.total_bounty} />
+            </div>
           </div>
           <div className={styles.row}>
             <ClanSkills skills={clan.skills} />

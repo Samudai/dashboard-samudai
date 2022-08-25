@@ -19,7 +19,7 @@ export interface IUser {
     [key: string]: number;
   };
   socials: {
-    [key: string]: string;
+    [key: string]: string | null;
   };
   createdAt: number;
   favorite_dao: UserDao[]
