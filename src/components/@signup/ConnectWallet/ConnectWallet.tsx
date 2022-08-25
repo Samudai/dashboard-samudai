@@ -6,31 +6,31 @@ import './ConnectWallet.scss';
 const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal }) => {
   return (
     <Modal>
-      <ModalTitle
-        icon='/img/icons/wallet.png'
-        title="Connect Wallet"
-      />
-      <h4 className="connect-wallet__subtitle">Sign in with:</h4>
+      <ModalTitle icon="/img/icons/wallet.png" title="Connect Wallet" />
+      {/* <h4 className="connect-wallet__subtitle">Sign in with:</h4> */}
       <ConnectList className="connect-wallet__connects">
         <ConnectList.Item
+          className="connect-wallet__connects-item"
           icon="/img/tokens/eth.svg"
           title="Ethereum"
           onClick={() => {}}
         />
         <ConnectList.Item
+          className="connect-wallet__connects-item"
           icon="/img/tokens/polygon.svg"
           title="Polygon"
           onClick={() => {}}
         />
         <ConnectList.Item
+          className="connect-wallet__connects-item"
           icon="/img/tokens/solana.svg"
           title="Solana"
           onClick={() => {}}
         />
       </ConnectList>
-      <div className="modal-controls connect-wallet__controls">
+      {/* <div className="modal-controls connect-wallet__controls">
         <ControlButton title="Next" onClick={onNextModal} />
-      </div>
+      </div> */}
     </Modal>
   );
 };
