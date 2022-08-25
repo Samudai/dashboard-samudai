@@ -84,6 +84,11 @@
 }
 .newTask {
 }
+.calendars {
+  overflow: auto;
+  padding: 0 40px;
+  margin: 0 -40px;
+}
 .taskCalendar {
   margin-top: -55px;
 }

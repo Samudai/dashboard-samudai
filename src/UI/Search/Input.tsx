@@ -12,10 +12,11 @@ interface InputProps {
   >;
   icon?: JSX.Element;
   controls?: JSX.Element;
+  inputRef?: React.RefObject<HTMLInputElement>;
 }
 
 const Input = React.forwardRef<HTMLDivElement, InputProps>(
-  ({ title, value, className, inputProps, icon, controls }, ref) => {
+  ({ title, value, className, inputProps, icon, controls, inputRef }, ref) => {
     return (
       <div ref={ref} className={clsx('ui-input', className)}>
         {title && (
@@ -26,6 +27,7 @@ const Input = React.forwardRef<HTMLDivElement, InputProps>(
         <div className="ui-input__field" data-role="field">
           {icon}
           <input
+            ref={inputRef}
             type="text"
             value={value}
             className="ui-input__input"

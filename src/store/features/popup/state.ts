@@ -12,6 +12,7 @@ const initialState = {
   eventInfo: false,
   events: false,
   eventCreate: false,
+  clanAddMember: false,
   createEditEvent: {
     active: false,
     data: null,

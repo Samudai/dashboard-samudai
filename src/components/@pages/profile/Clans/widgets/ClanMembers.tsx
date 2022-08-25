@@ -1,4 +1,6 @@
 import { IClanInfoUser } from 'root/@types/Clan';
+import { toggleClanAddMember } from 'store/features/popup/slice';
+import { useTypedDispatch } from 'hooks/useStore';
 import Button from 'ui/Button/Button';
 import Members from 'ui/Members/Members';
 import PlusIcon from 'ui/SVG/PlusIcon';
@@ -10,6 +12,12 @@ interface ClanMembersProps {
 }
 
 const ClanMembers: React.FC<ClanMembersProps> = ({ admin, members }) => {
+  const dispatch = useTypedDispatch();
+
+  const handleOpenPopup = () => {
+    dispatch(toggleClanAddMember(true));
+  };
+
   return (
     <div className={styles.widget}>
       <header className={styles.header}>
@@ -28,7 +36,7 @@ const ClanMembers: React.FC<ClanMembersProps> = ({ admin, members }) => {
           max={7}
           hideMore
         />
-        <Button className={styles.membersAdd}>
+        <Button className={styles.membersAdd} onClick={handleOpenPopup}>
           <PlusIcon />
           <span>Add</span>
         </Button>

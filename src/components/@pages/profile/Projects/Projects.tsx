@@ -100,10 +100,12 @@ const Projects: React.FC = () => {
             </Button>
           )}
         </RouteHeader>
-        {view === defaultViews.Kanban && <Board project={project} />}
-        {view === defaultViews.Calendar && (
-          <TaskCalendar className={styles.taskCalendar} project={project} />
-        )}
+        <div className={styles.calendars}>
+          {view === defaultViews.Kanban && <Board project={project} />}
+          {view === defaultViews.Calendar && (
+            <TaskCalendar className={styles.taskCalendar} project={project} />
+          )}
+        </div>
       </div>
     </React.Fragment>
   );

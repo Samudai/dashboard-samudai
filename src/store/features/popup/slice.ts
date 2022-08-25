@@ -25,7 +25,8 @@ export const {
   toggleAddWallet,
   toggleEventInfo,
   toggleEventCreate,
-  toggleEvents
+  toggleEvents,
+  toggleClanAddMember
 } = popupSlice.actions;
 
 export default popupSlice.reducer;

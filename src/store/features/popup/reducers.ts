@@ -46,6 +46,9 @@ const reducers = {
   },
   toggleEventCreate: (state: popupStateType, { payload }: PayloadAction<boolean>) => {
     state.eventCreate = payload;
+  },
+  toggleClanAddMember: (state: popupStateType, { payload }: PayloadAction<boolean>) => {
+    state.clanAddMember = payload;
   }
 };
 
