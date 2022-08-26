@@ -1,9 +1,10 @@
 import { NavLink } from 'react-router-dom';
 import clsx from 'clsx';
 import routes from 'root/router/routes';
-import { toggleActivity } from 'store/features/popup/slice';
 import { selectUserData } from 'store/features/user/slice';
-import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import usePopup from 'hooks/usePopup';
+import { useTypedSelector } from 'hooks/useStore';
+import Activity from 'components/@popups/Activity/Activity';
 import Notification from 'ui/SVG/Notification';
 import Settings from 'ui/SVG/Settings';
 import './Header.scss';
@@ -16,11 +17,7 @@ interface HeaderProps {
 
 const Header: React.FC<HeaderProps> = ({ title, className, hello }) => {
   const user = useTypedSelector(selectUserData);
-  const dispatch = useTypedDispatch();
-
-  const openActivity = () => {
-    dispatch(toggleActivity(true));
-  };
+  const { activePopup, handlePopupToggle } = usePopup();
 
   return (
     <header className={clsx('header', className)}>
@@ -34,7 +31,7 @@ const Header: React.FC<HeaderProps> = ({ title, className, hello }) => {
         </h2>
         <div className="header__bar">
           <div className="header__controls">
-            <button className="header__controls-btn active" onClick={openActivity}>
+            <button className="header__controls-btn active" onClick={handlePopupToggle}>
               <div className="header__controls-btn-wrap">
                 <Notification />
               </div>
@@ -54,6 +51,7 @@ const Header: React.FC<HeaderProps> = ({ title, className, hello }) => {
             </NavLink>
           </div>
         </div>
+        <Activity active={activePopup} onClose={handlePopupToggle} />
       </div>
     </header>
   );

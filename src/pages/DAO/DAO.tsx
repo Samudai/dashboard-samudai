@@ -4,29 +4,19 @@ import DaoTabButton from './Dao_Components/DaoTabButton/DaoTabButton';
 import { createLayout, replaceWidgets } from 'data/view/utils';
 import { IWidget } from 'types/DAO';
 import { selectDaoViewActive, updateLayoutView } from 'store/features/dao/slice';
-import { selectPopups, toggleAddWidget } from 'store/features/popup/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import DeleteView from 'components/@popups/DeleteView/DeleteView';
-import EventPopup from 'components/@popups/EventPopup/EventPopup';
-import ProposalsPopup from 'components/@popups/ProposalsPopup/ProposalsPopup';
 import AdminWidget from 'components/AdminWidget';
 import Header from 'components/Header/Header';
 import CommandIcon from 'ui/SVG/CommandIcon';
 import ChartIcons from 'ui/SVG/chart';
 import TeamIcon from 'ui/SVG/sidebar/TeamIcon';
 import './Dao.scss';
-import EventCreate from 'components/@popups/EventCreate/EventCreate';
 
 const Dao = () => {
   const [isDraggable, setDraggable] = useState<boolean>(false);
   const [currentWidget, setCurrentWidget] = useState<IWidget | null>(null);
-  const { isAddWidget } = useTypedSelector(selectPopups);
   const { id, widgets } = useTypedSelector(selectDaoViewActive);
   const dispatch = useTypedDispatch();
-
-  const onClickWidgetBtn = () => {
-    dispatch(toggleAddWidget(!isAddWidget));
-  };
 
   const onReplaceWidgets = (w1: IWidget, w2: IWidget) => {
     const layout = replaceWidgets(widgets, w1, w2);
@@ -45,7 +35,7 @@ const Dao = () => {
       <Header hello />
       <div className="page-dao">
         <div className="container page-dao__container">
-          <DaoHead onClickWidgetBtn={onClickWidgetBtn} />
+          <DaoHead />
           <div className="page-dao__tabs">
             <DaoTabButton
               className="page-dao__tabs-btn page-dao__tabs-btn_explore"
@@ -85,10 +75,7 @@ const Dao = () => {
             ))}
           </div>
         </div>
-        <DeleteView />
       </div>
-      <EventPopup />
-      <EventCreate />
     </React.Fragment>
   );
 };

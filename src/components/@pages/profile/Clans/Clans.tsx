@@ -5,7 +5,6 @@ import { IClanInfo } from 'root/@types/Clan';
 import useRequest from 'hooks/useRequest';
 import styles from './Clans.module.scss';
 import Content from './elements/Content';
-import AddMembers from './popups/AddMembers';
 
 const Clans: React.FC = (props) => {
   const [data, setData] = useState<IClanInfo[]>([]);
@@ -37,7 +36,6 @@ const Clans: React.FC = (props) => {
         <Sidebar clan={selected} data={data} onSelectClan={handleSelectClan} />
         <Content clan={selected} />
       </div>
-      <AddMembers />
     </div>
   );
 };

@@ -4,9 +4,7 @@ import PopupBox from '../components/PopupBox/PopupBox';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
 import clsx from 'clsx';
-import { selectPopups, toggleEventCreate } from 'store/features/popup/slice';
 import useInput from 'hooks/useInput';
-import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Button from 'ui/Button/Button';
 import CloseButton from 'ui/CloseButton/CloseButton';
 import Highlighter from 'ui/Highlighter/Highlighter';
@@ -16,10 +14,11 @@ import Magnifier from 'ui/SVG/Magnifier';
 import Input from 'ui/Search/Input';
 import Select from 'ui/Select/Select';
 import TextArea from 'ui/TextArea/TextArea';
+import { PopupShowProps } from '../types';
 import tempUsers, { EventUserData } from './data';
 import styles from './EventCreate.module.scss';
 
-const EventCreate: React.FC = (props) => {
+const EventCreate: React.FC<PopupShowProps> = ({ active, onClose }) => {
   const [title, setTitle] = useInput('');
   const [location, setLocation] = useInput('');
   const [link, setLink] = useInput('');
@@ -29,13 +28,6 @@ const EventCreate: React.FC = (props) => {
   const [member, setMember] = useInput('');
   const [memberList, setMemberList] = useState<EventUserData[]>([]);
   const [selectActive, setSelectActive] = useState<boolean>(false);
-
-  const { eventCreate } = useTypedSelector(selectPopups);
-  const dispatch = useTypedDispatch();
-
-  const handleClose = () => {
-    dispatch(toggleEventCreate(false));
-  };
 
   const handleAddItem = (user: EventUserData) => {
     setMemberList([...memberList, user]);
@@ -66,7 +58,7 @@ const EventCreate: React.FC = (props) => {
     : [];
 
   return (
-    <PopupBox className={styles.root} active={eventCreate} onClose={handleClose}>
+    <PopupBox className={styles.root} active={active} onClose={onClose}>
       <Popup className={styles.popup}>
         <PopupTitle
           icon="/img/icons/wall-clock.png"

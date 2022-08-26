@@ -1,22 +1,27 @@
 const data = [
   {
-    img: "/mockup/img/user-1.png",
+    id: "1",
+    avatar: "/mockup/img/user-1.png",
     name: "Phyllis Hall"
   },
   {
-    img: "/mockup/img/user-2.png",
+    id: "2",
+    avatar: "/mockup/img/user-2.png",
     name: "Phylp Mitchel"
   },
   {
-    img: "/mockup/img/user-3.png",
+    id: "3",
+    avatar: "/mockup/img/user-3.png",
     name: "Alena Williams"
   },
   {
-    img: "/mockup/img/user-4.png",
+    id: "4",
+    avatar: "/mockup/img/user-4.png",
     name: "Rebecca Crouze"
   },
   {
-    img: "/mockup/img/user-5.png",
+    id: "5",
+    avatar: "/mockup/img/user-5.png",
     name: "John Browe"
   },
 ];

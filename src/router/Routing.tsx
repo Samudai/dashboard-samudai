@@ -10,7 +10,6 @@ const Dao = React.lazy(() => import('pages/Dao/Dao'));
 const Profile = React.lazy(() => import('pages/Profile/Profile'));
 const ProjectsBoard = React.lazy(() => import('pages/ProjectsBoard/ProjectsBoard'));
 const Projects = React.lazy(() => import('pages/Projects/Projects'));
-const DevModals = React.lazy(() => import('pages/DevModals/DevModals'));
 const SignUp = React.lazy(() => import('pages/SignUp/SignUp'));
 const Payments = React.lazy(() => import('pages/Payments/Payments'));
 const Discussions = React.lazy(() => import('pages/Discussions/Discussions'));
@@ -33,7 +32,7 @@ const Routing = () => {
       <Route path={routes.signUp} element={<SignUp />} />
       <Route path={routes.dao} element={<Dao />} />
       <Route path={routes.profile} element={<Profile />} />
-      <Route path={routes.projects} element={<Projects />} />
+      <Route path={routes.projects} element={<Projects />} /> 
       <Route path={routes.projectsBoard} element={<ProjectsBoard />} />
       <Route path={routes.payments} element={<Payments />} />
       <Route path={routes.dicussions} element={<Discussions />} />
@@ -44,7 +43,6 @@ const Routing = () => {
       {!user && (
         <Route path={routes.login} element={<Login />} />
       )}
-      <Route path="dev-modals" element={<DevModals />} />
       <Route path="*" element={<Navigate to={routes.dao.replace(':id', '1')} />} />
     </Routes>
   );

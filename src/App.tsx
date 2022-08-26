@@ -7,10 +7,13 @@ import { selectUserData } from 'store/features/user/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Activity from 'components/@popups/Activity/Activity';
 import Sidebar from 'components/Sidebar/Sidebar';
+import { selectPopupsActive } from 'store/features/popup/slice';
+import { toggleScroll } from 'utils/use';
 
 // Styles in ./src/scss/app.scss
 
 const App = () => {
+  const activePopups = useTypedSelector(selectPopupsActive);
   const user = useTypedSelector(selectUserData);
   const { extendedSidebarActive, sidebarActive } = useTypedSelector(selectApp);
   const dispatch = useTypedDispatch();
@@ -18,6 +21,11 @@ const App = () => {
   const onToggle = () => {
     dispatch(toggleExtendedSidebar());
   };
+
+  useEffect(() => {
+    const isShowPopup = activePopups > 0;
+    toggleScroll(!isShowPopup)
+  }, [activePopups]);
 
   useEffect(() => {
     if (!user) return;
@@ -41,7 +49,7 @@ const App = () => {
           <Routing />
         </Suspense>
       </div>
-      <Activity />
+      {/* <Activity /> */}
     </div>
   );
 };

@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { IPaymentsProvider } from 'root/@types/Payments';
-import { toggleAddProvider } from 'store/features/popup/slice';
-import { useTypedDispatch } from 'hooks/useStore';
+import usePopup from 'hooks/usePopup';
 import AddProvider from 'components/@popups/AddProvider/AddProvider';
 import Button from 'ui/Button/Button';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
@@ -18,13 +17,9 @@ const tempData: IPaymentsProvider[] = [
 ];
 
 const PaymentsProviders: React.FC = () => {
-  const dispatch = useTypedDispatch();
+  const { activePopup, handlePopupToggle } = usePopup();
   const [main, setMain] = useState<IPaymentsProvider>(tempData[0]);
   const [data, setData] = useState<IPaymentsProvider[]>(tempData.slice());
-
-  const handleTogglePopup = () => {
-    dispatch(toggleAddProvider(true));
-  };
 
   const handleAddProvider = (provider: IPaymentsProvider) => {
     setData([...data, provider]);
@@ -32,11 +27,10 @@ const PaymentsProviders: React.FC = () => {
 
   return (
     <React.Fragment>
-      <AddProvider onSubmit={handleAddProvider} />
       <div className="payments-desk payments-desk_providers">
         <div className="payments-desk__header">
           <h3 className="payments-desk__header-title">Added Providers</h3>
-          <Button className="payments-desk__header-btn" onClick={handleTogglePopup}>
+          <Button className="payments-desk__header-btn" onClick={handlePopupToggle}>
             <span>Add Provider</span>
           </Button>
         </div>
@@ -70,6 +64,11 @@ const PaymentsProviders: React.FC = () => {
           ))}
         </ul>
       </div>
+      <AddProvider
+        active={activePopup}
+        onClose={handlePopupToggle}
+        onSubmit={handleAddProvider}
+      />
     </React.Fragment>
   );
 };

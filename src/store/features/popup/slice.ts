@@ -10,23 +10,11 @@ export const popupSlice = createSlice({
 });
 
 export const selectPopups = (state: RootState) => state.popups;
-export const selectCEEvent = (state: RootState) => state.popups.createEditEvent;
+export const selectPopupsActive = (state: RootState) => state.popups.active;
 
 export const {
-  toggleAddWidget,
-  toggleNewProject,
-  toggleActivity,
-  toggleCreateEditEvent,
-  toggleProjectInvite,
-  toggleDiscordRole,
-  toggleDeleteView,
-  toggleProposalsPopup,
-  toggleAddProvider,
-  toggleAddWallet,
-  toggleEventInfo,
-  toggleEventCreate,
-  toggleEvents,
-  toggleClanAddMember
+  incrementPopup,
+  decrementPopup,
 } = popupSlice.actions;
 
 export default popupSlice.reducer;

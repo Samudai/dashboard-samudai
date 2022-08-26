@@ -1,9 +1,9 @@
+import usePopup from 'hooks/usePopup';
 import { IClanInfoUser } from 'root/@types/Clan';
-import { toggleClanAddMember } from 'store/features/popup/slice';
-import { useTypedDispatch } from 'hooks/useStore';
 import Button from 'ui/Button/Button';
 import Members from 'ui/Members/Members';
 import PlusIcon from 'ui/SVG/PlusIcon';
+import AddMembers from '../popups/AddMembers';
 import styles from '../styles/Widgets.module.scss';
 
 interface ClanMembersProps {
@@ -12,11 +12,7 @@ interface ClanMembersProps {
 }
 
 const ClanMembers: React.FC<ClanMembersProps> = ({ admin, members }) => {
-  const dispatch = useTypedDispatch();
-
-  const handleOpenPopup = () => {
-    dispatch(toggleClanAddMember(true));
-  };
+  const { activePopup, handlePopupOpen, handlePopupClose } = usePopup();
 
   return (
     <div className={styles.widget}>
@@ -36,11 +32,12 @@ const ClanMembers: React.FC<ClanMembersProps> = ({ admin, members }) => {
           max={7}
           hideMore
         />
-        <Button className={styles.membersAdd} onClick={handleOpenPopup}>
+        <Button className={styles.membersAdd} onClick={handlePopupOpen}>
           <PlusIcon />
           <span>Add</span>
         </Button>
       </div>
+      <AddMembers active={activePopup} onClose={handlePopupClose} />
     </div>
   );
 };

@@ -2,8 +2,6 @@ import Popup from '../components/Popup/Popup';
 import PopupBox from '../components/PopupBox/PopupBox';
 import dayjs from 'dayjs';
 import { IEvent } from 'root/@types/Event';
-import { selectPopups, toggleEventInfo } from 'store/features/popup/slice';
-import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { ModalTitle } from 'components/@signup/elements';
 import CalendarIcon from 'ui/SVG/CalendarIcon';
 import CameraIcon from 'ui/SVG/CameraIcon';
@@ -12,20 +10,18 @@ import LinkIcon from 'ui/SVG/LinkIcon';
 import LocationIcon from 'ui/SVG/LocationIcon';
 import NoteIcon from 'ui/SVG/NoteIcon';
 import ProfileUsersIcon from 'ui/SVG/ProfileUsersIcon';
+import { PopupShowProps } from '../types';
 import './EventInfo.scss';
 
-const EventInfo: React.FC<{ event: IEvent }> = ({ event }) => {
-  const { eventInfo } = useTypedSelector(selectPopups);
-  const dispatch = useTypedDispatch();
+interface EventInfoProps extends PopupShowProps {
+  event: IEvent;
+}
 
-  const handleClose = () => {
-    dispatch(toggleEventInfo(false));
-  };
-
+const EventInfo: React.FC<EventInfoProps> = ({ active, onClose, event }) => {
   const diff = +event.time_to.split(':')[0] - +event.time_from.split(':')[0];
 
   return (
-    <PopupBox className="event-info" active={eventInfo} onClose={handleClose}>
+    <PopupBox className="event-info" active={active} onClose={onClose}>
       <Popup className="event-info__popup">
         <ModalTitle
           className="event-info__title"

@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import clsx from 'clsx';
 import { IProject } from 'types/Project';
-import { toggleNewProject } from 'store/features/popup/slice';
 import { useTypedDispatch } from 'hooks/useStore';
 import ProjectCard from 'components/ProjectCard/ProjectCard';
 import Button from 'ui/Button/Button';
@@ -10,6 +9,7 @@ import LayoutGridIcon from 'ui/SVG/LayoutGridIcon';
 import LayoutRowIcon from 'ui/SVG/LayoutRowIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import './ProjectCards.scss';
+import usePopup from 'hooks/usePopup';
 
 enum LayoutType {
   BLOCKS,
@@ -21,16 +21,12 @@ interface ProjectCardsProps {
 }
 
 const ProjectCards: React.FC<ProjectCardsProps> = ({ projects }) => {
+  const { activePopup, handlePopupToggle } = usePopup();
   const [cardLayout, setCardLayout] = useState<LayoutType>(LayoutType.BLOCKS);
   const [maxView, setMaxView] = useState<number>(3);
-  const dispatch = useTypedDispatch();
 
   const handleShowMore = () => {
     setMaxView(maxView === 3 ? projects.length : 3);
-  };
-
-  const handleNewProject = () => {
-    dispatch(toggleNewProject(true));
   };
 
   const handleChangeCardLayout = (layout: LayoutType) => {
@@ -67,7 +63,7 @@ const ProjectCards: React.FC<ProjectCardsProps> = ({ projects }) => {
           <Button
             className="project-cards__btn-new"
             color="green"
-            onClick={handleNewProject}
+            onClick={handlePopupToggle}
           >
             <PlusIcon />
             <span>New Project</span>

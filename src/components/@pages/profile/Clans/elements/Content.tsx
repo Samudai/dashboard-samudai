@@ -1,14 +1,14 @@
+import ClanApplications from '../widgets/ClanApplications';
+import ClanBadges from '../widgets/ClanBadges';
+import ClanBounty from '../widgets/ClanBounty';
+import ClanMembers from '../widgets/ClanMembers';
+import ClanProjects from '../widgets/ClanProjects';
+import ClanReviews from '../widgets/ClanReviews';
+import ClanSkills from '../widgets/ClanSkills';
 import { IClanInfo } from 'root/@types/Clan';
 import Block from 'components/Block/Block';
 import Hat from './Hat';
 import styles from '../styles/Content.module.scss';
-import ClanProjects from '../widgets/ClanProjects';
-import ClanBadges from '../widgets/ClanBadges';
-import ClanMembers from '../widgets/ClanMembers';
-import ClanSkills from '../widgets/ClanSkills';
-import ClanApplications from '../widgets/ClanApplications';
-import ClanReviews from '../widgets/ClanReviews';
-import ClanBounty from '../widgets/ClanBounty';
 
 interface ContentProps {
   clan: IClanInfo;
@@ -30,10 +30,7 @@ const Content: React.FC<ContentProps> = ({ clan }) => {
           </div>
           <div className={styles.row}>
             <div className={styles.col}>
-              <ClanMembers 
-                admin={clan.admin}
-                members={clan.members}
-              />
+              <ClanMembers admin={clan.admin} members={clan.members} />
             </div>
             <div className={styles.col}>
               <ClanBounty bounty={clan.total_bounty} />

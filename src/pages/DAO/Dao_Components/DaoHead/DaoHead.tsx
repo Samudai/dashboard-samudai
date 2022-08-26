@@ -1,24 +1,19 @@
 import { NavLink } from 'react-router-dom';
 import DaoView from '../DaoViewBtn/DaoViewBtn';
 import routes from 'root/router/routes';
-import {
-  selectDaoViewActive,
-  togglePrivateView,
-} from 'store/features/dao/slice';
+import { selectDaoViewActive, togglePrivateView } from 'store/features/dao/slice';
+import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import AddWidget from 'components/@popups/AddWidget/AddWidget';
 import Button from 'ui/Button/Button';
 import RouteHeader from 'ui/RouteHeader/RouteHeader';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import WalletIcon from 'ui/SVG/WalletIcon';
 import Switch from 'ui/Switch/Switch';
 import './DaoHead.scss';
-import AddWidget from 'components/@popups/AddWidget/AddWidget';
 
-interface DaoHeadProps {
-  onClickWidgetBtn: () => void;
-}
-
-const DaoHead: React.FC<DaoHeadProps> = ({ onClickWidgetBtn }) => {
+const DaoHead: React.FC = () => {
+  const { activePopup, handlePopupToggle } = usePopup();
   const { id, is_private } = useTypedSelector(selectDaoViewActive);
   const dispatch = useTypedDispatch();
 
@@ -43,12 +38,16 @@ const DaoHead: React.FC<DaoHeadProps> = ({ onClickWidgetBtn }) => {
           <Button
             id="addwidget-btn"
             className="page-dao__widget-btn"
-            onClick={onClickWidgetBtn}
+            onClick={handlePopupToggle}
           >
             <PlusIcon />
             Add Widget
           </Button>
-          <AddWidget className="page-dao__widget-popup" />
+          <AddWidget
+            active={activePopup}
+            onClose={handlePopupToggle}
+            className="page-dao__widget-popup"
+          />
         </div>
       </div>
     </RouteHeader>

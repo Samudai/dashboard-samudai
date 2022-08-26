@@ -1,12 +1,10 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import ReactDOM from 'react-dom';
 import { CSSTransition } from 'react-transition-group';
 import Popup from '../Popup/Popup';
 import clsx from 'clsx';
-import { getStatusPopup } from 'store/features/popup/handlers';
-import { selectPopups } from 'store/features/popup/slice';
-import { useTypedSelector } from 'hooks/useStore';
-import { toggleScroll } from 'utils/use';
+import { decrementPopup, incrementPopup } from 'store/features/popup/slice';
+import { useTypedDispatch } from 'hooks/useStore';
 import './PopupBox.scss';
 
 interface PopupBoxProps {
@@ -24,7 +22,8 @@ const PopupBox: React.FC<PopupBoxProps> = ({
   popupClassName,
   onClose,
 }) => {
-  const popups = useTypedSelector(selectPopups);
+  const dispatch = useTypedDispatch();
+  const rendered = useRef<boolean>(false);
 
   const handleClickWrapper = (e: React.MouseEvent<HTMLDivElement>) => {
     if (e.target === e.currentTarget && onClose) {
@@ -33,8 +32,11 @@ const PopupBox: React.FC<PopupBoxProps> = ({
   };
 
   useEffect(() => {
-    toggleScroll(!getStatusPopup(popups));
-  }, [popups]);
+    if (rendered.current) {
+      dispatch(active ? incrementPopup() : decrementPopup());
+    }
+    rendered.current = true;
+  }, [active]);
 
   const Children = (
     <CSSTransition

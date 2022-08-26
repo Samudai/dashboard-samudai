@@ -1,7 +1,6 @@
 import { ProjectAPI } from 'root/api/ProjectAPI';
 import { selectProjects } from 'store/features/projects/slice';
 import { useTypedSelector } from 'hooks/useStore';
-import NewProject from 'components/@popups/NewProject/NewProject';
 import SummaryCalendar from 'components/@widgets/SummaryCalendar/SummaryCalendar';
 import Header from 'components/Header/Header';
 import ProjectCards from 'components/ProjectCards/ProjectCards';
@@ -37,7 +36,6 @@ const Projects = () => {
           <SummaryCalendar />
         </div>
       </div>
-      <NewProject />
     </div>
   );
 };

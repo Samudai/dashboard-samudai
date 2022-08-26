@@ -2,15 +2,12 @@ import React, { useEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
 import { IEvent } from 'types/Event';
+import usePopup from 'hooks/usePopup';
+import EventInfo from 'components/@popups/EventInfo/EventInfo';
 import Block from 'components/Block/Block';
 import { groupByDay } from 'utils/sortByDate';
 import EventListItem from './EventListItem';
 import './EventList.scss';
-import { useTypedDispatch } from 'hooks/useStore';
-import EventInfo from 'components/@popups/EventInfo/EventInfo';
-import { toggleEventInfo } from 'store/features/popup/slice';
-
-(window as any).dj = dayjs;
 
 interface EventListProps {
   events: IEvent[];
@@ -18,7 +15,7 @@ interface EventListProps {
 }
 
 const EventList: React.FC<EventListProps> = ({ events, className }) => {
-  const dispatch = useTypedDispatch();
+  const { activePopup, handlePopupToggle } = usePopup();
   const listRef = useRef<HTMLUListElement>(null);
   const [overflow, setOverflow] = useState<boolean>(false);
   const [showEvent, setShowEvent] = useState<IEvent | null>(events[0]);
@@ -26,7 +23,7 @@ const EventList: React.FC<EventListProps> = ({ events, className }) => {
   const list = groupByDay(events, 'date', 'DESC');
 
   const handleShowEvent = (item: IEvent) => {
-    dispatch(toggleEventInfo(true));
+    handlePopupToggle();
     setShowEvent(item);
   };
 
@@ -39,7 +36,7 @@ const EventList: React.FC<EventListProps> = ({ events, className }) => {
   });
 
   useEffect(() => {
-    if(!showEvent) {
+    if (!showEvent) {
       setShowEvent(events[0]);
     }
   }, [events]);
@@ -74,7 +71,7 @@ const EventList: React.FC<EventListProps> = ({ events, className }) => {
         </Block.Scrollable>
       </Block>
       {showEvent && (
-        <EventInfo event={showEvent} />
+        <EventInfo active={activePopup} onClose={handlePopupToggle} event={showEvent} />
       )}
     </React.Fragment>
   );

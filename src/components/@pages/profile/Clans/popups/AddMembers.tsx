@@ -1,9 +1,7 @@
 import React, { useState } from 'react';
 import { useRef } from 'react';
 import { IUser } from 'root/@types/Project';
-import { selectPopups, toggleClanAddMember } from 'store/features/popup/slice';
 import useInput from 'hooks/useInput';
-import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
@@ -14,7 +12,10 @@ import PlusIcon from 'ui/SVG/PlusIcon';
 import Input from 'ui/Search/Input';
 import styles from './AddMembers.module.scss';
 
-interface AddMembersProps {}
+interface AddMembersProps {
+  active: boolean;
+  onClose: () => void;
+}
 
 const temp_candidats = [
   { id: 1, name: 'Phyllis Hall', avatar: '/mockup/img/user-1.png' },
@@ -24,20 +25,13 @@ const temp_candidats = [
   { id: 5, name: 'Rebecca Montseri', avatar: '/mockup/img/user-5.png' },
 ];
 
-const AddMembers: React.FC<AddMembersProps> = () => {
-  const { clanAddMember } = useTypedSelector(selectPopups);
-  const dispatch = useTypedDispatch();
-
+const AddMembers: React.FC<AddMembersProps> = ({ active, onClose }) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const [members, setMembers] = useState<IUser[]>([]);
   const [value, setValue] = useInput('');
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-  };
-
-  const handleClosePopup = () => {
-    dispatch(toggleClanAddMember(false));
   };
 
   const handleAddMember = (member: IUser) => {
@@ -54,7 +48,7 @@ const AddMembers: React.FC<AddMembersProps> = () => {
   };
 
   return (
-    <PopupBox active={clanAddMember} className={styles.root} onClose={handleClosePopup}>
+    <PopupBox active={active} className={styles.root} onClose={onClose}>
       <Popup className={styles.popup}>
         <div className={styles.head}>
           <Members

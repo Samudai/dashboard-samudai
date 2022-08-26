@@ -5,21 +5,13 @@ import ProjectStatus from './components/projectStatus/ProjectStatus';
 import Request from './components/request/Request';
 import TaskStatus from './components/taskStatus/TaskStatus';
 import ActivityNotification from './elements/ActivityNotification';
-import { selectPopups, toggleActivity } from 'store/features/popup/slice';
-import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import { PopupShowProps } from '../types';
 import './Activity.scss';
 
-const Activity: React.FC = (props) => {
-  const { activity } = useTypedSelector(selectPopups);
-  const dispatch = useTypedDispatch();
-
-  const onClose = () => {
-    dispatch(toggleActivity(false));
-  };
-
+const Activity: React.FC<PopupShowProps> = ({ active, onClose }) => {
   return (
     <PopupBox
-      active={activity}
+      active={active}
       className="activity-popup"
       popupClassName="activity-popup__popup"
       onClose={onClose}

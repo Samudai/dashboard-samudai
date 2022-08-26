@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
+import clsx from 'clsx';
 import { IPaymentsWallet } from 'types/Payments';
-import { toggleAddWallet } from 'store/features/popup/slice';
+import usePopup from 'hooks/usePopup';
 import { useTypedDispatch } from 'hooks/useStore';
 import AddWallet from 'components/@popups/AddWallet/AddWallet';
 import Button from 'ui/Button/Button';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import Switch from 'ui/Switch/Switch';
 import './PaymentsWallets.scss';
-import clsx from 'clsx';
 
 const tempData: IPaymentsWallet[] = [
   {
@@ -19,13 +19,9 @@ const tempData: IPaymentsWallet[] = [
 ];
 
 const PaymentsWallets: React.FC = () => {
-  const dispatch = useTypedDispatch();
+  const { activePopup, handlePopupToggle } = usePopup();
   const [main, setMain] = useState<IPaymentsWallet>(tempData[0]);
   const [data, setData] = useState<IPaymentsWallet[]>(tempData.slice());
-
-  const handleTogglePopup = () => {
-    dispatch(toggleAddWallet(true));
-  };
 
   const handleAddWallet = (wallet: IPaymentsWallet) => {
     setData([...data, wallet]);
@@ -36,7 +32,7 @@ const PaymentsWallets: React.FC = () => {
       <div className="payments-desk payments-desk_wallets">
         <div className="payments-desk__header">
           <h3 className="payments-desk__header-title">Added Wallets</h3>
-          <Button className="payments-desk__header-btn" onClick={handleTogglePopup}>
+          <Button className="payments-desk__header-btn" onClick={handlePopupToggle}>
             <span>Add Wallets</span>
           </Button>
         </div>
@@ -47,9 +43,13 @@ const PaymentsWallets: React.FC = () => {
                 <div className="payments-desk__icon">
                   <img src={item.icon} alt="token" />
                 </div>
-                <p className={
-                  clsx("payments-desk__name", { "--main": item.id === main.id })
-                }>{item.name}</p>
+                <p
+                  className={clsx('payments-desk__name', {
+                    '--main': item.id === main.id,
+                  })}
+                >
+                  {item.name}
+                </p>
               </div>
               <div className="payments-desk__settings">
                 <SettingsDropdown className="payments-desk__settings-dropdown">
@@ -72,7 +72,11 @@ const PaymentsWallets: React.FC = () => {
           ))}
         </ul>
       </div>
-      <AddWallet onSubmit={handleAddWallet} />
+      <AddWallet
+        active={activePopup}
+        onClose={handlePopupToggle}
+        onSubmit={handleAddWallet}
+      />
     </React.Fragment>
   );
 };

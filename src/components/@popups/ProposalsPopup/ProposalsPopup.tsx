@@ -1,33 +1,53 @@
-import ProposalsItem from 'components/@widgets/Proposals/ProposalsItem';
-import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import { selectPopups, toggleProposalsPopup } from 'store/features/popup/slice';
+import Popup from '../components/Popup/Popup';
 import PopupBox from '../components/PopupBox/PopupBox';
-import ProposalsContent from './ProposalsContent';
+import ProposalsItem from 'components/@widgets/Proposals/ProposalsItem';
+import Block from 'components/Block/Block';
+import Button from 'ui/Button/Button';
+import PlusIcon from 'ui/SVG/PlusIcon';
+import { PopupShowProps } from '../types';
 import './ProposalsPopup.scss';
 
-const ProposalsPopup: React.FC<{ data: any[] }> = ({
-  data
-}) => {
-  const { proposals } = useTypedSelector(selectPopups);
-  const dispatch = useTypedDispatch();
+interface ProposalsPopupProps extends PopupShowProps {
+  data: any[];
+}
 
-  const handleClose = () => {
-    dispatch(toggleProposalsPopup(false));
-  };
-
+const ProposalsPopup: React.FC<ProposalsPopupProps> = ({ data, active, onClose }) => {
   return (
-    <PopupBox
-      active={proposals}
-      onClose={handleClose}
-      className='proposals-popup__popup'
-    >
-      <ProposalsContent>
-        {data?.map((item) => (
-          <ProposalsItem key={item.id} {...item} />
-        ))}
-      </ProposalsContent>
+    <PopupBox active={active} onClose={onClose} className="proposals-popup__popup">
+      <Popup className="proposals-popup">
+        <Block className="proposals-popup__block">
+          <Block.Header className="proposals-popup__header">
+            <Block.Title>Recent Proposals</Block.Title>
+            <Button className="proposals-popup__add">
+              <PlusIcon />
+              <span>Add new</span>
+            </Button>
+          </Block.Header>
+          <Block.Scrollable className="proposals-popup__content" component="ul">
+            <li className="proposals-item proposals-item_title">
+              <div className="proposals-item__col proposals-item__col-info">
+                <strong>Proposals</strong>
+              </div>
+              <div className="proposals-item__col proposals-item__col-progress">
+                <div className="proposals-item__progress proposals-item__progress_for">
+                  <strong>Votes for</strong>
+                </div>
+                <div className="proposals-item__progress proposals-item__progress_against">
+                  <strong>Votes against</strong>
+                </div>
+              </div>
+              <div className="proposals-item__col proposals-item__col-status">
+                <strong>Status</strong>
+              </div>
+            </li>
+            {data?.map((item) => (
+              <ProposalsItem key={item.id} {...item} />
+            ))}
+          </Block.Scrollable>
+        </Block>
+      </Popup>
     </PopupBox>
   );
-}
+};
 
 export default ProposalsPopup;
