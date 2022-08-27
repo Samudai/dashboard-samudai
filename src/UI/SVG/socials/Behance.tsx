@@ -1,6 +1,6 @@
 import React from 'react';
 
-const Behance = (props: React.SVGProps<SVGSVGElement>) => {
+const Behance = (props?: React.SVGProps<SVGSVGElement>) => {
   return (
     <svg
       {...props}

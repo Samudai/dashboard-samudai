@@ -1,17 +1,17 @@
 import React from 'react';
 import clsx from 'clsx';
+import { TempJobData } from 'components/@widgets/SavedJobs/temp_data';
 import ArchiveIcon from 'ui/SVG/ArchiveIcon';
 import LocationIcon from 'ui/SVG/LocationIcon';
-import { UserJob } from 'store/features/user/types';
+import UserSkill from 'ui/UserSkill/UserSkill';
 import { formatNumberWithCommas } from 'utils/format';
 import './JobItem.scss';
-import UserSkill from 'ui/UserSkill/UserSkill';
 
-type JobItemProps = UserJob & {
+type JobItemProps = TempJobData & {
   className?: string;
   saved?: boolean;
   component?: keyof JSX.IntrinsicElements;
-}
+};
 
 const JobItem: React.FC<JobItemProps> = ({
   className,
@@ -36,12 +36,8 @@ const JobItem: React.FC<JobItemProps> = ({
       <div className="job-item__stack">
         <ul className="job-item__stack-list">
           {skills.map((skill) => (
-              <UserSkill 
-                className='job-item__stack-item'
-                key={skill.id}
-                skill={skill}
-              />
-            ))}
+            <UserSkill className="job-item__stack-item" key={skill.id} skill={skill} />
+          ))}
         </ul>
       </div>
       <ul className="job-item__info">

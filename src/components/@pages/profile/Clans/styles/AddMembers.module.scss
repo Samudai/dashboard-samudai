@@ -23,29 +23,15 @@
   display: flex;
   flex-direction: column;
 }
-.row { 
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.formMembers {
-  margin-top: 14px;
-}
-.subtitle {}
-.addBtn {}
 
-.field {
+.copy {
   margin-top: 36px;
 }
+.copyTitle {
+  font-size: 14px;
+}
 .copyInput {
-  [data-role="title"] {
-    margin-bottom: 16px;
-    font-size: 14px;
-  }
-  [data-role="input"] {
-    color: $clr-lavender;
-    caret-color: transparent;
-  }
+  margin-top: 16px;
 }
 .copyBtn {
   width: 24px;

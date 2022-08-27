@@ -1,8 +1,6 @@
-import axios from 'axios';
-import { IUser } from './types';
 import { createAsyncThunk } from '@reduxjs/toolkit';
+import { mockup_authUser as data } from 'root/mockup/users';
 
 export const fetchUser = createAsyncThunk('user/fetchUser', async () => {
-  const { data } = await axios.get<IUser>('/mockup/user/user.json');
   return data;
 });

@@ -1,0 +1,25 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+.root {
+
+}
+.container {
+  padding-top: 21px;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.headerTabs {
+  [data-role="button"] {
+    width: 167px;
+  }
+}
+.headerBtn {}
+
+.chat {
+  margin-top: 70px;
+  display: flex;
+}

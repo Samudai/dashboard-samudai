@@ -1,7 +1,8 @@
 import clsx from 'clsx';
 import { selectUserData } from 'store/features/user/slice';
 import { useTypedSelector } from 'hooks/useStore';
-import icons from './icons';
+import SocialIcons from 'ui/SVG/socials';
+import SocialsItem from './SocialsItem';
 import './Socials.scss';
 
 interface SocialsProps {
@@ -10,34 +11,37 @@ interface SocialsProps {
 
 const Socials: React.FC<SocialsProps> = ({ className }) => {
   const user = useTypedSelector(selectUserData);
-  return (
-    user && (
-      <div className={clsx('socials', className)}>
-        <ul className="socials__list">
-          {Object.entries(user.socials).map(([type, link]) => {
-            const Icon = icons[type];
-            return (
-              <li className="socials__item" key={type}>
-                {link ? (
-                  <a
-                    href={link}
-                    className={`icon-${type}`}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <Icon />
-                  </a>
-                ) : (
-                  <div className={`icon-${type}`}>
-                    <Icon />
-                  </div>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    )
-  );
+  
+  return user ? (
+    <div className={clsx('socials', className)}>
+      <ul className="socials__list">
+        <SocialsItem
+          className="icon-discord"
+          href={user.socials.discord}
+          icon={<SocialIcons.Discord />}
+        />
+        <SocialsItem
+          className="icon-linkedin"
+          href={user.socials.linkedIn}
+          icon={<SocialIcons.LinkedIn />}
+        />
+        <SocialsItem
+          className="icon-github"
+          href={user.socials.github}
+          icon={<SocialIcons.Github />}
+        />
+        <SocialsItem
+          className="icon-behance"
+          href={user.socials.behance}
+          icon={<SocialIcons.Behance />}
+        />
+        <SocialsItem
+          className="icon-dribbble"
+          href={user.socials.dribbble}
+          icon={<SocialIcons.Dribbble />}
+        />
+      </ul>
+    </div>
+  ) : null;
 };
 export default Socials;

@@ -1,9 +1,12 @@
 import { useState } from 'react';
 import clsx from 'clsx';
 import ContributorLayout from 'root/layouts/ContributorLayout/ContributorLayout';
+import usePopup from 'hooks/usePopup';
 import ClansSection from 'components/@pages/profile/Clans/Clans';
+import ClanSetup from 'components/@pages/profile/Clans/popups/ClanSetup';
 import ProfileSection from 'components/@pages/profile/Profile/Profile';
 import ProjectsSection from 'components/@pages/profile/Projects/Projects';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Header from 'components/Header/Header';
 import Button from 'ui/Button/Button';
 import PenIcon from 'ui/SVG/PenIcon';
@@ -18,6 +21,7 @@ const Tabs = {
 };
 
 const Profile = () => {
+  const { activePopup: clanPopup, handlePopupToggle: handleClanToggle } = usePopup();
   const [tabActive, setTabActive] = useState<string>(Tabs.Profile);
 
   const isProfile = tabActive === Tabs.Profile;
@@ -54,7 +58,7 @@ const Profile = () => {
             </Button>
           )}
           {tabActive === Tabs.Clans && (
-            <Button color="green">
+            <Button color="green" onClick={handleClanToggle}>
               <PlusIcon />
               <span>Create Clan</span>
             </Button>
@@ -64,6 +68,9 @@ const Profile = () => {
         {tabActive === Tabs.Projects && <ProjectsSection />}
         {tabActive === Tabs.Clans && <ClansSection />}
       </div>
+      <PopupBox active={clanPopup} onClose={handleClanToggle}>
+        <ClanSetup onClose={handleClanToggle} />
+      </PopupBox>
     </ContributorLayout>
   );
 };

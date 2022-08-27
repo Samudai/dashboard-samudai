@@ -24,7 +24,7 @@ const Header: React.FC<HeaderProps> = ({ title, className, hello }) => {
       <div className="container header__container">
         <h2 className="header__hello">
           {hello
-            ? `Welcome, ${user ? user.firstName : 'Guest'} 👋`
+            ? `Welcome, ${user ? user.first_name : 'Guest'} 👋`
             : typeof title === 'function'
             ? title()
             : title}
@@ -47,7 +47,7 @@ const Header: React.FC<HeaderProps> = ({ title, className, hello }) => {
               to={routes.profile.replace(':id', 'me')}
               className="header__user-image"
             >
-              {user && <img src={user.img} alt="avatar" />}
+              {user && <img src={user.avatar} alt="avatar" />}
             </NavLink>
           </div>
         </div>

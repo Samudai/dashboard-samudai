@@ -20,9 +20,9 @@ const UserSettings: React.FC = () => {
 
   return user ? (
     <ul className="user-settings">
-      <li className={clsx('user-settings__item', { active: user.openForJobs })}>
+      <li className={clsx('user-settings__item', { active: user.open_for_jobs })}>
         <p className="user-settings__name">Open for Jobs</p>
-        <Switch active={user.openForJobs} onClick={toggleJobs} />
+        <Switch active={user.open_for_jobs} onClick={toggleJobs} />
       </li>
       <li className={clsx('user-settings__item', { active: user.private })}>
         <p className="user-settings__name">Public View</p>

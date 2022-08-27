@@ -1,9 +1,10 @@
-import usePopup from 'hooks/usePopup';
+import AddMembers from '../popups/AddMembers';
 import { IClanInfoUser } from 'root/@types/Clan';
+import usePopup from 'hooks/usePopup';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Button from 'ui/Button/Button';
 import Members from 'ui/Members/Members';
 import PlusIcon from 'ui/SVG/PlusIcon';
-import AddMembers from '../popups/AddMembers';
 import styles from '../styles/Widgets.module.scss';
 
 interface ClanMembersProps {
@@ -37,7 +38,9 @@ const ClanMembers: React.FC<ClanMembersProps> = ({ admin, members }) => {
           <span>Add</span>
         </Button>
       </div>
-      <AddMembers active={activePopup} onClose={handlePopupClose} />
+      <PopupBox active={activePopup} onClose={handlePopupClose}>
+        <AddMembers />
+      </PopupBox>
     </div>
   );
 };

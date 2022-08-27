@@ -1,6 +1,6 @@
 import React from 'react';
 
-const Dribbble = (props: React.SVGProps<SVGSVGElement>) => {
+const Dribbble = (props?: React.SVGProps<SVGSVGElement>) => {
   return (
     <svg
       {...props}

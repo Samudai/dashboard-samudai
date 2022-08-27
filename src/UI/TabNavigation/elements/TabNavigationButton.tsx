@@ -28,6 +28,7 @@ const TabNavigationButton: React.FC<TabNavigationButtonProps> = ({
       ref={ref}
       className={clsx('tab-nav-btn', { active }, className)}
       onClick={onClick}
+      data-role="button"
     >
       {children}
     </li>

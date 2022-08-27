@@ -1,6 +1,6 @@
 import React from 'react';
 
-const Discord = (props: React.SVGProps<SVGSVGElement>) => {
+const Discord = (props?: React.SVGProps<SVGSVGElement>) => {
   return (
     <svg
       {...props}

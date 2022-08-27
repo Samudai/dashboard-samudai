@@ -6,10 +6,7 @@ interface InputProps {
   value: string;
   title?: string;
   className?: string;
-  inputProps?: React.DetailedHTMLProps<
-    React.InputHTMLAttributes<HTMLInputElement>,
-    HTMLInputElement
-  >;
+  inputProps?: React.InputHTMLAttributes<HTMLInputElement>
   icon?: JSX.Element;
   controls?: JSX.Element;
   inputRef?: React.RefObject<HTMLInputElement>;

@@ -1,7 +1,11 @@
 import { PayloadAction, createSlice } from '@reduxjs/toolkit';
 import { RootState } from 'store/store';
 import { fetchUser } from './async';
-import { IUser, UserSliceState } from './types';
+import { IUser } from 'types/User';
+
+export type UserSliceState = {
+  data: IUser | null;
+}
 
 const initialState = {
   data: null,
@@ -16,7 +20,7 @@ export const userSlice = createSlice({
     },
     userToggleJobs(state) {
       if (state.data) {
-        state.data.openForJobs = !state.data.openForJobs;
+        state.data.open_for_jobs = !state.data.open_for_jobs;
       }
     },
     userTogglePrivate(state) {

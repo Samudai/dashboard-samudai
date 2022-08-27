@@ -12,6 +12,7 @@ interface SelectListProps {
   maxShow?: number;
   active?: boolean;
   children: React.ReactNode;
+  disableSmooth?: boolean;
   closeClickItem?: boolean;
   onClickOutside?: (e: MouseEvent) => void;
   onCloseList?: () => void;
@@ -24,6 +25,7 @@ const SelectList: React.FC<SelectListProps> = ({
   maxShow,
   active,
   children,
+  disableSmooth,
   onClickOutside,
   closeClickItem,
   onCloseList,
@@ -84,7 +86,7 @@ const SelectList: React.FC<SelectListProps> = ({
   return (
     <CSSTransition
       in={active}
-      timeout={150}
+      timeout={disableSmooth ? 0 : 150}
       classNames={'ui-select-list'}
       unmountOnExit
       mountOnEnter

@@ -1,0 +1,135 @@
+import React, { useEffect, useRef, useState } from 'react';
+import clsx from 'clsx';
+import useInput from 'hooks/useInput';
+import { HatAvatar, HatTitle } from 'components/chat/elements/Components';
+import Content from 'components/chat/elements/Content';
+import ControlPanel from 'components/chat/elements/ControlPanel';
+import Hat from 'components/chat/elements/Hat';
+import Message from 'components/chat/elements/Message';
+import Settings from 'components/chat/elements/Settings';
+import Sidebar from 'components/chat/elements/Sidebar';
+import Workspace from 'components/chat/elements/Workspace';
+import { data as messagesData } from '../temp_data';
+import styles from '../styles/Personal.module.scss';
+
+const data = [
+  {
+    id: '1',
+    link: 'alenawilliams01',
+    name: 'Alena Williams',
+    verified: true,
+    img: '/img/icons/user-1.png',
+    time: Date.now() - 1000 * 600,
+    messages: 99,
+  },
+  {
+    id: '2',
+    link: 'alenawilliams02',
+    name: 'Alena Williams',
+    verified: true,
+    img: '/img/icons/user-2.png',
+    time: Date.now() - 1000 * 750,
+    messages: 129,
+  },
+  {
+    id: '3',
+    link: 'alenawilliams03',
+    name: 'Alena Williams',
+    verified: true,
+    img: '/img/icons/user-1.png',
+    time: Date.now() - 1000 * 100,
+    messages: 12,
+  },
+];
+
+const Tabs = {
+  DaoMembers: 'DAO Members',
+  Connections: 'Connections',
+};
+
+const Personal: React.FC = (props) => {
+  const [value, setValue] = useInput<HTMLTextAreaElement>('');
+  const [search, setSearch] = useState<string>('');
+  const [activeTab, setActiveTab] = useState<string>(Tabs.DaoMembers);
+  const listRef = useRef<HTMLUListElement>(null);
+
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearch(e.target.value);
+  };
+
+  useEffect(() => {
+    const list = listRef.current;
+    if (list) {
+      list.scrollTop = list.scrollHeight;
+    }
+  }, []);
+
+  return (
+    <React.Fragment>
+      <Sidebar
+        title="All Messages"
+        className={styles.sidebar}
+        searchProps={{
+          placeholder: 'Search chat',
+          value: search,
+          onChange: handleSearchChange,
+        }}
+        controls={
+          <div className={styles.sidebarControls}>
+            {Object.values(Tabs).map((tab) => (
+              <button
+                onClick={() => setActiveTab(tab)}
+                className={styles.sidebarControlsBtn}
+                data-active={tab === activeTab}
+                key={tab}
+              >
+                {tab}
+              </button>
+            ))}
+          </div>
+        }
+      >
+        {data
+          .sort((i1, i2) => i2.time - i1.time)
+          .map((item) => (
+            <Sidebar.Item type="person" key={item.id} data={item} />
+          ))}
+      </Sidebar>
+      <Content className={styles.content}>
+        <Hat className={styles.hat}>
+          <div className={styles.hatLeft}>
+            <HatAvatar img="/img/icons/user-1.png" />
+            <HatTitle text="Alena Williams" className={styles.hatTitle} />
+          </div>
+          <Settings>
+            <Settings.Item
+              icon="/img/icons/off-notifications.svg"
+              title="Turn off notifications"
+            />
+            <Settings.Item icon="/img/icons/change-colors.svg" title="Change colors" />
+            <Settings.Item
+              icon="/img/icons/view-attachments.svg"
+              title="View Attachments"
+            />
+            <Settings.Item icon="/img/icons/delete-history.svg" title="Delete history" />
+          </Settings>
+        </Hat>
+        <Workspace className={styles.workspace}>
+          <ul className={clsx(styles.messages, 'orange-scrollbar')} ref={listRef}>
+            {messagesData.map((message, id, arr) => (
+              <Message
+                showAvatar
+                key={message.id}
+                me={message.id === '2'}
+                data={message}
+              />
+            ))}
+          </ul>
+          <ControlPanel className={styles.panel} value={value} onChange={setValue} />
+        </Workspace>
+      </Content>
+    </React.Fragment>
+  );
+};
+
+export default Personal;

@@ -1,7 +1,6 @@
 import './UserInfo.scss';
 import { useTypedSelector } from 'hooks/useStore';
 import { selectUserData } from 'store/features/user/slice';
-import PlanetIcon from 'ui/SVG/PlanetIcon';
 
 const UserInfo: React.FC = () => {
   const user = useTypedSelector(selectUserData);
@@ -9,10 +8,10 @@ const UserInfo: React.FC = () => {
   return user ? (
     <div className="user-info">
       <div className="user-info__image">
-        <img src={user.img} alt="avatar" />
+        <img src={user.avatar} alt="avatar" />
       </div>
       <h3 className="user-info__name">
-        {user.firstName} {user.lastName.substr(0, 1)}
+        {user.first_name} {user.last_name.substr(0, 1)}
       </h3>
       <p className="user-info__location">
         <img src="/mockup/img/us.png" alt="us" />

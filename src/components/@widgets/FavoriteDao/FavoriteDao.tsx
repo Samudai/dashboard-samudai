@@ -1,12 +1,9 @@
-import { selectUserData } from 'store/features/user/slice';
-import { useTypedSelector } from 'hooks/useStore';
-import FavoriteDaoItem from './FavoriteDaoItem';
-import './FavoriteDao.scss';
 import Block from 'components/Block/Block';
+import FavoriteDaoItem from './FavoriteDaoItem';
+import { data } from './temp_data';
+import './FavoriteDao.scss';
 
 const FavoriteDao: React.FC = () => {
-  const data = useTypedSelector(selectUserData);
-
   return (
     <Block className="favorite-dao">
       <Block.Header>
@@ -14,7 +11,7 @@ const FavoriteDao: React.FC = () => {
         <Block.Link />
       </Block.Header>
       <Block.Scrollable className="favorite-dao__list" component="ul">
-        {data?.favorite_dao.map((dao) => (
+        {data.map((dao) => (
           <FavoriteDaoItem {...dao} key={dao.id} />
         ))}
       </Block.Scrollable>

@@ -1,0 +1,13 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+.root {
+  padding: 19px 40px 19px 62px;
+  max-width: 805px;
+  width: 100%;
+
+  flex-grow: 1;
+
+  display: flex;
+  flex-direction: column;
+}

@@ -60,8 +60,8 @@ const SettingsDropdown: React.FC<SettingsDropdownProps> = ({
         unmountOnExit
         mountOnEnter
       >
-        <div className="settings-dropdown__select" ref={selectRef}>
-          <div className="settings-dropdown__select-container">{children}</div>
+        <div className="settings-dropdown__select" ref={selectRef} data-role="select">
+          <div className="settings-dropdown__select-container"  data-role="select-box">{children}</div>
         </div>
       </CSSTransition>
     </div>

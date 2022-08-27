@@ -1,15 +1,15 @@
 import dayjs from 'dayjs';
-import { IUser } from 'store/features/user/types';
+import { IUser } from 'root/@types/User';
 import EducationIcon from 'ui/SVG/EducationIcon';
 import LangIcon from 'ui/SVG/LangIcon';
 import SidebarIcons from 'ui/SVG/sidebar';
 
 const UserExtraDetails: React.FC<IUser> = ({
-  createdAt,
+  created_at,
   education,
-  langs,
+  languages,
 }) => {
-  const date = dayjs(createdAt);
+  const date = dayjs(created_at);
   const dateFormatted = date.format('DD/MM/Y');
   const dateFromNow = date.fromNow();
 
@@ -41,7 +41,7 @@ const UserExtraDetails: React.FC<IUser> = ({
         </div>
         <div className="user-details__info">
           <h4>Languages</h4>
-          <p>{langs.join(', ')}</p>
+          <p>{languages.join(', ')}</p>
         </div>
       </li>
     </ul>

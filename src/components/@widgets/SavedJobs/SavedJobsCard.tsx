@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import clsx from 'clsx';
-import { UserJob } from 'store/features/user/types';
 import ArchiveIcon from 'ui/SVG/ArchiveIcon';
 import UserSkill from 'ui/UserSkill/UserSkill';
+import { TempJobData } from './temp_data';
 
-const SavedJobsCard: React.FC<UserJob & { className?: string }> = ({
+const SavedJobsCard: React.FC<TempJobData & { className?: string }> = ({
   bounty,
   experience,
   id,

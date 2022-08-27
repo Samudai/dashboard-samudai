@@ -3,7 +3,6 @@
 
 .root {
   display: flex;
-  overflow: hidden;
 }
 .sidebar {
   max-width: 320px;
@@ -16,4 +15,5 @@
 .content {
   flex-grow: 1;
   max-width: 100%;
+  overflow: hidden;
 }
