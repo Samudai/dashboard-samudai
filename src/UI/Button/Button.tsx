@@ -2,7 +2,7 @@ import clsx from 'clsx';
 import './Button.scss';
 
 type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
-  color?: 'orange' | 'green' | 'blue' | 'yellow' | 'lavender' | 'gray' | 'white';
+  color?: 'orange' | 'green' | 'blue' | 'yellow' | 'lavender' | 'gray' | 'white' | 'black';
   type?: 'submit' | 'reset' | 'button';
   className?: string;
   children?: React.ReactNode;

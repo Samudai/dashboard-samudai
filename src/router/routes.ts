@@ -11,7 +11,8 @@ enum routes {
   payments        = '/payments',
   dicussions      = '/discussions',
   connections     = '/connections',
-  messages        = '/messages'
+  messages        = '/messages',
+  notifications   = '/notifications'
 };
 
 export default routes;

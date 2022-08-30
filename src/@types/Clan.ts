@@ -15,7 +15,7 @@ export interface IClanInfo {
   reviews: IClanInfoReview;
   applications: IClanInfoApplication[];
   total_bounty: IClanInfoBounty;
-  chat: any[];
+  chat_id: number;
 }
 export interface IClanInfoBounty {
   value: number;

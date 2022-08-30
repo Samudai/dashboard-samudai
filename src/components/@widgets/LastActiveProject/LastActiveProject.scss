@@ -12,6 +12,7 @@
 .last-active-project__content {
   margin-top: 24px;
   display: flex;
+  // align-items: center;
   justify-content: space-between;
   overflow: visible;
   padding-right: 53px;
@@ -37,10 +38,10 @@
   color: $clr-gray-dark;
 }
 .last-active-project__members {
-  margin-top: 19.5px;
+  margin-top: 15.5px;
 }
 .last-active-project__data-title_progress {
-  margin-top: 36px;
+  margin-top: 27.5px;
 }
 .last-active-project__progress-line {
   margin-top: 12px;

@@ -1,37 +1,21 @@
-import React, { useEffect, useState } from 'react';
-import { Outlet, useLocation, useNavigate } from 'react-router-dom';
+import React from 'react';
+import { Outlet } from 'react-router-dom';
 import clsx from 'clsx';
-import routes from 'root/router/routes';
+import useTabs from 'hooks/useTabs';
 import Header from 'components/Header/Header';
 import Button from 'ui/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
-import styles from './styles/Messages.module.scss';
+import styles from './Messages.module.scss';
 
 const Tabs = {
-  Personal: 'personal',
+  Personal: '',
   Clans: 'clans',
   Collaboration: 'collaboration',
 };
 
 const Messages: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<string>(Tabs.Personal);
-  const navigate = useNavigate();
-  const location = useLocation();
-
-  const handleChangeTab = (tab: string) => {
-    navigate(tab);
-  };
-  useEffect(() => {
-    for (let tab of Object.values(Tabs)) {
-      const regex = new RegExp(`^${routes.messages}/${tab}`, 'i');
-
-      if (regex.test(location.pathname)) {
-        setActiveTab(tab);
-        break;
-      }
-    }
-  });
+  const { activeTab, navigate } = useTabs(Tabs);
 
   return (
     <div className={styles.root}>
@@ -41,10 +25,10 @@ const Messages: React.FC = () => {
           <TabNavigation className={styles.headerTabs}>
             {Object.values(Tabs).map((tab) => (
               <TabNavigation.Button
-                active={tab === activeTab}
-                onClick={handleChangeTab.bind(null, tab)}
+                active={activeTab === tab}
+                onClick={() => navigate(tab)}
               >
-                <span>{tab}</span>
+                <span>{tab || 'personal'}</span>
               </TabNavigation.Button>
             ))}
           </TabNavigation>

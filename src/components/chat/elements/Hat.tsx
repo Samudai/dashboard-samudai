@@ -9,7 +9,7 @@ type HatProps = {
 const Hat: React.FC<HatProps> = ({ className, children }) => {
   return (
     <div className={clsx(styles.root, className)}>
-      <div className={styles.inner}>{children}</div>
+      <div className={styles.inner} data-role="inner">{children}</div>
     </div>
   );
 };

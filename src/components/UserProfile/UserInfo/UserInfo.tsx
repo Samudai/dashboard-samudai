@@ -1,8 +1,9 @@
-import './UserInfo.scss';
-import { useTypedSelector } from 'hooks/useStore';
+import { memo } from 'react';
 import { selectUserData } from 'store/features/user/slice';
+import { useTypedSelector } from 'hooks/useStore';
+import './UserInfo.scss';
 
-const UserInfo: React.FC = () => {
+const UserInfo: React.FC = memo(() => {
   const user = useTypedSelector(selectUserData);
 
   return user ? (
@@ -23,6 +24,6 @@ const UserInfo: React.FC = () => {
       </p>
     </div>
   ) : null;
-};
+});
 
 export default UserInfo;

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { memo, useState } from 'react';
 import clsx from 'clsx';
 import { selectUserData } from 'store/features/user/slice';
 import { useTypedSelector } from 'hooks/useStore';
@@ -13,7 +13,7 @@ const Tabs = {
   Details: 'Additional details',
 };
 
-const UserExtra: React.FC = () => {
+const UserExtra: React.FC = memo(() => {
   const user = useTypedSelector(selectUserData);
   const [currentTab, setCurrentTab] = useState<string>(Tabs.Connections);
 
@@ -41,6 +41,6 @@ const UserExtra: React.FC = () => {
       </div>
     </div>
   );
-};
+});
 
 export default UserExtra;

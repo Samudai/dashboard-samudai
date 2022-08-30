@@ -40,6 +40,10 @@ const Projects: React.FC = () => {
 
   const project = data[0];
 
+  if (!project) {
+    return <h1>Loading...</h1>;
+  }
+
   return (
     <React.Fragment>
       {/* Projecs */}
@@ -60,6 +64,7 @@ const Projects: React.FC = () => {
             <ul className={styles.projectsList}>
               {data.map((project) => (
                 <ProjectCard
+                  component="li"
                   key={project.id}
                   project={project}
                   className={styles.projectsListItem}

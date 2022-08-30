@@ -10,12 +10,6 @@
   flex-shrink: 0;
   transition: background .025s ease-in;
   cursor: pointer;
-
-  &:not(.--checked) {
-    &:hover {
-      background: rgba(#35383c, 0.1);
-    }
-  }
 }
 .ui-checkbox svg {
   max-width: 100%;

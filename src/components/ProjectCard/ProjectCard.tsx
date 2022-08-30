@@ -14,6 +14,7 @@ import styles from './ProjectCard.module.scss';
 
 interface ProjectCardProps {
   className?: string;
+  component?: keyof JSX.IntrinsicElements;
   variant?: 'row' | 'block';
   department?: boolean;
   project: IProject;
@@ -24,6 +25,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   className,
   project,
   variant = 'block',
+  component: Component = 'div',
   department,
   visibility = ProjectVisibilty.PUBLIC,
 }) => {
@@ -35,7 +37,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   const isPrivate = visibility === ProjectVisibilty.MEMBER;
 
   return (
-    <li
+    <Component
       className={clsx(
         styles.root,
         variant === 'block' ? styles.rootBlock : styles.rootRow,
@@ -67,7 +69,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
               </div>
             )}
 
-            <div className={styles.info} data-role="info">
+            <ul className={styles.info} data-role="info">
               <li
                 className={clsx(
                   styles.infoItem,
@@ -102,7 +104,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                   />
                 </li>
               )}
-            </div>
+            </ul>
           </React.Fragment>
         ) : (
           <React.Fragment>
@@ -167,7 +169,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
           </React.Fragment>
         )}
       </div>
-    </li>
+    </Component>
   );
 };
 

@@ -1,0 +1,63 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+.root {
+  display: flex;
+  align-items: center;
+}
+.col {
+
+  &:not(.colTask) {
+    padding-left: 14px;
+  }
+
+  &.colTask {
+    // width: 24.5%;
+    flex-grow: 1;
+  }
+  &.colProject {
+    width: 16%;
+  }
+  &.colStatus {
+    width: 13.5%;
+  }
+  &.colDepartment {
+    width: 12%;
+  }
+  &.colDate {
+    width: 12%;
+  }
+  &.colMembers {
+    width: 13.2%;
+  }
+  &.colControls {}
+}
+.title {
+  font: $fontSmall;
+  color: $clr-gray-dark;
+}
+.taskName {
+  margin-top: 4px;
+  font: $fontMedium;
+  color: $clr-white;
+}
+.projectName {
+  margin-top: 4px;
+  font: $fontMedium;
+  color: $clr-green;
+}
+.department {
+  color: $clr-orange;
+}
+.status {
+  color: $clr-lavender;
+}
+.members {
+  [data-role="list"] {
+    font-size: 13.4px;
+  }
+}
+.controlBtn {
+  padding: 11px;
+  min-width: 95px;
+}

@@ -1,0 +1,24 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+.root {
+}
+.imageContainer {
+  padding-bottom: 72%;
+  position: relative;
+  border-radius: 15px;
+
+  img {
+    position: absolute;
+    border-radius: inherit;
+  }
+}
+.imageName {
+  margin-top: 8px;
+  font: $fontSmall;
+  color: $clr-white;
+
+  strong {
+    color: $clr-gray-dark;
+  }
+}

@@ -31,7 +31,7 @@ const PersonAddIcon = (props?: React.SVGProps<SVGSVGElement>) => (
     <path
       d="M9.99219 18.1741C8.47552 18.1741 6.96719 17.7908 5.81719 17.0241C3.80052 15.6741 3.80052 13.4741 5.81719 12.1324C8.10885 10.5991 11.8672 10.5991 14.1589 12.1324"
       className="svg-stroke"
-      stroke-width="1.5"
+      strokeWidth="1.5"
       strokeLinecap="round"
       strokeLinejoin="round"
     />

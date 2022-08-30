@@ -1,11 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import clsx from 'clsx';
 import ContributorLayout from 'root/layouts/ContributorLayout/ContributorLayout';
 import usePopup from 'hooks/usePopup';
-import ClansSection from 'components/@pages/profile/Clans/Clans';
 import ClanSetup from 'components/@pages/profile/Clans/popups/ClanSetup';
-import ProfileSection from 'components/@pages/profile/Profile/Profile';
-import ProjectsSection from 'components/@pages/profile/Projects/Projects';
+import ProfileIndex from 'components/@pages/profile/Profile/Profile';
+import ProfileClans from 'components/@pages/profile/Clans/Clans';
+import ProfileProjects from 'components/@pages/profile/Projects/Projects';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Header from 'components/Header/Header';
 import Button from 'ui/Button/Button';
@@ -15,9 +15,9 @@ import TabNavigation from 'ui/TabNavigation/TabNavigation';
 import styles from './Profile.module.scss';
 
 const Tabs = {
-  Profile: 'Profile',
-  Projects: 'Projects',
-  Clans: 'Clans',
+  Profile: 'profile',
+  Projects: 'projects',
+  Clans: 'clans',
 };
 
 const Profile = () => {
@@ -41,7 +41,7 @@ const Profile = () => {
                 active={tabActive === tab}
                 onClick={() => setTabActive(tab)}
               >
-                {tab}
+                {tab || 'profile'}
               </TabNavigation.Button>
             ))}
           </TabNavigation>
@@ -64,9 +64,9 @@ const Profile = () => {
             </Button>
           )}
         </header>
-        {tabActive === Tabs.Profile && <ProfileSection />}
-        {tabActive === Tabs.Projects && <ProjectsSection />}
-        {tabActive === Tabs.Clans && <ClansSection />}
+        {tabActive === Tabs.Profile && <ProfileIndex />}
+        {tabActive === Tabs.Projects && <ProfileProjects />}
+        {tabActive === Tabs.Clans && <ProfileClans />}
       </div>
       <PopupBox active={clanPopup} onClose={handleClanToggle}>
         <ClanSetup onClose={handleClanToggle} />

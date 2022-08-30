@@ -3,33 +3,38 @@ import dayjs from 'dayjs';
 import VerifyIcon from 'ui/SVG/VerifyIcon';
 import styles from '../styles/Item.module.scss';
 
+type ItemBaseProps = {
+  hideMessage?: boolean;
+  active?: boolean;
+};
+
+type PersonProps = {
+  type: 'person';
+  data: {
+    id: string;
+    link: string;
+    name: string;
+    verified: boolean;
+    img: string;
+    time: number;
+    messages: number;
+  };
+};
+
+type ClanProps = {
+  type: 'clan';
+  data: {
+    id: string;
+    name: string;
+    img: string;
+    time: number;
+    messages: number;
+  };
+};
+
 type ItemProps = React.LiHTMLAttributes<HTMLLIElement> &
-  (
-    | {
-        type: 'person';
-        hideMessage?: boolean;
-        data: {
-          id: string;
-          link: string;
-          name: string;
-          verified: boolean;
-          img: string;
-          time: number;
-          messages: number;
-        };
-      }
-    | {
-        type: 'clan';
-        hideMessage?: boolean;
-        data: {
-          id: string;
-          name: string;
-          img: string;
-          time: number;
-          messages: number;
-        };
-      }
-  );
+  ItemBaseProps &
+  (ClanProps | PersonProps);
 
 const Item: React.FC<ItemProps> = ({
   type,
@@ -37,10 +42,11 @@ const Item: React.FC<ItemProps> = ({
   children,
   className,
   hideMessage,
+  active,
   ...props
 }) => {
   return (
-    <li {...props} className={clsx(styles.root, className)}>
+    <li {...props} className={clsx(styles.root, className, active && styles.rootActive)}>
       <div className={styles.left}>
         <div className={styles.img}>
           <img src={data.img} alt="img" className="img-cover" />
@@ -63,7 +69,9 @@ const Item: React.FC<ItemProps> = ({
         )}
       </div>
       <div className={styles.right}>
-        {!hideMessage && <p className={styles.messages}>{data.messages > 99 ? '99+' : data.messages}</p>}
+        {!hideMessage && (
+          <p className={styles.messages}>{data.messages > 99 ? '99+' : data.messages}</p>
+        )}
         <p className={styles.time}>{dayjs(data.time).format('HH:mm')}</p>
       </div>
     </li>

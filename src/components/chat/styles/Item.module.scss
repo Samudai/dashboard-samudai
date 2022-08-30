@@ -8,11 +8,16 @@
   padding: 18px 13.5px;
   border-radius: 15px;
 
-  &:first-child {
+  &:not(.rootActive) {
+    cursor: pointer;
+  }
+
+  &.rootActive {
     background: #292b2f;
   }
 }
-.left, .right {
+.left,
+.right {
   display: flex;
   align-items: center;
 }
@@ -63,5 +68,5 @@
 }
 .time {
   font: 800 14px/1.14 $lato;
-  color: #8C8C8C;
+  color: #8c8c8c;
 }

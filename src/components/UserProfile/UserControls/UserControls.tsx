@@ -1,5 +1,4 @@
-import React from 'react';
-import CallIcon from 'ui/SVG/CallIcon';
+import React, { memo } from 'react';
 import LinkIcon from 'ui/SVG/LinkIcon';
 import PersonAddIcon from 'ui/SVG/PersonAddIcon';
 import './UserControls.scss';
@@ -9,7 +8,7 @@ interface UserInfoProps {
   feed?: boolean;
 }
 
-const UserControls: React.FC<UserInfoProps> = ({ call, feed }) => {
+const UserControls: React.FC<UserInfoProps> = memo(({ call, feed }) => {
   return (
     <div className="user-controls">
       {call && (
@@ -26,6 +25,6 @@ const UserControls: React.FC<UserInfoProps> = ({ call, feed }) => {
       )}
     </div>
   );
-};
+});
 
 export default UserControls;

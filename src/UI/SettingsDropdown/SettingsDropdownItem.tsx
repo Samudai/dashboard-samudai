@@ -10,9 +10,10 @@ type SettingsDropdownItemProps = React.DetailedHTMLProps<
 const SettingsDropdownItem: React.FC<SettingsDropdownItemProps> = ({
   className,
   children,
+  ...props
 }) => {
   return (
-    <button className={clsx('settings-dropdown-item', className)}>
+    <button {...props} className={clsx('settings-dropdown-item', className)}>
       {children}
     </button>
   );

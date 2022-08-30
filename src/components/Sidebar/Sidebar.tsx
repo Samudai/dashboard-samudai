@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
-import clsx from 'clsx';
-import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
-import SidebarSearch from './SidebarSearch/SidebarSearch';
-import SidebarOverview from './SidebarOverview/SidebarOverview';
-import SidebarNewProject from './SidebarNewProject/SidebarNewProject';
-import SidebarTheme from './SidebarTheme/SidebarTheme';
-import './Sidebar.scss';
-import { useTypedSelector } from 'hooks/useStore';
-import { selectApp } from 'store/features/app/slice';
 import SidebarDao from './SidebarDao/SidebarDao';
+import SidebarNewProject from './SidebarNewProject/SidebarNewProject';
+import SidebarOverview from './SidebarOverview/SidebarOverview';
+import SidebarSearch from './SidebarSearch/SidebarSearch';
+import SidebarTheme from './SidebarTheme/SidebarTheme';
+import clsx from 'clsx';
+import { selectApp } from 'store/features/app/slice';
+import { useTypedSelector } from 'hooks/useStore';
+import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
+import './Sidebar.scss';
 
 interface SidebarProps {
   mini?: boolean;
@@ -19,7 +19,9 @@ interface SidebarProps {
 const Sidebar: React.FC<SidebarProps> = ({ mini, className, onToggle }) => {
   const [searchValue, setSearchValue] = useState('');
   const { sidebarActive } = useTypedSelector(selectApp);
-  const onChangeSearchValue = ({ target: { value } }: React.ChangeEvent<HTMLInputElement>) => {
+  const onChangeSearchValue = ({
+    target: { value },
+  }: React.ChangeEvent<HTMLInputElement>) => {
     setSearchValue(value);
   };
 

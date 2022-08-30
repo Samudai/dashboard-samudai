@@ -1,0 +1,32 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+.root {
+  display: flex;
+  align-items: center;
+}
+.col {
+  &.colPerson {
+    width: 26%;
+  }
+  &.colAction {
+    padding-left: 16px;
+    width: 37.2%;
+  }
+  &.colTime {
+    width: 10.4%;
+    text-align: center;
+  }
+  &.colControl {
+    padding-left: 16px;
+    flex-grow: 1;
+    display: flex;
+    justify-content: flex-end;
+  }
+}
+.controlBtn {
+  min-width: 124px;
+  padding: 11px;
+
+  color: $clr-green;
+}

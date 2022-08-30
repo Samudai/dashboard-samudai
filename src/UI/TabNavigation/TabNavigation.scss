@@ -20,7 +20,7 @@ $btn-radius: 14px;
   height: 100%;
   width: 156px;
   background: $clr-orange;
-
+  
   transition: $app-transition;
   transition-property: left, width;
 }
@@ -53,7 +53,7 @@ $btn-radius: 14px;
   }
 }
 
-@media (max-width: 1400px){
+@media (max-width: 1400px) {
   .tab-nav-btn {
     padding: 12px;
     min-width: 120px;

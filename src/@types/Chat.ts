@@ -1,14 +1,19 @@
 import { IUser } from "./Project";
 
-export interface IClan {}
+interface C_IUser {
+  id: string;
+  first_name: string;
+  last_name: string;
+  link: string;
+  unread_messages: number;
+}
 export interface IChat {
   id: string;
-  clan_id: string | null;
-  messages: IMessage[];
-  members: IUser[];
+  user: C_IUser;
   updated_at: string;
   created_at: string;
 }
+
 export interface IMessage {
   id: string;
   user: IUser;

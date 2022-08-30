@@ -1,0 +1,7 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+.nf-title {
+  font: $fontSmall;
+  color: $clr-white;
+}

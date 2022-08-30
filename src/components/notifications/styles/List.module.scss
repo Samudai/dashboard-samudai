@@ -1,0 +1,24 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+.root {
+  position: relative;
+}
+.line {
+  position: absolute;
+  left: 14px;
+  top: 0;
+  z-index: 1;
+  width: 2px;
+  height: 100%;
+}
+.lineStroke {
+  stroke-width: 2px;
+  stroke-dasharray: 5px;
+  stroke: $clr-gray-dark;
+}
+.list {
+  position: relative;
+  z-index: 2;
+  padding-bottom: 150px;
+}

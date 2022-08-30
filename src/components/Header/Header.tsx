@@ -8,6 +8,7 @@ import Activity from 'components/@popups/Activity/Activity';
 import Notification from 'ui/SVG/Notification';
 import Settings from 'ui/SVG/Settings';
 import './Header.scss';
+import { memo } from 'react';
 
 interface HeaderProps {
   className?: string;
@@ -15,7 +16,7 @@ interface HeaderProps {
   hello?: boolean;
 }
 
-const Header: React.FC<HeaderProps> = ({ title, className, hello }) => {
+const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
   const user = useTypedSelector(selectUserData);
   const { activePopup, handlePopupToggle } = usePopup();
 
@@ -31,11 +32,11 @@ const Header: React.FC<HeaderProps> = ({ title, className, hello }) => {
         </h2>
         <div className="header__bar">
           <div className="header__controls">
-            <button className="header__controls-btn active" onClick={handlePopupToggle}>
+            <NavLink className="header__controls-btn active" to={routes.notifications}>
               <div className="header__controls-btn-wrap">
                 <Notification />
               </div>
-            </button>
+            </NavLink>
             <button className="header__controls-btn">
               <div className="header__controls-btn-wrap">
                 <Settings />
@@ -55,6 +56,6 @@ const Header: React.FC<HeaderProps> = ({ title, className, hello }) => {
       </div>
     </header>
   );
-};
+});
 
 export default Header;

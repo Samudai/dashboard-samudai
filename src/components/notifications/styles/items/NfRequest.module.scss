@@ -1,0 +1,40 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+.root {
+  display: flex;
+  align-items: center;
+}
+.col {
+  &.colPd {
+    padding-left: 24px;
+  }
+
+  &.colPerson {
+    width: 25%;
+
+    display: flex;
+    align-items: center;
+  }
+  &.colAction {
+    width: 35.5%;
+  }
+  &.coltime {
+    width: 14.5%;
+  }
+  &.colControls {
+    padding-left: 10px;
+    display: flex;
+  }
+}
+.controlBtn {
+  padding: 11px;
+  min-width: 124px;
+
+  &.controlBtnCancel {
+    color: $clr-white;
+  }
+  &.controlBtnAccept {
+    margin-left: 16px;
+  }
+}

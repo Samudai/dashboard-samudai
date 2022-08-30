@@ -1,7 +1,9 @@
-import Reacts from 'react';
+import React from 'react';
 import clsx from 'clsx';
 import TextArea from 'ui/TextArea/TextArea';
 import styles from '../styles/ControlPanel.module.scss';
+import { Picker } from 'emoji-mart';
+import 'emoji-mart/css/emoji-mart.css'
 
 interface ControlPanelProps {
   className?: string;
@@ -35,6 +37,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({ className, value, onChange 
           <img src="/img/icons/chat-send.svg" alt="icon" />
         </button>
       </div>
+      {/* <Picker /> */}
     </div>
   );
 };

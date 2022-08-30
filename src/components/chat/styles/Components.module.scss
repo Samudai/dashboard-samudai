@@ -32,6 +32,9 @@
     :global(.svg-fill) {
       fill: $clr-green;
     }
+    :global(.svg-stroke) {
+      stroke: $clr-green;
+    }
   }
 }
 .buttonText {
