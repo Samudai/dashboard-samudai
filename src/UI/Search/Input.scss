@@ -8,11 +8,11 @@
 }
 .ui-input__title,
 .ui-input__input {
-  font: 600 16px/1.25 $lato;
   color: $clr-gray-dark;
 }
 .ui-input__title {
-  margin-bottom: 24px;
+  font: 500 16px/1.25 $lato;
+  margin-bottom: 14px;
 }
 .ui-input__field {
   background: $clr-black-main;
@@ -21,6 +21,7 @@
   padding: 0 15px;
 }
 .ui-input__input {
+  font: $fontMedium;
   border: none;
   background: none;
   outline: none;

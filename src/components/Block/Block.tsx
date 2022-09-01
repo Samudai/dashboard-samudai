@@ -1,10 +1,10 @@
 import React, { useEffect } from 'react';
-import Detail from './comps/BlockDetail';
-import DragButton from './comps/BlockDragButton';
-import Header from './comps/BlockHeader';
-import Scrollable from './comps/BlockScrollable';
-import Title from './comps/BlockTitle';
-import Link from './comps/BlockLink';
+import Detail from './elements/BlockDetail';
+import DragButton from './elements/BlockDragButton';
+import Header from './elements/BlockHeader';
+import Scrollable from './elements/BlockScrollable';
+import Title from './elements/BlockTitle';
+import Link from './elements/BlockLink';
 import clsx from 'clsx';
 import { useResize } from 'hooks/useResize';
 import { getMediaClasses } from 'utils/breakpoint/getMediaClasses';

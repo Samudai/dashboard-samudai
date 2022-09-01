@@ -1,52 +1,27 @@
 import React, { useState } from 'react';
 import Popup from '../components/Popup/Popup';
-import PopupBox from '../components/PopupBox/PopupBox';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
-import { IPaymentsProvider } from 'root/@types/Payments';
+import { IPaymentProvider } from 'root/@types/Payments';
+import { mockup_providers } from 'root/mockup/payments';
 import useInput from 'hooks/useInput';
 import Button from 'ui/Button/Button';
 import MarkIcon from 'ui/SVG/MarkIcon';
 import Input from 'ui/Search/Input';
 import Select from 'ui/Select/Select';
-import { PopupShowProps } from '../types';
 import './AddProvider.scss';
+import ProviderSelect from 'components/payments/elements/ProviderSelect';
 
-const tempData: IPaymentsProvider[] = [
-  {
-    id: 1,
-    icon: '/img/providers/gnosis.svg',
-    name: 'Gnosis',
-    address: '0x....',
-  },
-  {
-    id: 2,
-    icon: '/img/providers/gnosis.svg',
-    name: 'Gnosis 2',
-    address: '0x....',
-  },
-  {
-    id: 3,
-    icon: '/img/providers/gnosis.svg',
-    name: 'Gnosis 3',
-    address: '0x....',
-  },
-  {
-    id: 4,
-    icon: '/img/providers/gnosis.svg',
-    name: 'Gnosis 4',
-    address: '0x....',
-  },
-];
-export interface AddProviderProps extends PopupShowProps {
-  onSubmit?: (provider: IPaymentsProvider) => void;
+export interface AddProviderProps {
+  onClose?: () => void;
+  onSubmit?: (provider: IPaymentProvider) => void;
 }
 
-const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, active, onClose }) => {
-  const [provider, setProvider] = useState<IPaymentsProvider>(tempData[0]);
+const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
+  const [provider, setProvider] = useState<IPaymentProvider>(mockup_providers[0]);
   const [complete, setComplete] = useState<boolean>(false);
   const [address, setAddress, addressValue] = useInput('');
 
-  const handleChangeProvider = (provider: IPaymentsProvider) => {
+  const handleChangeProvider = (provider: IPaymentProvider) => {
     setProvider(provider);
   };
 
@@ -63,7 +38,7 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, active, onClose }) 
   };
 
   return (
-    <PopupBox active={active} onClose={onClose} className="add-payments__popup">
+    <React.Fragment>
       {!complete ? (
         <Popup className="add-payments">
           <PopupTitle
@@ -76,34 +51,12 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, active, onClose }) 
             }
           />
           <form className="add-payments__form" onSubmit={handleSubmit}>
-            <Select className="add-payments__select" closeClickItem closeClickOuside>
-              <Select.Button arrow className="add-payments__select-btn">
-                <div className="add-payments__select-content">
-                  <div className="add-payments__select-img">
-                    <img src={provider.icon} alt="icon" />
-                  </div>
-                  <p className="add-payments__select-name">{provider.name}</p>
-                </div>
-              </Select.Button>
-              <Select.List className="add-payments__select-list">
-                {tempData
-                  .filter((item) => item.id !== provider.id)
-                  .map((provider) => (
-                    <Select.Item
-                      key={provider.id}
-                      className="add-payments__select-item"
-                      onClick={() => handleChangeProvider(provider)}
-                    >
-                      <div className="add-payments__select-content">
-                        <div className="add-payments__select-img">
-                          <img src={provider.icon} alt="icon" />
-                        </div>
-                        <p className="add-payments__select-name">{provider.name}</p>
-                      </div>
-                    </Select.Item>
-                  ))}
-              </Select.List>
-            </Select>
+            <ProviderSelect 
+              active={provider}
+              providers={mockup_providers.filter(i => i.id !== provider.id)}
+              onClickProvider={handleChangeProvider}
+              className="add-payments__select"
+            />
             <Input
               className="add-payments__address"
               value={address}
@@ -138,7 +91,7 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, active, onClose }) 
           </Button>
         </Popup>
       )}
-    </PopupBox>
+    </React.Fragment>
   );
 };
 

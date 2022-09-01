@@ -6,3 +6,7 @@ export { default as NfMessage } from './NfMessage';
 export { default as NfViewProfile } from './NfViewProfile';
 export { default as NfWidgetUpdate } from './NfWidgetUpdate';
 export { default as NfTask } from './NfTask';
+export { default as NfEvent } from './NfEvent';
+export { default as NfProposal } from './NfProposal';
+export { default as NfProject } from './NfProject';
+export { default as NfJob } from './NfJob';

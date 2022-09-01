@@ -1,0 +1,54 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+.root {
+  display: flex;
+  align-items: center;
+}
+.col {
+  &:not(.colTitle) {
+    padding-left: 14px;
+  }
+  &.colTitle {
+    flex-grow: 1;
+  }
+  &.colVotesFor {
+    [data-role='progress-line'] {
+      background-color: $clr-green;
+    }
+  }
+  &.colVotesAgainst {
+    [data-role='progress-line'] {
+      background-color: $clr-orange;
+    }
+  }
+  &.colVotesFor,
+  &.colVotesAgainst,
+  &.colStatus {
+    width: 19%;
+  }
+  &.colTime {
+    width: 17%;
+  }
+}
+.rating {
+  max-width: 120px;
+}
+.votes {
+  margin-top: 8px;
+  color: $clr-gray-dark;
+  strong {
+    color: $clr-white;
+  }
+}
+.status {
+  display: inline-block;
+  padding: 8px 14px;
+  min-width: 83px;
+  border-radius: 20px;
+  text-align: center;
+  background: $clr-black;
+
+  font: 400 14px/1 $lato;
+  color: $clr-green;
+}

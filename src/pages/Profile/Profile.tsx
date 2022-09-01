@@ -21,7 +21,7 @@ const Tabs = {
 };
 
 const Profile = () => {
-  const { activePopup: clanPopup, handlePopupToggle: handleClanToggle } = usePopup();
+  const clanPopup = usePopup();
   const [tabActive, setTabActive] = useState<string>(Tabs.Profile);
 
   const isProfile = tabActive === Tabs.Profile;
@@ -58,7 +58,7 @@ const Profile = () => {
             </Button>
           )}
           {tabActive === Tabs.Clans && (
-            <Button color="green" onClick={handleClanToggle}>
+            <Button color="green" onClick={clanPopup.open}>
               <PlusIcon />
               <span>Create Clan</span>
             </Button>
@@ -68,8 +68,8 @@ const Profile = () => {
         {tabActive === Tabs.Projects && <ProfileProjects />}
         {tabActive === Tabs.Clans && <ProfileClans />}
       </div>
-      <PopupBox active={clanPopup} onClose={handleClanToggle}>
-        <ClanSetup onClose={handleClanToggle} />
+      <PopupBox active={clanPopup.active} onClose={clanPopup.close}>
+        <ClanSetup onClose={clanPopup.close} />
       </PopupBox>
     </ContributorLayout>
   );

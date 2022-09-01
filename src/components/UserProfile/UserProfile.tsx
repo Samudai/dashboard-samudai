@@ -1,8 +1,8 @@
-import UserControls from './UserControls/UserControls';
-import UserExtra from './UserExtra/UserExtra';
-import UserInfo from './UserInfo/UserInfo';
-import UserSettings from './UserSettings/UserSettings';
-import './UserProfile.scss';
+import UserControls from './elements/UserControls';
+import UserExtra from './elements/UserExtra';
+import UserInfo from './elements/UserInfo';
+import UserSettings from './elements/UserSettings';
+import './styles/UserProfile.scss';
 
 const UserProfile: React.FC = () => {
   return (

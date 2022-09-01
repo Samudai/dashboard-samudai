@@ -13,7 +13,7 @@ interface ClanMembersProps {
 }
 
 const ClanMembers: React.FC<ClanMembersProps> = ({ admin, members }) => {
-  const { activePopup, handlePopupOpen, handlePopupClose } = usePopup();
+  const addMember = usePopup();
 
   return (
     <div className={styles.widget}>
@@ -33,12 +33,12 @@ const ClanMembers: React.FC<ClanMembersProps> = ({ admin, members }) => {
           max={7}
           hideMore
         />
-        <Button className={styles.membersAdd} onClick={handlePopupOpen}>
+        <Button className={styles.membersAdd} onClick={addMember.open}>
           <PlusIcon />
           <span>Add</span>
         </Button>
       </div>
-      <PopupBox active={activePopup} onClose={handlePopupClose}>
+      <PopupBox active={addMember.active} onClose={addMember.close}>
         <AddMembers />
       </PopupBox>
     </div>

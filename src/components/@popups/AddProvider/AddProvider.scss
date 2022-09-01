@@ -22,36 +22,6 @@
 .add-payments__select {
   margin-top: 48px;
 }
-.add-payments__select-btn {
-}
-.add-payments__select-content {
-  display: flex;
-  align-items: center;
-}
-.add-payments__select-img {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
-}
-.add-payments__select-name {
-  font: $fontMedium;
-  color: $clr-white;
-  margin-left: 7px;
-}
-.add-payments__select-list {
-  padding: 0;
-  padding-top: 20px;
-  top: calc(100% - 20px);
-}
-.add-payments__select-item {
-  padding: 20px 21px;
-  cursor: pointer;
-  transition: background 0.1s ease-in;
-
-  &:hover {
-    background: lighten($clr-black-main, 2%);
-  }
-}
 // Complete
 .add-payments_complete {
   .popup__body {

@@ -17,9 +17,10 @@
     width: 7%;
   }
   &.colMsg {
+    flex-grow: 1;
+    max-width: 31.5%;
     padding-left: 24px;
     padding-right: 16px;
-    width: 31.5%;
   }
   &.colDate {
     width: 12.5%;

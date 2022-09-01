@@ -5,15 +5,20 @@ import { selectDaoViewActive, togglePrivateView } from 'store/features/dao/slice
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import AddWidget from 'components/@popups/AddWidget/AddWidget';
+import DiscussionCreate from 'components/@popups/DiscussionCreate/DiscussionCreate';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Button from 'ui/Button/Button';
 import RouteHeader from 'ui/RouteHeader/RouteHeader';
+import CollaborateIcon from 'ui/SVG/CollaborateIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import WalletIcon from 'ui/SVG/WalletIcon';
 import Switch from 'ui/Switch/Switch';
 import './DaoHead.scss';
 
 const DaoHead: React.FC = () => {
-  const { activePopup, handlePopupToggle } = usePopup();
+  const addWidget = usePopup();
+  const disscussion = usePopup();
+
   const { id, is_private } = useTypedSelector(selectDaoViewActive);
   const dispatch = useTypedDispatch();
 
@@ -31,6 +36,10 @@ const DaoHead: React.FC = () => {
         </div>
       </div>
       <div className="page-dao__header-right">
+        <button className="page-dao-header-collaborate" onClick={disscussion.toggle}>
+          <CollaborateIcon />
+          <span>Request to Collaborate</span>
+        </button>
         <NavLink to={routes.payments} className="page-dao__header-payments">
           <WalletIcon />
         </NavLink>
@@ -38,18 +47,21 @@ const DaoHead: React.FC = () => {
           <Button
             id="addwidget-btn"
             className="page-dao__widget-btn"
-            onClick={handlePopupToggle}
+            onClick={addWidget.toggle}
           >
             <PlusIcon />
             Add Widget
           </Button>
           <AddWidget
-            active={activePopup}
-            onClose={handlePopupToggle}
+            active={addWidget.active}
+            onClose={addWidget.toggle}
             className="page-dao__widget-popup"
           />
         </div>
       </div>
+      <PopupBox active={disscussion.active} onClose={disscussion.toggle}>
+        <DiscussionCreate />
+      </PopupBox>
     </RouteHeader>
   );
 };

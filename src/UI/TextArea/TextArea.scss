@@ -10,5 +10,11 @@
   width: 100%;
 
   font: $fontMedium;
-  color: $clr-gray-dark;
+  color: $clr-white;
+
+  &::placeholder,
+  &:disabled {
+    user-select: none;
+    color: $clr-gray-dark;
+  }
 }

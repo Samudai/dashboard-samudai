@@ -1,0 +1,43 @@
+import clsx from 'clsx';
+import { IPaymentCurrency } from 'root/@types/Payments';
+import Select from 'ui/Select/Select';
+import styles from '../styles/CurrencySelect.module.scss';
+
+interface CurrencySelectProps {
+  className?: string;
+  active: IPaymentCurrency;
+  currencies: IPaymentCurrency[];
+  onClickCurrency: (currency: IPaymentCurrency) => void;
+}
+
+const CurrencySelect: React.FC<CurrencySelectProps> = ({
+  active,
+  currencies,
+  onClickCurrency,
+  className,
+}) => {
+  return (
+    <Select className={clsx(styles.root, className)} closeClickItem closeClickOuside>
+      <Select.Button className={styles.btn} arrow>
+        <div className={styles.content}>
+          <p className={styles.name}>{active.currency}</p>
+        </div>
+      </Select.Button>
+      <Select.List className={styles.list}>
+        {currencies.map((cur) => (
+          <Select.Item
+            key={cur.id}
+            className={styles.item}
+            onClick={() => onClickCurrency(cur)}
+          >
+            <div className={styles.content}>
+              <p className={styles.name}>{cur.currency}</p>
+            </div>
+          </Select.Item>
+        ))}
+      </Select.List>
+    </Select>
+  );
+};
+
+export default CurrencySelect;

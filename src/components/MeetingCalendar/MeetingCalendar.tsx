@@ -1,17 +1,17 @@
 import React, { useState } from 'react';
-import Cells from './elements/Cells/Cells';
-import Label from './elements/Label/Label';
-import MeetingCalendarSkeleton from './elements/Skeleton/MeetingCalendarSkeleton';
-import Title from './elements/Title/Title';
-import { getCurrentProjects, getCurrentWeeks } from './elements/utils';
+import Cells from './elements/Cells';
+import Label from './elements/Label';
+import MeetingCalendarSkeleton from './elements/MeetingCalendarSkeleton';
+import Title from './elements/Title';
+import { getCurrentProjects, getCurrentWeeks } from './utils/utils';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
 import Skeleton from 'components/Skeleton/Skeleton';
 import Block from 'components/Block/Block';
 import NavButton from 'ui/NavButton/NavButton';
-import { CalendarProjects } from './types';
-import skeletonStyles from './elements/Skeleton/MeetingCalendarSkeleton.module.scss';
-import './MeetingCalendar.scss';
+import { CalendarProjects } from './utils/types';
+import skeletonStyles from './styles/Skeleton.module.scss';
+import './styles/MeetingCalendar.scss';
 
 interface MeetingCalendarProps {
   data: CalendarProjects;

@@ -1,53 +1,27 @@
 import React, { useState } from 'react';
-import PopupBox from '../components/PopupBox/PopupBox';
-import { IPaymentsWallet } from 'root/@types/Payments';
-import './AddWallet.scss';
-import { PopupShowProps } from '../types';
 import Popup from '../components/Popup/Popup';
+import PopupTitle from '../components/PopupTitle/PopupTitle';
+import WalletSelect from 'components/payments/elements/WalletSelect';
+import { IPaymentWallet } from 'root/@types/Payments';
+import { mockup_wallets } from 'root/mockup/payments';
 import useInput from 'hooks/useInput';
 import Button from 'ui/Button/Button';
+import MarkIcon from 'ui/SVG/MarkIcon';
 import Input from 'ui/Search/Input';
 import Select from 'ui/Select/Select';
-import MarkIcon from 'ui/SVG/MarkIcon';
-import PopupTitle from '../components/PopupTitle/PopupTitle';
+import './AddWallet.scss';
 
-const tempData: IPaymentsWallet[] = [
-  {
-    id: 1,
-    icon: '/img/tokens/eth.svg',
-    name: 'Ethereum',
-    address: '0x....',
-  },
-  {
-    id: 2,
-    icon: '/img/tokens/eth.svg',
-    name: 'Ethereum 2',
-    address: '0x....',
-  },
-  {
-    id: 3,
-    icon: '/img/tokens/eth.svg',
-    name: 'Ethereum 3',
-    address: '0x....',
-  },
-  {
-    id: 4,
-    icon: '/img/tokens/eth.svg',
-    name: 'Ethereum 4',
-    address: '0x....',
-  },
-];
-
-export interface AddWalletProps extends PopupShowProps {
-  onSubmit?: (wallet: IPaymentsWallet) => void;
+export interface AddWalletProps {
+  onClose?: () => void;
+  onSubmit?: (wallet: IPaymentWallet) => void;
 }
 
-const AddWallet: React.FC<AddWalletProps> = ({ onSubmit, active, onClose }) => {
-  const [wallet, setWallet] = useState<IPaymentsWallet>(tempData[0]);
+const AddWallet: React.FC<AddWalletProps> = ({ onSubmit, onClose }) => {
+  const [wallet, setWallet] = useState<IPaymentWallet>(mockup_wallets[0]);
   const [complete, setComplete] = useState<boolean>(false);
   const [address, setAddress, addressValue] = useInput('');
 
-  const handleChangeProvider = (wallet: IPaymentsWallet) => {
+  const handleChangeProvider = (wallet: IPaymentWallet) => {
     setWallet(wallet);
   };
 
@@ -64,7 +38,7 @@ const AddWallet: React.FC<AddWalletProps> = ({ onSubmit, active, onClose }) => {
   };
 
   return (
-    <PopupBox onClose={onClose} active={active} className="add-payments__popup">
+    <React.Fragment>
       {!complete ? (
         <Popup className="add-payments">
           <PopupTitle
@@ -72,39 +46,17 @@ const AddWallet: React.FC<AddWalletProps> = ({ onSubmit, active, onClose }) => {
             icon="/img/icons/magnifier.png"
             title={
               <>
-                <strong>Add</strong> Provider
+                <strong>Add</strong> Wallet
               </>
             }
           />
           <form className="add-payments__form" onSubmit={handleSubmit}>
-            <Select className="add-payments__select" closeClickItem closeClickOuside>
-              <Select.Button arrow className="add-payments__select-btn">
-                <div className="add-payments__select-content">
-                  <div className="add-payments__select-img">
-                    <img src={wallet.icon} alt="icon" />
-                  </div>
-                  <p className="add-payments__select-name">{wallet.name}</p>
-                </div>
-              </Select.Button>
-              <Select.List className="add-payments__select-list">
-                {tempData
-                  .filter((item) => item.id !== wallet.id)
-                  .map((wallet) => (
-                    <Select.Item
-                      key={wallet.id}
-                      className="add-payments__select-item"
-                      onClick={() => handleChangeProvider(wallet)}
-                    >
-                      <div className="add-payments__select-content">
-                        <div className="add-payments__select-img">
-                          <img src={wallet.icon} alt="icon" />
-                        </div>
-                        <p className="add-payments__select-name">{wallet.name}</p>
-                      </div>
-                    </Select.Item>
-                  ))}
-              </Select.List>
-            </Select>
+            <WalletSelect
+              className='add-payments__select'
+              active={wallet}
+              wallets={mockup_wallets.filter((item) => item.id !== wallet.id)}
+              onClickWallet={handleChangeProvider}
+            />
             <Input
               className="add-payments__address"
               value={address}
@@ -134,16 +86,12 @@ const AddWallet: React.FC<AddWalletProps> = ({ onSubmit, active, onClose }) => {
           <p className="add-payments__thx">
             Thank you, <strong>{wallet.name}</strong> Wallet added
           </p>
-          <Button
-            className="add-payments__complete-btn"
-            color="green"
-            onClick={onClose}
-          >
+          <Button className="add-payments__complete-btn" color="green" onClick={onClose}>
             <span>Close</span>
           </Button>
         </Popup>
       )}
-    </PopupBox>
+    </React.Fragment>
   );
 };
 

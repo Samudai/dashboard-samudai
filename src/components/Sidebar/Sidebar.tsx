@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
-import SidebarDao from './SidebarDao/SidebarDao';
-import SidebarNewProject from './SidebarNewProject/SidebarNewProject';
-import SidebarOverview from './SidebarOverview/SidebarOverview';
-import SidebarSearch from './SidebarSearch/SidebarSearch';
-import SidebarTheme from './SidebarTheme/SidebarTheme';
+import SidebarDao from './elements/SidebarDao';
+import SidebarNewProject from './elements/SidebarNewProject';
+import SidebarOverview from './elements/SidebarOverview';
+import SidebarSearch from './elements/SidebarSearch';
+import SidebarTheme from './elements/SidebarTheme';
 import clsx from 'clsx';
 import { selectApp } from 'store/features/app/slice';
 import { useTypedSelector } from 'hooks/useStore';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
-import './Sidebar.scss';
+import './styles/Sidebar.scss';
 
 interface SidebarProps {
   mini?: boolean;

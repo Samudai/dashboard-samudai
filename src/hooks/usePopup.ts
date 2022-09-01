@@ -1,21 +1,21 @@
 import { useState } from 'react';
 
 const usePopup = () => {
-  const [activePopup, setActivePopup] = useState<boolean>(false);
+  const [active, setActive] = useState<boolean>(false);
 
-  const handlePopupOpen = () => {
-    setActivePopup(true);
+  const open = () => {
+    setActive(true);
   }
 
-  const handlePopupClose = () => {
-    setActivePopup(false);
+  const close = () => {
+    setActive(false);
   }
 
-  const handlePopupToggle = () => {
-    setActivePopup(!activePopup);
+  const toggle = () => {
+    setActive(!active);
   };
 
-  return { activePopup, handlePopupOpen, handlePopupClose, handlePopupToggle };
+  return { active, open, close, toggle };
 }
 
 export default usePopup;

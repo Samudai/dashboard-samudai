@@ -3,11 +3,10 @@ import { fetchProjects } from './store/features/projects/async';
 import clsx from 'clsx';
 import Routing from 'root/router/Routing';
 import { selectApp, toggleExtendedSidebar } from 'store/features/app/slice';
+import { selectPopupsActive } from 'store/features/popup/slice';
 import { selectUserData } from 'store/features/user/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import Activity from 'components/@popups/Activity/Activity';
 import Sidebar from 'components/Sidebar/Sidebar';
-import { selectPopupsActive } from 'store/features/popup/slice';
 import { toggleScroll } from 'utils/use';
 
 // Styles in ./src/scss/app.scss
@@ -24,7 +23,7 @@ const App = () => {
 
   useEffect(() => {
     const isShowPopup = activePopups > 0;
-    toggleScroll(!isShowPopup)
+    toggleScroll(!isShowPopup);
   }, [activePopups]);
 
   useEffect(() => {

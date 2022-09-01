@@ -31,5 +31,8 @@
       "root/*": ["./*"],
       "types/*": ["./@types/*"]
     }
-  }
+  },
+  "exclude": [
+    "./src/components/@deprecated"
+  ]
 }

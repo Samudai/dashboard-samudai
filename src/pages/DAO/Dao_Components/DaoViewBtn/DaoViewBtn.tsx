@@ -17,7 +17,7 @@ import Select from 'ui/Select/Select';
 import './DaoViewBtn.scss';
 
 const DaoViewBtn: React.FC = () => {
-  const { activePopup, handlePopupToggle } = usePopup();
+  const deleteView = usePopup();
   const [removeView, setRemoveView] = useState<IView | null>(null);
   const selectRef = useRef<HTMLDivElement>(null);
   const [activeSelect, setActiveSelect] = useState<boolean>(false);
@@ -37,7 +37,7 @@ const DaoViewBtn: React.FC = () => {
 
   const handleRemoveView = (view: IView) => {
     setRemoveView(view);
-    handlePopupToggle();
+    deleteView.open();
   };
 
   const handleToggleSelect = () => {
@@ -45,7 +45,7 @@ const DaoViewBtn: React.FC = () => {
   };
 
   const handleCloseOutside = (e: MouseEvent) => {
-    if (activePopup) return;
+    if (deleteView.active) return;
     const selectEl = selectRef.current;
     if (selectEl && !e.composedPath().includes(selectEl)) {
       setActiveSelect(false);
@@ -102,8 +102,8 @@ const DaoViewBtn: React.FC = () => {
       </Select.List>
       <DeleteView
         view={removeView}
-        active={activePopup}
-        onClose={handlePopupToggle}
+        active={deleteView.active}
+        onClose={deleteView.close}
       />
     </div>
   );

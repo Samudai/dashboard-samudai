@@ -16,6 +16,7 @@
   border-radius: 10px;
   background: $clr-black-main;
   white-space: nowrap;
+  min-height: 34px;
 
   span {
     display: block;
@@ -33,6 +34,8 @@
   }
 }
 .page-dao-view__select-list {
+  top: calc(100% - 20px);
+  padding-top: 20px;
 }
 .page-dao-view__select-item {
   padding: 6.5px 0;

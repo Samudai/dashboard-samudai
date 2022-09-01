@@ -1,0 +1,41 @@
+import { CSSTransition, TransitionGroup } from 'react-transition-group';
+import clsx from 'clsx';
+import { IPayment } from 'root/@types/Payments';
+import PaymentsTableItem from './PaymentsTableItem';
+import '../styles/PaymentsTable.scss';
+
+interface PaymentsTableProps {
+  className?: string;
+  data: IPayment[];
+}
+
+const PaymentsTable: React.FC<PaymentsTableProps> = ({ data, className }) => {
+  return (
+    <div className={clsx('payments-table', className)}>
+      <div className="payments-table__row payments-table__row_title">
+        <div className="payments-table__row-content">
+          <div className="payments-table__col payments-table__col_filter">
+            Filter similar
+          </div>
+          <div className="payments-table__col payments-table__col_type">Type</div>
+          <div className="payments-table__col payments-table__col_date">Date</div>
+          <div className="payments-table__col payments-table__col_amount">Amount</div>
+          <div className="payments-table__col payments-table__col_currency">Currency</div>
+          <div className="payments-table__col payments-table__col_approved">Approved</div>
+          <div className="payments-table__col payments-table__col_status">Status</div>
+        </div>
+      </div>
+      <TransitionGroup className="payments-table__items" component="ul">
+        {data
+          .sort((a, b) => +b.id - +a.id)
+          .map((item) => (
+            <CSSTransition key={item.id} timeout={500} classNames="table-item">
+              <PaymentsTableItem {...item} />
+            </CSSTransition>
+          ))}
+      </TransitionGroup>
+    </div>
+  );
+};
+
+export default PaymentsTable;

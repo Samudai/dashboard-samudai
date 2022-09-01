@@ -12,7 +12,7 @@ import ProposalsItem from './ProposalsItem';
 import './Proposals.scss';
 
 const Proposals: React.FC = () => {
-  const { activePopup, handlePopupToggle } = usePopup();
+  const proposalsPopup = usePopup();
   const [data, setData] = useState<any[]>([]);
   const [fetchData, loading] = useRequest(async function () {
     const { data } = await axios.get('/mockup/proposals.json');
@@ -33,7 +33,10 @@ const Proposals: React.FC = () => {
               <PlusIcon />
               Add new
             </Button>
-            <Block.Link className="proposals__header-link" onClick={handlePopupToggle} />
+            <Block.Link
+              className="proposals__header-link"
+              onClick={proposalsPopup.open}
+            />
           </div>
         </Block.Header>
         <Block.Scrollable>
@@ -47,7 +50,11 @@ const Proposals: React.FC = () => {
           </Skeleton>
         </Block.Scrollable>
       </Block>
-      <ProposalsPopup active={activePopup} onClose={handlePopupToggle} data={data} />
+      <ProposalsPopup
+        active={proposalsPopup.active}
+        onClose={proposalsPopup.close}
+        data={data}
+      />
     </React.Fragment>
   );
 };

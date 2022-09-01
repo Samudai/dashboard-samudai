@@ -10,7 +10,7 @@ import ExpectedEventsItem from './ExpectedEventsItem';
 import './ExpectedEvents.scss';
 
 const ExpectedEvents: React.FC = () => {
-  const { activePopup, handlePopupToggle } = usePopup();
+  const eventPopup = usePopup();
   const [data, setData] = useState<any[]>([]);
   const [fetchData, loading] = useRequest(async function () {
     const { data } = await axios.get<any[]>('/mockup/expected-events.json');
@@ -27,7 +27,7 @@ const ExpectedEvents: React.FC = () => {
     <Block media={media} className="expected-events">
       <Block.Header className="expected-events__header">
         <Block.Title>Expected Events</Block.Title>
-        <Block.Link onClick={handlePopupToggle} />
+        <Block.Link onClick={eventPopup.open} />
       </Block.Header>
       <Block.Scrollable>
         <Skeleton
@@ -40,7 +40,7 @@ const ExpectedEvents: React.FC = () => {
             <ExpectedEventsItem {...item} key={item.idx} />
           ))}
         </Skeleton>
-        <EventPopup active={activePopup} onClose={handlePopupToggle} />
+        <EventPopup active={eventPopup.active} onClose={eventPopup.close} />
       </Block.Scrollable>
     </Block>
   );

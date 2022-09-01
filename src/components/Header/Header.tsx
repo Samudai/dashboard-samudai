@@ -1,14 +1,12 @@
+import { memo } from 'react';
 import { NavLink } from 'react-router-dom';
 import clsx from 'clsx';
 import routes from 'root/router/routes';
 import { selectUserData } from 'store/features/user/slice';
-import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
-import Activity from 'components/@popups/Activity/Activity';
 import Notification from 'ui/SVG/Notification';
 import Settings from 'ui/SVG/Settings';
-import './Header.scss';
-import { memo } from 'react';
+import styles from './Header.module.scss';
 
 interface HeaderProps {
   className?: string;
@@ -18,41 +16,39 @@ interface HeaderProps {
 
 const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
   const user = useTypedSelector(selectUserData);
-  const { activePopup, handlePopupToggle } = usePopup();
 
   return (
-    <header className={clsx('header', className)}>
-      <div className="container header__container">
-        <h2 className="header__hello">
+    <header className={clsx(styles.root, className)}>
+      <div className={`container ${styles.container}`} data-role="header-container">
+        <h2 className={styles.hello}>
           {hello
             ? `Welcome, ${user ? user.first_name : 'Guest'} 👋`
             : typeof title === 'function'
             ? title()
             : title}
         </h2>
-        <div className="header__bar">
-          <div className="header__controls">
-            <NavLink className="header__controls-btn active" to={routes.notifications}>
-              <div className="header__controls-btn-wrap">
+        <div className={styles.bar}>
+          <div className={styles.control}>
+            <NavLink
+              className={clsx(styles.controlBtn, styles.controlBtnActive)}
+              to={routes.notifications}
+            >
+              <div className={styles.controlBtnWrap}>
                 <Notification />
               </div>
             </NavLink>
-            <button className="header__controls-btn">
-              <div className="header__controls-btn-wrap">
+            <button className={styles.controlBtn}>
+              <div className={styles.controlBtnWrap}>
                 <Settings />
               </div>
             </button>
           </div>
-          <div className="header__user">
-            <NavLink
-              to={routes.profile.replace(':id', 'me')}
-              className="header__user-image"
-            >
+          <div className={styles.user}>
+            <NavLink to={routes.profile.replace(':id', 'me')} className={styles.userImg}>
               {user && <img src={user.avatar} alt="avatar" />}
             </NavLink>
           </div>
         </div>
-        <Activity active={activePopup} onClose={handlePopupToggle} />
       </div>
     </header>
   );

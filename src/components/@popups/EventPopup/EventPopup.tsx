@@ -17,7 +17,7 @@ import usePopup from 'hooks/usePopup';
 import EventCreate from '../EventCreate/EventCreate';
 
 const EventPopup: React.FC<PopupShowProps> = ({ active, onClose }) => {
-  const { activePopup: createActive, handlePopupToggle } = usePopup();
+  const eventCreate = usePopup();
   const [month, setMonth] = useState<dayjs.Dayjs>(dayjs);
   const [events, setEvents] = useState<IEvent[]>([]);
 
@@ -55,7 +55,7 @@ const EventPopup: React.FC<PopupShowProps> = ({ active, onClose }) => {
             </p>
             <NavButton onClick={handleNextMonth} variant="next" />
           </div>
-          <Button className="events-popup__header-btn" onClick={handlePopupToggle}>
+          <Button className="events-popup__header-btn" onClick={eventCreate.open}>
             <PlusIcon />
             <span>Add Event</span>
           </Button>
@@ -73,7 +73,7 @@ const EventPopup: React.FC<PopupShowProps> = ({ active, onClose }) => {
             <EventList className="events-popup__events" events={events} />
           </div>
         </div>
-        <EventCreate active={createActive} onClose={handlePopupToggle} />
+        <EventCreate active={eventCreate.active} onClose={eventCreate.close} />
       </Popup>
     </PopupBox>
   );

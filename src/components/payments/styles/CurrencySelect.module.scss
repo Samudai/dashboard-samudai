@@ -1,0 +1,27 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+.root {
+}
+.btn {
+}
+.list {
+  padding: 0;
+  padding-top: 20px;
+  top: calc(100% - 20px);
+}
+.item {
+  padding: 8px 21px;
+  cursor: pointer;
+  transition: background 0.1s ease-in;
+
+  &:hover {
+    background: lighten($clr-black-main, 2%);
+  }
+}
+.content {
+}
+.name {
+  font: $fontMedium;
+  color: $clr-white;
+}

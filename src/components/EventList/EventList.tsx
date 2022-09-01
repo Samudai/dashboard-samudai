@@ -15,7 +15,7 @@ interface EventListProps {
 }
 
 const EventList: React.FC<EventListProps> = ({ events, className }) => {
-  const { activePopup, handlePopupToggle } = usePopup();
+  const eventInfo = usePopup();
   const listRef = useRef<HTMLUListElement>(null);
   const [overflow, setOverflow] = useState<boolean>(false);
   const [showEvent, setShowEvent] = useState<IEvent | null>(events[0]);
@@ -23,7 +23,7 @@ const EventList: React.FC<EventListProps> = ({ events, className }) => {
   const list = groupByDay(events, 'date', 'DESC');
 
   const handleShowEvent = (item: IEvent) => {
-    handlePopupToggle();
+    eventInfo.open();
     setShowEvent(item);
   };
 
@@ -71,7 +71,11 @@ const EventList: React.FC<EventListProps> = ({ events, className }) => {
         </Block.Scrollable>
       </Block>
       {showEvent && (
-        <EventInfo active={activePopup} onClose={handlePopupToggle} event={showEvent} />
+        <EventInfo
+          active={eventInfo.active}
+          onClose={eventInfo.close}
+          event={showEvent}
+        />
       )}
     </React.Fragment>
   );
