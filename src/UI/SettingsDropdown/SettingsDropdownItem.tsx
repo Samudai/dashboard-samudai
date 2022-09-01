@@ -1,8 +1,8 @@
 import clsx from 'clsx';
 
 type SettingsDropdownItemProps = React.DetailedHTMLProps<
-  React.HTMLAttributes<HTMLButtonElement>,
-  HTMLButtonElement
+  React.HTMLAttributes<HTMLDivElement>,
+  HTMLDivElement
 > & {
   children?: React.ReactNode;
 };
@@ -13,9 +13,9 @@ const SettingsDropdownItem: React.FC<SettingsDropdownItemProps> = ({
   ...props
 }) => {
   return (
-    <button {...props} className={clsx('settings-dropdown-item', className)}>
+    <div {...props} className={clsx('settings-dropdown-item', className)}>
       {children}
-    </button>
+    </div>
   );
 };
 

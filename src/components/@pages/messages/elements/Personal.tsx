@@ -13,6 +13,7 @@ import Workspace from 'components/chat/elements/Workspace';
 import { data as messagesData } from '../temp_data';
 import Attachments from './Attachments';
 import styles from '../styles/Personal.module.scss';
+import ColorPalette from 'components/chat/elements/ColorPalette';
 
 const data = [
   {
@@ -54,10 +55,8 @@ const Personal: React.FC = (props) => {
   const [search, setSearch] = useState<string>('');
   const [activeTab, setActiveTab] = useState<string>(Tabs.DaoMembers);
   const [isAttachments, setAttachments] = useState<boolean>(false);
+  const [isPalette, setPalette] = useState<boolean>(false);
   const listRef = useRef<HTMLUListElement>(null);
-  const location = useLocation();
-
-  console.log(new URLSearchParams(location.search).get('loc'));
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearch(e.target.value);
@@ -118,6 +117,8 @@ const Personal: React.FC = (props) => {
                 <Settings.Item
                   icon="/img/icons/change-colors.svg"
                   title="Change colors"
+                  onClick={() => setPalette(!isPalette)}
+                  popup={isPalette && <ColorPalette onClose={() => setPalette(false)} />}
                 />
                 <Settings.Item
                   icon="/img/icons/view-attachments.svg"

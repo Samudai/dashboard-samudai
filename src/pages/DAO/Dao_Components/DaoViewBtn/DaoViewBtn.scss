@@ -58,8 +58,10 @@
 .page-dao-view__select-item-content {
   display: flex;
   align-items: center;
+  max-width: 100%;
 
   .ui-radio {
+    flex-shrink: 0;
     span {
       background: $clr-orange;
     }
@@ -68,6 +70,10 @@
     margin-left: 8px;
     font: $fontMedium;
     color: $clr-white;
+    white-space: nowrap;
+    overflow: hidden;
+    max-width: 100%;
+    width: 100%;
   }
 }
 .page-dao-view__select-remove {
@@ -75,6 +81,7 @@
   transition: opacity $app-transition;
   margin-left: 10px;
   width: 10px;
+  flex-shrink: 0;
 }
 .page-dao-view__after {
   margin-left: 2px;

@@ -11,6 +11,7 @@ interface HatSettingsItemProps {
   className?: string;
   icon: string;
   title: string;
+  popup?: JSX.Element | false;
   onClick?: () => void;
 }
 
@@ -27,13 +28,17 @@ const HatSettingsItem: React.FC<HatSettingsItemProps> = ({
   className,
   icon,
   title,
+  popup,
 }) => {
   return (
-    <SettingsDropdown.Item className={clsx(styles.settingsItem, className)} onClick={onClick}>
-      <div className={styles.settingsItemIcon}>
-        <img src={icon} alt="icon" />
+    <SettingsDropdown.Item className={clsx(styles.settingsItem, className)}>
+      <div className={styles.settingsItemInner} onClick={onClick}>
+        <div className={styles.settingsItemIcon}>
+          <img src={icon} alt="icon" />
+        </div>
+        <p className={styles.settingsItemName}>{title}</p>
       </div>
-      <p className={styles.settingsItemName}>{title}</p>
+      {popup}
     </SettingsDropdown.Item>
   );
 };
