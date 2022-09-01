@@ -22,12 +22,17 @@
 }
 .item {
   display: flex;
-  align-items: center;
+  // align-items: center;
   background: $clr-black-main;
   border-radius: 15px;
+  padding-right: 15px;
 
   + .item {
     margin-top: 14px;
+  }
+
+  &:hover .removeBtn {
+    opacity: 1;
   }
 }
 .itemIndex {
@@ -35,9 +40,19 @@
   text-align: right;
   font: 500 16px/1.25 $lato;
   color: $clr-green;
-  // transform: translateY(.05em?);
+  height: 53px;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
 }
 .itemInput {
-  padding: 16px;
+  padding: 17.5px 16px;
   height: 1em;
+}
+.removeBtn {
+  width: 10px;
+  opacity: 0;
+  transition: opacity $app-transition;
+  height: 53px;
 }

@@ -4,6 +4,7 @@ import Button from 'ui/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import TextArea from 'ui/TextArea/TextArea';
 import styles from './DynamicInput.module.scss';
+import CloseButton from 'ui/CloseButton/CloseButton';
 
 interface DynamicInputProps {
   className?: string;
@@ -21,6 +22,12 @@ const DynamicInput: React.FC<DynamicInputProps> = ({
   const handleAddInput = () => {
     if (values && onChangeValues) {
       onChangeValues([...values, '']);
+    }
+  };
+
+  const handleRemoveInput = (index: number) => {
+    if (values && onChangeValues) {
+      onChangeValues(values.filter((_, id) => id !== index));
     }
   };
 
@@ -47,6 +54,10 @@ const DynamicInput: React.FC<DynamicInputProps> = ({
               className={styles.itemInput}
               value={values[idx]}
               onChange={handleChange.bind(null, idx)}
+            />
+            <CloseButton 
+              className={styles.removeBtn}
+              onClick={() => handleRemoveInput(idx)}
             />
           </li>
         ))}
