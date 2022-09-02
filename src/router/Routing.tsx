@@ -3,21 +3,19 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { selectUserData } from 'store/features/user/slice';
 import useLogin from 'hooks/useLogin';
 import { useTypedSelector } from 'hooks/useStore';
-import { replaceParam } from './utils';
-import routes from './routes';
-
 // Subpages
 import MessagesClans from 'components/@pages/messages/elements/Clans';
-import MessagesPersonal from 'components/@pages/messages/elements/Personal'
 import MessagesCollaboration from 'components/@pages/messages/elements/Collaboration';
-
+import MessagesPersonal from 'components/@pages/messages/elements/Personal';
+import NotificationMessages from 'components/@pages/notification/subpages/Messages';
 import NotificationIndex from 'components/@pages/notification/subpages/Payments';
 import NotificationReviews from 'components/@pages/notification/subpages/Reviews';
-import NotificationMessages from 'components/@pages/notification/subpages/Messages';
+import routes from './routes';
+import { replaceParam } from './utils';
 
 // Pages
 const Login = React.lazy(() => import('pages/Login/Login'));
-const Dao = React.lazy(() => import('pages/Dao/Dao'));
+const Dashboard = React.lazy(() => import('pages/Dao/Dashboard'));
 const Profile = React.lazy(() => import('pages/Profile/Profile'));
 const ProjectsBoard = React.lazy(() => import('pages/ProjectsBoard/ProjectsBoard'));
 const TotalProjects = React.lazy(() => import('pages/TotalProjects/TotalProjects'));
@@ -44,7 +42,7 @@ const Routing = () => {
   return (
     <Routes>
       <Route path={routes.signUp} element={<SignUp />} />
-      <Route path={routes.dao} element={<Dao />} />
+      <Route path={routes.dashboard} element={<Dashboard />} />
       <Route path={routes.profile} element={<Profile />} />
       <Route path={routes.projectsTotal} element={<TotalProjects />} />
       <Route path={routes.project} element={<Project />} />
@@ -68,7 +66,10 @@ const Routing = () => {
       <Route path={routes.jobs} element={<TemporaryRoute title="Jobs Board" />} />
       <Route path={routes.team} element={<TemporaryRoute title="Team" />} />
       {!user && <Route path={routes.login} element={<Login />} />}
-      <Route path="*" element={<Navigate to={replaceParam(routes.dao, 'id', '1')} />} />
+      <Route
+        path="*"
+        element={<Navigate to={replaceParam(routes.dashboard, 'id', '1')} />}
+      />
     </Routes>
   );
 };

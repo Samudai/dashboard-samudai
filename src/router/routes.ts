@@ -3,7 +3,7 @@ enum routes {
   projectsTotal   = '/projects',
   project         = '/projects/:id',
   projectsBoard   = '/projects/:id/board',
-  dao             = '/dashboard/:id',
+  dashboard       = '/dashboard/:id',
   profile         = '/profile/:id',
   jobs            = '/jobs',
   rewards         = '/rewards',

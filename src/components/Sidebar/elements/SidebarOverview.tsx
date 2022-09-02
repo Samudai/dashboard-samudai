@@ -5,6 +5,7 @@ import SidebarIcons from 'ui/SVG/sidebar';
 import routes from 'root/router/routes';
 import RouteLink from 'ui/RouteLink';
 import '../styles/SidebarOverview.scss';
+import { replaceParam } from 'root/router/utils';
 
 const SidebarOverview = () => {
   const dispatch = useTypedDispatch();
@@ -17,7 +18,7 @@ const SidebarOverview = () => {
       <nav className="sidebar-overview__nav">
         <RouteLink
           onClick={onClick}
-          to={routes.dao.replace(':id', '1')}
+          to={replaceParam(routes.dashboard, 'id', '1')}
           icon={SidebarIcons.Dashboard}
           title="Dashboard"
         />

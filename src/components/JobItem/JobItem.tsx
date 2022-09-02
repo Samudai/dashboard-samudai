@@ -1,6 +1,6 @@
 import React from 'react';
 import clsx from 'clsx';
-import { TempJobData } from 'components/@widgets/SavedJobs/temp_data';
+import { TempJobData } from 'components/@pages/profile/elements/SavedJobs/temp_data';
 import ArchiveIcon from 'ui/SVG/ArchiveIcon';
 import LocationIcon from 'ui/SVG/LocationIcon';
 import UserSkill from 'ui/UserSkill/UserSkill';
