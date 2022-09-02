@@ -4,7 +4,7 @@ import { TempJobData } from 'components/@widgets/SavedJobs/temp_data';
 import ArchiveIcon from 'ui/SVG/ArchiveIcon';
 import LocationIcon from 'ui/SVG/LocationIcon';
 import UserSkill from 'ui/UserSkill/UserSkill';
-import { formatNumberWithCommas } from 'utils/format';
+import { beautifySum } from 'utils/format';
 import './JobItem.scss';
 
 type JobItemProps = TempJobData & {
@@ -49,7 +49,7 @@ const JobItem: React.FC<JobItemProps> = ({
           <span className="job-item__info-name">Bounty</span>
           <span className="job-item__info-value">
             <span>$</span>
-            {formatNumberWithCommas(bounty)}
+            {beautifySum(bounty)}
           </span>
         </li>
         <li className="job-item__info-item job-item__info-item_location">

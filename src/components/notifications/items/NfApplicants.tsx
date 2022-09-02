@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 import Button from 'ui/Button/Button';
-import { formatOverflowText } from 'utils/format';
+import { cutText } from 'utils/format';
 import { NfCard } from '../elements';
 import { NfPerson } from '../elements/Components';
 import styles from '../styles/items/NfApplicants.module.scss';
@@ -22,7 +22,7 @@ const NfApplicants: React.FC<NfApplicantsProps> = (props) => {
       </li>
       <li className={clsx(styles.col, styles.colMsg)}>
         <p className={styles.text}>
-          {formatOverflowText(
+          {cutText(
             'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod. Consectetur adipiscing elit, sed do eiusmod.',
             71
           )}

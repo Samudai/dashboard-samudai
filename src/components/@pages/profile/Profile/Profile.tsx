@@ -2,7 +2,7 @@ import ActiveProjects from 'components/@widgets/ActiveProjects/ActiveProjects';
 import Bounty from 'components/@widgets/Bounty/Bounty';
 import EarnedBadges from 'components/@widgets/EarnedBadges/EarnedBadges';
 import FavoriteDao from 'components/@widgets/FavoriteDao/FavoriteDao';
-import Reviews from 'components/@widgets/Reviews/Reviews';
+import Reviews from 'components/@pages/dashboard/elements/Reviews/Reviews';
 import SavedJobs from 'components/@widgets/SavedJobs/SavedJobs';
 import Skills from 'components/@widgets/Skills/Skills';
 import SocialPortfolio from 'components/@widgets/SocialPortfolio/SocialPortfolio';

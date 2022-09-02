@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { formatOverflowText } from 'utils/format';
+import { cutText } from 'utils/format';
 import { FileHelper } from 'utils/helpers/FileHelper';
 import styles from './File.module.scss';
 
@@ -25,7 +25,7 @@ const File: React.FC<FileProps> = ({ name, url, className }) => {
         )}
       </div>
       <p className={styles.imageName}>
-        {formatOverflowText(fileName, 13)}
+        {cutText(fileName, 13)}
         <strong>.{fileExt}</strong>
       </p>
     </div>

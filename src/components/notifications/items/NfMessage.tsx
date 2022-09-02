@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import Button from 'ui/Button/Button';
 import AttachmentIcon from 'ui/SVG/AttachmentIcon';
-import { formatOverflowText } from 'utils/format';
+import { cutText } from 'utils/format';
 import { NfCard } from '../elements';
 import { NfPerson } from '../elements/Components';
 import styles from '../styles/items/NfMessage.module.scss';
@@ -19,7 +19,7 @@ const NfMessage: React.FC<NfMessageProps> = (props) => {
       </li>
       <li className={clsx(styles.col, styles.colMsg)}>
         <p className="nf-title">
-          {formatOverflowText('Lorem ipsum dolor sit amet consectetur adipisicing elit. Saepe mollitia explicabo voluptates id quisquam laboriosam alias vitae totam accusantium eos!', 71)}
+          {cutText('Lorem ipsum dolor sit amet consectetur adipisicing elit. Saepe mollitia explicabo voluptates id quisquam laboriosam alias vitae totam accusantium eos!', 71)}
         </p>
       </li>
       <li className={clsx(styles.col, styles.colTime)}>

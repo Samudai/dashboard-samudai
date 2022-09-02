@@ -1,11 +1,11 @@
-export function formatNumberWithCommas(x: string | number) {
+export function beautifySum(x: string | number) {
   return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 }
-export function formatOverflowText(text: string, length: number) {
+export function cutText(text: string, length: number) {
   if(text.length <= length) return text;
   return text.slice(0, length) + " ...";
 }
-export function formatTimeFromString(time: string) {
+export function parseTime(time: string) {
   const ms = 1;
   const s = 1000;
   const m = s * 60;
@@ -20,7 +20,4 @@ export function formatTimeFromString(time: string) {
     .replace('d', d.toString());
   
   return number * factor;
-}
-export function formatCapitalizeFirst(text: string) {
-  return text.charAt(0).toUpperCase() + "" + text.slice(1); 
 }

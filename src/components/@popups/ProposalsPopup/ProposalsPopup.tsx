@@ -1,6 +1,6 @@
 import Popup from '../components/Popup/Popup';
 import PopupBox from '../components/PopupBox/PopupBox';
-import ProposalsItem from 'components/@widgets/Proposals/ProposalsItem';
+import ProposalsItem from 'components/@pages/dashboard/elements/Proposals/ProposalsItem';
 import Block from 'components/Block/Block';
 import Button from 'ui/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';

@@ -31,8 +31,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
 }) => {
   const contributors = ProjectHelper.getContributorsAll(project);
   const comments = ProjectHelper.getCommentsAll(project);
-  const progress = ProjectHelper.getProgress(project);
-  const hours = ProjectHelper.getHours(project);
+  const { progress, hours } = ProjectHelper.getStatistics(project);
 
   const isPrivate = visibility === ProjectVisibilty.MEMBER;
 

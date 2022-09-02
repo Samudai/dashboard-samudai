@@ -14,6 +14,21 @@ export class ProjectHelper {
   /* 
     GETTERS
   */
+  static getStatistics(project: IProject) {
+    let status = createStatuses();
+    let tasksLength = project.tasks.length;
+    let hours = dayjs().diff(project.start_date, 'h');
+    let progress = 0;
+
+    for(let { status: s } of project.tasks) {
+      status[s]++;
+    }
+
+    hours = hours > 0 ? hours : 0;
+    progress = (status.Done / tasksLength) * 100;
+
+    return { status, tasksLength, hours, progress };
+  }
 
   // Sort all tasks by status and count.
   static countStatusAll(projects: IProject[]) {
@@ -28,33 +43,6 @@ export class ProjectHelper {
     }
 
     return statuses;
-  }
-
-  static countStatus(project: IProject) {
-    const statuses = createStatuses();
-
-    for (let { status } of project.tasks) {
-      statuses[status]++;
-    }
-
-    return statuses;
-  }
-
-  // Get hours
-  static getHours(project: IProject) {
-    let hours = dayjs().diff(project.start_date, 'h');
-    return hours < 0 ? 0 : hours;
-  }
-
-  // Get project progress
-  static getProgress(project: IProject) {
-    let tasks_length = project.tasks.length;
-    let done_length = project.tasks.reduce(
-      (sum, task) => (task.status === TaskStatus.DONE ? sum + 1 : sum),
-      0
-    );
-
-    return (done_length * 100) / tasks_length;
   }
 
   // Concat all comments

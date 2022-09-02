@@ -14,8 +14,7 @@ interface LastActiveProjectProps {
 
 const LastActiveProject: React.FC<LastActiveProjectProps> = ({ project }) => {
   const contributors = ProjectHelper.getContributorsAll(project);
-  const progress = ProjectHelper.getProgress(project);
-  const status = ProjectHelper.countStatus(project);
+  const { progress, status } = ProjectHelper.getStatistics(project);
 
   return (
     <Block className="last-active-project">

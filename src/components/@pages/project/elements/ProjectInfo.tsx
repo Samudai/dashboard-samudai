@@ -19,9 +19,7 @@ interface ProjectInfoProps {
 const ProjectInfo: React.FC<ProjectInfoProps> = ({ project }) => {
   const projectInvite = usePopup();
   const contributors = ProjectHelper.getContributorsAll(project);
-  const progress = ProjectHelper.getProgress(project);
-  const status = ProjectHelper.countStatus(project);
-  const hours = ProjectHelper.getHours(project);
+  const { progress, hours, status } = ProjectHelper.getStatistics(project);
 
   return (
     <ul className={styles.root}>

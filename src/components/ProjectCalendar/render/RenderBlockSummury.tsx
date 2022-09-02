@@ -15,7 +15,7 @@ import './RenderBlockSummury.scss';
 const RenderBlockSummury: React.FC<RenderBlockProps> = ({ cols, project, isOver }) => {
   const width = cols * 100 + '%';
   const { title, end_date } = project;
-  const progress = ProjectHelper.getProgress(project);
+  const { progress } = ProjectHelper.getStatistics(project);
   const contributors = ProjectHelper.getContributorsAll(project);
   const href = replaceParam(routes.project, 'id', project.id);
 
