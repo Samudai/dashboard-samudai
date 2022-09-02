@@ -1,22 +1,23 @@
 import { NavLink } from 'react-router-dom';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
-import { ProjectAPI } from 'root/api/ProjectAPI';
 import routes from 'root/router/routes';
+import { replaceParam } from 'root/router/utils';
 import Members from 'ui/Members/Members';
 import BookIcon from 'ui/SVG/BookIcon';
 import MarkIcon from 'ui/SVG/MarkIcon';
 import TimerIcon from 'ui/SVG/TimerIcon';
+import TextOverflow from 'ui/TextOverflow/TextOverflow';
+import { ProjectHelper } from 'utils/helpers/ProjectHelper';
 import { RenderBlockProps } from '../types';
 import './RenderBlockSummury.scss';
-import TextOverflow from 'ui/TextOverflow/TextOverflow';
 
 const RenderBlockSummury: React.FC<RenderBlockProps> = ({ cols, project, isOver }) => {
   const width = cols * 100 + '%';
   const { title, end_date } = project;
-  const progress = ProjectAPI.getProgress(project);
-  const contributors = ProjectAPI.getContributorsAll(project);
-  const href = routes.projectsBoard.replace(':id', project.id);
+  const progress = ProjectHelper.getProgress(project);
+  const contributors = ProjectHelper.getContributorsAll(project);
+  const href = replaceParam(routes.project, 'id', project.id);
 
   return (
     <NavLink

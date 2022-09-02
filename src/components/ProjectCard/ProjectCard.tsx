@@ -1,7 +1,7 @@
 import React from 'react';
 import clsx from 'clsx';
 import { IProject, ProjectVisibilty } from 'types/Project';
-import { ProjectAPI } from 'root/api/ProjectAPI';
+import { ProjectHelper } from 'utils/helpers/ProjectHelper';
 import ProgressLine from 'ui/Progress/Progress';
 import BookIcon from 'ui/SVG/BookIcon';
 import CommentsIcon from 'ui/SVG/CommentsIcon';
@@ -29,10 +29,10 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   department,
   visibility = ProjectVisibilty.PUBLIC,
 }) => {
-  const contributors = ProjectAPI.getContributorsAll(project);
-  const comments = ProjectAPI.getCommentsAll(project);
-  const progress = ProjectAPI.getProgress(project);
-  const hours = ProjectAPI.getHours(project);
+  const contributors = ProjectHelper.getContributorsAll(project);
+  const comments = ProjectHelper.getCommentsAll(project);
+  const progress = ProjectHelper.getProgress(project);
+  const hours = ProjectHelper.getHours(project);
 
   const isPrivate = visibility === ProjectVisibilty.MEMBER;
 

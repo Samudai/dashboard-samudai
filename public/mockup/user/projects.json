@@ -41,7 +41,7 @@
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis assumenda porro cumque rerum quod illo cum ipsa numquam ipsam aliquam.",
         "attachments": [
           "Presentation.fig",
-          "Refence.jpeg",
+          "/mockup/img/attachment-1.png",
           "User Flow.fig",
           "Logo.svg",
           "Melody.mp3"
@@ -69,7 +69,7 @@
         "labels": [],
         "status": "In Work",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": ["Presentation.fig", "Refence.jpeg", "User Flow.fig"],
+        "attachments": ["Presentation.fig", "/mockup/img/attachment-2.png", "User Flow.fig"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-09-18",
         "created_at": "2022-09-18"
@@ -279,7 +279,7 @@
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis assumenda porro cumque rerum quod illo cum ipsa numquam ipsam aliquam.",
         "attachments": [
           "Presentation.fig",
-          "Refence.jpeg",
+          "/mockup/img/attachment-3.png",
           "User Flow.fig",
           "Logo.svg",
           "Melody.mp3"
@@ -307,7 +307,7 @@
         "labels": [],
         "status": "In Work",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": ["Presentation.fig", "Refence.jpeg", "User Flow.fig"],
+        "attachments": ["Presentation.fig", "/mockup/img/attachment-1.png", "User Flow.fig"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-09-18",
         "created_at": "2022-09-18"
@@ -449,7 +449,7 @@
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis assumenda porro cumque rerum quod illo cum ipsa numquam ipsam aliquam.",
         "attachments": [
           "Presentation.fig",
-          "Refence.jpeg",
+          "/mockup/img/attachment-2.png",
           "User Flow.fig",
           "Logo.svg",
           "Melody.mp3"
@@ -477,7 +477,7 @@
         "labels": [],
         "status": "In Work",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": ["Presentation.fig", "Refence.jpeg", "User Flow.fig"],
+        "attachments": ["Presentation.fig", "/mockup/img/attachment-3.png", "User Flow.fig"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-09-18",
         "created_at": "2022-09-18"
@@ -619,7 +619,7 @@
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis assumenda porro cumque rerum quod illo cum ipsa numquam ipsam aliquam.",
         "attachments": [
           "Presentation.fig",
-          "Refence.jpeg",
+          "/mockup/img/attachment-1.png",
           "User Flow.fig",
           "Logo.svg",
           "Melody.mp3"
@@ -647,7 +647,7 @@
         "labels": [],
         "status": "In Work",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": ["Presentation.fig", "Refence.jpeg", "User Flow.fig"],
+        "attachments": ["Presentation.fig", "/mockup/img/attachment-2.png", "User Flow.fig"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-09-18",
         "created_at": "2022-09-18"
@@ -789,7 +789,7 @@
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis assumenda porro cumque rerum quod illo cum ipsa numquam ipsam aliquam.",
         "attachments": [
           "Presentation.fig",
-          "Refence.jpeg",
+          "/mockup/img/attachment-2.png",
           "User Flow.fig",
           "Logo.svg",
           "Melody.mp3"
@@ -817,7 +817,7 @@
         "labels": [],
         "status": "In Work",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": ["Presentation.fig", "Refence.jpeg", "User Flow.fig"],
+        "attachments": ["Presentation.fig", "/mockup/img/attachment-3.png", "User Flow.fig"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-09-18",
         "created_at": "2022-09-18"
@@ -1027,7 +1027,7 @@
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis assumenda porro cumque rerum quod illo cum ipsa numquam ipsam aliquam.",
         "attachments": [
           "Presentation.fig",
-          "Refence.jpeg",
+          "/mockup/img/attachment-1.png",
           "User Flow.fig",
           "Logo.svg",
           "Melody.mp3"
@@ -1055,7 +1055,7 @@
         "labels": [],
         "status": "Done",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": ["Presentation.fig", "Refence.jpeg", "User Flow.fig"],
+        "attachments": ["Presentation.fig", "/mockup/img/attachment-2.png", "User Flow.fig"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-09-18",
         "created_at": "2022-09-18"
@@ -1190,7 +1190,7 @@
         "labels": [],
         "status": "Done",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": ["Presentation.fig", "Refence.jpeg", "User Flow.fig"],
+        "attachments": ["Presentation.fig", "/mockup/img/attachment-3.png", "User Flow.fig"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-09-18",
         "created_at": "2022-09-18"
@@ -1325,7 +1325,7 @@
         "labels": [],
         "status": "Done",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": ["Presentation.fig", "Refence.jpeg", "User Flow.fig"],
+        "attachments": ["Presentation.fig", "/mockup/img/attachment-3.png", "User Flow.fig"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-09-18",
         "created_at": "2022-09-18"
@@ -1460,7 +1460,7 @@
         "labels": [],
         "status": "Done",
         "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-        "attachments": ["Presentation.fig", "Refence.jpeg", "User Flow.fig"],
+        "attachments": ["Presentation.fig", "/mockup/img/attachment-3.png", "User Flow.fig"],
         "project_id": "6b40768b-2919-4c4c-a0c3-182dca528ed1",
         "updated_at": "2022-09-18",
         "created_at": "2022-09-18"

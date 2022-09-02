@@ -1,12 +1,11 @@
 import Modal from '../Modal/Modal';
 import clsx from 'clsx';
-import { TypeOf } from 'root/@types';
 import { SignUpState } from 'pages/SignUp/types';
 import { ControlButton, ModalTitle } from '../elements';
 import { StartAsProps } from '../types';
 import './StartAs.scss';
 
-type AccountType = TypeOf<SignUpState, 'account_type'>;
+type AccountType = SignUpState['account_type'];
 
 const StartAs: React.FC<StartAsProps> = ({ state, setState, onNextModal }) => {
   const onChangeAccountType = (type: AccountType) => {

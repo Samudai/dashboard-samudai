@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import clsx from 'clsx';
 import Button from 'ui/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';

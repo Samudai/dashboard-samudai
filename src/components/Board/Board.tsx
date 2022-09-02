@@ -1,6 +1,6 @@
 import { DragDropContext, DropResult, Droppable } from 'react-beautiful-dnd';
 import { IProject } from 'root/@types/Project';
-import { KanbanAPI } from 'root/api/KanbanAPI';
+import { KanbanHelper } from 'utils/helpers/KanbanHelper';
 import { updateItem } from 'store/features/projects/slice';
 import { useTypedDispatch } from 'hooks/useStore';
 import BoardCard from 'components/BoardCard/BoardCard';
@@ -13,10 +13,10 @@ interface BoardProps {
 
 const Board: React.FC<BoardProps> = ({ project }) => {
   const dispatch = useTypedDispatch();
-  const list = KanbanAPI.getListItems(project.tasks);
+  const list = KanbanHelper.getListItems(project.tasks);
 
   const onDragEnd = (dropResult: DropResult) => {
-    const newItem = KanbanAPI.insertItem(list, dropResult);
+    const newItem = KanbanHelper.insertItem(list, dropResult);
     if (newItem) {
       dispatch(
         updateItem({

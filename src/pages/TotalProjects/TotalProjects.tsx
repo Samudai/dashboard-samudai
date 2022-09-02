@@ -1,4 +1,4 @@
-import { ProjectAPI } from 'root/api/ProjectAPI';
+import { ProjectHelper } from 'utils/helpers/ProjectHelper';
 import { selectProjects } from 'store/features/projects/slice';
 import { useTypedSelector } from 'hooks/useStore';
 import SummaryCalendar from 'components/@widgets/SummaryCalendar/SummaryCalendar';
@@ -7,9 +7,9 @@ import ProjectCards from 'components/ProjectCards/ProjectCards';
 import ProjectsProgress from 'components/ProjectsProgress/ProjectsProgress';
 import RouteHeader from 'ui/RouteHeader/RouteHeader';
 import ChartIcons from 'ui/SVG/chart';
-import './Projects.scss';
+import './TotalProjects.scss';
 
-const Projects = () => {
+const TotalProjects = () => {
   const { data: projects } = useTypedSelector(selectProjects);
 
   return (
@@ -28,7 +28,7 @@ const Projects = () => {
             </div>
           </RouteHeader>
           <div className="page-summary__categories">
-            <ProjectsProgress statistic={ProjectAPI.countStatusAll(projects)} />
+            <ProjectsProgress statistic={ProjectHelper.countStatusAll(projects)} />
           </div>
           <div className="page-summary__cards">
             <ProjectCards projects={projects.slice(0, 6)} />
@@ -40,4 +40,4 @@ const Projects = () => {
   );
 };
 
-export default Projects;
+export default TotalProjects;

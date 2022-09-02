@@ -1,5 +1,5 @@
 import { IProject } from 'root/@types/Project';
-import { ProjectAPI } from 'root/api/ProjectAPI';
+import { ProjectHelper } from 'utils/helpers/ProjectHelper';
 import Block from 'components/Block/Block';
 import ProjectCard from 'components/ProjectCard/ProjectCard';
 import Members from 'ui/Members/Members';
@@ -13,9 +13,9 @@ interface LastActiveProjectProps {
 }
 
 const LastActiveProject: React.FC<LastActiveProjectProps> = ({ project }) => {
-  const contributors = ProjectAPI.getContributorsAll(project);
-  const progress = ProjectAPI.getProgress(project);
-  const status = ProjectAPI.countStatus(project);
+  const contributors = ProjectHelper.getContributorsAll(project);
+  const progress = ProjectHelper.getProgress(project);
+  const status = ProjectHelper.countStatus(project);
 
   return (
     <Block className="last-active-project">

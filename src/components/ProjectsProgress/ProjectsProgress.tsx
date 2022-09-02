@@ -1,11 +1,11 @@
 import React from 'react';
 import { TaskStatus } from 'root/@types/Project';
-import { ProjectAPI } from 'root/api/ProjectAPI';
+import { ProjectHelper } from 'utils/helpers/ProjectHelper';
 import ProjectsProgressItem from './ProjectsProgressItem';
 import './ProjectsProgress.scss';
 
 interface ProjectsProgressProps {
-  statistic: ReturnType<typeof ProjectAPI.countStatusAll>;
+  statistic: ReturnType<typeof ProjectHelper.countStatusAll>;
 }
 
 const replaceName = (status: string) => {

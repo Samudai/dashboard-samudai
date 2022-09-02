@@ -1,4 +1,4 @@
-import { FileAPI } from 'root/api/FileAPI';
+import { FileHelper } from 'utils/helpers/FileHelper';
 
 export type MsgAttachmentsType = {
   id: string;
@@ -18,7 +18,7 @@ export function filterFiles(
   const excludeFiles = exclude ? exclude.join(',') : '';
 
   return files.filter((file) => {
-    let ext = FileAPI.getFileExt(file.name);
+    let ext = FileHelper.getFileExt(file.name);
 
     if(!ext) {
       return false;
@@ -33,11 +33,11 @@ export function filterFiles(
 
 export function switchImages(files: MsgAttachmentsType[], incImage?: boolean) {
   return files.filter((file) => {
-    let ext = FileAPI.getFileExt(file.name);
+    let ext = FileHelper.getFileExt(file.name);
 
     if (!ext) return false;
 
-    let isFileImage = FileAPI.extensions.image.includes(ext);
+    let isFileImage = FileHelper.extensions.image.includes(ext);
 
     if (isFileImage && incImage) {
       return true;
@@ -50,8 +50,8 @@ export function switchImages(files: MsgAttachmentsType[], incImage?: boolean) {
 }
 
 export function getFileIcon(fileName: string) {
-  const { extensions } = FileAPI;
-  const ext = FileAPI.getFileExt(fileName);
+  const { extensions } = FileHelper;
+  const ext = FileHelper.getFileExt(fileName);
 
   if (!ext) {
     return null;

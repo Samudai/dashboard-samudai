@@ -8,7 +8,7 @@ type ColumnType = {
   items: ITask[];
 };
 
-export class KanbanAPI {
+export class KanbanHelper {
   static insertItem(list: ColumnType[], { source, destination }: DropResult) {
     if (!destination) return null;
     if (
@@ -45,7 +45,7 @@ export class KanbanAPI {
   static createNewItem() {}
 
   static getListItems(items: ITask[]) {
-    const columns = KanbanAPI.getColumns();
+    const columns = KanbanHelper.getColumns();
 
     items
       .slice()

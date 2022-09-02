@@ -1,22 +1,32 @@
-import { FileAPI } from 'root/api/FileAPI';
+import clsx from 'clsx';
+import { formatOverflowText } from 'utils/format';
+import { FileHelper } from 'utils/helpers/FileHelper';
 import styles from './File.module.scss';
 
 interface FileProps {
+  className?: string;
   name: string;
   url: string;
 }
 
-const File: React.FC<FileProps> = ({ name, url }) => {
-  const fileName = FileAPI.getOnlyFileName(name);
-  const fileExt = FileAPI.getFileExt(name);
+const File: React.FC<FileProps> = ({ name, url, className }) => {
+  const fileName = FileHelper.getOnlyFileName(name);
+  const fileExt = FileHelper.getFileExt(name);
+  const isImage = fileExt && FileHelper.extensions.image.includes(fileExt);
 
   return (
-    <div className={styles.root}>
+    <div className={clsx(styles.root, className)}>
       <div className={styles.imageContainer}>
-        <img src={url} alt="img" className="img-cover" />
+        {isImage && <img src={url} alt="img" className="img-cover" />}
+        {!isImage && (
+          <p className={styles.imageText}>
+            <span>.{fileExt}</span>
+          </p>
+        )}
       </div>
       <p className={styles.imageName}>
-        {fileName}<strong>.{fileExt}</strong>
+        {formatOverflowText(fileName, 13)}
+        <strong>.{fileExt}</strong>
       </p>
     </div>
   );

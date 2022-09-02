@@ -2,7 +2,7 @@ import React from 'react';
 import { Draggable } from 'react-beautiful-dnd';
 import clsx from 'clsx';
 import { ITask } from 'types/Project';
-import { FileAPI } from 'root/api/FileAPI';
+import { FileHelper } from 'utils/helpers/FileHelper';
 import Members from 'ui/Members/Members';
 import AttachmentIcon from 'ui/SVG/AttachmentIcon';
 import CommentsIcon from 'ui/SVG/CommentsIcon';
@@ -42,7 +42,7 @@ const BoardCard: React.FC<BoardCardProps> = ({ item, index, className }) => {
                 {attachments.length > 1 && attachments.length}
                 {attachments.length === 1 && (
                   <>
-                    1 files.<span>{FileAPI.getFileExt(attachments[0])}</span>
+                    1 files.<span>{FileHelper.getFileExt(attachments[0])}</span>
                   </>
                 )}
                 {attachments.length === 0 && <span>0</span>}

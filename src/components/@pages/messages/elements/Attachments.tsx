@@ -4,7 +4,7 @@ import clsx from 'clsx';
 import dayjs from 'dayjs';
 import { Navigation } from 'swiper';
 import { Swiper, SwiperProps, SwiperSlide } from 'swiper/react';
-import { FileAPI } from 'root/api/FileAPI';
+import { FileHelper } from 'utils/helpers/FileHelper';
 import { HatButton, HatTitle } from 'components/chat/elements/Components';
 import Hat from 'components/chat/elements/Hat';
 // import Settings from 'components/chat/elements/Settings';
@@ -57,8 +57,8 @@ const Attachments: React.FC<AttachmentsProps> = ({ onClickBack }) => {
     },
   };
 
-  const images = filterFiles(data, [FileAPI.extensions.image]);
-  const files = filterFiles(data, [], [FileAPI.extensions.image]);
+  const images = filterFiles(data, [FileHelper.extensions.image]);
+  const files = filterFiles(data, [], [FileHelper.extensions.image]);
   const pages = Math.ceil(files.length / COUNT_SHOW_PAGES);
 
   return (
@@ -146,7 +146,7 @@ const Attachments: React.FC<AttachmentsProps> = ({ onClickBack }) => {
                       alt="icon"
                     />
                     <TextOverflow className={styles.filesTitle}>
-                      {FileAPI.getOnlyFileName(item.name)}
+                      {FileHelper.getOnlyFileName(item.name)}
                     </TextOverflow>
                   </div>
                   <div className={clsx(styles.filesCol, styles.filesColSize)}>

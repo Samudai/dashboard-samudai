@@ -1,4 +1,4 @@
-export class FileAPI {
+export class FileHelper {
   static extensions = {
     media: 'fig,mp4,mov,wmv,avi,avchd,flv,f4v,swf,mkv,webm,mpeg-2,mp3',
     image: 'tif,tiff,bmp,jpg,jpeg,gif,png,eps,webp',
@@ -10,11 +10,11 @@ export class FileAPI {
   };
 
   static getFileType(fileName: string) {
-    const ext = FileAPI.getFileExt(fileName);
+    const ext = FileHelper.getFileExt(fileName);
     
     if(!ext) return null;
     
-    for(let [type, extGroup] of Object.entries(FileAPI.extensions)) {
+    for(let [type, extGroup] of Object.entries(FileHelper.extensions)) {
       if(extGroup.includes(ext)) {
         return type.toLowerCase();
       }
@@ -28,6 +28,6 @@ export class FileAPI {
   }
 
   static getOnlyFileName(fileName: string) {
-    return fileName.replace(/\..+$/, '');
+    return (fileName.split('/').pop() || '').replace(/\..+$/, '');
   }
 }

@@ -1,6 +1,5 @@
 import dayjs from 'dayjs';
 import { IProject, ITask, TaskStatus } from 'types/Project';
-import { TypeOf } from 'types/index';
 
 const createStatuses = (): Record<TaskStatus, number> => {
   return {
@@ -11,7 +10,7 @@ const createStatuses = (): Record<TaskStatus, number> => {
   };
 };
 
-export class ProjectAPI {
+export class ProjectHelper {
   /* 
     GETTERS
   */
@@ -43,7 +42,8 @@ export class ProjectAPI {
 
   // Get hours
   static getHours(project: IProject) {
-    return dayjs().diff(project.start_date, 'h');
+    let hours = dayjs().diff(project.start_date, 'h');
+    return hours < 0 ? 0 : hours;
   }
 
   // Get project progress
@@ -59,7 +59,7 @@ export class ProjectAPI {
 
   // Concat all comments
   static getCommentsAll(project: IProject) {
-    let comments: TypeOf<ITask, 'comments'> = [];
+    let comments: ITask['comments'] = [];
 
     for (let task of project.tasks) {
       comments = [...comments, ...task.comments];
@@ -70,7 +70,7 @@ export class ProjectAPI {
 
   // Concat all contributors
   static getContributorsAll(project: IProject) {
-    let contributors: TypeOf<ITask, 'contributors'> = [];
+    let contributors: ITask['contributors'] = [];
 
     for (let task of project.tasks) {
       contributors = [...contributors, ...task.contributors];
@@ -81,5 +81,13 @@ export class ProjectAPI {
 
   static countTasks(projects: IProject[]) {
     return projects.reduce((len, project) => len + project.tasks.length, 0);
+  }
+
+  // Get all attachments
+  static getAttachmentsAll(project: IProject) {
+    return project.tasks.reduce(
+      (acc, task) => [...acc, ...task.attachments],
+      [] as ITask['attachments']
+    );
   }
 }

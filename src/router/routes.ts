@@ -1,8 +1,9 @@
 enum routes {
   login           = '/login',
-  projects        = '/projects',
-  projectsBoard   = '/projects/:id',
-  dao             = '/dao/:id',
+  projectsTotal   = '/projects',
+  project         = '/projects/:id',
+  projectsBoard   = '/projects/:id/board',
+  dao             = '/dashboard/:id',
   profile         = '/profile/:id',
   jobs            = '/jobs',
   rewards         = '/rewards',
