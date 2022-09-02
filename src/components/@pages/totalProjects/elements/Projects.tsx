@@ -1,0 +1,88 @@
+import React, { useState } from 'react';
+import { NavLink } from 'react-router-dom';
+import clsx from 'clsx';
+import { IProject } from 'types/Project';
+import ProjectCard from 'components/ProjectCard/ProjectCard';
+import Button from 'ui/Button/Button';
+import LayoutGridIcon from 'ui/SVG/LayoutGridIcon';
+import LayoutRowIcon from 'ui/SVG/LayoutRowIcon';
+import PlusIcon from 'ui/SVG/PlusIcon';
+import styles from '../styles/Projects.module.scss';
+
+enum LayoutType {
+  BLOCKS,
+  ROWS,
+}
+
+interface ProjectsProps {
+  projects: IProject[];
+}
+
+const Projects: React.FC<ProjectsProps> = ({ projects }) => {
+  const [cardLayout, setCardLayout] = useState<LayoutType>(LayoutType.BLOCKS);
+  const [maxView, setMaxView] = useState<number>(3);
+
+  const handleShowMore = () => {
+    setMaxView(maxView === 3 ? projects.length : 3);
+  };
+
+  const handleChangeCardLayout = (layout: LayoutType) => {
+    setCardLayout(layout);
+  };
+
+  const variant = cardLayout === LayoutType.ROWS ? 'row' : 'block';
+
+  return (
+    <div className={styles.root}>
+      <header className={styles.head}>
+        <div className={styles.headNav}>
+          <button
+            className={clsx(
+              styles.layoutBtn,
+              cardLayout === LayoutType.ROWS && styles.layoutBtnActive
+            )}
+            onClick={() => handleChangeCardLayout(LayoutType.ROWS)}
+          >
+            <LayoutRowIcon />
+          </button>
+          <button
+            className={clsx(
+              styles.layoutBtn,
+              cardLayout === LayoutType.BLOCKS && styles.layoutBtnActive
+            )}
+            onClick={() => handleChangeCardLayout(LayoutType.BLOCKS)}
+          >
+            <LayoutGridIcon />
+          </button>
+        </div>
+        <div className={styles.headNav}>
+          <NavLink to="#" className={styles.btnView} onClick={handleShowMore}>
+            <span>{maxView === 3 ? 'View All' : 'Show Less'}</span>
+          </NavLink>
+          <Button className={styles.btnNew} color="green">
+            <PlusIcon />
+            <span>New Project</span>
+          </Button>
+          <Button className={styles.btnImport} color="orange">
+            <PlusIcon />
+            <span>Import project</span>
+          </Button>
+        </div>
+      </header>
+      <div className={styles.body}>
+        <ul className={clsx(styles.list, variant === 'row' && styles.listRow)}>
+          {projects.slice(0, maxView).map((project, id) => (
+            <ProjectCard
+              className={styles.card}
+              variant={variant}
+              project={project}
+              key={id}
+            />
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+};
+
+export default Projects;

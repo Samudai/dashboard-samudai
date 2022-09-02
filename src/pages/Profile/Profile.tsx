@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import clsx from 'clsx';
 import ContributorLayout from 'root/layouts/ContributorLayout/ContributorLayout';
 import usePopup from 'hooks/usePopup';
-import ClanSetup from 'components/@pages/profile/Clans/popups/ClanSetup';
-import ProfileIndex from 'components/@pages/profile/Profile/Profile';
-import ProfileClans from 'components/@pages/profile/Clans/Clans';
-import ProfileProjects from 'components/@pages/profile/Projects/Projects';
+import ClanSetup from 'components/@pages/profile/popups/ClanSetup';
+import ProfileIndex from 'components/@pages/profile/subpages/Profile';
+import ProfileClans from 'components/@pages/profile/subpages/Clans';
+import ProfileProjects from 'components/@pages/profile/subpages/Projects';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Header from 'components/Header/Header';
 import Button from 'ui/Button/Button';

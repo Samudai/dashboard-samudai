@@ -1,0 +1,119 @@
+import React, { useState } from 'react';
+import AllProjects from '../elements/AllProjects';
+import clsx from 'clsx';
+import { selectProjects } from 'store/features/projects/slice';
+import { useTypedSelector } from 'hooks/useStore';
+import LastActiveProject from 'components/@pages/profile/elements/LastActiveProject';
+import Board from 'components/Board/Board';
+import ProjectCard from 'components/ProjectCard/ProjectCard';
+import TaskCalendar from 'components/TaskCalendar/TaskCalendar';
+import Button from 'ui/Button/Button';
+import RouteHeader from 'ui/RouteHeader/RouteHeader';
+import CalendarIcon from 'ui/SVG/CalendarIcon';
+import GridCalendarIcon from 'ui/SVG/GridCalendarIcon';
+import PlusIcon from 'ui/SVG/PlusIcon';
+import Select from 'ui/Select/Select';
+import styles from '../styles/Projects.module.scss';
+
+type viewType = {
+  type: 'kanban' | 'calendar';
+  icon: JSX.Element;
+};
+
+const defaultViews: Record<'Kanban' | 'Calendar', viewType> = {
+  Kanban: { type: 'kanban', icon: <GridCalendarIcon /> },
+  Calendar: { type: 'calendar', icon: <CalendarIcon /> },
+};
+
+const Projects: React.FC = () => {
+  const [view, setView] = useState<viewType>(defaultViews.Kanban);
+  const [showProjects, setShowProjects] = useState<boolean>(false);
+  const { data } = useTypedSelector(selectProjects);
+
+  const handleClickType = (view: viewType) => {
+    setView(view);
+  };
+
+  const handleShowProjects = () => {
+    setShowProjects(!showProjects);
+  };
+
+  const project = data[0];
+
+  if (!project) {
+    return <h1>Loading...</h1>;
+  }
+
+  return (
+    <React.Fragment>
+      {/* Projecs */}
+      <div className={styles.projects}>
+        <div className={styles.projectsInfo}>
+          <div className={styles.projectsInfoLeft}>
+            <LastActiveProject project={project} />
+          </div>
+          <div className={styles.projectsInfoRight}>
+            <AllProjects
+              showProjects={showProjects}
+              setShowProjects={handleShowProjects}
+            />
+          </div>
+        </div>
+        {showProjects && (
+          <div className={styles.projectsContent}>
+            <ul className={styles.projectsList}>
+              {data.map((project) => (
+                <ProjectCard
+                  component="li"
+                  key={project.id}
+                  project={project}
+                  className={styles.projectsListItem}
+                  variant="row"
+                  department
+                  visibility={project.visibility}
+                />
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+      {/* Calendar / Board */}
+      <div
+        className={clsx(styles.view, defaultViews.Calendar === view && styles.calendar)}
+      >
+        <RouteHeader title="Project Tasks" className={styles.header}>
+          <Select className={styles.select} closeClickItem closeClickOuside>
+            <Select.Button className={styles.selectBtn} arrow>
+              <div className={styles.selectContent}>{view.icon}</div>
+            </Select.Button>
+            <Select.List className={styles.selectList}>
+              {Object.values(defaultViews).map((item) => (
+                <Select.Item
+                  key={item.type}
+                  disabled={item.type === view.type}
+                  onClick={() => handleClickType(item)}
+                >
+                  <div className={styles.selectContent}>{item.icon}</div>
+                </Select.Item>
+              ))}
+            </Select.List>
+          </Select>
+          {view === defaultViews.Kanban && (
+            <Button className={styles.newTask}>
+              <PlusIcon />
+              <span>New Task</span>
+            </Button>
+          )}
+        </RouteHeader>
+        <div className={styles.calendars}>
+          {view === defaultViews.Kanban && <Board project={project} />}
+          {view === defaultViews.Calendar && (
+            <TaskCalendar className={styles.taskCalendar} project={project} />
+          )}
+        </div>
+      </div>
+    </React.Fragment>
+  );
+};
+
+export default Projects;

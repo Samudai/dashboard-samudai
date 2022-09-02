@@ -5,7 +5,7 @@ import { createLayout, replaceWidgets } from 'data/view/utils';
 import { IWidget } from 'types/DAO';
 import { selectDaoViewActive, updateLayoutView } from 'store/features/dao/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import AdminWidget from 'components/AdminWidget';
+import AdminWidget from 'components/@pages/dashboard/elements/AdminWidget';
 import Header from 'components/Header/Header';
 import CommandIcon from 'ui/SVG/CommandIcon';
 import ChartIcons from 'ui/SVG/chart';
