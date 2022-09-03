@@ -56,7 +56,7 @@ const Weeks: React.FC<WeeksProps> = ({ month, projects }) => {
                 >
                   {day.date.isSame(project.created_at, 'M') && day.date.isSame(project.created_at, 'D') && (
                     <ProjectBlock 
-                      cols={Math.max(dayjs(project.end_date).diff(project.created_at, 'M'), 5.6)}
+                      cols={Math.max(dayjs(project.end_date).diff(project.created_at, 'd'), 5.6)}
                       project={project}
                       percentage
                       // In Work
