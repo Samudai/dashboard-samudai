@@ -48,7 +48,6 @@ const App = () => {
           <Routing />
         </Suspense>
       </div>
-      {/* <Activity /> */}
     </div>
   );
 };

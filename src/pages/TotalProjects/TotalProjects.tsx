@@ -1,16 +1,31 @@
+import { useEffect, useState } from 'react';
 import clsx from 'clsx';
-import { selectProjects } from 'store/features/projects/slice';
-import { useTypedSelector } from 'hooks/useStore';
-import Header from 'components/Header/Header';
-import Projects from 'components/@pages/totalProjects/elements/Projects';
+import { IProject } from 'root/@types/Project';
+import Calendar from 'components/@pages/totalProjects/elements/Calendar';
 import Progress from 'components/@pages/totalProjects/elements/Progress';
+import Projects from 'components/@pages/totalProjects/elements/Projects';
+import Header from 'components/Header/Header';
 import RouteHeader from 'ui/RouteHeader/RouteHeader';
 import ChartIcons from 'ui/SVG/chart';
+import { ProjectApi } from 'utils/api/project';
 import { ProjectHelper } from 'utils/helpers/ProjectHelper';
 import styles from './TotalProjects.module.scss';
 
 const TotalProjects = () => {
-  const { data: projects } = useTypedSelector(selectProjects);
+  const [projects, setProjects] = useState<IProject[]>([]);
+
+  const fetchProjects = async () => {
+    try {
+      const data = await ProjectApi.getAll();
+      setProjects(data);
+    } catch (e) {
+      console.log(e);
+    }
+  };
+
+  useEffect(() => {
+    fetchProjects();
+  }, []);
 
   return (
     <div className={styles.root}>
@@ -29,6 +44,7 @@ const TotalProjects = () => {
           </RouteHeader>
           <Progress statistic={ProjectHelper.countStatusAll(projects)} />
           <Projects projects={projects.slice(0, 6)} />
+          <Calendar projects={projects} />
         </div>
       </div>
     </div>
