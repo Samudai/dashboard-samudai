@@ -24,6 +24,7 @@ const Days: React.FC<DaysProps> = ({ projects, month }) => {
           <li className={clsx(styles.cell, styles.cellTitle)}></li>
           {cells.map((day, dayId) => (
             <li
+              key={dayId}
               className={clsx(
                 styles.cell,
                 styles.cellTitle,

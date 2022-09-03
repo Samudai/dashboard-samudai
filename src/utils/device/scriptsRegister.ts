@@ -1,12 +1,12 @@
 import dayjs from 'dayjs';
 import enLocale from 'dayjs/locale/en';
+import isBetween from 'dayjs/plugin/isBetween';
 import quarterOfYear from 'dayjs/plugin/quarterOfYear';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import weekday from 'dayjs/plugin/weekday';
 
-dayjs.extend(relativeTime);
-dayjs.extend(weekday);
-dayjs.extend(quarterOfYear);
+[relativeTime, weekday, quarterOfYear, isBetween].map((p) => dayjs.extend(p));
+
 dayjs.locale('en', { ...enLocale, weekStart: 1 });
 
 (window as any).d = dayjs;
