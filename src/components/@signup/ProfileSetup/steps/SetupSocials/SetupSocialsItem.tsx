@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 import React from 'react';
-import Input from 'ui/Search/Input';
+import Input from 'ui/@form/Input/Input';
 
 interface SetupSocialsItemProps {
   modifier?: string;

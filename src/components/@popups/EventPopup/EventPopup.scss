@@ -56,9 +56,9 @@
 .events-popup__events {
   margin-top: 22px;
 
-  .event-list__list {
+  [data-role="event-list"] {
     max-height: 570px;
-    &.--pd {
+    &.listPd {
       padding-right: 11px;
     }
   }

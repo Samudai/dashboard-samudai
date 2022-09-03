@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import Button from 'ui/Button/Button';
+import Button from 'ui/@buttons/Button/Button';
 import AttachmentIcon from 'ui/SVG/AttachmentIcon';
 import { cutText } from 'utils/format';
 import { NfCard } from '../elements';

@@ -1,17 +1,17 @@
 @import 'styles/mixins.scss';
 @import 'styles/vars.scss';
 
-.event-list-item {
+.root {
   padding: 21px 22px;
   border-radius: 25px;
   background: $clr-black-main;
   cursor: pointer;
 
-  + .event-list-item {
+  + .root {
     margin-top: 16px;
   }
 }
-.event-list-item__wrapper {
+.wrapper {
   min-height: 45px;
   display: flex;
   align-items: center;
@@ -29,41 +29,41 @@
     background: $clr-green;
   }
 }
-.event-list-item__content {
+.content {
   display: flex;
   flex-direction: column;
   width: 100%;
 }
-.event-list-item__title {
+.title {
   font: 500 16px/1.25 $lato;
   color: $clr-white;
 }
-.event-list-item__info {
+.info {
   margin-top: 8px;
   display: flex;
   justify-content: space-between;
 }
-.event-list-item__info-item {
+.infoItem {
   display: flex;
   align-items: center;
 
-  &.--meeting {
+  &.infoItemMeeting {
   }
-  &.--start {
+  &.infoItemStart {
   }
 }
-.event-list-item__info-icon {
+.infoIcon {
   width: 20px;
   flex-shrink: 0;
 
   svg {
     width: 100%;
-    .svg-stroke {
+    :global(.svg-stroke) {
       stroke: $clr-gray-dark;
     }
   }
 }
-.event-list-item__info-name {
+.infoName {
   margin-left: 8px;
   font: 400 14px/1 $lato;
   color: $clr-white;

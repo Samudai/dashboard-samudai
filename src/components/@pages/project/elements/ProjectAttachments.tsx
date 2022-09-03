@@ -3,11 +3,11 @@ import { SwiperProps } from 'swiper/react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { IProject } from 'root/@types/Project';
 import File from 'ui/File/File';
-import NavButton from 'ui/NavButton/NavButton';
+import NavButton from 'ui/@buttons/NavButton/NavButton';
 import AttachmentIcon from 'ui/SVG/AttachmentIcon';
 import { ProjectHelper } from 'utils/helpers/ProjectHelper';
 import styles from '../styles/ProjectAttachments.module.scss';
-import FileInput from 'ui/FileInput/FileInput';
+import FileInput from 'ui/@form/FileInput/FileInput';
 
 interface ProjectAttachmentsProps {
   project: IProject;

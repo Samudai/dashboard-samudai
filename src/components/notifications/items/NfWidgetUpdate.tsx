@@ -2,7 +2,7 @@ import { NfPerson } from '../elements/Components';
 import clsx from 'clsx';
 import { NfCard } from '../elements';
 import styles from '../styles/items/NfWidgetUpdate.module.scss';
-import Button from 'ui/Button/Button';
+import Button from 'ui/@buttons/Button/Button';
 
 interface NfWidgetUpdateProps {}
 

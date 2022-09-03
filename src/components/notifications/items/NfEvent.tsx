@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import Button from 'ui/Button/Button';
+import Button from 'ui/@buttons/Button/Button';
 import CalendarIcon from 'ui/SVG/CalendarIcon';
 import ClockIcon from 'ui/SVG/ClockIcon';
 import LocationIcon from 'ui/SVG/LocationIcon';

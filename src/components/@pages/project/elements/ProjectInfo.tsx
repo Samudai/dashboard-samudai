@@ -3,7 +3,7 @@ import { IProject } from 'root/@types/Project';
 import usePopup from 'hooks/usePopup';
 import ProjectInvite from 'components/@popups/ProjectInvite/ProjectInvite';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import Button from 'ui/Button/Button';
+import Button from 'ui/@buttons/Button/Button';
 import Members from 'ui/Members/Members';
 import Progress from 'ui/Progress/Progress';
 import CopySuccess from 'ui/SVG/CopySuccess';

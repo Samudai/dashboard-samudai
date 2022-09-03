@@ -7,7 +7,7 @@ import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import AddWidget from 'components/@popups/AddWidget/AddWidget';
 import DiscussionCreate from 'components/@popups/DiscussionCreate/DiscussionCreate';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import Button from 'ui/Button/Button';
+import Button from 'ui/@buttons/Button/Button';
 import RouteHeader from 'ui/RouteHeader/RouteHeader';
 import CollaborateIcon from 'ui/SVG/CollaborateIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';

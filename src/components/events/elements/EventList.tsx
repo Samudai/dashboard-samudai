@@ -6,8 +6,8 @@ import usePopup from 'hooks/usePopup';
 import EventInfo from 'components/@popups/EventInfo/EventInfo';
 import Block from 'components/Block/Block';
 import { groupByDay } from 'utils/sortByDate';
-import EventListItem from './EventListItem';
-import './EventList.scss';
+import EventItem from './EventItem';
+import styles from '../styles/EventList.module.scss';
 
 interface EventListProps {
   events: IEvent[];
@@ -43,22 +43,21 @@ const EventList: React.FC<EventListProps> = ({ events, className }) => {
 
   return (
     <React.Fragment>
-      <Block className={clsx('event-list', className)}>
-        <Block.Scrollable className="event-list__content">
+      <Block className={clsx(styles.root, className)}>
+        <Block.Scrollable className={styles.content}>
           <ul
             ref={listRef}
-            className={clsx('event-list__list orange-scrollbar', {
-              '--pd': overflow,
-            })}
+            data-role="event-list"
+            className={clsx(styles.list, 'orange-scrollbar', overflow && 'listPd')}
           >
             {list.map((group) => (
-              <li className="event-list__item" key={group.date}>
-                <p className="event-list__item-date">
+              <li className={styles.listItem} key={group.date}>
+                <p className={styles.listItemDate}>
                   {dayjs(group.date).format('DD MMM, YYYY')}
                 </p>
-                <ul className="event-list__item-list">
+                <ul className={styles.listItemList}>
                   {group.items.map((item) => (
-                    <EventListItem
+                    <EventItem
                       key={item.id}
                       item={item}
                       showDetailEvent={() => handleShowEvent(item)}

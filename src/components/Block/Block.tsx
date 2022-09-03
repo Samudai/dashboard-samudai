@@ -27,6 +27,7 @@ const Block = React.forwardRef<HTMLDivElement, BlockProps>(
         {...props}
         ref={elementRef}
         className={clsx('block', className, additionalClass, mediaClasses)}
+        data-role="block-scrollable"
       >
         {children}
       </div>

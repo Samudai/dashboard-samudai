@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import { Dayjs } from 'dayjs';
-import Button from 'ui/Button/Button';
-import NavButton from 'ui/NavButton/NavButton';
+import Button from 'ui/@buttons/Button/Button';
+import NavButton from 'ui/@buttons/NavButton/NavButton';
 import SettingsIcon from 'ui/SVG/SettingsIcon';
 import styles from '../styles/TaskCalendar.module.scss';
 

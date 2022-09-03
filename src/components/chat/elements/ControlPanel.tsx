@@ -1,6 +1,6 @@
 import React from 'react';
 import clsx from 'clsx';
-import TextArea from 'ui/TextArea/TextArea';
+import TextArea from 'ui/@form/TextArea/TextArea';
 import styles from '../styles/ControlPanel.module.scss';
 import { Picker } from 'emoji-mart';
 import 'emoji-mart/css/emoji-mart.css'

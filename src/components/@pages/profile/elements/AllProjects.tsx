@@ -1,5 +1,5 @@
 import Block from 'components/Block/Block';
-import ProjectList from 'components/ProjectList/ProjectList';
+import { ProjectList } from 'components/project';
 import { useTypedSelector } from 'hooks/useStore';
 import { selectProjects } from 'store/features/projects/slice';
 import styles from '../styles/AllProjects.module.scss';

@@ -3,15 +3,15 @@ import { useNavigate, useParams } from 'react-router-dom';
 import clsx from 'clsx';
 import { IProject } from 'root/@types/Project';
 import routes from 'root/router/routes';
+import ProjectAttachments from 'components/@pages/project/elements/ProjectAttachments';
+import ProjectInfo from 'components/@pages/project/elements/ProjectInfo';
+import ProjectTasks from 'components/@pages/project/elements/ProjectTasks';
 import Header from 'components/Header/Header';
-import ProjectList from 'components/ProjectList/ProjectList';
-import Button from 'ui/Button/Button';
+import { ProjectList } from 'components/project';
+import Button from 'ui/@buttons/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import { ProjectApi } from 'utils/api/project';
 import styles from './Project.module.scss';
-import ProjectInfo from 'components/@pages/project/elements/ProjectInfo';
-import ProjectAttachments from 'components/@pages/project/elements/ProjectAttachments';
-import ProjectTasks from 'components/@pages/project/elements/ProjectTasks';
 
 interface ProjectProps {}
 

@@ -5,7 +5,7 @@ import useRequest from 'hooks/useRequest';
 import ProposalsPopup from 'components/@popups/ProposalsPopup/ProposalsPopup';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
-import Button from 'ui/Button/Button';
+import Button from 'ui/@buttons/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import ProposalsItem from './ProposalsItem';
 import ProposalsSkeleton from './ProposalsSkeleton';

@@ -3,7 +3,7 @@ import { IProject } from 'types/Project';
 import routes from 'root/router/routes';
 import { replaceParam } from 'root/router/utils';
 import TaskCalendar from 'components/TaskCalendar/TaskCalendar';
-import Button from 'ui/Button/Button';
+import Button from 'ui/@buttons/Button/Button';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import styles from '../styles/ProjectTasks.module.scss';
 

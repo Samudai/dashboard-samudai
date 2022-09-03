@@ -1,7 +1,7 @@
-import { IProject } from 'types/Project';
-import ProjectCard from 'components/ProjectCard/ProjectCard';
-import './ProjectList.scss';
 import clsx from 'clsx';
+import { IProject } from 'types/Project';
+import ProjectCard from './ProjectCard';
+import styles from '../styles/ProjectList.module.scss';
 
 interface ProjectListProps {
   projects: IProject[];
@@ -10,12 +10,12 @@ interface ProjectListProps {
 
 const ProjectList: React.FC<ProjectListProps> = ({ projects, className }) => {
   return (
-    <div className={clsx("project-list", className)}>
-      <ul className="project-list__list orange-scrollbar" data-role="list">
+    <div className={clsx(styles.root, className)}>
+      <ul className={clsx("orange-scrollbar", styles.list)} data-role="list">
         {projects.map((project) => (
-          <li className="project-list__item" key={project.id}>
+          <li className={styles.listItem} key={project.id}>
             <ProjectCard
-              component='div'
+              component="div"
               key={project.id}
               project={project}
               visibility={project.visibility}

@@ -3,7 +3,7 @@ import axios from 'axios';
 import { IEvent } from 'root/@types/Event';
 import useRequest from 'hooks/useRequest';
 import Block from 'components/Block/Block';
-import EventList from 'components/EventList/EventList';
+import { EventList } from 'components/events';
 import '../styles/UpcomingEvents.scss';
 
 const UpcomingEvents: React.FC = () => {

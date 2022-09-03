@@ -3,7 +3,7 @@ import clsx from 'clsx';
 import Block from 'components/Block/Block';
 import DiscussionsList from 'components/DiscussionsList/DiscussionsList';
 import Header from 'components/Header/Header';
-import Button from 'ui/Button/Button';
+import Button from 'ui/@buttons/Button/Button';
 import RouteHeader from 'ui/RouteHeader/RouteHeader';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import data from './data';

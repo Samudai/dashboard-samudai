@@ -5,7 +5,7 @@ import Content from 'components/chat/elements/Content';
 import Hat from 'components/chat/elements/Hat';
 import Sidebar from 'components/chat/elements/Sidebar';
 import Workspace from 'components/chat/elements/Workspace';
-import Button from 'ui/Button/Button';
+import Button from 'ui/@buttons/Button/Button';
 import styles from '../styles/Collaboration.module.scss';
 
 const data = [

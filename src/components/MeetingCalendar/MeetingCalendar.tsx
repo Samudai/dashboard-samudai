@@ -8,7 +8,7 @@ import clsx from 'clsx';
 import dayjs from 'dayjs';
 import Skeleton from 'components/Skeleton/Skeleton';
 import Block from 'components/Block/Block';
-import NavButton from 'ui/NavButton/NavButton';
+import NavButton from 'ui/@buttons/NavButton/NavButton';
 import { CalendarProjects } from './utils/types';
 import skeletonStyles from './styles/Skeleton.module.scss';
 import './styles/MeetingCalendar.scss';

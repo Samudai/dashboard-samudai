@@ -1,71 +1,74 @@
 @import 'styles/mixins.scss';
 @import 'styles/vars.scss';
 
-.board-card {
+.root {
   display: flex;
   flex-direction: column;
   padding: 23px 17px;
   border-radius: 20px;
   background: $clr-black-main;
 }
-.board-card__header {
+.head {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
-.board-card__name {
+.headName {
   font: 600 18px/1 $lato;
   color: $clr-white;
 }
-.board-card__settings {
+.headSettings {
   max-width: 24px;
   width: 100%;
 
   svg {
     width: 100%;
-    .svg-stroke {
+    :global(.svg-stroke) {
       stroke: $clr-gray-dark;
     }
   }
 }
-.board-card__members {
+.members {
   margin-top: 19.5px;
-  .members__list {
+  :global(.members__list) {
     font-size: 13.33333px;
   }
 }
-.board-card__info {
+.info {
   margin-top: 17.5px;
   display: flex;
   align-items: center;
 }
-.board-card__info-item {
+.infoItem {
   display: flex;
   align-items: center;
-  &_files {
-    .board-card__info-icon {
+
+  &.infoItemFiles {
+    .infoIcon {
       max-width: 20px;
     }
   }
-  &_comments {
-    .board-card__info-icon {
+
+  &.infoItemComments {
+    .infoIcon {
       max-width: 16px;
     }
   }
-  + .board-card__info-item {
+
+  + .infoItem {
     margin-left: 16px;
   }
 }
-.board-card__info-icon {
+.infoIcon {
   width: 100%;
-  .svg-full {
+  :global(.svg-full) {
     stroke: $clr-gray-dark;
   }
-  .svg-fill {
+  :global(.svg-fill) {
     fill: $clr-gray-dark;
   }
 }
-.board-card__info-value {
+.infoValue {
   margin-left: 4px;
   font: 400 14px/1 $lato;
   color: #FFF;

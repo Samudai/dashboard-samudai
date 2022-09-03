@@ -10,10 +10,10 @@ import {
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import DeleteView from 'components/@popups/DeleteView/DeleteView';
-import CloseButton from 'ui/CloseButton/CloseButton';
-import Radio from 'ui/Radio/Radio';
+import CloseButton from 'ui/@buttons/Close/Close';
+import Radio from 'ui/@form/Radio/Radio';
 import PlusIcon from 'ui/SVG/PlusIcon';
-import Select from 'ui/Select/Select';
+import Select from 'ui/@form/Select/Select';
 import './DaoViewBtn.scss';
 
 const DaoViewBtn: React.FC = () => {

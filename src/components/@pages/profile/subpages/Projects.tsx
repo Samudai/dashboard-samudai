@@ -5,14 +5,14 @@ import { selectProjects } from 'store/features/projects/slice';
 import { useTypedSelector } from 'hooks/useStore';
 import LastActiveProject from 'components/@pages/profile/elements/LastActiveProject';
 import Board from 'components/Board/Board';
-import ProjectCard from 'components/ProjectCard/ProjectCard';
 import TaskCalendar from 'components/TaskCalendar/TaskCalendar';
-import Button from 'ui/Button/Button';
+import { ProjectCard } from 'components/project';
+import Button from 'ui/@buttons/Button/Button';
+import Select from 'ui/@form/Select/Select';
 import RouteHeader from 'ui/RouteHeader/RouteHeader';
 import CalendarIcon from 'ui/SVG/CalendarIcon';
 import GridCalendarIcon from 'ui/SVG/GridCalendarIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
-import Select from 'ui/Select/Select';
 import styles from '../styles/Projects.module.scss';
 
 type viewType = {

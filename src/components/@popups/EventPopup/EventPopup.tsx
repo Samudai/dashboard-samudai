@@ -7,10 +7,9 @@ import dayjs from 'dayjs';
 import { IEvent } from 'root/@types/Event';
 import usePopup from 'hooks/usePopup';
 import useRequest from 'hooks/useRequest';
-import EventList from 'components/EventList/EventList';
-import EventsSchedule from 'components/EventsSchedule/EventsSchedule';
-import Button from 'ui/Button/Button';
-import NavButton from 'ui/NavButton/NavButton';
+import { EventList, EventSchedule } from 'components/events';
+import Button from 'ui/@buttons/Button/Button';
+import NavButton from 'ui/@buttons/NavButton/NavButton';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import { PopupShowProps } from '../types';
 import './EventPopup.scss';
@@ -62,7 +61,7 @@ const EventPopup: React.FC<PopupShowProps> = ({ active, onClose }) => {
         {/* Body */}
         <div className="events-popup__body">
           <div className="events-popup__body-left">
-            <EventsSchedule events={events} month={month} />
+            <EventSchedule events={events} month={month} />
           </div>
           <div className="events-popup__body-right">
             <h3 className="events-popup__body-title">Upcoming Events</h3>

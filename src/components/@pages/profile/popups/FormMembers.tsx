@@ -2,13 +2,13 @@ import React, { useState } from 'react';
 import { IUser } from 'root/@types/Project';
 import useDelayedSearch from 'hooks/useDelayedSearch';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
-import Button from 'ui/Button/Button';
-import Checkbox from 'ui/Checkbox/Checkbox';
+import Button from 'ui/@buttons/Button/Button';
+import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Highlighter from 'ui/Highlighter/Highlighter';
 import Members from 'ui/Members/Members';
 import PlusIcon from 'ui/SVG/PlusIcon';
-import Input from 'ui/Search/Input';
-import Select from 'ui/Select/Select';
+import Input from 'ui/@form/Input/Input';
+import Select from 'ui/@form/Select/Select';
 import styles from '../styles/FormMembers.module.scss';
 
 const temp_candidats: IUser[] = [

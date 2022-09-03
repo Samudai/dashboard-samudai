@@ -2,7 +2,7 @@ import React from 'react';
 import { BasicStepProps, ChangeNameType } from '../../../types';
 import clsx from 'clsx';
 import GalleryIcon from 'ui/SVG/GalleryIcon';
-import Input from 'ui/Search/Input';
+import Input from 'ui/@form/Input/Input';
 import './SetupImgName.scss';
 
 type SetupImgNameProps = BasicStepProps & {

@@ -2,7 +2,7 @@ import AddMembers from '../../popups/AddMembers';
 import { IClanInfoUser } from 'root/@types/Clan';
 import usePopup from 'hooks/usePopup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import Button from 'ui/Button/Button';
+import Button from 'ui/@buttons/Button/Button';
 import Members from 'ui/Members/Members';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import styles from '../../styles/Widgets.module.scss';

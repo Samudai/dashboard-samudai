@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import Button from 'ui/Button/Button';
+import Button from 'ui/@buttons/Button/Button';
 import Members from 'ui/Members/Members';
 import TextOverflow from 'ui/TextOverflow/TextOverflow';
 import { NfCard } from '../elements';

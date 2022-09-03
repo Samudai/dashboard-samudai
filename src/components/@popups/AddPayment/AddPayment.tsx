@@ -8,9 +8,9 @@ import { mockup_currencies, mockup_providers } from 'root/mockup/payments';
 import useInput from 'hooks/useInput';
 import CurrencySelect from 'components/payments/elements/CurrencySelect';
 import ProviderSelect from 'components/payments/elements/ProviderSelect';
-import Button from 'ui/Button/Button';
+import Button from 'ui/@buttons/Button/Button';
 import Complete from 'ui/Complete/Complete';
-import Input from 'ui/Search/Input';
+import Input from 'ui/@form/Input/Input';
 import styles from './AddPayment.module.scss';
 
 interface AddPaymentProps {

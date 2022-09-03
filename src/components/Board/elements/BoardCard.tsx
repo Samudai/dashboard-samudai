@@ -7,7 +7,7 @@ import Members from 'ui/Members/Members';
 import AttachmentIcon from 'ui/SVG/AttachmentIcon';
 import CommentsIcon from 'ui/SVG/CommentsIcon';
 import PenIcon from 'ui/SVG/PenIcon';
-import './BoardCard.scss';
+import styles from '../styles/BoardCard.module.scss';
 
 interface BoardCardProps {
   item: ITask;
@@ -24,21 +24,21 @@ const BoardCard: React.FC<BoardCardProps> = ({ item, index, className }) => {
           ref={provided.innerRef}
           {...provided.draggableProps}
           {...provided.dragHandleProps}
-          className={clsx('board-card', className)}
+          className={clsx(styles.root, className)}
         >
-          <div className="board-card__header">
-            <h5 className="board-card__name">{title}</h5>
-            <button className="board-card__settings">
+          <div className={styles.head}>
+            <h5 className={styles.headName}>{title}</h5>
+            <button className={styles.headSettings}>
               <PenIcon />
             </button>
           </div>
-          <div className="board-card__members">
+          <div className={styles.members}>
             <Members users={contributors.map((c) => c.avatar)} />
           </div>
-          <div className="board-card__info">
-            <button className="board-card__info-item board-card__info-item_files">
-              <AttachmentIcon className="board-card__info-icon" />
-              <p className="board-card__info-value">
+          <div className={styles.info}>
+            <button className={clsx(styles.infoItem, styles.infoItemFiles)}>
+              <AttachmentIcon className={styles.infoIcon} />
+              <p className={styles.infoValue}>
                 {attachments.length > 1 && attachments.length}
                 {attachments.length === 1 && (
                   <>
@@ -48,9 +48,9 @@ const BoardCard: React.FC<BoardCardProps> = ({ item, index, className }) => {
                 {attachments.length === 0 && <span>0</span>}
               </p>
             </button>
-            <button className="board-card__info-item board-card__info-item_comments">
-              <CommentsIcon className="board-card__info-icon" />
-              <p className="board-card__info-value">{comments.length} comments</p>
+            <button className={clsx(styles.infoItem, styles.infoItemComments)}>
+              <CommentsIcon className={styles.infoIcon} />
+              <p className={styles.infoValue}>{comments.length} comments</p>
             </button>
           </div>
         </div>

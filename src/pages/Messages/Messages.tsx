@@ -3,7 +3,7 @@ import { Outlet } from 'react-router-dom';
 import clsx from 'clsx';
 import useTabs from 'hooks/useTabs';
 import Header from 'components/Header/Header';
-import Button from 'ui/Button/Button';
+import Button from 'ui/@buttons/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
 import styles from './Messages.module.scss';

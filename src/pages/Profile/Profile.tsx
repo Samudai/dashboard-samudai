@@ -8,7 +8,7 @@ import ProfileClans from 'components/@pages/profile/subpages/Clans';
 import ProfileProjects from 'components/@pages/profile/subpages/Projects';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Header from 'components/Header/Header';
-import Button from 'ui/Button/Button';
+import Button from 'ui/@buttons/Button/Button';
 import PenIcon from 'ui/SVG/PenIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';

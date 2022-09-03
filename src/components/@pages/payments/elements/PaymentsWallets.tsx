@@ -5,7 +5,7 @@ import { mockup_wallets } from 'root/mockup/payments';
 import usePopup from 'hooks/usePopup';
 import AddWallet from 'components/@popups/AddWallet/AddWallet';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import Button from 'ui/Button/Button';
+import Button from 'ui/@buttons/Button/Button';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import Switch from 'ui/Switch/Switch';
 import '../styles/PaymentsWallets.scss';

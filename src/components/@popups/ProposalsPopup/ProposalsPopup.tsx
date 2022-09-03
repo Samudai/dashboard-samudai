@@ -2,7 +2,7 @@ import Popup from '../components/Popup/Popup';
 import PopupBox from '../components/PopupBox/PopupBox';
 import ProposalsItem from 'components/@pages/dashboard/elements/Proposals/ProposalsItem';
 import Block from 'components/Block/Block';
-import Button from 'ui/Button/Button';
+import Button from 'ui/@buttons/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import { PopupShowProps } from '../types';
 import './ProposalsPopup.scss';

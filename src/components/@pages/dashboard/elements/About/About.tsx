@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
-import TextArea from 'ui/TextArea/TextArea';
+import TextArea from 'ui/@form/TextArea/TextArea';
 import AboutSkeleton from './AboutSkeleton';
 import '../../styles/About.scss';
 

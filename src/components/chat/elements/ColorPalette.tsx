@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import CloseButton from 'ui/CloseButton/CloseButton';
+import CloseButton from 'ui/@buttons/Close/Close';
 import styles from '../styles/ColorPalette.module.scss';
 
 interface ColorPaletteProps {

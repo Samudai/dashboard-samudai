@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import dayjs from 'dayjs';
 import { IPayment } from 'root/@types/Payments';
-import Checkbox from 'ui/Checkbox/Checkbox';
+import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 
 const PaymentsTableItem: React.FC<IPayment> = ({

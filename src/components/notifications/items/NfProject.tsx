@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import Button from 'ui/Button/Button';
+import Button from 'ui/@buttons/Button/Button';
 import Progress from 'ui/Progress/Progress';
 import BookIcon from 'ui/SVG/BookIcon';
 import CommentsIcon from 'ui/SVG/CommentsIcon';

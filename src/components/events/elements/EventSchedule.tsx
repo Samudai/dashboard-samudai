@@ -3,9 +3,9 @@ import dayjs, { Dayjs } from 'dayjs';
 import { IEvent } from 'types/Event';
 import { getCells, getWeekNames } from 'utils/calendar';
 import { groupByDay } from 'utils/sortByDate';
-import './EventsSchedule.scss';
+import styles from '../styles/EventSchedule.module.scss';
 
-interface EventsScheduleProps {
+interface EventScheduleProps {
   events: IEvent[];
   month: Dayjs;
 }
@@ -21,21 +21,21 @@ function getActiveDays<T extends { date: string }>(month: Dayjs, items: T[]) {
   return Array.from(days);
 }
 
-const EventsSchedule: React.FC<EventsScheduleProps> = ({ events, month }) => {
+const EventSchedule: React.FC<EventScheduleProps> = ({ events, month }) => {
   const groupEvents = groupByDay(events, 'date', 'DESC');
   const activeDays = getActiveDays(month, groupEvents);
   const currentWeekDay = dayjs().weekday();
 
   return (
-    <div className="events-schedule">
-      <ul className="events-schedule__schedule">
-        <li className="events-schedule__row --title">
+    <div className={styles.root}>
+      <ul className={styles.schedule}>
+        <li className={clsx(styles.row, styles.rowTitle)}>
           {getWeekNames().map((week) => (
             <div
               className={clsx(
-                'events-schedule__week',
-                currentWeekDay === week.day && '--today',
-                activeDays.includes(week.day) && '--active'
+                styles.week,
+                currentWeekDay === week.day && styles.weekToday,
+                activeDays.includes(week.day) && styles.weekActive
               )}
               key={week.day}
             >
@@ -44,7 +44,7 @@ const EventsSchedule: React.FC<EventsScheduleProps> = ({ events, month }) => {
           ))}
         </li>
         {getCells({ month }).map((week, week_id) => (
-          <li className="events-schedule__row" key={week_id}>
+          <li className={styles.row} key={week_id}>
             {week.map((cell, cell_id) => {
               const evs = groupEvents.find(({ date }) =>
                 dayjs(cell.date).isSame(date, 'D')
@@ -52,17 +52,18 @@ const EventsSchedule: React.FC<EventsScheduleProps> = ({ events, month }) => {
 
               return (
                 <div
-                  className={clsx('events-schedule__cell', {
-                    '--other': cell.detail.other_month,
-                  })}
+                  className={clsx(
+                    styles.cell,
+                    cell.detail.other_month && styles.cellOther
+                  )}
                   key={cell_id}
                 >
-                  <p className="events-schedule__day">{cell.date.format('D')}</p>
-                  <div className="events-schedule__events">
+                  <p className={styles.day}>{cell.date.format('D')}</p>
+                  <div className={styles.events}>
                     {evs && (
-                      <ul className="events-schedule__events-list">
+                      <ul className={styles.eventsList}>
                         {evs.items.slice(0, 3).map((item) => (
-                          <li className="events-schedule__events-item" key={item.id}>
+                          <li className={styles.eventsListItem} key={item.id}>
                             <span>{item.title}</span>
                           </li>
                         ))}
@@ -79,4 +80,4 @@ const EventsSchedule: React.FC<EventsScheduleProps> = ({ events, month }) => {
   );
 };
 
-export default EventsSchedule;
+export default EventSchedule;

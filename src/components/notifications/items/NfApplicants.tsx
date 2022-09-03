@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import Button from 'ui/Button/Button';
+import Button from 'ui/@buttons/Button/Button';
 import { cutText } from 'utils/format';
 import { NfCard } from '../elements';
 import { NfPerson } from '../elements/Components';

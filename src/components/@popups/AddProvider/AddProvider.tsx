@@ -4,10 +4,10 @@ import PopupTitle from '../components/PopupTitle/PopupTitle';
 import { IPaymentProvider } from 'root/@types/Payments';
 import { mockup_providers } from 'root/mockup/payments';
 import useInput from 'hooks/useInput';
-import Button from 'ui/Button/Button';
+import Button from 'ui/@buttons/Button/Button';
 import MarkIcon from 'ui/SVG/MarkIcon';
-import Input from 'ui/Search/Input';
-import Select from 'ui/Select/Select';
+import Input from 'ui/@form/Input/Input';
+import Select from 'ui/@form/Select/Select';
 import './AddProvider.scss';
 import ProviderSelect from 'components/payments/elements/ProviderSelect';
 

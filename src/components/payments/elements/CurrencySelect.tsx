@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 import { IPaymentCurrency } from 'root/@types/Payments';
-import Select from 'ui/Select/Select';
+import Select from 'ui/@form/Select/Select';
 import styles from '../styles/CurrencySelect.module.scss';
 
 interface CurrencySelectProps {

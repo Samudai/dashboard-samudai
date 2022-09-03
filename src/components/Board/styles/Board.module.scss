@@ -1,17 +1,16 @@
 @import 'styles/mixins.scss';
 @import 'styles/vars.scss';
 
-.project-board {
+.root {
   width: 1284.5px;
   min-width: 1284.5px;
   flex-shrink: 0;
 }
-.project-board__container {
+.container {
   padding: 28px 0 12.5px;
-  // margin: 0 -29.5px;
   display: flex;
 }
-.project-board__col {
+.col {
   padding: 0 29.5px 140px;
   position: relative;
   min-height: 200px;
@@ -29,20 +28,20 @@
     transform: translate(-50%, -50%);
   }
 
-  + .project-board__col {
+  + .col {
     border-left: 1px solid $clr-black;
   }
 }
-.project-board__header {
+.head {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
-.project-board__header-title {
+.headTitle {
   font: 600 24px/1.12 $lato;
   color: $clr-white;
 }
-.project-board__header-btn {
+.headBtn {
   flex-shrink: 0;
   margin-left: 10px;
   width: 36px;
@@ -65,11 +64,11 @@
   }
 }
 
-.project-board__cards-item {
+.item {
   margin-top: 32px;
 }
 
-.project-board__col {
+.col {
   $colors: $clr-orange, $clr-lavender, $clr-blue, $clr-green;
   $len: length($colors);
 
@@ -79,9 +78,9 @@
       &:before {
         background: $color;
       }
-      .project-board__header-btn {
+      .headBtn {
         border-color: $color;
-        svg .svg-stroke {
+        svg :global(.svg-stroke) {
           stroke: $color;
         }
       }

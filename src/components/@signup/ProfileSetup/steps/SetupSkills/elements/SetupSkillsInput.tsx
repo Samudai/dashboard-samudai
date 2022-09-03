@@ -4,8 +4,8 @@ import { ISkill } from 'types/User';
 import { skillData } from 'root/data/skills';
 import { createCustomSkill } from 'root/data/skills/getters';
 import useDelayedSearch from 'hooks/useDelayedSearch';
-import Input from 'ui/Search/Input';
-import Select from 'ui/Select/Select';
+import Input from 'ui/@form/Input/Input';
+import Select from 'ui/@form/Select/Select';
 import UserSkill from 'ui/UserSkill/UserSkill';
 
 interface SetupSkillsInputType {

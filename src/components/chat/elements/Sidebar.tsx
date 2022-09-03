@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
 import Magnifier from 'ui/SVG/Magnifier';
-import Search from 'ui/Search/Input';
+import Search from 'ui/@form/Input/Input';
 import Item from './Item';
 import styles from '../styles/Sidebar.module.scss';
 

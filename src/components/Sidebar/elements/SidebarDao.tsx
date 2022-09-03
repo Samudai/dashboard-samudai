@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import clsx from 'clsx';
 import { DAOType, mockup_daos } from 'root/mockup/daos';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
-import Select from 'ui/Select/Select';
+import Select from 'ui/@form/Select/Select';
 import '../styles/SidebarDao.scss';
 
 const SidebarDao: React.FC = () => {

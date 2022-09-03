@@ -1,10 +1,10 @@
 import React from 'react';
 import clsx from 'clsx';
-import Button from 'ui/Button/Button';
+import Button from 'ui/@buttons/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';
-import TextArea from 'ui/TextArea/TextArea';
+import TextArea from 'ui/@form/TextArea/TextArea';
 import styles from './DynamicInput.module.scss';
-import CloseButton from 'ui/CloseButton/CloseButton';
+import CloseButton from 'ui/@buttons/Close/Close';
 
 interface DynamicInputProps {
   className?: string;

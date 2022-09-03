@@ -1,13 +1,13 @@
 import { NavLink, NavLinkProps } from 'react-router-dom';
 import clsx from 'clsx';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
-import './BackButton.scss';
+import './Back.scss';
 
 type BackButtonProps = NavLinkProps & React.RefAttributes<HTMLAnchorElement> & {
   title?: string;
 };
 
-const BackButton: React.FC<BackButtonProps> = ({ className, title, ...props }) => {
+const Back: React.FC<BackButtonProps> = ({ className, title, ...props }) => {
   return (
     <NavLink {...props} className={clsx('ui-back-button', className)}>
       <div className="ui-back-button__icon">
@@ -18,4 +18,4 @@ const BackButton: React.FC<BackButtonProps> = ({ className, title, ...props }) =
   );
 };
 
-export default BackButton;
+export default Back;

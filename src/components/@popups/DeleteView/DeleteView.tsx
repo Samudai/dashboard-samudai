@@ -4,7 +4,7 @@ import PopupTitle from '../components/PopupTitle/PopupTitle';
 import { IView } from 'root/@types/DAO';
 import { removeView } from 'store/features/dao/slice';
 import { useTypedDispatch } from 'hooks/useStore';
-import Button from 'ui/Button/Button';
+import Button from 'ui/@buttons/Button/Button';
 import { PopupShowProps } from '../types';
 import './DeleteView.scss';
 

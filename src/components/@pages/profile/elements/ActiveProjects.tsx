@@ -1,7 +1,7 @@
 import { selectProjects } from 'store/features/projects/slice';
 import { useTypedSelector } from 'hooks/useStore';
 import Block from 'components/Block/Block';
-import ProjectList from 'components/ProjectList/ProjectList';
+import { ProjectList } from 'components/project';
 import '../styles/ActiveProjects.scss';
 
 const ActiveProjects: React.FC = () => {

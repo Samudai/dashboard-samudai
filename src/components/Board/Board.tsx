@@ -3,9 +3,9 @@ import { IProject } from 'root/@types/Project';
 import { KanbanHelper } from 'utils/helpers/KanbanHelper';
 import { updateItem } from 'store/features/projects/slice';
 import { useTypedDispatch } from 'hooks/useStore';
-import BoardCard from 'components/BoardCard/BoardCard';
+import BoardCard from 'components/Board/elements/BoardCard';
 import PlusIcon from 'ui/SVG/PlusIcon';
-import './Board.scss';
+import styles from './styles/Board.module.scss';
 
 interface BoardProps {
   project: IProject;
@@ -29,26 +29,26 @@ const Board: React.FC<BoardProps> = ({ project }) => {
 
   return (
     <DragDropContext onDragEnd={onDragEnd}>
-      <div className="project-board">
-        <div className="project-board__container">
+      <div className={styles.root}>
+        <div className={styles.container}>
           {list.map((col) => (
             <Droppable droppableId={col.name} key={col.name}>
               {(provided) => (
                 <div
                   {...provided.droppableProps}
                   ref={provided.innerRef}
-                  className="project-board__col"
+                  className={styles.col}
                 >
-                  <header className="project-board__header">
-                    <h4 className="project-board__header-title">{col.name}</h4>
-                    <button className="project-board__header-btn">
+                  <header className={styles.head}>
+                    <h4 className={styles.headTitle}>{col.name}</h4>
+                    <button className={styles.headBtn}>
                       <PlusIcon />
                     </button>
                   </header>
-                  <div className="project-board__cards">
+                  <div className={styles.cards}>
                     {col.items.map((item, idx) => (
                       <BoardCard
-                        className="project-board__cards-item"
+                        className={styles.item}
                         item={item}
                         index={idx}
                         key={item.id}

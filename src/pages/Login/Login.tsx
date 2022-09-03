@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { toggleSidebar } from 'store/features/app/slice';
 import { fetchUser } from 'store/features/user/async';
 import { useTypedDispatch } from 'hooks/useStore';
-import Button from 'ui/Button/Button';
-import Input from 'ui/Search/Input';
+import Button from 'ui/@buttons/Button/Button';
+import Input from 'ui/@form/Input/Input';
 import './Login.scss';
 
 const log = 'USER1_LOG';

@@ -4,7 +4,7 @@ import { mockup_providers } from 'root/mockup/payments';
 import usePopup from 'hooks/usePopup';
 import AddProvider from 'components/@popups/AddProvider/AddProvider';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import Button from 'ui/Button/Button';
+import Button from 'ui/@buttons/Button/Button';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import Switch from 'ui/Switch/Switch';
 import '../styles/PaymentsProviders.scss';

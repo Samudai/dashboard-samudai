@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import clsx from 'clsx';
-import CloseButton from 'ui/CloseButton/CloseButton';
+import CloseButton from 'ui/@buttons/Close/Close';
 import './Popup.scss';
 
 interface PopupProps {

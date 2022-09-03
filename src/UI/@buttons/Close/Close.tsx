@@ -1,6 +1,6 @@
 import CloseIcon from 'ui/SVG/CloseIcon';
 import clsx from 'clsx';
-import './CloseButton.scss';
+import './Close.scss';
 
 interface CloseButtonProps {
   className?: string;

@@ -3,11 +3,11 @@ import Popup from '../components/Popup/Popup';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
 import useInput from 'hooks/useInput';
-import Input from 'ui/Search/Input';
-import TextArea from 'ui/TextArea/TextArea';
+import Input from 'ui/@form/Input/Input';
+import TextArea from 'ui/@form/TextArea/TextArea';
 import styles from './DiscussionCreate.module.scss';
-import Button from 'ui/Button/Button';
-import DynamicInput from 'ui/DynamicInput/DynamicInput';
+import Button from 'ui/@buttons/Button/Button';
+import DynamicInput from 'ui/@form/DynamicInput/DynamicInput';
 
 interface DiscussionCreateProps {
   onSubmit?: () => void;

@@ -1,6 +1,6 @@
 import { IProject } from 'root/@types/Project';
 import Block from 'components/Block/Block';
-import ProjectCard from 'components/ProjectCard/ProjectCard';
+import { ProjectCard } from 'components/project';
 import Members from 'ui/Members/Members';
 import Progress from 'ui/Progress/Progress';
 import CopySuccess from 'ui/SVG/CopySuccess';

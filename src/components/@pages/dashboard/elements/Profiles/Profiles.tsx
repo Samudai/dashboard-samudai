@@ -6,7 +6,7 @@ import { Swiper, SwiperProps, SwiperSlide } from 'swiper/react';
 import useRequest from 'hooks/useRequest';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
-import NavButton from 'ui/NavButton/NavButton';
+import NavButton from 'ui/@buttons/NavButton/NavButton';
 import ProfilesItem from './ProfilesItem';
 import '../../styles/Profiles.scss';
 

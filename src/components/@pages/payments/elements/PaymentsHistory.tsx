@@ -5,7 +5,7 @@ import { mockup_payments } from 'root/mockup/payments';
 import usePopup from 'hooks/usePopup';
 import AddPayment from 'components/@popups/AddPayment/AddPayment';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import Button from 'ui/Button/Button';
+import Button from 'ui/@buttons/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
 import '../styles/PaymentsHistory.scss';
