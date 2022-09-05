@@ -4,6 +4,10 @@
 .row {
   overflow: hidden;
   &.rowTitle {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: $clr-black-main;
   }
 }
 // Title
@@ -72,7 +76,7 @@
     align-items: flex-start;
     justify-content: flex-end;
 
-    &.cellToday .titleLabel {
+    &[data-today="true"] .titleLabel {
       background-color: $clr-orange;
 
       strong,
@@ -82,14 +86,14 @@
     }
   }
 
-  &:not(.cellTitle).cellToday {
-    border-left-color: $clr-orange;
-  }
-
   &:not(.cellTitle) {
     height: 72px;
     border-top: 2px dashed $clr-black;
     border-left-color: $clr-black;
+
+    &[data-today="true"] {
+      border-left-color: $clr-orange;
+    }
   }
 
   &.cellMargin,

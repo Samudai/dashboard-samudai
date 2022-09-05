@@ -32,9 +32,8 @@ const ProjectBlock: React.FC<ProjectBlockProps> = ({
   let link = replaceParam(routes.project, 'id', project.id);
   let { progress } = ProjectHelper.getStatistics(project);
   let contributors = ProjectHelper.getContributorsAll(project);
-  let width = `calc(${100 * cols}% + ${2 * cols}px)`;
 
-  progress = +progress.toFixed(0);
+  let width = `calc(${100 * cols}% + ${2 * cols}px)`;
 
   return (
     <NavLink to={link} className={clsx(styles.root, className)} style={{ width }}>

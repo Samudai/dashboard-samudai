@@ -1,21 +1,44 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Head from './elements/Head';
+import Days from './views/Days';
+import Months from './views/Months';
+import Weeks from './views/Weeks';
+import clsx from 'clsx';
 import dayjs from 'dayjs';
 import { IProject } from 'types/Project';
 import { Tabs } from './utils';
 import styles from './styles/ProjectCalendar.module.scss';
-import Grid from './elements/Grid';
-import Days from './elements/Days';
-import Months from './elements/Months';
-import Weeks from './elements/Weeks';
 
 interface ProjectCalendarProps {
   projects: IProject[];
 }
 
+export type CalendarHandlerScroll = (pos: number) => void;
+
+const TabsWithComponents = {
+  [Tabs.Day]: {
+    Component: Days
+  },
+  [Tabs.Week]: {
+    Component: Weeks
+  },
+  [Tabs.Month]: {
+    Component: Months
+  }
+}
+
 const ProjectCalendar: React.FC<ProjectCalendarProps> = ({ projects }) => {
+  const contentRef = useRef<HTMLDivElement>(null);
   const [month, setMonth] = useState(dayjs());
   const [activeTab, setActiveTab] = useState(Tabs.Day);
+
+  const { Component } = TabsWithComponents[activeTab];
+
+  const handleScroll = (pos: number) => {
+    const content = contentRef.current;
+    if(!content) return;
+    content.scrollLeft = pos - (content.offsetWidth / 2);
+  };
 
   useEffect(() => {
     setMonth(dayjs());
@@ -29,11 +52,17 @@ const ProjectCalendar: React.FC<ProjectCalendarProps> = ({ projects }) => {
         onChangeMonth={setMonth}
         onChangeTab={setActiveTab}
       />
-      <Grid>
-        {activeTab === Tabs.Day && <Days month={month} projects={projects} />}
-        {activeTab === Tabs.Week && <Weeks month={month} projects={projects} />}
-        {activeTab === Tabs.Month && <Months month={month} projects={projects} />}
-      </Grid>
+      <div className={styles.body}>
+        <div ref={contentRef} className={clsx('orange-scrollbar', styles.scrollable)}>
+          <ul className={styles.grid}>
+            <Component 
+              month={month}
+              projects={projects}
+              handleScroll={handleScroll}
+            />
+          </ul>
+        </div>
+      </div>
     </div>
   );
 };

@@ -1,20 +1,26 @@
-import React from 'react';
+import React, { useRef } from 'react';
+import Cell from '../elements/Cell';
+import TitleCell from '../elements/TitleCell';
 import { getBlocks } from '../utils/blocks';
 import clsx from 'clsx';
 import { Dayjs } from 'dayjs';
 import { IProject } from 'root/@types/Project';
 import { getCells } from 'utils/calendar';
-import ProjectBlock from './ProjectBlock';
 import styles from '../styles/Days.module.scss';
+import { CalendarHandlerScroll } from '../ProjectCalendar';
 
 interface DaysProps {
   projects: IProject[];
   month: Dayjs;
+  handleScroll: CalendarHandlerScroll;
 }
 
-const Days: React.FC<DaysProps> = ({ projects, month }) => {
-  const blocks = getBlocks(projects, month, { minCols: 2.8 });
+const compareDates = (date: Dayjs, project: IProject) => {
+  return date.isSame(project.start_date, 'D');
+};
 
+const Days: React.FC<DaysProps> = ({ projects, month, handleScroll }) => {
+  const blocks = getBlocks(projects, month, { minCols: 2.8 });
   const cells = getCells({ month, onlyMonth: true }).flat();
 
   return (
@@ -23,19 +29,17 @@ const Days: React.FC<DaysProps> = ({ projects, month }) => {
         <ul className={styles.cellList}>
           <li className={clsx(styles.cell, styles.cellTitle)}></li>
           {cells.map((day, dayId) => (
-            <li
+            <TitleCell
               key={dayId}
-              className={clsx(
-                styles.cell,
-                styles.cellTitle,
-                day.detail.is_today && styles.cellToday
-              )}
+              className={clsx(styles.cell, styles.cellTitle)}
+              isToday={day.detail.is_today}
+              scrollIntoView={handleScroll}
             >
               <p className={styles.title}>
                 <strong>{day.date.format('DD')}</strong>
                 <span>{day.date.format('ddd')}</span>
               </p>
-            </li>
+            </TitleCell>
           ))}
         </ul>
       </li>
@@ -44,19 +48,13 @@ const Days: React.FC<DaysProps> = ({ projects, month }) => {
           <ul className={styles.cellList}>
             <li className={styles.cell}></li>
             {cells.map((day, dayId) => (
-              <li
-                className={clsx(styles.cell, day.detail.is_today && styles.cellToday)}
+              <Cell
                 key={dayId}
-              >
-                {day.date.isSame(block.projectStart, 'D') && (
-                  <ProjectBlock
-                    cols={block.cols}
-                    project={block.project}
-                    members
-                    percentage
-                  />
-                )}
-              </li>
+                block={block}
+                day={day}
+                className={styles.cell}
+                compare={compareDates}
+              />
             ))}
           </ul>
         </li>

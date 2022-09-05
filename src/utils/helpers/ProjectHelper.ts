@@ -25,7 +25,7 @@ export class ProjectHelper {
     }
 
     hours = hours > 0 ? hours : 0;
-    progress = (status.Done / tasksLength) * 100;
+    progress = +((status.Done / tasksLength) * 100).toFixed(0);
 
     return { status, tasksLength, hours, progress };
   }

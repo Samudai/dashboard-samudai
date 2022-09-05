@@ -23,7 +23,7 @@
     border-top: 2px dashed $clr-black;
     border-left: 2px solid $clr-black;
 
-    &.cellToday {
+    &[data-today="true"] {
       border-left-color: $clr-orange;
     }
   }
@@ -31,7 +31,7 @@
   &.cellTitle {
     display: flex;
   }
-  &.cellToday {
+  &[data-today="true"] {
     .title {
       background: $clr-orange;
 

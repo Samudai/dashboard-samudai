@@ -4,7 +4,7 @@ interface QuarterCells {
   month: Dayjs;
 }
 
-interface QuarterCellsOutput {
+export interface QuarterCellOutput {
   date: Dayjs;
   detail: {
     is_today: boolean;
@@ -14,13 +14,13 @@ interface QuarterCellsOutput {
 export function getQuarterCells({ month }: QuarterCells) {
   let startDate = month.startOf('quarter');
   let endDate = month.endOf('quarter');
-  let monthItems: QuarterCellsOutput[][] = [];
+  let monthItems: QuarterCellOutput[][] = [];
 
   let curMonth = startDate;
 
   while(curMonth < endDate) {
     let date = curMonth.startOf('M');
-    let dayItems: QuarterCellsOutput[] = [];
+    let dayItems: QuarterCellOutput[] = [];
 
     while(date < curMonth.endOf('M')) {
       let is_today = month.isSame(date, 'd');

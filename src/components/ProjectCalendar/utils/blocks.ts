@@ -4,14 +4,15 @@ import { IProject } from 'types/Project';
 /* 
   Types
 */
-interface BlockOutput {
+export interface BlockOutput {
   project: IProject;
   projectStart: Dayjs;
   projectEnd: Dayjs;
-  realCols: number;
-  cols: number;
   prevRange: boolean
   nextRange: boolean
+  monthsDuration: number;
+  realCols: number;
+  cols: number;
 }
 
 interface BlockParams {
@@ -57,8 +58,11 @@ export function getBlocks(projects: IProject[], month: Dayjs, params?: UserBlock
     let projectEnd = dayjs(project.end_date);
     let isBeforeDate = projectEnd.isBefore(month, unit.compare);
     let isAfterDate = projectStart.isAfter(month, unit.compare);
+    let monthsDuration = projectEnd.diff(projectStart, 'M');
     let prevRange = false;
     let nextRange = false;
+    let realCols = 0;
+    let cols = 0;
 
     if (isBeforeDate || isAfterDate) {
       continue;
@@ -74,17 +78,18 @@ export function getBlocks(projects: IProject[], month: Dayjs, params?: UserBlock
       nextRange = true;
     }
 
-    let realCols = projectEnd.diff(projectStart, unit.diff);
-    let cols = Math.max(realCols, settings.minCols);
+    realCols = projectEnd.diff(projectStart, unit.diff);
+    cols = Math.max(realCols, settings.minCols);
 
     blocks.push({
       projectStart,
       projectEnd,
       project,
+      nextRange,
+      prevRange,
+      monthsDuration,
       realCols,
       cols,
-      nextRange,
-      prevRange
     });
   }
 

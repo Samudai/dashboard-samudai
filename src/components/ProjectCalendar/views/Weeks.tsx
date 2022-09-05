@@ -1,22 +1,25 @@
-import React from 'react';
+import React, { useRef } from 'react';
+import Cell from '../elements/Cell';
+import TitleCell from '../elements/TitleCell';
 import { getBlocks } from '../utils/blocks';
 import { getQuarterCells } from '../utils/calendar';
 import clsx from 'clsx';
 import { Dayjs } from 'dayjs';
 import { IProject } from 'root/@types/Project';
-import ProjectBlock from './ProjectBlock';
 import styles from '../styles/Weeks.module.scss';
+import { CalendarHandlerScroll } from '../ProjectCalendar';
 
 interface WeeksProps {
   projects: IProject[];
   month: Dayjs;
+  handleScroll: CalendarHandlerScroll;
 }
 
 const isSameDate = (date: Dayjs, project: IProject) => {
   return date.isSame(project.start_date, 'M') && date.isSame(project.start_date, 'd');
-}
+};
 
-const Weeks: React.FC<WeeksProps> = ({ month, projects }) => {
+const Weeks: React.FC<WeeksProps> = ({ month, projects, handleScroll }) => {
   const blocks = getBlocks(projects, month, { type: 'week', minCols: 5.8 });
   const cells = getQuarterCells({ month });
 
@@ -27,13 +30,11 @@ const Weeks: React.FC<WeeksProps> = ({ month, projects }) => {
           <ul className={clsx(styles.month, styles.monthTitle)} key={monthId}>
             <li className={clsx(styles.cell, styles.cellTitle, styles.cellMargin)}></li>
             {month.map((day, dayId) => (
-              <li
-                className={clsx(
-                  styles.cell,
-                  styles.cellTitle,
-                  day.detail.is_today && styles.cellToday
-                )}
+              <TitleCell
+                className={clsx(styles.cell, styles.cellTitle)}
+                isToday={day.detail.is_today}
                 key={dayId}
+                scrollIntoView={handleScroll}
               >
                 <div className={styles.titleContent}>
                   {dayId === 0 && (
@@ -44,7 +45,7 @@ const Weeks: React.FC<WeeksProps> = ({ month, projects }) => {
                     <span>{day.date.format('DD')}</span>
                   </div>
                 </div>
-              </li>
+              </TitleCell>
             ))}
           </ul>
         ))}
@@ -55,18 +56,13 @@ const Weeks: React.FC<WeeksProps> = ({ month, projects }) => {
             <ul className={styles.month} key={monthId}>
               <li className={clsx(styles.cell, styles.cellMargin)}></li>
               {month.map((day, dayId) => (
-                <li
-                  className={clsx(styles.cell, day.detail.is_today && styles.cellToday)}
+                <Cell
                   key={dayId}
-                >
-                  {isSameDate(day.date, block.project) && (
-                      <ProjectBlock
-                        cols={block.cols}
-                        project={block.project}
-                        percentage
-                      />
-                    )}
-                </li>
+                  block={block}
+                  compare={isSameDate}
+                  day={day}
+                  className={styles.cell}
+                />
               ))}
             </ul>
           ))}
