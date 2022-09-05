@@ -1,5 +1,5 @@
 import React from 'react';
-import { getDayBlocks } from '../utils/blocks';
+import { getBlocks } from '../utils/blocks';
 import clsx from 'clsx';
 import { Dayjs } from 'dayjs';
 import { IProject } from 'root/@types/Project';
@@ -13,7 +13,7 @@ interface DaysProps {
 }
 
 const Days: React.FC<DaysProps> = ({ projects, month }) => {
-  const blocks = getDayBlocks(projects, month, 'day');
+  const blocks = getBlocks(projects, month, { minCols: 2.8 });
 
   const cells = getCells({ month, onlyMonth: true }).flat();
 
@@ -48,7 +48,7 @@ const Days: React.FC<DaysProps> = ({ projects, month }) => {
                 className={clsx(styles.cell, day.detail.is_today && styles.cellToday)}
                 key={dayId}
               >
-                {day.date.isSame(block.start_date, 'D') && (
+                {day.date.isSame(block.projectStart, 'D') && (
                   <ProjectBlock
                     cols={block.cols}
                     project={block.project}

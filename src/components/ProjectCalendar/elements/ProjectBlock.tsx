@@ -10,8 +10,10 @@ import TimerIcon from 'ui/SVG/TimerIcon';
 import TextOverflow from 'ui/TextOverflow/TextOverflow';
 import { ProjectHelper } from 'utils/helpers/ProjectHelper';
 import styles from '../styles/ProjectBlock.module.scss';
+import clsx from 'clsx';
 
 interface ProjectBlockProps {
+  className?: string;
   project: IProject;
   members?: boolean;
   percentage?: boolean;
@@ -23,6 +25,7 @@ const ProjectBlock: React.FC<ProjectBlockProps> = ({
   members,
   cols,
   percentage,
+  className,
 }) => {
   if (!project) return null;
 
@@ -34,8 +37,8 @@ const ProjectBlock: React.FC<ProjectBlockProps> = ({
   progress = +progress.toFixed(0);
 
   return (
-    <NavLink to={link} className={styles.root} style={{ width }}>
-      <div className={styles.wrapper}>
+    <NavLink to={link} className={clsx(styles.root, className)} style={{ width }}>
+      <div className={styles.wrapper} data-role="wrapper">
         {members && (
           <Members
             max={4}

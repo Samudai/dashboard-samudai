@@ -1,18 +1,23 @@
 import React from 'react';
+import { getBlocks } from '../utils/blocks';
 import { getQuarterCells } from '../utils/calendar';
 import clsx from 'clsx';
-import dayjs, { Dayjs } from 'dayjs';
+import { Dayjs } from 'dayjs';
 import { IProject } from 'root/@types/Project';
-import styles from '../styles/Weeks.module.scss';
 import ProjectBlock from './ProjectBlock';
+import styles from '../styles/Weeks.module.scss';
 
 interface WeeksProps {
   projects: IProject[];
   month: Dayjs;
 }
 
+const isSameDate = (date: Dayjs, project: IProject) => {
+  return date.isSame(project.start_date, 'M') && date.isSame(project.start_date, 'd');
+}
+
 const Weeks: React.FC<WeeksProps> = ({ month, projects }) => {
-  const blocks = projects;
+  const blocks = getBlocks(projects, month, { type: 'week', minCols: 5.8 });
   const cells = getQuarterCells({ month });
 
   return (
@@ -44,8 +49,8 @@ const Weeks: React.FC<WeeksProps> = ({ month, projects }) => {
           </ul>
         ))}
       </li>
-      {blocks.map((project) => (
-        <li className={styles.row} key={project.id}>
+      {blocks.map((block) => (
+        <li className={styles.row} key={block.project.id}>
           {cells.map((month, monthId) => (
             <ul className={styles.month} key={monthId}>
               <li className={clsx(styles.cell, styles.cellMargin)}></li>
@@ -54,14 +59,13 @@ const Weeks: React.FC<WeeksProps> = ({ month, projects }) => {
                   className={clsx(styles.cell, day.detail.is_today && styles.cellToday)}
                   key={dayId}
                 >
-                  {day.date.isSame(project.created_at, 'M') && day.date.isSame(project.created_at, 'D') && (
-                    <ProjectBlock 
-                      cols={Math.max(dayjs(project.end_date).diff(project.created_at, 'd'), 5.6)}
-                      project={project}
-                      percentage
-                      // In Work
-                    />
-                  )}
+                  {isSameDate(day.date, block.project) && (
+                      <ProjectBlock
+                        cols={block.cols}
+                        project={block.project}
+                        percentage
+                      />
+                    )}
                 </li>
               ))}
             </ul>
