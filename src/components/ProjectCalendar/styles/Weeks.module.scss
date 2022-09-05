@@ -68,6 +68,7 @@
 .cell {
   width: 65px;
   border-left: 2px solid transparent;
+  position: relative;
 
   &.cellTitle {
     display: flex;

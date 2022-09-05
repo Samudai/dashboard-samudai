@@ -1,4 +1,4 @@
-import dayjs from 'dayjs';
+import dayjs from "dayjs";
 
 interface CalendarCellsProps {
   month: dayjs.ConfigType;
@@ -14,15 +14,6 @@ export interface CalendarCell {
     is_today: boolean;
   };
 }
-
-export const getDays = (currentMonth: dayjs.ConfigType) => {
-  const days: dayjs.Dayjs[] = [];
-  let startDate = dayjs(currentMonth).startOf('week');
-  for (let i = 0; i < 7; i++) {
-    days.push(startDate.add(i, 'week'));
-  }
-  return days;
-};
 
 export const getCells = ({ month, selected, onlyMonth }: CalendarCellsProps) => {
   const currentMonth = dayjs(month);

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef } from 'react';
 
 interface TitleCellProps {
   className?: string;
@@ -7,16 +7,19 @@ interface TitleCellProps {
   scrollIntoView?: (pos: number) => void;
 }
 
-const TitleCell: React.FC<TitleCellProps> = ({ className, isToday, children, scrollIntoView }) => {
+const TitleCell: React.FC<TitleCellProps> = ({
+  className,
+  isToday,
+  children,
+  scrollIntoView,
+}) => {
   const ref = useRef<HTMLLIElement>(null);
   const scrolled = useRef(false);
 
   useEffect(() => {
     let element = ref.current;
-    if(!scrolled.current && isToday && element) {
-      if(scrollIntoView) {
-        scrollIntoView(element.offsetLeft);
-      }
+    if (!scrolled.current && isToday && element && scrollIntoView) {
+      scrollIntoView(element.offsetLeft);
     }
   }, [isToday]);
 
@@ -25,6 +28,6 @@ const TitleCell: React.FC<TitleCellProps> = ({ className, isToday, children, scr
       {children}
     </li>
   );
-}
+};
 
 export default TitleCell;

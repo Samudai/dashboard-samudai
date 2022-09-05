@@ -1,13 +1,15 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import Cell from '../elements/Cell';
 import TitleCell from '../elements/TitleCell';
 import { getBlocks } from '../utils/blocks';
-import { getQuarterCells } from '../utils/calendar';
+import { CompareDatesType } from '../utils/types';
 import clsx from 'clsx';
 import { Dayjs } from 'dayjs';
 import { IProject } from 'root/@types/Project';
-import styles from '../styles/Weeks.module.scss';
+import { getQuarterCells } from 'utils/calendar';
 import { CalendarHandlerScroll } from '../ProjectCalendar';
+import styles from '../styles/Weeks.module.scss';
+import ProjectBlock from '../elements/ProjectBlock';
 
 interface WeeksProps {
   projects: IProject[];
@@ -15,8 +17,8 @@ interface WeeksProps {
   handleScroll: CalendarHandlerScroll;
 }
 
-const isSameDate = (date: Dayjs, project: IProject) => {
-  return date.isSame(project.start_date, 'M') && date.isSame(project.start_date, 'd');
+const compareDates: CompareDatesType = (date, projectStart) => {
+  return date.isSame(projectStart, 'M') && date.isSame(projectStart, 'd');
 };
 
 const Weeks: React.FC<WeeksProps> = ({ month, projects, handleScroll }) => {
@@ -59,10 +61,12 @@ const Weeks: React.FC<WeeksProps> = ({ month, projects, handleScroll }) => {
                 <Cell
                   key={dayId}
                   block={block}
-                  compare={isSameDate}
+                  compare={compareDates}
                   day={day}
                   className={styles.cell}
-                />
+                >
+                  <ProjectBlock cols={block.cols} project={block.project} percentage />
+                </Cell>
               ))}
             </ul>
           ))}

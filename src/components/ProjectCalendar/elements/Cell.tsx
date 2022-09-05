@@ -1,23 +1,26 @@
 import { BlockOutput } from '../utils/blocks';
-import { QuarterCellOutput } from '../utils/calendar';
 import clsx from 'clsx';
 import { Dayjs } from 'dayjs';
-import ProjectBlock from './ProjectBlock';
-import { IProject } from 'root/@types/Project';
+
+type DayType = {
+  date: Dayjs;
+  detail: {
+    is_today: boolean;
+  }
+}
 
 interface CellProps {
   className?: string;
   block: BlockOutput;
-  day: QuarterCellOutput;
-  compare: (date: Dayjs, project: IProject) => boolean;
+  day: DayType;
+  compare: (date: Dayjs, projectStart: string | Dayjs) => boolean;
+  children?: React.ReactNode;
 }
 
-const Cell: React.FC<CellProps> = ({ className, block, day, compare }) => {
+const Cell: React.FC<CellProps> = ({ className, block, day, compare, children }) => {
   return (
     <li className={clsx(className)} data-today={day.detail.is_today}>
-      {compare(day.date, block.project) && (
-        <ProjectBlock cols={block.cols} project={block.project} members percentage />
-      )}
+      {compare(day.date, block.projectStart) && children}
     </li>
   );
 };

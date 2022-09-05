@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import Cell from '../elements/Cell';
 import TitleCell from '../elements/TitleCell';
 import { getBlocks } from '../utils/blocks';
@@ -6,8 +6,10 @@ import clsx from 'clsx';
 import { Dayjs } from 'dayjs';
 import { IProject } from 'root/@types/Project';
 import { getCells } from 'utils/calendar';
-import styles from '../styles/Days.module.scss';
 import { CalendarHandlerScroll } from '../ProjectCalendar';
+import styles from '../styles/Days.module.scss';
+import { CompareDatesType } from '../utils/types';
+import ProjectBlock from '../elements/ProjectBlock';
 
 interface DaysProps {
   projects: IProject[];
@@ -15,8 +17,8 @@ interface DaysProps {
   handleScroll: CalendarHandlerScroll;
 }
 
-const compareDates = (date: Dayjs, project: IProject) => {
-  return date.isSame(project.start_date, 'D');
+const compareDates: CompareDatesType = (date, projectStart) => {
+  return date.isSame(projectStart, 'D');
 };
 
 const Days: React.FC<DaysProps> = ({ projects, month, handleScroll }) => {
@@ -54,7 +56,9 @@ const Days: React.FC<DaysProps> = ({ projects, month, handleScroll }) => {
                 day={day}
                 className={styles.cell}
                 compare={compareDates}
-              />
+              >
+                <ProjectBlock cols={block.cols} project={block.project} members percentage />
+              </Cell>
             ))}
           </ul>
         </li>

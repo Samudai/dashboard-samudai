@@ -35,8 +35,8 @@ const defaultValues: BlockParams = {
 
 function getUnits(type: 'day' | 'week' | 'month') {
   return {
-    compare: type === 'day' ? 'M' : type === 'week' ? 'quarter' : 'Y',
-    diff: type === 'day' ? 'd' : type === 'week' ? 'd' : 'Y',
+    compare: type === 'day' ? 'M' : type === 'week' ? 'quarter' : 'year',
+    diff: type === 'day' ? 'd' : type === 'week' ? 'd' : 'M',
   } as {
     compare: QUnitType | UnitTypeShort;
     diff: QUnitType | UnitTypeShort;
