@@ -4,6 +4,7 @@ import clsx from 'clsx';
 import { ReactChildType } from 'types/index';
 import { useResize } from 'hooks/useResize';
 import After from './SelectAfter';
+import Before from './SelectBefore';
 import Item from './SelectItem';
 import './SelectList.scss';
 
@@ -59,15 +60,21 @@ const SelectList: React.FC<SelectListProps> = ({
 
   useEffect(() => {
     if (active && onClickOutside && listRef.current) {
-      document.addEventListener('click', handleClickOutside, true);
-      return () => document.removeEventListener('click', handleClickOutside, true);
+      document.addEventListener('mousedown', handleClickOutside, true);
+      return () => document.removeEventListener('mousedown', handleClickOutside, true);
     }
   });
 
+  let before: ReactChildType | null = null;
   let after: ReactChildType | null = null;
 
   const items = React.Children.map(children, (child) => {
     if (!React.isValidElement(child)) return null;
+
+    if(child.type === Before) {
+      before = child;
+      return null;
+    }
 
     if (child.type === After) {
       after = child;
@@ -92,7 +99,8 @@ const SelectList: React.FC<SelectListProps> = ({
       mountOnEnter
     >
       <div className={clsx('ui-select-list', className)} ref={listRef}>
-        <ul className="ui-select-list__list" ref={elementRef}>
+        {before}
+        <ul className="ui-select-list__list" ref={elementRef} data-role="list">
           {items}
         </ul>
         {after}

@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import After from './Select_components/SelectAfter';
+import Before from './Select_components/SelectBefore';
 import Button from './Select_components/SelectButton';
 import Item from './Select_components/SelectItem';
 import List from './Select_components/SelectList';
@@ -72,4 +73,4 @@ const Select: React.FC<SelectProps> = ({
   );
 };
 
-export default Object.assign(Select, { Item, List, Button, After });
+export default Object.assign(Select, { Item, List, Button, After, Before });

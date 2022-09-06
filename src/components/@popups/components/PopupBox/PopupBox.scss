@@ -42,13 +42,16 @@
 // Animation
 .popup-box-enter {
   background: transparent;
+
   .popup-box__fade {
     opacity: 0;
   }
 }
 .popup-box-enter-active {
+  transition: $popup-duration;
+  transition-property: background, backdrop-filter;
   background: rgba(#000, 0.5);
-  transition: background $popup-duration;
+
   .popup-box__fade {
     transition: opacity $popup-duration;
     opacity: 1;
@@ -56,13 +59,16 @@
 }
 .popup-box-exit {
   background: rgba(#000, 0.5);
+
   .popup-box__fade {
     opacity: 1;
   }
 }
 .popup-box-exit-active {
   background: transparent;
-  transition: background $popup-duration;
+  transition: $popup-duration;
+  transition-property: background, backdrop-filter;
+
   .popup-box__fade {
     transition: opacity $popup-duration;
     opacity: 0;

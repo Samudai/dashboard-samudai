@@ -12,8 +12,6 @@
 
   text-align: left;
   background: $clr-black-main;
-  position: relative;
-  z-index: 27;
 }
 .ui-select-button__content {
   flex-grow: 1;
@@ -32,6 +30,8 @@
 }
 
 .ui-select.active {
+  position: relative;
+  z-index: 200;
   .ui-select-button__arrow {
     transform: scaleY(-1);
   }

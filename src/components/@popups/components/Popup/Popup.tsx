@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import clsx from 'clsx';
 import CloseButton from 'ui/@buttons/Close/Close';
 import './Popup.scss';
@@ -14,7 +14,7 @@ const Popup: React.FC<PopupProps> = ({
   className,
   children,
   header: Header,
-  onClose,
+  onClose
 }) => {
   const ref = useRef<HTMLDivElement>(null);
 

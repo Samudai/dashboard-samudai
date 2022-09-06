@@ -1,5 +1,6 @@
 import React from 'react';
 import Cell from '../elements/Cell';
+import ProjectBlock from '../elements/ProjectBlock';
 import TitleCell from '../elements/TitleCell';
 import { getBlocks } from '../utils/blocks';
 import { CompareDatesType } from '../utils/types';
@@ -9,7 +10,6 @@ import { IProject } from 'root/@types/Project';
 import { getQuarterCells } from 'utils/calendar';
 import { CalendarHandlerScroll } from '../ProjectCalendar';
 import styles from '../styles/Weeks.module.scss';
-import ProjectBlock from '../elements/ProjectBlock';
 
 interface WeeksProps {
   projects: IProject[];
@@ -65,7 +65,11 @@ const Weeks: React.FC<WeeksProps> = ({ month, projects, handleScroll }) => {
                   day={day}
                   className={styles.cell}
                 >
-                  <ProjectBlock cols={block.cols} project={block.project} percentage />
+                  <ProjectBlock
+                    cols={block.cols}
+                    project={block.project}
+                    percentage
+                  />
                 </Cell>
               ))}
             </ul>

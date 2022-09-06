@@ -13,6 +13,7 @@ import PenIcon from 'ui/SVG/PenIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
 import styles from './Profile.module.scss';
+import { ProjectCreator } from 'components/project';
 
 const Tabs = {
   Profile: 'profile',
@@ -52,10 +53,7 @@ const Profile = () => {
             </Button>
           )}
           {tabActive === Tabs.Projects && (
-            <Button color="green">
-              <PlusIcon />
-              <span>New Project</span>
-            </Button>
+            <ProjectCreator />
           )}
           {tabActive === Tabs.Clans && (
             <Button color="green" onClick={clanPopup.open}>

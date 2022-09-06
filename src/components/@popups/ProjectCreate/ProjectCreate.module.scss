@@ -1,0 +1,93 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+.root {
+  padding: 45px 30px 30px;
+
+  :global(.popup-title__title) strong {
+    color: $clr-green;
+  }
+}
+.inputTitle {
+  margin-top: 40px;
+}
+.subtitle {
+  margin-top: 36px;
+}
+.row {
+  margin-top: 14px;
+  display: flex;
+  justify-content: space-between;
+}
+.colLeft {
+  max-width: 230px;
+  padding-right: 20px;
+  width: 100%;
+}
+.colRight {
+  max-width: 202px;
+  width: 100%;
+}
+.colOpen {
+  max-width: 200px;
+  width: 100%;
+}
+.inputCalendar {
+  width: 24px;
+  flex-shrink: 0;
+
+  :global(.svg-stroke) {
+    stroke: $clr-gray-dark;
+  }
+}
+.textarea {
+  max-height: 105px;
+  margin-top: 14px;
+  padding: 16px 20px;
+  border-radius: 15px;
+  height: 1em;
+  background: $clr-black-main;
+}
+.github {
+  margin-top: 36px;
+  display: flex;
+  align-items: center;
+}
+.githubIcon {
+  width: 21px;
+  height: 21px;
+
+  img {
+    width: 100%;
+    max-height: 100%;
+  }
+}
+.githubText {
+  margin-left: 6px;
+  font: $fontSmall;
+  color: $clr-white;
+}
+.checkbox {
+  display: flex;
+  width: 100%;
+  cursor: pointer;
+}
+.checkboxBlock {
+  width: 20px;
+  height: 20px;
+  background: $clr-black;
+  border: none;
+}
+.label {
+  margin-top: 2px;
+  margin-left: 8px;
+  font: $fontMedium;
+  color: $clr-white;
+  user-select: none;
+}
+.submit {
+  margin-top: 13px;
+  margin-left: auto;
+  padding: 14px;
+  min-width: 129px;
+}

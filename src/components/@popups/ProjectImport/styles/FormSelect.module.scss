@@ -1,0 +1,40 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+.select {
+  margin-top: 14px;
+}
+.selectBtn {
+}
+.selectList {
+}
+.selectItem {
+  padding: 12px 22px;
+  cursor: pointer;
+  transition: background $app-transition;
+
+  &:hover {
+    background-color: rgba($clr-black, 0.5);
+  }
+}
+.name {
+  font: $fontMedium;
+  color: $clr-white;
+}
+
+.select.selectRounded {
+  .selectList {
+    padding: 11px 16px;
+    border-radius: 25px;
+    background: $clr-black;
+    top: calc(100% + 16px);
+  }
+  .selectItem {
+    padding: 17px 21px;
+
+    &:hover {
+      background-color: #1f2123;
+      border-radius: 15px;
+    }
+  }
+}

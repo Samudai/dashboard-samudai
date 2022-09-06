@@ -53,8 +53,11 @@ const PopupBox: React.FC<PopupBoxProps> = ({
         >
           {React.Children.map(children, (child) => {
             if (React.isValidElement(child)) {
+              console.log(child.type, Popup)
               if (child.type !== Popup) return child;
-              return React.cloneElement(child, { onClose });
+              return React.cloneElement(child, {
+                onClose,
+              });
             }
             return null;
           })}
