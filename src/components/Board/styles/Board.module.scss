@@ -90,3 +90,9 @@
     }
   }
 }
+.taskDetails {
+  :global(.popup-box__scrollable) {
+    justify-content: flex-end;
+    padding: 0;
+  }
+}

@@ -1,7 +1,7 @@
 export interface IUser {
   id: string;
-  first_name: string;
-  last_name: string;
+  link: string;
+  fullname: string;
   location: string;
   avatar: string;
   rating: string;
@@ -23,6 +23,13 @@ export interface IUser {
   skills: ISkill[];
   updated_at: string;
   created_at: string;
+  role: Roles;
+}
+
+export enum Roles {
+  ADMIN = "DAO Admin",
+  CAPTAIN = "DAO Captain",
+  CONTRIBUTOR = "Contributor",
 }
 export interface ISkill {
   id: number;

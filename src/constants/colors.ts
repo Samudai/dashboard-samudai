@@ -1,3 +1,5 @@
+import { TaskStatus } from 'types/Project';
+
 const colors = {
   green: '#B2FFC3',
   blue: '#AED4FF',
@@ -11,5 +13,12 @@ const colors = {
   skeletonBackground: '#333333',
   skeletonForeground: '#666666',
 };
+
+export const task_colors = {
+  [TaskStatus.NOT_STARTED]: "#FDC087",
+  [TaskStatus.IN_WORK]: "#DDC3F5",
+  [TaskStatus.REVIEW]: "#AED4FF",
+  [TaskStatus.DONE]: "#B2FFC3"
+}
 
 export default colors;

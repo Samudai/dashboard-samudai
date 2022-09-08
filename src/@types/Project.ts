@@ -1,4 +1,4 @@
-import { ISkill } from 'types/User';
+import { ISkill, IUser } from 'types/User';
 
 export interface IProject {
   id: string;
@@ -10,7 +10,8 @@ export interface IProject {
   department: string;
   visibility: ProjectVisibilty;
   dao_id: string;
-  tasks: ITask[]
+  tasks: ITask[];
+  manager: IUser;
   created_at: string;
   updated_at: string;
 }
@@ -42,22 +43,15 @@ export interface ISubtask {
 }
 
 export enum ProjectVisibilty {
-  PUBLIC = "public",
-  MEMBER = "member"
+  PUBLIC = 'public',
+  MEMBER = 'member',
 }
 
 export enum TaskStatus {
   NOT_STARTED = 'Not Started',
   IN_WORK = 'In Work',
   REVIEW = 'Review',
-  DONE = 'Done'
-}
-
-export interface IUser { // Ref<User>
-  id: string;
-  name: string;
-  avatar: string;
-  //....
+  DONE = 'Done',
 }
 
 type IComment = string; // Comments type

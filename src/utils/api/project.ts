@@ -1,10 +1,13 @@
+import { mockup_projects } from 'root/mockup/projects';
 import axios from 'axios';
 import { IProject } from 'root/@types/Project';
+import { tryRandomInt } from 'utils/random';
 
 export class ProjectApi {
   static async getAll() {
     // simulation backend response
-    const { data } = await axios.get<IProject[]>('/mockup/user/projects.json');
+    await new Promise(res => setTimeout(res, tryRandomInt(0, 400)));
+    const data = mockup_projects;
     if (!Array.isArray(data)) {
       throw Error('Not exist');
     }
@@ -13,7 +16,8 @@ export class ProjectApi {
 
   static async getOne(id: string) {
     // simulation backend response
-    const { data } = await axios.get<IProject[]>('/mockup/user/projects.json');
+    await new Promise(res => setTimeout(res, tryRandomInt(0, 400)));
+    const data = mockup_projects;
     const project = data.find((project) => project.id === id);
     if (!project) {
       throw Error('Not exist');

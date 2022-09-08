@@ -22,7 +22,7 @@ const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
       <div className={`container ${styles.container}`} data-role="header-container">
         <h2 className={styles.hello}>
           {hello
-            ? `Welcome, ${user ? user.first_name : 'Guest'} 👋`
+            ? `Welcome, ${user ? user.fullname.split(" ")[0] : 'Guest'} 👋`
             : typeof title === 'function'
             ? title()
             : title}

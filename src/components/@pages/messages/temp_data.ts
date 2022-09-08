@@ -1,14 +1,11 @@
+import { mockup_users } from 'root/mockup/users';
 import { MsgAttachmentsType } from 'components/chat/utils/files';
 import { IMessage } from 'types/Chat';
 
 export const data: IMessage[] = [
   {
     id: '1',
-    user: {
-      id: '1',
-      avatar: '/img/icons/user-1.png',
-      name: 'Alena Willams',
-    },
+    user: mockup_users[1],
     text: 'Hello! How are you today? 😍',
     attachments: [],
     readed: false,
@@ -18,22 +15,14 @@ export const data: IMessage[] = [
   },
   {
     id: '2',
-    user: {
-      id: '2',
-      avatar: '/img/icons/user-2.png',
-      name: 'Phylp Marvin',
-    },
+    user: mockup_users[2],
     text: 'Hello! I’m good! How are you today?',
     attachments: [],
     readed: true,
     reply: [
       {
         id: '1',
-        user: {
-          id: '1',
-          avatar: '/img/icons/user-2.png',
-          name: 'Alena Willams',
-        },
+        user: mockup_users[1],
         text: 'Hello! How are you today? 😍',
         attachments: [],
         readed: false,
@@ -46,11 +35,7 @@ export const data: IMessage[] = [
     created_at: new Date(Date.now() - 1000 * 550).toISOString(),
   }, {
     id: '1',
-    user: {
-      id: '1',
-      avatar: '/img/icons/user-1.png',
-      name: 'Alena Willams',
-    },
+    user: mockup_users[1],
     text: '',
     attachments: [
       {

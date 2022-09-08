@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import clsx from 'clsx';
-import { IUser } from 'root/@types/Project';
+import { IUser } from 'types/User';
 import { mockup_users } from 'root/mockup/users';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
 import Button from 'ui/@buttons/Button/Button';
@@ -29,11 +29,11 @@ const AddPeople: React.FC<AddPeopleProps> = ({ title, className, onAddUser, user
     let data = mockup_users.filter(user => {
       let val = value.toLowerCase().trim();
 
-      if(users.some(u => u.name.toLowerCase().includes(val))) {
+      if(users.some(u => u.fullname.toLowerCase().includes(val))) {
         return false;
       }
 
-      if(!user.name.toLowerCase().includes(val)) {
+      if(!user.fullname.toLowerCase().includes(val)) {
         return false;
       }
       
@@ -57,17 +57,18 @@ const AddPeople: React.FC<AddPeopleProps> = ({ title, className, onAddUser, user
   return (
     <div className={clsx(styles.root, className)}>
       <PopupSubtitle text={title} className={styles.subtitle} />
-      <div className={styles.body}>
-        <Members 
+      <div className={styles.body} data-role="ap-body">
+        {users.length > 0 && <Members 
           users={users.map(u => u.avatar)}
           className={styles.members}
           max={2}
-        />
+        />}
         <Button
           ref={buttonRef}
           color="green"
           className={styles.addBtn}
           onClick={setActiveSelect.bind(null, !activeSelect)}
+          data-role="ap-button"
         >
           <PlusIcon />
           <span>Add</span>
@@ -100,7 +101,7 @@ const AddPeople: React.FC<AddPeopleProps> = ({ title, className, onAddUser, user
                 <img src={user.avatar} alt="user" className="img-cover" />
               </div>
               <p className={styles.selectName}>
-                <Highlighter search={value} text={user.name} />
+                <Highlighter search={value} text={user.fullname} />
               </p>
             </Select.Item>
           ))}

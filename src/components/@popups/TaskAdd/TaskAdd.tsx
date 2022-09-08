@@ -1,0 +1,110 @@
+import dayjs from 'dayjs';
+import useInput from 'hooks/useInput';
+import { useState } from 'react';
+import { IUser } from 'types/User';
+import Button from 'ui/@buttons/Button/Button';
+import Input from 'ui/@form/Input/Input';
+import TextArea from 'ui/@form/TextArea/TextArea';
+import CalendarIcon from 'ui/SVG/CalendarIcon';
+import AddPeople from '../components/elements/AddPeople';
+import Popup from '../components/Popup/Popup';
+import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
+import PopupTitle from '../components/PopupTitle/PopupTitle';
+import styles from './TaskAdd.module.scss';
+
+interface TaskAddProps {
+
+}
+
+const TaskAdd: React.FC<TaskAddProps> = () => {
+  const [name, setName] = useInput('');
+  const [deadline, setDeadline] = useState(dayjs());
+  const [contributors, setContributors] = useState<IUser[]>([]);
+  const [description, setDescription] = useInput<HTMLTextAreaElement>('');
+  const [bounty, setBounty] = useInput('');
+  const [link, setLink] = useInput('');
+
+  const handleAddUser = (user: IUser) => {
+    setContributors([...contributors, user]);
+  }
+
+  return (
+    <Popup className={styles.root}>
+      <PopupTitle 
+        icon='/img/icons/write.png'
+        title={<>Add <strong>New</strong> Task</>}
+      />
+      <Input 
+        className={styles.firstInput}
+        value={name}
+        inputProps={{
+          placeholder: "Task Name",
+          onChange: setName
+        }}
+      />
+      <ul className={styles.row} data-row-first>
+        <li className={styles.colLeft}>
+          <Input 
+            title='Deadline'
+            className={styles.deadline}
+            value={deadline.format('DD MMM YYYY')}
+            controls={
+              <button className={styles.deadlineCalendar}>
+                <CalendarIcon />
+              </button>
+            }
+            inputProps={{
+              disabled: true
+            }}
+          />
+        </li>
+        <li className={styles.colRight}>
+          <AddPeople 
+            title='Add Contributors'
+            className={styles.contributors}
+            users={contributors}
+            onAddUser={handleAddUser}
+          />
+        </li>
+      </ul>
+      <PopupSubtitle className={styles.subtitle} text="Description" />
+      <TextArea 
+        placeholder='Task description'
+        className={styles.description}
+        value={description}
+        onChange={setDescription}
+      />
+      <ul className={styles.row} data-row-second>
+        <li className={styles.col}>
+          <Input 
+            title='Bounty/Payout'
+            value={bounty}
+            inputProps={{
+              placeholder: "$amount",
+              onChange: setBounty
+            }}
+          />
+        </li>
+        <li className={styles.col}>
+          <p className={styles.githubTitle}>
+            <img src="/img/socials/github.svg" alt="github" />
+            <span>Github Branch Link</span>
+          </p>
+          <Input 
+            value={link}
+            className={styles.link}
+            inputProps={{
+              placeholder: "Type link",
+              onChange: setLink
+            }}
+          />
+        </li>
+      </ul>
+      <Button color="orange" className={styles.submit}>
+        <span>Next</span>
+      </Button>
+    </Popup>
+  );
+}
+
+export default TaskAdd;

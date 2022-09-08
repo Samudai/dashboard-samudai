@@ -1,4 +1,4 @@
-import { IUser } from "./Project";
+import { IUser } from "./User";
 
 interface C_IUser {
   id: string;

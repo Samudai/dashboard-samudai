@@ -15,6 +15,7 @@ export const selectPopupsActive = (state: RootState) => state.popups.active;
 export const {
   incrementPopup,
   decrementPopup,
+  taskAddToggle
 } = popupSlice.actions;
 
 export default popupSlice.reducer;

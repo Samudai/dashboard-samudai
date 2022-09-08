@@ -5,7 +5,7 @@ import './Checkbox.scss';
 interface CheckboxProps {
   className?: string;
   active: boolean;
-  value: any;
+  value?: any;
   variant?: 'filled' | 'outlined';
   onClick?: (value: any) => void;
 }

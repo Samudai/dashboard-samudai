@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { IUser } from 'root/@types/Project';
+import { IUser } from 'types/User';
 import useDelayedSearch from 'hooks/useDelayedSearch';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
 import Button from 'ui/@buttons/Button/Button';
@@ -10,15 +10,7 @@ import PlusIcon from 'ui/SVG/PlusIcon';
 import Input from 'ui/@form/Input/Input';
 import Select from 'ui/@form/Select/Select';
 import styles from '../styles/FormMembers.module.scss';
-
-const temp_candidats: IUser[] = [
-  { id: '1', name: 'Phyllis Hall', avatar: '/mockup/img/user-1.png' },
-  { id: '2', name: 'Phylp Mitchel', avatar: '/mockup/img/user-2.png' },
-  { id: '3', name: 'Alena Williams', avatar: '/mockup/img/user-3.png' },
-  { id: '4', name: 'Ann Brooklyn', avatar: '/mockup/img/user-4.png' },
-  { id: '5', name: 'Rebecca Montseri', avatar: '/mockup/img/user-5.png' },
-];
-
+import { mockup_users } from 'root/mockup/users';
 interface FormMembersProps {
   members: IUser[];
   onToggleMember: (member: IUser) => void;
@@ -35,7 +27,7 @@ const FormMembers: React.FC<FormMembersProps> = ({ members, onToggleMember }) =>
     value = value.trim().toLowerCase();
 
     let candidats = value
-      ? temp_candidats.filter((c) => c.name.toLowerCase().includes(value))
+      ? mockup_users.filter((c) => c.fullname.toLowerCase().includes(value))
       : [];
 
     setCandidats(candidats);
@@ -95,7 +87,7 @@ const FormMembers: React.FC<FormMembersProps> = ({ members, onToggleMember }) =>
                     <img src={candidat.avatar} alt="avatar" className="img-cover" />
                   </div>
                   <p className={styles.selectItemName}>
-                    <Highlighter search={value} text={candidat.name} />
+                    <Highlighter search={value} text={candidat.fullname} />
                   </p>
                   <Checkbox
                     active={!!members.find((m) => m.id === candidat.id)}

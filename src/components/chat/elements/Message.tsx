@@ -24,7 +24,7 @@ const Message: React.FC<MessageProps> = ({ me, data, className, showAvatar, inne
           {/* Replies */}
           {data.reply.map((msg) => (
             <div key={msg.id} className={styles.reply}>
-              <p className={styles.replyName}>{msg.user.name}</p>
+              <p className={styles.replyName}>{msg.user.fullname}</p>
               <p className={styles.replyText}>
                 {msg.text !== '' ? msg.text : msg.attachments.length + 'file(s)'}
               </p>

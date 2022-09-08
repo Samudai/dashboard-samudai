@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import Popup from '../components/Popup/Popup';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
-import { IUser } from 'root/@types/Project';
+import { IUser } from 'types/User';
 import useDelayedSearch from 'hooks/useDelayedSearch';
 import Button from 'ui/@buttons/Button/Button';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
@@ -9,8 +9,8 @@ import Highlighter from 'ui/Highlighter/Highlighter';
 import Input from 'ui/@form/Input/Input';
 import Select from 'ui/@form/Select/Select';
 import { includeValue } from 'utils/use';
-import data from './data';
 import './ProjectInvite.scss';
+import { mockup_users } from 'root/mockup/users';
 
 const ProjectInvite: React.FC = () => {
   const [value, setValue] = useState<string>('');
@@ -20,7 +20,7 @@ const ProjectInvite: React.FC = () => {
   const delayedSearch = useDelayedSearch<string>(searchCandidats, 200);
 
   function searchCandidats(value: string) {
-    const cands = data.filter((u) => includeValue(u.name, value));
+    const cands = mockup_users.filter((u) => includeValue(u.fullname, value));
     setCandidats(cands);
     if (cands.length > 0) setActiveSelect(true);
   }
@@ -37,7 +37,7 @@ const ProjectInvite: React.FC = () => {
 
   const onInvite = (value: IUser) => {
     if (inviteList.includes(value)) {
-      setInviteList(inviteList.filter((u) => u.name !== value.name));
+      setInviteList(inviteList.filter((u) => u.fullname !== value.fullname));
     } else {
       setInviteList([...inviteList, value]);
     }
@@ -77,12 +77,12 @@ const ProjectInvite: React.FC = () => {
                     <img src={user.avatar} alt="img" />
                   </div>
                   <p className="project-invite__select-name">
-                    <Highlighter search={value} text={user.name} />
+                    <Highlighter search={value} text={user.fullname} />
                   </p>
                 </div>
                 <Checkbox
                   className="project-invite__select-checkbox"
-                  active={!!inviteList.find((u) => u.name === user.name)}
+                  active={!!inviteList.find((u) => u.fullname === user.fullname)}
                   onClick={onInvite}
                   value={user}
                   variant="outlined"

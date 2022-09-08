@@ -11,8 +11,8 @@ import TextArea from 'ui/@form/TextArea/TextArea';
 import CalendarIcon from 'ui/SVG/CalendarIcon';
 import styles from './ProjectCreate.module.scss';
 import Button from 'ui/@buttons/Button/Button';
-import AddPeople from './elements/AddPeople';
-import { IUser } from 'root/@types/Project';
+import AddPeople from 'components/@popups/components/elements/AddPeople';
+import { IUser } from 'types/User';
 
 interface ProjectCreateProps {}
 

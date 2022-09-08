@@ -1,0 +1,49 @@
+import clsx from 'clsx';
+import dayjs from 'dayjs';
+import { TaskStatus } from 'root/@types/Project';
+import AwardIcon from 'ui/SVG/AwardIcon';
+import ClockIcon from 'ui/SVG/ClockIcon';
+import CopyIcon from 'ui/SVG/CopyIcon';
+import styles from '../styles/TaskInfo.module.scss';
+
+interface TaskInfoProps {
+  status: TaskStatus;
+  deadline: string;
+  category: string;
+}
+
+const TaskInfo: React.FC<TaskInfoProps> = ({ category, deadline, status }) => {
+  return (
+    <ul className={styles.info}>
+      <li className={styles.infoRow}>
+        <div className={styles.infoCol}>
+          <AwardIcon className={styles.infoIcon} data-clr-orange />
+          <p className={styles.infoName}>Status</p>
+        </div>
+        <div className={styles.infoCol}>
+          <p className={styles.infoValue} data-task="status">{status}</p>
+        </div>
+      </li>
+      <li className={styles.infoRow}>
+        <div className={styles.infoCol}>
+          <ClockIcon className={styles.infoIcon} />
+          <p className={styles.infoName}>Timeline</p>
+        </div>
+        <div className={styles.infoCol}>
+          <p className={styles.infoValue}>{dayjs(deadline).format('MMM DD, YYYY')}</p>
+        </div>
+      </li>
+      <li className={styles.infoRow}>
+        <div className={styles.infoCol}>
+          <CopyIcon className={styles.infoIcon} />
+          <p className={styles.infoName}>Category</p>
+        </div>
+        <div className={styles.infoCol}>
+          <p className={styles.infoValue}>{category}</p>
+        </div>
+      </li>
+    </ul>
+  );
+};
+
+export default TaskInfo;

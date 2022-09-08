@@ -6,7 +6,6 @@ import Input from 'ui/@form/Input/Input';
 import { Steps, progressList } from '../utils';
 import styles from '../styles/Done.module.scss';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
-import Select from 'ui/@form/Select/Select';
 import FormSelect from './FormSelect';
 
 interface DoneProps {

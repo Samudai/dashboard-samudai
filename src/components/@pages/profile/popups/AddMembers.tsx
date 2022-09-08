@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import FormMembers from './FormMembers';
-import { IUser } from 'root/@types/Project';
+import { IUser } from 'types/User';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
 import Button from 'ui/@buttons/Button/Button';

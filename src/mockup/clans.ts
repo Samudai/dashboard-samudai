@@ -1,3 +1,4 @@
+import { mockup_users } from 'root/mockup/users';
 import { IChat, IMessage } from 'types/Chat';
 import { IClanInfo } from 'types/Clan';
 
@@ -7,11 +8,7 @@ const getMessages:getMsgType  = () => {
   return [
     {
       id: '1',
-      user: {
-        id: '1',
-        avatar: '/img/icons/user-1.png',
-        name: 'Alena Willams',
-      },
+      user: mockup_users[1],
       text: 'Hello! How are you today? 😍',
       attachments: [],
       readed: false,
@@ -21,22 +18,14 @@ const getMessages:getMsgType  = () => {
     },
     {
       id: '2',
-      user: {
-        id: '2',
-        avatar: '/img/icons/user-2.png',
-        name: 'Phylp Marvin',
-      },
+      user: mockup_users[2],
       text: 'Hello! I’m good! How are you today?',
       attachments: [],
       readed: true,
       reply: [
         {
           id: '1',
-          user: {
-            id: '1',
-            avatar: '/img/icons/user-2.png',
-            name: 'Alena Willams',
-          },
+          user: mockup_users[1],
           text: 'Hello! How are you today? 😍',
           attachments: [],
           readed: false,
@@ -49,11 +38,7 @@ const getMessages:getMsgType  = () => {
       created_at: new Date(Date.now() - 1000 * (Math.random() * 1000)).toISOString(),
     }, {
       id: '1',
-      user: {
-        id: '1',
-        avatar: '/img/icons/user-1.png',
-        name: 'Alena Willams',
-      },
+      user: mockup_users[1],
       text: '',
       attachments: [
         {

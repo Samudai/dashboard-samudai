@@ -12,7 +12,7 @@ const UserInfo: React.FC = memo(() => {
         <img src={user.avatar} alt="avatar" />
       </div>
       <h3 className="user-info__name">
-        {user.first_name} {user.last_name.substr(0, 1)}
+        {user.fullname.split(" ")[0]} {user.fullname.split(" ")[1].substr(0, 1)}
       </h3>
       <p className="user-info__location">
         <img src="/mockup/img/us.png" alt="us" />

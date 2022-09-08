@@ -1,30 +1,42 @@
 import React from 'react';
-import { Draggable } from 'react-beautiful-dnd';
+import { Draggable, DraggableProvidedDraggableProps } from 'react-beautiful-dnd';
 import clsx from 'clsx';
 import { ITask } from 'types/Project';
-import { FileHelper } from 'utils/helpers/FileHelper';
 import Members from 'ui/Members/Members';
 import AttachmentIcon from 'ui/SVG/AttachmentIcon';
 import CommentsIcon from 'ui/SVG/CommentsIcon';
 import PenIcon from 'ui/SVG/PenIcon';
+import { FileHelper } from 'utils/helpers/FileHelper';
 import styles from '../styles/BoardCard.module.scss';
 
 interface BoardCardProps {
   item: ITask;
   index: number;
   className?: string;
+  onClick: (id: string) => void;
 }
 
-const BoardCard: React.FC<BoardCardProps> = ({ item, index, className }) => {
+const BoardCard: React.FC<BoardCardProps> = ({ item, index, className, onClick }) => {
   const { title, contributors, attachments, comments } = item;
+
+  const getDraggableStyle = (
+    isDragging: boolean,
+    styles: DraggableProvidedDraggableProps['style']
+  ) => ({
+    ...styles,
+    cursor: isDragging ? 'grab' : 'pointer'
+  });
+
   return (
     <Draggable draggableId={item.id.toString()} index={index} key={item.id}>
-      {(provided) => (
+      {(provided, snapshot) => (
         <div
           ref={provided.innerRef}
           {...provided.draggableProps}
           {...provided.dragHandleProps}
+          style={getDraggableStyle(snapshot.isDragging, provided.draggableProps.style)}
           className={clsx(styles.root, className)}
+          onClick={() => onClick(item.id)}
         >
           <div className={styles.head}>
             <h5 className={styles.headName}>{title}</h5>

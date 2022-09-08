@@ -1,0 +1,55 @@
+import { Navigation } from 'swiper';
+import { Swiper, SwiperProps, SwiperSlide } from 'swiper/react';
+import { attachments } from 'components/@pages/messages/temp_data';
+import NavButton from 'ui/@buttons/NavButton/NavButton';
+import FileInput from 'ui/@form/FileInput/FileInput';
+import File from 'ui/File/File';
+import styles from '../styles/TaskAttachments.module.scss';
+
+interface TaskAttachmentsProps {}
+
+const TaskAttachments: React.FC<TaskAttachmentsProps> = (props) => {
+  const settings: SwiperProps = {
+    slidesPerView: 1,
+    modules: [Navigation],
+    loop: true,
+    allowTouchMove: true,
+    navigation: {
+      nextEl: `.${styles.next}`,
+    },
+  };
+
+  const handleFileLoad = (file: File | null) => {
+    if (!file) return;
+    // Ajax...
+  };
+
+  return (
+    <div className={styles.root}>
+      <ul className={styles.list}>
+        <li className={styles.item}>
+          <FileInput onChange={handleFileLoad}>
+            <div className={styles.file}>
+              <div className={styles.fileBox}></div>
+              <p className={styles.fileText}>Add new files</p>
+            </div>
+          </FileInput>
+        </li>
+        <li className={styles.item}>
+          <div className={styles.slider}>
+            <Swiper {...settings} className={styles.swiper}>
+              {attachments.map((file) => (
+                <SwiperSlide className={styles.item}>
+                  <File key={file.id} name={file.name} url={file.url} />
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          </div>
+          <NavButton variant="next" className={styles.next} />
+        </li>
+      </ul>
+    </div>
+  );
+};
+
+export default TaskAttachments;

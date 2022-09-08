@@ -1,0 +1,83 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+.root {
+  padding: 45px 30px 30px;
+}
+.firstInput {
+  margin-top: 29px;
+}
+.row {
+  margin-top: 36px;
+  display: flex;
+  justify-content: space-between;
+
+  &[data-row-first] {
+    .colLeft {
+      max-width: 230px;
+      width: 100%;
+      padding-right: 20px;
+    }
+    .colRight {
+      max-width: 180px;
+      width: 100%;
+    }
+  }
+  &[data-row-second] {
+    .col {
+      flex: 0 0 calc(50% - 12px);
+    }
+  }
+}
+.deadlineCalendar {
+  width: 24px;
+  flex-shrink: 0;
+
+  svg {
+    width: 100%;
+
+    :global(.svg-stroke) {
+      stroke: $clr-gray-dark;
+    }
+  }
+}
+.contributors {
+  [data-role='ap-body'] {
+    margin-top: 16px;
+  }
+}
+.subtitle {
+  margin-top: 36px;
+}
+.description {
+  margin-top: 14px;
+  padding: 16.5px 23px;
+  background: $clr-black-main;
+  border-radius: 15px;
+  height: 1em;
+  max-height: 105px;
+}
+.githubTitle {
+  display: flex;
+  align-items: center;
+
+  img {
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+  }
+  span {
+    margin-left: 6px;
+    font: $fontSmall;
+    color: $clr-white;
+  }
+}
+.link {
+  margin-top: 14px;
+}
+.submit {
+  margin-top: 45px;
+  margin-left: auto;
+  padding: 14px;
+  min-width: 129px;
+}

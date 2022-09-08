@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { IUser } from 'root/@types/Project';
+import { IUser } from 'types/User';
 import useInput from 'hooks/useInput';
 import Popup from 'components/@popups/components/Popup/Popup';
 import Button from 'ui/@buttons/Button/Button';
