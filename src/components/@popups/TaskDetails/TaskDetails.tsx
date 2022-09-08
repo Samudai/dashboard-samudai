@@ -1,28 +1,154 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import Popup from '../components/Popup/Popup';
-import MainTask from './views/MainTask';
+import TaskAttachments from './elements/TaskAttachments';
+import TaskComments from './elements/TaskComments';
+import TaskContainer from './elements/TaskContainer';
+import TaskInfo from './elements/TaskInfo';
+import TaskSubtasks from './elements/TaskSubtasks';
+import { clsx } from 'clsx';
 import { IProject, ITask } from 'types/Project';
+import Button from 'ui/@buttons/Button/Button';
+import Checkbox from 'ui/@form/Checkbox/Checkbox';
+import Members from 'ui/Members/Members';
+import AttachmentIcon from 'ui/SVG/AttachmentIcon';
+import PenIcon from 'ui/SVG/PenIcon';
+import PlusIcon from 'ui/SVG/PlusIcon';
+import UserInfo from 'ui/UserInfo/UserInfo';
+import UserSkill from 'ui/UserSkill/UserSkill';
+import { toCamelCase } from 'utils/format';
 import styles from './styles/TaskDetails.module.scss';
+import AddContributor from './views/AddContributor';
+import UserProfileDetails from './views/UserProfileDetails';
+import usePopup from 'hooks/usePopup';
+import { IUser } from 'root/@types/User';
 
 interface TaskDetailsProps {
   task?: ITask;
   project: IProject;
 }
 
-enum Tabs {
-  MAIN,
-  ADD_CONTRIBUTOR,
-  USER_PROFILE,
-}
-
 const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task }) => {
-  const [activeTab, setActiveTab] = useState<Tabs>(Tabs.MAIN);
+  const contributorPopup = usePopup();
+  const profilePopup = usePopup();
+  const [profile, setProfile] = useState<IUser | null>(null)
+  const [showComments, setShowComments] = useState(false);
 
-  return task ? (
-    <Popup className={styles.root}>
-      <MainTask task={task} project={project} />
-    </Popup>
-  ) : null;
+  if (!project || !task) {
+    return null;
+  }
+
+  const handleClickShowProfile = (user: IUser) => {
+    setProfile(user);
+    profilePopup.open();
+  };
+
+  const handleCloseContributor = () => {
+    if(!profilePopup.active) {
+      contributorPopup.close();
+    }
+  }
+
+  return (
+    <React.Fragment>
+      <Popup className={styles.root}>
+        <div className={clsx(styles.main, styles[toCamelCase(task.status)])}>
+          <header className={styles.head}>
+            <h3 className={styles.headTitle}>Task Details</h3>
+            <button className={styles.headBtn}>
+              <PenIcon />
+            </button>
+          </header>
+          <p className={styles.name}>{task.title}</p>
+          {/* Task Info */}
+          <TaskInfo
+            category={task.category}
+            deadline={task.deadline}
+            status={task.status}
+          />
+          <h4 className={styles.subtitle}>Description</h4>
+          <p className={styles.description}>{task.description}</p>
+          {/* Comments */}
+          <div className={styles.comments}>
+            <div className={styles.commentsHead}>
+              <h4 className={styles.subtitle}>Comments</h4>
+              <button
+                className={styles.commentsAllBtn}
+                onClick={setShowComments.bind(null, !showComments)}
+              >
+                {showComments ? 'Hide All' : 'See All'}
+              </button>
+            </div>
+            <TaskComments showComments={showComments} />
+          </div>
+          {/* Labels */}
+          <h4 className={styles.subtitle}>Labels</h4>
+          <div className={styles.labels}>
+            <ul className={styles.labelsList}>
+              {task.labels.map((label) => (
+                <UserSkill className={styles.labelsItem} skill={label} />
+              ))}
+              <li className={styles.labelsAdd}>
+                <PlusIcon />
+                <span>Add tech stack</span>
+              </li>
+            </ul>
+          </div>
+          {/* Contributors */}
+          <h4 className={clsx(styles.subtitle, styles.gray)}>Contributors</h4>
+          <div className={styles.contributors}>
+            <Members
+              className={styles.contributorsList}
+              users={task.contributors.map((u) => u.avatar)}
+            />
+            <Button
+              color="orange"
+              className={styles.contributorsBtn}
+              onClick={contributorPopup.open}
+            >
+              <PlusIcon />
+              <span>Add</span>
+            </Button>
+          </div>
+          {/* Manager */}
+          <div className={styles.manager}>
+            <UserInfo className={styles.managerInfo} data={project.manager} />
+            <button className={styles.managerBtn}>
+              <img src="/img/icons/user-edit.svg" alt="user-edit" />
+              <span>Project Manager</span>
+            </button>
+          </div>
+          {/* Sub Tasks */}
+          <div className={styles.task}>
+            <h4 className={styles.subtitle}>Sub Tasks</h4>
+            <p className={styles.taskCount}>3</p>
+            <Checkbox className={styles.taskCheckbox} active />
+          </div>
+          <TaskSubtasks />
+          {/* Attachments */}
+          <h4 className={styles.attachmentsTitle}>
+            <AttachmentIcon />
+            <p className={styles.subtitle}>Attachments</p>
+            <strong>{task.attachments.length}</strong>
+          </h4>
+          <TaskAttachments />
+        </div>
+      </Popup>
+      <TaskContainer
+        active={contributorPopup.active}
+        onClose={handleCloseContributor}
+        className={styles.addContributor}
+      >
+        <AddContributor onShowProfile={handleClickShowProfile} />
+      </TaskContainer>
+      <TaskContainer
+        active={profilePopup.active}
+        onClose={profilePopup.close}
+        className={styles.userProfile}
+      >
+        <UserProfileDetails profile={profile} />
+      </TaskContainer>
+    </React.Fragment>
+  );
 };
 
 export default TaskDetails;
