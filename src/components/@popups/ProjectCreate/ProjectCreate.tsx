@@ -4,15 +4,15 @@ import Popup from '../components/Popup/Popup';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
 import dayjs from 'dayjs';
+import { IUser } from 'types/User';
 import useInput from 'hooks/useInput';
+import AddPeople from 'components/@popups/components/elements/AddPeople';
+import Button from 'ui/@buttons/Button/Button';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Input from 'ui/@form/Input/Input';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import CalendarIcon from 'ui/SVG/CalendarIcon';
 import styles from './ProjectCreate.module.scss';
-import Button from 'ui/@buttons/Button/Button';
-import AddPeople from 'components/@popups/components/elements/AddPeople';
-import { IUser } from 'types/User';
 
 interface ProjectCreateProps {}
 
@@ -41,16 +41,18 @@ const ProjectCreate: React.FC<ProjectCreateProps> = () => {
     <Popup className={styles.root}>
       <PopupTitle
         icon="/img/icons/line-star.png"
-        title={<>Create <strong>New</strong> Project on Samudai</>}
+        title={
+          <>
+            Create <strong>New</strong> Project on Samudai
+          </>
+        }
       />
 
       <Input
         value={title}
         className={styles.inputTitle}
-        inputProps={{
-          placeholder: 'Title of project',
-          onChange: setTitle,
-        }}
+        placeholder="Title of project"
+        onChange={setTitle}
       />
 
       <PopupSubtitle className={styles.subtitle} text="Deadline" />
@@ -58,11 +60,9 @@ const ProjectCreate: React.FC<ProjectCreateProps> = () => {
         <li className={styles.colLeft}>
           <Input
             value={deadline.format('DD MMM YYYY')}
-            inputProps={{
-              placeholder: 'Title of project',
-              onChange: setTitle,
-              disabled: true,
-            }}
+            placeholder="Title of project"
+            onChange={setTitle}
+            disabled
             controls={
               <button className={styles.inputCalendar}>
                 <CalendarIcon />
@@ -71,8 +71,8 @@ const ProjectCreate: React.FC<ProjectCreateProps> = () => {
           />
         </li>
         <li className={styles.colRight}>
-          <AddPeople 
-            title='Assign to a contributor'
+          <AddPeople
+            title="Assign to a contributor"
             users={contributors}
             onAddUser={handleAddContributor}
           />
@@ -82,17 +82,11 @@ const ProjectCreate: React.FC<ProjectCreateProps> = () => {
       <PopupSubtitle className={styles.subtitle} text="Bounty/Payout" />
       <ul className={styles.row}>
         <li className={styles.colLeft}>
-          <Input
-            value={bounty}
-            inputProps={{
-              placeholder: '$amount',
-              onChange: setBounty,
-            }}
-          />
+          <Input value={bounty} placeholder="$amount" onChange={setBounty} />
         </li>
         <li className={styles.colRight}>
-          <AddPeople 
-            title='Rewiever/Project Lead'
+          <AddPeople
+            title="Rewiever/Project Lead"
             users={leads}
             onAddUser={handleAddLead}
           />
@@ -122,13 +116,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = () => {
       </div>
       <ul className={styles.row}>
         <li className={styles.colLeft}>
-          <Input
-            value={link}
-            inputProps={{
-              placeholder: 'Type link',
-              onChange: setLink,
-            }}
-          />
+          <Input value={link} placeholder="Type link" onChange={setLink} />
         </li>
         <li className={styles.colOpen}>
           <div className={styles.checkbox} onClick={() => setOpen(!isOpen)}>

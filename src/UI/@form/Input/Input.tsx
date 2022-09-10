@@ -2,18 +2,28 @@ import React from 'react';
 import clsx from 'clsx';
 import './Input.scss';
 
+type InputType = React.InputHTMLAttributes<HTMLInputElement>;
+
 interface InputProps {
-  value: string;
   title?: string;
   className?: string;
-  inputProps?: React.InputHTMLAttributes<HTMLInputElement>
+  value?: InputType['value'];
   icon?: JSX.Element;
   controls?: JSX.Element;
   inputRef?: React.RefObject<HTMLInputElement>;
+  name?: InputType['name'];
+  placeholder?: InputType['placeholder'];
+  autoComplete?: InputType['autoComplete'];
+  disabled?: InputType['disabled'];
+  onClick?: InputType['onClick'];
+  onInput?: InputType['onInput'];
+  onChange?: InputType['onChange'];
+  onFocus?: InputType['onFocus'];
+  onBlur?: InputType['onBlur']
 }
 
 const Input = React.forwardRef<HTMLDivElement, InputProps>(
-  ({ title, value, className, inputProps, icon, controls, inputRef }, ref) => {
+  ({ title, value, className, icon, controls, inputRef, ...props }, ref) => {
     return (
       <div ref={ref} className={clsx('ui-input', className)}>
         {title && (
@@ -29,7 +39,7 @@ const Input = React.forwardRef<HTMLDivElement, InputProps>(
             value={value}
             className="ui-input__input"
             data-role="input"
-            {...inputProps}
+            {...props}
           />
           {controls}
         </div>

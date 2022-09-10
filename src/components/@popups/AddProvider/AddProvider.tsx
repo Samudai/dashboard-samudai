@@ -4,12 +4,12 @@ import PopupTitle from '../components/PopupTitle/PopupTitle';
 import { IPaymentProvider } from 'root/@types/Payments';
 import { mockup_providers } from 'root/mockup/payments';
 import useInput from 'hooks/useInput';
+import ProviderSelect from 'components/payments/elements/ProviderSelect';
 import Button from 'ui/@buttons/Button/Button';
-import MarkIcon from 'ui/SVG/MarkIcon';
 import Input from 'ui/@form/Input/Input';
 import Select from 'ui/@form/Select/Select';
+import MarkIcon from 'ui/SVG/MarkIcon';
 import './AddProvider.scss';
-import ProviderSelect from 'components/payments/elements/ProviderSelect';
 
 export interface AddProviderProps {
   onClose?: () => void;
@@ -51,9 +51,9 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
             }
           />
           <form className="add-payments__form" onSubmit={handleSubmit}>
-            <ProviderSelect 
+            <ProviderSelect
               active={provider}
-              providers={mockup_providers.filter(i => i.id !== provider.id)}
+              providers={mockup_providers.filter((i) => i.id !== provider.id)}
               onClickProvider={handleChangeProvider}
               className="add-payments__select"
             />
@@ -61,12 +61,10 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
               className="add-payments__address"
               value={address}
               title="Address"
-              inputProps={{
-                placeholder: 'Type your address...',
-                name: 'address',
-                onChange: setAddress,
-                autoComplete: 'off',
-              }}
+              placeholder="Type your address..."
+              name="address"
+              onChange={setAddress}
+              autoComplete="off"
             />
             <Button className="add-payments__submit" type="submit">
               <span>Add</span>

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { ChangeEvent, useEffect, useState } from 'react';
 import { toggleSidebar } from 'store/features/app/slice';
 import { fetchUser } from 'store/features/user/async';
 import { useTypedDispatch } from 'hooks/useStore';
@@ -19,17 +19,17 @@ const Login: React.FC = () => {
     const loginValue = login.trim();
     const passwordValue = password.trim();
 
-    if(loginValue === "" || passwordValue === "") {
+    if (loginValue === '' || passwordValue === '') {
       return;
     }
 
-    if(loginValue === log && passwordValue === pass) {
+    if (loginValue === log && passwordValue === pass) {
       dispatch(fetchUser());
       localStorage.setItem('access_token', Date.now().toString());
     } else {
-      setPassword("");
+      setPassword('');
     }
-  }
+  };
 
   useEffect(() => {
     dispatch(toggleSidebar(false));
@@ -45,20 +45,16 @@ const Login: React.FC = () => {
         <Input
           className="temp-login__input"
           value={login}
-          inputProps={{
-            placeholder: 'Login',
-            onChange: (e) => setLogin(e.target.value),
-          }}
+          placeholder="Login"
+          onChange={(e: ChangeEvent<HTMLInputElement>) => setLogin(e.target.value)}
         />
         <Input
           className="temp-login__input"
           value={password}
-          inputProps={{
-            placeholder: 'Password',
-            onChange: (e) => setPassword(e.target.value),
-          }}
+          placeholder="Password"
+          onChange={(e: ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)}
         />
-        <Button className="team-login__btn" type='submit'>
+        <Button className="team-login__btn" type="submit">
           <span>LOGIN</span>
         </Button>
       </form>

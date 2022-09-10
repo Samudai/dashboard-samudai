@@ -10,7 +10,7 @@ import Header from 'components/Header/Header';
 import CommandIcon from 'ui/SVG/CommandIcon';
 import ChartIcons from 'ui/SVG/chart';
 import TeamIcon from 'ui/SVG/sidebar/TeamIcon';
-import './Dao.scss';
+import './Dashboard.scss';
 
 const Dao = () => {
   const [isDraggable, setDraggable] = useState<boolean>(false);

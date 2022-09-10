@@ -2,15 +2,15 @@ import React, { useState } from 'react';
 import Popup from '../components/Popup/Popup';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
 import { IUser } from 'types/User';
+import { mockup_users } from 'root/mockup/users';
 import useDelayedSearch from 'hooks/useDelayedSearch';
 import Button from 'ui/@buttons/Button/Button';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
-import Highlighter from 'ui/Highlighter/Highlighter';
 import Input from 'ui/@form/Input/Input';
 import Select from 'ui/@form/Select/Select';
+import Highlighter from 'ui/Highlighter/Highlighter';
 import { includeValue } from 'utils/use';
 import './ProjectInvite.scss';
-import { mockup_users } from 'root/mockup/users';
 
 const ProjectInvite: React.FC = () => {
   const [value, setValue] = useState<string>('');
@@ -54,10 +54,8 @@ const ProjectInvite: React.FC = () => {
         <Input
           className="project-invite__input"
           value={value}
-          inputProps={{
-            placeholder: 'Invite a member',
-            onChange: handleChange,
-          }}
+          placeholder="Invite a member"
+          onChange={handleChange}
         />
         <Select.List
           className="project-invite__select"

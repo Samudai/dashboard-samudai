@@ -1,15 +1,19 @@
 import React from 'react';
 import { BasicStepProps, ChangeNameType } from '../../../types';
 import clsx from 'clsx';
-import GalleryIcon from 'ui/SVG/GalleryIcon';
 import Input from 'ui/@form/Input/Input';
+import GalleryIcon from 'ui/SVG/GalleryIcon';
 import './SetupImgName.scss';
 
 type SetupImgNameProps = BasicStepProps & {
   onOpenOpensea: () => void;
-}
+};
 
-const SetupImgName: React.FC<SetupImgNameProps> = ({ state, setState, onOpenOpensea }) => {
+const SetupImgName: React.FC<SetupImgNameProps> = ({
+  state,
+  setState,
+  onOpenOpensea,
+}) => {
   const onChangeImageInput = (e: React.ChangeEvent<HTMLInputElement>) => {
     const img = (e.target.files && e.target.files[0]) || null;
     setState((prev) => ({ ...prev, img }));
@@ -21,9 +25,7 @@ const SetupImgName: React.FC<SetupImgNameProps> = ({ state, setState, onOpenOpen
 
   return (
     <React.Fragment>
-      <h4 className="setup-img__title profile-setup__title">
-        Add your profile picture
-      </h4>
+      <h4 className="setup-img__title profile-setup__title">Add your profile picture</h4>
       <div className="setup-img__upload">
         <button className="setup-img__upload-input">
           <label htmlFor="upload-image" className="setup-img__upload-block">
@@ -56,9 +58,7 @@ const SetupImgName: React.FC<SetupImgNameProps> = ({ state, setState, onOpenOpen
               })}
             >
               <GalleryIcon />
-              {typeof state.img === 'string' && (
-                <img src={state.img} alt="img" />
-              )}
+              {typeof state.img === 'string' && <img src={state.img} alt="img" />}
             </div>
             <p className="setup-img__upload-text">Use NFT</p>
           </div>
@@ -68,10 +68,8 @@ const SetupImgName: React.FC<SetupImgNameProps> = ({ state, setState, onOpenOpen
       <Input
         className="setup-img__input"
         value={state.nickname}
-        inputProps={{
-          onChange: onChangeName,
-          placeholder: 'Enter your nickname',
-        }}
+        placeholder="Enter your nickname"
+        onChange={onChangeName}
       />
     </React.Fragment>
   );

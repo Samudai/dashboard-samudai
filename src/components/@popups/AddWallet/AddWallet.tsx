@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
 import Popup from '../components/Popup/Popup';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
-import WalletSelect from 'components/payments/elements/WalletSelect';
 import { IPaymentWallet } from 'root/@types/Payments';
 import { mockup_wallets } from 'root/mockup/payments';
 import useInput from 'hooks/useInput';
+import WalletSelect from 'components/payments/elements/WalletSelect';
 import Button from 'ui/@buttons/Button/Button';
-import MarkIcon from 'ui/SVG/MarkIcon';
 import Input from 'ui/@form/Input/Input';
 import Select from 'ui/@form/Select/Select';
+import MarkIcon from 'ui/SVG/MarkIcon';
 import './AddWallet.scss';
 
 export interface AddWalletProps {
@@ -52,7 +52,7 @@ const AddWallet: React.FC<AddWalletProps> = ({ onSubmit, onClose }) => {
           />
           <form className="add-payments__form" onSubmit={handleSubmit}>
             <WalletSelect
-              className='add-payments__select'
+              className="add-payments__select"
               active={wallet}
               wallets={mockup_wallets.filter((item) => item.id !== wallet.id)}
               onClickWallet={handleChangeProvider}
@@ -61,12 +61,10 @@ const AddWallet: React.FC<AddWalletProps> = ({ onSubmit, onClose }) => {
               className="add-payments__address"
               value={address}
               title="Address"
-              inputProps={{
-                placeholder: 'Type your address...',
-                name: 'address',
-                onChange: setAddress,
-                autoComplete: 'off',
-              }}
+              placeholder="Type your address..."
+              name="address"
+              onChange={setAddress}
+              autoComplete="off"
             />
             <Button className="add-payments__submit" type="submit">
               <span>Add</span>

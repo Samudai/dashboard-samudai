@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { ReactElement, useEffect, useRef } from 'react';
 import { CSSTransition } from 'react-transition-group';
 import clsx from 'clsx';
 import { ReactChildType } from 'types/index';
@@ -82,7 +82,7 @@ const SelectList: React.FC<SelectListProps> = ({
     }
 
     if (child.type === Item) {
-      return React.cloneElement(child, {
+      return React.cloneElement(child as ReactElement<any>, {
         onClick: handleClickButton(child.props.onClick, child.props.disabled),
       });
     }

@@ -9,8 +9,8 @@ import useInput from 'hooks/useInput';
 import CurrencySelect from 'components/payments/elements/CurrencySelect';
 import ProviderSelect from 'components/payments/elements/ProviderSelect';
 import Button from 'ui/@buttons/Button/Button';
-import Complete from 'ui/Complete/Complete';
 import Input from 'ui/@form/Input/Input';
+import Complete from 'ui/Complete/Complete';
 import styles from './AddPayment.module.scss';
 
 interface AddPaymentProps {
@@ -28,21 +28,21 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if(onSubmit) {
-      const date = (new Date()).toISOString()
+    if (onSubmit) {
+      const date = new Date().toISOString();
       onSubmit({
         id: Date.now().toString(),
         amount: +bounty,
         status: 'pay',
         user: {
           id: '1',
-          name: 'Alex Alorem'
+          name: 'Alex Alorem',
         },
         currency,
         provider,
         updated_at: date,
-        created_at: date
-      })
+        created_at: date,
+      });
     }
     setComplete(true);
   };
@@ -83,18 +83,14 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
             <Input
               value={receiver}
               className={styles.input}
-              inputProps={{
-                placeholder: 'Receiver Name',
-                onChange: setReceiver,
-              }}
+              placeholder="Receiver Name"
+              onChange={setReceiver}
             />
             <Input
               value={address}
               className={styles.input}
-              inputProps={{
-                placeholder: 'Address of the recipient',
-                onChange: setAddress,
-              }}
+              placeholder="Address of the recipient"
+              onChange={setAddress}
             />
             <div className={styles.row}>
               <div className={styles.col}>
@@ -102,10 +98,8 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                 <Input
                   value={bounty}
                   className={styles.mInput}
-                  inputProps={{
-                    placeholder: '$amount',
-                    onChange: setBounty,
-                  }}
+                  placeholder="$amount"
+                  onChange={setBounty}
                 />
               </div>
               <div className={styles.col}>

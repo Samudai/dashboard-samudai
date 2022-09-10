@@ -2,15 +2,15 @@ import React, { useRef, useState } from 'react';
 import clsx from 'clsx';
 import { IUser } from 'types/User';
 import { mockup_users } from 'root/mockup/users';
+import useDelayedSearch from 'hooks/useDelayedSearch';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import Select from 'ui/@form/Select/Select';
 import Highlighter from 'ui/Highlighter/Highlighter';
+import Members from 'ui/Members/Members';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import styles from '../styles/AddPeople.module.scss';
-import Members from 'ui/Members/Members';
-import useDelayedSearch from 'hooks/useDelayedSearch';
 
 interface AddPeopleProps {
   title: string;
@@ -24,19 +24,19 @@ const AddPeople: React.FC<AddPeopleProps> = ({ title, className, onAddUser, user
   const [value, setValue] = useState('');
   const [activeSelect, setActiveSelect] = useState(false);
   const [candidats, setCandidats] = useState<IUser[]>([]);
-  
+
   const searchDelay = useDelayedSearch(async (value: string) => {
-    let data = mockup_users.filter(user => {
+    let data = mockup_users.filter((user) => {
       let val = value.toLowerCase().trim();
 
-      if(users.some(u => u.fullname.toLowerCase().includes(val))) {
+      if (users.some((u) => u.fullname.toLowerCase().includes(val))) {
         return false;
       }
 
-      if(!user.fullname.toLowerCase().includes(val)) {
+      if (!user.fullname.toLowerCase().includes(val)) {
         return false;
       }
-      
+
       return true;
     });
 
@@ -58,11 +58,13 @@ const AddPeople: React.FC<AddPeopleProps> = ({ title, className, onAddUser, user
     <div className={clsx(styles.root, className)}>
       <PopupSubtitle text={title} className={styles.subtitle} />
       <div className={styles.body} data-role="ap-body">
-        {users.length > 0 && <Members 
-          users={users.map(u => u.avatar)}
-          className={styles.members}
-          max={2}
-        />}
+        {users.length > 0 && (
+          <Members
+            users={users.map((u) => u.avatar)}
+            className={styles.members}
+            max={2}
+          />
+        )}
         <Button
           ref={buttonRef}
           color="green"
@@ -85,26 +87,25 @@ const AddPeople: React.FC<AddPeopleProps> = ({ title, className, onAddUser, user
             <Input
               value={value}
               className={styles.input}
-              inputProps={{
-                placeholder: 'Name...',
-                onChange: handleChange,
-              }}
+              placeholder="Name..."
+              onChange={handleChange}
             />
           </Select.Before>
-          {candidats.length && candidats.map((user) => (
-            <Select.Item
-              className={styles.selectItem}
-              key={user.id}
-              onClick={() => onAddUser(user)}
-            >
-              <div className={styles.selectIcon}>
-                <img src={user.avatar} alt="user" className="img-cover" />
-              </div>
-              <p className={styles.selectName}>
-                <Highlighter search={value} text={user.fullname} />
-              </p>
-            </Select.Item>
-          ))}
+          {candidats.length &&
+            candidats.map((user) => (
+              <Select.Item
+                className={styles.selectItem}
+                key={user.id}
+                onClick={() => onAddUser(user)}
+              >
+                <div className={styles.selectIcon}>
+                  <img src={user.avatar} alt="user" className="img-cover" />
+                </div>
+                <p className={styles.selectName}>
+                  <Highlighter search={value} text={user.fullname} />
+                </p>
+              </Select.Item>
+            ))}
         </Select.List>
       </div>
     </div>

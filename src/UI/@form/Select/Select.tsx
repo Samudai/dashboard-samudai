@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { ReactElement, useRef, useState } from 'react';
 import After from './Select_components/SelectAfter';
 import Before from './Select_components/SelectBefore';
 import Button from './Select_components/SelectButton';
@@ -51,7 +51,7 @@ const Select: React.FC<SelectProps> = ({
     if (!React.isValidElement(child)) return null;
 
     if (child.type === List)
-      return React.cloneElement(child, {
+      return React.cloneElement(child as ReactElement<any>, {
         onClickOutside: closeClickOuside && handleClickOuside,
         onCloseList: handleCloseList,
         closeClickItem,
@@ -59,7 +59,7 @@ const Select: React.FC<SelectProps> = ({
       });
 
     if (child.type === Button)
-      return React.cloneElement(child, {
+      return React.cloneElement(child as ReactElement<any>, {
         onClick: handleClickButton(child.props.onClick),
       });
 
@@ -67,7 +67,11 @@ const Select: React.FC<SelectProps> = ({
   });
 
   return (
-    <div className={clsx('ui-select', { active }, className)} ref={selectRef}>
+    <div 
+      className={clsx('ui-select', { active }, className)} 
+      data-active={active}
+      ref={selectRef}
+    >
       {childs}
     </div>
   );

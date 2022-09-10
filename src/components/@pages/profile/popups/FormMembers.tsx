@@ -66,10 +66,8 @@ const FormMembers: React.FC<FormMembersProps> = ({ members, onToggleMember }) =>
             <Input
               value={value}
               className={styles.fieldInput}
-              inputProps={{
-                placeholder: 'Name...',
-                onChange: handleChangeInput,
-              }}
+              placeholder='Name...'
+              onChange={handleChangeInput}
             />
             <Select.List
               className={styles.select}

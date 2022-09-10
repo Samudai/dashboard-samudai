@@ -55,10 +55,8 @@ const ClanSetup: React.FC<ClanSetupProps> = ({ onClose }) => {
             title="Name"
             className={styles.input}
             value={name}
-            inputProps={{
-              placeholder: 'Name...',
-              onChange: setName,
-            }}
+            placeholder='Name...'
+            onChange={setName}
           />
           <FormMembers members={members} onToggleMember={handleToggleMember} />
           <Button type="submit" color="green" className={styles.createBtn}>
