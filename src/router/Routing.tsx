@@ -6,7 +6,7 @@ import routes from './routes';
 import useLogin from 'hooks/useLogin';
 
 const Login = React.lazy(() => import('pages/Login/Login'));
-const Dao = React.lazy(() => import('pages/Dao/Dao'));
+const Dao = React.lazy(() => import('pages/DAO/DAO'));
 const DaoProfile = React.lazy(() => import('pages/DaoProfile/DaoProfile'));
 const ProjectsBoard = React.lazy(() => import('pages/ProjectsBoard/ProjectsBoard'));
 const Projects = React.lazy(() => import('pages/Projects/Projects'));
