@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router-dom';
+import clsx from 'clsx';
 import dayjs from 'dayjs';
 import { IProject } from 'utils/types/Project';
 import routes from 'root/router/routes';
@@ -10,7 +11,6 @@ import TimerIcon from 'ui/SVG/TimerIcon';
 import TextOverflow from 'ui/TextOverflow/TextOverflow';
 import { ProjectHelper } from 'utils/helpers/ProjectHelper';
 import styles from '../styles/ProjectBlock.module.scss';
-import clsx from 'clsx';
 
 interface ProjectBlockProps {
   className?: string;
@@ -29,7 +29,7 @@ const ProjectBlock: React.FC<ProjectBlockProps> = ({
 }) => {
   if (!project) return null;
 
-  let link = replaceParam(routes.project, 'id', project.id);
+  let link = replaceParam(routes.project, 'id', `${project.id}/board`);
   let { progress } = ProjectHelper.getStatistics(project);
   let contributors = ProjectHelper.getContributorsAll(project);
 

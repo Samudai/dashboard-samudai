@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import DaoHead from './Dao_Components/DaoHead/DaoHead';
 import DaoTabButton from './Dao_Components/DaoTabButton/DaoTabButton';
 import { createLayout, replaceWidgets } from 'data/view/utils';
 import { IWidget } from 'utils/types/DAO';
+import { selectActiveDao } from 'store/features/common/slice';
 import { selectDaoViewActive, updateLayoutView } from 'store/features/dao/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import AdminWidget from 'components/@pages/dashboard/elements/AdminWidget';
@@ -13,6 +14,9 @@ import TeamIcon from 'ui/SVG/sidebar/TeamIcon';
 import './Dashboard.scss';
 
 const Dao = () => {
+  const activeDao = useTypedSelector(selectActiveDao);
+  useEffect(() => {}, [activeDao]);
+
   const [isDraggable, setDraggable] = useState<boolean>(false);
   const [currentWidget, setCurrentWidget] = useState<IWidget | null>(null);
   const { id, widgets } = useTypedSelector(selectDaoViewActive);
