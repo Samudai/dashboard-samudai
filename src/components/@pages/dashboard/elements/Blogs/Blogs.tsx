@@ -1,17 +1,21 @@
 import { useEffect, useState } from 'react';
-import BlogsSkeleton from './BlogsSkeleton';
-import axios from 'axios';
+import { IBlog } from 'root/@types/Blogs';
+import { mockup_blogs } from 'root/mockup/blogs';
 import useRequest from 'hooks/useRequest';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
 import BlogsItem from './BlogsItem';
+import BlogsSkeleton from './BlogsSkeleton';
 import '../../styles/Blogs.scss';
+import usePopup from 'hooks/usePopup';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import BlogsPopup from './BlogsPopup';
 
 const Blogs: React.FC = (props = {}) => {
-  const [data, setData] = useState([]);
+  const blogsPopup = usePopup();
+  const [data, setData] = useState<IBlog[]>([]);
   const [fetchData, loading] = useRequest(async function () {
-    const { data } = await axios.get('/mockup/blogs.json');
-    setData(data);
+    setData(mockup_blogs);
   });
 
   useEffect(() => {
@@ -22,6 +26,7 @@ const Blogs: React.FC = (props = {}) => {
     <Block {...props} className="blogs">
       <Block.Header className="blogs__header">
         <Block.Title>Websites / Blogs</Block.Title>
+        <Block.Link onClick={blogsPopup.open} />
       </Block.Header>
       <Block.Scrollable>
         <Skeleton
@@ -30,9 +35,14 @@ const Blogs: React.FC = (props = {}) => {
           loading={loading}
           skeleton={<BlogsSkeleton />}
         >
-          {data.map(BlogsItem)}
+          {data.map((item) => (
+            <BlogsItem key={item.id} item={item} />
+          ))}
         </Skeleton>
       </Block.Scrollable>
+      <PopupBox active={blogsPopup.active} onClose={blogsPopup.close}>
+        <BlogsPopup />
+      </PopupBox>
     </Block>
   );
 };

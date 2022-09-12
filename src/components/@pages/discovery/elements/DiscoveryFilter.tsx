@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { Roles } from 'types/User';
+import { filterTeamSizes } from '../utils/filters';
+import { DiscoveryFilterType, DiscoveryTeamSize } from '../utils/types';
+import clsx from 'clsx';
+import { ISkill, Roles, UserRating } from 'types/User';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
-import InputRange from 'ui/@form/InputRange/InputRange';
-import { DiscoveryFilterType, DiscoveryTeamSize, filterTeamSizes } from '../utils';
+import InputRange from 'ui/@form/RangeInput/RangeInput';
 import styles from '../styles/DiscoveryFilter.module.scss';
+import DiscoverySkills from './DiscoverySkills';
 
 const formatRangeValue = (value: number) => {
   if (value < 1000) return value;
@@ -36,8 +39,7 @@ const DiscoveryFilter: React.FC<DiscoveryFilterProps> = ({
   clearFilter,
   onClose,
 }) => {
-  const [bounty, setBounty] = useState(filter.bounty);
-  const [teamSize, setTeamSize] = useState(filter.teamSize);
+  const [localFilter, setLocalFilter] = useState({ ...filter });
   const cleared = useRef(false);
 
   const handleClearValue = () => {
@@ -47,21 +49,65 @@ const DiscoveryFilter: React.FC<DiscoveryFilterProps> = ({
   };
 
   const handleToggleSize = (size: DiscoveryTeamSize) => {
-    if (teamSize.some((s) => s.name === size.name)) {
-      setTeamSize(teamSize.filter((s) => s.name !== size.name));
+    if (localFilter.teamSize.some((s) => s.id === size.id)) {
+      setLocalFilter({
+        ...localFilter,
+        teamSize: localFilter.teamSize.filter((s) => s.id !== size.id),
+      });
     } else {
-      setTeamSize([...teamSize, size]);
+      setLocalFilter({
+        ...localFilter,
+        teamSize: [...localFilter.teamSize, size],
+      });
+    }
+  };
+
+  const handleToggleRating = (rating: UserRating) => {
+    if (localFilter.rating.includes(rating)) {
+      setLocalFilter({
+        ...localFilter,
+        rating: localFilter.rating.filter((r) => r !== rating),
+      });
+    } else {
+      setLocalFilter({
+        ...localFilter,
+        rating: [...localFilter.rating, rating],
+      });
+    }
+  };
+
+  const handleToggleSkill = (skill: ISkill) => {
+    if(localFilter.skills.some(s => s.id === skill.id)) {
+      setLocalFilter({
+        ...localFilter,
+        skills: localFilter.skills.filter(s => s.id !== skill.id)
+      });
+    } else {
+      setLocalFilter({
+        ...localFilter,
+        skills: [...localFilter.skills, skill]
+      });
     }
   };
 
   const handleChangeBounty = (bounty: DiscoveryFilterMeta['rangeBounty']) => {
-    setBounty(bounty);
+    setLocalFilter({ ...localFilter, bounty });
+  };
+
+  const handleOpportunity = () => {
+    setLocalFilter({ ...localFilter, opportunity: !localFilter.opportunity });
   };
 
   useEffect(() => {
+    if (localFilter.isAll) {
+      setLocalFilter({ ...localFilter, isAll: false });
+    }
+  }, [localFilter]);
+
+  useEffect(() => {
     return () => {
-      if (!cleared.current) {
-        setFilter({ ...filter, bounty, teamSize, isAll: false });
+      if (!localFilter.isAll && !cleared.current) {
+        setFilter(localFilter);
       }
     };
   }, [active]);
@@ -77,41 +123,82 @@ const DiscoveryFilter: React.FC<DiscoveryFilterProps> = ({
       {role === Roles.ADMIN && (
         <div className={styles.body}>
           <h4 className={styles.title}>Total Bounty</h4>
+          <div className={styles.adminRangeValues}>
+            <span>{formatRangeValue(localFilter.bounty.min)}$</span>
+            <span>{formatRangeValue(localFilter.bounty.max)}$</span>
+          </div>
           <InputRange
             className={styles.adminRange}
             min={meta.rangeBounty.min}
             max={meta.rangeBounty.max}
-            valueMin={bounty.min}
-            valueMax={bounty.max}
+            valueMin={localFilter.bounty.min}
+            valueMax={localFilter.bounty.max}
             onChange={handleChangeBounty}
-            beforeNode={({ min, max }) => (
-              <div className={styles.adminRangeValues}>
-                <span>{formatRangeValue(min)}$</span>
-                <span>{formatRangeValue(max)}$</span>
-              </div>
-            )}
           />
           <div className={styles.adminTeam}>
             <h4 className={styles.title}>Team Size</h4>
             <ul className={styles.adminTeamList}>
-              {filterTeamSizes.map((size) => (
+              {filterTeamSizes.map((size, id) => (
                 <li
                   className={styles.adminTeamItem}
                   onClick={handleToggleSize.bind(null, size)}
-                  key={size.name}
+                  key={size.id}
                 >
                   <Checkbox
-                    active={teamSize.some((s) => s.name === size.name)}
-                    className={styles.adminTeamCheckbox}
+                    active={localFilter.teamSize.some((s) => s.id === size.id)}
+                    className={styles.checkbox}
                   />
-                  <p className={styles.adminTeamName}>{size.name}</p>
+                  <p className={styles.adminTeamName}>
+                    {size.min + (size.max ? '-' + size.max : '+')}
+                  </p>
                 </li>
               ))}
             </ul>
           </div>
         </div>
       )}
-      {role !== Roles.ADMIN && <div className={styles.body}></div>}
+      {role !== Roles.ADMIN && (
+        <div className={styles.body}>
+          <div className={styles.userBox}>
+            <button className={styles.userOpportunity} onClick={handleOpportunity}>
+              <Checkbox active={localFilter.opportunity} className={styles.checkbox} />
+              <p className={styles.userOpportunityName}>Open for opportunities</p>
+            </button>
+          </div>
+          <div className={styles.userBox}>
+            <ul className={styles.userRating}>
+              {[UserRating.A, UserRating.B, UserRating.C].map((rating) => {
+                const active = localFilter.rating.includes(rating);
+                return (
+                  <li
+                    className={clsx(
+                      styles.userRatingItem,
+                      active && styles.userRatingItemActive
+                    )}
+                    onClick={handleToggleRating.bind(null, rating)}
+                    key={rating}
+                  >
+                    <Checkbox active={active} className={styles.checkbox} />
+                    <p
+                      className={styles.userRatingName}
+                      data-rating={rating.slice(0, 1).toLowerCase()}
+                    >
+                      Rating <strong>{rating}</strong>
+                    </p>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+          <div className={styles.userBox}>
+            <div className={styles.title}>Skills</div>
+            <DiscoverySkills 
+              skills={localFilter.skills}
+              toggleSkill={handleToggleSkill}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 };

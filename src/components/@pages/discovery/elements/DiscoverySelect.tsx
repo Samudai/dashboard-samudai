@@ -1,5 +1,5 @@
 import Select from 'ui/@form/Select/Select';
-import { DiscoverySortType } from '../utils';
+import { DiscoverySortType } from '../utils/types';
 import styles from '../styles/DiscoverySelect.module.scss';
 
 interface DiscoverySelectProps {

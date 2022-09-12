@@ -1,0 +1,42 @@
+@import 'styles/mixins.scss';
+@import 'styles/vars.scss';
+
+.root {
+  max-width: 688px;
+  width: 100%;
+  padding: 70px 53px 45px;
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 36px;
+  border-bottom: 1px solid $clr-black;
+}
+.headTitle {
+  font: $font24;
+  color: $clr-gray;
+}
+.headBtn {
+  margin-left: 15px;
+}
+.search {
+  margin-top: 34px;
+
+  [data-role='field'] {
+    padding-left: 23px;
+    border-radius: 25px;
+  }
+  [data-role='input'] {
+    min-height: 43px;
+    padding: 0 16px;
+  }
+}
+.searchIcon {
+  width: 20px;
+}
+.blogs {
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: 50% 50%;
+}

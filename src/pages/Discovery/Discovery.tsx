@@ -9,12 +9,14 @@ import DiscoveryCard from 'components/@pages/discovery/elements/DiscoveryCard';
 import DiscoveryFilter from 'components/@pages/discovery/elements/DiscoveryFilter';
 import DiscoverySelect from 'components/@pages/discovery/elements/DiscoverySelect';
 import {
-  DiscoveryFilterType,
-  DiscoverySortType,
   filterValues,
   getDefaultDiscoveryFilter,
   getSortList,
-} from 'components/@pages/discovery/utils';
+} from 'components/@pages/discovery/utils/filters';
+import {
+  DiscoveryFilterType,
+  DiscoverySortType,
+} from 'components/@pages/discovery/utils/types';
 import Filter from 'components/@popups/components/elements/Filter';
 import Header from 'components/Header/Header';
 import Back from 'ui/@buttons/Back/Back';
@@ -27,11 +29,11 @@ import UserSkill from 'ui/UserSkill/UserSkill';
 import styles from './Discovery.module.scss';
 
 const Discovery: React.FC = () => {
-  const [role, setRole] = useState<Roles>(Roles.ADMIN); // Remove
+  const [role, setRole] = useState<Roles>(Roles.CONTRIBUTOR); // Remove
   const [sort, setSort] = useState<DiscoverySortType>(
     getSortList(role === Roles.ADMIN)[0]
   );
-  const [rangeBounty, setRangeBounty] = useState({ min: 0, max: 0 })
+  const [rangeBounty, setRangeBounty] = useState({ min: 0, max: 0 });
   const [filter, setFilter] = useState<DiscoveryFilterType>(getDefaultDiscoveryFilter());
   const [search, setSearch] = useInput('');
   const filterPopup = usePopup();
@@ -39,12 +41,14 @@ const Discovery: React.FC = () => {
   const items = useMemo(() => {
     return filterValues(mockup_discovery, filter).sort((a, b) => {
       return (+a[sort.type] - +b[sort.type]) * sort.sign;
-    })
+    });
   }, [filter, sort]);
 
   const handleClearFilter = () => {
-    setFilter({...getDefaultDiscoveryFilter(), bounty: rangeBounty});
+    setFilter({ ...getDefaultDiscoveryFilter(), bounty: rangeBounty });
   };
+
+  console.log(filter)
 
   useEffect(() => {
     let minBounty = items[0].bounty_earned;

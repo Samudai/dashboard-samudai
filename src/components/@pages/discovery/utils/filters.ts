@@ -1,29 +1,5 @@
-import { DiscoveryUser } from 'types/Discovery';
-import { ISkill, UserRating } from 'types/User';
-
-export type DiscoverySortType = {
-  type: keyof DiscoveryUser;
-  name: string;
-  sign: number;
-};
-
-export type DiscoveryTeamSize = {
-  name: string;
-  min: number;
-  max?: number;
-}
-
-export type DiscoveryFilterType = {
-  opportunity: boolean;
-  rating: UserRating[];
-  skills: ISkill[];
-  bounty: {
-    min: number;
-    max: number;
-  }
-  teamSize: DiscoveryTeamSize[];
-  isAll: boolean;
-};
+import { DiscoveryUser } from 'root/@types/Discovery';
+import { DiscoveryFilterType, DiscoverySortType, DiscoveryTeamSize } from './types';
 
 export function getSortList(isDao: boolean): DiscoverySortType[] {
   if (isDao) {
@@ -45,60 +21,69 @@ export function getSortList(isDao: boolean): DiscoverySortType[] {
 }
 
 export const filterTeamSizes: DiscoveryTeamSize[] = [
-  { name: '5-10', min: 5, max: 10 },
-  { name: '10-50', min: 10, max: 50 },
-  { name: '50-100', min: 50, max: 100 },
-  { name: '100+', min: 100 }
+  { id: 0, min: 5, max: 10 },
+  { id: 1, min: 10, max: 50 },
+  { id: 2, min: 50, max: 100 },
+  { id: 3, min: 100 },
 ];
 
 export const getDefaultDiscoveryFilter = () => ({
   isAll: true,
   bounty: {
     min: 1,
-    max: 9999999999
+    max: 9999999999,
   },
   opportunity: false,
   rating: [],
   skills: [],
-  teamSize: []
+  teamSize: [],
 });
 
 export const filterValues = (items: DiscoveryUser[], filter: DiscoveryFilterType) => {
-  if(filter.isAll) {
+  if (filter.isAll) {
     return items;
   }
   let result: DiscoveryUser[] = [];
 
-  
-  for(let item of items) {
+  for (let item of items) {
     let { bounty_earned, team_size, user } = item;
 
-    if(bounty_earned < filter.bounty.min || bounty_earned > filter.bounty.max) {
+    if (bounty_earned < filter.bounty.min || bounty_earned > filter.bounty.max) {
       continue;
     }
 
-    if(filter.teamSize.length > 0) {
+    if (filter.teamSize.length > 0) {
       let inRange = false;
 
-      for(let { min, max } of filter.teamSize) {
-        if(team_size >= min && team_size <= (max || 99999999999999)) {
+      for (let { min, max } of filter.teamSize) {
+        if (team_size >= min && team_size <= (max || 99999999999999)) {
           inRange = true;
         }
       }
 
-      if(!inRange) continue;
+      if (!inRange) continue;
     }
 
-    // if(!user.skills.some(skill => filter.skills.find(s => s.id === skill.id))) {
-    //   continue;
-    // }
+    if (filter.skills.length > 0) {
+      let inRange = false;
 
-    // if(!filter.rating.includes(user.rating)) {
-    //   continue;
-    // }
+      for (let { id } of filter.skills) {
+        if (!!user.skills.find((s) => s.id === id)) {
+          inRange = true;
+        }
+      }
+
+      if (!inRange) continue;
+    }
+
+    if (filter.rating.length > 0) {
+      if (!filter.rating.includes(user.rating)) {
+        continue;
+      }
+    }
 
     result.push(item);
   }
 
   return result;
-}
+};
