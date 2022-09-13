@@ -46,11 +46,10 @@ const PaymentsHistory: React.FC = () => {
     if (isSuccess) {
       setPaymentsRes(paymentsData?.data?.data || []);
     }
-  }, [paymentsData, isSuccess]);
+  }, [paymentsData, isSuccess, activeDao]);
   const payments = paymentsRes?.filter((item) => item.status === paymentTab);
   return (
     <>
-      (
       <div className="payments-history">
         <header className="payments-history__header">
           <TabNavigation className="payments-history__header-nav">
@@ -78,7 +77,6 @@ const PaymentsHistory: React.FC = () => {
           <AddPayment onSubmit={handleAddPayment} onClose={addPayment.toggle} />
         </PopupBox>
       </div>
-      )
     </>
   );
 };
