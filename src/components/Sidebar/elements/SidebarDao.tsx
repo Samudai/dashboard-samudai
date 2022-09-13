@@ -1,14 +1,25 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
 import { DAOType, mockup_daos } from 'root/mockup/daos';
-import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
+import { changeActiveDao } from 'store/features/common/slice';
+import { useTypedDispatch } from 'hooks/useStore';
 import Select from 'ui/@form/Select/Select';
+import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import '../styles/SidebarDao.scss';
 
 const SidebarDao: React.FC = () => {
+  const dispatch = useTypedDispatch();
   const [activeSelect, setActiveSelect] = useState<boolean>(false);
   const [activeDAO, setActiveDAO] = useState<DAOType>(mockup_daos[0]);
   const buttonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    dispatch(
+      changeActiveDao({
+        activeDao: '' + activeDAO.id,
+      })
+    );
+  }, [activeDAO.id, dispatch]);
 
   const handleToggleSelect = () => {
     setActiveSelect(!activeSelect);

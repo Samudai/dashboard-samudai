@@ -1,9 +1,9 @@
 import { getColsWidth } from '../utils/getColsWidth';
+import { getHours } from '../utils/getHours';
+import clsx from 'clsx';
 import { ITask } from 'types/Project';
 import Members from 'ui/Members/Members';
 import styles from '../styles/Task.module.scss';
-import { getHours } from '../utils/getHours';
-import clsx from 'clsx';
 
 interface TaskProps {
   data: ITask;
@@ -21,7 +21,11 @@ const Task: React.FC<TaskProps> = ({ data }) => {
           <ul className={styles.list}>
             <li className={clsx(styles.item, styles.itemMembers)}>
               {data.contributors.length ? (
-                <Members className={styles.members} hideMore users={data.contributors.map((c) => c.avatar)} />
+                <Members
+                  className={styles.members}
+                  hideMore
+                  users={data.contributors.map((c) => c.avatar)}
+                />
               ) : (
                 <p className={styles.none}>No members</p>
               )}

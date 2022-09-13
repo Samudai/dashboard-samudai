@@ -3,6 +3,8 @@ import { useNavigate, useParams } from 'react-router-dom';
 import clsx from 'clsx';
 import { IProject } from 'root/@types/Project';
 import routes from 'root/router/routes';
+import { selectActiveDao } from 'store/features/common/slice';
+import { useTypedSelector } from 'hooks/useStore';
 import ProjectAttachments from 'components/@pages/project/elements/ProjectAttachments';
 import ProjectInfo from 'components/@pages/project/elements/ProjectInfo';
 import ProjectTasks from 'components/@pages/project/elements/ProjectTasks';
@@ -18,6 +20,7 @@ interface ProjectProps {}
 const Project: React.FC<ProjectProps> = () => {
   const [projects, setProjects] = useState<IProject[]>([]);
   const [data, setData] = useState<IProject | null>(null);
+  const activeDAO = useTypedSelector(selectActiveDao);
   const navigate = useNavigate();
   const params = useParams();
 
@@ -35,6 +38,10 @@ const Project: React.FC<ProjectProps> = () => {
   useEffect(() => {
     fetchProject();
   }, []);
+
+  useEffect(() => {
+    console.log('Dao Changed to', activeDAO);
+  }, [activeDAO]);
 
   return data && projects.length ? (
     <div className={styles.root}>

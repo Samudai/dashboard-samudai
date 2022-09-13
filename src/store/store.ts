@@ -1,9 +1,12 @@
-import { configureStore } from '@reduxjs/toolkit';
 import appReducer from './features/app/slice';
-import userReducer from './features/user/slice';
-import popupReducer from './features/popup/slice';
-import projectsReducer from './features/projects/slice';
+import commonReducer from './features/common/slice';
 import daoReducer from './features/dao/slice';
+import popupReducer from './features/popup/slice';
+import projectSlice from './features/projects/projectSlice';
+import projectsReducer from './features/projects/slice';
+import userReducer from './features/user/slice';
+import { projectApi } from './services/projects/totalProjects';
+import { configureStore } from '@reduxjs/toolkit';
 
 const store = configureStore({
   reducer: {
@@ -11,8 +14,13 @@ const store = configureStore({
     user: userReducer,
     popups: popupReducer,
     projects: projectsReducer,
-    dao: daoReducer
+    projectsSlice: projectSlice,
+    dao: daoReducer,
+    common: commonReducer,
+    [projectApi.reducerPath]: projectApi.reducer,
   },
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat([projectApi.middleware]),
 });
 
 export type RootState = ReturnType<typeof store.getState>;
