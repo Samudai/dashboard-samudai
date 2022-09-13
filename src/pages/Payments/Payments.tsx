@@ -1,3 +1,16 @@
+import { useCallback, useEffect, useState } from 'react';
+import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types/payment/types';
+import { selectActiveDao } from 'store/features/common/slice';
+import {
+  addChainList,
+  addProvider,
+  addWallet,
+} from 'store/features/payments/paymentsSlice';
+import {
+  useGetChainListQuery,
+  useGetProviderQuery,
+} from 'store/services/payments/payments';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import PaymentsHistory from 'components/@pages/payments/elements/PaymentsHistory';
 import PaymentsProviders from 'components/@pages/payments/elements/PaymentsProviders';
 import PaymentsWallets from 'components/@pages/payments/elements/PaymentsWallets';
@@ -5,6 +18,31 @@ import Header from 'components/Header/Header';
 import './Payments.scss';
 
 const Payments: React.FC = (props) => {
+  const activeDao = useTypedSelector(selectActiveDao);
+  const dispatch = useTypedDispatch();
+  const { data, isSuccess, refetch } = useGetProviderQuery(activeDao);
+  const { data: chainList, isSuccess: isChainListSuccess } = useGetChainListQuery();
+  const fetchProviderAndWallets = useCallback(() => {
+    const wallets: Provider[] = [];
+    const providers: Provider[] = [];
+    if (activeDao) {
+      if (isSuccess && data?.data?.data) {
+        if (data?.data?.data.length === 0) return;
+        data?.data?.data.forEach((item) => {
+          item.provider_type === 'wallet' ? wallets.push(item) : providers.push(item);
+        });
+      }
+    }
+    dispatch(addWallet(wallets));
+    dispatch(addProvider(providers));
+    dispatch(addChainList(chainList?.data || []));
+  }, [activeDao, data, dispatch, isSuccess, chainList]);
+
+  useEffect(() => {
+    refetch();
+    fetchProviderAndWallets();
+  }, [activeDao, fetchProviderAndWallets]);
+
   return (
     <div className="page-payments">
       <Header hello />

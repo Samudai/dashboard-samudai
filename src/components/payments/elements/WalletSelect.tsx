@@ -1,12 +1,13 @@
 import clsx from 'clsx';
 import { IPaymentWallet } from 'root/@types/Payments';
+import { IChainList } from 'store/services/payments/model';
 import Select from 'ui/@form/Select/Select';
 import styles from '../styles/Select.module.scss';
 
 interface WalletSelectProps {
-  active: IPaymentWallet;
-  wallets: IPaymentWallet[];
-  onClickWallet: (wallet: IPaymentWallet) => void;
+  active: IChainList;
+  wallets: IChainList[];
+  onClickWallet: (wallet: IChainList) => void;
   className?: string;
 }
 
@@ -21,7 +22,7 @@ const WalletSelect: React.FC<WalletSelectProps> = ({
       <Select.Button arrow className={styles.btn}>
         <div className={styles.content}>
           <div className={styles.icon}>
-            <img src={active.icon} alt="icon" />
+            <img src={'/img/tokens/eth.svg'} alt="icon" />
           </div>
           <p className={styles.name}>{active.name}</p>
         </div>
@@ -35,7 +36,7 @@ const WalletSelect: React.FC<WalletSelectProps> = ({
           >
             <div className={styles.content}>
               <div className={styles.icon}>
-                <img src={wallet.icon} alt="icon" />
+                <img src={'/img/tokens/eth.svg'} alt="icon" />
               </div>
               <p className={styles.name}>{wallet.name}</p>
             </div>

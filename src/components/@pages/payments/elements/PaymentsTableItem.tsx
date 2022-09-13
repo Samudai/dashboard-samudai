@@ -1,16 +1,27 @@
 import clsx from 'clsx';
 import dayjs from 'dayjs';
 import { IPayment } from 'root/@types/Payments';
+import { daoPaymentObject } from 'store/services/payments/model';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 
-const PaymentsTableItem: React.FC<IPayment> = ({
+const PaymentsTableItem: React.FC<daoPaymentObject> = ({
+  id,
+  payment_id,
+  sender,
+  receiver,
+  dao,
   amount,
   currency,
+  task_id,
+  transaction_hash,
+  initiated_at,
+  completed_at,
   created_at,
-  provider,
+  updated_at,
+  payment_type,
+  created_by,
   status,
-  user,
 }) => {
   const objDate = dayjs(created_at);
 
@@ -23,9 +34,9 @@ const PaymentsTableItem: React.FC<IPayment> = ({
         <div className="payments-table__col payments-table__col_type">
           <div className="payments-table__type">
             <div className="payments-table__type-icon">
-              <img src={provider.icon} alt="icon" />
+              <img src={'/img/providers/gnosis.svg'} alt="icon" />
             </div>
-            <p className="payments-table__type-name">{provider.name}</p>
+            <p className="payments-table__type-name">{payment_type}</p>
           </div>
         </div>
         <div className="payments-table__col payments-table__col_date">
@@ -37,15 +48,15 @@ const PaymentsTableItem: React.FC<IPayment> = ({
           </p>
         </div>
         <div className="payments-table__col payments-table__col_amount">
-          <span>{amount.toFixed(2)}</span>
+          <span>{Number(amount).toFixed(2)}</span>
         </div>
         <div className="payments-table__col payments-table__col_currency">
-          <span>{currency.currency}</span>
+          <span>{currency}</span>
         </div>
         <div className="payments-table__col payments-table__col_approved">
           <div className="payments-table__user">
-            <span className="payments-table__user-name">{user.name}</span>
-            <span className="payments-table__user-id">@{user.id}</span>
+            <span className="payments-table__user-name">{sender.slice(0, 6)}</span>
+            <span className="payments-table__user-id">@{created_by.slice(0, 6)}</span>
           </div>
         </div>
         <div className="payments-table__col payments-table__col_status">

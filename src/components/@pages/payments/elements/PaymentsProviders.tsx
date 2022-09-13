@@ -1,7 +1,16 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types/payment/types';
 import { IPaymentProvider } from 'root/@types/Payments';
 import { mockup_providers } from 'root/mockup/payments';
+import { selectActiveDao } from 'store/features/common/slice';
+import { providerList } from 'store/features/payments/paymentsSlice';
+import { addProvider as addProviderDispatch } from 'store/features/payments/paymentsSlice';
+import {
+  useAddProviderMutation,
+  useGetProviderQuery,
+} from 'store/services/payments/payments';
 import usePopup from 'hooks/usePopup';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import AddProvider from 'components/@popups/AddProvider/AddProvider';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Button from 'ui/@buttons/Button/Button';
@@ -10,13 +19,39 @@ import Switch from 'ui/Switch/Switch';
 import '../styles/PaymentsProviders.scss';
 
 const PaymentsProviders: React.FC = () => {
+  const dispatch = useTypedDispatch();
   const addProvider = usePopup();
-  const [main, setMain] = useState<IPaymentProvider>(mockup_providers[0]);
-  const [data, setData] = useState<IPaymentProvider[]>(mockup_providers.slice(0, 1));
+  const providers = useTypedSelector(providerList);
+  const activeDao = useTypedSelector(selectActiveDao);
+  const [addProviderApi, { isSuccess }] = useAddProviderMutation();
+  const mainProvider = (providers: Provider[]) =>
+    providers.filter((item) => item.default === true)[0];
+  const [main, setMain] = useState<Provider>({} as Provider);
+  const [data, setData] = useState<Provider[]>([]);
+  const { refetch } = useGetProviderQuery(activeDao);
 
-  const handleAddProvider = (provider: IPaymentProvider) => {
-    setData([...data, provider]);
+  const handleAddProvider = (provider: {
+    provider_type: string;
+    chain_id: number;
+    address: string;
+  }) => {
+    const payload = {
+      ...provider,
+      dao_id: activeDao,
+      created_by: 'cd40455c-ac28-4cca-9519-459c3e10ccd8',
+      default: providers.length === 0,
+    };
+    addProviderApi({ provider: payload })
+      .unwrap()
+      .then(() => refetch());
+    // dispatch(providerList(res));
+    // setData([...data, provider]);
   };
+
+  useEffect(() => {
+    setData(providers);
+    setMain(mainProvider(providers));
+  }, [providers, activeDao]);
 
   return (
     <React.Fragment>
@@ -32,9 +67,9 @@ const PaymentsProviders: React.FC = () => {
             <li className="payments-desk__item" key={item.id}>
               <div className="payments-desk__label">
                 <div className="payments-desk__icon">
-                  <img src={item.icon} alt="provider" />
+                  <img src={'/img/providers/gnosis.svg'} alt="provider" />
                 </div>
-                <p className="payments-desk__name">{item.name}</p>
+                <p className="payments-desk__name">{item.provider_type}</p>
               </div>
               <div className="payments-desk__settings">
                 <SettingsDropdown className="payments-desk__settings-dropdown">
@@ -42,7 +77,7 @@ const PaymentsProviders: React.FC = () => {
                     <span>Make it the main</span>
                     <Switch
                       className="payments-desk__settings-switch"
-                      active={main.id === item.id}
+                      active={main?.id === item.id}
                     />
                   </SettingsDropdown.Item>
                   <SettingsDropdown.Item className="payments-desk__settings-item">

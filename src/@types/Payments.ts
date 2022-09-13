@@ -26,7 +26,7 @@ export interface IPayment {
   provider: IPaymentProvider;
   amount: number;
   currency: IPaymentCurrency;
-  status: 'delivered' | 'pay';
+  status: string;
   updated_at: string;
   created_at: string;
 }
