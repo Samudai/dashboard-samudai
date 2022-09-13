@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Popup from '../components/Popup/Popup';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
 import { IPaymentWallet } from 'utils/types/Payments';
+import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types/payment/types';
 import { mockup_wallets } from 'root/mockup/payments';
 import useInput from 'hooks/useInput';
 import WalletSelect from 'components/payments/elements/WalletSelect';
@@ -11,18 +12,100 @@ import Select from 'ui/@form/Select/Select';
 import MarkIcon from 'ui/SVG/MarkIcon';
 import './AddWallet.scss';
 
+const ChainValues = [
+  {
+    id: 9,
+    network: 'EVM',
+    name: 'Rinkeby',
+    chain_id: 4,
+    type: 'testnet',
+    currency: 'RIN',
+  },
+  {
+    id: 10,
+    network: 'EVM',
+    name: 'Ethereum',
+    chain_id: 1,
+    type: 'mainnet',
+    currency: 'ETH',
+  },
+  {
+    id: 11,
+    network: 'EVM',
+    name: 'Ropsten',
+    chain_id: 3,
+    type: 'testnet',
+    currency: 'ROP',
+  },
+  {
+    id: 12,
+    network: 'EVM',
+    name: 'Kovan',
+    chain_id: 42,
+    type: 'testnet',
+    currency: 'KOV',
+  },
+  {
+    id: 13,
+    network: 'EVM',
+    name: 'Polygon',
+    chain_id: 137,
+    type: 'mainnet',
+    currency: 'MATIC',
+  },
+  {
+    id: 14,
+    network: 'EVM',
+    name: 'Polygon-Mumbai',
+    chain_id: 80001,
+    type: 'testnet',
+    currency: 'MATIC',
+  },
+  {
+    id: 15,
+    network: 'SOLANA',
+    name: 'Solana',
+    chain_id: 20,
+    type: 'mainnet',
+    currency: 'SOL',
+  },
+  {
+    id: 16,
+    network: 'SOLANA',
+    name: 'Solana-Testnet',
+    chain_id: 22,
+    type: 'testnet',
+    currency: 'SOL',
+  },
+];
 export interface AddWalletProps {
   onClose?: () => void;
-  onSubmit?: (wallet: IPaymentWallet) => void;
+  onSubmit?: (wallet: {
+    provider_type: string;
+    chain_id: number;
+    address: string;
+  }) => void;
+}
+
+interface IChainList {
+  id: number;
+  network: string;
+  name: string;
+  chain_id: number;
+  type: string;
+  currency: string;
 }
 
 const AddWallet: React.FC<AddWalletProps> = ({ onSubmit, onClose }) => {
-  const [wallet, setWallet] = useState<IPaymentWallet>(mockup_wallets[0]);
+  // const ChainValues = useTypedSelector(chainList);
+  const [wallet, setWallet] = useState<IChainList>(ChainValues[0]);
   const [complete, setComplete] = useState<boolean>(false);
   const [address, setAddress, addressValue] = useInput('');
+  const [chain, setChain] = useState<IChainList>(ChainValues[0]);
 
-  const handleChangeProvider = (wallet: IPaymentWallet) => {
-    setWallet(wallet);
+  const handleChangeProvider = (wallet: IChainList) => {
+    // console.log(wallet);
+    setChain(wallet);
   };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -30,12 +113,17 @@ const AddWallet: React.FC<AddWalletProps> = ({ onSubmit, onClose }) => {
 
     if (addressValue && onSubmit) {
       onSubmit({
-        ...wallet,
         address: addressValue,
+        provider_type: 'wallet',
+        chain_id: chain.chain_id,
       });
       setComplete(true);
     }
   };
+
+  useEffect(() => {
+    setChain(ChainValues[0]);
+  }, []); //TODO add ChainValues
 
   return (
     <React.Fragment>
@@ -53,8 +141,8 @@ const AddWallet: React.FC<AddWalletProps> = ({ onSubmit, onClose }) => {
           <form className="add-payments__form" onSubmit={handleSubmit}>
             <WalletSelect
               className="add-payments__select"
-              active={wallet}
-              wallets={mockup_wallets.filter((item) => item.id !== wallet.id)}
+              active={chain}
+              wallets={ChainValues.filter((item) => item.id !== chain.id)}
               onClickWallet={handleChangeProvider}
             />
             <Input
@@ -82,7 +170,7 @@ const AddWallet: React.FC<AddWalletProps> = ({ onSubmit, onClose }) => {
             <MarkIcon />
           </div>
           <p className="add-payments__thx">
-            Thank you, <strong>{wallet.name}</strong> Wallet added
+            Thank you, <strong>{chain.name}</strong> Wallet added
           </p>
           <Button className="add-payments__complete-btn" color="green" onClick={onClose}>
             <span>Close</span>

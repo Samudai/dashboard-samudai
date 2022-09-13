@@ -33,10 +33,10 @@ export const mockup_currencies: IPaymentCurrency[] = Array.from({ length: 4 }).m
 
 export const mockup_payments: IPayment[] = getRandomArrayLength(15, 25).map((_, id) => ({
   id: id.toString(),
-  amount: 25 + (Math.random() * 2000),
+  amount: 25 + Math.random() * 2000,
   currency: getRandomArrayElement(mockup_currencies),
   provider: getRandomArrayElement(mockup_providers),
-  status: getRandomArrayElement(['delivered', 'pay']),
+  status: getRandomArrayElement(['delivered', 'pending']),
   user: {
     id: '@alenawilliams01',
     name: 'Alena Williams',

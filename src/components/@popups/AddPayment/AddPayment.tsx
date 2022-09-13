@@ -2,10 +2,15 @@ import React, { useState } from 'react';
 import Popup from '../components/Popup/Popup';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
+import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types/payment/types';
 import clsx from 'clsx';
 import { IPayment, IPaymentCurrency, IPaymentProvider } from 'utils/types/Payments';
 import { mockup_currencies, mockup_providers } from 'root/mockup/payments';
+import { selectActiveDao } from 'store/features/common/slice';
+import { providerList } from 'store/features/payments/paymentsSlice';
+import { addPaymentsRequest } from 'store/services/payments/model';
 import useInput from 'hooks/useInput';
+import { useTypedSelector } from 'hooks/useStore';
 import CurrencySelect from 'components/payments/elements/CurrencySelect';
 import ProviderSelect from 'components/payments/elements/ProviderSelect';
 import Button from 'ui/@buttons/Button/Button';
@@ -15,11 +20,20 @@ import styles from './AddPayment.module.scss';
 
 interface AddPaymentProps {
   onClose?: () => void;
-  onSubmit?: (data: IPayment) => void;
+  onSubmit?: (data: addPaymentsRequest) => void;
 }
+interface IProviderList {
+  id: number;
+  name: string;
+}
+const providerValues = [
+  { id: 1, name: 'Gnosis' },
+  { id: 2, name: 'Parcel' },
+];
 
 const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
-  const [provider, setProvider] = useState<IPaymentProvider>(mockup_providers[0]);
+  const activeDao = useTypedSelector(selectActiveDao);
+  const [provider, setProvider] = useState<IProviderList>(providerValues[0]);
   const [currency, setCurrency] = useState<IPaymentCurrency>(mockup_currencies[0]);
   const [complete, setComplete] = useState<boolean>(false);
   const [receiver, setReceiver] = useInput('');
@@ -31,23 +45,25 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
     if (onSubmit) {
       const date = new Date().toISOString();
       onSubmit({
-        id: Date.now().toString(),
-        amount: +bounty,
-        status: 'pay',
-        user: {
-          id: '1',
-          name: 'Alex Alorem',
+        payment: {
+          sender: '0x484f744e6AEF1152CFfd03177962b23dE488c58D',
+          receiver: address,
+          currency: currency.currency,
+          amount: bounty,
+          dao: activeDao,
+          task_id: 'cd40455c-ac28-4cca-9519-459c3e10ccd8',
+          transaction_hash: '',
+          payment_type: provider.name,
+          initiated_at: date,
+          created_by: 'cd40455c-ac28-4cca-9519-459c3e10ccd8',
+          status: 'pending',
         },
-        currency,
-        provider,
-        updated_at: date,
-        created_at: date,
       });
+      setComplete(true);
     }
-    setComplete(true);
   };
 
-  const handleSelectProvider = (provider: IPaymentProvider) => {
+  const handleSelectProvider = (provider: IProviderList) => {
     setProvider(provider);
   };
 
@@ -76,7 +92,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
             />
             <ProviderSelect
               active={provider}
-              providers={mockup_providers.filter((i) => i.id !== provider.id)}
+              providers={providerValues.filter((i) => i.id !== provider.id)}
               onClickProvider={handleSelectProvider}
               className={styles.provider}
             />

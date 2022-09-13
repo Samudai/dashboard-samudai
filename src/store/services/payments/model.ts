@@ -1,0 +1,139 @@
+import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types/payment/types';
+
+export interface providerResponse {
+  message: string;
+  error?: {
+    message: string;
+    error: string;
+  };
+  data?: {
+    message: string;
+    data: Provider[];
+  };
+}
+
+export interface IChainList {
+  id: number;
+  network: string;
+  name: string;
+  chain_id: number;
+  type: string;
+  currency: string;
+}
+
+export interface IChainListResponse {
+  message: string;
+  error?: {
+    message: string;
+    error: string;
+  };
+  data?: IChainList[];
+}
+
+export interface addProviderRequest {
+  provider: {
+    dao_id: string;
+    provider_type: string;
+    address: string;
+    created_by: string;
+    chain_id: number;
+    default: boolean;
+  };
+}
+
+export interface addProviderResponse {
+  message: string;
+  error?: {
+    message: string;
+    error: string;
+  };
+  data?: {
+    id: string;
+    dao_id: string;
+    provider_type: string;
+    address: string;
+    created_by: string;
+    created_at: string;
+    updated_at: string | null;
+    chain_id: number;
+    default: boolean;
+  };
+}
+
+export interface getPaymentBYDaoResponse {
+  message: string;
+  error?: {
+    message: string;
+    error: string;
+  };
+  data?: {
+    message: string;
+    data: daoPaymentObject[];
+  };
+}
+
+export interface daoPaymentObject {
+  id: string;
+  payment_id: string;
+  sender: string;
+  receiver: string;
+  dao: string;
+  amount: string;
+  currency: string;
+  task_id: string;
+  transaction_hash: string;
+  initiated_at: string;
+  completed_at: string | null;
+  created_at: string;
+  updated_at: string | null;
+  payment_type: string;
+  created_by: string;
+  status: string;
+}
+
+export interface addPaymentsRequest {
+  payment: {
+    sender: string;
+    receiver: string;
+    dao: string;
+    amount: string;
+    currency: string;
+    task_id: string;
+    transaction_hash: string;
+    payment_type: string;
+    initiated_at: string;
+    created_by: string;
+    status: string;
+  };
+}
+
+export interface addPaymentsResponse {
+  message: string;
+  error?: {
+    message: string;
+    error: string;
+  };
+  data?: {
+    message: string;
+    data: paymentResObj[];
+  };
+}
+
+interface paymentResObj {
+  id: string;
+  payment_id: string;
+  sender: string;
+  receiver: string;
+  dao: string;
+  amount: string;
+  currency: string;
+  task_id: string;
+  transaction_hash: string;
+  initiated_at: string;
+  completed_at: string | null;
+  created_at: string;
+  updated_at: string | null;
+  payment_type: string;
+  created_by: string;
+  status: string;
+}

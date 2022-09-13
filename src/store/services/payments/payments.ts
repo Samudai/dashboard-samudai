@@ -1,0 +1,48 @@
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import {
+  IChainListResponse,
+  addPaymentsRequest,
+  addPaymentsResponse,
+  addProviderRequest,
+  addProviderResponse,
+  getPaymentBYDaoResponse,
+  providerResponse,
+} from './model';
+
+export const paymentsApi = createApi({
+  reducerPath: 'paymentsApi',
+  baseQuery: fetchBaseQuery({ baseUrl: 'https://dev-gcn.samudai.xyz/' }),
+  endpoints: (builder) => ({
+    getProvider: builder.query<providerResponse, string>({
+      query: (id) => `/api/provider/get/dao/${id}`,
+    }),
+    getChainList: builder.query<IChainListResponse, void>({
+      query: () => `/api/chain/list`,
+    }),
+    getPaymentByDao: builder.query<getPaymentBYDaoResponse, string>({
+      query: (id) => `/api/payment/get/dao/${id}`,
+    }),
+    addProvider: builder.mutation<addProviderResponse, addProviderRequest>({
+      query: (body) => ({
+        url: `/api/provider/create`,
+        method: 'POST',
+        body,
+      }),
+    }),
+    addPayments: builder.mutation<addPaymentsResponse, addPaymentsRequest>({
+      query: (body) => ({
+        url: `/api/payment/add`,
+        method: 'POST',
+        body,
+      }),
+    }),
+  }),
+});
+
+export const {
+  useGetProviderQuery,
+  useGetChainListQuery,
+  useAddProviderMutation,
+  useGetPaymentByDaoQuery,
+  useAddPaymentsMutation,
+} = paymentsApi;
