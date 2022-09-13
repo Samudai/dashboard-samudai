@@ -8,7 +8,7 @@ import { IProject, ITask } from 'utils/types/Project';
 type UpdateItemType = {
   project_id: string;
   task: ITask;
-}
+};
 
 export interface ProjectsSliceState {
   data: IProject[];
@@ -24,19 +24,22 @@ export const projectsSlice = createSlice({
   name: 'projects',
   initialState,
   reducers: {
-    updateItem: (state: ProjectsSliceState, { payload }: PayloadAction<UpdateItemType>) => {
-      state.data = state.data.map(project => {
-        if(project.id === payload.project_id) {
-          project.tasks = project.tasks.map(task => {
-            if(task.id === payload.task.id) {
+    updateItem: (
+      state: ProjectsSliceState,
+      { payload }: PayloadAction<UpdateItemType>
+    ) => {
+      state.data = state.data.map((project) => {
+        if (project.id === payload.project_id) {
+          project.tasks = project.tasks.map((task) => {
+            if (task.id === payload.task.id) {
               return payload.task;
             }
             return task;
-          })
+          });
         }
         return project;
-      })
-    }
+      });
+    },
   },
   extraReducers: (builder) => {
     builder.addCase(fetchProjects.pending, (state) => {

@@ -1,6 +1,8 @@
 import { NavLink, useParams } from 'react-router-dom';
 import routes from 'root/router/routes';
 import { replaceParam } from 'root/router/utils';
+import React, { useEffect } from 'react';
+import { selectActiveDao } from 'store/features/common/slice';
 import { selectProjectById } from 'store/features/projects/slice';
 import { useTypedSelector } from 'hooks/useStore';
 import Board from 'components/Board/Board';
@@ -10,10 +12,16 @@ import RouteHeader from 'ui/RouteHeader/RouteHeader';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import 'styles/pages/projects-board.scss';
+import './ProjectsBoard.scss';
 
 const ProjectsBoard = () => {
   const { id } = useParams();
   const project = useTypedSelector(selectProjectById(id || ''));
+  const activeDAO = useTypedSelector(selectActiveDao);
+
+  useEffect(() => {
+    console.log('Dao Changed to', activeDAO);
+  }, [activeDAO]);
 
   return (
     <div className="page-pb">
