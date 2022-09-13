@@ -3,45 +3,93 @@ import FormSelect from '../ProjectImport/elements/FormSelect';
 import Popup from '../components/Popup/Popup';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
+import { ProjectEnums } from '@samudai_xyz/gateway-consumer-types';
 import dayjs from 'dayjs';
+import { IUser } from 'types/User';
+import { selectActiveDao } from 'store/features/common/slice';
+import { addSingleProject } from 'store/features/projects/projectSlice';
+import { useAddProjectsByMemberMutation } from 'store/services/projects/totalProjects';
 import useInput from 'hooks/useInput';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import AddPeople from 'components/@popups/components/elements/AddPeople';
+import Button from 'ui/@buttons/Button/Button';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Input from 'ui/@form/Input/Input';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import CalendarIcon from 'ui/SVG/CalendarIcon';
 import styles from './ProjectCreate.module.scss';
-import Button from 'ui/@buttons/Button/Button';
-import AddPeople from 'components/@popups/components/elements/AddPeople';
-import { IUser } from 'types/User';
 
 interface ProjectCreateProps {}
-
-const departments = ['Department1', 'Department2', 'Department3', 'Department4'];
+const departments = [
+  { id: 'd7679fb2-c73f-4c76-b3cd-7b33e7f8c48b', name: 'tech' },
+  { id: 'd607c3f0-543a-486e-9917-e06a3b145136', name: 'design' },
+];
+interface dep {
+  id: string;
+  name: string;
+}
 
 const ProjectCreate: React.FC<ProjectCreateProps> = () => {
   const [title, setTitle] = useInput('');
   const [deadline, setDeadline] = useState(dayjs().add(1, 'M'));
   const [bounty, setBounty] = useInput('');
-  const [department, setDepartment] = useState(departments[0]);
+  const [department, setDepartment] = useState<string>('');
   const [text, setText] = useInput<HTMLTextAreaElement>('');
   const [link, setLink] = useInput('');
   const [isOpen, setOpen] = useState(false);
   const [contributors, setContributors] = useState<IUser[]>([]);
   const [leads, setLeads] = useState<IUser[]>([]);
+  const dispatch = useTypedDispatch();
+  const activeDAO = useTypedSelector(selectActiveDao);
+
+  const [addProjectApi] = useAddProjectsByMemberMutation();
+
+  const handleAddProject = () => {
+    addProjectApi({
+      project: {
+        // startDate: deadline.toDate(), //TODO: timestamp without timeZone
+        // endDate: deadline.toDate(),
+        title,
+        department: departments.find((dep) => dep.name === department)?.id || '',
+        github_repos: [link],
+        poc_member_id: leads[0].id,
+        visibility: isOpen
+          ? ProjectEnums.Visibility.PUBLIC
+          : ProjectEnums.Visibility.PRIVATE,
+        created_by: 'cd40455c-ac28-4cca-9519-459c3e10ccd8', //TODO: get from userId
+        link_id: activeDAO,
+        description: text,
+        type: ProjectEnums.ProjectType.DAO,
+        default: false,
+      },
+    })
+      .unwrap() //TODO: add back to reducer
+      .then((res) => {
+        console.log(res.data);
+        dispatch(addSingleProject(res.data));
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
 
   const handleAddContributor = (user: IUser) => {
     setContributors([...contributors, user]);
   };
 
   const handleAddLead = (user: IUser) => {
-    setLeads([...leads, user]);
+    setLeads([user]);
   };
 
   return (
     <Popup className={styles.root}>
       <PopupTitle
         icon="/img/icons/line-star.png"
-        title={<>Create <strong>New</strong> Project on Samudai</>}
+        title={
+          <>
+            Create <strong>New</strong> Project on Samudai
+          </>
+        }
       />
 
       <Input
@@ -71,8 +119,8 @@ const ProjectCreate: React.FC<ProjectCreateProps> = () => {
           />
         </li>
         <li className={styles.colRight}>
-          <AddPeople 
-            title='Assign to a contributor'
+          <AddPeople
+            title="Assign to a contributor"
             users={contributors}
             onAddUser={handleAddContributor}
           />
@@ -91,8 +139,8 @@ const ProjectCreate: React.FC<ProjectCreateProps> = () => {
           />
         </li>
         <li className={styles.colRight}>
-          <AddPeople 
-            title='Rewiever/Project Lead'
+          <AddPeople
+            title="Rewiever/Project Lead"
             users={leads}
             onAddUser={handleAddLead}
           />
@@ -102,7 +150,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = () => {
       <PopupSubtitle className={styles.subtitle} text="Department" />
       <FormSelect
         active={department}
-        items={departments.filter((d) => d !== department)}
+        items={departments.map((a) => a.name)}
         onClick={(item) => setDepartment(item)}
       />
 
@@ -138,7 +186,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = () => {
         </li>
       </ul>
 
-      <Button color="orange" className={styles.submit}>
+      <Button color="orange" className={styles.submit} onClick={handleAddProject}>
         <span>Create Project</span>
       </Button>
     </Popup>

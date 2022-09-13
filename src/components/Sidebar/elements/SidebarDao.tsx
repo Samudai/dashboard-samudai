@@ -16,10 +16,10 @@ const SidebarDao: React.FC = () => {
   useEffect(() => {
     dispatch(
       changeActiveDao({
-        activeDao: activeDAO.name,
+        activeDao: '' + activeDAO.id,
       })
     );
-  }, [activeDAO.name, dispatch]);
+  }, [activeDAO.id, dispatch]);
 
   const handleToggleSelect = () => {
     setActiveSelect(!activeSelect);

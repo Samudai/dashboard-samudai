@@ -1,19 +1,19 @@
 export const mockup_daos: DAOType[] = [
   {
-    id: 1,
-    name: "DAO1"
+    id: '0d80173a-ed93-402b-9ef1-b46241b52520',
+    name: 'ANON_TEST_SERVER',
   },
   {
-    id: 2,
-    name: "DAO2"
+    id: 'b9bcb1d3-4adf-43c1-b71d-114b3896e4de',
+    name: 'SAMUDAI_TEST_SERVER',
   },
-  {
-    id: 3,
-    name: "DAO3"
-  }
+  // {
+  //   id: 3,
+  //   name: 'DAO3',
+  // },
 ];
 
 export type DAOType = {
-  id: number;
+  id: string;
   name: string;
-}
+};

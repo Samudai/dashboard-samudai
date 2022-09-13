@@ -1,18 +1,25 @@
-import { useTypedSelector } from 'hooks/useStore';
-import { selectProjectById } from 'store/features/projects/slice';
-import RouteHeader from 'ui/RouteHeader/RouteHeader';
-import Button from 'ui/@buttons/Button/Button';
-import PlusIcon from 'ui/SVG/PlusIcon';
-import Header from 'components/Header/Header';
-import Board from 'components/Board/Board';
+import React, { useEffect } from 'react';
 import { NavLink, useParams } from 'react-router-dom';
 import routes from 'root/router/routes';
+import { selectActiveDao } from 'store/features/common/slice';
+import { selectProjectById } from 'store/features/projects/slice';
+import { useTypedSelector } from 'hooks/useStore';
+import Board from 'components/Board/Board';
+import Header from 'components/Header/Header';
+import Button from 'ui/@buttons/Button/Button';
+import RouteHeader from 'ui/RouteHeader/RouteHeader';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
+import PlusIcon from 'ui/SVG/PlusIcon';
 import './ProjectsBoard.scss';
 
 const ProjectsBoard = () => {
   const { id } = useParams();
-  const project = useTypedSelector(selectProjectById(id || ""));
+  const project = useTypedSelector(selectProjectById(id || ''));
+  const activeDAO = useTypedSelector(selectActiveDao);
+
+  useEffect(() => {
+    console.log('Dao Changed to', activeDAO);
+  }, [activeDAO]);
 
   return (
     <div className="page-pb">
@@ -43,7 +50,9 @@ const ProjectsBoard = () => {
             </Button>
           </div>
         </div>
-        <div className="container page-pb__body">{project && <Board project={project} />}</div>
+        <div className="container page-pb__body">
+          {project && <Board project={project} />}
+        </div>
       </div>
     </div>
   );
