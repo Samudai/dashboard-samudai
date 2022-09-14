@@ -1,9 +1,12 @@
+import { useNavigate } from 'react-router-dom';
 import Modal from '../Modal/Modal';
+import { replaceParam } from 'router/utils';
 import { ConnectList, ControlButton, ModalTitle } from '../elements';
 import { ConnectWalletProps } from '../types';
 import './ConnectWallet.scss';
 
 const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal }) => {
+  const navigate = useNavigate();
   return (
     <Modal>
       <ModalTitle icon="/img/icons/wallet.png" title="Connect Wallet" />
@@ -13,7 +16,9 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal }) => {
           className="connect-wallet__connects-item"
           icon="/img/tokens/eth.svg"
           title="Ethereum"
-          onClick={() => {}}
+          onClick={() => {
+            navigate('/dashboard/1');
+          }}
         />
         <ConnectList.Item
           className="connect-wallet__connects-item"
