@@ -33,7 +33,7 @@ const SignUp: React.FC = () => {
   };
   const onNextModal = (modal: SignUpModals) => {
     setModal(modal);
-  }
+  };
 
   return (
     <div className="sign-up">
@@ -42,9 +42,7 @@ const SignUp: React.FC = () => {
           <div className="sign-up__modal">
             {getActiveModal(
               SignUpModals.ConnectWallet,
-              <ConnectWallet
-                onNextModal={() => onNextModal(SignUpModals.StartAs)}
-              />
+              <ConnectWallet onNextModal={() => onNextModal(SignUpModals.StartAs)} />
             )}
             {getActiveModal(
               SignUpModals.StartAs,
@@ -56,9 +54,7 @@ const SignUp: React.FC = () => {
             )}
             {getActiveModal(
               SignUpModals.ConnectApps,
-              <ConnectApps
-                onNextModal={() => onNextModal(SignUpModals.ProfileSetup)}
-              />
+              <ConnectApps onNextModal={() => onNextModal(SignUpModals.ProfileSetup)} />
             )}
             {getActiveModal(
               SignUpModals.ProfileSetup,
@@ -68,10 +64,7 @@ const SignUp: React.FC = () => {
                 onNextModal={() => onNextModal(SignUpModals.Complete)}
               />
             )}
-            {getActiveModal(
-              SignUpModals.Complete,
-              <Complete />
-            )}
+            {getActiveModal(SignUpModals.Complete, <Complete />)}
           </div>
         </CSSTransition>
       </SwitchTransition>
