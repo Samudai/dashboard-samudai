@@ -41,9 +41,7 @@ const PaymentsHistory: React.FC = () => {
   };
 
   useEffect(() => {
-    if (isSuccess) {
-      setPaymentsRes(paymentsData?.data?.data || []);
-    }
+    setPaymentsRes(paymentsData?.data?.data || []);
   }, [paymentsData, isSuccess, activeDao]);
   const payments = paymentsRes?.filter((item) => item.status === paymentTab);
   return (

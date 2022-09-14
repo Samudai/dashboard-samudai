@@ -25,18 +25,22 @@ const Payments: React.FC = (props) => {
   const fetchProviderAndWallets = useCallback(() => {
     const wallets: Provider[] = [];
     const providers: Provider[] = [];
-    if (activeDao) {
-      if (isSuccess && data?.data?.data) {
-        if (data?.data?.data.length === 0) return;
-        data?.data?.data.forEach((item) => {
-          item.provider_type === 'wallet' ? wallets.push(item) : providers.push(item);
-        });
+
+    if (isSuccess && data?.data?.data) {
+      if (data?.data?.data.length === 0) {
+        dispatch(addWallet(wallets));
+        dispatch(addProvider(providers));
+        return;
       }
+      data?.data?.data.forEach((item) => {
+        item.provider_type === 'wallet' ? wallets.push(item) : providers.push(item);
+      });
     }
+
     dispatch(addWallet(wallets));
     dispatch(addProvider(providers));
     dispatch(addChainList(chainList?.data || []));
-  }, [activeDao, data, dispatch, isSuccess, chainList]);
+  }, [data, dispatch, isSuccess, chainList]);
 
   useEffect(() => {
     fetchProviderAndWallets();
