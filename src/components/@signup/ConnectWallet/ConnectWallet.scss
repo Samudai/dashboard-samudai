@@ -16,7 +16,7 @@
   background: $clr-black-main;
 
   &::before {
-    display: none;;
+    display: none;
   }
 
   + .connect-wallet__connects-item {
@@ -24,7 +24,7 @@
   }
 
   .connect-list-item__btn {
-    display: none;
+    display: block;
   }
 
   .connect-list-item__title {
