@@ -13,7 +13,7 @@ module.exports = {
       'hooks': includePath('hooks'),
       'pages': includePath('pages'),
       'styles': includePath('scss'),
-      'store': includePath('store'), 
+      'store': includePath('store'),
       'ui': includePath('UI'),
       'types': includePath('@types'),
       'utils': includePath('utils'),
