@@ -1,12 +1,25 @@
 import { PayloadAction } from '@reduxjs/toolkit';
+import { ethers } from 'ethers';
 import { CommonSliceState } from './state';
 
 const reducers = {
   changeActiveDao: (
     state: CommonSliceState,
-    { payload }: PayloadAction<CommonSliceState>
+    { payload }: PayloadAction<{ activeDao: string }>
   ) => {
     state.activeDao = payload.activeDao;
+  },
+  changeProvider: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ provider: ethers.providers.Web3Provider }>
+  ) => {
+    state.provider = payload.provider;
+  },
+  changeAccount: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ account: string }>
+  ) => {
+    state.account = payload.account;
   },
 };
 

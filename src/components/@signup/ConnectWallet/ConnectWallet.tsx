@@ -1,26 +1,33 @@
 import { useState } from 'react';
+import { useCookies } from 'react-cookie';
 import { useNavigate } from 'react-router-dom';
 import Modal from '../Modal/Modal';
 import { Siwe } from '@samudai_xyz/web3-sdk';
 import { ethers } from 'ethers';
+import { changeAccount, changeProvider } from 'store/features/common/slice';
+import { useTypedDispatch } from 'hooks/useStore';
 import { ConnectList, ControlButton, ModalTitle } from '../elements';
 import { ConnectWalletProps } from '../types';
 import './ConnectWallet.scss';
 
 const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal }) => {
+  const dispatch = useTypedDispatch();
   const [domain, setDomain] = useState<string>(window.location.host);
-  const [provider, setProvider] = useState<ethers.providers.Web3Provider | null>(null);
+  const [cookies, setCookie] = useCookies(['walletSignature']);
 
   const navigate = useNavigate();
   const ConnectWalletHandler = async () => {
-    const provider: ethers.providers.Web3Provider = new ethers.providers.Web3Provider(
+    const providerObj: ethers.providers.Web3Provider = new ethers.providers.Web3Provider(
       window.ethereum
     );
-    const accounts = await provider.send('eth_requestAccounts', []);
-    setProvider(provider);
-    const siwe = new Siwe(provider);
+    const accounts = await providerObj.send('eth_requestAccounts', []);
+    const siwe = new Siwe(providerObj);
     const result = await siwe.walletSignIn(domain);
-    console.log('result', result);
+    dispatch(changeProvider({ provider: providerObj }));
+    dispatch(changeAccount({ account: accounts[0] }));
+    let expiry = new Date();
+    expiry.setTime(expiry.getTime() + 2 * 24 * 60 * 60 * 1000);
+    setCookie('walletSignature', result.signature, { path: '/', expires: expiry });
   };
   return (
     <Modal>
