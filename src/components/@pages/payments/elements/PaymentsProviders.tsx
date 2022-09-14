@@ -3,8 +3,10 @@ import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types/payment
 import { IPaymentProvider } from 'root/@types/Payments';
 import { mockup_providers } from 'root/mockup/payments';
 import { selectActiveDao } from 'store/features/common/slice';
-import { providerList } from 'store/features/payments/paymentsSlice';
-import { addProvider as addProviderDispatch } from 'store/features/payments/paymentsSlice';
+import {
+  addProvider as addProviderDispatch,
+  providerList,
+} from 'store/features/payments/paymentsSlice';
 import {
   useAddProviderMutation,
   useGetProviderQuery,
