@@ -20,7 +20,7 @@ import './Payments.scss';
 const Payments: React.FC = (props) => {
   const activeDao = useTypedSelector(selectActiveDao);
   const dispatch = useTypedDispatch();
-  const { data, isSuccess, refetch } = useGetProviderQuery(activeDao);
+  const { data, isSuccess } = useGetProviderQuery(activeDao);
   const { data: chainList, isSuccess: isChainListSuccess } = useGetChainListQuery();
   const fetchProviderAndWallets = useCallback(() => {
     const wallets: Provider[] = [];
@@ -39,7 +39,6 @@ const Payments: React.FC = (props) => {
   }, [activeDao, data, dispatch, isSuccess, chainList]);
 
   useEffect(() => {
-    refetch();
     fetchProviderAndWallets();
   }, [activeDao, fetchProviderAndWallets]);
 

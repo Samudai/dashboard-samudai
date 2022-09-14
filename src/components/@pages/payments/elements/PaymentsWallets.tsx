@@ -43,9 +43,7 @@ const PaymentsWallets: React.FC = () => {
       default: wallets.length === 0,
     };
     console.log({ provider: payload });
-    addProviderApi({ provider: payload })
-      .unwrap()
-      .then(() => refetch());
+    addProviderApi({ provider: payload }).unwrap();
     // setData([...data, wallet]);
   };
 

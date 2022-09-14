@@ -12,15 +12,18 @@ import {
 export const paymentsApi = createApi({
   reducerPath: 'paymentsApi',
   baseQuery: fetchBaseQuery({ baseUrl: 'https://dev-gcn.samudai.xyz/' }),
+  tagTypes: ['Payments', 'Provider'],
   endpoints: (builder) => ({
     getProvider: builder.query<providerResponse, string>({
       query: (id) => `/api/provider/get/dao/${id}`,
+      providesTags: ['Provider'],
     }),
     getChainList: builder.query<IChainListResponse, void>({
       query: () => `/api/chain/list`,
     }),
     getPaymentByDao: builder.query<getPaymentBYDaoResponse, string>({
       query: (id) => `/api/payment/get/dao/${id}`,
+      providesTags: ['Payments'],
     }),
     addProvider: builder.mutation<addProviderResponse, addProviderRequest>({
       query: (body) => ({
@@ -28,6 +31,7 @@ export const paymentsApi = createApi({
         method: 'POST',
         body,
       }),
+      invalidatesTags: ['Provider'],
     }),
     addPayments: builder.mutation<addPaymentsResponse, addPaymentsRequest>({
       query: (body) => ({
@@ -35,6 +39,7 @@ export const paymentsApi = createApi({
         method: 'POST',
         body,
       }),
+      invalidatesTags: ['Payments'],
     }),
   }),
 });
