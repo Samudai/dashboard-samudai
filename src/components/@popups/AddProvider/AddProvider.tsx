@@ -5,6 +5,7 @@ import { IPaymentProvider } from 'utils/types/Payments';
 import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types/payment/types';
 import clsx from 'clsx';
 import { mockup_providers } from 'root/mockup/payments';
+import { selectActiveDao } from 'store/features/common/slice';
 import { chainList, providerList } from 'store/features/payments/paymentsSlice';
 import useInput from 'hooks/useInput';
 import { useTypedSelector } from 'hooks/useStore';
@@ -14,74 +15,15 @@ import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import Select from 'ui/@form/Select/Select';
 import MarkIcon from 'ui/SVG/MarkIcon';
+import {
+  GnosisChainValues,
+  IChainList,
+  IProviderList,
+  ParcelChainValues,
+  providerValues,
+} from './constants';
 import './AddProvider.scss';
 
-const ChainValues = [
-  {
-    id: 9,
-    network: 'EVM',
-    name: 'Rinkeby',
-    chain_id: 4,
-    type: 'testnet',
-    currency: 'RIN',
-  },
-  {
-    id: 10,
-    network: 'EVM',
-    name: 'Ethereum',
-    chain_id: 1,
-    type: 'mainnet',
-    currency: 'ETH',
-  },
-  {
-    id: 11,
-    network: 'EVM',
-    name: 'Ropsten',
-    chain_id: 3,
-    type: 'testnet',
-    currency: 'ROP',
-  },
-  {
-    id: 12,
-    network: 'EVM',
-    name: 'Kovan',
-    chain_id: 42,
-    type: 'testnet',
-    currency: 'KOV',
-  },
-  {
-    id: 13,
-    network: 'EVM',
-    name: 'Polygon',
-    chain_id: 137,
-    type: 'mainnet',
-    currency: 'MATIC',
-  },
-  {
-    id: 14,
-    network: 'EVM',
-    name: 'Polygon-Mumbai',
-    chain_id: 80001,
-    type: 'testnet',
-    currency: 'MATIC',
-  },
-  {
-    id: 15,
-    network: 'SOLANA',
-    name: 'Solana',
-    chain_id: 20,
-    type: 'mainnet',
-    currency: 'SOL',
-  },
-  {
-    id: 16,
-    network: 'SOLANA',
-    name: 'Solana-Testnet',
-    chain_id: 22,
-    type: 'testnet',
-    currency: 'SOL',
-  },
-];
 export interface AddProviderProps {
   onClose?: () => void;
   onSubmit?: (provider: {
@@ -90,28 +32,12 @@ export interface AddProviderProps {
     address: string;
   }) => void;
 }
-interface IChainList {
-  id: number;
-  network: string;
-  name: string;
-  chain_id: number;
-  type: string;
-  currency: string;
-}
-
-interface IProviderList {
-  id: number;
-  name: string;
-}
-const providerValues = [
-  { id: 1, name: 'Gnosis' },
-  { id: 2, name: 'Parcel' },
-];
 
 const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
   // const ChainValues = useTypedSelector(chainList);
+  // const activeData = useTypedSelector(selectActiveDao);
   const [provider, setProvider] = useState<IProviderList>(providerValues[0]);
-  const [chain, setChain] = useState<IChainList>(ChainValues[0]);
+  const [chain, setChain] = useState<IChainList>(GnosisChainValues[0]);
   const [complete, setComplete] = useState<boolean>(false);
   const [address, setAddress, addressValue] = useInput('');
 
@@ -134,9 +60,9 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
       setComplete(true);
     }
   };
-  useEffect(() => {
-    setChain(ChainValues[0]);
-  }, []); //TODO add ChainValues
+  // useEffect(() => {
+  //   setChain(ChainValues[0]);
+  // }, [activeData]); //TODO add ChainValues
 
   return (
     <React.Fragment>
@@ -170,7 +96,10 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
 
             <ChainSelect
               active={chain}
-              providers={ChainValues.filter((i) => i.id !== chain.id)}
+              providers={(provider.name === 'gnosis'
+                ? GnosisChainValues
+                : ParcelChainValues
+              ).filter((i) => i.id !== chain.id)}
               onClickProvider={handleChangeChain}
               className="add-payments__select"
             />

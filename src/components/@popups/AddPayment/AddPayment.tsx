@@ -16,20 +16,13 @@ import ProviderSelect from 'components/payments/elements/ProviderSelect';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import Complete from 'ui/Complete/Complete';
+import { IProviderList, providerValues } from './constants';
 import styles from './AddPayment.module.scss';
 
 interface AddPaymentProps {
   onClose?: () => void;
   onSubmit?: (data: addPaymentsRequest) => void;
 }
-interface IProviderList {
-  id: number;
-  name: string;
-}
-const providerValues = [
-  { id: 1, name: 'Gnosis' },
-  { id: 2, name: 'Parcel' },
-];
 
 const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
   const activeDao = useTypedSelector(selectActiveDao);

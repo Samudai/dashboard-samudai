@@ -4,7 +4,10 @@ import PopupTitle from '../components/PopupTitle/PopupTitle';
 import { IPaymentWallet } from 'utils/types/Payments';
 import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types/payment/types';
 import { mockup_wallets } from 'root/mockup/payments';
+import { selectActiveDao } from 'store/features/common/slice';
+import { chainList, providerList } from 'store/features/payments/paymentsSlice';
 import useInput from 'hooks/useInput';
+import { useTypedSelector } from 'hooks/useStore';
 import WalletSelect from 'components/payments/elements/WalletSelect';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
@@ -98,6 +101,7 @@ interface IChainList {
 
 const AddWallet: React.FC<AddWalletProps> = ({ onSubmit, onClose }) => {
   // const ChainValues = useTypedSelector(chainList);
+  const activeData = useTypedSelector(selectActiveDao);
   const [wallet, setWallet] = useState<IChainList>(ChainValues[0]);
   const [complete, setComplete] = useState<boolean>(false);
   const [address, setAddress, addressValue] = useInput('');
@@ -123,7 +127,7 @@ const AddWallet: React.FC<AddWalletProps> = ({ onSubmit, onClose }) => {
 
   useEffect(() => {
     setChain(ChainValues[0]);
-  }, []); //TODO add ChainValues
+  }, [activeData]); //TODO add ChainValues
 
   return (
     <React.Fragment>
