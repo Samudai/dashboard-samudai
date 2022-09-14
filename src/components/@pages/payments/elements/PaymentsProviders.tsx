@@ -28,7 +28,6 @@ const PaymentsProviders: React.FC = () => {
     providers.filter((item) => item.default === true)[0];
   const [main, setMain] = useState<Provider>({} as Provider);
   const [data, setData] = useState<Provider[]>([]);
-  const { refetch } = useGetProviderQuery(activeDao);
 
   const handleAddProvider = (provider: {
     provider_type: string;
@@ -41,9 +40,7 @@ const PaymentsProviders: React.FC = () => {
       created_by: 'cd40455c-ac28-4cca-9519-459c3e10ccd8',
       default: providers.length === 0,
     };
-    addProviderApi({ provider: payload })
-      .unwrap()
-      .then(() => refetch());
+    addProviderApi({ provider: payload }).unwrap();
     // dispatch(providerList(res));
     // setData([...data, provider]);
   };
