@@ -38,7 +38,7 @@ const ChainSelect: React.FC<ProviderSelectProps> = ({
               alt="provider"
               className={styles.icon}
             />
-            <p className={styles.name}>{active.currency}</p>
+            <p className={styles.name}>{active.name}</p>
           </div>
         </Select.Button>
         <Select.List className={styles.list}>
@@ -54,7 +54,7 @@ const ChainSelect: React.FC<ProviderSelectProps> = ({
                   alt="provider"
                   className={styles.icon}
                 />
-                <p className={styles.name}>{provider.currency}</p>
+                <p className={styles.name}>{provider.name}</p>
               </div>
             </Select.Item>
           ))}
