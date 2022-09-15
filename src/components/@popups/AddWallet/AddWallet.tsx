@@ -87,6 +87,7 @@ export interface AddWalletProps {
     provider_type: string;
     chain_id: number;
     address: string;
+    name: string;
   }) => void;
 }
 
@@ -105,6 +106,7 @@ const AddWallet: React.FC<AddWalletProps> = ({ onSubmit, onClose }) => {
   const [wallet, setWallet] = useState<IChainList>(ChainValues[0]);
   const [complete, setComplete] = useState<boolean>(false);
   const [address, setAddress, addressValue] = useInput('');
+  const [name, setName, nameValue] = useInput('');
   const [chain, setChain] = useState<IChainList>(ChainValues[0]);
 
   const handleChangeProvider = (wallet: IChainList) => {
@@ -120,6 +122,7 @@ const AddWallet: React.FC<AddWalletProps> = ({ onSubmit, onClose }) => {
         address: addressValue,
         provider_type: 'wallet',
         chain_id: chain.chain_id,
+        name: nameValue,
       });
       setComplete(true);
     }
@@ -148,6 +151,17 @@ const AddWallet: React.FC<AddWalletProps> = ({ onSubmit, onClose }) => {
               active={chain}
               wallets={ChainValues.filter((item) => item.id !== chain.id)}
               onClickWallet={handleChangeProvider}
+            />
+            <Input
+              className="add-payments__address"
+              value={name}
+              title="Name"
+              inputProps={{
+                placeholder: 'Type the name of the Wallet...',
+                name: 'address',
+                onChange: setName,
+                autoComplete: 'off',
+              }}
             />
             <Input
               className="add-payments__address"

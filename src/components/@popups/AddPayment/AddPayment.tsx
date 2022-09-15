@@ -1,14 +1,25 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Popup from '../components/Popup/Popup';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
+import { Auth } from '@samudai_xyz/gateway-consumer-types';
 import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types/payment/types';
+import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
+import axios from 'axios';
 import clsx from 'clsx';
 import { IPayment, IPaymentCurrency, IPaymentProvider } from 'utils/types/Payments';
-import { mockup_currencies, mockup_providers } from 'root/mockup/payments';
-import { selectActiveDao } from 'store/features/common/slice';
+import { ethers } from 'ethers';
+import {
+  selectAccount,
+  selectActiveDao,
+  selectProvider,
+} from 'store/features/common/slice';
 import { providerList } from 'store/features/payments/paymentsSlice';
 import { addPaymentsRequest } from 'store/services/payments/model';
+import {
+  useGetParcelBalanceMutation,
+  useGetProviderQuery,
+} from 'store/services/payments/payments';
 import useInput from 'hooks/useInput';
 import { useTypedSelector } from 'hooks/useStore';
 import CurrencySelect from 'components/payments/elements/CurrencySelect';
@@ -16,6 +27,7 @@ import ProviderSelect from 'components/payments/elements/ProviderSelect';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import Complete from 'ui/Complete/Complete';
+import { parcelSign } from 'utils/parcelUtils';
 import { IProviderList, providerValues } from './constants';
 import styles from './AddPayment.module.scss';
 
@@ -25,27 +37,157 @@ interface AddPaymentProps {
 }
 
 const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
+  const providerEth = useTypedSelector(selectProvider);
   const activeDao = useTypedSelector(selectActiveDao);
+  const account = useTypedSelector(selectAccount);
+  const [getParcelBalance] = useGetParcelBalanceMutation();
+  const { data: ProviderData } = useGetProviderQuery(activeDao);
+  let safeParcel: IProviderList[] = [];
+  let safeGnosis: IProviderList[] = [];
+  ProviderData?.data?.data.forEach((item) => {
+    if (item.provider_type === 'gnosis') {
+      safeGnosis.push({
+        id: Number(item.id),
+        name: item.address,
+        chain_id: item.chain_id,
+      });
+    } else {
+      safeParcel.push({
+        id: Number(item.id),
+        name: item.address,
+        chain_id: item.chain_id,
+      });
+    }
+  });
+
   const [provider, setProvider] = useState<IProviderList>(providerValues[0]);
-  const [currency, setCurrency] = useState<IPaymentCurrency>(mockup_currencies[0]);
+  const [safeParcelData, setSafeParcelData] = useState<IProviderList>(safeParcel[0]);
+  const [safeGnosisData, setSafeGnosisData] = useState<IProviderList>(safeGnosis[0]);
+  const [currency, setCurrency] = useState<IPaymentCurrency>({} as IPaymentCurrency);
+  const [currencyList, setCurrencyList] = useState<IPaymentCurrency[]>(
+    [] as IPaymentCurrency[]
+  );
   const [complete, setComplete] = useState<boolean>(false);
   const [receiver, setReceiver] = useInput('');
   const [address, setAddress] = useInput('');
   const [bounty, setBounty] = useInput('');
+  const [sdkVale, setSdkValue] = useState<Gnosis | null>(null);
+  // const [balance, setBalance] = useState<>('');
+  useEffect(() => {
+    const getCurrency = async () => {
+      setCurrency({} as IPaymentCurrency);
+      setCurrencyList([] as IPaymentCurrency[]);
+      let value;
+      let currencyVal: IPaymentCurrency[] = [];
+      if (provider.name === 'gnosis') {
+        if (!!providerEth && !!safeGnosisData.chain_id) {
+          value = new Gnosis(providerEth, safeGnosisData.chain_id);
+          const res = (await value.getSafeBalance(
+            safeGnosisData.name
+          )) as GnosisTypes.SafeBalanceUsdResponse[];
+          if (res.length > 0) {
+            res.forEach((item: GnosisTypes.SafeBalanceUsdResponse) => {
+              currencyVal.push({
+                currency: !!item.token ? item.token.name : 'ETH',
+                balance: item.balance,
+                token_address: item.tokenAddress,
+              });
+            });
+            setCurrency(currencyVal[0]);
+            setCurrencyList(currencyVal);
+          }
+        }
+      } else {
+        if (!!safeParcelData.chain_id) {
+          setCurrency({} as IPaymentCurrency);
+          setCurrencyList([] as IPaymentCurrency[]);
+          const auth: Auth = await parcelSign(providerEth!);
+          const payload = {
+            auth,
+            chainId: safeParcelData.chain_id,
+            safeAddress: safeParcelData.name,
+          };
+          getParcelBalance(payload)
+            .unwrap()
+            .then((res) => {
+              if (
+                (res?.data?.balances as GnosisTypes.SafeBalanceUsdResponse[]).length > 0
+              ) {
+                res.data?.balances.forEach((item: GnosisTypes.SafeBalanceUsdResponse) => {
+                  currencyVal.push({
+                    currency: !!item.token ? item.token.name : 'ETH',
+                    balance: item.balance,
+                    token_address: item.tokenAddress,
+                  });
+                });
+                setCurrency(currencyVal[0]);
+                setCurrencyList(currencyVal);
+              }
+            });
+        }
+      }
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+      if (value) setSdkValue(value);
+    };
+    getCurrency();
+  }, [
+    getParcelBalance,
+    provider.name,
+    providerEth,
+    safeGnosisData.chain_id,
+    safeGnosisData.name,
+    safeParcelData.chain_id,
+    safeParcelData.name,
+  ]);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (onSubmit) {
+    let transaction_hash: GnosisTypes.SafeTransactionResponse =
+      {} as GnosisTypes.SafeTransactionResponse;
+    let proposalId = '';
+    if (onSubmit && !!receiver && !!address && !!bounty && !!currency) {
+      if (provider.name === 'gnosis') {
+        transaction_hash = (await (sdkVale as Gnosis).createSingleGnosisTx(
+          address,
+          ethers.utils.parseEther(bounty).toString(),
+          safeGnosisData.name,
+          account!
+        )) as GnosisTypes.SafeTransactionResponse;
+      } else {
+        const auth: Auth = await parcelSign(providerEth!);
+        const res = await axios.post('https://dev-gcn.samudai.xyz/api/parcel/create', {
+          auth,
+          chainId: safeParcelData.chain_id,
+          safeAddress: safeParcelData.name,
+          txData: {
+            proposalName: 'samudaiTransaction',
+            description: 'Transaction from samudai',
+            disbursement: [
+              {
+                token_address: currency.token_address,
+                amount: bounty,
+                address: receiver,
+                tag_name: 'payout',
+                category: 'Bounty',
+                comment: 'Bounty from Samudai',
+                amount_type: 'TOKEN',
+                referenceLink: '',
+              },
+            ],
+          },
+        });
+        proposalId = res.data.data.result.proposalId;
+      }
       const date = new Date().toISOString();
       onSubmit({
         payment: {
-          sender: '0x484f744e6AEF1152CFfd03177962b23dE488c58D',
-          receiver: address,
+          sender: provider.name === 'gnosis' ? safeGnosisData.name : safeParcelData.name,
+          receiver: 'cd40455c-ac28-4cca-9519-459c3e10ccd8' || address, //TODO fetch UUID of receive from backend
           currency: currency.currency,
           amount: bounty,
           dao: activeDao,
-          task_id: 'cd40455c-ac28-4cca-9519-459c3e10ccd8',
-          transaction_hash: '',
+          transaction_hash:
+            provider.name === 'gnosis' ? transaction_hash.safeTxHash : proposalId,
           payment_type: provider.name,
           initiated_at: date,
           created_by: 'cd40455c-ac28-4cca-9519-459c3e10ccd8',
@@ -58,6 +200,12 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
 
   const handleSelectProvider = (provider: IProviderList) => {
     setProvider(provider);
+  };
+  const handleSafeParcelProvider = (safe: IProviderList) => {
+    setSafeParcelData(safe);
+  };
+  const handleSafeGnosisProvider = (safe: IProviderList) => {
+    setSafeGnosisData(safe);
   };
 
   const handleSelectCurrency = (currency: IPaymentCurrency) => {
@@ -89,6 +237,26 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
               onClickProvider={handleSelectProvider}
               className={styles.provider}
             />
+            <PopupSubtitle
+              text="Select a Safe Address"
+              className={styles.providerTitle}
+            />
+            {provider.name === 'gnosis' && (
+              <ProviderSelect
+                active={safeGnosisData}
+                providers={safeGnosis.filter((i) => i.id !== safeGnosisData.id)}
+                onClickProvider={handleSafeGnosisProvider}
+                className={styles.provider}
+              />
+            )}
+            {provider.name === 'parcel' && (
+              <ProviderSelect
+                active={safeParcelData}
+                providers={safeParcel.filter((i) => i.id !== safeParcelData.id)}
+                onClickProvider={handleSafeParcelProvider}
+                className={styles.provider}
+              />
+            )}
             <Input
               value={receiver}
               className={styles.input}
@@ -116,7 +284,9 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                 <CurrencySelect
                   className={styles.currency}
                   active={currency}
-                  currencies={mockup_currencies.filter((c) => c.id !== currency.id)}
+                  currencies={currencyList.filter(
+                    (c) => c.currency !== currency.currency
+                  )}
                   onClickCurrency={handleSelectCurrency}
                 />
               </div>

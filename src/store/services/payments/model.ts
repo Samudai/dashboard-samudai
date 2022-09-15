@@ -1,4 +1,6 @@
+import { Auth, TxData } from '@samudai_xyz/gateway-consumer-types';
 import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types/payment/types';
+import { GnosisTypes } from '@samudai_xyz/web3-sdk';
 
 export interface providerResponse {
   message: string;
@@ -38,6 +40,7 @@ export interface addProviderRequest {
     created_by: string;
     chain_id: number;
     default: boolean;
+    name: string;
   };
 }
 
@@ -98,7 +101,7 @@ export interface addPaymentsRequest {
     dao: string;
     amount: string;
     currency: string;
-    task_id: string;
+    task_id?: string;
     transaction_hash: string;
     payment_type: string;
     initiated_at: string;
@@ -136,4 +139,43 @@ interface paymentResObj {
   payment_type: string;
   created_by: string;
   status: string;
+}
+
+export interface parcelBalanceRequest {
+  auth: Auth;
+  chainId: number;
+  safeAddress: string;
+}
+
+export interface parcelBalanceResponse {
+  message: string;
+  error?: {
+    message: string;
+    error: string;
+  };
+  data?: {
+    balances: GnosisTypes.SafeBalanceUsdResponse[];
+    count: number;
+  };
+}
+
+export interface createParcelTransactionRequest {
+  auth: Auth;
+  chainId: number;
+  safeAddress: string;
+  txData: TxData;
+}
+
+export interface createParcelTransactionResponse {
+  message: string;
+  error?: {
+    message: string;
+    error: string;
+  };
+  data?: {
+    result: {
+      status: string;
+      proposalId: string;
+    };
+  };
 }

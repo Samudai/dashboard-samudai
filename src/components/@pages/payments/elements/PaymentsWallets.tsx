@@ -35,6 +35,7 @@ const PaymentsWallets: React.FC = () => {
     provider_type: string;
     chain_id: number;
     address: string;
+    name: string;
   }) => {
     const payload = {
       ...wallet,
