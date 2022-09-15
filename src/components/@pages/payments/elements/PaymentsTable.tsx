@@ -1,15 +1,17 @@
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import clsx from 'clsx';
 import { IPayment } from 'root/@types/Payments';
+import { daoPaymentObject } from 'store/services/payments/model';
 import PaymentsTableItem from './PaymentsTableItem';
 import '../styles/PaymentsTable.scss';
 
 interface PaymentsTableProps {
   className?: string;
-  data: IPayment[];
+  data?: daoPaymentObject[];
+  upcoming: boolean;
 }
 
-const PaymentsTable: React.FC<PaymentsTableProps> = ({ data, className }) => {
+const PaymentsTable: React.FC<PaymentsTableProps> = ({ data, className, upcoming }) => {
   return (
     <div className={clsx('payments-table', className)}>
       <div className="payments-table__row payments-table__row_title">
@@ -27,10 +29,10 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({ data, className }) => {
       </div>
       <TransitionGroup className="payments-table__items" component="ul">
         {data
-          .sort((a, b) => +b.id - +a.id)
+          ?.sort((a, b) => +b.id - +a.id)
           .map((item) => (
             <CSSTransition key={item.id} timeout={500} classNames="table-item">
-              <PaymentsTableItem {...item} />
+              <PaymentsTableItem {...item} upcoming={upcoming} />
             </CSSTransition>
           ))}
       </TransitionGroup>
