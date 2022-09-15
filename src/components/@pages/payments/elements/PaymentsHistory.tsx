@@ -27,7 +27,7 @@ const PaymentsHistory: React.FC = () => {
   const activeDao = useTypedSelector(selectActiveDao);
   const providerEth = useTypedSelector(selectProvider);
   const [addPaymentTrigger] = useAddPaymentsMutation();
-  const { data: paymentsData, isSuccess } = useGetPaymentByDaoQuery(activeDao);
+  const { data: paymentsData, isSuccess, refetch } = useGetPaymentByDaoQuery(activeDao);
   const [paymentsRes, setPaymentsRes] = useState<daoPaymentObject[]>(
     paymentsData?.data?.data || []
   );
@@ -36,13 +36,10 @@ const PaymentsHistory: React.FC = () => {
 
   const handleAddPayment = (payment: addPaymentsRequest) => {
     addPaymentTrigger(payment);
-    // .unwrap()
-    // .then(() => {
-    // });
-    // setData([...data, payment]);
   };
 
   useEffect(() => {
+    refetch();
     setPaymentsRes(paymentsData?.data?.data || []);
   }, [paymentsData, isSuccess, activeDao, providerEth]);
   const payments = paymentsRes?.filter((item) => item.status === paymentTab);

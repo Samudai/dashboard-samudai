@@ -1,4 +1,4 @@
-import { Auth, TxData } from '@samudai_xyz/gateway-consumer-types';
+import { Auth, PaymentEnums, TxData } from '@samudai_xyz/gateway-consumer-types';
 import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types/payment/types';
 import { GnosisTypes } from '@samudai_xyz/web3-sdk';
 
@@ -107,6 +107,7 @@ export interface addPaymentsRequest {
     initiated_at: string;
     created_by: string;
     status: string;
+    chain_id: number;
   };
 }
 
@@ -178,4 +179,20 @@ export interface createParcelTransactionResponse {
       proposalId: string;
     };
   };
+}
+
+export interface updatePaymentStatusRequest {
+  paymentId: string;
+  completedAt: string;
+  updatedAt: string;
+  status: PaymentEnums.PaymentStatus;
+}
+
+export interface updatePaymentStatusResponse {
+  message: string;
+  error?: {
+    message: string;
+    error: string;
+  };
+  data?: any;
 }
