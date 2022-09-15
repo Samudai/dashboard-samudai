@@ -66,10 +66,7 @@ const Routing = () => {
       <Route path={routes.jobs} element={<TemporaryRoute title="Jobs Board" />} />
       <Route path={routes.team} element={<TemporaryRoute title="Team" />} />
       {!user && <Route path={routes.login} element={<Login />} />}
-      <Route
-        path="*"
-        element={<Navigate to={replaceParam(routes.dashboard, 'id', '1')} />}
-      />
+      <Route path="*" element={<Navigate to={routes.signUp} />} />
     </Routes>
   );
 };

@@ -32,7 +32,6 @@
       "types/*": ["./@types/*"]
     }
   },
-  "exclude": [
-    "./src/components/@deprecated"
-  ]
+  "exclude": ["./src/components/@deprecated"],
+  "extends": "./tsconfig.paths.json"
 }

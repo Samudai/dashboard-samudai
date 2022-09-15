@@ -61,6 +61,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = () => {
         description: text,
         type: ProjectEnums.ProjectType.DAO,
         default: false,
+        project_id: '',
       },
     })
       .unwrap() //TODO: add back to reducer

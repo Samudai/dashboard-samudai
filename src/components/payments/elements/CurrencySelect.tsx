@@ -1,4 +1,6 @@
+import { useEffect } from 'react';
 import clsx from 'clsx';
+import { ethers } from 'ethers';
 import { IPaymentCurrency } from 'root/@types/Payments';
 import Select from 'ui/@form/Select/Select';
 import styles from '../styles/CurrencySelect.module.scss';
@@ -20,13 +22,18 @@ const CurrencySelect: React.FC<CurrencySelectProps> = ({
     <Select className={clsx(styles.root, className)} closeClickItem closeClickOuside>
       <Select.Button className={styles.btn} arrow>
         <div className={styles.content}>
-          <p className={styles.name}>{active.currency}</p>
+          <p className={styles.name}>
+            {active.currency}
+            {!!active.currency
+              ? ` (${ethers.utils.formatEther(active.balance).toString().slice(0, 6)}) `
+              : ''}
+          </p>
         </div>
       </Select.Button>
       <Select.List className={styles.list}>
         {currencies.map((cur) => (
           <Select.Item
-            key={cur.id}
+            key={cur.currency}
             className={styles.item}
             onClick={() => onClickCurrency(cur)}
           >

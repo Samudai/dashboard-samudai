@@ -1,18 +1,82 @@
+import { useEffect, useState } from 'react';
+import { PaymentEnums } from '@samudai_xyz/gateway-consumer-types';
+import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
 import { IPayment } from 'root/@types/Payments';
+import { selectProvider } from 'store/features/common/slice';
+import { daoPaymentObject } from 'store/services/payments/model';
+import { useUpdatePaymentStatusMutation } from 'store/services/payments/payments';
+import { useTypedSelector } from 'hooks/useStore';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 
-const PaymentsTableItem: React.FC<IPayment> = ({
+interface ownProps {
+  upcoming: boolean;
+}
+
+const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
+  upcoming,
+  id,
+  payment_id,
+  sender,
+  receiver,
+  dao,
   amount,
   currency,
+  task_id,
+  transaction_hash,
+  initiated_at,
+  completed_at,
   created_at,
-  provider,
+  updated_at,
+  payment_type,
+  created_by,
   status,
-  user,
 }) => {
   const objDate = dayjs(created_at);
+  const [sdkVale, setSdkVale] = useState<Gnosis | null>(null);
+  const providerEth = useTypedSelector(selectProvider);
+  const [pay, setPay] = useState<'confirm' | 'pay' | 'pending' | ''>('');
+  const [updatePaymentStatus] = useUpdatePaymentStatusMutation();
+
+  const handlePayOnClick = async () => {
+    if (pay === 'confirm') {
+      const res = await sdkVale?.confirmTransaction(transaction_hash, sender);
+      console.log(res);
+    } else if (pay === 'pay') {
+      try {
+        await sdkVale?.executeTransaction(transaction_hash, sender);
+        updatePaymentStatus({
+          paymentId: payment_id,
+          status: PaymentEnums.PaymentStatus.PAID,
+          completedAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+        });
+      } catch (err) {
+        console.error('Payment Failed', err);
+      }
+    }
+  };
+
+  useEffect(() => {
+    if (payment_type === 'gnosis') {
+      const sdk = new Gnosis(providerEth!, 5);
+      setSdkVale(sdk);
+      sdk?.isTransactionExecutable(transaction_hash, sender).then((res) => {
+        const { isConfirmation, isOwner, isExecutable } =
+          res as GnosisTypes.SafeExecutionStatus;
+        console.log(res);
+        if (!isConfirmation && isOwner && !isExecutable) {
+          setPay('pending');
+        } else if (isConfirmation && isOwner && !isExecutable) {
+          setPay('confirm');
+        } else if (!isConfirmation && isOwner && isExecutable) {
+          setPay('pay');
+        }
+      });
+    }
+  }, [payment_type, providerEth, sender]);
 
   return (
     <li className="payments-table__row">
@@ -23,9 +87,9 @@ const PaymentsTableItem: React.FC<IPayment> = ({
         <div className="payments-table__col payments-table__col_type">
           <div className="payments-table__type">
             <div className="payments-table__type-icon">
-              <img src={provider.icon} alt="icon" />
+              <img src={'/img/providers/gnosis.svg'} alt="icon" />
             </div>
-            <p className="payments-table__type-name">{provider.name}</p>
+            <p className="payments-table__type-name">{payment_type}</p>
           </div>
         </div>
         <div className="payments-table__col payments-table__col_date">
@@ -37,20 +101,26 @@ const PaymentsTableItem: React.FC<IPayment> = ({
           </p>
         </div>
         <div className="payments-table__col payments-table__col_amount">
-          <span>{amount.toFixed(2)}</span>
+          <span>{Number(amount).toFixed(2)}</span>
         </div>
         <div className="payments-table__col payments-table__col_currency">
-          <span>{currency.currency}</span>
+          <span>{currency}</span>
         </div>
         <div className="payments-table__col payments-table__col_approved">
           <div className="payments-table__user">
-            <span className="payments-table__user-name">{user.name}</span>
-            <span className="payments-table__user-id">@{user.id}</span>
+            <span className="payments-table__user-name">{sender.slice(0, 6)}</span>
+            <span className="payments-table__user-id">@{created_by.slice(0, 6)}</span>
           </div>
         </div>
         <div className="payments-table__col payments-table__col_status">
           <div className={clsx('payments-table__status', `--${status}`)}>
-            <span className="payments-table__status-label">{status}</span>
+            <span
+              className="payments-table__status-label"
+              style={{ cursor: pay === 'pay' || 'confirm' ? 'pointer' : '' }}
+              onClick={handlePayOnClick}
+            >
+              {upcoming ? pay : status}
+            </span>
             <SettingsDropdown className="payments-table__settings">
               <SettingsDropdown.Item className="payments-table__settings-item">
                 <span>Delete Payment</span>
