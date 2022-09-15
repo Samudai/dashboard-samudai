@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { ReactElement, useEffect, useRef } from 'react';
 import ReactDOM from 'react-dom';
 import { CSSTransition } from 'react-transition-group';
 import Popup from '../Popup/Popup';
@@ -12,6 +12,7 @@ interface PopupBoxProps {
   popupClassName?: string;
   active: boolean;
   children: React.ReactNode;
+  containerId?: string;
   onClose?: () => void;
 }
 
@@ -20,6 +21,7 @@ const PopupBox: React.FC<PopupBoxProps> = ({
   children,
   className,
   popupClassName,
+  containerId,
   onClose,
 }) => {
   const dispatch = useTypedDispatch();
@@ -50,13 +52,12 @@ const PopupBox: React.FC<PopupBoxProps> = ({
         <div
           className={clsx('popup-box__scrollable', popupClassName || 'popup-box__fade')}
           onMouseDown={handleClickWrapper}
+          data-popup-scrollable
         >
           {React.Children.map(children, (child) => {
             if (React.isValidElement(child)) {
               if (child.type !== Popup) return child;
-              return React.cloneElement(child, {
-                onClose,
-              });
+              return React.cloneElement(child as ReactElement<any>, { onClose });
             }
             return null;
           })}
@@ -64,7 +65,7 @@ const PopupBox: React.FC<PopupBoxProps> = ({
       </div>
     </CSSTransition>
   );
-  const container = document.getElementById('app');
+  const container = document.getElementById(containerId || 'app');
 
   return container ? ReactDOM.createPortal(Children, container) : null;
 };

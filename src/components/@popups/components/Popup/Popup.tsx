@@ -6,7 +6,7 @@ import './Popup.scss';
 interface PopupProps {
   className?: string;
   children: React.ReactNode;
-  onClose?: () => void;
+  onClose?: (() => void) | null;
   header?: () => JSX.Element;
 }
 

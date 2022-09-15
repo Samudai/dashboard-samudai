@@ -49,7 +49,7 @@ const SetupSkillsInput: React.FC<SetupSkillsInputType> = ({
   const handleChangeValue = (e: React.ChangeEvent<HTMLInputElement>) => {
     let value = e.target.value;
     setValue(value);
-    if(value.trim() && !activeSelect) {
+    if (value.trim() && !activeSelect) {
       setActiveSelect(true);
     }
   };
@@ -69,7 +69,7 @@ const SetupSkillsInput: React.FC<SetupSkillsInputType> = ({
   };
 
   useEffect(() => {
-    if(skills.length === 0 && !value.trim()) {
+    if (skills.length === 0 && !value.trim()) {
       setActiveSelect(false);
     }
   }, [skills]);
@@ -83,11 +83,9 @@ const SetupSkillsInput: React.FC<SetupSkillsInputType> = ({
       <Input
         className="profile-setup__input"
         value={value}
-        inputProps={{
-          placeholder: 'Input skill',
-          onChange: handleChangeValue,
-          onClick: handleShowSelect,
-        }}
+        placeholder="Input skill"
+        onChange={handleChangeValue}
+        onClick={handleShowSelect}
       />
       <Select.List
         className="profile-setup__select"

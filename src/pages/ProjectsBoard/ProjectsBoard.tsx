@@ -11,6 +11,7 @@ import RouteHeader from 'ui/RouteHeader/RouteHeader';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import './ProjectsBoard.scss';
+import { replaceParam } from 'root/router/utils';
 
 const ProjectsBoard = () => {
   const { id } = useParams();
@@ -30,7 +31,7 @@ const ProjectsBoard = () => {
             <div className="page-pb__header-icon">
               <img src={project?.icon} alt="icon" />
             </div>
-            <NavLink to={routes.projectsTotal} className="page-pb__back">
+            <NavLink to={replaceParam(routes.project, 'id', id || "")} className="page-pb__back">
               <div className="page-pb__back-icon">
                 <ArrowLeftIcon />
               </div>

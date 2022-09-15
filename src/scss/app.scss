@@ -4,9 +4,11 @@
 .app {
   max-width: 100%;
   width: 100%;
+  position: relative;
 }
 .app-container {
   display: flex;
+  position: relative;
 
   &.sidebar-active {
     .app-content {

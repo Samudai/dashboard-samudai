@@ -7,13 +7,13 @@ import clsx from 'clsx';
 import useInput from 'hooks/useInput';
 import Button from 'ui/@buttons/Button/Button';
 import CloseButton from 'ui/@buttons/Close/Close';
+import Input from 'ui/@form/Input/Input';
+import Select from 'ui/@form/Select/Select';
+import TextArea from 'ui/@form/TextArea/TextArea';
 import Highlighter from 'ui/Highlighter/Highlighter';
 import CalendarIcon from 'ui/SVG/CalendarIcon';
 import ClockIcon from 'ui/SVG/ClockIcon';
 import Magnifier from 'ui/SVG/Magnifier';
-import Input from 'ui/@form/Input/Input';
-import Select from 'ui/@form/Select/Select';
-import TextArea from 'ui/@form/TextArea/TextArea';
 import { PopupShowProps } from '../types';
 import tempUsers, { EventUserData } from './data';
 import styles from './EventCreate.module.scss';
@@ -74,10 +74,8 @@ const EventCreate: React.FC<PopupShowProps> = ({ active, onClose }) => {
             <Input
               className={styles.input}
               value={title}
-              inputProps={{
-                placeholder: 'Event Title',
-                onChange: setTitle,
-              }}
+              placeholder="Event Title"
+              onChange={setTitle}
             />
           </div>
 
@@ -103,11 +101,9 @@ const EventCreate: React.FC<PopupShowProps> = ({ active, onClose }) => {
                     <ClockIcon />
                   </button>
                 }
-                inputProps={{
-                  placeholder: 'Time',
-                  onChange: setTime,
-                  disabled: true,
-                }}
+                placeholder="Time"
+                onChange={setTime}
+                disabled
               />
             </div>
             <div className={styles.col}>
@@ -120,11 +116,9 @@ const EventCreate: React.FC<PopupShowProps> = ({ active, onClose }) => {
                     <CalendarIcon />
                   </button>
                 }
-                inputProps={{
-                  placeholder: 'Date',
-                  onChange: setDate,
-                  disabled: true,
-                }}
+                placeholder="Date"
+                onChange={setDate}
+                disabled
               />
             </div>
           </div>
@@ -134,10 +128,8 @@ const EventCreate: React.FC<PopupShowProps> = ({ active, onClose }) => {
             <Input
               className={styles.input}
               value={location}
-              inputProps={{
-                placeholder: 'Location...',
-                onChange: setLocation,
-              }}
+              placeholder="Location..."
+              onChange={setLocation}
             />
           </div>
 
@@ -146,10 +138,8 @@ const EventCreate: React.FC<PopupShowProps> = ({ active, onClose }) => {
             <Input
               className={styles.input}
               value={link}
-              inputProps={{
-                placeholder: 'Insert Link',
-                onChange: setLink,
-              }}
+              placeholder="Insert Link"
+              onChange={setLink}
             />
           </div>
 
@@ -160,12 +150,10 @@ const EventCreate: React.FC<PopupShowProps> = ({ active, onClose }) => {
                 className={styles.input}
                 value={member}
                 icon={<Magnifier className={styles.magnifier} />}
-                inputProps={{
-                  placeholder: 'Invite members',
-                  onChange: setMember,
-                  onFocus: handleOpenSelect,
-                  onBlur: handleCloseSelect,
-                }}
+                placeholder="Invite members"
+                onChange={setMember}
+                onFocus={handleOpenSelect}
+                onBlur={handleCloseSelect}
               />
               <Select.List
                 className={styles.select}

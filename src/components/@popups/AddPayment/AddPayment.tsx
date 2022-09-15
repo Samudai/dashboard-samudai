@@ -264,18 +264,14 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
             <Input
               value={receiver}
               className={styles.input}
-              inputProps={{
-                placeholder: 'Receiver Name',
-                onChange: setReceiver,
-              }}
+              placeholder="Receiver Name"
+              onChange={setReceiver}
             />
             <Input
               value={address}
               className={styles.input}
-              inputProps={{
-                placeholder: 'Address of the recipient',
-                onChange: setAddress,
-              }}
+              placeholder="Address of the recipient"
+              onChange={setAddress}
             />
             <div className={styles.row}>
               <div className={styles.col}>
@@ -283,10 +279,8 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                 <Input
                   value={bounty}
                   className={styles.mInput}
-                  inputProps={{
-                    placeholder: '$amount',
-                    onChange: setBounty,
-                  }}
+                  placeholder="$amount"
+                  onChange={setBounty}
                 />
               </div>
               <div className={styles.col}>

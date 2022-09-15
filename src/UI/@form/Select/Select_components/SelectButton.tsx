@@ -24,6 +24,7 @@ const SelectButton: React.FC<SelectButtonProps> = ({
             <path
               d="M12.2807 0.966797L7.93404 5.31346C7.4207 5.8268 6.5807 5.8268 6.06737 5.31346L1.7207 0.966797"
               className="svg-stroke"
+              data-stroke
               strokeWidth="1.5"
               strokeMiterlimit="10"
               strokeLinecap="round"

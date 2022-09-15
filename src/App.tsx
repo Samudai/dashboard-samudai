@@ -36,7 +36,9 @@ const App = () => {
   }, [user]);
 
   return (
-    <div className={clsx('app-container', sidebarActive && 'sidebar-active')}>
+    <div
+      className={clsx('app-container', sidebarActive && 'sidebar-active')}
+    >
       <div
         className={clsx('app-sidebar-extended', {
           active: extendedSidebarActive,
@@ -47,7 +49,7 @@ const App = () => {
       <div className="app-sidebar">
         <Sidebar onToggle={onToggle} mini />
       </div>
-      <div className="app-content">
+      <div className="app-content" id="app-content">
         <Suspense fallback={<>LOADING</>}>
           <Routing />
         </Suspense>

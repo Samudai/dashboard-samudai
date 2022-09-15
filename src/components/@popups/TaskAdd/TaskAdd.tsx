@@ -1,20 +1,18 @@
-import dayjs from 'dayjs';
-import useInput from 'hooks/useInput';
 import { useState } from 'react';
+import Popup from '../components/Popup/Popup';
+import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
+import PopupTitle from '../components/PopupTitle/PopupTitle';
+import AddPeople from '../components/elements/AddPeople';
+import dayjs from 'dayjs';
 import { IUser } from 'types/User';
+import useInput from 'hooks/useInput';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import CalendarIcon from 'ui/SVG/CalendarIcon';
-import AddPeople from '../components/elements/AddPeople';
-import Popup from '../components/Popup/Popup';
-import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
-import PopupTitle from '../components/PopupTitle/PopupTitle';
 import styles from './TaskAdd.module.scss';
 
-interface TaskAddProps {
-
-}
+interface TaskAddProps {}
 
 const TaskAdd: React.FC<TaskAddProps> = () => {
   const [name, setName] = useInput('');
@@ -26,26 +24,28 @@ const TaskAdd: React.FC<TaskAddProps> = () => {
 
   const handleAddUser = (user: IUser) => {
     setContributors([...contributors, user]);
-  }
+  };
 
   return (
     <Popup className={styles.root}>
-      <PopupTitle 
-        icon='/img/icons/write.png'
-        title={<>Add <strong>New</strong> Task</>}
+      <PopupTitle
+        icon="/img/icons/write.png"
+        title={
+          <>
+            Add <strong>New</strong> Task
+          </>
+        }
       />
-      <Input 
+      <Input
         className={styles.firstInput}
         value={name}
-        inputProps={{
-          placeholder: "Task Name",
-          onChange: setName
-        }}
+        placeholder="Task Name"
+        onChange={setName}
       />
       <ul className={styles.row} data-row-first>
         <li className={styles.colLeft}>
-          <Input 
-            title='Deadline'
+          <Input
+            title="Deadline"
             className={styles.deadline}
             value={deadline.format('DD MMM YYYY')}
             controls={
@@ -53,14 +53,12 @@ const TaskAdd: React.FC<TaskAddProps> = () => {
                 <CalendarIcon />
               </button>
             }
-            inputProps={{
-              disabled: true
-            }}
+            disabled
           />
         </li>
         <li className={styles.colRight}>
-          <AddPeople 
-            title='Add Contributors'
+          <AddPeople
+            title="Add Contributors"
             className={styles.contributors}
             users={contributors}
             onAddUser={handleAddUser}
@@ -68,21 +66,19 @@ const TaskAdd: React.FC<TaskAddProps> = () => {
         </li>
       </ul>
       <PopupSubtitle className={styles.subtitle} text="Description" />
-      <TextArea 
-        placeholder='Task description'
+      <TextArea
+        placeholder="Task description"
         className={styles.description}
         value={description}
         onChange={setDescription}
       />
       <ul className={styles.row} data-row-second>
         <li className={styles.col}>
-          <Input 
-            title='Bounty/Payout'
+          <Input
+            title="Bounty/Payout"
             value={bounty}
-            inputProps={{
-              placeholder: "$amount",
-              onChange: setBounty
-            }}
+            placeholder="$amount"
+            onChange={setBounty}
           />
         </li>
         <li className={styles.col}>
@@ -90,13 +86,11 @@ const TaskAdd: React.FC<TaskAddProps> = () => {
             <img src="/img/socials/github.svg" alt="github" />
             <span>Github Branch Link</span>
           </p>
-          <Input 
+          <Input
             value={link}
             className={styles.link}
-            inputProps={{
-              placeholder: "Type link",
-              onChange: setLink
-            }}
+            placeholder="Type link"
+            onChange={setLink}
           />
         </li>
       </ul>
@@ -105,6 +99,6 @@ const TaskAdd: React.FC<TaskAddProps> = () => {
       </Button>
     </Popup>
   );
-}
+};
 
 export default TaskAdd;

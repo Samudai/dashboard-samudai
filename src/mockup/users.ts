@@ -1,4 +1,4 @@
-import { IUser, Roles } from 'types/User';
+import { IUser, Roles, UserRating } from 'types/User';
 
 export const mockup_users: IUser[] = [
   {
@@ -7,7 +7,7 @@ export const mockup_users: IUser[] = [
     fullname: "Alex Alorem",
     location: 'San Francisco, California',
     avatar: '/mockup/img/header-avatar.png',
-    rating: 'A+',
+    rating: UserRating.A,
     education: 'Stanford University',
     languages: ['English', 'Spanish'],
     about:
@@ -41,7 +41,7 @@ export const mockup_users: IUser[] = [
     fullname: "Alena Williams",
     location: 'San Francisco, California',
     avatar: '/mockup/img/user-1.png',
-    rating: 'C+',
+    rating: UserRating.C,
     education: 'Stanford University',
     languages: ['English', 'Spanish'],
     about:
@@ -75,7 +75,7 @@ export const mockup_users: IUser[] = [
     fullname: "Phylp Marvin",
     location: 'San Francisco, California',
     avatar: '/mockup/img/user-2.png',
-    rating: 'C+',
+    rating: UserRating.C,
     education: 'Stanford University',
     languages: ['English', 'Spanish'],
     about:
@@ -109,7 +109,7 @@ export const mockup_users: IUser[] = [
     fullname: "Phyllis Hall",
     location: 'San Francisco, California',
     avatar: '/mockup/img/user-3.png',
-    rating: 'C+',
+    rating: UserRating.C,
     education: 'Stanford University',
     languages: ['English', 'Spanish'],
     about:
@@ -143,7 +143,7 @@ export const mockup_users: IUser[] = [
     fullname: "Diana Adams",
     location: 'San Francisco, California',
     avatar: '/mockup/img/user-5.png',
-    rating: 'A+',
+    rating: UserRating.A,
     education: 'Stanford University',
     languages: ['English', 'Spanish'],
     about:
@@ -177,7 +177,7 @@ export const mockup_users: IUser[] = [
     fullname: 'John Doe',
     location: 'San Francisco, California',
     avatar: '/mockup/img/user-2.png',
-    rating: 'B+',
+    rating: UserRating.B,
     education: 'Stanford University',
     languages: ['English', 'Spanish'],
     about:
@@ -211,7 +211,7 @@ export const mockup_users: IUser[] = [
     fullname: 'Rebecca Lestlee',
     location: 'San Francisco, California',
     avatar: '/mockup/img/user-2.png',
-    rating: 'B+',
+    rating: UserRating.B,
     education: 'Stanford University',
     languages: ['English', 'Spanish'],
     about:

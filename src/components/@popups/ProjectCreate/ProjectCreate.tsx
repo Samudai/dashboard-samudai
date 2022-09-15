@@ -96,10 +96,8 @@ const ProjectCreate: React.FC<ProjectCreateProps> = () => {
       <Input
         value={title}
         className={styles.inputTitle}
-        inputProps={{
-          placeholder: 'Title of project',
-          onChange: setTitle,
-        }}
+        placeholder="Title of project"
+        onChange={setTitle}
       />
 
       <PopupSubtitle className={styles.subtitle} text="Deadline" />
@@ -107,11 +105,9 @@ const ProjectCreate: React.FC<ProjectCreateProps> = () => {
         <li className={styles.colLeft}>
           <Input
             value={deadline.format('DD MMM YYYY')}
-            inputProps={{
-              placeholder: 'Title of project',
-              onChange: setTitle,
-              disabled: true,
-            }}
+            placeholder="Title of project"
+            onChange={setTitle}
+            disabled
             controls={
               <button className={styles.inputCalendar}>
                 <CalendarIcon />
@@ -131,13 +127,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = () => {
       <PopupSubtitle className={styles.subtitle} text="Bounty/Payout" />
       <ul className={styles.row}>
         <li className={styles.colLeft}>
-          <Input
-            value={bounty}
-            inputProps={{
-              placeholder: '$amount',
-              onChange: setBounty,
-            }}
-          />
+          <Input value={bounty} placeholder="$amount" onChange={setBounty} />
         </li>
         <li className={styles.colRight}>
           <AddPeople
@@ -171,13 +161,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = () => {
       </div>
       <ul className={styles.row}>
         <li className={styles.colLeft}>
-          <Input
-            value={link}
-            inputProps={{
-              placeholder: 'Type link',
-              onChange: setLink,
-            }}
-          />
+          <Input value={link} placeholder="Type link" onChange={setLink} />
         </li>
         <li className={styles.colOpen}>
           <div className={styles.checkbox} onClick={() => setOpen(!isOpen)}>

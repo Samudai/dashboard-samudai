@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
-import Magnifier from 'ui/SVG/Magnifier';
 import Search from 'ui/@form/Input/Input';
+import Magnifier from 'ui/SVG/Magnifier';
 import Item from './Item';
 import styles from '../styles/Sidebar.module.scss';
 
@@ -42,12 +42,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         {controls}
       </header>
       {searchProps && (
-        <Search
-          value={searchProps.value}
-          inputProps={searchProps}
-          className={styles.input}
-          icon={<Magnifier />}
-        />
+        <Search {...searchProps} className={styles.input} icon={<Magnifier />} />
       )}
       <div className={styles.body}>
         <ul

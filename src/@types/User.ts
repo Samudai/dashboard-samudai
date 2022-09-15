@@ -4,7 +4,7 @@ export interface IUser {
   fullname: string;
   location: string;
   avatar: string;
-  rating: string;
+  rating: UserRating;
   education: string;
   languages: string[];
   about: string | null;
@@ -30,6 +30,12 @@ export enum Roles {
   ADMIN = "DAO Admin",
   CAPTAIN = "DAO Captain",
   CONTRIBUTOR = "Contributor",
+}
+
+export enum UserRating {
+  A = "A+",
+  B = "B+",
+  C = "C+",
 }
 export interface ISkill {
   id: number;

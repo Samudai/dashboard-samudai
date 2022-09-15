@@ -1,8 +1,8 @@
-import Select from 'ui/@form/Select/Select';
-import { services, ServiceType } from '../utils';
-import styles from '../styles/Choose.module.scss';
 import React from 'react';
 import Input from 'ui/@form/Input/Input';
+import Select from 'ui/@form/Select/Select';
+import { ServiceType, services } from '../utils';
+import styles from '../styles/Choose.module.scss';
 
 interface ChooseProps {
   link: string;
@@ -11,7 +11,12 @@ interface ChooseProps {
   onChangeService: (service: ServiceType) => void;
 }
 
-const Choose: React.FC<ChooseProps> = ({ link, service, onChangeLink, onChangeService }) => {
+const Choose: React.FC<ChooseProps> = ({
+  link,
+  service,
+  onChangeLink,
+  onChangeService,
+}) => {
   return (
     <div className={styles.root}>
       <Select className={styles.select} closeClickItem closeClickOuside>
@@ -42,15 +47,13 @@ const Choose: React.FC<ChooseProps> = ({ link, service, onChangeLink, onChangeSe
             ))}
         </Select.List>
       </Select>
-      <Input 
+      <Input
         title="Link"
         value={link}
         className={styles.input}
-        inputProps={{
-          placeholder: "Type link here...",
-          onChange: onChangeLink,
-        }}
-      />  
+        placeholder="Type link here..."
+        onChange={onChangeLink}
+      />
     </div>
   );
 };

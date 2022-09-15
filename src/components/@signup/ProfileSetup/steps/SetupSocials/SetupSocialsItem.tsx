@@ -1,5 +1,5 @@
-import clsx from 'clsx';
 import React from 'react';
+import clsx from 'clsx';
 import Input from 'ui/@form/Input/Input';
 
 interface SetupSocialsItemProps {
@@ -13,19 +13,15 @@ const SetupSocialsItem: React.FC<SetupSocialsItemProps> = ({
   icon,
   value,
   modifier,
-  onChange
+  onChange,
 }) => (
-  <div className={clsx("setup-socials__field", modifier)}>
-    <div className="setup-socials__icon">
-      {icon}
-    </div>
+  <div className={clsx('setup-socials__field', modifier)}>
+    <div className="setup-socials__icon">{icon}</div>
     <Input
       className="setup-socials__input"
       value={value}
-      inputProps={{
-        placeholder: 'Link',
-        onChange,
-      }}
+      placeholder="Link"
+      onChange={onChange}
     />
   </div>
 );

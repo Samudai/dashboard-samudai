@@ -17,7 +17,7 @@ const UserSkill: React.FC<UserSkillProps> = ({
   const firstLetter = skill.name.slice(0, 1);
   return (
     <div {...props} className={clsx('ui-user-skill', className)}>
-      <div className="ui-user-skill__container">
+      <div className="ui-user-skill__container" data-role="us-container">
         {skill.icon === null && (
           <div
             className={clsx(

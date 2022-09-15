@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { clsx } from 'clsx';
 import useInput from 'hooks/useInput';
+import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import { Steps, progressList } from '../utils';
-import styles from '../styles/Done.module.scss';
-import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
 import FormSelect from './FormSelect';
+import styles from '../styles/Done.module.scss';
 
 interface DoneProps {
   setStep: (step: Steps) => void;
@@ -25,21 +25,19 @@ const Done: React.FC<DoneProps> = ({ setStep }) => {
         title="Project Name"
         value={name}
         className={styles.input}
-        inputProps={{
-          placeholder: 'Type name',
-          onChange: setName,
-        }}
+        placeholder="Type name"
+        onChange={setName}
       />
       <PopupSubtitle text="Department" className={styles.subtitle} />
-      <FormSelect 
+      <FormSelect
         active={department}
-        items={departments.filter(d => d !== department)}
+        items={departments.filter((d) => d !== department)}
         onClick={(item) => setDepartment(item)}
       />
       <PopupSubtitle text="Incoming Status" className={styles.subtitle} />
-      <FormSelect 
+      <FormSelect
         active={status}
-        items={progressList.filter(s => s !== status)}
+        items={progressList.filter((s) => s !== status)}
         onClick={(item) => setStatus(item)}
         rounded
       />

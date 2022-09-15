@@ -3,6 +3,8 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { selectUserData } from 'store/features/user/slice';
 import useLogin from 'hooks/useLogin';
 import { useTypedSelector } from 'hooks/useStore';
+import routes from './routes';
+import { replaceParam } from './utils';
 // Subpages
 import MessagesClans from 'components/@pages/messages/elements/Clans';
 import MessagesCollaboration from 'components/@pages/messages/elements/Collaboration';
@@ -10,12 +12,10 @@ import MessagesPersonal from 'components/@pages/messages/elements/Personal';
 import NotificationMessages from 'components/@pages/notification/subpages/Messages';
 import NotificationIndex from 'components/@pages/notification/subpages/Payments';
 import NotificationReviews from 'components/@pages/notification/subpages/Reviews';
-import routes from './routes';
-import { replaceParam } from './utils';
 
 // Pages
 const Login = React.lazy(() => import('pages/Login/Login'));
-const Dashboard = React.lazy(() => import('pages/Dao/Dashboard'));
+const Dashboard = React.lazy(() => import('pages/Dashboard/Dashboard'));
 const Profile = React.lazy(() => import('pages/Profile/Profile'));
 const ProjectsBoard = React.lazy(() => import('pages/ProjectsBoard/ProjectsBoard'));
 const TotalProjects = React.lazy(() => import('pages/TotalProjects/TotalProjects'));
@@ -26,6 +26,7 @@ const Connections = React.lazy(() => import('pages/Connections/Connections'));
 const Messages = React.lazy(() => import('pages/Messages/Messages'));
 const Notifications = React.lazy(() => import('pages/Notifications/Notifications'));
 const Project = React.lazy(() => import('pages/Project/Project'));
+const Discovery = React.lazy(() => import('pages/Discovery/Discovery'));
 
 const TemporaryRoute = ({ title }: { title?: string }) => (
   <span style={{ color: '#fff' }}>{title}</span>
@@ -62,6 +63,7 @@ const Routing = () => {
         <Route path="messages" element={<NotificationMessages />} />
         <Route path="*" element={<Navigate to="" />} />
       </Route>
+      <Route path={routes.discovery} element={<Discovery />} />
       <Route path={routes.rewards} element={<TemporaryRoute title="Rewards" />} />
       <Route path={routes.jobs} element={<TemporaryRoute title="Jobs Board" />} />
       <Route path={routes.team} element={<TemporaryRoute title="Team" />} />

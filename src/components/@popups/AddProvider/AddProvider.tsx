@@ -122,12 +122,10 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
               className="add-payments__address"
               value={address}
               title="Address"
-              inputProps={{
-                placeholder: 'Type your address...',
-                name: 'address',
-                onChange: setAddress,
-                autoComplete: 'off',
-              }}
+              placeholder="Type your address..."
+              name="address"
+              onChange={setAddress}
+              autoComplete="off"
             />
             <ChainSelect
               active={chain}

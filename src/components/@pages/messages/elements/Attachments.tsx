@@ -81,10 +81,8 @@ const Attachments: React.FC<AttachmentsProps> = ({ onClickBack }) => {
             value={value}
             icon={<Magnifier />}
             className={styles.input}
-            inputProps={{
-              onChange: handleChangeValue,
-              placeholder: 'Search File',
-            }}
+            onChange={handleChangeValue}
+            placeholder='Search File'
           />
           <button className={styles.uploadBtn}>
             <img src="/img/icons/upload.svg" alt="upload" />
