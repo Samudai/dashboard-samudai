@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { CSSTransition, SwitchTransition } from 'react-transition-group';
+import axios from 'axios';
 import { toggleSidebar } from 'store/features/app/slice';
 import { useTypedDispatch } from 'hooks/useStore';
 import {
@@ -43,6 +45,31 @@ const SignUp: React.FC = () => {
     return () => {
       dispatch(toggleSidebar(true));
     };
+  }, []);
+
+  useEffect(() => {
+    const fragment = new URLSearchParams(window.location.hash.slice(1));
+    const [accessToken, tokenType] = [
+      fragment.get('access_token'),
+      fragment.get('token_type'),
+    ];
+    if (!!tokenType) {
+      axios
+        .get('https://discord.com/api/users/@me', {
+          headers: {
+            authorization: `${tokenType} ${accessToken}`,
+          },
+        })
+        .then(({ data: response }) => {
+          const { username, discriminator } = response;
+          localStorage.setItem('discord', JSON.stringify(discriminator));
+          console.log({ response, username, discriminator });
+          setModal(SignUpModals.ProfileSetup);
+        })
+        .catch((err) => {
+          console.error(err);
+        });
+    }
   }, []);
 
   return (

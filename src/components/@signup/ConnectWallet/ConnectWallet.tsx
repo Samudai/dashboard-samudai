@@ -1,10 +1,12 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import Modal from '../Modal/Modal';
 import { Siwe } from '@samudai_xyz/web3-sdk';
+import axios from 'axios';
 import { ethers } from 'ethers';
 import { changeAccount, changeProvider } from 'store/features/common/slice';
+import { useLoginMutation } from 'store/services/Login/login';
 import { useTypedDispatch } from 'hooks/useStore';
 import { ConnectList, ControlButton, ModalTitle } from '../elements';
 import { ConnectWalletProps } from '../types';
@@ -14,6 +16,7 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal }) => {
   const dispatch = useTypedDispatch();
   const [domain, setDomain] = useState<string>(window.location.host);
   const [cookies, setCookie] = useCookies(['walletSignature']);
+  const [login] = useLoginMutation();
 
   const navigate = useNavigate();
   const ConnectWalletHandler = async () => {
@@ -28,6 +31,29 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal }) => {
     let expiry = new Date();
     expiry.setTime(expiry.getTime() + 2 * 24 * 60 * 60 * 1000);
     setCookie('walletSignature', result.signature, { path: '/', expires: expiry });
+    try {
+      login({
+        walletAddress: accounts[0],
+        chainId: 10,
+        member: {
+          did: 'User did',
+        },
+      })
+        .unwrap()
+        .then((res) => {
+          if (res?.data?.data?.member?.member?.username === undefined) {
+            // navigate('/dashboard');
+            console.log('member does not exist', res?.data?.data?.member);
+          } else {
+            console.log('member exists', res?.data?.data?.member);
+          }
+        });
+      onNextModal?.();
+
+      // console.log(res);
+    } catch (err) {
+      console.error(err);
+    }
   };
   return (
     <Modal>
@@ -40,7 +66,9 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal }) => {
           title="Ethereum"
           onClick={() => {
             ConnectWalletHandler();
-            navigate('/dashboard/1');
+            // onNextModal?.();
+
+            // navigate('/dashboard/1');
           }}
         />
         <ConnectList.Item
