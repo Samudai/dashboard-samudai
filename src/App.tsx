@@ -24,9 +24,6 @@ const App = () => {
   const onToggle = () => {
     dispatch(toggleExtendedSidebar());
   };
-  // useEffect(() => {
-  //   if (account === null) navigate('/signup');
-  // }, []);
 
   useEffect(() => {
     const isShowPopup = activePopups > 0;

@@ -192,6 +192,10 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
           initiated_at: date,
           created_by: 'cd40455c-ac28-4cca-9519-459c3e10ccd8',
           status: 'pending',
+          chain_id:
+            provider.name === 'gnosis'
+              ? safeGnosisData.chain_id!
+              : safeParcelData.chain_id!,
         },
       });
       setComplete(true);

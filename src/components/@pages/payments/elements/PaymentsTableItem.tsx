@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
-import { Gnosis } from '@samudai_xyz/web3-sdk';
+import { PaymentEnums } from '@samudai_xyz/gateway-consumer-types';
+import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
 import { IPayment } from 'root/@types/Payments';
 import { selectProvider } from 'store/features/common/slice';
 import { daoPaymentObject } from 'store/services/payments/model';
+import { useUpdatePaymentStatusMutation } from 'store/services/payments/payments';
 import { useTypedSelector } from 'hooks/useStore';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
@@ -35,13 +37,43 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
   const objDate = dayjs(created_at);
   const [sdkVale, setSdkVale] = useState<Gnosis | null>(null);
   const providerEth = useTypedSelector(selectProvider);
-  const [pay, setPay] = useState<boolean>(false);
+  const [pay, setPay] = useState<'confirm' | 'pay' | 'pending' | ''>('');
+  const [updatePaymentStatus] = useUpdatePaymentStatusMutation();
+
+  const handlePayOnClick = async () => {
+    if (pay === 'confirm') {
+      const res = await sdkVale?.confirmTransaction(transaction_hash, sender);
+      console.log(res);
+    } else if (pay === 'pay') {
+      try {
+        await sdkVale?.executeTransaction(transaction_hash, sender);
+        updatePaymentStatus({
+          paymentId: payment_id,
+          status: PaymentEnums.PaymentStatus.PAID,
+          completedAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+        });
+      } catch (err) {
+        console.error('Payment Failed', err);
+      }
+    }
+  };
+
   useEffect(() => {
     if (payment_type === 'gnosis') {
       const sdk = new Gnosis(providerEth!, 5);
       setSdkVale(sdk);
-      sdk?.isTransactionOwner(sender).then((res) => {
-        console.log('res', res);
+      sdk?.isTransactionExecutable(transaction_hash, sender).then((res) => {
+        const { isConfirmation, isOwner, isExecutable } =
+          res as GnosisTypes.SafeExecutionStatus;
+        console.log(res);
+        if (!isConfirmation && isOwner && !isExecutable) {
+          setPay('pending');
+        } else if (isConfirmation && isOwner && !isExecutable) {
+          setPay('confirm');
+        } else if (!isConfirmation && isOwner && isExecutable) {
+          setPay('pay');
+        }
       });
     }
   }, [payment_type, providerEth, sender]);
@@ -82,7 +114,13 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
         </div>
         <div className="payments-table__col payments-table__col_status">
           <div className={clsx('payments-table__status', `--${status}`)}>
-            <span className="payments-table__status-label">{status}</span>
+            <span
+              className="payments-table__status-label"
+              style={{ cursor: pay === 'pay' || 'confirm' ? 'pointer' : '' }}
+              onClick={handlePayOnClick}
+            >
+              {upcoming ? pay : status}
+            </span>
             <SettingsDropdown className="payments-table__settings">
               <SettingsDropdown.Item className="payments-table__settings-item">
                 <span>Delete Payment</span>

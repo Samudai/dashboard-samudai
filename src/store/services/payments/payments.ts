@@ -11,12 +11,14 @@ import {
   parcelBalanceRequest,
   parcelBalanceResponse,
   providerResponse,
+  updatePaymentStatusRequest,
+  updatePaymentStatusResponse,
 } from './model';
 
 export const paymentsApi = createApi({
   reducerPath: 'paymentsApi',
   baseQuery: fetchBaseQuery({ baseUrl: 'https://dev-gcn.samudai.xyz/' }),
-  tagTypes: ['Payments', 'Provider', 'Create', 'Balance'],
+  tagTypes: ['Payments', 'Provider', 'Create', 'Balance', 'Update'],
   endpoints: (builder) => ({
     getProvider: builder.query<providerResponse, string>({
       query: (id) => `/api/provider/get/dao/${id}`,
@@ -45,6 +47,16 @@ export const paymentsApi = createApi({
       }),
       invalidatesTags: ['Payments'],
     }),
+    updatePaymentStatus: builder.mutation<
+      updatePaymentStatusResponse,
+      updatePaymentStatusRequest
+    >({
+      query: (body) => ({
+        url: `/api/payment/update/status`,
+        method: 'POST',
+        body,
+      }),
+    }),
     getParcelBalance: builder.mutation<parcelBalanceResponse, parcelBalanceRequest>({
       query: (body) => ({
         url: `/api/parcel/get/balance`,
@@ -63,4 +75,5 @@ export const {
   useGetPaymentByDaoQuery,
   useAddPaymentsMutation,
   useGetParcelBalanceMutation,
+  useUpdatePaymentStatusMutation,
 } = paymentsApi;
