@@ -8,9 +8,10 @@ import '../styles/PaymentsTable.scss';
 interface PaymentsTableProps {
   className?: string;
   data?: daoPaymentObject[];
+  upcoming: boolean;
 }
 
-const PaymentsTable: React.FC<PaymentsTableProps> = ({ data, className }) => {
+const PaymentsTable: React.FC<PaymentsTableProps> = ({ data, className, upcoming }) => {
   return (
     <div className={clsx('payments-table', className)}>
       <div className="payments-table__row payments-table__row_title">
@@ -31,7 +32,7 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({ data, className }) => {
           ?.sort((a, b) => +b.id - +a.id)
           .map((item) => (
             <CSSTransition key={item.id} timeout={500} classNames="table-item">
-              <PaymentsTableItem {...item} />
+              <PaymentsTableItem {...item} upcoming={upcoming} />
             </CSSTransition>
           ))}
       </TransitionGroup>

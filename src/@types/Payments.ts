@@ -13,8 +13,10 @@ export interface IPaymentWallet {
 }
 
 export interface IPaymentCurrency {
-  id: string;
+  // id: string;
   currency: string;
+  balance: string;
+  token_address: string;
 }
 
 export interface IPayment {

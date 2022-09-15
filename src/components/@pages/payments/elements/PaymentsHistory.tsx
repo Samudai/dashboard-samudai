@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
+import { Gnosis } from '@samudai_xyz/web3-sdk';
 import { IPayment } from 'root/@types/Payments';
-import { mockup_payments } from 'root/mockup/payments';
-import { selectActiveDao } from 'store/features/common/slice';
+// import { mockup_payments } from 'root/mockup/payments';
+import { selectActiveDao, selectProvider } from 'store/features/common/slice';
 import { addPaymentsRequest, daoPaymentObject } from 'store/services/payments/model';
 import {
   useAddPaymentsMutation,
@@ -18,12 +19,13 @@ import PaymentsTable from './PaymentsTable';
 import '../styles/PaymentsHistory.scss';
 
 const Tabs = {
-  'Past Transactions': 'delivered',
+  'Past Transactions': 'paid',
   'Upcoming Payments': 'pending',
 };
 
 const PaymentsHistory: React.FC = () => {
   const activeDao = useTypedSelector(selectActiveDao);
+  const providerEth = useTypedSelector(selectProvider);
   const [addPaymentTrigger] = useAddPaymentsMutation();
   const { data: paymentsData, isSuccess } = useGetPaymentByDaoQuery(activeDao);
   const [paymentsRes, setPaymentsRes] = useState<daoPaymentObject[]>(
@@ -42,7 +44,7 @@ const PaymentsHistory: React.FC = () => {
 
   useEffect(() => {
     setPaymentsRes(paymentsData?.data?.data || []);
-  }, [paymentsData, isSuccess, activeDao]);
+  }, [paymentsData, isSuccess, activeDao, providerEth]);
   const payments = paymentsRes?.filter((item) => item.status === paymentTab);
   return (
     <>
@@ -68,7 +70,11 @@ const PaymentsHistory: React.FC = () => {
             <span>New Payment</span>
           </Button>
         </header>
-        <PaymentsTable className="payments-history__table" data={payments} />
+        <PaymentsTable
+          className="payments-history__table"
+          data={payments}
+          upcoming={Tabs['Upcoming Payments'] === paymentTab}
+        />
         <PopupBox active={addPayment.active} onClose={addPayment.toggle}>
           <AddPayment onSubmit={handleAddPayment} onClose={addPayment.toggle} />
         </PopupBox>

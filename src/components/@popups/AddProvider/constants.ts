@@ -42,6 +42,14 @@ export const GnosisChainValues = [
     type: 'mainnet',
     currency: 'MATIC',
   },
+  {
+    id: 17,
+    network: 'EVM',
+    name: 'Goerli',
+    chain_id: 5,
+    type: 'testnet',
+    currency: 'GOR',
+  },
 ];
 export const ParcelChainValues = [
   {

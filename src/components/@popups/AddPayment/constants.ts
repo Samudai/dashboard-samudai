@@ -1,6 +1,7 @@
 export interface IProviderList {
   id: number;
   name: string;
+  chain_id?: number;
 }
 export const providerValues = [
   { id: 1, name: 'gnosis' },

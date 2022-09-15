@@ -1,11 +1,20 @@
+import { useEffect, useState } from 'react';
+import { Gnosis } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
 import { IPayment } from 'root/@types/Payments';
+import { selectProvider } from 'store/features/common/slice';
 import { daoPaymentObject } from 'store/services/payments/model';
+import { useTypedSelector } from 'hooks/useStore';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 
-const PaymentsTableItem: React.FC<daoPaymentObject> = ({
+interface ownProps {
+  upcoming: boolean;
+}
+
+const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
+  upcoming,
   id,
   payment_id,
   sender,
@@ -24,6 +33,18 @@ const PaymentsTableItem: React.FC<daoPaymentObject> = ({
   status,
 }) => {
   const objDate = dayjs(created_at);
+  const [sdkVale, setSdkVale] = useState<Gnosis | null>(null);
+  const providerEth = useTypedSelector(selectProvider);
+  const [pay, setPay] = useState<boolean>(false);
+  useEffect(() => {
+    if (payment_type === 'gnosis') {
+      const sdk = new Gnosis(providerEth!, 5);
+      setSdkVale(sdk);
+      sdk?.isTransactionOwner(sender).then((res) => {
+        console.log('res', res);
+      });
+    }
+  }, [payment_type, providerEth, sender]);
 
   return (
     <li className="payments-table__row">

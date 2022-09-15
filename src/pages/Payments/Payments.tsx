@@ -1,6 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types/payment/types';
-import { selectActiveDao } from 'store/features/common/slice';
+import {
+  selectAccount,
+  selectActiveDao,
+  selectProvider,
+} from 'store/features/common/slice';
 import {
   addChainList,
   addProvider,
