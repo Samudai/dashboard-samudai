@@ -9,6 +9,7 @@ import userReducer from './features/user/slice';
 import { paymentsApi } from './services/payments/payments';
 import { projectApi } from './services/projects/totalProjects';
 import { configureStore } from '@reduxjs/toolkit';
+import { loginApi } from 'store/services/Login/login';
 
 const store = configureStore({
   reducer: {
@@ -22,9 +23,14 @@ const store = configureStore({
     payments: paymentsSlice,
     [projectApi.reducerPath]: projectApi.reducer,
     [paymentsApi.reducerPath]: paymentsApi.reducer,
+    [loginApi.reducerPath]: loginApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware().concat([projectApi.middleware, paymentsApi.middleware]),
+    getDefaultMiddleware().concat([
+      projectApi.middleware,
+      paymentsApi.middleware,
+      loginApi.middleware,
+    ]),
 });
 
 export type RootState = ReturnType<typeof store.getState>;

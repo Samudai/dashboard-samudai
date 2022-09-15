@@ -111,12 +111,10 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
               className="add-payments__address"
               value={name}
               title="Name"
-              inputProps={{
-                placeholder: 'Type the name of the provider...',
-                name: 'address',
-                onChange: setName,
-                autoComplete: 'off',
-              }}
+              placeholder="Type the name of the provider..."
+              name="address"
+              onChange={setName}
+              autoComplete="off"
             />
             <Input
               className="add-payments__address"
