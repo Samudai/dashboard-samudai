@@ -9,12 +9,14 @@ interface SettingsDropdownProps {
   className?: string;
   children?: React.ReactNode;
   button?: JSX.Element;
+  onToggle?: (isActive: boolean) => void;
 }
 
 const SettingsDropdown: React.FC<SettingsDropdownProps> = ({
   button,
   className,
   children,
+  onToggle
 }) => {
   const [active, setActive] = useState<boolean>(false);
   const selectRef = useRef<HTMLDivElement>(null);
@@ -30,11 +32,13 @@ const SettingsDropdown: React.FC<SettingsDropdownProps> = ({
       !e.composedPath().includes(buttonEl)
     ) {
       setActive(false);
+      onToggle?.(false);
     }
   };
 
   const onClickButton = () => {
     setActive(!active);
+    onToggle?.(!active);
   };
 
   useEffect(() => {
@@ -48,6 +52,7 @@ const SettingsDropdown: React.FC<SettingsDropdownProps> = ({
     <div className={clsx('settings-dropdown', { '--dots': !button }, className)}>
       <button
         className="settings-dropdown__button"
+        data-role="button"
         onClick={onClickButton}
         ref={buttonRef}
       >

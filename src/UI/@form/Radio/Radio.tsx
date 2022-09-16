@@ -3,8 +3,8 @@ import './Radio.scss';
 
 interface RadioProps {
   className?: string;
-  value: any;
-  checked: boolean;
+  value?: any;
+  checked?: boolean;
   onChange?: (value: any) => void;
 }
 
@@ -22,6 +22,7 @@ const Radio: React.FC<RadioProps> = ({
   return (
     <button
       className={clsx('ui-radio', className, { checked })}
+      data-checked={checked}
       onClick={onClick}
     >
       <span></span>

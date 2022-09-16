@@ -4,7 +4,7 @@ import { IClanInfo } from 'types/Clan';
 
 type getMsgType = () => IMessage[];
 
-const getMessages:getMsgType  = () => {
+const getMessages: getMsgType  = () => {
   return [
     {
       id: '1',

@@ -9,7 +9,7 @@ type ContentProps = {
 const Content: React.FC<ContentProps> = ({ className, children }) => {
   return (
     <div className={clsx(styles.root, className)}>
-      <div className={styles.inner}>{children}</div>
+      <div className={styles.inner} data-role='content-inner'>{children}</div>
     </div>
   );
 };

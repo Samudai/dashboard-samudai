@@ -10,4 +10,5 @@ export interface BlockClasses {
   mediaClasses?: string | undefined | null;
   additionalClass?: string;
   initial?: string | undefined;
+  onChangeSize?: (classNames: string | null) => void;
 }

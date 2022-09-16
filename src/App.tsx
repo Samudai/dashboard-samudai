@@ -8,6 +8,8 @@ import { selectUserData } from 'store/features/user/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Sidebar from 'components/Sidebar/Sidebar';
 import { toggleScroll } from 'utils/use';
+// Will remove
+import * as types from '@samudai_xyz/gateway-consumer-types';
 
 // Styles in ./src/scss/app.scss
 

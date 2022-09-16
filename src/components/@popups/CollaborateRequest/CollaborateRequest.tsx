@@ -7,13 +7,13 @@ import Button from 'ui/@buttons/Button/Button';
 import DynamicInput from 'ui/@form/DynamicInput/DynamicInput';
 import Input from 'ui/@form/Input/Input';
 import TextArea from 'ui/@form/TextArea/TextArea';
-import styles from './DiscussionCreate.module.scss';
+import styles from './CollaborateRequest.module.scss';
 
-interface DiscussionCreateProps {
+interface CollaborateRequestProps {
   onSubmit?: () => void;
 }
 
-const DiscussionCreate: React.FC<DiscussionCreateProps> = ({ onSubmit }) => {
+const CollaborateRequest: React.FC<CollaborateRequestProps> = ({ onSubmit }) => {
   const [title, setTitle] = useInput('');
   const [guild, setGuild] = useInput('');
   const [text, setText] = useInput<HTMLTextAreaElement>('');
@@ -70,4 +70,4 @@ const DiscussionCreate: React.FC<DiscussionCreateProps> = ({ onSubmit }) => {
   );
 };
 
-export default DiscussionCreate;
+export default CollaborateRequest;

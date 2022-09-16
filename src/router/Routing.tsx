@@ -12,6 +12,8 @@ import MessagesPersonal from 'components/@pages/messages/elements/Personal';
 import NotificationMessages from 'components/@pages/notification/subpages/Messages';
 import NotificationIndex from 'components/@pages/notification/subpages/Payments';
 import NotificationReviews from 'components/@pages/notification/subpages/Reviews';
+import DiscussionsIndex from 'components/@pages/dicussions/view/DiscussionsIndex';
+import DiscussionsChat from 'components/@pages/dicussions/view/DiscussionsChat';
 
 // Pages
 const Login = React.lazy(() => import('pages/Login/Login'));
@@ -49,7 +51,10 @@ const Routing = () => {
       <Route path={routes.project} element={<Project />} />
       <Route path={routes.projectsBoard} element={<ProjectsBoard />} />
       <Route path={routes.payments} element={<Payments />} />
-      <Route path={routes.dicussions} element={<Discussions />} />
+      <Route path={routes.dicussions} element={<Discussions />}>
+        <Route index element={<DiscussionsIndex />} />  
+        <Route path=":id" element={<DiscussionsChat />} />  
+      </Route>
       <Route path={routes.connections} element={<Connections />} />
       <Route path={routes.messages + '/*'} element={<Messages />}>
         <Route index element={<MessagesPersonal />} />

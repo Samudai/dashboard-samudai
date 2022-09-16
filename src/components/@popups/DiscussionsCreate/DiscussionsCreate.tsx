@@ -1,0 +1,102 @@
+import { useState } from 'react';
+import Popup from '../components/Popup/Popup';
+import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
+import PopupTitle from '../components/PopupTitle/PopupTitle';
+import ParticipantsAdd from './elements/ParticipantsAdd';
+import clsx from 'clsx';
+import { DiscussionType } from 'root/@types/Discussions';
+import { IUser } from 'root/@types/User';
+import useInput from 'hooks/useInput';
+import Button from 'ui/@buttons/Button/Button';
+import Input from 'ui/@form/Input/Input';
+import Radio from 'ui/@form/Radio/Radio';
+import TextArea from 'ui/@form/TextArea/TextArea';
+import Members from 'ui/Members/Members';
+import PlusIcon from 'ui/SVG/PlusIcon';
+import styles from './DiscussionsCreate.module.scss';
+
+interface DiscussionsCreateProps {}
+
+const DiscussionsCreate: React.FC<DiscussionsCreateProps> = () => {
+  const [topic, setTopic] = useInput('');
+  const [description, setDescription] = useInput<HTMLTextAreaElement>('');
+  const [showParticipants, setShowParticipants] = useState(false);
+  const [participants, setParticipants] = useState<IUser[]>([]);
+  const [associated, setAssociated] = useState<DiscussionType>(DiscussionType.Project);
+
+  const handleToggleParticipants = (user: IUser) => {
+    if (participants.some((p) => p.id === user.id)) {
+      setParticipants(participants.filter((p) => p.id !== user.id));
+    } else {
+      setParticipants([...participants, user]);
+    }
+  };
+
+  return (
+    <Popup className={styles.root}>
+      <PopupTitle
+        icon="/img/icons/write.png"
+        title={
+          <>
+            Сreate <strong>New</strong> Discussions
+          </>
+        }
+      />
+      <Input
+        placeholder="Topic"
+        title="Topic"
+        className={styles.topic}
+        value={topic}
+        onChange={setTopic}
+      />
+      <PopupSubtitle className={styles.subtitle} text="Description" />
+      <TextArea
+        placeholder="Description"
+        value={description}
+        onChange={setDescription}
+        className={styles.description}
+      />
+      <div className={styles.row}>
+        <PopupSubtitle text="Participants" />
+        <Button
+          color="orange"
+          className={styles.addBtn}
+          onClick={setShowParticipants.bind(null, !showParticipants)}
+        >
+          <PlusIcon />
+          <span>Add</span>
+        </Button>
+      </div>
+      {showParticipants && (
+        <div className={styles.participants}>
+          <Members className={styles.members} users={participants.map((p) => p.avatar)} />
+          <ParticipantsAdd
+            participants={participants}
+            toggleParticipants={handleToggleParticipants}
+          />
+        </div>
+      )}
+      <PopupSubtitle className={styles.subtitle} text="Associated with" />
+      <ul className={styles.type}>
+        {Object.values(DiscussionType).map((type) => (
+          <li
+            className={clsx(
+              styles.typeItem,
+              type === associated && styles.typeItemActive
+            )}
+            onClick={() => setAssociated(type)}
+            key={type}
+          >
+            <Radio checked={type === associated} className={styles.typeRadio} />
+            <p className={styles.typeName}>{type}</p>
+          </li>
+        ))}
+      </ul>
+      <Button color="green" className={styles.submit}>
+        <span>Post</span>
+      </Button>
+    </Popup>
+  );
+};
+
+export default DiscussionsCreate;

@@ -5,7 +5,7 @@ import { selectDaoViewActive, togglePrivateView } from 'store/features/dao/slice
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import AddWidget from 'components/@popups/AddWidget/AddWidget';
-import DiscussionCreate from 'components/@popups/DiscussionCreate/DiscussionCreate';
+import CollaborateRequest from 'components/@popups/CollaborateRequest/CollaborateRequest';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Button from 'ui/@buttons/Button/Button';
 import RouteHeader from 'ui/RouteHeader/RouteHeader';
@@ -60,7 +60,7 @@ const DaoHead: React.FC = () => {
         </div>
       </div>
       <PopupBox active={disscussion.active} onClose={disscussion.toggle}>
-        <DiscussionCreate />
+        <CollaborateRequest />
       </PopupBox>
     </RouteHeader>
   );

@@ -11,7 +11,8 @@ type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
     | 'lavender'
     | 'gray'
     | 'white'
-    | 'black';
+    | 'black'
+    | 'transparent';
   type?: 'submit' | 'reset' | 'button';
   className?: string;
   children?: React.ReactNode;

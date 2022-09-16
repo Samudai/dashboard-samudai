@@ -1,0 +1,43 @@
+.root {
+  position: relative;
+}
+.search {
+  [data-role='input'] {
+    color: $clr-green;
+  }
+}
+.select {
+}
+.selectList {
+}
+.selectItem {
+  padding: 8px 16px;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: .1s ease-out;
+  transition-property: background, box-shadow;
+
+  &:hover,
+  &[data-active="true"] {
+    background: $clr-black;
+    box-shadow: 0px 10px 25px rgba(25, 27, 29, 0.5);
+  }
+}
+.selectContent {
+  display: flex;
+  align-items: center;
+}
+.selectImg {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+.selectName {
+  margin-left: 16px;
+  font: $font16;
+  color: $clr-gray-dark;
+
+  span {
+    color: $clr-white;
+  }
+}

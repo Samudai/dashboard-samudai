@@ -1,5 +1,5 @@
-@import 'styles/mixins.scss';
-@import 'styles/vars.scss';
+
+
 
 .root {
   width: 100%;
@@ -7,6 +7,10 @@
 
   + .root {
     margin-top: 35px;
+  }
+
+  &:first-child {
+    margin-top: auto;
   }
 
   &.rootMe {

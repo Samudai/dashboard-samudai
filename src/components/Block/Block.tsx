@@ -1,10 +1,10 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import Detail from './elements/BlockDetail';
 import DragButton from './elements/BlockDragButton';
 import Header from './elements/BlockHeader';
+import Link from './elements/BlockLink';
 import Scrollable from './elements/BlockScrollable';
 import Title from './elements/BlockTitle';
-import Link from './elements/BlockLink';
 import clsx from 'clsx';
 import { useResize } from 'hooks/useResize';
 import { getMediaClasses } from 'utils/breakpoint/getMediaClasses';
@@ -12,15 +12,23 @@ import { BlockProps } from './types';
 import './Block.scss';
 
 const Block = React.forwardRef<HTMLDivElement, BlockProps>(
-  ({ className, media, additionalClass, children, ...props }, ref) => {
+  ({ className, media, additionalClass, children, onChangeSize, ...props }, ref) => {
     const { elementRef, contentSize } = useResize<HTMLDivElement>();
-    const mediaClasses = getMediaClasses(media || {}, contentSize.width);
+    const [mediaClasses, setMediaClasses] = useState<string | null>(null);
 
     useEffect(() => {
       if (ref && typeof ref === 'object') {
         ref.current = elementRef.current;
       }
     }, [elementRef.current]);
+
+    useEffect(() => {
+      if (media) {
+        const classNames = getMediaClasses(media, contentSize.width);
+        onChangeSize?.(classNames);
+        setMediaClasses(classNames);
+      }
+    }, [contentSize]);
 
     return (
       <div
@@ -41,5 +49,5 @@ export default Object.assign(Block, {
   Detail,
   Scrollable,
   DragButton,
-  Link
+  Link,
 });
