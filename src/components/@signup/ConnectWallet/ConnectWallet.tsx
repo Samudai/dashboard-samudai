@@ -43,6 +43,10 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal }) => {
         .then((res) => {
           if (res?.data?.data?.member?.member?.username === undefined) {
             // navigate('/dashboard');
+            localStorage.setItem(
+              'signUp',
+              JSON.stringify({ walletAddress: accounts[0] })
+            );
             console.log('member does not exist', res?.data?.data?.member);
           } else {
             console.log('member exists', res?.data?.data?.member);
