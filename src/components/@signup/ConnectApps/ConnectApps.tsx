@@ -16,7 +16,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
           icon={<Discord />}
           onClick={() => {
             window.open(
-              'https://discord.com/api/oauth2/authorize?client_id=1019979094965899295&redirect_uri=http%3A%2F%2Flocalhost%3A3000%2Fsignup&response_type=token&scope=identify'
+              'https://discord.com/api/oauth2/authorize?client_id=1019979094965899295&redirect_uri=http%3A%2F%2Flocalhost%3A3000%2Fsignup&response_type=token&scope=identify%20email'
             );
           }}
         />

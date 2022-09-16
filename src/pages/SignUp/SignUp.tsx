@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { CSSTransition, SwitchTransition } from 'react-transition-group';
 import axios from 'axios';
 import { toggleSidebar } from 'store/features/app/slice';
@@ -30,6 +30,7 @@ const SignUp: React.FC = () => {
   const [state, setState] = useState<SignUpState>(initialState);
   const [modal, setModal] = useState<SignUpModals>(SignUpModals.ConnectWallet);
   const dispatch = useTypedDispatch();
+  const navigate = useNavigate();
 
   const getActiveModal = (current: SignUpModals, element: JSX.Element) => {
     if (current === modal) {
@@ -62,9 +63,14 @@ const SignUp: React.FC = () => {
         })
         .then(({ data: response }) => {
           const { username, discriminator } = response;
+          const localData = localStorage.getItem('signUp');
+          let sotredData = !!localData
+            ? { ...JSON.parse(localData), discord: response }
+            : navigate('/signup');
+          localStorage.setItem('signUp', JSON.stringify(sotredData));
           localStorage.setItem('discord', JSON.stringify(discriminator));
           console.log({ response, username, discriminator });
-          setModal(SignUpModals.ProfileSetup);
+          setModal(SignUpModals.ConnectApps);
         })
         .catch((err) => {
           console.error(err);
