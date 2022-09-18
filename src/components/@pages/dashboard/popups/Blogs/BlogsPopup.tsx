@@ -8,7 +8,7 @@ import Input from 'ui/@form/Input/Input';
 import Magnifier from 'ui/SVG/Magnifier';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import BlogsPopupItem from './BlogsPopupItem';
-import styles from '../../styles/BlogsPopup.module.scss';
+import styles from '../../styles/popups/BlogsPopup.module.scss';
 import usePopup from 'hooks/usePopup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import BlogsAdd from 'components/@popups/BlogsAdd/BlogsAdd';

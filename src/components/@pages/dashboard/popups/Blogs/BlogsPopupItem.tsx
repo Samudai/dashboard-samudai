@@ -3,7 +3,7 @@ import { NavLink } from 'react-router-dom';
 import { IBlog } from 'types/Blogs';
 import ClockIcon from 'ui/SVG/ClockIcon';
 import EyeIcon from 'ui/SVG/EyeIcon';
-import styles from '../../styles/BlogsPopupItem.module.scss';
+import styles from '../../styles/popups/BlogsPopupItem.module.scss';
 
 interface BlogsPopupItemProps {
   blog: IBlog;

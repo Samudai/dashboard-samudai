@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react';
+import BlogsPopup from '../../popups/Blogs/BlogsPopup';
 import { IBlog } from 'root/@types/Blogs';
 import { mockup_blogs } from 'root/mockup/blogs';
+import usePopup from 'hooks/usePopup';
 import useRequest from 'hooks/useRequest';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
 import BlogsItem from './BlogsItem';
 import BlogsSkeleton from './BlogsSkeleton';
 import '../../styles/Blogs.scss';
-import usePopup from 'hooks/usePopup';
-import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import BlogsPopup from './BlogsPopup';
 
 const Blogs: React.FC = (props = {}) => {
   const blogsPopup = usePopup();

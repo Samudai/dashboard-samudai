@@ -4,20 +4,19 @@ import clsx from 'clsx';
 import dayjs from 'dayjs';
 import { Navigation } from 'swiper';
 import { Swiper, SwiperProps, SwiperSlide } from 'swiper/react';
-import { FileHelper } from 'utils/helpers/FileHelper';
 import { HatButton, HatTitle } from 'components/chat/elements/Components';
 import Hat from 'components/chat/elements/Hat';
-// import Settings from 'components/chat/elements/Settings';
 import Workspace from 'components/chat/elements/Workspace';
 import { filterFiles, getFileIcon } from 'components/chat/utils/files';
-import Checkbox from 'ui/@form/Checkbox/Checkbox';
-import File from 'ui/File/File';
 import NavButton from 'ui/@buttons/NavButton/NavButton';
+import Checkbox from 'ui/@form/Checkbox/Checkbox';
+import Search from 'ui/@form/Input/Input';
+import File from 'ui/File/File';
 import ChatIcon from 'ui/SVG/ChatIcon';
 import Magnifier from 'ui/SVG/Magnifier';
 import TrashIcon from 'ui/SVG/TrashIcon';
-import Search from 'ui/@form/Input/Input';
 import TextOverflow from 'ui/TextOverflow/TextOverflow';
+import { FileHelper } from 'utils/helpers/FileHelper';
 import { attachments as data } from '../temp_data';
 import styles from '../styles/Attachments.module.scss';
 
@@ -82,7 +81,7 @@ const Attachments: React.FC<AttachmentsProps> = ({ onClickBack }) => {
             icon={<Magnifier />}
             className={styles.input}
             onChange={handleChangeValue}
-            placeholder='Search File'
+            placeholder="Search File"
           />
           <button className={styles.uploadBtn}>
             <img src="/img/icons/upload.svg" alt="upload" />

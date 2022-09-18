@@ -1,7 +1,6 @@
 import React from 'react';
 import clsx from 'clsx';
 import { IProject, ProjectVisibilty } from 'types/Project';
-import { ProjectHelper } from 'utils/helpers/ProjectHelper';
 import ProgressLine from 'ui/Progress/Progress';
 import BookIcon from 'ui/SVG/BookIcon';
 import CommentsIcon from 'ui/SVG/CommentsIcon';
@@ -10,6 +9,7 @@ import Notification from 'ui/SVG/Notification';
 import PenIcon from 'ui/SVG/PenIcon';
 import PeopleIcon from 'ui/SVG/PeopleIcon';
 import TextOverflow from 'ui/TextOverflow/TextOverflow';
+import { ProjectHelper } from 'utils/helpers/ProjectHelper';
 import styles from '../styles/ProjectCard.module.scss';
 
 interface ProjectCardProps {

@@ -30,4 +30,34 @@ export class FileHelper {
   static getOnlyFileName(fileName: string) {
     return (fileName.split('/').pop() || '').replace(/\..+$/, '');
   }
+  
+  // New
+  static getType() {}
+  
+  static getName(fileName: string) {
+    return (fileName.split('/').pop() || '').replace(/\..+$/, '');
+  }
+  static getExtension(fileName: string) {
+    return fileName.split('.').pop()?.toLowerCase().trim();
+  }
+
+  static getIcon(fileName: string) {
+    const { extensions } = FileHelper;
+    const ext = FileHelper.getExtension(fileName);
+  
+    if (!ext) {
+      return '';
+    }
+  
+    switch (true) {
+      case extensions.docs.includes(ext):
+        return '/img/extensions/doc.svg';
+      case extensions.html.includes(ext):
+        return '/img/extensions/html.svg';
+      case extensions.pdf.includes(ext):
+        return '/img/extensions/pdf.svg';
+      default:
+        return '';
+    }
+  }
 }
