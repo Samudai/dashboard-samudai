@@ -7,38 +7,51 @@ import './Socials.scss';
 
 interface SocialsProps {
   className?: string;
+  social?: {
+    type: string;
+    url: string;
+  }[];
 }
 
-const Socials: React.FC<SocialsProps> = ({ className }) => {
-  const user = useTypedSelector(selectUserData);
-  
+const Socials: React.FC<SocialsProps> = ({ className, social }) => {
+  // const user = useTypedSelector(selectUserData);
+  const user: any = {};
+  social?.forEach((val) => {
+    user[val.type] = val.url;
+  });
+
   return user ? (
     <div className={clsx('socials', className)}>
       <ul className="socials__list">
         <SocialsItem
           className="icon-discord"
-          href={user.socials.discord}
+          href={user.discord}
           icon={<SocialIcons.Discord />}
         />
         <SocialsItem
           className="icon-linkedin"
-          href={user.socials.linkedIn}
+          href={user?.linkedIn}
           icon={<SocialIcons.LinkedIn />}
         />
         <SocialsItem
           className="icon-github"
-          href={user.socials.github}
+          href={user?.github}
           icon={<SocialIcons.Github />}
         />
         <SocialsItem
           className="icon-behance"
-          href={user.socials.behance}
+          href={user?.behance}
           icon={<SocialIcons.Behance />}
         />
         <SocialsItem
           className="icon-dribbble"
-          href={user.socials.dribbble}
+          href={user?.dribbble}
           icon={<SocialIcons.Dribbble />}
+        />
+        <SocialsItem
+          className="icon-dribbble"
+          href={user?.twitter}
+          icon={<SocialIcons.Twitter />}
         />
       </ul>
     </div>

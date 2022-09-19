@@ -3,6 +3,8 @@ import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { CSSTransition, SwitchTransition } from 'react-transition-group';
 import axios from 'axios';
 import { toggleSidebar } from 'store/features/app/slice';
+import { useDiscordMutation } from 'store/services/Login/login';
+import { discordRequest } from 'store/services/Login/model';
 import { useTypedDispatch } from 'hooks/useStore';
 import {
   Complete,
@@ -29,6 +31,7 @@ const initialState: SignUpState = {
 const SignUp: React.FC = () => {
   const [state, setState] = useState<SignUpState>(initialState);
   const [modal, setModal] = useState<SignUpModals>(SignUpModals.ConnectWallet);
+  const [discordUpdate] = useDiscordMutation();
   const dispatch = useTypedDispatch();
   const navigate = useNavigate();
 
@@ -62,15 +65,24 @@ const SignUp: React.FC = () => {
           },
         })
         .then(({ data: response }) => {
-          const { username, discriminator } = response;
           const localData = localStorage.getItem('signUp');
-          let sotredData = !!localData
+          let storedData = !!localData
             ? { ...JSON.parse(localData), discord: response }
             : navigate('/signup');
-          localStorage.setItem('signUp', JSON.stringify(sotredData));
-          localStorage.setItem('discord', JSON.stringify(discriminator));
-          console.log({ response, username, discriminator });
-          setModal(SignUpModals.ConnectApps);
+          localStorage.setItem('signUp', JSON.stringify(storedData));
+          const temp = { ...response };
+          temp.discord_user_id = temp.id;
+          delete temp.id;
+          const payload = {
+            discord: temp,
+            memberId: storedData.member_id,
+          } as unknown as discordRequest;
+          discordUpdate(payload)
+            .unwrap()
+            .then((res) => {
+              console.log(res);
+              setModal(SignUpModals.ConnectApps);
+            });
         })
         .catch((err) => {
           console.error(err);

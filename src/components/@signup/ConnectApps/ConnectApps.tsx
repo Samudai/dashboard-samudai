@@ -1,12 +1,39 @@
+import { useEffect, useState } from 'react';
 import Modal from '../Modal/Modal';
 import Discord from '../icons/Discord';
 import Github from '../icons/Github';
 import Notion from '../icons/Notion';
+import { useGetLatestDaoForMemberQuery } from 'store/services/Login/login';
 import { ConnectList, ControlButton, ModalTitle } from '../elements';
 import { ConnectAppsProps } from '../types';
 import './ConnectApps.scss';
 
+require('dotenv').config();
+
 const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
+  const [id, setId] = useState<string>('');
+  const [memberId, setMemberId] = useState<string>('');
+  const [discordId, setDiscordId] = useState<string>('');
+  const { data } = useGetLatestDaoForMemberQuery(memberId, {
+    pollingInterval: 10000,
+  });
+
+  const handleBot = () => {
+    if (!!data?.data) {
+      onNextModal?.();
+    } else {
+      handleBot();
+    }
+  };
+  useEffect(() => {
+    console.log('useEffect');
+    let localData = localStorage.getItem('signUp');
+    let parsedData = JSON.parse(localData!);
+    setId(parsedData.account_type);
+    setDiscordId(parsedData?.discord?.id || '');
+    setMemberId(parsedData.member_id || '');
+    console.log({ parsedData });
+  }, []);
   return (
     <Modal>
       <ModalTitle icon="/img/icons/apps.png" title="Connect to different Apps" />
@@ -15,17 +42,31 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
           title="Discord"
           icon={<Discord />}
           onClick={() => {
-            window.open(
-              'https://discord.com/api/oauth2/authorize?client_id=1019979094965899295&redirect_uri=http%3A%2F%2Flocalhost%3A3000%2Fsignup&response_type=token&scope=identify%20email'
-            );
+            window.open(process.env.REACT_APP_DISCORD_OAUTH2_LINK, '_self');
           }}
         />
         <ConnectList.Item title="Github" icon={<Github />} onClick={() => null} />
         <ConnectList.Item title="Notion" icon={<Notion />} onClick={() => null} />
       </ConnectList>
-      <div className="modal-controls connect-apps__controls">
-        <ControlButton title="Next" onClick={onNextModal} />
-      </div>
+      {id !== 'admin' && (
+        <div className="modal-controls connect-apps__controls">
+          <ControlButton title="Next" onClick={onNextModal} />
+        </div>
+      )}
+      {id === 'admin' && !!discordId && (
+        <div className="modal-controls connect-apps__controls">
+          <ControlButton
+            title="Connect Discord Bots"
+            onClick={() => {
+              // const localData = localStorage.getItem('signUp');
+              // let storedData = { ...JSON.parse(localData!), bots: true };
+              // localStorage.setItem('signUp', JSON.stringify(storedData));
+              window.open(process.env.REACT_APP_DISCORD_BOT, '_blank');
+              handleBot();
+            }}
+          />
+        </div>
+      )}
     </Modal>
   );
 };

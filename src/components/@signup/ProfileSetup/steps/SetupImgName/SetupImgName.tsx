@@ -1,6 +1,8 @@
 import React from 'react';
 import { BasicStepProps, ChangeNameType } from '../../../types';
 import clsx from 'clsx';
+import { useUploadProfilePicMutation } from 'store/services/Login/login';
+import { uploadProfilePicRequest } from 'store/services/Login/model';
 import Input from 'ui/@form/Input/Input';
 import GalleryIcon from 'ui/SVG/GalleryIcon';
 import './SetupImgName.scss';
@@ -14,9 +16,23 @@ const SetupImgName: React.FC<SetupImgNameProps> = ({
   setState,
   onOpenOpensea,
 }) => {
+  const [uploadProfilePic] = useUploadProfilePicMutation();
   const onChangeImageInput = (e: React.ChangeEvent<HTMLInputElement>) => {
     const img = (e.target.files && e.target.files[0]) || null;
     setState((prev) => ({ ...prev, img }));
+    const localData = localStorage.getItem('signUp');
+    const member_id =
+      JSON.parse(localData!) && JSON.parse(localStorage.getItem('signUp')!).member_id;
+    let formData = new FormData(); //formdata object
+    formData.append('file', img!);
+    formData.append('member_id', member_id);
+    formData.append('typepeOfProfilePicture', '0');
+    formData.append('nftProfilePicture', '');
+    uploadProfilePic(formData)
+      .unwrap()
+      .then((res) => {
+        console.log(res);
+      });
   };
 
   const onChangeName: ChangeNameType = ({ target: { value } }) => {

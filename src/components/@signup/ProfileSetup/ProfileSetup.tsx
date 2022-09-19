@@ -2,33 +2,101 @@ import React, { useState } from 'react';
 import Modal from '../Modal/Modal';
 import BackButton from '../elements/BackButton/BackButton';
 import SetupOpensea from './steps/SetupOpensea/SetupOpensea';
+import { useOnboardingUpdateMutation } from 'store/services/Login/login';
+import { onboardingUpdateRequest } from 'store/services/Login/model';
 import { ControlButton, ModalTitle } from '../elements';
 import { ProfileSetupProps } from '../types';
-import {
-  SetupBiography,
-  SetupImgName,
-  SetupSkills,
-  SetupSocials,
-} from './steps';
+import { SetupBiography, SetupImgName, SetupSkills, SetupSocials } from './steps';
 import './ProfileSetup.scss';
 
-const step_titles = ['Profile Set-up', 'Write a short bio', 'Your skills', 'Add Portfolio Links'];
+const step_titles2 = [
+  'Profile Set-up',
+  'Write a short bio',
+  'Your skills',
+  'Add Portfolio Links',
+];
+const step_titles = ['Profile Set-up', 'Add Portfolio Links'];
 
-const ProfileSetup: React.FC<ProfileSetupProps> = ({
-  state,
-  setState,
-  onNextModal,
-}) => {
+const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModal }) => {
   const [step, setStep] = useState<number>(1);
   const [openOpensea, setOpenOpensea] = useState<boolean>(false);
+  const [onboardingUpdate] = useOnboardingUpdateMutation();
 
   const onPrevStep = () => {
     setStep(Math.max(1, step - 1));
   };
 
   const onChangeStep = () => {
-    if (step === 4) {
-      onNextModal?.();
+    if (step === 2) {
+      const localData = localStorage.getItem('signUp');
+      const parsedData = JSON.parse(localData!);
+      const member_id = parsedData.member_id;
+      const account_type = parsedData.account_type;
+      const discord = parsedData.discord;
+      const twitterSocial = !!state.twitter
+        ? {
+            member_id: member_id,
+            type: 'twitter',
+            url: state.twitter,
+          }
+        : null;
+      const dribbleSocial = !!state.dribbble
+        ? {
+            member_id: member_id,
+            type: 'dribbble',
+            url: state.dribbble,
+          }
+        : null;
+      const behanceSocial = !!state.behance
+        ? {
+            member_id: member_id,
+            type: 'behance',
+            url: state.behance,
+          }
+        : null;
+      const mirrorSocial = !!state.mirror
+        ? {
+            member_id: member_id,
+            type: 'mirror',
+            url: state.mirror,
+          }
+        : null;
+      const payload = {
+        member: {
+          member_id: member_id,
+          username: state.nickname,
+          did: 'User did',
+          open_for_opportunity: true,
+          captain: false,
+
+          name: discord.username,
+          email: discord.email,
+          about: '',
+          skills: [],
+          profile_picture: '',
+        },
+        socials: [
+          !!twitterSocial ? twitterSocial : null,
+          !!dribbleSocial ? dribbleSocial : null,
+          !!behanceSocial ? behanceSocial : null,
+          !!mirrorSocial ? mirrorSocial : null,
+        ].filter((social) => !!social),
+        onBoarding: {
+          member_id: member_id,
+          admin: account_type === 'admin',
+          contributor: account_type === 'contributor',
+          type_of_work: [],
+        },
+      } as unknown as onboardingUpdateRequest;
+      onboardingUpdate(payload)
+        .unwrap()
+        .then((res) => {
+          console.log(res);
+          onNextModal?.();
+        })
+        .catch((err) => {
+          console.log(err);
+        });
     } else {
       setStep(step + 1);
     }
@@ -40,8 +108,8 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({
         {step !== 1 && <BackButton onClick={onPrevStep} />}
       </header>
       <ModalTitle
-        icon='/img/icons/setup.png'
-        suptitle={`step 1/5`}
+        icon="/img/icons/setup.png"
+        suptitle={`step ${step}/2`}
         title={step_titles[step - 1]}
       />
       {step === 1 && (
@@ -51,24 +119,9 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({
           setState={setState}
         />
       )}
-      {step === 2 && (
-        <SetupBiography 
-          state={state} 
-          setState={setState}
-        />
-      )}
-      {step === 3 && (
-        <SetupSkills 
-          state={state} 
-          setState={setState}
-        />
-      )}
-      {step === 4 && (
-        <SetupSocials 
-          state={state} 
-          setState={setState}
-        />
-      )}
+      {/* {step === 2 && <SetupBiography state={state} setState={setState} />} */}
+      {/* {step === 3 && <SetupSkills state={state} setState={setState} />} */}
+      {step === 2 && <SetupSocials state={state} setState={setState} />}
       <div className="modal-controls profile-setup__controls">
         <ControlButton title="Skip" onClick={onChangeStep} variant="outline" />
         <ControlButton title="Next" onClick={onChangeStep} />

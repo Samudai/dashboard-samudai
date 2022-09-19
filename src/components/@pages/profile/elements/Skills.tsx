@@ -14,8 +14,12 @@ const tools = [
   '/img/skills/adobeXd.svg',
 ];
 
-const Skills: React.FC = () => {
-  const data = useTypedSelector(selectUserData);
+interface IProps {
+  skills?: string[];
+}
+
+const Skills: React.FC<IProps> = ({ skills }) => {
+  // const data = useTypedSelector(selectUserData);
 
   return (
     <Block className="dashboard-skills">
@@ -26,11 +30,15 @@ const Skills: React.FC = () => {
         </button>
       </Block.Header>
       <Block.Scrollable className="dashboard-skills__list">
-        {data?.skills.map((skill) => (
+        {skills?.map((skill) => (
           <UserSkill
             className="dashboard-skills__list-item"
-            key={skill.id}
-            skill={skill}
+            key={skill}
+            skill={{
+              name: skill,
+              id: 1,
+              icon: '',
+            }}
           />
         ))}
         <div className="dashboard-skills__list-item dashboard-skills__list-item_add">

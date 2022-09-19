@@ -1,5 +1,13 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { LoginRequest, LoginResponse } from './model';
+import {
+  LoginRequest,
+  LoginResponse,
+  discordRequest,
+  getLatestDaoForMemberResponse,
+  onBoardingUpdateResponse,
+  onboardingUpdateRequest,
+  uploadProfilePicRequest,
+} from './model';
 
 export const loginApi = createApi({
   reducerPath: 'loginApi',
@@ -12,7 +20,41 @@ export const loginApi = createApi({
         body,
       }),
     }),
+    discord: builder.mutation<any, discordRequest>({
+      query: (body) => ({
+        url: `/api/member/linkdiscord`,
+        method: 'POST',
+        body,
+      }),
+    }),
+    uploadProfilePic: builder.mutation<any, FormData>({
+      query: (body) => ({
+        url: `/api/member/uploadProfilePictrue`,
+        // mode: 'no-cors',
+        headers: { 'Content-type': 'image/jpeg' },
+        method: 'POST',
+        body,
+      }),
+    }),
+    onboardingUpdate: builder.mutation<onBoardingUpdateResponse, onboardingUpdateRequest>(
+      {
+        query: (body) => ({
+          url: `/api/member/completeOnboarding`,
+          method: 'POST',
+          body,
+        }),
+      }
+    ),
+    getLatestDaoForMember: builder.query<getLatestDaoForMemberResponse, string>({
+      query: (memberId) => `/api/dao/getlastestdao/${memberId}`,
+    }),
   }),
 });
 
-export const { useLoginMutation } = loginApi;
+export const {
+  useLoginMutation,
+  useDiscordMutation,
+  useOnboardingUpdateMutation,
+  useUploadProfilePicMutation,
+  useGetLatestDaoForMemberQuery,
+} = loginApi;
