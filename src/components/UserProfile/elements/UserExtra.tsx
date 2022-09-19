@@ -1,11 +1,16 @@
 import React, { memo, useState } from 'react';
 import clsx from 'clsx';
 import { selectUserData } from 'store/features/user/slice';
+import { getMemberByIdResponse } from 'store/services/userProfile/model';
 import { useTypedSelector } from 'hooks/useStore';
 import UserExtraConnections from './UserExtraConnections';
 import UserExtraDetails from './UserExtraDetails';
 import UserExtraGroups from './UserExtraGroups';
 import '../styles/UserExtra.scss';
+
+interface IProps {
+  userData: getMemberByIdResponse;
+}
 
 const Tabs = {
   Connections: 'Connections',
@@ -13,7 +18,7 @@ const Tabs = {
   Details: 'Additional details',
 };
 
-const UserExtra: React.FC = memo(() => {
+const UserExtra: React.FC<IProps> = memo(({ userData }) => {
   const user = useTypedSelector(selectUserData);
   const [currentTab, setCurrentTab] = useState<string>(Tabs.Connections);
 

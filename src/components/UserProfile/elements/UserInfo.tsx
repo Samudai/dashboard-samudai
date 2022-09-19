@@ -1,27 +1,32 @@
 import { memo } from 'react';
 import { selectUserData } from 'store/features/user/slice';
+import { getMemberByIdResponse } from 'store/services/userProfile/model';
 import { useTypedSelector } from 'hooks/useStore';
 import '../styles/UserInfo.scss';
 
-const UserInfo: React.FC = memo(() => {
-  const user = useTypedSelector(selectUserData);
+interface IProps {
+  userData: getMemberByIdResponse;
+}
+const UserInfo: React.FC<IProps> = memo(({ userData }) => {
+  const user = userData.data?.member;
 
   return user ? (
     <div className="user-info">
       <div className="user-info__image">
-        <img src={user.avatar} alt="avatar" />
+        <img
+          src={user?.profile_picture || '/mockup/img/header-avatar.png'}
+          alt="avatar"
+        />
       </div>
-      <h3 className="user-info__name">
-        {user.fullname.split(" ")[0]} {user.fullname.split(" ")[1].substr(0, 1)}
-      </h3>
-      <p className="user-info__location">
+      <h3 className="user-info__name">{user?.username || user?.name}</h3>
+      {/* <p className="user-info__location">
         <img src="/mockup/img/us.png" alt="us" />
         <span>{user.location}</span>
-      </p>
-      <p className="user-info__rating">
+      </p> */}
+      {/* <p className="user-info__rating">
         <span>Rating</span>
         <strong>{user.rating}</strong>
-      </p>
+      </p> */}
     </div>
   ) : null;
 });

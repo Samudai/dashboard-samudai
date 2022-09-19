@@ -7,7 +7,7 @@ interface SocialsItemProps {
 const SocialsItem: React.FC<SocialsItemProps> = ({ icon, className, href }) => {
   return (
     <li className="socials__item">
-      {href && (
+      {!!href && (
         <a href={href} className={className} target="_blank" rel="noreferrer">
           {icon}
         </a>

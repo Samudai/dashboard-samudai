@@ -20,18 +20,19 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal }) => {
 
   const navigate = useNavigate();
   const ConnectWalletHandler = async () => {
-    const providerObj: ethers.providers.Web3Provider = new ethers.providers.Web3Provider(
-      window.ethereum
-    );
-    const accounts = await providerObj.send('eth_requestAccounts', []);
-    const siwe = new Siwe(providerObj);
-    const result = await siwe.walletSignIn(domain);
-    dispatch(changeProvider({ provider: providerObj }));
-    dispatch(changeAccount({ account: accounts[0] }));
-    let expiry = new Date();
-    expiry.setTime(expiry.getTime() + 2 * 24 * 60 * 60 * 1000);
-    setCookie('walletSignature', result.signature, { path: '/', expires: expiry });
     try {
+      const providerObj: ethers.providers.Web3Provider =
+        new ethers.providers.Web3Provider(window.ethereum);
+      const accounts = await providerObj.send('eth_requestAccounts', []);
+      const signer = providerObj.getSigner();
+      await signer.signMessage(accounts[0]);
+      const siwe = new Siwe(providerObj);
+      const result = await siwe.walletSignIn(domain);
+      dispatch(changeProvider({ provider: providerObj }));
+      dispatch(changeAccount({ account: accounts[0] }));
+      let expiry = new Date();
+      expiry.setTime(expiry.getTime() + 2 * 24 * 60 * 60 * 1000);
+      setCookie('walletSignature', result.signature, { path: '/', expires: expiry });
       login({
         walletAddress: accounts[0],
         chainId: 10,
@@ -41,18 +42,29 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal }) => {
       })
         .unwrap()
         .then((res) => {
-          if (res?.data?.data?.member?.member?.username === undefined) {
+          if (res?.data?.member?.username === undefined) {
             // navigate('/dashboard');
             localStorage.setItem(
               'signUp',
-              JSON.stringify({ walletAddress: accounts[0] })
+              JSON.stringify({
+                walletAddress: accounts[0],
+                member_id: res?.data?.member?.member_id || 'test',
+              })
             );
-            console.log('member does not exist', res?.data?.data?.member);
+            console.log('member does not exist', res?.data?.member?.member_id);
+            onNextModal?.();
           } else {
-            console.log('member exists', res?.data?.data?.member);
+            localStorage.setItem(
+              'signUp',
+              JSON.stringify({
+                walletAddress: accounts[0],
+                member_id: res?.data?.member?.member_id || 'test',
+              })
+            );
+            navigate('/dashboard/1');
+            console.log('member exists', res?.data?.member?.member_id);
           }
         });
-      onNextModal?.();
 
       // console.log(res);
     } catch (err) {

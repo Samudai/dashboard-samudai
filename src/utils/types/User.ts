@@ -1,42 +1,42 @@
 export interface IUser {
-  id: string;
-  link: string;
-  fullname: string;
-  location: string;
-  avatar: string;
-  rating: UserRating;
-  profession: string;
-  education: string;
-  languages: string[];
-  about: string | null;
-  private: boolean;
-  open_for_jobs: boolean;
+  id: string; // member_id
+  link: string; //rename did
+  fullname: string; //username
+  location: string; //no
+  avatar: string; //profile_picture ->link
+  rating: UserRating; //no
+  education: string; //no
+  languages: string[]; //no
+  about: string | null; //empty
+  private: boolean; //no
+  open_for_jobs: boolean; //open for opportunity
   balance: {
-    btc: number;
-  }
+    //no
+    btc: number; //wallet address & chain
+  };
   socials: {
     discord: string | null;
     linkedIn: string | null;
     github: string | null;
     behance: string | null;
     dribbble: string | null;
-  }
-  skills: ISkill[];
+  };
+  skills: ISkill[]; //empty
   updated_at: string;
   created_at: string;
-  role: Roles;
+  role: Roles; //no
 }
 
 export enum Roles {
-  ADMIN = "DAO Admin",
-  CAPTAIN = "DAO Captain",
-  CONTRIBUTOR = "Contributor",
+  ADMIN = 'DAO Admin',
+  CAPTAIN = 'DAO Captain',
+  CONTRIBUTOR = 'Contributor',
 }
 
 export enum UserRating {
-  A = "A+",
-  B = "B+",
-  C = "C+",
+  A = 'A+',
+  B = 'B+',
+  C = 'C+',
 }
 export interface ISkill {
   id: number | string;

@@ -1,6 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import clsx from 'clsx';
 import ContributorLayout from 'root/layouts/ContributorLayout/ContributorLayout';
+import { getMemberByIdResponse } from 'store/services/userProfile/model';
+import { useLazyGetMemberByIdQuery } from 'store/services/userProfile/userProfile';
 import usePopup from 'hooks/usePopup';
 import ClanSetup from 'components/@pages/profile/popups/ClanSetup';
 import ProfileClans from 'components/@pages/profile/subpages/Clans';
@@ -14,6 +16,7 @@ import PenIcon from 'ui/SVG/PenIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
 import styles from 'styles/pages/profile.module.scss';
+// import styles from './Profile.module.scss';
 
 const Tabs = {
   Profile: 'profile',
@@ -22,6 +25,26 @@ const Tabs = {
 };
 
 const Profile = () => {
+  const [fetchUserProfile] = useLazyGetMemberByIdQuery();
+  const [userData, setUserData] = useState<getMemberByIdResponse>(
+    {} as getMemberByIdResponse
+  );
+
+  useEffect(() => {
+    const localData = localStorage.getItem('signUp');
+    const parsedData = JSON.parse(localData!);
+    const id = parsedData.member_id;
+    fetchUserProfile(id)
+      .unwrap()
+      .then((res) => {
+        console.log({ res });
+        setUserData(res);
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  }, []);
+
   const clanPopup = usePopup();
   const [tabActive, setTabActive] = useState<string>(Tabs.Profile);
 
@@ -60,7 +83,7 @@ const Profile = () => {
             </Button>
           )}
         </header>
-        {tabActive === Tabs.Profile && <ProfileIndex />}
+        {tabActive === Tabs.Profile && <ProfileIndex userData={userData} />}
         {tabActive === Tabs.Projects && <ProfileProjects />}
         {tabActive === Tabs.Clans && <ProfileClans />}
       </div>

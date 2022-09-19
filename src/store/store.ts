@@ -8,6 +8,7 @@ import projectsReducer from './features/projects/slice';
 import userReducer from './features/user/slice';
 import { paymentsApi } from './services/payments/payments';
 import { projectApi } from './services/projects/totalProjects';
+import { userProfileApi } from './services/userProfile/userProfile';
 import { configureStore } from '@reduxjs/toolkit';
 import { loginApi } from 'store/services/Login/login';
 
@@ -24,12 +25,14 @@ const store = configureStore({
     [projectApi.reducerPath]: projectApi.reducer,
     [paymentsApi.reducerPath]: paymentsApi.reducer,
     [loginApi.reducerPath]: loginApi.reducer,
+    [userProfileApi.reducerPath]: userProfileApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat([
       projectApi.middleware,
       paymentsApi.middleware,
       loginApi.middleware,
+      userProfileApi.middleware,
     ]),
 });
 
