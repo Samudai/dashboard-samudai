@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import usePopup from 'hooks/usePopup';
 import useRequest from 'hooks/useRequest';
-import ProposalsPopup from 'components/@popups/ProposalsPopup/ProposalsPopup';
+import ProposalsPopup from 'components/@pages/dashboard/popups/Proposal/ProposalsPopup';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
 import Button from 'ui/@buttons/Button/Button';

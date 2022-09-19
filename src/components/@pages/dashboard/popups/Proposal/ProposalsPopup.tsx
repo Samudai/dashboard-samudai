@@ -1,10 +1,10 @@
-import Popup from '../components/Popup/Popup';
-import PopupBox from '../components/PopupBox/PopupBox';
+import Popup from '../../../../@popups/components/Popup/Popup';
+import PopupBox from '../../../../@popups/components/PopupBox/PopupBox';
 import ProposalsItem from 'components/@pages/dashboard/elements/Proposals/ProposalsItem';
 import Block from 'components/Block/Block';
 import Button from 'ui/@buttons/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';
-import { PopupShowProps } from '../types';
+import { PopupShowProps } from '../../../../@popups/types';
 import './ProposalsPopup.scss';
 
 interface ProposalsPopupProps extends PopupShowProps {
@@ -40,8 +40,8 @@ const ProposalsPopup: React.FC<ProposalsPopupProps> = ({ data, active, onClose }
                 <strong>Status</strong>
               </div>
             </li>
-            {data?.map((item) => (
-              <ProposalsItem key={item.id} {...item} />
+            {data?.map((item, id) => (
+              <ProposalsItem key={id} {...item} />
             ))}
           </Block.Scrollable>
         </Block>

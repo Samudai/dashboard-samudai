@@ -21,6 +21,7 @@ const Dashboard = React.lazy(() => import('pages/Dashboard/Dashboard'));
 const Profile = React.lazy(() => import('pages/Profile/Profile'));
 const ProjectsBoard = React.lazy(() => import('pages/ProjectsBoard/ProjectsBoard'));
 const TotalProjects = React.lazy(() => import('pages/TotalProjects/TotalProjects'));
+// const TotalProjects = React.lazy(() => new Promise(() => {}));
 const SignUp = React.lazy(() => import('pages/SignUp/SignUp'));
 const Payments = React.lazy(() => import('pages/Payments/Payments'));
 const Discussions = React.lazy(() => import('pages/Discussions/Discussions'));

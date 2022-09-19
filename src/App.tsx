@@ -8,8 +8,7 @@ import { selectUserData } from 'store/features/user/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Sidebar from 'components/Sidebar/Sidebar';
 import { toggleScroll } from 'utils/use';
-// Will remove
-import * as types from '@samudai_xyz/gateway-consumer-types';
+import Loader from 'components/Loader/Loader';
 
 // Styles in ./src/scss/app.scss
 
@@ -48,7 +47,7 @@ const App = () => {
         <Sidebar onToggle={onToggle} mini />
       </div>
       <div className="app-content" id="app-content">
-        <Suspense fallback={<>LOADING</>}>
+        <Suspense fallback={<Loader />}>
           <Routing />
         </Suspense>
       </div>
