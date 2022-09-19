@@ -3,7 +3,6 @@ import { TileDocument } from '@ceramicnetwork/stream-tile';
 import { DID } from 'dids';
 import { Ed25519Provider } from 'key-did-provider-ed25519';
 import { getResolver } from 'key-did-resolver';
-import { fromString } from 'uint8arrays/from-string';
 import { writeFile } from 'fs/promises';
 
 const CERAMIC_URL = 'http://localhost:7007';

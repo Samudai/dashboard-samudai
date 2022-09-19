@@ -59,7 +59,7 @@ export const claimVC = async (
   vc: IVc
 ): Promise<ClaimVCResponse> => {
   try {
-    if (docId == '') {
+    if (docId === '') {
       const result = await TileDocument.create(
         ceramic,
         {
