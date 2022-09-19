@@ -48,7 +48,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
         <ConnectList.Item title="Github" icon={<Github />} onClick={() => null} />
         <ConnectList.Item title="Notion" icon={<Notion />} onClick={() => null} />
       </ConnectList>
-      {id !== 'admin' && (
+      {id !== 'admin' && !!discordId && (
         <div className="modal-controls connect-apps__controls">
           <ControlButton title="Next" onClick={onNextModal} />
         </div>
