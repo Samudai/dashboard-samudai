@@ -21,7 +21,6 @@ const Dashboard = React.lazy(() => import('pages/Dashboard/Dashboard'));
 const Profile = React.lazy(() => import('pages/Profile/Profile'));
 const ProjectsBoard = React.lazy(() => import('pages/ProjectsBoard/ProjectsBoard'));
 const TotalProjects = React.lazy(() => import('pages/TotalProjects/TotalProjects'));
-// const TotalProjects = React.lazy(() => new Promise(() => {}));
 const SignUp = React.lazy(() => import('pages/SignUp/SignUp'));
 const Payments = React.lazy(() => import('pages/Payments/Payments'));
 const Discussions = React.lazy(() => import('pages/Discussions/Discussions'));
@@ -30,6 +29,9 @@ const Messages = React.lazy(() => import('pages/Messages/Messages'));
 const Notifications = React.lazy(() => import('pages/Notifications/Notifications'));
 const Project = React.lazy(() => import('pages/Project/Project'));
 const Discovery = React.lazy(() => import('pages/Discovery/Discovery'));
+
+// Will Remove
+const LoaderExample = React.lazy(() => new Promise(() => {}));
 
 const TemporaryRoute = ({ title }: { title?: string }) => (
   <span style={{ color: '#fff' }}>{title}</span>
@@ -69,6 +71,7 @@ const Routing = () => {
         <Route path="messages" element={<NotificationMessages />} />
         <Route path="*" element={<Navigate to="" />} />
       </Route>
+      <Route path="/loader" element={<LoaderExample />} />
       <Route path={routes.discovery} element={<Discovery />} />
       <Route path={routes.rewards} element={<TemporaryRoute title="Rewards" />} />
       <Route path={routes.jobs} element={<TemporaryRoute title="Jobs Board" />} />
