@@ -21,6 +21,9 @@ const reducers = {
   ) => {
     state.account = payload.account;
   },
+  changeJwt: (state: CommonSliceState, { payload }: PayloadAction<{ jwt: string }>) => {
+    state.jwt = payload.jwt;
+  },
 };
 
 export default reducers;

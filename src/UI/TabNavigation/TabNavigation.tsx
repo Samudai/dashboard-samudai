@@ -16,10 +16,7 @@ const TabNavigation: React.FC<TabNavigationProps> = ({ className, children }) =>
   return (
     <nav className={clsx('tab-nav', className)}>
       <ul className="tab-nav__list" ref={elementRef}>
-        <li
-          className='tab-nav__background'
-          style={styles}
-        ></li>
+        <li className="tab-nav__background" style={styles}></li>
         {React.Children.map(children, (child) => {
           if (React.isValidElement(child)) {
             return React.cloneElement(child, {

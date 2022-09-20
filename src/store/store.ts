@@ -7,10 +7,11 @@ import projectSlice from './features/projects/projectSlice';
 import projectsReducer from './features/projects/slice';
 import userReducer from './features/user/slice';
 import { paymentsApi } from './services/payments/payments';
-import { projectApi } from './services/projects/totalProjects';
 import { userProfileApi } from './services/userProfile/userProfile';
 import { configureStore } from '@reduxjs/toolkit';
+import { logger } from 'redux-logger';
 import { loginApi } from 'store/services/Login/login';
+import { projectApi } from 'store/services/projects/totalProjects';
 
 const store = configureStore({
   reducer: {
@@ -29,6 +30,7 @@ const store = configureStore({
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat([
+      logger,
       projectApi.middleware,
       paymentsApi.middleware,
       loginApi.middleware,
