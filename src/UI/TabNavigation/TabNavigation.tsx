@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { ReactElement, useState } from 'react';
 import TabNavigationButton from './elements/TabNavigationButton';
 import clsx from 'clsx';
 import { useResize } from 'hooks/useResize';
@@ -19,7 +19,7 @@ const TabNavigation: React.FC<TabNavigationProps> = ({ className, children }) =>
         <li className="tab-nav__background" style={styles}></li>
         {React.Children.map(children, (child) => {
           if (React.isValidElement(child)) {
-            return React.cloneElement(child, {
+            return React.cloneElement(child as ReactElement<any>, {
               onSetBackgroundWidth,
               contentSize,
             });
