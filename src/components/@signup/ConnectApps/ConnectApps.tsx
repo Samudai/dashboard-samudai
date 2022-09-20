@@ -14,7 +14,9 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
   const [id, setId] = useState<string>('');
   const [memberId, setMemberId] = useState<string>('');
   const [discordId, setDiscordId] = useState<string>('');
+  const [skip, setSkip] = useState<boolean>(true);
   const { data } = useGetLatestDaoForMemberQuery(memberId, {
+    skip,
     pollingInterval: 10000,
   });
 
@@ -57,11 +59,13 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
         <div className="modal-controls connect-apps__controls">
           <ControlButton
             title="Connect Discord Bots"
+            disabled={!skip}
             onClick={() => {
               // const localData = localStorage.getItem('signUp');
               // let storedData = { ...JSON.parse(localData!), bots: true };
               // localStorage.setItem('signUp', JSON.stringify(storedData));
               window.open(process.env.REACT_APP_DISCORD_BOT, '_blank');
+              setSkip(false);
               handleBot();
             }}
           />
