@@ -9,9 +9,18 @@ import {
   uploadProfilePicRequest,
 } from './model';
 
+const jwt = localStorage.getItem('jwt');
 export const loginApi = createApi({
   reducerPath: 'loginApi',
-  baseQuery: fetchBaseQuery({ baseUrl: 'https://dev-gcn.samudai.xyz/' }),
+  baseQuery: fetchBaseQuery({
+    baseUrl: 'https://dev-gcn.samudai.xyz/',
+    prepareHeaders: (headers, { getState }) => {
+      if (!!jwt) {
+        headers.set('authorization', `Bearer ${jwt}`);
+      }
+      return headers;
+    },
+  }),
   endpoints: (builder) => ({
     login: builder.mutation<LoginResponse, LoginRequest>({
       query: (body) => ({

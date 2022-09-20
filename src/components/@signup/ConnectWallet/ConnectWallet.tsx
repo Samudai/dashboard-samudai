@@ -5,7 +5,7 @@ import Modal from '../Modal/Modal';
 import { Siwe } from '@samudai_xyz/web3-sdk';
 import axios from 'axios';
 import { ethers } from 'ethers';
-import { changeAccount, changeProvider } from 'store/features/common/slice';
+import { changeAccount, changeJwt, changeProvider } from 'store/features/common/slice';
 import { useLoginMutation } from 'store/services/Login/login';
 import { useTypedDispatch } from 'hooks/useStore';
 import { ConnectList, ControlButton, ModalTitle } from '../elements';
@@ -51,6 +51,8 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal }) => {
                 member_id: res?.data?.member?.member_id || 'test',
               })
             );
+            dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
+            localStorage.setItem('jwt', `${res?.data?.jwt}`);
             console.log('member does not exist', res?.data?.member?.member_id);
             onNextModal?.();
           } else {
@@ -61,6 +63,8 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal }) => {
                 member_id: res?.data?.member?.member_id || 'test',
               })
             );
+            dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
+            localStorage.setItem('jwt', `${res?.data?.jwt}`);
             navigate('/dashboard/1');
             console.log('member exists', res?.data?.member?.member_id);
           }

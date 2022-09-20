@@ -15,9 +15,19 @@ import {
   updatePaymentStatusResponse,
 } from './model';
 
+const jwt = localStorage.getItem('jwt');
+
 export const paymentsApi = createApi({
   reducerPath: 'paymentsApi',
-  baseQuery: fetchBaseQuery({ baseUrl: 'https://dev-gcn.samudai.xyz/' }),
+  baseQuery: fetchBaseQuery({
+    baseUrl: 'https://dev-gcn.samudai.xyz/',
+    prepareHeaders: (headers, { getState }) => {
+      if (!!jwt) {
+        headers.set('authorization', `Bearer ${jwt}`);
+      }
+      return headers;
+    },
+  }),
   tagTypes: ['Payments', 'Provider', 'Create', 'Balance', 'Update'],
   endpoints: (builder) => ({
     getProvider: builder.query<providerResponse, string>({

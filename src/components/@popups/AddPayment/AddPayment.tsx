@@ -155,27 +155,35 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
         )) as GnosisTypes.SafeTransactionResponse;
       } else {
         const auth: Auth = await parcelSign(providerEth!);
-        const res = await axios.post('https://dev-gcn.samudai.xyz/api/parcel/create', {
-          auth,
-          chainId: safeParcelData.chain_id,
-          safeAddress: safeParcelData.name,
-          txData: {
-            proposalName: 'samudaiTransaction',
-            description: 'Transaction from samudai',
-            disbursement: [
-              {
-                token_address: currency.token_address,
-                amount: bounty,
-                address: receiver,
-                tag_name: 'payout',
-                category: 'Bounty',
-                comment: 'Bounty from Samudai',
-                amount_type: 'TOKEN',
-                referenceLink: '',
-              },
-            ],
+        const headers = {
+          Authorization: 'Bearer ' + localStorage.getItem('jwt'),
+        };
+
+        const res = await axios.post(
+          'https://dev-gcn.samudai.xyz/api/parcel/create',
+          {
+            auth,
+            chainId: safeParcelData.chain_id,
+            safeAddress: safeParcelData.name,
+            txData: {
+              proposalName: 'samudaiTransaction',
+              description: 'Transaction from samudai',
+              disbursement: [
+                {
+                  token_address: currency.token_address,
+                  amount: bounty,
+                  address: receiver,
+                  tag_name: 'payout',
+                  category: 'Bounty',
+                  comment: 'Bounty from Samudai',
+                  amount_type: 'TOKEN',
+                  referenceLink: '',
+                },
+              ],
+            },
           },
-        });
+          { headers }
+        );
         proposalId = res.data.data.result.proposalId;
       }
       const date = new Date().toISOString();

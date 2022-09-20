@@ -6,9 +6,18 @@ import {
   getProjectByMemberIdResponse,
 } from './model';
 
+const jwt = localStorage.getItem('jwt');
 export const projectApi = createApi({
   reducerPath: 'projectApi',
-  baseQuery: fetchBaseQuery({ baseUrl: 'https://dev-gcn.samudai.xyz/' }),
+  baseQuery: fetchBaseQuery({
+    baseUrl: 'https://dev-gcn.samudai.xyz/',
+    prepareHeaders: (headers, { getState }) => {
+      if (!!jwt) {
+        headers.set('authorization', `Bearer ${jwt}`);
+      }
+      return headers;
+    },
+  }),
   endpoints: (builder) => ({
     getProjectByMemberId: builder.mutation<
       getProjectByMemberIdResponse,
