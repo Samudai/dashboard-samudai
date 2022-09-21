@@ -10,6 +10,7 @@ export const mockup_users: IUser[] = [
     rating: UserRating.A,
     education: 'Stanford University',
     languages: ['English', 'Spanish'],
+    profession: 'Senior UI Designer',
     about:
       'I live in any area that drives experience — whether it’s initial exploration, critically refining user flows and functionality, or polishing the visuals. I help businesses develop their product and iterate quickly to deliver meaningful, successful results.',
     private: false,
@@ -44,6 +45,7 @@ export const mockup_users: IUser[] = [
     rating: UserRating.C,
     education: 'Stanford University',
     languages: ['English', 'Spanish'],
+    profession: 'Senior UI Designer',
     about:
       'I live in any area that drives experience — whether it’s initial exploration, critically refining user flows and functionality, or polishing the visuals. I help businesses develop their product and iterate quickly to deliver meaningful, successful results.',
     private: false,
@@ -78,6 +80,7 @@ export const mockup_users: IUser[] = [
     rating: UserRating.C,
     education: 'Stanford University',
     languages: ['English', 'Spanish'],
+    profession: 'Senior UI Designer',
     about:
       'I live in any area that drives experience — whether it’s initial exploration, critically refining user flows and functionality, or polishing the visuals. I help businesses develop their product and iterate quickly to deliver meaningful, successful results.',
     private: false,
@@ -112,6 +115,7 @@ export const mockup_users: IUser[] = [
     rating: UserRating.C,
     education: 'Stanford University',
     languages: ['English', 'Spanish'],
+    profession: 'Senior Software Developer',
     about:
       'I live in any area that drives experience — whether it’s initial exploration, critically refining user flows and functionality, or polishing the visuals. I help businesses develop their product and iterate quickly to deliver meaningful, successful results.',
     private: false,
@@ -146,6 +150,7 @@ export const mockup_users: IUser[] = [
     rating: UserRating.A,
     education: 'Stanford University',
     languages: ['English', 'Spanish'],
+    profession: 'Senior Software Developer',
     about:
       'I live in any area that drives experience — whether it’s initial exploration, critically refining user flows and functionality, or polishing the visuals. I help businesses develop their product and iterate quickly to deliver meaningful, successful results.',
     private: false,
@@ -180,6 +185,7 @@ export const mockup_users: IUser[] = [
     rating: UserRating.B,
     education: 'Stanford University',
     languages: ['English', 'Spanish'],
+    profession: 'Senior Software Developer',
     about:
       'I live in any area that drives experience — whether it’s initial exploration, critically refining user flows and functionality, or polishing the visuals. I help businesses develop their product and iterate quickly to deliver meaningful, successful results.',
     private: false,
@@ -214,6 +220,7 @@ export const mockup_users: IUser[] = [
     rating: UserRating.B,
     education: 'Stanford University',
     languages: ['English', 'Spanish'],
+    profession: 'Senior Software Developer',
     about:
       'I live in any area that drives experience — whether it’s initial exploration, critically refining user flows and functionality, or polishing the visuals. I help businesses develop their product and iterate quickly to deliver meaningful, successful results.',
     private: false,

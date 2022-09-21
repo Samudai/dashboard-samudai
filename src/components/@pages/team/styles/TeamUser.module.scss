@@ -1,0 +1,118 @@
+.root {
+  max-width: 276px;
+  width: 100%;
+  padding: 30px 24px 30px 31px;
+  height: auto;
+  border-right: 1px solid $clr-black;
+}
+.date {
+  font: $fontSmall;
+  color: $clr-gray-dark;
+}
+.user {
+  padding-top: 38px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.userImg {
+  width: 70px;
+  height: 70px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+.userName {
+  margin-top: 8px;
+  font: $font16;
+  color: $clr-white;
+}
+.userProf {
+  margin: 8px;
+  font: $fontMedium;
+  color: $clr-lavender;
+}
+.userId {
+  margin-top: 45px;
+  font: $fontMedium;
+  color: $clr-white;
+}
+.data {
+  margin-top: 53px;
+  display: flex;
+  align-items: flex-end;
+}
+.dataLeft {
+
+}
+.dataRight {
+  margin-left: auto;
+  padding-left: 10px;
+  text-align: right;
+}
+.dataTask {
+  font: 700 24px/1.46 $lato;
+  color: #f0f0f0;
+
+  + .dataSubtitle {
+    margin-top: 4px;
+  }
+}
+.dataSubtitle {
+  font: $fontMedium;
+  color: $clr-gray-dark;
+}
+.dataRating {
+  margin-left: 4px;
+  font: $font16;
+  color: $clr-green;
+}
+.dataDown {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+}
+.dataLabel {
+  padding: 2px 10px;
+  border-radius: 15px;
+  background: #3A3E42;
+  font: $fontMedium;
+  color: $clr-lavender;
+}
+.dataStars {
+  margin-left: 14px;
+
+  svg:global(.filled) [data-fill] {
+    fill: $clr-lavender;
+  }
+}
+.info {
+  margin-top: 72px;
+  max-width: 178px;
+}
+.infoItem {
+  display: flex;
+
+  + .infoItem {
+    margin-top: 16px;
+  }
+}
+.infoIcon {
+  width: 20px;
+  flex-shrink: 0;
+
+  &[data-orange] [data-stroke] {
+    stroke: $clr-orange;
+  }
+  &[data-green] [data-stroke] {
+    stroke: $clr-green;
+  }
+  &[data-lavender] [data-stroke] {
+    stroke: $clr-lavender;
+  }
+}
+.infoValue {
+  margin-left: 8px;
+  font: $fontSmall;
+  color: $clr-white;
+}

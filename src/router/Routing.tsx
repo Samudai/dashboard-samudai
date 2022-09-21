@@ -29,6 +29,7 @@ const Messages = React.lazy(() => import('pages/Messages/Messages'));
 const Notifications = React.lazy(() => import('pages/Notifications/Notifications'));
 const Project = React.lazy(() => import('pages/Project/Project'));
 const Discovery = React.lazy(() => import('pages/Discovery/Discovery'));
+const Team  = React.lazy(() => import('pages/Team/Team'));
 
 // Will Remove
 const LoaderExample = React.lazy(() => new Promise(() => {}));
@@ -73,9 +74,9 @@ const Routing = () => {
       </Route>
       <Route path="/loader" element={<LoaderExample />} />
       <Route path={routes.discovery} element={<Discovery />} />
+      <Route path={routes.team} element={<Team />} />
       <Route path={routes.rewards} element={<TemporaryRoute title="Rewards" />} />
       <Route path={routes.jobs} element={<TemporaryRoute title="Jobs Board" />} />
-      <Route path={routes.team} element={<TemporaryRoute title="Team" />} />
       {!user && <Route path={routes.login} element={<Login />} />}
       <Route
         path="*"

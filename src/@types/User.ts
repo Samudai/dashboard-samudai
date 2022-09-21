@@ -5,6 +5,7 @@ export interface IUser {
   location: string;
   avatar: string;
   rating: UserRating;
+  profession: string;
   education: string;
   languages: string[];
   about: string | null;

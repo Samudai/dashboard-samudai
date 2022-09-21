@@ -16,15 +16,15 @@ const File: React.FC<FileProps> = ({ name, url, className }) => {
 
   return (
     <div className={clsx(styles.root, className)}>
-      <div className={styles.imageContainer}>
+      <div className={styles.imageContainer} data-role="container">
         {isImage && <img src={url} alt="img" className="img-cover" />}
         {!isImage && (
-          <p className={styles.imageText}>
+          <p className={styles.imageText} data-role="text">
             <span>.{fileExt}</span>
           </p>
         )}
       </div>
-      <p className={styles.imageName}>
+      <p className={styles.imageName} data-role="name">
         {cutText(fileName, 13)}
         <strong>.{fileExt}</strong>
       </p>

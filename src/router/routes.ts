@@ -14,7 +14,7 @@ enum routes {
   connections     = '/connections',
   messages        = '/messages',
   notifications   = '/notifications',
-  discovery       = '/discovery'
+  discovery       = '/discovery',
 };
 
 export default routes;

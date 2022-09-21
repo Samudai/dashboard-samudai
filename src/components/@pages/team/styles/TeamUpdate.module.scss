@@ -1,0 +1,44 @@
+.root {
+  display: flex;
+  position: relative;
+
+  + .root {
+    margin-top: 44px;
+  }
+}
+.dot {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: $clr-orange;
+}
+.content {
+  padding-left: 38px;
+}
+
+// Title
+.title {
+  font: $font16;
+  color: $clr-gray-dark;
+
+  [data-name] { color: $clr-lavender; }
+  [data-project],
+  [data-action] { color: $clr-white; }
+  
+  @each $status, $color in $listStatus {
+    [data-status="#{$status}"] {
+      color: $color;
+    }
+  }
+}
+// Date
+.date {
+  margin-top: 8px;
+  font: $fontSmall;
+  color: $clr-gray-dark;
+}
+// Box
+.box {
+  padding-top: 24px;
+}
