@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Modal from '../Modal/Modal';
 import BackButton from '../elements/BackButton/BackButton';
 import SetupOpensea from './steps/SetupOpensea/SetupOpensea';
@@ -22,12 +22,88 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
   const [openOpensea, setOpenOpensea] = useState<boolean>(false);
   const [onboardingUpdate] = useOnboardingUpdateMutation();
 
+  const localData = localStorage.getItem('signUp');
+  const parsedData = JSON.parse(localData!);
+  const account_type = parsedData.account_type;
+
   const onPrevStep = () => {
     setStep(Math.max(1, step - 1));
   };
 
   const onChangeStep = () => {
-    if (step === step_titles.length) {
+    if (account_type === 'admin' && step !== step_titles.length) {
+      setState({ ...state, account_type: 'admin' });
+      setStep(3);
+      const localData = localStorage.getItem('signUp');
+      const parsedData = JSON.parse(localData!);
+      const member_id = parsedData.member_id;
+      const account_type = parsedData.account_type;
+      const discord = parsedData.discord;
+      const twitterSocial = !!state.twitter
+        ? {
+            member_id: member_id,
+            type: 'twitter',
+            url: state.twitter,
+          }
+        : null;
+      const dribbleSocial = !!state.dribbble
+        ? {
+            member_id: member_id,
+            type: 'dribbble',
+            url: state.dribbble,
+          }
+        : null;
+      const behanceSocial = !!state.behance
+        ? {
+            member_id: member_id,
+            type: 'behance',
+            url: state.behance,
+          }
+        : null;
+      const mirrorSocial = !!state.mirror
+        ? {
+            member_id: member_id,
+            type: 'mirror',
+            url: state.mirror,
+          }
+        : null;
+      const payload = {
+        member: {
+          member_id: member_id,
+          username: state.nickname,
+          did: 'User did',
+          open_for_opportunity: true,
+          captain: false,
+
+          name: discord.username,
+          email: discord.email,
+          about: '',
+          skills: [],
+          profile_picture: '',
+        },
+        socials: [
+          !!twitterSocial ? twitterSocial : null,
+          !!dribbleSocial ? dribbleSocial : null,
+          !!behanceSocial ? behanceSocial : null,
+          !!mirrorSocial ? mirrorSocial : null,
+        ].filter((social) => !!social),
+        onBoarding: {
+          member_id: member_id,
+          admin: account_type === 'admin',
+          contributor: account_type === 'contributor',
+          type_of_work: [],
+        },
+      } as unknown as onboardingUpdateRequest;
+      onboardingUpdate(payload)
+        .unwrap()
+        .then((res) => {
+          console.log(res);
+          onNextModal?.();
+        })
+        .catch((err) => {
+          console.log(err);
+        });
+    } else if (step >= step_titles.length) {
       const localData = localStorage.getItem('signUp');
       const parsedData = JSON.parse(localData!);
       const member_id = parsedData.member_id;
@@ -101,7 +177,12 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
       setStep(step + 1);
     }
   };
-
+  useEffect(() => {
+    const localData = localStorage.getItem('signUp');
+    const parsedData = JSON.parse(localData!);
+    const account_type = parsedData.account_type;
+    if (account_type === 'admin') onChangeStep();
+  }, []);
   return (
     <Modal className="profile-setup">
       <header className="profile-setup__header">

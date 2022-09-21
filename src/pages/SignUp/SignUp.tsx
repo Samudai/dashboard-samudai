@@ -45,6 +45,8 @@ const SignUp: React.FC = () => {
   };
 
   useEffect(() => {
+    localStorage.removeItem('signUp');
+    localStorage.removeItem('jwt');
     dispatch(toggleSidebar(false));
     return () => {
       dispatch(toggleSidebar(true));

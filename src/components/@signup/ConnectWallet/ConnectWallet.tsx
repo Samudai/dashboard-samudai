@@ -22,7 +22,7 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal }) => {
   const ConnectWalletHandler = async () => {
     try {
       const providerObj: ethers.providers.Web3Provider =
-      new ethers.providers.Web3Provider(window.ethereum);
+        new ethers.providers.Web3Provider(window.ethereum);
       const signer = providerObj.getSigner();
       const accounts = await signer.getAddress();
       await signer.signMessage(accounts);
@@ -47,7 +47,7 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal }) => {
             localStorage.setItem(
               'signUp',
               JSON.stringify({
-                walletAddress: accounts[0],
+                walletAddress: accounts,
                 member_id: res?.data?.member?.member_id || 'test',
               })
             );
@@ -59,7 +59,7 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal }) => {
             localStorage.setItem(
               'signUp',
               JSON.stringify({
-                walletAddress: accounts[0],
+                walletAddress: accounts,
                 member_id: res?.data?.member?.member_id || 'test',
               })
             );
