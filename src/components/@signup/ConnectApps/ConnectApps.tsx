@@ -3,7 +3,7 @@ import Modal from '../Modal/Modal';
 import Discord from '../icons/Discord';
 import Github from '../icons/Github';
 import Notion from '../icons/Notion';
-import { useGetLatestDaoForMemberQuery } from 'store/services/Login/login';
+import { useLazyGetLatestDaoForMemberQuery } from 'store/services/Login/login';
 import { ConnectList, ControlButton, ModalTitle } from '../elements';
 import { ConnectAppsProps } from '../types';
 import './ConnectApps.scss';
@@ -15,36 +15,21 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
   const [memberId, setMemberId] = useState<string>('');
   const [discordId, setDiscordId] = useState<string>('');
   const [skip, setSkip] = useState<boolean>(true);
-  const { data } = useGetLatestDaoForMemberQuery(memberId, {
-    skip,
-    pollingInterval: 10000,
-  });
-
-  let timerId: any
-
-  var  throttleFunction  =  function (func: any, delay: number) {
-    // If setTimeout is already scheduled, no need to do anything
-    if (timerId) {
-      return
-    }
-  
-    // Schedule a setTimeout after delay seconds
-    timerId  =  setTimeout(function () {
-      func()
-      
-      // Once setTimeout function execution is finished, timerId = undefined so that in <br>
-      // the next scroll event function execution can be scheduled by the setTimeout
-      timerId  =  undefined;
-    }, delay)
-  }
+  let timer: ReturnType<typeof setTimeout>;
+  const [daoData] = useLazyGetLatestDaoForMemberQuery();
 
   const handleBot = () => {
-    console.count(`${data}`)
-    if (!!data?.data) {
-      onNextModal?.();
-    } else {
-      handleBot();
-    }
+    daoData(memberId).then((res) => {
+      console.log('res:', res);
+      if (!!res?.data) {
+        clearTimeout(timer);
+        onNextModal?.();
+      } else {
+        timer = setTimeout(() => {
+          handleBot();
+        }, 10000);
+      }
+    });
   };
   useEffect(() => {
     console.log('useEffect');
@@ -85,7 +70,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
               // localStorage.setItem('signUp', JSON.stringify(storedData));
               window.open(process.env.REACT_APP_DISCORD_BOT, '_blank');
               setSkip(false);
-              throttleFunction(handleBot, 10000);
+              handleBot();
             }}
           />
         </div>
