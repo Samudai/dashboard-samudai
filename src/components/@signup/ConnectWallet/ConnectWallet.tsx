@@ -22,14 +22,14 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal }) => {
   const ConnectWalletHandler = async () => {
     try {
       const providerObj: ethers.providers.Web3Provider =
-        new ethers.providers.Web3Provider(window.ethereum);
-      const accounts = await providerObj.send('eth_requestAccounts', []);
+      new ethers.providers.Web3Provider(window.ethereum);
       const signer = providerObj.getSigner();
-      await signer.signMessage(accounts[0]);
+      const accounts = await signer.getAddress();
+      await signer.signMessage(accounts);
       const siwe = new Siwe(providerObj);
       const result = await siwe.walletSignIn(domain);
       dispatch(changeProvider({ provider: providerObj }));
-      dispatch(changeAccount({ account: accounts[0] }));
+      dispatch(changeAccount({ account: accounts }));
       let expiry = new Date();
       expiry.setTime(expiry.getTime() + 2 * 24 * 60 * 60 * 1000);
       setCookie('walletSignature', result.signature, { path: '/', expires: expiry });

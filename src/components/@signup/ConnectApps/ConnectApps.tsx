@@ -20,7 +20,26 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
     pollingInterval: 10000,
   });
 
+  let timerId: any
+
+  var  throttleFunction  =  function (func: any, delay: number) {
+    // If setTimeout is already scheduled, no need to do anything
+    if (timerId) {
+      return
+    }
+  
+    // Schedule a setTimeout after delay seconds
+    timerId  =  setTimeout(function () {
+      func()
+      
+      // Once setTimeout function execution is finished, timerId = undefined so that in <br>
+      // the next scroll event function execution can be scheduled by the setTimeout
+      timerId  =  undefined;
+    }, delay)
+  }
+
   const handleBot = () => {
+    console.count(`${data}`)
     if (!!data?.data) {
       onNextModal?.();
     } else {
@@ -66,7 +85,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
               // localStorage.setItem('signUp', JSON.stringify(storedData));
               window.open(process.env.REACT_APP_DISCORD_BOT, '_blank');
               setSkip(false);
-              handleBot();
+              throttleFunction(handleBot, 10000);
             }}
           />
         </div>
