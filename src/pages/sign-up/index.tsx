@@ -47,8 +47,6 @@ const SignUp: React.FC = () => {
   };
 
   useEffect(() => {
-    localStorage.removeItem('signUp');
-    localStorage.removeItem('jwt');
     dispatch(toggleSidebar(false));
     return () => {
       dispatch(toggleSidebar(true));
@@ -70,9 +68,11 @@ const SignUp: React.FC = () => {
         })
         .then(({ data: response }) => {
           const localData = localStorage.getItem('signUp');
+          console.log('localData', localData);
           let storedData = !!localData
             ? { ...JSON.parse(localData), discord: response }
             : navigate('/signup');
+          console.log(storedData);
           localStorage.setItem('signUp', JSON.stringify(storedData));
           const temp = { ...response };
           temp.discord_user_id = temp.id;

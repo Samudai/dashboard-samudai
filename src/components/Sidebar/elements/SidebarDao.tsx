@@ -11,8 +11,8 @@ import '../styles/SidebarDao.scss';
 const SidebarDao: React.FC = () => {
   const dispatch = useTypedDispatch();
   const [activeSelect, setActiveSelect] = useState<boolean>(false);
-  const [DAOList, setDAOList] = useState<DAOType[]>([] as DAOType[]);
-  const [activeDAO, setActiveDAO] = useState<DAOType>({} as DAOType);
+  const [DAOList, setDAOList] = useState<DAOType[]>([{ id: '', name: '' }]);
+  const [activeDAO, setActiveDAO] = useState<DAOType>({ id: '', name: '' });
   // const [DAOList, setDAOList] = useState<DAOType[]>(mockup_daos);
   // const [activeDAO, setActiveDAO] = useState<DAOType>(mockup_daos[0]);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -20,22 +20,24 @@ const SidebarDao: React.FC = () => {
   const [getDao] = useLazyGetDaoQuery();
   const fetchDao = async () => {
     const localData = localStorage.getItem('signUp');
-    const parsedData = JSON.parse(localData!);
-    const member_id = parsedData.member_id;
-    try {
-      const response = await getDao(member_id).unwrap();
-      console.log('response:', response);
-      const dao = response?.data?.map((val) => {
-        return {
-          id: val.dao_id,
-          name: val.name,
-        } as DAOType;
-      });
-      console.log('dao:', dao);
-      setDAOList(dao! || []);
-      setActiveDAO(dao![0] || ({} as DAOType));
-    } catch (err) {
-      console.error(err);
+    const parsedData = !!localData && JSON.parse(localData);
+    const member_id = !!parsedData && parsedData.member_id;
+    if (!!member_id) {
+      try {
+        const response = await getDao(member_id).unwrap();
+        console.log('response:', response);
+        const dao = response?.data?.map((val) => {
+          return {
+            id: val.dao_id,
+            name: val.name,
+          } as DAOType;
+        });
+        console.log('dao:', dao);
+        setDAOList(dao! || []);
+        setActiveDAO(dao![0] || ({} as DAOType));
+      } catch (err) {
+        console.error(err);
+      }
     }
   };
   useEffect(() => {
