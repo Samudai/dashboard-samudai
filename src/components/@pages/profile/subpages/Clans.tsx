@@ -10,6 +10,10 @@ import {
 } from '../elements/clan';
 import { IClanInfo } from 'root/@types/Clan';
 import { mockup_clans } from 'root/mockup/clans';
+import {
+  useGetClanByMemberIdQuery,
+  useLazyGetClanByMemberIdQuery,
+} from 'store/services/userProfile/clans';
 import useInput from 'hooks/useInput';
 import useRequest from 'hooks/useRequest';
 import { HatButton, HatInfo } from 'components/chat/elements/Components';
@@ -25,6 +29,7 @@ const Clans: React.FC = () => {
   const [data, setData] = useState<IClanInfo[]>([]);
   const [selected, setSelected] = useState<IClanInfo | null>(null);
   const [value, setValue] = useInput('');
+  const [getClansByMember] = useLazyGetClanByMemberIdQuery();
 
   const [fetchData, loading] = useRequest(async () => {
     await new Promise((res) => setTimeout(res, 250));
@@ -33,6 +38,20 @@ const Clans: React.FC = () => {
       setSelected(mockup_clans[0]);
     }
   });
+
+  const fetchData1 = () => {
+    const localData = localStorage.getItem('signUp');
+    const parsedData = JSON.parse(localData!);
+    const memberId = parsedData.member_id;
+    getClansByMember(memberId)
+      .unwrap()
+      .then((res) => {
+        console.log('fetch1', res);
+        console.log(res.data);
+        // setData(res.data);
+        // setSelected(data[0]);
+      });
+  };
 
   const handleSelectClan = (clan: IClanInfo) => {
     setSelected(clan);
@@ -49,6 +68,7 @@ const Clans: React.FC = () => {
 
   useEffect(() => {
     fetchData();
+    // fetchData1();
   }, []);
 
   if (loading || selected === null) {

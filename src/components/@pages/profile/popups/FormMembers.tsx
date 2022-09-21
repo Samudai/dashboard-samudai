@@ -1,16 +1,17 @@
 import React, { useState } from 'react';
 import { IUser } from 'types/User';
+import { mockup_users } from 'root/mockup/users';
 import useDelayedSearch from 'hooks/useDelayedSearch';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
 import Button from 'ui/@buttons/Button/Button';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
+import Input from 'ui/@form/Input/Input';
+import Select from 'ui/@form/Select/Select';
 import Highlighter from 'ui/Highlighter/Highlighter';
 import Members from 'ui/Members/Members';
 import PlusIcon from 'ui/SVG/PlusIcon';
-import Input from 'ui/@form/Input/Input';
-import Select from 'ui/@form/Select/Select';
 import styles from '../styles/FormMembers.module.scss';
-import { mockup_users } from 'root/mockup/users';
+
 interface FormMembersProps {
   members: IUser[];
   onToggleMember: (member: IUser) => void;
@@ -66,7 +67,7 @@ const FormMembers: React.FC<FormMembersProps> = ({ members, onToggleMember }) =>
             <Input
               value={value}
               className={styles.fieldInput}
-              placeholder='Name...'
+              placeholder="Name..."
               onChange={handleChangeInput}
             />
             <Select.List
@@ -79,7 +80,11 @@ const FormMembers: React.FC<FormMembersProps> = ({ members, onToggleMember }) =>
                 <Select.Item
                   className={styles.selectItem}
                   key={candidat.id}
-                  onClick={() => onToggleMember(candidat)}
+                  onClick={() => {
+                    onToggleMember(candidat);
+                    setValue('');
+                    setCandidats([]);
+                  }}
                 >
                   <div className={styles.selectItemImg}>
                     <img src={candidat.avatar} alt="avatar" className="img-cover" />

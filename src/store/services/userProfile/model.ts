@@ -1,3 +1,5 @@
+import { ProjectEnums } from '@samudai_xyz/gateway-consumer-types';
+
 export interface getMemberByIdResponse {
   message: string;
   data?: {
@@ -42,4 +44,61 @@ export interface member {
   }[];
   created_at: string;
   updated_at: string;
+}
+
+export interface createClanRequest {
+  clan: clan;
+}
+
+export interface clan {
+  name: string;
+  visibility: ProjectEnums.Visibility;
+  avatar: string;
+  created_by: string;
+}
+
+export interface addMemberRequest {
+  clanMember: {
+    clan_id: string;
+    member_id: string;
+    role: string;
+  };
+}
+
+export interface createClanResponse {
+  message: string;
+  data?: {
+    clan_id: string;
+  };
+  error?: string;
+}
+
+export interface addMemberResponse {
+  error?: any;
+  message: string;
+  data?: {
+    message: string;
+  };
+}
+
+export interface getClanByMemberIdResponse {
+  message: string;
+  data?: clans[];
+  error?: string;
+}
+
+interface clans {
+  clan_id: string;
+  name: string;
+  visibility: string;
+  avatar: string;
+  created_by: string;
+  members: {
+    member_id: string;
+    role: string;
+    notification: boolean;
+  }[];
+
+  created_at: string;
+  updated_at: string | null;
 }
