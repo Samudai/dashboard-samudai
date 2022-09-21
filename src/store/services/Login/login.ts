@@ -66,4 +66,5 @@ export const {
   useOnboardingUpdateMutation,
   useUploadProfilePicMutation,
   useGetLatestDaoForMemberQuery,
+  useLazyGetLatestDaoForMemberQuery,
 } = loginApi;
