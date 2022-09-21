@@ -49,7 +49,7 @@ const TeamUser: React.FC<TeamUserProps> = ({ user }) => {
           <p className={styles.infoValue}>Сredibility score in  community : 200</p>
         </li>
         <li className={styles.infoItem}>
-          <ChartIcons.FavoriteChart className={styles.infoIcon} data-lavender />
+          <ChartIcons.User className={styles.infoIcon} data-lavender />
           <p className={styles.infoValue}>{user.role} Role</p>
         </li>
       </ul>
