@@ -1,0 +1,24 @@
+export interface getDaoResponse {
+  message: string;
+  data?: daoData[];
+  error?: string;
+}
+export interface daoData {
+  member_id: string;
+  dao_id: string;
+  name: string;
+  guild_id: string;
+  onboarding: boolean;
+  about: null | string;
+  profile_picture: null | string;
+  owner_id: null | string;
+  roles: {
+    dao_id: string;
+    role_id: string;
+    name: string;
+    discord_role_id: string;
+  }[];
+  access: string;
+  created_at: string;
+  updated_at: null | string;
+}
