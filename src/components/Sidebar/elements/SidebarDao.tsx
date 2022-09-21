@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
 import { DAOType, mockup_daos } from 'root/mockup/daos';
 import { changeActiveDao } from 'store/features/common/slice';
+import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
 import { useTypedDispatch } from 'hooks/useStore';
 import Select from 'ui/@form/Select/Select';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
@@ -10,9 +11,36 @@ import '../styles/SidebarDao.scss';
 const SidebarDao: React.FC = () => {
   const dispatch = useTypedDispatch();
   const [activeSelect, setActiveSelect] = useState<boolean>(false);
-  const [activeDAO, setActiveDAO] = useState<DAOType>(mockup_daos[0]);
+  const [DAOList, setDAOList] = useState<DAOType[]>([] as DAOType[]);
+  const [activeDAO, setActiveDAO] = useState<DAOType>({} as DAOType);
+  // const [DAOList, setDAOList] = useState<DAOType[]>(mockup_daos);
+  // const [activeDAO, setActiveDAO] = useState<DAOType>(mockup_daos[0]);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
+  const [getDao] = useLazyGetDaoQuery();
+  const fetchDao = async () => {
+    const localData = localStorage.getItem('signUp');
+    const parsedData = JSON.parse(localData!);
+    const member_id = parsedData.member_id;
+    try {
+      const response = await getDao(member_id).unwrap();
+      console.log('response:', response);
+      const dao = response?.data?.map((val) => {
+        return {
+          id: val.dao_id,
+          name: val.name,
+        } as DAOType;
+      });
+      console.log('dao:', dao);
+      setDAOList(dao! || []);
+      setActiveDAO(dao![0] || ({} as DAOType));
+    } catch (err) {
+      console.error(err);
+    }
+  };
+  useEffect(() => {
+    fetchDao();
+  }, []);
   useEffect(() => {
     dispatch(
       changeActiveDao({
@@ -52,7 +80,7 @@ const SidebarDao: React.FC = () => {
         active={activeSelect}
         onClickOutside={handleClickOut}
       >
-        {mockup_daos.map((dao) => (
+        {DAOList.map((dao) => (
           <Select.Item
             className={clsx('sidebar-dao__select-item', {
               active: dao.id === activeDAO.id,
