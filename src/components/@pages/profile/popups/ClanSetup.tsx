@@ -1,12 +1,15 @@
 import { useState } from 'react';
 import { IUser } from 'utils/types/User';
+import { ProjectEnums } from '@samudai_xyz/gateway-consumer-types';
+import { useCreateClanMutation } from 'store/services/userProfile/clans';
+import { createClanRequest } from 'store/services/userProfile/model';
 import useInput from 'hooks/useInput';
 import Popup from 'components/@popups/components/Popup/Popup';
 import Button from 'ui/@buttons/Button/Button';
 import CopyInput from 'ui/@form/CopyInput/CopyInput';
+import Input from 'ui/@form/Input/Input';
 import Members from 'ui/Members/Members';
 import MarkIcon from 'ui/SVG/MarkIcon';
-import Input from 'ui/@form/Input/Input';
 import FormMembers from './FormMembers';
 import { logos } from './logo';
 import rootStyles from '../styles/AddMembers.module.scss';
@@ -25,6 +28,7 @@ const ClanSetup: React.FC<ClanSetupProps> = ({ onClose }) => {
   const [name, setName] = useInput('');
   const [members, setMembers] = useState<IUser[]>([]);
   const [activeTab, setActiveTab] = useState<Tabs>(Tabs.Form);
+  const [createClan] = useCreateClanMutation();
 
   const handleToggleMember = (member: IUser) => {
     if (members.find((m) => m.id === member.id)) {
@@ -36,7 +40,24 @@ const ClanSetup: React.FC<ClanSetupProps> = ({ onClose }) => {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setActiveTab(Tabs.Complete);
+    try {
+      const localData = localStorage.getItem('signUp');
+      const parsedData = JSON.parse(localData!);
+      const id = parsedData.member_id;
+      const payload: createClanRequest = {
+        clan: {
+          name,
+          avatar: '',
+          created_by: id,
+          visibility: ProjectEnums.Visibility.PUBLIC,
+        },
+      };
+      createClan(payload);
+      setActiveTab(Tabs.Complete);
+    } catch (err) {
+      console.error(err);
+    }
+    // setActiveTab(Tabs.Complete);
   };
 
   const handleComplete = () => {
@@ -55,7 +76,7 @@ const ClanSetup: React.FC<ClanSetupProps> = ({ onClose }) => {
             title="Name"
             className={styles.input}
             value={name}
-            placeholder='Name...'
+            placeholder="Name..."
             onChange={setName}
           />
           <FormMembers members={members} onToggleMember={handleToggleMember} />

@@ -7,6 +7,7 @@ import projectSlice from './features/projects/projectSlice';
 import projectsReducer from './features/projects/slice';
 import userReducer from './features/user/slice';
 import { paymentsApi } from './services/payments/payments';
+import { userClansProfileApi } from './services/userProfile/clans';
 import { userProfileApi } from './services/userProfile/userProfile';
 import { configureStore } from '@reduxjs/toolkit';
 import { logger } from 'redux-logger';
@@ -27,6 +28,7 @@ const store = configureStore({
     [paymentsApi.reducerPath]: paymentsApi.reducer,
     [loginApi.reducerPath]: loginApi.reducer,
     [userProfileApi.reducerPath]: userProfileApi.reducer,
+    [userClansProfileApi.reducerPath]: userClansProfileApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat([
@@ -35,6 +37,7 @@ const store = configureStore({
       paymentsApi.middleware,
       loginApi.middleware,
       userProfileApi.middleware,
+      userClansProfileApi.middleware,
     ]),
 });
 

@@ -27,7 +27,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
   };
 
   const onChangeStep = () => {
-    if (step === 2) {
+    if (step === step_titles.length) {
       const localData = localStorage.getItem('signUp');
       const parsedData = JSON.parse(localData!);
       const member_id = parsedData.member_id;
