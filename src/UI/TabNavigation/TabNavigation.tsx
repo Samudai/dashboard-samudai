@@ -22,7 +22,7 @@ const TabNavigation: React.FC<TabNavigationProps> = ({ className, children }) =>
         ></li>
         {React.Children.map(children, (child) => {
           if (React.isValidElement(child)) {
-            return React.cloneElement(child, {
+            return React.cloneElement((child as React.ReactElement<any>), {
               onSetBackgroundWidth,
               contentSize,
             });
