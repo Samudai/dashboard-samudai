@@ -9,7 +9,7 @@ import RouteHeader from 'ui/RouteHeader/RouteHeader';
 import ChartIcons from 'ui/SVG/chart';
 import { ProjectApi } from 'utils/api/project';
 import { ProjectHelper } from 'utils/helpers/ProjectHelper';
-import styles from './TotalProjects.module.scss';
+import styles from 'styles/pages/projects.module.scss';
 
 const TotalProjects = () => {
   const [projects, setProjects] = useState<IProject[]>([]);

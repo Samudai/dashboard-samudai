@@ -10,7 +10,7 @@ import {
   StartAs,
 } from 'components/@signup';
 import { SignUpModals, SignUpState } from './types';
-import './SignUp.scss';
+import 'styles/pages/sign-up.scss';
 
 const initialState: SignUpState = {
   img: null,

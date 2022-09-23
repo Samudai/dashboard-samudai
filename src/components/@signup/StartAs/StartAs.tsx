@@ -1,6 +1,6 @@
 import Modal from '../Modal/Modal';
 import clsx from 'clsx';
-import { SignUpState } from 'pages/SignUp/types';
+import { SignUpState } from 'pages/sign-up/types';
 import { ControlButton, ModalTitle } from '../elements';
 import { StartAsProps } from '../types';
 import './StartAs.scss';

@@ -26,7 +26,7 @@ import RouteHeader from 'ui/RouteHeader/RouteHeader';
 import Magnifier from 'ui/SVG/Magnifier';
 import SettingsIcon from 'ui/SVG/SettingsIcon';
 import UserSkill from 'ui/UserSkill/UserSkill';
-import styles from './Discovery.module.scss';
+import styles from 'styles/pages/discovery.module.scss';
 
 const Discovery: React.FC = () => {
   const [role, setRole] = useState<Roles>(Roles.CONTRIBUTOR); // Remove

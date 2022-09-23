@@ -3,17 +3,17 @@ import clsx from 'clsx';
 import ContributorLayout from 'root/layouts/ContributorLayout/ContributorLayout';
 import usePopup from 'hooks/usePopup';
 import ClanSetup from 'components/@pages/profile/popups/ClanSetup';
-import ProfileIndex from 'components/@pages/profile/subpages/Profile';
 import ProfileClans from 'components/@pages/profile/subpages/Clans';
+import ProfileIndex from 'components/@pages/profile/subpages/Profile';
 import ProfileProjects from 'components/@pages/profile/subpages/Projects';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Header from 'components/Header/Header';
+import { ProjectCreator } from 'components/project';
 import Button from 'ui/@buttons/Button/Button';
 import PenIcon from 'ui/SVG/PenIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
-import styles from './Profile.module.scss';
-import { ProjectCreator } from 'components/project';
+import styles from 'styles/pages/profile.module.scss';
 
 const Tabs = {
   Profile: 'profile',
@@ -52,9 +52,7 @@ const Profile = () => {
               <span>Edit Profile</span>
             </Button>
           )}
-          {tabActive === Tabs.Projects && (
-            <ProjectCreator />
-          )}
+          {tabActive === Tabs.Projects && <ProjectCreator />}
           {tabActive === Tabs.Clans && (
             <Button color="green" onClick={clanPopup.open}>
               <PlusIcon />

@@ -7,7 +7,7 @@ import TeamInfo from 'components/@pages/team/elements/TeamInfo';
 import TeamSidebar from 'components/@pages/team/elements/TeamSidebar';
 import TeamUser from 'components/@pages/team/elements/TeamUser';
 import Header from 'components/Header/Header';
-import styles from './Team.module.scss';
+import styles from 'styles/pages/team.module.scss';
 
 interface TeamProps {}
 

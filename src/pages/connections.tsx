@@ -10,7 +10,7 @@ import BackButton from 'ui/@buttons/Back/Back';
 import Button from 'ui/@buttons/Button/Button';
 import RouteHeader from 'ui/RouteHeader/RouteHeader';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
-import styles from './Connections.module.scss';
+import styles from 'styles/pages/connections.module.scss';
 
 enum TabType {
   Requests,

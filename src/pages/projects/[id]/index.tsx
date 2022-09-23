@@ -11,7 +11,7 @@ import { ProjectList } from 'components/project';
 import Button from 'ui/@buttons/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import { ProjectApi } from 'utils/api/project';
-import styles from './Project.module.scss';
+import styles from 'styles/pages/projects-id.module.scss';
 
 interface ProjectProps {}
 

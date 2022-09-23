@@ -1,19 +1,19 @@
-import { useTypedSelector } from 'hooks/useStore';
-import { selectProjectById } from 'store/features/projects/slice';
-import RouteHeader from 'ui/RouteHeader/RouteHeader';
-import Button from 'ui/@buttons/Button/Button';
-import PlusIcon from 'ui/SVG/PlusIcon';
-import Header from 'components/Header/Header';
-import Board from 'components/Board/Board';
 import { NavLink, useParams } from 'react-router-dom';
 import routes from 'root/router/routes';
-import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
-import './ProjectsBoard.scss';
 import { replaceParam } from 'root/router/utils';
+import { selectProjectById } from 'store/features/projects/slice';
+import { useTypedSelector } from 'hooks/useStore';
+import Board from 'components/Board/Board';
+import Header from 'components/Header/Header';
+import Button from 'ui/@buttons/Button/Button';
+import RouteHeader from 'ui/RouteHeader/RouteHeader';
+import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
+import PlusIcon from 'ui/SVG/PlusIcon';
+import 'styles/pages/projects-board.scss';
 
 const ProjectsBoard = () => {
   const { id } = useParams();
-  const project = useTypedSelector(selectProjectById(id || ""));
+  const project = useTypedSelector(selectProjectById(id || ''));
 
   return (
     <div className="page-pb">
@@ -24,7 +24,10 @@ const ProjectsBoard = () => {
             <div className="page-pb__header-icon">
               <img src={project?.icon} alt="icon" />
             </div>
-            <NavLink to={replaceParam(routes.project, 'id', id || "")} className="page-pb__back">
+            <NavLink
+              to={replaceParam(routes.project, 'id', id || '')}
+              className="page-pb__back"
+            >
               <div className="page-pb__back-icon">
                 <ArrowLeftIcon />
               </div>
@@ -44,7 +47,9 @@ const ProjectsBoard = () => {
             </Button>
           </div>
         </div>
-        <div className="container page-pb__body">{project && <Board project={project} />}</div>
+        <div className="container page-pb__body">
+          {project && <Board project={project} />}
+        </div>
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import clsx from 'clsx';
-import { SignUpStateGetSet } from 'pages/SignUp/types';
+import { SignUpStateGetSet } from 'pages/sign-up/types';
 import Modal from 'components/@signup/Modal/Modal';
 import { ControlButton, ModalTitle } from 'components/@signup/elements';
 import BackButton from 'components/@signup/elements/BackButton/BackButton';

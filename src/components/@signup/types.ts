@@ -1,4 +1,4 @@
-import { SignUpStateGetSet } from "pages/SignUp/types";
+import { SignUpStateGetSet } from "pages/sign-up/types";
 export interface BasicModalProps {
   onNextModal?: () => void;
 }

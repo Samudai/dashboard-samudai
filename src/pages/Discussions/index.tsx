@@ -3,6 +3,9 @@ import { Outlet } from 'react-router-dom';
 import clsx from 'clsx';
 import { DiscussionType, IDiscussion } from 'root/@types/Discussions';
 import { mockup_discussions } from 'root/mockup/dicussions';
+import usePopup from 'hooks/usePopup';
+import DiscussionsCreate from 'components/@popups/DiscussionsCreate/DiscussionsCreate';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Header from 'components/Header/Header';
 import Button from 'ui/@buttons/Button/Button';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
@@ -11,10 +14,7 @@ import PlusIcon from 'ui/SVG/PlusIcon';
 import SettingsIcon from 'ui/SVG/SettingsIcon';
 import ChartIcons from 'ui/SVG/chart';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
-import styles from './Discussions.module.scss';
-import usePopup from 'hooks/usePopup';
-import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import DiscussionsCreate from 'components/@popups/DiscussionsCreate/DiscussionsCreate';
+import styles from './discussions.module.scss';
 
 const Discussions: React.FC = () => {
   const [items, setItems] = useState<IDiscussion[]>([]);
