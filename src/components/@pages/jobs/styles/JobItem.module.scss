@@ -1,0 +1,89 @@
+.root {
+  display: flex;
+  align-items: center;
+  padding: 26.5px 20px;
+
+  + .root {
+    margin-top: 24px;
+  }
+
+  [data-col]:not(:first-child) {
+    padding-left: 14px;
+  }
+
+  &:not(.placeholder) {
+    background: $clr-black-main;
+    border-radius: 15px;
+  }
+
+  &.placeholder > * {
+    padding-block: 0;
+
+    > * {
+      display: none;
+    }
+
+    &::before {
+      content: attr(data-col-title);
+      font: $fontSmall;
+      color: $clr-gray-dark;
+    }
+  }
+  
+  &.placeholder {
+    padding-bottom: 38px;
+    border-bottom: 1px solid $clr-black;
+    margin-bottom: 39px;
+  }
+}
+
+// Cols
+.colTitle {
+  flex-grow: 1;
+}
+.colDepartment {
+  width: 14.05%;
+}
+.colPeople {
+  width: 10.98%;
+}
+.colTags {
+  width: 27.61%;
+}
+.colPayout {
+  width: 10.22%;
+}
+.colOpen {
+  width: 13.26%;
+
+  .text {
+    display: flex;
+    flex-direction: column;
+  }
+}
+.colСontrols {
+  width: 34px;
+  flex-shrink: 0;
+}
+
+// Elements
+.title {
+  font: $font16;
+  color: $clr-white;
+}
+.text {
+  font: $fontSmall;
+  color: $clr-white;
+}
+.archive {
+  width: 20px;
+  flex-shrink: 0;
+
+  svg {
+    width: 100%;
+
+    [data-full] {
+      stroke: $clr-orange;
+    }
+  }
+}

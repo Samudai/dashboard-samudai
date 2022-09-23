@@ -1,3 +1,6 @@
+.root {
+  padding-bottom: 108px;
+}
 .container {
 }
 .title {
@@ -5,6 +8,9 @@
   font: $font24;
   color: $clr-white;
 }
+/* 
+  Head
+*/
 .head {
   margin-top: 36px;
   display: flex;
@@ -20,6 +26,9 @@
 .headPostBtn {
   margin-left: 22px;
 }
+/* 
+  Controls
+*/
 .controls {
   margin-top: 38px;
   display: flex;
@@ -65,4 +74,10 @@
   + .controlsBtn {
     margin-left: 38px;
   }
+}
+/* 
+  Jobs
+*/
+.jobs {
+  padding-top: 55px;
 }
