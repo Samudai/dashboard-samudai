@@ -1,5 +1,5 @@
-import { getSkillsByName } from "root/data/skills/getters";
 import UserSkill from "ui/UserSkill/UserSkill";
+import { SkillHelper } from "utils/helpers/SkillHelper";
 
 interface SetupSkillsSelectedType {
   skills: string[];
@@ -12,7 +12,7 @@ const SetupSkillsSelected: React.FC<SetupSkillsSelectedType> = ({
   return (
     <div className="setup-skills__skills-selected">
       <ul className="setup-skills__skills-list">
-        {getSkillsByName(skills).map((skill) => (
+        {skills.map(s => SkillHelper.create(s)).map((skill) => (
           <UserSkill 
             skill={skill}
             className="setup-skills__skills-item"

@@ -1,12 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { sameSkill } from '../utils/sameSkill';
 import { ISkill } from 'types/User';
-import { skillData } from 'root/data/skills';
-import { createCustomSkill } from 'root/data/skills/getters';
 import useDelayedSearch from 'hooks/useDelayedSearch';
 import Input from 'ui/@form/Input/Input';
 import Select from 'ui/@form/Select/Select';
 import UserSkill from 'ui/UserSkill/UserSkill';
+import { SkillHelper } from 'utils/helpers/SkillHelper';
 
 interface SetupSkillsInputType {
   selectedSkills: string[];
@@ -19,14 +17,14 @@ const SetupSkillsInput: React.FC<SetupSkillsInputType> = ({
   const [activeSelect, setActiveSelect] = useState<boolean>(false);
   const [value, setValue] = useState<string>('');
   const delaySearch = useDelayedSearch(handleExcludeSkillList, 200);
-  const [skills, setSkills] = useState<ISkill[]>(skillData);
+  const [skills, setSkills] = useState<ISkill[]>(SkillHelper.getDafault());
   const wrapperRef = useRef<HTMLDivElement>(null);
 
   function handleExcludeSkillList(value: string) {
     const selectedNames = selectedSkills.map((i) => i.toLocaleLowerCase());
     let trimValue = value.trim();
 
-    const newList = skillData.filter(({ name }) => {
+    const newList = SkillHelper.getDafault().filter(({ name }) => {
       let skillName = name.toLowerCase();
 
       if (!skillName.includes(trimValue) || selectedNames.includes(skillName)) {
@@ -93,13 +91,13 @@ const SetupSkillsInput: React.FC<SetupSkillsInputType> = ({
         onClickOutside={handleClickOutside}
         maxShow={3}
       >
-        {value.trim() && !sameSkill(value) ? (
+        {value.trim() && !SkillHelper.find(value) ? (
           <Select.Item
             className="profile-setup-si"
             onClick={() => handleClickSkill(value)}
           >
             <UserSkill
-              skill={createCustomSkill(value)}
+              skill={SkillHelper.create(value)}
               placeholder={'(custom)'}
               className="profile-setup-si__skill"
             />

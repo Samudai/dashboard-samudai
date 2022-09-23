@@ -29,7 +29,7 @@ export const mockup_jobs: Oppurtunity[] = Array.from({ length: 20 }).map((_, id)
   questions: [],
   captain: Boolean(Math.round(Math.random())),
   skills: ['Design', 'Design Systems', 'User Research', 'User Flow'],
-  tags: ['Design', 'Develop'],
+  tags: ['Design', 'Develop', 'Animation'],
   payout_amount: 200,
   payout_currency: 'USDT',
   created_by: getRandomArrayElement(mockup_users),

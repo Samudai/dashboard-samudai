@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { ISkill } from 'types/User';
-import defaultSkills from 'root/data/skills/data';
 import useDelayedSearch from 'hooks/useDelayedSearch';
 import usePopup from 'hooks/usePopup';
 import Input from 'ui/@form/Input/Input';
 import Select from 'ui/@form/Select/Select';
 import UserSkill from 'ui/UserSkill/UserSkill';
+import { SkillHelper } from 'utils/helpers/SkillHelper';
 import styles from '../styles/DiscoverySkills.module.scss';
 
 interface DiscoverySkillsProps {
@@ -20,7 +20,11 @@ const DiscoverySkills: React.FC<DiscoverySkillsProps> = ({ skills, toggleSkill }
 
   const getSkills = useDelayedSearch((value: string) => {
     let search = value.trim().toLowerCase();
-    setList(defaultSkills.filter((skill) => skill.name.toLowerCase().includes(search)));
+    setList(
+      SkillHelper.getDafault().filter((skill) =>
+        skill.name.toLowerCase().includes(search)
+      )
+    );
   }, 250);
 
   const handleChange = ({ target: { value } }: React.ChangeEvent<HTMLInputElement>) => {

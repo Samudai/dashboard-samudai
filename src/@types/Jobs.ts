@@ -1,4 +1,5 @@
 import { IUser } from 'types/User';
+
 export interface Oppurtunity {
   job_id: string;
   title: string;
