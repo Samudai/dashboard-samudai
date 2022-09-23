@@ -6,7 +6,7 @@ import Header from 'components/Header/Header';
 import Button from 'ui/@buttons/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
-import styles from './messages.module.scss';
+import styles from 'styles/pages/messages.module.scss';
 
 const Tabs = {
   Personal: '',

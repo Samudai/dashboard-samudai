@@ -1,5 +1,5 @@
 import Header from 'components/Header/Header';
-import styles from './jobs.module.scss';
+import styles from 'styles/pages/jobs.module.scss';
 
 interface JobsProps {
 

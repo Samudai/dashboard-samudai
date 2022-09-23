@@ -14,7 +14,7 @@ import PlusIcon from 'ui/SVG/PlusIcon';
 import SettingsIcon from 'ui/SVG/SettingsIcon';
 import ChartIcons from 'ui/SVG/chart';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
-import styles from './discussions.module.scss';
+import styles from 'styles/pages/discussions.module.scss';
 
 const Discussions: React.FC = () => {
   const [items, setItems] = useState<IDiscussion[]>([]);

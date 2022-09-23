@@ -4,7 +4,7 @@ import useTabs from 'hooks/useTabs';
 import Header from 'components/Header/Header';
 import { NfInfo, NfList } from 'components/notifications/elements';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
-import styles from './notifications.module.scss';
+import styles from 'styles/pages/notifications.module.scss';
 
 const Tabs = {
   Payments: '',
