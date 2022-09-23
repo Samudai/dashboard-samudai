@@ -34,8 +34,8 @@ const Loader: React.FC<LoaderProps> = (props) => {
               x2="81.43%"
               y2="109.77%"
             >
-              <stop stop-color="#64F6ED" />
-              <stop offset="1.014" stop-color="#CDFD66" />
+              <stop stopColor="#64F6ED" />
+              <stop offset="1.014" stopColor="#CDFD66" />
             </linearGradient>
           </defs>
         </svg>

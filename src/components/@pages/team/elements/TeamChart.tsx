@@ -33,7 +33,7 @@ const TeamChart: React.FC<TeamChartProps> = ({ data, color = '#FFE78C' }) => {
             fill: true,
             backgroundColor: getChartGradient([
               { color, offset: 0 },
-              { color: 'rgba(0,0,0,0)', offset: 1 },
+              { color: 'rgba(0,0,0,0)', offset: .5 },
             ]),
           },
         ],
