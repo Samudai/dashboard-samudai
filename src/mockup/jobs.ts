@@ -1,9 +1,10 @@
+import { JobFormat } from './../@types/Jobs';
 import dayjs from 'dayjs';
-import { JobRole, JobStatus, JobType, JobVisibility, Oppurtunity } from 'types/Jobs';
+import { JobRole, JobStatus, JobType, JobVisibility, Opportunity } from 'types/Jobs';
 import { mockup_users } from 'root/mockup/users';
 import { getRandomArrayElement, getRandomArrayLength, getRandomInt } from './utils';
 
-export const mockup_jobs: Oppurtunity[] = Array.from({ length: 20 }).map((_, id) => ({
+export const mockup_jobs: Opportunity[] = Array.from({ length: 20 }).map((_, id) => ({
   dao_id: '',
   job_id: (id + 1).toString(),
   type: getRandomArrayElement(Object.values(JobType)),
@@ -26,14 +27,16 @@ export const mockup_jobs: Oppurtunity[] = Array.from({ length: 20 }).map((_, id)
   task_id: '',
   github:
     'https://github.com/' + getRandomArrayElement(['marvin', 'williams', 'samudai']),
+  experience: getRandomInt(6, 120),
   questions: [],
   captain: Boolean(Math.round(Math.random())),
   skills: ['Design', 'Design Systems', 'User Research', 'User Flow'],
   tags: ['Design', 'Develop', 'Animation'],
-  payout_amount: 200,
+  payout_amount: getRandomInt(50, 10000),
   payout_currency: 'USDT',
   created_by: getRandomArrayElement(mockup_users),
   open_to: [JobRole.DAO_MEMBERS, JobRole.DAOs],
+  format: getRandomArrayElement(Object.values(JobFormat)),
   contacts: getRandomArrayLength(1, 4).map((_, id) => mockup_users[id]),
   department: getRandomArrayElement(['Development', 'Managment', 'Design']),
   updated_at: '2022-09-2022',

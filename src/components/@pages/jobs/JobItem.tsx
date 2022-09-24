@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import { JobRole } from 'root/@types/Jobs';
 import ArchiveIcon from 'ui/SVG/ArchiveIcon';
-import styles from '../styles/JobItem.module.scss';
+import styles from './styles/JobItem.module.scss';
 
 interface JobItemProps {
   placeholder?: boolean;
@@ -50,7 +50,7 @@ const JobItem: React.FC<JobItemProps> = (props) => {
       <div data-col className={styles.colOpen} data-col-title="Open to">
         <p className={styles.text}>
           {props.openTo?.map((role) => (
-            <span>{role}</span>
+            <span key={role}>{role}</span>
           ))}
         </p>
       </div>

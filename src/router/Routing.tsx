@@ -43,7 +43,7 @@ const Routing = () => {
         >
           {route.children &&
             route.children.map(({ component: Comp, ...route }) => (
-              <Route path={route.path} element={<Comp />} />
+              <Route path={route.path} element={<Comp />} key={route.path} />
             ))}
         </Route>
       ))}

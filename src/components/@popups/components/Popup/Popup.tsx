@@ -19,7 +19,7 @@ const Popup: React.FC<PopupProps> = ({
   const ref = useRef<HTMLDivElement>(null);
 
   return (
-    <div className={clsx('popup', className)} ref={ref}>
+    <div className={clsx('popup', className)} ref={ref} data-role="popup">
       <header className="popup__header">
         {Header && <Header />}
         {onClose && <CloseButton className="popup__close" onClick={onClose} />}

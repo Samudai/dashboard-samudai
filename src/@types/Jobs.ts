@@ -1,30 +1,37 @@
 import { IUser } from 'types/User';
-
-export interface Oppurtunity {
+import '@samudai_xyz/gateway-consumer-types'
+import { IProject } from './Project';
+export interface Opportunity {
   job_id: string;
+  dao_id?: string;
+  type: JobType;
   title: string;
-  project_id?: string;
-  task_id?: string;
   description: string;
-  department: string;
+  created_by: IUser;
+  visibility: JobVisibility;
+  status: JobStatus;
   req_people_count: number;
   start_date: string;
   end_date: string;
-  github: string;
-  tags: string[];
+  project_id?: string;
+  task_id?: string;
+  github?: string;
+  poc_member_id?: string;
+  questions: JobQuestion[];
+  captain: boolean;
   skills: string[];
+  tags: string[];
+  updated_at?: string;
+  created_at?: string;
   payout_amount: number;
   payout_currency: string;
-  captain: boolean;
+  // New
+  associated_project?: IProject;
+  department: string;
+  experience: number; // Month count
   open_to: JobRole[];
-  type: JobType;
   contacts: IUser[];
-  questions: JobQuestion[];
-  visibility: JobVisibility;
-  status: JobStatus;
-  created_by: IUser;
-  updated_at: string;
-  created_at: string;
+  format: JobFormat;
 }
 
 export interface JobQuestion {
@@ -33,6 +40,12 @@ export interface JobQuestion {
   title: string;
   created_at: string;
 }  
+
+export enum JobFormat {
+  FULL_TIME = 'Full Time',
+  REMOTE = 'Remote',
+  FREELANCE = 'Freelance'
+}
 
 export enum JobStatus {
   OPEN = "open",
@@ -56,3 +69,12 @@ export enum JobRole {
   CAPTAINS = "Captains",
   CONTRIBUTORS = "Contributors"
 };
+
+export interface JobFilter {
+  all: boolean;
+  role: string[];
+  bounty: {
+    min: number;
+    max: number;
+  };
+}

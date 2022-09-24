@@ -1,5 +1,5 @@
-import { Navigate } from 'react-router-dom';
 import React from 'react';
+import { Navigate } from 'react-router-dom';
 import { IRoute } from './types';
 
 export const router: IRoute[] = [
@@ -8,42 +8,50 @@ export const router: IRoute[] = [
     component: React.lazy(() => import('pages/Login/Login')),
     sidebar: false,
     access: ['authorization'],
-  }, {
+  },
+  {
     path: '/dashboard/:id',
     component: React.lazy(() => import('pages/Dashboard/Dashboard')),
     sidebar: true,
     access: [],
-  }, {
+  },
+  {
     path: '/profile/:id',
     component: React.lazy(() => import('pages/profile')),
     sidebar: true,
-    access: []
-  }, {
+    access: [],
+  },
+  {
     path: '/payments',
     component: React.lazy(() => import('pages/payments')),
     sidebar: true,
-    access: []
-  }, {
+    access: [],
+  },
+  {
     path: '/projects',
     component: React.lazy(() => import('pages/projects')),
     sidebar: true,
-    access: []
-  }, {
+    access: [],
+  },
+  {
     path: '/projects/:id',
     component: React.lazy(() => import('pages/projects/[id]')),
     sidebar: true,
-    access: []
-  }, {
+    access: [],
+  },
+  {
     path: '/projects/:id/board',
     component: React.lazy(() => import('pages/projects/[id]/board')),
     sidebar: true,
-    access: []
-  }, {
+    access: [],
+  },
+  {
     path: '/signup',
     component: React.lazy(() => import('pages/sign-up')),
     sidebar: true,
-    access: ['authorization']
-  }, {
+    access: ['authorization'],
+  },
+  {
     path: '/discussions',
     component: React.lazy(() => import('pages/discussions')),
     sidebar: true,
@@ -51,19 +59,26 @@ export const router: IRoute[] = [
     children: [
       {
         path: '',
-        component: React.lazy(() => import('components/@pages/dicussions/view/DiscussionsIndex'))
-      }, {
+        component: React.lazy(
+          () => import('components/@pages/dicussions/view/DiscussionsIndex')
+        ),
+      },
+      {
         path: ':id',
-        component: React.lazy(() => import('components/@pages/dicussions/view/DiscussionsChat'))
-      }
-    ]
-  }, {
+        component: React.lazy(
+          () => import('components/@pages/dicussions/view/DiscussionsChat')
+        ),
+      },
+    ],
+  },
+  {
     path: '/connections',
     component: React.lazy(() => import('pages/connections')),
     sidebar: true,
     access: [],
-    children: []
-  }, {
+    children: [],
+  },
+  {
     path: '/messages/*',
     component: React.lazy(() => import('pages/messages')),
     sidebar: true,
@@ -71,25 +86,34 @@ export const router: IRoute[] = [
     children: [
       {
         path: '',
-        component: React.lazy(() => import('components/@pages/messages/elements/Personal'))
-      }, {
+        component: React.lazy(
+          () => import('components/@pages/messages/elements/Personal')
+        ),
+      },
+      {
         path: 'clans',
-        component: React.lazy(() => import('components/@pages/messages/elements/Clans'))
-      }, {
+        component: React.lazy(() => import('components/@pages/messages/elements/Clans')),
+      },
+      {
         path: 'collaboration',
-        component: React.lazy(() => import('components/@pages/messages/elements/Collaboration'))
-      }, {
+        component: React.lazy(
+          () => import('components/@pages/messages/elements/Collaboration')
+        ),
+      },
+      {
         path: '*',
-        component: () => <Navigate to='' />
-      }
-    ]
-  }, {
+        component: () => <Navigate to="" />,
+      },
+    ],
+  },
+  {
     path: '/discovery',
     component: React.lazy(() => import('pages/discovery')),
     sidebar: true,
     access: [],
-    children: []
-  }, {
+    children: [],
+  },
+  {
     path: '/notifications/*',
     component: React.lazy(() => import('pages/notifications')),
     sidebar: true,
@@ -97,55 +121,66 @@ export const router: IRoute[] = [
     children: [
       {
         path: '',
-        component: React.lazy(() => import('components/@pages/notification/subpages/Payments'))
-      }, {
-        path: 'reviews',
-        component: React.lazy(() => import('components/@pages/notification/subpages/Reviews'))
-      }, {
-        path: 'messages',
-        component: React.lazy(() => import('components/@pages/notification/subpages/Messages'))
-      },{
-        path: '*',
-        component: () => <Navigate to='' />
+        component: React.lazy(
+          () => import('components/@pages/notification/subpages/Payments')
+        ),
       },
-    ]
-  }, {
+      {
+        path: 'reviews',
+        component: React.lazy(
+          () => import('components/@pages/notification/subpages/Reviews')
+        ),
+      },
+      {
+        path: 'messages',
+        component: React.lazy(
+          () => import('components/@pages/notification/subpages/Messages')
+        ),
+      },
+      {
+        path: '*',
+        component: () => <Navigate to="" />,
+      },
+    ],
+  },
+  {
     path: '/team',
     component: React.lazy(() => import('pages/team')),
     sidebar: true,
-    access: []
-  }, {
+    access: [],
+  },
+  {
     path: '/jobs',
     component: React.lazy(() => import('pages/jobs')),
     sidebar: true,
     access: [],
-    children: []
-  }, {
+    children: [],
+  },
+  {
     path: '*',
-    component: () => (<Navigate replace to="/profile/me" />),
+    component: () => <Navigate replace to="/profile/me" />,
     sidebar: true,
-    access: []
-  }
+    access: [],
+  },
 ];
 
-
 enum routes {
-  login           = '/login',
-  projectsTotal   = '/projects',
-  project         = '/projects/:id',
-  projectsBoard   = '/projects/:id/board',
-  dashboard       = '/dashboard/:id',
-  profile         = '/profile/:id',
-  jobs            = '/jobs',
-  rewards         = '/rewards',
-  team            = '/team',
-  signUp          = '/signup',
-  payments        = '/payments',
-  dicussions      = '/discussions',
-  connections     = '/connections',
-  messages        = '/messages',
-  notifications   = '/notifications',
-  discovery       = '/discovery',
-};
+  login = '/login',
+  projectsTotal = '/projects',
+  project = '/projects/:id',
+  projectsBoard = '/projects/:id/board',
+  dashboard = '/dashboard/:id',
+  profile = '/profile/:id',
+  jobs = '/jobs',
+  rewards = '/rewards',
+  team = '/team',
+  signUp = '/signup',
+  payments = '/payments',
+  dicussions = '/discussions',
+  connections = '/connections',
+  messages = '/messages',
+  notifications = '/notifications',
+  discovery = '/discovery',
+}
 
 export default routes;

@@ -8,6 +8,9 @@ export interface IRoute {
   sidebar: boolean;
   access: string[];
   children?: IRouteChild[];
+  meta?: {
+    [key: string]: string;
+  }
 }
 
 export interface IRouteChild {

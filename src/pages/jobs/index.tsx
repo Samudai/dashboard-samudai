@@ -1,6 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import clsx from 'clsx';
+import { JobFilter as FilterType, Opportunity } from 'types/Jobs';
 import { mockup_jobs } from 'root/mockup/jobs';
+import usePopup from 'hooks/usePopup';
+import JobFilter from 'components/@pages/jobs/JobFilter';
+import JobItem from 'components/@pages/jobs/JobItem';
+import { getJobDefaultFilter } from 'components/@pages/jobs/utils/defaultFilter';
+import { getRangeBounty } from 'components/@pages/jobs/utils/getBountyRange';
+import { getFilterList } from 'components/@pages/jobs/utils/getFilterList';
+import Filter from 'components/@popups/components/elements/Filter';
 import Header from 'components/Header/Header';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
@@ -10,7 +18,6 @@ import PlusIcon from 'ui/SVG/PlusIcon';
 import SettingsIcon from 'ui/SVG/SettingsIcon';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
 import styles from 'styles/pages/jobs.module.scss';
-import JobItem from 'components/@pages/jobs/elements/JobItem';
 
 enum Tabs {
   Project = 'Project',
@@ -19,21 +26,45 @@ enum Tabs {
 }
 
 const Jobs: React.FC = () => {
-  const [search, setSearch] = useState('');
   const [currentTab, setCurrentTab] = useState<Tabs>(Tabs.Project);
+  const [list, setList] = useState<Opportunity[]>([]);
+  const [search, setSearch] = useState('');
+  const [data, setData] = useState({
+    filter: getJobDefaultFilter(),
+    bounty: { min: 1, max: 2 },
+  });
+  const filterPopup = usePopup();
+  const savedPopup = usePopup();
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearch(e.target.value);
   };
 
-  useEffect(() => {
-    setSearch('');
-  }, [currentTab]);
+  const handleChangeFilter = (filter: FilterType) => {
+    setData({ ...data, filter });
+  };
 
-  const list =
-    currentTab !== Tabs.Bounty
-      ? mockup_jobs.filter((j) => j.type.includes(currentTab))
-      : [];
+  const handleClearFilter = () => {
+    setData({ ...data, filter: { ...getJobDefaultFilter(), bounty: data.bounty } });
+    filterPopup.close();
+  };
+
+  useEffect(() => {
+    const list =
+      currentTab !== Tabs.Bounty
+        ? mockup_jobs.filter((j) => j.type.includes(currentTab))
+        : [];
+
+    const bounty = getRangeBounty(list);
+
+    setList(list);
+    setSearch('');
+
+    setData({
+      filter: { ...getJobDefaultFilter(), bounty },
+      bounty,
+    });
+  }, [currentTab]);
 
   return (
     <div className={styles.root}>
@@ -48,6 +79,7 @@ const Jobs: React.FC = () => {
                 className={styles.tabItem}
                 active={currentTab === tab}
                 onClick={() => setCurrentTab(tab)}
+                key={tab}
               >
                 {tab}
               </TabNavigation.Button>
@@ -73,11 +105,11 @@ const Jobs: React.FC = () => {
             icon={<Magnifier className={styles.inputMagnifier} />}
           />
           <div className={styles.controlsRight}>
-            <button className={styles.controlsBtn}>
+            <button className={styles.controlsBtn} onClick={filterPopup.open}>
               <SettingsIcon />
               <span>Filter</span>
             </button>
-            <button className={styles.controlsBtn}>
+            <button className={styles.controlsBtn} onClick={savedPopup.open}>
               <ArchiveIcon />
               <span>Saved Jobs</span>
             </button>
@@ -87,8 +119,8 @@ const Jobs: React.FC = () => {
         {/* List */}
         <ul className={styles.jobs}>
           <JobItem placeholder />
-          {list.map(item => (
-            <JobItem  
+          {getFilterList(list, data.filter).map((item) => (
+            <JobItem
               title={item.title}
               tags={item.tags}
               payoutCurrency={item.payout_currency}
@@ -101,6 +133,15 @@ const Jobs: React.FC = () => {
           ))}
         </ul>
       </div>
+      {/* Popups */}
+      <Filter active={filterPopup.active} onClose={filterPopup.close}>
+        <JobFilter
+          data={data}
+          setData={handleChangeFilter}
+          active={filterPopup.active}
+          clearFilter={handleClearFilter}
+        />
+      </Filter>
     </div>
   );
 };
