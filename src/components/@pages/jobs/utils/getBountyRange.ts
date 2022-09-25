@@ -1,7 +1,7 @@
 import { Opportunity } from 'utils/types/Jobs';
 
 export function getRangeBounty(arr: Opportunity[]) {
-  let min = arr[0].payout_amount || 1;
+  let min = arr[0]?.payout_amount || 1;
   let max = min + 1;
 
   for (let { payout_amount } of arr) {

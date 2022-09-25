@@ -13,6 +13,7 @@ interface PopupBoxProps {
   active: boolean;
   children: React.ReactNode;
   containerId?: string;
+  effect?: 'side' | 'filter' | 'default';
   onClose?: () => void;
 }
 
@@ -22,10 +23,12 @@ const PopupBox: React.FC<PopupBoxProps> = ({
   className,
   popupClassName,
   containerId,
+  effect = 'default',
   onClose,
 }) => {
   const dispatch = useTypedDispatch();
   const rendered = useRef<boolean>(false);
+  const transitionClassName = effect === 'default' ? 'popup-box' : `popup-${effect}`;
 
   const handleClickWrapper = (e: React.MouseEvent<HTMLDivElement>) => {
     if (e.target === e.currentTarget && onClose) {
@@ -42,13 +45,13 @@ const PopupBox: React.FC<PopupBoxProps> = ({
 
   const Children = (
     <CSSTransition
-      classNames="popup-box"
+      classNames={transitionClassName}
       timeout={350}
       in={active}
       mountOnEnter
       unmountOnExit
     >
-      <div className={clsx('popup-box custom-scrollbar', className)}>
+      <div className={clsx('popup-box custom-scrollbar', `popup-box-${effect}`, className)}>
         <div
           className={clsx('popup-box__scrollable', popupClassName || 'popup-box__fade')}
           onMouseDown={handleClickWrapper}

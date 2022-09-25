@@ -31,6 +31,8 @@
     }
     [data-full] {
       stroke: $clr-orange;
+    }
+    &.controlsBtnSvgFill [data-full] {
       fill: $clr-orange;
     }
   }

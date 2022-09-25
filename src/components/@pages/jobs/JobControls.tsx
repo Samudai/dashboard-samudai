@@ -1,4 +1,3 @@
-import usePopup from 'hooks/usePopup';
 import React from 'react';
 import Input from 'ui/@form/Input/Input';
 import ArchiveIcon from 'ui/SVG/ArchiveIcon';
@@ -8,12 +7,13 @@ import styles from './styles/JobControls.module.scss';
 
 interface JobControlsProps {
   search: string;
+  savedActive: boolean;
   onSearch: (e: React.ChangeEvent<HTMLInputElement>) => void;
   onFilter: () => void;
   onSaved: () => void;
 }
 
-const JobControls: React.FC<JobControlsProps> = ({ search, onSearch, onFilter, onSaved }) => {
+const JobControls: React.FC<JobControlsProps> = ({ search, onSearch, onFilter, onSaved, savedActive }) => {
   return (
     <div className={styles.controls}>
       <Input
@@ -29,7 +29,7 @@ const JobControls: React.FC<JobControlsProps> = ({ search, onSearch, onFilter, o
           <span>Filter</span>
         </button>
         <button className={styles.controlsBtn} onClick={onSaved}>
-          <ArchiveIcon />
+          <ArchiveIcon className={savedActive && styles.controlsBtnSvgFill} />
           <span>Saved Jobs</span>
         </button>
       </div>

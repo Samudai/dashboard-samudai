@@ -1,6 +1,3 @@
-
-
-
 .popup-box {
   position: fixed;
   left: 0;
@@ -40,42 +37,75 @@
   }
 }
 
-// Animation
-.popup-box-enter {
+/*  
+  Animation
+*/
+.popup-box-enter,
+.popup-side-enter {
   background: transparent;
   backdrop-filter: blur(0);
-
-  .popup-box__fade {
-    opacity: 0;
-  }
 }
-.popup-box-enter-active {
+.popup-box-enter-active,
+.popup-side-enter-active {
+  background: rgba(#000, 0.5);
+  backdrop-filter: blur(10px);
   transition: $popup-duration;
   transition-property: background, backdrop-filter;
+}
+.popup-box-exit,
+.popup-side-exit {
   background: rgba(#000, 0.5);
   backdrop-filter: blur(10px);
-
-  .popup-box__fade {
-    transition: opacity $popup-duration;
-    opacity: 1;
-  }
 }
-.popup-box-exit {
-  background: rgba(#000, 0.5);
-  backdrop-filter: blur(10px);
-
-  .popup-box__fade {
-    opacity: 1;
-  }
-}
-.popup-box-exit-active {
+.popup-box-exit-active,
+.popup-side-exit-active {
   background: transparent;
   backdrop-filter: blur(0);
   transition: $popup-duration;
   transition-property: background, backdrop-filter;
+}
 
-  .popup-box__fade {
-    transition: opacity $popup-duration;
-    opacity: 0;
+// Default
+.popup-box-enter .popup-box__fade {
+  opacity: 0;
+}
+.popup-box-enter-active .popup-box__fade {
+  transition: opacity $popup-duration;
+  opacity: 1;
+}
+.popup-box-exit .popup-box__fade {
+  opacity: 1;
+}
+.popup-box-exit-active .popup-box__fade {
+  transition: opacity $popup-duration;
+  opacity: 0;
+}
+// Side
+.popup-side-enter [data-role='popup'] {
+  transform: translateX(100%);
+}
+.popup-side-enter-active [data-role='popup'] {
+  transform: translateX(0);
+  transition: transform $popup-duration;
+}
+.popup-side-exit [data-role='popup'] {
+  transform: translateX(0);
+}
+.popup-side-exit-active [data-role='popup'] {
+  transition: transform $popup-duration;
+  transform: translateX(100%);
+}
+.popup-box-side {
+  .popup-box__scrollable {
+    padding: 0;
+  }
+  [data-role='popup'] {
+    min-height: 100vh;
+    max-width: 533px;
+    margin: 0;
+    margin-left: auto;
+    border-radius: 0;
+    border: 0;
+    border-left: 1px solid $clr-black;
   }
 }

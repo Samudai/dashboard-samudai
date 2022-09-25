@@ -19,10 +19,6 @@
   &.placeholder > * {
     padding-block: 0;
 
-    > * {
-      display: none;
-    }
-
     &::before {
       content: attr(data-col-title);
       font: $fontSmall;
@@ -75,7 +71,7 @@
   font: $fontSmall;
   color: $clr-white;
 }
-.archive {
+.saveBtn {
   width: 20px;
   flex-shrink: 0;
 
@@ -85,6 +81,10 @@
     [data-full] {
       stroke: $clr-orange;
     }
+  }
+
+  &.saveBtnActive [data-full] {
+    fill: $clr-orange;
   }
 }
 .tags {

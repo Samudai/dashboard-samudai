@@ -1,34 +1,50 @@
 import clsx from 'clsx';
-import { JobRole } from 'utils/types/Jobs';
 import ArchiveIcon from 'ui/SVG/ArchiveIcon';
+import { JobRole } from 'utils/types/Jobs';
 import styles from './styles/JobItem.module.scss';
 
-interface JobItemProps {
-  placeholder?: boolean;
-  title?: string;
-  department?: string;
-  minPeople?: number;
-  tags?: string[];
-  payoutAmount?: number;
-  payoutCurrency?: string;
-  openTo?: JobRole[];
-}
+type JobItemProps =
+  | {
+      placeholder: true;
+    }
+  | {
+      placeholder?: false;
+      title: string;
+      department: string;
+      minPeople: number;
+      tags: string[];
+      payoutAmount: number;
+      payoutCurrency: string;
+      saved: boolean;
+      onSave: () => void;
+      openTo: JobRole[];
+    };
 
 const TAGS_MAX = 2;
 
 const JobItem: React.FC<JobItemProps> = (props) => {
-  return (
-    <li className={clsx(styles.root, props.placeholder && styles.placeholder)}>
-      <div data-col className={styles.colTitle} data-col-title="Jobs">
+  return props.placeholder ? (
+    <li className={clsx(styles.root, styles.placeholder)}>
+      <div data-col className={styles.colTitle} data-col-title="Jobs"></div>
+      <div data-col className={styles.colDepartment} data-col-title="Department"></div>
+      <div data-col className={styles.colPeople} data-col-title="Min of people"></div>
+      <div data-col className={styles.colTags} data-col-title="Tags"></div>
+      <div data-col className={styles.colPayout} data-col-title="Payout"></div>
+      <div data-col className={styles.colOpen} data-col-title="Open to"></div>
+      <div data-col className={styles.colСontrols} data-col-title=""></div>
+    </li>
+  ) : (
+    <li className={styles.root}>
+      <div data-col className={styles.colTitle}>
         <p className={styles.title}>{props.title}</p>
       </div>
-      <div data-col className={styles.colDepartment} data-col-title="Department">
+      <div data-col className={styles.colDepartment}>
         <p className={styles.text}>{props.department}</p>
       </div>
-      <div data-col className={styles.colPeople} data-col-title="Min of people">
+      <div data-col className={styles.colPeople}>
         <p className={styles.text}>{props.minPeople}</p>
       </div>
-      <div data-col className={styles.colTags} data-col-title="Tags">
+      <div data-col className={styles.colTags}>
         {/* 
           Tags do not have icons. If, as planned, you need to display skills, 
           you need to specify the corresponding title in the figma.
@@ -44,18 +60,18 @@ const JobItem: React.FC<JobItemProps> = (props) => {
           )}
         </ul>
       </div>
-      <div data-col className={styles.colPayout} data-col-title="Payout">
+      <div data-col className={styles.colPayout}>
         <p className={styles.text}>{props.payoutAmount + '' + props.payoutCurrency}</p>
       </div>
-      <div data-col className={styles.colOpen} data-col-title="Open to">
+      <div data-col className={styles.colOpen}>
         <p className={styles.text}>
-          {props.openTo?.map((role) => (
+          {props.openTo.map((role) => (
             <span key={role}>{role}</span>
           ))}
         </p>
       </div>
-      <div data-col className={styles.colСontrols} data-col-title="">
-        <button className={styles.archive}>
+      <div data-col className={styles.colСontrols}>
+        <button className={clsx(styles.saveBtn, props.saved && styles.saveBtnActive)} onClick={props.onSave}>
           <ArchiveIcon />
         </button>
       </div>
