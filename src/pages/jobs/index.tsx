@@ -1,25 +1,19 @@
 import React, { useEffect, useState } from 'react';
 import clsx from 'clsx';
-import { JobFilter as FilterType, Opportunity } from 'utils/types/Jobs';
 import { mockup_jobs } from 'root/mockup/jobs';
 import usePopup from 'hooks/usePopup';
-import JobFilter from 'components/@pages/jobs/JobFilter';
 import JobItem from 'components/@pages/jobs/JobItem';
+import JobControls from 'components/@pages/jobs/JobControls';
+import JobHead from 'components/@pages/jobs/JobHead';
+import JobFilter from 'components/@pages/jobs/popups/JobFilter';
 import { getJobDefaultFilter } from 'components/@pages/jobs/utils/defaultFilter';
 import { getRangeBounty } from 'components/@pages/jobs/utils/getBountyRange';
 import { getFilterList } from 'components/@pages/jobs/utils/getFilterList';
 import Filter from 'components/@popups/components/elements/Filter';
 import Header from 'components/Header/Header';
-import Button from 'ui/@buttons/Button/Button';
-import Input from 'ui/@form/Input/Input';
-import ArchiveIcon from 'ui/SVG/ArchiveIcon';
-import Magnifier from 'ui/SVG/Magnifier';
-import PlusIcon from 'ui/SVG/PlusIcon';
-import SettingsIcon from 'ui/SVG/SettingsIcon';
-import TabNavigation from 'ui/TabNavigation/TabNavigation';
+import { JobFilter as FilterType, Opportunity } from 'utils/types/Jobs';
 import styles from 'styles/pages/jobs.module.scss';
-import JobHead from 'components/@pages/jobs/partials/JobHead';
-import JobControls from 'components/@pages/jobs/partials/JobControls';
+import JobFilters from 'components/@pages/jobs/JobFilters';
 
 enum Tabs {
   Project = 'Project',
@@ -42,7 +36,7 @@ const Jobs: React.FC = () => {
     setSearch(e.target.value);
   };
 
-  const handleChangeFilter = (filter: FilterType) => {
+  const handleSetFilter = (filter: FilterType) => {
     setData({ ...data, filter });
   };
 
@@ -68,23 +62,38 @@ const Jobs: React.FC = () => {
     });
   }, [currentTab]);
 
+  useEffect(() => {
+    let { filter, bounty } = data; 
+    if (
+      bounty.min === filter.bounty.min &&
+      bounty.max === filter.bounty.max &&
+      filter.role.length === 0
+    ) {
+      handleSetFilter({ ...filter, all: true });
+    }
+  }, [data]);
+
   return (
     <div className={styles.root}>
       <Header hello />
       <div className={clsx('container', styles.container)}>
         <h1 className={styles.title}>Jobs</h1>
-        <JobHead 
+        <JobHead
           tabs={Object.values(Tabs)}
           tabActive={currentTab}
           changeTab={(tab: string) => setCurrentTab(tab as Tabs)}
         />
-        <JobControls 
+        <JobControls
           search={search}
           onSearch={handleSearch}
           onFilter={filterPopup.open}
           onSaved={savedPopup.open}
         />
-        {/* Skills & Tags */}
+        <JobFilters 
+          bounty={data.bounty}
+          filter={data.filter}
+          setFilter={handleSetFilter}
+        />
         {/* List */}
         <ul className={styles.jobs}>
           <JobItem placeholder />
@@ -106,7 +115,7 @@ const Jobs: React.FC = () => {
       <Filter active={filterPopup.active} onClose={filterPopup.close}>
         <JobFilter
           data={data}
-          setData={handleChangeFilter}
+          setData={handleSetFilter}
           active={filterPopup.active}
           clearFilter={handleClearFilter}
         />

@@ -4,7 +4,7 @@ import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import RangeInput from 'ui/@form/RangeInput/RangeInput';
 import { beautifySum } from 'utils/format';
 import { toggleArrayItem } from 'utils/use';
-import styles from './styles/JobFilter.module.scss';
+import styles from '../styles/JobFilter.module.scss';
 
 interface JobFilterProps {
   data: {
