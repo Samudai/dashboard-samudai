@@ -29,17 +29,8 @@
     }
   }
 }
-.deadlineCalendar {
-  width: 24px;
-  flex-shrink: 0;
-
-  svg {
-    width: 100%;
-
-    :global(.svg-stroke) {
-      stroke: $clr-gray-dark;
-    }
-  }
+.deadline {
+  margin-top: 14px;
 }
 .contributors {
   [data-role='ap-body'] {

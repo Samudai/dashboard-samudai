@@ -1,0 +1,72 @@
+import { useEffect, useState } from 'react';
+import { useRef } from 'react';
+import Input from '../Input/Input';
+import DatePickerCalendar from './date-picker-calendar';
+import clsx from 'clsx';
+import { Dayjs } from 'dayjs';
+import CalendarIcon from 'ui/SVG/CalendarIcon';
+import styles from './styles/date-picker.module.scss';
+
+interface DatePickerProps {
+  className?: string;
+  value: Dayjs;
+  onChange: (date: Dayjs) => void;
+}
+
+const DatePicker: React.FC<DatePickerProps> = ({ value, className, onChange }) => {
+  const [activeCalendar, setActiveCalendar] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  const handleToggleCalendar = () => {
+    setActiveCalendar(!activeCalendar);
+  };
+
+  const handleClickDate = (date: Dayjs) => {
+    if (!date.isSame(value, 'D')) {
+      onChange(date);
+      setActiveCalendar(false);
+    }
+  };
+
+  const handleClickOutside = (e: MouseEvent) => {
+    if (rootRef.current && !e.composedPath().includes(rootRef.current)) {
+      setActiveCalendar(false);
+    }
+  };
+
+  useEffect(() => {
+    window.addEventListener('mousedown', handleClickOutside);
+    return () => window.removeEventListener('mousedown', handleClickOutside);
+  }, [activeCalendar]);
+
+  return (
+    <div
+      className={clsx(styles.root, activeCalendar && styles.rootActive, className)}
+      ref={rootRef}
+    >
+      <Input
+        value={value.format('DD MMM YYYY')}
+        onChange={() => null}
+        className={styles.input}
+        controls={
+          <button
+            className={styles.inputBtn}
+            onClick={handleToggleCalendar}
+            data-role="calendar-button"
+          >
+            <CalendarIcon />
+          </button>
+        }
+        disabled
+      />
+      {activeCalendar && (
+        <DatePickerCalendar 
+          selected={value} 
+          onChange={handleClickDate} 
+        />
+      )}
+    </div>
+  );
+};
+
+export default DatePicker;

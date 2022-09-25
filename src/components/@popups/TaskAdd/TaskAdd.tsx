@@ -9,8 +9,8 @@ import useInput from 'hooks/useInput';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import TextArea from 'ui/@form/TextArea/TextArea';
-import CalendarIcon from 'ui/SVG/CalendarIcon';
 import styles from './TaskAdd.module.scss';
+import DatePicker from 'ui/@form/date-picker/date-picker';
 
 interface TaskAddProps {}
 
@@ -44,16 +44,11 @@ const TaskAdd: React.FC<TaskAddProps> = () => {
       />
       <ul className={styles.row} data-row-first>
         <li className={styles.colLeft}>
-          <Input
-            title="Deadline"
+          <PopupSubtitle text="Deadline" />
+          <DatePicker 
             className={styles.deadline}
-            value={deadline.format('DD MMM YYYY')}
-            controls={
-              <button className={styles.deadlineCalendar}>
-                <CalendarIcon />
-              </button>
-            }
-            disabled
+            value={deadline}
+            onChange={setDeadline}
           />
         </li>
         <li className={styles.colRight}>

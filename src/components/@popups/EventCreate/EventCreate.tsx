@@ -11,19 +11,20 @@ import Input from 'ui/@form/Input/Input';
 import Select from 'ui/@form/Select/Select';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import Highlighter from 'ui/Highlighter/Highlighter';
-import CalendarIcon from 'ui/SVG/CalendarIcon';
 import ClockIcon from 'ui/SVG/ClockIcon';
 import Magnifier from 'ui/SVG/Magnifier';
 import { PopupShowProps } from '../types';
 import tempUsers, { EventUserData } from './data';
 import styles from './EventCreate.module.scss';
+import DatePicker from 'ui/@form/date-picker/date-picker';
+import dayjs from 'dayjs';
 
 const EventCreate: React.FC<PopupShowProps> = ({ active, onClose }) => {
   const [title, setTitle] = useInput('');
   const [location, setLocation] = useInput('');
   const [link, setLink] = useInput('');
   const [time, setTime] = useInput('02:00 - 03:00 PM');
-  const [date, setDate] = useInput('12 Jan 2022');
+  const [date, setDate] = useState(dayjs());
   const [description, setDescription] = useInput<HTMLTextAreaElement>('');
   const [member, setMember] = useInput('');
   const [memberList, setMemberList] = useState<EventUserData[]>([]);
@@ -108,17 +109,10 @@ const EventCreate: React.FC<PopupShowProps> = ({ active, onClose }) => {
             </div>
             <div className={styles.col}>
               <PopupSubtitle text="Date" className={styles.formTitle} />
-              <Input
+              <DatePicker 
                 className={styles.input}
                 value={date}
-                controls={
-                  <button type="button" className={styles.inputControl}>
-                    <CalendarIcon />
-                  </button>
-                }
-                placeholder="Date"
                 onChange={setDate}
-                disabled
               />
             </div>
           </div>

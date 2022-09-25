@@ -11,8 +11,8 @@ import Button from 'ui/@buttons/Button/Button';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Input from 'ui/@form/Input/Input';
 import TextArea from 'ui/@form/TextArea/TextArea';
-import CalendarIcon from 'ui/SVG/CalendarIcon';
 import styles from './ProjectCreate.module.scss';
+import DatePicker from 'ui/@form/date-picker/date-picker';
 
 interface ProjectCreateProps {}
 
@@ -20,7 +20,7 @@ const departments = ['Department1', 'Department2', 'Department3', 'Department4']
 
 const ProjectCreate: React.FC<ProjectCreateProps> = () => {
   const [title, setTitle] = useInput('');
-  const [deadline, setDeadline] = useState(dayjs().add(1, 'M'));
+  const [deadline, setDeadline] = useState(dayjs());
   const [bounty, setBounty] = useInput('');
   const [department, setDepartment] = useState(departments[0]);
   const [text, setText] = useInput<HTMLTextAreaElement>('');
@@ -58,16 +58,9 @@ const ProjectCreate: React.FC<ProjectCreateProps> = () => {
       <PopupSubtitle className={styles.subtitle} text="Deadline" />
       <ul className={styles.row}>
         <li className={styles.colLeft}>
-          <Input
-            value={deadline.format('DD MMM YYYY')}
-            placeholder="Title of project"
-            onChange={setTitle}
-            disabled
-            controls={
-              <button className={styles.inputCalendar}>
-                <CalendarIcon />
-              </button>
-            }
+          <DatePicker 
+            value={deadline}
+            onChange={setDeadline}
           />
         </li>
         <li className={styles.colRight}>
