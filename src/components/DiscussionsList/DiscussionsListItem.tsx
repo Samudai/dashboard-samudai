@@ -26,14 +26,14 @@ const DiscussionsListItem: React.FC<DiscussionsListItemProps> = ({ className, it
           <div className="discussions-item__author">
             <p className="discussions-item__author-by">By</p>
             <div className="discussions-item__author-img">
-              <img src={item.author.avatar} alt="avatar" className='img-cover' />
+              <img src={item.author.avatar} alt="avatar" className="img-cover" />
             </div>
             <p className="discussions-item__author-name">{item.author.name}</p>
           </div>
           <p className="discussions-item__time">{dayjs(item.created_at).fromNow()}</p>
-          <div className="discussions-item__members">
+          {/* <div className="discussions-item__members">
             <Members users={item.members} className="discussions-item__members-list" />
-          </div>
+          </div> */}
         </div>
       </div>
     </li>

@@ -23,9 +23,9 @@ const AddContributor: React.FC<AddContributorProps> = ({ onShowProfile }) => {
               <p>Members since {dayjs(user.created_at).format('DD, MMM YYYY')}</p>
             </div>
             <div className={styles.itemCard}>
-              <div className={styles.itemLeft}>
+              {/* <div className={styles.itemLeft}>
                 <UserInfo className={styles.userInfo} data={user} />
-              </div>
+              </div> */}
               <div className={styles.itemRight}>
                 <button
                   className={styles.eyeBtn}

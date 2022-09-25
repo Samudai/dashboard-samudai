@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
+import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import { Project } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import clsx from 'clsx';
 import { IProject } from 'root/@types/Project';
-import { selectActiveDao } from 'store/features/common/slice';
+import { selectActiveDao, selectRoles } from 'store/features/common/slice';
 import { addProjects } from 'store/features/projects/projectSlice';
 import { useGetProjectByMemberIdMutation } from 'store/services/projects/totalProjects';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
@@ -19,17 +20,20 @@ import styles from './TotalProjects.module.scss';
 
 const TotalProjects = () => {
   const [projects, setProjects] = useState<IProject[]>([]);
+  const [projects1, setProjects1] = useState<ProjectResponse[]>([]);
   const activeDAO = useTypedSelector(selectActiveDao);
+  const roles = useTypedSelector(selectRoles);
   const dispatch = useTypedDispatch();
+  const localData = localStorage.getItem('signUp');
+  const parsedData = !!localData && JSON.parse(localData);
+  const member_id = !!parsedData && parsedData.member_id;
+
   const payload = {
-    member_id: 'cd40455c-ac28-4cca-9519-459c3e10ccd8',
+    member_id: member_id,
     daos: [
       {
         dao_id: activeDAO,
-        roles: [
-          '5927ee58-1ffa-45b9-970b-d293a195439c',
-          'bf5a5bb5-6951-4412-b746-977635f18d64',
-        ],
+        roles,
       },
     ],
   };
@@ -52,18 +56,8 @@ const TotalProjects = () => {
     getProjects(payload)
       .unwrap()
       .then((res) => {
-        // const projects = res.data.map((project: Project) => {
-        //   return {
-        //     ...project,
-        //     dao_id: activeDAO,
-        //     manager: {
-        //       fullname: '',
-        //       id: '',
-        //     },
-        //   };
-        // });
-        // setProjects(res.data);
-        // dispatch(addProjects(res.data));
+        setProjects1(res?.data);
+        dispatch(addProjects(res?.data));
       })
       .catch((err) => {
         console.error(err);
@@ -74,7 +68,8 @@ const TotalProjects = () => {
   // }, []);
 
   useEffect(() => {
-    fetchProjects();
+    // fetchProjects();
+    fetchProjects1();
     console.log('Dao Changed to', activeDAO);
   }, [activeDAO]);
 
@@ -83,7 +78,7 @@ const TotalProjects = () => {
       <Header hello />
       <div className={styles.content}>
         <div className={clsx('container', styles.container)}>
-          <RouteHeader title={projects.length + ' Total Projects'}>
+          <RouteHeader title={projects1.length + ' Total Projects'}>
             <div className={styles.rate}>
               <p className={styles.rateName}>On time completed rate</p>
               <p className={styles.rateValue}>90%</p>
@@ -93,9 +88,9 @@ const TotalProjects = () => {
               </div>
             </div>
           </RouteHeader>
-          <Progress statistic={ProjectHelper.countStatusAll(projects)} />
-          <Projects projects={projects.slice(0, 6)} />
-          <Calendar projects={projects} />
+          {/* <Progress statistic={ProjectHelper.countStatusAll(projects)} /> */}
+          <Projects projects={projects1.slice(0, 6)} />
+          <Calendar projects={projects1} />
         </div>
       </div>
     </div>

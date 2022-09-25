@@ -1,11 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
 import { DAOType, mockup_daos } from 'root/mockup/daos';
-import { changeActiveDao } from 'store/features/common/slice';
+import {
+  changeActiveDao,
+  changeRoles,
+  selectActiveDao,
+} from 'store/features/common/slice';
 import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
-import { useTypedDispatch } from 'hooks/useStore';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Select from 'ui/@form/Select/Select';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
+import { getArrayFromObject, getRoles } from 'utils/arrayHelperFunctions';
 import '../styles/SidebarDao.scss';
 
 const SidebarDao: React.FC = () => {
@@ -13,6 +18,7 @@ const SidebarDao: React.FC = () => {
   const [activeSelect, setActiveSelect] = useState<boolean>(false);
   const [DAOList, setDAOList] = useState<DAOType[]>([{ id: '', name: '' }]);
   const [activeDAO, setActiveDAO] = useState<DAOType>({ id: '', name: '' });
+  const currentDao = useTypedSelector(selectActiveDao);
   // const [DAOList, setDAOList] = useState<DAOType[]>(mockup_daos);
   // const [activeDAO, setActiveDAO] = useState<DAOType>(mockup_daos[0]);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -32,7 +38,6 @@ const SidebarDao: React.FC = () => {
             name: val.name,
           } as DAOType;
         });
-        console.log('dao:', dao);
         setDAOList(dao! || []);
         setActiveDAO(dao![0] || ({} as DAOType));
       } catch (err) {
@@ -43,12 +48,26 @@ const SidebarDao: React.FC = () => {
   useEffect(() => {
     fetchDao();
   }, []);
+
   useEffect(() => {
     dispatch(
       changeActiveDao({
         activeDao: '' + activeDAO.id,
       })
     );
+    const localData = localStorage.getItem('signUp');
+    const parsedData = !!localData && JSON.parse(localData);
+    const member_id = !!parsedData && parsedData.member_id;
+    getDao(member_id)
+      .unwrap()
+      .then((res) => {
+        const roles = getArrayFromObject(res?.data, activeDAO.id, 'dao_id');
+        dispatch(
+          changeRoles({
+            roles: roles,
+          })
+        );
+      });
   }, [activeDAO.id, dispatch]);
 
   const handleToggleSelect = () => {

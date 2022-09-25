@@ -4,6 +4,7 @@ import ProjectBlock from '../elements/ProjectBlock';
 import TitleCell from '../elements/TitleCell';
 import { getBlocks } from '../utils/blocks';
 import { CompareDatesType } from '../utils/types';
+import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { Dayjs } from 'dayjs';
 import { IProject } from 'root/@types/Project';
@@ -12,7 +13,7 @@ import { CalendarHandlerScroll } from '../ProjectCalendar';
 import styles from '../styles/Months.module.scss';
 
 interface MonthsProps {
-  projects: IProject[];
+  projects: ProjectResponse[];
   month: Dayjs;
   handleScroll: CalendarHandlerScroll;
 }
@@ -45,7 +46,7 @@ const Months: React.FC<MonthsProps> = ({ month, projects, handleScroll }) => {
         </ul>
       </li>
       {blocks.map((block) => (
-        <li className={styles.row} key={block.project.id}>
+        <li className={styles.row} key={block.project.project_id}>
           <ul className={styles.cellList}>
             <li className={clsx(styles.cell, styles.cellMargin)}></li>
             {cells.map((cell, cellId) => (

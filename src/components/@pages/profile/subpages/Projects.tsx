@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import AllProjects from '../elements/AllProjects';
 import clsx from 'clsx';
+import { projectsList } from 'store/features/projects/projectSlice';
 import { selectProjects } from 'store/features/projects/slice';
 import { useTypedSelector } from 'hooks/useStore';
 import LastActiveProject from 'components/@pages/profile/elements/LastActiveProject';
@@ -28,7 +29,7 @@ const defaultViews: Record<'Kanban' | 'Calendar', viewType> = {
 const Projects: React.FC = () => {
   const [view, setView] = useState<viewType>(defaultViews.Kanban);
   const [showProjects, setShowProjects] = useState<boolean>(false);
-  const { data } = useTypedSelector(selectProjects);
+  const data = useTypedSelector((state) => state.projectsSlice);
 
   const handleClickType = (view: viewType) => {
     setView(view);
@@ -65,7 +66,7 @@ const Projects: React.FC = () => {
               {data.map((project) => (
                 <ProjectCard
                   component="li"
-                  key={project.id}
+                  key={project.project_id}
                   project={project}
                   className={styles.projectsListItem}
                   variant="row"

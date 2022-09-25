@@ -30,11 +30,11 @@ const UserCard: React.FC<UserCardProps> = ({ user, className, controls }) => {
         <div className={styles.body} data-role="body">
           <ul className={styles.list}>
             <li className={styles.item}>
-              <div className={styles.skills}>
+              {/* <div className={styles.skills}>
                 {user.skills.slice(0, 2).map((skill) => (
                   <UserSkill key={skill.id} skill={skill} className={styles.skill} />
                 ))}
-              </div>
+              </div> */}
             </li>
             <li className={styles.item}>
               <h5 className={styles.itemTitle}>Ongoing Projects</h5>

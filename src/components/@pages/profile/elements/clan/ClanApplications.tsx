@@ -27,13 +27,13 @@ const ClanApplications: React.FC<ClanApplicationsProps> = ({ applications }) => 
               {/* Skills */}
               <div className={styles.aplSkills}>
                 <ul className={styles.aplSkillsList}>
-                  {apl.skills.slice(0, 3).map((skill) => (
+                  {/* {apl.skills.slice(0, 3).map((skill) => (
                     <UserSkill
                       skill={skill}
                       key={skill.id}
                       className={styles.aplSkillsItem}
                     />
-                  ))}
+                  ))} */}
                   {apl.skills.length > 3 && (
                     <div className={styles.aplSkillsMore}>+{apl.skills.length - 3}</div>
                   )}

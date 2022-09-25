@@ -1,7 +1,8 @@
 import React from 'react';
+import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
+import { ProjectEnums, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { IProject, ProjectVisibilty } from 'types/Project';
-import { ProjectHelper } from 'utils/helpers/ProjectHelper';
 import ProgressLine from 'ui/Progress/Progress';
 import BookIcon from 'ui/SVG/BookIcon';
 import CommentsIcon from 'ui/SVG/CommentsIcon';
@@ -10,6 +11,7 @@ import Notification from 'ui/SVG/Notification';
 import PenIcon from 'ui/SVG/PenIcon';
 import PeopleIcon from 'ui/SVG/PeopleIcon';
 import TextOverflow from 'ui/TextOverflow/TextOverflow';
+import { ProjectHelper } from 'utils/helpers/ProjectHelper';
 import styles from '../styles/ProjectCard.module.scss';
 
 interface ProjectCardProps {
@@ -17,8 +19,8 @@ interface ProjectCardProps {
   component?: keyof JSX.IntrinsicElements;
   variant?: 'row' | 'block';
   department?: boolean;
-  project: IProject;
-  visibility?: ProjectVisibilty;
+  project: ProjectResponse;
+  visibility?: ProjectEnums.Visibility;
 }
 
 const ProjectCard: React.FC<ProjectCardProps> = ({
@@ -29,9 +31,9 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   department,
   visibility = ProjectVisibilty.PUBLIC,
 }) => {
-  const contributors = ProjectHelper.getContributorsAll(project);
-  const comments = ProjectHelper.getCommentsAll(project);
-  const { progress, hours } = ProjectHelper.getStatistics(project);
+  // const contributors = ProjectHelper.getContributorsAll(project);
+  // const comments = ProjectHelper.getCommentsAll(project);
+  // const { progress, hours } = ProjectHelper.getStatistics(project);
 
   const isPrivate = visibility === ProjectVisibilty.MEMBER;
 
@@ -79,10 +81,10 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
               >
                 <h5 className={styles.infoName}>Task</h5>
                 <p className={styles.infoValue}>
-                  <span>{project.tasks.length}</span>
+                  <span>{project?.tasks?.length || 0}</span>
                 </p>
               </li>
-              <li
+              {/* <li
                 className={clsx(styles.infoItem, styles.infoItemHours)}
                 data-role="info-hours"
               >
@@ -90,8 +92,8 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                 <p className={styles.infoValue}>
                   <span>{hours}</span>
                 </p>
-              </li>
-              {!isPrivate && (
+              </li> */}
+              {/* {!isPrivate && (
                 <li
                   className={clsx(styles.infoItem, styles.infoItemProgress)}
                   data-role="info-progress"
@@ -102,7 +104,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                     percent={+progress.toFixed(0)}
                   />
                 </li>
-              )}
+              )} */}
             </ul>
           </React.Fragment>
         ) : (
@@ -124,13 +126,13 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
               >
                 {!isPrivate ? (
                   <>
-                    <li className={clsx(styles.rowInfoItem, styles.rowInfoItemProgress)}>
+                    {/* <li className={clsx(styles.rowInfoItem, styles.rowInfoItemProgress)}>
                       <p className={styles.rowInfoText}>Project Progress</p>
                       <ProgressLine
                         className={styles.rowInfoProgressLine}
                         percent={progress}
                       />
-                    </li>
+                    </li> */}
                     {department && (
                       <li
                         className={clsx(styles.rowInfoItem, styles.rowInfoItemDepartment)}
@@ -150,7 +152,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                 )}
               </ul>
             </div>
-            <div className={styles.right} data-role="right">
+            {/* <div className={styles.right} data-role="right">
               <ul className={styles.rowStats}>
                 <li className={styles.rowStatsItem}>
                   <PeopleIcon className={styles.rowStatsIcon} />
@@ -164,7 +166,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                   <Notification className={styles.rowStatsIcon} />
                 </li>
               </ul>
-            </div>
+            </div> */}
           </React.Fragment>
         )}
       </div>

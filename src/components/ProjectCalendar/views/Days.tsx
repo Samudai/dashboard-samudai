@@ -1,18 +1,19 @@
 import React from 'react';
 import Cell from '../elements/Cell';
+import ProjectBlock from '../elements/ProjectBlock';
 import TitleCell from '../elements/TitleCell';
 import { getBlocks } from '../utils/blocks';
+import { CompareDatesType } from '../utils/types';
+import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { Dayjs } from 'dayjs';
 import { IProject } from 'root/@types/Project';
 import { getCells } from 'utils/calendar';
 import { CalendarHandlerScroll } from '../ProjectCalendar';
 import styles from '../styles/Days.module.scss';
-import { CompareDatesType } from '../utils/types';
-import ProjectBlock from '../elements/ProjectBlock';
 
 interface DaysProps {
-  projects: IProject[];
+  projects: ProjectResponse[];
   month: Dayjs;
   handleScroll: CalendarHandlerScroll;
 }
@@ -46,7 +47,7 @@ const Days: React.FC<DaysProps> = ({ projects, month, handleScroll }) => {
         </ul>
       </li>
       {blocks.map((block) => (
-        <li className={styles.row} key={block.project.id}>
+        <li className={styles.row} key={block.project.project_id}>
           <ul className={styles.cellList}>
             <li className={styles.cell}></li>
             {cells.map((day, dayId) => (
@@ -57,7 +58,12 @@ const Days: React.FC<DaysProps> = ({ projects, month, handleScroll }) => {
                 className={styles.cell}
                 compare={compareDates}
               >
-                <ProjectBlock cols={block.cols} project={block.project} members percentage />
+                <ProjectBlock
+                  cols={block.cols}
+                  project={block.project}
+                  members
+                  percentage
+                />
               </Cell>
             ))}
           </ul>

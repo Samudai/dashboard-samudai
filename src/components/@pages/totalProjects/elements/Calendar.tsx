@@ -1,9 +1,10 @@
+import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import { IProject } from 'types/Project';
 import ProjectCalendar from 'components/ProjectCalendar/ProjectCalendar';
 import styles from '../styles/Calendar.module.scss';
 
 interface CalendarProps {
-  projects: IProject[];
+  projects: ProjectResponse[];
 }
 
 const Calendar: React.FC<CalendarProps> = ({ projects }) => {

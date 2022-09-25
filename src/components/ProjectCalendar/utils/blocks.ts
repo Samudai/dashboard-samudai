@@ -1,15 +1,16 @@
-import dayjs, { Dayjs, UnitTypeShort, QUnitType } from 'dayjs';
+import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
+import dayjs, { Dayjs, QUnitType, UnitTypeShort } from 'dayjs';
 import { IProject } from 'types/Project';
 
 /* 
   Types
 */
 export interface BlockOutput {
-  project: IProject;
+  project: ProjectResponse;
   projectStart: Dayjs;
   projectEnd: Dayjs;
-  prevRange: boolean
-  nextRange: boolean
+  prevRange: boolean;
+  nextRange: boolean;
   monthsDuration: number;
   realCols: number;
   cols: number;
@@ -40,22 +41,26 @@ function getUnits(type: 'day' | 'week' | 'month') {
   } as {
     compare: QUnitType | UnitTypeShort;
     diff: QUnitType | UnitTypeShort;
-  }
+  };
 }
 
 function _extend(def: BlockParams, params?: UserBlockParams) {
   return { ...def, ...(params || {}) } as BlockParams;
 }
 
-export function getBlocks(projects: IProject[], month: Dayjs, params?: UserBlockParams) {
+export function getBlocks(
+  projects: ProjectResponse[],
+  month: Dayjs,
+  params?: UserBlockParams
+) {
   const blocks: BlockOutput[] = [];
   const settings = _extend(defaultValues, params);
 
   const unit = getUnits(settings.type);
 
   for (let project of projects) {
-    let projectStart = dayjs(project.start_date);
-    let projectEnd = dayjs(project.end_date);
+    let projectStart = dayjs(project?.start_date?.substring(0, 10));
+    let projectEnd = dayjs(project?.end_date?.substring(0, 10));
     let isBeforeDate = projectEnd.isBefore(month, unit.compare);
     let isAfterDate = projectStart.isAfter(month, unit.compare);
     let monthsDuration = projectEnd.diff(projectStart, 'M');
@@ -80,7 +85,16 @@ export function getBlocks(projects: IProject[], month: Dayjs, params?: UserBlock
 
     realCols = projectEnd.diff(projectStart, unit.diff);
     cols = Math.max(realCols, settings.minCols);
-
+    console.log({
+      projectStart,
+      projectEnd,
+      project,
+      nextRange,
+      prevRange,
+      monthsDuration,
+      realCols,
+      cols,
+    });
     blocks.push({
       projectStart,
       projectEnd,

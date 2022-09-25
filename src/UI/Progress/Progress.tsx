@@ -12,7 +12,7 @@ const Progress: React.FC<ProgressProps> = ({ percent, hideText, className }) => 
     <div className={clsx(styles.root, className)}>
       {!hideText && (
         <p className={styles.progressText} data-role="text">
-          {percent.toFixed(0)}%
+          {percent.toFixed(0) || 0}%
         </p>
       )}
       <div className={styles.progress} data-role="progress">

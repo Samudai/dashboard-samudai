@@ -13,8 +13,9 @@ export const selectActiveDao = (state: RootState) => state.common.activeDao;
 export const selectProvider = (state: RootState) => state.common.provider;
 export const selectAccount = (state: RootState) => state.common.account;
 export const selectJwt = (state: RootState) => state.common.jwt;
+export const selectRoles = (state: RootState) => state.common.roles;
 
-export const { changeActiveDao, changeProvider, changeAccount, changeJwt } =
+export const { changeActiveDao, changeProvider, changeAccount, changeJwt, changeRoles } =
   commonSlice.actions;
 
 export default commonSlice.reducer;

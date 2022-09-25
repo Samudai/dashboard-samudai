@@ -30,7 +30,7 @@ const Skills: React.FC<IProps> = ({ skills }) => {
         </button>
       </Block.Header>
       <Block.Scrollable className="dashboard-skills__list">
-        {skills?.map((skill) => (
+        {/* {skills?.map((skill) => (
           <UserSkill
             className="dashboard-skills__list-item"
             key={skill}
@@ -40,7 +40,7 @@ const Skills: React.FC<IProps> = ({ skills }) => {
               icon: '',
             }}
           />
-        ))}
+        ))} */}
         <div className="dashboard-skills__list-item dashboard-skills__list-item_add">
           <button className="dashboard-skills__teck-btn">
             <PlusIcon />

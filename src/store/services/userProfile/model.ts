@@ -102,3 +102,10 @@ interface clans {
   created_at: string;
   updated_at: string | null;
 }
+
+export interface getClanByMemberIdRequest {
+  member: {
+    type: string;
+    value: string;
+  };
+}

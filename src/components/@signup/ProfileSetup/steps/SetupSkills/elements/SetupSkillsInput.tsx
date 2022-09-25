@@ -98,11 +98,11 @@ const SetupSkillsInput: React.FC<SetupSkillsInputType> = ({
             className="profile-setup-si"
             onClick={() => handleClickSkill(value)}
           >
-            <UserSkill
+            {/* <UserSkill
               skill={createCustomSkill(value)}
               placeholder={'(custom)'}
               className="profile-setup-si__skill"
-            />
+            /> */}
           </Select.Item>
         ) : null}
         {skills.map((item) => (
@@ -111,7 +111,7 @@ const SetupSkillsInput: React.FC<SetupSkillsInputType> = ({
             key={item.name}
             onClick={() => handleClickSkill(item.name)}
           >
-            <UserSkill skill={item} className="profile-setup-si__skill" />
+            {/* <UserSkill skill={item} className="profile-setup-si__skill" /> */}
           </Select.Item>
         ))}
       </Select.List>

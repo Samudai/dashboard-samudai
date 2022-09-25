@@ -24,6 +24,12 @@ const reducers = {
   changeJwt: (state: CommonSliceState, { payload }: PayloadAction<{ jwt: string }>) => {
     state.jwt = payload.jwt;
   },
+  changeRoles: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ roles: string[] }>
+  ) => {
+    state.roles = payload.roles;
+  },
 };
 
 export default reducers;

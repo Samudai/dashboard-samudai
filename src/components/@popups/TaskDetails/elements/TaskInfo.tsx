@@ -7,12 +7,12 @@ import CopyIcon from 'ui/SVG/CopyIcon';
 import styles from '../styles/TaskInfo.module.scss';
 
 interface TaskInfoProps {
-  status: TaskStatus;
+  status: string;
   deadline: string;
-  category: string;
+  // category: string;
 }
 
-const TaskInfo: React.FC<TaskInfoProps> = ({ category, deadline, status }) => {
+const TaskInfo: React.FC<TaskInfoProps> = ({ deadline, status }) => {
   return (
     <ul className={styles.info}>
       <li className={styles.infoRow}>
@@ -21,7 +21,9 @@ const TaskInfo: React.FC<TaskInfoProps> = ({ category, deadline, status }) => {
           <p className={styles.infoName}>Status</p>
         </div>
         <div className={styles.infoCol}>
-          <p className={styles.infoValue} data-task="status">{status}</p>
+          <p className={styles.infoValue} data-task="status">
+            {status}
+          </p>
         </div>
       </li>
       <li className={styles.infoRow}>
@@ -38,9 +40,9 @@ const TaskInfo: React.FC<TaskInfoProps> = ({ category, deadline, status }) => {
           <CopyIcon className={styles.infoIcon} />
           <p className={styles.infoName}>Category</p>
         </div>
-        <div className={styles.infoCol}>
+        {/* <div className={styles.infoCol}>
           <p className={styles.infoValue}>{category}</p>
-        </div>
+        </div> */}
       </li>
     </ul>
   );

@@ -1,3 +1,4 @@
+import { ProjectResponse, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
 import dayjs from 'dayjs';
 import { IProject, ITask, TaskStatus } from 'types/Project';
 
@@ -16,11 +17,11 @@ export class ProjectHelper {
   */
   static getStatistics(project: IProject) {
     let status = createStatuses();
-    let tasksLength = project.tasks.length;
+    let tasksLength = project?.tasks?.length;
     let hours = dayjs().diff(project.start_date, 'h');
     let progress = 0;
 
-    for(let { status: s } of project.tasks) {
+    for (let { status: s } of project.tasks) {
       status[s]++;
     }
 
@@ -72,10 +73,10 @@ export class ProjectHelper {
   }
 
   // Get all attachments
-  static getAttachmentsAll(project: IProject) {
-    return project.tasks.reduce(
-      (acc, task) => [...acc, ...task.attachments],
-      [] as ITask['attachments']
+  static getAttachmentsAll(project: ProjectResponse) {
+    return project?.tasks?.reduce(
+      (acc, task) => [...(acc || []), ...(task?.files || [])],
+      [] as TaskResponse['files']
     );
   }
 }

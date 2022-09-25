@@ -1,8 +1,14 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { DragDropContext, DropResult, Droppable } from 'react-beautiful-dnd';
+import { useParams, useSearchParams } from 'react-router-dom';
+import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import { IProject, TaskStatus } from 'root/@types/Project';
 import { selectPopups, taskAddToggle } from 'store/features/popup/slice';
 import { updateItem } from 'store/features/projects/slice';
+import {
+  useGetProjectByIdQuery,
+  useGetTasksByProjectIdQuery,
+} from 'store/services/projects/totalProjects';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import TaskAdd from 'components/@popups/TaskAdd/TaskAdd';
@@ -14,25 +20,31 @@ import { KanbanHelper } from 'utils/helpers/KanbanHelper';
 import styles from './styles/Board.module.scss';
 
 interface BoardProps {
-  project: IProject;
+  project: ProjectResponse;
 }
 
 const Board: React.FC<BoardProps> = ({ project }) => {
+  const tasks = KanbanHelper.getListItems(project);
+  const [detailsId, setDetailsId] = useState(project?.tasks?.[0].task_id);
+  const taskDetails = usePopup();
   const { taskAdd } = useTypedSelector(selectPopups);
   const dispatch = useTypedDispatch();
-  const tasks = KanbanHelper.getListItems(project.tasks);
-  const [detailsId, setDetailsId] = useState(project.tasks[0].id);
-  const taskDetails = usePopup();
 
   const handleDragEnd = (dropResult: DropResult) => {
+    const oldIndex = dropResult.source.droppableId;
     const newItem = KanbanHelper.insertItem(tasks, dropResult);
+    const colNew =
+      newItem?.status !== oldIndex
+        ? tasks.find((item) => (item.name === newItem?.status ? item.id : null))
+        : null;
+    console.log(colNew?.id);
     if (newItem) {
-      dispatch(
-        updateItem({
-          project_id: project.id,
-          task: newItem,
-        })
-      );
+      // dispatch(
+      //   updateItem({
+      //     project_id: project.project_id,
+      //     task: newItem,
+      //   })
+      // );
     }
   };
 
@@ -41,7 +53,7 @@ const Board: React.FC<BoardProps> = ({ project }) => {
     taskDetails.open();
   };
 
-  const handleTaskAdd = (status: TaskStatus) => {
+  const handleTaskAdd = (status: number) => {
     dispatch(taskAddToggle(status));
   };
 
@@ -65,11 +77,8 @@ const Board: React.FC<BoardProps> = ({ project }) => {
                     >
                       <header className={styles.head}>
                         <h4 className={styles.headTitle}>{col.name}</h4>
-                        <button
-                          className={styles.headBtn}
-                          onClick={() => handleTaskAdd(col.name)}
-                        >
-                          <PlusIcon />
+                        <button className={styles.headBtn}>
+                          <span style={{ color: 'white' }}>{col.items?.length}</span>
                         </button>
                       </header>
                       <div className={styles.cards}>
@@ -78,7 +87,7 @@ const Board: React.FC<BoardProps> = ({ project }) => {
                             className={styles.item}
                             item={item}
                             index={idx}
-                            key={item.id}
+                            key={item.task_id}
                             onClick={handleClickDetails}
                           />
                         ))}
@@ -99,11 +108,12 @@ const Board: React.FC<BoardProps> = ({ project }) => {
       >
         <TaskDetails
           project={project}
-          task={project.tasks.find((task) => task.id === detailsId)}
+          task={project?.tasks?.find((task) => task.task_id === detailsId)}
+          status={KanbanHelper.getListItems(project)}
         />
       </PopupBox>
       <PopupBox active={taskAdd !== null} onClose={handleTaskAddClose}>
-        <TaskAdd />
+        <TaskAdd close={handleTaskAddClose} columns={tasks} />
       </PopupBox>
     </React.Fragment>
   );

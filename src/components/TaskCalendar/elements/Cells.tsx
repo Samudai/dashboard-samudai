@@ -1,12 +1,13 @@
+import { TaskResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { ITask } from 'types/Project';
 import { CalendarCell } from 'utils/calendar';
-import styles from '../styles/TaskCalendar.module.scss';
 import Task from './Task';
+import styles from '../styles/TaskCalendar.module.scss';
 
 interface CellsProps {
   cells: CalendarCell[];
-  task: ITask;
+  task: TaskResponse;
 }
 
 const Cells: React.FC<CellsProps> = ({ cells, task }) => {
@@ -18,9 +19,7 @@ const Cells: React.FC<CellsProps> = ({ cells, task }) => {
           className={clsx(styles.cell, cell.detail.is_today && styles.today)}
           key={cellId}
         >
-          {cell.date.isSame(task.created_at, 'D') && (
-            <Task data={task} />
-          )}
+          {cell.date.isSame(task.created_at, 'D') && <Task data={task} />}
         </div>
       ))}
     </li>

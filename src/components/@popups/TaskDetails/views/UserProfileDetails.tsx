@@ -3,10 +3,10 @@ import clsx from 'clsx';
 import { IUser } from 'root/@types/User';
 import Rating from 'ui/Rating/Rating';
 import LocationIcon from 'ui/SVG/LocationIcon';
+import MedalIcon from 'ui/SVG/MedalIcon';
 import ChartIcons from 'ui/SVG/chart';
 import UserSkill from 'ui/UserSkill/UserSkill';
 import styles from '../styles/UserProfileDetails.module.scss';
-import MedalIcon from 'ui/SVG/MedalIcon';
 
 interface UserProfileDetailsProps {
   profile: IUser | null;
@@ -59,13 +59,13 @@ const UserProfileDetails: React.FC<UserProfileDetailsProps> = ({ profile }) => {
         successful results.
       </p>
       <h5 className={styles.subtitle}>Skills</h5>
-      <div className={styles.skills}>
+      {/* <div className={styles.skills}>
         <ul className={styles.skillsList}>
           {profile.skills.map((skill) => (
             <UserSkill key={skill.id} className={styles.skillsItem} skill={skill} />
           ))}
         </ul>
-      </div>
+      </div> */}
       <h5 className={styles.subtitle}>
         Tips/Bounty <strong>$154,00</strong>
       </h5>

@@ -1,3 +1,4 @@
+import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import { IProject } from 'root/@types/Project';
 import Block from 'components/Block/Block';
 import { ProjectCard } from 'components/project';
@@ -9,12 +10,12 @@ import { ProjectHelper } from 'utils/helpers/ProjectHelper';
 import '../styles/LastActiveProject.scss';
 
 interface LastActiveProjectProps {
-  project: IProject;
+  project: ProjectResponse;
 }
 
 const LastActiveProject: React.FC<LastActiveProjectProps> = ({ project }) => {
-  const contributors = ProjectHelper.getContributorsAll(project);
-  const { progress, status } = ProjectHelper.getStatistics(project);
+  // const contributors = ProjectHelper.getContributorsAll(project);
+  // const { progress, status } = ProjectHelper.getStatistics(project);
 
   return (
     <Block className="last-active-project">
@@ -23,7 +24,7 @@ const LastActiveProject: React.FC<LastActiveProjectProps> = ({ project }) => {
       </Block.Header>
       <Block.Scrollable className="last-active-project__content">
         <ProjectCard className="last-active-project__card" project={project} />
-        <div className="last-active-project__data">
+        {/* <div className="last-active-project__data">
           <p className="last-active-project__data-title">Team Members</p>
           <Members
             users={contributors.map((c) => c.avatar)}
@@ -49,7 +50,7 @@ const LastActiveProject: React.FC<LastActiveProjectProps> = ({ project }) => {
             <h3 className="last-active-project__status-total">{status.Done}</h3>
             <p className="last-active-project__status-desc">Completed Tasks</p>
           </li>
-        </ul>
+        </ul> */}
       </Block.Scrollable>
     </Block>
   );

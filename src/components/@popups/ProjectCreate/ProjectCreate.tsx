@@ -45,23 +45,29 @@ const ProjectCreate: React.FC<ProjectCreateProps> = () => {
   const [addProjectApi] = useAddProjectsByMemberMutation();
 
   const handleAddProject = () => {
+    const localData = localStorage.getItem('signUp');
+    const parsedData = !!localData && JSON.parse(localData);
+    const member_id = !!parsedData && parsedData.member_id;
+    const startDate = new Date();
+    const endDate = startDate.setDate(startDate.getDate() + 30);
     addProjectApi({
       project: {
-        // startDate: deadline.toDate(), //TODO: timestamp without timeZone
-        // endDate: deadline.toDate(),
+        start_date: startDate.toISOString(), //TODO: timestamp without timeZone
+        end_date: new Date(endDate).toISOString(), //TODO: timestamp without timeZone
         title,
         department: departments.find((dep) => dep.name === department)?.id || '',
-        github_repos: [link],
-        poc_member_id: leads[0].id,
+        // github_repos: [link],
+        poc_member_id: member_id,
         visibility: isOpen
           ? ProjectEnums.Visibility.PUBLIC
           : ProjectEnums.Visibility.PRIVATE,
-        created_by: 'cd40455c-ac28-4cca-9519-459c3e10ccd8', //TODO: get from userId
+        created_by: member_id,
         link_id: activeDAO,
         description: text,
         type: ProjectEnums.ProjectType.DAO,
         default: false,
         project_id: '',
+        completed: false,
       },
     })
       .unwrap() //TODO: add back to reducer
@@ -99,13 +105,12 @@ const ProjectCreate: React.FC<ProjectCreateProps> = () => {
         placeholder="Title of project"
         onChange={setTitle}
       />
-
-      <PopupSubtitle className={styles.subtitle} text="Deadline" />
+      <PopupSubtitle className={styles.subtitle} text="Start Date" />
       <ul className={styles.row}>
         <li className={styles.colLeft}>
           <Input
             value={deadline.format('DD MMM YYYY')}
-            placeholder="Title of project"
+            placeholder="Start Date"
             onChange={setTitle}
             disabled
             controls={
@@ -115,11 +120,20 @@ const ProjectCreate: React.FC<ProjectCreateProps> = () => {
             }
           />
         </li>
-        <li className={styles.colRight}>
-          <AddPeople
-            title="Assign to a contributor"
-            users={contributors}
-            onAddUser={handleAddContributor}
+      </ul>
+      <PopupSubtitle className={styles.subtitle} text="End Date" />
+      <ul className={styles.row}>
+        <li className={styles.colLeft}>
+          <Input
+            value={deadline.format('DD MMM YYYY')}
+            placeholder="End Date"
+            onChange={setTitle}
+            disabled
+            controls={
+              <button className={styles.inputCalendar}>
+                <CalendarIcon />
+              </button>
+            }
           />
         </li>
       </ul>

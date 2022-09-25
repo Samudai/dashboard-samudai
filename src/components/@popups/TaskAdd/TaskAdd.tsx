@@ -1,29 +1,75 @@
 import { useState } from 'react';
+import { useParams } from 'react-router-dom';
 import Popup from '../components/Popup/Popup';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
 import AddPeople from '../components/elements/AddPeople';
+import { ProjectResponse, Task, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
+import clsx from 'clsx';
 import dayjs from 'dayjs';
 import { IUser } from 'types/User';
+import { useCreateTaskMutation } from 'store/services/projects/totalProjects';
 import useInput from 'hooks/useInput';
+import styles1 from 'components/payments/styles/CurrencySelect.module.scss';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
+import Select from 'ui/@form/Select/Select';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import CalendarIcon from 'ui/SVG/CalendarIcon';
 import styles from './TaskAdd.module.scss';
 
-interface TaskAddProps {}
+type dynamicColumnType = {
+  id: number;
+  name: string;
+  items: TaskResponse[];
+};
 
-const TaskAdd: React.FC<TaskAddProps> = () => {
+interface TaskAddProps {
+  close: () => void;
+  columns: dynamicColumnType[];
+}
+
+const TaskAdd: React.FC<TaskAddProps> = ({ close, columns }) => {
+  const { id } = useParams();
+  const [createTask] = useCreateTaskMutation();
   const [name, setName] = useInput('');
   const [deadline, setDeadline] = useState(dayjs());
   const [contributors, setContributors] = useState<IUser[]>([]);
   const [description, setDescription] = useInput<HTMLTextAreaElement>('');
   const [bounty, setBounty] = useInput('');
   const [link, setLink] = useInput('');
+  const [col, setCol] = useState(columns[0]);
 
   const handleAddUser = (user: IUser) => {
     setContributors([...contributors, user]);
+  };
+
+  const handleSubmit = () => {
+    const localData = localStorage.getItem('signUp');
+    const parsedData = JSON.parse(localData!);
+    const member_id = parsedData.member_id;
+    const payload = {
+      task: {
+        project_id: id!,
+        title: name,
+        description,
+        created_by: member_id as string,
+        poc_member_id: member_id as string,
+        col: col.id,
+        position: 65536,
+      },
+    };
+    try {
+      createTask(payload);
+      close();
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
+  const onClickCol = (item: dynamicColumnType) => {
+    setCol(item);
+    console.log(col);
   };
 
   return (
@@ -72,6 +118,27 @@ const TaskAdd: React.FC<TaskAddProps> = () => {
         value={description}
         onChange={setDescription}
       />
+      <PopupSubtitle className={styles.subtitle} text="Select Column" />
+      <Select className={clsx(styles1.root)} closeClickItem closeClickOuside>
+        <Select.Button className={styles1.btn} arrow>
+          <div className={styles1.content}>
+            <p className={styles1.name}>{col.name}</p>
+          </div>
+        </Select.Button>
+        <Select.List className={styles1.list}>
+          {columns.map((cur) => (
+            <Select.Item
+              key={cur.id}
+              className={styles1.item}
+              onClick={() => onClickCol(cur)}
+            >
+              <div className={styles1.content}>
+                <p className={styles1.name}>{cur.name}</p>
+              </div>
+            </Select.Item>
+          ))}
+        </Select.List>
+      </Select>
       <ul className={styles.row} data-row-second>
         <li className={styles.col}>
           <Input
@@ -94,8 +161,8 @@ const TaskAdd: React.FC<TaskAddProps> = () => {
           />
         </li>
       </ul>
-      <Button color="orange" className={styles.submit}>
-        <span>Next</span>
+      <Button color="orange" className={styles.submit} onClick={handleSubmit}>
+        <span>Create</span>
       </Button>
     </Popup>
   );

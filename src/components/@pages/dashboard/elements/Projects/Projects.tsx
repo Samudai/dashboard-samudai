@@ -1,7 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import clsx from 'clsx';
+import { selectActiveDao, selectRoles } from 'store/features/common/slice';
+import { addProjects } from 'store/features/projects/projectSlice';
 import { selectProjects } from 'store/features/projects/slice';
-import { useTypedSelector } from 'hooks/useStore';
+import { useGetProjectByMemberIdMutation } from 'store/services/projects/totalProjects';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
 import ProjectsItem from './ProjectsItem';
@@ -14,14 +17,45 @@ enum ProjectStatuses {
 }
 
 const Projects: React.FC = () => {
-  const { data, isLoading } = useTypedSelector(selectProjects);
+  // const { data, isLoading } = useTypedSelector(selectProjects);
   const [type, setType] = useState<ProjectStatuses>(ProjectStatuses.Progress);
 
   const media = { '< 400': 'small' };
 
   const isCompleted = ProjectStatuses.Completed === type;
 
-  const items = data.filter((p) => p.is_complete === isCompleted);
+  const activeDAO = useTypedSelector(selectActiveDao);
+  const roles = useTypedSelector(selectRoles);
+  const dispatch = useTypedDispatch();
+  const localData = localStorage.getItem('signUp');
+  const parsedData = !!localData && JSON.parse(localData);
+  const member_id = !!parsedData && parsedData.member_id;
+  const [getProjects, { data, isSuccess, isLoading }] = useGetProjectByMemberIdMutation();
+  const items = data?.data?.filter((p) => p.completed === isCompleted);
+
+  const payload = {
+    member_id: member_id,
+    daos: [
+      {
+        dao_id: activeDAO,
+        roles,
+      },
+    ],
+  };
+  const fetchProjects = async () => {
+    getProjects(payload)
+      .unwrap()
+      .then((res) => {
+        dispatch(addProjects(res?.data));
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  };
+
+  useEffect(() => {
+    fetchProjects();
+  }, [activeDAO]);
 
   return (
     <Block media={media} className="projects">
@@ -73,8 +107,8 @@ const Projects: React.FC = () => {
             </>
           }
         >
-          {items.slice(0, 5).map((project) => (
-            <ProjectsItem key={project.id} project={project} />
+          {items?.slice(0, 5).map((project) => (
+            <ProjectsItem key={project.project_id} project={project} />
           ))}
         </Skeleton>
       </Block.Scrollable>

@@ -1,11 +1,44 @@
+import { useEffect } from 'react';
+import { selectActiveDao, selectRoles } from 'store/features/common/slice';
 import { selectProjects } from 'store/features/projects/slice';
-import { useTypedSelector } from 'hooks/useStore';
+import { useGetProjectByMemberIdMutation } from 'store/services/projects/totalProjects';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Block from 'components/Block/Block';
 import { ProjectList } from 'components/project';
 import '../styles/ActiveProjects.scss';
 
 const ActiveProjects: React.FC = () => {
-  const { data } = useTypedSelector(selectProjects);
+  const activeDAO = useTypedSelector(selectActiveDao);
+  const roles = useTypedSelector(selectRoles);
+  const dispatch = useTypedDispatch();
+  const localData = localStorage.getItem('signUp');
+  const parsedData = !!localData && JSON.parse(localData);
+  const member_id = !!parsedData && parsedData.member_id;
+  const payload = {
+    member_id: member_id,
+    daos: [
+      {
+        dao_id: activeDAO,
+        roles,
+      },
+    ],
+  };
+  const [getProjects, { data, isSuccess }] = useGetProjectByMemberIdMutation();
+
+  const fetchProjects = async () => {
+    getProjects(payload)
+      .unwrap()
+      .then((res) => {})
+      .catch((err) => {
+        console.error(err);
+      });
+  };
+
+  useEffect(() => {
+    // fetchProjects();
+    fetchProjects();
+    console.log('Dao Changed to', activeDAO);
+  }, [activeDAO]);
 
   return (
     <Block className="active-projects">
@@ -15,7 +48,9 @@ const ActiveProjects: React.FC = () => {
       <Block.Scrollable className="active-projects__scrollable">
         <ProjectList
           className="active-projects__projects"
-          projects={data.filter((project) => !project.is_complete)}
+          projects={
+            data ? data?.data?.filter((project) => project.completed === false) : []
+          }
         />
       </Block.Scrollable>
     </Block>
