@@ -5,8 +5,15 @@ import TaskComments from './elements/TaskComments';
 import TaskContainer from './elements/TaskContainer';
 import TaskInfo from './elements/TaskInfo';
 import TaskSubtasks from './elements/TaskSubtasks';
+import AddContributor from './views/AddContributor';
+import UserProfileDetails from './views/UserProfileDetails';
+import {
+  ProjectResponse,
+  TaskResponse,
+} from '@samudai_xyz/gateway-consumer-types/dist/types';
 import { clsx } from 'clsx';
 import { IProject, ITask } from 'utils/types/Project';
+import usePopup from 'hooks/usePopup';
 import Button from 'ui/@buttons/Button/Button';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Members from 'ui/Members/Members';
@@ -16,21 +23,26 @@ import PlusIcon from 'ui/SVG/PlusIcon';
 import UserInfo from 'ui/UserInfo/UserInfo';
 import UserSkill from 'ui/UserSkill/UserSkill';
 import { toCamelCase } from 'utils/format';
+import { dynamicColumnType } from 'utils/helpers/KanbanHelper';
 import styles from './styles/TaskDetails.module.scss';
-import AddContributor from './views/AddContributor';
-import UserProfileDetails from './views/UserProfileDetails';
-import usePopup from 'hooks/usePopup';
 import { IUser } from 'utils/types/User';
 
-interface TaskDetailsProps {
-  task?: ITask;
-  project: IProject;
+interface IMember {
+  member_id: string;
+  username: string;
+  profile_picture?: string;
 }
 
-const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task }) => {
+interface TaskDetailsProps {
+  task?: TaskResponse;
+  project: ProjectResponse;
+  status: dynamicColumnType[];
+}
+
+const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task, status }) => {
   const contributorPopup = usePopup();
   const profilePopup = usePopup();
-  const [profile, setProfile] = useState<IUser | null>(null)
+  const [profile, setProfile] = useState<IUser | null>(null);
   const [showComments, setShowComments] = useState(false);
 
   if (!project || !task) {
@@ -43,15 +55,17 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task }) => {
   };
 
   const handleCloseContributor = () => {
-    if(!profilePopup.active) {
+    if (!profilePopup.active) {
       contributorPopup.close();
     }
-  }
+  };
+
+  const statusName = status.find((val) => val.id === task?.col);
 
   return (
     <React.Fragment>
       <Popup className={styles.root}>
-        <div className={clsx(styles.main, styles[toCamelCase(task.status)])}>
+        <div className={clsx(styles.main, styles[toCamelCase('review')])}>
           <header className={styles.head}>
             <h3 className={styles.headTitle}>Task Details</h3>
             <button className={styles.headBtn}>
@@ -61,9 +75,9 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task }) => {
           <p className={styles.name}>{task.title}</p>
           {/* Task Info */}
           <TaskInfo
-            category={task.category}
-            deadline={task.deadline}
-            status={task.status}
+            // category={task?.}
+            deadline={task?.deadline || ' '}
+            status={statusName?.name || ''}
           />
           <h4 className={styles.subtitle}>Description</h4>
           <p className={styles.description}>{task.description}</p>
@@ -78,28 +92,29 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task }) => {
                 {showComments ? 'Hide All' : 'See All'}
               </button>
             </div>
-            <TaskComments showComments={showComments} />
+            <TaskComments showComments={showComments} comments={task.comments} />
           </div>
-          {/* Labels */}
-          <h4 className={styles.subtitle}>Labels</h4>
-          <div className={styles.labels}>
-            <ul className={styles.labelsList}>
-              {task.labels.map((label) => (
-                <UserSkill className={styles.labelsItem} skill={label} />
-              ))}
-              <li className={styles.labelsAdd}>
-                <PlusIcon />
-                <span>Add tech stack</span>
-              </li>
-            </ul>
-          </div>
+          {/* Tags */}
+          {!!task.tags && task.tags?.length > 0 && (
+            <>
+              <h4 className={styles.subtitle}>Tags</h4>
+              <div className={styles.labels}>
+                <ul className={styles.labelsList}>
+                  {task.tags?.map((label) => (
+                    <UserSkill className={styles.labelsItem} skill={label} />
+                  ))}
+                  <li className={styles.labelsAdd}>
+                    <PlusIcon />
+                    <span>Add tech stack</span>
+                  </li>
+                </ul>
+              </div>
+            </>
+          )}
           {/* Contributors */}
           <h4 className={clsx(styles.subtitle, styles.gray)}>Contributors</h4>
           <div className={styles.contributors}>
-            <Members
-              className={styles.contributorsList}
-              users={task.contributors.map((u) => u.avatar)}
-            />
+            <Members className={styles.contributorsList} users={task?.assignees} />
             <Button
               color="orange"
               className={styles.contributorsBtn}
@@ -120,15 +135,15 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task }) => {
           {/* Sub Tasks */}
           <div className={styles.task}>
             <h4 className={styles.subtitle}>Sub Tasks</h4>
-            <p className={styles.taskCount}>3</p>
-            <Checkbox className={styles.taskCheckbox} active />
+            <p className={styles.taskCount}>{task?.subtasks?.length || 0}</p>
+            {/* <Checkbox className={styles.taskCheckbox} active /> */}
           </div>
-          <TaskSubtasks />
+          <TaskSubtasks subtasks={task.subtasks} />
           {/* Attachments */}
           <h4 className={styles.attachmentsTitle}>
             <AttachmentIcon />
             <p className={styles.subtitle}>Attachments</p>
-            <strong>{task.attachments.length}</strong>
+            <strong>{task?.files?.length}</strong>
           </h4>
           <TaskAttachments />
         </div>

@@ -4,11 +4,11 @@ import UserExtra from './elements/UserExtra';
 import UserInfo from './elements/UserInfo';
 import UserSettings from './elements/UserSettings';
 import { getMemberByIdResponse } from 'store/services/userProfile/model';
-import { useLazyGetMemberByIdQuery } from 'store/services/userProfile/userProfile';
+import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
 import './styles/UserProfile.scss';
 
 const UserProfile: React.FC = () => {
-  const [fetchUserProfile] = useLazyGetMemberByIdQuery();
+  const [fetchUserProfile] = useGetMemberByIdMutation();
   const [userData, setUserData] = useState<getMemberByIdResponse>(
     {} as getMemberByIdResponse
   );
@@ -16,7 +16,12 @@ const UserProfile: React.FC = () => {
     const localData = localStorage.getItem('signUp');
     const parsedData = JSON.parse(localData!);
     const id = parsedData.member_id;
-    fetchUserProfile(id)
+    fetchUserProfile({
+      member: {
+        type: 'member_id',
+        value: id,
+      },
+    })
       .unwrap()
       .then((res) => {
         console.log({ res });

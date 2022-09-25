@@ -27,12 +27,12 @@ const ClanMembers: React.FC<ClanMembersProps> = ({ admin, members }) => {
         <div className={styles.membersAdminText}>Clan Admin</div>
       </div>
       <div className={styles.membersRow}>
-        <Members
+        {/* <Members
           className={styles.membersList}
           users={members.map((m) => m.avatar)}
           max={7}
           hideMore
-        />
+        /> */}
         <Button className={styles.membersAdd} onClick={addMember.open}>
           <PlusIcon />
           <span>Add</span>

@@ -32,11 +32,11 @@ const NfTask: React.FC<NfTaskProps> = (props) => {
         <p className={clsx('nf-title', styles.department)}>Design</p>
       </li>
       <li className={clsx(styles.col, styles.colDate)}>
-        <p className='nf-title'>1h ago</p>
+        <p className="nf-title">1h ago</p>
       </li>
-      <li className={clsx(styles.col, styles.colMembers)}>
+      {/* <li className={clsx(styles.col, styles.colMembers)}>
         <Members max={4} hideMore users={mockMembers} className={styles.members} />
-      </li>
+      </li> */}
       <li className={clsx(styles.col, styles.colControls)}>
         <Button color="green" className={styles.controlBtn}>
           <span>View</span>

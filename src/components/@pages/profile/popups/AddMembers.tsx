@@ -46,7 +46,7 @@ const AddMembers: React.FC = () => {
   return (
     <Popup className={styles.popup}>
       <div className={styles.head}>
-        <Members users={logos} className={styles.headMembers} hideMore max={1} />
+        {/* <Members users={logos} className={styles.headMembers} hideMore max={1} /> */}
         <h3 className={styles.headTitle}>Add Members</h3>
       </div>
       <form className={styles.form}>

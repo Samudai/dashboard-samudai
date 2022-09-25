@@ -5,12 +5,12 @@ import data from '../tempGroups';
 const UserExtraGroups: React.FC = () => {
   return (
     <ul className="user-groups">
-      {data.map(team => (
+      {data.map((team) => (
         <li className="user-groups__team">
           <h4 className="user-groups__name">{team.name}</h4>
           <p className="user-groups__count">{team.members.length} Members</p>
           <div className="user-groups__members">
-            <Members users={team.members} />
+            {/* <Members users={team.members} /> */}
             <button className="user-groups__comments message">
               <CommentsIcon />
             </button>
@@ -19,6 +19,6 @@ const UserExtraGroups: React.FC = () => {
       ))}
     </ul>
   );
-}
+};
 
 export default UserExtraGroups;

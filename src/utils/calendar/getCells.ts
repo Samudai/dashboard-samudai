@@ -1,4 +1,4 @@
-import dayjs from "dayjs";
+import dayjs from 'dayjs';
 
 interface CalendarCellsProps {
   month: dayjs.ConfigType;
@@ -31,7 +31,6 @@ export const getCells = ({ month, selected, onlyMonth }: CalendarCellsProps) => 
   while (date < dateEnd) {
     for (let i = 0; i < 7; i++) {
       if (date > dateEnd) break;
-
       let is_today = date.isSame(dayjs(), 'day');
       let other_month = !date.isSame(startMonth, 'month');
       let current_date = date.isSame(dayjs(selected), 'day');

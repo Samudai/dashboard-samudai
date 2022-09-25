@@ -1,5 +1,5 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { getMemberByIdResponse } from './model';
+import { getClanByMemberIdRequest, getMemberByIdResponse } from './model';
 
 const jwt = localStorage.getItem('jwt');
 
@@ -15,10 +15,14 @@ export const userProfileApi = createApi({
     },
   }),
   endpoints: (builder) => ({
-    getMemberById: builder.query<getMemberByIdResponse, string>({
-      query: (id) => `/api/member/${id}`,
+    getMemberById: builder.mutation<getMemberByIdResponse, getClanByMemberIdRequest>({
+      query: (body) => ({
+        url: `/api/member/fetch`,
+        method: 'POST',
+        body,
+      }),
     }),
   }),
 });
 
-export const { useGetMemberByIdQuery, useLazyGetMemberByIdQuery } = userProfileApi;
+export const { useGetMemberByIdMutation } = userProfileApi;

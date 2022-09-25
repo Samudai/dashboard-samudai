@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router-dom';
+import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
 import { IProject } from 'utils/types/Project';
@@ -14,7 +15,7 @@ import styles from '../styles/ProjectBlock.module.scss';
 
 interface ProjectBlockProps {
   className?: string;
-  project: IProject;
+  project: ProjectResponse;
   members?: boolean;
   percentage?: boolean;
   cols: number;
@@ -29,23 +30,23 @@ const ProjectBlock: React.FC<ProjectBlockProps> = ({
 }) => {
   if (!project) return null;
 
-  let link = replaceParam(routes.project, 'id', `${project.id}/board`);
-  let { progress } = ProjectHelper.getStatistics(project);
-  let contributors = ProjectHelper.getContributorsAll(project);
+  let link = replaceParam(routes.project, 'id', `${project.project_id}/board`);
+  // let { progress } = ProjectHelper.getStatistics(project);
+  // let contributors = ProjectHelper.getContributorsAll(project);
 
   let width = `calc(${100 * cols}% + ${2 * cols}px)`;
 
   return (
     <NavLink to={link} className={clsx(styles.root, className)} style={{ width }}>
       <div className={styles.wrapper} data-role="wrapper">
-        {members && (
+        {/* {members && (
           <Members
             max={4}
             users={contributors.map((c) => c.avatar)}
             className={styles.members}
             hideMore
           />
-        )}
+        )} */}
         <BookIcon className={styles.bookIcon} />
         <div className={styles.content}>
           <TextOverflow className={styles.contentText}>{project.title}</TextOverflow>
@@ -55,7 +56,7 @@ const ProjectBlock: React.FC<ProjectBlockProps> = ({
           </p>
         </div>
       </div>
-      {percentage && (
+      {/* {percentage && (
         <div className={styles.progress}>
           {progress === 100 && (
             <div className={styles.complete}>
@@ -66,7 +67,7 @@ const ProjectBlock: React.FC<ProjectBlockProps> = ({
             <p className={styles.percentage}>{progress.toFixed(0)}%</p>
           )}
         </div>
-      )}
+      )} */}
     </NavLink>
   );
 };

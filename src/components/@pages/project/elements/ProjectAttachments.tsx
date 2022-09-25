@@ -1,16 +1,18 @@
+import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import { Navigation } from 'swiper';
 import { SwiperProps } from 'swiper/react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { IProject } from 'utils/types/Project';
 import Attachment from 'ui/Attachment/Attachment';
 import NavButton from 'ui/@buttons/NavButton/NavButton';
+import FileInput from 'ui/@form/FileInput/FileInput';
+import File from 'ui/File/File';
 import AttachmentIcon from 'ui/SVG/AttachmentIcon';
 import { ProjectHelper } from 'utils/helpers/ProjectHelper';
 import styles from '../styles/ProjectAttachments.module.scss';
-import FileInput from 'ui/@form/FileInput/FileInput';
 
 interface ProjectAttachmentsProps {
-  project: IProject;
+  project: ProjectResponse;
 }
 
 const ProjectAttachments: React.FC<ProjectAttachmentsProps> = ({ project }) => {
@@ -32,7 +34,7 @@ const ProjectAttachments: React.FC<ProjectAttachmentsProps> = ({ project }) => {
       <h3 className={styles.title}>
         <AttachmentIcon className={styles.titleIcon} />
         <p className={styles.titleText}>
-          Attachments <span>{files.length}</span>
+          {/* Attachments <span>{files.length}</span> */}
         </p>
       </h3>
       <div className={styles.files}>
@@ -49,7 +51,7 @@ const ProjectAttachments: React.FC<ProjectAttachmentsProps> = ({ project }) => {
               </div>
             </li>
             <li className={styles.filesSlider}>
-              <Swiper {...sliderSettings} className={styles.filesSwiper}>
+              {/* <Swiper {...sliderSettings} className={styles.filesSwiper}>
                 {files.map((file, id) => (
                   <SwiperSlide className={styles.filesSwiperItem}>
                     <Attachment
@@ -60,7 +62,7 @@ const ProjectAttachments: React.FC<ProjectAttachmentsProps> = ({ project }) => {
                     />
                   </SwiperSlide>
                 ))}
-              </Swiper>
+              </Swiper> */}
             </li>
           </ul>
         </div>

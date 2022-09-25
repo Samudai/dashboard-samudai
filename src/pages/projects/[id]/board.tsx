@@ -1,10 +1,16 @@
+import React, { useEffect, useState } from 'react';
 import { NavLink, useParams } from 'react-router-dom';
+import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import routes from 'root/router/routes';
 import { replaceParam } from 'root/router/utils';
-import React, { useEffect } from 'react';
 import { selectActiveDao } from 'store/features/common/slice';
+import { selectPopups, taskAddToggle } from 'store/features/popup/slice';
 import { selectProjectById } from 'store/features/projects/slice';
-import { useTypedSelector } from 'hooks/useStore';
+import {
+  useGetProjectByIdQuery,
+  useGetTasksByProjectIdQuery,
+} from 'store/services/projects/totalProjects';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Board from 'components/Board/Board';
 import Header from 'components/Header/Header';
 import Button from 'ui/@buttons/Button/Button';
@@ -16,12 +22,30 @@ import './ProjectsBoard.scss';
 
 const ProjectsBoard = () => {
   const { id } = useParams();
-  const project = useTypedSelector(selectProjectById(id || ''));
+  const [project, setProject] = useState<ProjectResponse | null>(null);
+  const { data: projectData, isSuccess: projectSuccess } = useGetProjectByIdQuery(id!);
+  const { data: taskData, isSuccess: taskSuccess } = useGetTasksByProjectIdQuery(id!);
   const activeDAO = useTypedSelector(selectActiveDao);
+  const { taskAdd } = useTypedSelector(selectPopups);
+  const dispatch = useTypedDispatch();
+
+  const handleTaskAdd = (status: number) => {
+    dispatch(taskAddToggle(status));
+  };
+
+  // const handleTaskAddClose = () => {
+  //   dispatch(taskAddToggle(null));
+  // };
 
   useEffect(() => {
+    if (projectSuccess && taskSuccess) {
+      const val = { ...projectData?.data?.project };
+      val.tasks = taskData?.data;
+      console.log(projectData, taskData);
+      setProject(val);
+    }
     console.log('Dao Changed to', activeDAO);
-  }, [activeDAO]);
+  }, [activeDAO, projectData, taskData]);
 
   return (
     <div className="page-pb">
@@ -30,7 +54,7 @@ const ProjectsBoard = () => {
         <div className="container page-pb__container">
           <RouteHeader className="page-pb__header" title={project?.title || ''}>
             <div className="page-pb__header-icon">
-              <img src={project?.icon} alt="icon" />
+              <img src={'/img/icons/moon.png'} alt="icon" />
             </div>
             <NavLink
               to={replaceParam(routes.project, 'id', id || '')}
@@ -49,7 +73,11 @@ const ProjectsBoard = () => {
               <span className="page-pb__urls-current">{project?.title}</span>
               <span className="page-pb__urls-current">Tasks</span>
             </div>
-            <Button className="page-pb__header-btn" color="orange">
+            <Button
+              className="page-pb__header-btn"
+              color="orange"
+              onClick={() => handleTaskAdd(Number(project?.project_id))}
+            >
               <PlusIcon />
               <span>New Task</span>
             </Button>
@@ -59,6 +87,9 @@ const ProjectsBoard = () => {
           {project && <Board project={project} />}
         </div>
       </div>
+      {/* <PopupBox active={taskAdd !== null} onClose={handleTaskAddClose}>
+        <TaskAdd close={handleTaskAddClose}/>
+      </PopupBox> */}
     </div>
   );
 };

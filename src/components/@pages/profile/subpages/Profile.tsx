@@ -27,7 +27,7 @@ const Profile: React.FC<IProps> = ({ userData }) => {
       </div>
       <div className={styles.tableRight}>
         <EarnedBadges />
-        <ActiveProjects />
+        {/* <ActiveProjects /> */}
         <Reviews className={styles.profileReviews} />
         <FavoriteDao />
       </div>

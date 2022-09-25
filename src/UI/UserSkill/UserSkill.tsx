@@ -4,7 +4,7 @@ import { ISkill } from 'utils/types/User';
 import './UserSkill.scss';
 
 type UserSkillProps = {
-  skill: ISkill;
+  skill: string;
   placeholder?: string;
 } & React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>;
 
@@ -14,11 +14,11 @@ const UserSkill: React.FC<UserSkillProps> = ({
   placeholder,
   ...props
 }) => {
-  const firstLetter = skill.name.slice(0, 1);
+  const firstLetter = skill.slice(0, 1);
   return (
     <div {...props} className={clsx('ui-user-skill', className)}>
       <div className="ui-user-skill__container" data-role="us-container">
-        {skill.icon === null && (
+        {
           <div
             className={clsx(
               'ui-user-skill__icon',
@@ -28,14 +28,14 @@ const UserSkill: React.FC<UserSkillProps> = ({
           >
             <span>{firstLetter}</span>
           </div>
-        )}
-        {skill.icon !== null && (
+        }
+        {/* {skill.icon !== null && (
           <div className="ui-user-skill__icon">
-            <img src={skill.icon} alt="icon" />
+            <img src={''} alt="icon" />
           </div>
-        )}
+        )} */}
         <p className="ui-user-skill__name">
-          {skill.name}
+          {skill}
           {placeholder && <i> {placeholder}</i>}
         </p>
       </div>

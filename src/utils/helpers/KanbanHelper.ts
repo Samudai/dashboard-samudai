@@ -1,5 +1,6 @@
 import { DropResult } from 'react-beautiful-dnd';
 import { ITask, TaskStatus } from 'utils/types/Project';
+import { ProjectResponse, Task, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
 import { CARD_POSITION_GAP } from 'root/data/config';
 
 type ColumnType = {
@@ -8,8 +9,14 @@ type ColumnType = {
   items: ITask[];
 };
 
+export type dynamicColumnType = {
+  id: number;
+  name: string;
+  items: TaskResponse[];
+};
+
 export class KanbanHelper {
-  static insertItem(list: ColumnType[], { source, destination }: DropResult) {
+  static insertItem(list: dynamicColumnType[], { source, destination }: DropResult) {
     if (!destination) return null;
     if (
       source.droppableId === destination.droppableId &&
@@ -17,45 +24,57 @@ export class KanbanHelper {
     ) {
       return null;
     }
-
-    let item = list.find((col) => col.name === source.droppableId)?.items.splice(source.index, 1)[0];
+    let item = list
+      .find((col) => col.name === source.droppableId)
+      ?.items.splice(source.index, 1)[0];
     let column = list.find((column) => column.name === destination.droppableId);
 
     if (!item || !column) return null;
 
-    column?.items.splice(destination.index, 0, item as ITask);
+    column?.items.splice(destination.index, 0, item as TaskResponse);
 
     let prevItem = column.items[destination.index - 1];
     let nextItem = column.items[destination.index + 1];
 
     let status = destination.droppableId as TaskStatus;
-    let pos = item.pos;
+    let position = item.position;
 
     if (prevItem && nextItem) {
-      pos = (prevItem.pos + nextItem.pos) / 2;
+      position = (prevItem.position + nextItem.position) / 2;
     } else if (prevItem) {
-      pos = prevItem.pos + (prevItem.pos / 2);
+      position = prevItem.position + prevItem.position / 2;
     } else if (nextItem) {
-      pos = nextItem.pos / 2;
-    } 
+      position = nextItem.position / 2;
+    }
 
-    return { ...item, status, pos };
+    return { ...item, status, position };
   }
 
   static createNewItem() {}
 
-  static getListItems(items: ITask[]) {
-    const columns = KanbanHelper.getColumns();
+  static getListItems(project: ProjectResponse) {
+    const columns = KanbanHelper.dynamicColumns(project);
 
-    items
-      .slice()
-      .sort((i1, i2) => i1.pos - i2.pos)
+    project?.tasks
+      ?.slice()
+      .sort((i1, i2) => i1.position - i2.position)
       .forEach((task) => {
-        let column = columns.find((col) => col.name === task.status);
+        let column = columns.find((col) => col.id === task.col);
         column?.items.push(task);
       });
 
     return columns;
+  }
+  static dynamicColumns(project: ProjectResponse): dynamicColumnType[] {
+    const output: dynamicColumnType[] = [];
+    project?.columns?.forEach((element) => {
+      output.push({
+        id: element.column_id,
+        name: element.name,
+        items: [],
+      });
+    });
+    return output;
   }
 
   static getColumns(): ColumnType[] {

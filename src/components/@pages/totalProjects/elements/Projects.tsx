@@ -1,17 +1,18 @@
 import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
+import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { IProject } from 'utils/types/Project';
+import usePopup from 'hooks/usePopup';
+import ProjectCreate from 'components/@popups/ProjectCreate/ProjectCreate';
+import ProjectImport from 'components/@popups/ProjectImport/ProjectImport';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import { ProjectCard } from 'components/project';
 import Button from 'ui/@buttons/Button/Button';
 import LayoutGridIcon from 'ui/SVG/LayoutGridIcon';
 import LayoutRowIcon from 'ui/SVG/LayoutRowIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import styles from '../styles/Projects.module.scss';
-import usePopup from 'hooks/usePopup';
-import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import ProjectImport from 'components/@popups/ProjectImport/ProjectImport';
-import ProjectCreate from 'components/@popups/ProjectCreate/ProjectCreate';
 
 enum LayoutType {
   BLOCKS,
@@ -19,7 +20,7 @@ enum LayoutType {
 }
 
 interface ProjectsProps {
-  projects: IProject[];
+  projects: ProjectResponse[];
 }
 
 const Projects: React.FC<ProjectsProps> = ({ projects }) => {
@@ -65,11 +66,19 @@ const Projects: React.FC<ProjectsProps> = ({ projects }) => {
           <NavLink to="#" className={styles.btnView} onClick={handleShowMore}>
             <span>{maxView === 3 ? 'View All' : 'Show Less'}</span>
           </NavLink>
-          <Button className={styles.btnNew} color="green" onClick={projectCreate.open.bind(null)}>
+          <Button
+            className={styles.btnNew}
+            color="green"
+            onClick={projectCreate.open.bind(null)}
+          >
             <PlusIcon />
             <span>New Project</span>
           </Button>
-          <Button className={styles.btnImport} color="orange" onClick={projectImport.open.bind(null)}>
+          <Button
+            className={styles.btnImport}
+            color="orange"
+            onClick={projectImport.open.bind(null)}
+          >
             <PlusIcon />
             <span>Import project</span>
           </Button>

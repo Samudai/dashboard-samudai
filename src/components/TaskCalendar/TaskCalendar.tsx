@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import Cells from './elements/Cells';
 import Head from './elements/Head';
 import Title from './elements/Title';
+import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import dayjs, { Dayjs } from 'dayjs';
 import { IProject } from 'utils/types/Project';
@@ -11,11 +12,11 @@ import styles from './styles/TaskCalendar.module.scss';
 interface TaskCalendarProps {
   className?: string;
   controls?: JSX.Element;
-  project: IProject;
+  project: ProjectResponse;
 }
 
-const getMonthTask = (project: IProject, month: Dayjs) => {
-  return project.tasks.filter((task) => {
+const getMonthTask = (project: ProjectResponse, month: Dayjs) => {
+  return project?.tasks?.filter((task) => {
     return month.isSame(task.created_at, 'M') && month.isSame(task.deadline, 'M');
   });
 };
@@ -49,8 +50,8 @@ const TaskCalendar: React.FC<TaskCalendarProps> = ({ project, className, control
       <div className={styles.body} data-role="body">
         <ul className={clsx(styles.grid, 'orange-scrollbar')}>
           <Title cells={cells} />
-          {tasks.map((task) => (
-            <Cells cells={cells} task={task} key={task.id} />
+          {tasks?.map((task) => (
+            <Cells cells={cells} task={task} key={task.task_id} />
           ))}
         </ul>
       </div>

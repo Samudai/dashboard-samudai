@@ -1,4 +1,9 @@
-import { Project } from '@samudai_xyz/gateway-consumer-types/dist/types';
+import {
+  Project,
+  ProjectResponse,
+  Task,
+  TaskResponse,
+} from '@samudai_xyz/gateway-consumer-types';
 
 export interface addProjectsByMemberResponse {
   data: Project;
@@ -7,7 +12,7 @@ export interface addProjectsByMemberResponse {
 }
 
 export interface getProjectByMemberIdResponse {
-  data: Project[];
+  data: ProjectResponse[];
   message: string;
   error?: string;
 }
@@ -20,4 +25,39 @@ export interface getProjectByMemberIdQRequest {
 interface dao {
   dao_id: string;
   roles: string[];
+}
+
+export interface getProjectByIdResponse {
+  data: {
+    project: ProjectResponse;
+    projectAccess: null | string;
+  };
+  message: string;
+  error?: string;
+}
+
+export interface getTasksByProjectIdResponse {
+  data?: Task[];
+  message: string;
+  error?: string;
+}
+
+export interface createTaskRequest {
+  task: {
+    project_id: string;
+    title: string;
+    description: string;
+    col?: number;
+    created_by: string;
+    position?: number;
+    poc_member_id: string;
+  };
+}
+
+export interface createTaskResponse {
+  message: string;
+  data?: {
+    task_id: string;
+  };
+  error?: string;
 }

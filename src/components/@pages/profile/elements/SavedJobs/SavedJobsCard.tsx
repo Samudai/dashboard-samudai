@@ -28,9 +28,9 @@ const SavedJobsCard: React.FC<TempJobData & { className?: string }> = ({
         </div>
         <div className="saved-job-card__skills">
           <div className="saved-job-card__skills-list">
-            {skills.slice(0, maxSkills).map((skill) => (
+            {/* {skills.slice(0, maxSkills).map((skill) => (
               <UserSkill key={skill.id} skill={skill} />
-            ))}
+            ))} */}
             {skills.length > maxSkills && (
               <button className="saved-job-card__skills-more" onClick={onClickMore}>
                 <span>+{skills.length - maxSkills}</span>

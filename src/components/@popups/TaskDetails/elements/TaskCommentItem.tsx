@@ -1,8 +1,28 @@
 import styles from '../styles/TaskCommentItem.module.scss';
 
-interface TaskCommentItemProps {}
+interface TaskCommentItemProps {
+  comment: Comment;
+}
 
-const TaskCommentItem: React.FC<TaskCommentItemProps> = (props) => {
+export type Comment = {
+  id: string;
+  link_id: string;
+  body: string;
+  author: string;
+  type: CommentType;
+
+  tagged_members?: string[];
+
+  created_at?: string;
+  updated_at?: string;
+};
+
+export enum CommentType {
+  TASK = 'task',
+  PROJECT = 'project',
+}
+
+const TaskCommentItem: React.FC<TaskCommentItemProps> = ({ comment }) => {
   return (
     <div className={styles.root}>
       <div className={styles.left}>
@@ -11,11 +31,8 @@ const TaskCommentItem: React.FC<TaskCommentItemProps> = (props) => {
         </div>
       </div>
       <div className={styles.right}>
-        <h4 className={styles.name}>Alena Williams</h4>
-        <p className={styles.message}>
-          I live in any area that drives experience — whether it’s initial exploration,
-          critically refining ...
-        </p>
+        <h4 className={styles.name}>{comment.author}</h4>
+        <p className={styles.message}>{comment.body}</p>
       </div>
     </div>
   );

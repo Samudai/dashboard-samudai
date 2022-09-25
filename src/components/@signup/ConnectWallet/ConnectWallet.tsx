@@ -34,7 +34,7 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal }) => {
       expiry.setTime(expiry.getTime() + 2 * 24 * 60 * 60 * 1000);
       setCookie('walletSignature', result.signature, { path: '/', expires: expiry });
       login({
-        walletAddress: accounts[0],
+        walletAddress: accounts,
         chainId: 10,
         member: {
           did: 'User did',

@@ -1,3 +1,4 @@
+import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import clsx from 'clsx';
 import { IProject } from 'utils/types/Project';
 import usePopup from 'hooks/usePopup';
@@ -13,23 +14,23 @@ import { ProjectHelper } from 'utils/helpers/ProjectHelper';
 import styles from '../styles/ProjectInfo.module.scss';
 
 interface ProjectInfoProps {
-  project: IProject;
+  project: ProjectResponse;
 }
 
 const ProjectInfo: React.FC<ProjectInfoProps> = ({ project }) => {
   const projectInvite = usePopup();
-  const contributors = ProjectHelper.getContributorsAll(project);
-  const { progress, hours, status } = ProjectHelper.getStatistics(project);
+  // const contributors = ProjectHelper.getContributorsAll(project);
+  // const { progress, hours, status } = ProjectHelper.getStatistics(project);
 
   return (
     <ul className={styles.root}>
-      <li className={styles.cards}>
+      {/* <li className={styles.cards}>
         <div className={styles.card}>
           <div className={styles.cardInner}>
             <ChartIcons.FavoriteChart
               className={clsx(styles.cardIcon, styles.cardIconProgress)}
             />
-            <p className={styles.cardValue}>{project.tasks.length - status.Done}</p>
+            <p className={styles.cardValue}>{project?.tasks?.length - status.Done}</p>
             <p className={styles.cardName}>In Progress Tasks</p>
           </div>
         </div>
@@ -56,7 +57,7 @@ const ProjectInfo: React.FC<ProjectInfoProps> = ({ project }) => {
         </Button>
         <p className={styles.infoTitle}>Team Members</p>
         <p className={styles.hours}>{hours} H</p>
-      </li>
+      </li> */}
       <PopupBox active={projectInvite.active} onClose={projectInvite.close}>
         <ProjectInvite />
       </PopupBox>

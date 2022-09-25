@@ -33,13 +33,13 @@ const JobItem: React.FC<JobItemProps> = ({
           <ArchiveIcon />
         </button>
       </header>
-      <div className="job-item__stack">
+      {/* <div className="job-item__stack">
         <ul className="job-item__stack-list">
           {skills.map((skill) => (
             <UserSkill className="job-item__stack-item" key={skill.id} skill={skill} />
           ))}
         </ul>
-      </div>
+      </div> */}
       <ul className="job-item__info">
         <li className="job-item__info-item">
           <span className="job-item__info-name">Experience</span>

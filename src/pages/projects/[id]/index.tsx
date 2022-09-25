@@ -1,9 +1,14 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { IProject } from 'utils/types/Project';
 import routes from 'root/router/routes';
 import { selectActiveDao } from 'store/features/common/slice';
+import {
+  useGetProjectByIdQuery,
+  useGetTasksByProjectIdQuery,
+} from 'store/services/projects/totalProjects';
 import { useTypedSelector } from 'hooks/useStore';
 import ProjectAttachments from 'components/@pages/project/elements/ProjectAttachments';
 import ProjectInfo from 'components/@pages/project/elements/ProjectInfo';
@@ -18,25 +23,35 @@ import styles from 'styles/pages/projects-id.module.scss';
 interface ProjectProps {}
 
 const Project: React.FC<ProjectProps> = () => {
-  const [projects, setProjects] = useState<IProject[]>([]);
-  const [data, setData] = useState<IProject | null>(null);
+  const [projects, setProjects] = useState<ProjectResponse[]>([]);
+  const [data, setData] = useState<ProjectResponse | null>(null);
   const activeDAO = useTypedSelector(selectActiveDao);
   const navigate = useNavigate();
   const params = useParams();
-
+  const { data: projectData, isSuccess: projectSuccess } = useGetProjectByIdQuery(
+    params.id!
+  );
+  const { data: taskData, isSuccess: taskSuccess } = useGetTasksByProjectIdQuery(
+    params.id!
+  );
   const fetchProject = async () => {
     try {
       const projects = await ProjectApi.getAll();
       const project = await ProjectApi.getOne(params.id || '');
-      setProjects(projects);
-      setData(project);
+      // setProjects(projects);
+      // setData(project);
     } catch (err) {
       navigate(routes.projectsTotal);
     }
   };
 
   useEffect(() => {
-    fetchProject();
+    // fetchProject();
+    if (projectSuccess && taskSuccess) {
+      const val = projectData?.data?.project;
+      val.tasks = taskData?.data;
+      setData(val);
+    }
   }, []);
 
   useEffect(() => {
@@ -63,7 +78,9 @@ const Project: React.FC<ProjectProps> = () => {
             </div>
             <div className={styles.projectsList}>
               <ProjectList
-                projects={projects.filter((project) => project.id !== data.id)}
+                projects={projects.filter(
+                  (project) => project.project_id !== data.project_id
+                )}
               />
             </div>
           </div>

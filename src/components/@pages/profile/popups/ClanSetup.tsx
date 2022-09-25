@@ -67,7 +67,7 @@ const ClanSetup: React.FC<ClanSetupProps> = ({ onClose }) => {
   return (
     <Popup className={styles.popup}>
       <div className={rootStyles.head}>
-        <Members users={logos} className={rootStyles.headMembers} hideMore max={4} />
+        {/* <Members users={logos} className={rootStyles.headMembers} hideMore max={4} /> */}
         <h3 className={rootStyles.headTitle}>Сontributor Clan Set Up</h3>
       </div>
       {activeTab === Tabs.Form && (

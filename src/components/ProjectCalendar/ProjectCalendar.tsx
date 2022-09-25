@@ -3,6 +3,7 @@ import Head from './elements/Head';
 import Days from './views/Days';
 import Months from './views/Months';
 import Weeks from './views/Weeks';
+import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
 import { IProject } from 'utils/types/Project';
@@ -10,22 +11,22 @@ import { Tabs } from './utils';
 import styles from './styles/ProjectCalendar.module.scss';
 
 interface ProjectCalendarProps {
-  projects: IProject[];
+  projects: ProjectResponse[];
 }
 
 export type CalendarHandlerScroll = (pos: number) => void;
 
 const TabsWithComponents = {
   [Tabs.Day]: {
-    Component: Days
+    Component: Days,
   },
   [Tabs.Week]: {
-    Component: Weeks
+    Component: Weeks,
   },
   [Tabs.Month]: {
-    Component: Months
-  }
-}
+    Component: Months,
+  },
+};
 
 const ProjectCalendar: React.FC<ProjectCalendarProps> = ({ projects }) => {
   const contentRef = useRef<HTMLDivElement>(null);
@@ -36,8 +37,8 @@ const ProjectCalendar: React.FC<ProjectCalendarProps> = ({ projects }) => {
 
   const handleScroll = (pos: number) => {
     const content = contentRef.current;
-    if(!content) return;
-    content.scrollLeft = pos - (content.offsetWidth / 2);
+    if (!content) return;
+    content.scrollLeft = pos - content.offsetWidth / 2;
   };
 
   useEffect(() => {
@@ -55,11 +56,7 @@ const ProjectCalendar: React.FC<ProjectCalendarProps> = ({ projects }) => {
       <div className={styles.body}>
         <div ref={contentRef} className={clsx('orange-scrollbar', styles.scrollable)}>
           <ul className={styles.grid}>
-            <Component 
-              month={month}
-              projects={projects}
-              handleScroll={handleScroll}
-            />
+            <Component month={month} projects={projects} handleScroll={handleScroll} />
           </ul>
         </div>
       </div>

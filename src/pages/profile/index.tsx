@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import clsx from 'clsx';
 import ContributorLayout from 'root/layouts/ContributorLayout/ContributorLayout';
 import { getMemberByIdResponse } from 'store/services/userProfile/model';
-import { useLazyGetMemberByIdQuery } from 'store/services/userProfile/userProfile';
+import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
 import usePopup from 'hooks/usePopup';
 import ClanSetup from 'components/@pages/profile/popups/ClanSetup';
 import ProfileClans from 'components/@pages/profile/subpages/Clans';
@@ -25,7 +25,7 @@ const Tabs = {
 };
 
 const Profile = () => {
-  const [fetchUserProfile] = useLazyGetMemberByIdQuery();
+  const [fetchUserProfile] = useGetMemberByIdMutation();
   const [userData, setUserData] = useState<getMemberByIdResponse>(
     {} as getMemberByIdResponse
   );
@@ -34,7 +34,12 @@ const Profile = () => {
     const localData = localStorage.getItem('signUp');
     const parsedData = JSON.parse(localData!);
     const id = parsedData.member_id;
-    fetchUserProfile(id)
+    fetchUserProfile({
+      member: {
+        type: 'member_id',
+        value: id,
+      },
+    })
       .unwrap()
       .then((res) => {
         console.log({ res });

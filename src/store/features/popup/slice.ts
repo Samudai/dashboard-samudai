@@ -1,7 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { RootState } from 'store/store';
-import initialState from './state';
 import reducers from './reducers';
+import initialState from './state';
 
 export const popupSlice = createSlice({
   name: 'popups',
@@ -12,10 +12,6 @@ export const popupSlice = createSlice({
 export const selectPopups = (state: RootState) => state.popups;
 export const selectPopupsActive = (state: RootState) => state.popups.active;
 
-export const {
-  incrementPopup,
-  decrementPopup,
-  taskAddToggle
-} = popupSlice.actions;
+export const { incrementPopup, decrementPopup, taskAddToggle } = popupSlice.actions;
 
 export default popupSlice.reducer;

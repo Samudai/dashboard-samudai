@@ -54,13 +54,13 @@ const FormMembers: React.FC<FormMembersProps> = ({ members, onToggleMember }) =>
           <span>Add</span>
         </Button>
       </div>
-      {members.length > 0 && (
+      {/* {members.length > 0 && (
         <Members
           max={99}
           users={members.map((c) => c.avatar)}
           className={styles.members}
         />
-      )}
+      )} */}
       {activeInput && (
         <div className={styles.field}>
           <div className={styles.fieldInner}>

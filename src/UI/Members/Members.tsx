@@ -1,22 +1,33 @@
 import clsx from 'clsx';
 import './Members.scss';
 
+interface IMember {
+  member_id: string;
+  username: string;
+  profile_picture?: string;
+}
+
 interface MembersProps {
   className?: string;
-  users: string[];
+  users?: IMember[];
   max?: number;
   hideMore?: boolean;
 }
 
-const Members: React.FC<MembersProps> = ({ className, users = [],  max = 4, hideMore }) => {
+const Members: React.FC<MembersProps> = ({
+  className,
+  users = [],
+  max = 4,
+  hideMore,
+}) => {
   let diff = Math.max(0, users.length - max);
 
   return (
-    <div className={clsx("members", className)}>
+    <div className={clsx('members', className)}>
       <ul className="members__list" data-role="list">
         {users.slice(0, max).map((user, id) => (
           <li className="members__item" key={id} data-role="item">
-            <img src={user} alt="user" />
+            <img src={user?.profile_picture} alt="user" />
           </li>
         ))}
       </ul>
@@ -27,6 +38,6 @@ const Members: React.FC<MembersProps> = ({ className, users = [],  max = 4, hide
       )}
     </div>
   );
-}
+};
 
 export default Members;

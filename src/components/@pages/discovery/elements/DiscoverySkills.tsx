@@ -55,7 +55,7 @@ const DiscoverySkills: React.FC<DiscoverySkillsProps> = ({ skills, toggleSkill }
               onClick={toggleSkill.bind(null, skill)}
               key={skill.id}
             >
-              <UserSkill skill={skill} className={styles.userSkill} />
+              {/* <UserSkill skill={skill} className={styles.userSkill} /> */}
             </Select.Item>
           ))}
         </Select.List>

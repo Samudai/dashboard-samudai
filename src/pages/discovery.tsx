@@ -48,7 +48,7 @@ const Discovery: React.FC = () => {
     setFilter({ ...getDefaultDiscoveryFilter(), bounty: rangeBounty });
   };
 
-  console.log(filter)
+  console.log(filter);
 
   useEffect(() => {
     let minBounty = items[0].bounty_earned;
@@ -117,7 +117,7 @@ const Discovery: React.FC = () => {
             />
           </div>
         </div>
-        {filter.skills.length > 0 && (
+        {/* {filter.skills.length > 0 && (
           <div className={styles.filter}>
             <ul className={styles.filterSkills}>
               {filter.skills.map((skill) => (
@@ -132,7 +132,7 @@ const Discovery: React.FC = () => {
               <span>Clear All</span>
             </button>
           </div>
-        )}
+        )} */}
         <div className={styles.body}>
           <ul className={styles.list}>
             {items.map((item) => (

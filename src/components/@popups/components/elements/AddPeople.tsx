@@ -58,13 +58,13 @@ const AddPeople: React.FC<AddPeopleProps> = ({ title, className, onAddUser, user
     <div className={clsx(styles.root, className)}>
       <PopupSubtitle text={title} className={styles.subtitle} />
       <div className={styles.body} data-role="ap-body">
-        {users.length > 0 && (
+        {/* {users.length > 0 && (
           <Members
             users={users.map((u) => u.avatar)}
             className={styles.members}
             max={2}
           />
-        )}
+        )} */}
         <Button
           ref={buttonRef}
           color="green"
