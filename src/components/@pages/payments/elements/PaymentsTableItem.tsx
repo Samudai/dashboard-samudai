@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 import dayjs from 'dayjs';
-import { IPayment } from 'root/@types/Payments';
+import { IPayment } from 'utils/types/Payments';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 

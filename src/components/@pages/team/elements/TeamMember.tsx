@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { IUser } from 'root/@types/User';
+import { IUser } from 'utils/types/User';
 import styles from '../styles/TeamMember.module.scss';
 
 interface TeamMemberProps {

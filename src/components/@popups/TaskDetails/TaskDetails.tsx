@@ -6,7 +6,7 @@ import TaskContainer from './elements/TaskContainer';
 import TaskInfo from './elements/TaskInfo';
 import TaskSubtasks from './elements/TaskSubtasks';
 import { clsx } from 'clsx';
-import { IProject, ITask } from 'types/Project';
+import { IProject, ITask } from 'utils/types/Project';
 import Button from 'ui/@buttons/Button/Button';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Members from 'ui/Members/Members';
@@ -20,7 +20,7 @@ import styles from './styles/TaskDetails.module.scss';
 import AddContributor from './views/AddContributor';
 import UserProfileDetails from './views/UserProfileDetails';
 import usePopup from 'hooks/usePopup';
-import { IUser } from 'root/@types/User';
+import { IUser } from 'utils/types/User';
 
 interface TaskDetailsProps {
   task?: ITask;

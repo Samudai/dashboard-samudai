@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { IPaymentProvider } from 'root/@types/Payments';
+import { IPaymentProvider } from 'utils/types/Payments';
 import { mockup_providers } from 'root/mockup/payments';
 import usePopup from 'hooks/usePopup';
 import AddProvider from 'components/@popups/AddProvider/AddProvider';

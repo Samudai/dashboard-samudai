@@ -8,7 +8,7 @@ import {
   ClanReviews,
   ClanSkills,
 } from '../elements/clan';
-import { IClanInfo } from 'root/@types/Clan';
+import { IClanInfo } from 'utils/types/Clan';
 import { mockup_clans } from 'root/mockup/clans';
 import useInput from 'hooks/useInput';
 import useRequest from 'hooks/useRequest';

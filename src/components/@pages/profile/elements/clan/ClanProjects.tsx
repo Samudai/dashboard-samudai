@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import clsx from 'clsx';
-import { IClanInfoProject } from 'root/@types/Clan';
+import { IClanInfoProject } from 'utils/types/Clan';
 import BookIcon from 'ui/SVG/BookIcon';
 import LinkArrowIcon from 'ui/SVG/LinkArrowIcon';
 import MarkIcon from 'ui/SVG/MarkIcon';

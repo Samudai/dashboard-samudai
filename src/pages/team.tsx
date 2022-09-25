@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import clsx from 'clsx';
-import { IUser } from 'root/@types/User';
+import { IUser } from 'utils/types/User';
 import { mockup_users } from 'root/mockup/users';
 import { useScrollbar } from 'hooks/useScrollbar';
 import TeamInfo from 'components/@pages/team/elements/TeamInfo';

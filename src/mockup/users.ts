@@ -1,4 +1,4 @@
-import { IUser, Roles, UserRating } from 'types/User';
+import { IUser, Roles, UserRating } from 'utils/types/User';
 
 export const mockup_users: IUser[] = [
   {

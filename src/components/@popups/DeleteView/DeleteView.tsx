@@ -1,7 +1,7 @@
 import Popup from '../components/Popup/Popup';
 import PopupBox from '../components/PopupBox/PopupBox';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
-import { IView } from 'root/@types/DAO';
+import { IView } from 'utils/types/DAO';
 import { removeView } from 'store/features/dao/slice';
 import { useTypedDispatch } from 'hooks/useStore';
 import Button from 'ui/@buttons/Button/Button';

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import PaymentsTable from './PaymentsTable';
-import { IPayment } from 'root/@types/Payments';
+import { IPayment } from 'utils/types/Payments';
 import { mockup_payments } from 'root/mockup/payments';
 import usePopup from 'hooks/usePopup';
 import AddPayment from 'components/@popups/AddPayment/AddPayment';

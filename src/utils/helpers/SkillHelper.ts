@@ -1,4 +1,4 @@
-import { ISkill } from 'types/User';
+import { ISkill } from 'utils/types/User';
 import { v4 as uuid } from 'uuid';
 
 export class SkillHelper {

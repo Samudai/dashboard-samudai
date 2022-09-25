@@ -1,7 +1,7 @@
 import { RootState } from 'store/store';
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { fetchProjects } from './async';
-import { IProject, ITask } from 'types/Project';
+import { IProject, ITask } from 'utils/types/Project';
 
 // Temp slice
 

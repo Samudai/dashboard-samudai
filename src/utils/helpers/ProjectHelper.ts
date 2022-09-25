@@ -1,5 +1,5 @@
 import dayjs from 'dayjs';
-import { IProject, ITask, TaskStatus } from 'types/Project';
+import { IProject, ITask, TaskStatus } from 'utils/types/Project';
 
 const createStatuses = (): Record<TaskStatus, number> => {
   return {

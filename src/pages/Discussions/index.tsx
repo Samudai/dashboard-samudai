@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import clsx from 'clsx';
-import { DiscussionType, IDiscussion } from 'root/@types/Discussions';
+import { DiscussionType, IDiscussion } from 'utils/types/Discussions';
 import { mockup_discussions } from 'root/mockup/dicussions';
 import usePopup from 'hooks/usePopup';
 import DiscussionsCreate from 'components/@popups/DiscussionsCreate/DiscussionsCreate';

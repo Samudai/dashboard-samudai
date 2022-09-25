@@ -1,6 +1,6 @@
 import React from 'react';
 import clsx from 'clsx';
-import { IProject, ProjectVisibilty } from 'types/Project';
+import { IProject, ProjectVisibilty } from 'utils/types/Project';
 import ProgressLine from 'ui/Progress/Progress';
 import BookIcon from 'ui/SVG/BookIcon';
 import CommentsIcon from 'ui/SVG/CommentsIcon';

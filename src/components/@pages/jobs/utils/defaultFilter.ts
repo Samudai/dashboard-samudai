@@ -1,4 +1,4 @@
-import { JobFilter } from 'types/Jobs';
+import { JobFilter } from 'utils/types/Jobs';
 
 export function getJobDefaultFilter(): JobFilter {
   return {

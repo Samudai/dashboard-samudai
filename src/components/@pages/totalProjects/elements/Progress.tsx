@@ -1,5 +1,5 @@
 import React from 'react';
-import { TaskStatus } from 'root/@types/Project';
+import { TaskStatus } from 'utils/types/Project';
 import { ProjectHelper } from 'utils/helpers/ProjectHelper';
 import ChartIcons from 'ui/SVG/chart';
 import styles from '../styles/Progress.module.scss';

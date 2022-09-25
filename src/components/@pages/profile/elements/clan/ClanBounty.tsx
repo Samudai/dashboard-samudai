@@ -1,5 +1,5 @@
 import BarChart from 'components/BarChart/BarChart';
-import { IClanInfoBounty } from 'root/@types/Clan';
+import { IClanInfoBounty } from 'utils/types/Clan';
 import styles from '../../styles/Widgets.module.scss';
 
 interface ClanBountyProps {

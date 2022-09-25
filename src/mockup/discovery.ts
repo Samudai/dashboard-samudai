@@ -1,4 +1,4 @@
-import { DiscoveryUser } from 'root/@types/Discovery';
+import { DiscoveryUser } from 'utils/types/Discovery';
 import { mockup_users } from './users';
 import { getRandomArrayElement, getRandomInt } from './utils';
 

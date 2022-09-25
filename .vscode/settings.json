@@ -10,8 +10,7 @@
     "styles/": "${workspaceRoot}/src/scss",
     "store/": "${workspaceRoot}/src/store",
     "ui/": "${workspaceRoot}/src/UI",
-    "root/": "${workspaceRoot}/src",
-    "types/": "${workspaceRoot}/src/@types"
+    "root/": "${workspaceRoot}/src"
   },
   "javascript.updateImportsOnFileMove.enabled": "always"
 }

@@ -6,7 +6,7 @@ import { getBlocks } from '../utils/blocks';
 import { CompareDatesType } from '../utils/types';
 import clsx from 'clsx';
 import { Dayjs } from 'dayjs';
-import { IProject } from 'root/@types/Project';
+import { IProject } from 'utils/types/Project';
 import { getYearCells } from 'utils/calendar';
 import { CalendarHandlerScroll } from '../ProjectCalendar';
 import styles from '../styles/Months.module.scss';

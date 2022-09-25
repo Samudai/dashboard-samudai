@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
-import { IEvent } from 'types/Event';
+import { IEvent } from 'utils/types/Event';
 import usePopup from 'hooks/usePopup';
 import EventInfo from 'components/@popups/EventInfo/EventInfo';
 import Block from 'components/Block/Block';

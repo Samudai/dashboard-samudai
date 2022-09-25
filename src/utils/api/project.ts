@@ -1,6 +1,6 @@
 import { mockup_projects } from 'root/mockup/projects';
 import axios from 'axios';
-import { IProject } from 'root/@types/Project';
+import { IProject } from 'utils/types/Project';
 import { tryRandomInt } from 'utils/random';
 
 export class ProjectApi {

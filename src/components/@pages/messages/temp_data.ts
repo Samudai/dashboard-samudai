@@ -1,6 +1,6 @@
 import { mockup_users } from 'root/mockup/users';
 import { MsgAttachmentsType } from 'components/chat/utils/files';
-import { IMessage } from 'types/Chat';
+import { IMessage } from 'utils/types/Chat';
 
 export const data: IMessage[] = [
   {

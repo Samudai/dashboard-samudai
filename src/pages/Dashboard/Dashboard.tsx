@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import DaoHead from './Dao_Components/DaoHead/DaoHead';
 import DaoTabButton from './Dao_Components/DaoTabButton/DaoTabButton';
 import { createLayout, replaceWidgets } from 'data/view/utils';
-import { IWidget } from 'types/DAO';
+import { IWidget } from 'utils/types/DAO';
 import { selectDaoViewActive, updateLayoutView } from 'store/features/dao/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import AdminWidget from 'components/@pages/dashboard/elements/AdminWidget';

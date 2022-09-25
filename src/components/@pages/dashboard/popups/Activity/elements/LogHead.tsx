@@ -1,5 +1,5 @@
 import dayjs from 'dayjs';
-import { IUser } from 'types/User';
+import { IUser } from 'utils/types/User';
 import styles from '../styles/LogHead.module.scss';
 
 interface LogHeadProps {

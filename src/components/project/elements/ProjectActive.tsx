@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { IProject } from 'types/Project';
+import { IProject } from 'utils/types/Project';
 import Progress from 'ui/Progress/Progress';
 import { ProjectHelper } from 'utils/helpers/ProjectHelper';
 import ProjectCard from './ProjectCard';

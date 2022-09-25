@@ -1,5 +1,5 @@
 import { getColsWidth } from '../utils/getColsWidth';
-import { ITask } from 'types/Project';
+import { ITask } from 'utils/types/Project';
 import Members from 'ui/Members/Members';
 import styles from '../styles/Task.module.scss';
 import { getHours } from '../utils/getHours';

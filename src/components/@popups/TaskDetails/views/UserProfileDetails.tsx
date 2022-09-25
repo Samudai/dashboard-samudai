@@ -1,6 +1,6 @@
 import React from 'react';
 import clsx from 'clsx';
-import { IUser } from 'root/@types/User';
+import { IUser } from 'utils/types/User';
 import Rating from 'ui/Rating/Rating';
 import LocationIcon from 'ui/SVG/LocationIcon';
 import ChartIcons from 'ui/SVG/chart';

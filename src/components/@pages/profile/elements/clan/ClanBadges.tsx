@@ -1,4 +1,4 @@
-import { IClanInfoEarnedBadges } from 'root/@types/Clan';
+import { IClanInfoEarnedBadges } from 'utils/types/Clan';
 import styles from '../../styles/Widgets.module.scss';
 
 interface ClanBadgesProps {

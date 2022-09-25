@@ -2,7 +2,7 @@ import PeriodList from './elements/PeriodList';
 import LogFiles from './logs/LogFiles';
 import LogMerge from './logs/LogMerge';
 import LogTask from './logs/LogTask';
-import { IProject } from 'root/@types/Project';
+import { IProject } from 'utils/types/Project';
 import styles from './styles/ActivityLogs.module.scss';
 import LogConcepts from './logs/LogConcepts';
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import clsx from 'clsx';
-import { IProject } from 'root/@types/Project';
+import { IProject } from 'utils/types/Project';
 import Popup from 'components/@popups/components/Popup/Popup';
 import { ProjectCard } from 'components/project';
 import Members from 'ui/Members/Members';

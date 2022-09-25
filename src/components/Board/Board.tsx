@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { DragDropContext, DropResult, Droppable } from 'react-beautiful-dnd';
-import { IProject, TaskStatus } from 'root/@types/Project';
+import { IProject, TaskStatus } from 'utils/types/Project';
 import { selectPopups, taskAddToggle } from 'store/features/popup/slice';
 import { updateItem } from 'store/features/projects/slice';
 import usePopup from 'hooks/usePopup';

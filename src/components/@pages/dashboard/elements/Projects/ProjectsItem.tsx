@@ -1,6 +1,6 @@
 import React from 'react';
 import dayjs from 'dayjs';
-import { IProject } from 'root/@types/Project';
+import { IProject } from 'utils/types/Project';
 import Progress from 'ui/Progress/Progress';
 import RoundBorder from 'ui/RoundBorder/RoundBorder';
 import { ProjectHelper } from 'utils/helpers/ProjectHelper';

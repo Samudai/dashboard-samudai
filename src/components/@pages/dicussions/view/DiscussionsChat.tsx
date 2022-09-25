@@ -1,7 +1,7 @@
 import { useOutletContext, useParams } from 'react-router-dom';
 import DiscussionsList from '../elements/DicussionsList';
 import DiscussionsItem from '../elements/DiscussionItem';
-import { IDiscussion } from 'root/@types/Discussions';
+import { IDiscussion } from 'utils/types/Discussions';
 import useInput from 'hooks/useInput';
 import Content from 'components/chat/elements/Content';
 import Hat from 'components/chat/elements/Hat';

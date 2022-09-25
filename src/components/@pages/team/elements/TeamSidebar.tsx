@@ -1,5 +1,5 @@
 import useInput from 'hooks/useInput';
-import { IUser } from 'root/@types/User';
+import { IUser } from 'utils/types/User';
 import Input from 'ui/@form/Input/Input';
 import Magnifier from 'ui/SVG/Magnifier';
 import SettingsIcon from 'ui/SVG/SettingsIcon';

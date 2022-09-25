@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 import React from 'react';
-import { IEvent } from 'types/Event';
+import { IEvent } from 'utils/types/Event';
 import CameraIcon from 'ui/SVG/CameraIcon';
 import ClockIcon from 'ui/SVG/ClockIcon';
 import styles from '../styles/EventItem.module.scss';

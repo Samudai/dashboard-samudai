@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
-import { IConnectList } from 'root/@types/Connections';
+import { IConnectList } from 'utils/types/Connections';
 import ContributorLayout from 'root/layouts/ContributorLayout/ContributorLayout';
 import routes from 'root/router/routes';
 import useRequest from 'hooks/useRequest';

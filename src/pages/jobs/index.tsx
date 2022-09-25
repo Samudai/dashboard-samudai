@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import clsx from 'clsx';
-import { JobFilter as FilterType, Opportunity } from 'types/Jobs';
+import { JobFilter as FilterType, Opportunity } from 'utils/types/Jobs';
 import { mockup_jobs } from 'root/mockup/jobs';
 import usePopup from 'hooks/usePopup';
 import JobFilter from 'components/@pages/jobs/JobFilter';

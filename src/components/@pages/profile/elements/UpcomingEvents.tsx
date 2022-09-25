@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
-import { IEvent } from 'root/@types/Event';
+import { IEvent } from 'utils/types/Event';
 import useRequest from 'hooks/useRequest';
 import Block from 'components/Block/Block';
 import { EventList } from 'components/events';

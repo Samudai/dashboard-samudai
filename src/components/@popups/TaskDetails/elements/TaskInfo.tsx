@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 import dayjs from 'dayjs';
-import { TaskStatus } from 'root/@types/Project';
+import { TaskStatus } from 'utils/types/Project';
 import AwardIcon from 'ui/SVG/AwardIcon';
 import ClockIcon from 'ui/SVG/ClockIcon';
 import CopyIcon from 'ui/SVG/CopyIcon';

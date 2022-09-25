@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import BlogsPopup from '../../popups/Blogs/BlogsPopup';
-import { IBlog } from 'root/@types/Blogs';
+import { IBlog } from 'utils/types/Blogs';
 import { mockup_blogs } from 'root/mockup/blogs';
 import usePopup from 'hooks/usePopup';
 import useRequest from 'hooks/useRequest';

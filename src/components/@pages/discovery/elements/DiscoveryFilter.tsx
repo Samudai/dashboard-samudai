@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { filterTeamSizes } from '../utils/filters';
 import { DiscoveryFilterType, DiscoveryTeamSize } from '../utils/types';
 import clsx from 'clsx';
-import { ISkill, Roles, UserRating } from 'types/User';
+import { ISkill, Roles, UserRating } from 'utils/types/User';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import InputRange from 'ui/@form/RangeInput/RangeInput';
 import styles from '../styles/DiscoveryFilter.module.scss';

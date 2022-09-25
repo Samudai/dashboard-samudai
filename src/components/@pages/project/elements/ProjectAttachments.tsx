@@ -1,7 +1,7 @@
 import { Navigation } from 'swiper';
 import { SwiperProps } from 'swiper/react';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { IProject } from 'root/@types/Project';
+import { IProject } from 'utils/types/Project';
 import File from 'ui/File/File';
 import NavButton from 'ui/@buttons/NavButton/NavButton';
 import AttachmentIcon from 'ui/SVG/AttachmentIcon';

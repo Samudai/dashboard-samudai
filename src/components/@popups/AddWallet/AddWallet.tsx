@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import Popup from '../components/Popup/Popup';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
-import { IPaymentWallet } from 'root/@types/Payments';
+import { IPaymentWallet } from 'utils/types/Payments';
 import { mockup_wallets } from 'root/mockup/payments';
 import useInput from 'hooks/useInput';
 import WalletSelect from 'components/payments/elements/WalletSelect';

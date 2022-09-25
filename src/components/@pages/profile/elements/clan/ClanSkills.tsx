@@ -1,4 +1,4 @@
-import { ISkill } from 'root/@types/User';
+import { ISkill } from 'utils/types/User';
 import UserSkill from 'ui/UserSkill/UserSkill';
 import styles from '../../styles/Widgets.module.scss';
 

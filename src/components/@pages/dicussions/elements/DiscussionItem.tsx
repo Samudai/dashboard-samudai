@@ -2,7 +2,7 @@ import React from 'react';
 import { NavLink } from 'react-router-dom';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
-import { IDiscussion } from 'types/Discussions';
+import { IDiscussion } from 'utils/types/Discussions';
 import routes from 'root/router/routes';
 import Members from 'ui/Members/Members';
 import styles from '../styles/DiscussionItem.module.scss';

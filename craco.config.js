@@ -28,7 +28,6 @@ module.exports = {
         styles: includePath('scss'),
         store: includePath('store'),
         ui: includePath('UI'),
-        types: includePath('@types'),
         utils: includePath('utils'),
         root: includePath(),
       };

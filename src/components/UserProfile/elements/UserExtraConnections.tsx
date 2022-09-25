@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import axios from 'axios';
-import { IConnectList, IConnection } from 'root/@types/Connections';
+import { IConnectList, IConnection } from 'utils/types/Connections';
 import routes from 'root/router/routes';
 import useRequest from 'hooks/useRequest';
 import EyeIcon from 'ui/SVG/EyeIcon';

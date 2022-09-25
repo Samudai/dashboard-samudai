@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { JobRole } from 'root/@types/Jobs';
+import { JobRole } from 'utils/types/Jobs';
 import ArchiveIcon from 'ui/SVG/ArchiveIcon';
 import styles from './styles/JobItem.module.scss';
 

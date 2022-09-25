@@ -1,6 +1,6 @@
 import { mockup_users } from 'root/mockup/users';
-import { IChat, IMessage } from 'types/Chat';
-import { IClanInfo } from 'types/Clan';
+import { IChat, IMessage } from 'utils/types/Chat';
+import { IClanInfo } from 'utils/types/Clan';
 
 type getMsgType = () => IMessage[];
 

@@ -1,6 +1,6 @@
 import dayjs from 'dayjs';
 import { NavLink } from 'react-router-dom';
-import { IBlog } from 'types/Blogs';
+import { IBlog } from 'utils/types/Blogs';
 import ClockIcon from 'ui/SVG/ClockIcon';
 import EyeIcon from 'ui/SVG/EyeIcon';
 import styles from '../../styles/popups/BlogsPopupItem.module.scss';

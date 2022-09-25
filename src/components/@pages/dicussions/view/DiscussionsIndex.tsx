@@ -1,7 +1,7 @@
 import { useOutletContext } from 'react-router-dom';
 import DiscussionsList from '../elements/DicussionsList';
 import DiscussionItem from '../elements/DiscussionItem';
-import { IDiscussion } from 'root/@types/Discussions';
+import { IDiscussion } from 'utils/types/Discussions';
 import styles from '../styles/DiscussionsIndex.module.scss';
 
 interface DiscussionsIndexProps {}

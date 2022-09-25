@@ -1,7 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { CSSTransition, SwitchTransition } from 'react-transition-group';
-import { toggleSidebar } from 'store/features/app/slice';
-import { useTypedDispatch } from 'hooks/useStore';
 import {
   Complete,
   ConnectApps,
@@ -27,7 +25,6 @@ const initialState: SignUpState = {
 const SignUp: React.FC = () => {
   const [state, setState] = useState<SignUpState>(initialState);
   const [modal, setModal] = useState<SignUpModals>(SignUpModals.ConnectWallet);
-  const dispatch = useTypedDispatch();
 
   const getActiveModal = (current: SignUpModals, element: JSX.Element) => {
     if (current === modal) {
@@ -37,13 +34,6 @@ const SignUp: React.FC = () => {
   const onNextModal = (modal: SignUpModals) => {
     setModal(modal);
   }
-
-  useEffect(() => {
-    dispatch(toggleSidebar(false));
-    return () => {
-      dispatch(toggleSidebar(true));
-    };
-  }, []);
 
   return (
     <div className="sign-up">

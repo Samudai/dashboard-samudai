@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { IUser } from 'root/@types/User';
+import { IUser } from 'utils/types/User';
 import { mockup_users } from 'root/mockup/users';
 import useDelayedSearch from 'hooks/useDelayedSearch';
 import usePopup from 'hooks/usePopup';

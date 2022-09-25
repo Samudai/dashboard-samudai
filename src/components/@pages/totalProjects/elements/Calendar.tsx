@@ -1,4 +1,4 @@
-import { IProject } from 'types/Project';
+import { IProject } from 'utils/types/Project';
 import ProjectCalendar from 'components/ProjectCalendar/ProjectCalendar';
 import styles from '../styles/Calendar.module.scss';
 

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import clsx from 'clsx';
-import { Roles } from 'root/@types/User';
+import { Roles } from 'utils/types/User';
 import { mockup_discovery } from 'root/mockup/discovery';
 import routes from 'root/router/routes';
 import useInput from 'hooks/useInput';

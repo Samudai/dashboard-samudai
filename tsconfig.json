@@ -28,8 +28,7 @@
       "store/*": ["store/*"],
       "ui/*": ["UI/*"],
       "utils/*": ["utils/*"],
-      "root/*": ["./*"],
-      "types/*": ["./@types/*"]
+      "root/*": ["./*"]
     }
   },
   "exclude": [

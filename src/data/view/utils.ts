@@ -1,4 +1,4 @@
-import { IWidget, WidgetList } from 'types/DAO';
+import { IWidget, WidgetList } from 'utils/types/DAO';
 import { widgets } from './widgets';
 
 export type ColsMap = Map<number, IWidget[]>;

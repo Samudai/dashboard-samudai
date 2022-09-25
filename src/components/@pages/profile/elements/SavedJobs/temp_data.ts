@@ -1,4 +1,4 @@
-import { ISkill } from 'types/User';
+import { ISkill } from 'utils/types/User';
 
 export const data: TempJobData[] = [
   {

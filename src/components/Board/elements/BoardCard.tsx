@@ -1,7 +1,7 @@
 import React from 'react';
 import { Draggable, DraggableProvidedDraggableProps } from 'react-beautiful-dnd';
 import clsx from 'clsx';
-import { ITask } from 'types/Project';
+import { ITask } from 'utils/types/Project';
 import Members from 'ui/Members/Members';
 import AttachmentIcon from 'ui/SVG/AttachmentIcon';
 import CommentsIcon from 'ui/SVG/CommentsIcon';

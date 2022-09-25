@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { IPaymentProvider } from 'root/@types/Payments';
+import { IPaymentProvider } from 'utils/types/Payments';
 import Select from 'ui/@form/Select/Select';
 import styles from '../styles/Select.module.scss';
 

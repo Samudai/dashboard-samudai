@@ -1,4 +1,4 @@
-import { IUser } from 'types/User';
+import { IUser } from 'utils/types/User';
 import '@samudai_xyz/gateway-consumer-types'
 import { IProject } from './Project';
 export interface Opportunity {

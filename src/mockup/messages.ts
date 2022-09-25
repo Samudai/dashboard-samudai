@@ -1,4 +1,4 @@
-import { IMessage } from "types/Chat";
+import { IMessage } from "utils/types/Chat";
 import { mockup_users } from "./users";
 
 export const mockup_messages: IMessage[] = [

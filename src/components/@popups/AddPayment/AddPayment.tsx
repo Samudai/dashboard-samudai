@@ -3,7 +3,7 @@ import Popup from '../components/Popup/Popup';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
 import clsx from 'clsx';
-import { IPayment, IPaymentCurrency, IPaymentProvider } from 'types/Payments';
+import { IPayment, IPaymentCurrency, IPaymentProvider } from 'utils/types/Payments';
 import { mockup_currencies, mockup_providers } from 'root/mockup/payments';
 import useInput from 'hooks/useInput';
 import CurrencySelect from 'components/payments/elements/CurrencySelect';

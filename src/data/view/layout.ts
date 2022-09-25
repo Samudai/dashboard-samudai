@@ -1,4 +1,4 @@
-import { IWidget, WidgetList } from 'types/DAO';
+import { IWidget, WidgetList } from 'utils/types/DAO';
 
 const layout: IWidget[] = [
   {

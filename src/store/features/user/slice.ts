@@ -1,7 +1,7 @@
 import { PayloadAction, createSlice } from '@reduxjs/toolkit';
 import { RootState } from 'store/store';
 import { fetchUser } from './async';
-import { IUser } from 'types/User';
+import { IUser } from 'utils/types/User';
 
 export type UserSliceState = {
   data: IUser | null;

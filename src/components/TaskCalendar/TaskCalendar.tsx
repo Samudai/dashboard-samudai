@@ -4,7 +4,7 @@ import Head from './elements/Head';
 import Title from './elements/Title';
 import clsx from 'clsx';
 import dayjs, { Dayjs } from 'dayjs';
-import { IProject } from 'root/@types/Project';
+import { IProject } from 'utils/types/Project';
 import { getCells } from 'utils/calendar';
 import styles from './styles/TaskCalendar.module.scss';
 

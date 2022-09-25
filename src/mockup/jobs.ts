@@ -1,6 +1,6 @@
-import { JobFormat } from './../@types/Jobs';
+import { JobFormat } from '../utils/types/Jobs';
 import dayjs from 'dayjs';
-import { JobRole, JobStatus, JobType, JobVisibility, Opportunity } from 'types/Jobs';
+import { JobRole, JobStatus, JobType, JobVisibility, Opportunity } from 'utils/types/Jobs';
 import { mockup_users } from 'root/mockup/users';
 import { getRandomArrayElement, getRandomArrayLength, getRandomInt } from './utils';
 

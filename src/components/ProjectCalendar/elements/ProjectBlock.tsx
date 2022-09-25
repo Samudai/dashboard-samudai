@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import dayjs from 'dayjs';
-import { IProject } from 'types/Project';
+import { IProject } from 'utils/types/Project';
 import routes from 'root/router/routes';
 import { replaceParam } from 'root/router/utils';
 import Members from 'ui/Members/Members';

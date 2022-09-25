@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { IProject } from 'root/@types/Project';
+import { IProject } from 'utils/types/Project';
 import usePopup from 'hooks/usePopup';
 import ProjectInvite from 'components/@popups/ProjectInvite/ProjectInvite';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';

@@ -4,7 +4,7 @@ import TitleCell from '../elements/TitleCell';
 import { getBlocks } from '../utils/blocks';
 import clsx from 'clsx';
 import { Dayjs } from 'dayjs';
-import { IProject } from 'root/@types/Project';
+import { IProject } from 'utils/types/Project';
 import { getCells } from 'utils/calendar';
 import { CalendarHandlerScroll } from '../ProjectCalendar';
 import styles from '../styles/Days.module.scss';

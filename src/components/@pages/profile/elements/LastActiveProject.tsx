@@ -1,4 +1,4 @@
-import { IProject } from 'root/@types/Project';
+import { IProject } from 'utils/types/Project';
 import Block from 'components/Block/Block';
 import { ProjectCard } from 'components/project';
 import Members from 'ui/Members/Members';

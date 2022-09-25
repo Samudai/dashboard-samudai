@@ -1,4 +1,4 @@
-import { TaskStatus } from 'types/Project';
+import { TaskStatus } from 'utils/types/Project';
 export interface PopupSliceState {
   active: number;
   status: 'OPEN ALL' | 'CLOSE ALL';

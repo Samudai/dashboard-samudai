@@ -1,5 +1,5 @@
 import dayjs from 'dayjs';
-import { IUser } from 'types/User';
+import { IUser } from 'utils/types/User';
 import Rating from 'ui/Rating/Rating';
 import LocationIcon from 'ui/SVG/LocationIcon';
 import MedalIcon from 'ui/SVG/MedalIcon';

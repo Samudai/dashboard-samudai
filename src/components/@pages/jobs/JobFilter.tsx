@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { JobFilter as FilterType, JobRole } from 'root/@types/Jobs';
+import { JobFilter as FilterType, JobRole } from 'utils/types/Jobs';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import RangeInput from 'ui/@form/RangeInput/RangeInput';
 import { beautifySum } from 'utils/format';

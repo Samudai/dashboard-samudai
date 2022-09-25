@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { IConnection } from 'root/@types/Connections';
+import { IConnection } from 'utils/types/Connections';
 import BookIcon from 'ui/SVG/BookIcon';
 import RoundedDollarIcon from 'ui/SVG/RoundedDollarIcon';
 import UserSkill from 'ui/UserSkill/UserSkill';

@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import clsx from 'clsx';
-import { IView } from 'types/DAO';
+import { IView } from 'utils/types/DAO';
 import {
   addView,
   changeActiveView,

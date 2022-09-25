@@ -1,7 +1,7 @@
 import Popup from '../components/Popup/Popup';
 import PopupBox from '../components/PopupBox/PopupBox';
 import dayjs from 'dayjs';
-import { IEvent } from 'root/@types/Event';
+import { IEvent } from 'utils/types/Event';
 import { ModalTitle } from 'components/@signup/elements';
 import CalendarIcon from 'ui/SVG/CalendarIcon';
 import CameraIcon from 'ui/SVG/CameraIcon';

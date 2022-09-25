@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { IUser } from 'types/User';
+import { IUser } from 'utils/types/User';
 import styles from './UserInfo.module.scss';
 
 interface UserInfoProps {

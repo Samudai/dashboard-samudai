@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import clsx from 'clsx';
-import { IProject } from 'types/Project';
+import { IProject } from 'utils/types/Project';
 import { ProjectCard } from 'components/project';
 import Button from 'ui/@buttons/Button/Button';
 import LayoutGridIcon from 'ui/SVG/LayoutGridIcon';

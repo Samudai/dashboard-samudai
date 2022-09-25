@@ -1,4 +1,4 @@
-import { IBlog } from 'root/@types/Blogs';
+import { IBlog } from 'utils/types/Blogs';
 import { cutText } from 'utils/format';
 
 const BlogsItem: React.FC<{ item: IBlog }> = ({ item }) => {

@@ -3,7 +3,7 @@ import {
   IPaymentCurrency,
   IPaymentProvider,
   IPaymentWallet,
-} from 'root/@types/Payments';
+} from 'utils/types/Payments';
 import { getRandomArrayElement, getRandomArrayLength, getRandomDate } from './utils';
 
 export const mockup_providers: IPaymentProvider[] = Array.from({ length: 4 }).map(

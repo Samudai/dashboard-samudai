@@ -1,4 +1,4 @@
-import { IClanInfoReview } from 'root/@types/Clan';
+import { IClanInfoReview } from 'utils/types/Clan';
 import Rating from 'ui/Rating/Rating';
 import styles from '../../styles/Widgets.module.scss';
 

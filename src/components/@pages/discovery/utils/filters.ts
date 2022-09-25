@@ -1,4 +1,4 @@
-import { DiscoveryUser } from 'root/@types/Discovery';
+import { DiscoveryUser } from 'utils/types/Discovery';
 import { DiscoveryFilterType, DiscoverySortType, DiscoveryTeamSize } from './types';
 
 export function getSortList(isDao: boolean): DiscoverySortType[] {

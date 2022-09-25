@@ -1,5 +1,5 @@
 import { mockup_users } from 'root/mockup/users';
-import { IProject, ProjectVisibilty, TaskStatus } from "root/@types/Project";
+import { IProject, ProjectVisibilty, TaskStatus } from "utils/types/Project";
 
 export const mockup_projects: IProject[] = [
   {

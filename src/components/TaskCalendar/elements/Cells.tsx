@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { ITask } from 'types/Project';
+import { ITask } from 'utils/types/Project';
 import { CalendarCell } from 'utils/calendar';
 import styles from '../styles/TaskCalendar.module.scss';
 import Task from './Task';

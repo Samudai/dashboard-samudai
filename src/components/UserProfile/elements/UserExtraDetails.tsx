@@ -1,5 +1,5 @@
 import dayjs from 'dayjs';
-import { IUser } from 'root/@types/User';
+import { IUser } from 'utils/types/User';
 import EducationIcon from 'ui/SVG/EducationIcon';
 import LangIcon from 'ui/SVG/LangIcon';
 import SidebarIcons from 'ui/SVG/sidebar';

@@ -1,5 +1,5 @@
 import { DropResult } from 'react-beautiful-dnd';
-import { ITask, TaskStatus } from 'types/Project';
+import { ITask, TaskStatus } from 'utils/types/Project';
 import { CARD_POSITION_GAP } from 'root/data/config';
 
 type ColumnType = {

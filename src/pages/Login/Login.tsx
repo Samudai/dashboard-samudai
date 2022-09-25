@@ -1,5 +1,4 @@
-import React, { ChangeEvent, useEffect, useState } from 'react';
-import { toggleSidebar } from 'store/features/app/slice';
+import React, { ChangeEvent, useState } from 'react';
 import { fetchUser } from 'store/features/user/async';
 import { useTypedDispatch } from 'hooks/useStore';
 import Button from 'ui/@buttons/Button/Button';
@@ -30,13 +29,6 @@ const Login: React.FC = () => {
       setPassword('');
     }
   };
-
-  useEffect(() => {
-    dispatch(toggleSidebar(false));
-    return () => {
-      dispatch(toggleSidebar(true));
-    };
-  }, []);
 
   return (
     <div className="temp-login">

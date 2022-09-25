@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { IClanInfoApplication } from 'root/@types/Clan';
+import { IClanInfoApplication } from 'utils/types/Clan';
 import UserSkill from 'ui/UserSkill/UserSkill';
 import styles from '../../styles/Widgets.module.scss';
 

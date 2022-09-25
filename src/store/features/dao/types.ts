@@ -1,4 +1,4 @@
-import { IWidget } from 'types/DAO';
+import { IWidget } from 'utils/types/DAO';
 
 export type ChangeLayoutViewType = {
   id: number;

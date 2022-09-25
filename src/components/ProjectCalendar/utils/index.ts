@@ -1,5 +1,5 @@
 import dayjs from 'dayjs';
-import { IProject } from 'types/Project';
+import { IProject } from 'utils/types/Project';
 
 export type TabVariants = 'day' | 'week' | 'month'; 
 

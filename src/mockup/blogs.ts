@@ -1,4 +1,4 @@
-import { IBlog } from 'types/Blogs';
+import { IBlog } from 'utils/types/Blogs';
 import { getRandomInt } from './utils';
 
 const topics = ["Innovations", "Product Updates", "Support Related"];

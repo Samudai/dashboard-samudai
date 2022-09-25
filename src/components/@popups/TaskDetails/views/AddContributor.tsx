@@ -1,6 +1,6 @@
 import React from 'react';
 import dayjs from 'dayjs';
-import { IUser } from 'root/@types/User';
+import { IUser } from 'utils/types/User';
 import { mockup_users } from 'root/mockup/users';
 import Button from 'ui/@buttons/Button/Button';
 import EyeIcon from 'ui/SVG/EyeIcon';

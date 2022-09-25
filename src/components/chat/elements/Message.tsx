@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 import dayjs from 'dayjs';
-import { IMessage } from 'types/Chat';
+import { IMessage } from 'utils/types/Chat';
 import styles from '../styles/Message.module.scss';
 
 interface MessageProps {

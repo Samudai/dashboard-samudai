@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import clsx from 'clsx';
-import { IProject } from 'root/@types/Project';
+import { IProject } from 'utils/types/Project';
 import Calendar from 'components/@pages/totalProjects/elements/Calendar';
 import Progress from 'components/@pages/totalProjects/elements/Progress';
 import Projects from 'components/@pages/totalProjects/elements/Projects';

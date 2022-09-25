@@ -1,4 +1,4 @@
-import { Opportunity } from 'root/@types/Jobs';
+import { Opportunity } from 'utils/types/Jobs';
 
 export function getRangeBounty(arr: Opportunity[]) {
   let min = arr[0].payout_amount || 1;

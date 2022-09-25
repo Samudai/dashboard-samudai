@@ -1,5 +1,5 @@
-import { DiscoveryUser } from 'types/Discovery';
-import { ISkill, UserRating } from 'types/User';
+import { DiscoveryUser } from 'utils/types/Discovery';
+import { ISkill, UserRating } from 'utils/types/User';
 
 export type DiscoverySortType = {
   type: keyof DiscoveryUser;

@@ -5,7 +5,7 @@ import Months from './views/Months';
 import Weeks from './views/Weeks';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
-import { IProject } from 'types/Project';
+import { IProject } from 'utils/types/Project';
 import { Tabs } from './utils';
 import styles from './styles/ProjectCalendar.module.scss';
 

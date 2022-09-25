@@ -1,5 +1,5 @@
 import dayjs, { Dayjs, UnitTypeShort, QUnitType } from 'dayjs';
-import { IProject } from 'types/Project';
+import { IProject } from 'utils/types/Project';
 
 /* 
   Types

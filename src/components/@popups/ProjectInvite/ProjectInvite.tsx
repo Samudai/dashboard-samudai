@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import Popup from '../components/Popup/Popup';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
-import { IUser } from 'types/User';
+import { IUser } from 'utils/types/User';
 import { mockup_users } from 'root/mockup/users';
 import useDelayedSearch from 'hooks/useDelayedSearch';
 import Button from 'ui/@buttons/Button/Button';

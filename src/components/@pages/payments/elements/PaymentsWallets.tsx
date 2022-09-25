@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import clsx from 'clsx';
-import { IPaymentWallet } from 'types/Payments';
+import { IPaymentWallet } from 'utils/types/Payments';
 import { mockup_wallets } from 'root/mockup/payments';
 import usePopup from 'hooks/usePopup';
 import AddWallet from 'components/@popups/AddWallet/AddWallet';

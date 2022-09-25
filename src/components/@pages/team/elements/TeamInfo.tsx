@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import { Navigation, Pagination } from 'swiper';
 import { Swiper, SwiperProps, SwiperSlide } from 'swiper/react';
-import { IUser } from 'types/User';
+import { IUser } from 'utils/types/User';
 import { mockup_projectFiles } from 'root/mockup/files';
 import { mockup_projects } from 'root/mockup/projects';
 import ProjectActive from 'components/project/elements/ProjectActive';

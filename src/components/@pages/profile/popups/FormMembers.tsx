@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { IUser } from 'types/User';
+import { IUser } from 'utils/types/User';
 import useDelayedSearch from 'hooks/useDelayedSearch';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
 import Button from 'ui/@buttons/Button/Button';

@@ -1,4 +1,4 @@
-import { DiscussionType, IDiscussion } from 'types/Discussions';
+import { DiscussionType, IDiscussion } from 'utils/types/Discussions';
 import { mockup_users } from './users';
 import { getRandomArrayElement, getRandomArrayLength, getRandomInt } from './utils';
 

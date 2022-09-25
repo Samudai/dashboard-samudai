@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import clsx from 'clsx';
-import { IProject } from 'root/@types/Project';
+import { IProject } from 'utils/types/Project';
 import routes from 'root/router/routes';
 import ProjectAttachments from 'components/@pages/project/elements/ProjectAttachments';
 import ProjectInfo from 'components/@pages/project/elements/ProjectInfo';

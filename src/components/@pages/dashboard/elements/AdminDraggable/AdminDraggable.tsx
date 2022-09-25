@@ -1,6 +1,6 @@
 import React from 'react';
 import clsx from 'clsx';
-import { IWidget } from 'types/DAO';
+import { IWidget } from 'utils/types/DAO';
 import Block from 'components/Block/Block';
 import { AdminDraggableProps, DragClasses } from './types';
 import '../../styles/AdminDraggable.scss';

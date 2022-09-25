@@ -1,5 +1,5 @@
 import AddMembers from '../../popups/AddMembers';
-import { IClanInfoUser } from 'root/@types/Clan';
+import { IClanInfoUser } from 'utils/types/Clan';
 import usePopup from 'hooks/usePopup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Button from 'ui/@buttons/Button/Button';

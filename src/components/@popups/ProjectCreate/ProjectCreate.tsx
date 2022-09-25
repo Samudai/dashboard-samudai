@@ -4,7 +4,7 @@ import Popup from '../components/Popup/Popup';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
 import dayjs from 'dayjs';
-import { IUser } from 'types/User';
+import { IUser } from 'utils/types/User';
 import useInput from 'hooks/useInput';
 import AddPeople from 'components/@popups/components/elements/AddPeople';
 import Button from 'ui/@buttons/Button/Button';

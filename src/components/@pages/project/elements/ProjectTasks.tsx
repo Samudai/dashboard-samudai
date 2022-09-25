@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { IProject } from 'types/Project';
+import { IProject } from 'utils/types/Project';
 import routes from 'root/router/routes';
 import { replaceParam } from 'root/router/utils';
 import TaskCalendar from 'components/TaskCalendar/TaskCalendar';

@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 import { useNavigate } from 'react-router-dom';
-import { DiscoveryUser } from 'root/@types/Discovery';
+import { DiscoveryUser } from 'utils/types/Discovery';
 import routes from 'root/router/routes';
 import { replaceParam } from 'root/router/utils';
 import Button from 'ui/@buttons/Button/Button';

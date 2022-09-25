@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { IProject } from 'types/Project';
+import { IProject } from 'utils/types/Project';
 import ProjectCard from './ProjectCard';
 import styles from '../styles/ProjectList.module.scss';
 

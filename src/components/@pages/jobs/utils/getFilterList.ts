@@ -1,4 +1,4 @@
-import { JobFilter, Opportunity } from 'root/@types/Jobs';
+import { JobFilter, Opportunity } from 'utils/types/Jobs';
 
 export function getFilterList(arr: Opportunity[], filter: JobFilter) {
   if (filter.all) return arr;

@@ -1,4 +1,4 @@
-import { ISkill, IUser } from 'types/User';
+import { ISkill, IUser } from 'utils/types/User';
 
 export interface IProject {
   id: string;

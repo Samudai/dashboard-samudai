@@ -1,6 +1,6 @@
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import clsx from 'clsx';
-import { IPayment } from 'root/@types/Payments';
+import { IPayment } from 'utils/types/Payments';
 import PaymentsTableItem from './PaymentsTableItem';
 import '../styles/PaymentsTable.scss';
 

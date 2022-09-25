@@ -4,7 +4,7 @@ import Popup from '../components/Popup/Popup';
 import PopupBox from '../components/PopupBox/PopupBox';
 import axios from 'axios';
 import dayjs from 'dayjs';
-import { IEvent } from 'root/@types/Event';
+import { IEvent } from 'utils/types/Event';
 import usePopup from 'hooks/usePopup';
 import useRequest from 'hooks/useRequest';
 import { EventList, EventSchedule } from 'components/events';

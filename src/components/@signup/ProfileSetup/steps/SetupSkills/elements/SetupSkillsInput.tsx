@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ISkill } from 'types/User';
+import { ISkill } from 'utils/types/User';
 import useDelayedSearch from 'hooks/useDelayedSearch';
 import Input from 'ui/@form/Input/Input';
 import Select from 'ui/@form/Select/Select';

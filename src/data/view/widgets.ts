@@ -1,4 +1,4 @@
-import { WidgetList } from 'types/DAO';
+import { WidgetList } from 'utils/types/DAO';
 import About from 'components/@pages/dashboard/elements/About/About';
 import Activity from 'components/@pages/dashboard/elements/Activity/Activity';
 import Balance from 'components/@pages/dashboard/elements/Balance/Balance';

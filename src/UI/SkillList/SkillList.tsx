@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { ISkill } from 'types/User';
+import { ISkill } from 'utils/types/User';
 import UserSkill from 'ui/UserSkill/UserSkill';
 import styles from './SkillList.module.scss';
 
