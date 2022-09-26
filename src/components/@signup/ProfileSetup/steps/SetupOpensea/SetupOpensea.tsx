@@ -2,13 +2,14 @@ import { useEffect, useState } from 'react';
 import { NFTProfile, NFTProfileTypes } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
 import { SignUpStateGetSet } from 'pages/sign-up/types';
-import { selectAccount, selectProvider } from 'store/features/common/slice';
-import { useTypedSelector } from 'hooks/useStore';
+import { changeProfilePicture, selectAccount, selectProvider } from 'store/features/common/slice';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Modal from 'components/@signup/Modal/Modal';
 import { ControlButton, ModalTitle } from 'components/@signup/elements';
 import BackButton from 'components/@signup/elements/BackButton/BackButton';
 // import data from './data';
 import './SetupOpensea.scss';
+import { useUploadProfilePicMutation } from 'store/services/Login/login';
 
 interface DataTemp {
   id: number;
@@ -33,11 +34,14 @@ const SetupOpensea: React.FC<SetupOpenseaProps> = ({
   const provider = useTypedSelector(selectProvider);
   const account = useTypedSelector(selectAccount);
   const [data, setData] = useState<IData[]>([]);
-  const [sdk, setSdk] = useState<NFTProfile>();
+  // const [sdk, setSdk] = useState<NFTProfile>();
+
+  const dispatch = useTypedDispatch();
+  const [uploadProfilePic] = useUploadProfilePicMutation();
 
   const sdkInitialize = async () => {
     let chainId: number = await provider!.getNetwork().then((network) => network.chainId);
-    setSdk(new NFTProfile(chainId));
+    const sdk = new NFTProfile(chainId);
     const res: any = await sdk?.getNFTProfilePPs(account!);
     const output = res.ownedNfts.map((val: any) => {
       return {
@@ -69,7 +73,30 @@ const SetupOpensea: React.FC<SetupOpenseaProps> = ({
     console.log(state)
     setState((prev) => ({ ...prev, img:item }));
     console.log(state)
-    onClose();
+
+    try{
+      const localData = localStorage.getItem('signUp');
+      const member_id =
+        JSON.parse(localData!) && JSON.parse(localStorage.getItem('signUp')!).member_id;
+      let formData = new FormData(); //formdata object
+      formData.append('file', '' );
+      formData.append('memberId', member_id);
+      formData.append('typeOfProfilePicture', '1');
+      formData.append('nftProfilePicture', state.img!);
+      uploadProfilePic(formData)
+        .unwrap()
+        .then((res) => {
+          console.log(res);
+          dispatch(changeProfilePicture({ profilePicture: res.data }));
+          onClose();
+
+        })
+        .catch((err) => {
+          console.error(err);
+        });
+
+
+    }catch(err){ }
   };
 
   return active ? (
@@ -79,7 +106,7 @@ const SetupOpensea: React.FC<SetupOpenseaProps> = ({
       </div>
       <ModalTitle
         icon={require('components/@signup/icons/Opensea.png')}
-        suptitle="Step 1/5"
+        suptitle=""
         title="Use NFT OpenSea"
       />
       <div className="setup-opensea__nfts">
