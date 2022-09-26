@@ -20,8 +20,6 @@ const SetupImgName: React.FC<SetupImgNameProps> = ({
 }) => {
   const dispatch = useTypedDispatch();
   const [uploadProfilePic] = useUploadProfilePicMutation();
-
-  
   const onChangeImageInput = (e: React.ChangeEvent<HTMLInputElement>) => {
     const img = e.target.files && e.target.files[0];
     if (img!.size > 1000000) return;
@@ -30,11 +28,10 @@ const SetupImgName: React.FC<SetupImgNameProps> = ({
     const member_id =
       JSON.parse(localData!) && JSON.parse(localStorage.getItem('signUp')!).member_id;
     let formData = new FormData(); //formdata object
-
-    formData.append('file', typeof img === 'string' ? "": img!);
+    formData.append('file', img!);
     formData.append('memberId', member_id);
-    formData.append('typeOfProfilePicture', typeof img === 'string' ? "1": "0");
-    formData.append('nftProfilePicture', typeof img === 'string' ? img: "");
+    formData.append('typeOfProfilePicture', '0');
+    formData.append('nftProfilePicture', '');
     uploadProfilePic(formData)
       .unwrap()
       .then((res) => {
@@ -77,7 +74,7 @@ const SetupImgName: React.FC<SetupImgNameProps> = ({
           </label>
         </button>
         <p className="setup-img__upload-or">or</p>
-        <button className="setup-img__upload-input" onClick={onOpenOpensea}>
+        { state.account_type === "contributor" && <button className="setup-img__upload-input" onClick={onOpenOpensea}>
           <div className="setup-img__upload-block">
             <div
               className={clsx('setup-img__upload-img', {
@@ -89,7 +86,7 @@ const SetupImgName: React.FC<SetupImgNameProps> = ({
             </div>
             <p className="setup-img__upload-text">Use NFT</p>
           </div>
-        </button>
+        </button>}
       </div>
       <h4 className="setup-img__title profile-setup__title">Add Alias</h4>
       <Input
