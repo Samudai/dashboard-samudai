@@ -20,6 +20,8 @@ const SetupImgName: React.FC<SetupImgNameProps> = ({
 }) => {
   const dispatch = useTypedDispatch();
   const [uploadProfilePic] = useUploadProfilePicMutation();
+
+  
   const onChangeImageInput = (e: React.ChangeEvent<HTMLInputElement>) => {
     const img = e.target.files && e.target.files[0];
     if (img!.size > 1000000) return;
@@ -28,10 +30,11 @@ const SetupImgName: React.FC<SetupImgNameProps> = ({
     const member_id =
       JSON.parse(localData!) && JSON.parse(localStorage.getItem('signUp')!).member_id;
     let formData = new FormData(); //formdata object
-    formData.append('file', img!);
+
+    formData.append('file', typeof img === 'string' ? "": img!);
     formData.append('memberId', member_id);
-    formData.append('typeOfProfilePicture', '0');
-    formData.append('nftProfilePicture', '');
+    formData.append('typeOfProfilePicture', typeof img === 'string' ? "1": "0");
+    formData.append('nftProfilePicture', typeof img === 'string' ? img: "");
     uploadProfilePic(formData)
       .unwrap()
       .then((res) => {
