@@ -45,6 +45,7 @@ const SetupOpensea: React.FC<SetupOpenseaProps> = ({
         img: val.rawMetadata.image,
       };
     });
+    console.log(output)
     setData(output);
   };
 
@@ -52,18 +53,22 @@ const SetupOpensea: React.FC<SetupOpenseaProps> = ({
     sdkInitialize();
   }, []);
 
-  const [selected, setSelected] = useState<DataTemp | null>(null);
 
-  const onToggleSelected = (item: DataTemp) => {
+  const [selected, setSelected] = useState<IData | null>(null);
+
+  const onToggleSelected = (item: IData) => {
     if (item.id === selected?.id) {
       setSelected(null);
       return;
     }
+    console.log(item);
     setSelected(item);
   };
 
-  const onSetImage = ({ img }: DataTemp) => {
-    setState((prev) => ({ ...prev, img }));
+  const onSetImage = ({ img: item }: IData) => {
+    console.log(state)
+    setState((prev) => ({ ...prev, img:item }));
+    console.log(state)
     onClose();
   };
 
