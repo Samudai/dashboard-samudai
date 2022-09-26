@@ -30,6 +30,12 @@ const reducers = {
   ) => {
     state.roles = payload.roles;
   },
+  changeProfilePicture: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ profilePicture: string }>
+  ) => {
+    state.profilePicture = payload.profilePicture;
+  },
 };
 
 export default reducers;

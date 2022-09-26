@@ -6,6 +6,7 @@ export interface CommonSliceState {
   account: string | null;
   jwt: string;
   roles: string[];
+  profilePicture: string;
 }
 
 export const initialState: CommonSliceState = {
@@ -14,4 +15,5 @@ export const initialState: CommonSliceState = {
   account: null,
   jwt: '',
   roles: [],
+  profilePicture: '',
 };

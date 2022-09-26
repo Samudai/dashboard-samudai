@@ -28,6 +28,7 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal }) => {
       await signer.signMessage(accounts);
       const siwe = new Siwe(providerObj);
       const result = await siwe.walletSignIn(domain);
+      console.log('provider:', providerObj);
       dispatch(changeProvider({ provider: providerObj }));
       dispatch(changeAccount({ account: accounts }));
       let expiry = new Date();

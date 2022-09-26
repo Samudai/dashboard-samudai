@@ -3,8 +3,6 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { selectUserData } from 'store/features/user/slice';
 import useLogin from 'hooks/useLogin';
 import { useTypedSelector } from 'hooks/useStore';
-import routes from './routes';
-import { replaceParam } from './utils';
 // Subpages
 import MessagesClans from 'components/@pages/messages/elements/Clans';
 import MessagesCollaboration from 'components/@pages/messages/elements/Collaboration';
@@ -12,6 +10,8 @@ import MessagesPersonal from 'components/@pages/messages/elements/Personal';
 import NotificationMessages from 'components/@pages/notification/subpages/Messages';
 import NotificationIndex from 'components/@pages/notification/subpages/Payments';
 import NotificationReviews from 'components/@pages/notification/subpages/Reviews';
+import routes from './routes';
+import { replaceParam } from './utils';
 
 // Pages
 const Login = React.lazy(() => import('pages/Login/Login'));
@@ -27,6 +27,8 @@ const Messages = React.lazy(() => import('pages/Messages/Messages'));
 const Notifications = React.lazy(() => import('pages/Notifications/Notifications'));
 const Project = React.lazy(() => import('pages/Project/Project'));
 const Discovery = React.lazy(() => import('pages/Discovery/Discovery'));
+const DiscordTemp = React.lazy(() => import('pages/DiscordTemp/DiscordTemp'));
+const BotsTemp = React.lazy(() => import('pages/DiscordTemp/BotsTemp'));
 
 const TemporaryRoute = ({ title }: { title?: string }) => (
   <span style={{ color: '#fff' }}>{title}</span>
@@ -51,6 +53,8 @@ const Routing = () => {
       <Route path={routes.payments} element={<Payments />} />
       <Route path={routes.dicussions} element={<Discussions />} />
       <Route path={routes.connections} element={<Connections />} />
+      <Route path={routes.discord} element={<DiscordTemp />} />
+      <Route path={routes.bots} element={<BotsTemp />} />
       <Route path={routes.messages + '/*'} element={<Messages />}>
         <Route index element={<MessagesPersonal />} />
         <Route path="clans" element={<MessagesClans />} />

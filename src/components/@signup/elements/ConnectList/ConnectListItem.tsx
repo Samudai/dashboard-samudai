@@ -15,14 +15,18 @@ const ConnectListItem: React.FC<ConnectListItemProps> = ({
   onClick,
 }) => {
   useEffect(() => {
-    const localData = localStorage.getItem('signUp');
-    const connectedApp = title.toLocaleLowerCase();
-    if (localData !== null) {
-      if (!!JSON.parse(localData)[connectedApp]) {
-        setConnected(true);
+    function checkUserData() {
+      const connectedApp = title.toLocaleLowerCase();
+      const localData = localStorage.getItem(connectedApp);
+      if (!!localData) {
+        setConnected(localData === 'true');
       }
     }
-  }, [title]);
+    window.addEventListener('storage', checkUserData);
+    return () => {
+      window.removeEventListener('storage', checkUserData);
+    };
+  }, []);
 
   const [connected, setConnected] = useState(false);
   return (

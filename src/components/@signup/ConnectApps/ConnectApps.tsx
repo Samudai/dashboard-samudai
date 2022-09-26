@@ -14,6 +14,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
   const [id, setId] = useState<string>('');
   const [memberId, setMemberId] = useState<string>('');
   const [discordId, setDiscordId] = useState<string>('');
+  const [discord1, setDiscord1] = useState<boolean>(false);
   const [skip, setSkip] = useState<boolean>(true);
   let timer: ReturnType<typeof setTimeout>;
   const [daoData] = useLazyGetLatestDaoForMemberQuery();
@@ -31,6 +32,18 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
       }
     });
   };
+
+  useEffect(() => {
+    function checkUserData() {
+      let localData = localStorage.getItem('signUp');
+      let parsedData = JSON.parse(localData!);
+      setDiscordId(parsedData?.discord?.id || '');
+    }
+    window.addEventListener('storage', checkUserData);
+    return () => {
+      window.removeEventListener('storage', checkUserData);
+    };
+  }, []);
   useEffect(() => {
     console.log('useEffect');
     let localData = localStorage.getItem('signUp');
@@ -40,6 +53,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
     setMemberId(parsedData.member_id || '');
     console.log({ parsedData });
   }, []);
+
   return (
     <Modal>
       <ModalTitle icon="/img/icons/apps.png" title="Connect to different Apps" />
@@ -48,7 +62,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
           title="Discord"
           icon={<Discord />}
           onClick={() => {
-            window.open(process.env.REACT_APP_DISCORD_OAUTH2_LINK, '_self');
+            window.open(process.env.REACT_APP_DISCORD_OAUTH2_LINK);
           }}
         />
         <ConnectList.Item title="Github" icon={<Github />} onClick={() => null} />

@@ -68,5 +68,6 @@ export const {
   useGetProjectByMemberIdMutation,
   useGetProjectByIdQuery,
   useGetTasksByProjectIdQuery,
+  useLazyGetTasksByProjectIdQuery,
   useCreateTaskMutation,
 } = projectApi;

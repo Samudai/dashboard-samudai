@@ -7,6 +7,7 @@
     "@emoji-mart/data": "^1.0.5",
     "@emoji-mart/react": "^1.0.1",
     "@reduxjs/toolkit": "^1.8.2",
+    "@samudai_xyz/web3-sdk": "^0.0.21-alpha",
     "@testing-library/jest-dom": "^5.16.4",
     "@testing-library/react": "^13.3.0",
     "@testing-library/user-event": "^13.5.0",

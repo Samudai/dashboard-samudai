@@ -21,7 +21,6 @@ if (!rootElement) {
 }
 
 const root = ReactDOM.createRoot(rootElement);
-
 root.render(
   <CookiesProvider>
     <Provider store={store}>

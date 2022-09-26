@@ -23,7 +23,7 @@ const store = configureStore({
     projects: projectsReducer,
     projectsSlice: projectSlice,
     dao: daoReducer,
-    common: commonReducer,
+    commonReducer: commonReducer,
     payments: paymentsSlice,
     [projectApi.reducerPath]: projectApi.reducer,
     [paymentsApi.reducerPath]: paymentsApi.reducer,
