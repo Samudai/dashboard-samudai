@@ -1,8 +1,10 @@
 import React from 'react';
 import { BasicStepProps, ChangeNameType } from '../../../types';
 import clsx from 'clsx';
+import { changeProfilePicture } from 'store/features/common/slice';
 import { useUploadProfilePicMutation } from 'store/services/Login/login';
 import { uploadProfilePicRequest } from 'store/services/Login/model';
+import { useTypedDispatch } from 'hooks/useStore';
 import Input from 'ui/@form/Input/Input';
 import GalleryIcon from 'ui/SVG/GalleryIcon';
 import './SetupImgName.scss';
@@ -16,22 +18,28 @@ const SetupImgName: React.FC<SetupImgNameProps> = ({
   setState,
   onOpenOpensea,
 }) => {
+  const dispatch = useTypedDispatch();
   const [uploadProfilePic] = useUploadProfilePicMutation();
   const onChangeImageInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const img = (e.target.files && e.target.files[0]) || null;
+    const img = e.target.files && e.target.files[0];
+    if (img!.size > 1000000) return;
     setState((prev) => ({ ...prev, img }));
     const localData = localStorage.getItem('signUp');
     const member_id =
       JSON.parse(localData!) && JSON.parse(localStorage.getItem('signUp')!).member_id;
     let formData = new FormData(); //formdata object
     formData.append('file', img!);
-    formData.append('member_id', member_id);
-    formData.append('typepeOfProfilePicture', '0');
+    formData.append('memberId', member_id);
+    formData.append('typeOfProfilePicture', '0');
     formData.append('nftProfilePicture', '');
     uploadProfilePic(formData)
       .unwrap()
       .then((res) => {
         console.log(res);
+        dispatch(changeProfilePicture({ profilePicture: res.data }));
+      })
+      .catch((err) => {
+        console.error(err);
       });
   };
 

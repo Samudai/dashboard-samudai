@@ -1,10 +1,13 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { NFTProfile, NFTProfileTypes } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
 import { SignUpStateGetSet } from 'pages/sign-up/types';
+import { selectAccount, selectProvider } from 'store/features/common/slice';
+import { useTypedSelector } from 'hooks/useStore';
 import Modal from 'components/@signup/Modal/Modal';
 import { ControlButton, ModalTitle } from 'components/@signup/elements';
 import BackButton from 'components/@signup/elements/BackButton/BackButton';
-import data from './data';
+// import data from './data';
 import './SetupOpensea.scss';
 
 interface DataTemp {
@@ -23,6 +26,32 @@ const SetupOpensea: React.FC<SetupOpenseaProps> = ({
   onClose,
   setState,
 }) => {
+  interface IData {
+    id: number;
+    img: string;
+  }
+  const provider = useTypedSelector(selectProvider);
+  const account = useTypedSelector(selectAccount);
+  const [data, setData] = useState<IData[]>([]);
+  const [sdk, setSdk] = useState<NFTProfile>();
+
+  const sdkInitialize = async () => {
+    let chainId: number = await provider!.getNetwork().then((network) => network.chainId);
+    setSdk(new NFTProfile(chainId));
+    const res: any = await sdk?.getNFTProfilePPs(account!);
+    const output = res.ownedNfts.map((val: any) => {
+      return {
+        id: Number(val.tokenId),
+        img: val.rawMetadata.image,
+      };
+    });
+    setData(output);
+  };
+
+  useEffect(() => {
+    sdkInitialize();
+  }, []);
+
   const [selected, setSelected] = useState<DataTemp | null>(null);
 
   const onToggleSelected = (item: DataTemp) => {
@@ -33,8 +62,8 @@ const SetupOpensea: React.FC<SetupOpenseaProps> = ({
     setSelected(item);
   };
 
-  const onSetImage = ({img}: DataTemp) => {
-    setState((prev) => ({ ...prev, img }))
+  const onSetImage = ({ img }: DataTemp) => {
+    setState((prev) => ({ ...prev, img }));
     onClose();
   };
 
@@ -69,8 +98,8 @@ const SetupOpensea: React.FC<SetupOpenseaProps> = ({
         </ul>
       </div>
       <div className="modal-controls setup-opensea__controls">
-        <ControlButton 
-          title='Use'
+        <ControlButton
+          title="Use"
           disabled={selected === null}
           onClick={() => selected && onSetImage(selected)}
         />

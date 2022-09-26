@@ -47,52 +47,53 @@ const SignUp: React.FC = () => {
   };
 
   useEffect(() => {
+    localStorage.removeItem('discord');
     dispatch(toggleSidebar(false));
     return () => {
       dispatch(toggleSidebar(true));
     };
   }, []);
 
-  useEffect(() => {
-    const fragment = new URLSearchParams(window.location.hash.slice(1));
-    const [accessToken, tokenType] = [
-      fragment.get('access_token'),
-      fragment.get('token_type'),
-    ];
-    if (!!tokenType) {
-      axios
-        .get('https://discord.com/api/users/@me', {
-          headers: {
-            authorization: `${tokenType} ${accessToken}`,
-          },
-        })
-        .then(({ data: response }) => {
-          const localData = localStorage.getItem('signUp');
-          console.log('localData', localData);
-          let storedData = !!localData
-            ? { ...JSON.parse(localData), discord: response }
-            : navigate('/signup');
-          console.log(storedData);
-          localStorage.setItem('signUp', JSON.stringify(storedData));
-          const temp = { ...response };
-          temp.discord_user_id = temp.id;
-          delete temp.id;
-          const payload = {
-            discord: temp,
-            memberId: storedData.member_id,
-          } as unknown as discordRequest;
-          discordUpdate(payload)
-            .unwrap()
-            .then((res) => {
-              console.log(res);
-              setModal(SignUpModals.ConnectApps);
-            });
-        })
-        .catch((err) => {
-          console.error(err);
-        });
-    }
-  }, []);
+  // useEffect(() => {
+  //   const fragment = new URLSearchParams(window.location.hash.slice(1));
+  //   const [accessToken, tokenType] = [
+  //     fragment.get('access_token'),
+  //     fragment.get('token_type'),
+  //   ];
+  //   if (!!tokenType) {
+  //     axios
+  //       .get('https://discord.com/api/users/@me', {
+  //         headers: {
+  //           authorization: `${tokenType} ${accessToken}`,
+  //         },
+  //       })
+  //       .then(({ data: response }) => {
+  //         const localData = localStorage.getItem('signUp');
+  //         console.log('localData', localData);
+  //         let storedData = !!localData
+  //           ? { ...JSON.parse(localData), discord: response }
+  //           : navigate('/signup');
+  //         console.log(storedData);
+  //         localStorage.setItem('signUp', JSON.stringify(storedData));
+  //         const temp = { ...response };
+  //         temp.discord_user_id = temp.id;
+  //         delete temp.id;
+  //         const payload = {
+  //           discord: temp,
+  //           memberId: storedData.member_id,
+  //         } as unknown as discordRequest;
+  //         discordUpdate(payload)
+  //           .unwrap()
+  //           .then((res) => {
+  //             console.log(res);
+  //             setModal(SignUpModals.ConnectApps);
+  //           });
+  //       })
+  //       .catch((err) => {
+  //         console.error(err);
+  //       });
+  //   }
+  // }, []);
 
   return (
     <div className="sign-up">

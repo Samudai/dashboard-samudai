@@ -3,7 +3,7 @@ import Popup from '../components/Popup/Popup';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
 import { IPaymentProvider } from 'utils/types/Payments';
 import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types/payment/types';
-import { Gnosis, Parcel } from '@samudai_xyz/web3-sdk';
+import { Gnosis } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
 import { mockup_providers } from 'root/mockup/payments';
 import { selectActiveDao, selectProvider } from 'store/features/common/slice';

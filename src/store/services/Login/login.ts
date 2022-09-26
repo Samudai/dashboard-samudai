@@ -36,11 +36,10 @@ export const loginApi = createApi({
         body,
       }),
     }),
-    uploadProfilePic: builder.mutation<any, FormData>({
+    uploadProfilePic: builder.mutation<{ message: string; data: string }, FormData>({
       query: (body) => ({
-        url: `/api/member/uploadProfilePictrue`,
+        url: `/api/member/uploadProfilePicture`,
         // mode: 'no-cors',
-        headers: { 'Content-type': 'image/jpeg' },
         method: 'POST',
         body,
       }),

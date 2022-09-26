@@ -8,6 +8,7 @@ import { updateItem } from 'store/features/projects/slice';
 import {
   useGetProjectByIdQuery,
   useGetTasksByProjectIdQuery,
+  useLazyGetTasksByProjectIdQuery,
 } from 'store/services/projects/totalProjects';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
@@ -24,8 +25,20 @@ interface BoardProps {
 }
 
 const Board: React.FC<BoardProps> = ({ project }) => {
+  // const [project, setProject] = useState<ProjectResponse>(project1);
+  const [fetchTasks] = useLazyGetTasksByProjectIdQuery();
+
+  // useEffect(() => {
+  //   if (project.tasks?.length === 0) {
+  //     fetchTasks(project.project_id).then((res) => {
+  //       setProject({ ...project, tasks: res.data?.data || [] });
+  //     });
+  //   }
+  //   console.log('project:', project);
+  // }, [project.project_id]);
+
   const tasks = KanbanHelper.getListItems(project);
-  const [detailsId, setDetailsId] = useState(project?.tasks?.[0].task_id);
+  const [detailsId, setDetailsId] = useState(project?.tasks?.[0]?.task_id);
   const taskDetails = usePopup();
   const { taskAdd } = useTypedSelector(selectPopups);
   const dispatch = useTypedDispatch();

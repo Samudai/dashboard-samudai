@@ -1,9 +1,12 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import AllProjects from '../elements/AllProjects';
+import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
+import { selectActiveDao, selectRoles } from 'store/features/common/slice';
 import { projectsList } from 'store/features/projects/projectSlice';
 import { selectProjects } from 'store/features/projects/slice';
-import { useTypedSelector } from 'hooks/useStore';
+import { useGetProjectByMemberIdMutation } from 'store/services/projects/totalProjects';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import LastActiveProject from 'components/@pages/profile/elements/LastActiveProject';
 import Board from 'components/Board/Board';
 import TaskCalendar from 'components/TaskCalendar/TaskCalendar';
@@ -29,7 +32,42 @@ const defaultViews: Record<'Kanban' | 'Calendar', viewType> = {
 const Projects: React.FC = () => {
   const [view, setView] = useState<viewType>(defaultViews.Kanban);
   const [showProjects, setShowProjects] = useState<boolean>(false);
-  const data = useTypedSelector((state) => state.projectsSlice);
+  const [data, setData] = useState<ProjectResponse[]>([]);
+  // const data = useTypedSelector((state) => state.projectsSlice);
+  const activeDAO = useTypedSelector(selectActiveDao);
+  const roles = useTypedSelector(selectRoles);
+  const dispatch = useTypedDispatch();
+  const localData = localStorage.getItem('signUp');
+  const parsedData = !!localData && JSON.parse(localData);
+  const member_id = !!parsedData && parsedData.member_id;
+
+  const payload = {
+    member_id: member_id,
+    daos: [
+      {
+        dao_id: activeDAO,
+        roles,
+      },
+    ],
+  };
+  const [getProjects, { data: getProjectsData, isSuccess }] =
+    useGetProjectByMemberIdMutation();
+
+  const fetchProjects = async () => {
+    getProjects(payload)
+      .unwrap()
+      .then((res) => {
+        setData(res?.data);
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  };
+
+  useEffect(() => {
+    fetchProjects();
+    console.log('Dao Changed to', activeDAO);
+  }, [activeDAO]);
 
   const handleClickType = (view: viewType) => {
     setView(view);

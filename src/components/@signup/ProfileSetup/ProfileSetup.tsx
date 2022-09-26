@@ -2,8 +2,10 @@ import React, { useEffect, useState } from 'react';
 import Modal from '../Modal/Modal';
 import BackButton from '../elements/BackButton/BackButton';
 import SetupOpensea from './steps/SetupOpensea/SetupOpensea';
+import { changeProfilePicture } from 'store/features/common/slice';
 import { useOnboardingUpdateMutation } from 'store/services/Login/login';
 import { onboardingUpdateRequest } from 'store/services/Login/model';
+import { useTypedDispatch } from 'hooks/useStore';
 import { ControlButton, ModalTitle } from '../elements';
 import { ProfileSetupProps } from '../types';
 import { SetupBiography, SetupImgName, SetupSkills, SetupSocials } from './steps';
@@ -18,6 +20,7 @@ const step_titles2 = [
 const step_titles = ['Profile Set-up', 'Add Portfolio Links'];
 
 const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModal }) => {
+  const dispatch = useTypedDispatch();
   const [step, setStep] = useState<number>(1);
   const [openOpensea, setOpenOpensea] = useState<boolean>(false);
   const [onboardingUpdate] = useOnboardingUpdateMutation();
@@ -79,7 +82,6 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
           email: discord.email,
           about: '',
           skills: [],
-          profile_picture: '',
         },
         socials: [
           !!twitterSocial ? twitterSocial : null,
@@ -149,7 +151,6 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
           email: discord.email,
           about: '',
           skills: [],
-          profile_picture: '',
         },
         socials: [
           !!twitterSocial ? twitterSocial : null,

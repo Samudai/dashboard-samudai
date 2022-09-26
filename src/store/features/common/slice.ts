@@ -9,13 +9,21 @@ export const commonSlice = createSlice({
   reducers,
 });
 
-export const selectActiveDao = (state: RootState) => state.common.activeDao;
-export const selectProvider = (state: RootState) => state.common.provider;
-export const selectAccount = (state: RootState) => state.common.account;
-export const selectJwt = (state: RootState) => state.common.jwt;
-export const selectRoles = (state: RootState) => state.common.roles;
+export const selectActiveDao = (state: RootState) => state.commonReducer.activeDao;
+export const selectProvider = (state: RootState) => state.commonReducer.provider;
+export const selectAccount = (state: RootState) => state.commonReducer.account;
+export const selectJwt = (state: RootState) => state.commonReducer.jwt;
+export const selectRoles = (state: RootState) => state.commonReducer.roles;
+export const selectProfilePicture = (state: RootState) =>
+  state.commonReducer.profilePicture;
 
-export const { changeActiveDao, changeProvider, changeAccount, changeJwt, changeRoles } =
-  commonSlice.actions;
+export const {
+  changeActiveDao,
+  changeProvider,
+  changeAccount,
+  changeJwt,
+  changeRoles,
+  changeProfilePicture,
+} = commonSlice.actions;
 
 export default commonSlice.reducer;
