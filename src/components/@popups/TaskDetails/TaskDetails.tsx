@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Popup from '../components/Popup/Popup';
 import TaskAttachments from './elements/TaskAttachments';
 import TaskComments from './elements/TaskComments';
@@ -92,7 +92,11 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task, status }) => {
                 {showComments ? 'Hide All' : 'See All'}
               </button>
             </div>
-            <TaskComments showComments={showComments} comments={task.comments} />
+            <TaskComments
+              showComments={showComments}
+              comments={task.comments}
+              taskId={task?.task_id}
+            />
           </div>
           {/* Tags */}
           {!!task.tags && task.tags?.length > 0 && (

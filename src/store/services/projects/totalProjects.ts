@@ -1,18 +1,21 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { Project } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import {
+  addCommentRequest,
   addProjectsByMemberResponse,
   createTaskRequest,
   createTaskResponse,
   getProjectByIdResponse,
   getProjectByMemberIdQRequest,
   getProjectByMemberIdResponse,
+  getTaskByTaskIdResponse,
   getTasksByProjectIdResponse,
 } from './model';
 
 const jwt = localStorage.getItem('jwt');
 export const projectApi = createApi({
   reducerPath: 'projectApi',
+  tagTypes: ['Task', 'Project'],
   baseQuery: fetchBaseQuery({
     baseUrl: 'https://dev-gcn.samudai.xyz/',
     prepareHeaders: (headers, { getState }) => {
@@ -22,7 +25,6 @@ export const projectApi = createApi({
       return headers;
     },
   }),
-  tagTypes: ['Task'],
   endpoints: (builder) => ({
     getProjectByMemberId: builder.mutation<
       getProjectByMemberIdResponse,
@@ -33,6 +35,7 @@ export const projectApi = createApi({
         method: 'POST',
         body,
       }),
+      invalidatesTags: ['Project'],
     }),
     addProjectsByMember: builder.mutation<
       addProjectsByMemberResponse,
@@ -43,6 +46,7 @@ export const projectApi = createApi({
         method: 'POST',
         body,
       }),
+      invalidatesTags: ['Project'],
     }),
     getProjectById: builder.query<getProjectByIdResponse, string>({
       query: (id) => `/api/project/${id}`,
@@ -60,6 +64,18 @@ export const projectApi = createApi({
       }),
       invalidatesTags: ['Task'],
     }),
+    addComments: builder.mutation<void, addCommentRequest>({
+      query: (body) => ({
+        url: `/api/comment/create`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Task', 'Project'],
+    }),
+    getTaskDetails: builder.query<getTaskByTaskIdResponse, string>({
+      query: (id) => `/api/task/${id}`,
+      providesTags: ['Task'],
+    }),
   }),
 });
 
@@ -70,4 +86,7 @@ export const {
   useGetTasksByProjectIdQuery,
   useLazyGetTasksByProjectIdQuery,
   useCreateTaskMutation,
+  useAddCommentsMutation,
+  useGetTaskDetailsQuery,
+  useLazyGetTaskDetailsQuery,
 } = projectApi;

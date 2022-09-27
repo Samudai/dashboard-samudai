@@ -17,6 +17,20 @@ export interface LoginResponse {
   error?: string;
 }
 
+export interface githubUserRequest {
+  member_id: string;
+  code: string;
+  redirectUri: string;
+}
+export interface githubOrgRequest {
+  member_id: string;
+  code: string;
+  redirectUri: string;
+  installation_id: string;
+  setup_action: string;
+  state: string;
+}
+
 export interface discordRequest {
   discord: {
     discord_user_id: string;

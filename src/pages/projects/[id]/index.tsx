@@ -8,6 +8,7 @@ import { selectActiveDao } from 'store/features/common/slice';
 import {
   useGetProjectByIdQuery,
   useGetTasksByProjectIdQuery,
+  useLazyGetTaskDetailsQuery,
 } from 'store/services/projects/totalProjects';
 import { useTypedSelector } from 'hooks/useStore';
 import ProjectAttachments from 'components/@pages/project/elements/ProjectAttachments';
@@ -26,7 +27,6 @@ const Project: React.FC<ProjectProps> = () => {
   const [projects, setProjects] = useState<ProjectResponse[]>([]);
   const [data, setData] = useState<ProjectResponse | null>(null);
   const activeDAO = useTypedSelector(selectActiveDao);
-  const navigate = useNavigate();
   const params = useParams();
   const { data: projectData, isSuccess: projectSuccess } = useGetProjectByIdQuery(
     params.id!
@@ -34,16 +34,17 @@ const Project: React.FC<ProjectProps> = () => {
   const { data: taskData, isSuccess: taskSuccess } = useGetTasksByProjectIdQuery(
     params.id!
   );
-  const fetchProject = async () => {
-    try {
-      const projects = await ProjectApi.getAll();
-      const project = await ProjectApi.getOne(params.id || '');
-      // setProjects(projects);
-      // setData(project);
-    } catch (err) {
-      navigate(routes.projectsTotal);
-    }
-  };
+  const [getComments] = useLazyGetTaskDetailsQuery();
+  // const fetchProject = async () => {
+  //   try {
+  //     const projects = await ProjectApi.getAll();
+  //     const project = await ProjectApi.getOne(params.id || '');
+  //     // setProjects(projects);
+  //     // setData(project);
+  //   } catch (err) {
+  //     navigate(routes.projectsTotal);
+  //   }
+  // };
 
   useEffect(() => {
     // fetchProject();

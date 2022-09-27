@@ -5,9 +5,12 @@ import { useParams, useSearchParams } from 'react-router-dom';
 import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import { selectPopups, taskAddToggle } from 'store/features/popup/slice';
 import { updateItem } from 'store/features/projects/slice';
+import { getTaskByTaskIdResponse } from 'store/services/projects/model';
 import {
   useGetProjectByIdQuery,
+  useGetTaskDetailsQuery,
   useGetTasksByProjectIdQuery,
+  useLazyGetTaskDetailsQuery,
   useLazyGetTasksByProjectIdQuery,
 } from 'store/services/projects/totalProjects';
 import usePopup from 'hooks/usePopup';
@@ -26,7 +29,11 @@ interface BoardProps {
 
 const Board: React.FC<BoardProps> = ({ project }) => {
   // const [project, setProject] = useState<ProjectResponse>(project1);
-  const [fetchTasks] = useLazyGetTasksByProjectIdQuery();
+  const tasks = KanbanHelper.getListItems(project);
+  const [detailsId, setDetailsId] = useState(project?.tasks?.[0]?.task_id);
+  const taskDetails = usePopup();
+  const { taskAdd } = useTypedSelector(selectPopups);
+  const dispatch = useTypedDispatch();
 
   // useEffect(() => {
   //   if (project.tasks?.length === 0) {
@@ -36,12 +43,6 @@ const Board: React.FC<BoardProps> = ({ project }) => {
   //   }
   //   console.log('project:', project);
   // }, [project.project_id]);
-
-  const tasks = KanbanHelper.getListItems(project);
-  const [detailsId, setDetailsId] = useState(project?.tasks?.[0]?.task_id);
-  const taskDetails = usePopup();
-  const { taskAdd } = useTypedSelector(selectPopups);
-  const dispatch = useTypedDispatch();
 
   const handleDragEnd = (dropResult: DropResult) => {
     const oldIndex = dropResult.source.droppableId;
@@ -63,7 +64,11 @@ const Board: React.FC<BoardProps> = ({ project }) => {
 
   const handleClickDetails = (id: string) => {
     setDetailsId(id);
+    // console.log({ detailsId });
     taskDetails.open();
+    // getTaskDetails(detailsId || '')
+    //   .unwrap()
+    //   .then((res) => setComments(res));
   };
 
   const handleTaskAdd = (status: number) => {

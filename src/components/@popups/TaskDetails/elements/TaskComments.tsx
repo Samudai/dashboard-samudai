@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useAddCommentsMutation } from 'store/services/projects/totalProjects';
 import useInput from 'hooks/useInput';
 import FileInput from 'ui/@form/FileInput/FileInput';
 import TextArea from 'ui/@form/TextArea/TextArea';
@@ -28,12 +29,36 @@ export enum CommentType {
 interface TaskCommentsProps {
   showComments: boolean;
   comments?: Comment[];
+  taskId: string;
 }
 
-const TaskComments: React.FC<TaskCommentsProps> = ({ showComments, comments }) => {
-  const [text, setText] = useInput<HTMLTextAreaElement>('');
+const TaskComments: React.FC<TaskCommentsProps> = ({
+  showComments,
+  comments,
+  taskId,
+}) => {
+  const [text, setText, trimText, emptyText] = useInput<HTMLTextAreaElement>('');
+  const [addComment] = useAddCommentsMutation();
   const [files, setFiles] = useState<File[]>([]);
-
+  console.log(comments);
+  const handleAddComment = () => {
+    const localData = localStorage.getItem('signUp');
+    const parsedData = !!localData && JSON.parse(localData);
+    const member_id = !!parsedData && parsedData.member_id;
+    addComment({
+      comment: {
+        body: text,
+        type: CommentType.TASK,
+        link_id: taskId,
+        author: member_id,
+      },
+    })
+      .unwrap()
+      .then((res) => {
+        emptyText();
+        console.log(res);
+      });
+  };
   return (
     <div className={styles.root}>
       <div className={styles.panel}>
@@ -52,7 +77,7 @@ const TaskComments: React.FC<TaskCommentsProps> = ({ showComments, comments }) =
               <AttachmentIcon />
             </button>
           </FileInput>
-          <button className={styles.sendBtn}>
+          <button className={styles.sendBtn} onClick={handleAddComment}>
             <SendIcon />
             <span>Send</span>
           </button>
@@ -63,9 +88,6 @@ const TaskComments: React.FC<TaskCommentsProps> = ({ showComments, comments }) =
           {comments?.map((comment) => (
             <TaskCommentItem comment={comment} />
           ))}
-          {/* <TaskCommentItem />
-          <TaskCommentItem />
-          <TaskCommentItem /> */}
         </ul>
       )}
     </div>
