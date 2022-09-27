@@ -2,13 +2,14 @@ import React, { useEffect, useState } from 'react';
 import Modal from '../Modal/Modal';
 import BackButton from '../elements/BackButton/BackButton';
 import SetupOpensea from './steps/SetupOpensea/SetupOpensea';
-import { changeProfilePicture } from 'store/features/common/slice';
+import { changeProfilePicture, selectProfilePicture } from 'store/features/common/slice';
 import { useOnboardingUpdateMutation } from 'store/services/Login/login';
 import { onboardingUpdateRequest } from 'store/services/Login/model';
 import { useTypedDispatch } from 'hooks/useStore';
 import { ControlButton, ModalTitle } from '../elements';
 import { ProfileSetupProps } from '../types';
 import { SetupBiography, SetupImgName, SetupSkills, SetupSocials } from './steps';
+import { useTypedSelector } from 'hooks/useStore';
 import './ProfileSetup.scss';
 
 const step_titles2 = [
@@ -25,6 +26,9 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
   const [openOpensea, setOpenOpensea] = useState<boolean>(false);
   const [onboardingUpdate] = useOnboardingUpdateMutation();
 
+  const profile_picture = useTypedSelector(selectProfilePicture);
+  debugger;
+  console.log("ProfileSetup -> profile_picture", profile_picture)
   const localData = localStorage.getItem('signUp');
   const parsedData = JSON.parse(localData!);
   const account_type = parsedData.account_type;
@@ -77,7 +81,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
           did: 'User did',
           open_for_opportunity: true,
           captain: false,
-
+          profile_picture: profile_picture,
           name: discord.username,
           email: discord.email,
           about: '',
@@ -146,6 +150,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
           did: 'User did',
           open_for_opportunity: true,
           captain: false,
+          profile_picture: profile_picture,
 
           name: discord.username,
           email: discord.email,
