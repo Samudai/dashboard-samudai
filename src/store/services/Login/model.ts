@@ -66,12 +66,12 @@ interface member {
   did: string;
   open_for_opportunity: boolean;
   captain: boolean;
+  profile_picture: string;
 
   name: string;
   email: string;
   about?: string;
   skills?: string[];
-  profile_picture?: string;
 }
 
 interface onboarding {
