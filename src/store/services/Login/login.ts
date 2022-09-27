@@ -83,6 +83,13 @@ export const loginApi = createApi({
         }),
       }
     ),
+    onboardingUpdateAdmin: builder.mutation<any, { daoId: string; onboarding: boolean }>({
+      query: (body) => ({
+        url: `/api/dao/update/onboarding`,
+        method: 'POST',
+        body,
+      }),
+    }),
     getLatestDaoForMember: builder.query<getLatestDaoForMemberResponse, string>({
       query: (memberId) => `/api/dao/getlastestdao/${memberId}`,
     }),
@@ -100,4 +107,5 @@ export const {
   useNotionAuthMutation,
   useSnapshotAuthMutation,
   useGithubOrgMutation,
+  useOnboardingUpdateAdminMutation,
 } = loginApi;

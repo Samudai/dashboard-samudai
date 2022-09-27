@@ -28,6 +28,7 @@ const initialState: SignUpState = {
   behance: '',
   dribbble: '',
   mirror: '',
+  department: [],
 };
 
 const SignUp: React.FC = () => {

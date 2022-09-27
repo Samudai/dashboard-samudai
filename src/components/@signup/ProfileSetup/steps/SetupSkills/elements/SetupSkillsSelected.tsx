@@ -13,14 +13,14 @@ const SetupSkillsSelected: React.FC<SetupSkillsSelectedType> = ({
   return (
     <div className="setup-skills__skills-selected">
       <ul className="setup-skills__skills-list">
-        {/* {getSkillsByName(skills).map((skill) => (
-          <UserSkill 
+        {skills.map((skill) => (
+          <UserSkill
             skill={skill}
             className="setup-skills__skills-item"
-            onClick={() => onRemoveSkill(skill.name)}
-            key={skill.name}
+            onClick={() => onRemoveSkill(skill)}
+            key={skill}
           />
-        ))} */}
+        ))}
       </ul>
     </div>
   );
