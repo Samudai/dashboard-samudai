@@ -11,6 +11,7 @@ import { useTypedDispatch } from 'hooks/useStore';
 import { ConnectList, ControlButton, ModalTitle } from '../elements';
 import { ConnectWalletProps } from '../types';
 import './ConnectWallet.scss';
+import { ceramicInit } from 'utils/ceramic/ceramic';
 
 const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal }) => {
   const dispatch = useTypedDispatch();
@@ -22,10 +23,11 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal }) => {
   const ConnectWalletHandler = async () => {
     try {
       const providerObj: ethers.providers.Web3Provider =
-        new ethers.providers.Web3Provider(window.ethereum);
+      new ethers.providers.Web3Provider(window.ethereum);
       const signer = providerObj.getSigner();
+      const ceramic = await ceramicInit(signer)
+      console.log(ceramic)
       const accounts = await signer.getAddress();
-      await signer.signMessage(accounts);
       const siwe = new Siwe(providerObj);
       const result = await siwe.walletSignIn(domain);
       console.log('provider:', providerObj);
