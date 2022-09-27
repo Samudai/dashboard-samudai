@@ -3,6 +3,7 @@ import { NavLink } from 'react-router-dom';
 import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { IProject } from 'types/Project';
+import { getProjectByMemberIdQRequest } from 'store/services/projects/model';
 import usePopup from 'hooks/usePopup';
 import ProjectCreate from 'components/@popups/ProjectCreate/ProjectCreate';
 import ProjectImport from 'components/@popups/ProjectImport/ProjectImport';
@@ -21,9 +22,10 @@ enum LayoutType {
 
 interface ProjectsProps {
   projects: ProjectResponse[];
+  fetch1: (arg0: getProjectByMemberIdQRequest) => void;
 }
 
-const Projects: React.FC<ProjectsProps> = ({ projects }) => {
+const Projects: React.FC<ProjectsProps> = ({ projects, fetch1 }) => {
   const projectImport = usePopup();
   const projectCreate = usePopup();
   const [cardLayout, setCardLayout] = useState<LayoutType>(LayoutType.BLOCKS);
@@ -100,7 +102,7 @@ const Projects: React.FC<ProjectsProps> = ({ projects }) => {
         <ProjectImport />
       </PopupBox>
       <PopupBox active={projectCreate.active} onClose={projectCreate.close}>
-        <ProjectCreate />
+        <ProjectCreate fetch1={fetch1} onClose={projectCreate.close} />
       </PopupBox>
     </div>
   );

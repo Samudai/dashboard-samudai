@@ -4,6 +4,8 @@ import {
   LoginResponse,
   discordRequest,
   getLatestDaoForMemberResponse,
+  githubOrgRequest,
+  githubUserRequest,
   onBoardingUpdateResponse,
   onboardingUpdateRequest,
   uploadProfilePicRequest,
@@ -13,7 +15,7 @@ const jwt = localStorage.getItem('jwt');
 export const loginApi = createApi({
   reducerPath: 'loginApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: 'http://dev-gcn.samudai.xyz/',
+    baseUrl: 'https://dev-gcn.samudai.xyz/',
     prepareHeaders: (headers, { getState }) => {
       if (!!jwt) {
         headers.set('authorization', `Bearer ${jwt}`);
@@ -32,6 +34,34 @@ export const loginApi = createApi({
     discord: builder.mutation<any, discordRequest>({
       query: (body) => ({
         url: `/api/member/linkdiscord`,
+        method: 'POST',
+        body,
+      }),
+    }),
+    notionAuth: builder.mutation<any, githubUserRequest>({
+      query: (body) => ({
+        url: `/api/plugin/notion/auth`,
+        method: 'POST',
+        body,
+      }),
+    }),
+    snapshotAuth: builder.mutation<any, { daoId: string; snapshot: string }>({
+      query: (body) => ({
+        url: `/api/dao/add/snapshot`,
+        method: 'POST',
+        body,
+      }),
+    }),
+    githubUser: builder.mutation<any, githubUserRequest>({
+      query: (body) => ({
+        url: `/api/plugin/github/auth`,
+        method: 'POST',
+        body,
+      }),
+    }),
+    githubOrg: builder.mutation<any, githubOrgRequest>({
+      query: (body) => ({
+        url: `/api/plugin/githubapp/auth`,
         method: 'POST',
         body,
       }),
@@ -66,4 +96,8 @@ export const {
   useUploadProfilePicMutation,
   useGetLatestDaoForMemberQuery,
   useLazyGetLatestDaoForMemberQuery,
+  useGithubUserMutation,
+  useNotionAuthMutation,
+  useSnapshotAuthMutation,
+  useGithubOrgMutation,
 } = loginApi;

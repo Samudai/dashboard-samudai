@@ -46,6 +46,10 @@ const SignUp: React.FC = () => {
 
   useEffect(() => {
     localStorage.removeItem('discord');
+    localStorage.removeItem('notion');
+    localStorage.removeItem('github');
+    localStorage.removeItem('signUp');
+    localStorage.removeItem('jwt');
     dispatch(toggleSidebar(false));
     return () => {
       dispatch(toggleSidebar(true));

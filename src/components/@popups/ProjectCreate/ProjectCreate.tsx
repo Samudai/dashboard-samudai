@@ -6,9 +6,13 @@ import PopupTitle from '../components/PopupTitle/PopupTitle';
 import { ProjectEnums } from '@samudai_xyz/gateway-consumer-types';
 import dayjs from 'dayjs';
 import { IUser } from 'types/User';
-import { selectActiveDao } from 'store/features/common/slice';
+import { selectActiveDao, selectRoles } from 'store/features/common/slice';
 import { addSingleProject } from 'store/features/projects/projectSlice';
-import { useAddProjectsByMemberMutation } from 'store/services/projects/totalProjects';
+import { getProjectByMemberIdQRequest } from 'store/services/projects/model';
+import {
+  useAddProjectsByMemberMutation,
+  useGetProjectByMemberIdMutation,
+} from 'store/services/projects/totalProjects';
 import useInput from 'hooks/useInput';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import AddPeople from 'components/@popups/components/elements/AddPeople';
@@ -19,7 +23,10 @@ import TextArea from 'ui/@form/TextArea/TextArea';
 import CalendarIcon from 'ui/SVG/CalendarIcon';
 import styles from './ProjectCreate.module.scss';
 
-interface ProjectCreateProps {}
+interface ProjectCreateProps {
+  fetch1?: (arg0: getProjectByMemberIdQRequest) => void;
+  onClose?: () => void;
+}
 const departments = [
   { id: 'd7679fb2-c73f-4c76-b3cd-7b33e7f8c48b', name: 'tech' },
   { id: 'd607c3f0-543a-486e-9917-e06a3b145136', name: 'design' },
@@ -29,7 +36,7 @@ interface dep {
   name: string;
 }
 
-const ProjectCreate: React.FC<ProjectCreateProps> = () => {
+const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
   const [title, setTitle] = useInput('');
   const [deadline, setDeadline] = useState(dayjs().add(1, 'M'));
   const [bounty, setBounty] = useInput('');
@@ -41,8 +48,12 @@ const ProjectCreate: React.FC<ProjectCreateProps> = () => {
   const [leads, setLeads] = useState<IUser[]>([]);
   const dispatch = useTypedDispatch();
   const activeDAO = useTypedSelector(selectActiveDao);
+  const roles = useTypedSelector(selectRoles);
 
   const [addProjectApi] = useAddProjectsByMemberMutation();
+
+  const [getProjects, { data: getProjectsData, isSuccess }] =
+    useGetProjectByMemberIdMutation();
 
   const handleAddProject = () => {
     const localData = localStorage.getItem('signUp');
@@ -74,6 +85,28 @@ const ProjectCreate: React.FC<ProjectCreateProps> = () => {
       .then((res) => {
         console.log(res.data);
         dispatch(addSingleProject(res.data));
+        fetch1!({
+          member_id: member_id,
+          daos: [
+            {
+              dao_id: activeDAO,
+              roles,
+            },
+          ],
+        });
+        onClose?.();
+
+        // getProjects(
+        //{
+        //   member_id: member_id,
+        //   daos: [
+        //     {
+        //       dao_id: activeDAO,
+        //       roles,
+        //     },
+        //   ],
+        // }
+        //);
       })
       .catch((err) => {
         console.log(err);

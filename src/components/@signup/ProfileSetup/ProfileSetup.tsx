@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Navigate, useNavigate } from 'react-router-dom';
 import Modal from '../Modal/Modal';
 import BackButton from '../elements/BackButton/BackButton';
 import SetupOpensea from './steps/SetupOpensea/SetupOpensea';
@@ -6,10 +7,10 @@ import { changeProfilePicture, selectProfilePicture } from 'store/features/commo
 import { useOnboardingUpdateMutation } from 'store/services/Login/login';
 import { onboardingUpdateRequest } from 'store/services/Login/model';
 import { useTypedDispatch } from 'hooks/useStore';
+import { useTypedSelector } from 'hooks/useStore';
 import { ControlButton, ModalTitle } from '../elements';
 import { ProfileSetupProps } from '../types';
 import { SetupBiography, SetupImgName, SetupSkills, SetupSocials } from './steps';
-import { useTypedSelector } from 'hooks/useStore';
 import './ProfileSetup.scss';
 
 const step_titles2 = [
@@ -22,13 +23,13 @@ const step_titles = ['Profile Set-up', 'Add Portfolio Links'];
 
 const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModal }) => {
   const dispatch = useTypedDispatch();
+  const navigate = useNavigate();
   const [step, setStep] = useState<number>(1);
   const [openOpensea, setOpenOpensea] = useState<boolean>(false);
   const [onboardingUpdate] = useOnboardingUpdateMutation();
 
   const profile_picture = useTypedSelector(selectProfilePicture);
-  debugger;
-  console.log("ProfileSetup -> profile_picture", profile_picture)
+  console.log('ProfileSetup -> profile_picture', profile_picture);
   const localData = localStorage.getItem('signUp');
   const parsedData = JSON.parse(localData!);
   const account_type = parsedData.account_type;
@@ -77,7 +78,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
       const payload = {
         member: {
           member_id: member_id,
-          username: state.nickname,
+          username: state.nickname || discord.username,
           did: 'User did',
           open_for_opportunity: true,
           captain: false,
@@ -107,6 +108,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
           onNextModal?.();
         })
         .catch((err) => {
+          navigate('/signup');
           console.log(err);
         });
     } else if (step >= step_titles.length) {
@@ -146,7 +148,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
       const payload = {
         member: {
           member_id: member_id,
-          username: state.nickname,
+          username: state.nickname || discord.username,
           did: 'User did',
           open_for_opportunity: true,
           captain: false,
@@ -177,6 +179,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
           onNextModal?.();
         })
         .catch((err) => {
+          navigate('/signup');
           console.log(err);
         });
     } else {

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import { Project } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import clsx from 'clsx';
@@ -37,7 +37,7 @@ const TotalProjects = () => {
       },
     ],
   };
-  const [getProjects, { data: getProjectsData, isSuccess }] =
+  const [getProjects, { data: getProjectsData, isSuccess, isLoading }] =
     useGetProjectByMemberIdMutation();
   // if (isSuccess && getProjectsData) {
   //   setProjects(getProjectsData.data);
@@ -52,7 +52,7 @@ const TotalProjects = () => {
       console.log(e);
     }
   };
-  const fetchProjects1 = async () => {
+  const fetchProjects1 = useCallback(async () => {
     getProjects(payload)
       .unwrap()
       .then((res) => {
@@ -62,7 +62,7 @@ const TotalProjects = () => {
       .catch((err) => {
         console.error(err);
       });
-  };
+  }, []);
   // useEffect(() => {
   //   fetchProjects();
   // }, []);
@@ -89,7 +89,7 @@ const TotalProjects = () => {
             </div>
           </RouteHeader>
           {/* <Progress statistic={ProjectHelper.countStatusAll(projects)} /> */}
-          <Projects projects={projects1.slice(0, 6)} />
+          <Projects projects={projects1.slice(0, 6)} fetch1={fetchProjects1} />
           <Calendar projects={projects1} />
         </div>
       </div>

@@ -3,7 +3,14 @@ import Modal from '../Modal/Modal';
 import Discord from '../icons/Discord';
 import Github from '../icons/Github';
 import Notion from '../icons/Notion';
-import { useLazyGetLatestDaoForMemberQuery } from 'store/services/Login/login';
+import styles from 'root/components/@popups/ProjectCreate/ProjectCreate.module.scss';
+import {
+  useLazyGetLatestDaoForMemberQuery,
+  useSnapshotAuthMutation,
+} from 'store/services/Login/login';
+import useInput from 'hooks/useInput';
+import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
+import TextArea from 'ui/@form/TextArea/TextArea';
 import { ConnectList, ControlButton, ModalTitle } from '../elements';
 import { ConnectAppsProps } from '../types';
 import './ConnectApps.scss';
@@ -15,24 +22,63 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
   const [memberId, setMemberId] = useState<string>('');
   const [discordId, setDiscordId] = useState<string>('');
   const [discord1, setDiscord1] = useState<boolean>(false);
+  const [text, setText, trimText, cleartext] = useInput<HTMLTextAreaElement>('');
   const [skip, setSkip] = useState<boolean>(true);
   let timer: ReturnType<typeof setTimeout>;
   const [daoData] = useLazyGetLatestDaoForMemberQuery();
+  const [connected, setConnected] = useState<boolean>(false);
+  const [botsConnected, setBotsConnected] = useState<boolean>(false);
+  const [snapshot, setSnapshot] = useState<boolean>(false);
+  const [daoId, setDaoId] = useState<string>('');
+  const [snapshotAuth] = useSnapshotAuthMutation();
 
   const handleBot = () => {
-    daoData(memberId).then((res) => {
-      console.log('res:', res);
-      if (!!res?.data) {
-        clearTimeout(timer);
-        onNextModal?.();
-      } else {
-        timer = setTimeout(() => {
-          handleBot();
-        }, 10000);
-      }
-    });
+    daoData(memberId)
+      .unwrap()
+      .then((res) => {
+        console.log('res:', res.data);
+        if (!!res?.data) {
+          clearTimeout(timer);
+          setDaoId(res.data);
+          setBotsConnected(true);
+          // onNextModal?.();
+        } else {
+          timer = setTimeout(() => {
+            handleBot();
+          }, 3000);
+        }
+      });
   };
 
+  const handleNextAdmin = () => {
+    if (snapshot && !!text.trim()) {
+      try {
+        snapshotAuth({
+          daoId,
+          snapshot: text.trim(),
+        }).then((res) => {
+          console.log('res:', res);
+          onNextModal?.();
+        });
+      } catch (err) {
+        console.log(err);
+      }
+    } else {
+      onNextModal?.();
+    }
+  };
+  useEffect(() => {
+    function checkUserData() {
+      const localData = localStorage.getItem('discord');
+      if (!!localData) {
+        setConnected(localData === 'true');
+      }
+    }
+    window.addEventListener('storage', checkUserData);
+    return () => {
+      window.removeEventListener('storage', checkUserData);
+    };
+  }, []);
   useEffect(() => {
     function checkUserData() {
       let localData = localStorage.getItem('signUp');
@@ -65,15 +111,78 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
             window.open(process.env.REACT_APP_DISCORD_OAUTH2_LINK);
           }}
         />
-        <ConnectList.Item title="Github" icon={<Github />} onClick={() => null} />
-        <ConnectList.Item title="Notion" icon={<Notion />} onClick={() => null} />
+        {connected && ((botsConnected && id === 'admin') || id !== 'admin') && (
+          <>
+            <ConnectList.Item
+              title="Github"
+              icon={<Github />}
+              onClick={() => {
+                window.open(process.env.REACT_APP_GITHUB_CONTRIBUTOR);
+              }}
+            />
+            <ConnectList.Item
+              title="Notion"
+              icon={<Notion />}
+              onClick={() => {
+                window.open(process.env.REACT_APP_NOTION_AUTH);
+              }}
+            />
+            {id === 'admin' && (
+              <>
+                {!snapshot ? (
+                  <ConnectList.Item
+                    title="SnapShot"
+                    icon={<Notion />}
+                    onClick={() => {
+                      setSnapshot(true);
+                    }}
+                  />
+                ) : (
+                  <ul className={styles.row}>
+                    <div
+                      style={{
+                        width: '100%',
+                        overflowY: 'scroll',
+                        position: 'relative',
+                      }}
+                    >
+                      <button
+                        style={{
+                          position: 'absolute',
+                          top: '28px',
+                          right: '3px',
+                          color: 'wheat',
+                          width: '60px',
+                        }}
+                        onClick={() => setSnapshot(false)}
+                      >
+                        Cancel
+                      </button>
+                      <TextArea
+                        placeholder="Type text..."
+                        className={styles.textarea}
+                        value={text}
+                        onChange={setText}
+                      />
+                    </div>
+                  </ul>
+                )}
+              </>
+            )}
+          </>
+        )}
       </ConnectList>
       {id !== 'admin' && !!discordId && (
         <div className="modal-controls connect-apps__controls">
           <ControlButton title="Next" onClick={onNextModal} />
         </div>
       )}
-      {id === 'admin' && !!discordId && (
+      {id === 'admin' && !!discordId && !!daoId && (
+        <div className="modal-controls connect-apps__controls">
+          <ControlButton title="Next" onClick={handleNextAdmin} />
+        </div>
+      )}
+      {id === 'admin' && !!discordId && !daoId && (
         <div className="modal-controls connect-apps__controls">
           <ControlButton
             title="Connect Discord Bots"

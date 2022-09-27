@@ -37,7 +37,12 @@ export interface getProjectByIdResponse {
 }
 
 export interface getTasksByProjectIdResponse {
-  data?: Task[];
+  data?: TaskResponse[];
+  message: string;
+  error?: string;
+}
+export interface getTaskByTaskIdResponse {
+  data?: TaskResponse;
   message: string;
   error?: string;
 }
@@ -60,4 +65,13 @@ export interface createTaskResponse {
     task_id: string;
   };
   error?: string;
+}
+
+export interface addCommentRequest {
+  comment: {
+    link_id: string;
+    body: string;
+    author: string;
+    type: 'task' | 'project';
+  };
 }

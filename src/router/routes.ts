@@ -17,6 +17,9 @@ enum routes {
   discovery = '/discovery',
   discord = '/discord',
   bots = '/bot',
+  githubUser = '/githubuser',
+  githubOrg = '/githuborg',
+  notion = '/notion',
 }
 
 export default routes;
