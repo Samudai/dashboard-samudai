@@ -40,6 +40,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
         if (!!res?.data) {
           clearTimeout(timer);
           setDaoId(res.data);
+          localStorage.setItem('daoId', res.data);
           setBotsConnected(true);
           // onNextModal?.();
         } else {
@@ -113,6 +114,11 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
         />
         {connected && ((botsConnected && id === 'admin') || id !== 'admin') && (
           <>
+            <ConnectList.Item
+              title="Google Calendar"
+              icon={<Github />}
+              onClick={() => {}}
+            />
             <ConnectList.Item
               title="Github"
               icon={<Github />}

@@ -16,6 +16,7 @@ export interface SignUpState {
   behance: string;
   dribbble: string;
   mirror: string;
+  department: string[];
 }
 
 export interface SignUpStateGetSet {
