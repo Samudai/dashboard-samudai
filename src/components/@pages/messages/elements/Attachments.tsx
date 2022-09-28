@@ -11,7 +11,7 @@ import { filterFiles, getFileIcon } from 'components/chat/utils/files';
 import NavButton from 'ui/@buttons/NavButton/NavButton';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Search from 'ui/@form/Input/Input';
-import File from 'ui/File/File';
+import Attachment from 'ui/Attachment/Attachment';
 import ChatIcon from 'ui/SVG/ChatIcon';
 import Magnifier from 'ui/SVG/Magnifier';
 import TrashIcon from 'ui/SVG/TrashIcon';
@@ -95,7 +95,7 @@ const Attachments: React.FC<AttachmentsProps> = ({ onClickBack }) => {
               <Swiper {...sliderSettings} className={styles.swiper}>
                 {images.map((file) => (
                   <SwiperSlide key={file.id} className={styles.swiperSlide}>
-                    <File name={file.name} url={file.url} />
+                    <Attachment name={file.name} url={file.url} />
                   </SwiperSlide>
                 ))}
               </Swiper>

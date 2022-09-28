@@ -37,11 +37,11 @@ const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
                 <Notification />
               </div>
             </NavLink>
-            <button className={styles.controlBtn}>
+            <NavLink to="/settings" className={styles.controlBtn}>
               <div className={styles.controlBtnWrap}>
                 <Settings />
               </div>
-            </button>
+            </NavLink>
           </div>
           <div className={styles.user}>
             <NavLink to={routes.profile.replace(':id', 'me')} className={styles.userImg}>

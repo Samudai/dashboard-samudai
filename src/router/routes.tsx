@@ -1,8 +1,10 @@
 import React from 'react';
 import { Navigate } from 'react-router-dom';
+import { settingRoutes } from './routes/settings';
+import { redirectRoutes } from './routes/redirects';
 import { IRoute } from './types';
 
-export const router: IRoute[] = [
+const router: IRoute[] = [
   {
     path: '/login',
     component: React.lazy(() => import('pages/Login/Login')),
@@ -156,13 +158,12 @@ export const router: IRoute[] = [
     access: [],
     children: [],
   },
-  {
-    path: '*',
-    component: () => <Navigate replace to="/profile/me" />,
-    sidebar: true,
-    access: [],
-  },
 ];
+
+router.push(
+  ...settingRoutes,
+  ...redirectRoutes
+);
 
 enum routes {
   login = '/login',
@@ -182,5 +183,9 @@ enum routes {
   notifications = '/notifications',
   discovery = '/discovery',
 }
+
+export {
+  router
+};
 
 export default routes;

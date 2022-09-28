@@ -1,15 +1,15 @@
 import clsx from 'clsx';
 import { cutText } from 'utils/format';
 import { FileHelper } from 'utils/helpers/FileHelper';
-import styles from './File.module.scss';
+import styles from './styles/Attachment.module.scss';
 
-interface FileProps {
+interface AttachmentProps {
   className?: string;
   name: string;
   url: string;
 }
 
-const File: React.FC<FileProps> = ({ name, url, className }) => {
+const Attachment: React.FC<AttachmentProps> = ({ name, url, className }) => {
   const fileName = FileHelper.getOnlyFileName(name);
   const fileExt = FileHelper.getFileExt(name);
   const isImage = fileExt && FileHelper.extensions.image.includes(fileExt);
@@ -32,4 +32,4 @@ const File: React.FC<FileProps> = ({ name, url, className }) => {
   );
 };
 
-export default File;
+export default Attachment;

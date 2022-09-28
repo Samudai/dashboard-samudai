@@ -7,9 +7,10 @@ interface JobHeadProps {
   tabs: string[];
   tabActive: string;
   changeTab: (tab: string) => void;
+  createPost?: () => void;
 }
 
-const JobHead: React.FC<JobHeadProps> = ({ tabs, tabActive, changeTab }) => {
+const JobHead: React.FC<JobHeadProps> = ({ tabs, tabActive, changeTab, createPost }) => {
   return (
     <div className={styles.head}>
       <TabNavigation className={styles.tab}>
@@ -27,7 +28,7 @@ const JobHead: React.FC<JobHeadProps> = ({ tabs, tabActive, changeTab }) => {
         <Button color="green" className={styles.headViewBtn}>
           <span>View Applicants</span>
         </Button>
-        <Button color="orange" className={styles.headPostBtn}>
+        <Button color="orange" className={styles.headPostBtn} onClick={createPost}>
           <PlusIcon />
           <span>Post New</span>
         </Button>

@@ -16,13 +16,23 @@ type JobItemProps =
       payoutAmount: number;
       payoutCurrency: string;
       saved: boolean;
-      onSave: () => void;
       openTo: JobRole[];
+      onSave?: () => void;
+      onDetail?: () => void;
     };
 
 const TAGS_MAX = 2;
 
 const JobItem: React.FC<JobItemProps> = (props) => {
+  const handleClickItem = (ev: React.MouseEvent<HTMLLIElement>) => {
+    let target = ev.target as HTMLLIElement;
+    if(!target.closest("button")) {
+      if(!props.placeholder && props.onDetail) {
+        props.onDetail();
+      }
+    }
+  };
+
   return props.placeholder ? (
     <li className={clsx(styles.root, styles.placeholder)}>
       <div data-col className={styles.colTitle} data-col-title="Jobs"></div>
@@ -34,7 +44,7 @@ const JobItem: React.FC<JobItemProps> = (props) => {
       <div data-col className={styles.colСontrols} data-col-title=""></div>
     </li>
   ) : (
-    <li className={styles.root}>
+    <li className={styles.root} onClick={handleClickItem}>
       <div data-col className={styles.colTitle}>
         <p className={styles.title}>{props.title}</p>
       </div>
@@ -71,7 +81,10 @@ const JobItem: React.FC<JobItemProps> = (props) => {
         </p>
       </div>
       <div data-col className={styles.colСontrols}>
-        <button className={clsx(styles.saveBtn, props.saved && styles.saveBtnActive)} onClick={props.onSave}>
+        <button
+          className={clsx(styles.saveBtn, props.saved && styles.saveBtnActive)}
+          onClick={props.onSave}
+        >
           <ArchiveIcon />
         </button>
       </div>

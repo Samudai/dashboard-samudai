@@ -3,7 +3,7 @@ import { Swiper, SwiperProps, SwiperSlide } from 'swiper/react';
 import { attachments } from 'components/@pages/messages/temp_data';
 import NavButton from 'ui/@buttons/NavButton/NavButton';
 import FileInput from 'ui/@form/FileInput/FileInput';
-import File from 'ui/File/File';
+import Attachment from 'ui/Attachment/Attachment';
 import styles from '../styles/TaskAttachments.module.scss';
 
 interface TaskAttachmentsProps {}
@@ -40,7 +40,7 @@ const TaskAttachments: React.FC<TaskAttachmentsProps> = (props) => {
             <Swiper {...settings} className={styles.swiper}>
               {attachments.map((file) => (
                 <SwiperSlide className={styles.item}>
-                  <File key={file.id} name={file.name} url={file.url} />
+                  <Attachment key={file.id} name={file.name} url={file.url} />
                 </SwiperSlide>
               ))}
             </Swiper>

@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import { selectUserData } from 'store/features/user/slice';
 import { useTypedSelector } from 'hooks/useStore';
-import SocialIcons from 'ui/SVG/socials';
+import * as SocialIcons from 'ui/SVG/socials';
 import SocialsItem from './SocialsItem';
 import './Socials.scss';
 

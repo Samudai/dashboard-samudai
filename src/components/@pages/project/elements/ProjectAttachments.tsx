@@ -2,7 +2,7 @@ import { Navigation } from 'swiper';
 import { SwiperProps } from 'swiper/react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { IProject } from 'utils/types/Project';
-import File from 'ui/File/File';
+import Attachment from 'ui/Attachment/Attachment';
 import NavButton from 'ui/@buttons/NavButton/NavButton';
 import AttachmentIcon from 'ui/SVG/AttachmentIcon';
 import { ProjectHelper } from 'utils/helpers/ProjectHelper';
@@ -52,7 +52,7 @@ const ProjectAttachments: React.FC<ProjectAttachmentsProps> = ({ project }) => {
               <Swiper {...sliderSettings} className={styles.filesSwiper}>
                 {files.map((file, id) => (
                   <SwiperSlide className={styles.filesSwiperItem}>
-                    <File
+                    <Attachment
                       className={styles.filesSwiperFile}
                       name={file}
                       url={file}

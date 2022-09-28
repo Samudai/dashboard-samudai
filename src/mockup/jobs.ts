@@ -4,7 +4,7 @@ import { JobRole, JobStatus, JobType, JobVisibility, Opportunity } from 'utils/t
 import { mockup_users } from 'root/mockup/users';
 import { getRandomArrayElement, getRandomArrayLength, getRandomInt } from './utils';
 
-export const mockup_jobs: Opportunity[] = Array.from({ length: 20 }).map((_, id) => ({
+export const mockup_jobs: Opportunity[] = Array.from({ length: 30 }).map((_, id) => ({
   dao_id: '',
   job_id: (id + 1).toString(),
   type: getRandomArrayElement(Object.values(JobType)),
@@ -39,6 +39,7 @@ export const mockup_jobs: Opportunity[] = Array.from({ length: 20 }).map((_, id)
   format: getRandomArrayElement(Object.values(JobFormat)),
   contacts: getRandomArrayLength(1, 4).map((_, id) => mockup_users[id]),
   department: getRandomArrayElement(['Development', 'Managment', 'Design']),
+  winners_amount: getRandomInt(1, 10),
   updated_at: '2022-09-2022',
   created_at: '2022-09-2022',
 }));

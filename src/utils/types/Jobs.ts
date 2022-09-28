@@ -26,6 +26,7 @@ export interface Opportunity {
   payout_amount: number;
   payout_currency: string;
   // New
+  winners_amount?: number;
   associated_project?: IProject;
   department: string;
   experience: number; // Month count
@@ -54,8 +55,9 @@ export enum JobStatus {
 }
 
 export enum JobType {
-  PROJECT = "Project",
-  TASK = "Task"
+  PROJECT = "project",
+  TASK = "task",
+  BOUNTY = "bounty"
 }
 
 export enum JobVisibility {

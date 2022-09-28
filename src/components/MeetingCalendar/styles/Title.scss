@@ -9,6 +9,7 @@ $colors: $clr-green, $clr-yellow, $clr-blue, $clr-orange, $clr-green, $clr-laven
   z-index: 10;
   background: inherit;
   width: fit-content;
+  background: $clr-black-main;
 
   .meeting-calendar__cell {
     padding: 0 9px;

@@ -1,5 +1,5 @@
 import { ProjectFile } from '@samudai_xyz/gateway-consumer-types/dist/types';
-import File from 'ui/File/File';
+import Attachment from 'ui/Attachment/Attachment';
 import styles from '../styles/TeamFiles.module.scss';
 
 interface TeamFilesProps {
@@ -12,7 +12,7 @@ const TeamFiles: React.FC<TeamFilesProps> = ({ files }) => {
       <ul className={styles.list}>
         {files.map(file => (
           <li className={styles.item} key={file.project_file_id}>
-            <File name={file.name} url={file.url} />
+            <Attachment name={file.name} url={file.url} />
           </li>
         ))}
       </ul>

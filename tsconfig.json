@@ -1,7 +1,6 @@
 {
   "compilerOptions": {
     "target": "es5",
-    "plugins": [{ "name": "typescript-plugin-css-modules" }],
     "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "skipLibCheck": true,
@@ -30,8 +29,5 @@
       "utils/*": ["utils/*"],
       "root/*": ["./*"]
     }
-  },
-  "exclude": [
-    "./src/components/@deprecated"
-  ]
+  }
 }
