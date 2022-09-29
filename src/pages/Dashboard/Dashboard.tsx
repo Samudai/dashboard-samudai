@@ -5,6 +5,10 @@ import { createLayout, replaceWidgets } from 'data/view/utils';
 import { IWidget } from 'types/DAO';
 import { selectActiveDao } from 'store/features/common/slice';
 import { selectDaoViewActive, updateLayoutView } from 'store/features/dao/slice';
+import {
+  useLazyGetDashboardIdQuery,
+  useUpdateDashboardMutation,
+} from 'store/services/Dashboard/dashboard';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import AdminWidget from 'components/@pages/dashboard/elements/AdminWidget';
 import Header from 'components/Header/Header';
@@ -15,11 +19,39 @@ import './Dashboard.scss';
 
 const Dao = () => {
   const activeDao = useTypedSelector(selectActiveDao);
-  useEffect(() => {}, [activeDao]);
-
-  const [isDraggable, setDraggable] = useState<boolean>(false);
+  const [getDashboard] = useLazyGetDashboardIdQuery();
+  const [updateDashboard] = useUpdateDashboardMutation();
   const [currentWidget, setCurrentWidget] = useState<IWidget | null>(null);
   const { id, widgets } = useTypedSelector(selectDaoViewActive);
+
+  useEffect(() => {
+    getDashboard(activeDao)
+      .unwrap()
+      .then((res) => {
+        dispatch(
+          updateLayoutView({
+            viewId: 1,
+            widgets: res.data?.dashboards[0].widgets || [],
+          })
+        );
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  }, []);
+
+  useEffect(() => {
+    updateDashboard({ widgets: widgets })
+      .unwrap()
+      .then((res) => {
+        console.log(res);
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  }, [widgets]);
+
+  const [isDraggable, setDraggable] = useState<boolean>(false);
   const dispatch = useTypedDispatch();
 
   const onReplaceWidgets = (w1: IWidget, w2: IWidget) => {

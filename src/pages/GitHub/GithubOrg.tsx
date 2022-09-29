@@ -4,7 +4,7 @@ import { useGithubOrgMutation } from 'store/services/Login/login';
 
 const GithubOrg = () => {
   const [searchParams] = useSearchParams();
-  alert();
+
   const code = searchParams.get('code');
   const installationId = searchParams.get('installation_id');
   const setupAction = searchParams.get('setup_action');
@@ -13,7 +13,7 @@ const GithubOrg = () => {
   const localData = localStorage.getItem('signUp');
   const storedData = !!localData ? JSON.parse(localData) : null;
   const member_id = storedData?.member_id;
-  alert();
+
   useEffect(() => {
     gitHubUser({
       code: code || '',
@@ -24,7 +24,6 @@ const GithubOrg = () => {
       state: state || '',
     })
       .then((res) => {
-        alert(JSON.stringify(res));
         console.log(res);
         localStorage.setItem('github', 'true');
         window.opener = null;
@@ -32,7 +31,6 @@ const GithubOrg = () => {
         window.close();
       })
       .catch((err) => {
-        alert(JSON.stringify(err));
         console.error(err);
       });
   }, []);

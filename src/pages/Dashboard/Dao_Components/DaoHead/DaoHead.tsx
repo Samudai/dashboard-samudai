@@ -28,18 +28,18 @@ const DaoHead: React.FC = () => {
 
   return (
     <RouteHeader className="page-dao__header" title="DAO1 Activity Dashboard">
-      <div className="page-dao__header-center">
+      {/* <div className="page-dao__header-center">
         <DaoView />
         <div className="page-dao-view__switch" onClick={onTogglePrivate}>
           <p>Private</p>
           <Switch active={is_private} />
         </div>
-      </div>
+      </div> */}
       <div className="page-dao__header-right">
-        <button className="page-dao-header-collaborate" onClick={disscussion.toggle}>
+        {/* <button className="page-dao-header-collaborate" onClick={disscussion.toggle}>
           <CollaborateIcon />
           <span>Request to Collaborate</span>
-        </button>
+        </button> */}
         <NavLink to={routes.payments} className="page-dao__header-payments">
           <WalletIcon />
         </NavLink>

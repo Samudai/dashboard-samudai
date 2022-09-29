@@ -3,9 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { useNotionAuthMutation } from 'store/services/Login/login';
 
 function GCal() {
-  alert();
   const [searchParams] = useSearchParams();
-  alert();
   const [notionAuth] = useNotionAuthMutation();
   const code = searchParams.get('code');
   const localData = localStorage.getItem('signUp');
