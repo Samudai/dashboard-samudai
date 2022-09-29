@@ -20,7 +20,7 @@ const Choose: React.FC<ChooseProps> = ({
   return (
     <div className={styles.root}>
       <Select className={styles.select} closeClickItem closeClickOuside>
-        <Select.Button className={styles.selectBtn} arrow>
+        <Select.Button className={styles.selectBtn}>
           <div className={styles.selectContent}>
             <div className={styles.selectIcon}>
               <img src={service.icon} alt="icon" />
@@ -28,7 +28,7 @@ const Choose: React.FC<ChooseProps> = ({
             <p className={styles.selectName}>{service.name}</p>
           </div>
         </Select.Button>
-        <Select.List className={styles.selectList}>
+        {/* <Select.List className={styles.selectList}>
           {services
             .filter((s) => s.name !== service.name)
             .map((service) => (
@@ -45,15 +45,15 @@ const Choose: React.FC<ChooseProps> = ({
                 </div>
               </Select.Item>
             ))}
-        </Select.List>
+        </Select.List> */}
       </Select>
-      <Input
+      {/* <Input
         title="Link"
         value={link}
         className={styles.input}
         placeholder="Type link here..."
         onChange={onChangeLink}
-      />
+      /> */}
     </div>
   );
 };

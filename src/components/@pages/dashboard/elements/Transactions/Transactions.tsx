@@ -1,22 +1,44 @@
 import { useEffect, useState } from 'react';
-import TransactionsSkeleton from './TransactionsSkeleton';
+import { GnosisFetch } from '@samudai_xyz/web3-sdk';
+import { GnosisTypes } from '@samudai_xyz/web3-sdk';
 import axios from 'axios';
+import { selectActiveDao, selectProvider } from 'store/features/common/slice';
+import { useLazyGetDefaultProviderQuery } from 'store/services/Dashboard/dashboard';
 import useRequest from 'hooks/useRequest';
-import TransactionsItem from './TransactionsItem';
-import '../../styles/Transactions.scss';
+import { useTypedSelector } from 'hooks/useStore';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
+import TransactionsItem from './TransactionsItem';
+import TransactionsSkeleton from './TransactionsSkeleton';
+import '../../styles/Transactions.scss';
 
 const Transactions: React.FC = () => {
   const [data, setData] = useState<any[]>([]);
-  const [fetchData, loading] = useRequest(async () => {
-    const { data } = await axios.get('/mockup/transactions.json');
-    setData(data);
-  });
+  // const [fetchData, loading] = useRequest(async () => {
+  //   const { data } = await axios.get('/mockup/transactions.json');
+  //   setData(data);
+  // });
+  const [loading, setLoading] = useState<boolean>(false);
+  const providerEth = useTypedSelector(selectProvider);
+  const activeDAO = useTypedSelector(selectActiveDao);
+  const [defaultProvider] = useLazyGetDefaultProviderQuery();
 
   useEffect(() => {
-    fetchData();
-  }, []);
+    const fun = async () => {
+      try {
+        const res = await defaultProvider(activeDAO).unwrap();
+        setLoading(true);
+        const gnosis = new GnosisFetch(res?.data?.address!, res?.data?.chain_id!);
+        const bal = await gnosis.getRecentTransactions();
+        // console.log(bal);
+        setData([...bal.results.slice(0, 5)]);
+        setLoading(false);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+    fun();
+  }, [activeDAO]);
 
   return (
     <Block className="transactions">

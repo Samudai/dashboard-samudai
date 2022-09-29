@@ -13,6 +13,7 @@ import {
   providerResponse,
   updatePaymentStatusRequest,
   updatePaymentStatusResponse,
+  updateProviderRequest,
 } from './model';
 
 const jwt = localStorage.getItem('jwt');
@@ -49,6 +50,29 @@ export const paymentsApi = createApi({
       }),
       invalidatesTags: ['Provider'],
     }),
+    changeDefault: builder.mutation<any, { daoId: string; providerId: number }>({
+      query: (body) => ({
+        url: `/api/provider/update/default`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Provider'],
+    }),
+    deleteProvider: builder.mutation<any, string>({
+      query: (id) => ({
+        url: `/api/provider/delete/${id}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['Provider'],
+    }),
+    updateProvider: builder.mutation<any, updateProviderRequest>({
+      query: (body) => ({
+        url: `/api/provider/update`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Provider'],
+    }),
     addPayments: builder.mutation<addPaymentsResponse, addPaymentsRequest>({
       query: (body) => ({
         url: `/api/payment/add`,
@@ -80,10 +104,14 @@ export const paymentsApi = createApi({
 
 export const {
   useGetProviderQuery,
+  useLazyGetProviderQuery,
   useGetChainListQuery,
   useAddProviderMutation,
   useGetPaymentByDaoQuery,
   useAddPaymentsMutation,
   useGetParcelBalanceMutation,
   useUpdatePaymentStatusMutation,
+  useChangeDefaultMutation,
+  useDeleteProviderMutation,
+  useUpdateProviderMutation,
 } = paymentsApi;

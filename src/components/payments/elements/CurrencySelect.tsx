@@ -25,7 +25,7 @@ const CurrencySelect: React.FC<CurrencySelectProps> = ({
           <p className={styles.name}>
             {active.currency}
             {!!active.currency
-              ? ` (${ethers.utils.formatEther(active.balance).toString().slice(0, 6)}) `
+              ? ` (${ethers.utils.formatEther(active?.balance).toString().slice(0, 6)}) `
               : ''}
           </p>
         </div>
@@ -38,7 +38,7 @@ const CurrencySelect: React.FC<CurrencySelectProps> = ({
             onClick={() => onClickCurrency(cur)}
           >
             <div className={styles.content}>
-              <p className={styles.name}>{cur.currency}</p>
+              <p className={styles.name}>{cur?.currency}</p>
             </div>
           </Select.Item>
         ))}

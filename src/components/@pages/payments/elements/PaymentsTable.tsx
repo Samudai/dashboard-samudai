@@ -16,9 +16,6 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({ data, className, upcoming
     <div className={clsx('payments-table', className)}>
       <div className="payments-table__row payments-table__row_title">
         <div className="payments-table__row-content">
-          <div className="payments-table__col payments-table__col_filter">
-            Filter similar
-          </div>
           <div className="payments-table__col payments-table__col_type">Type</div>
           <div className="payments-table__col payments-table__col_date">Date</div>
           <div className="payments-table__col payments-table__col_amount">Amount</div>

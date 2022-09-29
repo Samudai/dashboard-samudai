@@ -2,6 +2,7 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import {
   LoginRequest,
   LoginResponse,
+  departmentRequest,
   discordRequest,
   getLatestDaoForMemberResponse,
   githubOrgRequest,
@@ -66,6 +67,13 @@ export const loginApi = createApi({
         body,
       }),
     }),
+    createDepartment: builder.mutation<any, departmentRequest>({
+      query: (body) => ({
+        url: `/api/dao/department/create`,
+        method: 'POST',
+        body,
+      }),
+    }),
     uploadProfilePic: builder.mutation<{ message: string; data: string }, FormData>({
       query: (body) => ({
         url: `/api/member/uploadProfilePicture`,
@@ -93,6 +101,17 @@ export const loginApi = createApi({
     getLatestDaoForMember: builder.query<getLatestDaoForMemberResponse, string>({
       query: (memberId) => `/api/dao/getlastestdao/${memberId}`,
     }),
+    checkUserName: builder.query<
+      {
+        message: string;
+        data: {
+          exist: boolean;
+        };
+      },
+      string
+    >({
+      query: (name) => `/api/member/checkusername/${name}`,
+    }),
   }),
 });
 
@@ -108,4 +127,6 @@ export const {
   useSnapshotAuthMutation,
   useGithubOrgMutation,
   useOnboardingUpdateAdminMutation,
+  useLazyCheckUserNameQuery,
+  useCreateDepartmentMutation,
 } = loginApi;

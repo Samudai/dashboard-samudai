@@ -31,7 +31,8 @@ const DiscordTemp = React.lazy(() => import('pages/DiscordTemp/DiscordTemp'));
 const BotsTemp = React.lazy(() => import('pages/DiscordTemp/BotsTemp'));
 const GithubUser = React.lazy(() => import('pages/GitHub/GithubUser'));
 const GithubOrg = React.lazy(() => import('pages/GitHub/GithubOrg'));
-const Notion = React.lazy(() => import('components/@pages/Notion/Notion'));
+const Notion = React.lazy(() => import('pages/Notion/Notion'));
+const Gcal = React.lazy(() => import('pages/Gcal/Gcal'));
 
 const TemporaryRoute = ({ title }: { title?: string }) => (
   <span style={{ color: '#fff' }}>{title}</span>
@@ -61,6 +62,7 @@ const Routing = () => {
       <Route path={routes.githubUser} element={<GithubUser />} />
       <Route path={routes.notion} element={<Notion />} />
       <Route path={routes.githubOrg} element={<GithubOrg />} />
+      <Route path={routes.gcal} element={<Gcal />} />
       <Route path={routes.messages + '/*'} element={<Messages />}>
         <Route index element={<MessagesPersonal />} />
         <Route path="clans" element={<MessagesClans />} />

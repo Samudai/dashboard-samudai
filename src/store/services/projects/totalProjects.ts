@@ -1,15 +1,19 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { Project } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import {
+  IGetNotionProperties,
   addCommentRequest,
   addProjectsByMemberResponse,
   createTaskRequest,
   createTaskResponse,
+  getDepartmentByDaoIdResponse,
+  getNotionDatabaseResponse,
   getProjectByIdResponse,
   getProjectByMemberIdQRequest,
   getProjectByMemberIdResponse,
   getTaskByTaskIdResponse,
   getTasksByProjectIdResponse,
+  importNotionRequest,
 } from './model';
 
 const jwt = localStorage.getItem('jwt');
@@ -52,9 +56,16 @@ export const projectApi = createApi({
       query: (id) => `/api/project/${id}`,
       providesTags: ['Task'],
     }),
+    getProjectByLinkId: builder.query<getProjectByIdResponse, string>({
+      query: (id) => `/api/project/getall/${id}`,
+      providesTags: ['Task'],
+    }),
     getTasksByProjectId: builder.query<getTasksByProjectIdResponse, string>({
       query: (id) => `/api/task/alltask/${id}`,
       providesTags: ['Task'],
+    }),
+    getDepartmentByDaoId: builder.query<getDepartmentByDaoIdResponse, string>({
+      query: (id) => `/api/dao/department/get/${id}`,
     }),
     createTask: builder.mutation<createTaskResponse, createTaskRequest>({
       query: (body) => ({
@@ -64,6 +75,13 @@ export const projectApi = createApi({
       }),
       invalidatesTags: ['Task'],
     }),
+    importNotion: builder.mutation<any, importNotionRequest>({
+      query: (body) => ({
+        url: `/api/plugin/notion/importdatabase`,
+        method: 'POST',
+        body,
+      }),
+    }),
     addComments: builder.mutation<void, addCommentRequest>({
       query: (body) => ({
         url: `/api/comment/create`,
@@ -71,6 +89,25 @@ export const projectApi = createApi({
         body,
       }),
       invalidatesTags: ['Task', 'Project'],
+    }),
+    getNotionDatabase: builder.mutation<getNotionDatabaseResponse, { member_id: string }>(
+      {
+        query: (body) => ({
+          url: `/api/plugin/notion/getalldatabase`,
+          method: 'POST',
+          body,
+        }),
+      }
+    ),
+    getNotionProperties: builder.mutation<
+      IGetNotionProperties,
+      { member_id: string; database_id: string }
+    >({
+      query: (body) => ({
+        url: `/api/plugin/notion/getdatabaseproperties`,
+        method: 'POST',
+        body,
+      }),
     }),
     getTaskDetails: builder.query<getTaskByTaskIdResponse, string>({
       query: (id) => `/api/task/${id}`,
@@ -89,4 +126,9 @@ export const {
   useAddCommentsMutation,
   useGetTaskDetailsQuery,
   useLazyGetTaskDetailsQuery,
+  useGetNotionDatabaseMutation,
+  useGetNotionPropertiesMutation,
+  useLazyGetDepartmentByDaoIdQuery,
+  useImportNotionMutation,
+  useGetProjectByLinkIdQuery,
 } = projectApi;

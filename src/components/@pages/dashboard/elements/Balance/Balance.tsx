@@ -1,5 +1,10 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { GnosisFetch } from '@samudai_xyz/web3-sdk';
+import { GnosisTypes } from '@samudai_xyz/web3-sdk';
+import { ethers } from 'ethers';
+import { selectActiveDao, selectProvider } from 'store/features/common/slice';
 import { selectUserData } from 'store/features/user/slice';
+import { useLazyGetDefaultProviderQuery } from 'store/services/Dashboard/dashboard';
 import useRequest from 'hooks/useRequest';
 import { useTypedSelector } from 'hooks/useStore';
 import Block from 'components/Block/Block';
@@ -8,17 +13,30 @@ import TotalBalanceSkeleton from './BalanceSkeleton';
 import '../../styles/Balance.scss';
 
 const Balance: React.FC = (props = {}) => {
-  const user = useTypedSelector(selectUserData);
+  const [defaultProvider] = useLazyGetDefaultProviderQuery();
+  // const user = useTypedSelector(selectUserData);
   const [fetchData, loading] = useRequest(async function () {});
+  const providerEth = useTypedSelector(selectProvider);
+  const activeDAO = useTypedSelector(selectActiveDao);
 
-  const convertToUSD = (value: number) => {
-    if (isNaN(value)) return 0;
-    return value * 19330.2;
-  };
+  const [data, setData] = useState<string>('');
+  const [token, setToken] = useState<string>('');
+  const [fiatBalance, setFiatBalance] = useState<string>('');
 
   useEffect(() => {
-    fetchData();
-  }, []);
+    const fun = async () => {
+      const res = await defaultProvider(activeDAO).unwrap();
+      const gnosis = new GnosisFetch(res.data?.address!, res.data?.chain_id!);
+      const bal = await gnosis.getSafeBalance();
+      const balance = bal as GnosisTypes.SafeBalanceUsdResponse[];
+
+      setData(ethers.utils.formatEther(balance[0].balance).toString().slice(0, 6));
+      setToken(balance[0]?.token?.symbol || 'ETH');
+      setFiatBalance(balance[0].fiatBalance);
+      console.log('bal:');
+    };
+    fun();
+  }, [activeDAO]);
 
   return (
     <Block className="total-balance">
@@ -32,14 +50,10 @@ const Balance: React.FC = (props = {}) => {
           skeleton={<TotalBalanceSkeleton />}
         >
           <div className="total-balance__sum">
-            <h2 className="total-balance__sum-token">
-              {user && user.balance.btc.toFixed(8)}
-            </h2>
-            <h3 className="total-balance__sum-dollar">
-              ${user && convertToUSD(user.balance.btc).toFixed(2)}
-            </h3>
+            <h2 className="total-balance__sum-token">{!!data && data}</h2>
+            <h3 className="total-balance__sum-dollar">${!!fiatBalance && fiatBalance}</h3>
           </div>
-          <div className="total-balance__token">BTC</div>
+          <div className="total-balance__token">{token}</div>
         </Skeleton>
       </Block.Scrollable>
     </Block>

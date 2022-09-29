@@ -4,14 +4,41 @@ import dayjs from 'dayjs';
 import useRequest from 'hooks/useRequest';
 import Block from 'components/Block/Block';
 import MeetingCalendar from 'components/MeetingCalendar/MeetingCalendar';
+import { gcalGetEvents } from 'utils/calendar/googleCal';
 import '../styles/Calendar.scss';
 
 const Calendar: React.FC = () => {
+  const localData = localStorage.getItem('signUp');
+  const parsedData = !!localData && JSON.parse(localData);
+  const member_id = !!parsedData && parsedData.member_id;
   const [data, setData] = useState<any[]>([]);
   const [currentMonth, setCurrentMonth] = useState<dayjs.Dayjs>(dayjs());
   const [fetchData, loading] = useRequest(async function () {
-    const { data } = await axios.get('/mockup/calendar.json');
-    setData(data);
+    const data = await gcalGetEvents(
+      member_id,
+      new Date().toISOString(),
+      new Date(new Date().setDate(new Date().getDate() + 100)).toISOString()
+    );
+    const obj: any = {};
+    const output: { meetings: (string | null)[]; date: string }[] = [];
+    data?.items?.forEach((val: { start: { dateTime: string } }) => {
+      if (val.start.dateTime.slice(0, 10) in obj) {
+        output.forEach((item) => {
+          if (item.date === val.start.dateTime.slice(0, 10)) {
+            item.meetings.push(null);
+          }
+        });
+      } else {
+        obj[val.start.dateTime.slice(0, 10)] = 1;
+        output.push({
+          meetings: [null],
+          date: val.start.dateTime.slice(0, 10),
+        });
+      }
+    });
+
+    setData(output);
+    // console.log('calendar:', data);
   });
 
   const media = { '< 400': 'small' };

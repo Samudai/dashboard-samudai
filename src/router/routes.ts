@@ -20,6 +20,7 @@ enum routes {
   githubUser = '/githubuser',
   githubOrg = '/githuborg',
   notion = '/notion',
+  gcal = '/gcal',
 }
 
 export default routes;

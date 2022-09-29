@@ -99,3 +99,8 @@ export interface getLatestDaoForMemberResponse {
   data: null | string;
   message: string;
 }
+
+export interface departmentRequest {
+  daoId: string;
+  departments: string[];
+}

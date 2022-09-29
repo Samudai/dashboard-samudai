@@ -99,7 +99,7 @@ const Projects: React.FC<ProjectsProps> = ({ projects, fetch1 }) => {
         </ul>
       </div>
       <PopupBox active={projectImport.active} onClose={projectImport.close}>
-        <ProjectImport />
+        <ProjectImport onClose={projectImport.close} fetch1={fetch1} />
       </PopupBox>
       <PopupBox active={projectCreate.active} onClose={projectCreate.close}>
         <ProjectCreate fetch1={fetch1} onClose={projectCreate.close} />

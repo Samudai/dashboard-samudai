@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types/payment/types';
+import { Provider } from '@samudai_xyz/gateway-consumer-types';
 import { IPaymentProvider } from 'root/@types/Payments';
 import { mockup_providers } from 'root/mockup/payments';
 import { selectActiveDao } from 'store/features/common/slice';
@@ -10,10 +10,16 @@ import {
 import {
   useAddProviderMutation,
   useGetProviderQuery,
+  useUpdateProviderMutation,
+} from 'store/services/payments/payments';
+import {
+  useChangeDefaultMutation,
+  useDeleteProviderMutation,
 } from 'store/services/payments/payments';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import AddProvider from 'components/@popups/AddProvider/AddProvider';
+import ChangeAddress from 'components/@popups/AddProvider/ChangeAddress';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Button from 'ui/@buttons/Button/Button';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
@@ -23,13 +29,19 @@ import '../styles/PaymentsProviders.scss';
 const PaymentsProviders: React.FC = () => {
   const dispatch = useTypedDispatch();
   const addProvider = usePopup();
+  const changeAddress = usePopup();
+  const [changeDefault] = useChangeDefaultMutation();
+  const [updateId, setUpdateId] = useState<number>(0);
+
+  const [deleteProvider] = useDeleteProviderMutation();
   const providers = useTypedSelector(providerList);
   const activeDao = useTypedSelector(selectActiveDao);
   const [addProviderApi, { isSuccess }] = useAddProviderMutation();
   const mainProvider = (providers: Provider[]) =>
-    providers.filter((item) => item.default === true)[0];
+    providers.filter((item) => item.is_default === true)[0];
   const [main, setMain] = useState<Provider>({} as Provider);
   const [data, setData] = useState<Provider[]>([]);
+  const [is_default, setIs_default] = useState<boolean>(false);
 
   const handleAddProvider = (provider: {
     provider_type: string;
@@ -41,9 +53,16 @@ const PaymentsProviders: React.FC = () => {
       ...provider,
       dao_id: activeDao,
       created_by: 'cd40455c-ac28-4cca-9519-459c3e10ccd8',
-      default: providers.length === 0,
+      is_default: providers.length === 0,
     };
-    addProviderApi({ provider: payload }).unwrap();
+    addProviderApi({ provider: payload })
+      .unwrap()
+      .then((res) => {
+        console.log(res);
+      })
+      .catch((err) => {
+        console.log(err);
+      });
     // dispatch(providerList(res));
     // setData([...data, provider]);
   };
@@ -69,22 +88,51 @@ const PaymentsProviders: React.FC = () => {
                 <div className="payments-desk__icon">
                   <img src={'/img/providers/gnosis.svg'} alt="provider" />
                 </div>
-                <p className="payments-desk__name">{item.provider_type}</p>
+                <p className="payments-desk__name">{item.name}</p>
               </div>
+              <div>{item.address.slice(0, 4) + '...' + item.address.slice(63)}</div>
               <div className="payments-desk__settings">
                 <SettingsDropdown className="payments-desk__settings-dropdown">
                   <SettingsDropdown.Item className="payments-desk__settings-item">
                     <span>Make it the main</span>
-                    <Switch
-                      className="payments-desk__settings-switch"
-                      active={main?.id === item.id}
-                    />
+                    <div
+                      onClick={() => {
+                        changeDefault({
+                          providerId: item.id!,
+                          daoId: activeDao,
+                        });
+                      }}
+                    >
+                      <Switch
+                        className="payments-desk__settings-switch"
+                        active={main?.id === item.id}
+                      />
+                    </div>
                   </SettingsDropdown.Item>
                   <SettingsDropdown.Item className="payments-desk__settings-item">
-                    <span>Delete Provider</span>
+                    <span
+                      onClick={() =>
+                        deleteProvider(item.id!.toString())
+                          .unwrap()
+                          .then((res) => console.log(res))
+                          .catch((err) => console.error(err))
+                      }
+                      style={{ cursor: 'pointer' }}
+                    >
+                      Delete Provider
+                    </span>
                   </SettingsDropdown.Item>
                   <SettingsDropdown.Item className="payments-desk__settings-item">
-                    <span>Change address</span>
+                    <span
+                      style={{ cursor: 'pointer' }}
+                      onClick={() => {
+                        setIs_default(main?.id === item.id);
+                        setUpdateId(item.id!);
+                        changeAddress.open();
+                      }}
+                    >
+                      Change address
+                    </span>
                   </SettingsDropdown.Item>
                 </SettingsDropdown>
               </div>
@@ -94,6 +142,13 @@ const PaymentsProviders: React.FC = () => {
       </div>
       <PopupBox active={addProvider.active} onClose={addProvider.close}>
         <AddProvider onSubmit={handleAddProvider} onClose={addProvider.close} />
+      </PopupBox>
+      <PopupBox active={changeAddress.active} onClose={changeAddress.close}>
+        <ChangeAddress
+          onClose={changeAddress.close}
+          updateId={updateId}
+          is_default={is_default}
+        />
       </PopupBox>
     </React.Fragment>
   );

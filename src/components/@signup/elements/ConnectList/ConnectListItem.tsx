@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import clsx from 'clsx';
+import { selectGcal, selectSnapshot } from 'store/features/common/slice';
+import { useTypedSelector } from 'hooks/useStore';
 
 interface ConnectListItemProps {
   className?: string;
@@ -14,6 +16,22 @@ const ConnectListItem: React.FC<ConnectListItemProps> = ({
   className,
   onClick,
 }) => {
+  const gcal = useTypedSelector(selectGcal);
+  const snapshot = useTypedSelector(selectSnapshot);
+
+  useEffect(() => {
+    if (
+      title.toLocaleLowerCase() === 'google calendar' ||
+      title.toLocaleLowerCase() === 'snapshot'
+    ) {
+      if (gcal) {
+        setConnected(true);
+      } else if (snapshot) {
+        setConnected(true);
+      }
+    }
+  }, [gcal, snapshot]);
+
   useEffect(() => {
     function checkUserData() {
       const connectedApp = title.toLocaleLowerCase();

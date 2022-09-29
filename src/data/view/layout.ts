@@ -3,167 +3,184 @@ import { IWidget, WidgetList } from 'types/DAO';
 const layout: IWidget[] = [
   {
     id: WidgetList.Chart,
-    name: "DAO Stats",
+    name: 'DAO Stats',
     active: true,
     draggable: false,
     col_id: 0,
     row_id: 0,
     order: 0,
-    popup_id: 0
-  }, {
+    popup_id: 0,
+  },
+  {
     id: WidgetList.Calendar,
-    name: "Calendar",
+    name: 'Calendar',
     active: true,
     draggable: true,
     col_id: 0,
     row_id: 0,
     order: 1,
-    popup_id: 3
-  }, {
+    popup_id: 3,
+  },
+  {
     id: WidgetList.Proposals,
-    name: "Recent Proposals",
+    name: 'Recent Proposals',
     active: true,
     draggable: false,
     col_id: 0,
     row_id: 0,
     order: 2,
-    popup_id: 7
-  }, {
+    popup_id: 7,
+  },
+  {
     id: WidgetList.Blogs,
-    name: "Websites / Blogs",
+    name: 'Websites / Blogs',
     active: true,
     draggable: false,
     col_id: 0,
     row_id: 0,
     order: 3,
-    popup_id: 6
-  }, {
+    popup_id: 6,
+  },
+  {
     id: WidgetList.Projects,
-    name: "Projects",
+    name: 'Projects',
     active: true,
     draggable: true,
     col_id: 0,
     row_id: 0,
     order: 4,
-    popup_id: 5
-  }, {
+    popup_id: 5,
+  },
+  {
     id: WidgetList.ContributorProfiles,
-    name: "Profiles of Top Contributors",
+    name: 'Profiles of Top Contributors',
     active: true,
     draggable: false,
     col_id: 0,
     row_id: 0,
     order: 5,
-    popup_id: 10
-  }, {
+    popup_id: 10,
+  },
+  {
     id: WidgetList.AboutDao,
-    name: "About DAO",
+    name: 'About DAO',
     active: true,
     draggable: true,
     col_id: 1,
     row_id: 0,
     order: 0,
-    popup_id: 1
-  }, {
+    popup_id: 1,
+  },
+  {
     id: WidgetList.Reviews,
-    name: "Reviews",
+    name: 'Reviews',
     active: true,
     draggable: false,
     col_id: 1,
     row_id: 0,
     order: 1,
-    popup_id: 4
-  }, {
+    popup_id: 4,
+  },
+  {
     id: WidgetList.ExpectedEvents,
-    name: "Expected Events",
+    name: 'Expected Events',
     active: true,
     draggable: true,
     col_id: 1,
     row_id: 0,
     order: 2,
-    popup_id: 2
-  }, {
+    popup_id: 2,
+  },
+  {
     id: WidgetList.RecentActivity,
-    name: "Recent Activity",
+    name: 'Recent Activity',
     active: true,
     draggable: false,
     col_id: 1,
     row_id: 0,
     order: 3,
-    popup_id: 9
-  }, {
+    popup_id: 9,
+  },
+  {
     id: WidgetList.Twitter,
-    name: "Twitter",
+    name: 'Twitter',
     active: true,
     draggable: true,
     col_id: 1,
     row_id: 0,
     order: 4,
-    popup_id: 8
-  }, {
+    popup_id: 8,
+  },
+  {
     id: WidgetList.MonthlyPlan,
-    name: "Monthly Plan",
+    name: 'Monthly Plan',
     active: true,
     draggable: false,
     col_id: 1,
     row_id: 0,
     order: 5,
-    popup_id: 11
-  }, {
+    popup_id: 11,
+  },
+  {
     id: WidgetList.TotalBalance,
-    name: "Total Balance",
+    name: 'Total Balance',
     active: true,
     draggable: false,
     col_id: 0,
     row_id: 1,
     order: 0,
-    popup_id: 12
-  }, {
+    popup_id: 12,
+  },
+  {
     id: WidgetList.Tokens,
-    name: "Tokens",
+    name: 'Tokens',
     active: true,
     draggable: false,
     col_id: 0,
     row_id: 1,
     order: 1,
-    popup_id: 16
-  }, {
+    popup_id: 16,
+  },
+  {
     id: WidgetList.Transactions,
-    name: "Recent Transaction",
+    name: 'Recent Transaction',
     active: true,
     draggable: false,
     col_id: 1,
     row_id: 1,
     order: 0,
-    popup_id: 17
-  }, {
+    popup_id: 17,
+  },
+  {
     id: WidgetList.Portfolio,
-    name: "Portfolio",
+    name: 'Portfolio',
     active: true,
     draggable: false,
     col_id: 0,
     row_id: 2,
     order: 0,
-    popup_id: 13
-  }, {
+    popup_id: 13,
+  },
+  {
     id: WidgetList.Notifications,
-    name: "Notification Center",
+    name: 'Notification Center',
     active: true,
     draggable: false,
     col_id: 0,
     row_id: 2,
     order: 1,
-    popup_id: 14
-  }, {
+    popup_id: 14,
+  },
+  {
     id: WidgetList.Discussions,
-    name: "Discussions",
+    name: 'Discussions',
     active: true,
     draggable: false,
     col_id: 1,
     row_id: 2,
     order: 0,
-    popup_id: 15
-  }
+    popup_id: 15,
+  },
 ];
 
 export default layout;

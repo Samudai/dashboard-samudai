@@ -1,8 +1,8 @@
-export enum WidgetList{
+export enum WidgetList {
   AboutDao,
   ExpectedEvents,
   Calendar,
-  Reviews, 
+  Reviews,
   Projects,
   Twitter,
   RecentActivity,
@@ -16,8 +16,8 @@ export enum WidgetList{
   Chart,
   Proposals,
   Blogs,
-  Tokens
-};
+  Tokens,
+}
 
 export interface IWidget {
   id: WidgetList;
@@ -28,6 +28,7 @@ export interface IWidget {
   col_id: number;
   order: number;
   popup_id: number;
+  dashboard_widget_id?: number;
 }
 
 export interface IView {

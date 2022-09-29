@@ -7,6 +7,14 @@ export interface CommonSliceState {
   jwt: string;
   roles: string[];
   profilePicture: string;
+  gcal: boolean;
+  snapshot: boolean;
+  dropdown: any;
+  notionProject: {
+    department: string;
+    name: string;
+    database_id: string;
+  };
 }
 
 export const initialState: CommonSliceState = {
@@ -16,4 +24,12 @@ export const initialState: CommonSliceState = {
   jwt: '',
   roles: [],
   profilePicture: '',
+  gcal: false,
+  snapshot: false,
+  dropdown: [],
+  notionProject: {
+    department: '',
+    name: '',
+    database_id: '',
+  },
 };

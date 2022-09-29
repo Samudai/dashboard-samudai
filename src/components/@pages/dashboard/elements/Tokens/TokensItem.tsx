@@ -1,23 +1,35 @@
 import clsx from 'clsx';
+import { ethers } from 'ethers';
 
 const TokensItem: React.FC<any> = ({
-  idx,
   price,
   amount,
   total,
+  title,
+  tokenAddress,
+  fiatBalance,
+  balance,
+  token,
   active,
   className,
 }) => {
   return (
-    <li className={clsx('tokens-item', className, { active })} key={idx}>
+    <li className={clsx('tokens-item', className, { active })} key={tokenAddress}>
       <div className="tokens-item__col tokens-item__col_price">
-        <span>{price}</span>
+        <span>{!title ? token?.symbol || 'ETH' : 'Token'}</span>
       </div>
       <div className="tokens-item__col tokens-item__col_amount">
-        <span>{amount}</span>
+        <span>{!title ? !!fiatBalance && `${fiatBalance}$` : 'Value'}</span>
       </div>
       <div className="tokens-item__col tokens-item__col_total">
-        <span>{total}</span>
+        <span>
+          {!title
+            ? ethers.utils
+                .formatEther(balance || 0)
+                .toString()
+                .slice(0, 4) || ''
+            : 'Balance'}
+        </span>
       </div>
     </li>
   );

@@ -2,17 +2,22 @@ import { useState } from 'react';
 import Popup from '../components/Popup/Popup';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
 import Choose from './elements/Choose';
+import Done from './elements/Done';
+import DropDown from './elements/DropDown';
+import Import from './elements/Import';
+import { getProjectByMemberIdQRequest } from 'store/services/projects/model';
 import useInput from 'hooks/useInput';
 import Stepper from 'components/stepper/Stepper';
-import { services, Steps } from './utils';
-import styles from './ProjectImport.module.scss';
 import Button from 'ui/@buttons/Button/Button';
-import Import from './elements/Import';
-import Done from './elements/Done';
+import { Steps, services } from './utils';
+import styles from './ProjectImport.module.scss';
 
-interface ProjectImportProps {}
+interface ProjectImportProps {
+  onClose?: () => void;
+  fetch1?: (arg0: getProjectByMemberIdQRequest) => void;
+}
 
-const ProjectImport: React.FC<ProjectImportProps> = () => {
+const ProjectImport: React.FC<ProjectImportProps> = ({ onClose, fetch1 }) => {
   const [step, setStep] = useState<Steps>(Steps.CHOOSE);
   const [link, setLink] = useInput('');
   const [service, setService] = useState<typeof services[0]>(services[0]);
@@ -23,7 +28,9 @@ const ProjectImport: React.FC<ProjectImportProps> = () => {
         <PopupTitle
           icon={'/img/icons/import.png'}
           title={
-            <><strong>Import</strong> project from</>
+            <>
+              <strong>Import</strong> project from
+            </>
           }
         />
       )}
@@ -31,7 +38,9 @@ const ProjectImport: React.FC<ProjectImportProps> = () => {
         <PopupTitle
           icon={service.icon}
           title={
-            <><strong>Import</strong> project from {service.name}</>
+            <>
+              <strong>Import</strong> project from {service.name}
+            </>
           }
         />
       )}
@@ -41,7 +50,6 @@ const ProjectImport: React.FC<ProjectImportProps> = () => {
       </ul>
       <div className={styles.body}>
         <Stepper active={step}>
-
           <Stepper.Step step={Steps.CHOOSE}>
             <Choose
               link={link}
@@ -49,29 +57,25 @@ const ProjectImport: React.FC<ProjectImportProps> = () => {
               onChangeLink={setLink}
               onChangeService={setService}
             />
-            <Button 
-              color="orange" 
-              className={styles.btn} 
-              onClick={() => setStep(Steps.IMPORTING)}
+            <Button
+              color="orange"
+              className={styles.btn}
+              onClick={() => setStep(Steps.DONE)}
             >
-              <span>Import</span>
+              <span>Next</span>
             </Button>
           </Stepper.Step>
 
           <Stepper.Step step={Steps.IMPORTING}>
-            <Import 
-              link={link} 
-              service={service} 
-              setStep={setStep} 
-            />
+            <Import link={link} service={service} setStep={setStep} />
           </Stepper.Step>
 
           <Stepper.Step step={Steps.DONE}>
-            <Done 
-              setStep={setStep}
-            />
+            <Done setStep={setStep} />
           </Stepper.Step>
-
+          <Stepper.Step step={Steps.ORDER}>
+            <DropDown setStep={setStep} onClose={onClose} fetch1={fetch1} />
+          </Stepper.Step>
         </Stepper>
       </div>
     </Popup>

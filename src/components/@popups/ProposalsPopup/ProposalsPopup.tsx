@@ -18,10 +18,6 @@ const ProposalsPopup: React.FC<ProposalsPopupProps> = ({ data, active, onClose }
         <Block className="proposals-popup__block">
           <Block.Header className="proposals-popup__header">
             <Block.Title>Recent Proposals</Block.Title>
-            <Button className="proposals-popup__add">
-              <PlusIcon />
-              <span>Add new</span>
-            </Button>
           </Block.Header>
           <Block.Scrollable className="proposals-popup__content" component="ul">
             <li className="proposals-item proposals-item_title">

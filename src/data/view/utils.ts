@@ -11,8 +11,7 @@ export const sortWidgetByOrder = (widgets: IWidget[]) => {
   return widgets.slice().sort((a, b) => a.order - b.order);
 };
 
-export const sortByFirstIdx = ([a]: [number, ...any], [b]: [number, ...any]) =>
-  a - b;
+export const sortByFirstIdx = ([a]: [number, ...any], [b]: [number, ...any]) => a - b;
 
 export const createLayout = (widgets: IWidget[]) => {
   const rows = new Map<number, ColsMap>();
@@ -57,16 +56,14 @@ export const createLayout = (widgets: IWidget[]) => {
 };
 
 export const getPopupLayoutWidgets = (widgets: IWidget[]) => {
-  return widgets
+  const widget = widgets
     .filter((widget) => widget.popup_id !== -1)
     .sort((a, b) => a.popup_id - b.popup_id);
+  console.log('widget', widget);
+  return widget;
 };
 
-export const replaceWidgets = (
-  widgets: IWidget[],
-  w1: IWidget,
-  w2: IWidget
-) => {
+export const replaceWidgets = (widgets: IWidget[], w1: IWidget, w2: IWidget) => {
   let selected = Object.assign({}, w1);
   let dropped = Object.assign({}, w2);
   return widgets.slice().map((widget) => {

@@ -2,6 +2,7 @@ import { memo } from 'react';
 import { NavLink } from 'react-router-dom';
 import clsx from 'clsx';
 import routes from 'root/router/routes';
+import { selectProfilePicture } from 'store/features/common/slice';
 import { selectUserData } from 'store/features/user/slice';
 import { useTypedSelector } from 'hooks/useStore';
 import Notification from 'ui/SVG/Notification';
@@ -16,13 +17,13 @@ interface HeaderProps {
 
 const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
   const user = useTypedSelector(selectUserData);
-
+  const profilePicture = useTypedSelector(selectProfilePicture);
   return (
     <header className={clsx(styles.root, className)}>
       <div className={`container ${styles.container}`} data-role="header-container">
         <h2 className={styles.hello}>
           {hello
-            ? `Welcome, ${user ? user.fullname.split(" ")[0] : 'Guest'} 👋`
+            ? `Welcome, ${user ? user.fullname.split(' ')[0] : 'Guest'} 👋`
             : typeof title === 'function'
             ? title()
             : title}
@@ -45,7 +46,7 @@ const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
           </div>
           <div className={styles.user}>
             <NavLink to={routes.profile.replace(':id', 'me')} className={styles.userImg}>
-              {user && <img src={user.avatar} alt="avatar" />}
+              {user && <img src={profilePicture} alt="avatar" />}
             </NavLink>
           </div>
         </div>

@@ -1,34 +1,38 @@
 import clsx from 'clsx';
 import Progress from 'ui/Progress/Progress';
 
-const ProposalsItem = ({ idx, img, action, votesFor, votesAgainst, status }: any) => {
+const ProposalsItem = ({ id, title, choices, scores, state }: any) => {
+  const totalVotes = scores.reduce((acc: number, val: number) => acc + val, 0);
   return (
-    <li className="proposals-item" key={idx}>
+    <li className="proposals-item" key={id}>
       <div className="proposals-item__col proposals-item__col-info">
-        <p className="proposals-item__action">{action}</p>
+        <p className="proposals-item__action">{title}</p>
       </div>
       <div className="proposals-item__col proposals-item__col-progress">
-        <div className="proposals-item__progress proposals-item__progress_for">
-          <Progress
-            hideText
-            percent={(votesFor / (votesFor + votesAgainst || 1)) * 100}
-          />
-          <p>
-            <strong>{votesFor}</strong> votes for
-          </p>
-        </div>
-        <div className="proposals-item__progress proposals-item__progress_against">
-          <Progress
-            hideText
-            percent={(votesAgainst / (votesFor + votesAgainst || 1)) * 100}
-          />
-          <p>
-            <strong>{votesAgainst}</strong> votes against
-          </p>
-        </div>
+        {choices.length > 0 &&
+          choices.map((choice: string, i: number) => {
+            if (i > 2) return null;
+            return (
+              <>
+                <div className="proposals-item__progress proposals-item__progress_for">
+                  <Progress hideText percent={(scores[i] / totalVotes) * 100} />
+                  <p>
+                    <strong>Votes for {choice}</strong>
+                  </p>
+                </div>
+              </>
+            );
+          })}
       </div>
       <div className="proposals-item__col proposals-item__col-status">
-        <div className={clsx('proposals-item__status', status)}>{status}</div>
+        <div
+          className={clsx(
+            'proposals-item__status',
+            state === 'closed' ? 'pending' : 'active'
+          )}
+        >
+          {state}
+        </div>
       </div>
       {/* <div className="proposals-item__col proposals-item__col-controls">
         <button className="proposals-item__btn">

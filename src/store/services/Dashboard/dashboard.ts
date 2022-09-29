@@ -1,0 +1,69 @@
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { getDefaultProviderRequest, getBlogResponse, addReviewRequest } from './model';
+
+const jwt = localStorage.getItem('jwt');
+
+export const dashboardApi = createApi({
+  reducerPath: 'dashboardApi',
+  baseQuery: fetchBaseQuery({
+    baseUrl: 'https://dev-gcn.samudai.xyz/',
+    prepareHeaders: (headers, { getState }) => {
+      if (!!jwt) {
+        headers.set('authorization', `Bearer ${jwt}`);
+      }
+      return headers;
+    },
+  }),
+  tagTypes: ['tweets', 'blog', 'review'],
+  endpoints: (builder) => ({
+    getTweet: builder.query<any, string>({
+      query: (daoId) => `/api/twitter/get/featured/${daoId}`,
+      providesTags: ['tweets'],
+    }),
+    getDefaultProvider: builder.query<getDefaultProviderRequest, string>({
+      query: (daoId) => `/api/provider/get/default/${daoId}`,
+    }),
+    getBlog: builder.query<getBlogResponse, string>({
+      query: (daoId) => `/api/dao/blog/get/${daoId}`,
+      providesTags: ['blog'],
+    }),
+    addBlog: builder.mutation<any, { blog: { dao_id: string; link: string } }>({
+      query: (body) => ({
+        url: `/api/dao/blog/create`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['blog'],
+    }),
+    addTweet: builder.mutation<any, { linkId: string; tweetId: string }>({
+      query: (body) => ({
+        url: `/api/twitter/add/featured`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['tweets'],
+    }),
+    getReview: builder.query<any, string>({
+      query: (daoId) => `/api/dao/review/get/${daoId}`,
+      providesTags: ['review'],
+    }),
+    addReviews: builder.mutation<any, addReviewRequest>({
+      query: (body) => ({
+        url: `/api/dao/review/create`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['review'],
+    }),
+  }),
+});
+
+export const {
+  useGetTweetQuery,
+  useAddTweetMutation,
+  useLazyGetDefaultProviderQuery,
+  useAddBlogMutation,
+  useLazyGetBlogQuery,
+  useAddReviewsMutation,
+  useLazyGetReviewQuery,
+} = dashboardApi;

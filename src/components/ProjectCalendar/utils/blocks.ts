@@ -85,16 +85,6 @@ export function getBlocks(
 
     realCols = projectEnd.diff(projectStart, unit.diff);
     cols = Math.max(realCols, settings.minCols);
-    console.log({
-      projectStart,
-      projectEnd,
-      project,
-      nextRange,
-      prevRange,
-      monthsDuration,
-      realCols,
-      cols,
-    });
     blocks.push({
       projectStart,
       projectEnd,

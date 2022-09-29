@@ -16,6 +16,11 @@ export const selectJwt = (state: RootState) => state.commonReducer.jwt;
 export const selectRoles = (state: RootState) => state.commonReducer.roles;
 export const selectProfilePicture = (state: RootState) =>
   state.commonReducer.profilePicture;
+export const selectGcal = (state: RootState) => state.commonReducer.gcal;
+export const selectSnapshot = (state: RootState) => state.commonReducer.snapshot;
+export const selectDropdown = (state: RootState) => state.commonReducer.dropdown;
+export const selectNotionProject = (state: RootState) =>
+  state.commonReducer.notionProject;
 
 export const {
   changeActiveDao,
@@ -24,6 +29,10 @@ export const {
   changeJwt,
   changeRoles,
   changeProfilePicture,
+  changeGcal,
+  changeSnapshot,
+  changeDropdown,
+  changeNotionProject,
 } = commonSlice.actions;
 
 export default commonSlice.reducer;

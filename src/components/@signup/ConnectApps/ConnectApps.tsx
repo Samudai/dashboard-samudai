@@ -4,13 +4,15 @@ import Discord from '../icons/Discord';
 import Github from '../icons/Github';
 import Notion from '../icons/Notion';
 import styles from 'root/components/@popups/ProjectCreate/ProjectCreate.module.scss';
+import { changeSnapshot, selectSnapshot } from 'store/features/common/slice';
 import {
   useLazyGetLatestDaoForMemberQuery,
   useSnapshotAuthMutation,
 } from 'store/services/Login/login';
 import useInput from 'hooks/useInput';
-import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import TextArea from 'ui/@form/TextArea/TextArea';
+import { gcalInit } from 'utils/calendar/googleCal';
 import { ConnectList, ControlButton, ModalTitle } from '../elements';
 import { ConnectAppsProps } from '../types';
 import './ConnectApps.scss';
@@ -18,10 +20,11 @@ import './ConnectApps.scss';
 require('dotenv').config();
 
 const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
+  const dispatch = useTypedDispatch();
   const [id, setId] = useState<string>('');
   const [memberId, setMemberId] = useState<string>('');
   const [discordId, setDiscordId] = useState<string>('');
-  const [discord1, setDiscord1] = useState<boolean>(false);
+  const [submitBtn, setSubmitBtn] = useState<boolean>(false);
   const [text, setText, trimText, cleartext] = useInput<HTMLTextAreaElement>('');
   const [skip, setSkip] = useState<boolean>(true);
   let timer: ReturnType<typeof setTimeout>;
@@ -31,6 +34,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
   const [snapshot, setSnapshot] = useState<boolean>(false);
   const [daoId, setDaoId] = useState<string>('');
   const [snapshotAuth] = useSnapshotAuthMutation();
+  const snapshotBool = useTypedSelector(selectSnapshot);
 
   const handleBot = () => {
     daoData(memberId)
@@ -59,7 +63,8 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
           snapshot: text.trim(),
         }).then((res) => {
           console.log('res:', res);
-          onNextModal?.();
+          dispatch(changeSnapshot({ snapshot: true }));
+          setSnapshot(false);
         });
       } catch (err) {
         console.log(err);
@@ -117,7 +122,9 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
             <ConnectList.Item
               title="Google Calendar"
               icon={<Github />}
-              onClick={() => {}}
+              onClick={() => {
+                gcalInit(memberId);
+              }}
             />
             <ConnectList.Item
               title="Github"
@@ -160,9 +167,11 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
                           color: 'wheat',
                           width: '60px',
                         }}
-                        onClick={() => setSnapshot(false)}
+                        onClick={() => {
+                          text.length ? handleNextAdmin() : setSnapshot(false);
+                        }}
                       >
-                        Cancel
+                        {!text.length ? 'Cancel' : 'Submit'}
                       </button>
                       <TextArea
                         placeholder="Type text..."
@@ -185,7 +194,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
       )}
       {id === 'admin' && !!discordId && !!daoId && (
         <div className="modal-controls connect-apps__controls">
-          <ControlButton title="Next" onClick={handleNextAdmin} />
+          <ControlButton title="Next" onClick={onNextModal} />
         </div>
       )}
       {id === 'admin' && !!discordId && !daoId && (

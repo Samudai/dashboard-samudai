@@ -1,6 +1,8 @@
 import axios from 'axios';
 import { randomBytes } from 'ethers/lib/utils';
 import { gapi } from 'gapi-script';
+import { changeGcal } from 'store/features/common/slice';
+import store from 'store/store';
 
 export const gcalInit = async (memberId: string) => {
   try {
@@ -25,14 +27,15 @@ export const gcalInit = async (memberId: string) => {
         .then((res: any) => {
           console.log('Auth success');
           localStorage.setItem('googleToken', res.access_token);
-          axios.post(`${process.env.REACT_APP_}/api/plugin/gcal/auth`, {
+          axios.post(`https://dev-gcn.samudai.xyz/api/plugin/gcal/auth`, {
             member_id: memberId,
             access_token: res.access_token,
           });
         })
         .then((result: any) => {
           console.log(result);
-          return result;
+          store.dispatch(changeGcal({ gcal: true }));
+          return true;
         });
     });
   } catch (err) {
@@ -40,17 +43,21 @@ export const gcalInit = async (memberId: string) => {
   }
 };
 
-export const gcalGetEvents = async (member_id: string) => {
+export const gcalGetEvents = async (
+  member_id: string,
+  start_date?: string,
+  end_date?: string
+) => {
   try {
     const result = await axios.get(
-      `${process.env.REACT_APP_}/api/plugin/gcal/access/${member_id}`
+      `https://dev-gcn.samudai.xyz/api/plugin/gcal/get/access/${member_id}`
     );
     if (result.data) {
       const events = await axios.get(
-        `https://www.googleapis.com/calendar/v3/calendars/primary/events?key=AIzaSyAMBmD0Kp8aA3PyIAN2CESY7ciKAs_p3jA`,
+        `https://www.googleapis.com/calendar/v3/calendars/primary/events?key=AIzaSyAMBmD0Kp8aA3PyIAN2CESY7ciKAs_p3jA&timeMin=${start_date}&timeMax=${end_date}&singleEvents=true`,
         {
           headers: {
-            Authorization: `Bearer ${result.data.access_token}`,
+            Authorization: `Bearer ${result.data.data.access_token}`,
           },
         }
       );

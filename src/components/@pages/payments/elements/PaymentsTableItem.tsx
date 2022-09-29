@@ -81,9 +81,6 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
   return (
     <li className="payments-table__row">
       <div className="payments-table__row-content">
-        <div className="payments-table__col payments-table__col_filter">
-          <Checkbox active={true} value={1} />
-        </div>
         <div className="payments-table__col payments-table__col_type">
           <div className="payments-table__type">
             <div className="payments-table__type-icon">
@@ -104,7 +101,7 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
           <span>{Number(amount).toFixed(2)}</span>
         </div>
         <div className="payments-table__col payments-table__col_currency">
-          <span>{currency}</span>
+          <span>{currency || 'ETH'}</span>
         </div>
         <div className="payments-table__col payments-table__col_approved">
           <div className="payments-table__user">
@@ -119,16 +116,8 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
               style={{ cursor: pay === 'pay' || 'confirm' ? 'pointer' : '' }}
               onClick={handlePayOnClick}
             >
-              {upcoming ? pay : status}
+              {upcoming && payment_type === 'gnosis' ? 'pay' : status}
             </span>
-            <SettingsDropdown className="payments-table__settings">
-              <SettingsDropdown.Item className="payments-table__settings-item">
-                <span>Delete Payment</span>
-              </SettingsDropdown.Item>
-              <SettingsDropdown.Item className="payments-table__settings-item">
-                <span>Edit Payment</span>
-              </SettingsDropdown.Item>
-            </SettingsDropdown>
           </div>
         </div>
       </div>

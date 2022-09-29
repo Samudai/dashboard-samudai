@@ -36,6 +36,30 @@ const reducers = {
   ) => {
     state.profilePicture = payload.profilePicture;
   },
+  changeGcal: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ gcal: boolean }>
+  ) => {
+    state.gcal = payload.gcal;
+  },
+  changeSnapshot: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ snapshot: boolean }>
+  ) => {
+    state.snapshot = payload.snapshot;
+  },
+  changeDropdown: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ dropdown: any }>
+  ) => {
+    state.dropdown = payload.dropdown;
+  },
+  changeNotionProject: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ notionProject: any }>
+  ) => {
+    state.notionProject = payload.notionProject;
+  },
 };
 
 export default reducers;

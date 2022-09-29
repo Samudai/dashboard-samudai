@@ -39,7 +39,7 @@ export interface addProviderRequest {
     address: string;
     created_by: string;
     chain_id: number;
-    default: boolean;
+    is_default: boolean;
     name: string;
   };
 }
@@ -59,7 +59,7 @@ export interface addProviderResponse {
     created_at: string;
     updated_at: string | null;
     chain_id: number;
-    default: boolean;
+    is_default: boolean;
   };
 }
 
@@ -195,4 +195,14 @@ export interface updatePaymentStatusResponse {
     error: string;
   };
   data?: any;
+}
+
+export interface updateProviderRequest {
+  provider: {
+    id: number;
+    address: string;
+    updated_at: string;
+    chain_id: number;
+    is_default: boolean;
+  };
 }
