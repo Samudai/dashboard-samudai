@@ -1,5 +1,11 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { getDefaultProviderRequest, getBlogResponse, addReviewRequest } from './model';
+import {
+  addReviewRequest,
+  dashboardIdResponse,
+  getBlogResponse,
+  getDefaultProviderRequest,
+  updateDashBoardRequest,
+} from './model';
 
 const jwt = localStorage.getItem('jwt');
 
@@ -19,6 +25,16 @@ export const dashboardApi = createApi({
     getTweet: builder.query<any, string>({
       query: (daoId) => `/api/twitter/get/featured/${daoId}`,
       providesTags: ['tweets'],
+    }),
+    getDashboardId: builder.query<dashboardIdResponse, string>({
+      query: (daoId) => `/api/dashboard/list/${daoId}`,
+    }),
+    updateDashboard: builder.mutation<any, updateDashBoardRequest>({
+      query: (body) => ({
+        url: `/api/dashboard/widget/update`,
+        method: 'POST',
+        body,
+      }),
     }),
     getDefaultProvider: builder.query<getDefaultProviderRequest, string>({
       query: (daoId) => `/api/provider/get/default/${daoId}`,
@@ -66,4 +82,6 @@ export const {
   useLazyGetBlogQuery,
   useAddReviewsMutation,
   useLazyGetReviewQuery,
+  useLazyGetDashboardIdQuery,
+  useUpdateDashboardMutation,
 } = dashboardApi;

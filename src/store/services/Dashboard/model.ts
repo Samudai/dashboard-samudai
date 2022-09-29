@@ -1,3 +1,5 @@
+import { IWidget } from 'root/@types/DAO';
+
 export interface getDefaultProviderRequest {
   message: string;
   data?: defaultProviderData;
@@ -36,4 +38,26 @@ export interface addReviewRequest {
     content: string;
     rating: number;
   };
+}
+
+export interface dashboardIdResponse {
+  message: string;
+  error?: any;
+  data?: {
+    dashboards: {
+      dashboard_id: string;
+      dao_id: string;
+      dashboard_name: string;
+      description: string;
+      default: boolean;
+      visibility: string;
+      widgets: IWidget[];
+      created_at: string;
+      updated_at: string;
+    }[];
+  };
+}
+
+export interface updateDashBoardRequest {
+  widgets: IWidget[];
 }
