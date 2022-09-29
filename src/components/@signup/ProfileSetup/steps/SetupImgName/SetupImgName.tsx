@@ -1,8 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { BasicStepProps, ChangeNameType } from '../../../types';
 import clsx from 'clsx';
 import { changeProfilePicture } from 'store/features/common/slice';
-import { useUploadProfilePicMutation } from 'store/services/Login/login';
+import {
+  useLazyCheckUserNameQuery,
+  useUploadProfilePicMutation,
+} from 'store/services/Login/login';
 import { uploadProfilePicRequest } from 'store/services/Login/model';
 import { useTypedDispatch } from 'hooks/useStore';
 import Input from 'ui/@form/Input/Input';
@@ -19,7 +22,9 @@ const SetupImgName: React.FC<SetupImgNameProps> = ({
   onOpenOpensea,
 }) => {
   const dispatch = useTypedDispatch();
+  const [checkUserName] = useLazyCheckUserNameQuery();
   const [uploadProfilePic] = useUploadProfilePicMutation();
+  const [isValid, setIsValid] = useState<boolean>(false);
   const onChangeImageInput = (e: React.ChangeEvent<HTMLInputElement>) => {
     const img = e.target.files && e.target.files[0];
     if (img!.size > 1000000) return;
@@ -44,7 +49,12 @@ const SetupImgName: React.FC<SetupImgNameProps> = ({
   };
 
   const onChangeName: ChangeNameType = ({ target: { value } }) => {
-    setState((prev) => ({ ...prev, nickname: value }));
+    checkUserName(value)
+      .unwrap()
+      .then((res) => {
+        if (!res.data?.exist) setIsValid(true);
+      });
+    isValid && setState((prev) => ({ ...prev, nickname: value }));
   };
 
   return (
@@ -74,19 +84,21 @@ const SetupImgName: React.FC<SetupImgNameProps> = ({
           </label>
         </button>
         <p className="setup-img__upload-or">or</p>
-        { state.account_type === "contributor" && <button className="setup-img__upload-input" onClick={onOpenOpensea}>
-          <div className="setup-img__upload-block">
-            <div
-              className={clsx('setup-img__upload-img', {
-                active: typeof state.img === 'string',
-              })}
-            >
-              <GalleryIcon />
-              {typeof state.img === 'string' && <img src={state.img} alt="img" />}
+        {state.account_type === 'contributor' && (
+          <button className="setup-img__upload-input" onClick={onOpenOpensea}>
+            <div className="setup-img__upload-block">
+              <div
+                className={clsx('setup-img__upload-img', {
+                  active: typeof state.img === 'string',
+                })}
+              >
+                <GalleryIcon />
+                {typeof state.img === 'string' && <img src={state.img} alt="img" />}
+              </div>
+              <p className="setup-img__upload-text">Use NFT</p>
             </div>
-            <p className="setup-img__upload-text">Use NFT</p>
-          </div>
-        </button>}
+          </button>
+        )}
       </div>
       <h4 className="setup-img__title profile-setup__title">Add Alias</h4>
       <Input
@@ -95,6 +107,11 @@ const SetupImgName: React.FC<SetupImgNameProps> = ({
         placeholder="Enter your nickname"
         onChange={onChangeName}
       />
+      {!isValid && (
+        <h6 className="setup-img__title profile-setup__title">
+          Please enter a different nickname
+        </h6>
+      )}
     </React.Fragment>
   );
 };

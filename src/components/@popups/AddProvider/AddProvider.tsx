@@ -44,7 +44,6 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
   const [complete, setComplete] = useState<boolean>(false);
   const [address, setAddress, addressValue] = useInput('');
   const [name, setName, nameValue] = useInput('');
-  const [addDisable, setAddDisable] = useState<boolean>(true);
 
   const handleChangeProvider = (provider: IProviderList) => {
     setProvider(provider);

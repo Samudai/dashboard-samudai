@@ -12,41 +12,33 @@ import styles from '../../styles/popups/BlogsPopup.module.scss';
 import usePopup from 'hooks/usePopup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import BlogsAdd from 'components/@popups/BlogsAdd/BlogsAdd';
+import { blogData } from 'store/services/Dashboard/model';
 
-interface BlogsPopupProps {}
+interface BlogsPopupProps {
+  blogs: blogData[];
+  fetchData: () => void;
+  onClose1: () => void;
+}
 
-const BlogsPopup: React.FC<BlogsPopupProps> = () => {
+const BlogsPopup: React.FC<BlogsPopupProps> = ({ blogs, fetchData, onClose1 }) => {
   const blogsAdd = usePopup();
-  const [search, setSearch] = useInput('');
-  const [blogs, setBlogs] = useState<IBlog[]>([]);
-
-  useEffect(() => {
-    setBlogs(mockup_blogs);
-  }, []);
 
   return (
     <Popup className={styles.root}>
       <div className={styles.head}>
-        <h2 className={styles.headTitle}>Lasted Blogs</h2>
+        <h2 className={styles.headTitle}>Latest Blogs</h2>
         <Button color="orange" onClick={blogsAdd.open}>
           <PlusIcon />
           <span>Add Post</span>
         </Button>
       </div>
-      <Input
-        placeholder="Search Blogs"
-        className={styles.search}
-        value={search}
-        onChange={setSearch}
-        icon={<Magnifier className={styles.searchIcon} />}
-      />
       <ul className={styles.blogs}>
         {blogs.map((blog) => (
           <BlogsPopupItem blog={blog} key={blog.id} />
         ))}
       </ul>
       <PopupBox active={blogsAdd.active} onClose={blogsAdd.close}>
-        <BlogsAdd />
+        <BlogsAdd onClose={onClose1} fetchData={fetchData} onClose1={blogsAdd.close} />
       </PopupBox>
     </Popup>
   );

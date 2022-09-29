@@ -26,7 +26,7 @@ const ProviderSelect: React.FC<ProviderSelectProps> = ({
       <Select.Button className={styles.btn}>
         <div className={styles.content}>
           <img src={'/img/providers/gnosis.svg'} alt="provider" className={styles.icon} />
-          <p className={styles.name}>{active.name}</p>
+          <p className={styles.name}>{active?.name}</p>
         </div>
       </Select.Button>
       <Select.List className={styles.list}>
@@ -42,7 +42,7 @@ const ProviderSelect: React.FC<ProviderSelectProps> = ({
                 alt="provider"
                 className={styles.icon}
               />
-              <p className={styles.name}>{provider.name}</p>
+              <p className={styles.name}>{provider?.name}</p>
             </div>
           </Select.Item>
         ))}

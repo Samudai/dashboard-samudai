@@ -59,6 +59,14 @@ export interface createTaskRequest {
   };
 }
 
+export interface importNotionRequest {
+  member_id: string;
+  database_id: string;
+  dao_id: string;
+  department: string;
+  notion_property: string;
+  property: { field: string; value: string }[];
+}
 export interface createTaskResponse {
   message: string;
   data?: {
@@ -74,4 +82,43 @@ export interface addCommentRequest {
     author: string;
     type: 'task' | 'project';
   };
+}
+
+export interface getNotionDatabaseResponse {
+  data?: {
+    id: string;
+    name: string;
+  }[];
+  message: string;
+  error?: string;
+}
+
+export interface IGetNotionProperties {
+  message: string;
+  data?: NotionProperty[];
+  error?: string;
+}
+
+export interface NotionProperty {
+  id: string;
+  type: string;
+  name: string;
+  select?: {
+    options: {
+      id: string;
+      name: string;
+      color: string;
+    }[];
+  };
+}
+
+export interface getDepartmentByDaoIdResponse {
+  message: string;
+  data?: {
+    department_id: string;
+    dao_id: string;
+    name: string;
+    created_at: string;
+  }[];
+  error?: string;
 }

@@ -5,9 +5,16 @@ import clsx from 'clsx';
 import { selectActiveDao, selectRoles } from 'store/features/common/slice';
 import { projectsList } from 'store/features/projects/projectSlice';
 import { selectProjects } from 'store/features/projects/slice';
-import { useGetProjectByMemberIdMutation } from 'store/services/projects/totalProjects';
+import {
+  useGetProjectByIdQuery,
+  useGetProjectByMemberIdMutation,
+  useGetTasksByProjectIdQuery,
+} from 'store/services/projects/totalProjects';
+import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import LastActiveProject from 'components/@pages/profile/elements/LastActiveProject';
+import TaskAdd from 'components/@popups/TaskAdd/TaskAdd';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Board from 'components/Board/Board';
 import TaskCalendar from 'components/TaskCalendar/TaskCalendar';
 import { ProjectCard } from 'components/project';
@@ -17,6 +24,7 @@ import RouteHeader from 'ui/RouteHeader/RouteHeader';
 import CalendarIcon from 'ui/SVG/CalendarIcon';
 import GridCalendarIcon from 'ui/SVG/GridCalendarIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
+import { KanbanHelper, dynamicColumnType } from 'utils/helpers/KanbanHelper';
 import styles from '../styles/Projects.module.scss';
 
 type viewType = {
@@ -31,8 +39,10 @@ const defaultViews: Record<'Kanban' | 'Calendar', viewType> = {
 
 const Projects: React.FC = () => {
   const [view, setView] = useState<viewType>(defaultViews.Kanban);
+  const newTask = usePopup();
   const [showProjects, setShowProjects] = useState<boolean>(false);
   const [data, setData] = useState<ProjectResponse[]>([]);
+  const [project1, setProject1] = useState<ProjectResponse | null>(null);
   // const data = useTypedSelector((state) => state.projectsSlice);
   const activeDAO = useTypedSelector(selectActiveDao);
   const roles = useTypedSelector(selectRoles);
@@ -40,6 +50,7 @@ const Projects: React.FC = () => {
   const localData = localStorage.getItem('signUp');
   const parsedData = !!localData && JSON.parse(localData);
   const member_id = !!parsedData && parsedData.member_id;
+  const [task, setTask] = useState<dynamicColumnType[]>([]);
 
   const payload = {
     member_id: member_id,
@@ -52,18 +63,37 @@ const Projects: React.FC = () => {
   };
   const [getProjects, { data: getProjectsData, isSuccess }] =
     useGetProjectByMemberIdMutation();
+  const { data: projectData, isSuccess: projectSuccess } = useGetProjectByIdQuery(
+    '6e73818d-c837-4f24-a2de-9ee3195379d7' || member_id
+  );
+  const { data: taskData, isSuccess: taskSuccess } = useGetTasksByProjectIdQuery(
+    '6e73818d-c837-4f24-a2de-9ee3195379d7' || member_id
+  );
 
   const fetchProjects = async () => {
     getProjects(payload)
       .unwrap()
       .then((res) => {
         setData(res?.data);
+        console.log(res?.data);
       })
       .catch((err) => {
         console.error(err);
       });
   };
 
+  useEffect(() => {
+    if (projectSuccess && taskSuccess) {
+      const val = { ...projectData?.data?.project };
+      val.tasks = taskData?.data;
+      console.log(projectData, taskData);
+      setProject1(val);
+      setTask(KanbanHelper.getListItems(val));
+      // console.log(KanbanHelper.getListItems(res?.data[0]));
+    }
+
+    console.log('Dao Changed to', activeDAO);
+  }, [activeDAO, projectData, taskData]);
   useEffect(() => {
     fetchProjects();
     console.log('Dao Changed to', activeDAO);
@@ -121,7 +151,7 @@ const Projects: React.FC = () => {
         className={clsx(styles.view, defaultViews.Calendar === view && styles.calendar)}
       >
         <RouteHeader title="Project Tasks" className={styles.header}>
-          <Select className={styles.select} closeClickItem closeClickOuside>
+          {/* <Select className={styles.select} closeClickItem closeClickOuside>
             <Select.Button className={styles.selectBtn} arrow>
               <div className={styles.selectContent}>{view.icon}</div>
             </Select.Button>
@@ -136,21 +166,24 @@ const Projects: React.FC = () => {
                 </Select.Item>
               ))}
             </Select.List>
-          </Select>
-          {view === defaultViews.Kanban && (
-            <Button className={styles.newTask}>
+          </Select> */}
+          {view === defaultViews.Kanban && task.length > 0 && (
+            <Button className={styles.newTask} onClick={newTask.open}>
               <PlusIcon />
               <span>New Task</span>
             </Button>
           )}
         </RouteHeader>
         <div className={styles.calendars}>
-          {view === defaultViews.Kanban && <Board project={project} />}
-          {view === defaultViews.Calendar && (
-            <TaskCalendar className={styles.taskCalendar} project={project} />
+          {view === defaultViews.Kanban && project1 && <Board project={project1} />}
+          {view === defaultViews.Calendar && project1 && (
+            <TaskCalendar className={styles.taskCalendar} project={project1} />
           )}
         </div>
       </div>
+      <PopupBox active={newTask.active} onClose={newTask.close}>
+        <TaskAdd close={newTask.close} columns={task} />
+      </PopupBox>
     </React.Fragment>
   );
 };

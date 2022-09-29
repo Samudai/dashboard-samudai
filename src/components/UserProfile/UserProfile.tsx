@@ -3,12 +3,15 @@ import UserControls from './elements/UserControls';
 import UserExtra from './elements/UserExtra';
 import UserInfo from './elements/UserInfo';
 import UserSettings from './elements/UserSettings';
+import { changeProfilePicture } from 'store/features/common/slice';
 import { getMemberByIdResponse } from 'store/services/userProfile/model';
 import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
+import { useTypedDispatch } from 'hooks/useStore';
 import './styles/UserProfile.scss';
 
 const UserProfile: React.FC = () => {
   const [fetchUserProfile] = useGetMemberByIdMutation();
+  const dispatch = useTypedDispatch();
   const [userData, setUserData] = useState<getMemberByIdResponse>(
     {} as getMemberByIdResponse
   );
@@ -25,6 +28,11 @@ const UserProfile: React.FC = () => {
       .unwrap()
       .then((res) => {
         console.log({ res });
+        dispatch(
+          changeProfilePicture({
+            profilePicture: res.data?.member?.profile_picture || '',
+          })
+        );
         setUserData(res);
       })
       .catch((err) => {

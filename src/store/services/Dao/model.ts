@@ -21,4 +21,5 @@ export interface daoData {
   access: string;
   created_at: string;
   updated_at: null | string;
+  snapshot: string;
 }

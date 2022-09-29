@@ -1,5 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
+import { DAOType } from 'root/mockup/daos';
+import { selectActiveDao } from 'store/features/common/slice';
+import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
+import { useTypedSelector } from 'hooks/useStore';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
 import TextArea from 'ui/@form/TextArea/TextArea';
@@ -10,10 +14,12 @@ const defaultText =
   'I live in any area that drives experience — whether it’s initial exploration, critically refining user flows and functionality, or polishing the visuals. I help businesses develop their product and iterate quickly to deliver meaningful, successful results.';
 
 const About: React.FC = () => {
+  const [getDao] = useLazyGetDaoQuery();
+  const activeDAO = useTypedSelector(selectActiveDao);
   const ref = useRef<HTMLTextAreaElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
-  const [text, setText] = useState<string>(defaultText);
-  const [value, setValue] = useState<string>(defaultText);
+  const [text, setText] = useState<string>('');
+  const [value, setValue] = useState<string>('');
   const [isEditable, setEditable] = useState<boolean>(false);
 
   const onChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -30,6 +36,22 @@ const About: React.FC = () => {
       setEditable(false);
     }
   };
+  const fetchDao = async (activeDAO: string) => {
+    const localData = localStorage.getItem('signUp');
+    const parsedData = !!localData && JSON.parse(localData);
+    const member_id = !!parsedData && parsedData.member_id;
+
+    if (!!member_id) {
+      try {
+        const response = await getDao(member_id).unwrap();
+        console.log('response:', response);
+        const data = response?.data?.find((val) => val.dao_id === activeDAO);
+        setValue(data?.about || 'Nothing to display');
+      } catch (err) {
+        console.error(err);
+      }
+    }
+  };
 
   const onClickOutsideInput = (e: MouseEvent) => {
     if (wrapperRef.current && !e.composedPath().includes(wrapperRef.current)) {
@@ -37,6 +59,10 @@ const About: React.FC = () => {
       setText(value);
     }
   };
+
+  useEffect(() => {
+    fetchDao(activeDAO);
+  }, [activeDAO]);
 
   useEffect(() => {
     document.body.addEventListener('click', onClickOutsideInput);
@@ -56,16 +82,11 @@ const About: React.FC = () => {
         >
           <div
             ref={wrapperRef}
-            className={clsx('about-dao__wrapper', { editable: isEditable })}
+            // className={clsx('about-dao__wrapper', { editable: isEditable })}
             onClick={onClickInputWrapper}
             onKeyUp={onCancel}
           >
-            <TextArea
-              ref={ref}
-              value={value}
-              onChange={onChange}
-              disabled={!isEditable}
-            />
+            <TextArea ref={ref} value={value} onChange={onChange} disabled={isEditable} />
           </div>
         </Skeleton>
       </Block.Scrollable>

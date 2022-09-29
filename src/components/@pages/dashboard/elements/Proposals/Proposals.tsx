@@ -1,8 +1,12 @@
 import React, { useEffect, useState } from 'react';
+import { Snapshot } from '@samudai_xyz/web3-sdk';
 import axios from 'axios';
+import { selectActiveDao, selectProvider } from 'store/features/common/slice';
+import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
 import usePopup from 'hooks/usePopup';
 import useRequest from 'hooks/useRequest';
 import ProposalsPopup from 'components/@pages/dashboard/popups/Proposal/ProposalsPopup';
+import { useTypedSelector } from 'hooks/useStore';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
 import Button from 'ui/@buttons/Button/Button';
@@ -13,10 +17,25 @@ import '../../styles/Proposals.scss';
 
 const Proposals: React.FC = () => {
   const proposalsPopup = usePopup();
+  const [getDao] = useLazyGetDaoQuery();
+  const activeDAO = useTypedSelector(selectActiveDao);
+  const providerEth = useTypedSelector(selectProvider);
+
   const [data, setData] = useState<any[]>([]);
   const [fetchData, loading] = useRequest(async function () {
-    const { data } = await axios.get('/mockup/proposals.json');
-    setData(data);
+    let chainId: number = await providerEth!
+      .getNetwork()
+      .then((network) => network.chainId);
+
+    const localData = localStorage.getItem('signUp');
+    const parsedData = !!localData && JSON.parse(localData);
+    const member_id = !!parsedData && parsedData.member_id;
+    const response = await getDao(member_id).unwrap();
+    const daoData = response?.data?.find((val) => val.dao_id === activeDAO);
+    const snap = new Snapshot(daoData?.snapshot || '', chainId!, providerEth!);
+    const recentVal = await snap.getRecentProposals();
+    console.log('recentVal:', recentVal);
+    setData(recentVal.data.proposals);
   });
 
   useEffect(() => {
@@ -29,10 +48,6 @@ const Proposals: React.FC = () => {
         <Block.Header className="proposals__header">
           <Block.Title>Recent Proposals</Block.Title>
           <div className="proposals__header-right">
-            <Button className="proposals__header-btn" disabled={loading}>
-              <PlusIcon />
-              Add new
-            </Button>
             <Block.Link
               className="proposals__header-link"
               onClick={proposalsPopup.open}
@@ -46,14 +61,14 @@ const Proposals: React.FC = () => {
             loading={loading}
             skeleton={<ProposalsSkeleton />}
           >
-            {data.map(ProposalsItem)}
+            {data.length > 0 ? data.slice(0, 5).map(ProposalsItem) : 'No Proposals'}
           </Skeleton>
         </Block.Scrollable>
       </Block>
       <ProposalsPopup
         active={proposalsPopup.active}
         onClose={proposalsPopup.close}
-        data={data}
+        data={data.length > 0 ? data : []}
       />
     </React.Fragment>
   );

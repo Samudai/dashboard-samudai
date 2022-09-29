@@ -6,4 +6,5 @@ export interface IProviderList {
 export const providerValues = [
   { id: 1, name: 'gnosis' },
   { id: 2, name: 'parcel' },
+  { id: 3, name: 'wallet' },
 ];

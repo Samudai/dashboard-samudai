@@ -5,33 +5,34 @@ import Modal from '../Modal/Modal';
 import { Siwe } from '@samudai_xyz/web3-sdk';
 import axios from 'axios';
 import { ethers } from 'ethers';
+import Web3Modal from 'web3modal';
 import { changeAccount, changeJwt, changeProvider } from 'store/features/common/slice';
 import { useLoginMutation } from 'store/services/Login/login';
 import { useTypedDispatch } from 'hooks/useStore';
+import { ceramicInit } from 'utils/ceramic/ceramic';
 import { ConnectList, ControlButton, ModalTitle } from '../elements';
 import { ConnectWalletProps } from '../types';
 import './ConnectWallet.scss';
-import { ceramicInit } from 'utils/ceramic/ceramic';
 
 const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal }) => {
   const dispatch = useTypedDispatch();
   const [domain, setDomain] = useState<string>(window.location.host);
   const [cookies, setCookie] = useCookies(['walletSignature']);
   const [login] = useLoginMutation();
-
+  const web3modal = new Web3Modal({ cacheProvider: true });
   const navigate = useNavigate();
   const ConnectWalletHandler = async () => {
     try {
-      const providerObj: ethers.providers.Web3Provider =
-      new ethers.providers.Web3Provider(window.ethereum);
-      const signer = providerObj.getSigner();
-      const ceramic = await ceramicInit(signer)
-      console.log(ceramic)
+      const web3Provider = await web3modal.connect();
+      const provider = new ethers.providers.Web3Provider(web3Provider);
+      const signer = provider.getSigner();
+      const ceramic = await ceramicInit(signer);
+      console.log(ceramic);
       const accounts = await signer.getAddress();
-      const siwe = new Siwe(providerObj);
+      const siwe = new Siwe(provider);
       const result = await siwe.walletSignIn(domain);
-      console.log('provider:', providerObj);
-      dispatch(changeProvider({ provider: providerObj }));
+      console.log('provider:', provider);
+      dispatch(changeProvider({ provider: provider }));
       dispatch(changeAccount({ account: accounts }));
       let expiry = new Date();
       expiry.setTime(expiry.getTime() + 2 * 24 * 60 * 60 * 1000);

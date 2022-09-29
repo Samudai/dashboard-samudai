@@ -7,6 +7,7 @@ import projectSlice from './features/projects/projectSlice';
 import projectsReducer from './features/projects/slice';
 import userReducer from './features/user/slice';
 import { daoApi } from './services/Dao/dao';
+import { dashboardApi } from './services/Dashboard/dashboard';
 import { paymentsApi } from './services/payments/payments';
 import { userClansProfileApi } from './services/userProfile/clans';
 import { userProfileApi } from './services/userProfile/userProfile';
@@ -31,6 +32,7 @@ const store = configureStore({
     [userProfileApi.reducerPath]: userProfileApi.reducer,
     [userClansProfileApi.reducerPath]: userClansProfileApi.reducer,
     [daoApi.reducerPath]: daoApi.reducer,
+    [dashboardApi.reducerPath]: dashboardApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat([
@@ -41,6 +43,7 @@ const store = configureStore({
       userProfileApi.middleware,
       userClansProfileApi.middleware,
       daoApi.middleware,
+      dashboardApi.middleware,
     ]),
 });
 

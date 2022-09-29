@@ -6,12 +6,11 @@ import VerifyIcon from 'ui/SVG/VerifyIcon';
 import Twitter from 'ui/SVG/socials/Twitter';
 
 const BlockTwitterItem: React.FC<any> = ({
-  idx,
+  id,
   name,
   img,
   text,
   links,
-  hashTags,
   date,
   verified,
   comments,
@@ -19,7 +18,7 @@ const BlockTwitterItem: React.FC<any> = ({
   likes,
 }) => {
   return (
-    <li className="block-twitter-item" key={idx}>
+    <li className="block-twitter-item" key={id}>
       <div className="block-twitter-item__wrapper">
         <header className="block-twitter-item__header">
           <div className="block-twitter-item__img">
@@ -30,7 +29,7 @@ const BlockTwitterItem: React.FC<any> = ({
               <span>{name}</span>
               {verified && <VerifyIcon />}
             </h4>
-            <span className="block-twitter-item__id">@{idx}</span>
+            <span className="block-twitter-item__id">@{id}</span>
           </div>
           <div className="block-twitter-item__socials">
             <button className="block-twitter-item__socials-btn">
@@ -46,14 +45,14 @@ const BlockTwitterItem: React.FC<any> = ({
               {link}
             </a>
           ))}
-          {(hashTags as any[]).map((tag) => (
+          {/* {(hashTags as any[]).map((tag) => (
             <span className="block-twitter-item__tag" key={tag}>
               {' '}
               {tag}
             </span>
-          ))}
+          ))} */}
         </div>
-        <p className="block-twitter-item__date">{date}</p>
+        <p className="block-twitter-item__date">{date.slice(0, 10)}</p>
         <div className="block-twitter-item__info">
           <NavLink
             to="#"

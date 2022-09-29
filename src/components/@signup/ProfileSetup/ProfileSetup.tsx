@@ -5,6 +5,8 @@ import BackButton from '../elements/BackButton/BackButton';
 import SetupOpensea from './steps/SetupOpensea/SetupOpensea';
 import { changeProfilePicture, selectProfilePicture } from 'store/features/common/slice';
 import {
+  useCreateDepartmentMutation,
+  useLazyCheckUserNameQuery,
   useOnboardingUpdateAdminMutation,
   useOnboardingUpdateMutation,
 } from 'store/services/Login/login';
@@ -26,6 +28,8 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
   const [openOpensea, setOpenOpensea] = useState<boolean>(false);
   const [onboardingUpdate] = useOnboardingUpdateMutation();
   const [adminOboarded] = useOnboardingUpdateAdminMutation();
+  const [checkUserName] = useLazyCheckUserNameQuery();
+  const [createDepartment] = useCreateDepartmentMutation();
 
   const profile_picture = useTypedSelector(selectProfilePicture);
   console.log('ProfileSetup -> profile_picture', profile_picture);
@@ -171,6 +175,19 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
           type_of_work: [],
         },
       } as unknown as onboardingUpdateRequest;
+      if (account_type === 'admin' && !!state.department) {
+        createDepartment({
+          daoId: localStorage.getItem('daoId')!,
+          departments: state.department,
+        })
+          .unwrap()
+          .then((res) => {
+            console.log(res);
+          })
+          .catch((err) => {
+            console.log(err);
+          });
+      }
       onboardingUpdate(payload)
         .unwrap()
         .then((res) => {
@@ -194,7 +211,15 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
           }
         });
     } else {
-      setStep(step + 1);
+      if (account_type !== 'admin') {
+        checkUserName(state.nickname)
+          .unwrap()
+          .then((res) => {
+            if (!res.data?.exist) setStep(step + 1);
+          });
+      } else {
+        setStep(step + 1);
+      }
     }
   };
   useEffect(() => {
@@ -228,7 +253,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
         <SetupSocials state={state} setState={setState} />
       )}
       <div className="modal-controls profile-setup__controls">
-        <ControlButton title="Skip" onClick={onChangeStep} variant="outline" />
+        {/* <ControlButton title="Skip" onClick={onChangeStep} variant="outline" /> */}
         <ControlButton title="Next" onClick={onChangeStep} />
       </div>
       <SetupOpensea

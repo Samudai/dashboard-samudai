@@ -30,7 +30,9 @@ const SetupSkills: React.FC<BasicStepProps> = ({ state, setState }) => {
 
       <SetupSkillsSelected skills={state.department} onRemoveSkill={onRemoveDepartment} />
 
-      <h3 className="profile-setup__title setup-skills__title-input">Add new skill</h3>
+      <h3 className="profile-setup__title setup-skills__title-input">
+        Add new Department
+      </h3>
 
       <ul className={styles.row}>
         <div
