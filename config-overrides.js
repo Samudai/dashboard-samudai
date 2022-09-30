@@ -1,6 +1,8 @@
 const webpack = require('webpack');
 const { alias, configPaths } = require('react-app-rewire-alias');
 const aliasMap = configPaths('./tsconfig.paths.json');
+const path = require('path');
+const resourceLoader = require('./resource-loader');
 
 module.exports = function override(config) {
   const fallback = config.resolve.fallback || {};
