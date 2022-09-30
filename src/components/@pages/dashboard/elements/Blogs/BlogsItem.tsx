@@ -1,6 +1,6 @@
 import { IBlog } from 'utils/types/Blogs';
-import { blogData } from 'store/services/Dashboard/model';
 import { cutText } from 'utils/format';
+import { blogData } from 'store/services/Dashboard/model';
 
 const BlogsItem: React.FC<{ item: blogData }> = ({ item }) => {
   return (
