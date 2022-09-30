@@ -16,6 +16,7 @@ import PenIcon from 'ui/SVG/PenIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
 import styles from 'styles/pages/profile.module.scss';
+
 // import styles from './Profile.module.scss';
 
 const Tabs = {
@@ -33,21 +34,23 @@ const Profile = () => {
   useEffect(() => {
     const localData = localStorage.getItem('signUp');
     const parsedData = JSON.parse(localData!);
-    const id = parsedData.member_id;
-    fetchUserProfile({
-      member: {
-        type: 'member_id',
-        value: id,
-      },
-    })
-      .unwrap()
-      .then((res) => {
-        console.log({ res });
-        setUserData(res);
+    if (parsedData) {
+      const id = parsedData.member_id;
+      fetchUserProfile({
+        member: {
+          type: 'member_id',
+          value: id,
+        },
       })
-      .catch((err) => {
-        console.error(err);
-      });
+        .unwrap()
+        .then((res) => {
+          console.log({ res });
+          setUserData(res);
+        })
+        .catch((err) => {
+          console.error(err);
+        });
+    }
   }, []);
 
   const clanPopup = usePopup();
@@ -58,7 +61,7 @@ const Profile = () => {
   return (
     <ContributorLayout
       className={isProfile && styles.withSidebar}
-      hideSidebar={!isProfile}
+      hideSidebar={isProfile}
     >
       <Header hello />
       <div className={clsx('container', styles.container)}>

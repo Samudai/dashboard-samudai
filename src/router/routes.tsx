@@ -51,7 +51,7 @@ const router: IRoute[] = [
     path: '/signup',
     component: React.lazy(() => import('pages/sign-up')),
     sidebar: true,
-    access: ['authorization'],
+    access: [],
   },
   {
     path: '/discussions',

@@ -8,7 +8,7 @@ interface IProps {
   userData: getMemberByIdResponse;
 }
 const UserInfo: React.FC<IProps> = memo(({ userData }) => {
-  const user = userData.data?.member;
+  const user = userData?.data?.member;
 
   return user ? (
     <div className="user-info">
