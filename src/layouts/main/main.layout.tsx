@@ -17,7 +17,7 @@ interface MainLayoutProps {
 
 const MainLayout: React.FC<MainLayoutProps> = ({ sidebar, component: Component }) => {
   const user = useTypedSelector(selectUserData);
-  const { extendedSidebarActive, sidebarActive } = useTypedSelector(selectApp);
+  const { extendedSidebarActive } = useTypedSelector(selectApp);
   const dispatch = useTypedDispatch();
 
   const onToggle = () => {
@@ -30,7 +30,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ sidebar, component: Component }
   }, [user]);
 
   return (
-    <div className={clsx(styles.root, sidebarActive && styles.rootSidebar)}>
+    <div className={clsx(styles.root, sidebar && styles.rootSidebar)}>
       {sidebar && (
         <React.Fragment>
           <div
