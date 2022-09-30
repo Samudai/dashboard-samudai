@@ -1,15 +1,14 @@
-import React, { useRef, useState } from 'react';
 import clsx from 'clsx';
-import { IUser } from 'utils/types/User';
-import { mockup_users } from 'root/mockup/users';
-import useDelayedSearch from 'hooks/useDelayedSearch';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
+import useDelayedSearch from 'hooks/useDelayedSearch';
+import React, { useRef, useState } from 'react';
+import { mockup_users } from 'root/mockup/users';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import Select from 'ui/@form/Select/Select';
 import Highlighter from 'ui/Highlighter/Highlighter';
-import Members from 'ui/Members/Members';
 import PlusIcon from 'ui/SVG/PlusIcon';
+import { IUser } from 'utils/types/User';
 import styles from '../styles/AddPeople.module.scss';
 
 interface AddPeopleProps {

@@ -1,8 +1,7 @@
 import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import clsx from 'clsx';
-import { IProject } from 'utils/types/Project';
-import ProjectCard from './ProjectCard';
 import styles from '../styles/ProjectList.module.scss';
+import ProjectCard from './ProjectCard';
 
 interface ProjectListProps {
   projects?: ProjectResponse[];

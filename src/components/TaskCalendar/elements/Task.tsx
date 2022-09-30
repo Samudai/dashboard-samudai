@@ -1,10 +1,8 @@
+import { TaskResponse } from '@samudai_xyz/gateway-consumer-types';
+import styles from '../styles/Task.module.scss';
 import { getColsWidth } from '../utils/getColsWidth';
 import { ITask } from 'utils/types/Project';
 import { getHours } from '../utils/getHours';
-import { TaskResponse } from '@samudai_xyz/gateway-consumer-types';
-import clsx from 'clsx';
-import Members from 'ui/Members/Members';
-import styles from '../styles/Task.module.scss';
 
 interface TaskProps {
   data: TaskResponse;

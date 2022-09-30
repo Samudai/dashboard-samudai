@@ -1,13 +1,13 @@
-import React, { useEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
-import dayjs from 'dayjs';
-import { IEvent } from 'utils/types/Event';
-import usePopup from 'hooks/usePopup';
 import EventInfo from 'components/@popups/EventInfo/EventInfo';
 import Block from 'components/Block/Block';
+import dayjs from 'dayjs';
+import usePopup from 'hooks/usePopup';
+import React, { useEffect, useRef, useState } from 'react';
 import { groupByDay } from 'utils/sortByDate';
-import EventItem from './EventItem';
+import { IEvent } from 'utils/types/Event';
 import styles from '../styles/EventList.module.scss';
+import EventItem from './EventItem';
 
 interface EventListProps {
   events: IEvent[];

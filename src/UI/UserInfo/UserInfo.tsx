@@ -1,5 +1,4 @@
 import clsx from 'clsx';
-import { IUser } from 'utils/types/User';
 import styles from './UserInfo.module.scss';
 
 export interface IMember {

@@ -2,7 +2,7 @@ import { createSlice } from '@reduxjs/toolkit';
 import type { PayloadAction } from '@reduxjs/toolkit';
 import { Project } from '@samudai_xyz/gateway-consumer-types';
 import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
-import { IProject } from 'root/@types/Project';
+import { IProject } from 'utils/types/Project';
 import { RootState } from 'store/store';
 
 const initialState: ProjectResponse[] = [] as ProjectResponse[];

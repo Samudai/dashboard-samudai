@@ -1,17 +1,17 @@
+import dayjs from 'dayjs';
+import useInput from 'hooks/useInput';
 import { useState } from 'react';
 import { useParams } from 'react-router-dom';
-import Popup from '../components/Popup/Popup';
-import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
-import PopupTitle from '../components/PopupTitle/PopupTitle';
-import AddPeople from '../components/elements/AddPeople';
-import dayjs from 'dayjs';
-import { IUser } from 'types/User';
 import { useCreateTaskMutation } from 'store/services/projects/totalProjects';
-import useInput from 'hooks/useInput';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import CalendarIcon from 'ui/SVG/CalendarIcon';
+import { IUser } from 'utils/types/User';
+import AddPeople from '../components/elements/AddPeople';
+import Popup from '../components/Popup/Popup';
+import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
+import PopupTitle from '../components/PopupTitle/PopupTitle';
 import styles from './TaskAdd.module.scss';
 
 interface TaskAddProps {

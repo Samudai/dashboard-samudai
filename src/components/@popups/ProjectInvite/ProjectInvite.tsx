@@ -1,15 +1,15 @@
-import React, { useState } from 'react';
-import Popup from '../components/Popup/Popup';
-import PopupTitle from '../components/PopupTitle/PopupTitle';
-import { IUser } from 'utils/types/User';
-import { mockup_users } from 'root/mockup/users';
 import useDelayedSearch from 'hooks/useDelayedSearch';
+import React, { useState } from 'react';
+import { mockup_users } from 'root/mockup/users';
 import Button from 'ui/@buttons/Button/Button';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Input from 'ui/@form/Input/Input';
 import Select from 'ui/@form/Select/Select';
 import Highlighter from 'ui/Highlighter/Highlighter';
+import { IUser } from 'utils/types/User';
 import { includeValue } from 'utils/use';
+import Popup from '../components/Popup/Popup';
+import PopupTitle from '../components/PopupTitle/PopupTitle';
 import './ProjectInvite.scss';
 
 const ProjectInvite: React.FC = () => {

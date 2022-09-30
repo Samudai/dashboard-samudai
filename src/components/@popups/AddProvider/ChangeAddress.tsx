@@ -4,7 +4,7 @@ import PopupTitle from '../components/PopupTitle/PopupTitle';
 import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types/payment/types';
 import { Gnosis } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
-import { IPaymentProvider } from 'root/@types/Payments';
+import { IPaymentProvider } from 'utils/types/Payments';
 import { mockup_providers } from 'root/mockup/payments';
 import { selectActiveDao, selectProvider } from 'store/features/common/slice';
 import { chainList, providerList } from 'store/features/payments/paymentsSlice';

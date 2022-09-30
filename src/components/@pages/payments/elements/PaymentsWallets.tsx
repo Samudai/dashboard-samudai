@@ -1,22 +1,19 @@
-import React, { useEffect, useState } from 'react';
 import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types/payment/types';
 import clsx from 'clsx';
-import { IPaymentWallet } from 'utils/types/Payments';
-import { mockup_wallets } from 'root/mockup/payments';
-import { selectActiveDao } from 'store/features/common/slice';
-import { walletList } from 'store/features/payments/paymentsSlice';
-import { addProvider as addProviderDispatch } from 'store/features/payments/paymentsSlice';
-import {
-  useAddProviderMutation,
-  useChangeDefaultMutation,
-  useDeleteProviderMutation,
-  useGetProviderQuery,
-} from 'store/services/payments/payments';
-import usePopup from 'hooks/usePopup';
-import { useTypedSelector } from 'hooks/useStore';
 import ChangeAddress from 'components/@popups/AddProvider/ChangeAddress';
 import AddWallet from 'components/@popups/AddWallet/AddWallet';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import usePopup from 'hooks/usePopup';
+import { useTypedSelector } from 'hooks/useStore';
+import React, { useEffect, useState } from 'react';
+import { selectActiveDao } from 'store/features/common/slice';
+import { walletList } from 'store/features/payments/paymentsSlice';
+import {
+    useAddProviderMutation,
+    useChangeDefaultMutation,
+    useDeleteProviderMutation,
+    useGetProviderQuery
+} from 'store/services/payments/payments';
 import Button from 'ui/@buttons/Button/Button';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import Switch from 'ui/Switch/Switch';

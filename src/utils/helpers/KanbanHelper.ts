@@ -50,7 +50,7 @@ export class KanbanHelper {
     return { ...item, status, position };
   }
 
-  static createNewItem() {}
+  static createNewItem() { }
 
   static getListItems(project: ProjectResponse) {
     const columns = KanbanHelper.dynamicColumns(project);

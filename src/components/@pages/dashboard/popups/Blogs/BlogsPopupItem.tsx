@@ -1,10 +1,11 @@
 import dayjs from 'dayjs';
 import { NavLink } from 'react-router-dom';
 import { IBlog } from 'utils/types/Blogs';
-import { blogData } from 'store/services/Dashboard/model';
 import ClockIcon from 'ui/SVG/ClockIcon';
 import EyeIcon from 'ui/SVG/EyeIcon';
 import styles from '../../styles/popups/BlogsPopupItem.module.scss';
+import { blogData } from 'store/services/Dashboard/model';
+// import styles from '../../styles/BlogsPopupItem.module.scss';
 
 interface BlogsPopupItemProps {
   blog: blogData;

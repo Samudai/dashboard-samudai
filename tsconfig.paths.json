@@ -10,7 +10,6 @@
       "pages/*": ["src/pages/*"],
       "store/*": ["src/store/*"],
       "utils/*": ["src/utils/*"],
-      "types/*": ["src/@types/*"],
       "hooks/*": ["src/hooks/*"],
       "ui/*": ["src/UI/*"],
       "root/*": ["src/*"]

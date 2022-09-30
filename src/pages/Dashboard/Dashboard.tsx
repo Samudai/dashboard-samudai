@@ -1,20 +1,20 @@
-import React, { useEffect, useState } from 'react';
-import DaoHead from './Dao_Components/DaoHead/DaoHead';
-import DaoTabButton from './Dao_Components/DaoTabButton/DaoTabButton';
+import AdminWidget from 'components/@pages/dashboard/elements/AdminWidget';
+import Header from 'components/Header/Header';
 import { createLayout, replaceWidgets } from 'data/view/utils';
-import { IWidget } from 'utils/types/DAO';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import React, { useEffect, useState } from 'react';
 import { selectActiveDao } from 'store/features/common/slice';
 import { selectDaoViewActive, updateLayoutView } from 'store/features/dao/slice';
 import {
-  useLazyGetDashboardIdQuery,
-  useUpdateDashboardMutation,
+    useLazyGetDashboardIdQuery,
+    useUpdateDashboardMutation
 } from 'store/services/Dashboard/dashboard';
-import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import AdminWidget from 'components/@pages/dashboard/elements/AdminWidget';
-import Header from 'components/Header/Header';
-import CommandIcon from 'ui/SVG/CommandIcon';
 import ChartIcons from 'ui/SVG/chart';
+import CommandIcon from 'ui/SVG/CommandIcon';
 import TeamIcon from 'ui/SVG/sidebar/TeamIcon';
+import { IWidget } from 'utils/types/DAO';
+import DaoHead from './Dao_Components/DaoHead/DaoHead';
+import DaoTabButton from './Dao_Components/DaoTabButton/DaoTabButton';
 import './Dashboard.scss';
 
 const Dao = () => {

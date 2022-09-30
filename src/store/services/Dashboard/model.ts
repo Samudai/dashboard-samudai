@@ -1,4 +1,4 @@
-import { IWidget } from 'root/@types/DAO';
+import { IWidget } from 'utils/types/DAO';
 
 export interface getDefaultProviderRequest {
   message: string;

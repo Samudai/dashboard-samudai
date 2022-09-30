@@ -13,5 +13,5 @@ export const mockup_blogs: IBlog[] = Array.from({ length: 4 }).map((_, id) => ({
   link: "#",
   read: getRandomInt(10, 5000),
   read_time: `${getRandomInt(2, 30)} m`,
-  created_at: `2022-${getRandomInt(1,12)}-${getRandomInt(1, 28)}`
+  created_at: `2022-${getRandomInt(1, 12)}-${getRandomInt(1, 28)}`
 }));

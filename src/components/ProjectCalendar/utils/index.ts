@@ -1,6 +1,5 @@
 import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import dayjs from 'dayjs';
-import { IProject } from 'utils/types/Project';
 
 export type TabVariants = 'day' | 'week' | 'month';
 

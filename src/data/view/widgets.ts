@@ -1,4 +1,3 @@
-import { WidgetList } from 'utils/types/DAO';
 import About from 'components/@pages/dashboard/elements/About/About';
 import Activity from 'components/@pages/dashboard/elements/Activity/Activity';
 import Balance from 'components/@pages/dashboard/elements/Balance/Balance';
@@ -17,6 +16,7 @@ import Reviews from 'components/@pages/dashboard/elements/Reviews/Reviews';
 import Tokens from 'components/@pages/dashboard/elements/Tokens/Tokens';
 import Transactions from 'components/@pages/dashboard/elements/Transactions/Transactions';
 import Twitter from 'components/@pages/dashboard/elements/Twitter/Twitter';
+import { WidgetList } from 'utils/types/DAO';
 
 interface WidgetComponent {
   id: WidgetList;

@@ -1,19 +1,19 @@
-import { useRef, useState } from 'react';
 import clsx from 'clsx';
-import { IView } from 'utils/types/DAO';
-import {
-  addView,
-  changeActiveView,
-  selectDaoViewActive,
-  selectDaoViews,
-} from 'store/features/dao/slice';
+import DeleteView from 'components/@popups/DeleteView/DeleteView';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import DeleteView from 'components/@popups/DeleteView/DeleteView';
+import { useRef, useState } from 'react';
+import {
+    addView,
+    changeActiveView,
+    selectDaoViewActive,
+    selectDaoViews
+} from 'store/features/dao/slice';
 import CloseButton from 'ui/@buttons/Close/Close';
 import Radio from 'ui/@form/Radio/Radio';
-import PlusIcon from 'ui/SVG/PlusIcon';
 import Select from 'ui/@form/Select/Select';
+import PlusIcon from 'ui/SVG/PlusIcon';
+import { IView } from 'utils/types/DAO';
 import './DaoViewBtn.scss';
 
 const DaoViewBtn: React.FC = () => {

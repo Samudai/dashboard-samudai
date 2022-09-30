@@ -1,5 +1,5 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { IClanInfo } from 'root/@types/Clan';
+import { IClanInfo } from 'utils/types/Clan';
 import {
   addMemberRequest,
   addMemberResponse,

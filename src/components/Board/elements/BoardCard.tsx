@@ -1,13 +1,12 @@
-import React from 'react';
-import { Draggable, DraggableProvidedDraggableProps } from 'react-beautiful-dnd';
 import { TaskResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { ITask } from 'utils/types/Project';
 import Members from 'ui/Members/Members';
+import React from 'react';
+import { Draggable, DraggableProvidedDraggableProps } from 'react-beautiful-dnd';
 import AttachmentIcon from 'ui/SVG/AttachmentIcon';
 import CommentsIcon from 'ui/SVG/CommentsIcon';
 import PenIcon from 'ui/SVG/PenIcon';
-import { IMember } from 'ui/UserInfo/UserInfo';
 import { FileHelper } from 'utils/helpers/FileHelper';
 import styles from '../styles/BoardCard.module.scss';
 

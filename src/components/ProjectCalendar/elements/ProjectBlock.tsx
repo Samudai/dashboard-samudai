@@ -1,16 +1,13 @@
-import { NavLink } from 'react-router-dom';
 import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
 import { IProject } from 'utils/types/Project';
+import { NavLink } from 'react-router-dom';
 import routes from 'root/router/routes';
 import { replaceParam } from 'root/router/utils';
-import Members from 'ui/Members/Members';
 import BookIcon from 'ui/SVG/BookIcon';
-import MarkIcon from 'ui/SVG/MarkIcon';
 import TimerIcon from 'ui/SVG/TimerIcon';
 import TextOverflow from 'ui/TextOverflow/TextOverflow';
-import { ProjectHelper } from 'utils/helpers/ProjectHelper';
 import styles from '../styles/ProjectBlock.module.scss';
 
 interface ProjectBlockProps {

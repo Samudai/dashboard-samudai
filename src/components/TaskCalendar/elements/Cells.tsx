@@ -1,9 +1,8 @@
 import { TaskResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
-import { ITask } from 'utils/types/Project';
 import { CalendarCell } from 'utils/calendar';
-import Task from './Task';
 import styles from '../styles/TaskCalendar.module.scss';
+import Task from './Task';
 
 interface CellsProps {
   cells: CalendarCell[];

@@ -1,9 +1,7 @@
-import model from './model.json';
 import { CeramicClient } from '@ceramicnetwork/http-client';
 import { TileDocument } from '@ceramicnetwork/stream-tile';
-import { DID } from 'dids';
-import { doc } from 'prettier';
-import { IVerifiableCredential } from 'root/@types/verifiableCred';
+import { IVerifiableCredential } from 'utils/types/verifiableCred';
+import model from './model.json';
 
 export const claimVC = async (
   ceramic: CeramicClient,

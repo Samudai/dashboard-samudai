@@ -1,8 +1,8 @@
+import clsx from 'clsx';
+import { useResize } from 'hooks/useResize';
 import React, { ReactElement, useEffect, useRef } from 'react';
 import { CSSTransition } from 'react-transition-group';
-import clsx from 'clsx';
 import { ReactChildType } from 'utils/types/index';
-import { useResize } from 'hooks/useResize';
 import After from './SelectAfter';
 import Before from './SelectBefore';
 import Item from './SelectItem';

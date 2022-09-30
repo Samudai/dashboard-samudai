@@ -1,17 +1,12 @@
-import React from 'react';
-import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
-import { ProjectEnums, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
+import { ProjectEnums, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { IProject, ProjectVisibilty } from 'utils/types/Project';
 import ProgressLine from 'ui/Progress/Progress';
+import React from 'react';
 import BookIcon from 'ui/SVG/BookIcon';
-import CommentsIcon from 'ui/SVG/CommentsIcon';
 import LockIcon from 'ui/SVG/LockIcon';
-import Notification from 'ui/SVG/Notification';
 import PenIcon from 'ui/SVG/PenIcon';
-import PeopleIcon from 'ui/SVG/PeopleIcon';
 import TextOverflow from 'ui/TextOverflow/TextOverflow';
-import { ProjectHelper } from 'utils/helpers/ProjectHelper';
 import styles from '../styles/ProjectCard.module.scss';
 
 interface ProjectCardProps {

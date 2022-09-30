@@ -1,19 +1,17 @@
-import { useState } from 'react';
-import { IUser } from 'utils/types/User';
 import { ProjectEnums } from '@samudai_xyz/gateway-consumer-types';
+import Popup from 'components/@popups/components/Popup/Popup';
+import useInput from 'hooks/useInput';
+import { useState } from 'react';
 import { useCreateClanMutation } from 'store/services/userProfile/clans';
 import { createClanRequest } from 'store/services/userProfile/model';
-import useInput from 'hooks/useInput';
-import Popup from 'components/@popups/components/Popup/Popup';
 import Button from 'ui/@buttons/Button/Button';
 import CopyInput from 'ui/@form/CopyInput/CopyInput';
 import Input from 'ui/@form/Input/Input';
-import Members from 'ui/Members/Members';
 import MarkIcon from 'ui/SVG/MarkIcon';
-import FormMembers from './FormMembers';
-import { logos } from './logo';
+import { IUser } from 'utils/types/User';
 import rootStyles from '../styles/AddMembers.module.scss';
 import styles from '../styles/ClanSetup.module.scss';
+import FormMembers from './FormMembers';
 
 enum Tabs {
   Form,

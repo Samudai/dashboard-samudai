@@ -4,7 +4,7 @@ import { IClanInfo } from 'utils/types/Clan';
 
 type getMsgType = () => IMessage[];
 
-const getMessages: getMsgType  = () => {
+const getMessages: getMsgType = () => {
   return [
     {
       id: '1',
@@ -58,7 +58,7 @@ const getMessages: getMsgType  = () => {
       updated_at: new Date(Date.now() - 1000 * (Math.random() * 1000)).toISOString(),
       created_at: new Date(Date.now() - 1000 * (Math.random() * 1000)).toISOString(),
     },
-  ];  
+  ];
 }
 
 export const mockup_clans: IClanInfo[] = [

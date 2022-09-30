@@ -1,8 +1,8 @@
 import clsx from 'clsx';
 import dayjs, { Dayjs } from 'dayjs';
-import { IEvent } from 'utils/types/Event';
 import { getCells, getWeekNames } from 'utils/calendar';
 import { groupByDay } from 'utils/sortByDate';
+import { IEvent } from 'utils/types/Event';
 import styles from '../styles/EventSchedule.module.scss';
 
 interface EventScheduleProps {

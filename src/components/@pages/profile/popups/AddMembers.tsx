@@ -1,14 +1,12 @@
-import React, { useState } from 'react';
-import { IUser } from 'utils/types/User';
-import { useAddMemberMutation } from 'store/services/userProfile/clans';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
+import React, { useState } from 'react';
+import { useAddMemberMutation } from 'store/services/userProfile/clans';
 import Button from 'ui/@buttons/Button/Button';
 import CopyInput from 'ui/@form/CopyInput/CopyInput';
-import Members from 'ui/Members/Members';
-import FormMembers from './FormMembers';
-import { logos } from './logo';
+import { IUser } from 'utils/types/User';
 import styles from '../styles/AddMembers.module.scss';
+import FormMembers from './FormMembers';
 
 const AddMembers: React.FC = () => {
   const [members, setMembers] = useState<IUser[]>([]);
