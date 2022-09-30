@@ -2,20 +2,17 @@ import React, { useEffect, useState } from 'react';
 import Popup from '../components/Popup/Popup';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
 import { IPaymentProvider } from 'utils/types/Payments';
-import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types/payment/types';
-import { Gnosis } from '@samudai_xyz/web3-sdk';
-import clsx from 'clsx';
 import { mockup_providers } from 'root/mockup/payments';
-import { selectActiveDao, selectProvider } from 'store/features/common/slice';
-import { chainList, providerList } from 'store/features/payments/paymentsSlice';
 import useInput from 'hooks/useInput';
-import { useTypedSelector } from 'hooks/useStore';
-import ChainSelect from 'components/payments/elements/ChainSelect';
 import ProviderSelect from 'components/payments/elements/ProviderSelect';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import Select from 'ui/@form/Select/Select';
 import MarkIcon from 'ui/SVG/MarkIcon';
+import { Gnosis } from '@samudai_xyz/web3-sdk';
+import { selectActiveDao, selectProvider } from 'store/features/common/slice';
+import { useTypedSelector } from 'hooks/useStore';
+import ChainSelect from 'components/payments/elements/ChainSelect';
 import {
   GnosisChainValues,
   IChainList,

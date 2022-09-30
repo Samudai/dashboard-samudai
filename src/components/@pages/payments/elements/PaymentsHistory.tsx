@@ -1,21 +1,20 @@
 import { IPayment } from 'utils/types/Payments';
 import { useEffect, useState } from 'react';
+import PaymentsTable from './PaymentsTable';
+import usePopup from 'hooks/usePopup';
+import AddPayment from 'components/@popups/AddPayment/AddPayment';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import Button from 'ui/@buttons/Button/Button';
+import PlusIcon from 'ui/SVG/PlusIcon';
+import TabNavigation from 'ui/TabNavigation/TabNavigation';
 import { Gnosis } from '@samudai_xyz/web3-sdk';
-// import { mockup_payments } from 'root/mockup/payments';
 import { selectActiveDao, selectProvider } from 'store/features/common/slice';
 import { addPaymentsRequest, daoPaymentObject } from 'store/services/payments/model';
 import {
   useAddPaymentsMutation,
   useGetPaymentByDaoQuery,
 } from 'store/services/payments/payments';
-import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
-import AddPayment from 'components/@popups/AddPayment/AddPayment';
-import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import Button from 'ui/@buttons/Button/Button';
-import PlusIcon from 'ui/SVG/PlusIcon';
-import TabNavigation from 'ui/TabNavigation/TabNavigation';
-import PaymentsTable from './PaymentsTable';
 import '../styles/PaymentsHistory.scss';
 
 const Tabs = {

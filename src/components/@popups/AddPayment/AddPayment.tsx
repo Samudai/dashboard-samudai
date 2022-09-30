@@ -1,13 +1,21 @@
+import React, { useEffect, useState } from 'react';
+import Popup from '../components/Popup/Popup';
+import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
+import PopupTitle from '../components/PopupTitle/PopupTitle';
+import clsx from 'clsx';
+import { IPayment, IPaymentCurrency, IPaymentProvider } from 'utils/types/Payments';
+import useInput from 'hooks/useInput';
+import CurrencySelect from 'components/payments/elements/CurrencySelect';
+import ProviderSelect from 'components/payments/elements/ProviderSelect';
+import Button from 'ui/@buttons/Button/Button';
+import Input from 'ui/@form/Input/Input';
+import Complete from 'ui/Complete/Complete';
+import styles from './AddPayment.module.scss';
 import { Auth } from '@samudai_xyz/gateway-consumer-types';
 import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import axios from 'axios';
-import clsx from 'clsx';
-import CurrencySelect from 'components/payments/elements/CurrencySelect';
-import ProviderSelect from 'components/payments/elements/ProviderSelect';
 import { ethers } from 'ethers';
-import useInput from 'hooks/useInput';
 import { useTypedSelector } from 'hooks/useStore';
-import React, { useEffect, useState } from 'react';
 import {
     selectAccount,
     selectActiveDao,
@@ -18,15 +26,7 @@ import {
     useGetParcelBalanceMutation,
     useGetProviderQuery
 } from 'store/services/payments/payments';
-import Button from 'ui/@buttons/Button/Button';
-import Input from 'ui/@form/Input/Input';
-import Complete from 'ui/Complete/Complete';
 import { parcelSign } from 'utils/parcelUtils';
-import { IPaymentCurrency } from 'utils/types/Payments';
-import Popup from '../components/Popup/Popup';
-import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
-import PopupTitle from '../components/PopupTitle/PopupTitle';
-import styles from './AddPayment.module.scss';
 import { IProviderList, providerValues } from './constants';
 
 interface AddPaymentProps {

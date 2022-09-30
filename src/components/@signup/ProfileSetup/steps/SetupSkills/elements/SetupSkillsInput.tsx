@@ -1,11 +1,9 @@
-import useDelayedSearch from 'hooks/useDelayedSearch';
 import React, { useEffect, useRef, useState } from 'react';
-import { skillData } from 'root/data/skills';
+import { ISkill } from 'utils/types/User';
+import useDelayedSearch from 'hooks/useDelayedSearch';
 import Input from 'ui/@form/Input/Input';
 import Select from 'ui/@form/Select/Select';
-import UserSkill from 'ui/UserSkill/UserSkill';
-import { SkillHelper } from 'utils/helpers/SkillHelper';
-import { ISkill } from 'utils/types/User';
+import { skillData } from 'root/data/skills';
 import { sameSkill } from '../utils/sameSkill';
 
 interface SetupSkillsInputType {

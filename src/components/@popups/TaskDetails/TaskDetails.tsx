@@ -1,12 +1,14 @@
-import {
-    ProjectResponse,
-    TaskResponse
-} from '@samudai_xyz/gateway-consumer-types/dist/types';
+import React, { useState } from 'react';
+import Popup from '../components/Popup/Popup';
+import TaskAttachments from './elements/TaskAttachments';
+import TaskComments from './elements/TaskComments';
+import TaskContainer from './elements/TaskContainer';
+import TaskInfo from './elements/TaskInfo';
+import TaskSubtasks from './elements/TaskSubtasks';
 import { clsx } from 'clsx';
 import { IProject, ITask } from 'utils/types/Project';
-import usePopup from 'hooks/usePopup';
-import React, { useState } from 'react';
 import Button from 'ui/@buttons/Button/Button';
+import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Members from 'ui/Members/Members';
 import AttachmentIcon from 'ui/SVG/AttachmentIcon';
 import PenIcon from 'ui/SVG/PenIcon';
@@ -14,17 +16,16 @@ import PlusIcon from 'ui/SVG/PlusIcon';
 import UserInfo from 'ui/UserInfo/UserInfo';
 import UserSkill from 'ui/UserSkill/UserSkill';
 import { toCamelCase } from 'utils/format';
-import { dynamicColumnType } from 'utils/helpers/KanbanHelper';
-import { IUser } from 'utils/types/User';
-import Popup from '../components/Popup/Popup';
-import TaskAttachments from './elements/TaskAttachments';
-import TaskComments from './elements/TaskComments';
-import TaskContainer from './elements/TaskContainer';
-import TaskInfo from './elements/TaskInfo';
-import TaskSubtasks from './elements/TaskSubtasks';
 import styles from './styles/TaskDetails.module.scss';
 import AddContributor from './views/AddContributor';
 import UserProfileDetails from './views/UserProfileDetails';
+import usePopup from 'hooks/usePopup';
+import { IUser } from 'utils/types/User';
+import {
+    ProjectResponse,
+    TaskResponse
+} from '@samudai_xyz/gateway-consumer-types/dist/types';
+import { dynamicColumnType } from 'utils/helpers/KanbanHelper';
 
 interface IMember {
   member_id: string;

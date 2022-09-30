@@ -1,8 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Snapshot } from '@samudai_xyz/web3-sdk';
 import axios from 'axios';
-import { selectActiveDao, selectProvider } from 'store/features/common/slice';
-import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
 import usePopup from 'hooks/usePopup';
 import useRequest from 'hooks/useRequest';
 import ProposalsPopup from 'components/@pages/dashboard/popups/Proposal/ProposalsPopup';
@@ -13,6 +10,10 @@ import Button from 'ui/@buttons/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import ProposalsItem from './ProposalsItem';
 import ProposalsSkeleton from './ProposalsSkeleton';
+import { Snapshot } from '@samudai_xyz/web3-sdk';
+import { selectActiveDao, selectProvider } from 'store/features/common/slice';
+import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
+import { useTypedSelector } from 'hooks/useStore';
 import '../../styles/Proposals.scss';
 
 const Proposals: React.FC = () => {

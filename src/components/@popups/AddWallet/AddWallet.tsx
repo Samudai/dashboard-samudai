@@ -1,18 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import Popup from '../components/Popup/Popup';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
-import { IPaymentWallet } from 'utils/types/Payments';
-import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types/payment/types';
-import { mockup_wallets } from 'root/mockup/payments';
-import { selectActiveDao } from 'store/features/common/slice';
-import { chainList, providerList } from 'store/features/payments/paymentsSlice';
 import useInput from 'hooks/useInput';
-import { useTypedSelector } from 'hooks/useStore';
 import WalletSelect from 'components/payments/elements/WalletSelect';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import Select from 'ui/@form/Select/Select';
 import MarkIcon from 'ui/SVG/MarkIcon';
+import { useTypedSelector } from 'hooks/useStore';
+import { selectActiveDao } from 'store/features/common/slice';
 import './AddWallet.scss';
 
 const ChainValues = [

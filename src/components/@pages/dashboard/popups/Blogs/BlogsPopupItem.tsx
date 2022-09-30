@@ -5,7 +5,6 @@ import ClockIcon from 'ui/SVG/ClockIcon';
 import EyeIcon from 'ui/SVG/EyeIcon';
 import styles from '../../styles/popups/BlogsPopupItem.module.scss';
 import { blogData } from 'store/services/Dashboard/model';
-// import styles from '../../styles/BlogsPopupItem.module.scss';
 
 interface BlogsPopupItemProps {
   blog: blogData;

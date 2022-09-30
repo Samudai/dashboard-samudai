@@ -1,14 +1,13 @@
-import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import { Navigation } from 'swiper';
 import { SwiperProps } from 'swiper/react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { IProject } from 'utils/types/Project';
 import NavButton from 'ui/@buttons/NavButton/NavButton';
-import FileInput from 'ui/@form/FileInput/FileInput';
-import File from 'ui/File/File';
 import AttachmentIcon from 'ui/SVG/AttachmentIcon';
 import { ProjectHelper } from 'utils/helpers/ProjectHelper';
 import styles from '../styles/ProjectAttachments.module.scss';
+import FileInput from 'ui/@form/FileInput/FileInput';
+import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types/dist/types';
 
 interface ProjectAttachmentsProps {
   project: ProjectResponse;

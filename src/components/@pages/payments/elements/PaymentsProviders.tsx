@@ -1,7 +1,13 @@
-import { IPaymentProvider } from 'utils/types/Payments';
 import React, { useEffect, useState } from 'react';
-import { Provider } from '@samudai_xyz/gateway-consumer-types';
+import { IPaymentProvider } from 'utils/types/Payments';
 import { mockup_providers } from 'root/mockup/payments';
+import usePopup from 'hooks/usePopup';
+import AddProvider from 'components/@popups/AddProvider/AddProvider';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import Button from 'ui/@buttons/Button/Button';
+import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
+import Switch from 'ui/Switch/Switch';
+import { Provider } from '@samudai_xyz/gateway-consumer-types';
 import { selectActiveDao } from 'store/features/common/slice';
 import {
   addProvider as addProviderDispatch,
@@ -16,14 +22,8 @@ import {
   useChangeDefaultMutation,
   useDeleteProviderMutation,
 } from 'store/services/payments/payments';
-import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import AddProvider from 'components/@popups/AddProvider/AddProvider';
 import ChangeAddress from 'components/@popups/AddProvider/ChangeAddress';
-import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import Button from 'ui/@buttons/Button/Button';
-import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
-import Switch from 'ui/Switch/Switch';
 import '../styles/PaymentsProviders.scss';
 
 const PaymentsProviders: React.FC = () => {

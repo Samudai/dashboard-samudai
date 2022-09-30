@@ -1,6 +1,8 @@
-import clsx from 'clsx';
-import './UserSkill.scss';
 import { getColorClass } from './utils/findColorClass';
+import clsx from 'clsx';
+import { ISkill } from 'utils/types/User';
+import './UserSkill.scss';
+
 
 type UserSkillProps = {
   skill: string;

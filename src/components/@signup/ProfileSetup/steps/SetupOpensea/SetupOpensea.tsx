@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react';
-import { NFTProfile, NFTProfileTypes } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
 import { SignUpStateGetSet } from 'pages/sign-up/types';
-import { changeProfilePicture, selectAccount, selectProvider } from 'store/features/common/slice';
-import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Modal from 'components/@signup/Modal/Modal';
 import { ControlButton, ModalTitle } from 'components/@signup/elements';
 import BackButton from 'components/@signup/elements/BackButton/BackButton';
 // import data from './data';
-import './SetupOpensea.scss';
+import { NFTProfile, NFTProfileTypes } from '@samudai_xyz/web3-sdk';
+import { changeProfilePicture, selectAccount, selectProvider } from 'store/features/common/slice';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { useUploadProfilePicMutation } from 'store/services/Login/login';
+import './SetupOpensea.scss';
 
 interface DataTemp {
   id: number;

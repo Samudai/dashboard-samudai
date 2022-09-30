@@ -2,7 +2,7 @@ import { selectActiveDao } from 'store/features/common/slice';
 import { useAddReviewsMutation } from 'store/services/Dashboard/dashboard';
 import useInput from 'hooks/useInput';
 import { useTypedSelector } from 'hooks/useStore';
-import styles from 'components/@pages/dashboard/styles/BlogsPopup.module.scss';
+import styles from 'components/@pages/dashboard/styles/popups/BlogsPopup.module.scss';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Button from 'ui/@buttons/Button/Button';

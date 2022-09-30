@@ -1,23 +1,23 @@
-import clsx from 'clsx';
-import styles1 from 'components/payments/styles/CurrencySelect.module.scss';
-import dayjs from 'dayjs';
-import useInput from 'hooks/useInput';
 import { useState } from 'react';
-import { useParams } from 'react-router-dom';
-import { ProjectResponse, Task, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
-import { IUser } from 'utils/types/User';
-import { useCreateTaskMutation } from 'store/services/projects/totalProjects';
-import Button from 'ui/@buttons/Button/Button';
-import Input from 'ui/@form/Input/Input';
-import Select from 'ui/@form/Select/Select';
-import TextArea from 'ui/@form/TextArea/TextArea';
-import CalendarIcon from 'ui/SVG/CalendarIcon';
-import AddPeople from '../components/elements/AddPeople';
 import Popup from '../components/Popup/Popup';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
+import AddPeople from '../components/elements/AddPeople';
+import dayjs from 'dayjs';
+import { IUser } from 'utils/types/User';
+import useInput from 'hooks/useInput';
+import Button from 'ui/@buttons/Button/Button';
+import Input from 'ui/@form/Input/Input';
+import TextArea from 'ui/@form/TextArea/TextArea';
 import styles from './TaskAdd.module.scss';
 import DatePicker from 'ui/@form/date-picker/date-picker';
+import { TaskResponse } from '@samudai_xyz/gateway-consumer-types';
+import clsx from 'clsx';
+import styles1 from 'components/payments/styles/CurrencySelect.module.scss';
+import { useParams } from 'react-router-dom';
+import { useCreateTaskMutation } from 'store/services/projects/totalProjects';
+import Select from 'ui/@form/Select/Select';
+import CalendarIcon from 'ui/SVG/CalendarIcon';
 
 type dynamicColumnType = {
   id: number;

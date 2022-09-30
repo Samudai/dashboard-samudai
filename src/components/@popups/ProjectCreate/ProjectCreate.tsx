@@ -1,10 +1,19 @@
-import { ProjectEnums } from '@samudai_xyz/gateway-consumer-types';
-import AddPeople from 'components/@popups/components/elements/AddPeople';
+import { useState } from 'react';
+import FormSelect from '../ProjectImport/elements/FormSelect';
+import Popup from '../components/Popup/Popup';
+import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
+import PopupTitle from '../components/PopupTitle/PopupTitle';
 import dayjs from 'dayjs';
 import { IUser } from 'utils/types/User';
 import useInput from 'hooks/useInput';
+import AddPeople from 'components/@popups/components/elements/AddPeople';
+import Button from 'ui/@buttons/Button/Button';
+import Checkbox from 'ui/@form/Checkbox/Checkbox';
+import Input from 'ui/@form/Input/Input';
+import TextArea from 'ui/@form/TextArea/TextArea';
+import styles from './ProjectCreate.module.scss';
+import { ProjectEnums } from '@samudai_xyz/gateway-consumer-types';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import { useState } from 'react';
 import { selectActiveDao, selectRoles } from 'store/features/common/slice';
 import { addSingleProject } from 'store/features/projects/projectSlice';
 import { getProjectByMemberIdQRequest } from 'store/services/projects/model';
@@ -12,16 +21,7 @@ import {
     useAddProjectsByMemberMutation,
     useGetProjectByMemberIdMutation
 } from 'store/services/projects/totalProjects';
-import Button from 'ui/@buttons/Button/Button';
-import Checkbox from 'ui/@form/Checkbox/Checkbox';
-import Input from 'ui/@form/Input/Input';
-import TextArea from 'ui/@form/TextArea/TextArea';
 import CalendarIcon from 'ui/SVG/CalendarIcon';
-import Popup from '../components/Popup/Popup';
-import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
-import PopupTitle from '../components/PopupTitle/PopupTitle';
-import FormSelect from '../ProjectImport/elements/FormSelect';
-import styles from './ProjectCreate.module.scss';
 import DatePicker from 'ui/@form/date-picker/date-picker';
 
 interface ProjectCreateProps {

@@ -1,11 +1,16 @@
-import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types/payment/types';
+import React, { useEffect, useState } from 'react';
 import clsx from 'clsx';
-import ChangeAddress from 'components/@popups/AddProvider/ChangeAddress';
+import { IPaymentWallet } from 'utils/types/Payments';
+import { mockup_wallets } from 'root/mockup/payments';
+import usePopup from 'hooks/usePopup';
 import AddWallet from 'components/@popups/AddWallet/AddWallet';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import usePopup from 'hooks/usePopup';
+import Button from 'ui/@buttons/Button/Button';
+import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
+import Switch from 'ui/Switch/Switch';
+import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types/payment/types';
+import ChangeAddress from 'components/@popups/AddProvider/ChangeAddress';
 import { useTypedSelector } from 'hooks/useStore';
-import React, { useEffect, useState } from 'react';
 import { selectActiveDao } from 'store/features/common/slice';
 import { walletList } from 'store/features/payments/paymentsSlice';
 import {
@@ -14,9 +19,6 @@ import {
     useDeleteProviderMutation,
     useGetProviderQuery
 } from 'store/services/payments/payments';
-import Button from 'ui/@buttons/Button/Button';
-import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
-import Switch from 'ui/Switch/Switch';
 import '../styles/PaymentsWallets.scss';
 
 const PaymentsWallets: React.FC = () => {

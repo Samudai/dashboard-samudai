@@ -1,15 +1,16 @@
-import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
-import useDelayedSearch from 'hooks/useDelayedSearch';
 import React, { useState } from 'react';
-import { mockup_users } from 'root/mockup/users';
+import { IUser } from 'utils/types/User';
+import useDelayedSearch from 'hooks/useDelayedSearch';
+import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
 import Button from 'ui/@buttons/Button/Button';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
+import Highlighter from 'ui/Highlighter/Highlighter';
+import Members from 'ui/Members/Members';
+import PlusIcon from 'ui/SVG/PlusIcon';
 import Input from 'ui/@form/Input/Input';
 import Select from 'ui/@form/Select/Select';
-import Highlighter from 'ui/Highlighter/Highlighter';
-import PlusIcon from 'ui/SVG/PlusIcon';
-import { IUser } from 'utils/types/User';
 import styles from '../styles/FormMembers.module.scss';
+import { mockup_users } from 'root/mockup/users';
 
 interface FormMembersProps {
   members: IUser[];

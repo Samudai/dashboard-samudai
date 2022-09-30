@@ -1,8 +1,8 @@
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import clsx from 'clsx';
 import { IPayment } from 'utils/types/Payments';
-import { daoPaymentObject } from 'store/services/payments/model';
 import PaymentsTableItem from './PaymentsTableItem';
+import { daoPaymentObject } from 'store/services/payments/model';
 import '../styles/PaymentsTable.scss';
 
 interface PaymentsTableProps {
