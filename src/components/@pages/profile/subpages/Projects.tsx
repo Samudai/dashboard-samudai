@@ -106,7 +106,7 @@ const Projects: React.FC = () => {
   const handleShowProjects = () => {
     setShowProjects(!showProjects);
   };
-
+  
   const project = data[0];
 
   if (!project) {
