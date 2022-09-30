@@ -1,20 +1,16 @@
-import { useEffect, useState } from 'react';
-import BlogsPopup from '../../popups/Blogs/BlogsPopup';
-import { IBlog } from 'utils/types/Blogs';
-import { mockup_blogs } from 'root/mockup/blogs';
-import { selectActiveDao } from 'store/features/common/slice';
-import { useLazyGetBlogQuery } from 'store/services/Dashboard/dashboard';
-import { blogData } from 'store/services/Dashboard/model';
-import usePopup from 'hooks/usePopup';
-import useRequest from 'hooks/useRequest';
-import { useTypedSelector } from 'hooks/useStore';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
-import BlogsItem from './BlogsItem';
-// import BlogsPopup from './BlogsPopup';
-import BlogsSkeleton from './BlogsSkeleton';
+import usePopup from 'hooks/usePopup';
+import { useTypedSelector } from 'hooks/useStore';
+import { useEffect, useState } from 'react';
+import { selectActiveDao } from 'store/features/common/slice';
+import { useLazyGetBlogQuery } from 'store/services/Dashboard/dashboard';
+import { blogData } from 'store/services/Dashboard/model';
 import '../../styles/Blogs.scss';
+import BlogsItem from './BlogsItem';
+import BlogsPopup from '../../popups/Blogs/BlogsPopup';
+import BlogsSkeleton from './BlogsSkeleton';
 
 const Blogs: React.FC = (props = {}) => {
   const blogsPopup = usePopup();
