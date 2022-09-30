@@ -69,11 +69,11 @@ const DiscussionsCreate: React.FC<DiscussionsCreateProps> = () => {
       </div>
       {showParticipants && (
         <div className={styles.participants}>
-          <Members className={styles.members} users={participants.map((p) => p.avatar)} />
-          <ParticipantsAdd
+          {/* <Members className={styles.members} users={participants.map((p) => p.avatar)} /> */}
+          {/* <ParticipantsAdd
             participants={participants}
             toggleParticipants={handleToggleParticipants}
-          />
+          /> */}
         </div>
       )}
       <PopupSubtitle className={styles.subtitle} text="Associated with" />

@@ -3,8 +3,9 @@ import { ISkill } from 'utils/types/User';
 import useDelayedSearch from 'hooks/useDelayedSearch';
 import Input from 'ui/@form/Input/Input';
 import Select from 'ui/@form/Select/Select';
-import { skillData } from 'root/data/skills';
-import { sameSkill } from '../utils/sameSkill';
+// import { skillData } from 'root/data/skills';
+// import { sameSkill } from '../utils/sameSkill';
+import { SkillHelper } from 'utils/helpers/SkillHelper';
 
 interface SetupSkillsInputType {
   selectedSkills: string[];

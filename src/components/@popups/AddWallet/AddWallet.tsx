@@ -1,14 +1,13 @@
-import React, { useEffect, useState } from 'react';
-import Popup from '../components/Popup/Popup';
-import PopupTitle from '../components/PopupTitle/PopupTitle';
-import useInput from 'hooks/useInput';
 import WalletSelect from 'components/payments/elements/WalletSelect';
+import useInput from 'hooks/useInput';
+import { useTypedSelector } from 'hooks/useStore';
+import React, { useEffect, useState } from 'react';
+import { selectActiveDao } from 'store/features/common/slice';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
-import Select from 'ui/@form/Select/Select';
 import MarkIcon from 'ui/SVG/MarkIcon';
-import { useTypedSelector } from 'hooks/useStore';
-import { selectActiveDao } from 'store/features/common/slice';
+import Popup from '../components/Popup/Popup';
+import PopupTitle from '../components/PopupTitle/PopupTitle';
 import './AddWallet.scss';
 
 const ChainValues = [
@@ -152,12 +151,10 @@ const AddWallet: React.FC<AddWalletProps> = ({ onSubmit, onClose }) => {
               className="add-payments__address"
               value={name}
               title="Name"
-              inputProps={{
-                placeholder: 'Type the name of the Wallet...',
-                name: 'address',
-                onChange: setName,
-                autoComplete: 'off',
-              }}
+              placeholder='Type the name of the Wallet...'
+              name='address'
+              onChange={setName}
+              autoComplete='off'
             />
             <Input
               className="add-payments__address"

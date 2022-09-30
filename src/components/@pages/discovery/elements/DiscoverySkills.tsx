@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { ISkill } from 'utils/types/User';
 import useDelayedSearch from 'hooks/useDelayedSearch';
 import usePopup from 'hooks/usePopup';
-import defaultSkills from 'root/data/skills/data';
 import Input from 'ui/@form/Input/Input';
 import Select from 'ui/@form/Select/Select';
 import UserSkill from 'ui/UserSkill/UserSkill';

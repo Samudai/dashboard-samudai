@@ -75,7 +75,7 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
           <Swiper className={styles.projectsSwiper} {...sliderSettings}>
             {mockup_projects.slice(0, 3).map((project) => (
               <SwiperSlide className={styles.projectsSlide} key={project.id}>
-                <ProjectActive project={project} />
+                {/* <ProjectActive project={project} /> */}
               </SwiperSlide>
             ))}
           </Swiper>

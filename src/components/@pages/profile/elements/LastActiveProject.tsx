@@ -7,7 +7,6 @@ import Progress from 'ui/Progress/Progress';
 import CopySuccess from 'ui/SVG/CopySuccess';
 import ChartIcons from 'ui/SVG/chart';
 import { ProjectHelper } from 'utils/helpers/ProjectHelper';
-import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import '../styles/LastActiveProject.scss';
 
 interface LastActiveProjectProps {

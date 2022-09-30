@@ -5,15 +5,18 @@ import { ProjectHelper } from 'utils/helpers/ProjectHelper';
 import ProjectCard from './ProjectCard';
 import styles from '../styles/ProjectActive.module.scss';
 import Members from 'ui/Members/Members';
+import {IMember, ProjectResponse} from '@samudai_xyz/gateway-consumer-types';
+import { IUser } from 'utils/types/User';
 
 interface ProjectActiveProps {
   className?: string;
-  project: IProject;
+  project: ProjectResponse;
 }
 
 const ProjectActive: React.FC<ProjectActiveProps> = ({ className, project }) => {
-  const { progress } = ProjectHelper.getStatistics(project);
-  const contributors = ProjectHelper.getContributorsAll(project);
+  // const { progress } = ProjectHelper.getStatistics(project);
+  // const contributors = ProjectHelper.getContributorsAll(project);
+  const contributors: any[] = [];
   
   return (
     <div className={clsx(styles.root, className)}>
@@ -28,7 +31,7 @@ const ProjectActive: React.FC<ProjectActiveProps> = ({ className, project }) => 
             />
             <h4 className={styles.suptitle}>Project Progress</h4>
             <Progress
-              percent={progress}
+              percent={100}
               className={styles.progress}
             />
           </div>

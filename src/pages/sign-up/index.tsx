@@ -1,8 +1,6 @@
-import { useState } from 'react';
 import { CSSTransition, SwitchTransition } from 'react-transition-group';
 import { useEffect, useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { CSSTransition, SwitchTransition } from 'react-transition-group';
 import axios from 'axios';
 import { toggleSidebar } from 'store/features/app/slice';
 import { useDiscordMutation } from 'store/services/Login/login';

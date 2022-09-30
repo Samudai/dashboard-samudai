@@ -53,7 +53,7 @@ const DiscussionItem: React.FC<DiscussionItemProps> = ({ data, className, minimu
           <p className={styles.name}>Participants</p>
           <Members
             className={styles.members}
-            users={data.participants.map((m) => m.avatar)}
+            // users={data.participants.map((m) => m.avatar)}
           />
         </li>
       </ul>

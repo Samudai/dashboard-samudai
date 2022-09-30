@@ -38,12 +38,12 @@ const ActivityPopup: React.FC<ActivityPopupProps> = () => {
         <div className={styles.wrapper}>
           <div className={styles.content}>
             <div className={styles.info}>
-              <ProjectCard project={active} className={styles.infoCard} />
+              {/* <ProjectCard project={active} className={styles.infoCard} /> */}
               <div className={styles.infoBlock}>
                 <div className={styles.infoBlockInner}>
                   <h4 className={styles.suptitle}>Team Members</h4>
                   <Members
-                    users={ProjectHelper.getContributorsAll(active).map((u) => u.avatar)}
+                    // users={ProjectHelper.getContributorsAll(active).map((u) => u.avatar)}
                     className={styles.members}
                   />
                   <h4 className={styles.suptitle}>Progect Progress</h4>

@@ -25,6 +25,7 @@ export interface IUser {
   updated_at: string;
   created_at: string;
   role: Roles; //no
+  profession: string; //no
 }
 
 export enum Roles {

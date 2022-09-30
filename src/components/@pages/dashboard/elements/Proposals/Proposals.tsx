@@ -13,7 +13,6 @@ import ProposalsSkeleton from './ProposalsSkeleton';
 import { Snapshot } from '@samudai_xyz/web3-sdk';
 import { selectActiveDao, selectProvider } from 'store/features/common/slice';
 import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
-import { useTypedSelector } from 'hooks/useStore';
 import '../../styles/Proposals.scss';
 
 const Proposals: React.FC = () => {

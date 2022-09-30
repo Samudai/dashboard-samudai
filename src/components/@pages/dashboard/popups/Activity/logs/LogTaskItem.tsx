@@ -16,7 +16,7 @@ const LogTaskItem: React.FC<LogTaskItemProps> = (props) => {
       </div>
       <div className={styles.colMembers}>
         <Members
-          users={mockup_projects[0].tasks[0].contributors.map(c => c.avatar)}
+          // users={mockup_projects[0].tasks[0].contributors.map(c => c.avatar)}
           className={styles.members}
         />
       </div>

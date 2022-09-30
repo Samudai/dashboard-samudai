@@ -14,7 +14,7 @@ const SkillList: React.FC<SkillListProps> = ({ skills, className }) => {
       <ul className={styles.list}>
         {skills.map((skill) => (
           <li className={styles.item} key={skill.id}>
-            <UserSkill skill={skill} />
+            {/* <UserSkill skill={skill} /> */}
           </li>
         ))}
       </ul>

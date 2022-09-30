@@ -18,7 +18,7 @@ import RouteHeader from 'ui/RouteHeader/RouteHeader';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import 'styles/pages/projects-board.scss';
-import './ProjectsBoard.scss';
+// import './ProjectsBoard.scss';
 
 const ProjectsBoard = () => {
   const { id } = useParams();
