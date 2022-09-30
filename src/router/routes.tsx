@@ -55,7 +55,7 @@ const router: IRoute[] = [
   },
   {
     path: '/discussions',
-    component: React.lazy(() => import('pages/Discussions')),
+    component: React.lazy(() => import('pages/discussions')),
     sidebar: true,
     access: [],
     children: [

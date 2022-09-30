@@ -7,15 +7,21 @@ module.exports = function resourceLoader(resources = []) {
     for (let rule of config?.module?.rules || []) {
       if (!rule.oneOf) continue;
 
-      for (let current of rule.oneOf) {
-        let { test, use } = current;
+      for (let index in rule.oneOf) {
+        let current = rule.oneOf[index];
+        let { test, use: loaders } = current;
+
         if(!test) continue;
 
         if(regexArr.includes(test.toString())) {
-          use.push({
-            loader: "sass-resources-loader",
-            options: { resources }
-          });
+          console.log(loaders)
+          rule.oneOf.splice(index, 1, {
+            test,
+            use: [...loaders, {
+              loader: "sass-resources-loader",
+              options: { resources }
+            }]
+          })
         }
       }
     }
