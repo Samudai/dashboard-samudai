@@ -21,7 +21,7 @@ const LogFiles: React.FC<LogFilesProps> = (props) => {
             </div>
             <div className={styles.fileData}>
               <h4 className={styles.fileName}>{FileHelper.getName(file.name)}</h4>
-              <p className={styles.fileSize}>{file.metadata.size}</p>
+              {/* <p className={styles.fileSize}>{file.metadata.size}</p> */}
             </div>
           </li>
         ))}

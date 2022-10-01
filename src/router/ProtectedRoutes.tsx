@@ -1,0 +1,22 @@
+import React from 'react';
+import { Outlet } from 'react-router-dom';
+import { Web3Provider } from '@ethersproject/providers';
+import { selectProvider } from 'store/features/common/slice';
+import { useTypedSelector } from 'hooks/useStore';
+import SignUp from 'pages/sign-up/SignUp';
+
+const usAuth = (providerEth: Web3Provider | null) => {
+  const jwt = !!localStorage.getItem('jwt');
+  const localData = localStorage.getItem('signUp');
+  const parsedData = !!localData && JSON.parse(localData);
+  const member_id = !!parsedData && parsedData.member_id;
+  return !!jwt && !!providerEth && !!member_id;
+};
+
+const ProtectedRoutes = () => {
+  const providerEth: Web3Provider | null = useTypedSelector(selectProvider);
+  const isAuth = usAuth(providerEth);
+  return isAuth ? <Outlet /> : <SignUp />;
+};
+
+export default ProtectedRoutes;

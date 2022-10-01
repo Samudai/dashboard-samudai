@@ -95,7 +95,7 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal }) => {
             // navigate('/dashboard/1');
           }}
         />
-        <ConnectList.Item
+        {/* <ConnectList.Item
           className="connect-wallet__connects-item"
           icon="/img/tokens/polygon.svg"
           title="Polygon"
@@ -106,7 +106,7 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal }) => {
           icon="/img/tokens/solana.svg"
           title="Solana"
           onClick={() => {}}
-        />
+        /> */}
       </ConnectList>
       {/* <div className="modal-controls connect-wallet__controls">
         <ControlButton title="Next" onClick={onNextModal} />

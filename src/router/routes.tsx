@@ -47,15 +47,15 @@ const router: IRoute[] = [
     sidebar: true,
     access: [],
   },
-  {
-    path: '/signup',
-    component: React.lazy(() => import('pages/sign-up')),
-    sidebar: true,
-    access: [],
-  },
+  // {
+  //   path: '/signup',
+  //   component: React.lazy(() => import('pages/sign-up')),
+  //   sidebar: true,
+  //   access: [],
+  // },
   {
     path: '/discussions',
-    component: React.lazy(() => import('pages/discussions')),
+    component: React.lazy(() => import('pages/Discussions')),
     sidebar: true,
     access: [],
     children: [
