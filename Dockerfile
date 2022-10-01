@@ -2,13 +2,18 @@ FROM node:18 AS BUILD_IMAGE
 
 WORKDIR /app
 
-COPY ./ .
-
+ARG NPM_TOKEN  
 ARG NODE_ENV
 
+COPY ./ .
+
 # install dependencies
-RUN npm install
+RUN npm install --force
+# RUN rm -f .npmrc
+
 RUN npm run build:$NODE_ENV
+
+RUN npm start
 
 FROM nginx:stable-alpine
 
