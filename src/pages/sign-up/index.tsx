@@ -1,6 +1,6 @@
-import { CSSTransition, SwitchTransition } from 'react-transition-group';
 import { useEffect, useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { CSSTransition, SwitchTransition } from 'react-transition-group';
 import axios from 'axios';
 import { toggleSidebar } from 'store/features/app/slice';
 import { useDiscordMutation } from 'store/services/Login/login';
@@ -13,8 +13,8 @@ import {
   ProfileSetup,
   StartAs,
 } from 'components/@signup';
-import { SignUpModals, SignUpState } from './types';
 import 'styles/pages/sign-up.scss';
+import { SignUpModals, SignUpState } from './types';
 
 const initialState: SignUpState = {
   img: null,
@@ -46,10 +46,6 @@ const SignUp: React.FC = () => {
   };
 
   useEffect(() => {
-    localStorage.removeItem('discord');
-    localStorage.removeItem('notion');
-    localStorage.removeItem('github');
-    localStorage.removeItem('jwt');
     dispatch(toggleSidebar(false));
     return () => {
       dispatch(toggleSidebar(true));

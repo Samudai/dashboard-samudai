@@ -4,6 +4,8 @@ import { gapi } from 'gapi-script';
 import { changeGcal } from 'store/features/common/slice';
 import store from 'store/store';
 
+require('dotenv').config();
+
 export const gcalInit = async (memberId: string) => {
   try {
     const SCOPES =
@@ -27,7 +29,7 @@ export const gcalInit = async (memberId: string) => {
         .then((res: any) => {
           console.log('Auth success');
           localStorage.setItem('googleToken', res.access_token);
-          axios.post(`https://dev-gcn.samudai.xyz/api/plugin/gcal/auth`, {
+          axios.post(`${process.env.REACT_APP_GATEWAY}api/plugin/gcal/auth`, {
             member_id: memberId,
             access_token: res.access_token,
           });
@@ -50,7 +52,7 @@ export const gcalGetEvents = async (
 ) => {
   try {
     const result = await axios.get(
-      `https://dev-gcn.samudai.xyz/api/plugin/gcal/get/access/${member_id}`
+      `${process.env.REACT_APP_GATEWAY}api/plugin/gcal/get/access/${member_id}`
     );
     if (result.data) {
       const events = await axios.get(

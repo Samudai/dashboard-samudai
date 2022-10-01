@@ -1,10 +1,11 @@
-import { memo } from 'react';
+import { memo, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
 import clsx from 'clsx';
 import routes from 'root/router/routes';
-import { selectProfilePicture } from 'store/features/common/slice';
+import { changeProfilePicture, selectProfilePicture } from 'store/features/common/slice';
 import { selectUserData } from 'store/features/user/slice';
-import { useTypedSelector } from 'hooks/useStore';
+import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Notification from 'ui/SVG/Notification';
 import Settings from 'ui/SVG/Settings';
 import styles from './Header.module.scss';
@@ -16,6 +17,31 @@ interface HeaderProps {
 }
 
 const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
+  const [fetchUserProfile] = useGetMemberByIdMutation();
+  const dispatch = useTypedDispatch();
+
+  useEffect(() => {
+    const localData = localStorage.getItem('signUp');
+    const parsedData = JSON.parse(localData!);
+    const id = parsedData.member_id;
+    fetchUserProfile({
+      member: {
+        type: 'member_id',
+        value: id,
+      },
+    })
+      .unwrap()
+      .then((res) => {
+        dispatch(
+          changeProfilePicture({
+            profilePicture: res.data?.member?.profile_picture || '',
+          })
+        );
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  }, []);
   const user = useTypedSelector(selectUserData);
   const profilePicture = useTypedSelector(selectProfilePicture);
   return (
@@ -46,7 +72,7 @@ const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
           </div>
           <div className={styles.user}>
             <NavLink to={routes.profile.replace(':id', 'me')} className={styles.userImg}>
-              {user && <img src={profilePicture} alt="avatar" />}
+              <img src={profilePicture} alt="avatar" />
             </NavLink>
           </div>
         </div>

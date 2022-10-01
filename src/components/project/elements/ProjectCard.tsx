@@ -1,12 +1,12 @@
+import React from 'react';
 import { ProjectEnums, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
-import { IProject, ProjectVisibilty } from 'utils/types/Project';
 import ProgressLine from 'ui/Progress/Progress';
-import React from 'react';
 import BookIcon from 'ui/SVG/BookIcon';
 import LockIcon from 'ui/SVG/LockIcon';
 import PenIcon from 'ui/SVG/PenIcon';
 import TextOverflow from 'ui/TextOverflow/TextOverflow';
+import { IProject, ProjectVisibilty } from 'utils/types/Project';
 import styles from '../styles/ProjectCard.module.scss';
 
 interface ProjectCardProps {
@@ -59,6 +59,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                     {project.title}
                   </TextOverflow>
                 </div>
+                {/* <div>Department: {project.department}</div> */}
                 <button className={styles.btn}>
                   <PenIcon />
                 </button>

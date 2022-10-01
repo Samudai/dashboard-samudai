@@ -5,8 +5,14 @@ import TaskComments from './elements/TaskComments';
 import TaskContainer from './elements/TaskContainer';
 import TaskInfo from './elements/TaskInfo';
 import TaskSubtasks from './elements/TaskSubtasks';
+import AddContributor from './views/AddContributor';
+import UserProfileDetails from './views/UserProfileDetails';
+import {
+  ProjectResponse,
+  TaskResponse,
+} from '@samudai_xyz/gateway-consumer-types/dist/types';
 import { clsx } from 'clsx';
-import { IProject, ITask } from 'utils/types/Project';
+import usePopup from 'hooks/usePopup';
 import Button from 'ui/@buttons/Button/Button';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Members from 'ui/Members/Members';
@@ -16,16 +22,10 @@ import PlusIcon from 'ui/SVG/PlusIcon';
 import UserInfo from 'ui/UserInfo/UserInfo';
 import UserSkill from 'ui/UserSkill/UserSkill';
 import { toCamelCase } from 'utils/format';
-import styles from './styles/TaskDetails.module.scss';
-import AddContributor from './views/AddContributor';
-import UserProfileDetails from './views/UserProfileDetails';
-import usePopup from 'hooks/usePopup';
-import { IUser } from 'utils/types/User';
-import {
-    ProjectResponse,
-    TaskResponse
-} from '@samudai_xyz/gateway-consumer-types/dist/types';
 import { dynamicColumnType } from 'utils/helpers/KanbanHelper';
+import { IProject, ITask } from 'utils/types/Project';
+import { IUser } from 'utils/types/User';
+import styles from './styles/TaskDetails.module.scss';
 
 interface IMember {
   member_id: string;
@@ -149,7 +149,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task, status }) => {
             <p className={styles.subtitle}>Attachments</p>
             <strong>{task?.files?.length}</strong>
           </h4>
-          <TaskAttachments />
+          <TaskAttachments task={task} />
         </div>
       </Popup>
       <TaskContainer

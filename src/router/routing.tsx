@@ -4,9 +4,15 @@ import MainLayout from 'root/layouts/main/main.layout';
 import { selectUserData } from 'store/features/user/slice';
 import useLogin from 'hooks/useLogin';
 import { useTypedSelector } from 'hooks/useStore';
-import { router } from './routes';
-import ProtectedRoutes from "./ProtectedRoutes"
+import BotsTemp from 'pages/DiscordTemp/BotsTemp';
+import DiscordTemp from 'pages/DiscordTemp/DiscordTemp';
+import GCal from 'pages/Gcal/Gcal';
+import GithubOrg from 'pages/GitHub/GithubOrg';
+import GithubUser from 'pages/GitHub/GithubUser';
+import Notion from 'pages/Notion/Notion';
 import SignUp from 'pages/sign-up/SignUp';
+import ProtectedRoutes from './ProtectedRoutes';
+import { router } from './routes';
 
 const Routing = () => {
   const user = useTypedSelector(selectUserData);
@@ -38,21 +44,27 @@ const Routing = () => {
   return (
     <Routes>
       <Route path="/signup" element={<SignUp />} />
-      <Route element= {<ProtectedRoutes />}>
-      {filteredRoutes.map((route) => (
-        <Route
-          path={route.path}
-          element={<MainLayout component={route.component} sidebar={route.sidebar} />}
-          key={route.path}
-        >
-          {route.children &&
-            route.children.map(({ component: Comp, ...route }) => (
-              <Route path={route.path} element={<Comp />} key={route.path} />
-            ))}
-        </Route>
-      ))}
-      <Route path="*" element={<Navigate to="/signup" />} />
+      <Route path="/discord" element={<DiscordTemp />} />
+      <Route path="/bot" element={<BotsTemp />} />
+      <Route path="/githubuser" element={<GithubUser />} />
+      <Route path="/notion" element={<Notion />} />
+      <Route path="/githuborg" element={<GithubOrg />} />
+      <Route path="/gcal" element={<GCal />} />
+      <Route element={<ProtectedRoutes />}>
+        {filteredRoutes.map((route) => (
+          <Route
+            path={route.path}
+            element={<MainLayout component={route.component} sidebar={route.sidebar} />}
+            key={route.path}
+          >
+            {route.children &&
+              route.children.map(({ component: Comp, ...route }) => (
+                <Route path={route.path} element={<Comp />} key={route.path} />
+              ))}
+          </Route>
+        ))}
       </Route>
+      <Route path="*" element={<Navigate to="/signup" />} />
     </Routes>
   );
 };

@@ -2,32 +2,34 @@ import React, { useEffect, useState } from 'react';
 import Popup from '../components/Popup/Popup';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
+import { Auth } from '@samudai_xyz/gateway-consumer-types';
+import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
+import axios from 'axios';
 import clsx from 'clsx';
-import { IPayment, IPaymentCurrency, IPaymentProvider } from 'utils/types/Payments';
+import { ethers } from 'ethers';
+import {
+  selectAccount,
+  selectActiveDao,
+  selectProvider,
+} from 'store/features/common/slice';
+import { addPaymentsRequest } from 'store/services/payments/model';
+import {
+  useGetParcelBalanceMutation,
+  useGetProviderQuery,
+} from 'store/services/payments/payments';
 import useInput from 'hooks/useInput';
+import { useTypedSelector } from 'hooks/useStore';
 import CurrencySelect from 'components/payments/elements/CurrencySelect';
 import ProviderSelect from 'components/payments/elements/ProviderSelect';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import Complete from 'ui/Complete/Complete';
-import styles from './AddPayment.module.scss';
-import { Auth } from '@samudai_xyz/gateway-consumer-types';
-import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
-import axios from 'axios';
-import { ethers } from 'ethers';
-import { useTypedSelector } from 'hooks/useStore';
-import {
-    selectAccount,
-    selectActiveDao,
-    selectProvider
-} from 'store/features/common/slice';
-import { addPaymentsRequest } from 'store/services/payments/model';
-import {
-    useGetParcelBalanceMutation,
-    useGetProviderQuery
-} from 'store/services/payments/payments';
 import { parcelSign } from 'utils/parcelUtils';
+import { IPayment, IPaymentCurrency, IPaymentProvider } from 'utils/types/Payments';
 import { IProviderList, providerValues } from './constants';
+import styles from './AddPayment.module.scss';
+
+require('dotenv').config();
 
 interface AddPaymentProps {
   onClose?: () => void;
@@ -208,7 +210,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
         };
 
         const res = await axios.post(
-          'https://dev-gcn.samudai.xyz/api/parcel/create',
+          `${process.env.REACT_APP_GATEWAY}api/parcel/create`,
           {
             auth,
             chainId: safeParcelData.chain_id,
