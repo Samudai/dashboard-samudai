@@ -13,7 +13,7 @@ RUN npm install --force
 
 RUN npm run build:$NODE_ENV
 
-RUN npm start
+#RUN npm start
 
 FROM nginx:stable-alpine
 
