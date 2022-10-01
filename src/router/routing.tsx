@@ -1,10 +1,12 @@
 import { useEffect } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import MainLayout from 'root/layouts/main/main.layout';
 import { selectUserData } from 'store/features/user/slice';
 import useLogin from 'hooks/useLogin';
 import { useTypedSelector } from 'hooks/useStore';
 import { router } from './routes';
+import ProtectedRoutes from "./ProtectedRoutes"
+import SignUp from 'pages/sign-up/SignUp';
 
 const Routing = () => {
   const user = useTypedSelector(selectUserData);
@@ -35,6 +37,8 @@ const Routing = () => {
 
   return (
     <Routes>
+      <Route path="/signup" element={<SignUp />} />
+      <Route element= {<ProtectedRoutes />}>
       {filteredRoutes.map((route) => (
         <Route
           path={route.path}
@@ -47,6 +51,8 @@ const Routing = () => {
             ))}
         </Route>
       ))}
+      <Route path="*" element={<Navigate to="/signup" />} />
+      </Route>
     </Routes>
   );
 };

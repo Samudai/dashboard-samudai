@@ -133,7 +133,7 @@ const JobInfo: React.FC<JobInfoProps> = ({ data, type }) => {
         <ul className={styles.attachmentsList}>
           {mockup_projectFiles.slice(0, 4).map((file) => (
             <li className={styles.attachmentsItem} key={file.project_file_id}>
-              <File name={file.name} size={file.metadata.size} url={file.url} />
+              {/* <File name={file.name} size={file.metadata.size} url={file.url} /> */}
             </li>
           ))}
         </ul>
