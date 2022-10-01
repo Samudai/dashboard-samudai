@@ -9,11 +9,9 @@ COPY ./ .
 
 # install dependencies
 RUN npm install --force
-# RUN rm -f .npmrc
+RUN rm -f .npmrc
 
 RUN npm run build:$NODE_ENV
-
-#RUN npm start
 
 FROM nginx:stable-alpine
 
