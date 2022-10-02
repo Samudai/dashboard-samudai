@@ -16,3 +16,4 @@ RUN npm run build:$NODE_ENV
 FROM nginx:stable-alpine
 
 COPY --from=BUILD_IMAGE /app/build /usr/share/nginx/html
+COPY --from=BUILD_IMAGE /app/nginx/ /etc/nginx/conf.d/
