@@ -17,6 +17,7 @@ export interface IPaymentCurrency {
   currency: string;
   balance: string;
   token_address: string;
+  value: string;
 }
 
 export interface IPayment {

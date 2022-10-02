@@ -3,3 +3,14 @@
   width: 100%;
   position: relative;
 }
+
+.rs__control--is-focused.rs__control--menu-is-open {
+  z-index: 100;
+  + div {
+    z-index: 99;
+  }
+
+  .rs__indicator {
+    transform: scaleY(-1);
+  }
+}

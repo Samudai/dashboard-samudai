@@ -1,15 +1,15 @@
-import clsx from 'clsx';
-import dayjs from 'dayjs';
-import { IPayment } from 'utils/types/Payments';
-import Checkbox from 'ui/@form/Checkbox/Checkbox';
-import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import { useEffect, useState } from 'react';
 import { PaymentEnums } from '@samudai_xyz/gateway-consumer-types';
 import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
+import clsx from 'clsx';
+import dayjs from 'dayjs';
 import { selectProvider } from 'store/features/common/slice';
 import { daoPaymentObject } from 'store/services/payments/model';
 import { useUpdatePaymentStatusMutation } from 'store/services/payments/payments';
 import { useTypedSelector } from 'hooks/useStore';
+import Checkbox from 'ui/@form/Checkbox/Checkbox';
+import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
+import { IPayment } from 'utils/types/Payments';
 
 interface ownProps {
   upcoming: boolean;

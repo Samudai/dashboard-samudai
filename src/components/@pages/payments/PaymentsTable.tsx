@@ -3,7 +3,7 @@ import clsx from 'clsx';
 import { IPayment } from 'utils/types/Payments';
 import PaymentsTableItem from './PaymentsTableItem';
 import { daoPaymentObject } from 'store/services/payments/model';
-import '../styles/PaymentsTable.scss';
+import './styles/PaymentsTable.scss';
 
 interface PaymentsTableProps {
   className?: string;

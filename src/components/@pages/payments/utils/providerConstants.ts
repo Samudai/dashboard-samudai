@@ -1,6 +1,7 @@
 export interface IProviderList {
   id: number;
   name: string;
+  value: string;
 }
 
 export interface IChainList {
@@ -10,14 +11,15 @@ export interface IChainList {
   chain_id: number;
   type: string;
   currency: string;
+  value: string;
 }
 
 export const providerValues = [
-  { id: 1, name: 'gnosis' },
-  { id: 2, name: 'parcel' },
+  { id: 1, name: 'gnosis', value: 'gnosis' },
+  { id: 2, name: 'parcel', value: 'parcel' },
 ];
 
-export const GnosisChainValues = [
+export const GnosisChainValues: IChainList[] = [
   {
     id: 9,
     network: 'EVM',
@@ -25,6 +27,7 @@ export const GnosisChainValues = [
     chain_id: 4,
     type: 'testnet',
     currency: 'RIN',
+    value: 'Rinkeby'
   },
   {
     id: 10,
@@ -33,6 +36,7 @@ export const GnosisChainValues = [
     chain_id: 1,
     type: 'mainnet',
     currency: 'ETH',
+    value: 'Ethereum'
   },
   {
     id: 13,
@@ -41,6 +45,7 @@ export const GnosisChainValues = [
     chain_id: 137,
     type: 'mainnet',
     currency: 'MATIC',
+    value: 'Polygon'
   },
   {
     id: 17,
@@ -49,9 +54,10 @@ export const GnosisChainValues = [
     chain_id: 5,
     type: 'testnet',
     currency: 'GOR',
+    value: 'Goerli'
   },
 ];
-export const ParcelChainValues = [
+export const ParcelChainValues: IChainList[] = [
   {
     id: 9,
     network: 'EVM',
@@ -59,6 +65,7 @@ export const ParcelChainValues = [
     chain_id: 4,
     type: 'testnet',
     currency: 'RIN',
+    value: 'Rinkeby'
   },
   {
     id: 10,
@@ -67,5 +74,6 @@ export const ParcelChainValues = [
     chain_id: 1,
     type: 'mainnet',
     currency: 'ETH',
+    value: 'Ethereum'
   },
 ];
