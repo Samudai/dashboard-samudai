@@ -1,19 +1,20 @@
+import useLogin from 'hooks/useLogin';
+import { useTypedSelector } from 'hooks/useStore';
+import Login from 'pages/Login/Login';
+import SignUp from 'pages/sign-up/SignUp';
 import { useEffect } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import MainLayout from 'root/layouts/main/main.layout';
 import { selectUserData } from 'store/features/user/slice';
-import useLogin from 'hooks/useLogin';
-import { useTypedSelector } from 'hooks/useStore';
+import ProtectedRoutes from "./ProtectedRoutes";
 import { router } from './routes';
-import ProtectedRoutes from "./ProtectedRoutes"
-import SignUp from 'pages/sign-up/SignUp';
 
 const Routing = () => {
   const user = useTypedSelector(selectUserData);
   const { checkAuth } = useLogin();
 
   useEffect(() => {
-    checkAuth();
+    process.env.REACT_APP_ENV !== 'production' && checkAuth();
   }, []);
 
   const filteredRoutes = router.filter((route) => {
@@ -37,21 +38,22 @@ const Routing = () => {
 
   return (
     <Routes>
+      {process.env.REACT_APP_ENV !== 'production' && <Route path="/login" element={<Login />} />}
       <Route path="/signup" element={<SignUp />} />
-      <Route element= {<ProtectedRoutes />}>
-      {filteredRoutes.map((route) => (
-        <Route
-          path={route.path}
-          element={<MainLayout component={route.component} sidebar={route.sidebar} />}
-          key={route.path}
-        >
-          {route.children &&
-            route.children.map(({ component: Comp, ...route }) => (
-              <Route path={route.path} element={<Comp />} key={route.path} />
-            ))}
-        </Route>
-      ))}
-      <Route path="*" element={<Navigate to="/signup" />} />
+      <Route element={<ProtectedRoutes />}>
+        {filteredRoutes.map((route) => (
+          <Route
+            path={route.path}
+            element={<MainLayout component={route.component} sidebar={route.sidebar} />}
+            key={route.path}
+          >
+            {route.children &&
+              route.children.map(({ component: Comp, ...route }) => (
+                <Route path={route.path} element={<Comp />} key={route.path} />
+              ))}
+          </Route>
+        ))}
+        <Route path="*" element={<Navigate to="/signup" />} />
       </Route>
     </Routes>
   );

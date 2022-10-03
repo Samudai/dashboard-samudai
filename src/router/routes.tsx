@@ -3,6 +3,7 @@ import { Navigate } from 'react-router-dom';
 import { settingRoutes } from './routes/settings';
 import { redirectRoutes } from './routes/redirects';
 import { IRoute } from './types';
+require('dotenv').config();
 
 const router: IRoute[] = [
   {

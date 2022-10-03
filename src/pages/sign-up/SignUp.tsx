@@ -1,20 +1,20 @@
-import { CSSTransition, SwitchTransition } from 'react-transition-group';
-import { useEffect, useState } from 'react';
-import { Navigate, useLocation, useNavigate } from 'react-router-dom';
-import axios from 'axios';
-import { toggleSidebar } from 'store/features/app/slice';
-import { useDiscordMutation } from 'store/services/Login/login';
-import { discordRequest } from 'store/services/Login/model';
-import { useTypedDispatch } from 'hooks/useStore';
 import {
   Complete,
   ConnectApps,
   ConnectWallet,
   ProfileSetup,
-  StartAs,
+  StartAs
 } from 'components/@signup';
-import { SignUpModals, SignUpState } from './types';
+import useLogin from 'hooks/useLogin';
+import { useTypedDispatch } from 'hooks/useStore';
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { CSSTransition, SwitchTransition } from 'react-transition-group';
+import { toggleSidebar } from 'store/features/app/slice';
+import { useDiscordMutation } from 'store/services/Login/login';
 import 'styles/pages/sign-up.scss';
+import { SignUpModals, SignUpState } from './types';
+require('dotenv').config();
 
 const initialState: SignUpState = {
   img: null,
@@ -35,6 +35,7 @@ const SignUp: React.FC = () => {
   const [discordUpdate] = useDiscordMutation();
   const dispatch = useTypedDispatch();
   const navigate = useNavigate();
+  const { checkAuth } = useLogin();
 
   const getActiveModal = (current: SignUpModals, element: JSX.Element) => {
     if (current === modal) {
@@ -46,10 +47,14 @@ const SignUp: React.FC = () => {
   };
 
   useEffect(() => {
+    process.env.REACT_APP_ENV !== 'production' && checkAuth();
+  }, []);
+
+  useEffect(() => {
     localStorage.removeItem('discord');
     localStorage.removeItem('notion');
     localStorage.removeItem('github');
-    localStorage.removeItem('jwt');
+    // localStorage.removeItem('jwt');
     dispatch(toggleSidebar(false));
     return () => {
       dispatch(toggleSidebar(true));
