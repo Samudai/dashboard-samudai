@@ -25,10 +25,7 @@ interface dropdownItem {
   id: string;
   name: string;
 }
-interface IProject {
-  id: string;
-  name: string;
-}
+
 const DropDown: React.FC<DoneProps> = ({ setStep, onClose, fetch1 }) => {
   const activeDao = useTypedSelector(selectActiveDao);
   const notionProject = useTypedSelector(selectNotionProject);

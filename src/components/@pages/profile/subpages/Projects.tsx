@@ -6,13 +6,17 @@ import { selectActiveDao, selectRoles } from 'store/features/common/slice';
 import { projectsList } from 'store/features/projects/projectSlice';
 import { selectProjects } from 'store/features/projects/slice';
 import {
+  useGetAssignedTaskQuery,
+  useGetPersonalTasksQuery,
   useGetProjectByIdQuery,
+  useGetProjectByLinkIdQuery,
   useGetProjectByMemberIdMutation,
   useGetTasksByProjectIdQuery,
 } from 'store/services/projects/totalProjects';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import LastActiveProject from 'components/@pages/profile/elements/LastActiveProject';
+import ProjectSelect from 'components/@popups/ProjectImport/elements/ProjectSelect';
 import TaskAdd from 'components/@popups/TaskAdd/TaskAdd';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Board from 'components/Board/Board';
@@ -31,6 +35,22 @@ type viewType = {
   type: 'kanban' | 'calendar';
   icon: JSX.Element;
 };
+
+interface dropdownItem {
+  id: string;
+  name: string;
+}
+
+const dropDownValues: dropdownItem[] = [
+  {
+    id: 'personal',
+    name: 'Personal',
+  },
+  {
+    id: 'Assigned',
+    name: 'Assigned',
+  },
+];
 
 const defaultViews: Record<'Kanban' | 'Calendar', viewType> = {
   Kanban: { type: 'kanban', icon: <GridCalendarIcon /> },
@@ -51,6 +71,7 @@ const Projects: React.FC = () => {
   const parsedData = !!localData && JSON.parse(localData);
   const member_id = !!parsedData && parsedData.member_id;
   const [task, setTask] = useState<dynamicColumnType[]>([]);
+  const [activeDropDown, setActiveDropDown] = useState<dropdownItem>(dropDownValues[0]);
 
   const payload = {
     member_id: member_id,
@@ -63,12 +84,17 @@ const Projects: React.FC = () => {
   };
   const [getProjects, { data: getProjectsData, isSuccess }] =
     useGetProjectByMemberIdMutation();
-  const { data: projectData, isSuccess: projectSuccess } = useGetProjectByIdQuery(
-    '6e73818d-c837-4f24-a2de-9ee3195379d7' || member_id
+  const { data: projectData, isSuccess: projectSuccess } =
+    useGetProjectByIdQuery(member_id);
+  const { data: taskData, isSuccess: taskSuccess } =
+    useGetTasksByProjectIdQuery(member_id);
+
+  const { data: projectData1, isSuccess: projectSuccess1 } =
+    useGetProjectByLinkIdQuery(member_id);
+  const { data: taskData1, isSuccess: taskSuccess1 } = useGetPersonalTasksQuery(
+    member_id!
   );
-  const { data: taskData, isSuccess: taskSuccess } = useGetTasksByProjectIdQuery(
-    '6e73818d-c837-4f24-a2de-9ee3195379d7' || member_id
-  );
+  const { data: taskData2, isSuccess: taskSuccess2 } = useGetAssignedTaskQuery(member_id);
 
   const fetchProjects = async () => {
     getProjects(payload)
@@ -83,17 +109,24 @@ const Projects: React.FC = () => {
   };
 
   useEffect(() => {
-    if (projectSuccess && taskSuccess) {
-      const val = { ...projectData?.data?.project };
-      val.tasks = taskData?.data;
-      console.log(projectData, taskData);
-      setProject1(val);
-      setTask(KanbanHelper.getListItems(val));
+    if (projectSuccess1 && taskSuccess1 && activeDropDown.id === 'personal') {
+      const val = { ...projectData1?.data?.projects?.[0] };
+      val['tasks'] = taskData2?.data?.tasks || [];
+      console.log(projectData, taskData2);
+      setProject1(val as ProjectResponse);
+      setTask(KanbanHelper.getListItems(val as ProjectResponse));
       // console.log(KanbanHelper.getListItems(res?.data[0]));
+    } else {
+      const val = { ...projectData1?.data?.projects?.[0] };
+      val['tasks'] = taskData1?.data?.tasks || [];
+      console.log(projectData1, taskData1);
+      setProject1(val as ProjectResponse);
+      setTask(KanbanHelper.getListItems(val as ProjectResponse));
     }
 
     console.log('Dao Changed to', activeDAO);
-  }, [activeDAO, projectData, taskData]);
+  }, [activeDAO, projectData, taskData, activeDropDown.id]);
+
   useEffect(() => {
     fetchProjects();
     console.log('Dao Changed to', activeDAO);
@@ -106,7 +139,10 @@ const Projects: React.FC = () => {
   const handleShowProjects = () => {
     setShowProjects(!showProjects);
   };
-  
+
+  const handleDropDownChange = (value: dropdownItem) => {
+    setActiveDropDown(value);
+  };
   const project = data[0];
 
   if (!project) {
@@ -168,10 +204,19 @@ const Projects: React.FC = () => {
             </Select.List>
           </Select> */}
           {view === defaultViews.Kanban && task.length > 0 && (
-            <Button className={styles.newTask} onClick={newTask.open}>
-              <PlusIcon />
-              <span>New Task</span>
-            </Button>
+            <div style={{ display: 'flex' }}>
+              <div style={{ width: '150px', marginRight: '10px' }}>
+                <ProjectSelect
+                  active={activeDropDown}
+                  projects={dropDownValues}
+                  onChangeProject={handleDropDownChange}
+                />
+              </div>
+              <Button className={styles.newTask} onClick={newTask.open}>
+                <PlusIcon />
+                <span>New Task</span>
+              </Button>
+            </div>
           )}
         </RouteHeader>
         <div className={styles.calendars}>

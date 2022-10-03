@@ -1,6 +1,9 @@
-import { TaskResponse } from '@samudai_xyz/gateway-consumer-types';
+import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
+import { TaskFile, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
 import { Navigation } from 'swiper';
 import { Swiper, SwiperProps, SwiperSlide } from 'swiper/react';
+import { useGetTasksByProjectIdQuery } from 'store/services/projects/totalProjects';
 import { attachments } from 'components/@pages/messages/temp_data';
 import NavButton from 'ui/@buttons/NavButton/NavButton';
 import FileInput from 'ui/@form/FileInput/FileInput';
@@ -14,6 +17,13 @@ interface TaskAttachmentsProps {
 }
 
 const TaskAttachments: React.FC<TaskAttachmentsProps> = ({ task }) => {
+  const params = useParams();
+  const [attachments, setAttachments] = useState<TaskFile[]>([]);
+  const {
+    data: taskData,
+    isSuccess: taskSuccess,
+    refetch,
+  } = useGetTasksByProjectIdQuery(params.id!);
   const settings: SwiperProps = {
     slidesPerView: 1,
     modules: [Navigation],
@@ -30,8 +40,16 @@ const TaskAttachments: React.FC<TaskAttachmentsProps> = ({ task }) => {
     alert();
     const res = await uploadFile(file, FileUploadType.TASK, task.task_id);
     console.log(res);
+    setAttachments((prev) => [...prev, res as TaskFile]);
     alert();
   };
+
+  useEffect(() => {
+    refetch();
+    const attachments = taskData?.data?.find((t) => t.task_id === task.task_id);
+    console.log(attachments);
+    setAttachments(attachments?.files || []);
+  }, []);
 
   return (
     <div className={styles.root}>
@@ -47,9 +65,9 @@ const TaskAttachments: React.FC<TaskAttachmentsProps> = ({ task }) => {
         <li className={styles.item}>
           <div className={styles.slider}>
             <Swiper {...settings} className={styles.swiper}>
-              {attachments.map((file) => (
+              {(attachments || [])?.map((file) => (
                 <SwiperSlide className={styles.item}>
-                  <Attachment key={file.id} name={file.name} url={file.url} />
+                  <Attachment key={file.task_file_id} name={file.name} url={file.url} />
                 </SwiperSlide>
               ))}
             </Swiper>

@@ -17,6 +17,15 @@ export interface getProjectByMemberIdResponse {
   error?: string;
 }
 
+export interface addColumnRequest {
+  projectId: string;
+  columns: {
+    column_id: number;
+    name: string;
+  }[];
+  updated_by: string;
+}
+
 export interface getProjectByMemberIdQRequest {
   member_id: string;
   daos: dao[];
@@ -34,6 +43,12 @@ export interface getProjectByIdResponse {
   };
   message: string;
   error?: string;
+}
+
+export interface getProjectByLinkResponse {
+  message: string;
+  data?: { projects: ProjectResponse[] };
+  error?: any;
 }
 
 export interface getTasksByProjectIdResponse {
@@ -56,7 +71,26 @@ export interface createTaskRequest {
     created_by: string;
     position?: number;
     poc_member_id: string;
+    deadline?: string;
+    payout?: {
+      payout_amount: number;
+      payout_currency: string;
+      safe_address: string;
+      token_address?: string | undefined;
+    }[];
   };
+}
+
+export interface updateColumnsRequest {
+  taskId: string;
+  col: number;
+  updated_by: string;
+}
+export interface updatePositionRequest {
+  task_id: string;
+  position: number;
+  updated_by: string;
+  project_id: string;
 }
 
 export interface importNotionRequest {
@@ -120,5 +154,13 @@ export interface getDepartmentByDaoIdResponse {
     name: string;
     created_at: string;
   }[];
+  error?: string;
+}
+
+export interface personalTaskResponse {
+  data?: {
+    tasks: Task[];
+  };
+  message: string;
   error?: string;
 }
