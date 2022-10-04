@@ -151,7 +151,7 @@ const Projects: React.FC = () => {
         className={clsx(styles.view, defaultViews.Calendar === view && styles.calendar)}
       >
         <RouteHeader title="Project Tasks" className={styles.header}>
-          {/* <Select className={styles.select} closeClickItem closeClickOuside>
+          <Select className={styles.select} closeClickItem closeClickOuside>
             <Select.Button className={styles.selectBtn} arrow>
               <div className={styles.selectContent}>{view.icon}</div>
             </Select.Button>
@@ -166,7 +166,7 @@ const Projects: React.FC = () => {
                 </Select.Item>
               ))}
             </Select.List>
-          </Select> */}
+          </Select>
           {view === defaultViews.Kanban && task.length > 0 && (
             <Button className={styles.newTask} onClick={newTask.open}>
               <PlusIcon />

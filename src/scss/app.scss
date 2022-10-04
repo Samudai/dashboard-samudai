@@ -14,3 +14,26 @@
     transform: scaleY(-1);
   }
 }
+.rs__control {
+  .rs__placeholder {
+    width: 0;
+    white-space: nowrap;
+  }
+  .rs__input-container {
+    margin: 0;
+  }
+}
+.rs__menu-list {
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: $clr-blue;
+    width: 8px;
+    border-radius: 8px;
+  }
+  &::-webkit-scrollbar-track {
+    background-color: $clr-black;
+    border-radius: 8px;
+  }
+}
