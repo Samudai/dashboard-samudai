@@ -123,7 +123,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
               title="Google Calendar"
               icon={<Github />}
               onClick={() => {
-                gcalInit(memberId);
+                gcalInit(id !== 'admin' ? memberId : localStorage.getItem('daoId')!);
               }}
             />
             <ConnectList.Item
