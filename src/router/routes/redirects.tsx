@@ -8,10 +8,10 @@ export const redirectRoutes: IRoute[] = [
     sidebar: true,
     access: [],
   },
-  {
-    path: '*',
-    component: () => <Navigate replace to="/profile/me" />,
-    sidebar: true,
-    access: [],
-  },
+  // {
+  //   path: '*',
+  //   component: () => <Navigate replace to="/profile/me" />,
+  //   sidebar: true,
+  //   access: [],
+  // },
 ];

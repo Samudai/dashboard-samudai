@@ -10,7 +10,7 @@ const Complete: React.FC<CompleteProps> = () => {
   const navigate = useNavigate();
 
   const onClickControl = () => {
-    navigate(routes.dashboard);
+    navigate('/dashboard/1');
   };
 
   return (
