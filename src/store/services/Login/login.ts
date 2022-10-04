@@ -17,7 +17,7 @@ const jwt = localStorage.getItem('jwt');
 export const loginApi = createApi({
   reducerPath: 'loginApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: process.env.REACT_APP_GATEWAY,
+    baseUrl: process.env.REACT_APP_GATEWAY_URL,
     prepareHeaders: (headers, { getState }) => {
       if (!!jwt) {
         headers.set('authorization', `Bearer ${jwt}`);

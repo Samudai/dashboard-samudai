@@ -1,22 +1,17 @@
-import { useEffect, useState } from 'react';
-import { ProjectResponse, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
-import { clsx } from 'clsx';
-import {
-  selectActiveDao,
-  selectDropdown,
-  selectNotionProject,
-  selectRoles,
-} from 'store/features/common/slice';
-import { getProjectByMemberIdQRequest } from 'store/services/projects/model';
-import { useAddColumnMutation } from 'store/services/projects/totalProjects';
+import { TaskResponse } from '@samudai_xyz/gateway-consumer-types';
+import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
 import useInput from 'hooks/useInput';
 import { useTypedSelector } from 'hooks/useStore';
-import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
+import { useState } from 'react';
+import {
+  selectActiveDao
+} from 'store/features/common/slice';
+import { useAddColumnMutation } from 'store/services/projects/totalProjects';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import { dynamicColumnType } from 'utils/helpers/KanbanHelper';
-import TaskAddSelect from './TaskSelect';
 import styles from './TaskAdd.module.scss';
+import Select from 'react-select';
 
 interface dropdownItem {
   id: string;
@@ -164,18 +159,18 @@ const TaskAddColumn: React.FC<ColumnAddProps> = ({ close: onClose, status, id })
       <ul className={styles.row} data-row-first>
         <li className={styles.colLeft}>
           <PopupSubtitle text="Before" className={styles.subtitle} />
-          <TaskAddSelect
-            active={dropDown1}
-            columns={status || []}
-            onChangeColumns={handleDropDown1}
+          <Select
+            value={dropDown1}
+            options={status || []}
+            onChange={() => handleDropDown1}
           />
         </li>
         <li className={styles.colRight}>
           <PopupSubtitle text="After" className={styles.subtitle} />
-          <TaskAddSelect
-            active={dropDown2}
-            columns={status || []}
-            onChangeColumns={handleDropDown2}
+          <Select
+            value={dropDown2}
+            options={status || []}
+            onChange={() => handleDropDown2}
           />
         </li>
       </ul>

@@ -1,7 +1,7 @@
 import { Provider, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
 import { GnosisFetch, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
-import styles1 from 'components/payments/styles/CurrencySelect.module.scss';
+import styles1 from './ProviderSelect.module.scss';
 import dayjs from 'dayjs';
 import { ethers } from 'ethers';
 import useInput from 'hooks/useInput';
@@ -15,7 +15,6 @@ import AddPeople from '../components/elements/AddPeople';
 import Popup from '../components/Popup/Popup';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
-// import styles1 from 'components/payments/styles/CurrencySelect.module.scss';
 import Button from 'ui/@buttons/Button/Button';
 import DatePicker from 'ui/@form/date-picker/date-picker';
 import Input from 'ui/@form/Input/Input';

@@ -218,9 +218,9 @@ const Projects: React.FC = () => {
             <div style={{ display: 'flex' }}>
               <div style={{ width: '150px', marginRight: '10px' }}>
                 <ProjectSelect
-                  active={activeDropDown}
-                  projects={dropDownValues}
-                  onChangeProject={handleDropDownChange}
+                  value={activeDropDown}
+                  options={dropDownValues}
+                  onChange={handleDropDownChange}
                 />
               </div>
               {activeDropDown.name === 'Personal' && (

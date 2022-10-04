@@ -28,7 +28,7 @@ import { IPaymentCurrency } from 'utils/types/Payments';
 import PaymentsCustomControl from '../PaymentsCustomControl';
 import { IProviderList, providerValues } from '../utils/constants';
 import { paymentsSelectStyles } from '../utils/selectStyles';
-import styles from './AddPayment.module.scss';
+import styles from '../styles/AddPayment.module.scss';
 
 require('dotenv').config();
 
@@ -322,7 +322,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
               value={provider}
               className={styles.select}
               options={providerValues.filter((i) => i.id !== provider.id)}
-              onChange={(value: IProviderList) => setProvider(value as IProviderList)}
+              onChange={(value) => setProvider(value as IProviderList)}
               formatOptionLabel={PaymentsCustomControl}
               isSearchable={false}
               classNamePrefix="rs"
@@ -337,7 +337,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                 value={safeGnosisData}
                 className={styles.select}
                 options={safeGnosis.filter((i) => i.id !== provider.id)}
-                onChange={(value: IProviderList) => setProvider(value as IProviderList)}
+                onChange={(value) => setProvider(value as IProviderList)}
                 formatOptionLabel={PaymentsCustomControl}
                 isSearchable={false}
                 classNamePrefix="rs"
@@ -349,7 +349,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                 value={safeParcelData}
                 className={styles.select}
                 options={safeParcel.filter((i) => i.id !== provider.id)}
-                onChange={(value: IProviderList) => setProvider(value as IProviderList)}
+                onChange={(value) => setProvider(value as IProviderList)}
                 formatOptionLabel={PaymentsCustomControl}
                 isSearchable={false}
                 classNamePrefix="rs"
@@ -361,7 +361,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                 value={safeWalletData}
                 className={styles.select}
                 options={safeWallet.filter((i) => i.id !== provider.id)}
-                onChange={(value: IProviderList) => setProvider(value as IProviderList)}
+                onChange={(value) => setProvider(value as IProviderList)}
                 isSearchable={false}
                 classNamePrefix="rs"
                 formatOptionLabel={PaymentsCustomControl}
@@ -397,7 +397,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                   options={currencyList.filter(
                     (c) => c.currency !== currency.currency
                   )}
-                  onChange={(value: IPaymentCurrency) => setCurrency(value as IPaymentCurrency)}
+                  // onChange={(value: IPaymentCurrency) => setCurrency(value as IPaymentCurrency)}
                   isSearchable={false}
                   className={styles.currency}
                   classNamePrefix="rs"
