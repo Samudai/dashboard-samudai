@@ -2,7 +2,7 @@ import { useState } from 'react';
 import Popup from '../components/Popup/Popup';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
-import ParticipantsAdd from './elements/ParticipantsAdd';
+import ParticipantsAdd from './ParticipantsAdd';
 import clsx from 'clsx';
 import { DiscussionType } from 'utils/types/Discussions';
 import { IUser } from 'utils/types/User';
@@ -13,7 +13,8 @@ import Radio from 'ui/@form/Radio/Radio';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import Members from 'ui/Members/Members';
 import PlusIcon from 'ui/SVG/PlusIcon';
-import styles from './DiscussionsCreate.module.scss';
+import styles from './styles/DiscussionsCreate.module.scss';
+import Select from 'react-select';
 
 interface DiscussionsCreateProps {}
 
@@ -70,10 +71,10 @@ const DiscussionsCreate: React.FC<DiscussionsCreateProps> = () => {
       {showParticipants && (
         <div className={styles.participants}>
           {/* <Members className={styles.members} users={participants.map((p) => p.avatar)} /> */}
-          {/* <ParticipantsAdd
+          <ParticipantsAdd
             participants={participants}
             toggleParticipants={handleToggleParticipants}
-          /> */}
+          />
         </div>
       )}
       <PopupSubtitle className={styles.subtitle} text="Associated with" />

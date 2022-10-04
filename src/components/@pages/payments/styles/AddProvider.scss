@@ -28,6 +28,12 @@
     align-items: center;
   }
 }
+.add-payments__provider-select {
+  margin-top: 48px;
+}
+.add-payments__chain-subtitle {
+  margin: 36px 0 14px;
+}
 .add-payments__mark {
   margin-top: 53px;
   flex-shrink: 0;
@@ -65,4 +71,14 @@
   padding: 14px;
   min-width: 124px;
   justify-content: center;
+}
+
+.test-container {
+  min-height: 53px;
+  padding: 10px 18px;
+  background: $clr-black-main;
+  border-radius: 15px;
+
+  display: flex;
+  align-items: center;
 }

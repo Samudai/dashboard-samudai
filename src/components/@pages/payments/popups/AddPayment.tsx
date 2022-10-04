@@ -1,33 +1,34 @@
 import React, { useEffect, useState } from 'react';
-import Popup from '../components/Popup/Popup';
-import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
-import PopupTitle from '../components/PopupTitle/PopupTitle';
-import clsx from 'clsx';
-import { IPayment, IPaymentCurrency, IPaymentProvider } from 'utils/types/Payments';
-import useInput from 'hooks/useInput';
-import CurrencySelect from 'components/payments/elements/CurrencySelect';
-import ProviderSelect from 'components/payments/elements/ProviderSelect';
-import Button from 'ui/@buttons/Button/Button';
-import Input from 'ui/@form/Input/Input';
-import Complete from 'ui/Complete/Complete';
-import styles from './AddPayment.module.scss';
+import Select from 'react-select';
+import { IProviderList, providerValues } from '../utils/constants';
+import { paymentsSelectStyles } from '../utils/selectStyles';
 import { Auth } from '@samudai_xyz/gateway-consumer-types';
 import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import axios from 'axios';
+import clsx from 'clsx';
 import { ethers } from 'ethers';
-import { useTypedSelector } from 'hooks/useStore';
 import {
-    selectAccount,
-    selectActiveDao,
-    selectProvider
+  selectAccount,
+  selectActiveDao,
+  selectProvider,
 } from 'store/features/common/slice';
 import { addPaymentsRequest } from 'store/services/payments/model';
 import {
-    useGetParcelBalanceMutation,
-    useGetProviderQuery
+  useGetParcelBalanceMutation,
+  useGetProviderQuery,
 } from 'store/services/payments/payments';
+import useInput from 'hooks/useInput';
+import { useTypedSelector } from 'hooks/useStore';
+import Popup from 'components/@popups/components/Popup/Popup';
+import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
+import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
+import Button from 'ui/@buttons/Button/Button';
+import Input from 'ui/@form/Input/Input';
+import Complete from 'ui/Complete/Complete';
 import { parcelSign } from 'utils/parcelUtils';
-import { IProviderList, providerValues } from './constants';
+import { IPayment, IPaymentCurrency, IPaymentProvider } from 'utils/types/Payments';
+import PaymentsCustomControl from '../PaymentsCustomControl';
+import styles from '../styles/AddPayment.module.scss';
 
 interface AddPaymentProps {
   onClose?: () => void;
@@ -102,11 +103,12 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
             safeGnosisData.name
           )) as GnosisTypes.SafeBalanceUsdResponse[];
           if (res.length > 0) {
-            res.forEach((item: GnosisTypes.SafeBalanceUsdResponse) => {
+            res.forEach((item: GnosisTypes.SafeBalanceUsdResponse, id: number) => {
               currencyVal.push({
                 currency: !!item.token ? item.token.name : 'ETH',
                 balance: item.balance,
                 token_address: item.tokenAddress,
+                value: !!item.token ? item.token.name : 'ETH'
               });
             });
             setCurrency(currencyVal[0]);
@@ -134,6 +136,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                     currency: !!item.token ? item.token.name : 'ETH',
                     balance: item.balance,
                     token_address: item.tokenAddress,
+                    value: !!item.token ? item.token.name : 'ETH'
                   });
                 });
                 setCurrency(currencyVal[0]);
@@ -313,38 +316,54 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
               text="Select a Payment Method"
               className={styles.providerTitle}
             />
-            <ProviderSelect
-              active={provider}
-              providers={providerValues.filter((i) => i.id !== provider.id)}
-              onClickProvider={handleSelectProvider}
-              className={styles.provider}
+            <Select
+              value={provider}
+              className={styles.select}
+              options={providerValues.filter((i) => i.id !== provider.id)}
+              onChange={(value) => setProvider(value as IProviderList)}
+              formatOptionLabel={PaymentsCustomControl}
+              isSearchable={false}
+              classNamePrefix="rs"
+              styles={paymentsSelectStyles}
             />
             <PopupSubtitle
               text="Select a Safe Address"
               className={styles.providerTitle}
             />
             {provider.name === 'gnosis' && (
-              <ProviderSelect
-                active={safeGnosisData}
-                providers={safeGnosis.filter((i) => i.id !== safeGnosisData.id)}
-                onClickProvider={handleSafeGnosisProvider}
-                className={styles.provider}
+              <Select
+                value={safeGnosisData}
+                className={styles.select}
+                options={safeGnosis.filter((i) => i.id !== provider.id)}
+                onChange={(value) => setProvider(value as IProviderList)}
+                formatOptionLabel={PaymentsCustomControl}
+                isSearchable={false}
+                classNamePrefix="rs"
+                styles={paymentsSelectStyles}
               />
             )}
             {provider.name === 'parcel' && (
-              <ProviderSelect
-                active={safeParcelData}
-                providers={safeParcel.filter((i) => i.id !== safeParcelData.id)}
-                onClickProvider={handleSafeParcelProvider}
-                className={styles.provider}
+              <Select
+                value={safeParcelData}
+                className={styles.select}
+                options={safeParcel.filter((i) => i.id !== provider.id)}
+                onChange={(value) => setProvider(value as IProviderList)}
+                formatOptionLabel={PaymentsCustomControl}
+                isSearchable={false}
+                classNamePrefix="rs"
+                styles={paymentsSelectStyles}
               />
             )}
             {provider.name === 'wallet' && (
-              <ProviderSelect
-                active={safeWalletData}
-                providers={safeWallet.filter((i) => i.id !== safeWalletData.id)}
-                onClickProvider={handleSafeWalletProvider}
-                className={styles.provider}
+              <Select
+                value={safeWalletData}
+                className={styles.select}
+                options={safeWallet.filter((i) => i.id !== provider.id)}
+                onChange={(value) => setProvider(value as IProviderList)}
+                isSearchable={false}
+                classNamePrefix="rs"
+                formatOptionLabel={PaymentsCustomControl}
+                styles={paymentsSelectStyles}
               />
             )}
             <Input
@@ -371,13 +390,19 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
               </div>
               <div className={styles.col}>
                 <PopupSubtitle text="Currency" className={styles.mSuptitle} />
-                <CurrencySelect
-                  className={styles.currency}
-                  active={currency}
-                  currencies={currencyList.filter(
+                <Select
+                  value={currency}
+                  options={currencyList.filter(
                     (c) => c.currency !== currency.currency
                   )}
-                  onClickCurrency={handleSelectCurrency}
+                  onChange={(value) => setCurrency(value as IPaymentCurrency)}
+                  isSearchable={false}
+                  className={styles.currency}
+                  classNamePrefix="rs"
+                  formatOptionLabel={({ currency }: IPaymentCurrency) => (
+                    <div className={styles.currencyName}>{currency}</div>
+                  )}
+                  styles={paymentsSelectStyles}
                 />
               </div>
             </div>

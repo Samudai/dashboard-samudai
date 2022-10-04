@@ -1,23 +1,25 @@
 import React, { useState } from 'react';
+import Select, { components } from 'react-select';
 import Popup from '../components/Popup/Popup';
 import PopupBox from '../components/PopupBox/PopupBox';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
 import clsx from 'clsx';
+import dayjs from 'dayjs';
 import useInput from 'hooks/useInput';
 import Button from 'ui/@buttons/Button/Button';
 import CloseButton from 'ui/@buttons/Close/Close';
 import Input from 'ui/@form/Input/Input';
-import Select from 'ui/@form/Select/Select';
 import TextArea from 'ui/@form/TextArea/TextArea';
+import DatePicker from 'ui/@form/date-picker/date-picker';
 import Highlighter from 'ui/Highlighter/Highlighter';
 import ClockIcon from 'ui/SVG/ClockIcon';
 import Magnifier from 'ui/SVG/Magnifier';
 import { PopupShowProps } from '../types';
-import tempUsers, { EventUserData } from './data';
 import styles from './EventCreate.module.scss';
-import DatePicker from 'ui/@form/date-picker/date-picker';
-import dayjs from 'dayjs';
+import { IUser } from 'utils/types/User';
+import { mockup_users } from 'root/mockup/users';
+import { eventCreateStyles } from './eventCreate.styles';
 
 const EventCreate: React.FC<PopupShowProps> = ({ active, onClose }) => {
   const [title, setTitle] = useInput('');
@@ -26,24 +28,19 @@ const EventCreate: React.FC<PopupShowProps> = ({ active, onClose }) => {
   const [time, setTime] = useInput('02:00 - 03:00 PM');
   const [date, setDate] = useState(dayjs());
   const [description, setDescription] = useInput<HTMLTextAreaElement>('');
-  const [member, setMember] = useInput('');
-  const [memberList, setMemberList] = useState<EventUserData[]>([]);
-  const [selectActive, setSelectActive] = useState<boolean>(false);
+  const [member, setMember] = useState('');
+  const [memberList, setMemberList] = useState<IUser[]>([]);
 
-  const handleAddItem = (user: EventUserData) => {
+  const handleAddItem = (user: IUser) => {
     setMemberList([...memberList, user]);
   };
 
-  const handleRemoveItem = (user: EventUserData) => {
+  const handleRemoveItem = (user: IUser) => {
     setMemberList(memberList.filter((m) => m.id !== user.id));
   };
 
-  const handleOpenSelect = () => {
-    setSelectActive(true);
-  };
-
-  const handleCloseSelect = () => {
-    setSelectActive(false);
+  const handleChange = (value: string) => {
+    setMember(value);
   };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -51,9 +48,9 @@ const EventCreate: React.FC<PopupShowProps> = ({ active, onClose }) => {
   };
 
   const filterMembers = member.trim()
-    ? tempUsers.filter((user) => {
+    ? mockup_users.filter((user) => {
         if (memberList.includes(user)) return false;
-        if (user.name.toLowerCase().includes(member.toLowerCase())) return true;
+        if (user.fullname.toLowerCase().includes(member.toLowerCase())) return true;
         return false;
       })
     : [];
@@ -109,11 +106,7 @@ const EventCreate: React.FC<PopupShowProps> = ({ active, onClose }) => {
             </div>
             <div className={styles.col}>
               <PopupSubtitle text="Date" className={styles.formTitle} />
-              <DatePicker 
-                className={styles.input}
-                value={date}
-                onChange={setDate}
-              />
+              <DatePicker className={styles.input} value={date} onChange={setDate} />
             </div>
           </div>
 
@@ -140,37 +133,34 @@ const EventCreate: React.FC<PopupShowProps> = ({ active, onClose }) => {
           <div className={styles.formField}>
             <PopupSubtitle text="To Invite" className={styles.formTitle} />
             <div className={styles.invite}>
-              <Input
-                className={styles.input}
-                value={member}
-                icon={<Magnifier className={styles.magnifier} />}
-                placeholder="Invite members"
-                onChange={setMember}
-                onFocus={handleOpenSelect}
-                onBlur={handleCloseSelect}
-              />
-              <Select.List
-                className={styles.select}
-                maxShow={3}
-                active={selectActive && filterMembers.length > 0}
-              >
-                {filterMembers.map((user, id) => (
-                  <Select.Item
-                    className={styles.selectItem}
-                    key={id}
-                    onClick={() => handleAddItem(user)}
-                  >
-                    <div className={styles.selectContent}>
-                      <div className={styles.selectImg}>
-                        <img src={user.avatar} className="img-cover" alt="img" />
-                      </div>
-                      <p className={styles.selectName}>
-                        <Highlighter search={member} text={user.name} />
-                      </p>
+              <Select
+                value={null}
+                options={filterMembers.map((u) => ({ ...u, value: u.fullname }))}
+                inputValue={member}
+                onInputChange={handleChange}
+                onChange={(value) => handleAddItem(value as IUser)}
+                classNamePrefix="rs"
+                styles={eventCreateStyles}
+                className={styles.selectRoot}
+                formatOptionLabel={(user: IUser) => (
+                  <div className={styles.selectContent}>
+                    <div className={styles.selectImg}>
+                      <img src={user.avatar} className="img-cover" alt="img" />
                     </div>
-                  </Select.Item>
-                ))}
-              </Select.List>
+                    <p className={styles.selectName}>
+                      <Highlighter search={member} text={user.fullname} />
+                    </p>
+                  </div>
+                )}
+                components={{
+                  Control: ({ children, ...props }) => (
+                    <components.Control {...props}>
+                      <Magnifier className={styles.selectMagnifier} />
+                      {children}
+                    </components.Control>
+                  ),
+                }}
+              />
             </div>
             <div className={styles.members}>
               <ul className={styles.membersList}>
@@ -179,7 +169,7 @@ const EventCreate: React.FC<PopupShowProps> = ({ active, onClose }) => {
                     <div className={styles.membersImg}>
                       <img src={member.avatar} className="img-cover" alt="img" />
                     </div>
-                    <p className={styles.membersId}>@{member.id}</p>
+                    <p className={styles.membersId}>@{member.link}</p>
                     <CloseButton
                       onClick={() => handleRemoveItem(member)}
                       className={styles.membersClose}

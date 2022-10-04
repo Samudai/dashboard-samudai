@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import FormSelect from '../ProjectImport/elements/FormSelect';
 import Popup from '../components/Popup/Popup';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
@@ -23,6 +22,7 @@ import {
 } from 'store/services/projects/totalProjects';
 import CalendarIcon from 'ui/SVG/CalendarIcon';
 import DatePicker from 'ui/@form/date-picker/date-picker';
+import ProjectSelect from '../ProjectImport/elements/ProjectSelect';
 
 interface ProjectCreateProps {
   fetch1?: (arg0: getProjectByMemberIdQRequest) => void;
@@ -41,7 +41,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
   const [title, setTitle] = useInput('');
   const [deadline, setDeadline] = useState(dayjs());
   const [bounty, setBounty] = useInput('');
-  const [department, setDepartment] = useState<string>('');
+  const [department, setDepartment] = useState<{ id: string; name: string }>(departments[0]);
   const [text, setText] = useInput<HTMLTextAreaElement>('');
   const [link, setLink] = useInput('');
   const [isOpen, setOpen] = useState(false);
@@ -67,7 +67,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
         start_date: startDate.toISOString(), //TODO: timestamp without timeZone
         end_date: new Date(endDate).toISOString(), //TODO: timestamp without timeZone
         title,
-        department: departments.find((dep) => dep.name === department)?.id || '',
+        department: departments.find((dep) => dep.name === department.name)?.id || '',
         // github_repos: [link],
         poc_member_id: member_id,
         visibility: isOpen
@@ -180,10 +180,10 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
       </ul>
 
       <PopupSubtitle className={styles.subtitle} text="Department" />
-      <FormSelect
-        active={department}
-        items={departments.map((a) => a.name)}
-        onClick={(item) => setDepartment(item)}
+      <ProjectSelect 
+        value={department}
+        options={departments}
+        onChange={(item) => setDepartment(item)}
       />
 
       <PopupSubtitle className={styles.subtitle} text="Scope" />

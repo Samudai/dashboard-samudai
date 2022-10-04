@@ -2,7 +2,7 @@ import { IPayment } from 'utils/types/Payments';
 import { useEffect, useState } from 'react';
 import PaymentsTable from './PaymentsTable';
 import usePopup from 'hooks/usePopup';
-import AddPayment from 'components/@popups/AddPayment/AddPayment';
+import AddPayment from 'components/@pages/payments/popups/AddPayment';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Button from 'ui/@buttons/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';
@@ -15,7 +15,7 @@ import {
   useGetPaymentByDaoQuery,
 } from 'store/services/payments/payments';
 import { useTypedSelector } from 'hooks/useStore';
-import '../styles/PaymentsHistory.scss';
+import './styles/PaymentsHistory.scss';
 
 const Tabs = {
   'Past Transactions': 'paid',

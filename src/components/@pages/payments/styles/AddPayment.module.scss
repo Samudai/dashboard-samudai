@@ -4,6 +4,16 @@
 .root {
   padding: 45px 30px 30px;
 }
+.currency {
+
+}
+.currencyName {
+  font: $fontMedium;
+  color: $clr-white;
+}
+.select {
+  margin-top: 14px;
+}
 // Provider
 .providerTitle {
   margin-top: 24px;

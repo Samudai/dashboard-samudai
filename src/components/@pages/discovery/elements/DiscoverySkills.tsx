@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
-import { ISkill } from 'utils/types/User';
+import AsyncSelect from 'react-select/async';
+import { discoverySelect } from '../utils/discoverySelect';
 import useDelayedSearch from 'hooks/useDelayedSearch';
-import usePopup from 'hooks/usePopup';
-import Input from 'ui/@form/Input/Input';
-import Select from 'ui/@form/Select/Select';
 import UserSkill from 'ui/UserSkill/UserSkill';
 import { SkillHelper } from 'utils/helpers/SkillHelper';
+import { ISkill } from 'utils/types/User';
 import styles from '../styles/DiscoverySkills.module.scss';
 
 interface DiscoverySkillsProps {
@@ -14,7 +13,6 @@ interface DiscoverySkillsProps {
 }
 
 const DiscoverySkills: React.FC<DiscoverySkillsProps> = ({ skills, toggleSkill }) => {
-  const select = usePopup();
   const [value, setValue] = useState('');
   const [list, setList] = useState<ISkill[]>([]);
 
@@ -27,39 +25,22 @@ const DiscoverySkills: React.FC<DiscoverySkillsProps> = ({ skills, toggleSkill }
     );
   }, 250);
 
-  const handleChange = ({ target: { value } }: React.ChangeEvent<HTMLInputElement>) => {
+  const handleChange = (value: string) => {
     setValue(value);
     getSkills(value);
   };
 
   return (
     <div className={styles.root}>
-      <Input
-        placeholder="Input skill"
-        className={styles.input}
-        value={value}
-        onClick={select.open}
-        onChange={handleChange}
+      <AsyncSelect
+        inputValue={value}
+        onInputChange={handleChange}
+        value={skills}
+        onChange={(value) => toggleSkill(value as ISkill)}
+        classNamePrefix="rs"
+        placeholder="Input Skill"
+        styles={discoverySelect}
       />
-      {list.length > 0 && (
-        <Select.List
-          className={styles.select}
-          active={select.active}
-          onClickOutside={select.close}
-          maxShow={3}
-        >
-          {list.map((skill) => (
-            <Select.Item
-              className={styles.selectItem}
-              data-active={!!skills.find((s) => s.id === skill.id)}
-              onClick={toggleSkill.bind(null, skill)}
-              key={skill.id}
-            >
-              {/* <UserSkill skill={skill} className={styles.userSkill} /> */}
-            </Select.Item>
-          ))}
-        </Select.List>
-      )}
     </div>
   );
 };

@@ -1,96 +1,80 @@
 import React, { useState } from 'react';
+import Select from 'react-select';
 import Popup from '../components/Popup/Popup';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
-import { IUser } from 'utils/types/User';
 import { mockup_users } from 'root/mockup/users';
 import useDelayedSearch from 'hooks/useDelayedSearch';
+import { formMembersStyles } from 'components/@pages/profile/utils/formMembersStyles';
 import Button from 'ui/@buttons/Button/Button';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
-import Input from 'ui/@form/Input/Input';
-import Select from 'ui/@form/Select/Select';
 import Highlighter from 'ui/Highlighter/Highlighter';
+import { IUser } from 'utils/types/User';
 import { includeValue } from 'utils/use';
-import './ProjectInvite.scss';
+import styles from './ProjectInvite.module.scss';
 
 const ProjectInvite: React.FC = () => {
   const [value, setValue] = useState<string>('');
-  const [activeSelect, setActiveSelect] = useState<boolean>(false);
   const [candidats, setCandidats] = useState<IUser[]>([]);
   const [inviteList, setInviteList] = useState<IUser[]>([]);
   const delayedSearch = useDelayedSearch<string>(searchCandidats, 200);
 
-  function searchCandidats(value: string) {
+  function searchCandidats(searchValue: string) {
+    let value = searchValue.trim();
     const cands = mockup_users.filter((u) => includeValue(u.fullname, value));
     setCandidats(cands);
-    if (cands.length > 0) setActiveSelect(true);
   }
-  const handleHideSelect = () => {
-    setActiveSelect(false);
+
+  const handleChange = (value: string) => {
+    setValue(value);
+    delayedSearch(value);
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setValue(e.target.value);
-    delayedSearch(e.target.value.trim());
+  const onInvite = (value: IUser) => {
+    if (inviteList.find((u) => u.id === value.id)) {
+      setInviteList(inviteList.filter((u) => u.id !== value.id));
+      return;
+    }
+    setInviteList([...inviteList, value]);
   };
 
   const handleSubmit = () => {};
 
-  const onInvite = (value: IUser) => {
-    if (inviteList.includes(value)) {
-      setInviteList(inviteList.filter((u) => u.fullname !== value.fullname));
-    } else {
-      setInviteList([...inviteList, value]);
-    }
-  };
-
   return (
-    <Popup className="project-invite">
+    <Popup className={styles.root}>
       <PopupTitle
-        className="project-invite__title"
+        className={styles.title}
         icon="/img/icons/woman-wave.png"
         title="Who do you want to invite?"
       />
-      <div className="project-invite__invite">
-        <Input
-          className="project-invite__input"
-          value={value}
-          placeholder="Invite a member"
-          onChange={handleChange}
-        />
-        <Select.List
-          className="project-invite__select"
-          active={activeSelect && candidats.length > 0}
-          maxShow={3}
-          onClickOutside={handleHideSelect}
-        >
-          {candidats.map((user, id) => (
-            <Select.Item
-              key={id}
-              className="project-invite__select-item"
-              onClick={() => onInvite(user)}
-            >
-              <div className="project-invite__select-wrapper">
-                <div className="project-invite__select-user">
-                  <div className="project-invite__select-img">
-                    <img src={user.avatar} alt="img" />
-                  </div>
-                  <p className="project-invite__select-name">
-                    <Highlighter search={value} text={user.fullname} />
-                  </p>
-                </div>
-                <Checkbox
-                  className="project-invite__select-checkbox"
-                  active={!!inviteList.find((u) => u.fullname === user.fullname)}
-                  onClick={onInvite}
-                  value={user}
-                  variant="outlined"
-                />
+      <div className={styles.inviteBox}>
+        <Select
+          inputValue={value}
+          placeholder="Name..."
+          onInputChange={handleChange}
+          classNamePrefix="rs"
+          value={null}
+          options={candidats.map((u) => ({ ...u, value: u.fullname }))}
+          styles={formMembersStyles}
+          onChange={(value) => onInvite(value as IUser)}
+          closeMenuOnSelect={false}
+          formatOptionLabel={(candidat: IUser) => (
+            <React.Fragment>
+              <div className={styles.selectItemImg}>
+                <img src={candidat.avatar} alt="avatar" className="img-cover" />
               </div>
-            </Select.Item>
-          ))}
-        </Select.List>
+              <p className={styles.selectItemName}>
+                <Highlighter search={value} text={candidat.fullname} />
+              </p>
+              <Checkbox
+                active={!!inviteList.find((m) => m.id === candidat.id)}
+                className={styles.selectCheckbox}
+                value={candidat.id}
+              />
+            </React.Fragment>
+          )}
+        />
       </div>
-      <Button className="project-invite__btn" onClick={handleSubmit}>
+      <Button className={styles.addBtn} onClick={handleSubmit}>
         <span>Invite</span>
       </Button>
     </Popup>

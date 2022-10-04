@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import React from 'react';
 import Routing from 'root/router/routing';
 import { selectPopupsActive } from 'store/features/popup/slice';
 import { useTypedSelector } from 'hooks/useStore';
@@ -12,7 +13,11 @@ const App = () => {
     toggleScroll(!isShowPopup);
   }, [activePopups]);
 
-  return <Routing />;
+  return (
+    <React.Fragment>
+      <Routing />
+    </React.Fragment>
+  );
 };
 
 export default App;

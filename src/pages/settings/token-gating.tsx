@@ -1,21 +1,22 @@
 import React, { useState } from 'react';
+import Select from 'react-select';
 import SettingsLayout from 'root/layouts/settings/settings.layout';
+import usePopup from 'hooks/usePopup';
 import TokenGatingList from 'components/@pages/settings/TokenGatingList';
+import SettingsDone from 'components/@pages/settings/popups/SettingsDone';
 import chainData from 'components/@pages/settings/utils/chain';
+import { gatingSelectStyles } from 'components/@pages/settings/utils/gatingSelectStyles';
 import { getDefaultTokenGateForm } from 'components/@pages/settings/utils/getDefaultTokenGateForm';
 import {
   ChainType,
   TokenGateFormData,
   TokenType,
 } from 'components/@pages/settings/utils/types';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
-import Select from 'ui/@form/Select/Select';
 import Switch from 'ui/Switch/Switch';
 import styles from 'styles/pages/token-gating.module.scss';
-import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import SettingsDone from 'components/@pages/settings/popups/SettingsDone';
-import usePopup from 'hooks/usePopup';
 
 interface TokenGatingProps {}
 
@@ -43,9 +44,10 @@ const TokenGating: React.FC<TokenGatingProps> = () => {
 
   const handleSubmit = () => {
     donePopup.open();
-  }
+  };
 
-  const chainTypes = chainData.find((c) => c.chain.name === formData.chain?.name);
+  const chainTypes =
+    chainData.find((c) => c.chain.name === formData.chain?.name)?.token_type || [];
 
   return (
     <SettingsLayout>
@@ -58,54 +60,31 @@ const TokenGating: React.FC<TokenGatingProps> = () => {
             </div>
           </TokenGatingList.Item>
           <TokenGatingList.Item active={formData.tokenGatting}>
-            <Select className={styles.select} closeClickItem closeClickOuside>
-              <Select.Button
-                className={styles.selectBtn}
-                data-choosed={formData.chain !== null}
-                arrow
-              >
-                <div className={styles.selectItemContent}>
-                  {formData.chain ? formData.chain.name : 'Chain Type'}
-                </div>
-              </Select.Button>
-              <Select.List className={styles.selectList} maxShow={5}>
-                {chainData.map((chain) => (
-                  <Select.Item
-                    className={styles.selectItem}
-                    onClick={handleChain.bind(null, chain.chain)}
-                    data-active={formData.chain?.name === chain.chain.name}
-                    key={chain.chain.name}
-                  >
-                    <div className={styles.selectItemContent}>{chain.chain.name}</div>
-                  </Select.Item>
-                ))}
-              </Select.List>
-            </Select>
+            <Select
+              value={formData.chain}
+              options={chainData.map((g) => ({ ...g.chain, value: g.chain.name }))}
+              onChange={(chain) => handleChain(chain as ChainType)}
+              formatOptionLabel={(data: ChainType) => (
+                <p className={styles.selectItemContent}>{data.name}</p>
+              )}
+              classNamePrefix="rs"
+              styles={gatingSelectStyles}
+            />
           </TokenGatingList.Item>
           <TokenGatingList.Item active={!!(formData.chain && chainTypes)}>
-            <Select className={styles.select} closeClickItem closeClickOuside>
-              <Select.Button
-                className={styles.selectBtn}
-                data-choosed={formData.tokenType !== null}
-                arrow
-              >
-                <div className={styles.selectItemContent}>
-                  {formData.tokenType ? formData.tokenType.name : 'Token Type'}
-                </div>
-              </Select.Button>
-              <Select.List className={styles.selectList} maxShow={5}>
-                {chainTypes?.token_type.map((type) => (
-                  <Select.Item
-                    className={styles.selectItem}
-                    onClick={handleType.bind(null, type)}
-                    data-active={formData.chain?.name === type.name}
-                    key={type.name}
-                  >
-                    <div className={styles.selectItemContent}>{type.name}</div>
-                  </Select.Item>
-                ))}
-              </Select.List>
-            </Select>
+            <Select
+              value={formData.tokenType}
+              options={chainTypes.map((tokenType) => ({
+                ...tokenType,
+                value: tokenType.name,
+              }))}
+              onChange={(tokenType) => handleType(tokenType as TokenType)}
+              formatOptionLabel={(data: TokenType) => (
+                <p className={styles.selectItemContent}>{data.name}</p>
+              )}
+              classNamePrefix="rs"
+              styles={gatingSelectStyles}
+            />
             {formData.tokenType?.requiredContractAdderess && (
               <Input
                 title="Enter the contract address"

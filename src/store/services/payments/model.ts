@@ -21,6 +21,7 @@ export interface IChainList {
   chain_id: number;
   type: string;
   currency: string;
+  value: string;
 }
 
 export interface IChainListResponse {

@@ -70,33 +70,33 @@ const DropDown: React.FC<DoneProps> = ({ setStep, onClose, fetch1 }) => {
     <div className={styles.root}>
       <PopupSubtitle text="Backlog" className={styles.subtitle} />
       <ProjectSelect
-        active={activeBacklog}
-        projects={options || []}
-        onChangeProject={handleBacklog}
+        value={activeBacklog}
+        options={options || []}
+        onChange={handleBacklog}
       />
       <PopupSubtitle text="Todo" className={styles.subtitle} />
       <ProjectSelect
-        active={activeTodo}
-        projects={options || []}
-        onChangeProject={handleTodo}
+        value={activeTodo}
+        options={options || []}
+        onChange={handleTodo}
       />
       <PopupSubtitle text="In-Progress" className={styles.subtitle} />
       <ProjectSelect
-        active={activeInprogress}
-        projects={options || []}
-        onChangeProject={handleInProgress}
+        value={activeInprogress}
+        options={options || []}
+        onChange={handleInProgress}
       />
       <PopupSubtitle text="In-Review" className={styles.subtitle} />
       <ProjectSelect
-        active={activeReview}
-        projects={options || []}
-        onChangeProject={handleReview}
+        value={activeReview}
+        options={options || []}
+        onChange={handleReview}
       />
       <PopupSubtitle text="Done" className={styles.subtitle} />
       <ProjectSelect
-        active={activeDone}
-        projects={options || []}
-        onChangeProject={handleDone}
+        value={activeDone}
+        options={options || []}
+        onChange={handleDone}
       />
       <div className={styles.controls}>
         <Button

@@ -1,23 +1,23 @@
 import { useState } from 'react';
+import { useParams } from 'react-router-dom';
 import Popup from '../components/Popup/Popup';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
 import AddPeople from '../components/elements/AddPeople';
-import dayjs from 'dayjs';
-import { IUser } from 'utils/types/User';
-import useInput from 'hooks/useInput';
-import Button from 'ui/@buttons/Button/Button';
-import Input from 'ui/@form/Input/Input';
-import TextArea from 'ui/@form/TextArea/TextArea';
-import styles from './TaskAdd.module.scss';
-import DatePicker from 'ui/@form/date-picker/date-picker';
 import { TaskResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
-import styles1 from 'components/payments/styles/CurrencySelect.module.scss';
-import { useParams } from 'react-router-dom';
+import dayjs from 'dayjs';
 import { useCreateTaskMutation } from 'store/services/projects/totalProjects';
+import useInput from 'hooks/useInput';
+// import styles1 from 'components/payments/styles/CurrencySelect.module.scss';
+import Button from 'ui/@buttons/Button/Button';
+import Input from 'ui/@form/Input/Input';
 import Select from 'ui/@form/Select/Select';
+import TextArea from 'ui/@form/TextArea/TextArea';
+import DatePicker from 'ui/@form/date-picker/date-picker';
 import CalendarIcon from 'ui/SVG/CalendarIcon';
+import { IUser } from 'utils/types/User';
+import styles from './TaskAdd.module.scss';
 
 type dynamicColumnType = {
   id: number;
@@ -92,7 +92,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({ close, columns }) => {
       <ul className={styles.row} data-row-first>
         <li className={styles.colLeft}>
           <PopupSubtitle text="Deadline" />
-          <DatePicker 
+          <DatePicker
             className={styles.deadline}
             value={deadline}
             onChange={setDeadline}
@@ -115,7 +115,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({ close, columns }) => {
         onChange={setDescription}
       />
       <PopupSubtitle className={styles.subtitle} text="Select Column" />
-      <Select className={clsx(styles1.root)} closeClickItem closeClickOuside>
+      {/* <Select className={clsx(styles1.root)} closeClickItem closeClickOuside>
         <Select.Button className={styles1.btn} arrow>
           <div className={styles1.content}>
             <p className={styles1.name}>{col.name}</p>
@@ -134,7 +134,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({ close, columns }) => {
             </Select.Item>
           ))}
         </Select.List>
-      </Select>
+      </Select> */}
       <ul className={styles.row} data-row-second>
         <li className={styles.col}>
           <Input

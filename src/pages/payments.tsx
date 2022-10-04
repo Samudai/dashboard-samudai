@@ -16,9 +16,10 @@ import {
   useGetProviderQuery,
 } from 'store/services/payments/payments';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import PaymentsHistory from 'components/@pages/payments/elements/PaymentsHistory';
-import PaymentsProviders from 'components/@pages/payments/elements/PaymentsProviders';
-import PaymentsWallets from 'components/@pages/payments/elements/PaymentsWallets';
+import PaymentsHistory from 'components/@pages/payments/PaymentsHistory';
+import PaymentsProviders from 'components/@pages/payments/PaymentsProviders';
+import PaymentsWallets from 'components/@pages/payments/PaymentsWallets';
+import 'components/@pages/payments/styles/PaymentsSelect.scss';
 import Header from 'components/Header/Header';
 import 'styles/pages/payments.scss';
 

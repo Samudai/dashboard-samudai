@@ -1,46 +1,40 @@
-import clsx from 'clsx';
-import styles from 'components/payments/styles/CurrencySelect.module.scss';
-import Select from 'ui/@form/Select/Select';
-
-interface IProject {
-  id: string;
-  name: string;
-}
-interface ProjectSelectProps {
+import Select from 'react-select';
+import colors from 'root/constants/colors';
+import { selectStyles } from 'root/constants/selectStyles';
+import styles from '../styles/ProjectSelect.module.scss';
+interface ProjectSelectProps<T> {
   className?: string;
-  active: IProject;
-  projects: IProject[];
-  onChangeProject: (project: IProject) => void;
+  value: T;
+  options: T[];
+  onChange: (project: T) => void;
 }
 
-const ProjectSelect: React.FC<ProjectSelectProps> = ({
-  active,
-  projects,
-  onChangeProject,
+function ProjectSelect<T extends { id: string; name: string }>({
+  value,
+  options,
+  onChange,
   className,
-}) => {
+}: ProjectSelectProps<T>) {
   return (
-    <Select className={clsx(styles.root, className)} closeClickItem closeClickOuside>
-      <Select.Button className={styles.btn} arrow>
-        <div className={styles.content}>
-          <p className={styles.name}>{active.name}</p>
-        </div>
-      </Select.Button>
-      <Select.List className={styles.list}>
-        {projects.map((cur) => (
-          <Select.Item
-            key={cur.name}
-            className={styles.item}
-            onClick={() => onChangeProject(cur)}
-          >
-            <div className={styles.content}>
-              <p className={styles.name}>{cur.name}</p>
-            </div>
-          </Select.Item>
-        ))}
-      </Select.List>
-    </Select>
+    <Select
+      className={styles.select}
+      value={value}
+      options={options.map((v) => ({ ...v, value: v.id }))}
+      classNamePrefix="rs"
+      isSearchable={false}
+      onChange={val => onChange(val as T)}
+      styles={{
+        ...selectStyles,
+        singleValue: (base, state) => ({
+          ...selectStyles.singleValue?.(base, state),
+          '> p': {
+            color: colors.white,
+          }
+        }),
+      }}
+      formatOptionLabel={(value: T) => <p className={styles.name}>{value.name}</p>}
+    />
   );
-};
+}
 
 export default ProjectSelect;
