@@ -42,14 +42,14 @@ interface TaskDetailsProps {
 const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task, status }) => {
   const contributorPopup = usePopup();
   const profilePopup = usePopup();
-  const [profile, setProfile] = useState<IUser | null>(null);
+  const [profile, setProfile] = useState<IMember | null>(null);
   const [showComments, setShowComments] = useState(false);
 
   if (!project || !task) {
     return null;
   }
 
-  const handleClickShowProfile = (user: IUser) => {
+  const handleClickShowProfile = (user: IMember) => {
     setProfile(user);
     profilePopup.open();
   };
@@ -68,9 +68,14 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task, status }) => {
         <div className={clsx(styles.main, styles[toCamelCase('review')])}>
           <header className={styles.head}>
             <h3 className={styles.headTitle}>Task Details</h3>
-            <button className={styles.headBtn}>
-              <PenIcon />
-            </button>
+            {statusName?.name === 'done' && (
+              <Button color="green">Claim verifiable cresentials</Button>
+            )}
+            {statusName?.name !== 'done' && (
+              <button className={styles.headBtn}>
+                <PenIcon />
+              </button>
+            )}
           </header>
           <p className={styles.name}>{task.title}</p>
           {/* Task Info */}
@@ -133,7 +138,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task, status }) => {
             <UserInfo className={styles.managerInfo} data={project.manager} />
             <button className={styles.managerBtn}>
               <img src="/img/icons/user-edit.svg" alt="user-edit" />
-              <span>Project Manager</span>
+              <span>Point of contact</span>
             </button>
           </div>
           {/* Sub Tasks */}
@@ -157,7 +162,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task, status }) => {
         onClose={handleCloseContributor}
         className={styles.addContributor}
       >
-        <AddContributor onShowProfile={handleClickShowProfile} />
+        <AddContributor onShowProfile={handleClickShowProfile} user={task.assignees} />
       </TaskContainer>
       <TaskContainer
         active={profilePopup.active}

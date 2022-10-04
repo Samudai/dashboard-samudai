@@ -33,9 +33,11 @@ type dynamicColumnType = {
 interface TaskAddProps {
   close: () => void;
   columns: dynamicColumnType[];
+  personal?: boolean;
+  projectId?: string;
 }
 
-const TaskAdd: React.FC<TaskAddProps> = ({ close, columns }) => {
+const TaskAdd: React.FC<TaskAddProps> = ({ close, columns, personal, projectId }) => {
   const { id } = useParams();
   const [createTask] = useCreateTaskMutation();
   const activeDao = useTypedSelector(selectActiveDao);
@@ -119,7 +121,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({ close, columns }) => {
     const date = deadline.isBefore(dayjs()) ? undefined : deadline.toISOString();
     const payload = {
       task: {
-        project_id: id!,
+        project_id: id === 'me' ? projectId! : id!,
         title: name,
         deadline: date,
         description,
@@ -219,14 +221,16 @@ const TaskAdd: React.FC<TaskAddProps> = ({ close, columns }) => {
             onChange={setDeadline}
           />
         </li>
-        <li className={styles.colRight}>
-          <AddPeople
-            title="Add Contributors"
-            className={styles.contributors}
-            users={contributors}
-            onAddUser={handleAddUser}
-          />
-        </li>
+        {!personal && (
+          <li className={styles.colRight}>
+            <AddPeople
+              title="Add Contributors"
+              className={styles.contributors}
+              users={contributors}
+              onAddUser={handleAddUser}
+            />
+          </li>
+        )}
       </ul>
       <PopupSubtitle className={styles.subtitle} text="Description" />
       <TextArea
@@ -276,52 +280,56 @@ const TaskAdd: React.FC<TaskAddProps> = ({ close, columns }) => {
           {renderList()}
         </>
       )}
-      <ul className={styles.row} data-row-second>
-        <li className={styles.col}>
-          <p className={styles.githubTitle} style={{ marginBottom: '17px' }}>
-            <span>Select Provider</span>
-          </p>
-          <Select className={clsx(styles1.root)} closeClickItem closeClickOuside>
-            <Select.Button className={styles1.btn} arrow>
-              <div className={styles1.content}>
-                <p className={styles1.name}>
-                  {activeProvider.provider_type} - {activeProvider.name}
-                </p>
-              </div>
-            </Select.Button>
-            <Select.List className={styles1.list}>
-              {(options || [])?.map((cur) => (
-                <Select.Item
-                  key={cur.id}
-                  className={styles1.item}
-                  onClick={() => onClickProvider(cur)}
-                >
+      {!personal && (
+        <>
+          <ul className={styles.row} data-row-second>
+            <li className={styles.col}>
+              <p className={styles.githubTitle} style={{ marginBottom: '17px' }}>
+                <span>Select Provider</span>
+              </p>
+              <Select className={clsx(styles1.root)} closeClickItem closeClickOuside>
+                <Select.Button className={styles1.btn} arrow>
                   <div className={styles1.content}>
                     <p className={styles1.name}>
-                      {cur.provider_type} - {cur.name}
+                      {activeProvider.provider_type} - {activeProvider.name}
                     </p>
                   </div>
-                </Select.Item>
-              ))}
-            </Select.List>
-          </Select>
-        </li>
-        <li className={styles.col}>
-          <Input
-            title="Bounty/Payout"
-            value={bounty}
-            placeholder={balance || '$amount'}
-            onChange={setBounty}
-          />
-        </li>
-      </ul>
-      <ul className={styles.row} data-row-second>
-        <div style={{ marginLeft: '75%' }}>
-          <Button color="orange" onClick={handleAddProvider}>
-            <span>Add Provider</span>
-          </Button>
-        </div>
-      </ul>
+                </Select.Button>
+                <Select.List className={styles1.list}>
+                  {(options || [])?.map((cur) => (
+                    <Select.Item
+                      key={cur.id}
+                      className={styles1.item}
+                      onClick={() => onClickProvider(cur)}
+                    >
+                      <div className={styles1.content}>
+                        <p className={styles1.name}>
+                          {cur.provider_type} - {cur.name}
+                        </p>
+                      </div>
+                    </Select.Item>
+                  ))}
+                </Select.List>
+              </Select>
+            </li>
+            <li className={styles.col}>
+              <Input
+                title="Bounty/Payout"
+                value={bounty}
+                placeholder={balance || '$amount'}
+                onChange={setBounty}
+              />
+            </li>
+          </ul>
+          <ul className={styles.row} data-row-second>
+            <div style={{ marginLeft: '75%' }}>
+              <Button color="orange" onClick={handleAddProvider}>
+                <span>Add Provider</span>
+              </Button>
+            </div>
+          </ul>
+        </>
+      )}
 
       <Button color="orange" className={styles.submit} onClick={handleSubmit}>
         <span>Create</span>

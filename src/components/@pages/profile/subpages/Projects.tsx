@@ -111,21 +111,32 @@ const Projects: React.FC = () => {
   useEffect(() => {
     if (projectSuccess1 && taskSuccess1 && activeDropDown.id === 'personal') {
       const val = { ...projectData1?.data?.projects?.[0] };
-      val['tasks'] = taskData2?.data?.tasks || [];
+      val['tasks'] = taskData1?.data?.tasks || [];
       console.log(projectData, taskData2);
       setProject1(val as ProjectResponse);
       setTask(KanbanHelper.getListItems(val as ProjectResponse));
       // console.log(KanbanHelper.getListItems(res?.data[0]));
     } else {
       const val = { ...projectData1?.data?.projects?.[0] };
-      val['tasks'] = taskData1?.data?.tasks || [];
+      val['tasks'] = taskData2?.data?.tasks || [];
       console.log(projectData1, taskData1);
       setProject1(val as ProjectResponse);
       setTask(KanbanHelper.getListItems(val as ProjectResponse));
     }
 
     console.log('Dao Changed to', activeDAO);
-  }, [activeDAO, projectData, taskData, activeDropDown.id]);
+  }, [
+    activeDAO,
+    projectData,
+    taskData,
+    activeDropDown.id,
+    projectSuccess1,
+    taskSuccess1,
+    taskSuccess2,
+    projectData1,
+    taskData2,
+    taskData1,
+  ]);
 
   useEffect(() => {
     fetchProjects();
@@ -212,22 +223,29 @@ const Projects: React.FC = () => {
                   onChangeProject={handleDropDownChange}
                 />
               </div>
-              <Button className={styles.newTask} onClick={newTask.open}>
-                <PlusIcon />
-                <span>New Task</span>
-              </Button>
+              {activeDropDown.name === 'Personal' && (
+                <Button className={styles.newTask} onClick={newTask.open}>
+                  <PlusIcon />
+                  <span>New Task</span>
+                </Button>
+              )}
             </div>
           )}
         </RouteHeader>
         <div className={styles.calendars}>
-          {view === defaultViews.Kanban && project1 && <Board project={project1} />}
-          {view === defaultViews.Calendar && project1 && (
+          {view === defaultViews.Kanban && !!project1 && <Board project={project1} />}
+          {view === defaultViews.Calendar && !!project1 && (
             <TaskCalendar className={styles.taskCalendar} project={project1} />
           )}
         </div>
       </div>
       <PopupBox active={newTask.active} onClose={newTask.close}>
-        <TaskAdd close={newTask.close} columns={task} />
+        <TaskAdd
+          close={newTask.close}
+          columns={task}
+          personal={true}
+          projectId={project1?.project_id! as string}
+        />
       </PopupBox>
     </React.Fragment>
   );

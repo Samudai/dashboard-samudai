@@ -23,7 +23,7 @@ export interface githubUserRequest {
   redirectUri: string;
 }
 export interface githubOrgRequest {
-  member_id: string;
+  dao_id: string;
   code: string;
   redirectUri: string;
   installation_id: string;

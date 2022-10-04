@@ -65,10 +65,12 @@ export const downloadFile = async (url: string) => {
   try {
     const storage = makeStorage();
     const result = await storage.get(url);
-    const files: any = result?.files();
+    console.log(result);
+    const files: any = await result?.files();
+    console.log(await files[0]?.arrayBuffer());
     files![0].arrayBuffer().then((buffer: any) => {
       const file = new File([buffer], files![0].name);
-      const dec = decrypt(buffer);
+      const dec = decrypt(file);
     });
   } catch (err) {
     console.log(err);

@@ -27,7 +27,9 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal }) => {
       const provider = new ethers.providers.Web3Provider(web3Provider);
       const signer = provider.getSigner();
       const ceramic = await ceramicInit(signer);
+      console.log(ceramic);
       if (ceramic !== null) {
+        const did = ceramic?.did?.id;
         const accounts = await signer.getAddress();
         const siwe = new Siwe(provider);
         const result = await siwe.walletSignIn(domain);
@@ -35,6 +37,7 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal }) => {
         if (!result.error) {
           dispatch(changeProvider({ provider: provider }));
           dispatch(changeAccount({ account: accounts }));
+          localStorage.setItem('did', did!);
           let expiry = new Date();
           expiry.setTime(expiry.getTime() + 2 * 24 * 60 * 60 * 1000);
           setCookie('walletSignature', result.signature, { path: '/', expires: expiry });
@@ -42,7 +45,7 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal }) => {
             walletAddress: accounts,
             chainId: 10,
             member: {
-              did: 'User did',
+              did: did!,
             },
           })
             .unwrap()

@@ -86,6 +86,16 @@ const ProjectsBoard = () => {
                 <span>Add New Column</span>
               </Button>
             </div>
+            <a
+              href="https://github.com/apps/samudai-dev/installations/new?state=test"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Button className="page-pb__header-btn" color="orange" onClick={() => {}}>
+                <PlusIcon />
+                <span>GitHub</span>
+              </Button>
+            </a>
             <Button
               className="page-pb__header-btn"
               color="orange"

@@ -8,7 +8,7 @@ import { attachments } from 'components/@pages/messages/temp_data';
 import NavButton from 'ui/@buttons/NavButton/NavButton';
 import FileInput from 'ui/@form/FileInput/FileInput';
 import Attachment from 'ui/Attachment/Attachment';
-import { uploadFile } from 'utils/fileupload/fileupload';
+import { downloadFile, uploadFile } from 'utils/fileupload/fileupload';
 import { FileUploadType } from 'utils/types/FileUpload';
 import styles from '../styles/TaskAttachments.module.scss';
 
@@ -37,11 +37,9 @@ const TaskAttachments: React.FC<TaskAttachmentsProps> = ({ task }) => {
   const handleFileLoad = async (file: File | null) => {
     if (!file) return;
     if (file?.size > 1e7) return;
-    alert();
     const res = await uploadFile(file, FileUploadType.TASK, task.task_id);
     console.log(res);
     setAttachments((prev) => [...prev, res as TaskFile]);
-    alert();
   };
 
   useEffect(() => {
@@ -67,7 +65,14 @@ const TaskAttachments: React.FC<TaskAttachmentsProps> = ({ task }) => {
             <Swiper {...settings} className={styles.swiper}>
               {(attachments || [])?.map((file) => (
                 <SwiperSlide className={styles.item}>
-                  <Attachment key={file.task_file_id} name={file.name} url={file.url} />
+                  <div
+                    onClick={() => {
+                      downloadFile(file.url);
+                    }}
+                    style={{ cursor: 'pointer' }}
+                  >
+                    <Attachment key={file.task_file_id} name={file.name} url={file.url} />
+                  </div>
                 </SwiperSlide>
               ))}
             </Swiper>

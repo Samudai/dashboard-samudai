@@ -23,6 +23,7 @@ const Dao = () => {
   const [updateDashboard] = useUpdateDashboardMutation();
   const [currentWidget, setCurrentWidget] = useState<IWidget | null>(null);
   const { id, widgets } = useTypedSelector(selectDaoViewActive);
+  const [fetchDashboard, setFetchDashboard] = useState<boolean>(false);
 
   useEffect(() => {
     getDashboard(activeDao)
@@ -34,6 +35,7 @@ const Dao = () => {
             widgets: res.data?.dashboards[0].widgets || [],
           })
         );
+        setFetchDashboard(true);
       })
       .catch((err) => {
         console.log(err);
@@ -41,14 +43,15 @@ const Dao = () => {
   }, []);
 
   useEffect(() => {
-    updateDashboard({ widgets: widgets })
-      .unwrap()
-      .then((res) => {
-        console.log(res);
-      })
-      .catch((err) => {
-        console.log(err);
-      });
+    fetchDashboard &&
+      updateDashboard({ widgets: widgets })
+        .unwrap()
+        .then((res) => {
+          console.log(res);
+        })
+        .catch((err) => {
+          console.log(err);
+        });
   }, [widgets]);
 
   const [isDraggable, setDraggable] = useState<boolean>(false);
