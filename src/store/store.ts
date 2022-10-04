@@ -36,7 +36,7 @@ const store = configureStore({
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat([
-      logger,
+      // logger,
       projectApi.middleware,
       paymentsApi.middleware,
       loginApi.middleware,
@@ -45,6 +45,7 @@ const store = configureStore({
       daoApi.middleware,
       dashboardApi.middleware,
     ]),
+    devTools: process.env.NODE_ENV !== 'production',
 });
 
 export type RootState = ReturnType<typeof store.getState>;
