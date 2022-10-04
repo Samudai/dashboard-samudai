@@ -1,20 +1,20 @@
-import AdminWidget from 'components/@pages/dashboard/elements/AdminWidget';
-import Header from 'components/Header/Header';
-import { createLayout, replaceWidgets } from 'data/view/utils';
-import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import React, { useEffect, useState } from 'react';
+import DaoHead from './Dao_Components/DaoHead/DaoHead';
+import DaoTabButton from './Dao_Components/DaoTabButton/DaoTabButton';
+import { createLayout, replaceWidgets } from 'data/view/utils';
 import { selectActiveDao } from 'store/features/common/slice';
 import { selectDaoViewActive, updateLayoutView } from 'store/features/dao/slice';
 import {
-    useLazyGetDashboardIdQuery,
-    useUpdateDashboardMutation
+  useLazyGetDashboardIdQuery,
+  useUpdateDashboardMutation,
 } from 'store/services/Dashboard/dashboard';
-import ChartIcons from 'ui/SVG/chart';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import AdminWidget from 'components/@pages/dashboard/elements/AdminWidget';
+import Header from 'components/Header/Header';
 import CommandIcon from 'ui/SVG/CommandIcon';
+import ChartIcons from 'ui/SVG/chart';
 import TeamIcon from 'ui/SVG/sidebar/TeamIcon';
 import { IWidget } from 'utils/types/DAO';
-import DaoHead from './Dao_Components/DaoHead/DaoHead';
-import DaoTabButton from './Dao_Components/DaoTabButton/DaoTabButton';
 import './Dashboard.scss';
 
 const Dao = () => {
@@ -23,6 +23,7 @@ const Dao = () => {
   const [updateDashboard] = useUpdateDashboardMutation();
   const [currentWidget, setCurrentWidget] = useState<IWidget | null>(null);
   const { id, widgets } = useTypedSelector(selectDaoViewActive);
+  const [fetchDashboard, setFetchDashboard] = useState<boolean>(false);
 
   useEffect(() => {
     getDashboard(activeDao)
@@ -34,6 +35,7 @@ const Dao = () => {
             widgets: res.data?.dashboards[0].widgets || [],
           })
         );
+        setFetchDashboard(true);
       })
       .catch((err) => {
         console.log(err);
@@ -41,14 +43,15 @@ const Dao = () => {
   }, []);
 
   useEffect(() => {
-    updateDashboard({ widgets: widgets })
-      .unwrap()
-      .then((res) => {
-        console.log(res);
-      })
-      .catch((err) => {
-        console.log(err);
-      });
+    fetchDashboard &&
+      updateDashboard({ widgets: widgets })
+        .unwrap()
+        .then((res) => {
+          console.log(res);
+        })
+        .catch((err) => {
+          console.log(err);
+        });
   }, [widgets]);
 
   const [isDraggable, setDraggable] = useState<boolean>(false);

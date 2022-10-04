@@ -15,7 +15,7 @@ export const uploadFile = async (
     const fileArray = await file.arrayBuffer();
     const encryptedFile = encrypt(fileArray);
     const fileData = new File([encryptedFile as any], file.name, { type: file.type });
-    const cid = storage.put([fileData]);
+    const cid = await storage.put([fileData]);
     const url = cid.toString();
     if (fileUploadType === FileUploadType.PROJECT) {
       const projectFile: ProjectFile = {
@@ -25,12 +25,17 @@ export const uploadFile = async (
         url: url,
       };
       const fileUploadResult = await axios.post(
-        `${process.env.REACT_APP_API_URL}/api/file/project/upload`,
+        `${process.env.REACT_APP_GATEWAY}api/file/upload/project`,
         {
           projectFile,
         }
       );
-      return fileUploadResult.data;
+      if (fileUploadResult.status === 200) {
+        projectFile.project_file_id = fileUploadResult.data.data.project_file_id;
+        return projectFile;
+      } else {
+        return null;
+      }
     } else if (fileUploadType === FileUploadType.TASK) {
       const taskFile: TaskFile = {
         task_file_id: '',
@@ -39,12 +44,17 @@ export const uploadFile = async (
         url: url,
       };
       const fileUploadResult = await axios.post(
-        `${process.env.REACT_APP_API_URL}/api/file/task/upload`,
+        `${process.env.REACT_APP_GATEWAY}api/file/upload/task`,
         {
           taskFile,
         }
       );
-      return fileUploadResult.data;
+      if (fileUploadResult.status === 200) {
+        taskFile.task_file_id = fileUploadResult.data.data.task_file_id;
+        return taskFile;
+      } else {
+        return null;
+      }
     }
   } catch (error) {
     console.log(error);
@@ -55,10 +65,12 @@ export const downloadFile = async (url: string) => {
   try {
     const storage = makeStorage();
     const result = await storage.get(url);
-    const files: any = result?.files();
+    console.log(result);
+    const files: any = await result?.files();
+    console.log(await files[0]?.arrayBuffer());
     files![0].arrayBuffer().then((buffer: any) => {
       const file = new File([buffer], files![0].name);
-      const dec = decrypt(buffer);
+      const dec = decrypt(file);
     });
   } catch (err) {
     console.log(err);

@@ -26,9 +26,11 @@ import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import Complete from 'ui/Complete/Complete';
 import { parcelSign } from 'utils/parcelUtils';
-import { IPayment, IPaymentCurrency, IPaymentProvider } from 'utils/types/Payments';
+import { IPaymentCurrency } from 'utils/types/Payments';
 import PaymentsCustomControl from '../PaymentsCustomControl';
 import styles from '../styles/AddPayment.module.scss';
+
+require('dotenv').config();
 
 interface AddPaymentProps {
   onClose?: () => void;
@@ -108,7 +110,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                 currency: !!item.token ? item.token.name : 'ETH',
                 balance: item.balance,
                 token_address: item.tokenAddress,
-                value: !!item.token ? item.token.name : 'ETH'
+                value: !!item.token ? item.token.name : 'ETH',
               });
             });
             setCurrency(currencyVal[0]);
@@ -136,7 +138,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                     currency: !!item.token ? item.token.name : 'ETH',
                     balance: item.balance,
                     token_address: item.tokenAddress,
-                    value: !!item.token ? item.token.name : 'ETH'
+                    value: !!item.token ? item.token.name : 'ETH',
                   });
                 });
                 setCurrency(currencyVal[0]);
@@ -211,7 +213,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
         };
 
         const res = await axios.post(
-          'https://dev-gcn.samudai.xyz/api/parcel/create',
+          `${process.env.REACT_APP_GATEWAY}api/parcel/create`,
           {
             auth,
             chainId: safeParcelData.chain_id,
@@ -392,10 +394,8 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                 <PopupSubtitle text="Currency" className={styles.mSuptitle} />
                 <Select
                   value={currency}
-                  options={currencyList.filter(
-                    (c) => c.currency !== currency.currency
-                  )}
-                  onChange={(value) => setCurrency(value as IPaymentCurrency)}
+                  options={currencyList.filter((c) => c.currency !== currency.currency)}
+                  // onChange={(value: IPaymentCurrency) => setCurrency(value as IPaymentCurrency)}
                   isSearchable={false}
                   className={styles.currency}
                   classNamePrefix="rs"

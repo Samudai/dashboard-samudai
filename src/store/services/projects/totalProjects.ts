@@ -2,6 +2,7 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { Project } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import {
   IGetNotionProperties,
+  addColumnRequest,
   addCommentRequest,
   addProjectsByMemberResponse,
   createTaskRequest,
@@ -9,19 +10,25 @@ import {
   getDepartmentByDaoIdResponse,
   getNotionDatabaseResponse,
   getProjectByIdResponse,
+  getProjectByLinkResponse,
   getProjectByMemberIdQRequest,
   getProjectByMemberIdResponse,
   getTaskByTaskIdResponse,
   getTasksByProjectIdResponse,
   importNotionRequest,
+  personalTaskResponse,
+  updateColumnsRequest,
+  updatePositionRequest,
 } from './model';
+
+require('dotenv').config();
 
 const jwt = localStorage.getItem('jwt');
 export const projectApi = createApi({
   reducerPath: 'projectApi',
   tagTypes: ['Task', 'Project'],
   baseQuery: fetchBaseQuery({
-    baseUrl: 'https://dev-gcn.samudai.xyz/',
+    baseUrl: process.env.REACT_APP_GATEWAY,
     prepareHeaders: (headers, { getState }) => {
       if (!!jwt) {
         headers.set('authorization', `Bearer ${jwt}`);
@@ -56,12 +63,20 @@ export const projectApi = createApi({
       query: (id) => `/api/project/${id}`,
       providesTags: ['Task'],
     }),
-    getProjectByLinkId: builder.query<getProjectByIdResponse, string>({
+    getProjectByLinkId: builder.query<getProjectByLinkResponse, string>({
       query: (id) => `/api/project/getall/${id}`,
       providesTags: ['Task'],
     }),
     getTasksByProjectId: builder.query<getTasksByProjectIdResponse, string>({
       query: (id) => `/api/task/alltask/${id}`,
+      providesTags: ['Task'],
+    }),
+    getPersonalTasks: builder.query<personalTaskResponse, string>({
+      query: (id) => `/api/task/get/personaltask/${id}`,
+      providesTags: ['Task'],
+    }),
+    getAssignedTask: builder.query<personalTaskResponse, string>({
+      query: (id) => `/api/task/get/assignedtask/${id}`,
       providesTags: ['Task'],
     }),
     getDepartmentByDaoId: builder.query<getDepartmentByDaoIdResponse, string>({
@@ -70,6 +85,22 @@ export const projectApi = createApi({
     createTask: builder.mutation<createTaskResponse, createTaskRequest>({
       query: (body) => ({
         url: `/api/task/create`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Task'],
+    }),
+    updateColumns: builder.mutation<any, updateColumnsRequest>({
+      query: (body) => ({
+        url: `/api/task/update/column`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Task'],
+    }),
+    updateRow: builder.mutation<any, updatePositionRequest>({
+      query: (body) => ({
+        url: `/api/task/update/position`,
         method: 'POST',
         body,
       }),
@@ -85,6 +116,14 @@ export const projectApi = createApi({
     addComments: builder.mutation<void, addCommentRequest>({
       query: (body) => ({
         url: `/api/comment/create`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Task', 'Project'],
+    }),
+    addColumn: builder.mutation<void, addColumnRequest>({
+      query: (body) => ({
+        url: `/api/project/update/columns`,
         method: 'POST',
         body,
       }),
@@ -131,4 +170,10 @@ export const {
   useLazyGetDepartmentByDaoIdQuery,
   useImportNotionMutation,
   useGetProjectByLinkIdQuery,
+  useAddColumnMutation,
+  useUpdateColumnsMutation,
+  useUpdateRowMutation,
+  useLazyGetPersonalTasksQuery,
+  useGetPersonalTasksQuery,
+  useGetAssignedTaskQuery,
 } = projectApi;

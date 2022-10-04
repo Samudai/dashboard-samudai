@@ -42,7 +42,7 @@ const DropDown: React.FC<DoneProps> = ({ setStep, onClose, fetch1 }) => {
     id: '',
     name: '',
   });
-  // const [review, setReview] = useState<dropdownItem[]>([]);
+  const [optionFilter, setOptionFilter] = useState<dropdownItem[]>([]);
   const [activeReview, setActiveReview] = useState<dropdownItem>({ id: '', name: '' });
   // const [done, setDone] = useState<dropdownItem[]>([]);
   const [activeDone, setActiveDone] = useState<dropdownItem>({ id: '', name: '' });
@@ -65,37 +65,57 @@ const DropDown: React.FC<DoneProps> = ({ setStep, onClose, fetch1 }) => {
   const handleDone = (item: dropdownItem) => {
     setActiveDone(item);
   };
+  const filteredOptions = () => {
+    const output: dropdownItem[] = options.filter(
+      (item: any) =>
+        item.name !== activeBacklog.name &&
+        item.name !== activeTodo.name &&
+        item.name !== activeInprogress.name &&
+        item.name !== activeReview.name &&
+        item.name !== activeDone.name
+    );
+    setOptionFilter(output);
+  };
+  useEffect(() => {
+    filteredOptions();
+  }, [
+    activeBacklog.name,
+    activeTodo.name,
+    activeInprogress.name,
+    activeReview.name,
+    activeDone.name,
+  ]);
 
   return (
     <div className={styles.root}>
       <PopupSubtitle text="Backlog" className={styles.subtitle} />
       <ProjectSelect
         value={activeBacklog}
-        options={options || []}
+        options={optionFilter || []}
         onChange={handleBacklog}
       />
       <PopupSubtitle text="Todo" className={styles.subtitle} />
       <ProjectSelect
         value={activeTodo}
-        options={options || []}
+        options={optionFilter || []}
         onChange={handleTodo}
       />
       <PopupSubtitle text="In-Progress" className={styles.subtitle} />
       <ProjectSelect
         value={activeInprogress}
-        options={options || []}
+        options={optionFilter || []}
         onChange={handleInProgress}
       />
       <PopupSubtitle text="In-Review" className={styles.subtitle} />
       <ProjectSelect
         value={activeReview}
-        options={options || []}
+        options={optionFilter || []}
         onChange={handleReview}
       />
       <PopupSubtitle text="Done" className={styles.subtitle} />
       <ProjectSelect
         value={activeDone}
-        options={options || []}
+        options={optionFilter || []}
         onChange={handleDone}
       />
       <div className={styles.controls}>

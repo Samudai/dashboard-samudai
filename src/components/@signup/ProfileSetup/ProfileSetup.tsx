@@ -148,11 +148,13 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
             url: state.mirror,
           }
         : null;
+      const did = localStorage.getItem('did');
+
       const payload = {
         member: {
           member_id: member_id,
           username: state.nickname || discord.username,
-          did: 'User did',
+          did: did!,
           open_for_opportunity: true,
           captain: false,
           profile_picture: profile_picture,

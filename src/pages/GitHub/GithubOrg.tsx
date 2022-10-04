@@ -1,6 +1,8 @@
 import React, { useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { selectActiveDao } from 'store/features/common/slice';
 import { useGithubOrgMutation } from 'store/services/Login/login';
+import { useTypedSelector } from 'hooks/useStore';
 
 const GithubOrg = () => {
   const [searchParams] = useSearchParams();
@@ -10,14 +12,12 @@ const GithubOrg = () => {
   const setupAction = searchParams.get('setup_action');
   const state = searchParams.get('state');
   const [gitHubUser] = useGithubOrgMutation();
-  const localData = localStorage.getItem('signUp');
-  const storedData = !!localData ? JSON.parse(localData) : null;
-  const member_id = storedData?.member_id;
+  const activeDAO = useTypedSelector(selectActiveDao);
 
   useEffect(() => {
     gitHubUser({
       code: code || '',
-      member_id: member_id,
+      dao_id: activeDAO,
       redirectUri: 'http://localhost:3000/githuborg',
       installation_id: installationId || '',
       setup_action: setupAction || '',

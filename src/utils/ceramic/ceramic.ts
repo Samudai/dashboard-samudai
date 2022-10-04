@@ -17,20 +17,24 @@ const generateMessageForEntropy = (ethereum_address: string): string => {
 };
 
 const generateSignature = async (signer: JsonRpcSigner | Wallet) => {
-  let signedText: string;
-  const userAddres: string = await signer.getAddress();
-  const message: string = generateMessageForEntropy(userAddres);
-  signedText = await signer.signMessage(message);
+  try {
+    let signedText: string;
+    const userAddres: string = await signer.getAddress();
+    const message: string = generateMessageForEntropy(userAddres);
+    signedText = await signer.signMessage(message);
 
-  const hash: any = utils.keccak256(signedText);
+    const hash: any = utils.keccak256(signedText);
 
-  const seed: any = hash
-    // @ts-ignore
-    .replace('0x', '')
-    // @ts-ignore
-    .match(/.{2}/g)
-    .map((hexNoPrefix: any) => BigNumber.from('0x' + hexNoPrefix).toNumber());
-  return seed;
+    const seed: any = hash
+      // @ts-ignore
+      .replace('0x', '')
+      // @ts-ignore
+      .match(/.{2}/g)
+      .map((hexNoPrefix: any) => BigNumber.from('0x' + hexNoPrefix).toNumber());
+    return seed;
+  } catch (err) {
+    console.error(err);
+  }
 };
 
 export const ceramicInit = async (

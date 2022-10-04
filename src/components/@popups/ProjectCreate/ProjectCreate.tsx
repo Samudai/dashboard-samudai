@@ -1,28 +1,27 @@
-import { useState } from 'react';
-import Popup from '../components/Popup/Popup';
-import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
-import PopupTitle from '../components/PopupTitle/PopupTitle';
-import dayjs from 'dayjs';
-import { IUser } from 'utils/types/User';
-import useInput from 'hooks/useInput';
-import AddPeople from 'components/@popups/components/elements/AddPeople';
-import Button from 'ui/@buttons/Button/Button';
-import Checkbox from 'ui/@form/Checkbox/Checkbox';
-import Input from 'ui/@form/Input/Input';
-import TextArea from 'ui/@form/TextArea/TextArea';
-import styles from './ProjectCreate.module.scss';
 import { ProjectEnums } from '@samudai_xyz/gateway-consumer-types';
+import AddPeople from 'components/@popups/components/elements/AddPeople';
+import dayjs from 'dayjs';
+import useInput from 'hooks/useInput';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import { useState } from 'react';
 import { selectActiveDao, selectRoles } from 'store/features/common/slice';
 import { addSingleProject } from 'store/features/projects/projectSlice';
 import { getProjectByMemberIdQRequest } from 'store/services/projects/model';
 import {
-    useAddProjectsByMemberMutation,
-    useGetProjectByMemberIdMutation
+  useAddProjectsByMemberMutation,
+  useGetProjectByMemberIdMutation
 } from 'store/services/projects/totalProjects';
-import CalendarIcon from 'ui/SVG/CalendarIcon';
+import Button from 'ui/@buttons/Button/Button';
+import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import DatePicker from 'ui/@form/date-picker/date-picker';
+import Input from 'ui/@form/Input/Input';
+import TextArea from 'ui/@form/TextArea/TextArea';
+import { IUser } from 'utils/types/User';
+import Popup from '../components/Popup/Popup';
+import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
+import PopupTitle from '../components/PopupTitle/PopupTitle';
 import ProjectSelect from '../ProjectImport/elements/ProjectSelect';
+import styles from './ProjectCreate.module.scss';
 
 interface ProjectCreateProps {
   fetch1?: (arg0: getProjectByMemberIdQRequest) => void;
@@ -39,6 +38,7 @@ interface dep {
 
 const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
   const [title, setTitle] = useInput('');
+  const [startDate, setStartDate] = useState(dayjs());
   const [deadline, setDeadline] = useState(dayjs());
   const [bounty, setBounty] = useInput('');
   const [department, setDepartment] = useState<{ id: string; name: string }>(departments[0]);
@@ -60,12 +60,12 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
     const localData = localStorage.getItem('signUp');
     const parsedData = !!localData && JSON.parse(localData);
     const member_id = !!parsedData && parsedData.member_id;
-    const startDate = new Date();
-    const endDate = startDate.setDate(startDate.getDate() + 30);
+    // const startDate = new Date();
+    // const endDate = startDate.setDate(startDate.getDate() + 30);
     addProjectApi({
       project: {
         start_date: startDate.toISOString(), //TODO: timestamp without timeZone
-        end_date: new Date(endDate).toISOString(), //TODO: timestamp without timeZone
+        end_date: deadline.toISOString(), //TODO: timestamp without timeZone
         title,
         department: departments.find((dep) => dep.name === department.name)?.id || '',
         // github_repos: [link],
@@ -142,26 +142,13 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
       <PopupSubtitle className={styles.subtitle} text="Start Date" />
       <ul className={styles.row}>
         <li className={styles.colLeft}>
-          <DatePicker 
-            value={deadline}
-            onChange={setDeadline}
-          />
+          <DatePicker value={startDate} onChange={setStartDate} />
         </li>
       </ul>
       <PopupSubtitle className={styles.subtitle} text="End Date" />
       <ul className={styles.row}>
-        <li className={styles.colLeft}>
-          <Input
-            value={deadline.format('DD MMM YYYY')}
-            placeholder="End Date"
-            onChange={setTitle}
-            disabled
-            controls={
-              <button className={styles.inputCalendar}>
-                <CalendarIcon />
-              </button>
-            }
-          />
+        <li className={styles.colRight}>
+          <DatePicker value={deadline} onChange={setDeadline} />
         </li>
       </ul>
 
@@ -180,7 +167,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
       </ul>
 
       <PopupSubtitle className={styles.subtitle} text="Department" />
-      <ProjectSelect 
+      <ProjectSelect
         value={department}
         options={departments}
         onChange={(item) => setDepartment(item)}

@@ -28,51 +28,60 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal }) => {
       const signer = provider.getSigner();
       const ceramic = await ceramicInit(signer);
       console.log(ceramic);
-      const accounts = await signer.getAddress();
-      const siwe = new Siwe(provider);
-      const result = await siwe.walletSignIn(domain);
-      console.log('provider:', provider);
-      dispatch(changeProvider({ provider: provider }));
-      dispatch(changeAccount({ account: accounts }));
-      let expiry = new Date();
-      expiry.setTime(expiry.getTime() + 2 * 24 * 60 * 60 * 1000);
-      setCookie('walletSignature', result.signature, { path: '/', expires: expiry });
-      login({
-        walletAddress: accounts,
-        chainId: 10,
-        member: {
-          did: 'User did',
-        },
-      })
-        .unwrap()
-        .then((res) => {
-          if (res?.data?.member?.username === undefined) {
-            // navigate('/dashboard');
-            localStorage.setItem(
-              'signUp',
-              JSON.stringify({
-                walletAddress: accounts,
-                member_id: res?.data?.member?.member_id || 'test',
-              })
-            );
-            dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
-            localStorage.setItem('jwt', `${res?.data?.jwt}`);
-            console.log('member does not exist', res?.data?.member?.member_id);
-            onNextModal?.();
-          } else {
-            localStorage.setItem(
-              'signUp',
-              JSON.stringify({
-                walletAddress: accounts,
-                member_id: res?.data?.member?.member_id || 'test',
-              })
-            );
-            dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
-            localStorage.setItem('jwt', `${res?.data?.jwt}`);
-            navigate('/dashboard/1');
-            console.log('member exists', res?.data?.member?.member_id);
-          }
-        });
+      if (ceramic !== null) {
+        const did = ceramic?.did?.id;
+        const accounts = await signer.getAddress();
+        const siwe = new Siwe(provider);
+        const result = await siwe.walletSignIn(domain);
+        console.log('provider:', provider);
+        if (!result.error) {
+          dispatch(changeProvider({ provider: provider }));
+          dispatch(changeAccount({ account: accounts }));
+          localStorage.setItem('did', did!);
+          let expiry = new Date();
+          expiry.setTime(expiry.getTime() + 2 * 24 * 60 * 60 * 1000);
+          setCookie('walletSignature', result.signature, { path: '/', expires: expiry });
+          login({
+            walletAddress: accounts,
+            chainId: 10,
+            member: {
+              did: did!,
+            },
+          })
+            .unwrap()
+            .then((res) => {
+              if (!!res?.data?.member?.member_id) {
+                // navigate('/dashboard');
+                localStorage.setItem(
+                  'signUp',
+                  JSON.stringify({
+                    walletAddress: accounts,
+                    member_id: res?.data?.member?.member_id || 'test',
+                  })
+                );
+                dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
+                localStorage.setItem('jwt', `${res?.data?.jwt}`);
+                console.log('member does not exist', res?.data?.member?.member_id);
+                onNextModal?.();
+              } else {
+                localStorage.setItem(
+                  'signUp',
+                  JSON.stringify({
+                    walletAddress: accounts,
+                    member_id: res?.data?.member?.member_id || 'test',
+                  })
+                );
+                dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
+                localStorage.setItem('jwt', `${res?.data?.jwt}`);
+                navigate('/dashboard/1');
+                console.log('member exists', res?.data?.member?.member_id);
+              }
+            })
+            .catch((err) => {
+              console.error(err);
+            });
+        }
+      }
 
       // console.log(res);
     } catch (err) {

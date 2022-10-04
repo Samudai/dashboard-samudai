@@ -1,13 +1,13 @@
+import { NavLink } from 'react-router-dom';
 import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
-import { IProject } from 'utils/types/Project';
-import { NavLink } from 'react-router-dom';
 import routes from 'root/router/routes';
 import { replaceParam } from 'root/router/utils';
 import BookIcon from 'ui/SVG/BookIcon';
 import TimerIcon from 'ui/SVG/TimerIcon';
 import TextOverflow from 'ui/TextOverflow/TextOverflow';
+import { IProject } from 'utils/types/Project';
 import styles from '../styles/ProjectBlock.module.scss';
 
 interface ProjectBlockProps {
@@ -47,10 +47,12 @@ const ProjectBlock: React.FC<ProjectBlockProps> = ({
         <BookIcon className={styles.bookIcon} />
         <div className={styles.content}>
           <TextOverflow className={styles.contentText}>{project.title}</TextOverflow>
-          <p className={styles.contentDeadline}>
-            <TimerIcon />
-            <span>{dayjs(project.end_date).format('DD MMM')}</span>
-          </p>
+          {project.end_date && (
+            <p className={styles.contentDeadline}>
+              <TimerIcon />
+              <span>{dayjs(project.end_date).format('DD MMM')}</span>
+            </p>
+          )}
         </div>
       </div>
       {/* {percentage && (

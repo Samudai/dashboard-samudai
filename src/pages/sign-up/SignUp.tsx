@@ -11,7 +11,6 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CSSTransition, SwitchTransition } from 'react-transition-group';
 import { toggleSidebar } from 'store/features/app/slice';
-import { useDiscordMutation } from 'store/services/Login/login';
 import 'styles/pages/sign-up.scss';
 import { SignUpModals, SignUpState } from './types';
 require('dotenv').config();
@@ -32,7 +31,6 @@ const initialState: SignUpState = {
 const SignUp: React.FC = () => {
   const [state, setState] = useState<SignUpState>(initialState);
   const [modal, setModal] = useState<SignUpModals>(SignUpModals.ConnectWallet);
-  const [discordUpdate] = useDiscordMutation();
   const dispatch = useTypedDispatch();
   const navigate = useNavigate();
   const { checkAuth } = useLogin();

@@ -16,12 +16,14 @@ import {
   updateProviderRequest,
 } from './model';
 
+require('dotenv').config();
+
 const jwt = localStorage.getItem('jwt');
 
 export const paymentsApi = createApi({
   reducerPath: 'paymentsApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: 'https://dev-gcn.samudai.xyz/',
+    baseUrl: process.env.REACT_APP_GATEWAY,
     prepareHeaders: (headers, { getState }) => {
       if (!!jwt) {
         headers.set('authorization', `Bearer ${jwt}`);

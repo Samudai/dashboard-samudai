@@ -13,7 +13,7 @@ const Attachment: React.FC<AttachmentProps> = ({ name, url, className }) => {
   const fileName = FileHelper.getOnlyFileName(name);
   const fileExt = FileHelper.getFileExt(name);
   const isImage = fileExt && FileHelper.extensions.image.includes(fileExt);
-
+  const ipfs = `https://${url}.ipfs.w3s.link/`;
   return (
     <div className={clsx(styles.root, className)}>
       <div className={styles.imageContainer} data-role="container">
@@ -25,8 +25,11 @@ const Attachment: React.FC<AttachmentProps> = ({ name, url, className }) => {
         )}
       </div>
       <p className={styles.imageName} data-role="name">
-        {cutText(fileName, 13)}
-        <strong>.{fileExt}</strong>
+        {/* {cutText(fileName, 13)}
+        <strong>.{fileExt}</strong> */}
+        <a href={ipfs} target="_blank" rel="noreferrer">
+          {cutText(ipfs, 13)}
+        </a>
       </p>
     </div>
   );

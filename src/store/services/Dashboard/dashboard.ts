@@ -7,12 +7,14 @@ import {
   updateDashBoardRequest,
 } from './model';
 
+require('dotenv').config();
+
 const jwt = localStorage.getItem('jwt');
 
 export const dashboardApi = createApi({
   reducerPath: 'dashboardApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: 'https://dev-gcn.samudai.xyz/',
+    baseUrl: process.env.REACT_APP_GATEWAY,
     prepareHeaders: (headers, { getState }) => {
       if (!!jwt) {
         headers.set('authorization', `Bearer ${jwt}`);

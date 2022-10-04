@@ -1,8 +1,9 @@
 import React from 'react';
 import { Navigate } from 'react-router-dom';
-import { settingRoutes } from './routes/settings';
 import { redirectRoutes } from './routes/redirects';
+import { settingRoutes } from './routes/settings';
 import { IRoute } from './types';
+
 require('dotenv').config();
 
 const router: IRoute[] = [
@@ -48,12 +49,12 @@ const router: IRoute[] = [
     sidebar: true,
     access: [],
   },
-  // {
-  //   path: '/signup',
-  //   component: React.lazy(() => import('pages/sign-up')),
-  //   sidebar: true,
-  //   access: [],
-  // },
+  {
+    path: '/signup',
+    component: React.lazy(() => import('pages/sign-up/SignUp')),
+    sidebar: true,
+    access: [],
+  },
   {
     path: '/discussions',
     component: React.lazy(() => import('pages/discussions')),
@@ -103,10 +104,10 @@ const router: IRoute[] = [
           () => import('components/@pages/messages/elements/Collaboration')
         ),
       },
-      {
-        path: '*',
-        component: () => <Navigate to="" />,
-      },
+      // {
+      //   path: '*',
+      //   component: () => <Navigate to="" />,
+      // },
     ],
   },
   {
@@ -161,10 +162,7 @@ const router: IRoute[] = [
   },
 ];
 
-router.push(
-  ...settingRoutes,
-  ...redirectRoutes
-);
+router.push(...settingRoutes, ...redirectRoutes);
 
 enum routes {
   login = '/login',
@@ -185,8 +183,6 @@ enum routes {
   discovery = '/discovery',
 }
 
-export {
-  router
-};
+export { router };
 
 export default routes;

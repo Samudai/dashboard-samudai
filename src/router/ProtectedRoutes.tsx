@@ -1,5 +1,5 @@
 import React from 'react';
-import { Outlet } from 'react-router-dom';
+import { Navigate, Outlet } from 'react-router-dom';
 import { Web3Provider } from '@ethersproject/providers';
 import { selectProvider } from 'store/features/common/slice';
 import { useTypedSelector } from 'hooks/useStore';

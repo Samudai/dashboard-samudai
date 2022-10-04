@@ -10,18 +10,24 @@ import {
   useGetProjectByIdQuery,
   useGetTasksByProjectIdQuery,
 } from 'store/services/projects/totalProjects';
+import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import TaskAddColumn from 'components/@popups/TaskAdd/TaskAddColumn';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Board from 'components/Board/Board';
 import Header from 'components/Header/Header';
 import Button from 'ui/@buttons/Button/Button';
 import RouteHeader from 'ui/RouteHeader/RouteHeader';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
+import { KanbanHelper } from 'utils/helpers/KanbanHelper';
 import 'styles/pages/projects-board.scss';
+
 // import './ProjectsBoard.scss';
 
 const ProjectsBoard = () => {
   const { id } = useParams();
+  const newColumn = usePopup();
   const [project, setProject] = useState<ProjectResponse | null>(null);
   const { data: projectData, isSuccess: projectSuccess } = useGetProjectByIdQuery(id!);
   const { data: taskData, isSuccess: taskSuccess } = useGetTasksByProjectIdQuery(id!);
@@ -56,10 +62,7 @@ const ProjectsBoard = () => {
             <div className="page-pb__header-icon">
               <img src={'/img/icons/moon.png'} alt="icon" />
             </div>
-            <NavLink
-              to={replaceParam(routes.project, 'id', id || '')}
-              className="page-pb__back"
-            >
+            <NavLink to="/projects" className="page-pb__back">
               <div className="page-pb__back-icon">
                 <ArrowLeftIcon />
               </div>
@@ -73,6 +76,26 @@ const ProjectsBoard = () => {
               <span className="page-pb__urls-current">{project?.title}</span>
               <span className="page-pb__urls-current">Tasks</span>
             </div>
+            <div style={{ marginLeft: '60%' }}>
+              <Button
+                className="page-pb__header-btn"
+                color="green"
+                onClick={newColumn.open}
+              >
+                <PlusIcon />
+                <span>Add New Column</span>
+              </Button>
+            </div>
+            <a
+              href="https://github.com/apps/samudai-dev/installations/new?state=test"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Button className="page-pb__header-btn" color="orange" onClick={() => {}}>
+                <PlusIcon />
+                <span>GitHub</span>
+              </Button>
+            </a>
             <Button
               className="page-pb__header-btn"
               color="orange"
@@ -87,6 +110,13 @@ const ProjectsBoard = () => {
           {project && <Board project={project} />}
         </div>
       </div>
+      <PopupBox active={newColumn.active} onClose={newColumn.close}>
+        <TaskAddColumn
+          close={newColumn.close}
+          status={KanbanHelper.getListItems(project!)}
+          id={project?.project_id!}
+        />
+      </PopupBox>
       {/* <PopupBox active={taskAdd !== null} onClose={handleTaskAddClose}>
         <TaskAdd close={handleTaskAddClose}/>
       </PopupBox> */}

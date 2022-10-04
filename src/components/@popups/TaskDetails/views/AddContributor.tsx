@@ -1,31 +1,37 @@
 import React from 'react';
 import dayjs from 'dayjs';
-import { IUser } from 'utils/types/User';
 import { mockup_users } from 'root/mockup/users';
 import Button from 'ui/@buttons/Button/Button';
 import EyeIcon from 'ui/SVG/EyeIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import UserInfo from 'ui/UserInfo/UserInfo';
+import { IUser } from 'utils/types/User';
 import styles from '../styles/AddContributor.module.scss';
 
+interface IMember {
+  member_id: string;
+  username: string;
+  profile_picture?: string;
+}
 interface AddContributorProps {
-  onShowProfile: (profile: IUser) => void;
+  onShowProfile: (profile: IMember) => void;
+  user: IMember[] | undefined;
 }
 
-const AddContributor: React.FC<AddContributorProps> = ({ onShowProfile }) => {
+const AddContributor: React.FC<AddContributorProps> = ({ onShowProfile, user }) => {
   return (
     <React.Fragment>
       <h3 className={styles.head}>Add Contributors</h3>
       <ul className={styles.list}>
-        {mockup_users.map((user) => (
-          <li className={styles.item} key={user.id}>
-            <div className={styles.itemHead}>
+        {user?.map((user) => (
+          <li className={styles.item} key={user.member_id}>
+            {/* <div className={styles.itemHead}>
               <p>Members since {dayjs(user.created_at).format('DD, MMM YYYY')}</p>
-            </div>
+            </div> */}
             <div className={styles.itemCard}>
-              {/* <div className={styles.itemLeft}>
+              <div className={styles.itemLeft}>
                 <UserInfo className={styles.userInfo} data={user} />
-              </div> */}
+              </div>
               <div className={styles.itemRight}>
                 <button
                   className={styles.eyeBtn}

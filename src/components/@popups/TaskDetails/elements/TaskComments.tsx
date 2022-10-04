@@ -40,7 +40,6 @@ const TaskComments: React.FC<TaskCommentsProps> = ({
   const [text, setText, trimText, emptyText] = useInput<HTMLTextAreaElement>('');
   const [addComment] = useAddCommentsMutation();
   const [files, setFiles] = useState<File[]>([]);
-  console.log(comments);
   const handleAddComment = () => {
     const localData = localStorage.getItem('signUp');
     const parsedData = !!localData && JSON.parse(localData);

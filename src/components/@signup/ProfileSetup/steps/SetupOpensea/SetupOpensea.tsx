@@ -1,14 +1,18 @@
 import { useEffect, useState } from 'react';
+// import data from './data';
+import { NFTProfile, NFTProfileTypes } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
+import {
+  changeProfilePicture,
+  selectAccount,
+  selectProvider,
+} from 'store/features/common/slice';
+import { useUploadProfilePicMutation } from 'store/services/Login/login';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { SignUpStateGetSet } from 'pages/sign-up/types';
 import Modal from 'components/@signup/Modal/Modal';
 import { ControlButton, ModalTitle } from 'components/@signup/elements';
 import BackButton from 'components/@signup/elements/BackButton/BackButton';
-// import data from './data';
-import { NFTProfile, NFTProfileTypes } from '@samudai_xyz/web3-sdk';
-import { changeProfilePicture, selectAccount, selectProvider } from 'store/features/common/slice';
-import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import { useUploadProfilePicMutation } from 'store/services/Login/login';
 import './SetupOpensea.scss';
 
 interface DataTemp {
@@ -49,14 +53,13 @@ const SetupOpensea: React.FC<SetupOpenseaProps> = ({
         img: val.rawMetadata.image,
       };
     });
-    console.log(output)
+    console.log(output);
     setData(output);
   };
 
   useEffect(() => {
     sdkInitialize();
   }, []);
-
 
   const [selected, setSelected] = useState<IData | null>(null);
 
@@ -70,34 +73,31 @@ const SetupOpensea: React.FC<SetupOpenseaProps> = ({
   };
 
   const onSetImage = ({ img: item }: IData) => {
-    console.log(state)
-    setState((prev) => ({ ...prev, img:item }));
-    console.log(state)
+    console.log(state);
+    setState((prev) => ({ ...prev, img: item }));
+    console.log(state);
 
-    try{
+    try {
       const localData = localStorage.getItem('signUp');
       const member_id =
         JSON.parse(localData!) && JSON.parse(localStorage.getItem('signUp')!).member_id;
       let formData = new FormData(); //formdata object
-      formData.append('file', '' );
+      formData.append('file', '');
       formData.append('memberId', member_id);
       formData.append('typeOfProfilePicture', '1');
       formData.append('nftProfileLink', state.img!);
-      console.log("NFT",state.img as string)
+      console.log('NFT', state.img as string);
       uploadProfilePic(formData)
         .unwrap()
         .then((res) => {
           console.log(res);
           dispatch(changeProfilePicture({ profilePicture: res.data }));
           onClose();
-
         })
         .catch((err) => {
           console.error(err);
         });
-
-
-    }catch(err){ }
+    } catch (err) {}
   };
 
   return active ? (
