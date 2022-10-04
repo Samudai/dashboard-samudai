@@ -1,11 +1,10 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useState } from 'react';
+import Select from 'react-select';
+import colors from 'root/constants/colors';
+import { selectStyles } from 'root/constants/selectStyles';
 import { mockup_users } from 'root/mockup/users';
 import useDelayedSearch from 'hooks/useDelayedSearch';
-import usePopup from 'hooks/usePopup';
-import Input from 'ui/@form/Input/Input';
-import Select from 'ui/@form/Select/Select';
 import Highlighter from 'ui/Highlighter/Highlighter';
-import { JobRole } from 'utils/types/Jobs';
 import { IUser } from 'utils/types/User';
 import styles from './styles/SelectMembers.module.scss';
 
@@ -14,8 +13,6 @@ interface SelectMembersProps {}
 const SelectMembers: React.FC<SelectMembersProps> = () => {
   const [search, setSearch] = useState('');
   const [list, setList] = useState<IUser[]>([]);
-  const inputRef = useRef<HTMLInputElement>(null);
-  const select = usePopup();
 
   const searchDelay = useDelayedSearch((value: string) => {
     const search = value.toLowerCase().trim();
@@ -27,49 +24,38 @@ const SelectMembers: React.FC<SelectMembersProps> = () => {
     setList(mockup_users.filter((u) => u.fullname.toLowerCase().includes(search)));
   }, 200);
 
-  const handleSearch = ({ target: { value } }: React.ChangeEvent<HTMLInputElement>) => {
+  const handleSearch = (value: string) => {
     setSearch(value);
     searchDelay(value);
   };
 
-  const handleClickOutside = (e: MouseEvent) => {
-    if (inputRef.current && !e.composedPath().includes(inputRef.current)) {
-      select.close();
-    }
-  };
-
   return (
     <div className={styles.root}>
-      <Input
-        title="Members"
-        value={search}
-        onChange={handleSearch}
-        className={styles.input}
-        onClick={select.open}
-        inputRef={inputRef}
+      <h3 className={styles.suptitle}>Members</h3>
+      <Select
+        classNamePrefix="rs"
+        inputValue={search}
+        onInputChange={handleSearch}
+        options={list.map((item) => ({ ...item, value: item.fullname }))}
+        placeholder=""
+        styles={{
+          ...selectStyles,
+          input: (base, state) => ({
+            ...selectStyles.input?.(base, state),
+            color: colors.white,
+          }),
+        }}
+        formatOptionLabel={(user: IUser) => (
+          <div className={styles.content}>
+            <div className={styles.contentImg}>
+              <img src={user.avatar} alt="avatar" className="img-cover" />
+            </div>
+            <p className={styles.contentName}>
+              <Highlighter search={search} text={user.fullname} />
+            </p>
+          </div>
+        )}
       />
-      {list.length > 0 && (
-        <Select.List
-          className={styles.list}
-          onClickOutside={handleClickOutside}
-          active={select.active}
-          maxShow={3}
-          closeClickItem
-        >
-          {list.map((user) => (
-            <Select.Item className={styles.listItem} key={user.id}>
-              <div className={styles.content}>
-                <div className={styles.contentImg}>
-                  <img src={user.avatar} alt="avatar" className="img-cover" />
-                </div>
-                <p className={styles.contentName}>
-                  <Highlighter search={search} text={user.fullname} />
-                </p>
-              </div>
-            </Select.Item>
-          ))}
-        </Select.List>
-      )}
     </div>
   );
 };

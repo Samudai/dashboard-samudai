@@ -1,26 +1,26 @@
-import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
-import Popup from '../components/Popup/Popup';
-import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
-import PopupTitle from '../components/PopupTitle/PopupTitle';
-import AddPeople from '../components/elements/AddPeople';
 import { Provider, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
 import { GnosisFetch, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
+import styles1 from 'components/payments/styles/CurrencySelect.module.scss';
 import dayjs from 'dayjs';
 import { ethers } from 'ethers';
+import useInput from 'hooks/useInput';
+import { useTypedSelector } from 'hooks/useStore';
+import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import { selectActiveDao } from 'store/features/common/slice';
 import { useGetProviderQuery } from 'store/services/payments/payments';
 import { useCreateTaskMutation } from 'store/services/projects/totalProjects';
-import useInput from 'hooks/useInput';
-import { useTypedSelector } from 'hooks/useStore';
-import styles1 from 'components/payments/styles/CurrencySelect.module.scss';
+import AddPeople from '../components/elements/AddPeople';
+import Popup from '../components/Popup/Popup';
+import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
+import PopupTitle from '../components/PopupTitle/PopupTitle';
+// import styles1 from 'components/payments/styles/CurrencySelect.module.scss';
 import Button from 'ui/@buttons/Button/Button';
+import DatePicker from 'ui/@form/date-picker/date-picker';
 import Input from 'ui/@form/Input/Input';
 import Select from 'ui/@form/Select/Select';
 import TextArea from 'ui/@form/TextArea/TextArea';
-import DatePicker from 'ui/@form/date-picker/date-picker';
-import CalendarIcon from 'ui/SVG/CalendarIcon';
 import { IUser } from 'utils/types/User';
 import styles from './TaskAdd.module.scss';
 
@@ -240,7 +240,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({ close, columns, personal, projectId }
         onChange={setDescription}
       />
       <PopupSubtitle className={styles.subtitle} text="Select Column" />
-      <Select className={clsx(styles1.root)} closeClickItem closeClickOuside>
+      {/* <Select className={clsx(styles1.root)} closeClickItem closeClickOuside>
         <Select.Button className={styles1.btn} arrow>
           <div className={styles1.content}>
             <p className={styles1.name}>{col.name}</p>
@@ -259,7 +259,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({ close, columns, personal, projectId }
             </Select.Item>
           ))}
         </Select.List>
-      </Select>
+      </Select> */}
       <ul className={styles.row} data-row-second>
         <li className={styles.col}>
           <p className={styles.githubTitle}>

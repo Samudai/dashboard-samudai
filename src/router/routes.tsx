@@ -3,6 +3,7 @@ import { Navigate } from 'react-router-dom';
 import { settingRoutes } from './routes/settings';
 import { redirectRoutes } from './routes/redirects';
 import { IRoute } from './types';
+require('dotenv').config();
 
 const router: IRoute[] = [
   {
@@ -55,7 +56,7 @@ const router: IRoute[] = [
   // },
   {
     path: '/discussions',
-    component: React.lazy(() => import('pages/Discussions')),
+    component: React.lazy(() => import('pages/discussions')),
     sidebar: true,
     access: [],
     children: [

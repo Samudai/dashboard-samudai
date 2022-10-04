@@ -1,14 +1,15 @@
 import React, { useRef, useState } from 'react';
+import Select from 'react-select';
+import { addPeopleStyles } from '../utils/addPeopleStyles';
 import clsx from 'clsx';
-import { IUser } from 'utils/types/User';
 import { mockup_users } from 'root/mockup/users';
 import useDelayedSearch from 'hooks/useDelayedSearch';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
-import Select from 'ui/@form/Select/Select';
 import Highlighter from 'ui/Highlighter/Highlighter';
 import PlusIcon from 'ui/SVG/PlusIcon';
+import { IUser } from 'utils/types/User';
 import styles from '../styles/AddPeople.module.scss';
 
 interface AddPeopleProps {
@@ -42,15 +43,9 @@ const AddPeople: React.FC<AddPeopleProps> = ({ title, className, onAddUser, user
     setCandidats(data);
   }, 250);
 
-  const handleChange = ({ target: { value } }: React.ChangeEvent<HTMLInputElement>) => {
+  const handleChange = (value: string) => {
     setValue(value);
     searchDelay(value);
-  };
-
-  const handleClickOutside = (e: MouseEvent) => {
-    if (buttonRef.current && !e.composedPath().includes(buttonRef.current)) {
-      setActiveSelect(false);
-    }
   };
 
   return (
@@ -75,37 +70,30 @@ const AddPeople: React.FC<AddPeopleProps> = ({ title, className, onAddUser, user
           <span>Add</span>
         </Button>
         {/* Select */}
-        <Select.List
-          active={activeSelect}
-          className={styles.select}
-          onClickOutside={handleClickOutside}
-          maxShow={3}
-          closeClickItem
-        >
-          <Select.Before className={styles.selectBefore}>
-            <Input
-              value={value}
-              className={styles.input}
+        {activeSelect && (
+          <div className={styles.select}>
+            <Select
+              value={null}
+              inputValue={value}
+              onInputChange={handleChange}
+              onChange={value => onAddUser(value as IUser)}
+              options={candidats.map((u) => ({ ...u, value: u.fullname }))}
+              classNamePrefix="rs"
               placeholder="Name..."
-              onChange={handleChange}
+              styles={addPeopleStyles}
+              formatOptionLabel={(user: IUser) => (
+                <React.Fragment>
+                  <div className={styles.selectIcon}>
+                    <img src={user.avatar} alt="user" className="img-cover" />
+                  </div>
+                  <p className={styles.selectName}>
+                    <Highlighter search={value} text={user.fullname} />
+                  </p>
+                </React.Fragment>
+              )}
             />
-          </Select.Before>
-          {candidats.length &&
-            candidats.map((user) => (
-              <Select.Item
-                className={styles.selectItem}
-                key={user.id}
-                onClick={() => onAddUser(user)}
-              >
-                <div className={styles.selectIcon}>
-                  <img src={user.avatar} alt="user" className="img-cover" />
-                </div>
-                <p className={styles.selectName}>
-                  <Highlighter search={value} text={user.fullname} />
-                </p>
-              </Select.Item>
-            ))}
-        </Select.List>
+          </div>
+        )}
       </div>
     </div>
   );

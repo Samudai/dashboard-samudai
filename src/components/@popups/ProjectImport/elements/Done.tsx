@@ -17,7 +17,6 @@ import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubt
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import { Steps, progressList } from '../utils';
-import FormSelect from './FormSelect';
 import ProjectSelect from './ProjectSelect';
 import styles from '../styles/Done.module.scss';
 
@@ -107,25 +106,25 @@ const Done: React.FC<DoneProps> = ({ setStep }) => {
     <div className={styles.root}>
       <PopupSubtitle text="Database" className={styles.subtitle} />
       <ProjectSelect
-        active={activeProject}
-        projects={projectName || []}
-        onChangeProject={handleSelectProject}
+        value={activeProject}
+        options={projectName || []}
+        onChange={handleSelectProject}
       />
       <PopupSubtitle text="Department" className={styles.subtitle} />
       <ProjectSelect
-        active={activeDepartment}
-        projects={department || []}
-        onChangeProject={handleDepartment}
+        value={activeDepartment}
+        options={department || []}
+        onChange={handleDepartment}
       />
       <PopupSubtitle text="Select Notion Property" className={styles.subtitle} />
       <ProjectSelect
-        active={activeDb}
-        projects={dbName || []}
-        onChangeProject={handleChangeDBName}
+        value={activeDb}
+        options={dbName || []}
+        onChange={handleChangeDBName}
       />
       <div className={styles.controls}>
         <Button
-          color="orange" // remove
+          color="orange"
           className={clsx(styles.btn, styles.btnCancel)}
           onClick={() => setStep(Steps.CHOOSE)}
         >

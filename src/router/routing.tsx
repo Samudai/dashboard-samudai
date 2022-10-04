@@ -1,7 +1,3 @@
-import { useEffect } from 'react';
-import { Navigate, Route, Routes } from 'react-router-dom';
-import MainLayout from 'root/layouts/main/main.layout';
-import { selectUserData } from 'store/features/user/slice';
 import useLogin from 'hooks/useLogin';
 import { useTypedSelector } from 'hooks/useStore';
 import BotsTemp from 'pages/DiscordTemp/BotsTemp';
@@ -9,8 +5,13 @@ import DiscordTemp from 'pages/DiscordTemp/DiscordTemp';
 import GCal from 'pages/Gcal/Gcal';
 import GithubOrg from 'pages/GitHub/GithubOrg';
 import GithubUser from 'pages/GitHub/GithubUser';
+import Login from 'pages/Login/Login';
 import Notion from 'pages/Notion/Notion';
 import SignUp from 'pages/sign-up/SignUp';
+import { useEffect } from 'react';
+import { Navigate, Route, Routes } from 'react-router-dom';
+import MainLayout from 'root/layouts/main/main.layout';
+import { selectUserData } from 'store/features/user/slice';
 import ProtectedRoutes from './ProtectedRoutes';
 import { router } from './routes';
 
@@ -19,7 +20,7 @@ const Routing = () => {
   const { checkAuth } = useLogin();
 
   useEffect(() => {
-    checkAuth();
+    process.env.REACT_APP_ENV !== 'production' && checkAuth();
   }, []);
 
   const filteredRoutes = router.filter((route) => {
@@ -43,6 +44,7 @@ const Routing = () => {
 
   return (
     <Routes>
+      {process.env.REACT_APP_ENV !== 'production' && <Route path="/login" element={<Login />} />}
       <Route path="/signup" element={<SignUp />} />
       <Route path="/discord" element={<DiscordTemp />} />
       <Route path="/bot" element={<BotsTemp />} />

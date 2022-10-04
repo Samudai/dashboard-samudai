@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
-import { IUser } from 'utils/types/User';
+import Select from 'react-select';
+import { formMembersStyles } from '../utils/formMembersStyles';
+import { mockup_users } from 'root/mockup/users';
 import useDelayedSearch from 'hooks/useDelayedSearch';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
 import Button from 'ui/@buttons/Button/Button';
@@ -7,10 +9,8 @@ import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Highlighter from 'ui/Highlighter/Highlighter';
 import Members from 'ui/Members/Members';
 import PlusIcon from 'ui/SVG/PlusIcon';
-import Input from 'ui/@form/Input/Input';
-import Select from 'ui/@form/Select/Select';
+import { IUser } from 'utils/types/User';
 import styles from '../styles/FormMembers.module.scss';
-import { mockup_users } from 'root/mockup/users';
 
 interface FormMembersProps {
   members: IUser[];
@@ -18,7 +18,6 @@ interface FormMembersProps {
 }
 
 const FormMembers: React.FC<FormMembersProps> = ({ members, onToggleMember }) => {
-  const [activeSelect, setActiveSelect] = useState<boolean>(false);
   const [activeInput, setActiveInput] = useState<boolean>(false);
   const [candidats, setCandidats] = useState<IUser[]>([]);
   const searchDelay = useDelayedSearch<string>(searchCandidats, 200);
@@ -32,15 +31,13 @@ const FormMembers: React.FC<FormMembersProps> = ({ members, onToggleMember }) =>
       : [];
 
     setCandidats(candidats);
-    setActiveSelect(candidats.length > 0);
   }
 
   const handleToggleInput = () => {
     setActiveInput(!activeInput);
   };
 
-  const handleChangeInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value;
+  const handleChangeInput = (value: string) => {
     setValue(value);
     searchDelay(value);
   };
@@ -64,28 +61,18 @@ const FormMembers: React.FC<FormMembersProps> = ({ members, onToggleMember }) =>
       {activeInput && (
         <div className={styles.field}>
           <div className={styles.fieldInner}>
-            <Input
-              value={value}
-              className={styles.fieldInput}
+            <Select
+              inputValue={value}
               placeholder="Name..."
-              onChange={handleChangeInput}
-            />
-            <Select.List
-              className={styles.select}
-              active={activeSelect && !!candidats.length}
-              maxShow={3}
-              disableSmooth
-            >
-              {candidats.map((candidat) => (
-                <Select.Item
-                  className={styles.selectItem}
-                  key={candidat.id}
-                  onClick={() => {
-                    onToggleMember(candidat);
-                    setValue('');
-                    setCandidats([]);
-                  }}
-                >
+              onInputChange={handleChangeInput}
+              classNamePrefix="rs"
+              value={null}
+              options={candidats.map((u) => ({ ...u, value: u.fullname }))}
+              styles={formMembersStyles}
+              onChange={(value) => onToggleMember(value as IUser)}
+              closeMenuOnSelect={false}
+              formatOptionLabel={(candidat: IUser) => (
+                <React.Fragment>
                   <div className={styles.selectItemImg}>
                     <img src={candidat.avatar} alt="avatar" className="img-cover" />
                   </div>
@@ -97,9 +84,9 @@ const FormMembers: React.FC<FormMembersProps> = ({ members, onToggleMember }) =>
                     className={styles.selectCheckbox}
                     value={candidat.id}
                   />
-                </Select.Item>
-              ))}
-            </Select.List>
+                </React.Fragment>
+              )}
+            />
           </div>
         </div>
       )}
