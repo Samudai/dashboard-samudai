@@ -81,7 +81,7 @@ export const gcalCreateEvent = async (
 ) => {
   try {
     const result = await axios.get(
-      `${process.env.REACT_APP_GATEWAY_URL}/api/plugin/gcal/access/${member_id}`
+      `${process.env.REACT_APP_GATEWAY}/api/plugin/gcal/access/${member_id}`
     );
     if (result.data) {
       let attendeeArray: any = [];

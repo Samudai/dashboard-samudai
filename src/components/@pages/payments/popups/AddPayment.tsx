@@ -1,33 +1,33 @@
+import React, { useEffect, useState } from 'react';
+import Select from 'react-select';
+import { IProviderList, providerValues } from '../utils/constants';
+import { paymentsSelectStyles } from '../utils/selectStyles';
 import { Auth } from '@samudai_xyz/gateway-consumer-types';
 import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import axios from 'axios';
 import clsx from 'clsx';
-import Popup from 'components/@popups/components/Popup/Popup';
-import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
-import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import { ethers } from 'ethers';
-import useInput from 'hooks/useInput';
-import { useTypedSelector } from 'hooks/useStore';
-import React, { useEffect, useState } from 'react';
-import Select from 'react-select';
 import {
   selectAccount,
   selectActiveDao,
-  selectProvider
+  selectProvider,
 } from 'store/features/common/slice';
 import { addPaymentsRequest } from 'store/services/payments/model';
 import {
   useGetParcelBalanceMutation,
-  useGetProviderQuery
+  useGetProviderQuery,
 } from 'store/services/payments/payments';
+import useInput from 'hooks/useInput';
+import { useTypedSelector } from 'hooks/useStore';
+import Popup from 'components/@popups/components/Popup/Popup';
+import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
+import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import Complete from 'ui/Complete/Complete';
 import { parcelSign } from 'utils/parcelUtils';
 import { IPaymentCurrency } from 'utils/types/Payments';
 import PaymentsCustomControl from '../PaymentsCustomControl';
-import { IProviderList, providerValues } from '../utils/constants';
-import { paymentsSelectStyles } from '../utils/selectStyles';
 import styles from '../styles/AddPayment.module.scss';
 
 require('dotenv').config();
@@ -110,7 +110,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                 currency: !!item.token ? item.token.name : 'ETH',
                 balance: item.balance,
                 token_address: item.tokenAddress,
-                value: !!item.token ? item.token.name : 'ETH'
+                value: !!item.token ? item.token.name : 'ETH',
               });
             });
             setCurrency(currencyVal[0]);
@@ -138,7 +138,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                     currency: !!item.token ? item.token.name : 'ETH',
                     balance: item.balance,
                     token_address: item.tokenAddress,
-                    value: !!item.token ? item.token.name : 'ETH'
+                    value: !!item.token ? item.token.name : 'ETH',
                   });
                 });
                 setCurrency(currencyVal[0]);
@@ -255,8 +255,8 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
           provider.name === 'gnosis'
             ? safeGnosisData.name
             : provider.name === 'parcel'
-              ? safeParcelData.name
-              : safeWalletData.name,
+            ? safeParcelData.name
+            : safeWalletData.name,
         receiver: 'cd40455c-ac28-4cca-9519-459c3e10ccd8' || address, //TODO fetch UUID of receive from backend
         currency: 'ETH',
         amount: bounty,
@@ -265,8 +265,8 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
           provider.name === 'gnosis'
             ? transaction_hash.safeTxHash
             : provider.name === 'parce'
-              ? proposalId
-              : hash,
+            ? proposalId
+            : hash,
         payment_type: provider.name,
         initiated_at: date,
         created_by: member_id,
@@ -275,8 +275,8 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
           provider.name === 'gnosis'
             ? safeGnosisData.chain_id!
             : provider.name === 'parce'
-              ? safeParcelData.chain_id!
-              : safeWalletData.chain_id!,
+            ? safeParcelData.chain_id!
+            : safeWalletData.chain_id!,
       },
     });
     setComplete(true);
@@ -394,9 +394,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                 <PopupSubtitle text="Currency" className={styles.mSuptitle} />
                 <Select
                   value={currency}
-                  options={currencyList.filter(
-                    (c) => c.currency !== currency.currency
-                  )}
+                  options={currencyList.filter((c) => c.currency !== currency.currency)}
                   // onChange={(value: IPaymentCurrency) => setCurrency(value as IPaymentCurrency)}
                   isSearchable={false}
                   className={styles.currency}

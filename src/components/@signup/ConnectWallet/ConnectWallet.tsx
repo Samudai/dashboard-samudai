@@ -76,6 +76,9 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal }) => {
                 navigate('/dashboard/1');
                 console.log('member exists', res?.data?.member?.member_id);
               }
+            })
+            .catch((err) => {
+              console.error(err);
             });
         }
       }
