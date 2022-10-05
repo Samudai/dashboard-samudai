@@ -1,0 +1,49 @@
+.root[data-role='popup'] {
+  padding: 27px 22px 42px 35px;
+  max-width: 1070px;
+  min-height: 100%;
+}
+.title {
+  font: $font24;
+  color: $clr-gray;
+}
+.container {
+  flex: 1 1 auto;
+  padding-top: 64px;
+  display: flex;
+}
+.left {
+  flex: 0 0 34.5%;
+  border-right: 1px solid #2b2e31;
+  height: auto;
+}
+.right {
+  flex: 1 1 auto;
+  padding-inline: 55px 25px;
+}
+.tabs {
+  max-width: 262px;
+}
+.tabsItem {
+  background: $clr-black-main;
+  padding: 19px 22px;
+  border-radius: 17px;
+  box-shadow: 0px 36px 36px rgba(15, 16, 17, 0.5);
+
+  font: 600 18px/1.22 $lato;
+  color: $clr-white;
+  text-transform: capitalize;
+
+  &:not([data-active='true']) {
+    cursor: pointer;
+  }
+
+  &[data-active='true'] {
+    background-color: #FDC087;
+    color: $clr-black;
+  }
+
+  + .tabsItem {
+    margin-top: 16px;
+  }
+}

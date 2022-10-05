@@ -1,24 +1,22 @@
-
-
-
-.block-twitter {
-  padding: 26px 24px 20px;
+.root {
+  padding: 26px 24px 0;
   border-radius: 25px;
 }
-.block-twitter__list {
+.list {
   margin-top: 10px;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  padding-bottom: 20px;
 }
 
 // Item
-.block-twitter-item {
+.item {
   height: auto;
   display: flex;
   flex: 0 0 calc(50% - 12px);
 }
-.block-twitter-item__wrapper {
+.itemWrapper {
   width: 100%;
   height: auto;
   padding: 34.5px 18.5px;
@@ -28,20 +26,20 @@
   display: flex;
   flex-direction: column;
 }
-.block-twitter-item__header {
+.itemHeader {
   display: flex;
 }
-.block-twitter-item__img {
+.itemImg {
   width: 44px;
   height: 44px;
   border-radius: 50%;
   flex-shrink: 0;
 }
-.block-twitter-item__user {
+.itemUser {
   padding-left: 16px;
   flex-grow: 1;
 }
-.block-twitter-item__name {
+.itemName {
   font: 600 16px/1.25 $nunito;
   color: $clr-white;
 
@@ -54,33 +52,33 @@
     width: 100%;
   }
 }
-.block-twitter-item__id {
+.itemId {
   margin-top: 4px;
   font: 400 14px/1.36 $nunito;
   color: $clr-gray-dark;
 }
-.block-twitter-item__socials {
+.itemSocials {
   display: flex;
   align-items: flex-start;
   margin-left: auto;
 }
-.block-twitter-item__socials-btn {
+.itemSocialsBtn {
   width: 20px;
 
   svg {
     max-width: 100%;
     width: 100%;
 
-    .svg-fill {
+    [data-fill] {
       fill: $clr-blue;
     }
   }
 
-  + .block-twitter-item__socials-btn {
+  + .itemSocialsBtn {
     margin-left: 10px;
   }
 }
-.block-twitter-item__content {
+.itemContent {
   margin: 16px 0;
 
   > * {
@@ -89,71 +87,66 @@
     word-break: break-all;
   }
 }
-.block-twitter-item__text {
+.itemText {
   color: $clr-white;
 }
-.block-twitter-item__link {
+.itemLink {
   color: $clr-orange;
 }
-.block-twitter-item__tag {
+.itemTag {
   color: $clr-orange;
 }
-.block-twitter-item__date {
+.itemDate {
   margin-top: auto;
   text-align: center;
   font: 400 14px/1.36 $nunito;
   color: $clr-gray-dark;
 }
-.block-twitter-item__info {
+.itemInfo {
   margin-top: 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
-.block-twitter-item__info-item {
+.itemInfoItem {
   display: flex;
   align-items: center;
   font: $fontSmall;
   color: #fff;
 
-  + .block-twitter-item__info-item {
+  + .itemInfoItem {
     margin-left: 10px;
   }
   svg {
     max-width: 16px;
     width: 100%;
     margin-right: 5.3px;
-    .svg-stroke, .svg-full {
+    [data-stroke],
+    [data-full] {
       stroke: $clr-gray-dark;
       transition: $app-transition;
       transition-property: fill, stroke;
     }
   }
-  &_comments {
-  }
-  &_shared {
-  }
-  &_likes {
-  }
   &:hover {
-    .svg-stroke, 
-    .svg-full {
+    [data-stroke],
+    [data-full] {
       stroke: #fff;
     }
   }
 }
 
-.block-twitter-item {
+.item {
   $colors: $clr-lavender, $clr-green, $clr-yellow, $clr-blue, $clr-orange;
-  
+
   @for $i from 1 through length($colors) {
     &:nth-child(#{$i}) {
-      .block-twitter-item__name {
+      .itemName {
         $color: nth($colors, $i);
         span {
           color: $color;
         }
-        svg .svg-stroke {
+        [data-stroke] {
           stroke: $color;
         }
       }
@@ -161,12 +154,48 @@
   }
 }
 
+// Preview
+.preview {
+  padding-top: 98px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.previewTitle {
+  font: 700 33px/1.06 $lato;
+  color: $clr-white;
+  text-align: center;
+}
+
+.previewConnectBtn {
+  margin-top: 20px;
+  padding: 14px;
+  min-width: 183px;
+
+  background: $clr-black;
+  box-shadow: 0px 36px 20px rgba(19, 19, 20, 0.25);
+  border-radius: 15px;
+
+  span {
+    font: 600 14px/1.43 $lato;
+    color: $clr-green;
+  }
+}
+
+.previewPreview {
+  margin-top: 72px;
+  max-width: 291px;
+  width: 100%;
+  box-shadow: 10px 36px 36px #161616;
+}
+
 // Mini
-.block-twitter.small {
-  .block-twitter__list {
+.root:global(.small) {
+  .list {
     flex-direction: column;
   }
-  .block-twitter-item__wrapper {
+  .itemWrapper {
     height: auto;
     padding: 24px 0;
     background-color: transparent;

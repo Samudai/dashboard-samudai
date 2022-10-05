@@ -1,11 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { NavLink, useParams } from 'react-router-dom';
 import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
-import routes from 'root/router/routes';
-import { replaceParam } from 'root/router/utils';
 import { selectActiveDao } from 'store/features/common/slice';
 import { selectPopups, taskAddToggle } from 'store/features/popup/slice';
-import { selectProjectById } from 'store/features/projects/slice';
 import {
   useGetProjectByIdQuery,
   useGetTasksByProjectIdQuery,
@@ -16,6 +13,7 @@ import TaskAddColumn from 'components/@popups/TaskAdd/TaskAddColumn';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Board from 'components/Board/Board';
 import Header from 'components/Header/Header';
+import ProjectSettings from 'components/project/ProjectSettings';
 import Button from 'ui/@buttons/Button/Button';
 import RouteHeader from 'ui/RouteHeader/RouteHeader';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
@@ -28,6 +26,7 @@ import 'styles/pages/projects-board.scss';
 const ProjectsBoard = () => {
   const { id } = useParams();
   const newColumn = usePopup();
+  const settingsPopup = usePopup();
   const [project, setProject] = useState<ProjectResponse | null>(null);
   const { data: projectData, isSuccess: projectSuccess } = useGetProjectByIdQuery(id!);
   const { data: taskData, isSuccess: taskSuccess } = useGetTasksByProjectIdQuery(id!);
@@ -69,6 +68,15 @@ const ProjectsBoard = () => {
               <span className="page-pb__back-title">Back to Project</span>
             </NavLink>
             <p className="page-pb__header-updated">Updated 6 min ago</p>
+            <Button
+              color="orange"
+              onClick={settingsPopup.open}
+              style={{
+                marginLeft: 14,
+              }}
+            >
+              <span>Settings</span>
+            </Button>
           </RouteHeader>
           <div className="page-pb__under-header">
             <div className="page-pb__urls">
@@ -76,7 +84,7 @@ const ProjectsBoard = () => {
               <span className="page-pb__urls-current">{project?.title}</span>
               <span className="page-pb__urls-current">Tasks</span>
             </div>
-            <div style={{ marginLeft: '60%' }}>
+            <div className="page-pb__controls">
               <Button
                 className="page-pb__header-btn"
                 color="green"
@@ -85,25 +93,27 @@ const ProjectsBoard = () => {
                 <PlusIcon />
                 <span>Add New Column</span>
               </Button>
-            </div>
-            <a
-              href="https://github.com/apps/samudai-dev/installations/new?state=test"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Button className="page-pb__header-btn" color="orange" onClick={() => {}}>
+              <Button
+                className="page-pb__header-btn"
+                color="orange"
+                onClick={() =>
+                  window.open(
+                    'https://github.com/apps/samudai-dev/installations/new?state=test'
+                  )
+                }
+              >
                 <PlusIcon />
                 <span>GitHub</span>
               </Button>
-            </a>
-            <Button
-              className="page-pb__header-btn"
-              color="orange"
-              onClick={() => handleTaskAdd(Number(project?.project_id))}
-            >
-              <PlusIcon />
-              <span>New Task</span>
-            </Button>
+              <Button
+                className="page-pb__header-btn"
+                color="orange"
+                onClick={() => handleTaskAdd(Number(project?.project_id))}
+              >
+                <PlusIcon />
+                <span>New Task</span>
+              </Button>
+            </div>
           </div>
         </div>
         <div className="container page-pb__body">
@@ -120,6 +130,9 @@ const ProjectsBoard = () => {
       {/* <PopupBox active={taskAdd !== null} onClose={handleTaskAddClose}>
         <TaskAdd close={handleTaskAddClose}/>
       </PopupBox> */}
+      <PopupBox active={settingsPopup.active} onClose={settingsPopup.close}>
+        <ProjectSettings onClose={settingsPopup.close} />
+      </PopupBox>
     </div>
   );
 };
