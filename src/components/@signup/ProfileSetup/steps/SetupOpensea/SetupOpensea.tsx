@@ -73,9 +73,8 @@ const SetupOpensea: React.FC<SetupOpenseaProps> = ({
   };
 
   const onSetImage = ({ img: item }: IData) => {
-    console.log(state);
     setState((prev) => ({ ...prev, img: item }));
-    console.log(state);
+    console.log(state.img);
 
     try {
       const localData = localStorage.getItem('signUp');

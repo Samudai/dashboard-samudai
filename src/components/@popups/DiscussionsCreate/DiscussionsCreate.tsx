@@ -1,24 +1,34 @@
 import { useState } from 'react';
+import Select from 'react-select';
 import Popup from '../components/Popup/Popup';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
-import ParticipantsAdd from './ParticipantsAdd';
 import clsx from 'clsx';
-import { DiscussionType } from 'utils/types/Discussions';
-import { IUser } from 'utils/types/User';
+import { selectActiveDao } from 'store/features/common/slice';
+import { useCreateDiscussionMutation } from 'store/services/Discussion/discussion';
 import useInput from 'hooks/useInput';
+import { useTypedSelector } from 'hooks/useStore';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import Radio from 'ui/@form/Radio/Radio';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import Members from 'ui/Members/Members';
 import PlusIcon from 'ui/SVG/PlusIcon';
+import { DiscussionType } from 'utils/types/Discussions';
+import { IUser } from 'utils/types/User';
+import ParticipantsAdd from './ParticipantsAdd';
 import styles from './styles/DiscussionsCreate.module.scss';
-import Select from 'react-select';
 
-interface DiscussionsCreateProps {}
+interface DiscussionsCreateProps {
+  onClose: () => void;
+}
 
-const DiscussionsCreate: React.FC<DiscussionsCreateProps> = () => {
+const DiscussionsCreate: React.FC<DiscussionsCreateProps> = ({ onClose }) => {
+  const [createDiscussion] = useCreateDiscussionMutation();
+  const activeDao = useTypedSelector(selectActiveDao);
+  const localData = localStorage.getItem('signUp');
+  const member_id =
+    JSON.parse(localData!) && JSON.parse(localStorage.getItem('signUp')!).member_id;
   const [topic, setTopic] = useInput('');
   const [description, setDescription] = useInput<HTMLTextAreaElement>('');
   const [showParticipants, setShowParticipants] = useState(false);
@@ -30,6 +40,42 @@ const DiscussionsCreate: React.FC<DiscussionsCreateProps> = () => {
       setParticipants(participants.filter((p) => p.id !== user.id));
     } else {
       setParticipants([...participants, user]);
+    }
+  };
+
+  const handleSubmit = () => {
+    console.log({
+      discussion: {
+        dao_id: activeDao,
+        topic,
+        description,
+        created_by: member_id,
+        category: associated,
+        closed: false,
+      },
+    });
+    try {
+      createDiscussion({
+        main: {
+          discussion: {
+            dao_id: activeDao,
+            topic,
+            description,
+            created_by: member_id,
+            category: associated,
+            closed: false,
+          },
+        },
+      })
+        .unwrap()
+        .then(() => {
+          onClose();
+        })
+        .catch((err) => {
+          console.error(err);
+        });
+    } catch (err) {
+      console.error(err);
     }
   };
 
@@ -93,7 +139,7 @@ const DiscussionsCreate: React.FC<DiscussionsCreateProps> = () => {
           </li>
         ))}
       </ul>
-      <Button color="green" className={styles.submit}>
+      <Button color="green" className={styles.submit} onClick={handleSubmit}>
         <span>Post</span>
       </Button>
     </Popup>

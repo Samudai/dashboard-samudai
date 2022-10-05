@@ -13,6 +13,7 @@ import { userClansProfileApi } from './services/userProfile/clans';
 import { userProfileApi } from './services/userProfile/userProfile';
 import { configureStore } from '@reduxjs/toolkit';
 import { logger } from 'redux-logger';
+import { discussionApi } from 'store/services/Discussion/discussion';
 import { loginApi } from 'store/services/Login/login';
 import { settingsApi } from 'store/services/Settings/settings';
 import { projectApi } from 'store/services/projects/totalProjects';
@@ -37,6 +38,7 @@ const store = configureStore({
     [daoApi.reducerPath]: daoApi.reducer,
     [dashboardApi.reducerPath]: dashboardApi.reducer,
     [settingsApi.reducerPath]: settingsApi.reducer,
+    [discussionApi.reducerPath]: discussionApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat([
@@ -49,6 +51,7 @@ const store = configureStore({
       daoApi.middleware,
       dashboardApi.middleware,
       settingsApi.middleware,
+      discussionApi.middleware,
     ]),
   devTools: process.env.NODE_ENV !== 'production',
 });
