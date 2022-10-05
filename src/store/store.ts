@@ -42,7 +42,7 @@ const store = configureStore({
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat([
-      logger,
+      // logger,
       projectApi.middleware,
       paymentsApi.middleware,
       loginApi.middleware,
@@ -53,7 +53,7 @@ const store = configureStore({
       settingsApi.middleware,
       discussionApi.middleware,
     ]),
-  devTools: process.env.NODE_ENV !== 'production',
+    devTools: process.env.NODE_ENV !== 'production',
 });
 
 export type RootState = ReturnType<typeof store.getState>;
