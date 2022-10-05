@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import Select from 'react-select';
 import { FilterOptionOption } from 'react-select/dist/declarations/src/filters';
 import colors from 'root/constants/colors';
@@ -22,6 +22,21 @@ interface SelectRoleProps {
 const SelectRole: React.FC<SelectRoleProps> = ({ roles, setFormData, id, formData }) => {
   const [search, setSearch] = useState('');
   const [list, setList] = useState<roles[]>(roles);
+  const [defaultOptions, setDefaultOptions] = useState<any>([]);
+  const [load, setLoad] = useState(false);
+
+  useLayoutEffect(() => {
+    const defaultOptions = list.map((val) => {
+      if (formData[id].roles.includes(val.role_id)) {
+        return {
+          label: val.role_id,
+          value: val.name,
+        };
+      }
+    });
+    setLoad(true);
+    setDefaultOptions(defaultOptions);
+  }, [formData, id, list]);
 
   const searchDelay = useDelayedSearch((value: string) => {
     const search = value.toLowerCase().trim();
@@ -41,7 +56,7 @@ const SelectRole: React.FC<SelectRoleProps> = ({ roles, setFormData, id, formDat
     setFormData((prev) => ({
       ...prev,
       [id]: {
-        roles: Array.isArray(e) ? e.map((x) => x.value) : [],
+        roles: Array.isArray(e) ? e.map((x) => x.label) : [],
         members: [],
       },
     }));
@@ -51,46 +66,41 @@ const SelectRole: React.FC<SelectRoleProps> = ({ roles, setFormData, id, formDat
   //   list.find((val) => val.role_id === r)
   // );
 
-  const defaultOptions = list.map((val) => {
-    if (formData[id].roles.includes(val.role_id)) {
-      return {
-        label: val.name,
-        value: val.role_id,
-      };
-    }
-  });
+  console.log(`defaultOptions`, defaultOptions);
 
   return (
     <div className={styles.root}>
       <h3 className={styles.suptitle}>Roles</h3>
-      <Select
-        defaultValue={defaultOptions}
-        classNamePrefix="rs"
-        inputValue={search}
-        isClearable={true}
-        isMulti={true}
-        onInputChange={handleSearch}
-        onChange={handleChange}
-        options={list.map((value) => {
-          return {
-            value: value.role_id,
-            label: value.name,
-          };
-        })}
-        styles={{
-          ...selectStyles,
-          input: (base, state) => ({
-            ...selectStyles.input?.(base, state),
-            color: colors.white,
-          }),
-        }}
-        placeholder="select roles"
-        // formatOptionLabel={(data: { value: string }) => (
-        //   <div className={styles.label}>
-        //     <Highlighter search={search} text={data?.value} />
-        //   </div>
-        // )}
-      />
+      {load && (
+        <Select
+          defaultValue={defaultOptions}
+          classNamePrefix="rs"
+          inputValue={search}
+          isClearable={true}
+          isMulti={true}
+          onInputChange={handleSearch}
+          onChange={handleChange}
+          options={list.map((value) => {
+            return {
+              value: value.name,
+              label: value.role_id,
+            };
+          })}
+          styles={{
+            ...selectStyles,
+            input: (base, state) => ({
+              ...selectStyles.input?.(base, state),
+              color: colors.white,
+            }),
+          }}
+          placeholder="select roles"
+          formatOptionLabel={(data: { value: string }) => (
+            <div className={styles.label}>
+              <Highlighter search={search} text={data?.value} />
+            </div>
+          )}
+        />
+      )}
     </div>
   );
 };

@@ -206,7 +206,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
               adminOboarded({
                 daoId: localStorage.getItem('daoId') || '',
                 onboarding: true,
-                memeber_id: member_id,
+                member_id: member_id,
                 updated_by: member_id,
               });
             }

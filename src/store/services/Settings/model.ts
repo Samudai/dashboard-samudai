@@ -15,12 +15,15 @@ export interface roles {
 }
 
 export interface createAccessRequest {
-  access: {
-    dao_id: string;
-    access: AccessEnums.AccessType;
-    members: string[];
-    roles: string[];
+  main: {
+    access: {
+      dao_id: string;
+      access: AccessEnums.AccessType;
+      members: string[];
+      roles: string[];
+    };
   };
+  daoId: string;
 }
 
 export interface getAccessResponse {

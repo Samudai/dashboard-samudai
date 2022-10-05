@@ -26,18 +26,20 @@ export const settingsApi = createApi({
       providesTags: ['access'],
     }),
     createAccess: builder.mutation<any, createAccessRequest>({
-      query: (body) => ({
+      query: ({ main, daoId }) => ({
         url: `/api/access/create`,
         method: 'POST',
-        body,
+        main,
+        headers: { daoId: daoId },
       }),
       invalidatesTags: ['access'],
     }),
     updateAccess: builder.mutation<any, createAccessRequest>({
-      query: (body) => ({
+      query: ({ main, daoId }) => ({
         url: `/api/access/update`,
         method: 'POST',
-        body,
+        main,
+        headers: { daoId: daoId },
       }),
       invalidatesTags: ['access'],
     }),
