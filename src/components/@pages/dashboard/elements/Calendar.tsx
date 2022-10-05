@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import dayjs from 'dayjs';
+import { selectActiveDao } from 'store/features/common/slice';
 import useRequest from 'hooks/useRequest';
+import { useTypedSelector } from 'hooks/useStore';
 import Block from 'components/Block/Block';
 import MeetingCalendar from 'components/MeetingCalendar/MeetingCalendar';
 import { gcalGetEvents } from 'utils/calendar/googleCal';
@@ -13,9 +15,10 @@ const Calendar: React.FC = () => {
   const member_id = !!parsedData && parsedData.member_id;
   const [data, setData] = useState<any[]>([]);
   const [currentMonth, setCurrentMonth] = useState<dayjs.Dayjs>(dayjs());
+  const activeDAO = useTypedSelector(selectActiveDao);
   const [fetchData, loading] = useRequest(async function () {
     const data = await gcalGetEvents(
-      member_id,
+      activeDAO,
       new Date().toISOString(),
       new Date(new Date().setDate(new Date().getDate() + 100)).toISOString()
     );

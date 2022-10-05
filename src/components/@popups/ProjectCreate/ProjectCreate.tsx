@@ -1,26 +1,26 @@
-import { ProjectEnums } from '@samudai_xyz/gateway-consumer-types';
-import AddPeople from 'components/@popups/components/elements/AddPeople';
-import dayjs from 'dayjs';
-import useInput from 'hooks/useInput';
-import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { useState } from 'react';
+import ProjectSelect from '../ProjectImport/elements/ProjectSelect';
+import Popup from '../components/Popup/Popup';
+import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
+import PopupTitle from '../components/PopupTitle/PopupTitle';
+import { ProjectEnums } from '@samudai_xyz/gateway-consumer-types';
+import dayjs from 'dayjs';
 import { selectActiveDao, selectRoles } from 'store/features/common/slice';
 import { addSingleProject } from 'store/features/projects/projectSlice';
 import { getProjectByMemberIdQRequest } from 'store/services/projects/model';
 import {
   useAddProjectsByMemberMutation,
-  useGetProjectByMemberIdMutation
+  useGetProjectByMemberIdMutation,
 } from 'store/services/projects/totalProjects';
+import useInput from 'hooks/useInput';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import AddPeople from 'components/@popups/components/elements/AddPeople';
 import Button from 'ui/@buttons/Button/Button';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
-import DatePicker from 'ui/@form/date-picker/date-picker';
 import Input from 'ui/@form/Input/Input';
 import TextArea from 'ui/@form/TextArea/TextArea';
+import DatePicker from 'ui/@form/date-picker/date-picker';
 import { IUser } from 'utils/types/User';
-import Popup from '../components/Popup/Popup';
-import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
-import PopupTitle from '../components/PopupTitle/PopupTitle';
-import ProjectSelect from '../ProjectImport/elements/ProjectSelect';
 import styles from './ProjectCreate.module.scss';
 
 interface ProjectCreateProps {
@@ -41,7 +41,9 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
   const [startDate, setStartDate] = useState(dayjs());
   const [deadline, setDeadline] = useState(dayjs());
   const [bounty, setBounty] = useInput('');
-  const [department, setDepartment] = useState<{ id: string; name: string }>(departments[0]);
+  const [department, setDepartment] = useState<{ id: string; name: string }>(
+    departments[0]
+  );
   const [text, setText] = useInput<HTMLTextAreaElement>('');
   const [link, setLink] = useInput('');
   const [isOpen, setOpen] = useState(false);
@@ -76,8 +78,8 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
         created_by: member_id,
         link_id: activeDAO,
         description: text,
-        type: ProjectEnums.ProjectType.DAO,
-        default: false,
+        type: ProjectEnums.LinkType.DAO,
+        project_type: ProjectEnums.ProjectType.DEFAULT,
         project_id: '',
         completed: false,
       },

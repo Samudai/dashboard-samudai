@@ -1,59 +1,106 @@
-import React, { useState } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import Select from 'react-select';
 import { FilterOptionOption } from 'react-select/dist/declarations/src/filters';
+import colors from 'root/constants/colors';
 import { selectStyles } from 'root/constants/selectStyles';
+import { roles } from 'store/services/Settings/model';
 import useDelayedSearch from 'hooks/useDelayedSearch';
+import { FormDataType } from 'pages/settings/access-managment';
+import Highlighter from 'ui/Highlighter/Highlighter';
 import { JobRole } from 'utils/types/Jobs';
 import styles from './styles/SelectRole.module.scss';
-import colors from 'root/constants/colors';
-import Highlighter from 'ui/Highlighter/Highlighter';
 
-const roles = Object.values(JobRole);
+// const roles = Object.values(JobRole);
 
-const SelectRole: React.FC = () => {
+interface SelectRoleProps {
+  roles: roles[];
+  setFormData: React.Dispatch<React.SetStateAction<FormDataType>>;
+  id: 'dao' | 'project' | 'task' | 'view';
+  formData: FormDataType;
+}
+
+const SelectRole: React.FC<SelectRoleProps> = ({ roles, setFormData, id, formData }) => {
   const [search, setSearch] = useState('');
-  const [list, setList] = useState<JobRole[]>([]);
+  const [list, setList] = useState<roles[]>(roles);
+  const [defaultOptions, setDefaultOptions] = useState<any>([]);
+  const [load, setLoad] = useState(false);
+
+  useLayoutEffect(() => {
+    const defaultOptions = list.map((val) => {
+      if (formData[id].roles.includes(val.role_id)) {
+        return {
+          label: val.role_id,
+          value: val.name,
+        };
+      }
+    });
+    setLoad(true);
+    setDefaultOptions(defaultOptions);
+  }, [formData, id, list]);
 
   const searchDelay = useDelayedSearch((value: string) => {
     const search = value.toLowerCase().trim();
     if (search !== '') {
-      const v = roles.filter((r) => r.trim().toLowerCase().includes(search));
+      const v = roles.filter((r) => r.name.trim().toLowerCase().includes(search));
       setList(v);
     } else {
-      setList([]);
+      setList(roles);
     }
-  }, 200);
+  }, 0);
 
   const handleSearch = (value: string) => {
     setSearch(value);
     searchDelay(value);
   };
+  const handleChange = (e: any) => {
+    setFormData((prev) => ({
+      ...prev,
+      [id]: {
+        roles: Array.isArray(e) ? e.map((x) => x.label) : [],
+        members: [],
+      },
+    }));
+  };
+
+  // const defaultOptions = formData[id].roles.map((r) =>
+  //   list.find((val) => val.role_id === r)
+  // );
+
+  console.log(`defaultOptions`, defaultOptions);
 
   return (
     <div className={styles.root}>
       <h3 className={styles.suptitle}>Roles</h3>
-      <Select
-        classNamePrefix="rs"
-        inputValue={search}
-        onInputChange={handleSearch}
-        options={list.map((value) => ({ value }))}
-        styles={{
-          ...selectStyles,
-          input: (base, state) => ({
-            ...selectStyles.input?.(base, state),
-            color: colors.white
-          })
-        }}
-        placeholder=""
-        formatOptionLabel={(data: { value: string }) => (
-          <div className={styles.label}>
-            <Highlighter 
-              search={search}
-              text={data.value}
-            />
-          </div>
-        )}
-      />
+      {load && (
+        <Select
+          defaultValue={defaultOptions}
+          classNamePrefix="rs"
+          inputValue={search}
+          isClearable={true}
+          isMulti={true}
+          onInputChange={handleSearch}
+          onChange={handleChange}
+          options={list.map((value) => {
+            return {
+              value: value.name,
+              label: value.role_id,
+            };
+          })}
+          styles={{
+            ...selectStyles,
+            input: (base, state) => ({
+              ...selectStyles.input?.(base, state),
+              color: colors.white,
+            }),
+          }}
+          placeholder="select roles"
+          formatOptionLabel={(data: { value: string }) => (
+            <div className={styles.label}>
+              <Highlighter search={search} text={data?.value} />
+            </div>
+          )}
+        />
+      )}
     </div>
   );
 };

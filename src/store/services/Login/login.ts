@@ -92,7 +92,10 @@ export const loginApi = createApi({
         }),
       }
     ),
-    onboardingUpdateAdmin: builder.mutation<any, { daoId: string; onboarding: boolean }>({
+    onboardingUpdateAdmin: builder.mutation<
+      any,
+      { daoId: string; onboarding: boolean; member_id: string; updated_by: string }
+    >({
       query: (body) => ({
         url: `/api/dao/update/onboarding`,
         method: 'POST',

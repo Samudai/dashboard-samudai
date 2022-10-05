@@ -20,15 +20,10 @@ const ConnectListItem: React.FC<ConnectListItemProps> = ({
   const snapshot = useTypedSelector(selectSnapshot);
 
   useEffect(() => {
-    if (
-      title.toLocaleLowerCase() === 'google calendar' ||
-      title.toLocaleLowerCase() === 'snapshot'
-    ) {
-      if (gcal) {
-        setConnected(true);
-      } else if (snapshot) {
-        setConnected(true);
-      }
+    if (title.toLocaleLowerCase() === 'google calendar' && gcal) {
+      setConnected(true);
+    } else if (title.toLocaleLowerCase() === 'snapshot' && snapshot) {
+      setConnected(true);
     }
   }, [gcal, snapshot]);
 

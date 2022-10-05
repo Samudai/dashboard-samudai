@@ -4,6 +4,7 @@ import HeartIcon from 'ui/SVG/HeartIcon';
 import SharedIcon from 'ui/SVG/SharedIcon';
 import VerifyIcon from 'ui/SVG/VerifyIcon';
 import Twitter from 'ui/SVG/socials/Twitter';
+import styles from './styles/Twitter.module.scss';
 
 const BlockTwitterItem: React.FC<any> = ({
   id,
@@ -18,29 +19,29 @@ const BlockTwitterItem: React.FC<any> = ({
   likes,
 }) => {
   return (
-    <li className="block-twitter-item" key={id}>
-      <div className="block-twitter-item__wrapper">
-        <header className="block-twitter-item__header">
-          <div className="block-twitter-item__img">
+    <li className={styles.item} key={id}>
+      <div className={styles.itemWrapper}>
+        <header className={styles.itemHeader}>
+          <div className={styles.itemImg}>
             <img className="img-cover" src={img} alt="user" />
           </div>
-          <div className="block-twitter-item__user">
-            <h4 className="block-twitter-item__name">
+          <div className={styles.itemUser}>
+            <h4 className={styles.itemName}>
               <span>{name}</span>
               {verified && <VerifyIcon />}
             </h4>
-            <span className="block-twitter-item__id">@{id}</span>
+            <span className={styles.itemId}>@{id}</span>
           </div>
-          <div className="block-twitter-item__socials">
-            <button className="block-twitter-item__socials-btn">
+          <div className={styles.itemSocials}>
+            <button className={styles.itemSocialsBtn}>
               <Twitter />
             </button>
           </div>
         </header>
-        <div className="block-twitter-item__content">
-          <p className="block-twitter-item__text">{text}</p>
+        <div className={styles.itemContent}>
+          <p className={styles.itemText}>{text}</p>
           {(links as any[]).map((link, i) => (
-            <a className="block-twitter-item__link" href={link} key={link}>
+            <a className={styles.itemLink} href={link} key={link}>
               {' '}
               {link}
             </a>
@@ -52,26 +53,17 @@ const BlockTwitterItem: React.FC<any> = ({
             </span>
           ))} */}
         </div>
-        <p className="block-twitter-item__date">{date.slice(0, 10)}</p>
-        <div className="block-twitter-item__info">
-          <NavLink
-            to="#"
-            className="block-twitter-item__info-item block-twitter-item__info-item_comments"
-          >
+        <p className={styles.itemDate}>{date.slice(0, 10)}</p>
+        <div className={styles.itemInfo}>
+          <NavLink to="#" className={styles.itemInfoItem} data-role="comments">
             <CommentsIcon />
             {comments}
           </NavLink>
-          <NavLink
-            to="#"
-            className="block-twitter-item__info-item block-twitter-item__info-item_shared"
-          >
+          <NavLink to="#" className={styles.itemInfoItem} data-role="shared">
             <SharedIcon />
             {shared}
           </NavLink>
-          <NavLink
-            to="#"
-            className="block-twitter-item__info-item block-twitter-item__info-item_likes"
-          >
+          <NavLink to="#" className={styles.itemInfoItem} data-role="likes">
             <HeartIcon />
             {likes}
           </NavLink>

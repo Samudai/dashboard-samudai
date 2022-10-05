@@ -78,7 +78,7 @@ const Board: React.FC<BoardProps> = ({ project }) => {
         task_id: newItem?.task_id,
         updated_by: member_id,
         position: newItem.position,
-        project_id: project.project_id,
+        project_id: project.project_id!,
       })
         .unwrap()
         .then((res) => {

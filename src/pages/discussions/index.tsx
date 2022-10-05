@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import clsx from 'clsx';
-import { DiscussionType, IDiscussion } from 'utils/types/Discussions';
 import { mockup_discussions } from 'root/mockup/dicussions';
 import usePopup from 'hooks/usePopup';
 import DiscussionsCreate from 'components/@popups/DiscussionsCreate/DiscussionsCreate';
@@ -14,6 +13,7 @@ import PlusIcon from 'ui/SVG/PlusIcon';
 import SettingsIcon from 'ui/SVG/SettingsIcon';
 import ChartIcons from 'ui/SVG/chart';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
+import { DiscussionType, IDiscussion } from 'utils/types/Discussions';
 import styles from 'styles/pages/discussions.module.scss';
 
 const Discussions: React.FC = () => {
@@ -83,7 +83,7 @@ const Discussions: React.FC = () => {
         </div>
       </div>
       <PopupBox active={createPopup.active} onClose={createPopup.close}>
-        <DiscussionsCreate />
+        <DiscussionsCreate onClose={createPopup.close} />
       </PopupBox>
     </div>
   );

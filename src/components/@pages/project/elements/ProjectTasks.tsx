@@ -1,12 +1,12 @@
 import { useNavigate } from 'react-router-dom';
-import { IProject } from 'utils/types/Project';
+import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import routes from 'root/router/routes';
 import { replaceParam } from 'root/router/utils';
 import TaskCalendar from 'components/TaskCalendar/TaskCalendar';
 import Button from 'ui/@buttons/Button/Button';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
+import { IProject } from 'utils/types/Project';
 import styles from '../styles/ProjectTasks.module.scss';
-import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types/dist/types';
 
 interface ProjectTasksProps {
   project: ProjectResponse;
@@ -16,7 +16,7 @@ const ProjectTasks: React.FC<ProjectTasksProps> = ({ project }) => {
   const navigate = useNavigate();
 
   const handleLinkToBoard = () => {
-    navigate(replaceParam(routes.projectsBoard, 'id', project.project_id));
+    navigate(replaceParam(routes.projectsBoard, 'id', project.project_id!));
   };
 
   return (
