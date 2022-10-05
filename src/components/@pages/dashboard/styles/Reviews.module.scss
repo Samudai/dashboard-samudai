@@ -1,16 +1,19 @@
 
 
 
-.reviews {
-  padding: 32px 24px 12px;
+.root {
+  padding: 32px 24px 0;
   border-radius: 25px;
 }
-.reviews__suptitle {
+.main {
+  padding-bottom: 12px;
+}
+.suptitle {
   margin-top: 23px;
   font: 600 16px/1.25 $lato;
   color: $clr-white;
 }
-.reviews__info {
+.info {
   margin-top: 11px;
   padding-bottom: 19.5px;
   display: flex;
@@ -29,56 +32,56 @@
     transform: translateX(-50%);
   }
 }
-.reviews-info__info-average,
-.reviews-info__info-votes {
+.infoAverage,
+.infoVotes {
   font: $fontMedium;
 }
-.reviews-info__info-average {
+.infoAverage {
   color: $clr-green;
 }
-.reviews-info__info-rating {
+.infoRating {
   margin-left: 14px;
-  .rating__star.filled {
+  :global(.rating__star.filled) {
     .svg-fill {
       fill: $clr-green;
     }
   }
 }
-.reviews-info__info-votes {
+.infoVotes {
   margin-left: 14px;
   color: $clr-gray-dark;
 }
 
-.reviews__list {
+.list {
   margin-top: 7px;
 }
 
 // Item
-.reviews-item {
+.reviewsItem {
   padding: 12px;
   display: flex;
 }
 
-.reviews-item__user {
+.reviewsItemUser {
   flex-shrink: 0;
 }
-.reviews-item__user-img {
+.reviewsItemUserImg {
   width: 44px;
   height: 44px;
   border-radius: 50%;
 }
-.reviews-item__content {
+.reviewsItemContent {
   padding-left: 16px;
   flex-grow: 1;
 }
-.reviews-item__name {
+.reviewsItemName {
   font: 600 16px/1.25 $lato;
   color: $clr-white;
 }
-.reviews-item__rating {
+.reviewsItemRating {
   margin-top: 6px;
 }
-.reviews-item__message {
+.reviewsItemMessage {
   margin-top: 16px;
   padding: 12px 16px;
   border-radius: 15px;
@@ -91,14 +94,60 @@
   }
 }
 
-.reviews-item {
+.reviewsItem {
   $colors: $clr-lavender, $clr-yellow, $clr-blue, $clr-green, $clr-orange;
 
   @for $i from 1 through length($colors) {
     &:nth-child(#{$i}) {
-      .reviews-item__rating svg.filled .svg-fill {
+      .reviewsItemRating :global(svg.filled .svg-fill) {
         fill: nth($colors, $i);
       }
     }
   }
+}
+
+// Preview
+.reviewsPreview {
+  margin-top: 35px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.reviewsPreviewTitle {
+  text-align: center;
+  font: 700 33px/1.06 $lato;
+  color: $clr-white;
+}
+.reviewsPreviewBtn {
+  margin-top: 19px;
+  padding: 14px;
+  min-width: 183px;
+  background: $clr-black;
+  box-shadow: 0px 36px 20px rgba(19, 19, 20, 0.25);
+  border-radius: 15px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    width: 20px;
+    flex-shrink: 0;
+
+    [data-stroke] {
+      stroke: $clr-green;
+    }
+  }
+
+  span {
+    margin-left: 8px;
+    font: 600 14px/1.43 $lato;
+    color: $clr-green;
+  }
+}
+.reviewsPreviewPreview {
+  margin: 54px auto 0;
+  max-width: 262px;
+  width: 100%;
+  box-shadow: 10px 36px 36px #161616;
 }

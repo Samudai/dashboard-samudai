@@ -1,11 +1,12 @@
 import { NavLink } from 'react-router-dom';
 import Rating from 'ui/Rating/Rating';
 import { cutText } from 'utils/format';
+import styles from '../../styles/Reviews.module.scss'; 
 
 const ReviewsItem: React.FC<any> = ({ id, img, name, member_id, rating, content }) => {
   return (
-    <li className="reviews-item" key={id}>
-      <div className="reviews-item__user">
+    <li className={styles.reviewsItem} key={id}>
+      <div className={styles.reviewsItemUser}>
         <NavLink to={'#' + id}>
           <img
             className="img-cover"
@@ -14,10 +15,10 @@ const ReviewsItem: React.FC<any> = ({ id, img, name, member_id, rating, content 
           />
         </NavLink>
       </div>
-      <div className="reviews-item__content">
-        <h4 className="reviews-item__name">{member_id.slice(0, 5)}</h4>
-        <Rating className="reviews-item__rating" rate={rating} />
-        <div className="reviews-item__message">
+      <div className={styles.reviewsItemContent}>
+        <h4 className={styles.reviewsItemName}>{member_id.slice(0, 5)}</h4>
+        <Rating className={styles.reviewsItemRating} rate={rating} />
+        <div className={styles.reviewsItemMessage}>
           <p>{cutText(content, 97)}</p>
         </div>
       </div>

@@ -1,10 +1,10 @@
 import React from 'react';
 import { Navigate, Outlet } from 'react-router-dom';
 import { Web3Provider } from '@ethersproject/providers';
+import '@samudai_xyz/gateway-consumer-types';
 import { selectProvider } from 'store/features/common/slice';
 import { useTypedSelector } from 'hooks/useStore';
 import SignUp from 'pages/sign-up/SignUp';
-import '@samudai_xyz/gateway-consumer-types'
 
 const usAuth = (providerEth: Web3Provider | null) => {
   const jwt = !!localStorage.getItem('jwt');

@@ -1,0 +1,104 @@
+import { useMemo, useState } from 'react';
+import clsx from 'clsx';
+import { selectActiveDao } from 'store/features/common/slice';
+import { useAddReviewsMutation } from 'store/services/Dashboard/dashboard';
+import useInput from 'hooks/useInput';
+import { useTypedSelector } from 'hooks/useStore';
+import Popup from 'components/@popups/components/Popup/Popup';
+import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
+import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
+import Button from 'ui/@buttons/Button/Button';
+import Input from 'ui/@form/Input/Input';
+import InputStars from 'ui/@form/InputStars/InputStars';
+import TextArea from 'ui/@form/TextArea/TextArea';
+// import styles from 'components/@pages/dashboard/styles/popups/BlogsPopup.module.scss';
+import styles from '../styles/AddReviewPopup.module.scss';
+
+interface AddReviewProps {
+  onClose: () => void;
+  fetchData: () => void;
+  onClose1: () => void;
+}
+
+const AddReview: React.FC<AddReviewProps> = ({ onClose, onClose1, fetchData }) => {
+  const [addReview] = useAddReviewsMutation();
+  const activeDAO = useTypedSelector(selectActiveDao);
+  const [stars, setStars] = useState(0);
+  const [link, setLink, _, clearlink] = useInput<HTMLTextAreaElement>('');
+
+  const computedForm = useMemo(() => {
+    let starsValue = stars;
+    let linkValue = link.trim();
+    let isValid = starsValue > 0 && starsValue < 6 && linkValue !== '';
+
+    return {
+      isValid,
+      starsValue,
+      linkValue,
+    };
+  }, [stars, link]);
+
+  const addBlogHandler = () => {
+    if (!computedForm.isValid) {
+      return;
+    }
+    const localData = localStorage.getItem('signUp');
+    const data = JSON.parse(localData!);
+    const member_id = data.member_id;
+
+    addReview({
+      review: {
+        dao_id: activeDAO,
+        content: computedForm.linkValue,
+        member_id,
+        rating: computedForm.starsValue,
+      },
+    })
+      .unwrap()
+      .then((res) => {
+        console.log(res);
+        clearlink();
+        onClose1();
+        onClose();
+        setTimeout(() => {
+          fetchData();
+        }, 3000);
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  };
+
+  return (
+    <Popup className={styles.root}>
+      <PopupTitle
+        icon="/img/icons/write.png"
+        title={<>Post <strong>New</strong> Review</>}
+      />
+      <PopupSubtitle text="Rate the Project" className={styles.rateSubtitle} />
+      <InputStars
+        className={styles.rating}
+        numberValue={computedForm.starsValue.toFixed(1)}
+        value={stars}
+        onChange={(value: number) => setStars(value)}
+      />
+      <PopupSubtitle text="Your Rewiew" className={styles.reviewSubtitle} />
+      <TextArea
+        placeholder="Write your review"
+        value={link}
+        onChange={setLink}
+        className={styles.textArea}
+      />
+      <Button
+        color="green"
+        className={styles.postBtn}
+        disabled={!computedForm.isValid}
+        onClick={addBlogHandler}
+      >
+        <span>Post</span>
+      </Button>
+    </Popup>
+  );
+};
+
+export default AddReview;
