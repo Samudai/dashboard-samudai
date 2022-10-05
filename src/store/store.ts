@@ -14,7 +14,10 @@ import { userProfileApi } from './services/userProfile/userProfile';
 import { configureStore } from '@reduxjs/toolkit';
 import { logger } from 'redux-logger';
 import { loginApi } from 'store/services/Login/login';
+import { settingsApi } from 'store/services/Settings/settings';
 import { projectApi } from 'store/services/projects/totalProjects';
+
+require('dotenv').config();
 
 const store = configureStore({
   reducer: {
@@ -33,6 +36,7 @@ const store = configureStore({
     [userClansProfileApi.reducerPath]: userClansProfileApi.reducer,
     [daoApi.reducerPath]: daoApi.reducer,
     [dashboardApi.reducerPath]: dashboardApi.reducer,
+    [settingsApi.reducerPath]: settingsApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat([
@@ -44,7 +48,9 @@ const store = configureStore({
       userClansProfileApi.middleware,
       daoApi.middleware,
       dashboardApi.middleware,
+      settingsApi.middleware,
     ]),
+  devTools: process.env.NODE_ENV !== 'production',
 });
 
 export type RootState = ReturnType<typeof store.getState>;

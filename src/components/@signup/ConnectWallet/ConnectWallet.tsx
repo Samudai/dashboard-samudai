@@ -50,7 +50,7 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal }) => {
           })
             .unwrap()
             .then((res) => {
-              if (!!res?.data?.member?.member_id) {
+              if (!res?.data?.member?.discord) {
                 // navigate('/dashboard');
                 localStorage.setItem(
                   'signUp',

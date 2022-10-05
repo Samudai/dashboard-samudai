@@ -1,60 +1,365 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import SettingsLayout from 'root/layouts/settings/settings.layout';
+import { selectActiveDao } from 'store/features/common/slice';
+import { roles } from 'store/services/Settings/model';
+import {
+  useCreateAccessMutation,
+  useLazyGetAccessQuery,
+  useLazyGetRolesQuery,
+  useUpdateAccessMutation,
+} from 'store/services/Settings/settings';
+import { useTypedSelector } from 'hooks/useStore';
 import AccessManagmentItem from 'components/@pages/settings/AccessManagmentItem';
 import SelectMembers from 'components/@pages/settings/SelectMembers';
 import SelectRole from 'components/@pages/settings/SelectRole';
-import styles from 'styles/pages/access-managment.module.scss';
 import Button from 'ui/@buttons/Button/Button';
+import styles from 'styles/pages/access-managment.module.scss';
 
 interface AccessManagmentProps {}
-interface FormDataType {
+export interface FormDataType {
   dao: {
-    roles: string;
+    roles: string[];
     members: string[];
   };
   project: {
-    roles: string;
+    roles: string[];
     members: string[];
   };
   task: {
-    roles: string;
+    roles: string[];
+    members: string[];
+  };
+  view: {
+    roles: string[];
     members: string[];
   };
 }
 
 const AccessManagment: React.FC<AccessManagmentProps> = () => {
+  const [getRoles] = useLazyGetRolesQuery();
+  const [getAccess] = useLazyGetAccessQuery();
+  const [createAccess] = useCreateAccessMutation();
+  const [updateAccess] = useUpdateAccessMutation();
+  const activeDao = useTypedSelector(selectActiveDao);
+  const [roles, setRoles] = useState<roles[]>([]);
+  const [create, setCreate] = useState<{
+    dao: boolean;
+    project: boolean;
+    task: boolean;
+    view: boolean;
+  }>({
+    dao: true,
+    project: true,
+    task: true,
+    view: true,
+  });
+
+  useEffect(() => {
+    getRoles(activeDao)
+      .unwrap()
+      .then((res) => {
+        setRoles(res?.data?.roles || []);
+      });
+  }, []);
+
+  useEffect(() => {
+    getAccess(activeDao)
+      .unwrap()
+      .then((res) => {
+        const dao = res?.data?.find(
+          (res) => res.access === AccessEnums.AccessType.MANAGE_DAO
+        );
+        const project = res?.data?.find(
+          (res) => res.access === AccessEnums.AccessType.MANAGE_PROJECT
+        );
+        const task = res?.data?.find(
+          (res) => res.access === AccessEnums.AccessType.CREATE_TASK
+        );
+        const view = res?.data?.find((res) => res.access === AccessEnums.AccessType.VIEW);
+        if (dao?.roles?.length || dao?.members?.length) {
+          setCreate((prev) => ({
+            ...prev,
+            dao: false,
+          }));
+        }
+        if (project?.roles?.length || project?.members?.length) {
+          setCreate((prev) => ({
+            ...prev,
+            project: false,
+          }));
+        }
+        if (task?.roles?.length || task?.members?.length) {
+          setCreate((prev) => ({
+            ...prev,
+            task: false,
+          }));
+        }
+        if (view?.roles?.length || view?.members?.length) {
+          setCreate((prev) => ({
+            ...prev,
+            view: false,
+          }));
+        }
+
+        setFormData({
+          dao: {
+            roles:
+              res?.data?.find((res) => res.access === AccessEnums.AccessType.MANAGE_DAO)
+                ?.roles || [],
+            members:
+              res?.data?.find((res) => res.access === AccessEnums.AccessType.MANAGE_DAO)
+                ?.members || [],
+          },
+          project: {
+            roles:
+              res?.data?.find(
+                (res) => res.access === AccessEnums.AccessType.MANAGE_PROJECT
+              )?.roles || [],
+            members:
+              res?.data?.find(
+                (res) => res.access === AccessEnums.AccessType.MANAGE_PROJECT
+              )?.members || [],
+          },
+          task: {
+            roles:
+              res?.data?.find((res) => res.access === AccessEnums.AccessType.CREATE_TASK)
+                ?.roles || [],
+            members:
+              res?.data?.find((res) => res.access === AccessEnums.AccessType.CREATE_TASK)
+                ?.members || [],
+          },
+          view: {
+            roles:
+              res?.data?.find((res) => res.access === AccessEnums.AccessType.VIEW)
+                ?.roles || [],
+            members:
+              res?.data?.find((res) => res.access === AccessEnums.AccessType.VIEW)
+                ?.members || [],
+          },
+        });
+      });
+  }, []);
+
   const [formData, setFormData] = useState<FormDataType>({
     dao: {
-      roles: '',
+      roles: [],
       members: [],
     },
     project: {
-      roles: '',
+      roles: [],
       members: [],
     },
     task: {
-      roles: '',
+      roles: [],
+      members: [],
+    },
+    view: {
+      roles: [],
       members: [],
     },
   });
+
+  const handleSaveDao = () => {
+    if (create.dao) {
+      createAccess({
+        access: {
+          dao_id: activeDao,
+          roles: formData.dao.roles,
+          members: formData.dao.members,
+          access: AccessEnums.AccessType.MANAGE_DAO,
+        },
+      })
+        .unwrap()
+        .then((res) => {
+          console.log(res);
+        })
+        .catch((err) => {
+          console.log(err);
+        });
+    } else {
+      updateAccess({
+        access: {
+          dao_id: activeDao,
+          roles: formData.dao.roles,
+          members: formData.dao.members,
+          access: AccessEnums.AccessType.MANAGE_DAO,
+        },
+      })
+        .unwrap()
+        .then((res) => {
+          console.log(res);
+        })
+        .catch((err) => {
+          console.log(err);
+        });
+    }
+  };
+
+  const handleSaveProject = () => {
+    if (create.project) {
+      createAccess({
+        access: {
+          dao_id: activeDao,
+          roles: formData.project.roles,
+          members: formData.project.members,
+          access: AccessEnums.AccessType.MANAGE_PROJECT,
+        },
+      })
+        .unwrap()
+        .then((res) => {
+          console.log(res);
+        })
+        .catch((err) => {
+          console.log(err);
+        });
+    } else {
+      updateAccess({
+        access: {
+          dao_id: activeDao,
+          roles: formData.project.roles,
+          members: formData.project.members,
+          access: AccessEnums.AccessType.MANAGE_PROJECT,
+        },
+      })
+        .unwrap()
+        .then((res) => {
+          console.log(res);
+        })
+        .catch((err) => {
+          console.log(err);
+        });
+    }
+  };
+
+  const handleSaveTask = () => {
+    if (create.task) {
+      createAccess({
+        access: {
+          dao_id: activeDao,
+          roles: formData.task.roles,
+          members: formData.task.members,
+          access: AccessEnums.AccessType.CREATE_TASK,
+        },
+      })
+        .unwrap()
+        .then((res) => {
+          console.log(res);
+        })
+        .catch((err) => {
+          console.log(err);
+        });
+    } else {
+      updateAccess({
+        access: {
+          dao_id: activeDao,
+          roles: formData.task.roles,
+          members: formData.task.members,
+          access: AccessEnums.AccessType.CREATE_TASK,
+        },
+      })
+        .unwrap()
+        .then((res) => {
+          console.log(res);
+        })
+        .catch((err) => {
+          console.log(err);
+        });
+    }
+  };
+
+  const handleSaveView = () => {
+    if (create.view) {
+      createAccess({
+        access: {
+          dao_id: activeDao,
+          roles: formData.view.roles,
+          members: formData.view.members,
+          access: AccessEnums.AccessType.VIEW,
+        },
+      })
+        .unwrap()
+        .then((res) => {
+          console.log(res);
+        })
+        .catch((err) => {
+          console.log(err);
+        });
+    } else {
+      updateAccess({
+        access: {
+          dao_id: activeDao,
+          roles: formData.view.roles,
+          members: formData.view.members,
+          access: AccessEnums.AccessType.VIEW,
+        },
+      })
+        .unwrap()
+        .then((res) => {
+          console.log(res);
+        })
+        .catch((err) => {
+          console.log(err);
+        });
+    }
+  };
 
   return (
     <SettingsLayout>
       <ul className={styles.root}>
         <AccessManagmentItem title="Manage DAO">
-          <SelectRole />
-          <SelectMembers />
-        </AccessManagmentItem>
-        <AccessManagmentItem title="Manage project">
-          <SelectRole />
-          <SelectMembers />
-        </AccessManagmentItem>
-        <AccessManagmentItem title="Create Task">
-          <SelectRole />
+          <SelectRole
+            roles={roles || []}
+            setFormData={setFormData}
+            id="dao"
+            formData={formData}
+          />
           <SelectMembers />
         </AccessManagmentItem>
         <li className={styles.controls}>
-          <Button color='green' className={styles.saveBtn}>
+          <Button color="green" className={styles.saveBtn} onClick={handleSaveDao}>
+            <span>Save</span>
+          </Button>
+        </li>
+        <AccessManagmentItem title="Manage project">
+          <SelectRole
+            roles={roles || []}
+            setFormData={setFormData}
+            id="project"
+            formData={formData}
+          />
+          <SelectMembers />
+        </AccessManagmentItem>
+        <li className={styles.controls}>
+          <Button color="green" className={styles.saveBtn} onClick={handleSaveProject}>
+            <span>Save</span>
+          </Button>
+        </li>
+        <AccessManagmentItem title="Create Task">
+          <SelectRole
+            roles={roles || []}
+            setFormData={setFormData}
+            id="task"
+            formData={formData}
+          />
+          <SelectMembers />
+        </AccessManagmentItem>
+        <li className={styles.controls}>
+          <Button color="green" className={styles.saveBtn} onClick={handleSaveTask}>
+            <span>Save</span>
+          </Button>
+        </li>
+        <AccessManagmentItem title="View">
+          <SelectRole
+            roles={roles || []}
+            setFormData={setFormData}
+            id="view"
+            formData={formData}
+          />
+          <SelectMembers />
+        </AccessManagmentItem>
+        <li className={styles.controls}>
+          <Button color="green" className={styles.saveBtn} onClick={handleSaveView}>
             <span>Save</span>
           </Button>
         </li>

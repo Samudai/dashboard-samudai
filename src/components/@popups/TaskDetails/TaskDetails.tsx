@@ -135,7 +135,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task, status }) => {
           </div>
           {/* Manager */}
           <div className={styles.manager}>
-            <UserInfo className={styles.managerInfo} data={project.manager} />
+            <UserInfo className={styles.managerInfo} data={project.poc_member} />
             <button className={styles.managerBtn}>
               <img src="/img/icons/user-edit.svg" alt="user-edit" />
               <span>Point of contact</span>
