@@ -57,7 +57,7 @@ const SelectRole: React.FC<SelectRoleProps> = ({ roles, setFormData, id, formDat
       ...prev,
       [id]: {
         roles: Array.isArray(e) ? e.map((x) => x.label) : [],
-        members: [],
+        members: formData[id].members,
       },
     }));
   };
