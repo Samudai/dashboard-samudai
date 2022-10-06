@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
+import Web3Modal from 'web3modal';
 import MainLayout from 'root/layouts/main/main.layout';
 import { selectUserData } from 'store/features/user/slice';
 import useLogin from 'hooks/useLogin';
@@ -12,12 +14,24 @@ import GithubUser from 'pages/GitHub/GithubUser';
 import Login from 'pages/Login/Login';
 import Notion from 'pages/Notion/Notion';
 import SignUp from 'pages/sign-up/SignUp';
+import ConnectWallet from 'utils/Connectwallet';
 import ProtectedRoutes from './ProtectedRoutes';
 import { router } from './routes';
 
 const Routing = () => {
   const user = useTypedSelector(selectUserData);
+  const navigate = useNavigate();
   const { checkAuth } = useLogin();
+  const web3Modal = new Web3Modal({ cacheProvider: true });
+
+  useEffect(() => {
+    const check = async () => {
+      if (!!web3Modal.cachedProvider) {
+        navigate('/check');
+      }
+    };
+    check();
+  }, []);
 
   useEffect(() => {
     process.env.REACT_APP_ENV !== 'production' && checkAuth();
@@ -54,6 +68,7 @@ const Routing = () => {
       <Route path="/notion" element={<Notion />} />
       <Route path="/githuborg" element={<GithubOrg />} />
       <Route path="/gcal" element={<GCal />} />
+      <Route path="/check" element={<ConnectWallet />} />
       <Route element={<ProtectedRoutes />}>
         {filteredRoutes.map((route) => (
           <Route

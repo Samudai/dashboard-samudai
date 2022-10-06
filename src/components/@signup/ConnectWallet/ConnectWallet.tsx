@@ -21,6 +21,7 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal }) => {
   const [login] = useLoginMutation();
   const web3modal = new Web3Modal({ cacheProvider: true });
   const navigate = useNavigate();
+
   const ConnectWalletHandler = async () => {
     try {
       const web3Provider = await web3modal.connect();

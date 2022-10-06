@@ -1,8 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { NavLink, useParams } from 'react-router-dom';
 import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
+import routes from 'root/router/routes';
+import { replaceParam } from 'root/router/utils';
 import { selectActiveDao } from 'store/features/common/slice';
 import { selectPopups, taskAddToggle } from 'store/features/popup/slice';
+import { selectProjectById } from 'store/features/projects/slice';
 import {
   useGetProjectByIdQuery,
   useGetTasksByProjectIdQuery,
@@ -31,7 +34,11 @@ const ProjectsBoard = () => {
   const attachmentsPopup = usePopup();
   const [project, setProject] = useState<ProjectResponse | null>(null);
   const { data: projectData, isSuccess: projectSuccess } = useGetProjectByIdQuery(id!);
-  const { data: taskData, isSuccess: taskSuccess } = useGetTasksByProjectIdQuery(id!);
+  const {
+    data: taskData,
+    isSuccess: taskSuccess,
+    isError: taskError,
+  } = useGetTasksByProjectIdQuery(id!);
   const activeDAO = useTypedSelector(selectActiveDao);
   const { taskAdd } = useTypedSelector(selectPopups);
   const dispatch = useTypedDispatch();
@@ -45,9 +52,9 @@ const ProjectsBoard = () => {
   // };
 
   useEffect(() => {
-    if (projectSuccess && taskSuccess) {
+    if (projectSuccess && (taskSuccess || taskError)) {
       const val = { ...projectData?.data?.project };
-      val.tasks = taskData?.data;
+      val.tasks = taskData?.data || [];
       console.log(projectData, taskData);
       setProject(val);
     }
@@ -113,8 +120,10 @@ const ProjectsBoard = () => {
                   )
                 }
               >
-                <PlusIcon />
-                <span>GitHub</span>
+                <Button className="page-pb__header-btn" color="orange" onClick={() => {}}>
+                  <PlusIcon />
+                  <span>GitHub</span>
+                </Button>
               </Button>
               <Button
                 className="page-pb__header-btn"

@@ -48,12 +48,12 @@ const UserProfile: React.FC = () => {
         <div className="user-profile__controls">
           <UserControls call feed />
         </div>
-        {/* <div className="user-profile__extra">
+        <div className="user-profile__extra">
           <UserExtra userData={userData} />
-        </div> */}
-        {/* <div className="user-profile__settings">
+        </div>
+        <div className="user-profile__settings">
           <UserSettings />
-        </div> */}
+        </div>
       </div>
     </div>
   );

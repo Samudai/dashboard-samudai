@@ -56,15 +56,13 @@ const DiscussionsCreate: React.FC<DiscussionsCreateProps> = ({ onClose }) => {
     });
     try {
       createDiscussion({
-        main: {
-          discussion: {
-            dao_id: activeDao,
-            topic,
-            description,
-            created_by: member_id,
-            category: associated,
-            closed: false,
-          },
+        discussion: {
+          dao_id: activeDao,
+          topic,
+          description,
+          created_by: member_id,
+          category: associated,
+          closed: false,
         },
       })
         .unwrap()

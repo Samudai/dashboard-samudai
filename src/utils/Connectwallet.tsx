@@ -1,0 +1,65 @@
+import { useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { ceramicInit } from './ceramic/ceramic';
+import { Siwe } from '@samudai_xyz/web3-sdk';
+import axios from 'axios';
+import { ethers } from 'ethers';
+import Web3Modal from 'web3modal';
+import { changeAccount, changeJwt, changeProvider } from 'store/features/common/slice';
+import store from 'store/store';
+
+require('dotenv').config();
+
+const ConnectWalletComp: React.FC = () => {
+  const web3modal = new Web3Modal({ cacheProvider: true });
+  const navigate = useNavigate();
+
+  const connectWallet = async () => {
+    try {
+      const web3Provider = await web3modal.connect();
+      const provider = new ethers.providers.Web3Provider(web3Provider);
+      const signer = provider.getSigner();
+      const account = await signer.getAddress();
+      console.log('provider:', provider);
+      store.dispatch(changeProvider({ provider: provider }));
+      store.dispatch(changeAccount({ account: account }));
+      localStorage.getItem('did');
+      axios
+        .post(`${process.env.REACT_APP_GATEWAY}api/member/login`, {
+          walletAddress: account,
+          chainId: 10,
+          member: {
+            did: localStorage.getItem('did'),
+          },
+        })
+        .then(({ data: res }) => {
+          store.dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
+          localStorage.setItem('jwt', `${res?.data?.jwt}`);
+          localStorage.setItem(
+            'signUp',
+            JSON.stringify({
+              walletAddress: account,
+              member_id: res?.data?.member?.member_id || 'test',
+            })
+          );
+          store.dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
+          localStorage.setItem('jwt', `${res?.data?.jwt}`);
+          console.log('member does not exist', res?.data?.member?.member_id);
+        })
+        .then(() => navigate('/profile/me'))
+        .catch((err) => {
+          console.error(err);
+        });
+    } catch (err) {
+      // console.log(res);
+      console.error(err);
+    }
+  };
+  useEffect(() => {
+    connectWallet();
+  }, []);
+
+  return <></>;
+};
+
+export default ConnectWalletComp;

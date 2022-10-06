@@ -15,11 +15,11 @@ const ContributorLayout: React.FC<ContributorLayoutProps> = ({
 }) => {
   return (
     <div className={clsx(styles.root, hideSidebar && styles.withoutSidebar, className)}>
-      {/* {!hideSidebar && (
+      {hideSidebar && (
         <div className={styles.sidebar}>
           <UserProfile />
         </div>
-      )} */}
+      )}
       <div className={styles.content}>{children}</div>
     </div>
   );

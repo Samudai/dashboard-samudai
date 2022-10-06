@@ -6,11 +6,12 @@ import { ControlButton, ModalTitle } from '../elements';
 import { CompleteProps } from '../types';
 import './Complete.scss';
 
-const Complete: React.FC<CompleteProps> = () => {
+const Complete: React.FC<CompleteProps> = ({ state }) => {
   const navigate = useNavigate();
 
   const onClickControl = () => {
-    navigate('/dashboard/1');
+    if (state.account_type === 'admin') navigate('/dashboard/1');
+    else navigate('/profile/me');
   };
 
   return (

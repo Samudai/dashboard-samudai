@@ -1,20 +1,31 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import DiscussionsSkeleton from './DiscussionsSkeleton';
 import axios from 'axios';
 import routes from 'root/router/routes';
+import { selectActiveDao } from 'store/features/common/slice';
+import { useGetDiscussionsMutation } from 'store/services/Discussion/discussion';
+import { DiscussionData } from 'store/services/Discussion/model';
 import useRequest from 'hooks/useRequest';
+import { useTypedSelector } from 'hooks/useStore';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
 import DiscussionsItem from './DiscussionsItem';
+import DiscussionsSkeleton from './DiscussionsSkeleton';
 import '../../styles/Discussions.scss';
 
 const Discussions: React.FC = () => {
+  const activeDao = useTypedSelector(selectActiveDao);
+  const [discussions] = useGetDiscussionsMutation();
+
   const navigate = useNavigate();
-  const [data, setData] = useState<any[]>([]);
+  const [data, setData] = useState<DiscussionData[]>([]);
   const [fetchData, loading] = useRequest(async function () {
-    const { data } = await axios.get<any[]>('/mockup/discussions.json');
-    setData(data);
+    try {
+      const response = await discussions(activeDao).unwrap();
+      setData(response.data);
+    } catch (error) {
+      console.log(error);
+    }
   });
 
   const handleLink = () => {
@@ -39,7 +50,7 @@ const Discussions: React.FC = () => {
           skeleton={<DiscussionsSkeleton />}
         >
           {data.map((item) => (
-            <DiscussionsItem {...item} key={item.room} />
+            <DiscussionsItem {...item} key={item.discussion_id} />
           ))}
         </Skeleton>
       </Block.Scrollable>

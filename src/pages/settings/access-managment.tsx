@@ -165,15 +165,12 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
   const handleSaveDao = () => {
     if (create.dao) {
       createAccess({
-        main: {
-          access: {
-            dao_id: activeDao,
-            roles: formData.dao.roles,
-            members: formData.dao.members,
-            access: AccessEnums.AccessType.MANAGE_DAO,
-          },
+        access: {
+          dao_id: activeDao,
+          roles: formData.dao.roles,
+          members: formData.dao.members,
+          access: AccessEnums.AccessType.MANAGE_DAO,
         },
-        daoId: activeDao,
       })
         .unwrap()
         .then((res) => {
@@ -184,15 +181,12 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
         });
     } else {
       updateAccess({
-        main: {
-          access: {
-            dao_id: activeDao,
-            roles: formData.dao.roles,
-            members: formData.dao.members,
-            access: AccessEnums.AccessType.MANAGE_DAO,
-          },
+        access: {
+          dao_id: activeDao,
+          roles: formData.dao.roles,
+          members: formData.dao.members,
+          access: AccessEnums.AccessType.MANAGE_DAO,
         },
-        daoId: activeDao,
       })
         .unwrap()
         .then((res) => {
@@ -207,15 +201,12 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
   const handleSaveProject = () => {
     if (create.project) {
       createAccess({
-        main: {
-          access: {
-            dao_id: activeDao,
-            roles: formData.project.roles,
-            members: formData.project.members,
-            access: AccessEnums.AccessType.MANAGE_PROJECT,
-          },
+        access: {
+          dao_id: activeDao,
+          roles: formData.project.roles,
+          members: formData.project.members,
+          access: AccessEnums.AccessType.MANAGE_PROJECT,
         },
-        daoId: activeDao,
       })
         .unwrap()
         .then((res) => {
@@ -226,15 +217,12 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
         });
     } else {
       updateAccess({
-        main: {
-          access: {
-            dao_id: activeDao,
-            roles: formData.project.roles,
-            members: formData.project.members,
-            access: AccessEnums.AccessType.MANAGE_PROJECT,
-          },
+        access: {
+          dao_id: activeDao,
+          roles: formData.project.roles,
+          members: formData.project.members,
+          access: AccessEnums.AccessType.MANAGE_PROJECT,
         },
-        daoId: activeDao,
       })
         .unwrap()
         .then((res) => {
@@ -249,15 +237,12 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
   const handleSaveTask = () => {
     if (create.task) {
       createAccess({
-        main: {
-          access: {
-            dao_id: activeDao,
-            roles: formData.task.roles,
-            members: formData.task.members,
-            access: AccessEnums.AccessType.CREATE_TASK,
-          },
+        access: {
+          dao_id: activeDao,
+          roles: formData.task.roles,
+          members: formData.task.members,
+          access: AccessEnums.AccessType.CREATE_TASK,
         },
-        daoId: activeDao,
       })
         .unwrap()
         .then((res) => {
@@ -268,15 +253,12 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
         });
     } else {
       updateAccess({
-        main: {
-          access: {
-            dao_id: activeDao,
-            roles: formData.task.roles,
-            members: formData.task.members,
-            access: AccessEnums.AccessType.CREATE_TASK,
-          },
+        access: {
+          dao_id: activeDao,
+          roles: formData.task.roles,
+          members: formData.task.members,
+          access: AccessEnums.AccessType.CREATE_TASK,
         },
-        daoId: activeDao,
       })
         .unwrap()
         .then((res) => {
@@ -291,15 +273,12 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
   const handleSaveView = () => {
     if (create.view) {
       createAccess({
-        main: {
-          access: {
-            dao_id: activeDao,
-            roles: formData.view.roles,
-            members: formData.view.members,
-            access: AccessEnums.AccessType.VIEW,
-          },
+        access: {
+          dao_id: activeDao,
+          roles: formData.view.roles,
+          members: formData.view.members,
+          access: AccessEnums.AccessType.VIEW,
         },
-        daoId: activeDao,
       })
         .unwrap()
         .then((res) => {
@@ -310,15 +289,12 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
         });
     } else {
       updateAccess({
-        main: {
-          access: {
-            dao_id: activeDao,
-            roles: formData.view.roles,
-            members: formData.view.members,
-            access: AccessEnums.AccessType.VIEW,
-          },
+        access: {
+          dao_id: activeDao,
+          roles: formData.view.roles,
+          members: formData.view.members,
+          access: AccessEnums.AccessType.VIEW,
         },
-        daoId: activeDao,
       })
         .unwrap()
         .then((res) => {

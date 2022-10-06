@@ -1,8 +1,12 @@
+import store from '../../store';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { createAccessRequest, getAccessResponse, getRolesResponse } from './model';
 
 require('dotenv').config();
 const jwt = localStorage.getItem('jwt');
+
+// const state = store.getState();
+// const daoId = state.commonReducer.activeDao;
 
 export const settingsApi = createApi({
   reducerPath: 'settingsApi',
@@ -11,6 +15,7 @@ export const settingsApi = createApi({
     prepareHeaders: (headers, { getState }) => {
       if (!!jwt) {
         headers.set('authorization', `Bearer ${jwt}`);
+        headers.set('daoId', store.getState().commonReducer.activeDao);
       }
       return headers;
     },
@@ -26,20 +31,18 @@ export const settingsApi = createApi({
       providesTags: ['access'],
     }),
     createAccess: builder.mutation<any, createAccessRequest>({
-      query: ({ main, daoId }) => ({
+      query: (body) => ({
         url: `/api/access/create`,
         method: 'POST',
-        main,
-        headers: { daoId: daoId },
+        body,
       }),
       invalidatesTags: ['access'],
     }),
     updateAccess: builder.mutation<any, createAccessRequest>({
-      query: ({ main, daoId }) => ({
+      query: (body) => ({
         url: `/api/access/update`,
         method: 'POST',
-        main,
-        headers: { daoId: daoId },
+        body,
       }),
       invalidatesTags: ['access'],
     }),

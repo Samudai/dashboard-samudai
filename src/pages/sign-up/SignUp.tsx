@@ -1,18 +1,19 @@
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { CSSTransition, SwitchTransition } from 'react-transition-group';
+import { toggleSidebar } from 'store/features/app/slice';
+import useLogin from 'hooks/useLogin';
+import { useTypedDispatch } from 'hooks/useStore';
 import {
   Complete,
   ConnectApps,
   ConnectWallet,
   ProfileSetup,
-  StartAs
+  StartAs,
 } from 'components/@signup';
-import useLogin from 'hooks/useLogin';
-import { useTypedDispatch } from 'hooks/useStore';
-import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { CSSTransition, SwitchTransition } from 'react-transition-group';
-import { toggleSidebar } from 'store/features/app/slice';
 import 'styles/pages/sign-up.scss';
 import { SignUpModals, SignUpState } from './types';
+
 require('dotenv').config();
 
 const initialState: SignUpState = {
@@ -129,7 +130,10 @@ const SignUp: React.FC = () => {
                 onNextModal={() => onNextModal(SignUpModals.Complete)}
               />
             )}
-            {getActiveModal(SignUpModals.Complete, <Complete />)}
+            {getActiveModal(
+              SignUpModals.Complete,
+              <Complete state={state} setState={setState} />
+            )}
           </div>
         </CSSTransition>
       </SwitchTransition>
