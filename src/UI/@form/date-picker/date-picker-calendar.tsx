@@ -5,7 +5,7 @@ import { getCells } from 'utils/calendar';
 import styles from './styles/date-picker-calendar.module.scss';
 
 interface DatePickerCalendarProps {
-  selected: Dayjs;
+  selected: Dayjs | null;
   onChange: (date: Dayjs) => void;
 }
 
@@ -15,7 +15,7 @@ const DatePickerCalendar: React.FC<DatePickerCalendarProps> = ({
   selected,
   onChange,
 }) => {
-  const [month, setMonth] = useState(selected);
+  const [month, setMonth] = useState(selected || dayjs());
   const isCurrentMonth = dayjs().isSame(month, 'M');
 
   const handlePrevMonth = () => {

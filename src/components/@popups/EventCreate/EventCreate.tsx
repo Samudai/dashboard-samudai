@@ -5,7 +5,7 @@ import PopupBox from '../components/PopupBox/PopupBox';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
 import clsx from 'clsx';
-import dayjs from 'dayjs';
+import dayjs, { Dayjs } from 'dayjs';
 import useInput from 'hooks/useInput';
 import Button from 'ui/@buttons/Button/Button';
 import CloseButton from 'ui/@buttons/Close/Close';
@@ -26,7 +26,7 @@ const EventCreate: React.FC<PopupShowProps> = ({ active, onClose }) => {
   const [location, setLocation] = useInput('');
   const [link, setLink] = useInput('');
   const [time, setTime] = useInput('02:00 - 03:00 PM');
-  const [date, setDate] = useState(dayjs());
+  const [date, setDate] = useState<Dayjs | null>(dayjs());
   const [description, setDescription] = useInput<HTMLTextAreaElement>('');
   const [member, setMember] = useState('');
   const [memberList, setMemberList] = useState<IUser[]>([]);
