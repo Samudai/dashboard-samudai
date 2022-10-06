@@ -9,11 +9,12 @@ import styles from './styles/date-picker.module.scss';
 
 interface DatePickerProps {
   className?: string;
-  value: Dayjs;
+  value: Dayjs | null;
+  placeholder?: string
   onChange: (date: Dayjs) => void;
 }
 
-const DatePicker: React.FC<DatePickerProps> = ({ value, className, onChange }) => {
+const DatePicker: React.FC<DatePickerProps> = ({ placeholder, value, className, onChange }) => {
   const [activeCalendar, setActiveCalendar] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -24,7 +25,6 @@ const DatePicker: React.FC<DatePickerProps> = ({ value, className, onChange }) =
   const handleClickDate = (date: Dayjs) => {
     if (!date.isSame(value, 'D')) {
       onChange(date);
-      setActiveCalendar(false);
     }
   };
 
@@ -45,8 +45,9 @@ const DatePicker: React.FC<DatePickerProps> = ({ value, className, onChange }) =
       ref={rootRef}
     >
       <Input
-        value={value.format('DD MMM YYYY')}
+        value={value ? value.format('DD MMM YYYY') : ''}
         onChange={() => null}
+        placeholder={placeholder}
         className={styles.input}
         controls={
           <button

@@ -34,7 +34,7 @@ const JobCreate: React.FC<JobCreateProps> = () => {
   };
 
   const handleDeadlines = (name: 'startDate' | 'endDate') => {
-    return (date: Dayjs) => {
+    return (date: Dayjs | null) => {
       setFormData({ ...formData, [name]: date });
     };
   };

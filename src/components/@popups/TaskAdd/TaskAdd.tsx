@@ -2,7 +2,7 @@ import { Provider, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
 import { GnosisFetch, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
 import styles1 from './ProviderSelect.module.scss';
-import dayjs from 'dayjs';
+import dayjs, { Dayjs } from 'dayjs';
 import { ethers } from 'ethers';
 import useInput from 'hooks/useInput';
 import { useTypedSelector } from 'hooks/useStore';
@@ -42,7 +42,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({ close, columns, personal, projectId }
   const activeDao = useTypedSelector(selectActiveDao);
   const { data: providerData, isSuccess } = useGetProviderQuery(activeDao);
   const [name, setName] = useInput('');
-  const [deadline, setDeadline] = useState(dayjs());
+  const [deadline, setDeadline] = useState<Dayjs | null>(dayjs());
   const [contributors, setContributors] = useState<IUser[]>([]);
   const [description, setDescription] = useInput<HTMLTextAreaElement>('');
   const [bounty, setBounty, _, clearBounty] = useInput('');
@@ -117,7 +117,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({ close, columns, personal, projectId }
         token_address: !!item.tokenAddress ? item.tokenAddress : undefined,
       };
     });
-    const date = deadline.isBefore(dayjs()) ? undefined : deadline.toISOString();
+    const date = deadline?.isBefore(dayjs()) ? undefined : deadline?.toISOString();
     const payload = {
       task: {
         project_id: id === 'me' ? projectId! : id!,

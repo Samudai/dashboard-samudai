@@ -4,7 +4,7 @@ import Popup from '../components/Popup/Popup';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
 import { ProjectEnums } from '@samudai_xyz/gateway-consumer-types';
-import dayjs from 'dayjs';
+import dayjs, { Dayjs } from 'dayjs';
 import { selectActiveDao, selectRoles } from 'store/features/common/slice';
 import { addSingleProject } from 'store/features/projects/projectSlice';
 import { getProjectByMemberIdQRequest } from 'store/services/projects/model';
@@ -38,8 +38,8 @@ interface dep {
 
 const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
   const [title, setTitle] = useInput('');
-  const [startDate, setStartDate] = useState(dayjs());
-  const [deadline, setDeadline] = useState(dayjs());
+  const [startDate, setStartDate] = useState<Dayjs | null>(dayjs());
+  const [deadline, setDeadline] = useState<Dayjs | null>(dayjs());
   const [bounty, setBounty] = useInput('');
   const [department, setDepartment] = useState<{ id: string; name: string }>(
     departments[0]
@@ -66,8 +66,8 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
     // const endDate = startDate.setDate(startDate.getDate() + 30);
     addProjectApi({
       project: {
-        start_date: startDate.toISOString(), //TODO: timestamp without timeZone
-        end_date: deadline.toISOString(), //TODO: timestamp without timeZone
+        start_date: startDate?.toISOString(), //TODO: timestamp without timeZone
+        end_date: deadline?.toISOString(), //TODO: timestamp without timeZone
         title,
         department: departments.find((dep) => dep.name === department.name)?.id || '',
         // github_repos: [link],
