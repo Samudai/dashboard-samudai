@@ -52,7 +52,7 @@ const Twitter: React.FC = () => {
           loading={loading}
           skeleton={<BlockTwitterSkeleton />}
         >
-          {data.length > 0 && false ? (
+          {data.length > 0 ? (
             <ul className={styles.list}>{data?.map(BlockTwitterItem)}</ul>
           ) : (
             <div className={styles.preview}>

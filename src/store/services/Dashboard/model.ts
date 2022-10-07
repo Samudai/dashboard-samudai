@@ -61,3 +61,22 @@ export interface dashboardIdResponse {
 export interface updateDashBoardRequest {
   widgets: IWidget[];
 }
+
+export interface getTweetsRes {
+  message: string;
+  error: any;
+  data: tweet[];
+}
+
+export interface tweet {
+  id: string;
+  name: string;
+  img: string;
+  text: string;
+  links: string[];
+  date: string;
+  verified: boolean;
+  comments: number;
+  shared: number;
+  likes: number;
+}

@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router-dom';
+import { tweet } from 'store/services/Dashboard/model';
 import CommentsIcon from 'ui/SVG/CommentsIcon';
 import HeartIcon from 'ui/SVG/HeartIcon';
 import SharedIcon from 'ui/SVG/SharedIcon';
@@ -6,7 +7,7 @@ import VerifyIcon from 'ui/SVG/VerifyIcon';
 import Twitter from 'ui/SVG/socials/Twitter';
 import styles from './styles/Twitter.module.scss';
 
-const BlockTwitterItem: React.FC<any> = ({
+const BlockTwitterItem: React.FC<tweet> = ({
   id,
   name,
   img,
