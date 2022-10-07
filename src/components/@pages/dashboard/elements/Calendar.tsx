@@ -48,7 +48,7 @@ const Calendar: React.FC = () => {
 
   useEffect(() => {
     fetchData();
-  }, [currentMonth]);
+  }, [currentMonth, activeDAO]);
 
   return (
     <Block media={media} className="block-calendar">

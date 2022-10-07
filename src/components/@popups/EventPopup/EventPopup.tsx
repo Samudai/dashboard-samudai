@@ -4,24 +4,23 @@ import Popup from '../components/Popup/Popup';
 import PopupBox from '../components/PopupBox/PopupBox';
 import axios from 'axios';
 import dayjs from 'dayjs';
-import { IEvent } from 'utils/types/Event';
 import usePopup from 'hooks/usePopup';
 import useRequest from 'hooks/useRequest';
 import { EventList, EventSchedule } from 'components/events';
 import Button from 'ui/@buttons/Button/Button';
 import NavButton from 'ui/@buttons/NavButton/NavButton';
 import PlusIcon from 'ui/SVG/PlusIcon';
+import { IEvent } from 'utils/types/Event';
 import { PopupShowProps } from '../types';
 import './EventPopup.scss';
 
-const EventPopup: React.FC<PopupShowProps> = ({ active, onClose }) => {
+const EventPopup: React.FC<PopupShowProps> = ({ active, onClose, data }) => {
   const eventCreate = usePopup();
   const [month, setMonth] = useState<dayjs.Dayjs>(dayjs);
-  const [events, setEvents] = useState<IEvent[]>([]);
+  const [events, setEvents] = useState<any[]>([]);
 
   const [fetchEvents] = useRequest(async () => {
-    const { data } = await axios.get<IEvent[]>('/mockup/user/events.json');
-    setEvents(data);
+    setEvents(data || []);
   });
 
   const isCurrentMonth = month.isSame(dayjs(), 'M');
@@ -68,7 +67,7 @@ const EventPopup: React.FC<PopupShowProps> = ({ active, onClose }) => {
             <EventList className="events-popup__events" events={events} />
           </div>
         </div>
-        <EventCreate active={eventCreate.active} onClose={eventCreate.close} />
+        {/* <EventCreate active={eventCreate.active} onClose={eventCreate.close} /> */}
       </Popup>
     </PopupBox>
   );

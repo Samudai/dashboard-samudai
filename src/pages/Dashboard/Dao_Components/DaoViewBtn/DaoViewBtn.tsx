@@ -1,14 +1,14 @@
+import { useRef, useState } from 'react';
 import clsx from 'clsx';
-import DeleteView from 'components/@popups/DeleteView/DeleteView';
+import {
+  addView,
+  changeActiveView,
+  selectDaoViewActive,
+  selectDaoViews,
+} from 'store/features/dao/slice';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import { useRef, useState } from 'react';
-import {
-    addView,
-    changeActiveView,
-    selectDaoViewActive,
-    selectDaoViews
-} from 'store/features/dao/slice';
+import DeleteView from 'components/@popups/DeleteView/DeleteView';
 import CloseButton from 'ui/@buttons/Close/Close';
 import Radio from 'ui/@form/Radio/Radio';
 import Select from 'ui/@form/Select/Select';
@@ -100,11 +100,11 @@ const DaoViewBtn: React.FC = () => {
           </button>
         </Select.After>
       </Select.List>
-      <DeleteView
+      {/* <DeleteView
         view={removeView}
         active={deleteView.active}
         onClose={deleteView.close}
-      />
+      /> */}
     </div>
   );
 };

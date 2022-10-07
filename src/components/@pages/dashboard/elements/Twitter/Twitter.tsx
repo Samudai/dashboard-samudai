@@ -3,7 +3,10 @@ import AddTweetPopup from './popups/AddTweetPopup';
 import ConnectTwitterPopup from './popups/ConnectTwitterPopup';
 import axios from 'axios';
 import { selectActiveDao } from 'store/features/common/slice';
-import { useGetTweetQuery } from 'store/services/Dashboard/dashboard';
+import {
+  useGetTweetQuery,
+  useLazyGetTweetQuery,
+} from 'store/services/Dashboard/dashboard';
 import usePopup from 'hooks/usePopup';
 import useRequest from 'hooks/useRequest';
 import { useTypedSelector } from 'hooks/useStore';
@@ -18,18 +21,21 @@ import styles from './styles/Twitter.module.scss';
 const Twitter: React.FC = () => {
   const connectTwitterPopup = usePopup();
   const addTweetPopup = usePopup();
+  const [getTweet] = useLazyGetTweetQuery();
   const activeDAO = useTypedSelector(selectActiveDao);
-  const { data: tweetData } = useGetTweetQuery(activeDAO);
+  // const { data: tweetData } = useGetTweetQuery(activeDAO);
   const [data, setData] = useState<any[]>([]);
   const [fetchData, loading] = useRequest(async function () {
-    setData([tweetData.data]);
+    const res = await getTweet(activeDAO);
+    console.log('fetchData', res.data);
+    setData(res?.data || []);
   });
 
   const media = { '< 400': 'small' };
 
   useEffect(() => {
     fetchData();
-  }, [tweetData, activeDAO]);
+  }, [activeDAO]);
 
   return (
     <Block media={media} className={styles.root}>
@@ -53,15 +59,14 @@ const Twitter: React.FC = () => {
           skeleton={<BlockTwitterSkeleton />}
         >
           {data.length > 0 ? (
-            <ul className={styles.list}>{data.length>0 && data?.map(BlockTwitterItem)}</ul>
+            <ul className={styles.list}>
+              {data.length > 0 && data?.map(BlockTwitterItem)}
+            </ul>
           ) : (
             <div className={styles.preview}>
               <h2 className={styles.previewTitle}>Twitter</h2>
-              <button
-                className={styles.previewConnectBtn}
-                onClick={connectTwitterPopup.open}
-              >
-                <span>Connect Twitter</span>
+              <button className={styles.previewConnectBtn} onClick={addTweetPopup.open}>
+                <span>Add Tweet</span>
               </button>
               <TwitterPreview className={styles.previewPreview} />
             </div>

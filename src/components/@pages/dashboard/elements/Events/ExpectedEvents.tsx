@@ -1,27 +1,36 @@
 import { useEffect, useState } from 'react';
-import ExpectedEventsSkeleton from './ExpectedEventsSkeleton';
-import axios from 'axios';
+import { selectActiveDao } from 'store/features/common/slice';
 import usePopup from 'hooks/usePopup';
 import useRequest from 'hooks/useRequest';
+import { useTypedSelector } from 'hooks/useStore';
 import EventPopup from 'components/@popups/EventPopup/EventPopup';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
+import { gcalGetEvents } from 'utils/calendar/googleCal';
 import ExpectedEventsItem from './ExpectedEventsItem';
+import ExpectedEventsSkeleton from './ExpectedEventsSkeleton';
 import '../../styles/ExpectedEvents.scss';
 
 const ExpectedEvents: React.FC = () => {
   const eventPopup = usePopup();
+  const activeDAO = useTypedSelector(selectActiveDao);
   const [data, setData] = useState<any[]>([]);
   const [fetchData, loading] = useRequest(async function () {
-    const { data } = await axios.get<any[]>('/mockup/expected-events.json');
-    setData(data);
+    gcalGetEvents(
+      activeDAO,
+      new Date().toISOString(),
+      new Date(new Date().setDate(new Date().getDate() + 5)).toISOString()
+    ).then((res) => {
+      !!res && setData(res.items);
+      console.log(res.items);
+    });
   });
 
   const media = { '< 400': 'small' };
 
   useEffect(() => {
     fetchData();
-  }, []);
+  }, [activeDAO]);
 
   return (
     <Block media={media} className="expected-events">
@@ -36,11 +45,11 @@ const ExpectedEvents: React.FC = () => {
           loading={loading}
           skeleton={<ExpectedEventsSkeleton />}
         >
-          {data.map((item) => (
-            <ExpectedEventsItem {...item} key={item.idx} />
+          {data?.slice(0, 5).map((item) => (
+            <ExpectedEventsItem {...item} key={item.id} />
           ))}
         </Skeleton>
-        <EventPopup active={eventPopup.active} onClose={eventPopup.close} />
+        <EventPopup active={eventPopup.active} onClose={eventPopup.close} data={data} />
       </Block.Scrollable>
     </Block>
   );

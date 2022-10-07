@@ -63,12 +63,16 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
       )}
       <Block.Scrollable>
         <Skeleton loading={loading} skeleton={<ReviewsSkeleton />}>
-          {data.length > 0 && false ? (
+          {data.length > 0 ? (
             <div className={styles.main}>
+              <button className={styles.reviewsPreviewBtn} onClick={reviewAdd.open}>
+                <FavoriteIcon />
+                <span>Post a Review</span>
+              </button>
               <h4 className={styles.suptitle}>Overall rating</h4>
               <div className={styles.info}>
-                <span className={styles.infoAverage}>{totalRatings}</span>
-                <Rating className={styles.infoRating} rate={totalRatings / 5} />
+                <span className={styles.infoAverage}>{totalRatings / data.length}</span>
+                <Rating className={styles.infoRating} rate={totalRatings / data.length} />
                 <span className={styles.infoVotes}>{data?.length} Votes</span>
               </div>
               <ul className={styles.list}>{data?.slice(0, 2).map(ReviewsItem)}</ul>

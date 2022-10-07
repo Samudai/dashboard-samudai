@@ -77,7 +77,7 @@ const SidebarDao: React.FC = () => {
           })
         );
       });
-  }, [activeDAO.id, dispatch]);
+  }, [activeDAO.id, dispatch, member_id]);
 
   const handleToggleSelect = () => {
     setActiveSelect(!activeSelect);

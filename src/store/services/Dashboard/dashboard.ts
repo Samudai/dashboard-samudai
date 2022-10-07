@@ -80,6 +80,7 @@ export const dashboardApi = createApi({
 
 export const {
   useGetTweetQuery,
+  useLazyGetTweetQuery,
   useAddTweetMutation,
   useLazyGetDefaultProviderQuery,
   useAddBlogMutation,
