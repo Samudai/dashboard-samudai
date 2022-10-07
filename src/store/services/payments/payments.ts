@@ -1,4 +1,5 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import store from 'store/store';
 import {
   IChainListResponse,
   addPaymentsRequest,
@@ -27,6 +28,7 @@ export const paymentsApi = createApi({
     prepareHeaders: (headers, { getState }) => {
       if (!!jwt) {
         headers.set('authorization', `Bearer ${jwt}`);
+        headers.set('daoId', store.getState().commonReducer.activeDao);
       }
       return headers;
     },

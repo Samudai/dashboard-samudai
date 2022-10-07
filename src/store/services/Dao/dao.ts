@@ -1,4 +1,5 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import store from 'store/store';
 import { getDaoResponse } from './model';
 
 require('dotenv').config();
@@ -11,6 +12,7 @@ export const daoApi = createApi({
     prepareHeaders: (headers, { getState }) => {
       if (!!jwt) {
         headers.set('authorization', `Bearer ${jwt}`);
+        headers.set('daoId', store.getState().commonReducer.activeDao);
       }
       return headers;
     },

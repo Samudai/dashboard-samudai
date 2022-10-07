@@ -4,6 +4,7 @@ import UserExtra from './elements/UserExtra';
 import UserInfo from './elements/UserInfo';
 import UserSettings from './elements/UserSettings';
 import { changeProfilePicture } from 'store/features/common/slice';
+import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
 import { getMemberByIdResponse } from 'store/services/userProfile/model';
 import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch } from 'hooks/useStore';
@@ -15,6 +16,7 @@ const UserProfile: React.FC = () => {
   const [userData, setUserData] = useState<getMemberByIdResponse>(
     {} as getMemberByIdResponse
   );
+  const [totalDaos, setTotalDaos] = useState<number>(0);
   useEffect(() => {
     const localData = localStorage.getItem('signUp');
     const parsedData = JSON.parse(localData!);
@@ -39,6 +41,27 @@ const UserProfile: React.FC = () => {
         console.error(err);
       });
   }, []);
+
+  const [getDao] = useLazyGetDaoQuery();
+  const fetchDao = async () => {
+    const localData = localStorage.getItem('signUp');
+    const parsedData = !!localData && JSON.parse(localData);
+    const member_id = !!parsedData && parsedData.member_id;
+    if (!!member_id) {
+      try {
+        const response = await getDao(member_id).unwrap();
+        console.log('response:', response);
+        const dao = response?.data?.length;
+        setTotalDaos(dao! || 0);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+  };
+  useEffect(() => {
+    fetchDao();
+  }, []);
+
   return (
     <div className="user-profile">
       <div className="user-profile__wrapper">
@@ -47,6 +70,11 @@ const UserProfile: React.FC = () => {
         </div>
         <div className="user-profile__controls">
           <UserControls call feed />
+        </div>
+        <div style={{ color: 'white' }}>
+          <div>Connections {'0'}</div>
+          <div>Clans {'0'}</div>
+          <div>DAO {totalDaos}</div>
         </div>
         <div className="user-profile__extra">
           <UserExtra userData={userData} />

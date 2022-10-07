@@ -203,9 +203,6 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
             title="Connect Discord Bots"
             disabled={!skip}
             onClick={() => {
-              // const localData = localStorage.getItem('signUp');
-              // let storedData = { ...JSON.parse(localData!), bots: true };
-              // localStorage.setItem('signUp', JSON.stringify(storedData));
               window.open(process.env.REACT_APP_DISCORD_BOT, '_blank');
               setSkip(false);
               handleBot();

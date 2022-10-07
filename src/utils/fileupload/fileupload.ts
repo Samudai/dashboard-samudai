@@ -4,6 +4,10 @@ import axios from 'axios';
 import { FileUploadType } from 'utils/types/FileUpload';
 import { makeStorage } from './web3storage';
 
+const headers = {
+  authorization: 'Bearer ' + localStorage.getItem('jwt'),
+};
+
 export const uploadFile = async (
   file: File,
   fileUploadType: FileUploadType,
@@ -28,7 +32,8 @@ export const uploadFile = async (
         `${process.env.REACT_APP_GATEWAY}api/file/upload/project`,
         {
           projectFile,
-        }
+        },
+        { headers }
       );
       if (fileUploadResult.status === 200) {
         projectFile.project_file_id = fileUploadResult.data.data.project_file_id;
@@ -47,7 +52,8 @@ export const uploadFile = async (
         `${process.env.REACT_APP_GATEWAY}api/file/upload/task`,
         {
           taskFile,
-        }
+        },
+        { headers }
       );
       if (fileUploadResult.status === 200) {
         taskFile.task_file_id = fileUploadResult.data.data.task_file_id;

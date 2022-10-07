@@ -210,6 +210,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
         const auth: Auth = await parcelSign(providerEth!);
         const headers = {
           authorization: 'Bearer ' + localStorage.getItem('jwt'),
+          daoId: activeDao,
         };
 
         const res = await axios.post(

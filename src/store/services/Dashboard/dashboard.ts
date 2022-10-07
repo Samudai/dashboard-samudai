@@ -1,4 +1,5 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import store from 'store/store';
 import {
   addReviewRequest,
   dashboardIdResponse,
@@ -18,6 +19,7 @@ export const dashboardApi = createApi({
     prepareHeaders: (headers, { getState }) => {
       if (!!jwt) {
         headers.set('authorization', `Bearer ${jwt}`);
+        headers.set('daoId', store.getState().commonReducer.activeDao);
       }
       return headers;
     },

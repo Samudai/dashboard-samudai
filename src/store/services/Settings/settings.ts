@@ -5,9 +5,6 @@ import { createAccessRequest, getAccessResponse, getRolesResponse } from './mode
 require('dotenv').config();
 const jwt = localStorage.getItem('jwt');
 
-// const state = store.getState();
-// const daoId = state.commonReducer.activeDao;
-
 export const settingsApi = createApi({
   reducerPath: 'settingsApi',
   baseQuery: fetchBaseQuery({

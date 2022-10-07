@@ -5,6 +5,9 @@ import { changeGcal } from 'store/features/common/slice';
 import store from 'store/store';
 
 require('dotenv').config();
+const headers = {
+  authorization: 'Bearer ' + localStorage.getItem('jwt'),
+};
 
 export const gcalInit = async (memberId: string) => {
   try {
@@ -26,14 +29,17 @@ export const gcalInit = async (memberId: string) => {
           client_id: process.env.REACT_APP_GOOGLE_CLIENT_ID,
           scope: SCOPES,
         })
-        .then((res: any) => {
-          console.log('Auth success');
-          localStorage.setItem('googleToken', res.access_token);
-          axios.post(`${process.env.REACT_APP_GATEWAY}api/plugin/gcal/auth`, {
-            member_id: memberId,
-            access_token: res.access_token,
-          });
-        })
+        .then(
+          (res: any) => {
+            console.log('Auth success');
+            localStorage.setItem('googleToken', res.access_token);
+            axios.post(`${process.env.REACT_APP_GATEWAY}api/plugin/gcal/auth`, {
+              member_id: memberId,
+              access_token: res.access_token,
+            });
+          },
+          { headers }
+        )
         .then((result: any) => {
           console.log(result);
           store.dispatch(changeGcal({ gcal: true }));
