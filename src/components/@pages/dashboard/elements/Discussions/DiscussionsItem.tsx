@@ -40,7 +40,7 @@ const DiscussionsItem: React.FC<any> = ({ room, messages = [] }) => {
         </button>
         <div className="dao-discussions-item__messages" ref={contentRef}>
           <ul className="dao-discussions-item__messages-list">
-            {messages.map(DiscussionsMessage)}
+            {messages.length > 0 && messages?.map(DiscussionsMessage)}
           </ul>
         </div>
       </div>

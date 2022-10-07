@@ -50,7 +50,7 @@ const SidebarDao: React.FC = () => {
   };
   useEffect(() => {
     fetchDao();
-  }, [activeDAO.id, member_id]);
+  }, [activeDAO.id]);
 
   useEffect(() => {
     dispatch(
@@ -71,7 +71,7 @@ const SidebarDao: React.FC = () => {
           })
         );
       });
-  }, [activeDAO.id, dispatch, member_id]);
+  }, [activeDAO.id, dispatch]);
 
   const handleToggleSelect = () => {
     setActiveSelect(!activeSelect);

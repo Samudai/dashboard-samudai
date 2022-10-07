@@ -31,7 +31,7 @@ const Transactions: React.FC = () => {
         const gnosis = new GnosisFetch(res?.data?.address!, res?.data?.chain_id!);
         const bal = await gnosis.getRecentTransactions();
         // console.log(bal);
-        setData([...bal.results.slice(0, 5)]);
+        bal?.results && setData([...bal?.results?.slice(0, 5)]);
         setLoading(false);
       } catch (err) {
         console.error(err);

@@ -1,8 +1,12 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { Outlet } from 'react-router-dom';
+import { Discussion, DiscussionEnums } from '@samudai_xyz/gateway-consumer-types/';
 import clsx from 'clsx';
 import { mockup_discussions } from 'root/mockup/dicussions';
+import { selectActiveDao } from 'store/features/common/slice';
+import { useGetDiscussionsMutation } from 'store/services/Discussion/discussion';
 import usePopup from 'hooks/usePopup';
+import { useTypedSelector } from 'hooks/useStore';
 import DiscussionsCreate from 'components/@popups/DiscussionsCreate/DiscussionsCreate';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Header from 'components/Header/Header';
@@ -13,16 +17,22 @@ import PlusIcon from 'ui/SVG/PlusIcon';
 import SettingsIcon from 'ui/SVG/SettingsIcon';
 import ChartIcons from 'ui/SVG/chart';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
-import { DiscussionType, IDiscussion } from 'utils/types/Discussions';
 import styles from 'styles/pages/discussions.module.scss';
 
 const Discussions: React.FC = () => {
-  const [items, setItems] = useState<IDiscussion[]>([]);
-  const [filter, setFilter] = useState<DiscussionType[]>(Object.values(DiscussionType));
+  const [discussions] = useGetDiscussionsMutation();
+  const activeDao = useTypedSelector(selectActiveDao);
+  const [items, setItems] = useState<Discussion[]>([]);
+  const [filter, setFilter] = useState<DiscussionEnums.DiscussionCategory[]>(
+    Object.values(DiscussionEnums.DiscussionCategory)
+  );
   const createPopup = usePopup();
   const [isActiveDropdown, setActiveDropdown] = useState(false);
 
-  const toggleFilter = (type: DiscussionType) => {
+  const [, updateState] = useState({});
+  const forceUpdate = useCallback(() => updateState({}), []);
+
+  const toggleFilter = (type: DiscussionEnums.DiscussionCategory) => {
     if (filter.includes(type)) {
       setFilter(filter.filter((t) => t !== type));
     } else {
@@ -32,12 +42,21 @@ const Discussions: React.FC = () => {
 
   useEffect(() => {
     if (!isActiveDropdown) {
-      setItems(mockup_discussions.filter((d) => filter.includes(d.type)));
+      const filteredItems = items.filter((item) => filter.includes(item.category));
+      setItems(filteredItems);
     }
   }, [isActiveDropdown, filter]);
 
+  const fetchDiscussions = async () => {
+    try {
+      const response = await discussions(activeDao).unwrap();
+      setItems(response.data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
   useEffect(() => {
-    setItems(mockup_discussions);
+    fetchDiscussions();
   }, []);
 
   return (
@@ -59,7 +78,7 @@ const Discussions: React.FC = () => {
               </div>
             }
           >
-            {Object.values(DiscussionType).map((type) => {
+            {Object.values(DiscussionEnums.DiscussionCategory).map((type) => {
               const active = filter.includes(type);
               return (
                 <SettingsDropdown.Item

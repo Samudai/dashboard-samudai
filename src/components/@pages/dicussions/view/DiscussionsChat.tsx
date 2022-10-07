@@ -1,37 +1,62 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useOutletContext, useParams } from 'react-router-dom';
 import DiscussionsList from '../elements/DicussionsList';
 import DiscussionsItem from '../elements/DiscussionItem';
-import { IDiscussion } from 'utils/types/Discussions';
+import { Discussion, Message } from '@samudai_xyz/gateway-consumer-types';
+import clsx from 'clsx';
+import { mockup_messages } from 'root/mockup/messages';
+import { useLazyGetMessagesQuery } from 'store/services/Discussion/discussion';
 import useInput from 'hooks/useInput';
 import Content from 'components/chat/elements/Content';
-import Hat from 'components/chat/elements/Hat';
-import Input from 'ui/@form/Input/Input';
-import Magnifier from 'ui/SVG/Magnifier';
-import styles from '../styles/DiscussionsChat.module.scss';
-import Settings from 'components/chat/elements/Settings';
-import BookIcon from 'ui/SVG/BookIcon';
-import clsx from 'clsx';
 import ControlPanel from 'components/chat/elements/ControlPanel';
-import Message from 'components/chat/elements/Message';
+import Hat from 'components/chat/elements/Hat';
+import MessageComp from 'components/chat/elements/Message';
+import Settings from 'components/chat/elements/Settings';
 import Workspace from 'components/chat/elements/Workspace';
-import { mockup_messages } from 'root/mockup/messages';
-import { useRef, useEffect } from 'react';
+import Input from 'ui/@form/Input/Input';
+import BookIcon from 'ui/SVG/BookIcon';
+import Magnifier from 'ui/SVG/Magnifier';
+import { IDiscussion } from 'utils/types/Discussions';
+import styles from '../styles/DiscussionsChat.module.scss';
 
 interface DiscussionsChatProps {}
 
 const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
   const [search, setSearch] = useInput('');
-  const [text, setText] = useInput<HTMLTextAreaElement>('');
+  const [text, setText, _, clearText] = useInput<HTMLTextAreaElement>('');
   const listRef = useRef<HTMLUListElement>(null);
-  const items = useOutletContext<IDiscussion[]>();
+  const items = useOutletContext<Discussion[]>();
+  const [message, setMessage] = useState<Message[]>([]);
   const { id } = useParams();
+  const [fetchMessages, { isSuccess }] = useLazyGetMessagesQuery();
 
   useEffect(() => {
     const list = listRef.current;
     if (list) {
       list.scrollTop = list.scrollHeight;
     }
-  }, []);
+  }, [items.length]);
+
+  const fetch = useCallback(async () => {
+    fetchMessages(id!)
+      .unwrap()
+      .then((res) => {
+        console.log('hhhhhhhhhhhhhhhhhhh');
+        isSuccess && setMessage(res.data);
+        console.log(message);
+      })
+      .then(() => {})
+      .catch((err) => {
+        console.error(err);
+      });
+  }, [fetchMessages, id, isSuccess, message]);
+
+  useEffect(() => {
+    console.log('check');
+    fetch();
+  }, [id, fetch]);
+
+  const title = items?.find((val) => val.discussion_id === id)?.topic;
 
   return (
     <div className={styles.root}>
@@ -45,26 +70,29 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
         />
         <DiscussionsList className={styles.list}>
           {items.map((item) => (
-            <DiscussionsItem data={item} key={item.id} active={item.id === id} minimum />
+            <DiscussionsItem
+              data={item}
+              key={item.discussion_id}
+              active={item.discussion_id === id}
+              minimum
+            />
           ))}
         </DiscussionsList>
       </div>
+
       <div className={styles.right}>
         <Content className={styles.chat}>
           <Hat className={styles.hat}>
             <div className={styles.hatInfo}>
               <BookIcon className={styles.hatIcon} />
-              <p className={styles.hatName}>Fitness app Project</p>
+              <p className={styles.hatName}>{title}</p>
             </div>
             <Settings>
               <Settings.Item
                 icon="/img/icons/off-notifications.svg"
                 title="Turn off notifications"
               />
-              <Settings.Item
-                icon="/img/icons/change-colors.svg"
-                title="Change colors"
-              />
+              <Settings.Item icon="/img/icons/change-colors.svg" title="Change colors" />
               <Settings.Item
                 icon="/img/icons/view-attachments.svg"
                 title="View Attachments"
@@ -75,19 +103,25 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
               />
             </Settings>
           </Hat>
-            <Workspace className={styles.workspace}>
-              <ul className={clsx(styles.messages, 'orange-scrollbar')} ref={listRef}>
-                {mockup_messages.map((message, id, arr) => (
-                  <Message
-                    showAvatar
-                    key={message.id}
-                    me={message.id === '2'}
-                    data={message}
-                  />
-                ))}
-              </ul>
-              <ControlPanel className={styles.panel} value={text} onChange={setText} />
-            </Workspace>
+          <Workspace className={styles.workspace}>
+            <ul className={clsx(styles.messages, 'orange-scrollbar')}>
+              {message.map((message, id, arr) => (
+                <MessageComp
+                  showAvatar
+                  key={id}
+                  me={message.message_id === '1'}
+                  data={message}
+                />
+              ))}
+            </ul>
+            <ControlPanel
+              className={styles.panel}
+              value={text}
+              onChange={setText}
+              clear={clearText}
+              fetch={fetch}
+            />
+          </Workspace>
         </Content>
       </div>
     </div>

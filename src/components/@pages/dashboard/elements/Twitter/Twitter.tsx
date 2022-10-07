@@ -29,7 +29,7 @@ const Twitter: React.FC = () => {
 
   useEffect(() => {
     fetchData();
-  }, [tweetData]);
+  }, [tweetData, activeDAO]);
 
   return (
     <Block media={media} className={styles.root}>

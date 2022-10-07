@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { JobFilter as FilterType, JobRole } from 'utils/types/Jobs';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import RangeInput from 'ui/@form/RangeInput/RangeInput';
 import { beautifySum } from 'utils/format';
+import { JobFilter as FilterType, JobRole } from 'utils/types/Jobs';
 import { toggleArrayItem } from 'utils/use';
 import styles from '../styles/JobFilter.module.scss';
 
@@ -31,7 +31,7 @@ const JobFilter: React.FC<JobFilterProps> = ({ data, setData, active, clearFilte
   const handleClear = () => {
     cleared.current = true;
     clearFilter();
-  }
+  };
 
   const handleCHangeRole = (role: string) => {
     setFilter({ ...filter, all: false, role: toggleArrayItem(filter.role, role) });

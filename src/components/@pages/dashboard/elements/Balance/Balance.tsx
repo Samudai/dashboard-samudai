@@ -30,9 +30,11 @@ const Balance: React.FC = (props = {}) => {
       const bal = await gnosis.getSafeBalance();
       const balance = bal as GnosisTypes.SafeBalanceUsdResponse[];
 
-      setData(ethers.utils.formatEther(balance[0].balance).toString().slice(0, 6));
-      setToken(balance[0]?.token?.symbol || 'ETH');
-      setFiatBalance(balance[0].fiatBalance);
+      if (balance[0] && balance[0].balance && balance[0].fiatBalance) {
+        setData(ethers.utils.formatEther(balance[0].balance).toString().slice(0, 6));
+        setToken(balance[0]?.token?.symbol || 'ETH');
+        setFiatBalance(balance[0].fiatBalance);
+      }
       console.log('bal:');
     };
     fun();

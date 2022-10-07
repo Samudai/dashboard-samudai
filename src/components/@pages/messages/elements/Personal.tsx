@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import clsx from 'clsx';
 import useInput from 'hooks/useInput';
+import ColorPalette from 'components/chat/elements/ColorPalette';
 import { HatAvatar, HatTitle } from 'components/chat/elements/Components';
 import Content from 'components/chat/elements/Content';
 import ControlPanel from 'components/chat/elements/ControlPanel';
@@ -13,7 +14,6 @@ import Workspace from 'components/chat/elements/Workspace';
 import { data as messagesData } from '../temp_data';
 import Attachments from './Attachments';
 import styles from '../styles/Personal.module.scss';
-import ColorPalette from 'components/chat/elements/ColorPalette';
 
 const data = [
   {
@@ -133,14 +133,14 @@ const Personal: React.FC = (props) => {
             </Hat>
             <Workspace className={styles.workspace}>
               <ul className={clsx(styles.messages, 'orange-scrollbar')} ref={listRef}>
-                {messagesData.map((message, id, arr) => (
+                {/* {messagesData.map((message, id, arr) => (
                   <Message
                     showAvatar
                     key={message.id}
                     me={message.id === '2'}
                     data={message}
                   />
-                ))}
+                ))} */}
               </ul>
               <ControlPanel className={styles.panel} value={value} onChange={setValue} />
             </Workspace>

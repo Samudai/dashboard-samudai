@@ -1,5 +1,10 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { creatDiscussionRequest, getDiscussionResponse } from './model';
+import {
+  creatDiscussionRequest,
+  createMessageReq,
+  getDiscussionResponse,
+  getMessageResponse,
+} from './model';
 
 require('dotenv').config();
 const jwt = localStorage.getItem('jwt');
@@ -15,12 +20,21 @@ export const discussionApi = createApi({
       return headers;
     },
   }),
-  tagTypes: ['discussion'],
+  tagTypes: ['discussion', 'message'],
   endpoints: (builder) => ({
-    // getDiscussions: builder.query<any, string>({
-    //   query: (id) => `/api/discussion/getall/${id}`,
-    //   providesTags: ['discussion'],
-    // }),
+    getMessages: builder.query<getMessageResponse, string>({
+      query: (id) => `/api/discussion/message/${id}`,
+      providesTags: ['message', 'discussion'],
+    }),
+    createMessage: builder.mutation<any, createMessageReq>({
+      query: (body) => ({
+        url: `/api/discussion/message/create`,
+        method: 'POST',
+        body,
+        // headers: { daoId: daoId },
+      }),
+      invalidatesTags: ['message', 'discussion'],
+    }),
     getDiscussions: builder.mutation<getDiscussionResponse, string>({
       query: (id) => ({
         url: `/api/discussion/getall/${id}`,
@@ -41,4 +55,9 @@ export const discussionApi = createApi({
   }),
 });
 
-export const { useCreateDiscussionMutation, useGetDiscussionsMutation } = discussionApi;
+export const {
+  useCreateDiscussionMutation,
+  useGetDiscussionsMutation,
+  useLazyGetMessagesQuery,
+  useCreateMessageMutation,
+} = discussionApi;

@@ -9,9 +9,9 @@ import Message from 'components/chat/elements/Message';
 import Settings from 'components/chat/elements/Settings';
 import Sidebar from 'components/chat/elements/Sidebar';
 import Workspace from 'components/chat/elements/Workspace';
+import InformationIcon from 'ui/SVG/InformationIcon';
 import { data as messagesData } from '../temp_data';
 import styles from '../styles/Clans.module.scss';
-import InformationIcon from 'ui/SVG/InformationIcon';
 
 interface ClansProps {}
 
@@ -79,8 +79,8 @@ const Clans: React.FC<ClansProps> = (props) => {
             members="11 members"
           />
           <div className={styles.hatRight}>
-            <HatButton 
-              text='Clan info'
+            <HatButton
+              text="Clan info"
               icon={<InformationIcon />}
               className={styles.hatInfoBtn}
             />
@@ -104,14 +104,14 @@ const Clans: React.FC<ClansProps> = (props) => {
         </Hat>
         <Workspace>
           <ul className={clsx(styles.messages, 'orange-scrollbar')} ref={listRef}>
-            {messagesData.map((message, id, arr) => (
+            {/* {messagesData.map((message, id, arr) => (
               <Message
                 showAvatar
                 key={message.id}
                 me={message.id === '2'}
                 data={message}
               />
-            ))}
+            ))} */}
           </ul>
           <ControlPanel className={styles.panel} value={value} onChange={setValue} />
         </Workspace>

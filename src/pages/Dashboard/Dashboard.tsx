@@ -26,21 +26,22 @@ const Dao = () => {
   const [fetchDashboard, setFetchDashboard] = useState<boolean>(false);
 
   useEffect(() => {
-    getDashboard(activeDao)
-      .unwrap()
-      .then((res) => {
-        dispatch(
-          updateLayoutView({
-            viewId: 1,
-            widgets: res.data?.dashboards[0].widgets || [],
-          })
-        );
-        setFetchDashboard(true);
-      })
-      .catch((err) => {
-        console.log(err);
-      });
-  }, []);
+    activeDao &&
+      getDashboard(activeDao)
+        .unwrap()
+        .then((res) => {
+          dispatch(
+            updateLayoutView({
+              viewId: 1,
+              widgets: res.data?.dashboards?.[0]?.widgets || widgets,
+            })
+          );
+          setFetchDashboard(true);
+        })
+        .catch((err) => {
+          console.log(err);
+        });
+  }, [activeDao]);
 
   useEffect(() => {
     fetchDashboard &&

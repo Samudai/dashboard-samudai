@@ -44,16 +44,6 @@ const DiscussionsCreate: React.FC<DiscussionsCreateProps> = ({ onClose }) => {
   };
 
   const handleSubmit = () => {
-    console.log({
-      discussion: {
-        dao_id: activeDao,
-        topic,
-        description,
-        created_by: member_id,
-        category: associated,
-        closed: false,
-      },
-    });
     try {
       createDiscussion({
         discussion: {

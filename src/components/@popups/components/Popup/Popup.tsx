@@ -14,7 +14,7 @@ const Popup: React.FC<PopupProps> = ({
   className,
   children,
   header: Header,
-  onClose
+  onClose,
 }) => {
   const ref = useRef<HTMLDivElement>(null);
 

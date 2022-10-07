@@ -32,8 +32,10 @@ const Tokens: React.FC = () => {
         const bal = await gnosis.getSafeBalance();
         console.log(bal);
         const balance = bal as GnosisTypes.SafeBalanceUsdResponse[];
-        setData([{ 1: 'token', 2: 'Price', 3: 'Balance', title: true }, ...balance]);
-        setLoading(false);
+        if (!!bal) {
+          setData([{ 1: 'token', 2: 'Price', 3: 'Balance', title: true }, ...balance]);
+          setLoading(false);
+        }
       } catch (err) {
         console.error(err);
       }

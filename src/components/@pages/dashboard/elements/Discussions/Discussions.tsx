@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Discussion } from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import routes from 'root/router/routes';
 import { selectActiveDao } from 'store/features/common/slice';
@@ -18,7 +19,7 @@ const Discussions: React.FC = () => {
   const [discussions] = useGetDiscussionsMutation();
 
   const navigate = useNavigate();
-  const [data, setData] = useState<DiscussionData[]>([]);
+  const [data, setData] = useState<Discussion[]>([]);
   const [fetchData, loading] = useRequest(async function () {
     try {
       const response = await discussions(activeDao).unwrap();
@@ -34,7 +35,7 @@ const Discussions: React.FC = () => {
 
   useEffect(() => {
     fetchData();
-  }, []);
+  }, [activeDao]);
 
   return (
     <Block className="dao-discussions">

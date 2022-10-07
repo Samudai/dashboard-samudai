@@ -1,3 +1,4 @@
+import { Message } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
 import { IMessage } from 'utils/types/Chat';
@@ -5,53 +6,59 @@ import styles from '../styles/Message.module.scss';
 
 interface MessageProps {
   me: boolean;
-  data: IMessage;
+  data: Message;
   className?: string;
   showAvatar?: boolean;
   innerRef?: (node: HTMLLIElement) => void;
 }
 
-const Message: React.FC<MessageProps> = ({ me, data, className, showAvatar, innerRef }) => {
+const MessageComp: React.FC<MessageProps> = ({
+  me,
+  data,
+  className,
+  showAvatar,
+  innerRef,
+}) => {
   return (
-    <li ref={innerRef} className={clsx(styles.root, me && styles.rootMe, className)}>
+    <li className={clsx(styles.root, me && styles.rootMe, className)}>
       {showAvatar && !me && (
         <div className={styles.avatar}>
-          <img src={data.user.avatar} alt="avatar" className='img-cover' />
+          <img src={'/mockup/img/header-avatar.png'} alt="avatar" className="img-cover" />
+          <span style={{ color: 'white' }}>{data.sender_id.slice(0, 5)}</span>
         </div>
       )}
       <div className={styles.body}>
         <div className={styles.msg}>
           {/* Replies */}
-          {data.reply.map((msg) => (
+          {/* {data?.reply.map((msg) => (
             <div key={msg.id} className={styles.reply}>
               <p className={styles.replyName}>{msg.user.fullname}</p>
               <p className={styles.replyText}>
                 {msg.text !== '' ? msg.text : msg.attachments.length + 'file(s)'}
               </p>
             </div>
-          ))}
+          ))} */}
           {/* Text */}
-          <p className={styles.msgText}>{data.text}</p>
+          <p className={styles.msgText}>{data.content}</p>
           {/* Attachments */}
-          {data.attachments.length > 0 && (
-            <ul className={styles.attachments}>
-              {data.attachments.slice(0, 2).map((fl) => (
-                <li className={styles.attachmentsItem} key={fl.id}>
-                  <div className={styles.attachmentsItemContent}>
-                    <div className={styles.attachmentsItemImg}>
-                      <img src={fl.url} alt="file" />
-                    </div>
-                    <p className={styles.attachmentsItemName}>{fl.name}</p>
+
+          <ul className={styles.attachments}>
+            {!!data.attachment_link && (
+              <li className={styles.attachmentsItem} key={data.attachment_link}>
+                <div className={styles.attachmentsItemContent}>
+                  <div className={styles.attachmentsItemImg}>
+                    <img src={data.attachment_link} alt="file" />
                   </div>
-                </li>
-              ))}
-            </ul>
-          )}
+                  <p className={styles.attachmentsItemName}>{data.attachment_link}</p>
+                </div>
+              </li>
+            )}
+          </ul>
         </div>
         <div className={styles.foot}>
-          {me && (data.readed || true) && (
+          {/* {me && (data.readed || true) && (
             <img src="/img/icons/mark-read.svg" alt="read" className={styles.footMark} />
-          )}
+          )} */}
           <p className={styles.footTime}>{dayjs(data.created_at).format('HH:mm A')}</p>
         </div>
       </div>
@@ -59,4 +66,4 @@ const Message: React.FC<MessageProps> = ({ me, data, className, showAvatar, inne
   );
 };
 
-export default Message;
+export default MessageComp;
