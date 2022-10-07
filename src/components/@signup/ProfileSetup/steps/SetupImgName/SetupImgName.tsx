@@ -52,9 +52,11 @@ const SetupImgName: React.FC<SetupImgNameProps> = ({
     checkUserName(value)
       .unwrap()
       .then((res) => {
-        if (!res.data?.exist) setIsValid(true);
+        if (!res.data?.exist) {
+          setIsValid(true);
+          setState((prev) => ({ ...prev, name: value }));
+        }
       });
-    isValid && setState((prev) => ({ ...prev, nickname: value }));
   };
 
   return (
