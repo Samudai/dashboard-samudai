@@ -89,19 +89,20 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
     function checkUserData() {
       let localData = localStorage.getItem('signUp');
       let parsedData = JSON.parse(localData!);
-      setDiscordId(parsedData?.discord || '');
+      setDiscordId(parsedData?.discordId || '');
     }
     window.addEventListener('storage', checkUserData);
     return () => {
       window.removeEventListener('storage', checkUserData);
     };
   }, []);
+
   useEffect(() => {
     console.log('useEffect');
     let localData = localStorage.getItem('signUp');
     let parsedData = JSON.parse(localData!);
     setId(parsedData.account_type);
-    setDiscordId(parsedData?.discord || '');
+    // setDiscordId(parsedData?.discord || '');
     setMemberId(parsedData.member_id || '');
     console.log({ parsedData });
   }, []);

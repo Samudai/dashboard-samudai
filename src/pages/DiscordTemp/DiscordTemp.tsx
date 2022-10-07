@@ -39,7 +39,7 @@ function DiscordTemp() {
             .unwrap()
             .then((res) => {
               console.log(res);
-              localStorage.setItem('discord', 'true');
+              localStorage.setItem('discordId', 'true');
               window.opener = null;
               window.open('', '_self');
               window.close();
