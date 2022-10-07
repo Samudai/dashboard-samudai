@@ -50,7 +50,7 @@ const SidebarDao: React.FC = () => {
   };
   useEffect(() => {
     fetchDao();
-  }, [activeDAO.id]);
+  }, []);
 
   useEffect(() => {
     dispatch(

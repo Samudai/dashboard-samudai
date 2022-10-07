@@ -5,7 +5,12 @@ import { Siwe } from '@samudai_xyz/web3-sdk';
 import axios from 'axios';
 import { ethers } from 'ethers';
 import Web3Modal from 'web3modal';
-import { changeAccount, changeJwt, changeProvider } from 'store/features/common/slice';
+import {
+  changeAccount,
+  changeActiveDao,
+  changeJwt,
+  changeProvider,
+} from 'store/features/common/slice';
 import store from 'store/store';
 
 require('dotenv').config();
@@ -27,6 +32,7 @@ const ConnectWalletComp: React.FC = () => {
       const localData = localStorage.getItem('signUp');
       const parsedData = JSON.parse(localData!);
       const discord = parsedData.discord;
+      const activeDAO = store.getState().commonReducer.activeDao;
       axios
         .post(`${process.env.REACT_APP_GATEWAY}api/member/login`, {
           walletAddress: account,
@@ -46,6 +52,7 @@ const ConnectWalletComp: React.FC = () => {
               discord: discord,
             })
           );
+          store.dispatch(changeActiveDao({ activeDao: activeDAO }));
           store.dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
           localStorage.setItem('jwt', `${res?.data?.jwt}`);
           console.log('member does not exist', res?.data?.member?.member_id);
