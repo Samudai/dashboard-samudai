@@ -30,6 +30,5 @@
       "root/*": ["./*"]
     }
   },
-  "exclude": ["./src/components/@deprecated"],
   "extends": "./tsconfig.paths.json"
 }

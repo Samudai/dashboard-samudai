@@ -1,0 +1,141 @@
+.root {
+
+  + .root {
+    margin-top: 48px;
+  }
+}
+/* Head */
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.headTitle {
+  display: flex;
+  align-items: center;
+
+  span {
+    font: $font16;
+    color: $clr-gray-dark;
+  }
+}
+.headRemoveBtn {
+  margin-left: 4px;
+  width: 10px;
+}
+.headAddItem {
+  margin-left: 15px;
+  display: flex;
+  align-items: center;
+
+  svg {
+    width: 14px;
+    flex-shrink: 0;
+    [data-stroke] {
+      stroke: $clr-orange;
+    }
+  }
+  span {
+    margin-left: 8px;
+    font: 600 14px/1 $lato;
+    color: $clr-orange;
+  }
+}
+/* Question */
+.question {
+  margin-top: 14px;
+}
+
+.questionIndex {
+  font: $font16;
+  color: $clr-green;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Answers */
+.selectTypeSubtitle {
+  margin-top: 24px;
+  font: $font16;
+  color: $clr-gray-dark;
+}
+.type {
+  margin-top: 14px;
+}
+.typeName {
+  font: $fontMedium;
+  color: $clr-white;
+}
+.inputText {
+  margin-top: 16px;
+}
+.select {
+  margin-top: 24px;
+}
+.selectOption {
+  display: flex;
+  align-items: center;
+
+  + .selectOption {
+    margin-top: 16px;
+  }
+}
+.selectRadio {}
+.selectCheckbox {
+  width: 20px;
+  height: 20px;
+}
+.selectName {
+  margin-left: 8px;
+  font: $fontMedium;
+  color: $clr-white;
+}
+.selectRemoveBtn {
+  width: 10px;
+  margin-left: 8px;
+}
+.addOptionsBtn {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+
+  svg {
+    width: 14px;
+    flex-shrink: 0;
+
+    [data-stroke] {
+      stroke: $clr-orange;
+    }
+  }
+
+  span {
+    margin-left: 8px;
+    font: 600 14px/1 $lato;
+    color: $clr-orange;
+  }
+}
+.attachment {
+  margin-top: 24px;
+}
+.attachmentBtn {
+  display: flex;
+  align-items: center;
+
+  svg {
+    width: 18px;
+    flex-shrink: 0;
+
+    [data-fill] {
+      fill: $clr-orange;
+    }
+  }
+
+  span {
+    margin-left: 12px;
+    font: $font16;
+    color: $clr-orange;
+  }
+}
