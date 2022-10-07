@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import DaoView from '../DaoViewBtn/DaoViewBtn';
 import routes from 'root/router/routes';
+import { selectActiveDaoName } from 'store/features/common/slice';
 import { selectDaoViewActive, togglePrivateView } from 'store/features/dao/slice';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
@@ -20,6 +21,7 @@ const DaoHead: React.FC = () => {
   const disscussion = usePopup();
 
   const { id, is_private } = useTypedSelector(selectDaoViewActive);
+  const activeDaoName = useTypedSelector(selectActiveDaoName);
   const dispatch = useTypedDispatch();
 
   const onTogglePrivate = () => {
@@ -27,7 +29,10 @@ const DaoHead: React.FC = () => {
   };
 
   return (
-    <RouteHeader className="page-dao__header" title="DAO1 Activity Dashboard">
+    <RouteHeader
+      className="page-dao__header"
+      title={`${activeDaoName} Activity Dashboard`}
+    >
       {/* <div className="page-dao__header-center">
         <DaoView />
         <div className="page-dao-view__switch" onClick={onTogglePrivate}>

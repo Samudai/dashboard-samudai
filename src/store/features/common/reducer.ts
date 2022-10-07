@@ -9,6 +9,12 @@ const reducers = {
   ) => {
     state.activeDao = payload.activeDao;
   },
+  changeActiveDaoName: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ activeDaoName: string }>
+  ) => {
+    state.activeDaoName = payload.activeDaoName;
+  },
   changeProvider: (
     state: CommonSliceState,
     { payload }: PayloadAction<{ provider: ethers.providers.Web3Provider }>

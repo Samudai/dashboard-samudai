@@ -1,4 +1,4 @@
-import { memo, useEffect } from 'react';
+import { memo, useEffect, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import clsx from 'clsx';
 import routes from 'root/router/routes';
@@ -18,6 +18,7 @@ interface HeaderProps {
 
 const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
   const [fetchUserProfile] = useGetMemberByIdMutation();
+  const [userName, setUserName] = useState<string>('');
   const dispatch = useTypedDispatch();
 
   useEffect(() => {
@@ -32,6 +33,7 @@ const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
     })
       .unwrap()
       .then((res) => {
+        setUserName(res.data?.member?.name || '');
         dispatch(
           changeProfilePicture({
             profilePicture: res.data?.member?.profile_picture || '',
@@ -49,7 +51,7 @@ const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
       <div className={`container ${styles.container}`} data-role="header-container">
         <h2 className={styles.hello}>
           {hello
-            ? `Welcome, ${user ? user.fullname.split(' ')[0] : 'Guest'} 👋`
+            ? `Welcome, ${userName} 👋`
             : typeof title === 'function'
             ? title()
             : title}

@@ -2,6 +2,7 @@ import { ethers } from 'ethers';
 
 export interface CommonSliceState {
   activeDao: string;
+  activeDaoName: string;
   provider: ethers.providers.Web3Provider | null;
   account: string | null;
   jwt: string;
@@ -19,6 +20,7 @@ export interface CommonSliceState {
 
 export const initialState: CommonSliceState = {
   activeDao: '',
+  activeDaoName: '',
   provider: null,
   account: null,
   jwt: '',

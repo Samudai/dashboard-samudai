@@ -3,6 +3,7 @@ import clsx from 'clsx';
 import { DAOType, mockup_daos } from 'root/mockup/daos';
 import {
   changeActiveDao,
+  changeActiveDaoName,
   changeRoles,
   selectActiveDao,
 } from 'store/features/common/slice';
@@ -56,6 +57,11 @@ const SidebarDao: React.FC = () => {
     dispatch(
       changeActiveDao({
         activeDao: '' + activeDAO.id,
+      })
+    );
+    dispatch(
+      changeActiveDaoName({
+        activeDaoName: activeDAO.name,
       })
     );
     const localData = localStorage.getItem('signUp');

@@ -10,6 +10,8 @@ export const commonSlice = createSlice({
 });
 
 export const selectActiveDao = (state: RootState) => state.commonReducer.activeDao;
+export const selectActiveDaoName = (state: RootState) =>
+  state.commonReducer.activeDaoName;
 export const selectProvider = (state: RootState) => state.commonReducer.provider;
 export const selectAccount = (state: RootState) => state.commonReducer.account;
 export const selectJwt = (state: RootState) => state.commonReducer.jwt;
@@ -24,6 +26,7 @@ export const selectNotionProject = (state: RootState) =>
 
 export const {
   changeActiveDao,
+  changeActiveDaoName,
   changeProvider,
   changeAccount,
   changeJwt,
