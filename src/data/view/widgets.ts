@@ -16,6 +16,7 @@ import Reviews from 'components/@pages/dashboard/elements/Reviews/Reviews';
 import Tokens from 'components/@pages/dashboard/elements/Tokens/Tokens';
 import Transactions from 'components/@pages/dashboard/elements/Transactions/Transactions';
 import Twitter from 'components/@pages/dashboard/elements/Twitter/Twitter';
+import DealPipeline from 'components/@pages/dashboard/elements/DealPipeline/DealPipeline';
 import { WidgetList } from 'utils/types/DAO';
 
 interface WidgetComponent {
@@ -42,4 +43,5 @@ export const widgets: WidgetComponent[] = [
   { id: WidgetList.Portfolio, component: Portfolio },
   { id: WidgetList.Notifications, component: Notifications },
   { id: WidgetList.Discussions, component: Discussions },
+  { id: WidgetList.DealPipeline, component: DealPipeline }
 ];

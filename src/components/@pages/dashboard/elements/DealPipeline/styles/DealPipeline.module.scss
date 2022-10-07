@@ -1,0 +1,31 @@
+.root {
+  padding: 22px 35px 37px;
+}
+.applyBtn {
+  min-width: 106px;
+}
+.markIcon {
+  margin-right: 11px;
+  width: 16.5px;
+  height: 16.5px;
+  border-radius: 5px;
+  border: 2px solid $clr-black;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    width: 75%;
+    height: 75%;
+
+    [data-fill] {
+      stroke-width: 2px;
+      fill: $clr-black;
+      stroke: $clr-black;
+    }
+  }
+}
+.list {
+  margin-top: 24px;
+}
