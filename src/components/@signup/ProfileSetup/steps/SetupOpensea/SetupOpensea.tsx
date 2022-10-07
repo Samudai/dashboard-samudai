@@ -84,7 +84,7 @@ const SetupOpensea: React.FC<SetupOpenseaProps> = ({
       formData.append('file', '');
       formData.append('memberId', member_id);
       formData.append('typeOfProfilePicture', '1');
-      formData.append('nftProfileLink', state.img!);
+      formData.append('nftProfileLink', item);
       console.log('NFT', state.img as string);
       uploadProfilePic(formData)
         .unwrap()

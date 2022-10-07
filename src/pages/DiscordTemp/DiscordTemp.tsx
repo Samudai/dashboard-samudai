@@ -41,6 +41,7 @@ function DiscordTemp() {
               console.log(res);
               localStorage.setItem('discordId', 'true');
               localStorage.setItem('discord', 'true');
+              localStorage.setItem('signUp', JSON.stringify(storedData));
               window.opener = null;
               window.open('', '_self');
               window.close();

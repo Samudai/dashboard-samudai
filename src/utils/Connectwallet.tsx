@@ -24,6 +24,9 @@ const ConnectWalletComp: React.FC = () => {
       store.dispatch(changeProvider({ provider: provider }));
       store.dispatch(changeAccount({ account: account }));
       localStorage.getItem('did');
+      const localData = localStorage.getItem('signUp');
+      const parsedData = JSON.parse(localData!);
+      const discord = parsedData.discord;
       axios
         .post(`${process.env.REACT_APP_GATEWAY}api/member/login`, {
           walletAddress: account,
@@ -40,6 +43,7 @@ const ConnectWalletComp: React.FC = () => {
             JSON.stringify({
               walletAddress: account,
               member_id: res?.data?.member?.member_id || 'test',
+              discord: discord,
             })
           );
           store.dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
