@@ -41,7 +41,7 @@ const BlockTwitterItem: React.FC<tweet> = ({
         </header>
         <div className={styles.itemContent}>
           <p className={styles.itemText}>{text}</p>
-          {(links as any[]).map((link, i) => (
+          {(links ||[]).map((link, i) => (
             <a className={styles.itemLink} href={link} key={link}>
               {' '}
               {link}
@@ -54,7 +54,7 @@ const BlockTwitterItem: React.FC<tweet> = ({
             </span>
           ))} */}
         </div>
-        <p className={styles.itemDate}>{date.slice(0, 10)}</p>
+        <p className={styles.itemDate}>{!!date && date.slice(0, 10)}</p>
         <div className={styles.itemInfo}>
           <NavLink to="#" className={styles.itemInfoItem} data-role="comments">
             <CommentsIcon />

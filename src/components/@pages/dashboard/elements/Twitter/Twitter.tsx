@@ -33,7 +33,7 @@ const Twitter: React.FC = () => {
 
   return (
     <Block media={media} className={styles.root}>
-      {data.length > 0 && false && (
+      {data.length > 0 && (
         <Block.Header>
           <Block.Title>
             Twitter{' '}
@@ -53,7 +53,7 @@ const Twitter: React.FC = () => {
           skeleton={<BlockTwitterSkeleton />}
         >
           {data.length > 0 ? (
-            <ul className={styles.list}>{data?.map(BlockTwitterItem)}</ul>
+            <ul className={styles.list}>{data.length>0 && data?.map(BlockTwitterItem)}</ul>
           ) : (
             <div className={styles.preview}>
               <h2 className={styles.previewTitle}>Twitter</h2>
