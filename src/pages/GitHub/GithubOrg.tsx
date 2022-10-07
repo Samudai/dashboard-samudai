@@ -1,7 +1,8 @@
 import React, { useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { selectActiveDao } from 'store/features/common/slice';
+import { changeJwt, selectActiveDao } from 'store/features/common/slice';
 import { useGithubOrgMutation } from 'store/services/Login/login';
+import store from 'store/store';
 import { useTypedSelector } from 'hooks/useStore';
 
 const GithubOrg = () => {
@@ -26,6 +27,14 @@ const GithubOrg = () => {
       .then((res) => {
         console.log(res);
         localStorage.setItem('github', 'true');
+        const localData = localStorage.getItem('signUp');
+        let storedData = JSON.parse(localData!);
+        const jwt = localStorage.getItem('jwt');
+        store.dispatch(changeJwt({ jwt: jwt! }));
+        localStorage.setItem('discordId', 'true');
+        localStorage.setItem('discord', 'true');
+        localStorage.setItem('signUp', JSON.stringify(storedData));
+        localStorage.setItem('jwt', jwt!);
         window.opener = null;
         window.open('', '_self');
         window.close();

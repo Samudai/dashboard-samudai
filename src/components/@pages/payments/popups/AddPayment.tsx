@@ -147,35 +147,6 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
             });
         }
       }
-      // else if (provider.name === 'wallet') {
-      //   if (!!safeWalletData.chain_id) {
-      //     setCurrency({} as IPaymentCurrency);
-      //     setCurrencyList([] as IPaymentCurrency[]);
-      //     const auth: Auth = await parcelSign(providerEth!);
-      //     const payload = {
-      //       auth,
-      //       chainId: safeWalletData.chain_id,
-      //       safeAddress: safeWalletData.name,
-      //     };
-      //     getParcelBalance(payload)
-      //       .unwrap()
-      //       .then((res) => {
-      //         if (
-      //           (res?.data?.balances as GnosisTypes.SafeBalanceUsdResponse[]).length > 0
-      //         ) {
-      //           res.data?.balances.forEach((item: GnosisTypes.SafeBalanceUsdResponse) => {
-      //             currencyVal.push({
-      //               currency: !!item.token ? item.token.name : 'ETH',
-      //               balance: item.balance,
-      //               token_address: item.tokenAddress,
-      //             });
-      //           });
-      //           setCurrency(currencyVal[0]);
-      //           setCurrencyList(currencyVal);
-      //         }
-      //       });
-      //   }
-      // }
 
       if (value) setSdkValue(value);
     };

@@ -9,13 +9,15 @@ interface RatingProps {
 
 const Rating: React.FC<RatingProps> = ({ rate, className }) => {
   const countFilled = Math.max(0, Math.min(5, Math.floor(rate)));
-
   return (
     <div className={clsx('rating', className)}>
       {Array.from({ length: 5 })
         .map((_, idx) => idx + 1)
         .map((idx) => (
-          <Star key={idx} className={clsx('rating__star', { filled: countFilled >= idx })} />
+          <Star
+            key={idx}
+            className={clsx('rating__star', { filled: countFilled >= idx })}
+          />
         ))}
     </div>
   );

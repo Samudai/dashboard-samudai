@@ -145,7 +145,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
                 {!snapshot ? (
                   <ConnectList.Item
                     title="SnapShot"
-                    icon={<Notion />}
+                    icon={require('components/@signup/icons/Snapshot.jpeg')}
                     onClick={() => {
                       setSnapshot(true);
                     }}

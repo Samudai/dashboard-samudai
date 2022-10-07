@@ -7,6 +7,10 @@ import usePopup from 'hooks/usePopup';
 import useRequest from 'hooks/useRequest';
 import { useTypedSelector } from 'hooks/useStore';
 import ProposalsPopup from 'components/@pages/dashboard/popups/Proposal/ProposalsPopup';
+import ConnectSnapchat from 'components/@pages/settings/connects/ConnectSnapchat';
+import styles1 from 'components/@pages/settings/styles/IntegrationsConnectItem.module.scss';
+import Popup from 'components/@popups/components/Popup/Popup';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
 import Button from 'ui/@buttons/Button/Button';
@@ -14,12 +18,14 @@ import PlusIcon from 'ui/SVG/PlusIcon';
 import ProposalsItem from './ProposalsItem';
 import ProposalsSkeleton from './ProposalsSkeleton';
 import '../../styles/Proposals.scss';
+import styles from '../../styles/Reviews.module.scss';
 
 const Proposals: React.FC = () => {
   const proposalsPopup = usePopup();
   const [getDao] = useLazyGetDaoQuery();
   const activeDAO = useTypedSelector(selectActiveDao);
   const providerEth = useTypedSelector(selectProvider);
+  const connectSnapshot = usePopup();
 
   const [data, setData] = useState<any[]>([]);
   const [fetchData, loading] = useRequest(async function () {
@@ -62,7 +68,13 @@ const Proposals: React.FC = () => {
             loading={loading}
             skeleton={<ProposalsSkeleton />}
           >
-            {data.length > 0 ? data.slice(0, 5).map(ProposalsItem) : 'No Proposals'}
+            {data.length > 0 ? (
+              data.slice(0, 5).map(ProposalsItem)
+            ) : (
+              <button className={styles.reviewsPreviewBtn} onClick={connectSnapshot.open}>
+                <span>Connect Snapshot</span>
+              </button>
+            )}
           </Skeleton>
         </Block.Scrollable>
       </Block>
@@ -71,6 +83,11 @@ const Proposals: React.FC = () => {
         onClose={proposalsPopup.close}
         data={data.length > 0 ? data : []}
       />
+      <PopupBox active={connectSnapshot.active} onClose={connectSnapshot.close}>
+        <Popup className={styles1.popup}>
+          <ConnectSnapchat fetch1={fetchData} />
+        </Popup>
+      </PopupBox>
     </React.Fragment>
   );
 };

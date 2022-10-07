@@ -26,8 +26,8 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
           isConnected
         />
         <IntegrationsConnectItem
-          name="Snapchat"
-          icon="/img/socials/snapchat.svg"
+          name="Snapshot"
+          icon={require('components/@signup/icons/Snapshot.jpeg')}
           contentModal={<ConnectSnapchat />}
         />
         <GcalIntegration

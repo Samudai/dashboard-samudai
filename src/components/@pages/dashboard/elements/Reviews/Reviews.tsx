@@ -72,7 +72,10 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
               <h4 className={styles.suptitle}>Overall rating</h4>
               <div className={styles.info}>
                 <span className={styles.infoAverage}>{totalRatings / data.length}</span>
-                <Rating className={styles.infoRating} rate={totalRatings / data.length} />
+                <Rating
+                  className={styles.reviewsItemRating}
+                  rate={totalRatings / data.length}
+                />
                 <span className={styles.infoVotes}>{data?.length} Votes</span>
               </div>
               <ul className={styles.list}>{data?.slice(0, 2).map(ReviewsItem)}</ul>
