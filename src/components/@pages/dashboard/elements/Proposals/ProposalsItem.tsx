@@ -5,7 +5,17 @@ const ProposalsItem = ({ id, title, choices, scores, state }: any) => {
   const totalVotes = scores.reduce((acc: number, val: number) => acc + val, 0);
   return (
     <li className="proposals-item" key={id}>
-      <div className="proposals-item__col proposals-item__col-info">
+      <div
+        className="proposals-item__col proposals-item__col-info"
+        onClick={() => {
+          window.open(
+            `https://snapshot.org/#/${
+              localStorage.getItem('daoData') || ''
+            }/proposal/${id}`,
+            '_blank'
+          );
+        }}
+      >
         <p className="proposals-item__action">{title}</p>
       </div>
       <div className="proposals-item__col proposals-item__col-progress">

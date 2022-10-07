@@ -1,4 +1,5 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import store from 'store/store';
 import { IClanInfo } from 'utils/types/Clan';
 import {
   addMemberRequest,
@@ -17,7 +18,7 @@ export const userClansProfileApi = createApi({
     baseUrl: process.env.REACT_APP_GATEWAY,
     prepareHeaders: (headers, { getState }) => {
       if (!!jwt) {
-        headers.set('authorization', `Bearer ${jwt}`);
+        headers.set('authorization', `Bearer ${store.getState().commonReducer.jwt}`);
       }
       return headers;
     },

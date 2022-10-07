@@ -1,18 +1,18 @@
 import React, { useEffect, useState } from 'react';
+import { Snapshot } from '@samudai_xyz/web3-sdk';
 import axios from 'axios';
+import { selectActiveDao, selectProvider } from 'store/features/common/slice';
+import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
 import usePopup from 'hooks/usePopup';
 import useRequest from 'hooks/useRequest';
-import ProposalsPopup from 'components/@pages/dashboard/popups/Proposal/ProposalsPopup';
 import { useTypedSelector } from 'hooks/useStore';
+import ProposalsPopup from 'components/@pages/dashboard/popups/Proposal/ProposalsPopup';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
 import Button from 'ui/@buttons/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import ProposalsItem from './ProposalsItem';
 import ProposalsSkeleton from './ProposalsSkeleton';
-import { Snapshot } from '@samudai_xyz/web3-sdk';
-import { selectActiveDao, selectProvider } from 'store/features/common/slice';
-import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
 import '../../styles/Proposals.scss';
 
 const Proposals: React.FC = () => {
@@ -33,6 +33,7 @@ const Proposals: React.FC = () => {
     const response = await getDao(member_id).unwrap();
     const daoData = response?.data?.find((val) => val.dao_id === activeDAO);
     const snap = new Snapshot(daoData?.snapshot || '', chainId!, providerEth!);
+    localStorage.setItem('daoData', daoData?.snapshot!);
     const recentVal = await snap.getRecentProposals();
     console.log('recentVal:', recentVal);
     setData(recentVal.data.proposals);

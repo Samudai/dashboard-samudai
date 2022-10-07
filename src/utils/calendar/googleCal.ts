@@ -6,7 +6,7 @@ import store from 'store/store';
 
 require('dotenv').config();
 const headers = {
-  authorization: 'Bearer ' + localStorage.getItem('jwt'),
+  authorization: 'Bearer ' + store.getState().commonReducer.jwt,
 };
 
 export const gcalInit = async (memberId: string) => {
@@ -67,7 +67,7 @@ export const gcalGetEvents = async (
         `https://www.googleapis.com/calendar/v3/calendars/primary/events?key=AIzaSyAMBmD0Kp8aA3PyIAN2CESY7ciKAs_p3jA&timeMin=${start_date}&timeMax=${end_date}&singleEvents=true`,
         {
           headers: {
-            Authorization: `Bearer ${result.data.data.access_token}`,
+            Authorization: `Bearer ${store.getState().commonReducer.jwt}`,
           },
         }
       );
@@ -126,7 +126,7 @@ export const gcalCreateEvent = async (
           event,
           {
             headers: {
-              Authorization: `Bearer ${result.data.access_token}`,
+              Authorization: `Bearer ${store.getState().commonReducer.jwt}`,
             },
           }
         );
@@ -154,7 +154,7 @@ export const gcalCreateEvent = async (
           event,
           {
             headers: {
-              Authorization: `Bearer ${result.data.access_token}`,
+              Authorization: `Bearer ${store.getState().commonReducer.jwt}`,
             },
           }
         );

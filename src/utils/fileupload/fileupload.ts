@@ -1,11 +1,12 @@
 import { decrypt, encrypt } from './enc-dec';
 import { ProjectFile, TaskFile } from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
+import store from 'store/store';
 import { FileUploadType } from 'utils/types/FileUpload';
 import { makeStorage } from './web3storage';
 
 const headers = {
-  authorization: 'Bearer ' + localStorage.getItem('jwt'),
+  authorization: 'Bearer ' + store.getState().commonReducer.jwt,
 };
 
 export const uploadFile = async (
