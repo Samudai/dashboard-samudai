@@ -13,6 +13,7 @@ import TaskAddColumn from 'components/@popups/TaskAdd/TaskAddColumn';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Board from 'components/Board/Board';
 import Header from 'components/Header/Header';
+import ProjectAttachments from 'components/project/ProjectAttachments';
 import ProjectSettings from 'components/project/ProjectSettings';
 import Button from 'ui/@buttons/Button/Button';
 import RouteHeader from 'ui/RouteHeader/RouteHeader';
@@ -27,6 +28,7 @@ const ProjectsBoard = () => {
   const { id } = useParams();
   const newColumn = usePopup();
   const settingsPopup = usePopup();
+  const attachmentsPopup = usePopup();
   const [project, setProject] = useState<ProjectResponse | null>(null);
   const { data: projectData, isSuccess: projectSuccess } = useGetProjectByIdQuery(id!);
   const { data: taskData, isSuccess: taskSuccess } = useGetTasksByProjectIdQuery(id!);
@@ -76,6 +78,15 @@ const ProjectsBoard = () => {
               }}
             >
               <span>Settings</span>
+            </Button>
+            <Button
+              color="green"
+              onClick={attachmentsPopup.open}
+              style={{
+                marginLeft: 14,
+              }}
+            >
+              <span>Attachments</span>
             </Button>
           </RouteHeader>
           <div className="page-pb__under-header">
@@ -132,6 +143,9 @@ const ProjectsBoard = () => {
       </PopupBox> */}
       <PopupBox active={settingsPopup.active} onClose={settingsPopup.close}>
         <ProjectSettings onClose={settingsPopup.close} />
+      </PopupBox>
+      <PopupBox active={attachmentsPopup.active} onClick={attachmentsPopup.close}>
+        <ProjectAttachments onClose={attachmentsPopup.close} />
       </PopupBox>
     </div>
   );

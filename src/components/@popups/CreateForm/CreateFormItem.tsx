@@ -51,8 +51,7 @@ const CreateFormItem: React.FC<CreateFormItemProps> = ({
     });
   };
 
-  const handleOptionRemove = (id: number,e: any) => {
-    e.stopPropagation(); // Will remove
+  const handleOptionRemove = (id: number) => {
     onDataChange({
       ...data,
       options: data.options.filter((o) => o.id !== id),
