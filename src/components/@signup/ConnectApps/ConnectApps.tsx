@@ -102,7 +102,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
     let localData = localStorage.getItem('signUp');
     let parsedData = JSON.parse(localData!);
     setId(parsedData.account_type);
-    // setDiscordId(parsedData?.discord || '');
+    setDiscordId(parsedData?.discordId || '');
     setMemberId(parsedData.member_id || '');
     console.log({ parsedData });
   }, []);
