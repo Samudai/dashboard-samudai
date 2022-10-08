@@ -7,7 +7,7 @@ import {
   changeRoles,
   selectActiveDao,
 } from 'store/features/common/slice';
-import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
+import { daoApi, useLazyGetDaoQuery } from 'store/services/Dao/dao';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Select from 'ui/@form/Select/Select';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
@@ -40,6 +40,7 @@ const SidebarDao: React.FC = () => {
           return {
             id: val.dao_id,
             name: val.name,
+            profilePicture: val.profile_picture,
           } as DAOType;
         });
         setDAOList(dao! || []);
@@ -96,10 +97,33 @@ const SidebarDao: React.FC = () => {
     }
   };
 
+  const InitialIcon = ({ letter }: { letter: string }) => {
+    return (
+      <div
+        style={{
+          backgroundColor: 'gray',
+          alignItems: 'center',
+          justifyContent: 'center',
+          borderRadius: 30,
+          width: 50,
+          height: 30,
+        }}
+      >
+        <span style={{ color: 'white', fontSize: 25 }}>{letter}</span>
+      </div>
+    );
+  };
+
   return (
     <div className={clsx('sidebar-dao', { active: activeSelect })}>
       <button className="sidebar-dao__btn" ref={buttonRef} onClick={handleToggleSelect}>
-        <div className="sidebar-dao__btn-icon">D</div>
+        <div className="sidebar-dao__btn-icon">
+          {!!activeDAO.profilePicture ? (
+            <img src={activeDAO.profilePicture} alt="" />
+          ) : (
+            <InitialIcon letter={activeDAO.name[0]} />
+          )}
+        </div>
         <p className="sidebar-dao__btn-name">{activeDAO.name}</p>
         <div className="sidebar-dao__btn-arrow">
           <ArrowLeftIcon />
@@ -118,7 +142,13 @@ const SidebarDao: React.FC = () => {
             key={dao.id}
             onClick={() => handleChangeDao(dao)}
           >
-            <div className="sidebar-dao__btn-icon">D</div>
+            <div className="sidebar-dao__btn-icon">
+              {!!dao.profilePicture ? (
+                <img src={dao.profilePicture} alt="" />
+              ) : (
+                <InitialIcon letter={dao.name[0]} />
+              )}
+            </div>
             <p className="sidebar-dao__btn-name">{dao.name}</p>
           </Select.Item>
         ))}

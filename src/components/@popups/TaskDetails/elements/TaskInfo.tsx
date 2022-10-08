@@ -1,9 +1,9 @@
 import clsx from 'clsx';
 import dayjs from 'dayjs';
-import { TaskStatus } from 'utils/types/Project';
 import AwardIcon from 'ui/SVG/AwardIcon';
 import ClockIcon from 'ui/SVG/ClockIcon';
 import CopyIcon from 'ui/SVG/CopyIcon';
+import { TaskStatus } from 'utils/types/Project';
 import styles from '../styles/TaskInfo.module.scss';
 
 interface TaskInfoProps {
@@ -32,7 +32,9 @@ const TaskInfo: React.FC<TaskInfoProps> = ({ deadline, status }) => {
           <p className={styles.infoName}>Timeline</p>
         </div>
         <div className={styles.infoCol}>
-          <p className={styles.infoValue}>{dayjs(deadline).format('MMM DD, YYYY')}</p>
+          <p className={styles.infoValue}>
+            {!!deadline ? dayjs(deadline).format('MMM DD, YYYY') : ''}
+          </p>
         </div>
       </li>
       <li className={styles.infoRow}>

@@ -16,4 +16,5 @@ export const mockup_daos: DAOType[] = [
 export type DAOType = {
   id: string;
   name: string;
+  profilePicture?: string;
 };

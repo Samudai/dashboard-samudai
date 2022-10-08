@@ -28,7 +28,7 @@ const Attachment: React.FC<AttachmentProps> = ({ name, url, className }) => {
         {/* {cutText(fileName, 13)}
         <strong>.{fileExt}</strong> */}
         <a href={ipfs} target="_blank" rel="noreferrer">
-          {cutText(ipfs, 13)}
+          {name}
         </a>
       </p>
     </div>

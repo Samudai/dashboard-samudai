@@ -81,7 +81,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task, status }) => {
           {/* Task Info */}
           <TaskInfo
             // category={task?.}
-            deadline={task?.deadline || ' '}
+            deadline={task?.deadline || ''}
             status={statusName?.name || ''}
           />
           <h4 className={styles.subtitle}>Description</h4>

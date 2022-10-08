@@ -1,5 +1,5 @@
-import UserSkill from "ui/UserSkill/UserSkill";
-import { SkillHelper } from "utils/helpers/SkillHelper";
+import UserSkill from 'ui/UserSkill/UserSkill';
+import { SkillHelper } from 'utils/helpers/SkillHelper';
 
 interface SetupSkillsSelectedType {
   skills: string[];
@@ -10,7 +10,7 @@ const SetupSkillsSelected: React.FC<SetupSkillsSelectedType> = ({
   onRemoveSkill,
 }) => {
   return (
-    <div className="setup-skills__skills-selected">
+    <div className="setup-skills__skills-selected" style={{ border: '2px solid orange' }}>
       <ul className="setup-skills__skills-list">
         {skills.map((skill) => (
           <UserSkill

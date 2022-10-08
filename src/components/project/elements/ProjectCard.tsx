@@ -1,4 +1,5 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { ProjectEnums, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import ProgressLine from 'ui/Progress/Progress';
@@ -33,6 +34,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
     ((project?.completed_task_count || 1) * 100) / (project?.task_count || 1);
 
   const isPrivate = visibility === ProjectVisibilty.MEMBER;
+  const navigate = useNavigate();
 
   return (
     <Component
@@ -41,6 +43,9 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
         variant === 'block' ? styles.rootBlock : styles.rootRow,
         className
       )}
+      onClick={() => {
+        navigate(`/projects/${project.project_id}/board`);
+      }}
     >
       <div className={styles.wrapper} data-role="wrapper">
         {variant === 'block' ? (

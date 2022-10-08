@@ -33,12 +33,13 @@ const TaskAttachments: React.FC<TaskAttachmentsProps> = ({ task }) => {
       nextEl: `.${styles.next}`,
     },
   };
-
+  const validExtensions = ['pdf', 'doc', 'csv', 'xlsx', 'docx'];
   const handleFileLoad = async (file: File | null) => {
+    const ext = file?.name.split('.').pop();
+    if (ext && !validExtensions.includes(ext)) return;
     if (!file) return;
     if (file?.size > 1e7) return;
     const res = await uploadFile(file, FileUploadType.TASK, task.task_id);
-    console.log(res);
     setAttachments((prev) => [...prev, res as TaskFile]);
   };
 

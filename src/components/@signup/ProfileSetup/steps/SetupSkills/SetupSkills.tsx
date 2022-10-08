@@ -40,6 +40,7 @@ const SetupSkills: React.FC<BasicStepProps> = ({ state, setState }) => {
             width: '100%',
             overflowY: 'scroll',
             position: 'relative',
+            border: '2px solid orange',
           }}
         >
           <button
@@ -52,6 +53,11 @@ const SetupSkills: React.FC<BasicStepProps> = ({ state, setState }) => {
             }}
             onClick={() => {
               onAddDepartment(text.trim());
+            }}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter') {
+                onAddDepartment(text.trim());
+              }
             }}
           >
             Add
