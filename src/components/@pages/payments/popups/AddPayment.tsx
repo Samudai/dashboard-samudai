@@ -374,8 +374,10 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                 <PopupSubtitle text="Currency" className={styles.mSuptitle} />
                 <Select
                   value={currency}
-                  options={currencyList.filter((c) => c.currency !== currency.currency)}
-                  // onChange={(value: IPaymentCurrency) => setCurrency(value as IPaymentCurrency)}
+                  options={currencyList
+                    .map((item) => ({ ...item, value: item.currency }))
+                    .filter((i) => i.currency !== currency.currency)}
+                  onChange={(value) => setCurrency(value as IPaymentCurrency)}
                   isSearchable={false}
                   className={styles.currency}
                   classNamePrefix="rs"

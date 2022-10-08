@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import Linkify from 'react-linkify';
 import Popup from '../components/Popup/Popup';
 import TaskAttachments from './elements/TaskAttachments';
 import TaskComments from './elements/TaskComments';
@@ -85,7 +86,9 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task, status }) => {
             status={statusName?.name || ''}
           />
           <h4 className={styles.subtitle}>Description</h4>
-          <p className={styles.description}>{task.description}</p>
+          <p className={styles.description}>
+            <Linkify properties={{ target: '_blank' }}>{task.description}</Linkify>
+          </p>
           {/* Comments */}
           <div className={styles.comments}>
             <div className={styles.commentsHead}>

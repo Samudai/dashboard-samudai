@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
+import DatePicker from 'ui/@form/date-picker/date-picker';
 import AwardIcon from 'ui/SVG/AwardIcon';
 import ClockIcon from 'ui/SVG/ClockIcon';
 import CopyIcon from 'ui/SVG/CopyIcon';
@@ -13,6 +15,7 @@ interface TaskInfoProps {
 }
 
 const TaskInfo: React.FC<TaskInfoProps> = ({ deadline, status }) => {
+  const [date, setDate] = useState(dayjs());
   return (
     <ul className={styles.info}>
       <li className={styles.infoRow}>
@@ -33,7 +36,11 @@ const TaskInfo: React.FC<TaskInfoProps> = ({ deadline, status }) => {
         </div>
         <div className={styles.infoCol}>
           <p className={styles.infoValue}>
-            {!!deadline ? dayjs(deadline).format('MMM DD, YYYY') : ''}
+            {!deadline ? (
+              dayjs(deadline).format('MMM DD, YYYY')
+            ) : (
+              <DatePicker value={date} onChange={setDate} />
+            )}
           </p>
         </div>
       </li>
