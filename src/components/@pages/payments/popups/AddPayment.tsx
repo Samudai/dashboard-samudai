@@ -264,7 +264,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
         transaction_hash:
           provider.name === 'gnosis'
             ? transaction_hash.safeTxHash
-            : provider.name === 'parce'
+            : provider.name === 'parcel'
             ? proposalId
             : hash,
         payment_type: provider.name,
@@ -274,7 +274,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
         chain_id:
           provider.name === 'gnosis'
             ? safeGnosisData.chain_id!
-            : provider.name === 'parce'
+            : provider.name === 'parcel'
             ? safeParcelData.chain_id!
             : safeWalletData.chain_id!,
       },
@@ -337,7 +337,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                 value={safeGnosisData}
                 className={styles.select}
                 options={safeGnosis.filter((i) => i.id !== provider.id)}
-                onChange={(value) => setProvider(value as IProviderList)}
+                onChange={(value) => setSafeGnosisData(value as IProviderList)}
                 formatOptionLabel={PaymentsCustomControl}
                 isSearchable={false}
                 classNamePrefix="rs"
@@ -349,7 +349,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                 value={safeParcelData}
                 className={styles.select}
                 options={safeParcel.filter((i) => i.id !== provider.id)}
-                onChange={(value) => setProvider(value as IProviderList)}
+                onChange={(value) => setSafeParcelData(value as IProviderList)}
                 formatOptionLabel={PaymentsCustomControl}
                 isSearchable={false}
                 classNamePrefix="rs"
@@ -361,7 +361,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                 value={safeWalletData}
                 className={styles.select}
                 options={safeWallet.filter((i) => i.id !== provider.id)}
-                onChange={(value) => setProvider(value as IProviderList)}
+                onChange={(value) => setSafeWalletData(value as IProviderList)}
                 isSearchable={false}
                 classNamePrefix="rs"
                 formatOptionLabel={PaymentsCustomControl}

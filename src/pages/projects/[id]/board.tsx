@@ -144,7 +144,7 @@ const ProjectsBoard = () => {
       <PopupBox active={settingsPopup.active} onClose={settingsPopup.close}>
         <ProjectSettings onClose={settingsPopup.close} />
       </PopupBox>
-      <PopupBox active={attachmentsPopup.active} onClick={attachmentsPopup.close}>
+      <PopupBox active={attachmentsPopup.active} onClose={attachmentsPopup.close}>
         <ProjectAttachments onClose={attachmentsPopup.close} />
       </PopupBox>
     </div>
