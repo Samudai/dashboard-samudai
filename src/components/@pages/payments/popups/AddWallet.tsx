@@ -1,16 +1,16 @@
+import React, { useEffect, useState } from 'react';
+import Select from 'react-select';
+import { paymentsSelectStyles } from '../utils/selectStyles';
+import { selectActiveDao } from 'store/features/common/slice';
 import useInput from 'hooks/useInput';
 import { useTypedSelector } from 'hooks/useStore';
-import React, { useEffect, useState } from 'react';
-import { selectActiveDao } from 'store/features/common/slice';
+import Popup from 'components/@popups/components/Popup/Popup';
+import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import MarkIcon from 'ui/SVG/MarkIcon';
-import Popup from 'components/@popups/components/Popup/Popup';
-import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
-import Select from 'react-select';
-import '../styles/AddWallet.scss';
-import { paymentsSelectStyles } from '../utils/selectStyles';
 import PaymentsCustomControl from '../PaymentsCustomControl';
+import '../styles/AddWallet.scss';
 
 const ChainValues: IChainList[] = [
   {
@@ -20,7 +20,7 @@ const ChainValues: IChainList[] = [
     chain_id: 4,
     type: 'testnet',
     currency: 'RIN',
-    value: 'Rinkeby'
+    value: 'Rinkeby',
   },
   {
     id: 10,
@@ -29,7 +29,7 @@ const ChainValues: IChainList[] = [
     chain_id: 1,
     type: 'mainnet',
     currency: 'ETH',
-    value: 'Ethereum'
+    value: 'Ethereum',
   },
   {
     id: 11,
@@ -38,7 +38,7 @@ const ChainValues: IChainList[] = [
     chain_id: 3,
     type: 'testnet',
     currency: 'ROP',
-    value: 'Ropsten'
+    value: 'Ropsten',
   },
   {
     id: 12,
@@ -47,7 +47,7 @@ const ChainValues: IChainList[] = [
     chain_id: 42,
     type: 'testnet',
     currency: 'KOV',
-    value: 'Kovan'
+    value: 'Kovan',
   },
   {
     id: 13,
@@ -56,7 +56,7 @@ const ChainValues: IChainList[] = [
     chain_id: 137,
     type: 'mainnet',
     currency: 'MATIC',
-    value: 'Polygon'
+    value: 'Polygon',
   },
   {
     id: 14,
@@ -65,7 +65,7 @@ const ChainValues: IChainList[] = [
     chain_id: 80001,
     type: 'testnet',
     currency: 'MATIC',
-    value: 'Polygon-Mumbai'
+    value: 'Polygon-Mumbai',
   },
   {
     id: 15,
@@ -84,6 +84,15 @@ const ChainValues: IChainList[] = [
     type: 'testnet',
     currency: 'SOL',
     value: 'Solana-Testnet',
+  },
+  {
+    id: 17,
+    network: 'EVM',
+    name: 'Goerli',
+    chain_id: 5,
+    type: 'testnet',
+    currency: 'GOR',
+    value: 'Goerli',
   },
 ];
 export interface AddWalletProps {
@@ -152,7 +161,7 @@ const AddWallet: React.FC<AddWalletProps> = ({ onSubmit, onClose }) => {
             }
           />
           <form className="add-payments__form" onSubmit={handleSubmit}>
-            <Select 
+            <Select
               className="add-payments__select-wallet"
               value={chain}
               options={ChainValues.filter((item) => item.id !== chain.id)}
@@ -166,10 +175,10 @@ const AddWallet: React.FC<AddWalletProps> = ({ onSubmit, onClose }) => {
               className="add-payments__address"
               value={name}
               title="Name"
-              placeholder='Type the name of the Wallet...'
-              name='address'
+              placeholder="Type the name of the Wallet..."
+              name="address"
               onChange={setName}
-              autoComplete='off'
+              autoComplete="off"
             />
             <Input
               className="add-payments__address"
