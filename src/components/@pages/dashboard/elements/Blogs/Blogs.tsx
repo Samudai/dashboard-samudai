@@ -1,22 +1,25 @@
 import { useEffect, useState } from 'react';
 import BlogsPopup from '../../popups/Blogs/BlogsPopup';
-import { IBlog } from 'utils/types/Blogs';
 import { mockup_blogs } from 'root/mockup/blogs';
-import usePopup from 'hooks/usePopup';
-import useRequest from 'hooks/useRequest';
-import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import Block from 'components/Block/Block';
-import Skeleton from 'components/Skeleton/Skeleton';
-import BlogsItem from './BlogsItem';
-import BlogsSkeleton from './BlogsSkeleton';
-import { useTypedSelector } from 'hooks/useStore';
 import { selectActiveDao } from 'store/features/common/slice';
 import { useLazyGetBlogQuery } from 'store/services/Dashboard/dashboard';
 import { blogData } from 'store/services/Dashboard/model';
+import usePopup from 'hooks/usePopup';
+import useRequest from 'hooks/useRequest';
+import { useTypedSelector } from 'hooks/useStore';
+import styles from 'components/@pages/dashboard/styles/Reviews.module.scss';
+import BlogsAdd from 'components/@popups/BlogsAdd/BlogsAdd';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import Block from 'components/Block/Block';
+import Skeleton from 'components/Skeleton/Skeleton';
+import { IBlog } from 'utils/types/Blogs';
+import BlogsItem from './BlogsItem';
+import BlogsSkeleton from './BlogsSkeleton';
 import '../../styles/Blogs.scss';
 
 const Blogs: React.FC = (props = {}) => {
   const blogsPopup = usePopup();
+  const blogsAdd = usePopup();
   const activeDAO = useTypedSelector(selectActiveDao);
   const [getBlogs] = useLazyGetBlogQuery();
   const [data, setData] = useState<blogData[]>([]);
@@ -44,20 +47,33 @@ const Blogs: React.FC = (props = {}) => {
         <Block.Title>Websites / Blogs</Block.Title>
         <Block.Link onClick={blogsPopup.open} />
       </Block.Header>
-      <Block.Scrollable>
-        <Skeleton
-          className="blogs__list"
-          component="ul"
-          loading={loading}
-          skeleton={<BlogsSkeleton />}
-        >
-          {data.map((item) => (
-            <BlogsItem key={item.id} item={item} />
-          ))}
-        </Skeleton>
-      </Block.Scrollable>
+      {data.length > 0 ? (
+        <Block.Scrollable>
+          <Skeleton
+            className="blogs__list"
+            component="ul"
+            loading={loading}
+            skeleton={<BlogsSkeleton />}
+          >
+            {data.map((item) => (
+              <BlogsItem key={item.id} item={item} />
+            ))}
+          </Skeleton>
+        </Block.Scrollable>
+      ) : (
+        <button className={styles.reviewsPreviewBtn} onClick={blogsAdd.open}>
+          <span>Create a Blog</span>
+        </button>
+      )}
       <PopupBox active={blogsPopup.active} onClose={blogsPopup.close}>
         <BlogsPopup blogs={data} fetchData={fetchData} onClose1={blogsPopup.close} />
+      </PopupBox>
+      <PopupBox active={blogsAdd.active} onClose={blogsAdd.close}>
+        <BlogsAdd
+          onClose={blogsPopup.close}
+          fetchData={fetchData}
+          onClose1={blogsAdd.close}
+        />
       </PopupBox>
     </Block>
   );

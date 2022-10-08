@@ -1,4 +1,3 @@
-import { IProject } from 'utils/types/Project';
 import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import Block from 'components/Block/Block';
 import { ProjectCard } from 'components/project';
@@ -7,6 +6,7 @@ import Progress from 'ui/Progress/Progress';
 import CopySuccess from 'ui/SVG/CopySuccess';
 import ChartIcons from 'ui/SVG/chart';
 import { ProjectHelper } from 'utils/helpers/ProjectHelper';
+import { IProject } from 'utils/types/Project';
 import '../styles/LastActiveProject.scss';
 
 interface LastActiveProjectProps {
@@ -16,6 +16,8 @@ interface LastActiveProjectProps {
 const LastActiveProject: React.FC<LastActiveProjectProps> = ({ project }) => {
   // const contributors = ProjectHelper.getContributorsAll(project);
   // const { progress, status } = ProjectHelper.getStatistics(project);
+  const progress =
+    ((project?.completed_task_count || 1) * 100) / (project?.task_count || 1);
 
   return (
     <Block className="last-active-project">
@@ -34,23 +36,27 @@ const LastActiveProject: React.FC<LastActiveProjectProps> = ({ project }) => {
             Project Progress
           </p>
           <Progress percent={progress} className="last-active-project__progress-line" />
-        </div>
+        </div> */}
         <ul className="last-active-project__statuses">
           <li className="last-active-project__status">
             <div className="last-active-project__status-icon">
               <ChartIcons.FavoriteChart className="--violet" />
             </div>
-            <h3 className="last-active-project__status-total">{status['In Work']}</h3>
+            <h3 className="last-active-project__status-total">
+              {(project.task_count || 0) - (project.completed_task_count || 0)}
+            </h3>
             <p className="last-active-project__status-desc">In Progress Tasks</p>
           </li>
           <li className="last-active-project__status">
             <div className="last-active-project__status-icon">
               <CopySuccess className="--green" />
             </div>
-            <h3 className="last-active-project__status-total">{status.Done}</h3>
+            <h3 className="last-active-project__status-total">
+              {project.completed_task_count}
+            </h3>
             <p className="last-active-project__status-desc">Completed Tasks</p>
           </li>
-        </ul> */}
+        </ul>
       </Block.Scrollable>
     </Block>
   );

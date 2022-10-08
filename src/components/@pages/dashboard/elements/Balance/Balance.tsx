@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { GnosisFetch } from '@samudai_xyz/web3-sdk';
 import { GnosisTypes } from '@samudai_xyz/web3-sdk';
 import { ethers } from 'ethers';
@@ -7,12 +8,15 @@ import { selectUserData } from 'store/features/user/slice';
 import { useLazyGetDefaultProviderQuery } from 'store/services/Dashboard/dashboard';
 import useRequest from 'hooks/useRequest';
 import { useTypedSelector } from 'hooks/useStore';
+import styles from 'components/@pages/dashboard/styles/Reviews.module.scss';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
 import TotalBalanceSkeleton from './BalanceSkeleton';
 import '../../styles/Balance.scss';
 
 const Balance: React.FC = (props = {}) => {
+  const navigate = useNavigate();
+
   const [defaultProvider] = useLazyGetDefaultProviderQuery();
   // const user = useTypedSelector(selectUserData);
   const [fetchData, loading] = useRequest(async function () {});
@@ -45,19 +49,32 @@ const Balance: React.FC = (props = {}) => {
       <Block.Header>
         <Block.Title type="h4">Total Balance</Block.Title>
       </Block.Header>
-      <Block.Scrollable>
-        <Skeleton
-          className="total-balance__content"
-          loading={loading}
-          skeleton={<TotalBalanceSkeleton />}
+      {!!data ? (
+        <Block.Scrollable>
+          <Skeleton
+            className="total-balance__content"
+            loading={loading}
+            skeleton={<TotalBalanceSkeleton />}
+          >
+            <div className="total-balance__sum">
+              <h2 className="total-balance__sum-token">{!!data && data}</h2>
+              <h3 className="total-balance__sum-dollar">
+                ${!!fiatBalance && fiatBalance}
+              </h3>
+            </div>
+            <div className="total-balance__token">{token}</div>
+          </Skeleton>
+        </Block.Scrollable>
+      ) : (
+        <button
+          className={styles.reviewsPreviewBtn}
+          onClick={() => {
+            navigate('/payments');
+          }}
         >
-          <div className="total-balance__sum">
-            <h2 className="total-balance__sum-token">{!!data && data}</h2>
-            <h3 className="total-balance__sum-dollar">${!!fiatBalance && fiatBalance}</h3>
-          </div>
-          <div className="total-balance__token">{token}</div>
-        </Skeleton>
-      </Block.Scrollable>
+          <span>Add a wallet</span>
+        </button>
+      )}
     </Block>
   );
 };

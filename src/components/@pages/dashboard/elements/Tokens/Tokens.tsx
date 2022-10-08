@@ -49,16 +49,22 @@ const Tokens: React.FC = () => {
       <Block.Header>
         <Block.Title>Tokens</Block.Title>
       </Block.Header>
-      <Block.Scrollable className="tokens__content">
-        <Skeleton
-          className="tokens__list"
-          component="ul"
-          loading={false}
-          skeleton={<TokensItem />}
-        >
-          {data.length > 1 && data.map(TokensItem)}
-        </Skeleton>
-      </Block.Scrollable>
+      {data.length > 0 ? (
+        <Block.Scrollable className="tokens__content">
+          <Skeleton
+            className="tokens__list"
+            component="ul"
+            loading={false}
+            skeleton={<TokensItem />}
+          >
+            {data.length > 1 && data.map(TokensItem)}
+          </Skeleton>
+        </Block.Scrollable>
+      ) : (
+        <div style={{ color: 'white', margin: '20px 0' }}>
+          <span>No tokens to show</span>
+        </div>
+      )}
     </Block>
   );
 };

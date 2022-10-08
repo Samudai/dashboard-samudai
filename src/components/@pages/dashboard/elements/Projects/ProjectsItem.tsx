@@ -1,16 +1,20 @@
 import React from 'react';
 import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import dayjs from 'dayjs';
-import { IProject } from 'utils/types/Project';
 import Progress from 'ui/Progress/Progress';
 import RoundBorder from 'ui/RoundBorder/RoundBorder';
 import { ProjectHelper } from 'utils/helpers/ProjectHelper';
+import { IProject } from 'utils/types/Project';
 
 const ProjectsItem: React.FC<{ project: ProjectResponse }> = ({ project }) => {
   // const { progress } = ProjectHelper.getStatistics(project);
+  const progress =
+    ((project?.completed_task_count || 1) * 100) / (project?.task_count || 1);
 
-  const startDate = dayjs(project.start_date).format('MMM D, YYYY');
-  const endDate = dayjs(project.end_date).format('MMM D, YYYY');
+  const startDate = project.start_date
+    ? dayjs(project.start_date).format('MMM D, YYYY')
+    : '';
+  const endDate = project.end_date ? dayjs(project.end_date).format('MMM D, YYYY') : '';
 
   return (
     <li className="projects-item">
@@ -27,9 +31,9 @@ const ProjectsItem: React.FC<{ project: ProjectResponse }> = ({ project }) => {
       <div className="projects-item__col projects-item__col_end-date">
         <div className="projects-item__date">{endDate}</div>
       </div>
-      {/* <div className="projects-item__col projects-item__col_progress">
+      <div className="projects-item__col projects-item__col_progress">
         <Progress className="projects-item__progress" percent={+progress.toFixed(0)} />
-      </div> */}
+      </div>
     </li>
   );
 };

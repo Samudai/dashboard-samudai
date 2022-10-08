@@ -5,6 +5,7 @@ import dayjs from 'dayjs';
 import routes from 'root/router/routes';
 import { replaceParam } from 'root/router/utils';
 import BookIcon from 'ui/SVG/BookIcon';
+import MarkIcon from 'ui/SVG/MarkIcon';
 import TimerIcon from 'ui/SVG/TimerIcon';
 import TextOverflow from 'ui/TextOverflow/TextOverflow';
 import { IProject } from 'utils/types/Project';
@@ -30,6 +31,8 @@ const ProjectBlock: React.FC<ProjectBlockProps> = ({
   let link = replaceParam(routes.project, 'id', `${project.project_id}/board`);
   // let { progress } = ProjectHelper.getStatistics(project);
   // let contributors = ProjectHelper.getContributorsAll(project);
+  const progress =
+    ((project?.completed_task_count || 1) * 100) / (project?.task_count || 1);
 
   let width = `calc(${100 * cols}% + ${2 * cols}px)`;
 
@@ -55,18 +58,16 @@ const ProjectBlock: React.FC<ProjectBlockProps> = ({
           )}
         </div>
       </div>
-      {/* {percentage && (
+      {percentage && (
         <div className={styles.progress}>
           {progress === 100 && (
             <div className={styles.complete}>
               <MarkIcon />
             </div>
           )}
-          {progress !== 100 && (
-            <p className={styles.percentage}>{progress.toFixed(0)}%</p>
-          )}
+          {progress < 100 && <p className={styles.percentage}>{progress.toFixed(0)}%</p>}
         </div>
-      )} */}
+      )}
     </NavLink>
   );
 };

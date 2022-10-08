@@ -45,16 +45,25 @@ const Transactions: React.FC = () => {
       <Block.Header className="transactions__header">
         <Block.Title>Recent Transactions</Block.Title>
       </Block.Header>
-      <Block.Scrollable>
-        <Skeleton
-          className="transactions__list"
-          component="ul"
-          loading={loading}
-          skeleton={<TransactionsSkeleton />}
+      {data.length > 0 ? (
+        <Block.Scrollable>
+          <Skeleton
+            className="transactions__list"
+            component="ul"
+            loading={loading}
+            skeleton={<TransactionsSkeleton />}
+          >
+            {data?.map(TransactionsItem)}
+          </Skeleton>
+        </Block.Scrollable>
+      ) : (
+        <div
+          className="transactions__header"
+          style={{ marginTop: '20px', color: 'white' }}
         >
-          {data.map(TransactionsItem)}
-        </Skeleton>
-      </Block.Scrollable>
+          No recent transactions
+        </div>
+      )}
     </Block>
   );
 };

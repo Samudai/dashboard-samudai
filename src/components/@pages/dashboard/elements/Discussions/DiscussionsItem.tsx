@@ -3,7 +3,7 @@ import clsx from 'clsx';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import DiscussionsMessage from './DiscussionsMessage';
 
-const DiscussionsItem: React.FC<any> = ({ room, messages = [] }) => {
+const DiscussionsItem: React.FC<any> = ({ topic, messages = [] }) => {
   const [active, setActive] = useState<boolean>(false);
   const mainRef = useRef<HTMLLIElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -28,19 +28,21 @@ const DiscussionsItem: React.FC<any> = ({ room, messages = [] }) => {
     return () => window.removeEventListener('click', onClickOutside);
   }, [active]);
 
+  console.log('messages:', messages);
+
   return (
     <li className={clsx('dao-discussions-item', { active })} ref={mainRef}>
       <div className="dao-discussions-item__wrapper">
         <button className="dao-discussions-item__btn" onClick={onClickBtn}>
           <span className="dao-discussions-item__btn-circle"></span>
-          <p className="dao-discussions-item__btn-topic">{room}</p>
+          <p className="dao-discussions-item__btn-topic">{topic}</p>
           <div className="dao-discussions-item__btn-arrow">
             <ArrowLeftIcon />
           </div>
         </button>
         <div className="dao-discussions-item__messages" ref={contentRef}>
           <ul className="dao-discussions-item__messages-list">
-            {messages.length > 0 && messages?.map(DiscussionsMessage)}
+            {messages.length > 0 && messages?.slice(0, 5).map(DiscussionsMessage)}
           </ul>
         </div>
       </div>

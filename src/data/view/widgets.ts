@@ -25,7 +25,7 @@ interface WidgetComponent {
 }
 
 export const widgets: WidgetComponent[] = [
-  { id: WidgetList.Chart, component: Chart },
+  // { id: WidgetList.Chart, component: Chart },
   { id: WidgetList.Calendar, component: Calendar },
   { id: WidgetList.Proposals, component: Proposals },
   { id: WidgetList.Blogs, component: Blogs },

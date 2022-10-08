@@ -29,6 +29,8 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   // const contributors = ProjectHelper.getContributorsAll(project);
   // const comments = ProjectHelper.getCommentsAll(project);
   // const { progress, hours } = ProjectHelper.getStatistics(project);
+  const progress =
+    ((project?.completed_task_count || 1) * 100) / (project?.task_count || 1);
 
   const isPrivate = visibility === ProjectVisibilty.MEMBER;
 
@@ -77,7 +79,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
               >
                 <h5 className={styles.infoName}>Task</h5>
                 <p className={styles.infoValue}>
-                  <span>{project?.tasks?.length || 0}</span>
+                  <span>{project?.task_count || ''}</span>
                 </p>
               </li>
               {/* <li
@@ -89,7 +91,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                   <span>{hours}</span>
                 </p>
               </li> */}
-              {/* {!isPrivate && (
+              {!isPrivate && (
                 <li
                   className={clsx(styles.infoItem, styles.infoItemProgress)}
                   data-role="info-progress"
@@ -100,7 +102,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                     percent={+progress.toFixed(0)}
                   />
                 </li>
-              )} */}
+              )}
             </ul>
           </React.Fragment>
         ) : (

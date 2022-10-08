@@ -37,6 +37,7 @@ const Discussions: React.FC = () => {
     fetchData();
   }, [activeDao]);
 
+  console.log('setData:', data);
   return (
     <Block className="dao-discussions">
       <Block.Header>
