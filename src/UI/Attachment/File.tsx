@@ -15,9 +15,9 @@ const File: React.FC<FileProps> = ({ name, size, url, className }) => {
       <div className={styles.icon}>
         <img src={FileHelper.getIcon(name)} alt="file" />
       </div>
-      <div className={styles.info}>
-        <h4 className={styles.name}>{FileHelper.getName(name)}</h4>
-        <p className={styles.size}>{size}</p>
+      <div className={styles.info} data-role="info">
+        <h4 className={styles.name} data-role="name">{FileHelper.getName(name)}</h4>
+        <p className={styles.size} data-role="size">{size}</p>
       </div>
     </a>
   );

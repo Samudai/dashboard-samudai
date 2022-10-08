@@ -181,6 +181,16 @@ const layout: IWidget[] = [
     order: 0,
     popup_id: 15,
   },
+  {
+    id: WidgetList.DealPipeline,
+    name: 'Dead Pipeline',
+    active: true,
+    draggable: false,
+    col_id: 0,
+    row_id: 3,
+    order: 1,
+    popup_id: 17
+  }
 ];
 
 export default layout;

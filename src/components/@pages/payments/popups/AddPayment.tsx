@@ -264,7 +264,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
         transaction_hash:
           provider.name === 'gnosis'
             ? transaction_hash.safeTxHash
-            : provider.name === 'parce'
+            : provider.name === 'parcel'
             ? proposalId
             : hash,
         payment_type: provider.name,
@@ -274,7 +274,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
         chain_id:
           provider.name === 'gnosis'
             ? safeGnosisData.chain_id!
-            : provider.name === 'parce'
+            : provider.name === 'parcel'
             ? safeParcelData.chain_id!
             : safeWalletData.chain_id!,
       },
@@ -321,7 +321,9 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
             <Select
               value={provider}
               className={styles.select}
-              options={providerValues.filter((i) => i.id !== provider.id)}
+              options={providerValues
+                .map((item) => ({ ...item, value: item.id }))
+                .filter((i) => i.id !== provider.id)}
               onChange={(value) => setProvider(value as IProviderList)}
               formatOptionLabel={PaymentsCustomControl}
               isSearchable={false}
@@ -336,8 +338,10 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
               <Select
                 value={safeGnosisData}
                 className={styles.select}
-                options={safeGnosis.filter((i) => i.id !== provider.id)}
-                onChange={(value) => setProvider(value as IProviderList)}
+                options={safeGnosis
+                  .map((item) => ({ ...item, value: item.id }))
+                  .filter((i) => i.id !== safeGnosisData.id)}
+                onChange={(value) => setSafeGnosisData(value as IProviderList)}
                 formatOptionLabel={PaymentsCustomControl}
                 isSearchable={false}
                 classNamePrefix="rs"
@@ -348,8 +352,10 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
               <Select
                 value={safeParcelData}
                 className={styles.select}
-                options={safeParcel.filter((i) => i.id !== provider.id)}
-                onChange={(value) => setProvider(value as IProviderList)}
+                options={safeParcel
+                  .map((item) => ({ ...item, value: item.id }))
+                  .filter((i) => i.id !== safeParcelData.id)}
+                onChange={(value) => setSafeParcelData(value as IProviderList)}
                 formatOptionLabel={PaymentsCustomControl}
                 isSearchable={false}
                 classNamePrefix="rs"
@@ -360,8 +366,10 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
               <Select
                 value={safeWalletData}
                 className={styles.select}
-                options={safeWallet.filter((i) => i.id !== provider.id)}
-                onChange={(value) => setProvider(value as IProviderList)}
+                options={safeWallet
+                  .map((item) => ({ ...item, value: item.id }))
+                  .filter((i) => i.id !== safeWalletData.id)}
+                onChange={(value) => setSafeWalletData(value as IProviderList)}
                 isSearchable={false}
                 classNamePrefix="rs"
                 formatOptionLabel={PaymentsCustomControl}
