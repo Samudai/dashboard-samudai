@@ -1,0 +1,17 @@
+.root {
+  max-width: 354px;
+  width: 100%;
+  max-height: 100vh;
+  position: fixed;
+  right: 0;
+  top: 0;
+  z-index: 150;
+  overflow: hidden auto;
+  right: calc((100vw - $container) / 2);
+
+  padding-block: 100px 50px;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

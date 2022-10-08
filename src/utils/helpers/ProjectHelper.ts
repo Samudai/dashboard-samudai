@@ -75,7 +75,7 @@ export class ProjectHelper {
   // Get all attachments
   static getAttachmentsAll(project: ProjectResponse) {
     return project?.tasks?.reduce(
-      (acc, task) => [...(acc || []), ...(task?.files || [])],
+      (acc, task) => [...(acc || []), ...((task as any)?.files || [])],
       [] as TaskResponse['files']
     );
   }

@@ -11,6 +11,7 @@ import {
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import AdminWidget from 'components/@pages/dashboard/elements/AdminWidget';
 import Header from 'components/Header/Header';
+import NotificationsExample from 'components/NotificationsExample';
 import CommandIcon from 'ui/SVG/CommandIcon';
 import ChartIcons from 'ui/SVG/chart';
 import TeamIcon from 'ui/SVG/sidebar/TeamIcon';
@@ -71,6 +72,7 @@ const Dao = () => {
 
   return (
     <React.Fragment>
+      <NotificationsExample />
       <Header hello />
       <div className="page-dao">
         <div className="container page-dao__container">
