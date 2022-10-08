@@ -60,10 +60,12 @@ const ConnectWalletComp: React.FC = () => {
         .then(() => navigate('/profile/me'))
         .catch((err) => {
           console.error(err);
+          navigate('/signup');
         });
     } catch (err) {
       // console.log(res);
       console.error(err);
+      navigate('/signup');
     }
   };
   useEffect(() => {

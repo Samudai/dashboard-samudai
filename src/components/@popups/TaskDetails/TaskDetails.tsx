@@ -87,7 +87,16 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task, status }) => {
           />
           <h4 className={styles.subtitle}>Description</h4>
           <p className={styles.description}>
-            <Linkify properties={{ target: '_blank' }}>{task.description}</Linkify>
+            <Linkify
+              componentDecorator={(decoratedHref, decoratedText, key) => (
+                <a target="blank" href={decoratedHref} key={key}>
+                  {decoratedText}
+                </a>
+              )}
+            >
+              {task.description}
+            </Linkify>
+            {/* <Linkify properties={{ target: '_blank' }}>{task.description}</Linkify> */}
           </p>
           {/* Comments */}
           <div className={styles.comments}>

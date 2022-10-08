@@ -97,21 +97,22 @@ const SidebarDao: React.FC = () => {
     }
   };
 
-  const InitialIcon = ({ letter }: { letter: string }) => {
-    return (
-      <div
-        style={{
-          backgroundColor: 'gray',
-          alignItems: 'center',
-          justifyContent: 'center',
-          borderRadius: 30,
-          width: 50,
-          height: 30,
-        }}
-      >
-        <span style={{ color: 'white', fontSize: 25 }}>{letter}</span>
-      </div>
-    );
+  const getInitial = (name: string) => {
+    const output = name
+      .split('.')
+      .join(',')
+      .split(' ')
+      .join(',')
+      .split('-')
+      .join(',')
+      .split('_')
+      .join(',');
+
+    const initials = output
+      .split(',')
+      .map((val) => val[0])
+      .join('');
+    return initials.slice(0, 2).toUpperCase();
   };
 
   return (
@@ -121,7 +122,7 @@ const SidebarDao: React.FC = () => {
           {!!activeDAO.profilePicture ? (
             <img src={activeDAO.profilePicture} alt="" />
           ) : (
-            <InitialIcon letter={activeDAO.name[0]} />
+            getInitial(activeDAO.name)
           )}
         </div>
         <p className="sidebar-dao__btn-name">{activeDAO.name}</p>
@@ -146,7 +147,7 @@ const SidebarDao: React.FC = () => {
               {!!dao.profilePicture ? (
                 <img src={dao.profilePicture} alt="" />
               ) : (
-                <InitialIcon letter={dao.name[0]} />
+                getInitial(dao.name)
               )}
             </div>
             <p className="sidebar-dao__btn-name">{dao.name}</p>

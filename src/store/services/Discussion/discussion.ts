@@ -15,7 +15,7 @@ export const discussionApi = createApi({
   baseQuery: fetchBaseQuery({
     baseUrl: process.env.REACT_APP_GATEWAY,
     prepareHeaders: (headers, { getState }) => {
-      if (!!jwt) {
+      if (true) {
         headers.set('authorization', `Bearer ${store.getState().commonReducer.jwt}`);
         headers.set('daoId', store.getState().commonReducer.activeDao);
       }

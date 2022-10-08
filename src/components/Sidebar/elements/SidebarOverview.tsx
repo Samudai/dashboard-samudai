@@ -1,15 +1,15 @@
 import React from 'react';
-import { useTypedDispatch } from 'hooks/useStore';
-import { toggleExtendedSidebar } from 'store/features/app/slice';
-import SidebarIcons from 'ui/SVG/sidebar';
 import routes from 'root/router/routes';
-import RouteLink from 'ui/RouteLink';
-import '../styles/SidebarOverview.scss';
 import { replaceParam } from 'root/router/utils';
+import { toggleExtendedSidebar } from 'store/features/app/slice';
+import { useTypedDispatch } from 'hooks/useStore';
+import RouteLink from 'ui/RouteLink';
+import SidebarIcons from 'ui/SVG/sidebar';
+import '../styles/SidebarOverview.scss';
 
 const SidebarOverview = () => {
   const dispatch = useTypedDispatch();
-  
+
   const onClick = () => dispatch(toggleExtendedSidebar(false));
 
   return (
@@ -26,7 +26,7 @@ const SidebarOverview = () => {
           onClick={onClick}
           to={routes.projectsTotal}
           icon={SidebarIcons.ProjectBoard}
-          amount={2}
+          // amount={}
           title="Project Board"
         />
         <RouteLink

@@ -17,7 +17,7 @@ export const userClansProfileApi = createApi({
   baseQuery: fetchBaseQuery({
     baseUrl: process.env.REACT_APP_GATEWAY,
     prepareHeaders: (headers, { getState }) => {
-      if (!!jwt) {
+      if (true) {
         headers.set('authorization', `Bearer ${store.getState().commonReducer.jwt}`);
       }
       return headers;

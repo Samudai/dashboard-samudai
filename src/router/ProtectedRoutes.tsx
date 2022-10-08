@@ -2,12 +2,13 @@ import React from 'react';
 import { Navigate, Outlet } from 'react-router-dom';
 import { Web3Provider } from '@ethersproject/providers';
 import '@samudai_xyz/gateway-consumer-types';
-import { selectProvider } from 'store/features/common/slice';
+import { selectJwt, selectProvider } from 'store/features/common/slice';
+import store from 'store/store';
 import { useTypedSelector } from 'hooks/useStore';
 import SignUp from 'pages/sign-up/SignUp';
 
-const usAuth = (providerEth: Web3Provider | null) => {
-  const jwt = !!localStorage.getItem('jwt');
+const useAuth = (providerEth: Web3Provider | null) => {
+  const jwt = store.getState().commonReducer.jwt;
   const localData = localStorage.getItem('signUp');
   const parsedData = !!localData && JSON.parse(localData);
   const member_id = !!parsedData && parsedData.member_id;
@@ -16,7 +17,7 @@ const usAuth = (providerEth: Web3Provider | null) => {
 
 const ProtectedRoutes = () => {
   const providerEth: Web3Provider | null = useTypedSelector(selectProvider);
-  const isAuth = usAuth(providerEth);
+  const isAuth = useAuth(providerEth);
   return true || isAuth ? <Outlet /> : <SignUp />;
 };
 
