@@ -1,19 +1,21 @@
+import { useState } from 'react';
+import ReactPaginate from 'react-paginate';
+import clsx from 'clsx';
 import { blogData } from 'store/services/Dashboard/model';
 import BlogsAdd from 'components/@popups/BlogsAdd/BlogsAdd';
 import Popup from 'components/@popups/components/Popup/Popup';
+import NavButton from 'ui/@buttons/NavButton/NavButton';
 import Rating from 'ui/Rating/Rating';
 import FavoriteIcon from 'ui/SVG/FavoriteIcon';
-import styles from '../styles/ReviewPopup.module.scss';
 import ReviewsPopupItem from '../ReviewsPopupItem';
-import clsx from 'clsx';
-import { useState } from 'react';
-import ReactPaginate from 'react-paginate';
-import NavButton from 'ui/@buttons/NavButton/NavButton';
+import styles from '../styles/ReviewPopup.module.scss';
 
 interface ReviewPopupProps {
   reviews: blogData[];
   openAddPopup: () => void;
   fetchData: () => void;
+  average: number;
+  total: number;
 }
 
 const MAX_ELEMENTS_PER_PAGE = 4;
@@ -23,6 +25,8 @@ const ReviewPopup: React.FC<ReviewPopupProps> = ({
   reviews,
   fetchData,
   openAddPopup,
+  average,
+  total,
 }) => {
   const [page, setPage] = useState(0);
 
@@ -49,9 +53,9 @@ const ReviewPopup: React.FC<ReviewPopupProps> = ({
         <div className={styles.controlsLeft}>
           <h4 className={styles.controlsTitle}>Avg Rating</h4>
           <div className={styles.controlsDown}>
-            <p className={styles.controlsNumber}>4.2</p>
-            <Rating className={styles.controlsRating} rate={4.2} />
-            <p className={styles.controlsBased}>Based on 61 rewiews</p>
+            <p className={styles.controlsNumber}>{average.toFixed(2)}</p>
+            <Rating className={styles.controlsRating} rate={average} />
+            <p className={styles.controlsBased}>Based on {total} rewiews</p>
           </div>
         </div>
         <button className={styles.controlsBtn} onClick={openAddPopup}>
@@ -60,8 +64,8 @@ const ReviewPopup: React.FC<ReviewPopupProps> = ({
         </button>
       </div>
       <ul className={clsx(styles.list, 'orange-scrollbar')}>
-        {reviews.slice(page, MAX_ELEMENTS_PER_PAGE).map(review => (
-          <ReviewsPopupItem 
+        {reviews.slice(page, MAX_ELEMENTS_PER_PAGE).map((review) => (
+          <ReviewsPopupItem
             content={(review as any).content}
             rating={(review as any).rating}
             createdAt={review.created_at}
@@ -69,7 +73,7 @@ const ReviewPopup: React.FC<ReviewPopupProps> = ({
           />
         ))}
       </ul>
-      <ReactPaginate 
+      <ReactPaginate
         className={styles.paginate}
         pageClassName={styles.paginatePage}
         activeClassName={styles.paginatePageActive}

@@ -17,6 +17,7 @@ import ReviewPreview from './ReviewPreview';
 import ReviewsItem from './ReviewsItem';
 import ReviewsSkeleton from './ReviewsSkeleton';
 import styles from '../../styles/Reviews.module.scss';
+import styles1 from '../Reviews/styles/ReviewPopup.module.scss';
 
 interface ReviewsProps {
   className?: string;
@@ -55,7 +56,7 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
 
   return (
     <Block className={clsx(styles.root, className)}>
-      {data.length > 0 && false && (
+      {data.length > 0 && (
         <Block.Header className={styles.header}>
           <Block.Title>Reviews</Block.Title>
           <Block.Link onClick={reviewPopupState.open} />
@@ -71,9 +72,11 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
               </button>
               <h4 className={styles.suptitle}>Overall rating</h4>
               <div className={styles.info}>
-                <span className={styles.infoAverage}>{totalRatings / data.length}</span>
+                <span className={styles.infoAverage}>
+                  {(totalRatings / data.length).toFixed(2)}
+                </span>
                 <Rating
-                  className={styles.reviewsItemRating}
+                  className={styles1.controlsRating}
                   rate={totalRatings / data.length}
                 />
                 <span className={styles.infoVotes}>{data?.length} Votes</span>
@@ -97,6 +100,8 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
           reviews={data || []}
           fetchData={fetchData}
           openAddPopup={reviewAdd.open}
+          average={totalRatings / data.length}
+          total={data.length}
         />
       </PopupBox>
       <PopupBox active={reviewAdd.active} onClose={reviewAdd.close}>
