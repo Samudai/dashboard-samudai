@@ -73,7 +73,7 @@ const Dao = () => {
 
   return (
     <React.Fragment>
-      <NotificationsExample />
+      {/* <NotificationsExample /> */}
       <Header hello />
       <div className="page-dao">
         <div className="container page-dao__container">
