@@ -14,6 +14,7 @@ import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import FileInput from 'ui/@form/FileInput/FileInput';
 import Input from 'ui/@form/Input/Input';
 import Radio from 'ui/@form/Radio/Radio';
+import TextInput from 'ui/@form/TextInput/TextInput';
 import { File } from 'ui/Attachment';
 import AttachmentIcon from 'ui/SVG/AttachmentIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
@@ -125,18 +126,26 @@ const CreateFormItem: React.FC<CreateFormItemProps> = ({
       {[AnswerType.SINGLE_SELECT, AnswerType.MULTI_SELECT].includes(answerType) && (
         <ul className={styles.select}>
           {data.options.map((option) => (
-            <li
-              className={styles.selectOption}
-              onClick={handleSelect.bind(null, option)}
-              key={option.value}
-            >
+            <li className={styles.selectOption} key={option.value}>
               {answerType === AnswerType.SINGLE_SELECT && (
-                <Radio className={styles.selectRadio} checked={option.selected} />
+                <Radio
+                  onChange={handleSelect.bind(null, option)}
+                  className={styles.selectRadio}
+                  checked={option.selected}
+                />
               )}
               {answerType === AnswerType.MULTI_SELECT && (
-                <Checkbox className={styles.selectCheckbox} active={option.selected} />
+                <Checkbox
+                  onClick={handleSelect.bind(null, option)}
+                  className={styles.selectCheckbox}
+                  active={option.selected}
+                />
               )}
-              <p className={styles.selectName}>{option.value}</p>
+              <TextInput
+                value={option.value}
+                className={styles.selectName}
+                classNameAll={styles.selectNameAll}
+              />
               <CloseButton
                 className={styles.selectRemoveBtn}
                 onClick={handleOptionRemove.bind(null, option.id)}

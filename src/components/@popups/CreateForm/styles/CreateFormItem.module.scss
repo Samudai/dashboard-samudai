@@ -1,5 +1,4 @@
 .root {
-
   + .root {
     margin-top: 48px;
   }
@@ -82,13 +81,21 @@
     margin-top: 16px;
   }
 }
-.selectRadio {}
+.selectRadio {
+}
 .selectCheckbox {
   width: 20px;
   height: 20px;
 }
 .selectName {
   margin-left: 8px;
+
+  [data-role="input"] {
+    border-bottom: 1px solid $clr-green;
+    caret-color: $clr-green;
+  }
+}
+.selectNameAll {
   font: $fontMedium;
   color: $clr-white;
 }

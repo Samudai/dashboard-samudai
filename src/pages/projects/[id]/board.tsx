@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { NavLink, useParams } from 'react-router-dom';
 import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
+import clsx from 'clsx';
+import { mockup_users } from 'root/mockup/users';
 import { selectActiveDao } from 'store/features/common/slice';
 import { selectPopups, taskAddToggle } from 'store/features/popup/slice';
 import {
@@ -16,11 +18,14 @@ import Header from 'components/Header/Header';
 import ProjectAttachments from 'components/project/ProjectAttachments';
 import ProjectSettings from 'components/project/ProjectSettings';
 import Button from 'ui/@buttons/Button/Button';
+import Members from 'ui/Members/Members';
 import RouteHeader from 'ui/RouteHeader/RouteHeader';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import { KanbanHelper } from 'utils/helpers/KanbanHelper';
-import 'styles/pages/projects-board.scss';
+import styles from 'styles/pages/projects-board.module.scss';
+import AttachmentIcon from 'ui/SVG/AttachmentIcon';
+import SettingsIcon from 'ui/SVG/Settings';
 
 // import './ProjectsBoard.scss';
 
@@ -55,47 +60,57 @@ const ProjectsBoard = () => {
   }, [activeDAO, projectData, taskData]);
 
   return (
-    <div className="page-pb">
+    <div className={styles.root}>
       <Header title="DAO Projects 👋" />
-      <div className="page-pb__content">
-        <div className="container page-pb__container">
-          <RouteHeader className="page-pb__header" title={project?.title || ''}>
-            <div className="page-pb__header-icon">
+      <div className={styles.content}>
+        <div className={clsx('container', styles.container)}>
+          <RouteHeader className={styles.header} title={project?.title || ''}>
+            <div className={styles.headerIcon}>
               <img src={'/img/icons/moon.png'} alt="icon" />
             </div>
-            <NavLink to="/projects" className="page-pb__back">
-              <div className="page-pb__back-icon">
+            <NavLink to="/projects" className={styles.back}>
+              <div className={styles.backIcon}>
                 <ArrowLeftIcon />
               </div>
-              <span className="page-pb__back-title">Back to Project</span>
+              <span className={styles.backTitle}>Back to Project</span>
             </NavLink>
-            <p className="page-pb__header-updated">Updated 6 min ago</p>
-            <Button
-              color="orange"
-              onClick={settingsPopup.open}
-              style={{
-                marginLeft: 14,
-              }}
-            >
-              <span>Settings</span>
-            </Button>
-            <Button
-              color="green"
-              onClick={attachmentsPopup.open}
-              style={{
-                marginLeft: 14,
-              }}
-            >
-              <span>Attachments</span>
-            </Button>
-          </RouteHeader>
-          <div className="page-pb__under-header">
-            <div className="page-pb__urls">
-              <span className="page-pb__urls-current">Project</span>
-              <span className="page-pb__urls-current">{project?.title}</span>
-              <span className="page-pb__urls-current">Tasks</span>
+            <div className={styles.panel}>
+              <p className={styles.panelTitle}>Team Members</p>
+              <Members
+                users={mockup_users.map((u) => ({
+                  member_id: u.id,
+                  username: u.fullname,
+                  profile_picture: u.avatar,
+                }))}
+                className={styles.panelMembers}
+                hideMore
+              />
+              <button className={styles.panelAddMember}>
+                <PlusIcon />
+              </button>
+              <button className={styles.panelBtn} onClick={attachmentsPopup.open}>
+                <AttachmentIcon />
+              </button>
+              <button className={styles.panelBtn} onClick={settingsPopup.open}>
+                <SettingsIcon />
+              </button>
+              <Button
+                className={styles.panelNewTask}
+                color="orange"
+                onClick={() => handleTaskAdd(Number(project?.project_id))}
+              >
+                <PlusIcon />
+                <span>New Task</span>
+              </Button>
             </div>
-            <div className="page-pb__controls">
+          </RouteHeader>
+          <div className={styles.underHeader}>
+            <div className={styles.urls}>
+              <span className={styles.urlsCurrent}>Project</span>
+              <span className={styles.urlsCurrent}>{project?.title}</span>
+              <span className={styles.urlsCurrent}>Tasks</span>
+            </div>
+            {/* <div className="page-pb__controls">
               <Button
                 className="page-pb__header-btn"
                 color="green"
@@ -115,21 +130,10 @@ const ProjectsBoard = () => {
               >
                 <PlusIcon />
                 <span>GitHub</span>
-              </Button>
-              <Button
-                className="page-pb__header-btn"
-                color="orange"
-                onClick={() => handleTaskAdd(Number(project?.project_id))}
-              >
-                <PlusIcon />
-                <span>New Task</span>
-              </Button>
-            </div>
+              </Button> */}
           </div>
         </div>
-        <div className="container page-pb__body">
-          {project && <Board project={project} />}
-        </div>
+        <div className={styles.body}>{project && <Board project={project} />}</div>
       </div>
       <PopupBox active={newColumn.active} onClose={newColumn.close}>
         <TaskAddColumn
