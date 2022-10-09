@@ -9,7 +9,9 @@ import { IProject } from 'utils/types/Project';
 const ProjectsItem: React.FC<{ project: ProjectResponse }> = ({ project }) => {
   // const { progress } = ProjectHelper.getStatistics(project);
   const progress =
-    ((project?.completed_task_count || 0) * 100) / (project?.task_count || 0);
+    project?.task_count === 0
+      ? 0
+      : ((project?.completed_task_count || 0) * 100) / (project?.task_count || 0);
 
   const startDate = project.start_date
     ? dayjs(project.start_date).format('MMM D, YYYY')

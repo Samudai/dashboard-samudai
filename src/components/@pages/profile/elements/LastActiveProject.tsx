@@ -17,7 +17,9 @@ const LastActiveProject: React.FC<LastActiveProjectProps> = ({ project }) => {
   // const contributors = ProjectHelper.getContributorsAll(project);
   // const { progress, status } = ProjectHelper.getStatistics(project);
   const progress =
-    ((project?.completed_task_count || 0) * 100) / (project?.task_count || 0);
+    project?.task_count === 0
+      ? 0
+      : ((project?.completed_task_count || 0) * 100) / (project?.task_count || 0);
 
   return (
     <Block className="last-active-project">

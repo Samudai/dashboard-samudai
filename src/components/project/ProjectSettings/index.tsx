@@ -1,21 +1,21 @@
-import Popup from 'components/@popups/components/Popup/Popup';
 import { useState } from 'react';
-import styles from '../styles/ProjectSettings.module.scss';
-import Project from './Project';
+import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
+import Popup from 'components/@popups/components/Popup/Popup';
 import Managment from './Managment';
+import Project from './Project';
+import styles from '../styles/ProjectSettings.module.scss';
 
 interface ProjectSettingsProps {
   onClose?: () => void;
+  project: ProjectResponse;
 }
 
-enum Tabs { 
-  PROJECT = "Project",
-  ACCESS_MANAGMENT = "Access Managment"
+enum Tabs {
+  PROJECT = 'Project',
+  ACCESS_MANAGMENT = 'Access Managment',
 }
 
-const ProjectSettings: React.FC<ProjectSettingsProps> = ({
-  onClose
-}) => {
+const ProjectSettings: React.FC<ProjectSettingsProps> = ({ onClose, project }) => {
   const [currentTab, setCurrentTab] = useState<Tabs>(Tabs.PROJECT);
 
   return (
@@ -24,23 +24,25 @@ const ProjectSettings: React.FC<ProjectSettingsProps> = ({
       <div className={styles.container}>
         <div className={styles.left}>
           <ul className={styles.tabs}>
-            {Object.values(Tabs).map(tab => (
-              <li 
+            {Object.values(Tabs).map((tab) => (
+              <li
                 className={styles.tabsItem}
                 data-active={tab === currentTab}
                 onClick={() => setCurrentTab(tab)}
                 key={tab}
-              >{tab}</li>
+              >
+                {tab}
+              </li>
             ))}
           </ul>
         </div>
         <div className={styles.right}>
-          {currentTab === Tabs.PROJECT && <Project />}
+          {currentTab === Tabs.PROJECT && <Project project={project} />}
           {currentTab === Tabs.ACCESS_MANAGMENT && <Managment />}
         </div>
       </div>
     </Popup>
   );
-}
+};
 
 export default ProjectSettings;

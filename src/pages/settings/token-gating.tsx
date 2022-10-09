@@ -64,6 +64,7 @@ const TokenGating: React.FC<TokenGatingProps> = () => {
   };
 
   const handleSubmit = () => {
+    console.log(formData);
     donePopup.open();
   };
 

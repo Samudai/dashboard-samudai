@@ -1,3 +1,4 @@
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import { ethers } from 'ethers';
 
 export interface CommonSliceState {
@@ -16,6 +17,7 @@ export interface CommonSliceState {
     name: string;
     database_id: string;
   };
+  access: AccessEnums.AccessType | null;
 }
 
 export const initialState: CommonSliceState = {
@@ -34,4 +36,5 @@ export const initialState: CommonSliceState = {
     name: '',
     database_id: '',
   },
+  access: null,
 };

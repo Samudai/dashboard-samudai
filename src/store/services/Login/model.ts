@@ -26,7 +26,7 @@ export interface githubOrgRequest {
   dao_id: string;
   code: string;
   redirectUri: string;
-  installation_id: string;
+  installation_id: number;
   setup_action: string;
   state: string;
 }

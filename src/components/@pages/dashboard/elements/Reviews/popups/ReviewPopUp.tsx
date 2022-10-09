@@ -1,7 +1,10 @@
 import { useState } from 'react';
 import ReactPaginate from 'react-paginate';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types/';
 import clsx from 'clsx';
+import { selectAccess } from 'store/features/common/slice';
 import { blogData } from 'store/services/Dashboard/model';
+import { useTypedSelector } from 'hooks/useStore';
 import BlogsAdd from 'components/@popups/BlogsAdd/BlogsAdd';
 import Popup from 'components/@popups/components/Popup/Popup';
 import NavButton from 'ui/@buttons/NavButton/NavButton';
@@ -29,6 +32,7 @@ const ReviewPopup: React.FC<ReviewPopupProps> = ({
   total,
 }) => {
   const [page, setPage] = useState(0);
+  const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
 
   const handleNavPage = (next: number) => {
     let nextPage = page + next;
@@ -58,10 +62,12 @@ const ReviewPopup: React.FC<ReviewPopupProps> = ({
             <p className={styles.controlsBased}>Based on {total} rewiews</p>
           </div>
         </div>
-        <button className={styles.controlsBtn} onClick={openAddPopup}>
-          <FavoriteIcon />
-          <span>Post a Review</span>
-        </button>
+        {access && (
+          <button className={styles.controlsBtn} onClick={openAddPopup}>
+            <FavoriteIcon />
+            <span>Post a Review</span>
+          </button>
+        )}
       </div>
       <ul className={clsx(styles.list, 'orange-scrollbar')}>
         {reviews.slice(page, MAX_ELEMENTS_PER_PAGE).map((review) => (

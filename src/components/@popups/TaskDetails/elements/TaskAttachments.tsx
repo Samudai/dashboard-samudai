@@ -41,6 +41,7 @@ const TaskAttachments: React.FC<TaskAttachmentsProps> = ({ task }) => {
     if (file?.size > 1e7) return;
     const res = await uploadFile(file, FileUploadType.TASK, task.task_id);
     setAttachments((prev) => [...prev, res as TaskFile]);
+    refetch();
   };
 
   useEffect(() => {

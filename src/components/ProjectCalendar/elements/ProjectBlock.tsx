@@ -32,7 +32,9 @@ const ProjectBlock: React.FC<ProjectBlockProps> = ({
   // let { progress } = ProjectHelper.getStatistics(project);
   // let contributors = ProjectHelper.getContributorsAll(project);
   const progress =
-    ((project?.completed_task_count || 0) * 100) / (project?.task_count || 0);
+    project?.task_count === 0
+      ? 0
+      : ((project?.completed_task_count || 0) * 100) / (project?.task_count || 0);
 
   let width = `calc(${100 * cols}% + ${2 * cols}px)`;
 

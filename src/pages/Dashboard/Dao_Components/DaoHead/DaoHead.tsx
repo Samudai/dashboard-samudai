@@ -1,7 +1,8 @@
 import { NavLink } from 'react-router-dom';
 import DaoView from '../DaoViewBtn/DaoViewBtn';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types/';
 import routes from 'root/router/routes';
-import { selectActiveDaoName } from 'store/features/common/slice';
+import { selectAccess, selectActiveDaoName } from 'store/features/common/slice';
 import { selectDaoViewActive, togglePrivateView } from 'store/features/dao/slice';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
@@ -28,6 +29,8 @@ const DaoHead: React.FC = () => {
     dispatch(togglePrivateView(id));
   };
 
+  const access = useTypedSelector(selectAccess);
+
   return (
     <RouteHeader
       className="page-dao__header"
@@ -49,19 +52,23 @@ const DaoHead: React.FC = () => {
           <WalletIcon />
         </NavLink>
         <div className="page-dao__widget">
-          <Button
-            id="addwidget-btn"
-            className="page-dao__widget-btn"
-            onClick={addWidget.toggle}
-          >
-            <PlusIcon />
-            Add Widget
-          </Button>
-          <AddWidget
-            active={addWidget.active}
-            onClose={addWidget.toggle}
-            className="page-dao__widget-popup"
-          />
+          {access === AccessEnums.AccessType.MANAGE_DAO && (
+            <>
+              <Button
+                id="addwidget-btn"
+                className="page-dao__widget-btn"
+                onClick={addWidget.toggle}
+              >
+                <PlusIcon />
+                Add Widget
+              </Button>
+              <AddWidget
+                active={addWidget.active}
+                onClose={addWidget.toggle}
+                className="page-dao__widget-popup"
+              />
+            </>
+          )}
         </div>
       </div>
       <PopupBox active={disscussion.active} onClose={disscussion.toggle}>

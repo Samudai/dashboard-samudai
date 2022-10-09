@@ -1,6 +1,9 @@
 import React from 'react';
 import { Outlet } from 'react-router-dom';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
+import { selectAccess } from 'store/features/common/slice';
+import { useTypedSelector } from 'hooks/useStore';
 import useTabs from 'hooks/useTabs';
 import Header from 'components/Header/Header';
 import Button from 'ui/@buttons/Button/Button';
@@ -16,6 +19,7 @@ const Tabs = {
 
 const Messages: React.FC = () => {
   const { activeTab, navigate } = useTabs(Tabs);
+  const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
 
   return (
     <div className={styles.root}>
@@ -32,10 +36,12 @@ const Messages: React.FC = () => {
               </TabNavigation.Button>
             ))}
           </TabNavigation>
-          <Button color="green" className={styles.headerBtn}>
-            <PlusIcon />
-            <span>Create New</span>
-          </Button>
+          {access && (
+            <Button color="green" className={styles.headerBtn}>
+              <PlusIcon />
+              <span>Create New</span>
+            </Button>
+          )}
         </header>
         <div className={styles.chat}>
           <Outlet />

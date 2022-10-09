@@ -1,9 +1,13 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Outlet } from 'react-router-dom';
-import { Discussion, DiscussionEnums } from '@samudai_xyz/gateway-consumer-types/';
+import {
+  AccessEnums,
+  Discussion,
+  DiscussionEnums,
+} from '@samudai_xyz/gateway-consumer-types/';
 import clsx from 'clsx';
 import { mockup_discussions } from 'root/mockup/dicussions';
-import { selectActiveDao } from 'store/features/common/slice';
+import { selectAccess, selectActiveDao } from 'store/features/common/slice';
 import { useGetDiscussionsMutation } from 'store/services/Discussion/discussion';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
@@ -31,6 +35,7 @@ const Discussions: React.FC = () => {
 
   const [, updateState] = useState({});
   const forceUpdate = useCallback(() => updateState({}), []);
+  const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
 
   const toggleFilter = (type: DiscussionEnums.DiscussionCategory) => {
     if (filter.includes(type)) {
@@ -92,10 +97,12 @@ const Discussions: React.FC = () => {
               );
             })}
           </SettingsDropdown>
-          <Button className={styles.headBtn} onClick={createPopup.open}>
-            <PlusIcon />
-            <span>Create New</span>
-          </Button>
+          {access && (
+            <Button className={styles.headBtn} onClick={createPopup.open}>
+              <PlusIcon />
+              <span>Create New</span>
+            </Button>
+          )}
         </RouteHeader>
         <div className={styles.content}>
           <Outlet context={items} />

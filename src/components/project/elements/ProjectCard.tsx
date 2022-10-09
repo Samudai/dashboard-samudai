@@ -31,7 +31,9 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   // const comments = ProjectHelper.getCommentsAll(project);
   // const { progress, hours } = ProjectHelper.getStatistics(project);
   const progress =
-    ((project?.completed_task_count || 0) * 100) / (project?.task_count || 0);
+    project?.task_count === 0
+      ? 0
+      : ((project?.completed_task_count || 0) * 100) / (project?.task_count || 0);
 
   const isPrivate = visibility === ProjectVisibilty.MEMBER;
   const navigate = useNavigate();
@@ -84,7 +86,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
               >
                 <h5 className={styles.infoName}>Task</h5>
                 <p className={styles.infoValue}>
-                  <span>{project?.task_count || ''}</span>
+                  <span>{project?.task_count}</span>
                 </p>
               </li>
               {/* <li

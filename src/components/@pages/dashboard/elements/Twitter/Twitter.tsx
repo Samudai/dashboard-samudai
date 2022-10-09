@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import AddTweetPopup from './popups/AddTweetPopup';
 import ConnectTwitterPopup from './popups/ConnectTwitterPopup';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
-import { selectActiveDao } from 'store/features/common/slice';
+import { selectAccess, selectActiveDao } from 'store/features/common/slice';
 import {
   useGetTweetQuery,
   useLazyGetTweetQuery,
@@ -28,10 +29,11 @@ const Twitter: React.FC = () => {
   const [fetchData, loading] = useRequest(async function () {
     const res = await getTweet(activeDAO);
     console.log('fetchData', res.data);
-    setData(res?.data || []);
+    setData(res?.data?.data || []);
   });
 
   const media = { '< 400': 'small' };
+  const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
 
   useEffect(() => {
     fetchData();
@@ -39,7 +41,7 @@ const Twitter: React.FC = () => {
 
   return (
     <Block media={media} className={styles.root}>
-      {data.length > 0 && (
+      {data.length > 0 && false && (
         <Block.Header>
           <Block.Title>
             Twitter{' '}
@@ -65,9 +67,11 @@ const Twitter: React.FC = () => {
           ) : (
             <div className={styles.preview}>
               <h2 className={styles.previewTitle}>Twitter</h2>
-              <button className={styles.previewConnectBtn} onClick={addTweetPopup.open}>
-                <span>Add Tweet</span>
-              </button>
+              {access && (
+                <button className={styles.previewConnectBtn} onClick={addTweetPopup.open}>
+                  <span>Add Tweet</span>
+                </button>
+              )}
               <TwitterPreview className={styles.previewPreview} />
             </div>
           )}

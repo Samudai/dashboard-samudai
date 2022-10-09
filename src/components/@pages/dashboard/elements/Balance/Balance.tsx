@@ -1,9 +1,14 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import { GnosisFetch } from '@samudai_xyz/web3-sdk';
 import { GnosisTypes } from '@samudai_xyz/web3-sdk';
 import { ethers } from 'ethers';
-import { selectActiveDao, selectProvider } from 'store/features/common/slice';
+import {
+  selectAccess,
+  selectActiveDao,
+  selectProvider,
+} from 'store/features/common/slice';
 import { selectUserData } from 'store/features/user/slice';
 import { useLazyGetDefaultProviderQuery } from 'store/services/Dashboard/dashboard';
 import useRequest from 'hooks/useRequest';
@@ -26,6 +31,7 @@ const Balance: React.FC = (props = {}) => {
   const [data, setData] = useState<string>('');
   const [token, setToken] = useState<string>('');
   const [fiatBalance, setFiatBalance] = useState<string>('');
+  const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
 
   useEffect(() => {
     const fun = async () => {
@@ -66,14 +72,19 @@ const Balance: React.FC = (props = {}) => {
           </Skeleton>
         </Block.Scrollable>
       ) : (
-        <button
-          className={styles.reviewsPreviewBtn}
-          onClick={() => {
-            navigate('/payments');
-          }}
-        >
-          <span>Add a wallet</span>
-        </button>
+        <>
+          {access && (
+            <button
+              className={styles.reviewsPreviewBtn}
+              onClick={() => {
+                navigate('/payments');
+              }}
+            >
+              <span>Add a wallet</span>
+            </button>
+          )}
+          <div></div>
+        </>
       )}
     </Block>
   );

@@ -81,6 +81,12 @@ export const projectApi = createApi({
       query: (id) => `/api/task/get/assignedtask/${id}`,
       providesTags: ['Task'],
     }),
+    getRepos: builder.query<any, string>({
+      query: (id) => `/api/plugin/githubapp/getrepos/${id}`,
+    }),
+    checkGithubRepos: builder.query<any, string>({
+      query: (id) => `/api/plugin/githubapp/exists/${id}`,
+    }),
     getDepartmentByDaoId: builder.query<getDepartmentByDaoIdResponse, string>({
       query: (id) => `/api/dao/department/get/${id}`,
     }),
@@ -178,4 +184,6 @@ export const {
   useLazyGetPersonalTasksQuery,
   useGetPersonalTasksQuery,
   useGetAssignedTaskQuery,
+  useLazyGetReposQuery,
+  useLazyCheckGithubReposQuery,
 } = projectApi;

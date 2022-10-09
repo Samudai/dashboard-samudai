@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useCookies } from 'react-cookie';
+// import { useCookies } from 'react-cookie';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import Modal from '../Modal/Modal';
 import { Siwe } from '@samudai_xyz/web3-sdk';
@@ -16,8 +16,8 @@ import './ConnectWallet.scss';
 
 const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal }) => {
   const dispatch = useTypedDispatch();
-  const [domain, setDomain] = useState<string>(window.location.host);
-  const [cookies, setCookie] = useCookies(['walletSignature']);
+  // const [domain, setDomain] = useState<string>(window.location.host);
+  // const [cookies, setCookie] = useCookies(['walletSignature']);
   const [login] = useLoginMutation();
   const web3modal = new Web3Modal({ cacheProvider: true });
   const navigate = useNavigate();
@@ -32,16 +32,16 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal }) => {
       if (ceramic !== null) {
         const did = ceramic?.did?.id;
         const accounts = await signer.getAddress();
-        const siwe = new Siwe(provider);
-        const result = await siwe.walletSignIn(domain);
+        // const siwe = new Siwe(provider);
+        // const result = await siwe.walletSignIn(domain);
         console.log('provider:', provider);
-        if (!result.error) {
+        if (ceramic.did?.id) {
           dispatch(changeProvider({ provider: provider }));
           dispatch(changeAccount({ account: accounts }));
           localStorage.setItem('did', did!);
-          let expiry = new Date();
-          expiry.setTime(expiry.getTime() + 2 * 24 * 60 * 60 * 1000);
-          setCookie('walletSignature', result.signature, { path: '/', expires: expiry });
+          // let expiry = new Date();
+          // expiry.setTime(expiry.getTime() + 2 * 24 * 60 * 60 * 1000);
+          // setCookie('walletSignature', result.signature, { path: '/', expires: expiry });
           login({
             walletAddress: accounts,
             chainId: 10,

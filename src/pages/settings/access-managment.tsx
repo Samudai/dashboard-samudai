@@ -62,259 +62,130 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
       members: [],
     },
   });
-  const [create, setCreate] = useState<{
-    dao: boolean;
-    project: boolean;
-    task: boolean;
-    view: boolean;
-  }>({
-    dao: true,
-    project: true,
-    task: true,
-    view: true,
-  });
 
   useEffect(() => {
-    getRoles(activeDao)
-      .unwrap()
-      .then((res) => {
-        setRoles(res?.data?.roles);
-        setLoad(true);
-      });
-  }, [
-    activeDao,
-    getRoles,
-    getAccess,
-    formData.dao.roles,
-    formData.project.roles,
-    formData.task.roles,
-    formData.view.roles,
-    formData.dao.members,
-    formData.project.members,
-    formData.task.members,
-    formData.view.members,
-  ]);
+    const fun = async () => {
+      const roles = await getRoles(activeDao);
+      setRoles(roles?.data?.data?.roles || []);
+      const access = await getAccess(activeDao);
+      setLoad(true);
+      setFormData((prev) => ({
+        ...prev,
+        dao: {
+          roles:
+            access?.data?.data?.find(
+              (res) => res.access === AccessEnums.AccessType.MANAGE_DAO
+            )?.roles || [],
+          members:
+            access?.data?.data?.find(
+              (res) => res.access === AccessEnums.AccessType.MANAGE_DAO
+            )?.members || [],
+        },
+        project: {
+          roles:
+            access?.data?.data?.find(
+              (res) => res.access === AccessEnums.AccessType.MANAGE_PROJECT
+            )?.roles || [],
+          members:
+            access?.data?.data?.find(
+              (res) => res.access === AccessEnums.AccessType.MANAGE_PROJECT
+            )?.members || [],
+        },
+        task: {
+          roles:
+            access?.data?.data?.find(
+              (res) => res.access === AccessEnums.AccessType.CREATE_TASK
+            )?.roles || [],
+          members:
+            access?.data?.data?.find(
+              (res) => res.access === AccessEnums.AccessType.CREATE_TASK
+            )?.members || [],
+        },
+        view: {
+          roles:
+            access?.data?.data?.find((res) => res.access === AccessEnums.AccessType.VIEW)
+              ?.roles || [],
+          members:
+            access?.data?.data?.find((res) => res.access === AccessEnums.AccessType.VIEW)
+              ?.members || [],
+        },
+      }));
+    };
+    fun();
+  }, [activeDao]);
 
-  useEffect(() => {
-    getAccess(activeDao)
-      .unwrap()
-      .then((res) => {
-        const dao = res?.data?.find(
-          (res) => res.access === AccessEnums.AccessType.MANAGE_DAO
-        );
-        const project = res?.data?.find(
-          (res) => res.access === AccessEnums.AccessType.MANAGE_PROJECT
-        );
-        const task = res?.data?.find(
-          (res) => res.access === AccessEnums.AccessType.CREATE_TASK
-        );
-        const view = res?.data?.find((res) => res.access === AccessEnums.AccessType.VIEW);
-        if (dao?.roles?.length || dao?.members?.length) {
-          setCreate((prev) => ({
-            ...prev,
-            dao: false,
-          }));
-        }
-        if (project?.roles?.length || project?.members?.length) {
-          setCreate((prev) => ({
-            ...prev,
-            project: false,
-          }));
-        }
-        if (task?.roles?.length || task?.members?.length) {
-          setCreate((prev) => ({
-            ...prev,
-            task: false,
-          }));
-        }
-        if (view?.roles?.length || view?.members?.length) {
-          setCreate((prev) => ({
-            ...prev,
-            view: false,
-          }));
-        }
-
-        setFormData({
-          dao: {
-            roles:
-              res?.data?.find((res) => res.access === AccessEnums.AccessType.MANAGE_DAO)
-                ?.roles || [],
-            members:
-              res?.data?.find((res) => res.access === AccessEnums.AccessType.MANAGE_DAO)
-                ?.members || [],
-          },
-          project: {
-            roles:
-              res?.data?.find(
-                (res) => res.access === AccessEnums.AccessType.MANAGE_PROJECT
-              )?.roles || [],
-            members:
-              res?.data?.find(
-                (res) => res.access === AccessEnums.AccessType.MANAGE_PROJECT
-              )?.members || [],
-          },
-          task: {
-            roles:
-              res?.data?.find((res) => res.access === AccessEnums.AccessType.CREATE_TASK)
-                ?.roles || [],
-            members:
-              res?.data?.find((res) => res.access === AccessEnums.AccessType.CREATE_TASK)
-                ?.members || [],
-          },
-          view: {
-            roles:
-              res?.data?.find((res) => res.access === AccessEnums.AccessType.VIEW)
-                ?.roles || [],
-            members:
-              res?.data?.find((res) => res.access === AccessEnums.AccessType.VIEW)
-                ?.members || [],
-          },
-        });
-      });
-  }, [activeDao, getAccess, getRoles]);
+  console.log(formData);
 
   const handleSaveDao = () => {
-    if (create.dao) {
-      createAccess({
-        access: {
-          dao_id: activeDao,
-          roles: formData.dao.roles,
-          members: formData.dao.members,
-          access: AccessEnums.AccessType.MANAGE_DAO,
-        },
+    updateAccess({
+      access: {
+        dao_id: activeDao,
+        roles: formData.dao.roles,
+        members: formData.dao.members,
+        access: AccessEnums.AccessType.MANAGE_DAO,
+      },
+    })
+      .unwrap()
+      .then((res) => {
+        console.log(res);
       })
-        .unwrap()
-        .then((res) => {
-          console.log(res);
-        })
-        .catch((err) => {
-          console.log(err);
-        });
-    } else {
-      updateAccess({
-        access: {
-          dao_id: activeDao,
-          roles: formData.dao.roles,
-          members: formData.dao.members,
-          access: AccessEnums.AccessType.MANAGE_DAO,
-        },
-      })
-        .unwrap()
-        .then((res) => {
-          console.log(res);
-        })
-        .catch((err) => {
-          console.log(err);
-        });
-    }
+      .catch((err) => {
+        console.log(err);
+      });
   };
 
   const handleSaveProject = () => {
-    if (create.project) {
-      createAccess({
-        access: {
-          dao_id: activeDao,
-          roles: formData.project.roles,
-          members: formData.project.members,
-          access: AccessEnums.AccessType.MANAGE_PROJECT,
-        },
+    updateAccess({
+      access: {
+        dao_id: activeDao,
+        roles: formData.project.roles,
+        members: formData.project.members,
+        access: AccessEnums.AccessType.MANAGE_PROJECT,
+      },
+    })
+      .unwrap()
+      .then((res) => {
+        console.log(res);
       })
-        .unwrap()
-        .then((res) => {
-          console.log(res);
-        })
-        .catch((err) => {
-          console.log(err);
-        });
-    } else {
-      updateAccess({
-        access: {
-          dao_id: activeDao,
-          roles: formData.project.roles,
-          members: formData.project.members,
-          access: AccessEnums.AccessType.MANAGE_PROJECT,
-        },
-      })
-        .unwrap()
-        .then((res) => {
-          console.log(res);
-        })
-        .catch((err) => {
-          console.log(err);
-        });
-    }
+      .catch((err) => {
+        console.log(err);
+      });
   };
 
   const handleSaveTask = () => {
-    if (create.task) {
-      createAccess({
-        access: {
-          dao_id: activeDao,
-          roles: formData.task.roles,
-          members: formData.task.members,
-          access: AccessEnums.AccessType.CREATE_TASK,
-        },
+    updateAccess({
+      access: {
+        dao_id: activeDao,
+        roles: formData.task.roles,
+        members: formData.task.members,
+        access: AccessEnums.AccessType.CREATE_TASK,
+      },
+    })
+      .unwrap()
+      .then((res) => {
+        console.log(res);
       })
-        .unwrap()
-        .then((res) => {
-          console.log(res);
-        })
-        .catch((err) => {
-          console.log(err);
-        });
-    } else {
-      updateAccess({
-        access: {
-          dao_id: activeDao,
-          roles: formData.task.roles,
-          members: formData.task.members,
-          access: AccessEnums.AccessType.CREATE_TASK,
-        },
-      })
-        .unwrap()
-        .then((res) => {
-          console.log(res);
-        })
-        .catch((err) => {
-          console.log(err);
-        });
-    }
+      .catch((err) => {
+        console.log(err);
+      });
   };
 
   const handleSaveView = () => {
-    if (create.view) {
-      createAccess({
-        access: {
-          dao_id: activeDao,
-          roles: formData.view.roles,
-          members: formData.view.members,
-          access: AccessEnums.AccessType.VIEW,
-        },
+    updateAccess({
+      access: {
+        dao_id: activeDao,
+        roles: formData.view.roles,
+        members: formData.view.members,
+        access: AccessEnums.AccessType.VIEW,
+      },
+    })
+      .unwrap()
+      .then((res) => {
+        console.log(res);
       })
-        .unwrap()
-        .then((res) => {
-          console.log(res);
-        })
-        .catch((err) => {
-          console.log(err);
-        });
-    } else {
-      updateAccess({
-        access: {
-          dao_id: activeDao,
-          roles: formData.view.roles,
-          members: formData.view.members,
-          access: AccessEnums.AccessType.VIEW,
-        },
-      })
-        .unwrap()
-        .then((res) => {
-          console.log(res);
-        })
-        .catch((err) => {
-          console.log(err);
-        });
-    }
+      .catch((err) => {
+        console.log(err);
+      });
   };
 
   return load ? (

@@ -14,19 +14,22 @@ const GithubOrg = () => {
   const state = searchParams.get('state');
   const [gitHubUser] = useGithubOrgMutation();
   const activeDAO = useTypedSelector(selectActiveDao);
-
+  const jwt = localStorage.getItem('jwt');
+  store.dispatch(changeJwt({ jwt: jwt! }));
+  alert();
   useEffect(() => {
     gitHubUser({
       code: code || '',
-      dao_id: activeDAO,
+      dao_id: localStorage.getItem('active') || '',
       redirectUri: 'http://localhost:3000/githuborg',
-      installation_id: installationId || '',
+      installation_id: Number(installationId),
       setup_action: setupAction || '',
       state: state || '',
     })
+      .unwrap()
       .then((res) => {
         console.log(res);
-        localStorage.setItem('github', 'true');
+        localStorage.setItem('githuborg', 'true');
         const localData = localStorage.getItem('signUp');
         let storedData = JSON.parse(localData!);
         const jwt = localStorage.getItem('jwt');
@@ -35,12 +38,16 @@ const GithubOrg = () => {
         localStorage.setItem('discord', 'true');
         localStorage.setItem('signUp', JSON.stringify(storedData));
         localStorage.setItem('jwt', jwt!);
+        localStorage.removeItem('active');
         window.opener = null;
         window.open('', '_self');
         window.close();
       })
       .catch((err) => {
         console.error(err);
+        window.opener = null;
+        window.open('', '_self');
+        window.close();
       });
   }, []);
   return <div></div>;

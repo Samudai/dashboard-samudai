@@ -24,10 +24,10 @@ const SelectRole: React.FC<SelectRoleProps> = ({ roles, setFormData, id, formDat
   const [list, setList] = useState<roles[]>(roles);
   const [defaultOptions, setDefaultOptions] = useState<any>([]);
   const [load, setLoad] = useState(false);
-
+  console.log(formData);
   useEffect(() => {
     const defaultOptions: any[] = [];
-    roles.forEach((val) => {
+    roles?.forEach((val) => {
       if (formData[id].roles.includes(val.role_id)) {
         defaultOptions.push({
           label: val.role_id,

@@ -114,20 +114,6 @@ const ProjectsBoard = () => {
               <Button
                 className="page-pb__header-btn"
                 color="orange"
-                onClick={() =>
-                  window.open(
-                    'https://github.com/apps/samudai-dev/installations/new?state=test'
-                  )
-                }
-              >
-                <Button className="page-pb__header-btn" color="orange" onClick={() => {}}>
-                  <PlusIcon />
-                  <span>GitHub</span>
-                </Button>
-              </Button>
-              <Button
-                className="page-pb__header-btn"
-                color="orange"
                 onClick={() => handleTaskAdd(Number(project?.project_id))}
               >
                 <PlusIcon />
@@ -151,7 +137,7 @@ const ProjectsBoard = () => {
         <TaskAdd close={handleTaskAddClose}/>
       </PopupBox> */}
       <PopupBox active={settingsPopup.active} onClose={settingsPopup.close}>
-        <ProjectSettings onClose={settingsPopup.close} />
+        <ProjectSettings onClose={settingsPopup.close} project={project!} />
       </PopupBox>
       <PopupBox active={attachmentsPopup.active} onClose={attachmentsPopup.close}>
         <ProjectAttachments onClose={attachmentsPopup.close} />

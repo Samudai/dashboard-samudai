@@ -1,4 +1,5 @@
 import { PayloadAction } from '@reduxjs/toolkit';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types/';
 import { ethers } from 'ethers';
 import { CommonSliceState } from './state';
 
@@ -65,6 +66,12 @@ const reducers = {
     { payload }: PayloadAction<{ notionProject: any }>
   ) => {
     state.notionProject = payload.notionProject;
+  },
+  changeAccess: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ access: AccessEnums.AccessType }>
+  ) => {
+    state.access = payload.access;
   },
 };
 

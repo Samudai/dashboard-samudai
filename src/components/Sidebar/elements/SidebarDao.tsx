@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
 import { DAOType, mockup_daos } from 'root/mockup/daos';
 import {
+  changeAccess,
   changeActiveDao,
   changeActiveDaoName,
   changeRoles,
@@ -72,6 +73,8 @@ const SidebarDao: React.FC = () => {
       .unwrap()
       .then((res) => {
         const roles = getArrayFromObject(res?.data, activeDAO.id, 'role_id');
+        const access = res?.data?.find((val) => val.dao_id === activeDAO.id)?.access;
+        dispatch(changeAccess({ access: access! }));
         dispatch(
           changeRoles({
             roles: roles,

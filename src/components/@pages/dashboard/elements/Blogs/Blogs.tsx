@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import BlogsPopup from '../../popups/Blogs/BlogsPopup';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import { mockup_blogs } from 'root/mockup/blogs';
-import { selectActiveDao } from 'store/features/common/slice';
+import { selectAccess, selectActiveDao } from 'store/features/common/slice';
 import { useLazyGetBlogQuery } from 'store/services/Dashboard/dashboard';
 import { blogData } from 'store/services/Dashboard/model';
 import usePopup from 'hooks/usePopup';
@@ -24,6 +25,7 @@ const Blogs: React.FC = (props = {}) => {
   const [getBlogs] = useLazyGetBlogQuery();
   const [data, setData] = useState<blogData[]>([]);
   const [loading, setLoading] = useState(false);
+  const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
 
   const fetchData = () => {
     setLoading(true);
@@ -47,7 +49,7 @@ const Blogs: React.FC = (props = {}) => {
         <Block.Title>Websites / Blogs</Block.Title>
         <Block.Link onClick={blogsPopup.open} />
       </Block.Header>
-      {data.length > 0 ? (
+      {data.length > 0 && (
         <Block.Scrollable>
           <Skeleton
             className="blogs__list"
@@ -60,7 +62,8 @@ const Blogs: React.FC = (props = {}) => {
             ))}
           </Skeleton>
         </Block.Scrollable>
-      ) : (
+      )}
+      {data.length === 0 && access && (
         <button className={styles.reviewsPreviewBtn} onClick={blogsAdd.open}>
           <span>Create a Blog</span>
         </button>

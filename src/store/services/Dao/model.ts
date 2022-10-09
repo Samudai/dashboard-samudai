@@ -1,3 +1,5 @@
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types/';
+
 export interface getDaoResponse {
   message: string;
   data?: daoData[];
@@ -18,7 +20,7 @@ export interface daoData {
     name: string;
     discord_role_id: string;
   }[];
-  access: string;
+  access: AccessEnums.AccessType;
   created_at: string;
   updated_at: null | string;
   snapshot: string;
