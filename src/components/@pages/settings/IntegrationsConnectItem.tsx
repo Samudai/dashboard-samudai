@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import usePopup from 'hooks/usePopup';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
@@ -11,6 +11,7 @@ interface IntegrationsConnectItemProps {
   name: string;
   isConnected?: boolean;
   contentModal?: React.ReactNode;
+  value: string;
 }
 
 const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
@@ -18,8 +19,14 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
   name,
   contentModal,
   isConnected,
+  value,
 }) => {
   const { active, open, close: handleClose } = usePopup();
+  const [isConnectedState, setIsConnectedState] = useState(false);
+
+  useEffect(() => {
+    setIsConnectedState(isConnected || false);
+  }, [isConnected]);
 
   const handleConnect = () => {
     if (!isConnected) {
@@ -27,7 +34,7 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
     }
   };
   const handleVerify = () => {
-    isConnected = true;
+    setIsConnectedState(true);
   };
 
   return (
@@ -38,10 +45,10 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
         </div>
         <p className={styles.name}>{name}</p>
         <div className={styles.right}>
-          {isConnected && <p className={styles.username}>@alenawilliams01</p>}
+          {isConnectedState && <p className={styles.username}>{value}</p>}
           <button className={styles.connectBtn} onClick={handleConnect}>
-            {isConnected ? <DisconnectIcon /> : <ConnectIcon />}
-            <span>{isConnected ? 'Disconnect' : 'Connect'}</span>
+            {isConnectedState ? <DisconnectIcon /> : <ConnectIcon />}
+            <span>{isConnectedState ? 'Disconnect' : 'Connect'}</span>
           </button>
         </div>
       </div>

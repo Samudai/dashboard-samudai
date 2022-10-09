@@ -14,6 +14,7 @@ interface IntegrationsConnectItemProps {
   name: string;
   isConnected?: boolean;
   contentModal?: React.ReactNode;
+  value: string;
 }
 
 const GcalIntegration: React.FC<IntegrationsConnectItemProps> = ({
@@ -21,6 +22,7 @@ const GcalIntegration: React.FC<IntegrationsConnectItemProps> = ({
   name,
   contentModal,
   isConnected,
+  value,
 }) => {
   const { active, open, close: handleClose } = usePopup();
   const activeDAO = useTypedSelector(selectActiveDao);
@@ -41,7 +43,7 @@ const GcalIntegration: React.FC<IntegrationsConnectItemProps> = ({
         </div>
         <p className={styles.name}>{name}</p>
         <div className={styles.right}>
-          {/* {isConnected && <p className={styles.username}>@alenawilliams01</p>} */}
+          {isConnected && <p className={styles.username}>{value}</p>}
           <button className={styles.connectBtn} onClick={handleConnect}>
             {isConnected ? <DisconnectIcon /> : <ConnectIcon />}
             <span>{isConnected ? 'Disconnect' : 'Connect'}</span>

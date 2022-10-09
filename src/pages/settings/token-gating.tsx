@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import Select from 'react-select';
 import SettingsLayout from 'root/layouts/settings/settings.layout';
 import usePopup from 'hooks/usePopup';
+import { GnosisChainValues } from 'components/@pages/payments/utils/providerConstants';
 import TokenGatingList from 'components/@pages/settings/TokenGatingList';
 import SettingsDone from 'components/@pages/settings/popups/SettingsDone';
 import chainData from 'components/@pages/settings/utils/chain';
@@ -19,6 +20,26 @@ import Switch from 'ui/Switch/Switch';
 import styles from 'styles/pages/token-gating.module.scss';
 
 interface TokenGatingProps {}
+
+const token_type = [
+  {
+    name: 'ETH',
+    requiredMinValue: true,
+  },
+  {
+    name: 'ERC20',
+    requiredMinValue: true,
+    requiredContractAdderess: true,
+  },
+  {
+    name: 'ERC721',
+    requiredContractAdderess: true,
+  },
+  {
+    name: 'ERC1155',
+    requiredContractAdderess: true,
+  },
+];
 
 const TokenGating: React.FC<TokenGatingProps> = () => {
   const [formData, setFormData] = useState<TokenGateFormData>(getDefaultTokenGateForm());
@@ -62,7 +83,7 @@ const TokenGating: React.FC<TokenGatingProps> = () => {
           <TokenGatingList.Item active={formData.tokenGatting}>
             <Select
               value={formData.chain}
-              options={chainData.map((g) => ({ ...g.chain, value: g.chain.name }))}
+              options={GnosisChainValues}
               onChange={(chain) => handleChain(chain as ChainType)}
               formatOptionLabel={(data: ChainType) => (
                 <p className={styles.selectItemContent}>{data.name}</p>
@@ -74,7 +95,7 @@ const TokenGating: React.FC<TokenGatingProps> = () => {
           <TokenGatingList.Item active={!!(formData.chain && chainTypes)}>
             <Select
               value={formData.tokenType}
-              options={chainTypes.map((tokenType) => ({
+              options={token_type.map((tokenType) => ({
                 ...tokenType,
                 value: tokenType.name,
               }))}
