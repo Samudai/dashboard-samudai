@@ -5,6 +5,7 @@
   margin-top: 23px;
 }
 .list {
+  max-width: 400px;
 }
 .item {
   display: flex;
@@ -19,7 +20,7 @@
   border: none;
   background-color: $clr-black;
 }
-.target {
+.title {
   padding-left: 8px;
   font: $fontMedium;
   color: $clr-gray-dark;
@@ -44,4 +45,10 @@
     font: 600 14px/1 $lato;
     color: $clr-orange;
   }
+}
+.removeBtn {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 5px;
+  width: 10px;
 }

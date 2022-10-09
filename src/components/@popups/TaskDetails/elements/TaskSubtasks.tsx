@@ -1,3 +1,4 @@
+import CloseButton from 'ui/@buttons/Close/Close';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import styles from '../styles/TaskSubtasks.module.scss';
@@ -33,7 +34,9 @@ const TaskSubtasks: React.FC<TaskSubtasksProps> = ({ subtasks }) => {
         {subtasks?.map((subtask) => (
           <li className={styles.item}>
             <Checkbox className={styles.checkbox} active={subtask.completed} />
-            <p className={styles.title}>{subtask.title}</p>
+            <p className={styles.title}>
+              {subtask.title} <CloseButton className={styles.removeBtn} />
+            </p>
           </li>
         ))}
       </ul>

@@ -1,22 +1,20 @@
 
 
 
-.page-pb {
-
-}
-.page-pb__content {
+.root {}
+.content {
   padding-top: 19px;
 }
-.page-pb__container {
+.container {
 }
 
-.page-pb__under-header{
+.underHeader{
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-top: -5px;
 }
-.page-pb__header-icon {
+.headerIcon {
   margin-left: 11px;
   width: 26px;
   height: 26px;
@@ -26,15 +24,15 @@
     max-height: 100%;
   }
 }
-.page-pb__header-btn {
+.headerBtn {
 }
-.page-pb__controls {
+.controls {
   display: flex;
   align-items: center;
   gap: 14px;
   margin-left: auto;
 }
-.page-pb__header-updated {
+.headerUpdated {
   display: flex;
   align-items: center;
 
@@ -51,22 +49,22 @@
     margin-right: 8px;
   }
 }
-.page-pb__urls {
+.urls {
 }
-.page-pb__urls-current {
+.urlsCurrent {
   font: $fontSmall;
   color: $clr-gray-dark;
   &:not(:last-child)::after {
     content: " > ";
   }
 }
-.page-pb__back {
+.back {
   margin-left: 27px;
   margin-right: auto;
   display: flex;
   align-items: center;
 }
-.page-pb__back-icon {
+.backIcon {
   width: 24px;
   height: 24px;
   border: 2px solid $clr-orange;
@@ -80,19 +78,81 @@
     max-width: 60%;
     max-height: 60%;
 
-    .svg-stroke {
+    [data-stroke] {
       stroke: $clr-orange;
       stroke-width: 2px;
     }
   }
 }
-.page-pb__back-title {
+.backTitle {
   margin-left: 5px;
   font: 600 14px/1 $lato;
   color: $clr-orange;
 }
-.page-pb__body {
+.body {
   margin-top: 28px;
   padding: 0 10.25px;
   overflow: auto;
+}
+/* Panel */
+.panel {
+  display: flex;
+  align-items: center;
+  padding: 22px 15px;
+  border-radius: 10px;
+  background: $clr-black-main;
+}
+.panelTitle {
+  font: $fontMedium;
+  color: $clr-gray-dark;
+}
+.panelMembers {
+  margin-left: 8px;
+}
+.panelAddMember {
+  margin-left: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px dashed $clr-orange;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    max-width: 40%;
+    max-height: 40%;
+    width: 100%;
+
+    [data-stroke] {
+      stroke: $clr-orange;
+    }
+  }
+}
+.panelBtn {
+  margin-left: 75px;
+
+  width: 24px;
+  height: 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    width: 100%;
+
+    [data-stroke] {
+      stroke: $clr-gray-dark;
+    }
+  }
+
+  + .panelBtn {
+    margin-left: 25px;
+  }
+}
+.panelNewTask {
+  margin-left: 25px;
 }

@@ -3,6 +3,7 @@ import React from 'react';
 import Routing from 'root/router/routing';
 import { selectPopupsActive } from 'store/features/popup/slice';
 import { useTypedSelector } from 'hooks/useStore';
+import FastNotifications from 'components/FastNotifications';
 import { toggleScroll } from 'utils/use';
 
 const App = () => {
@@ -15,6 +16,7 @@ const App = () => {
 
   return (
     <React.Fragment>
+      <FastNotifications />
       <Routing />
     </React.Fragment>
   );

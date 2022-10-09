@@ -6,6 +6,7 @@ import popupReducer from './features/popup/slice';
 import projectSlice from './features/projects/projectSlice';
 import projectsReducer from './features/projects/slice';
 import userReducer from './features/user/slice';
+import notificationReducer from './features/notifications/slice';
 import { daoApi } from './services/Dao/dao';
 import { dashboardApi } from './services/Dashboard/dashboard';
 import { paymentsApi } from './services/payments/payments';
@@ -30,6 +31,7 @@ const store = configureStore({
     dao: daoReducer,
     commonReducer: commonReducer,
     payments: paymentsSlice,
+    notifications: notificationReducer,
     [projectApi.reducerPath]: projectApi.reducer,
     [paymentsApi.reducerPath]: paymentsApi.reducer,
     [loginApi.reducerPath]: loginApi.reducer,
