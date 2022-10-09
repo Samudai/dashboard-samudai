@@ -44,6 +44,24 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
   const activeDao = useTypedSelector(selectActiveDao);
   const [roles, setRoles] = useState<roles[]>([]);
   const [load, setLoad] = useState(false);
+  const [formData, setFormData] = useState<FormDataType>({
+    dao: {
+      roles: [],
+      members: [],
+    },
+    project: {
+      roles: [],
+      members: [],
+    },
+    task: {
+      roles: [],
+      members: [],
+    },
+    view: {
+      roles: [],
+      members: [],
+    },
+  });
   const [create, setCreate] = useState<{
     dao: boolean;
     project: boolean;
@@ -63,7 +81,19 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
         setRoles(res?.data?.roles);
         setLoad(true);
       });
-  }, [activeDao, getRoles]);
+  }, [
+    activeDao,
+    getRoles,
+    getAccess,
+    formData.dao.roles,
+    formData.project.roles,
+    formData.task.roles,
+    formData.view.roles,
+    formData.dao.members,
+    formData.project.members,
+    formData.task.members,
+    formData.view.members,
+  ]);
 
   useEffect(() => {
     getAccess(activeDao)
@@ -141,26 +171,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
           },
         });
       });
-  }, [activeDao, getAccess]);
-
-  const [formData, setFormData] = useState<FormDataType>({
-    dao: {
-      roles: [],
-      members: [],
-    },
-    project: {
-      roles: [],
-      members: [],
-    },
-    task: {
-      roles: [],
-      members: [],
-    },
-    view: {
-      roles: [],
-      members: [],
-    },
-  });
+  }, [activeDao, getAccess, getRoles]);
 
   const handleSaveDao = () => {
     if (create.dao) {

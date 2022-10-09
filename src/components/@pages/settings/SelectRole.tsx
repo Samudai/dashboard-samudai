@@ -25,7 +25,7 @@ const SelectRole: React.FC<SelectRoleProps> = ({ roles, setFormData, id, formDat
   const [defaultOptions, setDefaultOptions] = useState<any>([]);
   const [load, setLoad] = useState(false);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const defaultOptions = list.map((val) => {
       if (formData[id].roles.includes(val.role_id)) {
         return {
@@ -36,7 +36,7 @@ const SelectRole: React.FC<SelectRoleProps> = ({ roles, setFormData, id, formDat
     });
     setLoad(true);
     setDefaultOptions(defaultOptions);
-  }, [formData, id, list]);
+  }, [formData, id, list, formData[id].roles]);
 
   const searchDelay = useDelayedSearch((value: string) => {
     const search = value.toLowerCase().trim();

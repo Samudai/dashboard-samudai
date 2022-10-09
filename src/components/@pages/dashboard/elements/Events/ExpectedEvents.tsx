@@ -21,8 +21,8 @@ const ExpectedEvents: React.FC = () => {
       new Date().toISOString(),
       new Date(new Date().setDate(new Date().getDate() + 5)).toISOString()
     ).then((res) => {
-      !!res && setData(res.items);
-      console.log(res.items);
+      !!res && res?.items && setData(res.items);
+      // console.log(res.items);
     });
   });
 

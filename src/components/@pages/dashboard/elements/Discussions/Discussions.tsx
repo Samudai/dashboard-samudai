@@ -51,7 +51,7 @@ const Discussions: React.FC = () => {
           loading={loading}
           skeleton={<DiscussionsSkeleton />}
         >
-          {data.map((item) => (
+          {(data || [])?.map((item) => (
             <DiscussionsItem {...item} key={item.discussion_id} />
           ))}
         </Skeleton>
