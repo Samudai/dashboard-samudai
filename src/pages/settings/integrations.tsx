@@ -5,7 +5,6 @@ import { useLazyGetConnectedQuery } from 'store/services/Settings/settings';
 import { useTypedSelector } from 'hooks/useStore';
 import GcalIntegration from 'components/@pages/settings/GcalIntegration';
 import IntegrationsConnectItem from 'components/@pages/settings/IntegrationsConnectItem';
-import TwitterIntegration from 'components/@pages/settings/TwitterIntegration';
 import ConnectSnapchat from 'components/@pages/settings/connects/ConnectSnapchat';
 import ConnectTwitter from 'components/@pages/settings/connects/ConnectTwitter';
 import styles from 'styles/pages/integrations.module.scss';
