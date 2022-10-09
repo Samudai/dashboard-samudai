@@ -41,9 +41,7 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
     fetchMessages(id!)
       .unwrap()
       .then((res) => {
-        console.log('hhhhhhhhhhhhhhhhhhh');
         isSuccess && setMessage(res.data);
-        console.log(message);
       })
       .then(() => {})
       .catch((err) => {
@@ -104,8 +102,8 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
             </Settings>
           </Hat>
           <Workspace className={styles.workspace}>
-            <ul className={clsx(styles.messages, 'orange-scrollbar')}>
-              {message.map((message, id, arr) => (
+            <ul className={clsx(styles.messages, 'orange-scrollbar')} ref={listRef}>
+              {(message || [])?.map((message, id, arr) => (
                 <MessageComp
                   showAvatar
                   key={id}

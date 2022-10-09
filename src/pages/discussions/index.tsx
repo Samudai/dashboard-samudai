@@ -66,7 +66,7 @@ const Discussions: React.FC = () => {
         <RouteHeader className={styles.head} title="Dicussions">
           <div className={styles.headPosts}>
             <ChartIcons.Increase />
-            <span>{items.length} Posts</span>
+            <span>{items?.length} Posts</span>
           </div>
           <SettingsDropdown
             className={styles.filter}

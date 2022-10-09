@@ -12,7 +12,7 @@ const DiscussionsIndex: React.FC<DiscussionsIndexProps> = (props) => {
 
   return (
     <DiscussionsList>
-      {items.map((item) => (
+      {(items || [])?.map((item) => (
         <DiscussionItem data={item} key={item.discussion_id} />
       ))}
     </DiscussionsList>

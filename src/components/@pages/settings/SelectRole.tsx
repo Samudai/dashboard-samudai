@@ -17,26 +17,34 @@ interface SelectRoleProps {
   setFormData: React.Dispatch<React.SetStateAction<FormDataType>>;
   id: 'dao' | 'project' | 'task' | 'view';
   formData: FormDataType;
+  defaultOptions: any[];
 }
 
-const SelectRole: React.FC<SelectRoleProps> = ({ roles, setFormData, id, formData }) => {
+const SelectRole: React.FC<SelectRoleProps> = ({
+  roles,
+  setFormData,
+  id,
+  formData,
+  defaultOptions,
+}) => {
   const [search, setSearch] = useState('');
   const [list, setList] = useState<roles[]>(roles);
-  const [defaultOptions, setDefaultOptions] = useState<any>([]);
+  // const [defaultOptions, setDefaultOptions] = useState<any>([]);
   const [load, setLoad] = useState(false);
 
-  useEffect(() => {
-    const defaultOptions = list.map((val) => {
-      if (formData[id].roles.includes(val.role_id)) {
-        return {
-          label: val.role_id,
-          value: val.name,
-        };
-      }
-    });
-    setLoad(true);
-    setDefaultOptions(defaultOptions);
-  }, [formData, id, list, formData[id].roles]);
+  // useEffect(() => {
+  //   const defaultOptions: any[] = [];
+  //   list.forEach((val) => {
+  //     if (formData[id].roles.includes(val.role_id)) {
+  //       defaultOptions.push({
+  //         label: val.role_id,
+  //         value: val.name,
+  //       });
+  //     }
+  //   });
+  //   setDefaultOptions(defaultOptions);
+  //   setLoad(true);
+  // }, [formData, id, list]);
 
   const searchDelay = useDelayedSearch((value: string) => {
     const search = value.toLowerCase().trim();
@@ -65,7 +73,8 @@ const SelectRole: React.FC<SelectRoleProps> = ({ roles, setFormData, id, formDat
   // const defaultOptions = formData[id].roles.map((r) =>
   //   list.find((val) => val.role_id === r)
   // );
-
+  // console.log('list', list);
+  // console.log('formData[id].roles', formData[id].roles);
   console.log(`defaultOptions`, defaultOptions);
 
   return (
