@@ -30,25 +30,9 @@ const Reviews1: React.FC<ReviewsProps> = ({ className }) => {
 
   const activeDAO = useTypedSelector(selectActiveDao);
   const [loading, setLoading] = useState(false);
-  const [getReview] = useLazyGetReviewQuery();
   const [totalRatings, setTotalRatings] = useState(0);
 
-  const fetchData = () => {
-    setLoading(true);
-    getReview(activeDAO)
-      .unwrap()
-      .then((res) => {
-        console.log(res.data);
-        setData(res?.data || []);
-        setLoading(false);
-        console.log(res);
-        let totalRatings = 0;
-        res?.data?.forEach((item: any) => {
-          totalRatings += Number(item.rating);
-        });
-        setTotalRatings(totalRatings);
-      });
-  };
+  const fetchData = () => {};
 
   useEffect(() => {
     fetchData();

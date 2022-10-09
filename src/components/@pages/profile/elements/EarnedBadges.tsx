@@ -12,7 +12,7 @@ const EarnedBadges: React.FC = () => {
   };
 
   useEffect(() => {
-    fetchBadges();
+    // fetchBadges();
   }, []);
 
   return (
@@ -21,14 +21,18 @@ const EarnedBadges: React.FC = () => {
         <Block.Title>Earned Badges</Block.Title>
       </Block.Header>
       <Block.Scrollable className="earned-badges__content">
-        <ul className="earned-badges__list">
-          {data.map((item) => (
-            <li className="earned-badges__item" key={item.id}>
-              <img src={item.icon} alt="icon" />
-              <p className="earned-badges__value">{item.value}</p>
-            </li>
-          ))}
-        </ul>
+        {data.length > 0 ? (
+          <ul className="earned-badges__list">
+            {data.map((item) => (
+              <li className="earned-badges__item" key={item.id}>
+                <img src={item.icon} alt="icon" />
+                <p className="earned-badges__value">{item.value}</p>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p style={{ color: 'white' }}>No badges earned yet</p>
+        )}
       </Block.Scrollable>
     </Block>
   );
