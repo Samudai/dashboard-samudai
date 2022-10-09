@@ -1,5 +1,7 @@
 import {
+  AccessEnums,
   Project,
+  ProjectEnums,
   ProjectResponse,
   Task,
   TaskResponse,
@@ -163,4 +165,29 @@ export interface personalTaskResponse {
   };
   message: string;
   error?: string;
+}
+
+export interface getAccessResponse {
+  message: string;
+  data?: {
+    id: string;
+    dao_id: string;
+    access: AccessEnums.AccessType;
+    members: string[];
+    roles: string[];
+    created_at: string;
+    updated_at: string;
+  }[];
+  error?: string;
+}
+
+export interface updateProjectAccessRequest {
+  project_id: string;
+  visibility: ProjectEnums.Visibility;
+  projectAccess: {
+    project_id: string;
+    access: AccessEnums.AccessType;
+    members: string[];
+    roles: string[];
+  }[];
 }

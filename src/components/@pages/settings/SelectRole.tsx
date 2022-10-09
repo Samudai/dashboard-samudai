@@ -38,6 +38,7 @@ const SelectRole: React.FC<SelectRoleProps> = ({ roles, setFormData, id, formDat
     setDefaultOptions(defaultOptions);
     setLoad(true);
   }, [formData, id, list]);
+
   const searchDelay = useDelayedSearch((value: string) => {
     const search = value.toLowerCase().trim();
     if (search !== '') {

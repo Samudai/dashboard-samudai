@@ -1,6 +1,16 @@
 import { useEffect, useState } from 'react';
-import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
+import {
+  AccessEnums,
+  ProjectEnums,
+  ProjectResponse,
+} from '@samudai_xyz/gateway-consumer-types';
+import { selectActiveDao } from 'store/features/common/slice';
+import { roles } from 'store/services/Settings/model';
+import { useLazyGetRolesQuery } from 'store/services/Settings/settings';
 import { useLazyGetProjectAccessQuery } from 'store/services/projects/totalProjects';
+import { useUpdateProjectAccessMutation } from 'store/services/projects/totalProjects';
+import { useTypedSelector } from 'hooks/useStore';
+import { FormDataType } from 'pages/settings/access-managment';
 import AccessManagmentItem from 'components/@pages/settings/AccessManagmentItem';
 import SelectMembers from 'components/@pages/settings/SelectMembers';
 import SelectRole from 'components/@pages/settings/SelectRole1';
@@ -19,12 +29,117 @@ enum Visibility {
 
 const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
   const [visibility, setVisibility] = useState(Visibility.PUBLIC);
-  const [roles, setRoles] = useState<string[]>([]);
-  const [getRoles] = useLazyGetProjectAccessQuery();
+  const [roles, setRoles] = useState<roles[]>([]);
+  const activeDao = useTypedSelector(selectActiveDao);
+  const [formData, setFormData] = useState<FormDataType>({
+    dao: {
+      roles: [],
+      members: [],
+    },
+    project: {
+      roles: [],
+      members: [],
+    },
+    task: {
+      roles: [],
+      members: [],
+    },
+    view: {
+      roles: [],
+      members: [],
+    },
+  });
+  const [getAccess] = useLazyGetProjectAccessQuery();
+  const [getRoles] = useLazyGetRolesQuery();
+  const [updateAccess] = useUpdateProjectAccessMutation();
+
+  const handleSave = () => {
+    const payload = {
+      project_id: project.project_id!,
+      visibility:
+        visibility === Visibility.PUBLIC
+          ? ProjectEnums.Visibility.PUBLIC
+          : ProjectEnums.Visibility.PRIVATE,
+      projectAccess: [
+        {
+          access: AccessEnums.AccessType.MANAGE_PROJECT,
+          members: formData.project.members,
+          roles: formData.project.roles,
+          project_id: project.project_id!,
+        },
+        {
+          access: AccessEnums.AccessType.CREATE_TASK,
+          members: formData.task.members,
+          roles: formData.task.roles,
+          project_id: project.project_id!,
+        },
+        {
+          access: AccessEnums.AccessType.VIEW,
+          members: formData.view.members,
+          roles: formData.view.roles,
+          project_id: project.project_id!,
+        },
+      ],
+    };
+    updateAccess(payload)
+      .unwrap()
+      .then((res) => {
+        console.log(res);
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
+
   useEffect(() => {
     const fun = async () => {
       try {
-        const res = await getRoles(project?.project_id!);
+        const roles = await getRoles(activeDao);
+        setRoles(roles?.data?.data?.roles || []);
+        const access = await getAccess(project?.project_id!);
+        setFormData((prev) => ({
+          ...prev,
+          dao: {
+            roles:
+              access?.data?.data?.find(
+                (res) => res.access === AccessEnums.AccessType.MANAGE_DAO
+              )?.roles || [],
+            members:
+              access?.data?.data?.find(
+                (res) => res.access === AccessEnums.AccessType.MANAGE_DAO
+              )?.members || [],
+          },
+          project: {
+            roles:
+              access?.data?.data?.find(
+                (res) => res.access === AccessEnums.AccessType.MANAGE_PROJECT
+              )?.roles || [],
+            members:
+              access?.data?.data?.find(
+                (res) => res.access === AccessEnums.AccessType.MANAGE_PROJECT
+              )?.members || [],
+          },
+          task: {
+            roles:
+              access?.data?.data?.find(
+                (res) => res.access === AccessEnums.AccessType.CREATE_TASK
+              )?.roles || [],
+            members:
+              access?.data?.data?.find(
+                (res) => res.access === AccessEnums.AccessType.CREATE_TASK
+              )?.members || [],
+          },
+          view: {
+            roles:
+              access?.data?.data?.find(
+                (res) => res.access === AccessEnums.AccessType.VIEW
+              )?.roles || [],
+            members:
+              access?.data?.data?.find(
+                (res) => res.access === AccessEnums.AccessType.VIEW
+              )?.members || [],
+          },
+        }));
       } catch (err) {
         console.error(err);
       }
@@ -35,11 +150,30 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
   return (
     <div className={styles.root}>
       <AccessManagmentItem title="Manage Project">
-        <SelectRole roles={[]} />
+        <SelectRole
+          roles={roles}
+          setFormData={setFormData}
+          id="project"
+          formData={formData}
+        />
         <SelectMembers />
       </AccessManagmentItem>
       <AccessManagmentItem title="Create Task">
-        <SelectRole roles={[]} />
+        <SelectRole
+          roles={roles}
+          setFormData={setFormData}
+          id="task"
+          formData={formData}
+        />
+        <SelectMembers />
+      </AccessManagmentItem>
+      <AccessManagmentItem title="View Task">
+        <SelectRole
+          roles={roles}
+          setFormData={setFormData}
+          id="view"
+          formData={formData}
+        />
         <SelectMembers />
       </AccessManagmentItem>
       <AccessManagmentItem title="Visibility">
@@ -60,13 +194,13 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
           ))}
         </ul>
       </AccessManagmentItem>
-      {visibility === Visibility.PRIVATE && (
-        <AccessManagmentItem title="View">
-          {/* <SelectRole /> */}
+
+      {/* <AccessManagmentItem title="View">
+          <SelectRole />
           <SelectMembers />
-        </AccessManagmentItem>
-      )}
-      <Button color="green" className={styles.saveBtn}>
+        </AccessManagmentItem> */}
+
+      <Button color="green" className={styles.saveBtn} onClick={handleSave}>
         <span>Save</span>
       </Button>
     </div>

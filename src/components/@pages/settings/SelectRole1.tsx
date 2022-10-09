@@ -1,6 +1,5 @@
 import React, { useEffect, useLayoutEffect, useState } from 'react';
 import Select from 'react-select';
-import { FilterOptionOption } from 'react-select/dist/declarations/src/filters';
 import colors from 'root/constants/colors';
 import { selectStyles } from 'root/constants/selectStyles';
 import { roles } from 'store/services/Settings/model';
@@ -14,19 +13,33 @@ import styles from './styles/SelectRole.module.scss';
 
 interface SelectRoleProps {
   roles: roles[];
+  setFormData: React.Dispatch<React.SetStateAction<FormDataType>>;
+  id: 'dao' | 'project' | 'task' | 'view';
+  formData: FormDataType;
 }
 
-const SelectRole: React.FC<SelectRoleProps> = ({ roles }) => {
+const SelectRole: React.FC<SelectRoleProps> = ({ roles, setFormData, id, formData }) => {
   const [search, setSearch] = useState('');
-  const [list, setList] = useState<roles[]>(roles);
+  const [list, setList] = useState<roles[]>([] as roles[]);
+  const [options, setOptions] = useState<any>([]);
+
+  useEffect(() => {
+    roles.forEach((val) => {
+      if (formData[id].roles.includes(val.role_id)) {
+        console.log(val);
+        setOptions((prev: any) => [...prev, { label: val.role_id, value: val.name }]);
+      }
+    });
+    console.log(options);
+  }, [id, roles, formData]);
 
   const searchDelay = useDelayedSearch((value: string) => {
     const search = value.toLowerCase().trim();
     if (search !== '') {
       const v = roles.filter((r) => r.name.trim().toLowerCase().includes(search));
-      setList(v);
+      setOptions(v);
     } else {
-      setList(roles);
+      // setO(options);
     }
   }, 0);
 
@@ -34,7 +47,15 @@ const SelectRole: React.FC<SelectRoleProps> = ({ roles }) => {
     setSearch(value);
     searchDelay(value);
   };
-  const handleChange = (e: any) => {};
+  const handleChange = (e: any) => {
+    setFormData((prev) => ({
+      ...prev,
+      [id]: {
+        roles: Array.isArray(e) ? e.map((x) => x.label) : [],
+        members: formData[id].members,
+      },
+    }));
+  };
 
   // const defaultOptions = formData[id].roles.map((r) =>
   //   list.find((val) => val.role_id === r)
@@ -48,13 +69,11 @@ const SelectRole: React.FC<SelectRoleProps> = ({ roles }) => {
       <Select
         classNamePrefix="rs"
         isClearable={true}
+        inputValue={search}
+        isMulti
         onChange={handleChange}
-        options={list.map((value) => {
-          return {
-            value: value.name,
-            label: value.role_id,
-          };
-        })}
+        onInputChange={handleSearch}
+        options={options}
         styles={{
           ...selectStyles,
           input: (base, state) => ({

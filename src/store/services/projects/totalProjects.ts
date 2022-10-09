@@ -8,6 +8,7 @@ import {
   addProjectsByMemberResponse,
   createTaskRequest,
   createTaskResponse,
+  getAccessResponse,
   getDepartmentByDaoIdResponse,
   getNotionDatabaseResponse,
   getProjectByIdResponse,
@@ -20,6 +21,7 @@ import {
   personalTaskResponse,
   updateColumnsRequest,
   updatePositionRequest,
+  updateProjectAccessRequest,
 } from './model';
 
 require('dotenv').config();
@@ -61,7 +63,7 @@ export const projectApi = createApi({
       }),
       invalidatesTags: ['Project'],
     }),
-    getProjectAccess: builder.query<any, string>({
+    getProjectAccess: builder.query<getAccessResponse, string>({
       query: (id) => `/api/projectaccess/get/${id}`,
     }),
     getProjectById: builder.query<getProjectByIdResponse, string>({
@@ -100,6 +102,13 @@ export const projectApi = createApi({
         body,
       }),
       invalidatesTags: ['Task'],
+    }),
+    updateProjectAccess: builder.mutation<any, updateProjectAccessRequest>({
+      query: (body) => ({
+        url: `/api/projectaccess/update/access`,
+        method: 'POST',
+        body,
+      }),
     }),
     updateColumns: builder.mutation<any, updateColumnsRequest>({
       query: (body) => ({
@@ -190,4 +199,5 @@ export const {
   useLazyGetReposQuery,
   useLazyCheckGithubReposQuery,
   useLazyGetProjectAccessQuery,
+  useUpdateProjectAccessMutation,
 } = projectApi;

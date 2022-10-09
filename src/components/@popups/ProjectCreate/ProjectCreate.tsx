@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import ProjectSelect from '../ProjectImport/elements/ProjectSelect';
 import Popup from '../components/Popup/Popup';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
@@ -11,6 +11,7 @@ import { getProjectByMemberIdQRequest } from 'store/services/projects/model';
 import {
   useAddProjectsByMemberMutation,
   useGetProjectByMemberIdMutation,
+  useLazyGetDepartmentByDaoIdQuery,
 } from 'store/services/projects/totalProjects';
 import useInput from 'hooks/useInput';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
@@ -41,9 +42,8 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
   const [startDate, setStartDate] = useState<Dayjs | null>(dayjs());
   const [deadline, setDeadline] = useState<Dayjs | null>(dayjs());
   const [bounty, setBounty] = useInput('');
-  const [department, setDepartment] = useState<{ id: string; name: string }>(
-    departments[0]
-  );
+  const [department, setDepartment] = useState<dep>({} as dep);
+  const [departmentList, setDepartmentList] = useState<dep[]>([] as dep[]);
   const [text, setText] = useInput<HTMLTextAreaElement>('');
   const [link, setLink] = useInput('');
   const [isOpen, setOpen] = useState(false);
@@ -57,6 +57,22 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
 
   const [getProjects, { data: getProjectsData, isSuccess }] =
     useGetProjectByMemberIdMutation();
+  const [departmentByDao] = useLazyGetDepartmentByDaoIdQuery();
+
+  useEffect(() => {
+    const fun = async () => {
+      try {
+        const res = await departmentByDao(activeDAO);
+        const dep = res?.data?.data?.map((val) => {
+          return { id: val.department_id, name: val.name };
+        });
+        setDepartmentList(dep || ([] as dep[]));
+      } catch (err) {
+        console.error(err);
+      }
+    };
+    fun();
+  }, [activeDAO]);
 
   const handleAddProject = () => {
     const localData = localStorage.getItem('signUp');
@@ -71,7 +87,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
         start_date: startDate?.toISOString(), //TODO: timestamp without timeZone
         end_date: deadline?.toISOString(), //TODO: timestamp without timeZone
         title,
-        department: departments.find((dep) => dep.name === department.name)?.id || '',
+        department: departments.find((dep) => dep.name === department?.name)?.id,
         // github_repos: [link],
         poc_member_id: member_id,
         visibility: isOpen
@@ -100,18 +116,6 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
           ],
         });
         onClose?.();
-
-        // getProjects(
-        //{
-        //   member_id: member_id,
-        //   daos: [
-        //     {
-        //       dao_id: activeDAO,
-        //       roles,
-        //     },
-        //   ],
-        // }
-        //);
       })
       .catch((err) => {
         console.log(err);
@@ -173,7 +177,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
       <PopupSubtitle className={styles.subtitle} text="Department" />
       <ProjectSelect
         value={department}
-        options={departments}
+        options={departmentList}
         onChange={(item) => setDepartment(item)}
       />
 
