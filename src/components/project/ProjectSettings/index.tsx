@@ -38,7 +38,7 @@ const ProjectSettings: React.FC<ProjectSettingsProps> = ({ onClose, project }) =
         </div>
         <div className={styles.right}>
           {currentTab === Tabs.PROJECT && <Project project={project} />}
-          {currentTab === Tabs.ACCESS_MANAGMENT && <Managment />}
+          {currentTab === Tabs.ACCESS_MANAGMENT && <Managment project={project} />}
         </div>
       </div>
     </Popup>

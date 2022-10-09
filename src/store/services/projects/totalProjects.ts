@@ -61,6 +61,9 @@ export const projectApi = createApi({
       }),
       invalidatesTags: ['Project'],
     }),
+    getProjectAccess: builder.query<any, string>({
+      query: (id) => `/api/projectaccess/get/${id}`,
+    }),
     getProjectById: builder.query<getProjectByIdResponse, string>({
       query: (id) => `/api/project/${id}`,
       providesTags: ['Task'],
@@ -186,4 +189,5 @@ export const {
   useGetAssignedTaskQuery,
   useLazyGetReposQuery,
   useLazyCheckGithubReposQuery,
+  useLazyGetProjectAccessQuery,
 } = projectApi;

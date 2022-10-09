@@ -46,7 +46,8 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project }) => {
         console.error(err);
       }
     };
-  }, []);
+    fun();
+  }, [activeDao]);
 
   useEffect(() => {
     function checkUserData() {

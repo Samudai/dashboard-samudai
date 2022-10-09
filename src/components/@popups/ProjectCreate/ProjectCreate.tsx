@@ -63,9 +63,59 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
     const parsedData = !!localData && JSON.parse(localData);
     const member_id = !!parsedData && parsedData.member_id;
 
-    if (startDate && startDate.isBefore(dayjs())) return;
+    if (startDate && startDate.isBefore(new Date())) return;
 
-    if (deadline && !deadline.isBefore(startDate)) return;
+    if (deadline && deadline.isBefore(startDate)) return;
+    addProjectApi({
+      project: {
+        start_date: startDate?.toISOString(), //TODO: timestamp without timeZone
+        end_date: deadline?.toISOString(), //TODO: timestamp without timeZone
+        title,
+        department: departments.find((dep) => dep.name === department.name)?.id || '',
+        // github_repos: [link],
+        poc_member_id: member_id,
+        visibility: isOpen
+          ? ProjectEnums.Visibility.PUBLIC
+          : ProjectEnums.Visibility.PRIVATE,
+        created_by: member_id,
+        link_id: activeDAO,
+        description: text,
+        type: ProjectEnums.LinkType.DAO,
+        project_type: ProjectEnums.ProjectType.DEFAULT,
+        project_id: '',
+        completed: false,
+      },
+    })
+      .unwrap() //TODO: add back to reducer
+      .then((res) => {
+        console.log(res.data);
+        dispatch(addSingleProject(res.data));
+        fetch1!({
+          member_id: member_id,
+          daos: [
+            {
+              dao_id: activeDAO,
+              roles,
+            },
+          ],
+        });
+        onClose?.();
+
+        // getProjects(
+        //{
+        //   member_id: member_id,
+        //   daos: [
+        //     {
+        //       dao_id: activeDAO,
+        //       roles,
+        //     },
+        //   ],
+        // }
+        //);
+      })
+      .catch((err) => {
+        console.log(err);
+      });
   };
 
   const handleAddContributor = (user: IUser) => {
