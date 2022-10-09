@@ -36,3 +36,13 @@ export interface getAccessResponse {
   }[];
   error?: string;
 }
+
+export interface getConnectionResponse {
+  message: string;
+  data?: {
+    pluginType: string;
+    connected: boolean;
+    value?: string;
+  }[];
+  error?: string;
+}

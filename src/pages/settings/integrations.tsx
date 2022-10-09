@@ -1,9 +1,11 @@
 import { useEffect } from 'react';
 import SettingsLayout from 'root/layouts/settings/settings.layout';
-import { selectGcal } from 'store/features/common/slice';
+import { selectActiveDao, selectGcal } from 'store/features/common/slice';
+import { useLazyGetConnectedQuery } from 'store/services/Settings/settings';
 import { useTypedSelector } from 'hooks/useStore';
 import GcalIntegration from 'components/@pages/settings/GcalIntegration';
 import IntegrationsConnectItem from 'components/@pages/settings/IntegrationsConnectItem';
+import TwitterIntegration from 'components/@pages/settings/TwitterIntegration';
 import ConnectSnapchat from 'components/@pages/settings/connects/ConnectSnapchat';
 import ConnectTwitter from 'components/@pages/settings/connects/ConnectTwitter';
 import styles from 'styles/pages/integrations.module.scss';
@@ -11,7 +13,19 @@ import styles from 'styles/pages/integrations.module.scss';
 interface IntegrationsProps {}
 
 const Integrations: React.FC<IntegrationsProps> = (props) => {
+  const activeDao = useTypedSelector(selectActiveDao);
+  const [getConnections] = useLazyGetConnectedQuery();
   const gcalConnected = useTypedSelector(selectGcal);
+  useEffect(() => {
+    getConnections(activeDao)
+      .unwrap()
+      .then((res) => {
+        console.log(res);
+      })
+      .catch(() => {
+        console.log('error');
+      });
+  }, []);
   return (
     <SettingsLayout>
       <ul className={styles.list}>

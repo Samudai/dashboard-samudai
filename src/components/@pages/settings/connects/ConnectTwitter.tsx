@@ -1,22 +1,34 @@
 import React, { useRef, useState } from 'react';
+import { selectActiveDao, selectProvider } from 'store/features/common/slice';
+import { useVerifyTwitterMutation } from 'store/services/Settings/settings';
 import useInput from 'hooks/useInput';
+import { useTypedSelector } from 'hooks/useStore';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import CopyIcon from 'ui/SVG/CopyIcon';
 import { Twitter } from 'ui/SVG/socials';
+import { generateTweetSignature } from 'utils/Twittter/verify';
 import styles from './styles/ConnectTwitter.module.scss';
 
 interface ConnectTwitterProps {
   onCloseModal?: () => void;
+  handleConnect?: () => void;
 }
 
-const ConnectTwitter: React.FC<ConnectTwitterProps> = ({ onCloseModal }) => {
+const ConnectTwitter: React.FC<ConnectTwitterProps> = ({
+  onCloseModal,
+  handleConnect: changeConnected,
+}) => {
   const inputRef = useRef<HTMLTextAreaElement>(null);
-  const [value, setValue] = useState<string>(
-    'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.'
-  );
+  const providerEth = useTypedSelector(selectProvider);
+  const localData = localStorage.getItem('signUp');
+  const parsedData = !!localData && JSON.parse(localData);
+  const member_id = !!parsedData && parsedData.member_id;
+  const activeDAO = useTypedSelector(selectActiveDao);
+  const [value, setValue] = useState<string>('');
+  const [verifyTwitter] = useVerifyTwitterMutation();
 
   const [userName, setUserName] = useInput('');
 
@@ -27,6 +39,34 @@ const ConnectTwitter: React.FC<ConnectTwitterProps> = ({ onCloseModal }) => {
       input.setSelectionRange(0, value.length);
       navigator.clipboard.writeText(input.value);
     }
+  };
+
+  const handleConnect = async () => {
+    const value = userName[0] !== '@' ? userName : userName.slice(1);
+    try {
+      const res = await generateTweetSignature(value, providerEth!);
+      setValue(res!);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const handleVerify = async () => {
+    const signer = providerEth?.getSigner();
+    const address = await signer?.getAddress();
+    const payload = {
+      address: address!,
+      linkId: activeDAO!,
+      username: userName[0] !== '@' ? userName : userName.slice(1),
+    };
+    verifyTwitter(payload)
+      .then(() => {
+        changeConnected?.();
+        onCloseModal?.();
+      })
+      .catch((err) => {
+        console.error(err);
+      });
   };
 
   return (
@@ -50,18 +90,18 @@ const ConnectTwitter: React.FC<ConnectTwitterProps> = ({ onCloseModal }) => {
       >
         <div style={{ maxWidth: '40%', marginRight: '20px' }}>
           <Input
-            placeholder="@twitter_user_name"
+            placeholder="twitter_user_name"
             title=""
             className={styles.input}
             value={userName}
             onChange={setUserName}
           />
         </div>
-        <Button color="green">
+        <Button color="green" onClick={handleConnect}>
           <span>Connect</span>
         </Button>
       </div>
-      {false && (
+      {!!value && (
         <>
           <p className={styles.subtitle}>
             Copy and Post this message on Twitter for verification
@@ -76,7 +116,7 @@ const ConnectTwitter: React.FC<ConnectTwitterProps> = ({ onCloseModal }) => {
             <CopyIcon />
             <span>Copy Text</span>
           </button>
-          <Button className={styles.connectBtn} color="green">
+          <Button className={styles.connectBtn} color="green" onClick={handleVerify}>
             <span>Verify</span>
           </Button>
         </>

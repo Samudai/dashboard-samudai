@@ -1,6 +1,11 @@
 import store from '../../store';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { createAccessRequest, getAccessResponse, getRolesResponse } from './model';
+import {
+  createAccessRequest,
+  getAccessResponse,
+  getConnectionResponse,
+  getRolesResponse,
+} from './model';
 
 require('dotenv').config();
 const jwt = localStorage.getItem('jwt');
@@ -17,15 +22,17 @@ export const settingsApi = createApi({
       return headers;
     },
   }),
-  tagTypes: ['roles', 'access'],
+  tagTypes: ['roles', 'access', 'connection'],
   endpoints: (builder) => ({
     getRoles: builder.query<getRolesResponse, string>({
       query: (id) => `api/dao/role/get/${id}`,
-      providesTags: ['roles'],
     }),
     getAccess: builder.query<getAccessResponse, string>({
       query: (id) => `api/access/get/${id}`,
-      providesTags: ['access'],
+    }),
+    getConnected: builder.query<getConnectionResponse, string>({
+      query: (id) => `/api/plugin/list/${id}`,
+      providesTags: ['connection'],
     }),
     createAccess: builder.mutation<any, createAccessRequest>({
       query: (body) => ({
@@ -43,6 +50,17 @@ export const settingsApi = createApi({
       }),
       invalidatesTags: ['access'],
     }),
+    verifyTwitter: builder.mutation<
+      any,
+      { username: string; linkId: string; address: string }
+    >({
+      query: (body) => ({
+        url: `/api/twitter/verify`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['access'],
+    }),
   }),
 });
 
@@ -51,4 +69,6 @@ export const {
   useLazyGetRolesQuery,
   useUpdateAccessMutation,
   useLazyGetAccessQuery,
+  useLazyGetConnectedQuery,
+  useVerifyTwitterMutation,
 } = settingsApi;

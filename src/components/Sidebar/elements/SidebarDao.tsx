@@ -71,7 +71,7 @@ const SidebarDao: React.FC = () => {
     getDao(member_id)
       .unwrap()
       .then((res) => {
-        const roles = getArrayFromObject(res?.data, activeDAO.id, 'dao_id');
+        const roles = getArrayFromObject(res?.data, activeDAO.id, 'role_id');
         dispatch(
           changeRoles({
             roles: roles,

@@ -102,7 +102,10 @@ const Discussions: React.FC = () => {
         </div>
       </div>
       <PopupBox active={createPopup.active} onClose={createPopup.close}>
-        <DiscussionsCreate onClose={createPopup.close} />
+        <DiscussionsCreate
+          onClose={createPopup.close}
+          fetchDiscussions={fetchDiscussions}
+        />
       </PopupBox>
     </div>
   );

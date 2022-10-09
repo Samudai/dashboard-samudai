@@ -37,8 +37,8 @@ export interface FormDataType {
 }
 
 const AccessManagment: React.FC<AccessManagmentProps> = () => {
-  const [getRoles] = useLazyGetRolesQuery();
-  const [getAccess] = useLazyGetAccessQuery();
+  const [getRoles, { isSuccess: rolesSuccess }] = useLazyGetRolesQuery();
+  const [getAccess, { isSuccess: accessSuccess }] = useLazyGetAccessQuery();
   const [createAccess] = useCreateAccessMutation();
   const [updateAccess] = useUpdateAccessMutation();
   const activeDao = useTypedSelector(selectActiveDao);
@@ -73,10 +73,6 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
     task: true,
     view: true,
   });
-  const [defaultOptionsDao, setDefaultOptionsDAO] = useState<any>([]);
-  const [defaultOptionsProject, setDefaultOptionsProject] = useState<any>([]);
-  const [defaultOptionsTask, setDefaultOptionsTask] = useState<any>([]);
-  const [defaultOptionsView, setDefaultOptionsView] = useState<any>([]);
 
   useEffect(() => {
     getRoles(activeDao)
@@ -176,43 +172,6 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
         });
       });
   }, [activeDao, getAccess, getRoles]);
-
-  useEffect(() => {
-    const optionsDao: any[] = [];
-    const optionsProject: any[] = [];
-    const optionsTask: any[] = [];
-    const optionsView: any[] = [];
-    roles.forEach((val) => {
-      if (formData.dao.roles.includes(val.role_id)) {
-        optionsDao.push({
-          label: val.role_id,
-          value: val.name,
-        });
-      }
-      if (formData.project.roles.includes(val.role_id)) {
-        optionsProject.push({
-          label: val.role_id,
-          value: val.name,
-        });
-      }
-      if (formData.task.roles.includes(val.role_id)) {
-        optionsTask.push({
-          label: val.role_id,
-          value: val.name,
-        });
-      }
-      if (formData.view.roles.includes(val.role_id)) {
-        optionsView.push({
-          label: val.role_id,
-          value: val.name,
-        });
-      }
-    });
-    setDefaultOptionsDAO(optionsDao);
-    setDefaultOptionsProject(optionsProject);
-    setDefaultOptionsTask(optionsTask);
-    setDefaultOptionsView(optionsView);
-  }, [activeDao, getAccess, getRoles, roles]);
 
   const handleSaveDao = () => {
     if (create.dao) {
@@ -367,7 +326,6 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
             setFormData={setFormData}
             id="dao"
             formData={formData}
-            defaultOptions={defaultOptionsDao}
           />
           <SelectMembers />
         </AccessManagmentItem>
@@ -382,7 +340,6 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
             setFormData={setFormData}
             id="project"
             formData={formData}
-            defaultOptions={defaultOptionsProject}
           />
           <SelectMembers />
         </AccessManagmentItem>
@@ -397,7 +354,6 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
             setFormData={setFormData}
             id="task"
             formData={formData}
-            defaultOptions={defaultOptionsTask}
           />
           <SelectMembers />
         </AccessManagmentItem>
@@ -412,7 +368,6 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
             setFormData={setFormData}
             id="view"
             formData={formData}
-            defaultOptions={defaultOptionsView}
           />
           <SelectMembers />
         </AccessManagmentItem>

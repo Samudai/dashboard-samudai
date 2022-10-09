@@ -26,6 +26,9 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
       open();
     }
   };
+  const handleVerify = () => {
+    isConnected = true;
+  };
 
   return (
     <li className={styles.root}>
@@ -47,6 +50,7 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
           {React.isValidElement(contentModal) &&
             React.cloneElement(contentModal as React.ReactElement<any>, {
               onCloseModal: handleClose,
+              handleConnect: handleVerify,
             })}
         </Popup>
       </PopupBox>

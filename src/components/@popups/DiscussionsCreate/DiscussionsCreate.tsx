@@ -21,9 +21,13 @@ import styles from './styles/DiscussionsCreate.module.scss';
 
 interface DiscussionsCreateProps {
   onClose: () => void;
+  fetchDiscussions: () => void;
 }
 
-const DiscussionsCreate: React.FC<DiscussionsCreateProps> = ({ onClose }) => {
+const DiscussionsCreate: React.FC<DiscussionsCreateProps> = ({
+  onClose,
+  fetchDiscussions,
+}) => {
   const [createDiscussion] = useCreateDiscussionMutation();
   const activeDao = useTypedSelector(selectActiveDao);
   const localData = localStorage.getItem('signUp');
@@ -57,6 +61,7 @@ const DiscussionsCreate: React.FC<DiscussionsCreateProps> = ({ onClose }) => {
       })
         .unwrap()
         .then(() => {
+          fetchDiscussions();
           onClose();
         })
         .catch((err) => {
