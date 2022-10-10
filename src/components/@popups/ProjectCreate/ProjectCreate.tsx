@@ -28,13 +28,19 @@ interface ProjectCreateProps {
   fetch1?: (arg0: getProjectByMemberIdQRequest) => void;
   onClose?: () => void;
 }
-const departments = [
-  { id: 'd7679fb2-c73f-4c76-b3cd-7b33e7f8c48b', name: 'tech' },
-  { id: 'd607c3f0-543a-486e-9917-e06a3b145136', name: 'design' },
-];
+// const departments = [
+//   { id: 'd7679fb2-c73f-4c76-b3cd-7b33e7f8c48b', name: 'tech' },
+//   { id: 'd607c3f0-543a-486e-9917-e06a3b145136', name: 'design' },
+// ];
 interface dep {
   id: string;
   name: string;
+}
+
+interface IMember {
+  member_id: string;
+  profile_picture: string | null;
+  username: string;
 }
 
 const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
@@ -48,7 +54,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
   const [link, setLink] = useInput('');
   const [isOpen, setOpen] = useState(false);
   const [contributors, setContributors] = useState<IUser[]>([]);
-  const [leads, setLeads] = useState<IUser[]>([]);
+  const [leads, setLeads] = useState<IMember[]>([]);
   const dispatch = useTypedDispatch();
   const activeDAO = useTypedSelector(selectActiveDao);
   const roles = useTypedSelector(selectRoles);
@@ -87,7 +93,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
         start_date: startDate?.toISOString(), //TODO: timestamp without timeZone
         end_date: deadline?.toISOString(), //TODO: timestamp without timeZone
         title,
-        department: departments.find((dep) => dep.name === department?.name)?.id,
+        department: departmentList.find((dep) => dep.name === department?.name)?.id,
         // github_repos: [link],
         poc_member_id: member_id,
         visibility: isOpen
@@ -126,7 +132,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
     setContributors([...contributors, user]);
   };
 
-  const handleAddLead = (user: IUser) => {
+  const handleAddLead = (user: IMember) => {
     setLeads([user]);
   };
 

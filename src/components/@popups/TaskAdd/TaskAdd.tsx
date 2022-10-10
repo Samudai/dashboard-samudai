@@ -1,26 +1,31 @@
-import { Provider, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
-import { GnosisFetch, GnosisTypes } from '@samudai_xyz/web3-sdk';
-import clsx from 'clsx';
-import styles1 from './ProviderSelect.module.scss';
-import dayjs, { Dayjs } from 'dayjs';
-import { ethers } from 'ethers';
-import useInput from 'hooks/useInput';
-import { useTypedSelector } from 'hooks/useStore';
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { selectActiveDao } from 'store/features/common/slice';
-import { useGetProviderQuery } from 'store/services/payments/payments';
-import { useCreateTaskMutation } from 'store/services/projects/totalProjects';
-import AddPeople from '../components/elements/AddPeople';
+import Select1 from 'react-select';
 import Popup from '../components/Popup/Popup';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
+import AddPeople from '../components/elements/AddPeople';
+import { Provider, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
+import { GnosisFetch, GnosisTypes } from '@samudai_xyz/web3-sdk';
+import clsx from 'clsx';
+import dayjs, { Dayjs } from 'dayjs';
+import { ethers } from 'ethers';
+import { members } from 'root/members';
+import { selectActiveDao } from 'store/features/common/slice';
+import { useGetProviderQuery } from 'store/services/payments/payments';
+import {
+  useCreateTaskMutation,
+  useGetPRsMutation,
+} from 'store/services/projects/totalProjects';
+import useInput from 'hooks/useInput';
+import { useTypedSelector } from 'hooks/useStore';
 import Button from 'ui/@buttons/Button/Button';
-import DatePicker from 'ui/@form/date-picker/date-picker';
 import Input from 'ui/@form/Input/Input';
 import Select from 'ui/@form/Select/Select';
 import TextArea from 'ui/@form/TextArea/TextArea';
+import DatePicker from 'ui/@form/date-picker/date-picker';
 import { IUser } from 'utils/types/User';
+import styles1 from './ProviderSelect.module.scss';
 import styles from './TaskAdd.module.scss';
 
 type dynamicColumnType = {
@@ -34,24 +39,43 @@ interface TaskAddProps {
   columns: dynamicColumnType[];
   personal?: boolean;
   projectId?: string;
+  repos: string[];
 }
 
-const TaskAdd: React.FC<TaskAddProps> = ({ close, columns, personal, projectId }) => {
+interface gitHubDropDown {
+  label: '';
+  value: '';
+}
+
+interface IMember {
+  member_id: string;
+  profile_picture: string | null;
+  username: string;
+}
+
+const TaskAdd: React.FC<TaskAddProps> = ({
+  close,
+  columns,
+  personal,
+  projectId,
+  repos,
+}) => {
   const { id } = useParams();
   const [createTask] = useCreateTaskMutation();
   const activeDao = useTypedSelector(selectActiveDao);
   const { data: providerData, isSuccess } = useGetProviderQuery(activeDao);
   const [name, setName] = useInput('');
   const [deadline, setDeadline] = useState<Dayjs | null>(dayjs());
-  const [contributors, setContributors] = useState<IUser[]>([]);
+  const [contributors, setContributors] = useState<IMember[]>([]);
   const [description, setDescription] = useInput<HTMLTextAreaElement>('');
   const [bounty, setBounty, _, clearBounty] = useInput('');
-  const [link, setLink] = useInput('');
+  const [github, setGithub] = useState<gitHubDropDown>({} as gitHubDropDown);
   const [options, setOptions] = useState<Provider[]>([] as Provider[]);
   const [activeProvider, selectActiveProvider] = useState<Provider>({} as Provider);
   const [balance, setBalance] = useState<string>('');
   const [tokenType, setTokenType] = useState<string>('');
   const [tokenAddress, setTokenAddress] = useState<string>('');
+  const [getPrs] = useGetPRsMutation();
   const [providerList, setProviderList] = useState<
     {
       provider: Provider;
@@ -63,7 +87,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({ close, columns, personal, projectId }
   // const [active, selectActiveProvider] = useState<Provider>({} as Provider);
   const [col, setCol] = useState(columns[0]);
 
-  const handleAddUser = (user: IUser) => {
+  const handleAddUser = (user: IMember) => {
     setContributors([...contributors, user]);
   };
 
@@ -90,6 +114,22 @@ const TaskAdd: React.FC<TaskAddProps> = ({ close, columns, personal, projectId }
   };
 
   useEffect(() => {
+    const fun = async () => {
+      try {
+        const res = await getPrs({
+          dao_id: activeDao,
+          github_repos: repos,
+        }).unwrap();
+        console.log(res);
+        debugger;
+      } catch (err) {
+        console.log(err);
+      }
+    };
+    fun();
+  }, []);
+
+  useEffect(() => {
     if (activeProvider.provider_type !== 'wallet') {
       const gnosis = new GnosisFetch(activeProvider.address!, activeProvider.chain_id!);
       gnosis.getSafeBalance().then((res) => {
@@ -103,9 +143,10 @@ const TaskAdd: React.FC<TaskAddProps> = ({ close, columns, personal, projectId }
       setTokenType('');
       setTokenAddress('');
     }
-  }, [activeProvider.id]);
+  }, [activeProvider.id, activeDao]);
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
+    if (deadline && deadline.isBefore(new Date())) return;
     const localData = localStorage.getItem('signUp');
     const parsedData = JSON.parse(localData!);
     const member_id = parsedData.member_id;
@@ -132,7 +173,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({ close, columns, personal, projectId }
       },
     };
     try {
-      createTask(payload);
+      await createTask(payload).unwrap();
       close();
     } catch (e) {
       console.error(e);
@@ -239,7 +280,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({ close, columns, personal, projectId }
         onChange={setDescription}
       />
       <PopupSubtitle className={styles.subtitle} text="Select Column" />
-      {/* <Select className={clsx(styles1.root)} closeClickItem closeClickOuside>
+      <Select className={clsx(styles1.root)} closeClickItem closeClickOuside>
         <Select.Button className={styles1.btn} arrow>
           <div className={styles1.content}>
             <p className={styles1.name}>{col.name}</p>
@@ -258,19 +299,27 @@ const TaskAdd: React.FC<TaskAddProps> = ({ close, columns, personal, projectId }
             </Select.Item>
           ))}
         </Select.List>
-      </Select> */}
+      </Select>
       <ul className={styles.row} data-row-second>
         <li className={styles.col}>
           <p className={styles.githubTitle}>
             <img src="/img/socials/github.svg" alt="github" />
             <span>Github Branch Link</span>
           </p>
-          <Input
-            value={link}
-            className={styles.link}
-            placeholder="Type link"
-            onChange={setLink}
-          />
+          {/* <Select
+            value={github}
+            options={currencyList
+              .map((item) => ({ ...item, value: item.currency }))
+              .filter((i) => i.currency !== currency.currency)}
+            onChange={(value) => setCurrency(value as IPaymentCurrency)}
+            isSearchable={false}
+            className={styles.currency}
+            classNamePrefix="rs"
+            formatOptionLabel={({ currency }: IPaymentCurrency) => (
+              <div className={styles.currencyName}>{currency}</div>
+            )}
+            styles={paymentsSelectStyles}
+          /> */}
         </li>
       </ul>
       {providerList.length > 0 && (
@@ -286,6 +335,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({ close, columns, personal, projectId }
               <p className={styles.githubTitle} style={{ marginBottom: '17px' }}>
                 <span>Select Provider</span>
               </p>
+              {/* <PopupSubtitle className={styles.subtitle} text="Select Provider" /> */}
               <Select className={clsx(styles1.root)} closeClickItem closeClickOuside>
                 <Select.Button className={styles1.btn} arrow>
                   <div className={styles1.content}>

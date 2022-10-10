@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types/payment/types';
 import clsx from 'clsx';
 import { selectActiveDao } from 'store/features/common/slice';
@@ -14,6 +15,7 @@ import { useTypedSelector } from 'hooks/useStore';
 import AddWallet from 'components/@pages/payments/popups/AddWallet';
 import ChangeAddress from 'components/@pages/payments/popups/ChangeAddress';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import Loader from 'components/Loader/Loader';
 import Button from 'ui/@buttons/Button/Button';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import Switch from 'ui/Switch/Switch';
@@ -21,11 +23,12 @@ import './styles/PaymentsWallets.scss';
 
 const PaymentsWallets: React.FC = () => {
   const addWallet = usePopup();
+  const { daoid } = useParams();
   const changeAddress = usePopup();
   const wallets = useTypedSelector(walletList);
   const activeDao = useTypedSelector(selectActiveDao);
   const [addProviderApi, { isSuccess }] = useAddProviderMutation();
-  const { refetch } = useGetProviderQuery(activeDao);
+  const { refetch } = useGetProviderQuery(daoid!);
   const [deleteProvider] = useDeleteProviderMutation();
   const [changeDefault] = useChangeDefaultMutation();
 
@@ -44,7 +47,7 @@ const PaymentsWallets: React.FC = () => {
   }) => {
     const payload = {
       ...wallet,
-      dao_id: activeDao,
+      dao_id: daoid!,
       created_by: 'cd40455c-ac28-4cca-9519-459c3e10ccd8',
       is_default: wallets.length === 0,
     };
@@ -63,7 +66,7 @@ const PaymentsWallets: React.FC = () => {
   useEffect(() => {
     setData(wallets);
     setMain(mainWallet(wallets));
-  }, [wallets, activeDao]);
+  }, [wallets, daoid]);
 
   return (
     <React.Fragment>
@@ -98,7 +101,7 @@ const PaymentsWallets: React.FC = () => {
                       onClick={() => {
                         changeDefault({
                           providerId: item.id!,
-                          daoId: activeDao,
+                          daoId: daoid!,
                         });
                       }}
                     >

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { NavLink, useParams } from 'react-router-dom';
 import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
+import { members } from 'root/members';
 import { mockup_users } from 'root/mockup/users';
 import routes from 'root/router/routes';
 import { replaceParam } from 'root/router/utils';
@@ -33,7 +34,7 @@ import styles from 'styles/pages/projects-board.module.scss';
 // import './ProjectsBoard.scss';
 
 const ProjectsBoard = () => {
-  const { id } = useParams();
+  const { id, daoid } = useParams();
   const newColumn = usePopup();
   const settingsPopup = usePopup();
   const attachmentsPopup = usePopup();
@@ -64,12 +65,12 @@ const ProjectsBoard = () => {
       console.log(projectData, taskData);
       setProject(val);
     }
-    console.log('Dao Changed to', activeDAO);
-  }, [activeDAO, projectData, taskData]);
+    console.log('Dao Changed to', daoid);
+  }, [daoid, projectData, taskData]);
 
   return (
     <div className={styles.root}>
-      <Header title="DAO Projects 👋" />
+      <Header title={project?.title} />
       <div className={styles.content}>
         <div className={clsx('container', styles.container)}>
           <RouteHeader className={styles.header} title={project?.title || ''}>
@@ -85,10 +86,10 @@ const ProjectsBoard = () => {
             <div className={styles.panel}>
               <p className={styles.panelTitle}>Team Members</p>
               <Members
-                users={mockup_users.map((u) => ({
-                  member_id: u.id,
-                  username: u.fullname,
-                  profile_picture: u.avatar,
+                users={members.map((u) => ({
+                  member_id: u.member_id,
+                  username: u.username,
+                  profile_picture: u.profile_picture || '',
                 }))}
                 className={styles.panelMembers}
                 hideMore

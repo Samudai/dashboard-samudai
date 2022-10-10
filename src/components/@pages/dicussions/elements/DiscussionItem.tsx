@@ -1,5 +1,5 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useParams } from 'react-router-dom';
 import { Discussion } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
@@ -21,10 +21,11 @@ const DiscussionItem: React.FC<DiscussionItemProps> = ({
   minimum,
   active,
 }) => {
+  const { daoid } = useParams();
   return (
     <NavLink
       className={clsx(styles.root, className, minimum && styles.rootMinimum)}
-      to={routes.dicussions + '/' + data.discussion_id}
+      to={routes.dicussions + '/' + daoid + '/' + data.discussion_id}
       data-active={active}
     >
       <ul className={styles.wrapper}>

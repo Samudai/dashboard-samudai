@@ -165,7 +165,11 @@ const Board: React.FC<BoardProps> = ({ project }) => {
         />
       </PopupBox>
       <PopupBox active={taskAdd !== null} onClose={handleTaskAddClose}>
-        <TaskAdd close={handleTaskAddClose} columns={tasks} />
+        <TaskAdd
+          close={handleTaskAddClose}
+          columns={tasks}
+          repos={project.github_repos || []}
+        />
       </PopupBox>
     </React.Fragment>
   );

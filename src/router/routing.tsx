@@ -23,11 +23,14 @@ const Routing = () => {
   const navigate = useNavigate();
   const { checkAuth } = useLogin();
   const web3Modal = new Web3Modal({ cacheProvider: true });
+  const url = window.location.href.replace(window.location.origin, '');
 
   useEffect(() => {
     const check = async () => {
-      if (!!web3Modal.cachedProvider) {
+      if (!!web3Modal.cachedProvider && !url) {
         navigate('/check');
+      } else {
+        navigate(url);
       }
     };
     check();
@@ -61,6 +64,7 @@ const Routing = () => {
       {process.env.REACT_APP_ENV !== 'production' && (
         <Route path="/login" element={<Login />} />
       )}
+      <Route path="" element={<SignUp />} />
       <Route path="/signup" element={<SignUp />} />
       <Route path="/discord" element={<DiscordTemp />} />
       <Route path="/bot" element={<BotsTemp />} />

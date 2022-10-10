@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { Discussion } from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import routes from 'root/router/routes';
@@ -17,7 +17,7 @@ import '../../styles/Discussions.scss';
 const Discussions: React.FC = () => {
   const activeDao = useTypedSelector(selectActiveDao);
   const [discussions] = useGetDiscussionsMutation();
-
+  const { daoid } = useParams();
   const navigate = useNavigate();
   const [data, setData] = useState<Discussion[]>([]);
   const [fetchData, loading] = useRequest(async function () {
@@ -30,7 +30,7 @@ const Discussions: React.FC = () => {
   });
 
   const handleLink = () => {
-    navigate(routes.dicussions);
+    navigate(routes.dicussions + '/' + daoid);
   };
 
   useEffect(() => {

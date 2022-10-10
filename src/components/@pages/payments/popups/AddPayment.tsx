@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import Select from 'react-select';
 import { IProviderList, providerValues } from '../utils/constants';
 import { paymentsSelectStyles } from '../utils/selectStyles';
@@ -38,6 +39,7 @@ interface AddPaymentProps {
 }
 
 const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
+  const { daoid } = useParams();
   const providerEth = useTypedSelector(selectProvider);
   const activeDao = useTypedSelector(selectActiveDao);
   const localData = localStorage.getItem('signUp');
@@ -45,7 +47,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
   const member_id = parsedData.member_id;
   const account = useTypedSelector(selectAccount);
   const [getParcelBalance] = useGetParcelBalanceMutation();
-  const { data: ProviderData } = useGetProviderQuery(activeDao);
+  const { data: ProviderData } = useGetProviderQuery(daoid!);
   let safeParcel: IProviderList[] = [];
   let safeGnosis: IProviderList[] = [];
   let safeWallet: IProviderList[] = [];
@@ -181,7 +183,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
         const auth: Auth = await parcelSign(providerEth!);
         const headers = {
           authorization: 'Bearer ' + localStorage.getItem('jwt'),
-          daoId: activeDao,
+          daoId: daoid!,
         };
 
         const res = await axios.post(
@@ -232,7 +234,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
         receiver: 'cd40455c-ac28-4cca-9519-459c3e10ccd8' || address, //TODO fetch UUID of receive from backend
         currency: 'ETH',
         amount: bounty,
-        dao: activeDao,
+        dao: daoid!,
         transaction_hash:
           provider.name === 'gnosis'
             ? transaction_hash.safeTxHash

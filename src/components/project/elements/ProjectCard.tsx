@@ -1,13 +1,15 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { ProjectEnums, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
+import { members as contributors } from 'root/members';
 import { changeProjectid } from 'store/features/common/slice';
 import { useTypedDispatch } from 'hooks/useStore';
 import ProgressLine from 'ui/Progress/Progress';
 import BookIcon from 'ui/SVG/BookIcon';
 import LockIcon from 'ui/SVG/LockIcon';
 import PenIcon from 'ui/SVG/PenIcon';
+import PeopleIcon from 'ui/SVG/PeopleIcon';
 import TextOverflow from 'ui/TextOverflow/TextOverflow';
 import { IProject, ProjectVisibilty } from 'utils/types/Project';
 import styles from '../styles/ProjectCard.module.scss';
@@ -32,6 +34,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   // const contributors = ProjectHelper.getContributorsAll(project);
   // const comments = ProjectHelper.getCommentsAll(project);
   // const { progress, hours } = ProjectHelper.getStatistics(project);
+  const { daoid } = useParams();
   const progress =
     project?.task_count === 0
       ? 0
@@ -50,7 +53,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
       onClick={() => {
         dispatch(changeProjectid({ projectid: project.project_id! }));
         setTimeout(() => {
-          navigate(`/projects/${project.project_id}/board`);
+          navigate(`/projects/${daoid}/${project.project_id}/board`);
         }, 100);
       }}
     >
@@ -162,21 +165,21 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                 )}
               </ul>
             </div>
-            {/* <div className={styles.right} data-role="right">
+            <div className={styles.right} data-role="right">
               <ul className={styles.rowStats}>
                 <li className={styles.rowStatsItem}>
                   <PeopleIcon className={styles.rowStatsIcon} />
                   <p className={styles.rowStatsValue}>{contributors.length}</p>
                 </li>
-                <li className={styles.rowStatsItem}>
+                {/* <li className={styles.rowStatsItem}>
                   <CommentsIcon className={styles.rowStatsIcon} />
                   <p className={styles.rowStatsValue}>{comments.length}</p>
                 </li>
                 <li className={clsx(styles.rowStatsItem, styles.rowStatsItemActive)}>
                   <Notification className={styles.rowStatsIcon} />
-                </li>
+                </li> */}
               </ul>
-            </div> */}
+            </div>
           </React.Fragment>
         )}
       </div>

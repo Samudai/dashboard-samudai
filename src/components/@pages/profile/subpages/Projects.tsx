@@ -245,6 +245,7 @@ const Projects: React.FC = () => {
           columns={task}
           personal={true}
           projectId={project1?.project_id! as string}
+          repos={project1?.github_repos || []}
         />
       </PopupBox>
     </React.Fragment>

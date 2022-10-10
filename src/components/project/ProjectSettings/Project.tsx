@@ -173,7 +173,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose }) =>
         </AccessManagmentItem>
       ) : (
         <div style={{ margin: '15px 0' }}>
-          <AccessManagmentItem className={styles.centerItem} title="Select Repos">
+          <AccessManagmentItem className={styles.centerItem} title="Select Github Repos">
             <Select
               // classNamePrefix="basic-multi-select"
               classNamePrefix="rs"

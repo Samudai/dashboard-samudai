@@ -13,7 +13,7 @@ export const toast = (
   return () => {
     const data: PushNoticationType = {
       type,
-      timeout: time || 5000,
+      timeout: time || 500000,
       description: description || '',
       title: title,
     };

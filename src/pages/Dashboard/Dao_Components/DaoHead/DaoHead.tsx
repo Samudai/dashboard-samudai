@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink, useParams } from 'react-router-dom';
 import DaoView from '../DaoViewBtn/DaoViewBtn';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types/';
 import routes from 'root/router/routes';
@@ -24,6 +24,7 @@ const DaoHead: React.FC = () => {
   const { id, is_private } = useTypedSelector(selectDaoViewActive);
   const activeDaoName = useTypedSelector(selectActiveDaoName);
   const dispatch = useTypedDispatch();
+  const { daoid } = useParams();
 
   const onTogglePrivate = () => {
     dispatch(togglePrivateView(id));
@@ -48,7 +49,7 @@ const DaoHead: React.FC = () => {
           <CollaborateIcon />
           <span>Request to Collaborate</span>
         </button> */}
-        <NavLink to={routes.payments} className="page-dao__header-payments">
+        <NavLink to={routes.payments + '/' + daoid} className="page-dao__header-payments">
           <WalletIcon />
         </NavLink>
         <div className="page-dao__widget">

@@ -31,6 +31,8 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
   const [visibility, setVisibility] = useState(Visibility.PUBLIC);
   const [roles, setRoles] = useState<roles[]>([]);
   const activeDao = useTypedSelector(selectActiveDao);
+  const [load, setLoad] = useState(false);
+
   const [formData, setFormData] = useState<FormDataType>({
     dao: {
       roles: [],
@@ -101,6 +103,7 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
         const roles = await getRoles(activeDao);
         setRoles(roles?.data?.data?.roles || []);
         const access = await getAccess(project?.project_id!);
+        setLoad(true);
         setFormData((prev) => ({
           ...prev,
           dao: {
@@ -149,9 +152,9 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
       }
     };
     fun();
-  }, []);
+  }, [activeDao]);
 
-  return (
+  return load ? (
     <div className={styles.root}>
       <AccessManagmentItem title="Manage Project">
         <SelectRole
@@ -208,6 +211,8 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
         <span>Save</span>
       </Button>
     </div>
+  ) : (
+    <div></div>
   );
 };
 

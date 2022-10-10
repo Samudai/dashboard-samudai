@@ -15,19 +15,15 @@ const router: IRoute[] = [
   },
   {
     path: '/dashboard/:id',
+    component: React.lazy(() => import('components/Loader/Loader')),
+    sidebar: true,
+    access: [],
+  },
+  {
+    path: '/dashboard/:id/:daoid',
     component: React.lazy(() => import('pages/Dashboard/Dashboard')),
     sidebar: true,
     access: [],
-    children: [
-      {
-        path: 'dao/:daoId',
-        component: React.lazy(() => import('pages/Dashboard/Dashboard')),
-      },
-      {
-        path: '*',
-        component: React.lazy(() => import('pages/Dashboard/Dashboard')),
-      },
-    ],
   },
   {
     path: '/profile/:id',
@@ -36,25 +32,25 @@ const router: IRoute[] = [
     access: [],
   },
   {
-    path: '/payments',
+    path: '/payments/:daoid',
     component: React.lazy(() => import('pages/payments')),
     sidebar: true,
     access: [],
   },
   {
-    path: '/projects',
+    path: '/projects/:daoid',
     component: React.lazy(() => import('pages/projects')),
     sidebar: true,
     access: [],
   },
   {
-    path: '/projects/:id',
+    path: '/projects/:daoid/:id',
     component: React.lazy(() => import('pages/projects/[id]')),
     sidebar: true,
     access: [],
   },
   {
-    path: '/projects/:id/board',
+    path: '/projects/:daoid/:id/board',
     component: React.lazy(() => import('pages/projects/[id]/board')),
     sidebar: true,
     access: [],
@@ -66,7 +62,7 @@ const router: IRoute[] = [
     access: [],
   },
   {
-    path: '/discussions',
+    path: '/discussions/:daoid',
     component: React.lazy(() => import('pages/discussions')),
     sidebar: true,
     access: [],
@@ -93,7 +89,7 @@ const router: IRoute[] = [
     children: [],
   },
   {
-    path: '/messages/*',
+    path: '/messages/:daoid/*',
     component: React.lazy(() => import('pages/messages')),
     sidebar: true,
     access: [],
@@ -121,14 +117,14 @@ const router: IRoute[] = [
     ],
   },
   {
-    path: '/discovery',
+    path: '/discovery/:daoid',
     component: React.lazy(() => import('pages/discovery')),
     sidebar: true,
     access: [],
     children: [],
   },
   {
-    path: '/notifications/*',
+    path: '/notifications/:daoid/*',
     component: React.lazy(() => import('pages/notifications')),
     sidebar: true,
     access: [],
@@ -158,13 +154,13 @@ const router: IRoute[] = [
     ],
   },
   {
-    path: '/team',
+    path: '/team/:daoid',
     component: React.lazy(() => import('pages/team')),
     sidebar: true,
     access: [],
   },
   {
-    path: '/jobs',
+    path: '/jobs/:daoid',
     component: React.lazy(() => import('pages/jobs')),
     sidebar: true,
     access: [],

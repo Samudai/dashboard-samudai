@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 import clsx from 'clsx';
 import { DAOType, mockup_daos } from 'root/mockup/daos';
+import { replaceParam } from 'root/router/utils';
 import {
   changeAccess,
   changeActiveDao,
@@ -27,6 +29,8 @@ const SidebarDao: React.FC = () => {
   // const [DAOList, setDAOList] = useState<DAOType[]>(mockup_daos);
   // const [activeDAO, setActiveDAO] = useState<DAOType>(mockup_daos[0]);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const { daoid } = useParams();
+  const navigate = useNavigate();
 
   const [getDao] = useLazyGetDaoQuery();
   const fetchDao = async () => {
@@ -46,6 +50,7 @@ const SidebarDao: React.FC = () => {
         });
         setDAOList(dao! || []);
         setActiveDAO(dao![0] || ({} as DAOType));
+        navigate(`/dashboard/1/${dao![0].id}`);
       } catch (err) {
         console.error(err);
       }
@@ -81,6 +86,7 @@ const SidebarDao: React.FC = () => {
           })
         );
       });
+    navigate(`/dashboard/1/${activeDAO.id}`);
   }, [activeDAO.id, dispatch, member_id]);
 
   const handleToggleSelect = () => {

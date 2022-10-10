@@ -5,7 +5,7 @@
   position: fixed;
   right: 0;
   top: 0;
-  z-index: 150;
+  z-index: 999;
   overflow: hidden auto;
   right: calc((100vw - $container) / 2);
 

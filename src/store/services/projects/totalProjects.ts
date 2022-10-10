@@ -32,7 +32,7 @@ export const projectApi = createApi({
     baseUrl: process.env.REACT_APP_GATEWAY,
     prepareHeaders: (headers, { getState }) => {
       if (true) {
-        headers.set('authorization', `Bearer ${store.getState().commonReducer.jwt}`);
+        headers.set('authorization', `Bearer ${jwt}`);
         headers.set('daoId', store.getState().commonReducer.activeDao);
         headers.set('projectid', store.getState().commonReducer.projectid);
       }
@@ -71,6 +71,16 @@ export const projectApi = createApi({
     }),
     getDepartmentByDaoId: builder.query<getDepartmentByDaoIdResponse, string>({
       query: (id) => `/api/dao/department/get/${id}`,
+    }),
+    getPRs: builder.mutation<
+      { message: string; data?: any },
+      { dao_id: string; github_repos: string[] }
+    >({
+      query: (body) => ({
+        url: `/api/plugin/githubapp/fetchpullrequests`,
+        method: 'POST',
+        body,
+      }),
     }),
     updateProject: builder.mutation<{ message: string; data?: any }, updateProjectReq>({
       query: (body) => ({
@@ -184,4 +194,5 @@ export const {
   useLazyGetProjectAccessQuery,
   useUpdateProjectAccessMutation,
   useUpdateProjectMutation,
+  useGetPRsMutation,
 } = projectApi;

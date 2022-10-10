@@ -1,13 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { IPaymentProvider } from 'utils/types/Payments';
-import { mockup_providers } from 'root/mockup/payments';
-import usePopup from 'hooks/usePopup';
+import { useParams } from 'react-router-dom';
 import AddProvider from './popups/AddProvider';
-import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import Button from 'ui/@buttons/Button/Button';
-import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
-import Switch from 'ui/Switch/Switch';
 import { Provider } from '@samudai_xyz/gateway-consumer-types';
+import { mockup_providers } from 'root/mockup/payments';
 import { selectActiveDao } from 'store/features/common/slice';
 import {
   addProvider as addProviderDispatch,
@@ -22,12 +17,19 @@ import {
   useChangeDefaultMutation,
   useDeleteProviderMutation,
 } from 'store/services/payments/payments';
+import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import ChangeAddress from 'components/@pages/payments/popups/ChangeAddress';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import Button from 'ui/@buttons/Button/Button';
+import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
+import Switch from 'ui/Switch/Switch';
+import { IPaymentProvider } from 'utils/types/Payments';
 import './styles/PaymentsProviders.scss';
 
 const PaymentsProviders: React.FC = () => {
   const dispatch = useTypedDispatch();
+  const { daoid } = useParams();
   const addProvider = usePopup();
   const changeAddress = usePopup();
   const [changeDefault] = useChangeDefaultMutation();
@@ -51,7 +53,7 @@ const PaymentsProviders: React.FC = () => {
   }) => {
     const payload = {
       ...provider,
-      dao_id: activeDao,
+      dao_id: daoid!,
       created_by: 'cd40455c-ac28-4cca-9519-459c3e10ccd8',
       is_default: providers.length === 0,
     };
@@ -70,7 +72,7 @@ const PaymentsProviders: React.FC = () => {
   useEffect(() => {
     setData(providers);
     setMain(mainProvider(providers));
-  }, [providers, activeDao]);
+  }, [providers, daoid]);
 
   return (
     <React.Fragment>
@@ -99,7 +101,7 @@ const PaymentsProviders: React.FC = () => {
                       onClick={() => {
                         changeDefault({
                           providerId: item.id!,
-                          daoId: activeDao,
+                          daoId: daoid!,
                         });
                       }}
                     >

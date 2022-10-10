@@ -1,5 +1,5 @@
 import { memo, useEffect, useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useParams } from 'react-router-dom';
 import clsx from 'clsx';
 import routes from 'root/router/routes';
 import { changeProfilePicture, selectProfilePicture } from 'store/features/common/slice';
@@ -45,6 +45,7 @@ const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
       });
   }, []);
   const user = useTypedSelector(selectUserData);
+  const { daoid } = useParams();
   const profilePicture = useTypedSelector(selectProfilePicture);
   return (
     <header className={clsx(styles.root, className)}>
@@ -60,20 +61,26 @@ const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
           <div className={styles.control}>
             <NavLink
               className={clsx(styles.controlBtn, styles.controlBtnActive)}
-              to={routes.notifications}
+              to={routes.notifications + '/' + daoid}
             >
               <div className={styles.controlBtnWrap}>
                 <Notification />
               </div>
             </NavLink>
-            <NavLink to="/settings" className={styles.controlBtn}>
+            <NavLink
+              to={'/settings/' + daoid + ' /access-managment'}
+              className={styles.controlBtn}
+            >
               <div className={styles.controlBtnWrap}>
                 <Settings />
               </div>
             </NavLink>
           </div>
           <div className={styles.user}>
-            <NavLink to={routes.profile.replace(':id', 'me')} className={styles.userImg}>
+            <NavLink
+              to={routes.profile.replace(':id', daoid!)}
+              className={styles.userImg}
+            >
               <img src={profilePicture} alt="avatar" />
             </NavLink>
           </div>

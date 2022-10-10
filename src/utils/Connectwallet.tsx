@@ -12,13 +12,14 @@ import {
   changeProvider,
 } from 'store/features/common/slice';
 import store from 'store/store';
+import Loader from 'components/Loader/Loader';
 
 require('dotenv').config();
 
 const ConnectWalletComp: React.FC = () => {
   const web3modal = new Web3Modal({ cacheProvider: true });
   const navigate = useNavigate();
-
+  const url = window.location.href.replace(window.location.origin, '');
   const connectWallet = async () => {
     try {
       const web3Provider = await web3modal.connect();
@@ -57,7 +58,7 @@ const ConnectWalletComp: React.FC = () => {
           localStorage.setItem('jwt', `${res?.data?.jwt}`);
           console.log('member does not exist', res?.data?.member?.member_id);
         })
-        .then(() => navigate('/profile/me'))
+        .then(() => navigate(url))
         .catch((err) => {
           console.error(err);
           navigate('/signup');
@@ -72,7 +73,11 @@ const ConnectWalletComp: React.FC = () => {
     connectWallet();
   }, []);
 
-  return <></>;
+  return (
+    <>
+      <Loader />
+    </>
+  );
 };
 
 export default ConnectWalletComp;
