@@ -18,6 +18,7 @@ export interface CommonSliceState {
     database_id: string;
   };
   access: AccessEnums.AccessType | null;
+  projectid: string;
 }
 
 export const initialState: CommonSliceState = {
@@ -37,4 +38,5 @@ export const initialState: CommonSliceState = {
     database_id: '',
   },
   access: null,
+  projectid: '',
 };

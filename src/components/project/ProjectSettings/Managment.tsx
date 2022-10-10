@@ -52,14 +52,18 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
   const [getAccess] = useLazyGetProjectAccessQuery();
   const [getRoles] = useLazyGetRolesQuery();
   const [updateAccess] = useUpdateProjectAccessMutation();
+  const localData = localStorage.getItem('signUp');
+  const parsedData = JSON.parse(localData || '{}');
+  const { member_id } = parsedData;
 
   const handleSave = () => {
     const payload = {
-      project_id: project.project_id!,
+      projectId: project.project_id!,
       visibility:
         visibility === Visibility.PUBLIC
           ? ProjectEnums.Visibility.PUBLIC
           : ProjectEnums.Visibility.PRIVATE,
+      updatedBy: member_id,
       projectAccess: [
         {
           access: AccessEnums.AccessType.MANAGE_PROJECT,

@@ -5,7 +5,7 @@ import clsx from 'clsx';
 import { mockup_users } from 'root/mockup/users';
 import routes from 'root/router/routes';
 import { replaceParam } from 'root/router/utils';
-import { selectActiveDao } from 'store/features/common/slice';
+import { changeProjectid, selectActiveDao } from 'store/features/common/slice';
 import { selectPopups, taskAddToggle } from 'store/features/popup/slice';
 import { selectProjectById } from 'store/features/projects/slice';
 import {
@@ -58,6 +58,7 @@ const ProjectsBoard = () => {
 
   useEffect(() => {
     if (projectSuccess && (taskSuccess || taskError)) {
+      dispatch(changeProjectid({ projectid: projectData.data?.project?.project_id! }));
       const val = { ...projectData?.data?.project };
       val.tasks = taskData?.data || [];
       console.log(projectData, taskData);

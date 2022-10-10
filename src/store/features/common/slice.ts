@@ -24,6 +24,7 @@ export const selectDropdown = (state: RootState) => state.commonReducer.dropdown
 export const selectNotionProject = (state: RootState) =>
   state.commonReducer.notionProject;
 export const selectAccess = (state: RootState) => state.commonReducer.access;
+export const selectProjectid = (state: RootState) => state.commonReducer.projectid;
 
 export const {
   changeActiveDao,
@@ -38,6 +39,7 @@ export const {
   changeDropdown,
   changeNotionProject,
   changeAccess,
+  changeProjectid,
 } = commonSlice.actions;
 
 export default commonSlice.reducer;

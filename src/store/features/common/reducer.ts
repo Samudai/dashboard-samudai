@@ -73,6 +73,12 @@ const reducers = {
   ) => {
     state.access = payload.access;
   },
+  changeProjectid: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ projectid: string }>
+  ) => {
+    state.projectid = payload.projectid;
+  },
 };
 
 export default reducers;

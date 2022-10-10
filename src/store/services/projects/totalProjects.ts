@@ -36,6 +36,7 @@ export const projectApi = createApi({
       if (true) {
         headers.set('authorization', `Bearer ${store.getState().commonReducer.jwt}`);
         headers.set('daoId', store.getState().commonReducer.activeDao);
+        headers.set('projectid', store.getState().commonReducer.projectid);
       }
       return headers;
     },

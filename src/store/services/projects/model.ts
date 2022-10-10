@@ -182,8 +182,9 @@ export interface getAccessResponse {
 }
 
 export interface updateProjectAccessRequest {
-  project_id: string;
+  projectId: string;
   visibility: ProjectEnums.Visibility;
+  updatedBy: string;
   projectAccess: {
     project_id: string;
     access: AccessEnums.AccessType;
