@@ -1,37 +1,107 @@
 import React, { useEffect, useState } from 'react';
-import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
+import Select from 'react-select';
+import { ProjectEnums, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import dayjs, { Dayjs } from 'dayjs';
+import colors from 'root/constants/colors';
+import { selectStyles } from 'root/constants/selectStyles';
 import { mockup_users } from 'root/mockup/users';
 import { selectActiveDao } from 'store/features/common/slice';
 import {
   useLazyCheckGithubReposQuery,
   useLazyGetReposQuery,
+  useUpdateProjectMutation,
 } from 'store/services/projects/totalProjects';
+import useDelayedSearch from 'hooks/useDelayedSearch';
 import useInput from 'hooks/useInput';
-import { useTypedSelector } from 'hooks/useStore';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import AccessManagmentItem from 'components/@pages/settings/AccessManagmentItem';
+import styles1 from 'components/@pages/settings/styles/SelectRole.module.scss';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import DatePicker from 'ui/@form/date-picker/date-picker';
+import Highlighter from 'ui/Highlighter/Highlighter';
 import UserInfo from 'ui/UserInfo/UserInfo';
+import { toast } from 'utils/toast';
 import styles from '../styles/Project.module.scss';
 
 interface ProjectProps {
   project: ProjectResponse;
+  onClose?: () => void;
 }
 
-const ProjectSettingsProject: React.FC<ProjectProps> = ({ project }) => {
+const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose }) => {
+  const dispatch = useTypedDispatch();
   const activeDao = useTypedSelector(selectActiveDao);
   const [getRepos] = useLazyGetReposQuery();
+  const [list, setList] = useState<string[]>([] as string[]);
   const [checkGithubRepos] = useLazyCheckGithubReposQuery();
+  const [updateProject] = useUpdateProjectMutation();
   const [connected, setConnected] = useState<boolean>(false);
   const [title, setTitle] = useInput(project.title);
   const [text, setText] = useInput(project.description);
   const [startDate, setStartDate] = useState<Dayjs | null>(dayjs(project.start_date));
   const [deadline, setDeadline] = useState<Dayjs | null>(dayjs(project.end_date));
+  const [repos, setRepos] = useState<string[]>([] as string[]);
+  const [search, setSearch] = useState('');
+  const [searchedRepos, setSearchedRepos] = useState<string[]>([] as string[]);
+
+  const searchDelay = useDelayedSearch((value: string) => {
+    const search = value.toLowerCase().trim();
+    if (search !== '') {
+      const v = repos.filter((r) => r.trim().toLowerCase().includes(search));
+      setList(v);
+    } else {
+      setList(repos);
+    }
+  }, 0);
+
+  const handleSave = async () => {
+    if (startDate && startDate.isBefore(new Date())) return;
+
+    if (deadline && deadline.isBefore(startDate)) return;
+
+    const localData = localStorage.getItem('signUp');
+    let storedData = JSON.parse(localData!);
+    const member_id = storedData.member_id;
+    const payload = {
+      project_id: project.project_id!,
+      link_id: activeDao,
+      type: ProjectEnums.LinkType.DAO,
+      title,
+      description: text,
+      visibility: project.visibility,
+      start_date: startDate?.toISOString(),
+      end_date: deadline?.toISOString(),
+      created_by: project.created_by,
+      updated_by: member_id,
+      github_repos: searchedRepos,
+      department: project.department!,
+      poc_member_id: project.poc_member_id!,
+      discord_channel: project.discord_channel!,
+      captain: project.captain!,
+    };
+    try {
+      const res = await updateProject(payload).unwrap();
+      if (res.data) onClose && onClose();
+    } catch (err: any) {
+      console.error(err);
+      toast('Failure', 5000, 'Something went wrong', err.data.message)();
+    }
+  };
+
+  const handleSearch = (value: string) => {
+    setSearch(value);
+    searchDelay(value);
+  };
+  const handleChange = (e: any) => {
+    console.log(e.map((x: { label: any }) => x.label));
+    //setvales multiselect react-select
+    setSearchedRepos(e.map((x: { label: any }) => x.label));
+  };
+  console.log(searchedRepos);
 
   useEffect(() => {
     const fun = async () => {
@@ -40,7 +110,9 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project }) => {
         const val = res?.data?.data?.exists;
         if (val) {
           setConnected(true);
-          const repos = getRepos(activeDao);
+          const repos = await getRepos(activeDao);
+          setRepos(repos?.data?.data?.repos || ([] as string[]));
+          setList(repos?.data?.data?.repos || ([] as string[]));
         }
       } catch (err) {
         console.error(err);
@@ -80,7 +152,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project }) => {
           onChange={setText}
         />
       </AccessManagmentItem>
-      {!connected && (
+      {!connected ? (
         <AccessManagmentItem title="Integrate">
           <ul className={styles.integrations}>
             <li className={styles.integrationsItem}>
@@ -99,6 +171,39 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project }) => {
             </li>
           </ul>
         </AccessManagmentItem>
+      ) : (
+        <div style={{ margin: '15px 0' }}>
+          <AccessManagmentItem className={styles.centerItem} title="Select Repos">
+            <Select
+              // classNamePrefix="basic-multi-select"
+              classNamePrefix="rs"
+              inputValue={search}
+              isClearable={true}
+              isMulti={true}
+              onInputChange={handleSearch}
+              onChange={handleChange}
+              options={list.map((value) => {
+                return {
+                  value: value,
+                  label: value,
+                };
+              })}
+              styles={{
+                ...selectStyles,
+                input: (base, state) => ({
+                  ...selectStyles.input?.(base, state),
+                  color: colors.white,
+                }),
+              }}
+              placeholder="select roles"
+              formatOptionLabel={(data: { value: string }) => (
+                <div className={styles1.label}>
+                  <Highlighter search={search} text={data?.value} />
+                </div>
+              )}
+            />
+          </AccessManagmentItem>
+        </div>
       )}
       <AccessManagmentItem className={styles.centerItem} title="Start Date">
         <ul className={styles.row}>
@@ -134,6 +239,11 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project }) => {
             </li>
           ))}
         </ul>
+      </AccessManagmentItem>
+      <AccessManagmentItem className={styles.centerItem} title="Save">
+        <Button color="orange" className={styles.shareBtn} onClick={handleSave}>
+          <span>save</span>
+        </Button>
       </AccessManagmentItem>
 
       <AccessManagmentItem className={styles.centerItem} title="Share Project">

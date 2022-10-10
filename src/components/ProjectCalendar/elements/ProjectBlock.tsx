@@ -1,9 +1,11 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
 import routes from 'root/router/routes';
 import { replaceParam } from 'root/router/utils';
+import { changeProjectid } from 'store/features/common/slice';
+import { useTypedDispatch } from 'hooks/useStore';
 import BookIcon from 'ui/SVG/BookIcon';
 import MarkIcon from 'ui/SVG/MarkIcon';
 import TimerIcon from 'ui/SVG/TimerIcon';
@@ -26,6 +28,9 @@ const ProjectBlock: React.FC<ProjectBlockProps> = ({
   percentage,
   className,
 }) => {
+  const dispatch = useTypedDispatch();
+  const navigate = useNavigate();
+
   if (!project) return null;
 
   let link = replaceParam(routes.project, 'id', `${project.project_id}/board`);
@@ -37,9 +42,14 @@ const ProjectBlock: React.FC<ProjectBlockProps> = ({
       : ((project?.completed_task_count || 0) * 100) / (project?.task_count || 0);
 
   let width = `calc(${100 * cols}% + ${2 * cols}px)`;
-
+  const handleClick = () => {
+    dispatch(changeProjectid({ projectid: project.project_id! }));
+    setTimeout(() => {
+      navigate(`/projects/${project.project_id}/board`);
+    }, 100);
+  };
   return (
-    <NavLink to={link} className={clsx(styles.root, className)} style={{ width }}>
+    <div onClick={handleClick} className={clsx(styles.root, className)} style={{ width }}>
       <div className={styles.wrapper} data-role="wrapper">
         {/* {members && (
           <Members
@@ -70,7 +80,7 @@ const ProjectBlock: React.FC<ProjectBlockProps> = ({
           {progress < 100 && <p className={styles.percentage}>{progress.toFixed(0)}%</p>}
         </div>
       )}
-    </NavLink>
+    </div>
   );
 };
 

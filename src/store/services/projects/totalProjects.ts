@@ -1,11 +1,9 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { Project } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import store from 'store/store';
 import {
   IGetNotionProperties,
   addColumnRequest,
   addCommentRequest,
-  addProjectsByMemberResponse,
   createTaskRequest,
   createTaskResponse,
   getAccessResponse,
@@ -13,15 +11,15 @@ import {
   getNotionDatabaseResponse,
   getProjectByIdResponse,
   getProjectByLinkResponse,
-  getProjectByMemberIdQRequest,
-  getProjectByMemberIdResponse,
   getTaskByTaskIdResponse,
   getTasksByProjectIdResponse,
+  gitHubReposRes,
   importNotionRequest,
   personalTaskResponse,
   updateColumnsRequest,
   updatePositionRequest,
   updateProjectAccessRequest,
+  updateProjectReq,
 } from './model';
 
 require('dotenv').config();
@@ -42,28 +40,6 @@ export const projectApi = createApi({
     },
   }),
   endpoints: (builder) => ({
-    getProjectByMemberId: builder.mutation<
-      getProjectByMemberIdResponse,
-      getProjectByMemberIdQRequest
-    >({
-      query: (body) => ({
-        url: `/api/project/get/bymember`,
-        method: 'POST',
-        body,
-      }),
-      invalidatesTags: ['Project'],
-    }),
-    addProjectsByMember: builder.mutation<
-      addProjectsByMemberResponse,
-      { project: Project }
-    >({
-      query: (body) => ({
-        url: `/api/project/create`,
-        method: 'POST',
-        body,
-      }),
-      invalidatesTags: ['Project'],
-    }),
     getProjectAccess: builder.query<getAccessResponse, string>({
       query: (id) => `/api/projectaccess/get/${id}`,
     }),
@@ -87,7 +63,7 @@ export const projectApi = createApi({
       query: (id) => `/api/task/get/assignedtask/${id}`,
       providesTags: ['Task'],
     }),
-    getRepos: builder.query<any, string>({
+    getRepos: builder.query<gitHubReposRes, string>({
       query: (id) => `/api/plugin/githubapp/getrepos/${id}`,
     }),
     checkGithubRepos: builder.query<any, string>({
@@ -95,6 +71,14 @@ export const projectApi = createApi({
     }),
     getDepartmentByDaoId: builder.query<getDepartmentByDaoIdResponse, string>({
       query: (id) => `/api/dao/department/get/${id}`,
+    }),
+    updateProject: builder.mutation<{ message: string; data?: any }, updateProjectReq>({
+      query: (body) => ({
+        url: `/api/project/update`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Project', 'Task'],
     }),
     createTask: builder.mutation<createTaskResponse, createTaskRequest>({
       query: (body) => ({
@@ -177,8 +161,6 @@ export const projectApi = createApi({
 });
 
 export const {
-  useAddProjectsByMemberMutation,
-  useGetProjectByMemberIdMutation,
   useGetProjectByIdQuery,
   useGetTasksByProjectIdQuery,
   useLazyGetTasksByProjectIdQuery,
@@ -201,4 +183,5 @@ export const {
   useLazyCheckGithubReposQuery,
   useLazyGetProjectAccessQuery,
   useUpdateProjectAccessMutation,
+  useUpdateProjectMutation,
 } = projectApi;

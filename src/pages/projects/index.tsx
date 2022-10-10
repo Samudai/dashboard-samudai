@@ -2,10 +2,9 @@ import { useCallback, useEffect, useState } from 'react';
 import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import { Project } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import clsx from 'clsx';
-import { IProject } from 'utils/types/Project';
 import { selectActiveDao, selectRoles } from 'store/features/common/slice';
 import { addProjects } from 'store/features/projects/projectSlice';
-import { useGetProjectByMemberIdMutation } from 'store/services/projects/totalProjects';
+import { useGetProjectByMemberIdMutation } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Calendar from 'components/@pages/totalProjects/elements/Calendar';
 import Progress from 'components/@pages/totalProjects/elements/Progress';
@@ -16,6 +15,7 @@ import RouteHeader from 'ui/RouteHeader/RouteHeader';
 import ChartIcons from 'ui/SVG/chart';
 import { ProjectApi } from 'utils/api/project';
 import { ProjectHelper } from 'utils/helpers/ProjectHelper';
+import { IProject } from 'utils/types/Project';
 import styles from 'styles/pages/projects.module.scss';
 
 const TotalProjects = () => {

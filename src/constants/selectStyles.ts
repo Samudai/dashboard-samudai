@@ -27,15 +27,15 @@ export const selectStyles: StylesConfig<any> = {
     ...base,
     padding: 0,
     height: '100%',
-    maxWidth: '100%',
+    maxWidth: '300px',
     flexGrow: 1,
     display: 'flex',
-    flexWrap: 'nowrap',
+    flexWrap: 'wrap',
     alignItems: 'center',
   }),
   singleValue: () => ({
-    width: "0",
-    whiteSpace: "nowrap"
+    width: '0',
+    whiteSpace: 'nowrap',
   }),
   indicatorsContainer: () => ({
     padding: 0,

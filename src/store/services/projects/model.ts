@@ -192,3 +192,29 @@ export interface updateProjectAccessRequest {
     roles: string[];
   }[];
 }
+
+export interface gitHubReposRes {
+  message: string;
+  data?: {
+    repos: string[];
+  };
+  error?: string;
+}
+
+export interface updateProjectReq {
+  project_id: string;
+  link_id: string;
+  type: ProjectEnums.LinkType;
+  title: string;
+  description: string;
+  visibility: ProjectEnums.Visibility;
+  start_date?: string;
+  end_date?: string;
+  created_by: string;
+  updated_by: string;
+  department: string;
+  github_repos: string[];
+  poc_member_id: string;
+  discord_channel: string;
+  captain: string;
+}

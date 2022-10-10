@@ -1,4 +1,10 @@
+import {
+  addProjectsByMemberResponse,
+  getProjectByMemberIdQRequest,
+  getProjectByMemberIdResponse,
+} from '../projects/model';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { Project } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import store from 'store/store';
 import { getClanByMemberIdRequest, getMemberByIdResponse } from './model';
 
@@ -18,7 +24,30 @@ export const userProfileApi = createApi({
       return headers;
     },
   }),
+  tagTypes: ['Project'],
   endpoints: (builder) => ({
+    getProjectByMemberId: builder.mutation<
+      getProjectByMemberIdResponse,
+      getProjectByMemberIdQRequest
+    >({
+      query: (body) => ({
+        url: `/api/project/get/bymember`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Project'],
+    }),
+    addProjectsByMember: builder.mutation<
+      addProjectsByMemberResponse,
+      { project: Project }
+    >({
+      query: (body) => ({
+        url: `/api/project/create`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Project'],
+    }),
     getMemberById: builder.mutation<getMemberByIdResponse, getClanByMemberIdRequest>({
       query: (body) => ({
         url: `/api/member/fetch`,
@@ -29,4 +58,8 @@ export const userProfileApi = createApi({
   }),
 });
 
-export const { useGetMemberByIdMutation } = userProfileApi;
+export const {
+  useGetMemberByIdMutation,
+  useAddProjectsByMemberMutation,
+  useGetProjectByMemberIdMutation,
+} = userProfileApi;

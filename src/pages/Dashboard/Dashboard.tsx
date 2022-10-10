@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import DaoHead from './Dao_Components/DaoHead/DaoHead';
 import DaoTabButton from './Dao_Components/DaoTabButton/DaoTabButton';
 import { createLayout, replaceWidgets } from 'data/view/utils';
@@ -25,7 +26,8 @@ const Dao = () => {
   const [currentWidget, setCurrentWidget] = useState<IWidget | null>(null);
   const { id, widgets } = useTypedSelector(selectDaoViewActive);
   const [fetchDashboard, setFetchDashboard] = useState<boolean>(false);
-
+  const params = useParams();
+  console.log(params);
   useEffect(() => {
     activeDao &&
       getDashboard(activeDao)

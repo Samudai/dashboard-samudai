@@ -3,7 +3,7 @@ import clsx from 'clsx';
 import { selectActiveDao, selectRoles } from 'store/features/common/slice';
 import { addProjects } from 'store/features/projects/projectSlice';
 import { selectProjects } from 'store/features/projects/slice';
-import { useGetProjectByMemberIdMutation } from 'store/services/projects/totalProjects';
+import { useGetProjectByMemberIdMutation } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';

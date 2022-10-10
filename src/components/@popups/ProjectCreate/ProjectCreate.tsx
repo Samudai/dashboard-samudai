@@ -8,11 +8,11 @@ import dayjs, { Dayjs } from 'dayjs';
 import { selectActiveDao, selectRoles } from 'store/features/common/slice';
 import { addSingleProject } from 'store/features/projects/projectSlice';
 import { getProjectByMemberIdQRequest } from 'store/services/projects/model';
+import { useLazyGetDepartmentByDaoIdQuery } from 'store/services/projects/totalProjects';
 import {
   useAddProjectsByMemberMutation,
   useGetProjectByMemberIdMutation,
-  useLazyGetDepartmentByDaoIdQuery,
-} from 'store/services/projects/totalProjects';
+} from 'store/services/userProfile/userProfile';
 import useInput from 'hooks/useInput';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import AddPeople from 'components/@popups/components/elements/AddPeople';

@@ -18,6 +18,16 @@ const router: IRoute[] = [
     component: React.lazy(() => import('pages/Dashboard/Dashboard')),
     sidebar: true,
     access: [],
+    children: [
+      {
+        path: 'dao/:daoId',
+        component: React.lazy(() => import('pages/Dashboard/Dashboard')),
+      },
+      {
+        path: '*',
+        component: React.lazy(() => import('pages/Dashboard/Dashboard')),
+      },
+    ],
   },
   {
     path: '/profile/:id',

@@ -10,9 +10,9 @@ import {
   useGetPersonalTasksQuery,
   useGetProjectByIdQuery,
   useGetProjectByLinkIdQuery,
-  useGetProjectByMemberIdMutation,
   useGetTasksByProjectIdQuery,
 } from 'store/services/projects/totalProjects';
+import { useGetProjectByMemberIdMutation } from 'store/services/userProfile/userProfile';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import LastActiveProject from 'components/@pages/profile/elements/LastActiveProject';

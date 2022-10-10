@@ -2,6 +2,8 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ProjectEnums, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
+import { changeProjectid } from 'store/features/common/slice';
+import { useTypedDispatch } from 'hooks/useStore';
 import ProgressLine from 'ui/Progress/Progress';
 import BookIcon from 'ui/SVG/BookIcon';
 import LockIcon from 'ui/SVG/LockIcon';
@@ -37,7 +39,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
 
   const isPrivate = visibility === ProjectVisibilty.MEMBER;
   const navigate = useNavigate();
-
+  const dispatch = useTypedDispatch();
   return (
     <Component
       className={clsx(
@@ -46,7 +48,10 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
         className
       )}
       onClick={() => {
-        navigate(`/projects/${project.project_id}/board`);
+        dispatch(changeProjectid({ projectid: project.project_id! }));
+        setTimeout(() => {
+          navigate(`/projects/${project.project_id}/board`);
+        }, 100);
       }}
     >
       <div className={styles.wrapper} data-role="wrapper">
