@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import { selectActiveDao, selectProvider } from 'store/features/common/slice';
 import { useVerifyTwitterMutation } from 'store/services/Settings/settings';
 import useInput from 'hooks/useInput';
@@ -26,6 +27,7 @@ const ConnectTwitter: React.FC<ConnectTwitterProps> = ({
   const localData = localStorage.getItem('signUp');
   const parsedData = !!localData && JSON.parse(localData);
   const member_id = !!parsedData && parsedData.member_id;
+  const { daoid } = useParams();
   const activeDAO = useTypedSelector(selectActiveDao);
   const [value, setValue] = useState<string>('');
   const [verifyTwitter] = useVerifyTwitterMutation();
@@ -56,7 +58,7 @@ const ConnectTwitter: React.FC<ConnectTwitterProps> = ({
     const address = await signer?.getAddress();
     const payload = {
       address: address!,
-      linkId: activeDAO!,
+      linkId: daoid!,
       username: userName[0] !== '@' ? userName : userName.slice(1),
     };
     verifyTwitter(payload)

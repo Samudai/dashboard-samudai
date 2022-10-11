@@ -33,7 +33,7 @@ export const gcalInit = async (memberId: string) => {
           console.log('Auth success');
           localStorage.setItem('googleToken', res.access_token);
           axios.post(`${process.env.REACT_APP_GATEWAY}api/plugin/gcal/auth`, {
-            member_id: memberId,
+            linkId: memberId,
             access_token: res.access_token,
           });
         })

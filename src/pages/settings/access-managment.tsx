@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import SettingsLayout from 'root/layouts/settings/settings.layout';
 import { selectActiveDao } from 'store/features/common/slice';
@@ -41,6 +42,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
   const [getAccess, { isSuccess: accessSuccess }] = useLazyGetAccessQuery();
   const [createAccess] = useCreateAccessMutation();
   const [updateAccess] = useUpdateAccessMutation();
+  const { daoid } = useParams();
   const activeDao = useTypedSelector(selectActiveDao);
   const [roles, setRoles] = useState<roles[]>([]);
   const [load, setLoad] = useState(false);
@@ -65,9 +67,9 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
 
   useEffect(() => {
     const fun = async () => {
-      const roles = await getRoles(activeDao);
+      const roles = await getRoles(daoid!);
       setRoles(roles?.data?.data?.roles || []);
-      const access = await getAccess(activeDao);
+      const access = await getAccess(daoid!);
       setLoad(true);
       setFormData((prev) => ({
         ...prev,
@@ -112,14 +114,14 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
       }));
     };
     fun();
-  }, [activeDao]);
+  }, [daoid]);
 
   console.log(formData);
 
   const handleSaveDao = () => {
     updateAccess({
       access: {
-        dao_id: activeDao,
+        dao_id: daoid!,
         roles: formData.dao.roles,
         members: formData.dao.members,
         access: AccessEnums.AccessType.MANAGE_DAO,
@@ -137,7 +139,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
   const handleSaveProject = () => {
     updateAccess({
       access: {
-        dao_id: activeDao,
+        dao_id: daoid!,
         roles: formData.project.roles,
         members: formData.project.members,
         access: AccessEnums.AccessType.MANAGE_PROJECT,
@@ -155,7 +157,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
   const handleSaveTask = () => {
     updateAccess({
       access: {
-        dao_id: activeDao,
+        dao_id: daoid!,
         roles: formData.task.roles,
         members: formData.task.members,
         access: AccessEnums.AccessType.CREATE_TASK,
@@ -173,7 +175,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
   const handleSaveView = () => {
     updateAccess({
       access: {
-        dao_id: activeDao,
+        dao_id: daoid!,
         roles: formData.view.roles,
         members: formData.view.members,
         access: AccessEnums.AccessType.VIEW,

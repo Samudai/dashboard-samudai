@@ -1,4 +1,5 @@
 import React from 'react';
+import { useParams } from 'react-router-dom';
 import { selectActiveDao } from 'store/features/common/slice';
 import { useSnapshotAuthMutation } from 'store/services/Login/login';
 import useInput from 'hooks/useInput';
@@ -16,11 +17,12 @@ interface ConnectSnapchatProps {
 
 const ConnectSnapchat: React.FC<ConnectSnapchatProps> = ({ onCloseModal, fetch1 }) => {
   const [snapshotAuth] = useSnapshotAuthMutation();
+  const { daoid } = useParams();
   const activeDao = useTypedSelector(selectActiveDao);
   const [spaceId, setSpaceId] = useInput('');
   const handleSubmit = () => {
     snapshotAuth({
-      daoId: activeDao,
+      daoId: daoid!,
       snapshot: spaceId,
     })
       .unwrap()

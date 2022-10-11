@@ -1,4 +1,5 @@
 import React from 'react';
+import { useParams } from 'react-router-dom';
 import { selectActiveDao } from 'store/features/common/slice';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
@@ -7,6 +8,7 @@ import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import ConnectIcon from 'ui/SVG/ConnectIcon';
 import DisconnectIcon from 'ui/SVG/DisconnectIcon';
 import { gcalInit } from 'utils/calendar/googleCal';
+import { gcaldao } from 'utils/gcalUrl';
 import styles from './styles/IntegrationsConnectItem.module.scss';
 
 interface IntegrationsConnectItemProps {
@@ -26,12 +28,13 @@ const GcalIntegration: React.FC<IntegrationsConnectItemProps> = ({
 }) => {
   const { active, open, close: handleClose } = usePopup();
   const activeDAO = useTypedSelector(selectActiveDao);
-
+  const { daoid } = useParams();
   const handleConnect = () => {
     if (!isConnected) {
-      gcalInit(activeDAO).then((res) => {
-        isConnected = true;
-      });
+      localStorage.setItem('daoId', daoid!);
+      console.log(gcaldao());
+      alert(gcaldao());
+      window.open(gcaldao(), '_blank');
     }
   };
 

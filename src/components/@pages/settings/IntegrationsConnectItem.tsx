@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useDeleteNotionMutation } from 'store/services/Settings/settings';
 import usePopup from 'hooks/usePopup';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
@@ -21,8 +22,13 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
   isConnected,
   value,
 }) => {
+  const [deleteNotion] = useDeleteNotionMutation();
   const { active, open, close: handleClose } = usePopup();
   const [isConnectedState, setIsConnectedState] = useState(false);
+  const localData = localStorage.getItem('signUp');
+  const localDataParse = JSON.parse(localData!);
+  const memberId = localDataParse?.memberId;
+  require('dotenv').config();
 
   useEffect(() => {
     setIsConnectedState(isConnected || false);
@@ -30,7 +36,13 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
 
   const handleConnect = () => {
     if (!isConnected) {
-      open();
+      if (name === 'Notion') {
+        window.open(process.env.REACT_APP_NOTION_AUTH);
+      }
+    } else {
+      if (name === 'Notion') {
+        deleteNotion(memberId);
+      }
     }
   };
   const handleVerify = () => {

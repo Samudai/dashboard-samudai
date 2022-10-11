@@ -79,6 +79,12 @@ const reducers = {
   ) => {
     state.projectid = payload.projectid;
   },
+  changeNotion: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ notion: boolean }>
+  ) => {
+    state.notion = payload.notion;
+  },
 };
 
 export default reducers;

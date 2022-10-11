@@ -1,12 +1,13 @@
-import useInput from 'hooks/useInput';
-import Button from 'ui/@buttons/Button/Button';
-import Input from 'ui/@form/Input/Input';
+import { useParams } from 'react-router-dom';
 import Popup from '../components/Popup/Popup';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
-import styles from './BlogsAdd.module.scss';
-import { useAddBlogMutation } from 'store/services/Dashboard/dashboard';
-import { useTypedSelector } from 'hooks/useStore';
 import { selectActiveDao } from 'store/features/common/slice';
+import { useAddBlogMutation } from 'store/services/Dashboard/dashboard';
+import useInput from 'hooks/useInput';
+import { useTypedSelector } from 'hooks/useStore';
+import Button from 'ui/@buttons/Button/Button';
+import Input from 'ui/@form/Input/Input';
+import styles from './BlogsAdd.module.scss';
 
 interface BlogsAddProps {
   onClose: () => void;
@@ -17,11 +18,12 @@ interface BlogsAddProps {
 const BlogsAdd: React.FC<BlogsAddProps> = ({ onClose, onClose1, fetchData }) => {
   const [addBlog] = useAddBlogMutation();
   const [link, setLink, _, clearlink] = useInput('');
+  const { daoid } = useParams();
   const activeDAO = useTypedSelector(selectActiveDao);
   const addBlogHandler = () => {
     addBlog({
       blog: {
-        dao_id: activeDAO,
+        dao_id: daoid!,
         link: link,
       },
     })

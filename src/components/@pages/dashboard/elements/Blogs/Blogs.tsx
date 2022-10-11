@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import BlogsPopup from '../../popups/Blogs/BlogsPopup';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import { mockup_blogs } from 'root/mockup/blogs';
@@ -21,6 +22,7 @@ import '../../styles/Blogs.scss';
 const Blogs: React.FC = (props = {}) => {
   const blogsPopup = usePopup();
   const blogsAdd = usePopup();
+  const { daoid } = useParams();
   const activeDAO = useTypedSelector(selectActiveDao);
   const [getBlogs] = useLazyGetBlogQuery();
   const [data, setData] = useState<blogData[]>([]);
@@ -29,7 +31,7 @@ const Blogs: React.FC = (props = {}) => {
 
   const fetchData = () => {
     setLoading(true);
-    getBlogs(activeDAO)
+    getBlogs(daoid!)
       .unwrap()
       .then((res) => {
         console.log(res.data);
@@ -41,7 +43,7 @@ const Blogs: React.FC = (props = {}) => {
 
   useEffect(() => {
     fetchData();
-  }, [activeDAO]);
+  }, [daoid]);
 
   return (
     <Block {...props} className="blogs">

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import clsx from 'clsx';
 import { selectActiveDao } from 'store/features/common/slice';
 import { useAddReviewsMutation } from 'store/services/Dashboard/dashboard';
@@ -22,6 +23,7 @@ interface AddReviewProps {
 
 const AddReview: React.FC<AddReviewProps> = ({ onClose, onClose1, fetchData }) => {
   const [addReview] = useAddReviewsMutation();
+  const { daoid } = useParams();
   const activeDAO = useTypedSelector(selectActiveDao);
   const [stars, setStars] = useState(0);
   const [link, setLink, _, clearlink] = useInput<HTMLTextAreaElement>('');
@@ -48,7 +50,7 @@ const AddReview: React.FC<AddReviewProps> = ({ onClose, onClose1, fetchData }) =
 
     addReview({
       review: {
-        dao_id: activeDAO,
+        dao_id: daoid!,
         content: computedForm.linkValue,
         member_id,
         rating: computedForm.starsValue,
@@ -73,7 +75,11 @@ const AddReview: React.FC<AddReviewProps> = ({ onClose, onClose1, fetchData }) =
     <Popup className={styles.root}>
       <PopupTitle
         icon="/img/icons/write.png"
-        title={<>Post <strong>New</strong> Review</>}
+        title={
+          <>
+            Post <strong>New</strong> Review
+          </>
+        }
       />
       <PopupSubtitle text="Rate the Project" className={styles.rateSubtitle} />
       <InputStars

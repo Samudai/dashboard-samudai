@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import { Project } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import clsx from 'clsx';
@@ -21,6 +22,7 @@ import styles from 'styles/pages/projects.module.scss';
 const TotalProjects = () => {
   const [projects, setProjects] = useState<IProject[]>([]);
   const [projects1, setProjects1] = useState<ProjectResponse[]>([]);
+  const { daoid } = useParams();
   const activeDAO = useTypedSelector(selectActiveDao);
   const roles = useTypedSelector(selectRoles);
   const dispatch = useTypedDispatch();
@@ -32,7 +34,7 @@ const TotalProjects = () => {
     member_id: member_id,
     daos: [
       {
-        dao_id: activeDAO,
+        dao_id: daoid!,
         roles,
       },
     ],
@@ -70,8 +72,8 @@ const TotalProjects = () => {
   useEffect(() => {
     // fetchProjects();
     fetchProjects1();
-    console.log('Dao Changed to', activeDAO);
-  }, [activeDAO]);
+    console.log('Dao Changed to', daoid);
+  }, [daoid]);
 
   return (
     <div className={styles.root}>

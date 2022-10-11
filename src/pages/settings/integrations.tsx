@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import SettingsLayout from 'root/layouts/settings/settings.layout';
-import { selectActiveDao, selectGcal } from 'store/features/common/slice';
+import { selectActiveDao, selectGcal, selectNotion } from 'store/features/common/slice';
 import { useLazyGetConnectedQuery } from 'store/services/Settings/settings';
 import { useTypedSelector } from 'hooks/useStore';
 import GcalIntegration from 'components/@pages/settings/GcalIntegration';
@@ -67,10 +68,12 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
   });
 
   const activeDao = useTypedSelector(selectActiveDao);
+  const { daoid } = useParams();
   const [getConnections] = useLazyGetConnectedQuery();
   const gcalConnected = useTypedSelector(selectGcal);
+  const notionConnected = useTypedSelector(selectNotion);
   useEffect(() => {
-    getConnections(activeDao)
+    getConnections(daoid!)
       .unwrap()
       .then((res) => {
         res?.data?.forEach((item) => {
@@ -136,7 +139,7 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
       .catch(() => {
         console.log('error');
       });
-  }, [activeDao]);
+  }, [daoid]);
 
   return (
     <SettingsLayout>
@@ -169,7 +172,7 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
         <IntegrationsConnectItem
           name="Notion"
           icon="/img/socials/notion.svg"
-          isConnected={list.notion.connected}
+          isConnected={list.notion.connected || notionConnected}
           value={list.notion.value}
         />
         <IntegrationsConnectItem

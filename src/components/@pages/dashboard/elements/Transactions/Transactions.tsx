@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import { GnosisFetch } from '@samudai_xyz/web3-sdk';
 import { GnosisTypes } from '@samudai_xyz/web3-sdk';
 import axios from 'axios';
@@ -20,13 +21,14 @@ const Transactions: React.FC = () => {
   // });
   const [loading, setLoading] = useState<boolean>(false);
   const providerEth = useTypedSelector(selectProvider);
+  const { daoid } = useParams();
   const activeDAO = useTypedSelector(selectActiveDao);
   const [defaultProvider] = useLazyGetDefaultProviderQuery();
 
   useEffect(() => {
     const fun = async () => {
       try {
-        const res = await defaultProvider(activeDAO).unwrap();
+        const res = await defaultProvider(daoid!).unwrap();
         setLoading(true);
         const gnosis = new GnosisFetch(res?.data?.address!, res?.data?.chain_id!);
         const bal = await gnosis.getRecentTransactions();
@@ -38,7 +40,7 @@ const Transactions: React.FC = () => {
       }
     };
     fun();
-  }, [activeDAO]);
+  }, [daoid]);
 
   return (
     <Block className="transactions">

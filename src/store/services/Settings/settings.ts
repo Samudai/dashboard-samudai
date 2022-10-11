@@ -34,6 +34,13 @@ export const settingsApi = createApi({
       query: (id) => `/api/plugin/list/${id}`,
       providesTags: ['connection'],
     }),
+    deleteNotion: builder.mutation<any, string>({
+      query: (id) => ({
+        url: `/api/plugin/notion/delete/${id}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['connection'],
+    }),
     createAccess: builder.mutation<any, createAccessRequest>({
       query: (body) => ({
         url: `/api/access/create`,
@@ -71,4 +78,5 @@ export const {
   useLazyGetAccessQuery,
   useLazyGetConnectedQuery,
   useVerifyTwitterMutation,
+  useDeleteNotionMutation,
 } = settingsApi;

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import Select from 'react-select';
 import { ProjectEnums, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
@@ -34,6 +35,7 @@ interface ProjectProps {
 
 const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose }) => {
   const dispatch = useTypedDispatch();
+  const { daoid } = useParams();
   const activeDao = useTypedSelector(selectActiveDao);
   const [getRepos] = useLazyGetReposQuery();
   const [list, setList] = useState<string[]>([] as string[]);
@@ -68,7 +70,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose }) =>
     const member_id = storedData.member_id;
     const payload = {
       project_id: project.project_id!,
-      link_id: activeDao,
+      link_id: daoid!,
       type: ProjectEnums.LinkType.DAO,
       title,
       description: text,
@@ -106,11 +108,11 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose }) =>
   useEffect(() => {
     const fun = async () => {
       try {
-        const res = await checkGithubRepos(activeDao);
+        const res = await checkGithubRepos(daoid!);
         const val = res?.data?.data?.exists;
         if (val) {
           setConnected(true);
-          const repos = await getRepos(activeDao);
+          const repos = await getRepos(daoid!);
           setRepos(repos?.data?.data?.repos || ([] as string[]));
           setList(repos?.data?.data?.repos || ([] as string[]));
         }
@@ -119,7 +121,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose }) =>
       }
     };
     fun();
-  }, [activeDao]);
+  }, [daoid]);
 
   useEffect(() => {
     function checkUserData() {
@@ -159,7 +161,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose }) =>
               <button
                 className={styles.integrationsBtn}
                 onClick={() => {
-                  localStorage.setItem('active', activeDao);
+                  localStorage.setItem('active', daoid!);
                   window.open(
                     'https://github.com/apps/samudai-dev/installations/new?state=test'
                   );

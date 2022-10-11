@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
-import { IProject } from 'utils/types/Project';
 import routes from 'root/router/routes';
 import { selectActiveDao } from 'store/features/common/slice';
 import {
@@ -19,6 +18,7 @@ import { ProjectList } from 'components/project';
 import Button from 'ui/@buttons/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import { ProjectApi } from 'utils/api/project';
+import { IProject } from 'utils/types/Project';
 import styles from 'styles/pages/projects-id.module.scss';
 
 interface ProjectProps {}
@@ -27,6 +27,7 @@ const Project: React.FC<ProjectProps> = () => {
   const [projects, setProjects] = useState<ProjectResponse[]>([]);
   const [data, setData] = useState<ProjectResponse | null>(null);
   const activeDAO = useTypedSelector(selectActiveDao);
+  const { daoid } = useParams();
   const params = useParams();
   const { data: projectData, isSuccess: projectSuccess } = useGetProjectByIdQuery(
     params.id!
@@ -56,8 +57,8 @@ const Project: React.FC<ProjectProps> = () => {
   }, []);
 
   useEffect(() => {
-    console.log('Dao Changed to', activeDAO);
-  }, [activeDAO]);
+    console.log('Dao Changed to', daoid);
+  }, [daoid]);
 
   return data && projects.length ? (
     <div className={styles.root}>

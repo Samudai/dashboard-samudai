@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import { Snapshot } from '@samudai_xyz/web3-sdk';
 import axios from 'axios';
 import { selectActiveDao, selectProvider } from 'store/features/common/slice';
@@ -23,6 +24,7 @@ import styles from '../../styles/Reviews.module.scss';
 const Proposals: React.FC = () => {
   const proposalsPopup = usePopup();
   const [getDao] = useLazyGetDaoQuery();
+  const { daoid } = useParams();
   const activeDAO = useTypedSelector(selectActiveDao);
   const providerEth = useTypedSelector(selectProvider);
   const connectSnapshot = usePopup();
@@ -37,7 +39,7 @@ const Proposals: React.FC = () => {
     const parsedData = !!localData && JSON.parse(localData);
     const member_id = !!parsedData && parsedData.member_id;
     const response = await getDao(member_id).unwrap();
-    const daoData = response?.data?.find((val) => val.dao_id === activeDAO);
+    const daoData = response?.data?.find((val) => val.dao_id === daoid);
     const snap = new Snapshot(daoData?.snapshot || '', chainId!, providerEth!);
     localStorage.setItem('daoData', daoData?.snapshot!);
     const recentVal = await snap.getRecentProposals();

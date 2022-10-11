@@ -10,6 +10,7 @@ export interface CommonSliceState {
   roles: string[];
   profilePicture: string;
   gcal: boolean;
+  notion: boolean;
   snapshot: boolean;
   dropdown: any;
   notionProject: {
@@ -30,6 +31,7 @@ export const initialState: CommonSliceState = {
   roles: [],
   profilePicture: '',
   gcal: false,
+  notion: false,
   snapshot: false,
   dropdown: [],
   notionProject: {

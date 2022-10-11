@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useParams } from 'react-router-dom';
 import {
   AccessEnums,
   Discussion,
@@ -26,6 +26,7 @@ import styles from 'styles/pages/discussions.module.scss';
 const Discussions: React.FC = () => {
   const [discussions] = useGetDiscussionsMutation();
   const activeDao = useTypedSelector(selectActiveDao);
+  const { daoid } = useParams();
   const [items, setItems] = useState<Discussion[]>([]);
   const [filter, setFilter] = useState<DiscussionEnums.DiscussionCategory[]>(
     Object.values(DiscussionEnums.DiscussionCategory)
@@ -54,7 +55,7 @@ const Discussions: React.FC = () => {
 
   const fetchDiscussions = async () => {
     try {
-      const response = await discussions(activeDao).unwrap();
+      const response = await discussions(daoid!).unwrap();
       setItems(response.data);
     } catch (error) {
       console.log(error);

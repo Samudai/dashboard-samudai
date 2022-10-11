@@ -62,8 +62,9 @@ const TaskAdd: React.FC<TaskAddProps> = ({
 }) => {
   const { id } = useParams();
   const [createTask] = useCreateTaskMutation();
+  const { daoid } = useParams();
   const activeDao = useTypedSelector(selectActiveDao);
-  const { data: providerData, isSuccess } = useGetProviderQuery(activeDao);
+  const { data: providerData, isSuccess } = useGetProviderQuery(daoid!);
   const [name, setName] = useInput('');
   const [deadline, setDeadline] = useState<Dayjs | null>(dayjs());
   const [contributors, setContributors] = useState<IMember[]>([]);
@@ -117,7 +118,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
     const fun = async () => {
       try {
         const res = await getPrs({
-          dao_id: activeDao,
+          dao_id: daoid!,
           github_repos: repos,
         }).unwrap();
         console.log(res);
@@ -143,7 +144,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
       setTokenType('');
       setTokenAddress('');
     }
-  }, [activeProvider.id, activeDao]);
+  }, [activeProvider.id, daoid]);
 
   const handleSubmit = async () => {
     if (deadline && deadline.isBefore(new Date())) return;

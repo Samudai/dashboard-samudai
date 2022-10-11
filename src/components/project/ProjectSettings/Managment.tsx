@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import {
   AccessEnums,
   ProjectEnums,
@@ -30,6 +31,7 @@ enum Visibility {
 const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
   const [visibility, setVisibility] = useState(Visibility.PUBLIC);
   const [roles, setRoles] = useState<roles[]>([]);
+  const { daoid } = useParams();
   const activeDao = useTypedSelector(selectActiveDao);
   const [load, setLoad] = useState(false);
 
@@ -100,7 +102,7 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
   useEffect(() => {
     const fun = async () => {
       try {
-        const roles = await getRoles(activeDao);
+        const roles = await getRoles(daoid!);
         setRoles(roles?.data?.data?.roles || []);
         const access = await getAccess(project?.project_id!);
         setLoad(true);
@@ -152,7 +154,7 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
       }
     };
     fun();
-  }, [activeDao]);
+  }, [daoid]);
 
   return load ? (
     <div className={styles.root}>

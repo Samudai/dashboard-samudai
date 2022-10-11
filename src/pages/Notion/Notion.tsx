@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { changeJwt } from 'store/features/common/slice';
+import { changeJwt, changeNotion } from 'store/features/common/slice';
 import { useNotionAuthMutation } from 'store/services/Login/login';
 import store from 'store/store';
 
@@ -24,6 +24,7 @@ function Notion() {
         let storedData = JSON.parse(localData!);
         const jwt = localStorage.getItem('jwt');
         store.dispatch(changeJwt({ jwt: jwt! }));
+        store.dispatch(changeNotion({ notion: true }));
         localStorage.setItem('discordId', 'true');
         localStorage.setItem('discord', 'true');
         localStorage.setItem('signUp', JSON.stringify(storedData));

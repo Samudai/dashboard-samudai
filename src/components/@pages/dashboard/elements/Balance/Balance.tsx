@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import { GnosisFetch } from '@samudai_xyz/web3-sdk';
 import { GnosisTypes } from '@samudai_xyz/web3-sdk';
@@ -26,6 +26,7 @@ const Balance: React.FC = (props = {}) => {
   // const user = useTypedSelector(selectUserData);
   const [fetchData, loading] = useRequest(async function () {});
   const providerEth = useTypedSelector(selectProvider);
+  const { daoid } = useParams();
   const activeDAO = useTypedSelector(selectActiveDao);
 
   const [data, setData] = useState<string>('');
@@ -35,7 +36,7 @@ const Balance: React.FC = (props = {}) => {
 
   useEffect(() => {
     const fun = async () => {
-      const res = await defaultProvider(activeDAO).unwrap();
+      const res = await defaultProvider(daoid!).unwrap();
       const gnosis = new GnosisFetch(res.data?.address!, res.data?.chain_id!);
       const bal = await gnosis.getSafeBalance();
       const balance = bal as GnosisTypes.SafeBalanceUsdResponse[];
@@ -48,7 +49,7 @@ const Balance: React.FC = (props = {}) => {
       console.log('bal:');
     };
     fun();
-  }, [activeDAO]);
+  }, [daoid]);
 
   return (
     <Block className="total-balance">
