@@ -69,9 +69,24 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
 
   const activeDao = useTypedSelector(selectActiveDao);
   const { daoid } = useParams();
+  const [notionConnected, setNotionConnected] = useState(false);
   const [getConnections] = useLazyGetConnectedQuery();
   const gcalConnected = useTypedSelector(selectGcal);
-  const notionConnected = useTypedSelector(selectNotion);
+
+  useEffect(() => {
+    function checkUserData() {
+      const connectedApp = 'notion';
+      const localData = localStorage.getItem(connectedApp);
+      if (!!localData) {
+        setNotionConnected(localData === 'true');
+      }
+    }
+    window.addEventListener('storage', checkUserData);
+    return () => {
+      window.removeEventListener('storage', checkUserData);
+    };
+  }, []);
+
   useEffect(() => {
     getConnections(daoid!)
       .unwrap()
@@ -147,7 +162,7 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
         <IntegrationsConnectItem
           name="Discord"
           icon="/img/socials/discord.svg"
-          isConnected={list.discord.connected}
+          isConnected
           value={list.discord.value}
         />
         <IntegrationsConnectItem

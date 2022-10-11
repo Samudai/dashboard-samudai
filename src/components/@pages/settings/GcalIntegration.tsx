@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { selectActiveDao } from 'store/features/common/slice';
+import { useDeleteGcalMutation } from 'store/services/Settings/settings';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
 import Popup from 'components/@popups/components/Popup/Popup';
@@ -27,14 +28,20 @@ const GcalIntegration: React.FC<IntegrationsConnectItemProps> = ({
   value,
 }) => {
   const { active, open, close: handleClose } = usePopup();
+  const [isConnectedState, setIsConnectedState] = useState(isConnected);
   const activeDAO = useTypedSelector(selectActiveDao);
+  const [deleteGcal] = useDeleteGcalMutation();
   const { daoid } = useParams();
   const handleConnect = () => {
     if (!isConnected) {
       localStorage.setItem('daoId', daoid!);
       console.log(gcaldao());
-      alert(gcaldao());
       window.open(gcaldao(), '_blank');
+    } else {
+      deleteGcal(daoid!).then((res) => {
+        console.log(res);
+        setIsConnectedState(false);
+      });
     }
   };
 
@@ -46,10 +53,10 @@ const GcalIntegration: React.FC<IntegrationsConnectItemProps> = ({
         </div>
         <p className={styles.name}>{name}</p>
         <div className={styles.right}>
-          {isConnected && <p className={styles.username}>{value}</p>}
+          {isConnectedState && <p className={styles.username}>{value}</p>}
           <button className={styles.connectBtn} onClick={handleConnect}>
-            {isConnected ? <DisconnectIcon /> : <ConnectIcon />}
-            <span>{isConnected ? 'Disconnect' : 'Connect'}</span>
+            {isConnectedState ? <DisconnectIcon /> : <ConnectIcon />}
+            <span>{isConnectedState ? 'Disconnect' : 'Connect'}</span>
           </button>
         </div>
       </div>

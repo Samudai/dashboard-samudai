@@ -41,6 +41,13 @@ export const settingsApi = createApi({
       }),
       invalidatesTags: ['connection'],
     }),
+    deleteGcal: builder.mutation<any, string>({
+      query: (id) => ({
+        url: `/api/gcal/delete/${id}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['connection'],
+    }),
     createAccess: builder.mutation<any, createAccessRequest>({
       query: (body) => ({
         url: `/api/access/create`,
@@ -79,4 +86,5 @@ export const {
   useLazyGetConnectedQuery,
   useVerifyTwitterMutation,
   useDeleteNotionMutation,
+  useDeleteGcalMutation,
 } = settingsApi;

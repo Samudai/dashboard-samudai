@@ -26,7 +26,7 @@ function GCal() {
       .post(`${process.env.REACT_APP_GATEWAY}api/plugin/gcal/auth`, {
         linkId: member_id,
         code: code,
-        redirecetUri: window.location.origin + '/gcaluser',
+        redirectUri: window.location.origin + '/gcaluser',
       })
       .then((res) => {
         console.log(res);

@@ -27,7 +27,7 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
   const [isConnectedState, setIsConnectedState] = useState(false);
   const localData = localStorage.getItem('signUp');
   const localDataParse = JSON.parse(localData!);
-  const memberId = localDataParse?.memberId;
+  const memberId = localDataParse?.member_id;
   require('dotenv').config();
 
   useEffect(() => {
@@ -38,10 +38,13 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
     if (!isConnected) {
       if (name === 'Notion') {
         window.open(process.env.REACT_APP_NOTION_AUTH);
+      } else {
+        open();
       }
     } else {
       if (name === 'Notion') {
         deleteNotion(memberId);
+        setIsConnectedState(false);
       }
     }
   };
