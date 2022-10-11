@@ -73,7 +73,7 @@ export const settingsApi = createApi({
         method: 'POST',
         body,
       }),
-      invalidatesTags: ['access'],
+      invalidatesTags: ['connection'],
     }),
   }),
 });

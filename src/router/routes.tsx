@@ -26,7 +26,7 @@ const router: IRoute[] = [
     access: [],
   },
   {
-    path: '/profile/:id',
+    path: '/profile/:daoid',
     component: React.lazy(() => import('pages/profile')),
     sidebar: true,
     access: [],
@@ -176,7 +176,7 @@ enum routes {
   project = '/projects/:id',
   projectsBoard = '/projects/:id/board',
   dashboard = '/dashboard/:id',
-  profile = '/profile/:id',
+  profile = '/profile/:daoid',
   jobs = '/jobs',
   rewards = '/rewards',
   team = '/team',
