@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { selectActiveDao } from 'store/features/common/slice';
 import { useDeleteGcalMutation } from 'store/services/Settings/settings';
@@ -32,16 +32,23 @@ const GcalIntegration: React.FC<IntegrationsConnectItemProps> = ({
   const activeDAO = useTypedSelector(selectActiveDao);
   const [deleteGcal] = useDeleteGcalMutation();
   const { daoid } = useParams();
+
+  useEffect(() => {
+    setIsConnectedState(!!isConnected);
+  }, [isConnected]);
+
   const handleConnect = () => {
-    if (!isConnected) {
+    if (!isConnectedState) {
       localStorage.setItem('daoId', daoid!);
       console.log(gcaldao());
       window.open(gcaldao(), '_blank');
     } else {
-      deleteGcal(daoid!).then((res) => {
-        console.log(res);
-        setIsConnectedState(false);
-      });
+      deleteGcal(daoid!)
+        .unwrap()
+        .then((res) => {
+          console.log(res);
+          setIsConnectedState(false);
+        });
     }
   };
 

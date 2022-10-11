@@ -43,7 +43,7 @@ export const settingsApi = createApi({
     }),
     deleteGcal: builder.mutation<any, string>({
       query: (id) => ({
-        url: `/api/gcal/delete/${id}`,
+        url: `/api/plugin/gcal/delete/${id}`,
         method: 'DELETE',
       }),
       invalidatesTags: ['connection'],

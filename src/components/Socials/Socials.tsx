@@ -25,10 +25,10 @@ const Socials: React.FC<SocialsProps> = ({ className, social }) => {
       <ul className="socials__list">
         <SocialsItem
           className="icon-discord"
-          href={user.discord}
+          href={'true'}
           icon={<SocialIcons.Discord />}
         />
-        <SocialsItem
+        {/* <SocialsItem
           className="icon-linkedin"
           href={user?.linkedIn}
           icon={<SocialIcons.LinkedIn />}
@@ -37,7 +37,7 @@ const Socials: React.FC<SocialsProps> = ({ className, social }) => {
           className="icon-github"
           href={user?.github}
           icon={<SocialIcons.Github />}
-        />
+        /> */}
         <SocialsItem
           className="icon-behance"
           href={user?.behance}
