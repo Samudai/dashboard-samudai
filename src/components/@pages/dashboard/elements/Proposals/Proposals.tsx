@@ -8,7 +8,7 @@ import usePopup from 'hooks/usePopup';
 import useRequest from 'hooks/useRequest';
 import { useTypedSelector } from 'hooks/useStore';
 import ProposalsPopup from 'components/@pages/dashboard/popups/Proposal/ProposalsPopup';
-import ConnectSnapchat from 'components/@pages/settings/connects/ConnectSnapchat';
+import ConnectSnapshot from 'components/@pages/settings/connects/ConnectSnapshot';
 import styles1 from 'components/@pages/settings/styles/IntegrationsConnectItem.module.scss';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
@@ -40,7 +40,7 @@ const Proposals: React.FC = () => {
     const member_id = !!parsedData && parsedData.member_id;
     const response = await getDao(member_id).unwrap();
     const daoData = response?.data?.find((val) => val.dao_id === daoid);
-    const snap = new Snapshot(daoData?.snapshot || '', chainId!, providerEth!);
+    const snap = new Snapshot(daoData?.snapshot || '');
     localStorage.setItem('daoData', daoData?.snapshot!);
     const recentVal = await snap.getRecentProposals();
     console.log('recentVal:', recentVal);
@@ -87,7 +87,7 @@ const Proposals: React.FC = () => {
       />
       <PopupBox active={connectSnapshot.active} onClose={connectSnapshot.close}>
         <Popup className={styles1.popup}>
-          <ConnectSnapchat fetch1={fetchData} />
+          <ConnectSnapshot fetch1={fetchData} />
         </Popup>
       </PopupBox>
     </React.Fragment>

@@ -8,18 +8,18 @@ import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import { Snapchat } from 'ui/SVG/socials';
-import styles from './styles/ConnectSnapchat.module.scss';
+import styles from './styles/ConnectSnapshot.module.scss';
 
-interface ConnectSnapchatProps {
+interface ConnectSnapshotProps {
   onCloseModal?: () => void;
   fetch1?: () => void;
-  setIsConnectedState?: (state: boolean) => React.Dispatch<React.SetStateAction<boolean>>;
+  setConnected?: (state: boolean) => React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-const ConnectSnapchat: React.FC<ConnectSnapchatProps> = ({
+const ConnectSnapshot: React.FC<ConnectSnapshotProps> = ({
   onCloseModal,
   fetch1,
-  setIsConnectedState,
+  setConnected,
 }) => {
   const [snapshotAuth] = useSnapshotAuthMutation();
   const { daoid } = useParams();
@@ -32,7 +32,7 @@ const ConnectSnapchat: React.FC<ConnectSnapchatProps> = ({
     })
       .unwrap()
       .then(() => {
-        setIsConnectedState?.(true);
+        setConnected?.(true);
         fetch1 && fetch1();
         onCloseModal && onCloseModal();
       })
@@ -59,4 +59,4 @@ const ConnectSnapchat: React.FC<ConnectSnapchatProps> = ({
   );
 };
 
-export default ConnectSnapchat;
+export default ConnectSnapshot;

@@ -6,11 +6,11 @@ import { useLazyGetConnectedQuery } from 'store/services/Settings/settings';
 import { useTypedSelector } from 'hooks/useStore';
 import GcalIntegration from 'components/@pages/settings/GcalIntegration';
 import IntegrationsConnectItem from 'components/@pages/settings/IntegrationsConnectItem';
-import ConnectSnapchat from 'components/@pages/settings/connects/ConnectSnapchat';
+import ConnectSnapshot from 'components/@pages/settings/connects/ConnectSnapshot';
 import ConnectTwitter from 'components/@pages/settings/connects/ConnectTwitter';
 import styles from 'styles/pages/integrations.module.scss';
 
-interface IntegrationsProps {}
+interface IntegrationsProps { }
 
 interface connectedList {
   discord: {
@@ -174,7 +174,7 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
         <IntegrationsConnectItem
           name="Snapshot"
           icon={require('components/@signup/icons/Snapshot.jpeg')}
-          contentModal={<ConnectSnapchat />}
+          contentModal={<ConnectSnapshot />}
           isConnected={list.snapshot.connected}
           value={list.snapshot.value}
         />
