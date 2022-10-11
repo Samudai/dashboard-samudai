@@ -5,6 +5,7 @@ import {
   getAccessResponse,
   getConnectionResponse,
   getRolesResponse,
+  getTokenTesponse,
 } from './model';
 
 require('dotenv').config();
@@ -17,7 +18,7 @@ export const settingsApi = createApi({
     prepareHeaders: (headers, { getState }) => {
       if (true) {
         headers.set('authorization', `Bearer ${jwt}`);
-        headers.set('daoId', store.getState().commonReducer.activeDao);
+        headers.set('daoid', store.getState().commonReducer.activeDao);
       }
       return headers;
     },
@@ -29,6 +30,9 @@ export const settingsApi = createApi({
     }),
     getAccess: builder.query<getAccessResponse, string>({
       query: (id) => `api/access/get/${id}`,
+    }),
+    getTokenGating: builder.query<getTokenTesponse, string>({
+      query: (id) => `api/web3/tokengating/get/${id}`,
     }),
     getConnected: builder.query<getConnectionResponse, string>({
       query: (id) => `/api/plugin/list/${id}`,
@@ -47,6 +51,12 @@ export const settingsApi = createApi({
         method: 'DELETE',
       }),
       invalidatesTags: ['connection'],
+    }),
+    deleteToken: builder.mutation<any, string>({
+      query: (id) => ({
+        url: `/api/web3/tokengating/delete/${id}`,
+        method: 'DELETE',
+      }),
     }),
     createAccess: builder.mutation<any, createAccessRequest>({
       query: (body) => ({
@@ -87,4 +97,6 @@ export const {
   useVerifyTwitterMutation,
   useDeleteNotionMutation,
   useDeleteGcalMutation,
+  useLazyGetTokenGatingQuery,
+  useDeleteTokenMutation,
 } = settingsApi;
