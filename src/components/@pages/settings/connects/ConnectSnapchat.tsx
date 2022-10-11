@@ -13,9 +13,14 @@ import styles from './styles/ConnectSnapchat.module.scss';
 interface ConnectSnapchatProps {
   onCloseModal?: () => void;
   fetch1?: () => void;
+  setIsConnectedState?: (state: boolean) => React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-const ConnectSnapchat: React.FC<ConnectSnapchatProps> = ({ onCloseModal, fetch1 }) => {
+const ConnectSnapchat: React.FC<ConnectSnapchatProps> = ({
+  onCloseModal,
+  fetch1,
+  setIsConnectedState,
+}) => {
   const [snapshotAuth] = useSnapshotAuthMutation();
   const { daoid } = useParams();
   const activeDao = useTypedSelector(selectActiveDao);
@@ -27,6 +32,7 @@ const ConnectSnapchat: React.FC<ConnectSnapchatProps> = ({ onCloseModal, fetch1 
     })
       .unwrap()
       .then(() => {
+        setIsConnectedState?.(true);
         fetch1 && fetch1();
         onCloseModal && onCloseModal();
       })

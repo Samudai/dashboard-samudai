@@ -73,6 +73,7 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
             React.cloneElement(contentModal as React.ReactElement<any>, {
               onCloseModal: handleClose,
               handleConnect: handleVerify,
+              setConnected: setIsConnectedState,
             })}
         </Popup>
       </PopupBox>
