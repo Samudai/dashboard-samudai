@@ -97,6 +97,12 @@ const reducers = {
   ) => {
     state.token_val = payload.token_val;
   },
+  changeTaskid: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ taskid: string }>
+  ) => {
+    state.taskid = payload.taskid;
+  },
 };
 
 export default reducers;

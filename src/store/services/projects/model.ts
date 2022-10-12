@@ -218,3 +218,23 @@ export interface updateProjectReq {
   discord_channel: string;
   captain: string;
 }
+
+export interface taskUpdateReq {
+  task: {
+    task_id: string;
+    title: string;
+    description: string;
+    created_by: string;
+    position: number;
+    updated_by: string;
+    poc_member_id: string;
+    github_issue: string;
+    tags: string[];
+    deadline: string;
+    assignee_member: string[];
+    assignee_clan: string[];
+    feedback: string;
+    notion_page: string;
+    notion_property: string;
+  };
+}

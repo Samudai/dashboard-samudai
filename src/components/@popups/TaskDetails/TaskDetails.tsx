@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Linkify from 'react-linkify';
 import Popup from '../components/Popup/Popup';
+import PopupBox from '../components/PopupBox/PopupBox';
 import TaskAttachments from './elements/TaskAttachments';
 import TaskComments from './elements/TaskComments';
 import TaskContainer from './elements/TaskContainer';
@@ -13,7 +14,9 @@ import {
   TaskResponse,
 } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import { clsx } from 'clsx';
+import { changeProjectid, changeTaskid } from 'store/features/common/slice';
 import usePopup from 'hooks/usePopup';
+import { useTypedDispatch } from 'hooks/useStore';
 import Button from 'ui/@buttons/Button/Button';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Members from 'ui/Members/Members';
@@ -26,6 +29,7 @@ import { toCamelCase } from 'utils/format';
 import { dynamicColumnType } from 'utils/helpers/KanbanHelper';
 import { IProject, ITask } from 'utils/types/Project';
 import { IUser } from 'utils/types/User';
+import TaskDetailsEdit from './TaskDetailsEdit';
 import styles from './styles/TaskDetails.module.scss';
 
 interface IMember {
@@ -45,7 +49,16 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task, status }) => {
   const profilePopup = usePopup();
   const [profile, setProfile] = useState<IMember | null>(null);
   const [showComments, setShowComments] = useState(false);
+  const editPopup = usePopup();
+  const dispatch = useTypedDispatch();
 
+  useEffect(() => {
+    dispatch(
+      changeTaskid({
+        taskid: task?.task_id!,
+      })
+    );
+  }, []);
   if (!project || !task) {
     return null;
   }
@@ -60,7 +73,6 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task, status }) => {
       contributorPopup.close();
     }
   };
-
   const statusName = status.find((val) => val.id === task?.col);
 
   return (
@@ -73,7 +85,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task, status }) => {
               <Button color="green">Claim verifiable cresentials</Button>
             )}
             {statusName?.name !== 'done' && (
-              <button className={styles.headBtn}>
+              <button className={styles.headBtn} onClick={editPopup.open}>
                 <PenIcon />
               </button>
             )}
@@ -183,6 +195,14 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task, status }) => {
       >
         <UserProfileDetails profile={profile} />
       </TaskContainer>
+      <PopupBox active={editPopup.active} onClose={editPopup.close}>
+        <TaskDetailsEdit
+          onClose={editPopup.close}
+          project={project}
+          task={task}
+          status={status}
+        />
+      </PopupBox>
     </React.Fragment>
   );
 };

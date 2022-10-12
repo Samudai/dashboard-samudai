@@ -37,6 +37,18 @@ const GcalIntegration: React.FC<IntegrationsConnectItemProps> = ({
     setIsConnectedState(!!isConnected);
   }, [isConnected]);
 
+  useEffect(() => {
+    function checkUserData() {
+      if (localStorage.getItem('gcal') === 'true') {
+        setIsConnectedState(true);
+      }
+    }
+    window.addEventListener('storage', checkUserData);
+    return () => {
+      window.removeEventListener('storage', checkUserData);
+    };
+  }, []);
+
   const handleConnect = () => {
     if (!isConnectedState) {
       localStorage.setItem('daoId', daoid!);

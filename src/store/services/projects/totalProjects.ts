@@ -16,6 +16,7 @@ import {
   gitHubReposRes,
   importNotionRequest,
   personalTaskResponse,
+  taskUpdateReq,
   updateColumnsRequest,
   updatePositionRequest,
   updateProjectAccessRequest,
@@ -35,6 +36,7 @@ export const projectApi = createApi({
         headers.set('authorization', `Bearer ${localStorage.getItem('jwt')}`);
         headers.set('daoId', store.getState().commonReducer.activeDao);
         headers.set('projectid', store.getState().commonReducer.projectid);
+        // headers.set('taskid', store.getState().commonReducer.taskid);
       }
       return headers;
     },
@@ -71,6 +73,14 @@ export const projectApi = createApi({
     }),
     getDepartmentByDaoId: builder.query<getDepartmentByDaoIdResponse, string>({
       query: (id) => `/api/dao/department/get/${id}`,
+    }),
+    taskUpdate: builder.mutation<any, taskUpdateReq>({
+      query: (body) => ({
+        url: `/api/task/update`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Task'],
     }),
     getPRs: builder.mutation<
       { message: string; data?: any },
@@ -195,4 +205,5 @@ export const {
   useUpdateProjectAccessMutation,
   useUpdateProjectMutation,
   useGetPRsMutation,
+  useTaskUpdateMutation,
 } = projectApi;

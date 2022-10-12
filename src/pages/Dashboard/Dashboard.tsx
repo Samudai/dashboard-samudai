@@ -90,8 +90,9 @@ const Dao = () => {
       if (!!res) {
         dispatch(changeTokenGating({ token_gating: true }));
         dispatch(changeTokenVal({ token_val: 'true' }));
+      } else {
+        toast('Failure', 3000, 'No Access', '')();
       }
-      toast('Failure', 3000, 'No Access', '')();
     } catch (err: any) {
       toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
     }
