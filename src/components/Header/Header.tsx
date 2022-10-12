@@ -78,7 +78,7 @@ const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
           </div>
           <div className={styles.user}>
             <NavLink
-              to={routes.profile.replace(':id', daoid!)}
+              to={routes.profile.replace(':daoid', daoid!)}
               className={styles.userImg}
             >
               <img src={profilePicture} alt="avatar" />

@@ -90,7 +90,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose }) =>
       if (res.data) onClose && onClose();
     } catch (err: any) {
       console.error(err);
-      toast('Failure', 5000, 'Something went wrong', err.data.message)();
+      toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
     }
   };
 

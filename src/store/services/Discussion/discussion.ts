@@ -26,7 +26,6 @@ export const discussionApi = createApi({
   endpoints: (builder) => ({
     getMessages: builder.query<getMessageResponse, string>({
       query: (id) => `/api/discussion/message/${id}`,
-      providesTags: ['message', 'discussion'],
     }),
     createMessage: builder.mutation<any, createMessageReq>({
       query: (body) => ({

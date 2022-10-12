@@ -1,9 +1,14 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Select from 'react-select';
+import { ethers } from 'ethers';
 import SettingsLayout from 'root/layouts/settings/settings.layout';
+import { selectActiveDao } from 'store/features/common/slice';
+import { useLazyGetTokenGatingQuery } from 'store/services/Settings/settings';
 import usePopup from 'hooks/usePopup';
+import { useTypedSelector } from 'hooks/useStore';
 import { GnosisChainValues } from 'components/@pages/payments/utils/providerConstants';
 import TokenGatingList from 'components/@pages/settings/TokenGatingList';
+import DeleteTokenGating from 'components/@pages/settings/popups/DeleteTokenGating';
 import SettingsDone from 'components/@pages/settings/popups/SettingsDone';
 import chainData from 'components/@pages/settings/utils/chain';
 import { gatingSelectStyles } from 'components/@pages/settings/utils/gatingSelectStyles';
@@ -17,6 +22,7 @@ import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import Switch from 'ui/Switch/Switch';
+import { initLit } from 'utils/lit-protocol/litProtocol';
 import styles from 'styles/pages/token-gating.module.scss';
 
 interface TokenGatingProps { }
@@ -44,6 +50,29 @@ const token_type = [
 const TokenGating: React.FC<TokenGatingProps> = () => {
   const [formData, setFormData] = useState<TokenGateFormData>(getDefaultTokenGateForm());
   const donePopup = usePopup();
+  const deletePopup = usePopup();
+  const [checkTokenGating] = useLazyGetTokenGatingQuery();
+  const [editable, setEditable] = useState(false);
+  const [chain, setChain] = useState<string>('');
+  const [contractAddress, setContractAddress] = useState<string>('');
+  const [value, setValue] = useState<string>('');
+  const [type, setType] = useState<string>('');
+
+  useEffect(() => {
+    const fun = async () => {
+      const res = await checkTokenGating(activeDao).unwrap();
+      if (!res?.data) {
+        setEditable(true);
+      } else {
+        setChain(res?.data?.accessControlConditions[0].chain);
+        setContractAddress(res?.data?.accessControlConditions[0].contractAddress);
+        setValue(res?.data?.accessControlConditions[0].returnValueTest.value);
+        setType(res?.data?.accessControlConditions[0].standardContractType || 'ETH');
+        setEditable(false);
+      }
+    };
+    fun();
+  }, []);
 
   const handleTokenGating = () => {
     setFormData({ ...getDefaultTokenGateForm(), tokenGating: !formData.tokenGating });
@@ -62,16 +91,25 @@ const TokenGating: React.FC<TokenGatingProps> = () => {
       setFormData({ ...formData, [name]: e.target.value });
     };
   };
-
-  const handleSubmit = () => {
-    console.log(formData);
-    donePopup.open();
+  const activeDao = useTypedSelector(selectActiveDao);
+  const handleSubmit = async () => {
+    const res = await initLit(
+      formData.chain?.name.toLocaleLowerCase(),
+      formData.tokenType?.name,
+      window.location.origin,
+      '/dashboard/1/' + activeDao,
+      activeDao,
+      formData.contractAddress,
+      '',
+      ethers.utils.parseEther('' + formData.minValue).toString()
+    );
+    console.log(res);
   };
 
   const chainTypes =
     chainData.find((c) => c.chain.name === formData.chain?.name)?.token_type || [];
 
-  return (
+  return editable ? (
     <SettingsLayout>
       <div className={styles.root}>
         <TokenGatingList>
@@ -125,16 +163,47 @@ const TokenGating: React.FC<TokenGatingProps> = () => {
             )}
           </TokenGatingList.Item>
         </TokenGatingList>
-        {formData.tokenType && (
-          <div className={styles.controls}>
-            <Button color="green" className={styles.submitBtn} onClick={handleSubmit}>
-              <span>Submit</span>
-            </Button>
-          </div>
-        )}
+        {formData.tokenType &&
+          (!!formData.contractAddress || formData.tokenType.name === 'ETH') && (
+            <div className={styles.controls}>
+              <Button color="green" className={styles.submitBtn} onClick={handleSubmit}>
+                <span>Submit</span>
+              </Button>
+            </div>
+          )}
       </div>
       <PopupBox active={donePopup.active} onClose={donePopup.close}>
         <SettingsDone onClose={donePopup.close} />
+      </PopupBox>
+    </SettingsLayout>
+  ) : (
+    <SettingsLayout>
+      <div className={styles.root}>
+        <div className={styles.gatting}>
+          <p className={styles.gattingName}> Token gating Enabled</p>
+          <Switch className={styles.gattingSwitch} active={true} />
+        </div>
+
+        <Input title="Chain" value={chain} onChange={() => {}} className={styles.input} />
+
+        {!!contractAddress && (
+          <Input
+            title="Contract Address"
+            value={formData.contractAddress}
+            onChange={() => {}}
+            className={styles.input}
+          />
+        )}
+        <Input title="Type" value={type} onChange={() => {}} className={styles.input} />
+        <Input title="Value" value={value} onChange={() => {}} className={styles.input} />
+        <div className={styles.controls}>
+          <Button color="orange" className={styles.submitBtn} onClick={deletePopup.open}>
+            <span>Delete</span>
+          </Button>
+        </div>
+      </div>
+      <PopupBox active={deletePopup.active} onClose={deletePopup.close}>
+        <DeleteTokenGating onClose={deletePopup.close} setEditable={setEditable} />
       </PopupBox>
     </SettingsLayout>
   );

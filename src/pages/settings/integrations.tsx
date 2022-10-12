@@ -11,7 +11,7 @@ import ConnectTwitter from 'components/@pages/settings/connects/ConnectTwitter';
 import styles from 'styles/pages/integrations.module.scss';
 import Loader from 'components/Loader/Loader';
 
-interface IntegrationsProps { }
+interface IntegrationsProps {}
 
 interface connectedList {
   discord: {
@@ -73,20 +73,6 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
   const [notionConnected, setNotionConnected] = useState(false);
   const [getConnections, { isLoading }] = useLazyGetConnectedQuery();
   const gcalConnected = useTypedSelector(selectGcal);
-
-  useEffect(() => {
-    function checkUserData() {
-      const connectedApp = 'notion';
-      const localData = localStorage.getItem(connectedApp);
-      if (!!localData) {
-        setNotionConnected(localData === 'true');
-      }
-    }
-    window.addEventListener('storage', checkUserData);
-    return () => {
-      window.removeEventListener('storage', checkUserData);
-    };
-  }, []);
 
   useEffect(() => {
     getConnections(daoid!)
@@ -156,6 +142,20 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
         console.log('error');
       });
   }, [daoid]);
+
+  useEffect(() => {
+    function checkUserData() {
+      const connectedApp = 'notion';
+      const localData = localStorage.getItem(connectedApp);
+      if (!!localData) {
+        setNotionConnected(localData === 'true');
+      }
+    }
+    window.addEventListener('storage', checkUserData);
+    return () => {
+      window.removeEventListener('storage', checkUserData);
+    };
+  }, []);
 
   return (
     <SettingsLayout>

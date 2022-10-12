@@ -48,6 +48,16 @@ const SidebarDao: React.FC = () => {
             profilePicture: val.profile_picture,
           } as DAOType;
         });
+        dispatch(
+          changeActiveDao({
+            activeDao: '' + activeDAO.id,
+          })
+        );
+        dispatch(
+          changeActiveDaoName({
+            activeDaoName: activeDAO.name,
+          })
+        );
         setDAOList(dao! || []);
         setActiveDAO(dao![0] || ({} as DAOType));
         navigate(`/dashboard/1/${dao![0].id}`);

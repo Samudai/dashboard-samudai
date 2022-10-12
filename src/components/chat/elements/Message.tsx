@@ -1,6 +1,9 @@
 import { Message } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
+import { Attachment } from 'ui/Attachment';
+import { downloadFile } from 'utils/fileupload/fileupload';
+import { FileHelper } from 'utils/helpers/FileHelper';
 import { IMessage } from 'utils/types/Chat';
 import styles from '../styles/Message.module.scss';
 
@@ -11,6 +14,7 @@ interface MessageProps {
   showAvatar?: boolean;
   innerRef?: (node: HTMLLIElement) => void;
 }
+const ipfs = (url: string) => `https://${url}.ipfs.w3s.link/`;
 
 const MessageComp: React.FC<MessageProps> = ({
   me,
@@ -19,6 +23,8 @@ const MessageComp: React.FC<MessageProps> = ({
   showAvatar,
   innerRef,
 }) => {
+  const fileExt = FileHelper.getFileExt(data.content!);
+  const isImage = fileExt && FileHelper.extensions.image.includes(fileExt);
   return (
     <li className={clsx(styles.root, me && styles.rootMe, className)}>
       {showAvatar && !me && (
@@ -45,11 +51,29 @@ const MessageComp: React.FC<MessageProps> = ({
           <ul className={styles.attachments}>
             {!!data.attachment_link && (
               <li className={styles.attachmentsItem} key={data.attachment_link}>
+                {/* <div className={styles.attachmentsItemContent}>
+                <Attachment
+                  key={data.message_id}
+                  name={data.content!}
+                  url={data.attachment_link}
+                />
+                </div> */}
                 <div className={styles.attachmentsItemContent}>
-                  <div className={styles.attachmentsItemImg}>
-                    <img src={data.attachment_link} alt="file" />
-                  </div>
-                  <p className={styles.attachmentsItemName}>{data.attachment_link}</p>
+                  <p
+                    className={styles.attachmentsItemName}
+                    style={{ cursor: 'pointer' }}
+                    onClick={() => downloadFile(data.attachment_link!)}
+                  >
+                    <div className={styles.imageContainer} data-role="container">
+                      <p className={styles.imageText} data-role="text">
+                        <span>.{fileExt}</span>
+                      </p>
+                    </div>
+
+                    {/* <a href={ipfs(data.attachment_link)} target="_blank" rel="noreferrer">
+                      {data.attachment_link.slice(0, 20)}
+                    </a> */}
+                  </p>
                 </div>
               </li>
             )}
