@@ -3,7 +3,14 @@ import { useNavigate, useParams } from 'react-router-dom';
 import DaoHead from './Dao_Components/DaoHead/DaoHead';
 import DaoTabButton from './Dao_Components/DaoTabButton/DaoTabButton';
 import { createLayout, replaceWidgets } from 'data/view/utils';
-import { selectActiveDao } from 'store/features/common/slice';
+import {
+  changeTokenGating,
+  changeTokenVal,
+  selectActiveDao,
+  selectActiveDaoName,
+  selectTokenGating,
+  selectTokenVal,
+} from 'store/features/common/slice';
 import { selectDaoViewActive, updateLayoutView } from 'store/features/dao/slice';
 import {
   useLazyGetDashboardIdQuery,
@@ -13,16 +20,22 @@ import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import AdminWidget from 'components/@pages/dashboard/elements/AdminWidget';
 import Header from 'components/Header/Header';
 import NotificationsExample from 'components/NotificationsExample';
+import Button from 'ui/@buttons/Button/Button';
 import CommandIcon from 'ui/SVG/CommandIcon';
 import ChartIcons from 'ui/SVG/chart';
 import TeamIcon from 'ui/SVG/sidebar/TeamIcon';
+import { verifyLitAccess } from 'utils/lit-protocol/litProtocol';
+import { toast } from 'utils/toast';
 import { IWidget } from 'utils/types/DAO';
 import './Dashboard.scss';
 
 const Dao = () => {
   const activeDao = useTypedSelector(selectActiveDao);
+  const activeDaoName = useTypedSelector(selectActiveDaoName);
   const [getDashboard] = useLazyGetDashboardIdQuery();
   const [updateDashboard] = useUpdateDashboardMutation();
+  const token_gating = useTypedSelector(selectTokenGating);
+  const token_val = useTypedSelector(selectTokenVal);
   const [currentWidget, setCurrentWidget] = useState<IWidget | null>(null);
   const { id, widgets } = useTypedSelector(selectDaoViewActive);
   const [fetchDashboard, setFetchDashboard] = useState<boolean>(false);
@@ -70,10 +83,40 @@ const Dao = () => {
       })
     );
   };
+  const handleVerify = async () => {
+    try {
+      const res = await verifyLitAccess(activeDao);
+      console.log(res);
+      if (!!res) {
+        dispatch(changeTokenGating({ token_gating: true }));
+        dispatch(changeTokenVal({ token_val: 'true' }));
+      }
+      toast('Failure', 3000, 'No Access', '')();
+    } catch (err: any) {
+      toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+    }
+  };
 
   if (!widgets.length) return null;
 
-  return (
+  return !!token_gating && !token_val ? (
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flexDirection: 'column',
+        height: '100vh',
+      }}
+    >
+      <div style={{ color: 'white', marginBottom: '20px' }}>
+        {activeDaoName} has been token gated, please verify
+      </div>
+      <Button color="green" style={{ fontSize: '1em' }} onClick={handleVerify}>
+        Verify
+      </Button>
+    </div>
+  ) : (!!token_gating && !!token_val) || !token_gating ? (
     <React.Fragment>
       {/* <NotificationsExample /> */}
       <Header hello />
@@ -121,6 +164,8 @@ const Dao = () => {
         </div>
       </div>
     </React.Fragment>
+  ) : (
+    <div></div>
   );
 };
 

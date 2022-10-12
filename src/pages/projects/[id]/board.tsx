@@ -77,7 +77,7 @@ const ProjectsBoard = () => {
             <div className={styles.headerIcon}>
               <img src={'/img/icons/moon.png'} alt="icon" />
             </div>
-            <NavLink to="/projects" className={styles.back}>
+            <NavLink to={`/projects/${daoid}`} className={styles.back}>
               <div className={styles.backIcon}>
                 <ArrowLeftIcon />
               </div>

@@ -104,5 +104,6 @@ export const verifyLitAccess = async (daoId) => {
     }
   } catch (err) {
     console.log(err);
+    return false;
   }
 };

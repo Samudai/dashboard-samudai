@@ -8,6 +8,7 @@ import {
   changeActiveDao,
   changeActiveDaoName,
   changeRoles,
+  changeTokenGating,
   selectActiveDao,
 } from 'store/features/common/slice';
 import { daoApi, useLazyGetDaoQuery } from 'store/services/Dao/dao';
@@ -20,8 +21,14 @@ import '../styles/SidebarDao.scss';
 const SidebarDao: React.FC = () => {
   const dispatch = useTypedDispatch();
   const [activeSelect, setActiveSelect] = useState<boolean>(false);
-  const [DAOList, setDAOList] = useState<DAOType[]>([{ id: '', name: '' }]);
-  const [activeDAO, setActiveDAO] = useState<DAOType>({ id: '', name: '' });
+  const [DAOList, setDAOList] = useState<DAOType[]>([
+    { id: '', name: '', token_gating: true },
+  ]);
+  const [activeDAO, setActiveDAO] = useState<DAOType>({
+    id: '',
+    name: '',
+    token_gating: true,
+  });
   const currentDao = useTypedSelector(selectActiveDao);
   const localData = localStorage.getItem('signUp');
   const parsedData = !!localData && JSON.parse(localData);
@@ -46,6 +53,7 @@ const SidebarDao: React.FC = () => {
             id: val.dao_id,
             name: val.name,
             profilePicture: val.profile_picture,
+            token_gating: val.token_gating,
           } as DAOType;
         });
         dispatch(
@@ -58,6 +66,7 @@ const SidebarDao: React.FC = () => {
             activeDaoName: activeDAO.name,
           })
         );
+        dispatch(changeTokenGating({ token_gating: response?.data?.[0].token_gating! }));
         setDAOList(dao! || []);
         setActiveDAO(dao![0] || ({} as DAOType));
         navigate(`/dashboard/1/${dao![0].id}`);
@@ -81,6 +90,12 @@ const SidebarDao: React.FC = () => {
         activeDaoName: activeDAO.name,
       })
     );
+    dispatch(
+      changeTokenGating({
+        token_gating: activeDAO.token_gating,
+      })
+    );
+    dispatch(changeTokenGating({ token_gating: activeDAO.token_gating }));
     const localData = localStorage.getItem('signUp');
     const parsedData = !!localData && JSON.parse(localData);
     const member_id = !!parsedData && parsedData.member_id;

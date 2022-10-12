@@ -20,6 +20,8 @@ export interface CommonSliceState {
   };
   access: AccessEnums.AccessType | null;
   projectid: string;
+  token_gating: boolean;
+  token_val: string;
 }
 
 export const initialState: CommonSliceState = {
@@ -41,4 +43,6 @@ export const initialState: CommonSliceState = {
   },
   access: null,
   projectid: '',
+  token_gating: true,
+  token_val: '',
 };
