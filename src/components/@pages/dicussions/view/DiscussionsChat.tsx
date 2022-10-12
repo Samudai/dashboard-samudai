@@ -42,7 +42,7 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
       .unwrap()
       .then((res) => {
         if (isSuccess) {
-          const reversed = [...res.data]?.reverse();
+          const reversed = [...(res.data || [])]?.reverse();
           console.log('reversed', reversed);
           setMessage(reversed);
         }
@@ -51,7 +51,7 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
       .catch((err) => {
         console.error(err);
       });
-  }, [fetchMessages, id, isSuccess, message]);
+  }, [fetchMessages, id, isSuccess]);
 
   useEffect(() => {
     console.log('check');

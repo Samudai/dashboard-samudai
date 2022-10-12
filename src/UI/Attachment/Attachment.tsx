@@ -17,8 +17,8 @@ const Attachment: React.FC<AttachmentProps> = ({ name, url, className }) => {
   return (
     <div className={clsx(styles.root, className)}>
       <div className={styles.imageContainer} data-role="container">
-        {isImage && <img src={url} alt="img" className="img-cover" />}
-        {!isImage && (
+        {/* {isImage && <img src={url} alt="img" className="img-cover" />} */}
+        {(!isImage || true) && (
           <p className={styles.imageText} data-role="text">
             <span>.{fileExt}</span>
           </p>

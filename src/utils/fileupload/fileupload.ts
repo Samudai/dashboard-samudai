@@ -1,9 +1,18 @@
 import { decrypt, encrypt } from './enc-dec';
-import { ProjectFile, TaskFile } from '@samudai_xyz/gateway-consumer-types';
+import {
+  DiscussionEnums,
+  Message,
+  ProjectFile,
+  TaskFile,
+} from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import store from 'store/store';
 import { FileUploadType } from 'utils/types/FileUpload';
 import { makeStorage } from './web3storage';
+
+const localData = localStorage.getItem('signUp');
+const parsedData = JSON.parse(localData!);
+const memberId = parsedData.member_id;
 
 const headers = {
   authorization: 'Bearer ' + store.getState().commonReducer.jwt,
@@ -54,11 +63,42 @@ export const uploadFile = async (
         {
           taskFile,
         },
-        { headers }
+        {
+          headers: {
+            authorization: 'Bearer ' + localStorage.getItem('jwt'),
+            daoid: store.getState().commonReducer.activeDao,
+          },
+        }
       );
       if (fileUploadResult.status === 200) {
         taskFile.task_file_id = fileUploadResult.data.data.task_file_id;
         return taskFile;
+      } else {
+        return null;
+      }
+    } else if (fileUploadType === FileUploadType.DISCUSSIONS) {
+      const dicussionFile: Message = {
+        message_id: '',
+        discussion_id: id!,
+        type: DiscussionEnums.MessageType.FILE,
+        content: file.name,
+        attachment_link: url,
+        sender_id: memberId!,
+      };
+      const fileUploadResult = await axios.post(
+        `${process.env.REACT_APP_GATEWAY}api/discussion/message/create`,
+        {
+          message: dicussionFile,
+        },
+        {
+          headers: {
+            authorization: 'Bearer ' + localStorage.getItem('jwt'),
+            daoid: store.getState().commonReducer.activeDao,
+          },
+        }
+      );
+      if (fileUploadResult.status === 200) {
+        return url;
       } else {
         return null;
       }
