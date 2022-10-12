@@ -19,7 +19,7 @@ import Input from 'ui/@form/Input/Input';
 import Switch from 'ui/Switch/Switch';
 import styles from 'styles/pages/token-gating.module.scss';
 
-interface TokenGatingProps {}
+interface TokenGatingProps { }
 
 const token_type = [
   {
@@ -45,8 +45,8 @@ const TokenGating: React.FC<TokenGatingProps> = () => {
   const [formData, setFormData] = useState<TokenGateFormData>(getDefaultTokenGateForm());
   const donePopup = usePopup();
 
-  const handleTokenGatting = () => {
-    setFormData({ ...getDefaultTokenGateForm(), tokenGatting: !formData.tokenGatting });
+  const handleTokenGating = () => {
+    setFormData({ ...getDefaultTokenGateForm(), tokenGating: !formData.tokenGating });
   };
 
   const handleChain = (chain: ChainType) => {
@@ -76,12 +76,12 @@ const TokenGating: React.FC<TokenGatingProps> = () => {
       <div className={styles.root}>
         <TokenGatingList>
           <TokenGatingList.Item active>
-            <div className={styles.gatting} onClick={handleTokenGatting}>
+            <div className={styles.gatting} onClick={handleTokenGating}>
               <p className={styles.gattingName}>Enable token gate</p>
-              <Switch className={styles.gattingSwitch} active={formData.tokenGatting} />
+              <Switch className={styles.gattingSwitch} active={formData.tokenGating} />
             </div>
           </TokenGatingList.Item>
-          <TokenGatingList.Item active={formData.tokenGatting}>
+          <TokenGatingList.Item active={formData.tokenGating}>
             <Select
               value={formData.chain}
               options={GnosisChainValues}

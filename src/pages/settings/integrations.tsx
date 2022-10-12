@@ -9,6 +9,7 @@ import IntegrationsConnectItem from 'components/@pages/settings/IntegrationsConn
 import ConnectSnapshot from 'components/@pages/settings/connects/ConnectSnapshot';
 import ConnectTwitter from 'components/@pages/settings/connects/ConnectTwitter';
 import styles from 'styles/pages/integrations.module.scss';
+import Loader from 'components/Loader/Loader';
 
 interface IntegrationsProps { }
 
@@ -70,7 +71,7 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
   const activeDao = useTypedSelector(selectActiveDao);
   const { daoid } = useParams();
   const [notionConnected, setNotionConnected] = useState(false);
-  const [getConnections] = useLazyGetConnectedQuery();
+  const [getConnections, { isLoading }] = useLazyGetConnectedQuery();
   const gcalConnected = useTypedSelector(selectGcal);
 
   useEffect(() => {
@@ -158,46 +159,53 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
 
   return (
     <SettingsLayout>
-      <ul className={styles.list}>
-        <IntegrationsConnectItem
-          name="Discord"
-          icon="/img/socials/discord.svg"
-          isConnected
-          value={list.discord.value}
-        />
-        <IntegrationsConnectItem
-          name="Gnosis"
-          icon="/img/providers/gnosis.svg"
-          isConnected={list.gnosis.connected}
-          value={list.discord.value}
-        />
-        <IntegrationsConnectItem
-          name="Snapshot"
-          icon={require('components/@signup/icons/Snapshot.jpeg')}
-          contentModal={<ConnectSnapshot />}
-          isConnected={list.snapshot.connected}
-          value={list.snapshot.value}
-        />
-        <GcalIntegration
-          name="Google Calendar"
-          icon="/img/socials/google-calendar.svg"
-          isConnected={list.gcal.connected || gcalConnected}
-          value={list.gcal.value}
-        />
-        <IntegrationsConnectItem
-          name="Notion"
-          icon="/img/socials/notion.svg"
-          isConnected={list.notion.connected || notionConnected}
-          value={list.notion.value}
-        />
-        <IntegrationsConnectItem
-          name="Twitter"
-          icon="/img/socials/twitter.svg"
-          contentModal={<ConnectTwitter />}
-          isConnected={list.twitter.connected}
-          value={list.twitter.value}
-        />
-      </ul>
+      {
+        isLoading ? (
+          <Loader />
+        )
+          : (
+            <ul className={styles.list}>
+              <IntegrationsConnectItem
+                name="Discord"
+                icon="/img/socials/discord.svg"
+                isConnected
+                value={list.discord.value}
+              />
+              <IntegrationsConnectItem
+                name="Gnosis"
+                icon="/img/providers/gnosis.svg"
+                isConnected={list.gnosis.connected}
+                value={list.discord.value}
+              />
+              <IntegrationsConnectItem
+                name="Snapshot"
+                icon={require('components/@signup/icons/Snapshot.jpeg')}
+                contentModal={<ConnectSnapshot />}
+                isConnected={list.snapshot.connected}
+                value={list.snapshot.value}
+              />
+              <GcalIntegration
+                name="Google Calendar"
+                icon="/img/socials/google-calendar.svg"
+                isConnected={list.gcal.connected || gcalConnected}
+                value={list.gcal.value}
+              />
+              <IntegrationsConnectItem
+                name="Notion"
+                icon="/img/socials/notion.svg"
+                isConnected={list.notion.connected || notionConnected}
+                value={list.notion.value}
+              />
+              <IntegrationsConnectItem
+                name="Twitter"
+                icon="/img/socials/twitter.svg"
+                contentModal={<ConnectTwitter />}
+                isConnected={list.twitter.connected}
+                value={list.twitter.value}
+              />
+            </ul>
+          )
+      }
     </SettingsLayout>
   );
 };

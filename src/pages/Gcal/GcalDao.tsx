@@ -25,7 +25,7 @@ function GCal() {
       .post(`${process.env.REACT_APP_GATEWAY}api/plugin/gcal/auth`, {
         linkId: localStorage.getItem('daoId')!,
         code: code,
-        redirecttUri: window.location.origin + '/gcaluser',
+        redirectUri: window.location.origin + '/gcaldao',
       })
       .then((res) => {
         alert();

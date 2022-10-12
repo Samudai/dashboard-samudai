@@ -28,7 +28,7 @@ const Routing = () => {
 
   useEffect(() => {
     const check = async () => {
-      if (!!web3Modal.cachedProvider && !url) {
+      if (!!web3Modal.cachedProvider) {
         navigate('/check');
       } else {
         navigate(url);

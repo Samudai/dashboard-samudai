@@ -14,7 +14,7 @@ export interface TokenGate {
 }
 
 export interface TokenGateFormData {
-  tokenGatting: boolean;
+  tokenGating: boolean;
   chain: ChainType | null;
   tokenType: TokenType | null;
   contractAddress: string;

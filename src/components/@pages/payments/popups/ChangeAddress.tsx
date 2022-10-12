@@ -22,15 +22,16 @@ import Input from 'ui/@form/Input/Input';
 import MarkIcon from 'ui/SVG/MarkIcon';
 import PaymentsCustomControl from '../PaymentsCustomControl';
 import '../styles/AddProvider.scss';
+import { ProviderDetails } from '../model/model';
 
 export interface ChangeAddressProps {
   onClose?: () => void;
-  updateId: number;
+  selectedProvider: ProviderDetails;
   is_default: boolean;
 }
 
 const ChangeAddress: React.FC<ChangeAddressProps> = ({
-  updateId,
+  selectedProvider,
   onClose,
   is_default,
 }) => {
@@ -42,13 +43,23 @@ const ChangeAddress: React.FC<ChangeAddressProps> = ({
   const [provider, setProvider] = useState<IProviderList>(providerValues[0]);
   const [chain, setChain] = useState<IChainList>(GnosisChainValues[0]);
   const [complete, setComplete] = useState<boolean>(false);
-  const [address, setAddress, addressValue] = useInput('');
-  const [name, setName, nameValue] = useInput('');
+  const [address, setAddress, addressValue] = useInput(selectedProvider.address);
+  const [name, setName, nameValue] = useInput(selectedProvider.name);
   const [addDisable, setAddDisable] = useState<boolean>(true);
 
   const handleChangeChain = (chain: IChainList) => {
     setChain(chain);
   };
+
+  const getSelectedProviderChain = (): IChainList => {
+    if (selectedProvider.provider_type === 'gnosis') {
+      return GnosisChainValues.filter((item) => provider.value === selectedProvider.provider_type && selectedProvider.chain_id === item.chain_id)[0];
+    } else if (selectedProvider.provider_type === 'parcel') {
+      return ParcelChainValues.filter((item) => provider.value === selectedProvider.provider_type && selectedProvider.chain_id === item.chain_id)[0];
+    } else {
+      return GnosisChainValues[0];
+    }
+  }
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -60,7 +71,8 @@ const ChangeAddress: React.FC<ChangeAddressProps> = ({
         if (result) {
           updateProvider({
             provider: {
-              id: updateId,
+              name: name,
+              id: selectedProvider!.id,
               address: address,
               updated_at: new Date().toISOString(),
               chain_id: chain.chain_id,
@@ -74,7 +86,8 @@ const ChangeAddress: React.FC<ChangeAddressProps> = ({
       } else {
         updateProvider({
           provider: {
-            id: updateId,
+            name: name,
+            id: selectedProvider!.id,
             address: address,
             updated_at: new Date().toISOString(),
             chain_id: chain.chain_id,
@@ -134,6 +147,7 @@ const ChangeAddress: React.FC<ChangeAddressProps> = ({
               styles={paymentsSelectStyles}
               formatOptionLabel={PaymentsCustomControl}
               isSearchable={false}
+              defaultValue={getSelectedProviderChain()}
               onChange={(value) => setChain(value as IChainList)}
             />
             <Button className="add-payments__submit" type="submit">
