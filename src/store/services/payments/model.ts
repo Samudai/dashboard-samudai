@@ -200,6 +200,7 @@ export interface updatePaymentStatusResponse {
 
 export interface updateProviderRequest {
   provider: {
+    name: string;
     id: number;
     address: string;
     updated_at: string;

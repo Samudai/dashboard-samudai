@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import clsx from 'clsx';
 import ContributorLayout from 'root/layouts/ContributorLayout/ContributorLayout';
 import { getMemberByIdResponse } from 'store/services/userProfile/model';
@@ -16,6 +16,7 @@ import PenIcon from 'ui/SVG/PenIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
 import styles from 'styles/pages/profile.module.scss';
+import Loader from 'components/Loader/Loader';
 
 // import styles from './Profile.module.scss';
 
@@ -26,7 +27,7 @@ const Tabs = {
 };
 
 const Profile = () => {
-  const [fetchUserProfile] = useGetMemberByIdMutation();
+  const [fetchUserProfile, {isLoading}] = useGetMemberByIdMutation();
   const [userData, setUserData] = useState<getMemberByIdResponse>(
     {} as getMemberByIdResponse
   );
@@ -59,6 +60,9 @@ const Profile = () => {
   const isProfile = tabActive === Tabs.Profile;
 
   return (
+    isLoading? 
+      <Loader /> 
+    :
     <ContributorLayout
       className={isProfile && styles.withSidebar}
       hideSidebar={isProfile}
