@@ -173,21 +173,15 @@ export const projectApi = createApi({
         body,
       }),
     }),
-    getTaskDetails: builder.query<getTaskByTaskIdResponse, string>({
-      query: (id) => `/api/task/${id}`,
-      providesTags: ['Task'],
-    }),
   }),
 });
 
 export const {
   useGetProjectByIdQuery,
+  useCreateTaskMutation,
   useGetTasksByProjectIdQuery,
   useLazyGetTasksByProjectIdQuery,
-  useCreateTaskMutation,
   useAddCommentsMutation,
-  useGetTaskDetailsQuery,
-  useLazyGetTaskDetailsQuery,
   useGetNotionDatabaseMutation,
   useGetNotionPropertiesMutation,
   useLazyGetDepartmentByDaoIdQuery,

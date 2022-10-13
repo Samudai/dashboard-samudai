@@ -35,7 +35,7 @@ import styles from './styles/TaskDetails.module.scss';
 interface IMember {
   member_id: string;
   username: string;
-  profile_picture?: string;
+  profile_picture?: string | null;
 }
 
 interface TaskDetailsProps {

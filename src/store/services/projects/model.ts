@@ -74,6 +74,7 @@ export interface createTaskRequest {
     position?: number;
     poc_member_id: string;
     deadline?: string;
+    assignee_member: string[];
     payout?: {
       payout_amount: number;
       payout_currency: string;
@@ -236,5 +237,27 @@ export interface taskUpdateReq {
     feedback: string;
     notion_page: string;
     notion_property: string;
+  };
+}
+
+export interface createSubTaskReq {
+  subtask: {
+    title: string;
+    completed: boolean;
+    task_id: string;
+  };
+}
+export interface updateSubTaskReq {
+  subtaskId: string;
+  completed: boolean;
+}
+
+export interface assignTask {
+  taskAssign: {
+    type: 'member' | 'clan';
+    task_id: string;
+    assignee_member: string[];
+    assignee_clan: string[];
+    updated_by: string;
   };
 }

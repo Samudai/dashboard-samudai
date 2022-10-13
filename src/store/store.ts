@@ -1,15 +1,16 @@
 import appReducer from './features/app/slice';
 import commonReducer from './features/common/slice';
 import daoReducer from './features/dao/slice';
+import notificationReducer from './features/notifications/slice';
 import paymentsSlice from './features/payments/paymentsSlice';
 import popupReducer from './features/popup/slice';
 import projectSlice from './features/projects/projectSlice';
 import projectsReducer from './features/projects/slice';
 import userReducer from './features/user/slice';
-import notificationReducer from './features/notifications/slice';
 import { daoApi } from './services/Dao/dao';
 import { dashboardApi } from './services/Dashboard/dashboard';
 import { paymentsApi } from './services/payments/payments';
+import { tasksApi } from './services/projects/tasks';
 import { userClansProfileApi } from './services/userProfile/clans';
 import { userProfileApi } from './services/userProfile/userProfile';
 import { configureStore } from '@reduxjs/toolkit';
@@ -41,6 +42,7 @@ const store = configureStore({
     [dashboardApi.reducerPath]: dashboardApi.reducer,
     [settingsApi.reducerPath]: settingsApi.reducer,
     [discussionApi.reducerPath]: discussionApi.reducer,
+    [tasksApi.reducerPath]: tasksApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat([
@@ -54,8 +56,9 @@ const store = configureStore({
       dashboardApi.middleware,
       settingsApi.middleware,
       discussionApi.middleware,
+      tasksApi.middleware,
     ]),
-    devTools: process.env.NODE_ENV !== 'production',
+  devTools: process.env.NODE_ENV !== 'production',
 });
 
 export type RootState = ReturnType<typeof store.getState>;

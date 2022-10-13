@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import Linkify from 'react-linkify';
 import Popup from '../components/Popup/Popup';
 import PopupBox from '../components/PopupBox/PopupBox';
+import AddSubTaskPopUp from './elements/AddSubTaskPopUp';
 import TaskAttachments from './elements/TaskAttachments';
 import TaskComments from './elements/TaskComments';
 import TaskContainer from './elements/TaskContainer';
@@ -14,7 +15,9 @@ import {
   TaskResponse,
 } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import { clsx } from 'clsx';
+import { members } from 'root/members';
 import { changeProjectid, changeTaskid } from 'store/features/common/slice';
+import { useLazyGetTaskDetailsQuery } from 'store/services/projects/tasks';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch } from 'hooks/useStore';
 import Button from 'ui/@buttons/Button/Button';
@@ -35,7 +38,7 @@ import styles from './styles/TaskDetails.module.scss';
 interface IMember {
   member_id: string;
   username: string;
-  profile_picture?: string;
+  profile_picture?: string | null;
 }
 
 interface TaskDetailsProps {
@@ -44,21 +47,30 @@ interface TaskDetailsProps {
   status: dynamicColumnType[];
 }
 
-const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task, status }) => {
+const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status }) => {
   const contributorPopup = usePopup();
   const profilePopup = usePopup();
   const [profile, setProfile] = useState<IMember | null>(null);
+  const [task, setTask] = useState<TaskResponse>(task1!);
+  const [getDetails] = useLazyGetTaskDetailsQuery();
   const [showComments, setShowComments] = useState(false);
   const editPopup = usePopup();
   const dispatch = useTypedDispatch();
-
+  const getTaskDeatils = async () => {
+    getDetails(task?.task_id!)
+      .unwrap()
+      .then((res) => {
+        setTask({ ...task, assignees: res?.data?.assignees || [] });
+      });
+  };
   useEffect(() => {
     dispatch(
       changeTaskid({
         taskid: task?.task_id!,
       })
     );
-  }, []);
+    getTaskDeatils();
+  }, [task?.task_id]);
   if (!project || !task) {
     return null;
   }
@@ -147,14 +159,18 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task, status }) => {
           {/* Contributors */}
           <h4 className={clsx(styles.subtitle, styles.gray)}>Contributors</h4>
           <div className={styles.contributors}>
-            <Members className={styles.contributorsList} users={task?.assignees} />
+            <Members
+              className={styles.contributorsList}
+              users={task?.assignees}
+              max={5}
+            />
             <Button
               color="orange"
               className={styles.contributorsBtn}
               onClick={contributorPopup.open}
             >
               <PlusIcon />
-              <span>Add</span>
+              <span>Edit</span>
             </Button>
           </div>
           {/* Manager */}
@@ -171,7 +187,11 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task, status }) => {
             <p className={styles.taskCount}>{task?.subtasks?.length || 0}</p>
             {/* <Checkbox className={styles.taskCheckbox} active /> */}
           </div>
-          <TaskSubtasks subtasks={task.subtasks} />
+          <TaskSubtasks
+            subtasks={task.subtasks}
+            id={task?.task_id!}
+            projectId={project.project_id!}
+          />
           {/* Attachments */}
           <h4 className={styles.attachmentsTitle}>
             <AttachmentIcon />
@@ -186,7 +206,13 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task, status }) => {
         onClose={handleCloseContributor}
         className={styles.addContributor}
       >
-        <AddContributor onShowProfile={handleClickShowProfile} user={task.assignees} />
+        <AddContributor
+          onShowProfile={handleClickShowProfile}
+          user={members || task.assignees}
+          task={task}
+          getTaskDetails={getTaskDeatils}
+          onClose={contributorPopup.close}
+        />
       </TaskContainer>
       <TaskContainer
         active={profilePopup.active}

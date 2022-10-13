@@ -7,7 +7,6 @@ import { selectActiveDao } from 'store/features/common/slice';
 import {
   useGetProjectByIdQuery,
   useGetTasksByProjectIdQuery,
-  useLazyGetTaskDetailsQuery,
 } from 'store/services/projects/totalProjects';
 import { useTypedSelector } from 'hooks/useStore';
 import ProjectAttachments from 'components/@pages/project/elements/ProjectAttachments';
@@ -35,7 +34,6 @@ const Project: React.FC<ProjectProps> = () => {
   const { data: taskData, isSuccess: taskSuccess } = useGetTasksByProjectIdQuery(
     params.id!
   );
-  const [getComments] = useLazyGetTaskDetailsQuery();
   // const fetchProject = async () => {
   //   try {
   //     const projects = await ProjectApi.getAll();

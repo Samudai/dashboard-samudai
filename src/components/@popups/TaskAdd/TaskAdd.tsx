@@ -122,7 +122,6 @@ const TaskAdd: React.FC<TaskAddProps> = ({
           github_repos: repos,
         }).unwrap();
         console.log(res);
-        debugger;
       } catch (err) {
         console.log(err);
       }
@@ -171,6 +170,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
         col: col.id,
         position: 65536,
         payout: payout,
+        assignee_member: contributors?.map((val) => val.member_id),
       },
     };
     try {

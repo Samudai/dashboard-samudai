@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Select from 'react-select';
 import { addPeopleStyles } from '../utils/addPeopleStyles';
 import clsx from 'clsx';
@@ -29,26 +29,33 @@ interface AddPeopleProps {
 
 const AddPeople: React.FC<AddPeopleProps> = ({ title, className, onAddUser, users }) => {
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const [list, setList] = useState<IMember[]>(members);
   const [value, setValue] = useState('');
   const [activeSelect, setActiveSelect] = useState(false);
   const [candidats, setCandidats] = useState<IMember[]>([]);
+  console.log(list);
 
   const searchDelay = useDelayedSearch(async (value: string) => {
-    let data = members.filter((user) => {
-      let val = value.toLowerCase().trim();
+    let search = value.toLowerCase().trim();
+    if (search !== '') {
+      const v = members.filter((r) => r.username.trim().toLowerCase().includes(search));
+      setList(v);
+    } else {
+      setList(members);
+    }
+    // let data = members.filter((user) => {
+    //   if (users.some((u) => u.username.toLowerCase().includes(val))) {
+    //     return false;
+    //   }
 
-      if (users.some((u) => u.username.toLowerCase().includes(val))) {
-        return false;
-      }
+    //   if (!user.username.toLowerCase().includes(val)) {
+    //     return false;
+    //   }
 
-      if (!user.username.toLowerCase().includes(val)) {
-        return false;
-      }
+    //   return true;
+    // });
 
-      return true;
-    });
-
-    setCandidats(data);
+    // setCandidats(data);
   }, 250);
 
   const handleChange = (value: string) => {
@@ -72,34 +79,35 @@ const AddPeople: React.FC<AddPeopleProps> = ({ title, className, onAddUser, user
           <span>Add</span>
         </Button>
         {/* Select */}
-        {activeSelect && (
-          <div className={styles.select}>
-            <Select
-              value={null}
-              inputValue={value}
-              onInputChange={handleChange}
-              onChange={(value) => onAddUser(value as unknown as IMember)}
-              options={candidats.map((u) => ({ ...u, value: u.username }))}
-              classNamePrefix="rs"
-              placeholder="Name..."
-              styles={addPeopleStyles}
-              formatOptionLabel={(user: IMember) => (
-                <React.Fragment>
-                  <div className={styles.selectIcon}>
-                    <img
-                      src={user.profile_picture || '/mockup/img/header-avatar.png'}
-                      alt="user"
-                      className="img-cover"
-                    />
-                  </div>
-                  <p className={styles.selectName}>
-                    <Highlighter search={value} text={user.username} />
-                  </p>
-                </React.Fragment>
-              )}
-            />
-          </div>
-        )}
+        {activeSelect ||
+          (true && (
+            <div className={styles.select}>
+              <Select
+                // value={''}
+                inputValue={value}
+                onInputChange={handleChange}
+                onChange={(value) => onAddUser(value as unknown as IMember)}
+                options={list.map((u) => ({ ...u, value: u.username }))}
+                classNamePrefix="rs"
+                placeholder="Name..."
+                styles={addPeopleStyles}
+                formatOptionLabel={(user: IMember) => (
+                  <React.Fragment>
+                    <div className={styles.selectIcon}>
+                      <img
+                        src={user.profile_picture || '/mockup/img/header-avatar.png'}
+                        alt="user"
+                        className="img-cover"
+                      />
+                    </div>
+                    <p className={styles.selectName}>
+                      <Highlighter search={value} text={user.username} />
+                    </p>
+                  </React.Fragment>
+                )}
+              />
+            </div>
+          ))}
       </div>
     </div>
   );
