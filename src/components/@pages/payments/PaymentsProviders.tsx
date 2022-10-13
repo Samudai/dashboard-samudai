@@ -47,6 +47,7 @@ const PaymentsProviders: React.FC = () => {
   const [main, setMain] = useState<Provider>({} as Provider);
   const [data, setData] = useState<Provider[]>([]);
   const [is_default, setIs_default] = useState<boolean>(false);
+  const [isDataLoaded, setIsDataLoaded] = useState<boolean>(false);
 
   const handleAddProvider = (provider: {
     provider_type: string;
@@ -54,6 +55,7 @@ const PaymentsProviders: React.FC = () => {
     address: string;
     name: string;
   }) => {
+    setIsDataLoaded(false);
     const payload = {
       ...provider,
       dao_id: daoid!,
@@ -75,6 +77,7 @@ const PaymentsProviders: React.FC = () => {
   useEffect(() => {
     setData(providers);
     setMain(mainProvider(providers));
+    setIsDataLoaded(true);
   }, [providers, daoid]);
 
   return (
@@ -88,7 +91,7 @@ const PaymentsProviders: React.FC = () => {
         </div>
         <ul className="payments-desk__list">
           {
-            providerLoader1 || providerLoader2 || providerLoader3 ? (
+            providerLoader1 || providerLoader2 || providerLoader3 || !isDataLoaded ? (
               <Loader />
             ) :
               data.map((item) => (

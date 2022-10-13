@@ -69,12 +69,10 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
         <Skeleton loading={loading} skeleton={<ReviewsSkeleton />}>
           {data.length > 0 ? (
             <div className={styles.main}>
-              {access && (
                 <button className={styles.reviewsPreviewBtn} onClick={reviewAdd.open}>
                   <FavoriteIcon />
                   <span>Post a Review</span>
                 </button>
-              )}
               <h4 className={styles.suptitle}>Overall rating</h4>
               <div className={styles.info}>
                 <span className={styles.infoAverage}>
@@ -91,12 +89,12 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
           ) : (
             <div className={styles.reviewsPreview}>
               <h2 className={styles.reviewsPreviewTitle}>Reviews</h2>
-              {access && (
-                <button className={styles.reviewsPreviewBtn} onClick={reviewAdd.open}>
-                  <FavoriteIcon />
-                  <span>Post a Review</span>
-                </button>
-              )}
+
+              <button className={styles.reviewsPreviewBtn} onClick={reviewAdd.open}>
+                <FavoriteIcon />
+                <span>Post a Review</span>
+              </button>
+
               <ReviewPreview className={styles.reviewsPreviewPreview} />
             </div>
           )}
@@ -111,15 +109,15 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
           total={data.length}
         />
       </PopupBox>
-      {access && (
-        <PopupBox active={reviewAdd.active} onClose={reviewAdd.close}>
-          <AddReviewPopup
-            onClose={reviewPopupState.close}
-            fetchData={fetchData}
-            onClose1={reviewAdd.close}
-          />
-        </PopupBox>
-      )}
+
+      <PopupBox active={reviewAdd.active} onClose={reviewAdd.close}>
+        <AddReviewPopup
+          onClose={reviewPopupState.close}
+          fetchData={fetchData}
+          onClose1={reviewAdd.close}
+        />
+      </PopupBox>
+
     </Block>
   );
 };

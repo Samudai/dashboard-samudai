@@ -30,6 +30,7 @@ import GridCalendarIcon from 'ui/SVG/GridCalendarIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import { KanbanHelper, dynamicColumnType } from 'utils/helpers/KanbanHelper';
 import styles from '../styles/Projects.module.scss';
+import Loader from 'components/Loader/Loader';
 
 type viewType = {
   type: 'kanban' | 'calendar';
@@ -157,7 +158,7 @@ const Projects: React.FC = () => {
   const project = data[0];
 
   if (!project) {
-    return <h1>Loading...</h1>;
+    return <Loader />;
   }
 
   return (

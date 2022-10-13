@@ -58,8 +58,12 @@ const ConnectWalletComp: React.FC = () => {
           localStorage.setItem('jwt', `${res?.data?.jwt}`);
           console.log('member does not exist', res?.data?.member?.member_id);
         })
-        .then(() => {
-          if (url === '' || url === '/' || '/check') {
+        .then((res: any) => {
+          if (!res?.data?.member?.discord) {
+            // localStorage.clear()
+            navigate('/signup');
+          }
+          else if (url === '' || url === '/' || '/check') {
             navigate('/dashboard/1');
           } else {
             navigate(url)
