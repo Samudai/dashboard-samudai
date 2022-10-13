@@ -8,6 +8,7 @@ import { FormDataType } from 'pages/settings/access-managment';
 import Highlighter from 'ui/Highlighter/Highlighter';
 import { JobRole } from 'utils/types/Jobs';
 import styles from './styles/SelectRole.module.scss';
+import Loader from 'components/Loader/Loader';
 
 // const roles = Object.values(JobRole);
 
@@ -20,24 +21,28 @@ interface SelectRoleProps {
 
 const SelectRole: React.FC<SelectRoleProps> = ({ roles, setFormData, id, formData }) => {
   const [search, setSearch] = useState('');
-  const [list, setList] = useState<roles[]>([] as roles[]);
+  const [list, setList] = useState<roles[]>(roles);
   const [defaultOptions, setDefaultOptions] = useState<any>([]);
   const [load, setLoad] = useState(false);
 
   useEffect(() => {
-    const defaultOptions: any[] = [];
+    const accessArray: any[] = [];
+    console.log(formData)
     roles?.forEach((val) => {
       if (formData[id].roles.includes(val.role_id)) {
-        defaultOptions.push({
+        accessArray.push({
           label: val.role_id,
           value: val.name,
         });
       }
     });
-    setDefaultOptions(defaultOptions);
-    setLoad(true);
+    setDefaultOptions(accessArray);
     console.log(defaultOptions);
-  }, [formData, id, list]);
+  }, [formData, id, list, roles]);
+
+  useEffect(() => {
+    setLoad(true)
+  }, [defaultOptions])
 
   const searchDelay = useDelayedSearch((value: string) => {
     const search = value.toLowerCase().trim();
@@ -62,12 +67,12 @@ const SelectRole: React.FC<SelectRoleProps> = ({ roles, setFormData, id, formDat
       },
     }));
   };
+
   return (
     <div className={styles.root}>
       <h3 className={styles.suptitle}>Roles</h3>
-      {load && (
         <Select
-          defaultValue={defaultOptions}
+          value={defaultOptions}
           classNamePrefix="rs"
           isClearable={true}
           inputValue={search}
@@ -87,14 +92,13 @@ const SelectRole: React.FC<SelectRoleProps> = ({ roles, setFormData, id, formDat
               color: colors.white,
             }),
           }}
-          placeholder="select roles"
+          placeholder="Select Roles"
           formatOptionLabel={(data: { value: string }) => (
             <div className={styles.label}>
               <Highlighter search={search} text={data?.value} />
             </div>
           )}
         />
-      )}
     </div>
   );
 };

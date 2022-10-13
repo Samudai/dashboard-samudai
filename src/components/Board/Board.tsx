@@ -29,8 +29,8 @@ const Board: React.FC<BoardProps> = ({ project }) => {
   // const [project, setProject] = useState<ProjectResponse>(project1);
   const tasks = KanbanHelper.getListItems(project);
   const [detailsId, setDetailsId] = useState(project?.tasks?.[0]?.task_id);
-  const [updateColumn] = useUpdateColumnsMutation();
-  const [updateRow] = useUpdateRowMutation();
+  const [updateColumn, {isLoading: loader1}] = useUpdateColumnsMutation();
+  const [updateRow, {isLoading: loader2}] = useUpdateRowMutation();
   const taskDetails = usePopup();
   const { taskAdd } = useTypedSelector(selectPopups);
   const dispatch = useTypedDispatch();

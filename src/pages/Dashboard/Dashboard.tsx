@@ -18,10 +18,11 @@ import ChartIcons from 'ui/SVG/chart';
 import TeamIcon from 'ui/SVG/sidebar/TeamIcon';
 import { IWidget } from 'utils/types/DAO';
 import './Dashboard.scss';
+import Loader from 'components/Loader/Loader';
 
 const Dao = () => {
   const activeDao = useTypedSelector(selectActiveDao);
-  const [getDashboard] = useLazyGetDashboardIdQuery();
+  const [getDashboard, { isLoading }] = useLazyGetDashboardIdQuery();
   const [updateDashboard] = useUpdateDashboardMutation();
   const [currentWidget, setCurrentWidget] = useState<IWidget | null>(null);
   const { id, widgets } = useTypedSelector(selectDaoViewActive);
@@ -36,7 +37,8 @@ const Dao = () => {
           dispatch(
             updateLayoutView({
               viewId: 1,
-              widgets: res.data?.dashboards?.[0]?.widgets || widgets,
+              widgets: res.data?.dashboards?.[0]?.widgets || widgets
+              ,
             })
           );
           setFetchDashboard(true);
@@ -77,49 +79,54 @@ const Dao = () => {
     <React.Fragment>
       {/* <NotificationsExample /> */}
       <Header hello />
-      <div className="page-dao">
-        <div className="container page-dao__container">
-          <DaoHead />
-          <div className="page-dao__tabs">
-            <DaoTabButton
-              className="page-dao__tabs-btn page-dao__tabs-btn_explore"
-              title="Explore DAOs"
-              icon={<CommandIcon />}
-            />
-            <DaoTabButton
-              className="page-dao__tabs-btn page-dao__tabs-btn_contributors"
-              title="Find Contributors"
-              icon={<TeamIcon />}
-            />
-            <DaoTabButton
-              className="page-dao__tabs-btn page-dao__tabs-btn_find"
-              title="Find Captains"
-              icon={<ChartIcons.User />}
-            />
-          </div>
-          <div className="page-dao__dashboard">
-            {createLayout(widgets).map((row, rowId) => (
-              <div className={`page-dao__row page-dao__row_${rowId}`} key={rowId}>
-                {row.map((col, colId) => (
-                  <div className="page-dao__col" key={colId}>
-                    {col.map((widget) => (
-                      <AdminWidget
-                        currentWidget={currentWidget}
-                        setCurrentWidget={setCurrentWidget}
-                        isDraggable={isDraggable}
-                        setDraggable={setDraggable}
-                        onDrop={onReplaceWidgets}
-                        widget={widget}
-                        key={widget.name}
-                      />
+      {
+        isLoading ? (
+          <Loader />
+        ) : (
+          <div className="page-dao">
+            <div className="container page-dao__container">
+              <DaoHead />
+              <div className="page-dao__tabs">
+                <DaoTabButton
+                  className="page-dao__tabs-btn page-dao__tabs-btn_explore"
+                  title="Explore DAOs"
+                  icon={<CommandIcon />}
+                />
+                <DaoTabButton
+                  className="page-dao__tabs-btn page-dao__tabs-btn_contributors"
+                  title="Find Contributors"
+                  icon={<TeamIcon />}
+                />
+                <DaoTabButton
+                  className="page-dao__tabs-btn page-dao__tabs-btn_find"
+                  title="Find Captains"
+                  icon={<ChartIcons.User />}
+                />
+              </div>
+              <div className="page-dao__dashboard">
+                {createLayout(widgets).map((row, rowId) => (
+                  <div className={`page-dao__row page-dao__row_${rowId}`} key={rowId}>
+                    {row.map((col, colId) => (
+                      <div className="page-dao__col" key={colId}>
+                        {col.map((widget) => (
+                          <AdminWidget
+                            currentWidget={currentWidget}
+                            setCurrentWidget={setCurrentWidget}
+                            isDraggable={isDraggable}
+                            setDraggable={setDraggable}
+                            onDrop={onReplaceWidgets}
+                            widget={widget}
+                            key={widget.name}
+                          />
+                        ))}
+                      </div>
                     ))}
                   </div>
                 ))}
               </div>
-            ))}
+            </div>
           </div>
-        </div>
-      </div>
+        )}
     </React.Fragment>
   );
 };

@@ -18,6 +18,8 @@ import SelectRole from 'components/@pages/settings/SelectRole1';
 import Button from 'ui/@buttons/Button/Button';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import styles from '../styles/Managment.module.scss';
+import Loader from 'components/Loader/Loader';
+import { toast } from '../../../utils/toast';
 
 interface ManagmentProps {
   project: ProjectResponse;
@@ -53,8 +55,8 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
       members: [],
     },
   });
-  const [getAccess] = useLazyGetProjectAccessQuery();
-  const [getRoles] = useLazyGetRolesQuery();
+  const [getAccess, { isFetching: loader1 }] = useLazyGetProjectAccessQuery();
+  const [getRoles, { isFetching: loader2 }] = useLazyGetRolesQuery();
   const [updateAccess] = useUpdateProjectAccessMutation();
   const localData = localStorage.getItem('signUp');
   const parsedData = JSON.parse(localData || '{}');
@@ -92,9 +94,11 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
     updateAccess(payload)
       .unwrap()
       .then((res) => {
+        toast('Success', 5000, 'Successfully Updated', 'Successfully Updated')();
         console.log(res);
       })
       .catch((err) => {
+        toast('Failure', 5000, 'Error Updating', 'Error Updating')();
         console.log(err);
       });
   };
@@ -149,6 +153,7 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
               )?.members || [],
           },
         }));
+        setLoad(false);
       } catch (err) {
         console.error(err);
       }
@@ -156,7 +161,9 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
     fun();
   }, [daoid]);
 
-  return load ? (
+  return loader1 || loader2 || load ? (
+    <Loader />
+  ) : (
     <div className={styles.root}>
       <AccessManagmentItem title="Manage Project">
         <SelectRole
@@ -213,8 +220,6 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
         <span>Save</span>
       </Button>
     </div>
-  ) : (
-    <div></div>
   );
 };
 
