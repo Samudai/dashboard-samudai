@@ -62,6 +62,11 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
   const parsedData = JSON.parse(localData || '{}');
   const { member_id } = parsedData;
 
+  const disabled =
+    formData.project.roles.length === 0 ||
+    formData.task.roles.length === 0 ||
+    formData.view.roles.length === 0;
+
   const handleSave = () => {
     const payload = {
       projectId: project.project_id!,
@@ -216,7 +221,12 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
           <SelectMembers />
         </AccessManagmentItem> */}
 
-      <Button color="green" className={styles.saveBtn} onClick={handleSave}>
+      <Button
+        color="green"
+        className={styles.saveBtn}
+        onClick={handleSave}
+        disabled={disabled}
+      >
         <span>Save</span>
       </Button>
     </div>

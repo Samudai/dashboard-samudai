@@ -16,6 +16,7 @@ import {
   gitHubReposRes,
   importNotionRequest,
   personalTaskResponse,
+  taskUpdateReq,
   updateColumnsRequest,
   updatePositionRequest,
   updateProjectAccessRequest,
@@ -32,9 +33,10 @@ export const projectApi = createApi({
     baseUrl: process.env.REACT_APP_GATEWAY,
     prepareHeaders: (headers, { getState }) => {
       if (true) {
-        headers.set('authorization', `Bearer ${jwt}`);
+        headers.set('authorization', `Bearer ${localStorage.getItem('jwt')}`);
         headers.set('daoId', store.getState().commonReducer.activeDao);
         headers.set('projectid', store.getState().commonReducer.projectid);
+        // headers.set('taskid', store.getState().commonReducer.taskid);
       }
       return headers;
     },
@@ -71,6 +73,14 @@ export const projectApi = createApi({
     }),
     getDepartmentByDaoId: builder.query<getDepartmentByDaoIdResponse, string>({
       query: (id) => `/api/dao/department/get/${id}`,
+    }),
+    taskUpdate: builder.mutation<any, taskUpdateReq>({
+      query: (body) => ({
+        url: `/api/task/update`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Task'],
     }),
     getPRs: builder.mutation<
       { message: string; data?: any },
@@ -163,21 +173,15 @@ export const projectApi = createApi({
         body,
       }),
     }),
-    getTaskDetails: builder.query<getTaskByTaskIdResponse, string>({
-      query: (id) => `/api/task/${id}`,
-      providesTags: ['Task'],
-    }),
   }),
 });
 
 export const {
   useGetProjectByIdQuery,
+  useCreateTaskMutation,
   useGetTasksByProjectIdQuery,
   useLazyGetTasksByProjectIdQuery,
-  useCreateTaskMutation,
   useAddCommentsMutation,
-  useGetTaskDetailsQuery,
-  useLazyGetTaskDetailsQuery,
   useGetNotionDatabaseMutation,
   useGetNotionPropertiesMutation,
   useLazyGetDepartmentByDaoIdQuery,
@@ -195,4 +199,5 @@ export const {
   useUpdateProjectAccessMutation,
   useUpdateProjectMutation,
   useGetPRsMutation,
+  useTaskUpdateMutation,
 } = projectApi;

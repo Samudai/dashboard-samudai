@@ -20,6 +20,7 @@ export interface daoData {
     name: string;
     discord_role_id: string;
   }[];
+  token_gating: boolean;
   access: AccessEnums.AccessType;
   created_at: string;
   updated_at: null | string;

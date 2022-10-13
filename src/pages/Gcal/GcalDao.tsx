@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import axios from 'axios';
 import { changeGcal, changeJwt } from 'store/features/common/slice';
 import store from 'store/store';
+import Loader from 'components/Loader/Loader';
 
 function GCal() {
   const [searchParams] = useSearchParams();
@@ -21,6 +22,7 @@ function GCal() {
     localStorage.setItem('discord', 'true');
     localStorage.setItem('signUp', JSON.stringify(storedData));
     localStorage.setItem('jwt', jwt!);
+    alert();
     axios
       .post(`${process.env.REACT_APP_GATEWAY}api/plugin/gcal/auth`, {
         linkId: localStorage.getItem('daoId')!,
@@ -50,7 +52,7 @@ function GCal() {
         console.error(err);
       });
   }, [code]);
-  return <div></div>;
+  return <Loader />;
 }
 
 export default GCal;

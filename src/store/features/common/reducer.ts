@@ -85,6 +85,24 @@ const reducers = {
   ) => {
     state.notion = payload.notion;
   },
+  changeTokenGating: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ token_gating: boolean }>
+  ) => {
+    state.token_gating = payload.token_gating;
+  },
+  changeTokenVal: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ token_val: string }>
+  ) => {
+    state.token_val = payload.token_val;
+  },
+  changeTaskid: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ taskid: string }>
+  ) => {
+    state.taskid = payload.taskid;
+  },
 };
 
 export default reducers;

@@ -1,6 +1,3 @@
-
-
-
 .root {
   margin: 0;
   border-radius: 0;
@@ -88,7 +85,7 @@
   display: flex;
   align-items: center;
   cursor: pointer;
-  
+
   svg {
     width: 14px;
     flex-shrink: 0;
@@ -110,7 +107,8 @@
   align-items: center;
   justify-content: space-between;
 }
-.contributorsList {}
+.contributorsList {
+}
 .contributorsBtn {
   margin-left: 15px;
 }
@@ -118,7 +116,7 @@
 .manager {
   margin-top: 40px;
   display: flex;
-  justify-content: space-between
+  justify-content: space-between;
 }
 .managerInfo {
 }
@@ -199,13 +197,15 @@ $list: (
   'notStarted': $clr-orange,
   'inWork': $clr-lavender,
   'review': $clr-blue,
-  'done': $clr-green
+  'done': $clr-green,
 );
 .main {
   @each $class, $color in $list {
     &.#{$class} {
-      .name { color: $color; }
-      [data-task="status"] {
+      .name {
+        color: $color;
+      }
+      [data-task='status'] {
         color: $color;
         &::before {
           background: $color;

@@ -1,6 +1,15 @@
+import {
+  useDeleteSubTaskMutation,
+  useUpdateSubTaskMutation,
+} from 'store/services/projects/tasks';
+import { useLazyGetTasksByProjectIdQuery } from 'store/services/projects/totalProjects';
+import usePopup from 'hooks/usePopup';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import CloseButton from 'ui/@buttons/Close/Close';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import PlusIcon from 'ui/SVG/PlusIcon';
+import { toast } from 'utils/toast';
+import AddSubTaskPopUp from './AddSubTaskPopUp';
 import styles from '../styles/TaskSubtasks.module.scss';
 
 export type SubTask = {
@@ -13,6 +22,8 @@ export type SubTask = {
 };
 interface TaskSubtasksProps {
   subtasks?: SubTask[];
+  id: string;
+  projectId: string;
 }
 
 const temp = [
@@ -27,23 +38,57 @@ const temp = [
   },
 ];
 
-const TaskSubtasks: React.FC<TaskSubtasksProps> = ({ subtasks }) => {
+const TaskSubtasks: React.FC<TaskSubtasksProps> = ({ subtasks, id, projectId }) => {
+  const subtaskPopUp = usePopup();
+  const [updateSubTask] = useUpdateSubTaskMutation();
+  const [deleteSubTask] = useDeleteSubTaskMutation();
+  const [fetchTasks] = useLazyGetTasksByProjectIdQuery();
+  const updateHandler = async (id: string, completed: boolean) => {
+    try {
+      const res = await updateSubTask({
+        subtaskId: id,
+        completed: !completed,
+      }).unwrap();
+      const fetch = await fetchTasks(projectId).unwrap();
+    } catch (err: any) {
+      toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+    }
+  };
+  const deleteHandler = async (id: string) => {
+    try {
+      const res = await deleteSubTask(id);
+      const fetch = await fetchTasks(projectId);
+    } catch (err: any) {
+      toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+    }
+  };
   return (
     <div className={styles.root}>
       <ul className={styles.list}>
         {subtasks?.map((subtask) => (
           <li className={styles.item}>
-            <Checkbox className={styles.checkbox} active={subtask.completed} />
+            <Checkbox
+              className={styles.checkbox}
+              active={subtask.completed}
+              onClick={() => updateHandler(subtask.subtask_id, subtask.completed)}
+            />
             <p className={styles.title}>
-              {subtask.title} <CloseButton className={styles.removeBtn} />
+              {subtask.title}
+              <CloseButton
+                className={styles.removeBtn}
+                onClick={() => deleteHandler(subtask.subtask_id)}
+              />
             </p>
           </li>
         ))}
       </ul>
-      <button className={styles.addBtn}>
+      <button className={styles.addBtn} onClick={subtaskPopUp.open}>
         <PlusIcon />
         <span>Add Sub Task</span>
       </button>
+      <PopupBox active={subtaskPopUp.active} onClose={subtaskPopUp.close}>
+        <AddSubTaskPopUp onClose={subtaskPopUp.close} id={id} projectId={projectId} />
+      </PopupBox>
     </div>
   );
 };

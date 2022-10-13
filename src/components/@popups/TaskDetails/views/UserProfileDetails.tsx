@@ -12,7 +12,7 @@ import styles from '../styles/UserProfileDetails.module.scss';
 interface IMember {
   member_id: string;
   username: string;
-  profile_picture?: string;
+  profile_picture?: string | null;
 }
 
 interface UserProfileDetailsProps {

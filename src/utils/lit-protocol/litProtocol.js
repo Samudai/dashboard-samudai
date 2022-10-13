@@ -23,7 +23,7 @@ export const initLit = async (
     );
     console.log('accessControlConditions', accessControlConditions);
     const litNodeClient = new LitJsSdk.LitNodeClient({ alertWhenUnauthorized: false });
-    litNodeClient.connect();
+    await litNodeClient.connect();
 
     const authSig = await LitJsSdk.checkAndSignAuthMessage({ chain: chain });
 
@@ -35,7 +35,7 @@ export const initLit = async (
       extraData: '',
     };
 
-    console.log(resourceId)
+    console.log(resourceId);
 
     await litNodeClient.saveSigningCondition({
       accessControlConditions,
@@ -58,12 +58,13 @@ export const initLit = async (
           daoId: daoId,
           resourceId: resourceId,
           accessControlConditions: accessControlConditions[0],
-        }, {
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem('jwt')}`,
-          daoid: store.getState().commonReducer.activeDao,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem('jwt')}`,
+            daoid: store.getState().commonReducer.activeDao,
+          },
         }
-      }
       );
       console.log(result.data);
     }
@@ -76,23 +77,46 @@ export const initLit = async (
 export const verifyLitAccess = async (daoId) => {
   try {
     const litNodeClient = new LitJsSdk.LitNodeClient({ alertWhenUnauthorized: false });
-    litNodeClient.connect();
+    await litNodeClient.connect();
 
     const result = await axios.get(
-      `${process.env.REACT_APP_GATEWAY}api/web3/tokengating/get/${daoId}`
+      `${process.env.REACT_APP_GATEWAY}api/web3/tokengating/get/${daoId}`,
+      {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem('jwt')}`,
+          daoid: store.getState().commonReducer.activeDao,
+        },
+      }
     );
-    const accessControlConditions = result.data.accessControlConditions;
-    const resourceId = result.data.resourceId;
-    const chain = accessControlConditions.chain;
+
+    console.log(result.data);
+
+    const accessControlConditionsData = result.data.data.accessControlConditions[0];
+    const accessControlConditions = [
+      {
+        contractAddress: accessControlConditionsData.contractAddress,
+        standardContractType: accessControlConditionsData.standardContractType,
+        chain: accessControlConditionsData.chain,
+        method: accessControlConditionsData.method,
+        parameters: accessControlConditionsData.parameters,
+        returnValueTest: accessControlConditionsData.returnValueTest,
+      },
+    ];
+    const resourceId = result.data.data.resourceId;
+    const chain = accessControlConditions[0].chain;
+
+    console.log({ accessControlConditions, resourceId, chain });
 
     const authSig = await LitJsSdk.checkAndSignAuthMessage({ chain: 'ethereum' });
     const jwt = await litNodeClient.getSignedToken({
-      accessControlConditions: [accessControlConditions],
+      accessControlConditions: accessControlConditions,
       chain: chain,
       authSig,
       resourceId: resourceId,
     });
-    const { verfied, header, payload } = LitJsSdk.verifyToken({ jwt });
+
+    console.log(jwt);
+    const { verfied, header, payload } = LitJsSdk.verifyJwt({ jwt });
     if (
       payload.baseUrl === window.location.origin &&
       payload.path === window.location.pathname &&
@@ -102,7 +126,9 @@ export const verifyLitAccess = async (daoId) => {
     } else {
       return false;
     }
+    return false;
   } catch (err) {
     console.log(err);
+    return false;
   }
 };
