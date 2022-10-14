@@ -1,6 +1,7 @@
 import {
   AccessEnums,
   Project,
+  ProjectColumn,
   ProjectEnums,
   ProjectResponse,
   Task,
@@ -21,11 +22,9 @@ export interface getProjectByMemberIdResponse {
 
 export interface addColumnRequest {
   projectId: string;
-  columns: {
-    column_id: number;
-    name: string;
-  }[];
-  updated_by: string;
+  columns: ProjectColumn[];
+  updatedBy: string;
+  totalCol: number;
 }
 
 export interface getProjectByMemberIdQRequest {
@@ -89,6 +88,16 @@ export interface updateColumnsRequest {
   col: number;
   updated_by: string;
 }
+
+export interface updateColumnHeadsRequest {
+  project_id: string;
+  columns: {
+    id: number;
+    name: string;
+  }[];
+  updated_by: string;
+}
+
 export interface updatePositionRequest {
   task_id: string;
   position: number;
@@ -260,4 +269,12 @@ export interface assignTask {
     assignee_clan: string[];
     updated_by: string;
   };
+}
+
+export interface bulkTaskPositionUpdateRequest {
+  tasks: {
+    updated_by: string;
+    task_id: string;
+    col: number;
+  }[];
 }

@@ -85,6 +85,7 @@ const Dao = () => {
       })
     );
   };
+  
   const handleVerify = async () => {
     try {
       const res = await verifyLitAccess(activeDao);

@@ -4,6 +4,7 @@ import {
   IGetNotionProperties,
   addColumnRequest,
   addCommentRequest,
+  bulkTaskPositionUpdateRequest,
   createTaskRequest,
   createTaskResponse,
   getAccessResponse,
@@ -17,6 +18,7 @@ import {
   importNotionRequest,
   personalTaskResponse,
   taskUpdateReq,
+  updateColumnHeadsRequest,
   updateColumnsRequest,
   updatePositionRequest,
   updateProjectAccessRequest,
@@ -82,6 +84,14 @@ export const projectApi = createApi({
       }),
       invalidatesTags: ['Task'],
     }),
+    bulkTaskPositionUpdate: builder.mutation<any, bulkTaskPositionUpdateRequest>({
+      query: (body) => ({
+        url: `/api/task/update/column/bulk`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Task'],
+    }),
     getPRs: builder.mutation<
       { message: string; data?: any },
       { dao_id: string; github_repos: string[] }
@@ -122,6 +132,14 @@ export const projectApi = createApi({
         body,
       }),
       invalidatesTags: ['Task'],
+    }),
+    updateColumnHeads: builder.mutation<any, updateColumnHeadsRequest>({
+      query: (body) => ({
+        url: `/api/task/update/columns`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Task', 'Project'],
     }),
     updateRow: builder.mutation<any, updatePositionRequest>({
       query: (body) => ({
@@ -189,6 +207,7 @@ export const {
   useGetProjectByLinkIdQuery,
   useAddColumnMutation,
   useUpdateColumnsMutation,
+  useUpdateColumnHeadsMutation,
   useUpdateRowMutation,
   useLazyGetPersonalTasksQuery,
   useGetPersonalTasksQuery,
@@ -200,4 +219,5 @@ export const {
   useUpdateProjectMutation,
   useGetPRsMutation,
   useTaskUpdateMutation,
+  useBulkTaskPositionUpdateMutation,
 } = projectApi;

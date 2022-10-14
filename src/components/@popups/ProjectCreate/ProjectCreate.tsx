@@ -85,7 +85,8 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
     const parsedData = !!localData && JSON.parse(localData);
     const member_id = !!parsedData && parsedData.member_id;
 
-    if (startDate && startDate.isBefore(new Date())) return;
+    if ((startDate && startDate.isBefore(new Date())) || startDate!.isSame(new Date()))
+      return;
 
     if (deadline && deadline.isBefore(startDate)) return;
     addProjectApi({
@@ -93,6 +94,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
         start_date: startDate?.toISOString(), //TODO: timestamp without timeZone
         end_date: deadline?.toISOString(), //TODO: timestamp without timeZone
         title,
+        total_col: 5,
         department: departmentList.find((dep) => dep.name === department?.name)?.id,
         // github_repos: [link],
         poc_member_id: member_id,

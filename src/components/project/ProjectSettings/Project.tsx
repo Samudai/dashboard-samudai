@@ -61,7 +61,8 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose }) =>
   }, 0);
 
   const handleSave = async () => {
-    if (startDate && startDate.isBefore(new Date())) return;
+    if (startDate && (startDate.isBefore(new Date()) || startDate.isSame(new Date())))
+      return;
 
     if (deadline && deadline.isBefore(startDate)) return;
 
