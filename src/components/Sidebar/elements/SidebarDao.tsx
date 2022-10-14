@@ -111,7 +111,15 @@ const SidebarDao: React.FC = () => {
           })
         );
       });
+    // navigate(replaceParam(window.location.href, 'daoid', activeDAO.id));
     navigate(`/dashboard/1/${activeDAO.id}`);
+    // if (!!daoid) {
+    //   //replace a part of string with another
+    //   console.log(replaceParam(window.location.href, daoid, activeDAO.id));
+    // navigate(replaceParam(window.location.href, daoid, activeDAO.id));
+    // } else {
+    //   navigate(`/dashboard/1/${activeDAO.id}`);
+    // }
   }, [activeDAO.id, dispatch, member_id]);
 
   const handleToggleSelect = () => {

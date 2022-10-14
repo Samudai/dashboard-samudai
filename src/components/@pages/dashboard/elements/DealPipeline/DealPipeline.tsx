@@ -1,5 +1,6 @@
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import { selectAccess } from 'store/features/common/slice';
+import { useLazyGetFormQuery } from 'store/services/Dashboard/dashboard';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
 import CreateForm from 'components/@popups/CreateForm/CreateForm';
@@ -14,6 +15,7 @@ interface DealPipelineProps {}
 
 const DealPipeline: React.FC<DealPipelineProps> = (props) => {
   const createFormPopup = usePopup();
+  const [getForm] = useLazyGetFormQuery();
   const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
 
   return (
@@ -29,7 +31,7 @@ const DealPipeline: React.FC<DealPipelineProps> = (props) => {
             <div className={styles.markIcon}>
               <MarkIcon />
             </div>
-            <span>Apply</span>
+            <span>Edit Form</span>
           </Button>
         )}
       </Block.Header>
@@ -41,7 +43,7 @@ const DealPipeline: React.FC<DealPipelineProps> = (props) => {
         </ul>
       </Block.Scrollable>
       <PopupBox active={createFormPopup.active} onClose={createFormPopup.close}>
-        <CreateForm />
+        <CreateForm onClose={createFormPopup.close} />
       </PopupBox>
     </Block>
   );

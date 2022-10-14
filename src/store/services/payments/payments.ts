@@ -8,6 +8,8 @@ import {
   addProviderResponse,
   createParcelTransactionRequest,
   createParcelTransactionResponse,
+  getParcelSafesRequest,
+  getParcelSafesResponse,
   getPaymentBYDaoResponse,
   parcelBalanceRequest,
   parcelBalanceResponse,
@@ -61,6 +63,13 @@ export const paymentsApi = createApi({
         body,
       }),
       invalidatesTags: ['Provider'],
+    }),
+    getParcelSafes: builder.mutation<getParcelSafesResponse, getParcelSafesRequest>({
+      query: (body) => ({
+        url: `/api/parcel/get/safes`,
+        method: 'POST',
+        body,
+      }),
     }),
     deleteProvider: builder.mutation<any, string>({
       query: (id) => ({
@@ -118,4 +127,5 @@ export const {
   useChangeDefaultMutation,
   useDeleteProviderMutation,
   useUpdateProviderMutation,
+  useGetParcelSafesMutation,
 } = paymentsApi;

@@ -208,3 +208,20 @@ export interface updateProviderRequest {
     is_default: boolean;
   };
 }
+
+export interface getParcelSafesRequest {
+  auth: {
+    walletAddress: string;
+    signature: string;
+    auth_msg: string;
+  };
+  chainId: number;
+}
+export interface getParcelSafesResponse {
+  data?: {
+    count: number;
+    safes: {
+      safeAddress: string;
+    }[];
+  };
+}
