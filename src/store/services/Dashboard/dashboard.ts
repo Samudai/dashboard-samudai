@@ -2,6 +2,7 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import store from 'store/store';
 import {
   addReviewRequest,
+  createFormReq,
   dashboardIdResponse,
   getBlogResponse,
   getDefaultProviderRequest,
@@ -75,6 +76,16 @@ export const dashboardApi = createApi({
       }),
       invalidatesTags: ['review'],
     }),
+    getForm: builder.query<any, string>({
+      query: (daoId) => `/api/form/deal/get/${daoId}`,
+    }),
+    createForm: builder.mutation<any, createFormReq>({
+      query: (body) => ({
+        url: `/api/form/deal/create`,
+        method: 'POST',
+        body,
+      }),
+    }),
   }),
 });
 
@@ -89,4 +100,6 @@ export const {
   useLazyGetReviewQuery,
   useLazyGetDashboardIdQuery,
   useUpdateDashboardMutation,
+  useCreateFormMutation,
+  useLazyGetFormQuery,
 } = dashboardApi;

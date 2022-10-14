@@ -1,21 +1,33 @@
 import { useState } from 'react';
 import Popup from '../components/Popup/Popup';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
-import { GetFormDataItemType, getFormDataItem } from './utils/createFormData';
+import { AnswerType, GetFormDataItemType, getFormDataItem } from './utils/createFormData';
+import { FormEnums } from '@samudai_xyz/gateway-consumer-types';
+import { selectActiveDao } from 'store/features/common/slice';
+import { useCreateFormMutation } from 'store/services/Dashboard/dashboard';
+import { useTypedSelector } from 'hooks/useStore';
 import Button from 'ui/@buttons/Button/Button';
+import { toast } from 'utils/toast';
 import CreateFormItem from './CreateFormItem';
 import styles from './styles/CreateForm.module.scss';
 
-interface CreateFormProps {}
+interface CreateFormProps {
+  onClose: () => void;
+}
 
-const MAX_QUESTIONS_LENGTH = 3;
+const MAX_QUESTIONS_LENGTH = 10;
 
-const CreateForm: React.FC<CreateFormProps> = () => {
-  const [data, setData] = useState<GetFormDataItemType[]>([getFormDataItem(1)]);
+const CreateForm: React.FC<CreateFormProps> = ({ onClose }) => {
+  const [createForm] = useCreateFormMutation();
+  const activeDAO = useTypedSelector(selectActiveDao);
 
-  const handleAddItem = () => {
+  const [data, setData] = useState<GetFormDataItemType[]>([
+    getFormDataItem(1, AnswerType.TEXT),
+  ]);
+
+  const handleAddItem = (type: AnswerType) => {
     if (data.length < MAX_QUESTIONS_LENGTH) {
-      setData([...data, getFormDataItem(data.length + 1)]);
+      setData([...data, getFormDataItem(data.length + 1, type)]);
     }
   };
 
@@ -29,6 +41,31 @@ const CreateForm: React.FC<CreateFormProps> = () => {
     setData(data.map((item) => (item.id === id ? newData : item)));
   };
 
+  const handlePublish = async () => {
+    const payload = {
+      form: {
+        dao_id: activeDAO,
+        type: FormEnums.FormType.DEAL,
+        questions: data.map((item) => ({
+          question: item.question,
+          type:
+            item.type === AnswerType.TEXT
+              ? FormEnums.QuestionType.TEXT
+              : item.type === AnswerType.SINGLE_SELECT
+              ? FormEnums.QuestionType.SELECT
+              : FormEnums.QuestionType.multi_select,
+          select: item.options.map((item) => item.value),
+        })),
+      },
+    };
+    const res = createForm(payload).unwrap();
+    onClose();
+    console.log(res);
+    try {
+    } catch (err: any) {
+      toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+    }
+  };
   return (
     <Popup className={styles.root}>
       {/* prettier-ignore */}
@@ -40,7 +77,7 @@ const CreateForm: React.FC<CreateFormProps> = () => {
         {data.map((item, index) => (
           <CreateFormItem
             data={item}
-            onItemAdd={handleAddItem}
+            onItemAdd={() => handleAddItem(item.type)}
             onDataRemove={handleRemoveItem.bind(null, item.id)}
             onDataChange={handleChangeItem.bind(null, item.id)}
             isFirst={index === 0}
@@ -49,10 +86,10 @@ const CreateForm: React.FC<CreateFormProps> = () => {
         ))}
       </ul>
       <footer className={styles.controls}>
-        <Button color="green" className={styles.controlsBtn}>
+        {/* <Button color="green" className={styles.controlsBtn}>
           <span>Save</span>
-        </Button>
-        <Button color="orange" className={styles.controlsBtn}>
+        </Button> */}
+        <Button color="orange" className={styles.controlsBtn} onClick={handlePublish}>
           <span>Publish</span>
         </Button>
       </footer>

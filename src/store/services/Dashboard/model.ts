@@ -1,3 +1,4 @@
+import { FormEnums } from '@samudai_xyz/gateway-consumer-types';
 import { IWidget } from 'utils/types/DAO';
 
 export interface getDefaultProviderRequest {
@@ -79,4 +80,16 @@ export interface tweet {
   comments: number;
   shared: number;
   likes: number;
+}
+
+export interface createFormReq {
+  form: {
+    dao_id: string;
+    type: FormEnums.FormType;
+    questions: {
+      question: string;
+      type: FormEnums.QuestionType;
+      select: string[];
+    }[];
+  };
 }

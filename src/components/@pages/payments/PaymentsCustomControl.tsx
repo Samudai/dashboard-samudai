@@ -1,6 +1,9 @@
 import React from 'react';
 
-const PaymentsCustomControl: React.FC<{ name?: string; currency?: string }> = ({ name, currency }) => (
+const PaymentsCustomControl: React.FC<{ name?: string; currency?: string }> = ({
+  name,
+  currency,
+}) => (
   <React.Fragment>
     <div className="payments-select__content">
       <img

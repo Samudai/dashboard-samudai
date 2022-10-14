@@ -2,7 +2,11 @@ import { memo, useEffect, useState } from 'react';
 import { NavLink, useParams } from 'react-router-dom';
 import clsx from 'clsx';
 import routes from 'root/router/routes';
-import { changeProfilePicture, selectProfilePicture } from 'store/features/common/slice';
+import {
+  changeProfilePicture,
+  changeUserName,
+  selectProfilePicture,
+} from 'store/features/common/slice';
 import { selectUserData } from 'store/features/user/slice';
 import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
@@ -37,6 +41,11 @@ const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
         dispatch(
           changeProfilePicture({
             profilePicture: res.data?.member?.profile_picture || '',
+          })
+        );
+        dispatch(
+          changeUserName({
+            userName: res.data?.member?.username || '',
           })
         );
       })

@@ -23,6 +23,7 @@ export interface CommonSliceState {
   taskid: string;
   token_gating: boolean;
   token_val: string;
+  userName: string;
 }
 
 export const initialState: CommonSliceState = {
@@ -47,4 +48,5 @@ export const initialState: CommonSliceState = {
   taskid: '',
   token_gating: true,
   token_val: '',
+  userName: '',
 };

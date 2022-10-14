@@ -2,12 +2,13 @@ export enum AnswerType {
   TEXT = 'Text',
   SINGLE_SELECT = 'Single-Select',
   MULTI_SELECT = 'Multi-Select',
-  ATTACHMENT = 'Attachment',
+  // ATTACHMENT = 'Attachment',
 }
 
 export interface FormDataType {
   id: number;
   question: string;
+  type: AnswerType;
 }
 
 export interface FormDataOption {
@@ -23,27 +24,29 @@ export interface FormDataData {
 
 export type GetFormDataItemType = FormDataType & FormDataData;
 
-export function getFormDataDefault() {
+export function getFormDataDefault(type: AnswerType) {
   return {
     text: '',
     options: [],
+    type,
   };
 }
 
-export function getFormDataItem(id: number): GetFormDataItemType {
+export function getFormDataItem(id: number, type: AnswerType): GetFormDataItemType {
   return Object.assign(
     {
       id,
       question: '',
+      type: AnswerType,
     },
-    getFormDataDefault()
+    getFormDataDefault(type)
   );
 }
 
-export function genFormDataOption(id: number): FormDataOption {
+export function genFormDataOption(id: number, value?: string): FormDataOption {
   return {
     id,
-    value: 'Option' + id,
+    value: value || 'Option' + id,
     selected: false,
   };
 }

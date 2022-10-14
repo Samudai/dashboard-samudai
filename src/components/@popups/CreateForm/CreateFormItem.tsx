@@ -9,6 +9,7 @@ import {
   getFormDataDefault,
 } from './utils/createFormData';
 import { selectStyles } from 'root/constants/selectStyles';
+import { options } from 'components/@pages/team/extensions/teamChart';
 import CloseButton from 'ui/@buttons/Close/Close';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import FileInput from 'ui/@form/FileInput/FileInput';
@@ -75,9 +76,15 @@ const CreateFormItem: React.FC<CreateFormItemProps> = ({
     onDataChange({ ...data, options });
   };
 
+  const handleOptionChange = (id: number, newData: FormDataOption) => {
+    onDataChange({
+      ...data,
+      options: data.options.map((option) => (option.id === id ? newData : option)),
+    });
+  };
   const handleAnswerType = ({ value }: { value: AnswerType }) => {
     setAnswerType(value);
-    onDataChange({ ...data, ...getFormDataDefault() });
+    onDataChange({ ...data, ...getFormDataDefault(value) });
   };
 
   return (
@@ -115,34 +122,38 @@ const CreateFormItem: React.FC<CreateFormItemProps> = ({
         isSearchable={false}
         styles={selectStyles}
       />
-      {answerType === AnswerType.TEXT && (
+      {/* {answerType === AnswerType.TEXT && (
         <Input
           placeholder="Write the answer"
           className={styles.inputText}
           value={data.text}
           onChange={handleText}
         />
-      )}
+      )} */}
       {[AnswerType.SINGLE_SELECT, AnswerType.MULTI_SELECT].includes(answerType) && (
         <ul className={styles.select}>
           {data.options.map((option) => (
             <li className={styles.selectOption} key={option.value}>
               {answerType === AnswerType.SINGLE_SELECT && (
                 <Radio
-                  onChange={handleSelect.bind(null, option)}
+                  // onChange={handleSelect.bind(null, option)}
+                  onChange={() => {}}
                   className={styles.selectRadio}
                   checked={option.selected}
                 />
               )}
               {answerType === AnswerType.MULTI_SELECT && (
                 <Checkbox
-                  onClick={handleSelect.bind(null, option)}
+                  // onClick={(e) => handleSelect.bind(null, option, e)}
+                  onClick={() => {}}
                   className={styles.selectCheckbox}
                   active={option.selected}
                 />
               )}
+              {/* <div>{option.value}</div> */}
               <TextInput
                 value={option.value}
+                onChange={(e) => handleOptionChange(option.id, { ...option, value: e })}
                 className={styles.selectName}
                 classNameAll={styles.selectNameAll}
               />
@@ -158,14 +169,14 @@ const CreateFormItem: React.FC<CreateFormItemProps> = ({
           </li>
         </ul>
       )}
-      {answerType === AnswerType.ATTACHMENT && (
+      {/* {answerType === AnswerType.ATTACHMENT && (
         <FileInput className={styles.attachment}>
           <p className={styles.attachmentBtn}>
             <AttachmentIcon />
             <span>Download</span>
           </p>
         </FileInput>
-      )}
+      )} */}
     </li>
   );
 };

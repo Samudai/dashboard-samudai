@@ -10,16 +10,13 @@ import TaskInfo from './elements/TaskInfo';
 import TaskSubtasks from './elements/TaskSubtasks';
 import AddContributor from './views/AddContributor';
 import UserProfileDetails from './views/UserProfileDetails';
-import {
-  ProjectResponse,
-  TaskResponse,
-} from '@samudai_xyz/gateway-consumer-types/dist/types';
+import { ProjectResponse, TaskResponse } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import { clsx } from 'clsx';
 import { members } from 'root/members';
-import { changeProjectid, changeTaskid } from 'store/features/common/slice';
+import { changeProjectid, changeTaskid, selectActiveDaoName, selectProvider, selectUserName } from 'store/features/common/slice';
 import { useLazyGetTaskDetailsQuery } from 'store/services/projects/tasks';
 import usePopup from 'hooks/usePopup';
-import { useTypedDispatch } from 'hooks/useStore';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Button from 'ui/@buttons/Button/Button';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Members from 'ui/Members/Members';
@@ -28,12 +25,15 @@ import PenIcon from 'ui/SVG/PenIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import UserInfo from 'ui/UserInfo/UserInfo';
 import UserSkill from 'ui/UserSkill/UserSkill';
+import { ceramicInit } from 'utils/ceramic/ceramic';
 import { toCamelCase } from 'utils/format';
 import { dynamicColumnType } from 'utils/helpers/KanbanHelper';
+import { toast } from 'utils/toast';
 import { IProject, ITask } from 'utils/types/Project';
 import { IUser } from 'utils/types/User';
 import TaskDetailsEdit from './TaskDetailsEdit';
 import styles from './styles/TaskDetails.module.scss';
+
 
 interface IMember {
   member_id: string;
@@ -50,6 +50,9 @@ interface TaskDetailsProps {
 const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status }) => {
   const contributorPopup = usePopup();
   const profilePopup = usePopup();
+  const providerEth = useTypedSelector(selectProvider);
+  const userName = useTypedSelector(selectUserName)
+  const activeDaoName = useTypedSelector(selectActiveDaoName);
   const [profile, setProfile] = useState<IMember | null>(null);
   const [task, setTask] = useState<TaskResponse>(task1!);
   const [getDetails] = useLazyGetTaskDetailsQuery();
@@ -85,6 +88,18 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
       contributorPopup.close();
     }
   };
+
+  const claimCredentials = async () => {
+    try {
+      const signer = providerEth?.getSigner();
+      const ceramic = await ceramicInit(signer!);
+      
+
+    } catch (err: any) {
+      toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+    }
+  };
+
   const statusName = status.find((val) => val.id === task?.col);
 
   return (
@@ -94,7 +109,9 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
           <header className={styles.head}>
             <h3 className={styles.headTitle}>Task Details</h3>
             {statusName?.name === 'done' && (
-              <Button color="green">Claim verifiable cresentials</Button>
+              <Button color="green" onClick={claimCredentials}>
+                Claim verifiable cresentials
+              </Button>
             )}
             {statusName?.name !== 'done' && (
               <button className={styles.headBtn} onClick={editPopup.open}>

@@ -1,19 +1,29 @@
 import { useEffect, useState } from 'react';
 import Select from 'react-select';
 import { dropdownIndicatorCSS } from 'react-select/dist/declarations/src/components/indicators';
-import { addColumnRequest, bulkTaskPositionUpdateRequest, updateColumnHeadsRequest } from '../../../store/services/projects/model';
+import {
+  addColumnRequest,
+  bulkTaskPositionUpdateRequest,
+  updateColumnHeadsRequest,
+} from '../../../store/services/projects/model';
+import Popup from '../components/Popup/Popup';
+import PopupTitle from '../components/PopupTitle/PopupTitle';
 import { ProjectColumn, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
 import { selectActiveDao } from 'store/features/common/slice';
-import { useAddColumnMutation, useBulkTaskPositionUpdateMutation } from 'store/services/projects/totalProjects';
+import {
+  useAddColumnMutation,
+  useBulkTaskPositionUpdateMutation,
+} from 'store/services/projects/totalProjects';
 import useInput from 'hooks/useInput';
 import { useTypedSelector } from 'hooks/useStore';
+import { paymentsSelectStyles } from 'components/@pages/payments/utils/selectStyles';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
+import Radio from 'ui/@form/Radio/Radio';
 import { dynamicColumnType } from 'utils/helpers/KanbanHelper';
 import { toast } from 'utils/toast';
 import styles from './TaskAdd.module.scss';
-
 
 interface ColumnAddProps {
   close?: () => void;
@@ -257,97 +267,148 @@ const TaskAddColumn: React.FC<ColumnAddProps> = ({ close: onClose, status, id })
     setType(value);
   };
 
+  const handleRadio1 = (value: string) => {
+    // const value = e.currentTarget.value;
+    setType(value);
+  };
+
   const handleAddCheck = (e: React.FormEvent<HTMLInputElement>) => {
     const value = e.currentTarget.value;
     setAddRemove(value);
   };
+  const handleAddCheck1 = (value: string) => {
+    // const value = e.currentTarget.value;
+    setAddRemove(value);
+  };
 
   return (
-    <div className={styles.root}>
-      <div>
-        <input
-          type="radio"
-          value="add"
-          name="addRemove"
-          checked={addRemove === 'add' ? true : false}
-          onChange={(e) => handleAddCheck(e)}
+    <Popup className={styles.root}>
+      <PopupTitle
+        icon="/img/icons/file.png"
+        title={
+          <>
+            <strong>Edit </strong>Column
+          </>
+        }
+      />
+      <div style={{ marginBottom: '10px' }}>
+        <PopupSubtitle
+          text="Select the operation you want to perform"
+          className={styles.subtitle}
         />
-        Add
-        <input
-          type="radio"
-          value="remove"
-          name="addRemove"
-          checked={addRemove === 'remove' ? true : false}
-          onChange={(e) => handleAddCheck(e)}
-        />
-        Remove
+      </div>
+      <div style={{ display: 'flex', color: 'white' }}>
+        <div style={{ marginRight: '10px' }}>
+          <Radio
+            value="before"
+            checked={addRemove === 'add' ? true : false}
+            onChange={() => handleAddCheck1('add')}
+          />
+        </div>
+        <div style={{ marginRight: '10px' }}>Add</div>
+        <div style={{ marginRight: '10px' }}>
+          <Radio
+            value="before"
+            checked={addRemove === 'remove' ? true : false}
+            onChange={() => handleAddCheck1('remove')}
+          />
+        </div>
+        <div>Remove</div>
       </div>
 
       {addRemove === 'add' ? (
         <>
-          <PopupSubtitle
-            text="Name the column you want to add"
-            className={styles.subtitle}
-          />
+          <div style={{ marginBottom: '10px' }}>
+            <PopupSubtitle
+              text="Name the column you want to add"
+              className={styles.subtitle}
+            />
+          </div>
           <Input
             className={styles.firstInput}
             value={name}
             placeholder="Column Name"
             onChange={setName}
           />
-          <PopupSubtitle text="Select Position to add" className={styles.subtitle} />
-          <div>
-            <input
-              type="radio"
-              value="before"
-              name="sel"
-              checked={type === 'before' ? true : false}
-              onChange={(e) => handleRadio(e)}
-            />
-            Before
-            <input
-              type="radio"
-              value="after"
-              name="sel"
-              checked={type === 'after' ? true : false}
-              onChange={(e) => handleRadio(e)}
-            />
-            After
+          <div style={{ marginBottom: '10px' }}>
+            <PopupSubtitle text="Select Position to add" className={styles.subtitle} />
           </div>
-          <ul className={styles.row} data-row-first>
-            <li className={styles.colRight}>
-              <PopupSubtitle text="Select Column" className={styles.subtitle} />
-              <Select
-                value={dropDown}
-                options={selectOptions}
-                onChange={(e) => handleDropDown(e!)}
+          <div style={{ display: 'flex', color: 'white' }}>
+            <div style={{ marginRight: '10px' }}>
+              <Radio
+                value="before"
+                checked={type === 'before' ? true : false}
+                onChange={() => handleRadio1('before')}
               />
-            </li>
-          </ul>
+            </div>
+            <div style={{ marginRight: '10px' }}>Before</div>
+            <div style={{ marginRight: '10px' }}>
+              <Radio
+                value="before"
+                checked={type === 'after' ? true : false}
+                onChange={() => handleRadio1('after')}
+              />
+            </div>
+            <div>After</div>
+          </div>
+          {/* <ul className={styles.row} data-row-first> */}
+          <div style={{ marginBottom: '10px' }}>
+            <PopupSubtitle text="Select Column" className={styles.subtitle} />
+          </div>
+          <Select
+            value={dropDown}
+            options={selectOptions}
+            styles={paymentsSelectStyles}
+            onChange={(e) => handleDropDown(e!)}
+            formatOptionLabel={(data: any) => (
+              <>
+                <div className="payments-select__content" style={{ color: 'white' }}>
+                  <p className="payments-select__text">{data.label}</p>
+                </div>
+              </>
+            )}
+          />
+
+          {/* </ul> */}
           <Button color="orange" className={styles.submit} onClick={handleSubmit}>
             <span>Add Column</span>
           </Button>
         </>
       ) : (
         <>
-          <PopupSubtitle text="Select Column to remove" className={styles.subtitle} />
-          <ul className={styles.row} data-row-first>
-            <li className={styles.colRight}>
-              <PopupSubtitle text="Select Column" className={styles.subtitle} />
-              <Select
+          {/* <PopupSubtitle text="Select Column to remove" className={styles.subtitle} /> */}
+          {/* <ul className={styles.row} data-row-first> */}
+          {/* <li className={styles.colRight}> */}
+          <div style={{ marginBottom: '10px' }}>
+            <PopupSubtitle text="Select Column to remove" className={styles.subtitle} />
+          </div>
+          <Select
+            value={dropDown}
+            options={selectOptions}
+            styles={paymentsSelectStyles}
+            onChange={(e) => handleDropDown(e!)}
+            formatOptionLabel={(data: any) => (
+              <>
+                <div className="payments-select__content" style={{ color: 'white' }}>
+                  <p className="payments-select__text">{data.label}</p>
+                </div>
+              </>
+            )}
+          />
+          {/* <Select
                 value={dropDown}
                 options={selectOptions}
                 onChange={(e) => handleDropDown(e!)}
-              />
-            </li>
-          </ul>
+              /> */}
+          {/* </li> */}
+          {/* </ul> */}
 
           <Button color="orange" className={styles.submit} onClick={handleSubmit}>
             <span>Remove Column</span>
           </Button>
         </>
       )}
-    </div>
+    </Popup>
   );
 };
 
