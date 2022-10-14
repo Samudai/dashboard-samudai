@@ -24,6 +24,7 @@ import Input from 'ui/@form/Input/Input';
 import Select from 'ui/@form/Select/Select';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import DatePicker from 'ui/@form/date-picker/date-picker';
+import { toast } from 'utils/toast';
 import { IUser } from 'utils/types/User';
 import styles1 from './ProviderSelect.module.scss';
 import styles from './TaskAdd.module.scss';
@@ -146,7 +147,16 @@ const TaskAdd: React.FC<TaskAddProps> = ({
   }, [activeProvider.id, daoid]);
 
   const handleSubmit = async () => {
-    if (deadline && deadline.isBefore(new Date())) return;
+    if (!name) return toast('Failure', 5000, 'Invalid Title', 'Title cannot be empty')();
+
+    if (deadline && deadline.isBefore(new Date()))
+      return toast(
+        'Failure',
+        5000,
+        'Invalid Deadline',
+        'Deadline cannot be in the past'
+      )();
+
     const localData = localStorage.getItem('signUp');
     const parsedData = JSON.parse(localData!);
     const member_id = parsedData.member_id;

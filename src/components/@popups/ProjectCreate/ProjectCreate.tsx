@@ -21,6 +21,7 @@ import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Input from 'ui/@form/Input/Input';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import DatePicker from 'ui/@form/date-picker/date-picker';
+import { toast } from 'utils/toast';
 import { IUser } from 'utils/types/User';
 import styles from './ProjectCreate.module.scss';
 
@@ -85,10 +86,17 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
     const parsedData = !!localData && JSON.parse(localData);
     const member_id = !!parsedData && parsedData.member_id;
 
-    if ((startDate && startDate.isBefore(new Date())) || startDate!.isSame(new Date()))
-      return;
+    if (!title || title === '')
+      return toast('Failure', 5000, 'Invalid Title', 'Title cannot be empty')();
 
-    if (deadline && deadline.isBefore(startDate)) return;
+    if (!deadline || deadline.isBefore(startDate))
+      return toast(
+        'Failure',
+        5000,
+        'Invalid Deadline',
+        'Deadline cannot be before start date'
+      )();
+
     addProjectApi({
       project: {
         start_date: startDate?.toISOString(), //TODO: timestamp without timeZone
