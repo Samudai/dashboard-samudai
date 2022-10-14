@@ -103,6 +103,12 @@ const reducers = {
   ) => {
     state.taskid = payload.taskid;
   },
+  changeUserName: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ userName: string }>
+  ) => {
+    state.userName = payload.userName;
+  },
 };
 
 export default reducers;
