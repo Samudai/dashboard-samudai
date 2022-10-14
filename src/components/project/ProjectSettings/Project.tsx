@@ -4,6 +4,7 @@ import Select from 'react-select';
 import { ProjectEnums, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import dayjs, { Dayjs } from 'dayjs';
+import { entropyToMnemonic } from 'ethers/lib/utils';
 import colors from 'root/constants/colors';
 import { selectStyles } from 'root/constants/selectStyles';
 import { mockup_users } from 'root/mockup/users';
@@ -61,10 +62,23 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose }) =>
   }, 0);
 
   const handleSave = async () => {
-    if (startDate && (startDate.isBefore(new Date()) || startDate.isSame(new Date())))
-      return;
+    // if (startDate && startDate.isBefore(new Date())) return;
 
-    if (deadline && deadline.isBefore(startDate)) return;
+    if (!title || !text)
+      return toast(
+        'Failure',
+        5000,
+        'Invalid Request',
+        'Please fill Title and Description'
+      )();
+
+    if (!deadline || deadline.isBefore(startDate))
+      return toast(
+        'Failure',
+        5000,
+        'Invalid Deadline',
+        'End date must be after start date'
+      )();
 
     const localData = localStorage.getItem('signUp');
     let storedData = JSON.parse(localData!);
