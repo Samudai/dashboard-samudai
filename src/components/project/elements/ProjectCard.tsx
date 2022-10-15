@@ -125,6 +125,9 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
             <div className={styles.left} data-role="left">
               <BookIcon className={styles.headerIcon} />
               <TextOverflow className={styles.headerName}>{project.title}</TextOverflow>
+              <p className={styles.infoValue} style={{ marginLeft: '10px' }}>
+                <span>{project?.task_count}</span>
+              </p>
               <button className={styles.btn}>
                 <PenIcon />
               </button>

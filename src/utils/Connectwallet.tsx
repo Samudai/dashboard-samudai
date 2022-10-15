@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { ceramicInit } from './ceramic/ceramic';
 import { Siwe } from '@samudai_xyz/web3-sdk';
 import axios from 'axios';
@@ -19,6 +19,7 @@ require('dotenv').config();
 const ConnectWalletComp: React.FC = () => {
   const web3modal = new Web3Modal({ cacheProvider: true });
   const navigate = useNavigate();
+  let location = useLocation();
   const url = window.location.href.replace(window.location.origin, '');
   const connectWallet = async () => {
     try {
@@ -34,45 +35,54 @@ const ConnectWalletComp: React.FC = () => {
       const parsedData = JSON.parse(localData!);
       const discord = parsedData.discord;
       const activeDAO = store.getState().commonReducer.activeDao;
-      axios
-        .post(`${process.env.REACT_APP_GATEWAY}api/member/login`, {
-          walletAddress: account,
-          chainId: 10,
-          member: {
-            did: localStorage.getItem('did'),
-          },
-        })
-        .then(({ data: res }) => {
-          store.dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
-          localStorage.setItem('jwt', `${res?.data?.jwt}`);
-          localStorage.setItem(
-            'signUp',
-            JSON.stringify({
-              walletAddress: account,
-              member_id: res?.data?.member?.member_id || 'test',
-              discord: discord,
-            })
-          );
-          store.dispatch(changeActiveDao({ activeDao: activeDAO }));
-          store.dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
-          localStorage.setItem('jwt', `${res?.data?.jwt}`);
-          console.log('member does not exist', res?.data?.member?.member_id);
-        })
-        .then((res: any) => {
-          if (!res?.data?.member?.discord) {
-            // localStorage.clear()
+      !(
+        window.location.pathname ===
+        ('/gcaluser' ||
+          '/gcaldao' ||
+          '/githubuser' ||
+          '/githuborg' ||
+          '/notion' ||
+          '/discordtemp' ||
+          '/botstemp')
+      ) &&
+        axios
+          .post(`${process.env.REACT_APP_GATEWAY}api/member/login`, {
+            walletAddress: account,
+            chainId: 10,
+            member: {
+              did: localStorage.getItem('did'),
+            },
+          })
+          .then(({ data: res }) => {
+            store.dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
+            localStorage.setItem('jwt', `${res?.data?.jwt}`);
+            localStorage.setItem(
+              'signUp',
+              JSON.stringify({
+                walletAddress: account,
+                member_id: res?.data?.member?.member_id || 'test',
+                discord: discord,
+              })
+            );
+            store.dispatch(changeActiveDao({ activeDao: activeDAO }));
+            store.dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
+            localStorage.setItem('jwt', `${res?.data?.jwt}`);
+            console.log('member does not exist', res?.data?.member?.member_id);
+          })
+          .then((res: any) => {
+            if (!res?.data?.member?.discord) {
+              // localStorage.clear()
+              navigate('/signup');
+            } else if (url === '' || url === '/' || '/check') {
+              navigate('/dashboard/1');
+            } else {
+              navigate(url);
+            }
+          })
+          .catch((err) => {
+            console.error(err);
             navigate('/signup');
-          }
-          else if (url === '' || url === '/' || '/check') {
-            navigate('/dashboard/1');
-          } else {
-            navigate(url)
-          }
-        })
-        .catch((err) => {
-          console.error(err);
-          navigate('/signup');
-        });
+          });
     } catch (err) {
       // console.log(res);
       console.error(err);
