@@ -1,12 +1,10 @@
-
-
-
 .root {
   border: 2px solid $clr-gray-dark;
   border-radius: 45px;
   padding: 14px 22px;
   height: 100%;
   display: flex;
+  cursor: pointer;
 
   background: $clr-black;
 
@@ -22,9 +20,9 @@
   align-items: center;
 }
 .members {
-  [data-role="list"] {
+  [data-role='list'] {
     font-size: 13px;
-  } 
+  }
 
   + .bookIcon {
     margin-left: 14px;
@@ -74,7 +72,7 @@
   justify-content: center;
 }
 .percentage {
-  font: 900 24px/.83 $lato;
+  font: 900 24px/0.83 $lato;
   color: $clr-green;
 }
 .complete {

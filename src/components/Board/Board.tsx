@@ -5,10 +5,7 @@ import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import { selectPopups, taskAddToggle } from 'store/features/popup/slice';
 import { updateItem } from 'store/features/projects/slice';
 import { getTaskByTaskIdResponse } from 'store/services/projects/model';
-import {
-  useUpdateColumnsMutation,
-  useUpdateRowMutation,
-} from 'store/services/projects/totalProjects';
+import { useUpdateColumnsMutation, useUpdateRowMutation } from 'store/services/projects/totalProjects';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import TaskAdd from 'components/@popups/TaskAdd/TaskAdd';
@@ -20,6 +17,7 @@ import PlusIcon from 'ui/SVG/PlusIcon';
 import { KanbanHelper } from 'utils/helpers/KanbanHelper';
 import { IProject, TaskStatus } from 'utils/types/Project';
 import styles from './styles/Board.module.scss';
+
 
 interface BoardProps {
   project: ProjectResponse;
@@ -60,15 +58,15 @@ const Board: React.FC<BoardProps> = ({ project }) => {
         col: colNew?.id,
         updated_by: member_id,
       })
-        .unwrap()
-        .then((res) => {
-          console.log(res);
+      .unwrap()
+      .then((res) => {
           // dispatch(
           //   updateItem({
-          //     project_id: project.project_id,
+          //     project_id: project.project_id!,
           //     task: newItem,
           //   })
           // );
+          console.log(res);
         })
         .catch((err) => {
           console.log(err);
@@ -80,15 +78,15 @@ const Board: React.FC<BoardProps> = ({ project }) => {
         position: newItem.position,
         project_id: project.project_id!,
       })
-        .unwrap()
-        .then((res) => {
-          console.log(res);
+      .unwrap()
+      .then((res) => {
           // dispatch(
           //   updateItem({
-          //     project_id: project.project_id,
+          //     project_id: project.project_id!,
           //     task: newItem,
           //   })
           // );
+          console.log(res);
         })
         .catch((err) => {
           console.log(err);
