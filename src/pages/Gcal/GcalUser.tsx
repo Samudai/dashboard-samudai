@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import axios from 'axios';
 import { changeGcal, changeJwt } from 'store/features/common/slice';
 import store from 'store/store';
+import Loader from "components/Loader/Loader";
 
 function GCal() {
   const [searchParams] = useSearchParams();
@@ -30,15 +31,13 @@ function GCal() {
       })
       .then((res) => {
         console.log(res);
-        localStorage.setItem('github', 'true');
         const localData = localStorage.getItem('signUp');
         let storedData = JSON.parse(localData!);
         const jwt = localStorage.getItem('jwt');
         store.dispatch(changeJwt({ jwt: jwt! }));
         store.dispatch(changeGcal({ gcal: true }));
-        localStorage.setItem('discordId', 'true');
+        localStorage.setItem('google calendar', 'true');
         localStorage.setItem('gcal', 'true');
-        localStorage.setItem('discord', 'true');
         localStorage.setItem('signUp', JSON.stringify(storedData));
         localStorage.setItem('jwt', jwt!);
         window.opener = null;
@@ -49,7 +48,7 @@ function GCal() {
         console.error(err);
       });
   }, [code]);
-  return <div></div>;
+  return <Loader />;
 }
 
 export default GCal;

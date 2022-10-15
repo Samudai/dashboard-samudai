@@ -55,6 +55,7 @@ const ProjectsBoard = () => {
   const dispatch = useTypedDispatch();
 
   const handleTaskAdd = (status: number) => {
+    console.log(project);
     dispatch(taskAddToggle(status));
   };
 
@@ -64,6 +65,7 @@ const ProjectsBoard = () => {
 
   useEffect(() => {
     if (projectSuccess && (taskSuccess || taskError)) {
+      console.log(projectData, taskData);
       dispatch(changeProjectid({ projectid: projectData.data?.project?.project_id! }));
       const val = { ...projectData?.data?.project };
       val.tasks = taskData?.data || [];
@@ -115,7 +117,7 @@ const ProjectsBoard = () => {
                   <Button
                     className={styles.panelNewTask}
                     color="orange"
-                    onClick={() => handleTaskAdd(Number(project?.project_id))}
+                    onClick={() => handleTaskAdd(Number(project?.project_id!))}
                   >
                     <PlusIcon />
                     <span>New Task</span>

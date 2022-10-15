@@ -17,7 +17,7 @@ import TaskDetails from 'components/@popups/TaskDetails/TaskDetails';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import BoardCard from 'components/Board/elements/BoardCard';
 import PlusIcon from 'ui/SVG/PlusIcon';
-import { KanbanHelper } from 'utils/helpers/KanbanHelper';
+import { KanbanHelper, dynamicColumnType } from 'utils/helpers/KanbanHelper';
 import { IProject, TaskStatus } from 'utils/types/Project';
 import styles from './styles/Board.module.scss';
 
@@ -29,9 +29,11 @@ const Board: React.FC<BoardProps> = ({ project }) => {
   // const [project, setProject] = useState<ProjectResponse>(project1);
   const tasks = KanbanHelper.getListItems(project);
   const [detailsId, setDetailsId] = useState(project?.tasks?.[0]?.task_id);
+  const [selectedColumn, setSelectedColumn] = useState<dynamicColumnType | null>(null);
   const [updateColumn, { isLoading: loader1 }] = useUpdateColumnsMutation();
   const [updateRow, { isLoading: loader2 }] = useUpdateRowMutation();
   const taskDetails = usePopup();
+  const taskAddPopUp = usePopup();
   const { taskAdd } = useTypedSelector(selectPopups);
   const dispatch = useTypedDispatch();
   const localdata = localStorage.getItem('signUp');
@@ -129,8 +131,16 @@ const Board: React.FC<BoardProps> = ({ project }) => {
                     >
                       <header className={styles.head}>
                         <h4 className={styles.headTitle}>{col.name}</h4>
-                        <button className={styles.headBtn}>
-                          <span style={{ color: 'white' }}>{col.items?.length}</span>
+                        <button
+                          className={styles.headBtn}
+                          onClick={() => {
+                            console.log(col);
+                            setSelectedColumn(col);
+                            taskAddPopUp.open();
+                          }}
+                        >
+                          {/* <span style={{ color: 'white' }}>{col.items?.length}</span> */}
+                          <PlusIcon />
                         </button>
                       </header>
                       <div className={styles.cards}>
@@ -164,11 +174,12 @@ const Board: React.FC<BoardProps> = ({ project }) => {
           status={KanbanHelper.getListItems(project)}
         />
       </PopupBox>
-      <PopupBox active={taskAdd !== null} onClose={handleTaskAddClose}>
+      <PopupBox active={taskAddPopUp.active} onClose={taskAddPopUp.close}>
         <TaskAdd
-          close={handleTaskAddClose}
+          close={taskAddPopUp.close}
           columns={tasks}
           repos={project.github_repos || []}
+          selectedColumn={selectedColumn!}
         />
       </PopupBox>
     </React.Fragment>

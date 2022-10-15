@@ -8,7 +8,6 @@ import Popup from 'components/@popups/components/Popup/Popup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import ConnectIcon from 'ui/SVG/ConnectIcon';
 import DisconnectIcon from 'ui/SVG/DisconnectIcon';
-import { gcalInit } from 'utils/calendar/googleCal';
 import { gcaldao } from 'utils/gcalUrl';
 import styles from './styles/IntegrationsConnectItem.module.scss';
 

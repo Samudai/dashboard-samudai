@@ -6,7 +6,9 @@ import {
   dashboardIdResponse,
   getBlogResponse,
   getDefaultProviderRequest,
+  getFormRes,
   updateDashBoardRequest,
+  updateFormReq,
 } from './model';
 
 require('dotenv').config();
@@ -76,12 +78,19 @@ export const dashboardApi = createApi({
       }),
       invalidatesTags: ['review'],
     }),
-    getForm: builder.query<any, string>({
+    getForm: builder.query<getFormRes, string>({
       query: (daoId) => `/api/form/deal/get/${daoId}`,
     }),
     createForm: builder.mutation<any, createFormReq>({
       query: (body) => ({
         url: `/api/form/deal/create`,
+        method: 'POST',
+        body,
+      }),
+    }),
+    updateForm: builder.mutation<any, updateFormReq>({
+      query: (body) => ({
+        url: `/api/form/deal/form/update`,
         method: 'POST',
         body,
       }),
@@ -102,4 +111,5 @@ export const {
   useUpdateDashboardMutation,
   useCreateFormMutation,
   useLazyGetFormQuery,
+  useUpdateFormMutation,
 } = dashboardApi;
