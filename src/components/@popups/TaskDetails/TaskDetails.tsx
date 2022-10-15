@@ -74,6 +74,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
     );
     getTaskDeatils();
   }, [task?.task_id]);
+  
   if (!project || !task) {
     return null;
   }

@@ -93,3 +93,32 @@ export interface createFormReq {
     }[];
   };
 }
+export interface updateFormReq {
+  form: {
+    dao_id: string;
+    form_id: string;
+    type: FormEnums.FormType;
+    questions: {
+      question: string;
+      type: FormEnums.QuestionType;
+      select: string[];
+    }[];
+  };
+}
+
+export interface getFormRes {
+  message: string;
+  error?: any;
+  data?: {
+    form: {
+      dao_id: string;
+      form_id: string;
+      type: FormEnums.FormType;
+      questions: {
+        question: string;
+        type: FormEnums.QuestionType;
+        select: string[];
+      }[];
+    };
+  };
+}

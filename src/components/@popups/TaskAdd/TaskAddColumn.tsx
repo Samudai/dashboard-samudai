@@ -262,22 +262,11 @@ const TaskAddColumn: React.FC<ColumnAddProps> = ({ close: onClose, status, id })
     console.log(item);
   };
 
-  const handleRadio = (e: React.FormEvent<HTMLInputElement>) => {
-    const value = e.currentTarget.value;
+  const handleRadio = (value: string) => {
     setType(value);
   };
 
-  const handleRadio1 = (value: string) => {
-    // const value = e.currentTarget.value;
-    setType(value);
-  };
-
-  const handleAddCheck = (e: React.FormEvent<HTMLInputElement>) => {
-    const value = e.currentTarget.value;
-    setAddRemove(value);
-  };
-  const handleAddCheck1 = (value: string) => {
-    // const value = e.currentTarget.value;
+  const handleAddCheck = (value: string) => {
     setAddRemove(value);
   };
 
@@ -302,7 +291,7 @@ const TaskAddColumn: React.FC<ColumnAddProps> = ({ close: onClose, status, id })
           <Radio
             value="before"
             checked={addRemove === 'add' ? true : false}
-            onChange={() => handleAddCheck1('add')}
+            onChange={() => handleAddCheck('add')}
           />
         </div>
         <div style={{ marginRight: '10px' }}>Add</div>
@@ -310,7 +299,7 @@ const TaskAddColumn: React.FC<ColumnAddProps> = ({ close: onClose, status, id })
           <Radio
             value="before"
             checked={addRemove === 'remove' ? true : false}
-            onChange={() => handleAddCheck1('remove')}
+            onChange={() => handleAddCheck('remove')}
           />
         </div>
         <div>Remove</div>
@@ -338,7 +327,7 @@ const TaskAddColumn: React.FC<ColumnAddProps> = ({ close: onClose, status, id })
               <Radio
                 value="before"
                 checked={type === 'before' ? true : false}
-                onChange={() => handleRadio1('before')}
+                onChange={() => handleRadio('before')}
               />
             </div>
             <div style={{ marginRight: '10px' }}>Before</div>
@@ -346,7 +335,7 @@ const TaskAddColumn: React.FC<ColumnAddProps> = ({ close: onClose, status, id })
               <Radio
                 value="before"
                 checked={type === 'after' ? true : false}
-                onChange={() => handleRadio1('after')}
+                onChange={() => handleRadio('after')}
               />
             </div>
             <div>After</div>

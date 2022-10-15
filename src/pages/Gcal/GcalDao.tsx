@@ -5,6 +5,7 @@ import { changeGcal, changeJwt } from 'store/features/common/slice';
 import store from 'store/store';
 import Loader from 'components/Loader/Loader';
 
+
 function GCal() {
   const [searchParams] = useSearchParams();
   const code = searchParams.get('code');
@@ -22,7 +23,6 @@ function GCal() {
     localStorage.setItem('discord', 'true');
     localStorage.setItem('signUp', JSON.stringify(storedData));
     localStorage.setItem('jwt', jwt!);
-    alert();
     axios
       .post(`${process.env.REACT_APP_GATEWAY}api/plugin/gcal/auth`, {
         linkId: localStorage.getItem('daoId')!,
@@ -30,17 +30,14 @@ function GCal() {
         redirectUri: window.location.origin + '/gcaldao',
       })
       .then((res) => {
-        alert();
         console.log(res);
         store.dispatch(changeGcal({ gcal: true }));
-        localStorage.setItem('github', 'true');
         const localData = localStorage.getItem('signUp');
         let storedData = JSON.parse(localData!);
         const jwt = localStorage.getItem('jwt');
         store.dispatch(changeJwt({ jwt: jwt! }));
-        localStorage.setItem('discordId', 'true');
         localStorage.setItem('gcal', 'true');
-        localStorage.setItem('discord', 'true');
+        localStorage.setItem('google calendar', 'true');
         localStorage.setItem('signUp', JSON.stringify(storedData));
         localStorage.setItem('jwt', jwt!);
         window.opener = null;
@@ -50,6 +47,9 @@ function GCal() {
       .catch((err) => {
         alert();
         console.error(err);
+        window.opener = null;
+        window.open('', '_self');
+        window.close();
       });
   }, [code]);
   return <Loader />;

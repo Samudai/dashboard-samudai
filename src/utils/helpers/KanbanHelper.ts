@@ -1,7 +1,7 @@
 import { DropResult } from 'react-beautiful-dnd';
-import { ITask, TaskStatus } from 'utils/types/Project';
 import { ProjectResponse, Task, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
 import { CARD_POSITION_GAP } from 'root/data/config';
+import { ITask, TaskStatus } from 'utils/types/Project';
 
 type ColumnType = {
   id: number;
@@ -50,12 +50,12 @@ export class KanbanHelper {
     return { ...item, status, position };
   }
 
-  static createNewItem() { }
+  static createNewItem() {}
 
   static getListItems(project: ProjectResponse) {
     const columns = KanbanHelper.dynamicColumns(project);
 
-    project?.tasks
+    (project?.tasks || [])
       ?.slice()
       .sort((i1, i2) => i1.position - i2.position)
       .forEach((task) => {

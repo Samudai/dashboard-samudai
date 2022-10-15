@@ -41,6 +41,7 @@ interface TaskAddProps {
   personal?: boolean;
   projectId?: string;
   repos: string[];
+  selectedColumn?: dynamicColumnType;
 }
 
 interface gitHubDropDown {
@@ -60,6 +61,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
   personal,
   projectId,
   repos,
+  selectedColumn,
 }) => {
   const { id } = useParams();
   const [createTask] = useCreateTaskMutation();
@@ -87,7 +89,8 @@ const TaskAdd: React.FC<TaskAddProps> = ({
     }[]
   >([]);
   // const [active, selectActiveProvider] = useState<Provider>({} as Provider);
-  const [col, setCol] = useState(columns[0]);
+  console.log(selectedColumn);
+  const [col, setCol] = useState(selectedColumn || columns[0]);
 
   const handleAddUser = (user: IMember) => {
     setContributors([...contributors, user]);
@@ -192,6 +195,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
   };
 
   const onClickCol = (item: dynamicColumnType) => {
+    console.log(item);
     setCol(item);
     console.log(col);
   };

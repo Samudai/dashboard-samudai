@@ -41,7 +41,26 @@ const CreateForm: React.FC<CreateFormProps> = ({ onClose }) => {
     setData(data.map((item) => (item.id === id ? newData : item)));
   };
 
+  const taostCall = (message: string) => {
+    toast('Failure', 5000, 'Something went wrong', message)();
+  };
+
   const handlePublish = async () => {
+    if (data.length === 0) {
+      taostCall('Please add at least one question');
+      return;
+    }
+    if (data.some((item) => item.question === '')) {
+      taostCall('Please fill all questions');
+      return;
+    }
+    const optionsValid = data.every((item) => item.options.length > 0);
+
+    if (!optionsValid) {
+      taostCall('Please fill all options');
+      return;
+    }
+
     const payload = {
       form: {
         dao_id: activeDAO,

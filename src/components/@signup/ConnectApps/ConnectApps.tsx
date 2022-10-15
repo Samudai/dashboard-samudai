@@ -12,7 +12,6 @@ import {
 import useInput from 'hooks/useInput';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import TextArea from 'ui/@form/TextArea/TextArea';
-import { gcalInit } from 'utils/calendar/googleCal';
 import { gcaldao, gcaluser } from 'utils/gcalUrl';
 import { ConnectList, ControlButton, ModalTitle } from '../elements';
 import { ConnectAppsProps } from '../types';
