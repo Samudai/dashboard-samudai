@@ -35,7 +35,7 @@ const Discussions: React.FC = () => {
 
   useEffect(() => {
     fetchData();
-  }, [activeDao]);
+  }, [daoid]);
 
   console.log('setData:', data);
   return (

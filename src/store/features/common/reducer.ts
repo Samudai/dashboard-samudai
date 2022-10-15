@@ -109,6 +109,12 @@ const reducers = {
   ) => {
     state.userName = payload.userName;
   },
+  changeShowSettings: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ showSettings: boolean }>
+  ) => {
+    state.showSettings = payload.showSettings;
+  },
 };
 
 export default reducers;

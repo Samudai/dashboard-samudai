@@ -111,15 +111,7 @@ const SidebarDao: React.FC = () => {
           })
         );
       });
-    // navigate(replaceParam(window.location.href, 'daoid', activeDAO.id));
     navigate(`/dashboard/1/${activeDAO.id}`);
-    // if (!!daoid) {
-    //   //replace a part of string with another
-    //   console.log(replaceParam(window.location.href, daoid, activeDAO.id));
-    // navigate(replaceParam(window.location.href, daoid, activeDAO.id));
-    // } else {
-    //   navigate(`/dashboard/1/${activeDAO.id}`);
-    // }
   }, [activeDAO.id, dispatch, member_id]);
 
   const handleToggleSelect = () => {
@@ -185,7 +177,7 @@ const SidebarDao: React.FC = () => {
             key={dao.id}
             onClick={() => handleChangeDao(dao)}
           >
-            <div className="sidebar-dao__btn-icon">
+            <div className="sidebar-dao__btn-icon" style={{ marginLeft: '12px' }}>
               {!!dao.profilePicture ? (
                 <img src={dao.profilePicture} alt="" />
               ) : (

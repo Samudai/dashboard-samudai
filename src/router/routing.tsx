@@ -25,11 +25,21 @@ const Routing = () => {
   const { checkAuth } = useLogin();
   const web3Modal = new Web3Modal({ cacheProvider: true });
   const url = window.location.href.replace(window.location.origin, '');
-
   useEffect(() => {
+    const url = window.location.href.replace(window.location.origin, '');
+
     const check = async () => {
       if (!!web3Modal.cachedProvider) {
-        navigate('/check');
+        window.location.pathname !==
+        ('/gcaluser' ||
+          '/gcaldao' ||
+          '/githubuser' ||
+          '/githuborg' ||
+          '/notion' ||
+          '/discordtemp' ||
+          '/botstemp')
+          ? navigate(url)
+          : navigate('/check');
       } else {
         navigate(url);
       }

@@ -1,19 +1,19 @@
 import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
+import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
-import { IProject } from 'utils/types/Project';
+import { getProjectByMemberIdQRequest } from 'store/services/projects/model';
+import usePopup from 'hooks/usePopup';
+import ProjectCreate from 'components/@popups/ProjectCreate/ProjectCreate';
+import ProjectImport from 'components/@popups/ProjectImport/ProjectImport';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import { ProjectCard } from 'components/project';
 import Button from 'ui/@buttons/Button/Button';
 import LayoutGridIcon from 'ui/SVG/LayoutGridIcon';
 import LayoutRowIcon from 'ui/SVG/LayoutRowIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
+import { IProject } from 'utils/types/Project';
 import styles from '../styles/Projects.module.scss';
-import usePopup from 'hooks/usePopup';
-import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import ProjectImport from 'components/@popups/ProjectImport/ProjectImport';
-import ProjectCreate from 'components/@popups/ProjectCreate/ProjectCreate';
-import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
-import { getProjectByMemberIdQRequest } from 'store/services/projects/model';
 
 enum LayoutType {
   BLOCKS,

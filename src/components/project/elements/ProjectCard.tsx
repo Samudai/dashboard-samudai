@@ -4,6 +4,7 @@ import { ProjectEnums, ProjectResponse } from '@samudai_xyz/gateway-consumer-typ
 import clsx from 'clsx';
 import { members as contributors } from 'root/members';
 import { changeProjectid } from 'store/features/common/slice';
+import { changeShowSettings } from 'store/features/common/slice';
 import { useTypedDispatch } from 'hooks/useStore';
 import ProgressLine from 'ui/Progress/Progress';
 import BookIcon from 'ui/SVG/BookIcon';
@@ -78,7 +79,11 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                 </div>
                 {/* <div>Department: {project.department}</div> */}
                 <button className={styles.btn}>
-                  <PenIcon />
+                  <PenIcon
+                    onClick={() => {
+                      dispatch(changeShowSettings({ showSettings: true }));
+                    }}
+                  />
                 </button>
               </div>
             )}
@@ -125,8 +130,15 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
             <div className={styles.left} data-role="left">
               <BookIcon className={styles.headerIcon} />
               <TextOverflow className={styles.headerName}>{project.title}</TextOverflow>
+              <p className={styles.infoValue} style={{ marginLeft: '10px' }}>
+                <span>{project?.task_count}</span>
+              </p>
               <button className={styles.btn}>
-                <PenIcon />
+                <PenIcon
+                  onClick={() => {
+                    dispatch(changeShowSettings({ showSettings: true }));
+                  }}
+                />
               </button>
             </div>
             <div className={styles.center} data-role="center">
