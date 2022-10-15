@@ -24,8 +24,8 @@ export class SkillHelper {
     return null;
   }
 
-  static create(name: string) {
-    let skill = SkillHelper.find(name);
+  static create(name: string, find?: boolean) {
+    let skill = find === false ? null : SkillHelper.find(name);
 
     return skill || ({
       id: uuid(),

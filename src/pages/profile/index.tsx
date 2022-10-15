@@ -1,22 +1,25 @@
 import { Suspense, useEffect, useState } from 'react';
 import clsx from 'clsx';
 import ContributorLayout from 'root/layouts/ContributorLayout/ContributorLayout';
+import { editProfileToggle, selectPopups } from 'store/features/popup/slice';
 import { getMemberByIdResponse } from 'store/services/userProfile/model';
 import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
 import usePopup from 'hooks/usePopup';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import ClanSetup from 'components/@pages/profile/popups/ClanSetup';
+import EditProfile from 'components/@pages/profile/popups/EditProfile';
 import ProfileClans from 'components/@pages/profile/subpages/Clans';
 import ProfileIndex from 'components/@pages/profile/subpages/Profile';
 import ProfileProjects from 'components/@pages/profile/subpages/Projects';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Header from 'components/Header/Header';
+import Loader from 'components/Loader/Loader';
 import { ProjectCreator } from 'components/project';
 import Button from 'ui/@buttons/Button/Button';
 import PenIcon from 'ui/SVG/PenIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
 import styles from 'styles/pages/profile.module.scss';
-import Loader from 'components/Loader/Loader';
 
 // import styles from './Profile.module.scss';
 
@@ -27,10 +30,14 @@ const Tabs = {
 };
 
 const Profile = () => {
-  const [fetchUserProfile, {isLoading}] = useGetMemberByIdMutation();
+  const [fetchUserProfile, { isLoading }] = useGetMemberByIdMutation();
+  const { isEditProfile } = useTypedSelector(selectPopups);
+  const [tabActive, setTabActive] = useState<string>(Tabs.Profile);
   const [userData, setUserData] = useState<getMemberByIdResponse>(
     {} as getMemberByIdResponse
   );
+  const dispatch = useTypedDispatch();
+  const clanPopup = usePopup();
 
   useEffect(() => {
     const localData = localStorage.getItem('signUp');
@@ -54,15 +61,20 @@ const Profile = () => {
     }
   }, []);
 
-  const clanPopup = usePopup();
-  const [tabActive, setTabActive] = useState<string>(Tabs.Profile);
-
   const isProfile = tabActive === Tabs.Profile;
+  
+  const handleEditOpen = () => {
+    dispatch(editProfileToggle(true));
+  }
 
-  return (
-    isLoading? 
-      <Loader /> 
-    :
+
+  const handleCloseEdit = () => {
+    dispatch(editProfileToggle(false));
+  };
+
+  return isLoading ? (
+    <Loader />
+  ) : (
     <ContributorLayout
       className={isProfile && styles.withSidebar}
       hideSidebar={isProfile}
@@ -82,7 +94,7 @@ const Profile = () => {
             ))}
           </TabNavigation>
           {tabActive === Tabs.Profile && (
-            <Button color="green">
+            <Button color="green" onClick={handleEditOpen}>
               <PenIcon />
               <span>Edit Profile</span>
             </Button>
@@ -101,6 +113,9 @@ const Profile = () => {
       </div>
       <PopupBox active={clanPopup.active} onClose={clanPopup.close}>
         <ClanSetup onClose={clanPopup.close} />
+      </PopupBox>
+      <PopupBox active={isEditProfile} onClose={handleCloseEdit}>
+        <EditProfile onClose={handleCloseEdit} />
       </PopupBox>
     </ContributorLayout>
   );

@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react';
-import UserControls from './elements/UserControls';
-import UserExtra from './elements/UserExtra';
-import UserInfo from './elements/UserInfo';
-import UserSettings from './elements/UserSettings';
+import UserControls from './UserControls';
+import UserInfo from './UserInfo';
+import UserSettings from './UserSettings';
 import { changeProfilePicture } from 'store/features/common/slice';
 import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
 import { getMemberByIdResponse } from 'store/services/userProfile/model';
 import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch } from 'hooks/useStore';
-import './styles/UserProfile.scss';
+import styles from './styles/UserProfile.module.scss';
+import UserStat from './UserStat';
 
 const UserProfile: React.FC = () => {
   const [fetchUserProfile] = useGetMemberByIdMutation();
@@ -63,23 +63,26 @@ const UserProfile: React.FC = () => {
   }, []);
 
   return (
-    <div className="user-profile">
-      <div className="user-profile__wrapper">
-        <div className="user-profile__info">
+    <div className={styles.root} data-role="user-profile">
+      <div className={styles.wrapper}>
+        <div className={styles.info}>
           <UserInfo userData={userData} />
         </div>
-        <div className="user-profile__controls">
+        <div className={styles.controls}>
           <UserControls call feed />
         </div>
-        <div style={{ color: 'white' }}>
+        <div className={styles.stat}>
+          <UserStat />
+        </div>
+        {/* <div style={{ color: 'white' }}>
           <div>Connections {'0'}</div>
           <div>Clans {'0'}</div>
           <div>DAO {totalDaos}</div>
-        </div>
-        <div className="user-profile__extra">
+        </div> */}
+        {/* <div className="user-profile__extra">
           <UserExtra userData={userData} />
-        </div>
-        <div className="user-profile__settings">
+        </div> */}
+        <div className={styles.settings}>
           <UserSettings />
         </div>
       </div>

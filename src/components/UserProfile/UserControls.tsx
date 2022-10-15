@@ -1,7 +1,7 @@
 import React, { memo } from 'react';
 import LinkIcon from 'ui/SVG/LinkIcon';
 import PersonAddIcon from 'ui/SVG/PersonAddIcon';
-import '../styles/UserControls.scss';
+import styles from './styles/UserControls.module.scss';
 
 interface UserInfoProps {
   call?: boolean;
@@ -10,9 +10,9 @@ interface UserInfoProps {
 
 const UserControls: React.FC<UserInfoProps> = memo(({ call, feed }) => {
   return (
-    <div className="user-controls">
+    <div className={styles.root}>
       {call && (
-        <button className="user-controls__btn user-controls__btn_call">
+        <button className={`${styles.btn} ${styles.btnCall}`}>
           <PersonAddIcon />
           <span>Connect</span>
         </button>
@@ -21,7 +21,7 @@ const UserControls: React.FC<UserInfoProps> = memo(({ call, feed }) => {
         <a
           href="/#"
           target="_blank"
-          className="user-controls__btn user-controls__btn_feed"
+          className={`${styles.btn} ${styles.btnFeed}`}
         >
           <LinkIcon />
           <span>Go to feed</span>
