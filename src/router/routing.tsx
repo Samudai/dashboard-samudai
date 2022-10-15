@@ -34,7 +34,7 @@ const Routing = () => {
         navigate(url);
       }
     };
-    check();
+    // check();
   }, []);
 
   useEffect(() => {

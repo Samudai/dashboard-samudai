@@ -1,13 +1,13 @@
 
 
 
-.user-controls {
+.root {
   display: flex;
   flex-direction: column;
   align-items: center;
   width: 100%;
 }
-.user-controls__btn {
+.btn {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -26,7 +26,7 @@
     font: 600 14px/1.43 $lato;
   }
 
-  + .user-controls__btn {
+  + .btn {
     margin-top: 18px;
   }
 
@@ -34,11 +34,11 @@
     filter: brightness(0.9);
   }
 }
-.user-controls__btn_call {
+.btnCall {
   background: $clr-green;
   svg {
     width: 20px;
-    .svg-stroke {
+    [data-stroke] {
       stroke: #242635;
     }
   }
@@ -46,9 +46,9 @@
     color: #242635;
   }
 }
-.user-controls__btn_feed {
+.btnFeed {
   background: $clr-black;
-  svg .svg-stroke {
+  svg [data-stroke] {
     stroke: $clr-green;
   }
   span {

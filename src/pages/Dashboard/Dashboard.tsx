@@ -19,7 +19,6 @@ import {
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import AdminWidget from 'components/@pages/dashboard/elements/AdminWidget';
 import Header from 'components/Header/Header';
-import NotificationsExample from 'components/NotificationsExample';
 import Button from 'ui/@buttons/Button/Button';
 import CommandIcon from 'ui/SVG/CommandIcon';
 import ChartIcons from 'ui/SVG/chart';
