@@ -1,15 +1,14 @@
-
-
-
 .root {
   height: auto;
 
   &.rootBlock .wrapper {
+    cursor: pointer;
     padding: 22px 19px 30px;
     border-radius: 25px;
     flex-direction: column;
   }
   &.rootRow .wrapper {
+    cursor: pointer;
     padding: 26px 22px;
     padding-right: 32px;
     border-radius: 17px;
@@ -55,7 +54,7 @@
 .lock {
   width: 24px;
   flex-shrink: 0;
-  
+
   :global(.svg-stroke) {
     stroke: $clr-orange;
   }
@@ -187,7 +186,7 @@
 .rowInfoPrivate {
   .rowInfoItemDepartment {
     margin-left: auto;
-  }  
+  }
 }
 .rowInfoItem {
   padding-left: 15px;
@@ -219,11 +218,11 @@
   max-width: 100%;
   width: 100%;
   margin-left: 12px;
-  [data-role="progress-line"] {
+  [data-role='progress-line'] {
     background: $clr-green;
   }
 }
-.right { 
+.right {
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -247,7 +246,7 @@
 }
 .rowStatsItemActive {
   &::after {
-    content: "";
+    content: '';
     display: block;
     width: 8px;
     height: 8px;

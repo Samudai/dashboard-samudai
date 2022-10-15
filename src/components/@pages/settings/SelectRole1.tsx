@@ -8,6 +8,7 @@ import { FormDataType } from 'pages/settings/access-managment';
 import Highlighter from 'ui/Highlighter/Highlighter';
 import { JobRole } from 'utils/types/Jobs';
 import styles from './styles/SelectRole.module.scss';
+import Loader from 'components/Loader/Loader';
 
 // const roles = Object.values(JobRole);
 
@@ -20,26 +21,36 @@ interface SelectRoleProps {
 
 const SelectRole: React.FC<SelectRoleProps> = ({ roles, setFormData, id, formData }) => {
   const [search, setSearch] = useState('');
-  const [list, setList] = useState<roles[]>([] as roles[]);
-  const [options, setOptions] = useState<any>([]);
+  const [list, setList] = useState<roles[]>(roles);
+  const [defaultOptions, setDefaultOptions] = useState<any>([]);
+  const [load, setLoad] = useState(false);
 
   useEffect(() => {
-    roles.forEach((val) => {
+    const accessArray: any[] = [];
+    console.log(formData)
+    roles?.forEach((val) => {
       if (formData[id].roles.includes(val.role_id)) {
-        console.log(val);
-        setOptions((prev: any) => [...prev, { label: val.role_id, value: val.name }]);
+        accessArray.push({
+          label: val.role_id,
+          value: val.name,
+        });
       }
     });
-    console.log(options);
-  }, [id, roles, formData]);
+    setDefaultOptions(accessArray);
+    console.log(defaultOptions);
+  }, [formData, id, list, roles]);
+
+  useEffect(() => {
+    setLoad(true)
+  }, [defaultOptions])
 
   const searchDelay = useDelayedSearch((value: string) => {
     const search = value.toLowerCase().trim();
     if (search !== '') {
       const v = roles.filter((r) => r.name.trim().toLowerCase().includes(search));
-      setOptions(v);
+      setList(v);
     } else {
-      // setO(options);
+      setList(roles);
     }
   }, 0);
 
@@ -57,37 +68,37 @@ const SelectRole: React.FC<SelectRoleProps> = ({ roles, setFormData, id, formDat
     }));
   };
 
-  // const defaultOptions = formData[id].roles.map((r) =>
-  //   list.find((val) => val.role_id === r)
-  // );
-  // console.log('list', list);
-  // console.log('formData[id].roles', formData[id].roles);
-
   return (
     <div className={styles.root}>
       <h3 className={styles.suptitle}>Roles</h3>
-      <Select
-        classNamePrefix="rs"
-        isClearable={true}
-        inputValue={search}
-        isMulti
-        onChange={handleChange}
-        onInputChange={handleSearch}
-        options={options}
-        styles={{
-          ...selectStyles,
-          input: (base, state) => ({
-            ...selectStyles.input?.(base, state),
-            color: colors.white,
-          }),
-        }}
-        placeholder="select roles"
-        formatOptionLabel={(data: { value: string }) => (
-          <div className={styles.label}>
-            <Highlighter search={search} text={data?.value} />
-          </div>
-        )}
-      />
+        <Select
+          value={defaultOptions}
+          classNamePrefix="rs"
+          isClearable={true}
+          inputValue={search}
+          isMulti
+          onChange={handleChange}
+          onInputChange={handleSearch}
+          options={list.map((value) => {
+            return {
+              value: value.name,
+              label: value.role_id,
+            };
+          })}
+          styles={{
+            ...selectStyles,
+            input: (base, state) => ({
+              ...selectStyles.input?.(base, state),
+              color: colors.white,
+            }),
+          }}
+          placeholder="Select Roles"
+          formatOptionLabel={(data: { value: string }) => (
+            <div className={styles.label}>
+              <Highlighter search={search} text={data?.value} />
+            </div>
+          )}
+        />
     </div>
   );
 };

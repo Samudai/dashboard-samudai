@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types/payment/types';
 import {
   selectAccount,
@@ -21,12 +21,14 @@ import PaymentsProviders from 'components/@pages/payments/PaymentsProviders';
 import PaymentsWallets from 'components/@pages/payments/PaymentsWallets';
 import 'components/@pages/payments/styles/PaymentsSelect.scss';
 import Header from 'components/Header/Header';
+import Loader from 'components/Loader/Loader';
 import 'styles/pages/payments.scss';
 
 const Payments: React.FC = (props) => {
   const activeDao = useTypedSelector(selectActiveDao);
+  const { daoid } = useParams();
   const dispatch = useTypedDispatch();
-  const { data, isSuccess, refetch } = useGetProviderQuery(activeDao);
+  const { data, isSuccess, refetch } = useGetProviderQuery(daoid!);
   const { data: chainList, isSuccess: isChainListSuccess } = useGetChainListQuery();
   const fetchProviderAndWallets = useCallback(() => {
     const wallets: Provider[] = [];
@@ -51,7 +53,7 @@ const Payments: React.FC = (props) => {
   useEffect(() => {
     refetch();
     fetchProviderAndWallets();
-  }, [activeDao, fetchProviderAndWallets]);
+  }, [daoid, fetchProviderAndWallets]);
 
   return (
     <div className="page-payments">

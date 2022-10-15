@@ -10,9 +10,9 @@ import {
   useGetPersonalTasksQuery,
   useGetProjectByIdQuery,
   useGetProjectByLinkIdQuery,
-  useGetProjectByMemberIdMutation,
   useGetTasksByProjectIdQuery,
 } from 'store/services/projects/totalProjects';
+import { useGetProjectByMemberIdMutation } from 'store/services/userProfile/userProfile';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import LastActiveProject from 'components/@pages/profile/elements/LastActiveProject';
@@ -30,6 +30,7 @@ import GridCalendarIcon from 'ui/SVG/GridCalendarIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import { KanbanHelper, dynamicColumnType } from 'utils/helpers/KanbanHelper';
 import styles from '../styles/Projects.module.scss';
+import Loader from 'components/Loader/Loader';
 
 type viewType = {
   type: 'kanban' | 'calendar';
@@ -157,7 +158,7 @@ const Projects: React.FC = () => {
   const project = data[0];
 
   if (!project) {
-    return <h1>Loading...</h1>;
+    return <Loader />;
   }
 
   return (
@@ -245,6 +246,7 @@ const Projects: React.FC = () => {
           columns={task}
           personal={true}
           projectId={project1?.project_id! as string}
+          repos={project1?.github_repos || []}
         />
       </PopupBox>
     </React.Fragment>

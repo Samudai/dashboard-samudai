@@ -1,6 +1,6 @@
 import styles from './Loader.module.scss';
 
-interface LoaderProps {}
+interface LoaderProps { }
 
 const Loader: React.FC<LoaderProps> = (props) => {
   return (
@@ -39,7 +39,7 @@ const Loader: React.FC<LoaderProps> = (props) => {
             </linearGradient>
           </defs>
         </svg>
-        <p className={styles.text}>Loading...</p>
+        {/* <p className={styles.text}>Loading...</p> */}
       </div>
     </div>
   );

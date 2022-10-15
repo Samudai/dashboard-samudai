@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import SettingsLayout from 'root/layouts/settings/settings.layout';
-import { selectActiveDao, selectGcal } from 'store/features/common/slice';
+import { selectActiveDao, selectGcal, selectNotion } from 'store/features/common/slice';
 import { useLazyGetConnectedQuery } from 'store/services/Settings/settings';
 import { useTypedSelector } from 'hooks/useStore';
 import GcalIntegration from 'components/@pages/settings/GcalIntegration';
 import IntegrationsConnectItem from 'components/@pages/settings/IntegrationsConnectItem';
-import ConnectSnapchat from 'components/@pages/settings/connects/ConnectSnapchat';
+import ConnectSnapshot from 'components/@pages/settings/connects/ConnectSnapshot';
 import ConnectTwitter from 'components/@pages/settings/connects/ConnectTwitter';
 import styles from 'styles/pages/integrations.module.scss';
+import Loader from 'components/Loader/Loader';
 
 interface IntegrationsProps {}
 
@@ -67,10 +69,13 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
   });
 
   const activeDao = useTypedSelector(selectActiveDao);
-  const [getConnections] = useLazyGetConnectedQuery();
+  const { daoid } = useParams();
+  const [notionConnected, setNotionConnected] = useState(false);
+  const [getConnections, { isLoading }] = useLazyGetConnectedQuery();
   const gcalConnected = useTypedSelector(selectGcal);
+
   useEffect(() => {
-    getConnections(activeDao)
+    getConnections(daoid!)
       .unwrap()
       .then((res) => {
         res?.data?.forEach((item) => {
@@ -136,50 +141,71 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
       .catch(() => {
         console.log('error');
       });
-  }, [activeDao]);
+  }, [daoid]);
+
+  useEffect(() => {
+    function checkUserData() {
+      const connectedApp = 'notion';
+      const localData = localStorage.getItem(connectedApp);
+      if (!!localData) {
+        setNotionConnected(localData === 'true');
+      }
+    }
+    window.addEventListener('storage', checkUserData);
+    return () => {
+      window.removeEventListener('storage', checkUserData);
+    };
+  }, []);
 
   return (
     <SettingsLayout>
-      <ul className={styles.list}>
-        <IntegrationsConnectItem
-          name="Discord"
-          icon="/img/socials/discord.svg"
-          isConnected={list.discord.connected}
-          value={list.discord.value}
-        />
-        <IntegrationsConnectItem
-          name="Gnosis"
-          icon="/img/providers/gnosis.svg"
-          isConnected={list.gnosis.connected}
-          value={list.discord.value}
-        />
-        <IntegrationsConnectItem
-          name="Snapshot"
-          icon={require('components/@signup/icons/Snapshot.jpeg')}
-          contentModal={<ConnectSnapchat />}
-          isConnected={list.snapshot.connected}
-          value={list.snapshot.value}
-        />
-        <GcalIntegration
-          name="Google Calendar"
-          icon="/img/socials/google-calendar.svg"
-          isConnected={list.gcal.connected || gcalConnected}
-          value={list.gcal.value}
-        />
-        <IntegrationsConnectItem
-          name="Notion"
-          icon="/img/socials/notion.svg"
-          isConnected={list.notion.connected}
-          value={list.notion.value}
-        />
-        <IntegrationsConnectItem
-          name="Twitter"
-          icon="/img/socials/twitter.svg"
-          contentModal={<ConnectTwitter />}
-          isConnected={list.twitter.connected}
-          value={list.twitter.value}
-        />
-      </ul>
+      {
+        isLoading ? (
+          <Loader />
+        )
+          : (
+            <ul className={styles.list}>
+              <IntegrationsConnectItem
+                name="Discord"
+                icon="/img/socials/discord.svg"
+                isConnected
+                value={list.discord.value}
+              />
+              <IntegrationsConnectItem
+                name="Gnosis"
+                icon="/img/providers/gnosis.svg"
+                isConnected={list.gnosis.connected}
+                value={list.discord.value}
+              />
+              <IntegrationsConnectItem
+                name="Snapshot"
+                icon={require('components/@signup/icons/Snapshot.jpeg')}
+                contentModal={<ConnectSnapshot />}
+                isConnected={list.snapshot.connected}
+                value={list.snapshot.value}
+              />
+              <GcalIntegration
+                name="Google Calendar"
+                icon="/img/socials/google-calendar.svg"
+                isConnected={list.gcal.connected || gcalConnected}
+                value={list.gcal.value}
+              />
+              <IntegrationsConnectItem
+                name="Notion"
+                icon="/img/socials/notion.svg"
+                isConnected={list.notion.connected || notionConnected}
+                value={list.notion.value}
+              />
+              <IntegrationsConnectItem
+                name="Twitter"
+                icon="/img/socials/twitter.svg"
+                contentModal={<ConnectTwitter />}
+                isConnected={list.twitter.connected}
+                value={list.twitter.value}
+              />
+            </ul>
+          )
+      }
     </SettingsLayout>
   );
 };

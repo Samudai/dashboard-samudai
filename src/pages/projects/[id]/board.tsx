@@ -2,10 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { NavLink, useParams } from 'react-router-dom';
 import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
+import { members } from 'root/members';
 import { mockup_users } from 'root/mockup/users';
 import routes from 'root/router/routes';
 import { replaceParam } from 'root/router/utils';
-import { selectActiveDao } from 'store/features/common/slice';
+import { changeProjectid, selectActiveDao } from 'store/features/common/slice';
 import { selectPopups, taskAddToggle } from 'store/features/popup/slice';
 import { selectProjectById } from 'store/features/projects/slice';
 import {
@@ -18,6 +19,8 @@ import TaskAddColumn from 'components/@popups/TaskAdd/TaskAddColumn';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Board from 'components/Board/Board';
 import Header from 'components/Header/Header';
+// import './ProjectsBoard.scss';
+import Loader from 'components/Loader/Loader';
 import ProjectAttachments from 'components/project/ProjectAttachments';
 import ProjectSettings from 'components/project/ProjectSettings';
 import Button from 'ui/@buttons/Button/Button';
@@ -30,25 +33,30 @@ import SettingsIcon from 'ui/SVG/Settings';
 import { KanbanHelper } from 'utils/helpers/KanbanHelper';
 import styles from 'styles/pages/projects-board.module.scss';
 
-// import './ProjectsBoard.scss';
-
 const ProjectsBoard = () => {
-  const { id } = useParams();
+  const { id, daoid } = useParams();
   const newColumn = usePopup();
   const settingsPopup = usePopup();
   const attachmentsPopup = usePopup();
+  const [newTask, setNewTask] = useState(false);
   const [project, setProject] = useState<ProjectResponse | null>(null);
-  const { data: projectData, isSuccess: projectSuccess } = useGetProjectByIdQuery(id!);
+  const {
+    data: projectData,
+    isSuccess: projectSuccess,
+    isFetching: loader1,
+  } = useGetProjectByIdQuery(id!);
   const {
     data: taskData,
     isSuccess: taskSuccess,
     isError: taskError,
+    isFetching: loader2,
   } = useGetTasksByProjectIdQuery(id!);
   const activeDAO = useTypedSelector(selectActiveDao);
   const { taskAdd } = useTypedSelector(selectPopups);
   const dispatch = useTypedDispatch();
 
   const handleTaskAdd = (status: number) => {
+    console.log(project);
     dispatch(taskAddToggle(status));
   };
 
@@ -58,106 +66,119 @@ const ProjectsBoard = () => {
 
   useEffect(() => {
     if (projectSuccess && (taskSuccess || taskError)) {
+      console.log(projectData, taskData);
+      dispatch(changeProjectid({ projectid: projectData.data?.project?.project_id! }));
       const val = { ...projectData?.data?.project };
       val.tasks = taskData?.data || [];
       console.log(projectData, taskData);
       setProject(val);
     }
-    console.log('Dao Changed to', activeDAO);
-  }, [activeDAO, projectData, taskData]);
+    console.log('Dao Changed to', daoid);
+  }, [daoid, projectData, taskData]);
 
   return (
     <div className={styles.root}>
-      <Header title="DAO Projects 👋" />
-      <div className={styles.content}>
-        <div className={clsx('container', styles.container)}>
-          <RouteHeader className={styles.header} title={project?.title || ''}>
-            <div className={styles.headerIcon}>
-              <img src={'/img/icons/moon.png'} alt="icon" />
-            </div>
-            <NavLink to="/projects" className={styles.back}>
-              <div className={styles.backIcon}>
-                <ArrowLeftIcon />
+      {loader1 ? (
+        <Loader />
+      ) : (
+        <>
+          <Header title={project?.title} />
+          <div className={styles.content}>
+            <div className={clsx('container', styles.container)}>
+              <RouteHeader className={styles.header} title={project?.title || ''}>
+                <div className={styles.headerIcon}>
+                  <img src={'/img/icons/moon.png'} alt="icon" />
+                </div>
+                <NavLink to={`/projects/${daoid}`} className={styles.back}>
+                  <div className={styles.backIcon}>
+                    <ArrowLeftIcon />
+                  </div>
+                  <span className={styles.backTitle}>Back to Project</span>
+                </NavLink>
+                <div className={styles.panel}>
+                  <p className={styles.panelTitle}>Team Members</p>
+                  <Members
+                    users={members.map((u) => ({
+                      member_id: u.member_id,
+                      username: u.username,
+                      profile_picture: u.profile_picture || '',
+                    }))}
+                    className={styles.panelMembers}
+                    hideMore
+                  />
+                  <button className={styles.panelAddMember}>
+                    <PlusIcon />
+                  </button>
+                  <button className={styles.panelBtn} onClick={attachmentsPopup.open}>
+                    <AttachmentIcon />
+                  </button>
+                  <button className={styles.panelBtn} onClick={settingsPopup.open}>
+                    <SettingsIcon />
+                  </button>
+                  <Button
+                    className={styles.panelNewTask}
+                    color="orange"
+                    onClick={() => 
+                      setNewTask(true)
+                      // handleTaskAdd(Number(project?.project_id!))
+                    }
+                  >
+                    <PlusIcon />
+                    <span>New Task</span>
+                  </Button>
+                </div>
+              </RouteHeader>
+              <div className={styles.underHeader}>
+                <div className={styles.urls}>
+                  <span className={styles.urlsCurrent}>Project</span>
+                  <span className={styles.urlsCurrent}>{project?.title}</span>
+                  <span className={styles.urlsCurrent}>Tasks</span>
+                </div>
+                <div className="page-pb__controls">
+                  <Button
+                    className="page-pb__header-btn"
+                    color="green"
+                    onClick={newColumn.open}
+                  >
+                    <PlusIcon />
+                    <span>Add/Remove Column</span>
+                  </Button>
+                  {/* <Button
+                    className="page-pb__header-btn"
+                    color="orange"
+                    onClick={() =>
+                      window.open(
+                        'https://github.com/apps/samudai-dev/installations/new?state=test'
+                      )
+                    }
+                  >
+                    <PlusIcon />
+                    <span>GitHub</span>
+                  </Button> */}
+                </div>
               </div>
-              <span className={styles.backTitle}>Back to Project</span>
-            </NavLink>
-            <div className={styles.panel}>
-              <p className={styles.panelTitle}>Team Members</p>
-              <Members
-                users={mockup_users.map((u) => ({
-                  member_id: u.id,
-                  username: u.fullname,
-                  profile_picture: u.avatar,
-                }))}
-                className={styles.panelMembers}
-                hideMore
+              <div className={styles.body}>{project && <Board project={project} newTask={newTask}/>}</div>
+            </div>
+            <PopupBox active={newColumn.active} onClose={newColumn.close}>
+              <TaskAddColumn
+                close={newColumn.close}
+                columns={project ? project?.columns : []}
+                status={KanbanHelper.getListItems(project!)}
+                id={project?.project_id!}
               />
-              <button className={styles.panelAddMember}>
-                <PlusIcon />
-              </button>
-              <button className={styles.panelBtn} onClick={attachmentsPopup.open}>
-                <AttachmentIcon />
-              </button>
-              <button className={styles.panelBtn} onClick={settingsPopup.open}>
-                <SettingsIcon />
-              </button>
-              <Button
-                className={styles.panelNewTask}
-                color="orange"
-                onClick={() => handleTaskAdd(Number(project?.project_id))}
-              >
-                <PlusIcon />
-                <span>New Task</span>
-              </Button>
-            </div>
-          </RouteHeader>
-          <div className={styles.underHeader}>
-            <div className={styles.urls}>
-              <span className={styles.urlsCurrent}>Project</span>
-              <span className={styles.urlsCurrent}>{project?.title}</span>
-              <span className={styles.urlsCurrent}>Tasks</span>
-            </div>
-            {/* <div className="page-pb__controls">
-              <Button
-                className="page-pb__header-btn"
-                color="green"
-                onClick={newColumn.open}
-              >
-                <PlusIcon />
-                <span>Add New Column</span>
-              </Button>
-              <Button
-                className="page-pb__header-btn"
-                color="orange"
-                onClick={() =>
-                  window.open(
-                    'https://github.com/apps/samudai-dev/installations/new?state=test'
-                  )
-                }
-              >
-                <PlusIcon />
-                <span>GitHub</span>
-              </Button> */}
+            </PopupBox>
+            {/* <PopupBox active={taskAdd !== null} onClose={handleTaskAddClose}>
+            <TaskAdd close={handleTaskAddClose}/>
+          </PopupBox> */}
+            <PopupBox active={settingsPopup.active} onClose={settingsPopup.close}>
+              <ProjectSettings onClose={settingsPopup.close} project={project!} />
+            </PopupBox>
+            <PopupBox active={attachmentsPopup.active} onClose={attachmentsPopup.close}>
+              <ProjectAttachments onClose={attachmentsPopup.close} />
+            </PopupBox>
           </div>
-        </div>
-        <div className={styles.body}>{project && <Board project={project} />}</div>
-      </div>
-      <PopupBox active={newColumn.active} onClose={newColumn.close}>
-        <TaskAddColumn
-          close={newColumn.close}
-          status={KanbanHelper.getListItems(project!)}
-          id={project?.project_id!}
-        />
-      </PopupBox>
-      {/* <PopupBox active={taskAdd !== null} onClose={handleTaskAddClose}>
-        <TaskAdd close={handleTaskAddClose}/>
-      </PopupBox> */}
-      <PopupBox active={settingsPopup.active} onClose={settingsPopup.close}>
-        <ProjectSettings onClose={settingsPopup.close} project={project!} />
-      </PopupBox>
-      <PopupBox active={attachmentsPopup.active} onClose={attachmentsPopup.close}>
-        <ProjectAttachments onClose={attachmentsPopup.close} />
-      </PopupBox>
+        </>
+      )}
     </div>
   );
 };

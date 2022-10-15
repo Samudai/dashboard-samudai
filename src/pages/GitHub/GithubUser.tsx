@@ -4,6 +4,7 @@ import { changeJwt } from 'store/features/common/slice';
 import { useGithubUserMutation } from 'store/services/Login/login';
 import store from 'store/store';
 
+
 const GithubUser = () => {
   const [searchParams] = useSearchParams();
   const code = searchParams.get('code');
@@ -34,6 +35,9 @@ const GithubUser = () => {
       })
       .catch((err) => {
         console.error(err);
+        window.opener = null;
+        window.open('', '_self');
+        window.close();
       });
   }, []);
   return <div></div>;

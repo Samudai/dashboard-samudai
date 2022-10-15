@@ -1,4 +1,4 @@
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink, useLocation, useParams } from 'react-router-dom';
 import clsx from 'clsx';
 import Header from 'components/Header/Header';
 import styles from './settings.layout.module.scss';
@@ -8,15 +8,15 @@ interface SettingsLayoutProps {
   children?: React.ReactNode;
 }
 
-const Pages = {
-  'Profile': '/settings',
-  'Access Managment': '/settings/access-managment',
-  'Token Gating': '/settings/token-gating',
-  'Payments': '/payments',
-  'Integrations': '/settings/integrations',
-};
-
 const SettingsLayout: React.FC<SettingsLayoutProps> = ({ children, className }) => {
+  const { daoid } = useParams();
+  const Pages = {
+    Profile: '/settings/' + daoid,
+    'Access Managment': '/settings/' + daoid + '/access-managment',
+    'Token Gating': '/settings/' + daoid + '/token-gating',
+    Payments: '/payments/' + daoid,
+    Integrations: '/settings/' + daoid + '/integrations',
+  };
   return (
     <div className={clsx(styles.root, className)}>
       <Header title="DAO" />
@@ -34,9 +34,7 @@ const SettingsLayout: React.FC<SettingsLayoutProps> = ({ children, className }) 
               ))}
             </ul>
           </div>
-          <div className={styles.content}>
-            {children}
-          </div>
+          <div className={styles.content}>{children}</div>
         </div>
       </div>
     </div>

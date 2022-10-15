@@ -1,4 +1,5 @@
 import React from 'react';
+import { useParams } from 'react-router-dom';
 import { selectActiveDao } from 'store/features/common/slice';
 import { useSnapshotAuthMutation } from 'store/services/Login/login';
 import useInput from 'hooks/useInput';
@@ -7,24 +8,31 @@ import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import { Snapchat } from 'ui/SVG/socials';
-import styles from './styles/ConnectSnapchat.module.scss';
+import styles from './styles/ConnectSnapshot.module.scss';
 
-interface ConnectSnapchatProps {
+interface ConnectSnapshotProps {
   onCloseModal?: () => void;
   fetch1?: () => void;
+  setConnected?: (state: boolean) => React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-const ConnectSnapchat: React.FC<ConnectSnapchatProps> = ({ onCloseModal, fetch1 }) => {
+const ConnectSnapshot: React.FC<ConnectSnapshotProps> = ({
+  onCloseModal,
+  fetch1,
+  setConnected,
+}) => {
   const [snapshotAuth] = useSnapshotAuthMutation();
+  const { daoid } = useParams();
   const activeDao = useTypedSelector(selectActiveDao);
   const [spaceId, setSpaceId] = useInput('');
   const handleSubmit = () => {
     snapshotAuth({
-      daoId: activeDao,
+      daoId: daoid!,
       snapshot: spaceId,
     })
       .unwrap()
       .then(() => {
+        setConnected?.(true);
         fetch1 && fetch1();
         onCloseModal && onCloseModal();
       })
@@ -51,4 +59,4 @@ const ConnectSnapchat: React.FC<ConnectSnapchatProps> = ({ onCloseModal, fetch1 
   );
 };
 
-export default ConnectSnapchat;
+export default ConnectSnapshot;

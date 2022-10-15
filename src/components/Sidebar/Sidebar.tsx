@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 import SidebarDao from './elements/SidebarDao';
 import SidebarNewProject from './elements/SidebarNewProject';
 import SidebarOverview from './elements/SidebarOverview';
@@ -17,18 +18,23 @@ interface SidebarProps {
 }
 
 const Sidebar: React.FC<SidebarProps> = ({ mini, className, onToggle }) => {
+  const navigate = useNavigate();
+  const { daoid } = useParams();
   const [searchValue, setSearchValue] = useState('');
   const { sidebarActive } = useTypedSelector(selectApp);
   const onChangeSearchValue = ({
     target: { value },
-  }: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchValue(value);
-  };
+  }: React.ChangeEvent<HTMLInputElement>) => setSearchValue(value);
 
   return sidebarActive ? (
     <aside className={clsx('sidebar', className, { mini })}>
       <header className="sidebar__header">
-        <img src={require('images/logo.png')} alt="logo" />
+        <img
+          src={require('images/logo.png')}
+          alt="logo"
+          style={{ cursor: 'pointer' }}
+          onClick={() => navigate(`/dashboard/1/${daoid}`)}
+        />
         <button className="sidebar__toggle" onClick={(e) => onToggle && onToggle(e)}>
           <ArrowLeftIcon />
         </button>

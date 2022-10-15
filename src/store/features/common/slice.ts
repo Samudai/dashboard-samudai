@@ -24,6 +24,12 @@ export const selectDropdown = (state: RootState) => state.commonReducer.dropdown
 export const selectNotionProject = (state: RootState) =>
   state.commonReducer.notionProject;
 export const selectAccess = (state: RootState) => state.commonReducer.access;
+export const selectProjectid = (state: RootState) => state.commonReducer.projectid;
+export const selectNotion = (state: RootState) => state.commonReducer.notion;
+export const selectTokenGating = (state: RootState) => state.commonReducer.token_gating;
+export const selectTokenVal = (state: RootState) => state.commonReducer.token_val;
+export const selectTaskid = (state: RootState) => state.commonReducer.taskid;
+export const selectUserName = (state: RootState) => state.commonReducer.userName;
 
 export const {
   changeActiveDao,
@@ -38,6 +44,12 @@ export const {
   changeDropdown,
   changeNotionProject,
   changeAccess,
+  changeProjectid,
+  changeNotion,
+  changeTokenGating,
+  changeTokenVal,
+  changeTaskid,
+  changeUserName,
 } = commonSlice.actions;
 
 export default commonSlice.reducer;

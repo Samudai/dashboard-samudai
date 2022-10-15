@@ -2,7 +2,7 @@ import { TokenGateFormData } from './types';
 
 export function getDefaultTokenGateForm(): TokenGateFormData {
   return {
-    tokenGatting: false,
+    tokenGating: false,
     chain: null,
     tokenType: null,
     contractAddress: '',

@@ -2,10 +2,13 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import store from 'store/store';
 import {
   addReviewRequest,
+  createFormReq,
   dashboardIdResponse,
   getBlogResponse,
   getDefaultProviderRequest,
+  getFormRes,
   updateDashBoardRequest,
+  updateFormReq,
 } from './model';
 
 require('dotenv').config();
@@ -18,7 +21,7 @@ export const dashboardApi = createApi({
     baseUrl: process.env.REACT_APP_GATEWAY,
     prepareHeaders: (headers, { getState }) => {
       if (true) {
-        headers.set('authorization', `Bearer ${store.getState().commonReducer.jwt}`);
+        headers.set('authorization', `Bearer ${localStorage.getItem('jwt')}`);
         headers.set('daoId', store.getState().commonReducer.activeDao);
       }
       return headers;
@@ -75,6 +78,23 @@ export const dashboardApi = createApi({
       }),
       invalidatesTags: ['review'],
     }),
+    getForm: builder.query<getFormRes, string>({
+      query: (daoId) => `/api/form/deal/get/${daoId}`,
+    }),
+    createForm: builder.mutation<any, createFormReq>({
+      query: (body) => ({
+        url: `/api/form/deal/create`,
+        method: 'POST',
+        body,
+      }),
+    }),
+    updateForm: builder.mutation<any, updateFormReq>({
+      query: (body) => ({
+        url: `/api/form/deal/form/update`,
+        method: 'POST',
+        body,
+      }),
+    }),
   }),
 });
 
@@ -89,4 +109,7 @@ export const {
   useLazyGetReviewQuery,
   useLazyGetDashboardIdQuery,
   useUpdateDashboardMutation,
+  useCreateFormMutation,
+  useLazyGetFormQuery,
+  useUpdateFormMutation,
 } = dashboardApi;

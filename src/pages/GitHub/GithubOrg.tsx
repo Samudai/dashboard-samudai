@@ -16,7 +16,6 @@ const GithubOrg = () => {
   const activeDAO = useTypedSelector(selectActiveDao);
   const jwt = localStorage.getItem('jwt');
   store.dispatch(changeJwt({ jwt: jwt! }));
-  alert();
   useEffect(() => {
     gitHubUser({
       code: code || '',

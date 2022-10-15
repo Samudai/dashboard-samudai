@@ -37,7 +37,7 @@ const ProjectSettings: React.FC<ProjectSettingsProps> = ({ onClose, project }) =
           </ul>
         </div>
         <div className={styles.right}>
-          {currentTab === Tabs.PROJECT && <Project project={project} />}
+          {currentTab === Tabs.PROJECT && <Project project={project} onClose={onClose} />}
           {currentTab === Tabs.ACCESS_MANAGMENT && <Managment project={project} />}
         </div>
       </div>

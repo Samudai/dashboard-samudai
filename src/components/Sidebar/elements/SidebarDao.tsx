@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 import clsx from 'clsx';
 import { DAOType, mockup_daos } from 'root/mockup/daos';
+import { replaceParam } from 'root/router/utils';
 import {
   changeAccess,
   changeActiveDao,
   changeActiveDaoName,
   changeRoles,
+  changeTokenGating,
   selectActiveDao,
 } from 'store/features/common/slice';
 import { daoApi, useLazyGetDaoQuery } from 'store/services/Dao/dao';
@@ -18,8 +21,14 @@ import '../styles/SidebarDao.scss';
 const SidebarDao: React.FC = () => {
   const dispatch = useTypedDispatch();
   const [activeSelect, setActiveSelect] = useState<boolean>(false);
-  const [DAOList, setDAOList] = useState<DAOType[]>([{ id: '', name: '' }]);
-  const [activeDAO, setActiveDAO] = useState<DAOType>({ id: '', name: '' });
+  const [DAOList, setDAOList] = useState<DAOType[]>([
+    { id: '', name: '', token_gating: true },
+  ]);
+  const [activeDAO, setActiveDAO] = useState<DAOType>({
+    id: '',
+    name: '',
+    token_gating: true,
+  });
   const currentDao = useTypedSelector(selectActiveDao);
   const localData = localStorage.getItem('signUp');
   const parsedData = !!localData && JSON.parse(localData);
@@ -27,6 +36,8 @@ const SidebarDao: React.FC = () => {
   // const [DAOList, setDAOList] = useState<DAOType[]>(mockup_daos);
   // const [activeDAO, setActiveDAO] = useState<DAOType>(mockup_daos[0]);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const { daoid } = useParams();
+  const navigate = useNavigate();
 
   const [getDao] = useLazyGetDaoQuery();
   const fetchDao = async () => {
@@ -42,10 +53,23 @@ const SidebarDao: React.FC = () => {
             id: val.dao_id,
             name: val.name,
             profilePicture: val.profile_picture,
+            token_gating: val.token_gating,
           } as DAOType;
         });
+        dispatch(
+          changeActiveDao({
+            activeDao: '' + activeDAO.id,
+          })
+        );
+        dispatch(
+          changeActiveDaoName({
+            activeDaoName: activeDAO.name,
+          })
+        );
+        dispatch(changeTokenGating({ token_gating: response?.data?.[0].token_gating! }));
         setDAOList(dao! || []);
         setActiveDAO(dao![0] || ({} as DAOType));
+        navigate(`/dashboard/1/${dao![0].id}`);
       } catch (err) {
         console.error(err);
       }
@@ -66,6 +90,12 @@ const SidebarDao: React.FC = () => {
         activeDaoName: activeDAO.name,
       })
     );
+    dispatch(
+      changeTokenGating({
+        token_gating: activeDAO.token_gating,
+      })
+    );
+    dispatch(changeTokenGating({ token_gating: activeDAO.token_gating }));
     const localData = localStorage.getItem('signUp');
     const parsedData = !!localData && JSON.parse(localData);
     const member_id = !!parsedData && parsedData.member_id;
@@ -81,6 +111,15 @@ const SidebarDao: React.FC = () => {
           })
         );
       });
+    // navigate(replaceParam(window.location.href, 'daoid', activeDAO.id));
+    navigate(`/dashboard/1/${activeDAO.id}`);
+    // if (!!daoid) {
+    //   //replace a part of string with another
+    //   console.log(replaceParam(window.location.href, daoid, activeDAO.id));
+    // navigate(replaceParam(window.location.href, daoid, activeDAO.id));
+    // } else {
+    //   navigate(`/dashboard/1/${activeDAO.id}`);
+    // }
   }, [activeDAO.id, dispatch, member_id]);
 
   const handleToggleSelect = () => {

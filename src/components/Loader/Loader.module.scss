@@ -4,7 +4,7 @@ $duration: 2s;
 .root {
   flex-grow: 1;
   padding: 50px;
-  position: relative;
+  // position: relative;
 
   display: flex;
   align-items: center;
@@ -52,7 +52,7 @@ $duration: 2s;
   left: 50%;
   transform: translateX(-50%);
   font: 700 36px/1 $lato;
-  color: #FFF;
+  color: #fff;
   text-align: center;
 }
 

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import clsx from 'clsx';
 import { DAOType } from 'root/mockup/daos';
 import { selectActiveDao } from 'store/features/common/slice';
@@ -14,6 +15,7 @@ const defaultText =
   'I live in any area that drives experience — whether it’s initial exploration, critically refining user flows and functionality, or polishing the visuals. I help businesses develop their product and iterate quickly to deliver meaningful, successful results.';
 
 const About: React.FC = () => {
+  const { daoid } = useParams();
   const [getDao] = useLazyGetDaoQuery();
   const activeDAO = useTypedSelector(selectActiveDao);
   const ref = useRef<HTMLTextAreaElement>(null);
@@ -61,8 +63,8 @@ const About: React.FC = () => {
   };
 
   useEffect(() => {
-    fetchDao(activeDAO);
-  }, [activeDAO]);
+    fetchDao(daoid!);
+  }, [daoid]);
 
   useEffect(() => {
     document.body.addEventListener('click', onClickOutsideInput);

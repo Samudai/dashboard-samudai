@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import axios from 'axios';
 import dayjs from 'dayjs';
 import { selectActiveDao } from 'store/features/common/slice';
@@ -10,6 +11,7 @@ import { gcalGetEvents } from 'utils/calendar/googleCal';
 import '../styles/Calendar.scss';
 
 const Calendar: React.FC = () => {
+  const { daoid } = useParams();
   const localData = localStorage.getItem('signUp');
   const parsedData = !!localData && JSON.parse(localData);
   const member_id = !!parsedData && parsedData.member_id;
@@ -18,7 +20,7 @@ const Calendar: React.FC = () => {
   const activeDAO = useTypedSelector(selectActiveDao);
   const [fetchData, loading] = useRequest(async function () {
     const data = await gcalGetEvents(
-      activeDAO,
+      daoid!,
       new Date().toISOString(),
       new Date(new Date().setDate(new Date().getDate() + 100)).toISOString()
     );
@@ -48,7 +50,7 @@ const Calendar: React.FC = () => {
 
   useEffect(() => {
     fetchData();
-  }, [currentMonth, activeDAO]);
+  }, [currentMonth, daoid]);
 
   return (
     <Block media={media} className="block-calendar">

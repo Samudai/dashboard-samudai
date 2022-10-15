@@ -1,6 +1,9 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import dayjs from 'dayjs';
+import { changeProjectid } from 'store/features/common/slice';
+import { useTypedDispatch } from 'hooks/useStore';
 import Progress from 'ui/Progress/Progress';
 import RoundBorder from 'ui/RoundBorder/RoundBorder';
 import { ProjectHelper } from 'utils/helpers/ProjectHelper';
@@ -8,6 +11,8 @@ import { IProject } from 'utils/types/Project';
 
 const ProjectsItem: React.FC<{ project: ProjectResponse }> = ({ project }) => {
   // const { progress } = ProjectHelper.getStatistics(project);
+  const dispatch = useTypedDispatch();
+  const navigate = useNavigate();
   const progress =
     project?.task_count === 0
       ? 0
@@ -17,9 +22,15 @@ const ProjectsItem: React.FC<{ project: ProjectResponse }> = ({ project }) => {
     ? dayjs(project.start_date).format('MMM D, YYYY')
     : '';
   const endDate = project.end_date ? dayjs(project.end_date).format('MMM D, YYYY') : '';
+  const handleClick = () => {
+    dispatch(changeProjectid({ projectid: project.project_id! }));
+    setTimeout(() => {
+      navigate(`/projects/${project.project_id}/board`);
+    }, 100);
+  };
 
   return (
-    <li className="projects-item">
+    <li className="projects-item" onClick={handleClick}>
       <div className="projects-item__col projects-item__col_name">
         <div className="projects-item__icon">
           <RoundBorder />

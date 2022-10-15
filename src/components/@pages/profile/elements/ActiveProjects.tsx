@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { selectActiveDao, selectRoles } from 'store/features/common/slice';
 import { selectProjects } from 'store/features/projects/slice';
-import { useGetProjectByMemberIdMutation } from 'store/services/projects/totalProjects';
+import { useGetProjectByMemberIdMutation } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Block from 'components/Block/Block';
 import { ProjectList } from 'components/project';

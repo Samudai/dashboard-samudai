@@ -200,10 +200,28 @@ export interface updatePaymentStatusResponse {
 
 export interface updateProviderRequest {
   provider: {
+    name: string;
     id: number;
     address: string;
     updated_at: string;
     chain_id: number;
     is_default: boolean;
+  };
+}
+
+export interface getParcelSafesRequest {
+  auth: {
+    walletAddress: string;
+    signature: string;
+    auth_msg: string;
+  };
+  chainId: number;
+}
+export interface getParcelSafesResponse {
+  data?: {
+    count: number;
+    safes: {
+      safeAddress: string;
+    }[];
   };
 }

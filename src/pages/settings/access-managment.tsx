@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import SettingsLayout from 'root/layouts/settings/settings.layout';
 import { selectActiveDao } from 'store/features/common/slice';
@@ -13,6 +14,7 @@ import { useTypedSelector } from 'hooks/useStore';
 import AccessManagmentItem from 'components/@pages/settings/AccessManagmentItem';
 import SelectMembers from 'components/@pages/settings/SelectMembers';
 import SelectRole from 'components/@pages/settings/SelectRole';
+import Loader from 'components/Loader/Loader';
 import Button from 'ui/@buttons/Button/Button';
 import styles from 'styles/pages/access-managment.module.scss';
 
@@ -41,6 +43,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
   const [getAccess, { isSuccess: accessSuccess }] = useLazyGetAccessQuery();
   const [createAccess] = useCreateAccessMutation();
   const [updateAccess] = useUpdateAccessMutation();
+  const { daoid } = useParams();
   const activeDao = useTypedSelector(selectActiveDao);
   const [roles, setRoles] = useState<roles[]>([]);
   const [load, setLoad] = useState(false);
@@ -65,9 +68,9 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
 
   useEffect(() => {
     const fun = async () => {
-      const roles = await getRoles(activeDao);
+      const roles = await getRoles(daoid!);
       setRoles(roles?.data?.data?.roles || []);
-      const access = await getAccess(activeDao);
+      const access = await getAccess(daoid!);
       setLoad(true);
       setFormData((prev) => ({
         ...prev,
@@ -112,14 +115,14 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
       }));
     };
     fun();
-  }, [activeDao]);
+  }, [daoid]);
 
   console.log(formData);
 
   const handleSaveDao = () => {
     updateAccess({
       access: {
-        dao_id: activeDao,
+        dao_id: daoid!,
         roles: formData.dao.roles,
         members: formData.dao.members,
         access: AccessEnums.AccessType.MANAGE_DAO,
@@ -137,7 +140,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
   const handleSaveProject = () => {
     updateAccess({
       access: {
-        dao_id: activeDao,
+        dao_id: daoid!,
         roles: formData.project.roles,
         members: formData.project.members,
         access: AccessEnums.AccessType.MANAGE_PROJECT,
@@ -155,7 +158,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
   const handleSaveTask = () => {
     updateAccess({
       access: {
-        dao_id: activeDao,
+        dao_id: daoid!,
         roles: formData.task.roles,
         members: formData.task.members,
         access: AccessEnums.AccessType.CREATE_TASK,
@@ -173,7 +176,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
   const handleSaveView = () => {
     updateAccess({
       access: {
-        dao_id: activeDao,
+        dao_id: daoid!,
         roles: formData.view.roles,
         members: formData.view.members,
         access: AccessEnums.AccessType.VIEW,
@@ -188,69 +191,91 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
       });
   };
 
-  return load ? (
+  return (
     <SettingsLayout>
-      <ul className={styles.root}>
-        <AccessManagmentItem title="Manage DAO">
-          <SelectRole
-            roles={roles || []}
-            setFormData={setFormData}
-            id="dao"
-            formData={formData}
-          />
-          <SelectMembers />
-        </AccessManagmentItem>
-        <li className={styles.controls}>
-          <Button color="green" className={styles.saveBtn} onClick={handleSaveDao}>
-            <span>Save</span>
-          </Button>
-        </li>
-        <AccessManagmentItem title="Manage project">
-          <SelectRole
-            roles={roles || []}
-            setFormData={setFormData}
-            id="project"
-            formData={formData}
-          />
-          <SelectMembers />
-        </AccessManagmentItem>
-        <li className={styles.controls}>
-          <Button color="green" className={styles.saveBtn} onClick={handleSaveProject}>
-            <span>Save</span>
-          </Button>
-        </li>
-        <AccessManagmentItem title="Create Task">
-          <SelectRole
-            roles={roles || []}
-            setFormData={setFormData}
-            id="task"
-            formData={formData}
-          />
-          <SelectMembers />
-        </AccessManagmentItem>
-        <li className={styles.controls}>
-          <Button color="green" className={styles.saveBtn} onClick={handleSaveTask}>
-            <span>Save</span>
-          </Button>
-        </li>
-        <AccessManagmentItem title="View">
-          <SelectRole
-            roles={roles || []}
-            setFormData={setFormData}
-            id="view"
-            formData={formData}
-          />
-          <SelectMembers />
-        </AccessManagmentItem>
-        <li className={styles.controls}>
-          <Button color="green" className={styles.saveBtn} onClick={handleSaveView}>
-            <span>Save</span>
-          </Button>
-        </li>
-      </ul>
+      {load ? (
+        <ul className={styles.root}>
+          <AccessManagmentItem title="Manage DAO">
+            <SelectRole
+              roles={roles || []}
+              setFormData={setFormData}
+              id="dao"
+              formData={formData}
+            />
+            <SelectMembers />
+          </AccessManagmentItem>
+          <li className={styles.controls}>
+            <Button
+              color="green"
+              className={styles.saveBtn}
+              onClick={handleSaveDao}
+              disabled={formData.dao.roles.length === 0}
+            >
+              <span>Save</span>
+            </Button>
+          </li>
+          <AccessManagmentItem title="Manage project">
+            <SelectRole
+              roles={roles || []}
+              setFormData={setFormData}
+              id="project"
+              formData={formData}
+            />
+            <SelectMembers />
+          </AccessManagmentItem>
+          <li className={styles.controls}>
+            <Button
+              color="green"
+              className={styles.saveBtn}
+              onClick={handleSaveProject}
+              disabled={formData.project.roles.length === 0}
+            >
+              <span>Save</span>
+            </Button>
+          </li>
+          <AccessManagmentItem title="Create Task">
+            <SelectRole
+              roles={roles || []}
+              setFormData={setFormData}
+              id="task"
+              formData={formData}
+            />
+            <SelectMembers />
+          </AccessManagmentItem>
+          <li className={styles.controls}>
+            <Button
+              color="green"
+              className={styles.saveBtn}
+              onClick={handleSaveTask}
+              disabled={formData.task.roles.length === 0}
+            >
+              <span>Save</span>
+            </Button>
+          </li>
+          <AccessManagmentItem title="View">
+            <SelectRole
+              roles={roles || []}
+              setFormData={setFormData}
+              id="view"
+              formData={formData}
+            />
+            <SelectMembers />
+          </AccessManagmentItem>
+          <li className={styles.controls}>
+            <Button
+              color="green"
+              className={styles.saveBtn}
+              onClick={handleSaveView}
+              disabled={formData.view.roles.length === 0}
+            >
+              <span>Save</span>
+            </Button>
+          </li>
+        </ul>
+      ) : (
+        <Loader />
+      )}
     </SettingsLayout>
-  ) : (
-    <div></div>
   );
 };
 

@@ -46,3 +46,19 @@ export interface getConnectionResponse {
   }[];
   error?: string;
 }
+
+export interface getTokenTesponse {
+  message: string;
+  error?: string;
+  data?: {
+    accessControlConditions: {
+      returnValueTest: {
+        comparator: string;
+        value: string;
+      };
+      contractAddress: string;
+      standardContractType: string;
+      chain: string;
+    }[];
+  } | null;
+}

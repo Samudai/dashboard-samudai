@@ -5,6 +5,7 @@ import {
   getAccessResponse,
   getConnectionResponse,
   getRolesResponse,
+  getTokenTesponse,
 } from './model';
 
 require('dotenv').config();
@@ -16,8 +17,8 @@ export const settingsApi = createApi({
     baseUrl: process.env.REACT_APP_GATEWAY,
     prepareHeaders: (headers, { getState }) => {
       if (true) {
-        headers.set('authorization', `Bearer ${store.getState().commonReducer.jwt}`);
-        headers.set('daoId', store.getState().commonReducer.activeDao);
+        headers.set('authorization', `Bearer ${localStorage.getItem('jwt')}`);
+        headers.set('daoid', store.getState().commonReducer.activeDao);
       }
       return headers;
     },
@@ -30,9 +31,32 @@ export const settingsApi = createApi({
     getAccess: builder.query<getAccessResponse, string>({
       query: (id) => `api/access/get/${id}`,
     }),
+    getTokenGating: builder.query<getTokenTesponse, string>({
+      query: (id) => `api/web3/tokengating/get/${id}`,
+    }),
     getConnected: builder.query<getConnectionResponse, string>({
       query: (id) => `/api/plugin/list/${id}`,
       providesTags: ['connection'],
+    }),
+    deleteNotion: builder.mutation<any, string>({
+      query: (id) => ({
+        url: `/api/plugin/notion/delete/${id}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['connection'],
+    }),
+    deleteGcal: builder.mutation<any, string>({
+      query: (id) => ({
+        url: `/api/plugin/gcal/delete/${id}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['connection'],
+    }),
+    deleteToken: builder.mutation<any, string>({
+      query: (id) => ({
+        url: `/api/web3/tokengating/delete/${id}`,
+        method: 'DELETE',
+      }),
     }),
     createAccess: builder.mutation<any, createAccessRequest>({
       query: (body) => ({
@@ -59,7 +83,7 @@ export const settingsApi = createApi({
         method: 'POST',
         body,
       }),
-      invalidatesTags: ['access'],
+      invalidatesTags: ['connection'],
     }),
   }),
 });
@@ -71,4 +95,8 @@ export const {
   useLazyGetAccessQuery,
   useLazyGetConnectedQuery,
   useVerifyTwitterMutation,
+  useDeleteNotionMutation,
+  useDeleteGcalMutation,
+  useLazyGetTokenGatingQuery,
+  useDeleteTokenMutation,
 } = settingsApi;

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import AddTweetPopup from './popups/AddTweetPopup';
 import ConnectTwitterPopup from './popups/ConnectTwitterPopup';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
@@ -23,11 +24,12 @@ const Twitter: React.FC = () => {
   const connectTwitterPopup = usePopup();
   const addTweetPopup = usePopup();
   const [getTweet] = useLazyGetTweetQuery();
+  const { daoid } = useParams();
   const activeDAO = useTypedSelector(selectActiveDao);
   // const { data: tweetData } = useGetTweetQuery(activeDAO);
   const [data, setData] = useState<any[]>([]);
   const [fetchData, loading] = useRequest(async function () {
-    const res = await getTweet(activeDAO);
+    const res = await getTweet(daoid!);
     console.log('fetchData', res.data);
     setData(res?.data?.data || []);
   });
@@ -37,7 +39,7 @@ const Twitter: React.FC = () => {
 
   useEffect(() => {
     fetchData();
-  }, [activeDAO]);
+  }, [daoid]);
 
   return (
     <Block media={media} className={styles.root}>

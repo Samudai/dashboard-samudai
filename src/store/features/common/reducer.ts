@@ -73,6 +73,42 @@ const reducers = {
   ) => {
     state.access = payload.access;
   },
+  changeProjectid: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ projectid: string }>
+  ) => {
+    state.projectid = payload.projectid;
+  },
+  changeNotion: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ notion: boolean }>
+  ) => {
+    state.notion = payload.notion;
+  },
+  changeTokenGating: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ token_gating: boolean }>
+  ) => {
+    state.token_gating = payload.token_gating;
+  },
+  changeTokenVal: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ token_val: string }>
+  ) => {
+    state.token_val = payload.token_val;
+  },
+  changeTaskid: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ taskid: string }>
+  ) => {
+    state.taskid = payload.taskid;
+  },
+  changeUserName: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ userName: string }>
+  ) => {
+    state.userName = payload.userName;
+  },
 };
 
 export default reducers;

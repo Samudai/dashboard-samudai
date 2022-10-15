@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import clsx from 'clsx';
 import { selectActiveDao, selectRoles } from 'store/features/common/slice';
 import { addProjects } from 'store/features/projects/projectSlice';
 import { selectProjects } from 'store/features/projects/slice';
-import { useGetProjectByMemberIdMutation } from 'store/services/projects/totalProjects';
+import { useGetProjectByMemberIdMutation } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
@@ -23,7 +24,7 @@ const Projects: React.FC = () => {
   const media = { '< 400': 'small' };
 
   const isCompleted = ProjectStatuses.Completed === type;
-
+  const { daoid } = useParams();
   const activeDAO = useTypedSelector(selectActiveDao);
   const roles = useTypedSelector(selectRoles);
   const dispatch = useTypedDispatch();
@@ -37,7 +38,7 @@ const Projects: React.FC = () => {
     member_id: member_id,
     daos: [
       {
-        dao_id: activeDAO,
+        dao_id: daoid!,
         roles,
       },
     ],
@@ -55,7 +56,7 @@ const Projects: React.FC = () => {
 
   useEffect(() => {
     fetchProjects();
-  }, [activeDAO]);
+  }, [daoid!]);
 
   return (
     <Block media={media} className="projects">

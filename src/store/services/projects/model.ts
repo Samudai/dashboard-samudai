@@ -1,6 +1,7 @@
 import {
   AccessEnums,
   Project,
+  ProjectColumn,
   ProjectEnums,
   ProjectResponse,
   Task,
@@ -21,11 +22,9 @@ export interface getProjectByMemberIdResponse {
 
 export interface addColumnRequest {
   projectId: string;
-  columns: {
-    column_id: number;
-    name: string;
-  }[];
-  updated_by: string;
+  columns: ProjectColumn[];
+  updatedBy: string;
+  totalCol: number;
 }
 
 export interface getProjectByMemberIdQRequest {
@@ -74,6 +73,7 @@ export interface createTaskRequest {
     position?: number;
     poc_member_id: string;
     deadline?: string;
+    assignee_member: string[];
     payout?: {
       payout_amount: number;
       payout_currency: string;
@@ -88,6 +88,16 @@ export interface updateColumnsRequest {
   col: number;
   updated_by: string;
 }
+
+export interface updateColumnHeadsRequest {
+  project_id: string;
+  columns: {
+    id: number;
+    name: string;
+  }[];
+  updated_by: string;
+}
+
 export interface updatePositionRequest {
   task_id: string;
   position: number;
@@ -182,12 +192,89 @@ export interface getAccessResponse {
 }
 
 export interface updateProjectAccessRequest {
-  project_id: string;
+  projectId: string;
   visibility: ProjectEnums.Visibility;
+  updatedBy: string;
   projectAccess: {
     project_id: string;
     access: AccessEnums.AccessType;
     members: string[];
     roles: string[];
+  }[];
+}
+
+export interface gitHubReposRes {
+  message: string;
+  data?: {
+    repos: string[];
+  };
+  error?: string;
+}
+
+export interface updateProjectReq {
+  project_id: string;
+  link_id: string;
+  type: ProjectEnums.LinkType;
+  title: string;
+  description: string;
+  visibility: ProjectEnums.Visibility;
+  start_date?: string;
+  end_date?: string;
+  created_by: string;
+  updated_by: string;
+  department: string;
+  github_repos: string[];
+  poc_member_id: string;
+  discord_channel: string;
+  captain: string;
+}
+
+export interface taskUpdateReq {
+  task: {
+    task_id: string;
+    title: string;
+    description: string;
+    created_by: string;
+    position: number;
+    updated_by: string;
+    poc_member_id: string;
+    github_issue: string;
+    tags: string[];
+    deadline: string;
+    assignee_member: string[];
+    assignee_clan: string[];
+    feedback: string;
+    notion_page: string;
+    notion_property: string;
+  };
+}
+
+export interface createSubTaskReq {
+  subtask: {
+    title: string;
+    completed: boolean;
+    task_id: string;
+  };
+}
+export interface updateSubTaskReq {
+  subtaskId: string;
+  completed: boolean;
+}
+
+export interface assignTask {
+  taskAssign: {
+    type: 'member' | 'clan';
+    task_id: string;
+    assignee_member: string[];
+    assignee_clan: string[];
+    updated_by: string;
+  };
+}
+
+export interface bulkTaskPositionUpdateRequest {
+  tasks: {
+    updated_by: string;
+    task_id: string;
+    col: number;
   }[];
 }

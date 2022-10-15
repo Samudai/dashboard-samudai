@@ -5,10 +5,7 @@ import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import { selectPopups, taskAddToggle } from 'store/features/popup/slice';
 import { updateItem } from 'store/features/projects/slice';
 import { getTaskByTaskIdResponse } from 'store/services/projects/model';
-import {
-  useUpdateColumnsMutation,
-  useUpdateRowMutation,
-} from 'store/services/projects/totalProjects';
+import { useUpdateColumnsMutation, useUpdateRowMutation } from 'store/services/projects/totalProjects';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import TaskAdd from 'components/@popups/TaskAdd/TaskAdd';
@@ -17,26 +14,38 @@ import TaskDetails from 'components/@popups/TaskDetails/TaskDetails';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import BoardCard from 'components/Board/elements/BoardCard';
 import PlusIcon from 'ui/SVG/PlusIcon';
-import { KanbanHelper } from 'utils/helpers/KanbanHelper';
+import { KanbanHelper, dynamicColumnType } from 'utils/helpers/KanbanHelper';
 import { IProject, TaskStatus } from 'utils/types/Project';
 import styles from './styles/Board.module.scss';
 
+
 interface BoardProps {
   project: ProjectResponse;
+  newTask?: boolean;
 }
 
-const Board: React.FC<BoardProps> = ({ project }) => {
+const Board: React.FC<BoardProps> = ({ project, newTask }) => {
   // const [project, setProject] = useState<ProjectResponse>(project1);
   const tasks = KanbanHelper.getListItems(project);
   const [detailsId, setDetailsId] = useState(project?.tasks?.[0]?.task_id);
-  const [updateColumn] = useUpdateColumnsMutation();
-  const [updateRow] = useUpdateRowMutation();
+  const [selectedColumn, setSelectedColumn] = useState<dynamicColumnType | null>(null);
+  const [updateColumn, { isLoading: loader1 }] = useUpdateColumnsMutation();
+  const [updateRow, { isLoading: loader2 }] = useUpdateRowMutation();
   const taskDetails = usePopup();
+  const taskAddPopUp = usePopup();
   const { taskAdd } = useTypedSelector(selectPopups);
   const dispatch = useTypedDispatch();
   const localdata = localStorage.getItem('signUp');
   const parsedData = JSON.parse(localdata!);
   const member_id = parsedData?.member_id;
+
+  useEffect(() => {
+    if (newTask) {
+      taskAddPopUp.open();
+    } else {
+      taskAddPopUp.close();
+    }
+  }, [newTask]);
 
   // useEffect(() => {
   //   if (project.tasks?.length === 0) {
@@ -60,15 +69,15 @@ const Board: React.FC<BoardProps> = ({ project }) => {
         col: colNew?.id,
         updated_by: member_id,
       })
-        .unwrap()
-        .then((res) => {
-          console.log(res);
+      .unwrap()
+      .then((res) => {
           // dispatch(
           //   updateItem({
-          //     project_id: project.project_id,
+          //     project_id: project.project_id!,
           //     task: newItem,
           //   })
           // );
+          console.log(res);
         })
         .catch((err) => {
           console.log(err);
@@ -80,15 +89,15 @@ const Board: React.FC<BoardProps> = ({ project }) => {
         position: newItem.position,
         project_id: project.project_id!,
       })
-        .unwrap()
-        .then((res) => {
-          console.log(res);
+      .unwrap()
+      .then((res) => {
           // dispatch(
           //   updateItem({
-          //     project_id: project.project_id,
+          //     project_id: project.project_id!,
           //     task: newItem,
           //   })
           // );
+          console.log(res);
         })
         .catch((err) => {
           console.log(err);
@@ -129,8 +138,16 @@ const Board: React.FC<BoardProps> = ({ project }) => {
                     >
                       <header className={styles.head}>
                         <h4 className={styles.headTitle}>{col.name}</h4>
-                        <button className={styles.headBtn}>
-                          <span style={{ color: 'white' }}>{col.items?.length}</span>
+                        <button
+                          className={styles.headBtn}
+                          onClick={() => {
+                            console.log(col);
+                            setSelectedColumn(col);
+                            taskAddPopUp.open();
+                          }}
+                        >
+                          {/* <span style={{ color: 'white' }}>{col.items?.length}</span> */}
+                          <PlusIcon />
                         </button>
                       </header>
                       <div className={styles.cards}>
@@ -164,8 +181,13 @@ const Board: React.FC<BoardProps> = ({ project }) => {
           status={KanbanHelper.getListItems(project)}
         />
       </PopupBox>
-      <PopupBox active={taskAdd !== null} onClose={handleTaskAddClose}>
-        <TaskAdd close={handleTaskAddClose} columns={tasks} />
+      <PopupBox active={taskAddPopUp.active} onClose={taskAddPopUp.close}>
+        <TaskAdd
+          close={taskAddPopUp.close}
+          columns={tasks}
+          repos={project.github_repos || []}
+          selectedColumn={selectedColumn!}
+        />
       </PopupBox>
     </React.Fragment>
   );

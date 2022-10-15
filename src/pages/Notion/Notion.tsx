@@ -1,8 +1,9 @@
 import React, { useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { changeJwt } from 'store/features/common/slice';
+import { changeJwt, changeNotion } from 'store/features/common/slice';
 import { useNotionAuthMutation } from 'store/services/Login/login';
 import store from 'store/store';
+import Loader from 'components/Loader/Loader';
 
 function Notion() {
   const [searchParams] = useSearchParams();
@@ -13,17 +14,19 @@ function Notion() {
   const member_id = storedData?.member_id;
 
   useEffect(() => {
-    notionAuth({
-      code: code || '',
-      member_id: member_id,
-      redirectUri: 'http://localhost:3000/notion',
-    })
-      .then((res) => {
+    const fun = async () => {
+      try {
+        const res = await notionAuth({
+          code: code || '',
+          member_id: member_id,
+          redirectUri: 'http://localhost:3000/notion',
+        }).unwrap();
         localStorage.setItem('notion', 'true');
         const localData = localStorage.getItem('signUp');
         let storedData = JSON.parse(localData!);
         const jwt = localStorage.getItem('jwt');
         store.dispatch(changeJwt({ jwt: jwt! }));
+        store.dispatch(changeNotion({ notion: true }));
         localStorage.setItem('discordId', 'true');
         localStorage.setItem('discord', 'true');
         localStorage.setItem('signUp', JSON.stringify(storedData));
@@ -31,12 +34,16 @@ function Notion() {
         window.opener = null;
         window.open('', '_self');
         window.close();
-      })
-      .catch((err) => {
-        console.error(err);
-      });
+      } catch (err: any) {
+        console.log(err);
+        window.opener = null;
+        window.open('', '_self');
+        window.close();
+      }
+    };
+    fun();
   }, [code]);
-  return <div></div>;
+  return <Loader />;
 }
 
 export default Notion;

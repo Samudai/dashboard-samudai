@@ -10,6 +10,7 @@ export interface CommonSliceState {
   roles: string[];
   profilePicture: string;
   gcal: boolean;
+  notion: boolean;
   snapshot: boolean;
   dropdown: any;
   notionProject: {
@@ -18,6 +19,11 @@ export interface CommonSliceState {
     database_id: string;
   };
   access: AccessEnums.AccessType | null;
+  projectid: string;
+  taskid: string;
+  token_gating: boolean;
+  token_val: string;
+  userName: string;
 }
 
 export const initialState: CommonSliceState = {
@@ -29,6 +35,7 @@ export const initialState: CommonSliceState = {
   roles: [],
   profilePicture: '',
   gcal: false,
+  notion: false,
   snapshot: false,
   dropdown: [],
   notionProject: {
@@ -37,4 +44,9 @@ export const initialState: CommonSliceState = {
     database_id: '',
   },
   access: null,
+  projectid: '',
+  taskid: '',
+  token_gating: true,
+  token_val: '',
+  userName: '',
 };

@@ -8,7 +8,7 @@ import { useTypedSelector } from 'hooks/useStore';
 import SignUp from 'pages/sign-up/SignUp';
 
 const useAuth = (providerEth: Web3Provider | null) => {
-  const jwt = store.getState().commonReducer.jwt;
+  const jwt = localStorage.getItem('jwt');
   const localData = localStorage.getItem('signUp');
   const parsedData = !!localData && JSON.parse(localData);
   const member_id = !!parsedData && parsedData.member_id;

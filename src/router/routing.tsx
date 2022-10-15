@@ -8,7 +8,8 @@ import useLogin from 'hooks/useLogin';
 import { useTypedSelector } from 'hooks/useStore';
 import BotsTemp from 'pages/DiscordTemp/BotsTemp';
 import DiscordTemp from 'pages/DiscordTemp/DiscordTemp';
-import GCal from 'pages/Gcal/Gcal';
+import GCalDao from 'pages/Gcal/GcalDao';
+import GCalUser from 'pages/Gcal/GcalUser';
 import GithubOrg from 'pages/GitHub/GithubOrg';
 import GithubUser from 'pages/GitHub/GithubUser';
 import Login from 'pages/Login/Login';
@@ -23,11 +24,14 @@ const Routing = () => {
   const navigate = useNavigate();
   const { checkAuth } = useLogin();
   const web3Modal = new Web3Modal({ cacheProvider: true });
+  const url = window.location.href.replace(window.location.origin, '');
 
   useEffect(() => {
     const check = async () => {
       if (!!web3Modal.cachedProvider) {
         navigate('/check');
+      } else {
+        navigate(url);
       }
     };
     check();
@@ -61,13 +65,15 @@ const Routing = () => {
       {process.env.REACT_APP_ENV !== 'production' && (
         <Route path="/login" element={<Login />} />
       )}
+      <Route path="" element={<SignUp />} />
       <Route path="/signup" element={<SignUp />} />
       <Route path="/discord" element={<DiscordTemp />} />
       <Route path="/bot" element={<BotsTemp />} />
       <Route path="/githubuser" element={<GithubUser />} />
       <Route path="/notion" element={<Notion />} />
       <Route path="/githuborg" element={<GithubOrg />} />
-      <Route path="/gcal" element={<GCal />} />
+      <Route path="/gcaluser" element={<GCalUser />} />
+      <Route path="/gcaldao" element={<GCalDao />} />
       <Route path="/check" element={<ConnectWallet />} />
       <Route element={<ProtectedRoutes />}>
         {filteredRoutes.map((route) => (

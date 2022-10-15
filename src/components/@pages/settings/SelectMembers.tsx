@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Select from 'react-select';
 import colors from 'root/constants/colors';
 import { selectStyles } from 'root/constants/selectStyles';
+import { members } from 'root/members';
 import { mockup_users } from 'root/mockup/users';
 import useDelayedSearch from 'hooks/useDelayedSearch';
 import Highlighter from 'ui/Highlighter/Highlighter';
@@ -9,10 +10,15 @@ import { IUser } from 'utils/types/User';
 import styles from './styles/SelectMembers.module.scss';
 
 interface SelectMembersProps {}
+interface IMember {
+  member_id: string;
+  profile_picture: string | null;
+  username: string;
+}
 
 const SelectMembers: React.FC<SelectMembersProps> = () => {
   const [search, setSearch] = useState('');
-  const [list, setList] = useState<IUser[]>([]);
+  const [list, setList] = useState<IMember[]>(members);
 
   const searchDelay = useDelayedSearch((value: string) => {
     const search = value.toLowerCase().trim();
@@ -21,7 +27,7 @@ const SelectMembers: React.FC<SelectMembersProps> = () => {
       return;
     }
 
-    setList(mockup_users.filter((u) => u.fullname.toLowerCase().includes(search)));
+    setList(members.filter((u) => u.username.toLowerCase().includes(search)));
   }, 200);
 
   const handleSearch = (value: string) => {
@@ -35,8 +41,11 @@ const SelectMembers: React.FC<SelectMembersProps> = () => {
       <Select
         classNamePrefix="rs"
         inputValue={search}
+        isMulti={true}
+        isSearchable
+        isClearable
         onInputChange={handleSearch}
-        options={list.map((item) => ({ ...item, value: item.fullname }))}
+        options={list.map((item) => ({ ...item, value: item.username }))}
         placeholder=""
         styles={{
           ...selectStyles,
@@ -45,13 +54,17 @@ const SelectMembers: React.FC<SelectMembersProps> = () => {
             color: colors.white,
           }),
         }}
-        formatOptionLabel={(user: IUser) => (
+        formatOptionLabel={(user: IMember) => (
           <div className={styles.content}>
             <div className={styles.contentImg}>
-              <img src={user.avatar} alt="avatar" className="img-cover" />
+              <img
+                src={user.profile_picture || '/mockup/img/header-avatar.png'}
+                alt="avatar"
+                className="img-cover"
+              />
             </div>
             <p className={styles.contentName}>
-              <Highlighter search={search} text={user.fullname} />
+              <Highlighter search={search} text={user.username} />
             </p>
           </div>
         )}

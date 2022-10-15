@@ -11,10 +11,17 @@ import styles from '../styles/TaskInfo.module.scss';
 interface TaskInfoProps {
   status: string;
   deadline: string;
+  edit?: boolean;
+  setDeadlineDate?: any;
   // category: string;
 }
 
-const TaskInfo: React.FC<TaskInfoProps> = ({ deadline, status }) => {
+const TaskInfo: React.FC<TaskInfoProps> = ({
+  deadline,
+  status,
+  edit,
+  setDeadlineDate,
+}) => {
   const [date, setDate] = useState(dayjs());
   return (
     <ul className={styles.info}>
@@ -36,10 +43,16 @@ const TaskInfo: React.FC<TaskInfoProps> = ({ deadline, status }) => {
         </div>
         <div className={styles.infoCol}>
           <p className={styles.infoValue}>
-            {!deadline ? (
+            {!edit ? (
               dayjs(deadline).format('MMM DD, YYYY')
             ) : (
-              <DatePicker value={date} onChange={setDate} />
+              <DatePicker
+                value={date}
+                onChange={(val) => {
+                  setDate(val);
+                  setDeadlineDate?.(val);
+                }}
+              />
             )}
           </p>
         </div>

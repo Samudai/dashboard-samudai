@@ -8,11 +8,11 @@ import dayjs, { Dayjs } from 'dayjs';
 import { selectActiveDao, selectRoles } from 'store/features/common/slice';
 import { addSingleProject } from 'store/features/projects/projectSlice';
 import { getProjectByMemberIdQRequest } from 'store/services/projects/model';
+import { useLazyGetDepartmentByDaoIdQuery } from 'store/services/projects/totalProjects';
 import {
   useAddProjectsByMemberMutation,
   useGetProjectByMemberIdMutation,
-  useLazyGetDepartmentByDaoIdQuery,
-} from 'store/services/projects/totalProjects';
+} from 'store/services/userProfile/userProfile';
 import useInput from 'hooks/useInput';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import AddPeople from 'components/@popups/components/elements/AddPeople';
@@ -21,6 +21,7 @@ import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Input from 'ui/@form/Input/Input';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import DatePicker from 'ui/@form/date-picker/date-picker';
+import { toast } from 'utils/toast';
 import { IUser } from 'utils/types/User';
 import styles from './ProjectCreate.module.scss';
 
@@ -28,13 +29,19 @@ interface ProjectCreateProps {
   fetch1?: (arg0: getProjectByMemberIdQRequest) => void;
   onClose?: () => void;
 }
-const departments = [
-  { id: 'd7679fb2-c73f-4c76-b3cd-7b33e7f8c48b', name: 'tech' },
-  { id: 'd607c3f0-543a-486e-9917-e06a3b145136', name: 'design' },
-];
+// const departments = [
+//   { id: 'd7679fb2-c73f-4c76-b3cd-7b33e7f8c48b', name: 'tech' },
+//   { id: 'd607c3f0-543a-486e-9917-e06a3b145136', name: 'design' },
+// ];
 interface dep {
   id: string;
   name: string;
+}
+
+interface IMember {
+  member_id: string;
+  profile_picture: string | null;
+  username: string;
 }
 
 const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
@@ -48,7 +55,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
   const [link, setLink] = useInput('');
   const [isOpen, setOpen] = useState(false);
   const [contributors, setContributors] = useState<IUser[]>([]);
-  const [leads, setLeads] = useState<IUser[]>([]);
+  const [leads, setLeads] = useState<IMember[]>([]);
   const dispatch = useTypedDispatch();
   const activeDAO = useTypedSelector(selectActiveDao);
   const roles = useTypedSelector(selectRoles);
@@ -79,15 +86,24 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
     const parsedData = !!localData && JSON.parse(localData);
     const member_id = !!parsedData && parsedData.member_id;
 
-    if (startDate && startDate.isBefore(new Date())) return;
+    if (!title || title === '')
+      return toast('Failure', 5000, 'Invalid Title', 'Title cannot be empty')();
 
-    if (deadline && deadline.isBefore(startDate)) return;
+    if (!deadline || deadline.isBefore(startDate))
+      return toast(
+        'Failure',
+        5000,
+        'Invalid Deadline',
+        'Deadline cannot be before start date'
+      )();
+
     addProjectApi({
       project: {
         start_date: startDate?.toISOString(), //TODO: timestamp without timeZone
         end_date: deadline?.toISOString(), //TODO: timestamp without timeZone
         title,
-        department: departments.find((dep) => dep.name === department?.name)?.id,
+        total_col: 5,
+        department: departmentList.find((dep) => dep.name === department?.name)?.id,
         // github_repos: [link],
         poc_member_id: member_id,
         visibility: isOpen
@@ -126,7 +142,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
     setContributors([...contributors, user]);
   };
 
-  const handleAddLead = (user: IUser) => {
+  const handleAddLead = (user: IMember) => {
     setLeads([user]);
   };
 

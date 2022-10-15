@@ -1,4 +1,5 @@
 import React from 'react';
+import { useParams } from 'react-router-dom';
 import routes from 'root/router/routes';
 import { replaceParam } from 'root/router/utils';
 import { toggleExtendedSidebar } from 'store/features/app/slice';
@@ -9,7 +10,9 @@ import '../styles/SidebarOverview.scss';
 
 const SidebarOverview = () => {
   const dispatch = useTypedDispatch();
-
+  const { daoid } = useParams();
+  console.log(`${routes.dashboard}/1/${daoid}`);
+  console.log();
   const onClick = () => dispatch(toggleExtendedSidebar(false));
 
   return (
@@ -18,26 +21,26 @@ const SidebarOverview = () => {
       <nav className="sidebar-overview__nav">
         <RouteLink
           onClick={onClick}
-          to={replaceParam(routes.dashboard, 'id', '1')}
+          to={`/dashboard/1/${daoid}`}
           icon={SidebarIcons.Dashboard}
           title="Dashboard"
         />
         <RouteLink
           onClick={onClick}
-          to={routes.projectsTotal}
+          to={routes.projectsTotal + '/' + daoid}
           icon={SidebarIcons.ProjectBoard}
           // amount={}
           title="Project Board"
         />
         <RouteLink
           onClick={onClick}
-          to={routes.jobs}
+          to={routes.jobs + '/' + daoid}
           icon={SidebarIcons.JobsBoard}
           title="Jobs Boards"
         />
         <RouteLink
           onClick={onClick}
-          to={routes.team}
+          to={routes.team + '/' + daoid}
           icon={SidebarIcons.Team}
           amount={55}
           title="Team"
@@ -51,7 +54,7 @@ const SidebarOverview = () => {
         />
         <RouteLink
           onClick={onClick}
-          to={routes.messages}
+          to={routes.messages + '/' + daoid}
           icon={SidebarIcons.Sms}
           title="Messages"
         />

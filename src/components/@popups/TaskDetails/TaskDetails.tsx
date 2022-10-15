@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Linkify from 'react-linkify';
 import Popup from '../components/Popup/Popup';
+import PopupBox from '../components/PopupBox/PopupBox';
+import AddSubTaskPopUp from './elements/AddSubTaskPopUp';
 import TaskAttachments from './elements/TaskAttachments';
 import TaskComments from './elements/TaskComments';
 import TaskContainer from './elements/TaskContainer';
@@ -8,12 +10,13 @@ import TaskInfo from './elements/TaskInfo';
 import TaskSubtasks from './elements/TaskSubtasks';
 import AddContributor from './views/AddContributor';
 import UserProfileDetails from './views/UserProfileDetails';
-import {
-  ProjectResponse,
-  TaskResponse,
-} from '@samudai_xyz/gateway-consumer-types/dist/types';
+import { ProjectResponse, TaskResponse } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import { clsx } from 'clsx';
+import { members } from 'root/members';
+import { changeProjectid, changeTaskid, selectActiveDaoName, selectProvider, selectUserName } from 'store/features/common/slice';
+import { useLazyGetTaskDetailsQuery } from 'store/services/projects/tasks';
 import usePopup from 'hooks/usePopup';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Button from 'ui/@buttons/Button/Button';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Members from 'ui/Members/Members';
@@ -22,16 +25,20 @@ import PenIcon from 'ui/SVG/PenIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import UserInfo from 'ui/UserInfo/UserInfo';
 import UserSkill from 'ui/UserSkill/UserSkill';
+import { ceramicInit } from 'utils/ceramic/ceramic';
 import { toCamelCase } from 'utils/format';
 import { dynamicColumnType } from 'utils/helpers/KanbanHelper';
+import { toast } from 'utils/toast';
 import { IProject, ITask } from 'utils/types/Project';
 import { IUser } from 'utils/types/User';
+import TaskDetailsEdit from './TaskDetailsEdit';
 import styles from './styles/TaskDetails.module.scss';
+
 
 interface IMember {
   member_id: string;
   username: string;
-  profile_picture?: string;
+  profile_picture?: string | null;
 }
 
 interface TaskDetailsProps {
@@ -40,12 +47,34 @@ interface TaskDetailsProps {
   status: dynamicColumnType[];
 }
 
-const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task, status }) => {
+const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status }) => {
   const contributorPopup = usePopup();
   const profilePopup = usePopup();
+  const providerEth = useTypedSelector(selectProvider);
+  const userName = useTypedSelector(selectUserName)
+  const activeDaoName = useTypedSelector(selectActiveDaoName);
   const [profile, setProfile] = useState<IMember | null>(null);
+  const [task, setTask] = useState<TaskResponse>(task1!);
+  const [getDetails] = useLazyGetTaskDetailsQuery();
   const [showComments, setShowComments] = useState(false);
-
+  const editPopup = usePopup();
+  const dispatch = useTypedDispatch();
+  const getTaskDeatils = async () => {
+    getDetails(task?.task_id!)
+      .unwrap()
+      .then((res) => {
+        setTask({ ...task, assignees: res?.data?.assignees || [] });
+      });
+  };
+  useEffect(() => {
+    dispatch(
+      changeTaskid({
+        taskid: task?.task_id!,
+      })
+    );
+    getTaskDeatils();
+  }, [task?.task_id]);
+  
   if (!project || !task) {
     return null;
   }
@@ -61,6 +90,17 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task, status }) => {
     }
   };
 
+  const claimCredentials = async () => {
+    try {
+      const signer = providerEth?.getSigner();
+      const ceramic = await ceramicInit(signer!);
+      
+
+    } catch (err: any) {
+      toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+    }
+  };
+
   const statusName = status.find((val) => val.id === task?.col);
 
   return (
@@ -70,10 +110,12 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task, status }) => {
           <header className={styles.head}>
             <h3 className={styles.headTitle}>Task Details</h3>
             {statusName?.name === 'done' && (
-              <Button color="green">Claim verifiable cresentials</Button>
+              <Button color="green" onClick={claimCredentials}>
+                Claim verifiable cresentials
+              </Button>
             )}
             {statusName?.name !== 'done' && (
-              <button className={styles.headBtn}>
+              <button className={styles.headBtn} onClick={editPopup.open}>
                 <PenIcon />
               </button>
             )}
@@ -135,14 +177,18 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task, status }) => {
           {/* Contributors */}
           <h4 className={clsx(styles.subtitle, styles.gray)}>Contributors</h4>
           <div className={styles.contributors}>
-            <Members className={styles.contributorsList} users={task?.assignees} />
+            <Members
+              className={styles.contributorsList}
+              users={task?.assignees}
+              max={5}
+            />
             <Button
               color="orange"
               className={styles.contributorsBtn}
               onClick={contributorPopup.open}
             >
               <PlusIcon />
-              <span>Add</span>
+              <span>Edit</span>
             </Button>
           </div>
           {/* Manager */}
@@ -159,7 +205,11 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task, status }) => {
             <p className={styles.taskCount}>{task?.subtasks?.length || 0}</p>
             {/* <Checkbox className={styles.taskCheckbox} active /> */}
           </div>
-          <TaskSubtasks subtasks={task.subtasks} />
+          <TaskSubtasks
+            subtasks={task.subtasks}
+            id={task?.task_id!}
+            projectId={project.project_id!}
+          />
           {/* Attachments */}
           <h4 className={styles.attachmentsTitle}>
             <AttachmentIcon />
@@ -174,7 +224,13 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task, status }) => {
         onClose={handleCloseContributor}
         className={styles.addContributor}
       >
-        <AddContributor onShowProfile={handleClickShowProfile} user={task.assignees} />
+        <AddContributor
+          onShowProfile={handleClickShowProfile}
+          user={members || task.assignees}
+          task={task}
+          getTaskDetails={getTaskDeatils}
+          onClose={contributorPopup.close}
+        />
       </TaskContainer>
       <TaskContainer
         active={profilePopup.active}
@@ -183,6 +239,14 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task, status }) => {
       >
         <UserProfileDetails profile={profile} />
       </TaskContainer>
+      <PopupBox active={editPopup.active} onClose={editPopup.close}>
+        <TaskDetailsEdit
+          onClose={editPopup.close}
+          project={project}
+          task={task}
+          status={status}
+        />
+      </PopupBox>
     </React.Fragment>
   );
 };

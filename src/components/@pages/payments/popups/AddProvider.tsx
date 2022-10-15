@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Select from 'react-select';
 import {
   GnosisChainValues,
@@ -8,8 +8,10 @@ import {
   providerValues,
 } from '../utils/providerConstants';
 import { paymentsSelectStyles } from '../utils/selectStyles';
-import { Gnosis } from '@samudai_xyz/web3-sdk';
+import { Auth } from '@samudai_xyz/gateway-consumer-types';
+import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import { selectProvider } from 'store/features/common/slice';
+import { useGetParcelSafesMutation } from 'store/services/payments/payments';
 import useInput from 'hooks/useInput';
 import { useTypedSelector } from 'hooks/useStore';
 import Popup from 'components/@popups/components/Popup/Popup';
@@ -18,6 +20,8 @@ import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import MarkIcon from 'ui/SVG/MarkIcon';
+import { parcelSign } from 'utils/parcelUtils';
+import { toast } from 'utils/toast';
 import PaymentsCustomControl from '../PaymentsCustomControl';
 import '../styles/AddProvider.scss';
 
@@ -32,12 +36,60 @@ export interface AddProviderProps {
 }
 
 const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
+  const [getParcelSafes] = useGetParcelSafesMutation();
   const providerEth = useTypedSelector(selectProvider);
   const [provider, setProvider] = useState<IProviderList>(providerValues[0]);
   const [chain, setChain] = useState<IChainList>(GnosisChainValues[0]);
   const [complete, setComplete] = useState<boolean>(false);
-  const [address, setAddress, addressValue] = useInput('');
+  const [addressValue, setAddressValue] = useState<{ label: string; value: string }>({
+    label: '',
+    value: '',
+  });
   const [name, setName, nameValue] = useInput('');
+  const [chainId, setChainId] = useState<number | null>(null);
+  const [safes, setSafes] = useState<{ label: string; value: string }[]>([]);
+  // const getSafes = async () => {
+  //   let chainId: number = await providerEth!
+  //     .getNetwork()
+  //     .then((network) => network.chainId);
+  //   const sdk = new Gnosis(providerEth!, chainId);
+  //   setSdkVale(sdk);
+  // };
+
+  useEffect(() => {
+    // getSafes();
+    setAddressValue({ label: '', value: '' });
+    setSafes([]);
+    const funGnosis = async () => {
+      let chainId: number = await providerEth!
+        .getNetwork()
+        .then((network) => network.chainId);
+      setChainId(chainId);
+      const sdk = new Gnosis(providerEth!, chainId);
+      const signer = providerEth?.getSigner();
+      const address = await signer?.getAddress();
+      const res = (await sdk?.connectGnosis(address!)) as GnosisTypes.UserSafe[];
+      setSafes(
+        res.map((safe) => ({
+          label: safe.safeAddress,
+          value: safe.safeAddress,
+        }))
+      );
+      console.log(res);
+    };
+
+    const funParcel = async () => {
+      const auth: Auth = await parcelSign(providerEth!);
+      const res = await getParcelSafes({ auth, chainId: chainId! }).unwrap();
+      setSafes(
+        res?.data?.safes.map((safe) => ({
+          label: safe.safeAddress,
+          value: safe.safeAddress,
+        })) || [{ label: '', value: '' }]
+      );
+    };
+    provider.name === 'gnosis' ? funGnosis() : funParcel();
+  }, [provider.name, providerEth]);
 
   const handleChangeProvider = (provider: IProviderList) => {
     setProvider(provider);
@@ -49,30 +101,35 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if (addressValue && onSubmit) {
+    if (addressValue.value && onSubmit) {
       if (!!providerEth && provider.value === 'gnosis') {
-        const gnosis = new Gnosis(providerEth, chain.chain_id);
-        const result = await gnosis.verifySafe(addressValue);
-        if (result) {
-          onSubmit({
+        // const gnosis = new Gnosis(providerEth, chain.chain_id);
+        // const result = await gnosis.verifySafe(addressValue.value);
+
+        try {
+          const res = await onSubmit({
             provider_type: provider.value,
             chain_id: chain.chain_id,
-            address: addressValue,
+            address: addressValue.value,
             name: nameValue,
           });
           setComplete(true);
-        } else {
-          console.error('Verify Safe Error: Please check the address');
+        } catch (err: any) {
+          toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
         }
       } else {
-        onSubmit({
-          // TODO parcel check needs to be added
-          provider_type: provider.value,
-          chain_id: chain.chain_id,
-          address: addressValue,
-          name: nameValue,
-        });
-        setComplete(true);
+        try {
+          onSubmit({
+            // TODO parcel check needs to be added
+            provider_type: provider.value,
+            chain_id: chain.chain_id,
+            address: addressValue.value,
+            name: nameValue,
+          });
+          setComplete(true);
+        } catch (err: any) {
+          toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+        }
       }
     }
   };
@@ -113,7 +170,30 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
               onChange={setName}
               autoComplete="off"
             />
-            <Input
+            <Select
+              className="add-payments__provider-select"
+              classNamePrefix="rs"
+              // defaultValue={
+              //   safes.map((safe) => ({
+              //     label: safe,
+              //     value: safe,
+              //   }))[0]
+              // }
+              formatOptionLabel={(data: { value: string }) => (
+                <div style={{ color: 'white' }}>{data.value}</div>
+              )}
+              isMulti={false}
+              isSearchable={false}
+              styles={paymentsSelectStyles}
+              options={safes.filter((safe) => safe.value !== addressValue.value)}
+              value={addressValue}
+              isClearable={false}
+              onChange={(value) => {
+                console.log(value);
+                setAddressValue(value as { label: string; value: string });
+              }}
+            />
+            {/* <Input
               className="add-payments__address"
               value={address}
               title="Address"
@@ -121,8 +201,8 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
               name="address"
               onChange={setAddress}
               autoComplete="off"
-            />
-            <PopupSubtitle text="Chain" className='add-payments__chain-subtitle' />
+            /> */}
+            {/* <PopupSubtitle text="Chain" className="add-payments__chain-subtitle" />
             <Select
               formatOptionLabel={PaymentsCustomControl}
               isSearchable={false}
@@ -133,7 +213,7 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
               ).filter((i) => i.id !== chain.id)}
               value={chain}
               onChange={(value) => setChain(value as IChainList)}
-            />
+            /> */}
             <Button className="add-payments__submit" type="submit">
               <span>Add</span>
             </Button>

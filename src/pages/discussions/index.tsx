@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useParams } from 'react-router-dom';
 import {
   AccessEnums,
   Discussion,
@@ -26,10 +26,13 @@ import styles from 'styles/pages/discussions.module.scss';
 const Discussions: React.FC = () => {
   const [discussions] = useGetDiscussionsMutation();
   const activeDao = useTypedSelector(selectActiveDao);
+  const { daoid } = useParams();
   const [items, setItems] = useState<Discussion[]>([]);
+  const [items1, setItems1] = useState<Discussion[]>([]);
   const [filter, setFilter] = useState<DiscussionEnums.DiscussionCategory[]>(
     Object.values(DiscussionEnums.DiscussionCategory)
   );
+  const [change, setChange] = useState(false);
   const createPopup = usePopup();
   const [isActiveDropdown, setActiveDropdown] = useState(false);
 
@@ -38,6 +41,7 @@ const Discussions: React.FC = () => {
   const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
 
   const toggleFilter = (type: DiscussionEnums.DiscussionCategory) => {
+    setChange(!change);
     if (filter.includes(type)) {
       setFilter(filter.filter((t) => t !== type));
     } else {
@@ -46,16 +50,20 @@ const Discussions: React.FC = () => {
   };
 
   useEffect(() => {
-    if (!isActiveDropdown) {
-      const filteredItems = items.filter((item) => filter.includes(item.category));
-      setItems(filteredItems);
-    }
-  }, [isActiveDropdown, filter]);
+    // if (!isActiveDropdown) {
+    const filteredItems = items1.filter((item) => {
+      const val = item.category.toLowerCase();
+      return filter.includes(val as DiscussionEnums.DiscussionCategory);
+    });
+    setItems(filteredItems);
+    // }
+  }, [isActiveDropdown, filter.length, filter, change]);
 
   const fetchDiscussions = async () => {
     try {
-      const response = await discussions(activeDao).unwrap();
+      const response = await discussions(daoid!).unwrap();
       setItems(response.data);
+      setItems1(response.data);
     } catch (error) {
       console.log(error);
     }

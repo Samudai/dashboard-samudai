@@ -12,7 +12,7 @@ import {
 import useInput from 'hooks/useInput';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import TextArea from 'ui/@form/TextArea/TextArea';
-import { gcalInit } from 'utils/calendar/googleCal';
+import { gcaldao, gcaluser } from 'utils/gcalUrl';
 import { ConnectList, ControlButton, ModalTitle } from '../elements';
 import { ConnectAppsProps } from '../types';
 import './ConnectApps.scss';
@@ -123,7 +123,9 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
               title="Google Calendar"
               icon={<Github />}
               onClick={() => {
-                gcalInit(id !== 'admin' ? memberId : localStorage.getItem('daoId')!);
+                id !== 'admin'
+                  ? window.open(gcaluser(), '_blank')
+                  : window.open(gcaldao(), '_blank');
               }}
             />
             <ConnectList.Item

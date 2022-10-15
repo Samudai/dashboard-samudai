@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import {
   AccessEnums,
   ProjectEnums,
@@ -17,6 +18,8 @@ import SelectRole from 'components/@pages/settings/SelectRole1';
 import Button from 'ui/@buttons/Button/Button';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import styles from '../styles/Managment.module.scss';
+import Loader from 'components/Loader/Loader';
+import { toast } from '../../../utils/toast';
 
 interface ManagmentProps {
   project: ProjectResponse;
@@ -30,7 +33,10 @@ enum Visibility {
 const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
   const [visibility, setVisibility] = useState(Visibility.PUBLIC);
   const [roles, setRoles] = useState<roles[]>([]);
+  const { daoid } = useParams();
   const activeDao = useTypedSelector(selectActiveDao);
+  const [load, setLoad] = useState(false);
+
   const [formData, setFormData] = useState<FormDataType>({
     dao: {
       roles: [],
@@ -49,17 +55,26 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
       members: [],
     },
   });
-  const [getAccess] = useLazyGetProjectAccessQuery();
-  const [getRoles] = useLazyGetRolesQuery();
+  const [getAccess, { isFetching: loader1 }] = useLazyGetProjectAccessQuery();
+  const [getRoles, { isFetching: loader2 }] = useLazyGetRolesQuery();
   const [updateAccess] = useUpdateProjectAccessMutation();
+  const localData = localStorage.getItem('signUp');
+  const parsedData = JSON.parse(localData || '{}');
+  const { member_id } = parsedData;
+
+  const disabled =
+    formData.project.roles.length === 0 ||
+    formData.task.roles.length === 0 ||
+    formData.view.roles.length === 0;
 
   const handleSave = () => {
     const payload = {
-      project_id: project.project_id!,
+      projectId: project.project_id!,
       visibility:
         visibility === Visibility.PUBLIC
           ? ProjectEnums.Visibility.PUBLIC
           : ProjectEnums.Visibility.PRIVATE,
+      updatedBy: member_id,
       projectAccess: [
         {
           access: AccessEnums.AccessType.MANAGE_PROJECT,
@@ -84,9 +99,11 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
     updateAccess(payload)
       .unwrap()
       .then((res) => {
+        toast('Success', 5000, 'Successfully Updated', 'Successfully Updated')();
         console.log(res);
       })
       .catch((err) => {
+        toast('Failure', 5000, 'Error Updating', 'Error Updating')();
         console.log(err);
       });
   };
@@ -94,9 +111,10 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
   useEffect(() => {
     const fun = async () => {
       try {
-        const roles = await getRoles(activeDao);
+        const roles = await getRoles(daoid!);
         setRoles(roles?.data?.data?.roles || []);
         const access = await getAccess(project?.project_id!);
+        setLoad(true);
         setFormData((prev) => ({
           ...prev,
           dao: {
@@ -140,14 +158,17 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
               )?.members || [],
           },
         }));
+        setLoad(false);
       } catch (err) {
         console.error(err);
       }
     };
     fun();
-  }, []);
+  }, [daoid]);
 
-  return (
+  return loader1 || loader2 || load ? (
+    <Loader />
+  ) : (
     <div className={styles.root}>
       <AccessManagmentItem title="Manage Project">
         <SelectRole
@@ -200,7 +221,12 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
           <SelectMembers />
         </AccessManagmentItem> */}
 
-      <Button color="green" className={styles.saveBtn} onClick={handleSave}>
+      <Button
+        color="green"
+        className={styles.saveBtn}
+        onClick={handleSave}
+        disabled={disabled}
+      >
         <span>Save</span>
       </Button>
     </div>

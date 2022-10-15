@@ -32,10 +32,14 @@ const NotificationsExample: React.FC<NotificationsExampleProps> = () => {
           <Button className="tstnft-btn tstnft-red" onClick={handleAlert('Failure')}>
             <span>Failure</span>
           </Button>
-          <Button color="orange" className="tstnft-btn" onClick={handleAlert('Attention')}>
+          <Button
+            color="orange"
+            className="tstnft-btn"
+            onClick={handleAlert('Attention')}
+          >
             <span>Attention</span>
           </Button>
-          <Button color="green" className="tstnft-btn"  onClick={handleAlert('Success')}>
+          <Button color="green" className="tstnft-btn" onClick={handleAlert('Success')}>
             <span>Success</span>
           </Button>
         </div>

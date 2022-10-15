@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import { selectActiveDao } from 'store/features/common/slice';
 import usePopup from 'hooks/usePopup';
 import useRequest from 'hooks/useRequest';
@@ -13,11 +14,12 @@ import '../../styles/ExpectedEvents.scss';
 
 const ExpectedEvents: React.FC = () => {
   const eventPopup = usePopup();
+  const { daoid } = useParams();
   const activeDAO = useTypedSelector(selectActiveDao);
   const [data, setData] = useState<any[]>([]);
   const [fetchData, loading] = useRequest(async function () {
     gcalGetEvents(
-      activeDAO,
+      daoid!,
       new Date().toISOString(),
       new Date(new Date().setDate(new Date().getDate() + 5)).toISOString()
     ).then((res) => {
@@ -30,7 +32,7 @@ const ExpectedEvents: React.FC = () => {
 
   useEffect(() => {
     fetchData();
-  }, [activeDAO]);
+  }, [daoid]);
 
   return (
     <Block media={media} className="expected-events">
