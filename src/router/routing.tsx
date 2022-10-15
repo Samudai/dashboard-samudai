@@ -30,7 +30,6 @@ const Routing = () => {
 
     const check = async () => {
       if (!!web3Modal.cachedProvider) {
-        alert('web3');
         window.location.pathname !==
         ('/gcaluser' ||
           '/gcaldao' ||

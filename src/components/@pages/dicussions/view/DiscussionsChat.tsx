@@ -5,7 +5,10 @@ import DiscussionsItem from '../elements/DiscussionItem';
 import { Discussion, Message } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { mockup_messages } from 'root/mockup/messages';
-import { useLazyGetMessagesQuery } from 'store/services/Discussion/discussion';
+import {
+  useAddParticipantMutation,
+  useLazyGetMessagesQuery,
+} from 'store/services/Discussion/discussion';
 import useInput from 'hooks/useInput';
 import Content from 'components/chat/elements/Content';
 import ControlPanel from 'components/chat/elements/ControlPanel';
@@ -13,10 +16,13 @@ import Hat from 'components/chat/elements/Hat';
 import MessageComp from 'components/chat/elements/Message';
 import Settings from 'components/chat/elements/Settings';
 import Workspace from 'components/chat/elements/Workspace';
+import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import BookIcon from 'ui/SVG/BookIcon';
 import Magnifier from 'ui/SVG/Magnifier';
+import { toast } from 'utils/toast';
 import { IDiscussion } from 'utils/types/Discussions';
+import { getMemberId } from 'utils/utils';
 import styles from '../styles/DiscussionsChat.module.scss';
 
 interface DiscussionsChatProps {}
@@ -26,9 +32,11 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
   const [text, setText, _, clearText] = useInput<HTMLTextAreaElement>('');
   const listRef = useRef<HTMLUListElement>(null);
   const items = useOutletContext<Discussion[]>();
-  const [message, setMessage] = useState<Message[]>([]);
   const { id } = useParams();
+  const [message, setMessage] = useState<Message[]>([]);
+  const [showControl, setShowControl] = useState<boolean>(false);
   const [fetchMessages, { isSuccess }] = useLazyGetMessagesQuery();
+  const [addParticipant] = useAddParticipantMutation();
 
   useEffect(() => {
     const list = listRef.current;
@@ -52,6 +60,17 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
         console.error(err);
       });
   }, [fetchMessages, id, isSuccess]);
+
+  const handleOptIn = async () => {
+    try {
+      const res = await addParticipant({
+        participant: { discussion_id: id!, member_id: getMemberId() },
+      }).unwrap();
+      setShowControl(true);
+    } catch (err: any) {
+      toast('Failure', 5000, 'Cannot Opt-In', err?.data?.message)();
+    }
+  };
 
   useEffect(() => {
     console.log('check');
@@ -116,13 +135,19 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
                 />
               ))}
             </ul>
-            <ControlPanel
-              className={styles.panel}
-              value={text}
-              onChange={setText}
-              clear={clearText}
-              fetch={fetch}
-            />
+            {showControl ? (
+              <ControlPanel
+                className={styles.panel}
+                value={text}
+                onChange={setText}
+                clear={clearText}
+                fetch={fetch}
+              />
+            ) : (
+              <Button color="orange" onClick={handleOptIn}>
+                Opt-In
+              </Button>
+            )}
           </Workspace>
         </Content>
       </div>

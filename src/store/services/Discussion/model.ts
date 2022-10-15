@@ -52,3 +52,10 @@ export interface createMessageReq {
     metadata: any;
   };
 }
+
+export interface addParticipantReq {
+  participant: {
+    discussion_id: string;
+    member_id: string;
+  };
+}
