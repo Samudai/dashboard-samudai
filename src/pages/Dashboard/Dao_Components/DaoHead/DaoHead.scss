@@ -1,0 +1,103 @@
+
+
+
+.page-dao__header {
+  position: relative;
+}
+.page-dao__header-right {
+  display: flex;
+  align-items: center;
+}
+.page-dao-header-collaborate {
+  display: flex;
+  align-items: center;
+
+  svg {
+    width: 24px;
+    flex-shrink: 0;
+
+    .svg-fill {
+      fill: $clr-green;
+    }
+  }
+
+  span {
+    margin-left: 8px;
+    font: 600 14px/1 $lato;
+    color: $clr-green;
+  }
+}
+.page-dao__header-payments {
+  margin-left: 24px;
+  width: 28px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    width: 100%;
+  }
+
+  .svg-fill {
+    fill: $clr-orange;
+  }
+  .svg-stroke {
+    stroke: $clr-orange;
+  }
+}
+.page-dao__header-btn-remove {
+  width: 24px;
+  height: 24px;
+  margin-right: 24px;
+  svg {
+    width: 100%;
+    .svg-fill {
+      fill: $clr-orange;
+    }
+  }
+}
+// Header widget
+.page-dao__widget {
+  flex-shrink: 0;
+  margin-left: 16px;
+}
+.page-dao__widget-btn {
+  white-space: nowrap;
+  svg {
+  }
+  .svg-stroke {
+    stroke: $clr-black;
+  }
+}
+.page-dao__widget-popup {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  z-index: 500;
+  margin: auto;
+}
+
+.page-dao__header-center {
+  margin-left: 105px;
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+}
+// Switch
+.page-dao-view__switch {
+  align-items: center;
+  display: flex;
+  margin-left: 24px;
+
+  p {
+    color: #f9f9f9;
+    font: 400 14px/1.25 Lato, sans-serif;
+  }
+
+  .switch {
+    font-size: 11.7px;
+    margin-left: 8px;
+  }
+}

@@ -7,6 +7,7 @@ const TabNavigationButton: React.FC<TabNavigationButtonProps> = ({
   children,
   contentSize,
   onClick,
+  className,
   onSetBackgroundWidth,
 }) => {
   const ref = useRef<HTMLLIElement>(null);
@@ -23,7 +24,12 @@ const TabNavigationButton: React.FC<TabNavigationButtonProps> = ({
   }, [active, contentSize]);
 
   return (
-    <li ref={ref} className={clsx('tab-nav-btn', { active })} onClick={onClick}>
+    <li
+      ref={ref}
+      className={clsx('tab-nav-btn', { active }, className)}
+      onClick={onClick}
+      data-role="button"
+    >
       {children}
     </li>
   );

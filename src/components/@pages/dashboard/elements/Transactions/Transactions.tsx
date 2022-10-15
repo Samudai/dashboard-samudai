@@ -1,0 +1,73 @@
+import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
+import { GnosisFetch } from '@samudai_xyz/web3-sdk';
+import { GnosisTypes } from '@samudai_xyz/web3-sdk';
+import axios from 'axios';
+import { selectActiveDao, selectProvider } from 'store/features/common/slice';
+import { useLazyGetDefaultProviderQuery } from 'store/services/Dashboard/dashboard';
+import useRequest from 'hooks/useRequest';
+import { useTypedSelector } from 'hooks/useStore';
+import Block from 'components/Block/Block';
+import Skeleton from 'components/Skeleton/Skeleton';
+import TransactionsItem from './TransactionsItem';
+import TransactionsSkeleton from './TransactionsSkeleton';
+import '../../styles/Transactions.scss';
+
+const Transactions: React.FC = () => {
+  const [data, setData] = useState<any[]>([]);
+  // const [fetchData, loading] = useRequest(async () => {
+  //   const { data } = await axios.get('/mockup/transactions.json');
+  //   setData(data);
+  // });
+  const [loading, setLoading] = useState<boolean>(false);
+  const providerEth = useTypedSelector(selectProvider);
+  const { daoid } = useParams();
+  const activeDAO = useTypedSelector(selectActiveDao);
+  const [defaultProvider] = useLazyGetDefaultProviderQuery();
+
+  useEffect(() => {
+    const fun = async () => {
+      try {
+        const res = await defaultProvider(daoid!).unwrap();
+        setLoading(true);
+        const gnosis = new GnosisFetch(res?.data?.address!, res?.data?.chain_id!);
+        const bal = await gnosis.getRecentTransactions();
+        // console.log(bal);
+        bal?.results && setData([...bal?.results?.slice(0, 5)]);
+        setLoading(false);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+    fun();
+  }, [daoid]);
+
+  return (
+    <Block className="transactions">
+      <Block.Header className="transactions__header">
+        <Block.Title>Recent Transactions</Block.Title>
+      </Block.Header>
+      {data.length > 0 ? (
+        <Block.Scrollable>
+          <Skeleton
+            className="transactions__list"
+            component="ul"
+            loading={loading}
+            skeleton={<TransactionsSkeleton />}
+          >
+            {data?.map(TransactionsItem)}
+          </Skeleton>
+        </Block.Scrollable>
+      ) : (
+        <div
+          className="transactions__header"
+          style={{ marginTop: '20px', color: 'white' }}
+        >
+          No recent transactions
+        </div>
+      )}
+    </Block>
+  );
+};
+
+export default Transactions;

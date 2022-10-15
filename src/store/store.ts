@@ -1,9 +1,26 @@
-import { configureStore } from '@reduxjs/toolkit';
 import appReducer from './features/app/slice';
-import userReducer from './features/user/slice';
-import popupReducer from './features/popup/slice';
-import projectsReducer from './features/projects/slice';
+import commonReducer from './features/common/slice';
 import daoReducer from './features/dao/slice';
+import notificationReducer from './features/notifications/slice';
+import paymentsSlice from './features/payments/paymentsSlice';
+import popupReducer from './features/popup/slice';
+import projectSlice from './features/projects/projectSlice';
+import projectsReducer from './features/projects/slice';
+import userReducer from './features/user/slice';
+import { daoApi } from './services/Dao/dao';
+import { dashboardApi } from './services/Dashboard/dashboard';
+import { paymentsApi } from './services/payments/payments';
+import { tasksApi } from './services/projects/tasks';
+import { userClansProfileApi } from './services/userProfile/clans';
+import { userProfileApi } from './services/userProfile/userProfile';
+import { configureStore } from '@reduxjs/toolkit';
+import { logger } from 'redux-logger';
+import { discussionApi } from 'store/services/Discussion/discussion';
+import { loginApi } from 'store/services/Login/login';
+import { settingsApi } from 'store/services/Settings/settings';
+import { projectApi } from 'store/services/projects/totalProjects';
+
+require('dotenv').config();
 
 const store = configureStore({
   reducer: {
@@ -11,8 +28,37 @@ const store = configureStore({
     user: userReducer,
     popups: popupReducer,
     projects: projectsReducer,
-    dao: daoReducer
+    projectsSlice: projectSlice,
+    dao: daoReducer,
+    commonReducer: commonReducer,
+    payments: paymentsSlice,
+    notifications: notificationReducer,
+    [projectApi.reducerPath]: projectApi.reducer,
+    [paymentsApi.reducerPath]: paymentsApi.reducer,
+    [loginApi.reducerPath]: loginApi.reducer,
+    [userProfileApi.reducerPath]: userProfileApi.reducer,
+    [userClansProfileApi.reducerPath]: userClansProfileApi.reducer,
+    [daoApi.reducerPath]: daoApi.reducer,
+    [dashboardApi.reducerPath]: dashboardApi.reducer,
+    [settingsApi.reducerPath]: settingsApi.reducer,
+    [discussionApi.reducerPath]: discussionApi.reducer,
+    [tasksApi.reducerPath]: tasksApi.reducer,
   },
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat([
+      // logger,
+      projectApi.middleware,
+      paymentsApi.middleware,
+      loginApi.middleware,
+      userProfileApi.middleware,
+      userClansProfileApi.middleware,
+      daoApi.middleware,
+      dashboardApi.middleware,
+      settingsApi.middleware,
+      discussionApi.middleware,
+      tasksApi.middleware,
+    ]),
+  devTools: process.env.NODE_ENV !== 'production',
 });
 
 export type RootState = ReturnType<typeof store.getState>;

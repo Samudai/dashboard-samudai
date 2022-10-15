@@ -1,20 +1,15 @@
-import { CreateEditEventType, DeleteViewType } from './types';
+export interface PopupSliceState {
+  active: number;
+  status: 'OPEN ALL' | 'CLOSE ALL';
+  taskAdd: number | null;
+  isEditProfile: boolean;
+}
 
-const initialState = {
-  isAddWidget: false,
-  newProject: false,
-  activity: false,
-  projectInvite: false,
-  discordRole: false,
-  createEditEvent: {
-    active: false,
-    data: null,
-    type: null
-  } as CreateEditEventType,
-  deleteView: {
-    active: false,
-    view: null,
-  } as DeleteViewType,
+const initialState: PopupSliceState = {
+  active: 0,
+  status: 'OPEN ALL',
+  taskAdd: null,
+  isEditProfile: false
 };
 
 export default initialState;

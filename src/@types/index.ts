@@ -1,1 +1,0 @@
-export type TypeOf<T extends object, K extends keyof T> = T[K];

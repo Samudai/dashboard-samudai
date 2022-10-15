@@ -1,0 +1,99 @@
+import { useState } from 'react';
+import ReactPaginate from 'react-paginate';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types/';
+import clsx from 'clsx';
+import { selectAccess } from 'store/features/common/slice';
+import { blogData } from 'store/services/Dashboard/model';
+import { useTypedSelector } from 'hooks/useStore';
+import BlogsAdd from 'components/@popups/BlogsAdd/BlogsAdd';
+import Popup from 'components/@popups/components/Popup/Popup';
+import NavButton from 'ui/@buttons/NavButton/NavButton';
+import Rating from 'ui/Rating/Rating';
+import FavoriteIcon from 'ui/SVG/FavoriteIcon';
+import ReviewsPopupItem from '../ReviewsPopupItem';
+import styles from '../styles/ReviewPopup.module.scss';
+
+interface ReviewPopupProps {
+  reviews: blogData[];
+  openAddPopup: () => void;
+  fetchData: () => void;
+  average: number;
+  total: number;
+}
+
+const MAX_ELEMENTS_PER_PAGE = 4;
+const COUNT_SHOW_PAGES = 4;
+
+const ReviewPopup: React.FC<ReviewPopupProps> = ({
+  reviews,
+  fetchData,
+  openAddPopup,
+  average,
+  total,
+}) => {
+  const [page, setPage] = useState(0);
+  const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
+
+  const handleNavPage = (next: number) => {
+    let nextPage = page + next;
+
+    if (nextPage !== 0) {
+      setPage(nextPage);
+    }
+  };
+
+  const handleChangePage = (page?: number) => {
+    if (page !== undefined) {
+      setPage(page);
+    }
+  };
+
+  return (
+    <Popup className={styles.root}>
+      <div className={styles.head}>
+        <h2 className={styles.headTitle}> Reviews</h2>
+      </div>
+      <div className={styles.controls}>
+        <div className={styles.controlsLeft}>
+          <h4 className={styles.controlsTitle}>Avg Rating</h4>
+          <div className={styles.controlsDown}>
+            <p className={styles.controlsNumber}>{average.toFixed(2)}</p>
+            <Rating className={styles.controlsRating} rate={average} />
+            <p className={styles.controlsBased}>Based on {total} rewiews</p>
+          </div>
+        </div>
+        {access && (
+          <button className={styles.controlsBtn} onClick={openAddPopup}>
+            <FavoriteIcon />
+            <span>Post a Review</span>
+          </button>
+        )}
+      </div>
+      <ul className={clsx(styles.list, 'orange-scrollbar')}>
+        {reviews.slice(page, MAX_ELEMENTS_PER_PAGE).map((review) => (
+          <ReviewsPopupItem
+            content={(review as any).content}
+            rating={(review as any).rating}
+            createdAt={review.created_at}
+            key={review.id}
+          />
+        ))}
+      </ul>
+      <ReactPaginate
+        className={styles.paginate}
+        pageClassName={styles.paginatePage}
+        activeClassName={styles.paginatePageActive}
+        pageCount={Math.ceil(reviews.length / MAX_ELEMENTS_PER_PAGE)}
+        forcePage={page}
+        marginPagesDisplayed={0}
+        pageRangeDisplayed={COUNT_SHOW_PAGES}
+        breakLabel={false}
+        onClick={({ nextSelectedPage }) => handleChangePage(nextSelectedPage)}
+        previousLabel={<NavButton onClick={() => handleNavPage(-1)} />}
+        nextLabel={<NavButton variant="next" onClick={() => handleNavPage(1)} />}
+      />
+    </Popup>
+  );
+};
+
+export default ReviewPopup;

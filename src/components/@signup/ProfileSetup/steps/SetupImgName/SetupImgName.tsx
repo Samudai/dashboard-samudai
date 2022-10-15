@@ -1,29 +1,65 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { BasicStepProps, ChangeNameType } from '../../../types';
 import clsx from 'clsx';
+import { changeProfilePicture } from 'store/features/common/slice';
+import {
+  useLazyCheckUserNameQuery,
+  useUploadProfilePicMutation,
+} from 'store/services/Login/login';
+import { uploadProfilePicRequest } from 'store/services/Login/model';
+import { useTypedDispatch } from 'hooks/useStore';
+import Input from 'ui/@form/Input/Input';
 import GalleryIcon from 'ui/SVG/GalleryIcon';
-import Input from 'ui/Search/Input';
 import './SetupImgName.scss';
 
 type SetupImgNameProps = BasicStepProps & {
   onOpenOpensea: () => void;
-}
+};
 
-const SetupImgName: React.FC<SetupImgNameProps> = ({ state, setState, onOpenOpensea }) => {
+const SetupImgName: React.FC<SetupImgNameProps> = ({
+  state,
+  setState,
+  onOpenOpensea,
+}) => {
+  const dispatch = useTypedDispatch();
+  const [checkUserName] = useLazyCheckUserNameQuery();
+  const [uploadProfilePic] = useUploadProfilePicMutation();
+  const [isValid, setIsValid] = useState<boolean>(false);
   const onChangeImageInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const img = (e.target.files && e.target.files[0]) || null;
+    const img = e.target.files && e.target.files[0];
+    if (img!.size > 1000000) return;
     setState((prev) => ({ ...prev, img }));
+    const localData = localStorage.getItem('signUp');
+    const member_id =
+      JSON.parse(localData!) && JSON.parse(localStorage.getItem('signUp')!).member_id;
+    let formData = new FormData(); //formdata object
+    formData.append('file', img!);
+    formData.append('memberId', member_id);
+    formData.append('typeOfProfilePicture', '0');
+    formData.append('nftProfilePicture', '');
+    uploadProfilePic(formData)
+      .unwrap()
+      .then((res) => {
+        console.log(res);
+        dispatch(changeProfilePicture({ profilePicture: res.data }));
+      })
+      .catch((err) => {
+        console.error(err);
+      });
   };
 
   const onChangeName: ChangeNameType = ({ target: { value } }) => {
-    setState((prev) => ({ ...prev, nickname: value }));
+    checkUserName(value)
+      .unwrap()
+      .then((res) => {
+        if (!res.data?.exist) setIsValid(true);
+      });
+    isValid && setState((prev) => ({ ...prev, nickname: value }));
   };
 
   return (
     <React.Fragment>
-      <h4 className="setup-img__title profile-setup__title">
-        Add your profile picture
-      </h4>
+      <h4 className="setup-img__title profile-setup__title">Add your profile picture</h4>
       <div className="setup-img__upload">
         <button className="setup-img__upload-input">
           <label htmlFor="upload-image" className="setup-img__upload-block">
@@ -48,31 +84,34 @@ const SetupImgName: React.FC<SetupImgNameProps> = ({ state, setState, onOpenOpen
           </label>
         </button>
         <p className="setup-img__upload-or">or</p>
-        <button className="setup-img__upload-input" onClick={onOpenOpensea}>
-          <div className="setup-img__upload-block">
-            <div
-              className={clsx('setup-img__upload-img', {
-                active: typeof state.img === 'string',
-              })}
-            >
-              <GalleryIcon />
-              {typeof state.img === 'string' && (
-                <img src={state.img} alt="img" />
-              )}
+        {state.account_type === 'contributor' && (
+          <button className="setup-img__upload-input" onClick={onOpenOpensea}>
+            <div className="setup-img__upload-block">
+              <div
+                className={clsx('setup-img__upload-img', {
+                  active: typeof state.img === 'string',
+                })}
+              >
+                <GalleryIcon />
+                {typeof state.img === 'string' && <img src={state.img} alt="img" />}
+              </div>
+              <p className="setup-img__upload-text">Use NFT</p>
             </div>
-            <p className="setup-img__upload-text">Use NFT</p>
-          </div>
-        </button>
+          </button>
+        )}
       </div>
       <h4 className="setup-img__title profile-setup__title">Add Alias</h4>
       <Input
         className="setup-img__input"
         value={state.nickname}
-        inputProps={{
-          onChange: onChangeName,
-          placeholder: 'Enter your nickname',
-        }}
+        placeholder="Enter your nickname"
+        onChange={onChangeName}
       />
+      {!isValid && (
+        <h6 className="setup-img__title profile-setup__title">
+          Please enter a different nickname
+        </h6>
+      )}
     </React.Fragment>
   );
 };

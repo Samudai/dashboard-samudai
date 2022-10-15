@@ -8,8 +8,11 @@ const colors = {
   darkGray: '#52585E',
   white: '#F9F9F9',
   black: '#2B2E31',
-  skeletonBackground: '#333333',
-  skeletonForeground: '#666666',
+  blackMain: '#1F2123',
+  skeleton: {
+    background: '#333333',
+    foreground: '#666666',
+  },
 };
 
 export default colors;

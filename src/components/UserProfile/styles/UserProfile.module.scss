@@ -1,0 +1,46 @@
+
+
+
+.root {
+  width: 320px;
+  min-height: 100vh;
+  max-height: 100vh;
+  overflow-x: initial;
+  overflow-y: auto;
+  background: $clr-black-main;
+  
+  display: flex;
+  flex-direction: column;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+.wrapper {
+  padding: 100px 25px 36px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+.controls {
+  margin-top: 27px;
+}
+.stat {
+  padding: 20px 0;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.settings {
+  margin: auto;
+  margin-bottom: 0;
+  max-width: 260px;
+  width: 100%;
+}
+
+@media (max-height: 828px){
+  .wrapper {
+    padding-top: 70px;
+  }
+}

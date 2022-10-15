@@ -1,0 +1,19 @@
+
+
+
+.root {
+}
+.list {
+  display: flex;
+  margin: 0 -12px;
+}
+.item {
+  margin: 0 12px;
+  display: flex;
+  align-items: center;
+}
+.name {
+  margin-left: 8px;
+  font: $fontMedium;
+  color: $clr-white;
+}

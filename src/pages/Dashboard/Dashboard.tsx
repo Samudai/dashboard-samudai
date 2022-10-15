@@ -1,0 +1,180 @@
+import React, { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import DaoHead from './Dao_Components/DaoHead/DaoHead';
+import DaoTabButton from './Dao_Components/DaoTabButton/DaoTabButton';
+import { createLayout, replaceWidgets } from 'data/view/utils';
+import {
+  changeTokenGating,
+  changeTokenVal,
+  selectActiveDao,
+  selectActiveDaoName,
+  selectTokenGating,
+  selectTokenVal,
+} from 'store/features/common/slice';
+import { selectDaoViewActive, updateLayoutView } from 'store/features/dao/slice';
+import {
+  useLazyGetDashboardIdQuery,
+  useUpdateDashboardMutation,
+} from 'store/services/Dashboard/dashboard';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import AdminWidget from 'components/@pages/dashboard/elements/AdminWidget';
+import Header from 'components/Header/Header';
+import Button from 'ui/@buttons/Button/Button';
+import CommandIcon from 'ui/SVG/CommandIcon';
+import ChartIcons from 'ui/SVG/chart';
+import TeamIcon from 'ui/SVG/sidebar/TeamIcon';
+import { verifyLitAccess } from 'utils/lit-protocol/litProtocol';
+import { toast } from 'utils/toast';
+import { IWidget } from 'utils/types/DAO';
+import './Dashboard.scss';
+import Loader from 'components/Loader/Loader';
+
+const Dao = () => {
+  const activeDao = useTypedSelector(selectActiveDao);
+  const [getDashboard, { isLoading }] = useLazyGetDashboardIdQuery();
+  const activeDaoName = useTypedSelector(selectActiveDaoName);
+  const [updateDashboard] = useUpdateDashboardMutation();
+  const token_gating = useTypedSelector(selectTokenGating);
+  const token_val = useTypedSelector(selectTokenVal);
+  const [currentWidget, setCurrentWidget] = useState<IWidget | null>(null);
+  const { id, widgets } = useTypedSelector(selectDaoViewActive);
+  const [fetchDashboard, setFetchDashboard] = useState<boolean>(false);
+  const navigate = useNavigate();
+  const { daoid } = useParams();
+  useEffect(() => {
+    daoid &&
+      getDashboard(daoid)
+        .unwrap()
+        .then((res) => {
+          dispatch(
+            updateLayoutView({
+              viewId: 1,
+              widgets: res.data?.dashboards?.[0]?.widgets || widgets
+              ,
+            })
+          );
+          setFetchDashboard(true);
+        })
+        .catch((err) => {
+          console.log(err);
+        });
+  }, [daoid]);
+
+  useEffect(() => {
+    fetchDashboard &&
+      updateDashboard({ widgets: widgets })
+        .unwrap()
+        .then((res) => {
+          console.log(res);
+        })
+        .catch((err) => {
+          console.log(err);
+        });
+  }, [widgets]);
+
+  const [isDraggable, setDraggable] = useState<boolean>(false);
+  const dispatch = useTypedDispatch();
+
+  const onReplaceWidgets = (w1: IWidget, w2: IWidget) => {
+    const layout = replaceWidgets(widgets, w1, w2);
+    dispatch(
+      updateLayoutView({
+        viewId: id,
+        widgets: layout,
+      })
+    );
+  };
+  
+  const handleVerify = async () => {
+    try {
+      const res = await verifyLitAccess(activeDao);
+      console.log(res);
+      if (!!res) {
+        dispatch(changeTokenGating({ token_gating: true }));
+        dispatch(changeTokenVal({ token_val: 'true' }));
+      } else {
+        toast('Failure', 3000, 'No Access', '')();
+      }
+    } catch (err: any) {
+      toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+    }
+  };
+
+  if (!widgets.length) return null;
+
+  return !!token_gating && !token_val ? (
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flexDirection: 'column',
+        height: '100vh',
+      }}
+    >
+      <div style={{ color: 'white', marginBottom: '20px' }}>
+        {activeDaoName} has been token gated, please verify
+      </div>
+      <Button color="green" style={{ fontSize: '1em' }} onClick={handleVerify}>
+        Verify
+      </Button>
+    </div>
+  ) : (!!token_gating && !!token_val) || !token_gating ? (
+    <React.Fragment>
+      {/* <NotificationsExample /> */}
+      <Header hello />
+      {
+        isLoading ? (
+          <Loader />
+        ) : (
+          <div className="page-dao">
+            <div className="container page-dao__container">
+              <DaoHead />
+              <div className="page-dao__tabs">
+                <DaoTabButton
+                  className="page-dao__tabs-btn page-dao__tabs-btn_explore"
+                  title="Explore DAOs"
+                  icon={<CommandIcon />}
+                />
+                <DaoTabButton
+                  className="page-dao__tabs-btn page-dao__tabs-btn_contributors"
+                  title="Find Contributors"
+                  icon={<TeamIcon />}
+                />
+                <DaoTabButton
+                  className="page-dao__tabs-btn page-dao__tabs-btn_find"
+                  title="Find Captains"
+                  icon={<ChartIcons.User />}
+                />
+              </div>
+              <div className="page-dao__dashboard">
+                {createLayout(widgets).map((row, rowId) => (
+                  <div className={`page-dao__row page-dao__row_${rowId}`} key={rowId}>
+                    {row.map((col, colId) => (
+                      <div className="page-dao__col" key={colId}>
+                        {col.map((widget) => (
+                          <AdminWidget
+                            currentWidget={currentWidget}
+                            setCurrentWidget={setCurrentWidget}
+                            isDraggable={isDraggable}
+                            setDraggable={setDraggable}
+                            onDrop={onReplaceWidgets}
+                            widget={widget}
+                            key={widget.name}
+                          />
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+    </React.Fragment>
+  ) : (
+    <div></div>
+  );
+};
+
+export default Dao;

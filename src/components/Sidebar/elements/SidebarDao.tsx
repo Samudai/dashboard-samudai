@@ -1,0 +1,200 @@
+import { useEffect, useRef, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import clsx from 'clsx';
+import { DAOType, mockup_daos } from 'root/mockup/daos';
+import { replaceParam } from 'root/router/utils';
+import {
+  changeAccess,
+  changeActiveDao,
+  changeActiveDaoName,
+  changeRoles,
+  changeTokenGating,
+  selectActiveDao,
+} from 'store/features/common/slice';
+import { daoApi, useLazyGetDaoQuery } from 'store/services/Dao/dao';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import Select from 'ui/@form/Select/Select';
+import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
+import { getArrayFromObject, getRoles } from 'utils/arrayHelperFunctions';
+import '../styles/SidebarDao.scss';
+
+const SidebarDao: React.FC = () => {
+  const dispatch = useTypedDispatch();
+  const [activeSelect, setActiveSelect] = useState<boolean>(false);
+  const [DAOList, setDAOList] = useState<DAOType[]>([
+    { id: '', name: '', token_gating: true },
+  ]);
+  const [activeDAO, setActiveDAO] = useState<DAOType>({
+    id: '',
+    name: '',
+    token_gating: true,
+  });
+  const currentDao = useTypedSelector(selectActiveDao);
+  const localData = localStorage.getItem('signUp');
+  const parsedData = !!localData && JSON.parse(localData);
+  const member_id = !!parsedData && parsedData.member_id;
+  // const [DAOList, setDAOList] = useState<DAOType[]>(mockup_daos);
+  // const [activeDAO, setActiveDAO] = useState<DAOType>(mockup_daos[0]);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const { daoid } = useParams();
+  const navigate = useNavigate();
+
+  const [getDao] = useLazyGetDaoQuery();
+  const fetchDao = async () => {
+    const localData = localStorage.getItem('signUp');
+    const parsedData = !!localData && JSON.parse(localData);
+    const member_id = !!parsedData && parsedData.member_id;
+    if (!!member_id) {
+      try {
+        const response = await getDao(member_id).unwrap();
+        console.log('response:', response);
+        const dao = response?.data?.map((val) => {
+          return {
+            id: val.dao_id,
+            name: val.name,
+            profilePicture: val.profile_picture,
+            token_gating: val.token_gating,
+          } as DAOType;
+        });
+        dispatch(
+          changeActiveDao({
+            activeDao: '' + activeDAO.id,
+          })
+        );
+        dispatch(
+          changeActiveDaoName({
+            activeDaoName: activeDAO.name,
+          })
+        );
+        dispatch(changeTokenGating({ token_gating: response?.data?.[0].token_gating! }));
+        setDAOList(dao! || []);
+        setActiveDAO(dao![0] || ({} as DAOType));
+        navigate(`/dashboard/1/${dao![0].id}`);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+  };
+  useEffect(() => {
+    fetchDao();
+  }, []);
+
+  useEffect(() => {
+    dispatch(
+      changeActiveDao({
+        activeDao: '' + activeDAO.id,
+      })
+    );
+    dispatch(
+      changeActiveDaoName({
+        activeDaoName: activeDAO.name,
+      })
+    );
+    dispatch(
+      changeTokenGating({
+        token_gating: activeDAO.token_gating,
+      })
+    );
+    dispatch(changeTokenGating({ token_gating: activeDAO.token_gating }));
+    const localData = localStorage.getItem('signUp');
+    const parsedData = !!localData && JSON.parse(localData);
+    const member_id = !!parsedData && parsedData.member_id;
+    getDao(member_id)
+      .unwrap()
+      .then((res) => {
+        const roles = getArrayFromObject(res?.data, activeDAO.id, 'role_id');
+        const access = res?.data?.find((val) => val.dao_id === activeDAO.id)?.access;
+        dispatch(changeAccess({ access: access! }));
+        dispatch(
+          changeRoles({
+            roles: roles,
+          })
+        );
+      });
+    navigate(`/dashboard/1/${activeDAO.id}`);
+  }, [activeDAO.id, dispatch, member_id]);
+
+  const handleToggleSelect = () => {
+    setActiveSelect(!activeSelect);
+  };
+
+  const handleClickOut = (e: MouseEvent) => {
+    if (buttonRef.current && !e.composedPath().includes(buttonRef.current)) {
+      setActiveSelect(false);
+    }
+  };
+
+  const handleChangeDao = (dao: DAOType) => {
+    if (dao.id !== activeDAO.id) {
+      setActiveDAO(dao);
+      setActiveSelect(false);
+    }
+  };
+
+  const getInitial = (name: string) => {
+    const output = name
+      .split('.')
+      .join(',')
+      .split(' ')
+      .join(',')
+      .split('-')
+      .join(',')
+      .split('_')
+      .join(',');
+
+    const initials = output
+      .split(',')
+      .map((val) => val[0])
+      .join('');
+    return initials.slice(0, 2).toUpperCase();
+  };
+
+  return (
+    <div className={clsx('sidebar-dao', { active: activeSelect })}>
+      <button className="sidebar-dao__btn" ref={buttonRef} onClick={handleToggleSelect}>
+        <div className="sidebar-dao__btn-icon">
+          {!!activeDAO.profilePicture ? (
+            <img src={activeDAO.profilePicture} alt="" />
+          ) : (
+            getInitial(activeDAO.name)
+          )}
+        </div>
+        <p className="sidebar-dao__btn-name">{activeDAO.name}</p>
+        <div className="sidebar-dao__btn-arrow">
+          <ArrowLeftIcon />
+        </div>
+      </button>
+      <Select.List
+        className="sidebar-dao__select"
+        active={activeSelect}
+        onClickOutside={handleClickOut}
+      >
+        {DAOList.map((dao) => (
+          <Select.Item
+            className={clsx('sidebar-dao__select-item', {
+              active: dao.id === activeDAO.id,
+            })}
+            key={dao.id}
+            onClick={() => handleChangeDao(dao)}
+          >
+            <div className="sidebar-dao__btn-icon" style={{ marginLeft: '12px' }}>
+              {!!dao.profilePicture ? (
+                <img src={dao.profilePicture} alt="" />
+              ) : (
+                getInitial(dao.name)
+              )}
+            </div>
+            <p className="sidebar-dao__btn-name">{dao.name}</p>
+          </Select.Item>
+        ))}
+        <Select.After className="sidebar-dao__select-after">
+          <div className="sidebar-dao__select-arrow-mobile" onClick={handleToggleSelect}>
+            <ArrowLeftIcon />
+          </div>
+        </Select.After>
+      </Select.List>
+    </div>
+  );
+};
+
+export default SidebarDao;

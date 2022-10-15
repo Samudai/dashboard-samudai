@@ -1,0 +1,24 @@
+import { JobFilter, Opportunity } from 'utils/types/Jobs';
+
+export function getFilterList(arr: Opportunity[], filter: JobFilter) {
+  if (filter.all) return arr;
+
+  let list: Opportunity[] = [];
+
+  for (let item of arr) {
+    if (filter.role.length) {
+      if (!item.open_to.find((i) => filter.role.includes(i))) {
+        continue;
+      }
+    }
+    if (
+      item.payout_amount < filter.bounty.min ||
+      item.payout_amount > filter.bounty.max
+    ) {
+      continue;
+    }
+    list.push(item);
+  }
+
+  return list;
+}

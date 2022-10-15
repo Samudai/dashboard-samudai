@@ -1,21 +1,22 @@
 import React from 'react';
 import clsx from 'clsx';
+import { TempJobData } from 'components/@pages/profile/elements/SavedJobs/temp_data';
 import ArchiveIcon from 'ui/SVG/ArchiveIcon';
 import LocationIcon from 'ui/SVG/LocationIcon';
-import { UserJob } from 'store/features/user/types';
-import { formatNumberWithCommas } from 'utils/format';
+import UserSkill from 'ui/UserSkill/UserSkill';
+import { beautifySum } from 'utils/format';
 import './JobItem.scss';
 
-type JobItemProps = UserJob & {
+type JobItemProps = TempJobData & {
   className?: string;
   saved?: boolean;
   component?: keyof JSX.IntrinsicElements;
-}
+};
 
 const JobItem: React.FC<JobItemProps> = ({
   className,
   name,
-  stack,
+  skills,
   bounty,
   experience,
   type,
@@ -32,16 +33,13 @@ const JobItem: React.FC<JobItemProps> = ({
           <ArchiveIcon />
         </button>
       </header>
-      <div className="job-item__stack">
+      {/* <div className="job-item__stack">
         <ul className="job-item__stack-list">
-          {stack.tech.map((tech) => (
-              <li className="job-item__stack-item" key={tech.id}>
-                <img src={tech.icon} alt="item.name" />
-                <span>{tech.name}</span>
-              </li>
-            ))}
+          {skills.map((skill) => (
+            <UserSkill className="job-item__stack-item" key={skill.id} skill={skill} />
+          ))}
         </ul>
-      </div>
+      </div> */}
       <ul className="job-item__info">
         <li className="job-item__info-item">
           <span className="job-item__info-name">Experience</span>
@@ -51,7 +49,7 @@ const JobItem: React.FC<JobItemProps> = ({
           <span className="job-item__info-name">Bounty</span>
           <span className="job-item__info-value">
             <span>$</span>
-            {formatNumberWithCommas(bounty)}
+            {beautifySum(bounty)}
           </span>
         </li>
         <li className="job-item__info-item job-item__info-item_location">

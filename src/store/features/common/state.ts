@@ -1,0 +1,54 @@
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import { ethers } from 'ethers';
+
+export interface CommonSliceState {
+  activeDao: string;
+  activeDaoName: string;
+  provider: ethers.providers.Web3Provider | null;
+  account: string | null;
+  jwt: string;
+  roles: string[];
+  profilePicture: string;
+  gcal: boolean;
+  notion: boolean;
+  snapshot: boolean;
+  dropdown: any;
+  notionProject: {
+    department: string;
+    name: string;
+    database_id: string;
+  };
+  access: AccessEnums.AccessType | null;
+  projectid: string;
+  taskid: string;
+  token_gating: boolean;
+  token_val: string;
+  userName: string;
+  showSettings: boolean;
+}
+
+export const initialState: CommonSliceState = {
+  activeDao: '',
+  activeDaoName: '',
+  provider: null,
+  account: null,
+  jwt: '',
+  roles: [],
+  profilePicture: '',
+  gcal: false,
+  notion: false,
+  snapshot: false,
+  dropdown: [],
+  notionProject: {
+    department: '',
+    name: '',
+    database_id: '',
+  },
+  access: null,
+  projectid: '',
+  taskid: '',
+  token_gating: true,
+  token_val: '',
+  userName: '',
+  showSettings: false,
+};

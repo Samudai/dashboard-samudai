@@ -1,11 +1,10 @@
-import { useEffect } from 'react';
+import React, { ReactElement, useEffect, useRef } from 'react';
 import ReactDOM from 'react-dom';
 import { CSSTransition } from 'react-transition-group';
+import Popup from '../Popup/Popup';
 import clsx from 'clsx';
-import { getStatusPopup } from 'store/features/popup/handlers';
-import { selectPopups } from 'store/features/popup/slice';
-import { useTypedSelector } from 'hooks/useStore';
-import { toggleScroll } from 'utils/use';
+import { decrementPopup, incrementPopup } from 'store/features/popup/slice';
+import { useTypedDispatch } from 'hooks/useStore';
 import './PopupBox.scss';
 
 interface PopupBoxProps {
@@ -13,6 +12,9 @@ interface PopupBoxProps {
   popupClassName?: string;
   active: boolean;
   children: React.ReactNode;
+  containerId?: string;
+  effect?: 'side' | 'filter' | 'default';
+  onClose?: () => void;
 }
 
 const PopupBox: React.FC<PopupBoxProps> = ({
@@ -20,35 +22,55 @@ const PopupBox: React.FC<PopupBoxProps> = ({
   children,
   className,
   popupClassName,
+  containerId,
+  effect = 'default',
+  onClose,
 }) => {
-  const popups = useTypedSelector(selectPopups);
+  const dispatch = useTypedDispatch();
+  const rendered = useRef<boolean>(false);
+  const transitionClassName = effect === 'default' ? 'popup-box' : `popup-${effect}`;
+
+  const handleClickWrapper = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.target === e.currentTarget && onClose) {
+      onClose();
+    }
+  };
 
   useEffect(() => {
-    toggleScroll(!getStatusPopup(popups));
-  }, [popups]);
+    if (rendered.current) {
+      dispatch(active ? incrementPopup() : decrementPopup());
+    }
+    rendered.current = true;
+  }, [active]);
 
   const Children = (
     <CSSTransition
-      classNames="popup-box"
+      classNames={transitionClassName}
       timeout={350}
       in={active}
       mountOnEnter
       unmountOnExit
     >
-      <div className={clsx('popup-box custom-scrollbar', className)}>
+      <div className={clsx('popup-box custom-scrollbar', `popup-box-${effect}`, className)}>
         <div
           className={clsx('popup-box__scrollable', popupClassName || 'popup-box__fade')}
+          onMouseDown={handleClickWrapper}
+          data-popup-scrollable
         >
-          {children}
+          {React.Children.map(children, (child) => {
+            if (React.isValidElement(child)) {
+              if (child.type !== Popup) return child;
+              return React.cloneElement(child as ReactElement<any>, { onClose });
+            }
+            return null;
+          })}
         </div>
       </div>
     </CSSTransition>
   );
-  const container = document.getElementById('app');
+  const container = document.getElementById(containerId || 'app');
 
-  return container 
-    ? ReactDOM.createPortal(Children, container) 
-    : null;
+  return container ? ReactDOM.createPortal(Children, container) : null;
 };
 
 export default PopupBox;

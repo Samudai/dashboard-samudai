@@ -1,0 +1,129 @@
+import React, { useCallback, useEffect, useState } from 'react';
+import { Outlet, useParams } from 'react-router-dom';
+import {
+  AccessEnums,
+  Discussion,
+  DiscussionEnums,
+} from '@samudai_xyz/gateway-consumer-types/';
+import clsx from 'clsx';
+import { mockup_discussions } from 'root/mockup/dicussions';
+import { selectAccess, selectActiveDao } from 'store/features/common/slice';
+import { useGetDiscussionsMutation } from 'store/services/Discussion/discussion';
+import usePopup from 'hooks/usePopup';
+import { useTypedSelector } from 'hooks/useStore';
+import DiscussionsCreate from 'components/@popups/DiscussionsCreate/DiscussionsCreate';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import Header from 'components/Header/Header';
+import Button from 'ui/@buttons/Button/Button';
+import Checkbox from 'ui/@form/Checkbox/Checkbox';
+import RouteHeader from 'ui/RouteHeader/RouteHeader';
+import PlusIcon from 'ui/SVG/PlusIcon';
+import SettingsIcon from 'ui/SVG/SettingsIcon';
+import ChartIcons from 'ui/SVG/chart';
+import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
+import styles from 'styles/pages/discussions.module.scss';
+
+const Discussions: React.FC = () => {
+  const [discussions] = useGetDiscussionsMutation();
+  const activeDao = useTypedSelector(selectActiveDao);
+  const { daoid } = useParams();
+  const [items, setItems] = useState<Discussion[]>([]);
+  const [items1, setItems1] = useState<Discussion[]>([]);
+  const [filter, setFilter] = useState<DiscussionEnums.DiscussionCategory[]>(
+    Object.values(DiscussionEnums.DiscussionCategory)
+  );
+  const [change, setChange] = useState(false);
+  const createPopup = usePopup();
+  const [isActiveDropdown, setActiveDropdown] = useState(false);
+
+  const [, updateState] = useState({});
+  const forceUpdate = useCallback(() => updateState({}), []);
+  const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
+
+  const toggleFilter = (type: DiscussionEnums.DiscussionCategory) => {
+    setChange(!change);
+    if (filter.includes(type)) {
+      setFilter(filter.filter((t) => t !== type));
+    } else {
+      setFilter([...filter, type]);
+    }
+  };
+
+  useEffect(() => {
+    // if (!isActiveDropdown) {
+    const filteredItems = items1.filter((item) => {
+      const val = item.category.toLowerCase();
+      return filter.includes(val as DiscussionEnums.DiscussionCategory);
+    });
+    setItems(filteredItems);
+    // }
+  }, [isActiveDropdown, filter.length, filter, change]);
+
+  const fetchDiscussions = async () => {
+    try {
+      const response = await discussions(daoid!).unwrap();
+      setItems(response.data);
+      setItems1(response.data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+  useEffect(() => {
+    fetchDiscussions();
+  }, []);
+
+  return (
+    <div className={styles.root}>
+      <Header title="DAO Name" />
+      <div className={clsx('container', styles.container)}>
+        <RouteHeader className={styles.head} title="Dicussions">
+          <div className={styles.headPosts}>
+            <ChartIcons.Increase />
+            <span>{items?.length} Posts</span>
+          </div>
+          <SettingsDropdown
+            className={styles.filter}
+            onToggle={setActiveDropdown}
+            button={
+              <div className={styles.filterBtn}>
+                <SettingsIcon />
+                <span>Filter</span>
+              </div>
+            }
+          >
+            {Object.values(DiscussionEnums.DiscussionCategory).map((type) => {
+              const active = filter.includes(type);
+              return (
+                <SettingsDropdown.Item
+                  className={clsx(styles.filterItem, active && styles.filterItemActive)}
+                  onClick={toggleFilter.bind(null, type)}
+                  key={type}
+                >
+                  <Checkbox active={active} className={styles.filterCheckbox} />
+                  <p className={styles.filterName}>{type}</p>
+                </SettingsDropdown.Item>
+              );
+            })}
+          </SettingsDropdown>
+          {access && (
+            <Button className={styles.headBtn} onClick={createPopup.open}>
+              <PlusIcon />
+              <span>Create New</span>
+            </Button>
+          )}
+        </RouteHeader>
+        <div className={styles.content}>
+          <Outlet context={items} />
+        </div>
+      </div>
+      <PopupBox active={createPopup.active} onClose={createPopup.close}>
+        <DiscussionsCreate
+          onClose={createPopup.close}
+          fetchDiscussions={fetchDiscussions}
+        />
+      </PopupBox>
+    </div>
+  );
+};
+
+export default Discussions;

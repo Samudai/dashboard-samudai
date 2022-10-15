@@ -2,25 +2,18 @@ import { useEffect } from 'react';
 import { CSSTransition } from 'react-transition-group';
 import clsx from 'clsx';
 import { getPopupLayoutWidgets } from 'data/view/utils';
-import {
-  selectPopups,
-  toggleAddWidget,
-} from 'store/features/popup/slice';
-import {
-  selectDaoViewActive,
-  toggleActiveWidget,
-} from 'store/features/dao/slice';
+import { selectDaoViewActive, toggleActiveWidget } from 'store/features/dao/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Switch from 'ui/Switch/Switch';
+import { PopupShowProps } from '../types';
 import './AddWidget.scss';
 
-interface AddWidgetProps {
+interface AddWidgetProps extends PopupShowProps {
   className?: string;
 }
 
-const AddWidget: React.FC<AddWidgetProps> = ({ className }) => {
+const AddWidget: React.FC<AddWidgetProps> = ({ className, active, onClose }) => {
   const { id, widgets } = useTypedSelector(selectDaoViewActive);
-  const { isAddWidget } = useTypedSelector(selectPopups);
   const dispatch = useTypedDispatch();
 
   const toggleWidgetActivity = (widgetId: number) => {
@@ -36,13 +29,13 @@ const AddWidget: React.FC<AddWidgetProps> = ({ className }) => {
     const target = event.target as Element;
     let isCurrentPopup = target.closest('#addwidget-popup');
     let isOpenButton = target.closest('#addwidget-btn');
-    if (!isCurrentPopup && !isOpenButton && isAddWidget) {
-      dispatch(toggleAddWidget(false));
+    if (!isCurrentPopup && !isOpenButton && active) {
+      onClose();
     }
   };
 
   useEffect(() => {
-    if (!isAddWidget) return;
+    if (!active) return;
     window.addEventListener('click', onClickOutside);
     return () => window.removeEventListener('click', onClickOutside);
   });
@@ -50,7 +43,7 @@ const AddWidget: React.FC<AddWidgetProps> = ({ className }) => {
   return (
     <CSSTransition
       timeout={400}
-      in={isAddWidget}
+      in={active}
       classNames="addwidget"
       mountOnEnter
       unmountOnExit

@@ -1,0 +1,22 @@
+
+
+
+.root {
+  display: flex;
+}
+.sidebar {
+  max-width: 320px;
+  [data-role="user-profile"] {
+    position: sticky;
+    left: 0;
+    top: 0;
+  }
+}
+.content {
+  flex-grow: 1;
+  max-width: 100%;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+}

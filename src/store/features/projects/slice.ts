@@ -1,10 +1,17 @@
-import { RootState } from 'store/store';
-import { Project } from './types';
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { RootState } from 'store/store';
 import { fetchProjects } from './async';
+import { IProject, ITask } from 'utils/types/Project';
+
+// Temp slice
+
+type UpdateItemType = {
+  project_id: string;
+  task: ITask;
+};
 
 export interface ProjectsSliceState {
-  data: Project[];
+  data: IProject[];
   isLoading: boolean;
 }
 
@@ -17,13 +24,18 @@ export const projectsSlice = createSlice({
   name: 'projects',
   initialState,
   reducers: {
-    setProjects(state: ProjectsSliceState, { payload }: PayloadAction<Project[]>) {
-      state.data = payload;
-    },
-    changeProject(state: ProjectsSliceState, { payload }: PayloadAction<Project>) {
+    updateItem: (
+      state: ProjectsSliceState,
+      { payload }: PayloadAction<UpdateItemType>
+    ) => {
       state.data = state.data.map((project) => {
-        if (project.id === payload.id) {
-          return payload;
+        if (project.id === payload.project_id) {
+          project.tasks = project.tasks.map((task) => {
+            if (task.id === payload.task.id) {
+              return payload.task;
+            }
+            return task;
+          });
         }
         return project;
       });
@@ -45,8 +57,8 @@ export const projectsSlice = createSlice({
   },
 });
 
-export const selectProjectById = (id: number) => (state: RootState) =>
+export const selectProjectById = (id: string) => (state: RootState) =>
   state.projects.data.find((project) => project.id === id);
 export const selectProjects = (state: RootState) => state.projects;
-export const { setProjects, changeProject } = projectsSlice.actions;
+export const { updateItem } = projectsSlice.actions;
 export default projectsSlice.reducer;

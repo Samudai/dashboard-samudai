@@ -1,0 +1,138 @@
+import React, { useEffect, useState } from 'react';
+import clsx from 'clsx';
+import { mockup_jobs } from 'root/mockup/jobs';
+import usePopup from 'hooks/usePopup';
+import JobControls from 'components/@pages/jobs/JobControls';
+import JobFilters from 'components/@pages/jobs/JobFilters';
+import JobHead from 'components/@pages/jobs/JobHead';
+import JobItem from 'components/@pages/jobs/JobItem';
+import JobCreate from 'components/@pages/jobs/popups/JobCreate';
+import JobFilter from 'components/@pages/jobs/popups/JobFilter';
+import JobInfo from 'components/@pages/jobs/popups/JobInfo';
+import JobSaved from 'components/@pages/jobs/popups/JobSaved';
+import { getJobDefaultFilter } from 'components/@pages/jobs/utils/defaultFilter';
+import { getRangeBounty } from 'components/@pages/jobs/utils/getBountyRange';
+import { getFilterList } from 'components/@pages/jobs/utils/getFilterList';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import Filter from 'components/@popups/components/elements/Filter';
+import Header from 'components/Header/Header';
+import { JobFilter as FilterType, JobType, Opportunity } from 'utils/types/Jobs';
+import { toggleArrayItem } from 'utils/use';
+import styles from 'styles/pages/jobs.module.scss';
+
+const Jobs: React.FC = () => {
+  const [currentTab, setCurrentTab] = useState<JobType>(JobType.PROJECT);
+  const [list, setList] = useState<Opportunity[]>([]);
+  const [search, setSearch] = useState('');
+  const [data, setData] = useState({
+    filter: getJobDefaultFilter(),
+    bounty: { min: 1, max: 2 },
+  });
+  const [detailedJob, setDetailedJob] = useState<Opportunity | null>(null);
+  const [savedJobs, setSavedJobs] = useState<Opportunity[]>([]);
+  // Popups
+  const filterPopup = usePopup();
+  const createPopup = usePopup();
+  const savedPopup = usePopup();
+  const infoPopup = usePopup();
+
+  const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearch(e.target.value);
+  };
+
+  const handleSetFilter = (filter: FilterType) => {
+    setData({ ...data, filter });
+  };
+
+  const handleClearFilter = () => {
+    setData({ ...data, filter: { ...getJobDefaultFilter(), bounty: data.bounty } });
+    filterPopup.close();
+  };
+
+  const handleSaveJob = (job: Opportunity) => {
+    setSavedJobs(toggleArrayItem(savedJobs, job));
+  };
+
+  const handleShowDetailJob = (job: Opportunity) => {
+    infoPopup.open();
+    setDetailedJob(job);
+  };
+
+  useEffect(() => {
+    const list = mockup_jobs.filter((j) => j.type.includes(currentTab));
+    const bounty = getRangeBounty(list);
+
+    setList(list);
+    setSearch('');
+    setData({
+      filter: { ...getJobDefaultFilter(), bounty },
+      bounty,
+    });
+  }, [currentTab]);
+
+  return (
+    <div className={styles.root}>
+      <Header hello />
+      <div className={clsx('container', styles.container)}>
+        <h1 className={styles.title}>Jobs</h1>
+        <JobHead
+          tabs={Object.values(JobType)}
+          tabActive={currentTab}
+          changeTab={(tab: string) => setCurrentTab(tab as JobType)}
+          createPost={createPopup.open}
+        />
+        <JobControls
+          search={search}
+          onSearch={handleSearch}
+          onFilter={filterPopup.open}
+          onSaved={savedPopup.open}
+          savedActive={savedJobs.length > 0}
+        />
+        <JobFilters
+          bounty={data.bounty}
+          filter={data.filter}
+          setFilter={handleSetFilter}
+        />
+        {/* List */}
+        <ul className={styles.jobs}>
+          <JobItem placeholder />
+          {getFilterList(list, data.filter).map((item) => (
+            <JobItem
+              title={item.title}
+              tags={item.tags}
+              payoutCurrency={item.payout_currency}
+              payoutAmount={item.payout_amount}
+              openTo={item.open_to}
+              minPeople={item.req_people_count}
+              department={item.department}
+              saved={!!savedJobs.find((j) => j.job_id === item.job_id)}
+              onSave={() => handleSaveJob(item)}
+              onDetail={() => handleShowDetailJob(item)}
+              key={item.job_id}
+            />
+          ))}
+        </ul>
+      </div>
+      {/* Popups */}
+      <Filter active={filterPopup.active} onClose={filterPopup.close}>
+        <JobFilter
+          data={data}
+          setData={handleSetFilter}
+          active={filterPopup.active}
+          clearFilter={handleClearFilter}
+        />
+      </Filter>
+      <PopupBox active={savedPopup.active} onClose={savedPopup.close} effect="side">
+        <JobSaved jobs={savedJobs} onClose={savedPopup.close} />
+      </PopupBox>
+      <PopupBox active={infoPopup.active} onClose={infoPopup.close} effect="side">
+        {detailedJob && <JobInfo data={detailedJob} type={currentTab} />}
+      </PopupBox>
+      <PopupBox active={createPopup.active} onClose={createPopup.close} effect="side">
+        <JobCreate />
+      </PopupBox>
+    </div>
+  );
+};
+
+export default Jobs;

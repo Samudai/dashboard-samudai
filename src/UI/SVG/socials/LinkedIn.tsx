@@ -1,6 +1,6 @@
 import React from 'react';
 
-const LinkedIn = (props: React.SVGProps<SVGSVGElement>) => {
+const LinkedIn = (props?: React.SVGProps<SVGSVGElement>) => {
   return (
     <svg
       {...props}

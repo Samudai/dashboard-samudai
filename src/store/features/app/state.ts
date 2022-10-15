@@ -9,5 +9,5 @@ export interface AppSliceState {
 export const initialState: AppSliceState = {
   theme: Themes.DARK,
   sidebarActive: true,
-  extendedSidebarActive: false,
+  extendedSidebarActive: false
 };

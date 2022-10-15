@@ -1,14 +1,15 @@
 import React, { useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import SidebarDao from './elements/SidebarDao';
+import SidebarNewProject from './elements/SidebarNewProject';
+import SidebarOverview from './elements/SidebarOverview';
+import SidebarSearch from './elements/SidebarSearch';
+import SidebarTheme from './elements/SidebarTheme';
 import clsx from 'clsx';
-import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
-import SidebarSearch from './SidebarSearch/SidebarSearch';
-import SidebarOverview from './SidebarOverview/SidebarOverview';
-import SidebarNewProject from './SidebarNewProject/SidebarNewProject';
-import SidebarTheme from './SidebarTheme/SidebarTheme';
-import './Sidebar.scss';
-import { useTypedSelector } from 'hooks/useStore';
 import { selectApp } from 'store/features/app/slice';
-import SidebarDao from './SidebarDao/SidebarDao';
+import { useTypedSelector } from 'hooks/useStore';
+import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
+import './styles/Sidebar.scss';
 
 interface SidebarProps {
   mini?: boolean;
@@ -17,16 +18,23 @@ interface SidebarProps {
 }
 
 const Sidebar: React.FC<SidebarProps> = ({ mini, className, onToggle }) => {
+  const navigate = useNavigate();
+  const { daoid } = useParams();
   const [searchValue, setSearchValue] = useState('');
   const { sidebarActive } = useTypedSelector(selectApp);
-  const onChangeSearchValue = ({ target: { value } }: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchValue(value);
-  };
+  const onChangeSearchValue = ({
+    target: { value },
+  }: React.ChangeEvent<HTMLInputElement>) => setSearchValue(value);
 
   return sidebarActive ? (
     <aside className={clsx('sidebar', className, { mini })}>
       <header className="sidebar__header">
-        <img src={require('images/logo.png')} alt="logo" />
+        <img
+          src={require('images/logo.png')}
+          alt="logo"
+          style={{ cursor: 'pointer' }}
+          onClick={() => navigate(`/dashboard/1/${daoid}`)}
+        />
         <button className="sidebar__toggle" onClick={(e) => onToggle && onToggle(e)}>
           <ArrowLeftIcon />
         </button>

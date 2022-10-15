@@ -1,0 +1,45 @@
+
+
+
+.root {
+  padding-bottom: 177px;
+}
+.content {
+  padding-top: 23px;
+}
+.rate {
+  display: flex;
+  align-items: center;
+}
+.rateName,
+.rateValue,
+.rateStats span {
+  font: $fontMedium;
+}
+.rateName {
+  color: $clr-gray-dark;
+}
+.rateValue {
+  margin-left: 22px;
+  color: $clr-white;
+}
+.rateStats {
+  margin-left: 13px;
+  display: flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 15px;
+  background: $clr-black-main;
+
+  svg {
+    max-width: 13.33px;
+    width: 100%;
+    :global(.svg-stroke) {
+      stroke: $clr-green;
+    }
+  }
+  span {
+    margin-left: 4px;
+    color: $clr-green;
+  }
+}

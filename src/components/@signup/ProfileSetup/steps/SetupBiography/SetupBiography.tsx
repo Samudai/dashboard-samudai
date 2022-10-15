@@ -1,6 +1,6 @@
 import { BasicStepProps } from 'components/@signup/types';
 import React from 'react';
-import TextArea from 'ui/TextArea/TextArea';
+import TextArea from 'ui/@form/TextArea/TextArea';
 import './SetupBiography.scss';
 
 const SetupBiography: React.FC<BasicStepProps> = ({

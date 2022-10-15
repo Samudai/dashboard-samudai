@@ -1,48 +1,24 @@
-import { Suspense, useEffect } from 'react';
-import { fetchProjects } from './store/features/projects/async';
-import clsx from 'clsx';
-import Routing from 'root/router/Routing';
-import { selectApp, toggleExtendedSidebar } from 'store/features/app/slice';
-import { selectUserData } from 'store/features/user/slice';
-import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import Activity from 'components/@popups/Activity/Activity';
-import Sidebar from 'components/Sidebar/Sidebar';
-
-// Styles in ./src/scss/app.scss
+import { useEffect } from 'react';
+import React from 'react';
+import Routing from 'root/router/routing';
+import { selectPopupsActive } from 'store/features/popup/slice';
+import { useTypedSelector } from 'hooks/useStore';
+import FastNotifications from 'components/FastNotifications';
+import { toggleScroll } from 'utils/use';
 
 const App = () => {
-  const user = useTypedSelector(selectUserData);
-  const { extendedSidebarActive, sidebarActive } = useTypedSelector(selectApp);
-  const dispatch = useTypedDispatch();
-
-  const onToggle = () => {
-    dispatch(toggleExtendedSidebar());
-  };
+  const activePopups = useTypedSelector(selectPopupsActive);
 
   useEffect(() => {
-    if (!user) return;
-    dispatch(fetchProjects());
-  }, [user]);
+    const isShowPopup = activePopups > 0;
+    toggleScroll(!isShowPopup);
+  }, [activePopups]);
 
   return (
-    <div className={clsx('app-container', sidebarActive && 'sidebar-active')}>
-      <div
-        className={clsx('app-sidebar-extended', {
-          active: extendedSidebarActive,
-        })}
-      >
-        <Sidebar onToggle={onToggle} />
-      </div>
-      <div className="app-sidebar">
-        <Sidebar onToggle={onToggle} mini />
-      </div>
-      <div className="app-content">
-        <Suspense fallback={<>LOADING</>}>
-          <Routing />
-        </Suspense>
-      </div>
-      <Activity />
-    </div>
+    <React.Fragment>
+      <FastNotifications />
+      <Routing />
+    </React.Fragment>
   );
 };
 

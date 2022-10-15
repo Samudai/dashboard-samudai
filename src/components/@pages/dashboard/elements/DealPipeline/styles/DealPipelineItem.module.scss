@@ -1,0 +1,66 @@
+.root {
+  + .root {
+    margin-top: 24px;
+  }
+
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  border-radius: 15px;
+  background: $clr-black;
+}
+
+.colName {
+  flex-grow: 1;
+}
+.colDate {
+  padding-left: 14px;
+  flex: 0 0 16.5%;
+}
+.colTime {
+  padding-left: 14px;
+  flex: 0 0 17.8%;
+}
+.colControls {
+  flex: 0 0;
+}
+
+.name {
+  font: $font16;
+  color: #F0F0F0;
+
+  display: flex;
+  align-items: center;
+
+  &::before {
+    content: "";
+    display: block;
+    width: 4px;
+    height: 46px;
+    background: $clr-lavender;
+    margin-right: 24px;
+  }
+}
+
+.row {
+  display: flex;
+  align-items: center;
+}
+.icon {
+  width: 24px;
+  flex-shrink: 0;
+
+  [data-stroke] {
+    stroke: $clr-gray-dark;
+  }
+}
+.text {
+  margin-left: 8px;
+  font: $fontMedium;
+  color: $clr-white;
+}
+
+.viewBtn {
+  min-width: 124px;
+  padding: 14px;
+}

@@ -1,5 +1,5 @@
-@import 'styles/mixins.scss';
-@import 'styles/vars.scss';
+
+
 
 .block {
   background: $clr-black-main;
@@ -121,8 +121,8 @@
 */
 .block-move-drag {
   position: absolute;
-  right: 30px;
-  top: 25px;
+  right: 40px;
+  top: 30px;
   max-width: 18px;
   width: 100%;
   z-index: 120;
@@ -146,6 +146,26 @@
 */
 .block-scrollable {
 
+}
+
+/* 
+  Link
+*/
+.block-link {
+  margin-left: auto;
+  width: 17px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  svg {
+    width: 100%;
+    .svg-stroke {
+      storke: $clr-gray-dark;
+    }
+  }
 }
 
 /* 

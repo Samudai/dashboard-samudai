@@ -4,7 +4,6 @@ import Text from './elements/SkeletonText';
 import Avatar from './elements/SkeletonAvatar';
 import Block from './elements/SkeletonBlock';
 import Button from './elements/SkeletonButton';
-import './Skeleton.scss';
 
 type SkeletonProps = {
   className?: string;

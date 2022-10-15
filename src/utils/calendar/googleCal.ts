@@ -1,0 +1,177 @@
+import axios from 'axios';
+import { randomBytes } from 'ethers/lib/utils';
+import { gapi } from 'gapi-script';
+import { changeGcal } from 'store/features/common/slice';
+import store from 'store/store';
+
+require('dotenv').config();
+const headers = {
+  authorization: 'Bearer ' + store.getState().commonReducer.jwt,
+};
+
+// export const gcalInit = async (memberId: string) => {
+//   try {
+//     const SCOPES =
+//       'https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/calendar.readonly https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar';
+
+//     gapi.load('client:auth2', () => {
+//       gapi.client
+//         .init({
+//           clientId: process.env.REACT_APP_GOOGLE_CLIENT_ID,
+//           scope: SCOPES,
+//         })
+//         .then(() => {
+//           console.log('Client init');
+//         });
+
+//       gapi.auth
+//         .authorize({
+//           client_id: process.env.REACT_APP_GOOGLE_CLIENT_ID,
+//           scope: SCOPES,
+//         })
+//         .then((res: any) => {
+//           console.log('Auth success');
+//           localStorage.setItem('googleToken', res.access_token);
+//           axios.post(`${process.env.REACT_APP_GATEWAY}api/plugin/gcal/auth`, {
+//             linkId: memberId,
+//             access_token: res.access_token,
+//           });
+//         })
+//         .then((result: any) => {
+//           console.log(result);
+//           store.dispatch(changeGcal({ gcal: true }));
+//           return true;
+//         });
+//     });
+//   } catch (err) {
+//     console.log(err);
+//   }
+// };
+
+export const gcalGetEvents = async (
+  member_id: string,
+  start_date?: string,
+  end_date?: string
+) => {
+  try {
+    const result = await axios.get(
+      `${process.env.REACT_APP_GATEWAY}api/plugin/gcal/get/access/${member_id}`
+    );
+    if (result.data.refresh_token) {
+      const request = await axios.post(`https://www.googleapis.com/oauth2/v4/token`, {
+        client_id: process.env.REACT_APP_GOOGLE_CLIENT_ID,
+        client_secret: process.env.CLIENT_SECRET,
+        refresh_token: result.data.refresh_token,
+        grant_type: 'refresh_token',
+      });
+
+      const events = await axios.get(
+        `https://www.googleapis.com/calendar/v3/calendars/primary/events?key=AIzaSyAMBmD0Kp8aA3PyIAN2CESY7ciKAs_p3jA&timeMin=${start_date}&timeMax=${end_date}&singleEvents=true`,
+        {
+          headers: {
+            Authorization: `Bearer ${request.data.access_token}`,
+          },
+        }
+      );
+      return events.data;
+    }
+    return null;
+  } catch (err) {
+    console.log(err);
+  }
+};
+
+export const gcalCreateEvent = async (
+  member_id: string,
+  attendees: string[],
+  isMeet: boolean,
+  summary: string,
+  start: string,
+  end: string
+) => {
+  try {
+    const result = await axios.get(
+      `${process.env.REACT_APP_GATEWAY}/api/plugin/gcal/access/${member_id}`
+    );
+    if (result.data.refresh_token) {
+      const request = await axios.post(`https://www.googleapis.com/oauth2/v4/token`, {
+        client_id: process.env.REACT_APP_GOOGLE_CLIENT_ID,
+        client_secret: process.env.CLIENT_SECRET,
+        refresh_token: result.data.refresh_token,
+        grant_type: 'refresh_token',
+      });
+
+      let attendeeArray: any = [];
+      attendees.forEach((attendee) => {
+        attendeeArray.push({ email: attendee });
+      });
+      if (isMeet) {
+        let event = {
+          summary: summary,
+          location: 'some text',
+          description: 'some text',
+          start: {
+            dateTime: start,
+          },
+          end: {
+            dateTime: end,
+          },
+          recurrence: [],
+          attendees: attendeeArray,
+          reminders: {
+            useDefault: true,
+          },
+          conferenceData: {
+            createRequest: {
+              requestId: randomBytes(32).toString(),
+              conferenceSolutionKey: { type: 'hangoutsMeet' },
+            },
+          },
+        };
+
+        const eventResult = await axios.post(
+          'https://www.googleapis.com/calendar/v3/calendars/primary/events?key=AIzaSyAMBmD0Kp8aA3PyIAN2CESY7ciKAs_p3jA&conferenceDataVersion=1',
+          event,
+          {
+            headers: {
+              Authorization: `Bearer ${request.data.access_token}`,
+            },
+          }
+        );
+        return eventResult.data;
+      } else {
+        let event = {
+          summary: summary,
+          location: 'some text',
+          description: 'some text',
+          start: {
+            dateTime: start,
+          },
+          end: {
+            dateTime: end,
+          },
+          recurrence: [],
+          attendees: attendeeArray,
+          reminders: {
+            useDefault: true,
+          },
+        };
+        
+        const eventResult = await axios.post(
+          'https://www.googleapis.com/calendar/v3/calendars/primary/events?key=AIzaSyAMBmD0Kp8aA3PyIAN2CESY7ciKAs_p3jA',
+          event,
+          {
+            headers: {
+              Authorization: `Bearer ${store.getState().commonReducer.jwt}`,
+            },
+          }
+        );
+        return eventResult.data;
+      }
+    }
+
+    return null;
+  } catch (err: any) {
+    console.log(err);
+  }
+};

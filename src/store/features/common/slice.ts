@@ -1,0 +1,57 @@
+import { createSlice } from '@reduxjs/toolkit';
+import { RootState } from 'store/store';
+import reducers from './reducer';
+import { initialState } from './state';
+
+export const commonSlice = createSlice({
+  name: 'common',
+  initialState,
+  reducers,
+});
+
+export const selectActiveDao = (state: RootState) => state.commonReducer.activeDao;
+export const selectActiveDaoName = (state: RootState) =>
+  state.commonReducer.activeDaoName;
+export const selectProvider = (state: RootState) => state.commonReducer.provider;
+export const selectAccount = (state: RootState) => state.commonReducer.account;
+export const selectJwt = (state: RootState) => state.commonReducer.jwt;
+export const selectRoles = (state: RootState) => state.commonReducer.roles;
+export const selectProfilePicture = (state: RootState) =>
+  state.commonReducer.profilePicture;
+export const selectGcal = (state: RootState) => state.commonReducer.gcal;
+export const selectSnapshot = (state: RootState) => state.commonReducer.snapshot;
+export const selectDropdown = (state: RootState) => state.commonReducer.dropdown;
+export const selectNotionProject = (state: RootState) =>
+  state.commonReducer.notionProject;
+export const selectAccess = (state: RootState) => state.commonReducer.access;
+export const selectProjectid = (state: RootState) => state.commonReducer.projectid;
+export const selectNotion = (state: RootState) => state.commonReducer.notion;
+export const selectTokenGating = (state: RootState) => state.commonReducer.token_gating;
+export const selectTokenVal = (state: RootState) => state.commonReducer.token_val;
+export const selectTaskid = (state: RootState) => state.commonReducer.taskid;
+export const selectUserName = (state: RootState) => state.commonReducer.userName;
+export const selectShowSettings = (state: RootState) => state.commonReducer.showSettings;
+
+export const {
+  changeActiveDao,
+  changeActiveDaoName,
+  changeProvider,
+  changeAccount,
+  changeJwt,
+  changeRoles,
+  changeProfilePicture,
+  changeGcal,
+  changeSnapshot,
+  changeDropdown,
+  changeNotionProject,
+  changeAccess,
+  changeProjectid,
+  changeNotion,
+  changeTokenGating,
+  changeTokenVal,
+  changeTaskid,
+  changeUserName,
+  changeShowSettings,
+} = commonSlice.actions;
+
+export default commonSlice.reducer;

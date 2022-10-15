@@ -1,0 +1,51 @@
+import React from 'react';
+import clsx from 'clsx';
+import './Input.scss';
+
+type InputType = React.InputHTMLAttributes<HTMLInputElement>;
+
+interface InputProps {
+  title?: string;
+  className?: string;
+  value?: InputType['value'];
+  icon?: JSX.Element;
+  controls?: JSX.Element;
+  inputRef?: React.RefObject<HTMLInputElement>;
+  name?: InputType['name'];
+  placeholder?: InputType['placeholder'];
+  autoComplete?: InputType['autoComplete'];
+  disabled?: InputType['disabled'];
+  onClick?: InputType['onClick'];
+  onInput?: InputType['onInput'];
+  onChange?: InputType['onChange'];
+  onFocus?: InputType['onFocus'];
+  onBlur?: InputType['onBlur']
+}
+
+const Input = React.forwardRef<HTMLDivElement, InputProps>(
+  ({ title, value, className, icon, controls, inputRef, ...props }, ref) => {
+    return (
+      <div ref={ref} className={clsx('ui-input', className)}>
+        {title && (
+          <h5 className="ui-input__title" data-role="title">
+            {title}
+          </h5>
+        )}
+        <div className="ui-input__field" data-role="field">
+          {icon}
+          <input
+            ref={inputRef}
+            type="text"
+            value={value}
+            className="ui-input__input"
+            data-role="input"
+            {...props}
+          />
+          {controls}
+        </div>
+      </div>
+    );
+  }
+);
+
+export default Input;

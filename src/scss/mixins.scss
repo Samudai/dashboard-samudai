@@ -25,9 +25,14 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: cover;
+  object-position: center;
+  border-radius: inherit
 }
 
 @function calcSize($size, $per) {
   @return $size * ($per / 100);
+}
+
+@function fullwidth($containerW: 1305px, $paddingW: 40px) {
+  @return calc(100% + (((100vw - 103px) - $containerW) / 2) + $paddingW);
 }

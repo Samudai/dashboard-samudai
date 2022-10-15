@@ -1,0 +1,25 @@
+
+
+
+.root {
+  display: flex;
+  align-items: center;
+}
+.img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.content {
+  padding-left: 16px;
+}
+.name {
+  font: $font16;
+  color: #F0F0F0;
+}
+.id {
+  margin-top: 4px;
+  font: $fontSmall;
+  color: $clr-gray-dark;
+}

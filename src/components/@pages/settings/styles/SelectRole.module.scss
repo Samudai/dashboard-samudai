@@ -1,0 +1,14 @@
+.suptitle {
+  font: $fontMedium;
+  color: $clr-gray-dark;
+  margin-bottom: 16px;
+}
+.label {
+  font: $font16;
+  color: $clr-gray-dark;
+  text-transform: capitalize;
+
+  span {
+    color: $clr-white;
+  }
+}

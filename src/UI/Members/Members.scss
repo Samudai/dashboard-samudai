@@ -1,5 +1,5 @@
-@import 'styles/mixins.scss';
-@import 'styles/vars.scss';
+
+
 
 .members {
   padding: 8.5px 0;
@@ -16,6 +16,10 @@
   height: 2.25em;
   border-radius: 50%;
 
+  &:not(.members__more) {
+    border: 2px solid #161819;
+  }
+
   img {
     @include imgCover;
     @include imgQuality;
@@ -25,6 +29,7 @@
   }
 }
 .members__more {
+  font-size: inherit;
   margin-left: 1.5em;
   border-radius: 50%;
   border: 0.0625em dashed $clr-orange;

@@ -1,57 +1,102 @@
-import { NavLink } from 'react-router-dom';
-import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import { selectUserData } from 'store/features/user/slice';
+import { memo, useEffect, useState } from 'react';
+import { NavLink, useParams } from 'react-router-dom';
+import clsx from 'clsx';
 import routes from 'root/router/routes';
-import Settings from 'ui/SVG/Settings';
+import {
+  changeProfilePicture,
+  changeUserName,
+  selectProfilePicture,
+} from 'store/features/common/slice';
+import { selectUserData } from 'store/features/user/slice';
+import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Notification from 'ui/SVG/Notification';
-import './Header.scss';
-import { toggleActivity } from 'store/features/popup/slice';
+import Settings from 'ui/SVG/Settings';
+import styles from './Header.module.scss';
 
 interface HeaderProps {
+  className?: string;
   title?: string | (() => JSX.Element);
   hello?: boolean;
 }
 
-const Header: React.FC<HeaderProps> = ({ title, hello }) => {
-  const user = useTypedSelector(selectUserData);
+const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
+  const [fetchUserProfile] = useGetMemberByIdMutation();
+  const [userName, setUserName] = useState<string>('');
   const dispatch = useTypedDispatch();
 
-  const openActivity = () => {
-    dispatch(toggleActivity(true));
-  };
-
+  useEffect(() => {
+    const localData = localStorage.getItem('signUp');
+    const parsedData = JSON.parse(localData!);
+    const id = parsedData.member_id;
+    fetchUserProfile({
+      member: {
+        type: 'member_id',
+        value: id,
+      },
+    })
+      .unwrap()
+      .then((res) => {
+        setUserName(res.data?.member?.name || '');
+        dispatch(
+          changeProfilePicture({
+            profilePicture: res.data?.member?.profile_picture || '',
+          })
+        );
+        dispatch(
+          changeUserName({
+            userName: res.data?.member?.username || '',
+          })
+        );
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  }, []);
+  const user = useTypedSelector(selectUserData);
+  const { daoid } = useParams();
+  const profilePicture = useTypedSelector(selectProfilePicture);
   return (
-    <header className="header">
-      <div className="container header__container">
-        <h2 className="header__hello">
+    <header className={clsx(styles.root, className)}>
+      <div className={`container ${styles.container}`} data-role="header-container">
+        <h2 className={styles.hello}>
           {hello
-            ? `Welcome, ${user ? user.firstName : 'Guest'} 👋`
+            ? `Welcome, ${userName} 👋`
             : typeof title === 'function'
             ? title()
             : title}
         </h2>
-        <div className="header__bar">
-          <div className="header__controls">
-            <button className="header__controls-btn active" onClick={openActivity}>
-              <div className="header__controls-btn-wrap">
+        <div className={styles.bar}>
+          <div className={styles.control}>
+            <NavLink
+              className={clsx(styles.controlBtn, styles.controlBtnActive)}
+              to={routes.notifications + '/' + daoid}
+            >
+              <div className={styles.controlBtnWrap}>
                 <Notification />
               </div>
-            </button>
-            <button className="header__controls-btn" >
-              <div className="header__controls-btn-wrap">
+            </NavLink>
+            <NavLink
+              to={'/settings/' + daoid + '/access-managment'}
+              className={styles.controlBtn}
+            >
+              <div className={styles.controlBtnWrap}>
                 <Settings />
               </div>
-            </button>
+            </NavLink>
           </div>
-          <div className="header__user">
-            <NavLink to={routes.daoProfile} className="header__user-image">
-              {user && <img src={user.img} alt="avatar" />}
+          <div className={styles.user}>
+            <NavLink
+              to={routes.profile.replace(':daoid', daoid!)}
+              className={styles.userImg}
+            >
+              <img src={profilePicture} alt="avatar" />
             </NavLink>
           </div>
         </div>
       </div>
     </header>
   );
-};
+});
 
 export default Header;

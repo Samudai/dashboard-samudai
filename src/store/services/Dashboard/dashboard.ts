@@ -1,0 +1,115 @@
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import store from 'store/store';
+import {
+  addReviewRequest,
+  createFormReq,
+  dashboardIdResponse,
+  getBlogResponse,
+  getDefaultProviderRequest,
+  getFormRes,
+  updateDashBoardRequest,
+  updateFormReq,
+} from './model';
+
+require('dotenv').config();
+
+const jwt = localStorage.getItem('jwt');
+
+export const dashboardApi = createApi({
+  reducerPath: 'dashboardApi',
+  baseQuery: fetchBaseQuery({
+    baseUrl: process.env.REACT_APP_GATEWAY,
+    prepareHeaders: (headers, { getState }) => {
+      if (true) {
+        headers.set('authorization', `Bearer ${localStorage.getItem('jwt')}`);
+        headers.set('daoId', store.getState().commonReducer.activeDao);
+      }
+      return headers;
+    },
+  }),
+  tagTypes: ['tweets', 'blog', 'review'],
+  endpoints: (builder) => ({
+    getTweet: builder.query<any, string>({
+      query: (daoId) => `/api/twitter/get/featured/${daoId}`,
+      providesTags: ['tweets'],
+    }),
+    getDashboardId: builder.query<dashboardIdResponse, string>({
+      query: (daoId) => `/api/dashboard/list/${daoId}`,
+    }),
+    updateDashboard: builder.mutation<any, updateDashBoardRequest>({
+      query: (body) => ({
+        url: `/api/dashboard/widget/update`,
+        method: 'POST',
+        body,
+      }),
+    }),
+    getDefaultProvider: builder.query<getDefaultProviderRequest, string>({
+      query: (daoId) => `/api/provider/get/default/${daoId}`,
+    }),
+    getBlog: builder.query<getBlogResponse, string>({
+      query: (daoId) => `/api/dao/blog/get/${daoId}`,
+      providesTags: ['blog'],
+    }),
+    addBlog: builder.mutation<any, { blog: { dao_id: string; link: string } }>({
+      query: (body) => ({
+        url: `/api/dao/blog/create`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['blog'],
+    }),
+    addTweet: builder.mutation<any, { linkId: string; tweetId: string }>({
+      query: (body) => ({
+        url: `/api/twitter/add/featured`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['tweets'],
+    }),
+    getReview: builder.query<any, string>({
+      query: (daoId) => `/api/dao/review/get/${daoId}`,
+      providesTags: ['review'],
+    }),
+    addReviews: builder.mutation<any, addReviewRequest>({
+      query: (body) => ({
+        url: `/api/dao/review/create`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['review'],
+    }),
+    getForm: builder.query<getFormRes, string>({
+      query: (daoId) => `/api/form/deal/get/${daoId}`,
+    }),
+    createForm: builder.mutation<any, createFormReq>({
+      query: (body) => ({
+        url: `/api/form/deal/create`,
+        method: 'POST',
+        body,
+      }),
+    }),
+    updateForm: builder.mutation<any, updateFormReq>({
+      query: (body) => ({
+        url: `/api/form/deal/form/update`,
+        method: 'POST',
+        body,
+      }),
+    }),
+  }),
+});
+
+export const {
+  useGetTweetQuery,
+  useLazyGetTweetQuery,
+  useAddTweetMutation,
+  useLazyGetDefaultProviderQuery,
+  useAddBlogMutation,
+  useLazyGetBlogQuery,
+  useAddReviewsMutation,
+  useLazyGetReviewQuery,
+  useLazyGetDashboardIdQuery,
+  useUpdateDashboardMutation,
+  useCreateFormMutation,
+  useLazyGetFormQuery,
+  useUpdateFormMutation,
+} = dashboardApi;

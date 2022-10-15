@@ -9,6 +9,7 @@ export interface TabNavigationButtonProps {
   active: boolean;
   children: React.ReactNode;
   contentSize?: ContentSizeType;
+  className?: string;
   onClick?: () => void;
   onSetBackgroundWidth?: (styles: TabBackground) => void;
 }

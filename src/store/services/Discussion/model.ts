@@ -1,0 +1,61 @@
+import {
+  Discussion,
+  DiscussionEnums,
+  Message,
+} from '@samudai_xyz/gateway-consumer-types';
+
+export interface creatDiscussionRequest {
+  discussion: {
+    dao_id: string;
+    topic: string;
+    description: string;
+    created_by: string;
+    category: string;
+    category_id?: string;
+    closed: boolean;
+  };
+}
+
+export interface getDiscussionResponse {
+  message: string;
+  data: Discussion[];
+  error?: string;
+}
+
+export interface DiscussionData {
+  discussion_id: string;
+  dao_id: string;
+  topic: string;
+  description: string;
+  created_by: string;
+  updated_by: string;
+  category: string;
+  category_id: string;
+  closed: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface getMessageResponse {
+  message: string;
+  data: Message[];
+  error?: string;
+}
+
+export interface createMessageReq {
+  message: {
+    discussion_id: string;
+    type: string;
+    content: string;
+    sender_id: string;
+    attachment_link: any;
+    metadata: any;
+  };
+}
+
+export interface addParticipantReq {
+  participant: {
+    discussion_id: string;
+    member_id: string;
+  };
+}

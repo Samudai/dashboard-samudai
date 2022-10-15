@@ -1,0 +1,58 @@
+import React, { useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import axios from 'axios';
+import { changeGcal, changeJwt } from 'store/features/common/slice';
+import store from 'store/store';
+import Loader from "components/Loader/Loader";
+
+
+function GCal() {
+  const [searchParams] = useSearchParams();
+  const code = searchParams.get('code');
+  const localData = localStorage.getItem('signUp');
+  const storedData = !!localData ? JSON.parse(localData) : null;
+  const member_id = storedData?.member_id;
+
+  useEffect(() => {
+    const localData = localStorage.getItem('signUp');
+    let storedData = JSON.parse(localData!);
+    const code = searchParams.get('code');
+    const member_id = storedData?.member_id;
+    const jwt = localStorage.getItem('jwt');
+    store.dispatch(changeJwt({ jwt: jwt! }));
+    localStorage.setItem('discordId', 'true');
+    localStorage.setItem('discord', 'true');
+    localStorage.setItem('signUp', JSON.stringify(storedData));
+    localStorage.setItem('jwt', jwt!);
+    axios
+      .post(`${process.env.REACT_APP_GATEWAY}api/plugin/gcal/auth`, {
+        linkId: member_id,
+        code: code,
+        redirectUri: window.location.origin + '/gcaluser',
+      })
+      .then((res) => {
+        console.log(res);
+        const localData = localStorage.getItem('signUp');
+        let storedData = JSON.parse(localData!);
+        const jwt = localStorage.getItem('jwt');
+        store.dispatch(changeJwt({ jwt: jwt! }));
+        store.dispatch(changeGcal({ gcal: true }));
+        localStorage.setItem('google calendar', 'true');
+        localStorage.setItem('gcal', 'true');
+        localStorage.setItem('signUp', JSON.stringify(storedData));
+        localStorage.setItem('jwt', jwt!);
+        window.opener = null;
+        window.open('', '_self');
+        window.close();
+      })
+      .catch((err) => {
+        console.error(err);
+        window.opener = null;
+        window.open('', '_self');
+        window.close();
+      });
+  }, [code]);
+  return <Loader />;
+}
+
+export default GCal;

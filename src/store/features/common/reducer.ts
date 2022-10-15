@@ -1,0 +1,120 @@
+import { PayloadAction } from '@reduxjs/toolkit';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types/';
+import { ethers } from 'ethers';
+import { CommonSliceState } from './state';
+
+const reducers = {
+  changeActiveDao: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ activeDao: string }>
+  ) => {
+    state.activeDao = payload.activeDao;
+  },
+  changeActiveDaoName: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ activeDaoName: string }>
+  ) => {
+    state.activeDaoName = payload.activeDaoName;
+  },
+  changeProvider: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ provider: ethers.providers.Web3Provider }>
+  ) => {
+    state.provider = payload.provider;
+  },
+  changeAccount: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ account: string }>
+  ) => {
+    state.account = payload.account;
+  },
+  changeJwt: (state: CommonSliceState, { payload }: PayloadAction<{ jwt: string }>) => {
+    state.jwt = payload.jwt;
+  },
+  changeRoles: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ roles: string[] }>
+  ) => {
+    state.roles = payload.roles;
+  },
+  changeProfilePicture: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ profilePicture: string }>
+  ) => {
+    state.profilePicture = payload.profilePicture;
+  },
+  changeGcal: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ gcal: boolean }>
+  ) => {
+    state.gcal = payload.gcal;
+  },
+  changeSnapshot: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ snapshot: boolean }>
+  ) => {
+    state.snapshot = payload.snapshot;
+  },
+  changeDropdown: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ dropdown: any }>
+  ) => {
+    state.dropdown = payload.dropdown;
+  },
+  changeNotionProject: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ notionProject: any }>
+  ) => {
+    state.notionProject = payload.notionProject;
+  },
+  changeAccess: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ access: AccessEnums.AccessType }>
+  ) => {
+    state.access = payload.access;
+  },
+  changeProjectid: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ projectid: string }>
+  ) => {
+    state.projectid = payload.projectid;
+  },
+  changeNotion: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ notion: boolean }>
+  ) => {
+    state.notion = payload.notion;
+  },
+  changeTokenGating: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ token_gating: boolean }>
+  ) => {
+    state.token_gating = payload.token_gating;
+  },
+  changeTokenVal: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ token_val: string }>
+  ) => {
+    state.token_val = payload.token_val;
+  },
+  changeTaskid: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ taskid: string }>
+  ) => {
+    state.taskid = payload.taskid;
+  },
+  changeUserName: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ userName: string }>
+  ) => {
+    state.userName = payload.userName;
+  },
+  changeShowSettings: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ showSettings: boolean }>
+  ) => {
+    state.showSettings = payload.showSettings;
+  },
+};
+
+export default reducers;

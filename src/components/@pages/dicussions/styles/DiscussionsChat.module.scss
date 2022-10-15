@@ -1,0 +1,67 @@
+.root {
+  display: flex;
+}
+.left {
+  max-width: 535px;
+  width: 100%;
+  padding-right: 60px;
+}
+.search {
+  [data-role="field"] {
+    padding-left: 22px;
+    border-radius: 25px;
+  }
+  [data-role="input"] {
+    padding-left: 16px;
+    min-height: 43px;
+  }
+}
+.searchIcon {
+  max-width: 20px;
+}
+.list {
+  margin-top: 20px;
+  max-height: 752px;
+}
+.right {
+  flex-grow: 1;
+}
+.chat {
+  max-width: 100%;
+  [data-role='content-inner'] {
+    min-width: auto;
+    min-height: 815px;
+  }
+}
+.hat {
+  [data-role="inner"] {
+    padding: 29px;
+  }
+}
+.hatInfo {
+  display: flex;
+  align-items: center;
+}
+.hatIcon {
+  width: 24px;
+  flex-shrink: 0;
+
+  [data-fill] {
+    fill: $clr-orange;
+  }
+}
+.hatName {
+  margin-left: 8px;
+  font: 600 18px/1 $lato;
+  color: $clr-white;
+}
+.messages {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  max-height: 600px;
+}
+.panel {
+  margin-top: auto; 
+}

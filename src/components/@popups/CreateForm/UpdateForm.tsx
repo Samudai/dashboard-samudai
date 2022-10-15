@@ -1,0 +1,127 @@
+import { useEffect, useState } from 'react';
+import Popup from '../components/Popup/Popup';
+import PopupTitle from '../components/PopupTitle/PopupTitle';
+import { AnswerType, GetFormDataItemType, getFormDataItem } from './utils/createFormData';
+import { FormEnums } from '@samudai_xyz/gateway-consumer-types';
+import { selectActiveDao } from 'store/features/common/slice';
+import { useUpdateFormMutation } from 'store/services/Dashboard/dashboard';
+import { useTypedSelector } from 'hooks/useStore';
+import Button from 'ui/@buttons/Button/Button';
+import { toast } from 'utils/toast';
+import CreateFormItem from './CreateFormItem';
+import UpdateFormItem from './UpdateFormItem';
+import styles from './styles/CreateForm.module.scss';
+
+interface CreateFormProps {
+  onClose: () => void;
+  retreivedData: GetFormDataItemType[];
+  form_id: string;
+}
+
+const MAX_QUESTIONS_LENGTH = 10;
+
+const UpdateForm: React.FC<CreateFormProps> = ({ onClose, retreivedData, form_id }) => {
+  const [data, setData] = useState<GetFormDataItemType[]>([
+    getFormDataItem(1, AnswerType.TEXT),
+  ]);
+
+  useEffect(() => {
+    if (retreivedData.length) {
+      setData(retreivedData);
+    }
+  }, []);
+
+  const [updateForm] = useUpdateFormMutation();
+  const activeDAO = useTypedSelector(selectActiveDao);
+
+  const handleAddItem = (type: AnswerType) => {
+    if (data.length < MAX_QUESTIONS_LENGTH) {
+      setData([...data, getFormDataItem(data.length + 1, type)]);
+    }
+  };
+
+  const handleRemoveItem = (id: number) => {
+    setData(
+      data.filter((item) => item.id !== id).map((item, idx) => ({ ...item, id: idx + 1 }))
+    );
+  };
+
+  const handleChangeItem = (id: number, newData: GetFormDataItemType) => {
+    setData(data.map((item) => (item.id === id ? newData : item)));
+  };
+  const taostCall = (message: string) => {
+    toast('Failure', 5000, 'Something went wrong', message)();
+  };
+
+  const handlePublish = async () => {
+    if (data.length === 0) {
+      taostCall('Please add at least one question');
+      return;
+    }
+    if (data.some((item) => item.question === '')) {
+      taostCall('Please fill all questions');
+      return;
+    }
+    const optionsValid = data.every((item) => item.options.length > 0);
+
+    if (!optionsValid) {
+      taostCall('Please fill all options');
+      return;
+    }
+    const payload = {
+      form: {
+        dao_id: activeDAO,
+        form_id: form_id,
+        type: FormEnums.FormType.DEAL,
+        questions: data.map((item) => ({
+          question: item.question,
+          type:
+            item.type === AnswerType.TEXT
+              ? FormEnums.QuestionType.TEXT
+              : item.type === AnswerType.SINGLE_SELECT
+              ? FormEnums.QuestionType.SELECT
+              : FormEnums.QuestionType.multi_select,
+          select: item.options.map((item) => item.value),
+        })),
+      },
+    };
+    const res = await updateForm(payload).unwrap();
+    onClose();
+    console.log(res);
+    try {
+    } catch (err: any) {
+      toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+    }
+  };
+  return (
+    <Popup className={styles.root}>
+      {/* prettier-ignore */}
+      <PopupTitle
+        icon="/img/icons/create-form.png"
+        title={<><strong>Update</strong> Form</>}
+      />
+      <ul className={styles.body}>
+        {data.map((item, index) => (
+          <UpdateFormItem
+            data={item}
+            onItemAdd={() => handleAddItem(item.type)}
+            onDataRemove={handleRemoveItem.bind(null, item.id)}
+            onDataChange={handleChangeItem.bind(null, item.id)}
+            isFirst={index === 0}
+            key={index}
+          />
+        ))}
+      </ul>
+      <footer className={styles.controls}>
+        {/* <Button color="green" className={styles.controlsBtn}>
+          <span>Save</span>
+        </Button> */}
+        <Button color="orange" className={styles.controlsBtn} onClick={handlePublish}>
+          <span>Publish</span>
+        </Button>
+      </footer>
+    </Popup>
+  );
+};
+
+export default UpdateForm;

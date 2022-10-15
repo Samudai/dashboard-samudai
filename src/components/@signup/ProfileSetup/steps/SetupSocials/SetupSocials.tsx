@@ -1,6 +1,6 @@
 import React from 'react';
 import { BasicStepProps } from 'components/@signup/types';
-import Socials from 'ui/SVG/socials';
+import * as Socials from 'ui/SVG/socials';
 import SetupSocialsItem from './SetupSocialsItem';
 import './SetupSocials.scss';
 

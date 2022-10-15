@@ -1,5 +1,5 @@
 import layout from 'root/data/view/layout';
-import { IView } from 'types/DAO';
+import { IView } from 'utils/types/DAO';
 // Remove in prod (and from initial state).
 // It will fetch from database
 const initialView: IView = {

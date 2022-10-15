@@ -1,10 +1,12 @@
 import { getColorClass } from './utils/findColorClass';
 import clsx from 'clsx';
-import { ISkill } from 'types/User';
+import { ISkill } from 'utils/types/User';
 import './UserSkill.scss';
+import { SkillHelper } from 'utils/helpers/SkillHelper';
+
 
 type UserSkillProps = {
-  skill: ISkill;
+  skill: string;
   placeholder?: string;
 } & React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>;
 
@@ -14,30 +16,33 @@ const UserSkill: React.FC<UserSkillProps> = ({
   placeholder,
   ...props
 }) => {
-  const firstLetter = skill.name.slice(0, 1);
+  const firstLetter = skill.slice(0, 1);
+  const created = SkillHelper.create(skill);
+
   return (
     <div {...props} className={clsx('ui-user-skill', className)}>
-      <div className="ui-user-skill__container">
-        {skill.icon === null && (
+      <div className="ui-user-skill__container" data-role="us-container">
+        {created.icon ? (
+          <div className="ui-user-skill__icon" data-role="icon">
+            <img src={created.icon} alt="icon" />
+          </div>
+        ) : (
           <div
             className={clsx(
               'ui-user-skill__icon',
               '--custom-icon',
               getColorClass(firstLetter)
             )}
+            data-role="icon"
           >
             <span>{firstLetter}</span>
           </div>
         )}
-        {skill.icon !== null && (
-          <div className="ui-user-skill__icon">
-            <img src={skill.icon} alt="icon" />
-          </div>
-        )}
-        <p className="ui-user-skill__name">
-          {skill.name}
+        <p className="ui-user-skill__name" data-role="name">
+          {skill}
           {placeholder && <i> {placeholder}</i>}
         </p>
+        {props.children}
       </div>
     </div>
   );

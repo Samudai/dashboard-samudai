@@ -1,0 +1,60 @@
+import dayjs from 'dayjs';
+import { IUser } from 'utils/types/User';
+import Rating from 'ui/Rating/Rating';
+import LocationIcon from 'ui/SVG/LocationIcon';
+import MedalIcon from 'ui/SVG/MedalIcon';
+import ChartIcons from 'ui/SVG/chart';
+import styles from '../styles/TeamUser.module.scss';
+
+interface TeamUserProps {
+  user: IUser;
+}
+
+const TeamUser: React.FC<TeamUserProps> = ({ user }) => {
+  return (
+    <div className={styles.root}>
+      <p className={styles.date}>
+        Member since {dayjs(user.created_at).format('DD, MMM YYYY')}
+      </p>
+      <div className={styles.user}>
+        <div className={styles.userImg}>
+          <img src={user.avatar} alt="avatar" className="img-cover" />
+        </div>
+        <h5 className={styles.userName}>{user.fullname}</h5>
+        <p className={styles.userProf}>{user.profession}</p>
+        <p className={styles.userId}>@{user.link}</p>
+      </div>
+      <div className={styles.data}>
+        <div className={styles.dataLeft}>
+          <p className={styles.dataSubtitle}>
+            Rating <span className={styles.dataRating}>{user.rating}</span>
+          </p>
+          <div className={styles.dataDown}>
+            <p className={styles.dataLabel}>5.0</p>
+            <Rating rate={5} className={styles.dataStars} />
+          </div>
+        </div>
+        <div className={styles.dataRight}>
+          <p className={styles.dataTask}>26</p>
+          <p className={styles.dataSubtitle}>Tasks</p>
+        </div>
+      </div>
+      <ul className={styles.info}>
+        <li className={styles.infoItem}>
+          <LocationIcon className={styles.infoIcon} data-green />
+          <p className={styles.infoValue}>{user.location}</p>
+        </li>
+        <li className={styles.infoItem}>
+          <MedalIcon className={styles.infoIcon} data-orange />
+          <p className={styles.infoValue}>Сredibility score in  community : 200</p>
+        </li>
+        <li className={styles.infoItem}>
+          <ChartIcons.User className={styles.infoIcon} data-lavender />
+          <p className={styles.infoValue}>{user.role} Role</p>
+        </li>
+      </ul>
+    </div>
+  );
+};
+
+export default TeamUser;

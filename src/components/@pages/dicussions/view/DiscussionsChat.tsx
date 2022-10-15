@@ -1,0 +1,158 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useOutletContext, useParams } from 'react-router-dom';
+import DiscussionsList from '../elements/DicussionsList';
+import DiscussionsItem from '../elements/DiscussionItem';
+import { Discussion, Message } from '@samudai_xyz/gateway-consumer-types';
+import clsx from 'clsx';
+import { mockup_messages } from 'root/mockup/messages';
+import {
+  useAddParticipantMutation,
+  useLazyGetMessagesQuery,
+} from 'store/services/Discussion/discussion';
+import useInput from 'hooks/useInput';
+import Content from 'components/chat/elements/Content';
+import ControlPanel from 'components/chat/elements/ControlPanel';
+import Hat from 'components/chat/elements/Hat';
+import MessageComp from 'components/chat/elements/Message';
+import Settings from 'components/chat/elements/Settings';
+import Workspace from 'components/chat/elements/Workspace';
+import Button from 'ui/@buttons/Button/Button';
+import Input from 'ui/@form/Input/Input';
+import BookIcon from 'ui/SVG/BookIcon';
+import Magnifier from 'ui/SVG/Magnifier';
+import { toast } from 'utils/toast';
+import { IDiscussion } from 'utils/types/Discussions';
+import { getMemberId } from 'utils/utils';
+import styles from '../styles/DiscussionsChat.module.scss';
+
+interface DiscussionsChatProps {}
+
+const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
+  const [search, setSearch] = useInput('');
+  const [text, setText, _, clearText] = useInput<HTMLTextAreaElement>('');
+  const listRef = useRef<HTMLUListElement>(null);
+  const items = useOutletContext<Discussion[]>();
+  const { id } = useParams();
+  const [message, setMessage] = useState<Message[]>([]);
+  const [showControl, setShowControl] = useState<boolean>(false);
+  const [fetchMessages, { isSuccess }] = useLazyGetMessagesQuery();
+  const [addParticipant] = useAddParticipantMutation();
+
+  useEffect(() => {
+    const list = listRef.current;
+    if (list) {
+      list.scrollTop = list.scrollHeight;
+    }
+  }, [items.length]);
+
+  const fetch = useCallback(async () => {
+    fetchMessages(id!)
+      .unwrap()
+      .then((res) => {
+        if (isSuccess) {
+          const reversed = [...(res.data || [])]?.reverse();
+          console.log('reversed', reversed);
+          setMessage(reversed);
+        }
+      })
+      .then(() => {})
+      .catch((err) => {
+        console.error(err);
+      });
+  }, [fetchMessages, id, isSuccess]);
+
+  const handleOptIn = async () => {
+    try {
+      const res = await addParticipant({
+        participant: { discussion_id: id!, member_id: getMemberId() },
+      }).unwrap();
+      setShowControl(true);
+    } catch (err: any) {
+      toast('Failure', 5000, 'Cannot Opt-In', err?.data?.message)();
+    }
+  };
+
+  useEffect(() => {
+    console.log('check');
+    fetch();
+  }, [id, fetch]);
+
+  const title = items?.find((val) => val.discussion_id === id)?.topic;
+
+  return (
+    <div className={styles.root}>
+      <div className={styles.left}>
+        <Input
+          placeholder="Discussions"
+          className={styles.search}
+          value={search}
+          onChange={setSearch}
+          icon={<Magnifier className={styles.searchIcon} />}
+        />
+        <DiscussionsList className={styles.list}>
+          {items.map((item) => (
+            <DiscussionsItem
+              data={item}
+              key={item.discussion_id}
+              active={item.discussion_id === id}
+              minimum
+            />
+          ))}
+        </DiscussionsList>
+      </div>
+
+      <div className={styles.right}>
+        <Content className={styles.chat}>
+          <Hat className={styles.hat}>
+            <div className={styles.hatInfo}>
+              <BookIcon className={styles.hatIcon} />
+              <p className={styles.hatName}>{title}</p>
+            </div>
+            <Settings>
+              <Settings.Item
+                icon="/img/icons/off-notifications.svg"
+                title="Turn off notifications"
+              />
+              <Settings.Item icon="/img/icons/change-colors.svg" title="Change colors" />
+              <Settings.Item
+                icon="/img/icons/view-attachments.svg"
+                title="View Attachments"
+              />
+              <Settings.Item
+                icon="/img/icons/delete-history.svg"
+                title="Delete history"
+              />
+            </Settings>
+          </Hat>
+          <Workspace className={styles.workspace}>
+            <ul className={clsx(styles.messages, 'orange-scrollbar')} ref={listRef}>
+              {(message || [])?.map((message, id, arr) => (
+                <MessageComp
+                  showAvatar
+                  key={id}
+                  me={message.message_id === '1'}
+                  data={message}
+                />
+              ))}
+            </ul>
+            {showControl ? (
+              <ControlPanel
+                className={styles.panel}
+                value={text}
+                onChange={setText}
+                clear={clearText}
+                fetch={fetch}
+              />
+            ) : (
+              <Button color="orange" onClick={handleOptIn}>
+                Opt-In
+              </Button>
+            )}
+          </Workspace>
+        </Content>
+      </div>
+    </div>
+  );
+};
+
+export default DiscussionsChat;

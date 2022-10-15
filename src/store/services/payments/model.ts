@@ -1,0 +1,227 @@
+import { Auth, PaymentEnums, TxData } from '@samudai_xyz/gateway-consumer-types';
+import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types/payment/types';
+import { GnosisTypes } from '@samudai_xyz/web3-sdk';
+
+export interface providerResponse {
+  message: string;
+  error?: {
+    message: string;
+    error: string;
+  };
+  data?: {
+    message: string;
+    data: Provider[];
+  };
+}
+
+export interface IChainList {
+  id: number;
+  network: string;
+  name: string;
+  chain_id: number;
+  type: string;
+  currency: string;
+  value: string;
+}
+
+export interface IChainListResponse {
+  message: string;
+  error?: {
+    message: string;
+    error: string;
+  };
+  data?: IChainList[];
+}
+
+export interface addProviderRequest {
+  provider: {
+    dao_id: string;
+    provider_type: string;
+    address: string;
+    created_by: string;
+    chain_id: number;
+    is_default: boolean;
+    name: string;
+  };
+}
+
+export interface addProviderResponse {
+  message: string;
+  error?: {
+    message: string;
+    error: string;
+  };
+  data?: {
+    id: string;
+    dao_id: string;
+    provider_type: string;
+    address: string;
+    created_by: string;
+    created_at: string;
+    updated_at: string | null;
+    chain_id: number;
+    is_default: boolean;
+  };
+}
+
+export interface getPaymentBYDaoResponse {
+  message: string;
+  error?: {
+    message: string;
+    error: string;
+  };
+  data?: {
+    message: string;
+    data: daoPaymentObject[];
+  };
+}
+
+export interface daoPaymentObject {
+  id: string;
+  payment_id: string;
+  sender: string;
+  receiver: string;
+  dao: string;
+  amount: string;
+  currency: string;
+  task_id: string;
+  transaction_hash: string;
+  initiated_at: string;
+  completed_at: string | null;
+  created_at: string;
+  updated_at: string | null;
+  payment_type: string;
+  created_by: string;
+  status: string;
+}
+
+export interface addPaymentsRequest {
+  payment: {
+    sender: string;
+    receiver: string;
+    dao: string;
+    amount: string;
+    currency: string;
+    task_id?: string;
+    transaction_hash: string;
+    payment_type: string;
+    initiated_at: string;
+    created_by: string;
+    status: string;
+    chain_id: number;
+  };
+}
+
+export interface addPaymentsResponse {
+  message: string;
+  error?: {
+    message: string;
+    error: string;
+  };
+  data?: {
+    message: string;
+    data: paymentResObj[];
+  };
+}
+
+interface paymentResObj {
+  id: string;
+  payment_id: string;
+  sender: string;
+  receiver: string;
+  dao: string;
+  amount: string;
+  currency: string;
+  task_id: string;
+  transaction_hash: string;
+  initiated_at: string;
+  completed_at: string | null;
+  created_at: string;
+  updated_at: string | null;
+  payment_type: string;
+  created_by: string;
+  status: string;
+}
+
+export interface parcelBalanceRequest {
+  auth: Auth;
+  chainId: number;
+  safeAddress: string;
+}
+
+export interface parcelBalanceResponse {
+  message: string;
+  error?: {
+    message: string;
+    error: string;
+  };
+  data?: {
+    balances: GnosisTypes.SafeBalanceUsdResponse[];
+    count: number;
+  };
+}
+
+export interface createParcelTransactionRequest {
+  auth: Auth;
+  chainId: number;
+  safeAddress: string;
+  txData: TxData;
+}
+
+export interface createParcelTransactionResponse {
+  message: string;
+  error?: {
+    message: string;
+    error: string;
+  };
+  data?: {
+    result: {
+      status: string;
+      proposalId: string;
+    };
+  };
+}
+
+export interface updatePaymentStatusRequest {
+  paymentId: string;
+  completedAt: string;
+  updatedAt: string;
+  status: PaymentEnums.PaymentStatus;
+}
+
+export interface updatePaymentStatusResponse {
+  message: string;
+  error?: {
+    message: string;
+    error: string;
+  };
+  data?: any;
+}
+
+export interface updateProviderRequest {
+  provider: {
+    name: string;
+    id: number;
+    address: string;
+    updated_at: string;
+    chain_id: number;
+    is_default: boolean;
+  };
+}
+
+export interface getParcelSafesRequest {
+  auth: {
+    walletAddress: string;
+    signature: string;
+    auth_msg: string;
+  };
+  chainId: number;
+}
+export interface getParcelSafesResponse {
+  data?: {
+    count: number;
+    safes: {
+      safeAddress: string;
+    }[];
+  };
+}

@@ -1,5 +1,5 @@
-@import 'styles/mixins.scss';
-@import 'styles/vars.scss';
+
+
 
 /* 
   Pagination 
@@ -54,13 +54,13 @@
     display: none;
   }
 }
-.blue-scrollbar {
+.orange-scrollbar {
   &::-webkit-scrollbar {
-    width: 5px;
-    height: 5px;
+    width: 6px;
+    height: 6px;
   }
   &::-webkit-scrollbar-thumb {
-    background-color: $clr-blue;
+    background-color: $clr-orange;
     border-radius: 16px;
   }
   &::-webkit-scrollbar-track {

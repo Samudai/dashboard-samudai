@@ -1,0 +1,69 @@
+
+
+
+.cb-profiles {
+  padding: 22px 30px;
+  padding-right: 21px;
+}
+.cb-profiles__controls {
+  display: flex;
+  button + button {
+    margin-left: 8px;
+  }
+}
+.cb-profiles__slider {
+  display: flex;
+  align-items: center;
+  flex-shrink: 1;
+  margin-top: 28px;
+}
+.cb-profiles__swiper {
+  margin: 0 -12px;
+}
+.cb-profiles__swiper-slide {
+  padding: 0 12px;
+}
+.cb-profiles__swiper-next {
+
+}
+
+// Slide
+.cb-profiles-slide {
+  background: $clr-black;
+  border-radius: 25px;
+  padding: 18px 10px 22px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.cb-profiles-slide__img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.cb-profiles-slide__name {
+  margin-top: 8px;
+  font: 600 16px/1.25 $nunito;
+  color: $clr-white;
+  text-align: center;
+}
+.cb-profiles-slide__rate {
+  margin-top: 7px;
+  font: 400 14px/1.36 $nunito;
+  color: #52585e;
+
+  strong {
+    display: inline-block;
+    margin-left: .2em;
+    transform: translateY(.1em);
+    font-size: 16px;
+    color: $clr-green;
+    margin-bottom: 21px;
+  }
+}
+.cb-profiles-slide__profile-link {
+  margin-top: auto;
+  font: 600 14px/1 $lato;
+  color: $clr-orange;
+}

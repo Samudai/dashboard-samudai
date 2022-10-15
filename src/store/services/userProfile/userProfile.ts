@@ -1,0 +1,65 @@
+import {
+  addProjectsByMemberResponse,
+  getProjectByMemberIdQRequest,
+  getProjectByMemberIdResponse,
+} from '../projects/model';
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { Project } from '@samudai_xyz/gateway-consumer-types/dist/types';
+import store from 'store/store';
+import { getClanByMemberIdRequest, getMemberByIdResponse } from './model';
+
+require('dotenv').config();
+
+const jwt = localStorage.getItem('jwt');
+
+export const userProfileApi = createApi({
+  reducerPath: 'userProfileApi',
+  baseQuery: fetchBaseQuery({
+    baseUrl: process.env.REACT_APP_GATEWAY,
+    prepareHeaders: (headers, { getState }) => {
+      if (true) {
+        headers.set('authorization', `Bearer ${localStorage.getItem('jwt')}`);
+        headers.set('daoId', store.getState().commonReducer.activeDao);
+      }
+      return headers;
+    },
+  }),
+  tagTypes: ['Project'],
+  endpoints: (builder) => ({
+    getProjectByMemberId: builder.mutation<
+      getProjectByMemberIdResponse,
+      getProjectByMemberIdQRequest
+    >({
+      query: (body) => ({
+        url: `/api/project/get/bymember`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Project'],
+    }),
+    addProjectsByMember: builder.mutation<
+      addProjectsByMemberResponse,
+      { project: Project }
+    >({
+      query: (body) => ({
+        url: `/api/project/create`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Project'],
+    }),
+    getMemberById: builder.mutation<getMemberByIdResponse, getClanByMemberIdRequest>({
+      query: (body) => ({
+        url: `/api/member/fetch`,
+        method: 'POST',
+        body,
+      }),
+    }),
+  }),
+});
+
+export const {
+  useGetMemberByIdMutation,
+  useAddProjectsByMemberMutation,
+  useGetProjectByMemberIdMutation,
+} = userProfileApi;

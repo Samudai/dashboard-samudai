@@ -1,0 +1,94 @@
+import { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import { GnosisFetch } from '@samudai_xyz/web3-sdk';
+import { GnosisTypes } from '@samudai_xyz/web3-sdk';
+import { ethers } from 'ethers';
+import {
+  selectAccess,
+  selectActiveDao,
+  selectProvider,
+} from 'store/features/common/slice';
+import { selectUserData } from 'store/features/user/slice';
+import { useLazyGetDefaultProviderQuery } from 'store/services/Dashboard/dashboard';
+import useRequest from 'hooks/useRequest';
+import { useTypedSelector } from 'hooks/useStore';
+import styles from 'components/@pages/dashboard/styles/Reviews.module.scss';
+import Block from 'components/Block/Block';
+import Skeleton from 'components/Skeleton/Skeleton';
+import TotalBalanceSkeleton from './BalanceSkeleton';
+import '../../styles/Balance.scss';
+
+const Balance: React.FC = (props = {}) => {
+  const navigate = useNavigate();
+
+  const [defaultProvider] = useLazyGetDefaultProviderQuery();
+  // const user = useTypedSelector(selectUserData);
+  const [fetchData, loading] = useRequest(async function () {});
+  const providerEth = useTypedSelector(selectProvider);
+  const { daoid } = useParams();
+  const activeDAO = useTypedSelector(selectActiveDao);
+
+  const [data, setData] = useState<string>('');
+  const [token, setToken] = useState<string>('');
+  const [fiatBalance, setFiatBalance] = useState<string>('');
+  const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
+
+  useEffect(() => {
+    const fun = async () => {
+      const res = await defaultProvider(daoid!).unwrap();
+      const gnosis = new GnosisFetch(res.data?.address!, res.data?.chain_id!);
+      const bal = await gnosis.getSafeBalance();
+      const balance = bal as GnosisTypes.SafeBalanceUsdResponse[];
+
+      if (balance[0] && balance[0].balance && balance[0].fiatBalance) {
+        setData(ethers.utils.formatEther(balance[0].balance).toString().slice(0, 6));
+        setToken(balance[0]?.token?.symbol || 'ETH');
+        setFiatBalance(balance[0].fiatBalance);
+      }
+      console.log('bal:');
+    };
+    fun();
+  }, [daoid]);
+
+  return (
+    <Block className="total-balance">
+      <Block.Header>
+        <Block.Title type="h4">Total Balance</Block.Title>
+      </Block.Header>
+      {!!data ? (
+        <Block.Scrollable>
+          <Skeleton
+            className="total-balance__content"
+            loading={loading}
+            skeleton={<TotalBalanceSkeleton />}
+          >
+            <div className="total-balance__sum">
+              <h2 className="total-balance__sum-token">{!!data && data}</h2>
+              <h3 className="total-balance__sum-dollar">
+                ${!!fiatBalance && fiatBalance}
+              </h3>
+            </div>
+            <div className="total-balance__token">{token}</div>
+          </Skeleton>
+        </Block.Scrollable>
+      ) : (
+        <>
+          {access && (
+            <button
+              className={styles.reviewsPreviewBtn}
+              onClick={() => {
+                navigate('/payments');
+              }}
+            >
+              <span>Add a wallet</span>
+            </button>
+          )}
+          <div></div>
+        </>
+      )}
+    </Block>
+  );
+};
+
+export default Balance;
