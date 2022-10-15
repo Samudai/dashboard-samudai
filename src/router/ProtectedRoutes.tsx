@@ -18,8 +18,7 @@ const useAuth = (providerEth: Web3Provider | null) => {
 const ProtectedRoutes = () => {
   const providerEth: Web3Provider | null = useTypedSelector(selectProvider);
   const isAuth = useAuth(providerEth);
-  return <Outlet />;
-  // return isAuth ? <Outlet /> : <SignUp />;
+  return isAuth ? <Outlet /> : <SignUp />;
 };
 
 export default ProtectedRoutes;

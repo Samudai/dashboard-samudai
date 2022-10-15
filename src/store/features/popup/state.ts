@@ -9,7 +9,7 @@ const initialState: PopupSliceState = {
   active: 0,
   status: 'OPEN ALL',
   taskAdd: null,
-  isEditProfile: true
+  isEditProfile: false
 };
 
 export default initialState;

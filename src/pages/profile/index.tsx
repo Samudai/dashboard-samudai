@@ -62,6 +62,11 @@ const Profile = () => {
   }, []);
 
   const isProfile = tabActive === Tabs.Profile;
+  
+  const handleEditOpen = () => {
+    dispatch(editProfileToggle(true));
+  }
+
 
   const handleCloseEdit = () => {
     dispatch(editProfileToggle(false));
@@ -89,7 +94,7 @@ const Profile = () => {
             ))}
           </TabNavigation>
           {tabActive === Tabs.Profile && (
-            <Button color="green">
+            <Button color="green" onClick={handleEditOpen}>
               <PenIcon />
               <span>Edit Profile</span>
             </Button>
