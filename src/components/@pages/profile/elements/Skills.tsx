@@ -1,10 +1,11 @@
 import { selectUserData } from 'store/features/user/slice';
-import { useTypedSelector } from 'hooks/useStore';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Block from 'components/Block/Block';
 import PenIcon from 'ui/SVG/PenIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import UserSkill from 'ui/UserSkill/UserSkill';
 import '../styles/Skills.scss';
+import { editProfileToggle } from 'store/features/popup/slice';
 
 const tools = [
   '/img/skills/illustrator.svg',
@@ -19,13 +20,18 @@ interface IProps {
 }
 
 const Skills: React.FC<IProps> = ({ skills }) => {
+  const dispatch = useTypedDispatch();
   // const data = useTypedSelector(selectUserData);
+
+  const handleEdit = () => {
+    dispatch(editProfileToggle(true));
+  }
 
   return (
     <Block className="dashboard-skills">
       <Block.Header>
         <Block.Title>Skills / Tech Stack</Block.Title>
-        <button className="dashboard-skills__edit">
+        <button className="dashboard-skills__edit" onClick={handleEdit}>
           <PenIcon />
         </button>
       </Block.Header>

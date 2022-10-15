@@ -12,6 +12,11 @@ export const popupSlice = createSlice({
 export const selectPopups = (state: RootState) => state.popups;
 export const selectPopupsActive = (state: RootState) => state.popups.active;
 
-export const { incrementPopup, decrementPopup, taskAddToggle } = popupSlice.actions;
+export const { 
+  incrementPopup, 
+  decrementPopup, 
+  taskAddToggle, 
+  editProfileToggle 
+} = popupSlice.actions;
 
 export default popupSlice.reducer;

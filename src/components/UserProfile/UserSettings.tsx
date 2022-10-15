@@ -4,7 +4,7 @@ import { selectUserData } from 'store/features/user/slice';
 import { userToggleJobs, userTogglePrivate } from 'store/features/user/slice';
 import clsx from 'clsx';
 import Switch from 'ui/Switch/Switch';
-import '../styles/UserSettings.scss';
+import styles from './styles/UserSettings.module.scss';
 
 const UserSettings: React.FC = () => {
   const user = useTypedSelector(selectUserData);
@@ -19,13 +19,13 @@ const UserSettings: React.FC = () => {
   };
 
   return user ? (
-    <ul className="user-settings">
-      <li className={clsx('user-settings__item', { active: user.open_for_jobs })}>
-        <p className="user-settings__name">Open for Jobs</p>
+    <ul className={styles.root}>
+      <li className={clsx(styles.item, { [styles.active]: user.open_for_jobs })}>
+        <p className={styles.name}>Open for Jobs</p>
         <Switch active={user.open_for_jobs} onClick={toggleJobs} />
       </li>
-      <li className={clsx('user-settings__item', { active: user.private })}>
-        <p className="user-settings__name">Public View</p>
+      <li className={clsx(styles.item, { [styles.active]: user.private })}>
+        <p className={styles.name}>Public View</p>
         <Switch active={user.private} onClick={togglePrivate} />
       </li>
     </ul>

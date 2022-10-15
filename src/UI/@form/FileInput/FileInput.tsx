@@ -8,6 +8,7 @@ interface FileInputProps {
   className?: string;
   name?: string;
   multiple?: boolean;
+  accept?: HTMLInputElement['accept'];
   onChange?: (file: File) => void;
 }
 
@@ -16,6 +17,7 @@ const FileInput: React.FC<FileInputProps> = ({
   name,
   multiple,
   children,
+  accept,
   onChange,
 }) => {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -43,6 +45,7 @@ const FileInput: React.FC<FileInputProps> = ({
         className={styles.input}
         multiple={multiple}
         onChange={handleChange}
+        accept={accept}
       />
       {children}
     </div>

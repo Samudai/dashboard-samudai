@@ -1,12 +1,12 @@
 
 
 
-.user-info {
+.root {
   display: flex;
   flex-direction: column;
   align-items: center;
 }
-.user-info__image {
+.image {
   width: 70px;
   height: 70px;
   border-radius: 50%;
@@ -16,12 +16,12 @@
     @include imgQuality;
   }
 }
-.user-info__name {
+.name {
   margin-top: 20px;
   font: 600 36px/.75 $lato;
   color: $clr-white;
 }
-.user-info__timezone {
+.timezone {
   margin-top: 16px;
   display: flex;
   align-items: center;
@@ -29,7 +29,7 @@
   svg {
     width: 16px;
     flex-shrink: 0;
-    .svg-fill {
+    [data-fill] {
       fill: $clr-green;
     }
   }
@@ -39,7 +39,7 @@
     color: $clr-white;
   }
 }
-.user-info__location {
+.location {
   margin-top: 16px;
   display: flex;
   align-items: center;
@@ -56,7 +56,7 @@
     color: $clr-white;
   }
 }
-.user-info__rating {
+.rating {
   margin-top: 16px;
 
   span {
@@ -69,6 +69,6 @@
     color: $clr-green;
   }
 }
-.user-info__socials {
+.socials {
   margin-top: 13.7px;
 }
