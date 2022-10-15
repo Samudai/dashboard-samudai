@@ -6,7 +6,12 @@ import { members } from 'root/members';
 import { mockup_users } from 'root/mockup/users';
 import routes from 'root/router/routes';
 import { replaceParam } from 'root/router/utils';
-import { changeProjectid, selectActiveDao } from 'store/features/common/slice';
+import {
+  changeProjectid,
+  changeShowSettings,
+  selectActiveDao,
+  selectShowSettings,
+} from 'store/features/common/slice';
 import { selectPopups, taskAddToggle } from 'store/features/popup/slice';
 import { selectProjectById } from 'store/features/projects/slice';
 import {
@@ -52,6 +57,7 @@ const ProjectsBoard = () => {
     isFetching: loader2,
   } = useGetTasksByProjectIdQuery(id!);
   const activeDAO = useTypedSelector(selectActiveDao);
+  const showSettings = useTypedSelector(selectShowSettings);
   const { taskAdd } = useTypedSelector(selectPopups);
   const dispatch = useTypedDispatch();
 
@@ -73,8 +79,19 @@ const ProjectsBoard = () => {
       console.log(projectData, taskData);
       setProject(val);
     }
+    if (showSettings) {
+      settingsPopup.open();
+    }
+    dispatch(changeShowSettings({ showSettings: false }));
     console.log('Dao Changed to', daoid);
-  }, [daoid, projectData, taskData]);
+  }, [daoid, projectData, taskData, showSettings]);
+
+  // useEffect(() => {
+  //   if (showSettings) {
+  //     settingsPopup.open();
+  //   }
+  //   dispatch(changeShowSettings({ showSettings: false }));
+  // }, [showSettings]);
 
   return (
     <div className={styles.root}>
@@ -118,10 +135,7 @@ const ProjectsBoard = () => {
                   <Button
                     className={styles.panelNewTask}
                     color="orange"
-                    onClick={() => 
-                      setNewTask(true)
-                      // handleTaskAdd(Number(project?.project_id!))
-                    }
+                    onClick={() => setNewTask(true)}
                   >
                     <PlusIcon />
                     <span>New Task</span>
@@ -157,7 +171,9 @@ const ProjectsBoard = () => {
                   </Button> */}
                 </div>
               </div>
-              <div className={styles.body}>{project && <Board project={project} newTask={newTask}/>}</div>
+              <div className={styles.body}>
+                {project && <Board project={project} newTask={newTask} />}
+              </div>
             </div>
             <PopupBox active={newColumn.active} onClose={newColumn.close}>
               <TaskAddColumn

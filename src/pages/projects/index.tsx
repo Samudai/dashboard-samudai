@@ -12,13 +12,13 @@ import Progress from 'components/@pages/totalProjects/elements/Progress';
 import Projects from 'components/@pages/totalProjects/elements/Projects';
 import data from 'components/@signup/ProfileSetup/steps/SetupOpensea/data';
 import Header from 'components/Header/Header';
+import Loader from 'components/Loader/Loader';
 import RouteHeader from 'ui/RouteHeader/RouteHeader';
 import ChartIcons from 'ui/SVG/chart';
 import { ProjectApi } from 'utils/api/project';
 import { ProjectHelper } from 'utils/helpers/ProjectHelper';
 import { IProject } from 'utils/types/Project';
 import styles from 'styles/pages/projects.module.scss';
-import Loader from 'components/Loader/Loader';
 
 const TotalProjects = () => {
   const [projects, setProjects] = useState<IProject[]>([]);
@@ -81,27 +81,25 @@ const TotalProjects = () => {
       <Header hello />
       <div className={styles.content}>
         <div className={clsx('container', styles.container)}>
-          {
-            isLoading? (
-              <Loader />
-            ) : (
-              <>
-                <RouteHeader title={projects1.length + ' Total Projects'}>
-                  <div className={styles.rate}>
-                    <p className={styles.rateName}>On time completed rate</p>
-                    <p className={styles.rateValue}>90%</p>
-                    <div className={styles.rateStats}>
-                      <ChartIcons.Increase />
-                      <span>3.1%</span>
-                    </div>
+          {isLoading ? (
+            <Loader />
+          ) : (
+            <>
+              <RouteHeader title={projects1.length + ' Total Projects'}>
+                <div className={styles.rate}>
+                  <p className={styles.rateName}>On time completed rate</p>
+                  <p className={styles.rateValue}>90%</p>
+                  <div className={styles.rateStats}>
+                    <ChartIcons.Increase />
+                    <span>3.1%</span>
                   </div>
-                </RouteHeader>
-                <Projects projects={projects1.slice(0, 6)} fetch1={fetchProjects1} />
-                <Calendar projects={projects1} />
-              </>
-              )
-            }
-            {/* <Progress statistic={ProjectHelper.countStatusAll(projects)} /> */}
+                </div>
+              </RouteHeader>
+              <Projects projects={projects1} fetch1={fetchProjects1} />
+              <Calendar projects={projects1} />
+            </>
+          )}
+          {/* <Progress statistic={ProjectHelper.countStatusAll(projects)} /> */}
         </div>
       </div>
     </div>

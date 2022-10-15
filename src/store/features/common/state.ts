@@ -24,6 +24,7 @@ export interface CommonSliceState {
   token_gating: boolean;
   token_val: string;
   userName: string;
+  showSettings: boolean;
 }
 
 export const initialState: CommonSliceState = {
@@ -49,4 +50,5 @@ export const initialState: CommonSliceState = {
   token_gating: true,
   token_val: '',
   userName: '',
+  showSettings: false,
 };

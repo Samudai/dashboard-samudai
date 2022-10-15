@@ -1,6 +1,7 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import store from 'store/store';
 import {
+  addParticipantReq,
   creatDiscussionRequest,
   createMessageReq,
   getDiscussionResponse,
@@ -44,6 +45,14 @@ export const discussionApi = createApi({
       }),
       invalidatesTags: ['discussion'],
     }),
+    addParticipant: builder.mutation<any, addParticipantReq>({
+      query: (body) => ({
+        url: `/api/discussion/participant/add`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['discussion', 'message'],
+    }),
     createDiscussion: builder.mutation<any, creatDiscussionRequest>({
       query: (body) => ({
         url: `/api/discussion/create`,
@@ -61,4 +70,5 @@ export const {
   useGetDiscussionsMutation,
   useLazyGetMessagesQuery,
   useCreateMessageMutation,
+  useAddParticipantMutation,
 } = discussionApi;

@@ -1,0 +1,67 @@
+import React from 'react';
+import { useParams } from 'react-router-dom';
+import { DAO } from '@samudai_xyz/gateway-consumer-types/dist/types';
+import { setConstantValue } from 'typescript';
+import { selectActiveDao } from 'store/features/common/slice';
+import { useUpdateDaoMutation } from 'store/services/Dao/dao';
+import useInput from 'hooks/useInput';
+import { useTypedSelector } from 'hooks/useStore';
+import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
+import Button from 'ui/@buttons/Button/Button';
+import TextArea from 'ui/@form/TextArea/TextArea';
+import { Snapchat } from 'ui/SVG/socials';
+import { toast } from 'utils/toast';
+import styles from './styles/AddAbout.module.scss';
+
+interface AddAboutProps {
+  onCloseModal?: () => void;
+  daoData: DAO;
+  setValue: (value: string) => void;
+  setConnected?: (state: boolean) => React.Dispatch<React.SetStateAction<boolean>>;
+}
+
+const AddAbout: React.FC<AddAboutProps> = ({ onCloseModal, daoData, setValue }) => {
+  const [updateDao] = useUpdateDaoMutation();
+  const { daoid } = useParams();
+  const activeDao = useTypedSelector(selectActiveDao);
+  const [text, setText, _, clearText] = useInput<HTMLTextAreaElement>('');
+
+  const handleSubmit = () => {
+    const dao = daoData;
+    dao.about = text;
+
+    updateDao({
+      daoProfile: dao,
+    })
+      .unwrap()
+      .then(() => {
+        setValue(text);
+        toast('Success', 5000, 'About DAO Updated', 'Successfully updated About DAO.')();
+        onCloseModal && onCloseModal();
+      })
+      .catch((err) => {
+        toast('Failure', 5000, 'Error', 'Error while updating About DAO')();
+        console.log('err:', err);
+      });
+  };
+  return (
+    <React.Fragment>
+      <PopupTitle
+        icon={require('components/@signup/icons/Snapshot.jpeg')}
+        title="Adding About"
+      />
+      <TextArea
+        placeholder="Enter your about"
+        title="Enter About"
+        value={text}
+        onChange={setText}
+        className={styles.textArea}
+      />
+      <Button color="green" className={styles.doneBtn} onClick={handleSubmit}>
+        <span>Done</span>
+      </Button>
+    </React.Fragment>
+  );
+};
+
+export default AddAbout;

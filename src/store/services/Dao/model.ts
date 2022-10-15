@@ -11,9 +11,9 @@ export interface daoData {
   name: string;
   guild_id: string;
   onboarding: boolean;
-  about: null | string;
-  profile_picture: null | string;
-  owner_id: null | string;
+  about?: string;
+  profile_picture?: string;
+  owner_id?: string;
   roles: {
     dao_id: string;
     role_id: string;
@@ -23,6 +23,6 @@ export interface daoData {
   token_gating: boolean;
   access: AccessEnums.AccessType;
   created_at: string;
-  updated_at: null | string;
+  updated_at?: string;
   snapshot: string;
 }

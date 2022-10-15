@@ -46,7 +46,18 @@ const SignUp: React.FC = () => {
   };
 
   useEffect(() => {
-    process.env.REACT_APP_ENV !== 'production' && checkAuth();
+    process.env.REACT_APP_ENV !== 'production' &&
+      !(
+        window.location.pathname ===
+        ('/gcaluser' ||
+          '/gcaldao' ||
+          '/githubuser' ||
+          '/githuborg' ||
+          '/notion' ||
+          '/discordtemp' ||
+          '/botstemp')
+      ) &&
+      checkAuth();
   }, []);
 
   useEffect(() => {

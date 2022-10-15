@@ -1,18 +1,25 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import { AccessEnums, DAO } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { DAOType } from 'root/mockup/daos';
-import { selectActiveDao } from 'store/features/common/slice';
+import { selectAccess, selectActiveDao } from 'store/features/common/slice';
 import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
+import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
+import AddAbout from 'components/@pages/settings/profile/AddAbout';
+import styles1 from 'components/@pages/settings/styles/IntegrationsConnectItem.module.scss';
+import Popup from 'components/@popups/components/Popup/Popup';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
 import TextArea from 'ui/@form/TextArea/TextArea';
+import { toast } from 'utils/toast';
 import AboutSkeleton from './AboutSkeleton';
 import '../../styles/About.scss';
+import styles from '../../styles/Reviews.module.scss';
 
-const defaultText =
-  'I live in any area that drives experience — whether it’s initial exploration, critically refining user flows and functionality, or polishing the visuals. I help businesses develop their product and iterate quickly to deliver meaningful, successful results.';
+const defaultText = `I live in any area that drives experience — whether it’s initial exploration, critically refining user flows and functionality, or polishing the visuals. I help businesses develop their product and iterate quickly to deliver meaningful, successful results.`;
 
 const About: React.FC = () => {
   const { daoid } = useParams();
@@ -23,6 +30,9 @@ const About: React.FC = () => {
   const [text, setText] = useState<string>('');
   const [value, setValue] = useState<string>('');
   const [isEditable, setEditable] = useState<boolean>(false);
+  const aboutPopup = usePopup();
+  const [daoData, setDaoData] = useState<DAO>();
+  const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
 
   const onChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setValue(e.target.value);
@@ -48,7 +58,20 @@ const About: React.FC = () => {
         const response = await getDao(member_id).unwrap();
         console.log('response:', response);
         const data = response?.data?.find((val) => val.dao_id === activeDAO);
-        setValue(data?.about || 'Nothing to display');
+        setDaoData({
+          dao_id: data!.dao_id,
+          name: data!.name,
+          guild_id: data!.guild_id,
+          about: data!.about,
+          profile_picture: data!.profile_picture,
+          contract_address: '',
+          snapshot: data!.snapshot,
+          owner_id: data!.owner_id,
+          onboarding: data!.onboarding,
+          created_at: data!.created_at,
+          updated_at: data!.updated_at,
+        });
+        setValue(data?.about || '');
       } catch (err) {
         console.error(err);
       }
@@ -72,27 +95,61 @@ const About: React.FC = () => {
   }, [isEditable, value]);
 
   return (
-    <Block className="about-dao">
-      <Block.Header>
-        <Block.Title>About DAO</Block.Title>
-      </Block.Header>
-      <Block.Scrollable>
-        <Skeleton
-          className="about-dao__content"
-          loading={false} // data loading
-          skeleton={<AboutSkeleton />}
-        >
-          <div
-            ref={wrapperRef}
-            // className={clsx('about-dao__wrapper', { editable: isEditable })}
-            onClick={onClickInputWrapper}
-            onKeyUp={onCancel}
+    <React.Fragment>
+      <Block className="about-dao">
+        <Block.Header>
+          <Block.Title>About DAO</Block.Title>
+        </Block.Header>
+        {value ? (
+          <Block.Scrollable>
+            <Skeleton
+              className="about-dao__content"
+              loading={false} // data loading
+              skeleton={<AboutSkeleton />}
+            >
+              <div
+                ref={wrapperRef}
+                // className={clsx('about-dao__wrapper', { editable: isEditable })}
+                onClick={onClickInputWrapper}
+                onKeyUp={onCancel}
+              >
+                <TextArea
+                  ref={ref}
+                  value={value}
+                  onChange={onChange}
+                  disabled={isEditable}
+                />
+              </div>
+            </Skeleton>
+          </Block.Scrollable>
+        ) : access ? (
+          <button className={styles.reviewsPreviewBtn} onClick={aboutPopup.open}>
+            <span>Add About</span>
+          </button>
+        ) : (
+          <button
+            className={styles.reviewsPreviewBtn}
+            onClick={toast(
+              'Attention',
+              5000,
+              'Access Error',
+              `You don't have access to edit this page. Please contact the Admin to edit or give you access`
+            )}
           >
-            <TextArea ref={ref} value={value} onChange={onChange} disabled={isEditable} />
-          </div>
-        </Skeleton>
-      </Block.Scrollable>
-    </Block>
+            <span>Add About</span>
+          </button>
+        )}
+      </Block>
+      <PopupBox active={aboutPopup.active} onClose={aboutPopup.close}>
+        <Popup className={styles1.popup}>
+          <AddAbout
+            daoData={daoData!}
+            setValue={setValue}
+            onCloseModal={aboutPopup.close}
+          />
+        </Popup>
+      </PopupBox>
+    </React.Fragment>
   );
 };
 
