@@ -31,7 +31,9 @@ const EarnedBadges: React.FC = () => {
             ))}
           </ul>
         ) : (
-          <p style={{ color: 'white' }}>No badges earned yet</p>
+          <ul className="earned-badges__list__empty">
+            <p className="earned-badges__empty">No Badges on Samudai yet</p>
+          </ul>
         )}
       </Block.Scrollable>
     </Block>

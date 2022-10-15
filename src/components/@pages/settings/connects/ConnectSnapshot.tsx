@@ -36,7 +36,7 @@ const ConnectSnapshot: React.FC<ConnectSnapshotProps> = ({
         fetch1 && fetch1();
         onCloseModal && onCloseModal();
       })
-      .catch((err) => {
+      .catch((err: any) => {
         console.log('err:', err);
       });
   };

@@ -1,8 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import { Snapshot } from '@samudai_xyz/web3-sdk';
 import axios from 'axios';
-import { selectActiveDao, selectProvider } from 'store/features/common/slice';
+import {
+  selectAccess,
+  selectActiveDao,
+  selectProvider,
+} from 'store/features/common/slice';
 import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
 import usePopup from 'hooks/usePopup';
 import useRequest from 'hooks/useRequest';
@@ -16,6 +21,7 @@ import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
 import Button from 'ui/@buttons/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';
+import { toast } from 'utils/toast';
 import ProposalsItem from './ProposalsItem';
 import ProposalsSkeleton from './ProposalsSkeleton';
 import '../../styles/Proposals.scss';
@@ -28,6 +34,8 @@ const Proposals: React.FC = () => {
   const activeDAO = useTypedSelector(selectActiveDao);
   const providerEth = useTypedSelector(selectProvider);
   const connectSnapshot = usePopup();
+
+  const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
 
   const [data, setData] = useState<any[]>([]);
   const [fetchData, loading] = useRequest(async function () {
@@ -63,22 +71,37 @@ const Proposals: React.FC = () => {
             />
           </div>
         </Block.Header>
-        <Block.Scrollable>
-          <Skeleton
-            className="proposals__list"
-            component="ul"
-            loading={loading}
-            skeleton={<ProposalsSkeleton />}
+        {data.length > 0 ? (
+          <Block.Scrollable>
+            <Skeleton
+              className="proposals__list"
+              component="ul"
+              loading={loading}
+              skeleton={<ProposalsSkeleton />}
+            >
+              {data.slice(0, 5).map(ProposalsItem)}
+            </Skeleton>
+          </Block.Scrollable>
+        ) : access ? (
+          <button
+            className={styles.reviewsPreviewBtn}
+            onClick={connectSnapshot.open}
           >
-            {data.length > 0 ? (
-              data.slice(0, 5).map(ProposalsItem)
-            ) : (
-              <button className={styles.reviewsPreviewBtn} onClick={connectSnapshot.open}>
-                <span>Connect Snapshot</span>
-              </button>
+            <span>Connect Snapshot</span>
+          </button>
+        ) : (
+          <button
+            className={styles.reviewsPreviewBtn}
+            onClick={toast(
+              'Attention',
+              5000,
+              'Access Error',
+              `You don't have access to edit this page. Please contact the Admin to edit or give you access`
             )}
-          </Skeleton>
-        </Block.Scrollable>
+          >
+            <span>Contact Admin to connect Snapshot</span>
+          </button>
+        )}
       </Block>
       <ProposalsPopup
         active={proposalsPopup.active}
