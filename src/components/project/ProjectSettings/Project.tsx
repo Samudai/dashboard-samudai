@@ -43,7 +43,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose }) =>
   const [checkGithubRepos] = useLazyCheckGithubReposQuery();
   const [updateProject] = useUpdateProjectMutation();
   const [connected, setConnected] = useState<boolean>(false);
-  const [title, setTitle] = useInput(project.title);
+  const [title, setTitle] = useInput(project?.title || '');
   const [text, setText] = useInput(project.description);
   const [startDate, setStartDate] = useState<Dayjs | null>(dayjs(project.start_date));
   const [deadline, setDeadline] = useState<Dayjs | null>(dayjs(project.end_date));

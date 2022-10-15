@@ -78,11 +78,12 @@ const ProjectsBoard = () => {
       val.tasks = taskData?.data || [];
       console.log(projectData, taskData);
       setProject(val);
+      if (showSettings) {
+        settingsPopup.open();
+      }
+      dispatch(changeShowSettings({ showSettings: false }));
     }
-    if (showSettings) {
-      settingsPopup.open();
-    }
-    dispatch(changeShowSettings({ showSettings: false }));
+
     console.log('Dao Changed to', daoid);
   }, [daoid, projectData, taskData, showSettings]);
 
