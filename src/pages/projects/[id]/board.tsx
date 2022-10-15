@@ -38,6 +38,7 @@ const ProjectsBoard = () => {
   const newColumn = usePopup();
   const settingsPopup = usePopup();
   const attachmentsPopup = usePopup();
+  const [newTask, setNewTask] = useState(false);
   const [project, setProject] = useState<ProjectResponse | null>(null);
   const {
     data: projectData,
@@ -117,7 +118,10 @@ const ProjectsBoard = () => {
                   <Button
                     className={styles.panelNewTask}
                     color="orange"
-                    onClick={() => handleTaskAdd(Number(project?.project_id!))}
+                    onClick={() => 
+                      setNewTask(true)
+                      // handleTaskAdd(Number(project?.project_id!))
+                    }
                   >
                     <PlusIcon />
                     <span>New Task</span>
@@ -153,7 +157,7 @@ const ProjectsBoard = () => {
                   </Button> */}
                 </div>
               </div>
-              <div className={styles.body}>{project && <Board project={project} />}</div>
+              <div className={styles.body}>{project && <Board project={project} newTask={newTask}/>}</div>
             </div>
             <PopupBox active={newColumn.active} onClose={newColumn.close}>
               <TaskAddColumn

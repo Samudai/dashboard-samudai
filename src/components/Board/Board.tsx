@@ -23,9 +23,10 @@ import styles from './styles/Board.module.scss';
 
 interface BoardProps {
   project: ProjectResponse;
+  newTask?: boolean;
 }
 
-const Board: React.FC<BoardProps> = ({ project }) => {
+const Board: React.FC<BoardProps> = ({ project, newTask }) => {
   // const [project, setProject] = useState<ProjectResponse>(project1);
   const tasks = KanbanHelper.getListItems(project);
   const [detailsId, setDetailsId] = useState(project?.tasks?.[0]?.task_id);
@@ -39,6 +40,14 @@ const Board: React.FC<BoardProps> = ({ project }) => {
   const localdata = localStorage.getItem('signUp');
   const parsedData = JSON.parse(localdata!);
   const member_id = parsedData?.member_id;
+
+  useEffect(() => {
+    if (newTask) {
+      taskAddPopUp.open();
+    } else {
+      taskAddPopUp.close();
+    }
+  }, [newTask]);
 
   // useEffect(() => {
   //   if (project.tasks?.length === 0) {
