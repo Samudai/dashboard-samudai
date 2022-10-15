@@ -5,6 +5,7 @@ import { changeGcal, changeJwt } from 'store/features/common/slice';
 import store from 'store/store';
 import Loader from "components/Loader/Loader";
 
+
 function GCal() {
   const [searchParams] = useSearchParams();
   const code = searchParams.get('code');
@@ -46,6 +47,9 @@ function GCal() {
       })
       .catch((err) => {
         console.error(err);
+        window.opener = null;
+        window.open('', '_self');
+        window.close();
       });
   }, [code]);
   return <Loader />;

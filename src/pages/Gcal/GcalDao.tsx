@@ -47,6 +47,9 @@ function GCal() {
       .catch((err) => {
         alert();
         console.error(err);
+        window.opener = null;
+        window.open('', '_self');
+        window.close();
       });
   }, [code]);
   return <Loader />;

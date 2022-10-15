@@ -36,6 +36,9 @@ function Notion() {
         window.close();
       } catch (err: any) {
         console.log(err);
+        window.opener = null;
+        window.open('', '_self');
+        window.close();
       }
     };
     fun();
