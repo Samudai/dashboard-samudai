@@ -85,9 +85,9 @@ const Projects: React.FC<ProjectsProps> = ({ projects, fetch1 }) => {
           </button>
         </div>
         <div className={styles.headNav}>
-          <NavLink to="#" className={styles.btnView} onClick={handleShowMore}>
+          {/* <NavLink to="#" className={styles.btnView} onClick={handleShowMore}>
             <span>{maxView === 3 ? 'View All' : 'Show Less'}</span>
-          </NavLink>
+          </NavLink> */}
           <Button
             className={styles.btnNew}
             color="green"
