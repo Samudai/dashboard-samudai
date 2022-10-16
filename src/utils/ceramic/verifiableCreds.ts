@@ -1,12 +1,14 @@
 import model from './model.json';
 import { CeramicClient } from '@ceramicnetwork/http-client';
 import { TileDocument } from '@ceramicnetwork/stream-tile';
+import axios from 'axios';
 import { IVerifiableCredential } from 'utils/types/verifiableCred';
 
 export const claimVC = async (
   ceramic: CeramicClient,
   streamId: string | null,
-  verifiableCredential: IVerifiableCredential
+  verifiableCredential: IVerifiableCredential,
+  memberId: string
 ) => {
   try {
     const jws = await ceramic.did!.createJWS(verifiableCredential);
@@ -26,7 +28,20 @@ export const claimVC = async (
         }
       );
 
-      return result.id.toString();
+      const streamIdResult: string = result.id.toString();
+      const addCeramicStream = await axios.post(
+        `${process.env.REACT_APP_API_URL}/api/member/update/ceramic`,
+        {
+          memberId,
+          streamId: streamIdResult,
+        }
+      );
+
+      if (addCeramicStream.status === 200) {
+        return result.id.toString();
+      } else {
+        return null;
+      }
     } else {
       const stream = await TileDocument.load(ceramic, streamId);
       const verifiableCredentials = await ceramic.loadStream(streamId);
@@ -44,6 +59,8 @@ export const claimVC = async (
           schema: model.vcSchema,
         }
       );
+
+      return streamId;
     }
   } catch (err) {
     console.log(err);
