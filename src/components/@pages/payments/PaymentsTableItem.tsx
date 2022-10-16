@@ -10,6 +10,7 @@ import { useTypedSelector } from 'hooks/useStore';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import { IPayment } from 'utils/types/Payments';
+import VerifyIcon from 'ui/SVG/VerifyIcon';
 
 interface ownProps {
   upcoming: boolean;
@@ -103,11 +104,16 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
         <div className="payments-table__col payments-table__col_currency">
           <span>{currency || 'ETH'}</span>
         </div>
-        <div className="payments-table__col payments-table__col_approved">
+        <div className="payments-table__col payments-table__col_request">
           <div className="payments-table__user">
             <span className="payments-table__user-name">{sender.slice(0, 6)}</span>
             <span className="payments-table__user-id">@{created_by.slice(0, 6)}</span>
           </div>
+        </div>
+        <div className="payments-table__col payments-table__col_approved">
+          <p className="payments-table__approve">
+            <strong>2</strong>{' '}of 4 <VerifyIcon />
+          </p>
         </div>
         <div className="payments-table__col payments-table__col_status">
           <div className={clsx('payments-table__status', `--${status}`)}>

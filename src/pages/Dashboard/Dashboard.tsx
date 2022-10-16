@@ -28,6 +28,9 @@ import { toast } from 'utils/toast';
 import { IWidget } from 'utils/types/DAO';
 import './Dashboard.scss';
 import Loader from 'components/Loader/Loader';
+import SidebarIcons from 'ui/SVG/sidebar';
+import NoteIcon from 'ui/SVG/NoteIcon';
+import ProjectsNoteIcon from 'ui/SVG/ProjectsNoteIcon';
 
 const Dao = () => {
   const activeDao = useTypedSelector(selectActiveDao);
@@ -133,18 +136,18 @@ const Dao = () => {
               <div className="page-dao__tabs">
                 <DaoTabButton
                   className="page-dao__tabs-btn page-dao__tabs-btn_explore"
-                  title="Explore DAOs"
-                  icon={<CommandIcon />}
+                  title="Projects"
+                  icon={<ProjectsNoteIcon />}
                 />
                 <DaoTabButton
                   className="page-dao__tabs-btn page-dao__tabs-btn_contributors"
-                  title="Find Contributors"
-                  icon={<TeamIcon />}
+                  title="Jobs"
+                  icon={<SidebarIcons.JobsBoard />}
                 />
                 <DaoTabButton
                   className="page-dao__tabs-btn page-dao__tabs-btn_find"
-                  title="Find Captains"
-                  icon={<ChartIcons.User />}
+                  title="Team"
+                  icon={<TeamIcon />}
                 />
               </div>
               <div className="page-dao__dashboard">

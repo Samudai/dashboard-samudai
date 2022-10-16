@@ -4,6 +4,10 @@
 .root {
   padding-bottom: 65px;
 }
+.tabs {
+  margin-block: 22px 30px;
+  display: flex;
+}
 .header {
   [data-role='rh-title'] {
     font: $font24;
