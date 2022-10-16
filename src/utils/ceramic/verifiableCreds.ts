@@ -1,7 +1,7 @@
+import model from './model.json';
 import { CeramicClient } from '@ceramicnetwork/http-client';
 import { TileDocument } from '@ceramicnetwork/stream-tile';
 import { IVerifiableCredential } from 'utils/types/verifiableCred';
-import model from './model.json';
 
 export const claimVC = async (
   ceramic: CeramicClient,
@@ -9,6 +9,10 @@ export const claimVC = async (
   verifiableCredential: IVerifiableCredential
 ) => {
   try {
+    const jws = await ceramic.did!.createJWS(verifiableCredential);
+
+    verifiableCredential.badges[0].credential.proof.jws = jws.payload;
+
     if (!streamId) {
       const result = await TileDocument.create(
         ceramic,
