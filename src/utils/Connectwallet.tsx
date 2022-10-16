@@ -64,8 +64,11 @@ const ConnectWalletComp: React.FC = () => {
                 discord: discord,
               })
             );
+
             store.dispatch(changeActiveDao({ activeDao: activeDAO }));
             store.dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
+            store.dispatch(changeProvider({ provider: provider }));
+            store.dispatch(changeAccount({ account: account }));
             localStorage.setItem('jwt', `${res?.data?.jwt}`);
             console.log('member does not exist', res?.data?.member?.member_id);
           })
@@ -74,6 +77,11 @@ const ConnectWalletComp: React.FC = () => {
               // localStorage.clear()
               navigate('/signup');
             } else if (url === '' || url === '/' || '/check') {
+              store.dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
+              store.dispatch(changeProvider({ provider: provider }));
+              store.dispatch(changeAccount({ account: account }));
+              console.log(provider);
+              alert();
               navigate('/dashboard/1');
             } else {
               navigate(url);

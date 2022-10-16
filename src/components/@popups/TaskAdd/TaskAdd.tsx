@@ -121,10 +121,13 @@ const TaskAdd: React.FC<TaskAddProps> = ({
   useEffect(() => {
     const fun = async () => {
       try {
+        alert();
+        console.log(repos);
         const res = await getPrs({
           dao_id: daoid!,
           github_repos: repos,
         }).unwrap();
+        alert();
         console.log(res);
       } catch (err) {
         console.log(err);
@@ -347,7 +350,10 @@ const TaskAdd: React.FC<TaskAddProps> = ({
         <>
           <ul className={styles.row} data-row-second>
             <li className={styles.col}>
-              <p className={styles.githubTitle} style={{ marginBottom: '17px' }}>
+              <p
+                className={styles.githubTitle}
+                style={{ marginBottom: '17px', color: '#52585E' }}
+              >
                 <span>Select Provider</span>
               </p>
               {/* <PopupSubtitle className={styles.subtitle} text="Select Provider" /> */}

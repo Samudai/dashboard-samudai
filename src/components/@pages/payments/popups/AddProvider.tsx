@@ -109,7 +109,7 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
         try {
           const res = await onSubmit({
             provider_type: provider.value,
-            chain_id: chain.chain_id,
+            chain_id: chainId!,
             address: addressValue.value,
             name: nameValue,
           });
@@ -122,7 +122,7 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
           onSubmit({
             // TODO parcel check needs to be added
             provider_type: provider.value,
-            chain_id: chain.chain_id,
+            chain_id: chainId!,
             address: addressValue.value,
             name: nameValue,
           });

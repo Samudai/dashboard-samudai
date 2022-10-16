@@ -21,6 +21,7 @@ import '../styles/SidebarDao.scss';
 const SidebarDao: React.FC = () => {
   const dispatch = useTypedDispatch();
   const [activeSelect, setActiveSelect] = useState<boolean>(false);
+  const [initial, setInitial] = useState<string>('');
   const [DAOList, setDAOList] = useState<DAOType[]>([
     { id: '', name: '', token_gating: true },
   ]);
@@ -66,6 +67,7 @@ const SidebarDao: React.FC = () => {
             activeDaoName: activeDAO.name,
           })
         );
+        setInitial(getInitial(activeDAO.name));
         dispatch(changeTokenGating({ token_gating: response?.data?.[0].token_gating! }));
         setDAOList(dao! || []);
         setActiveDAO(dao![0] || ({} as DAOType));
@@ -80,6 +82,21 @@ const SidebarDao: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    const localData = localStorage.getItem('signUp');
+    const parsedData = !!localData && JSON.parse(localData);
+    const member_id = !!parsedData && parsedData.member_id;
+    getDao(member_id)
+      .unwrap()
+      .then((res) => {
+        const roles = getArrayFromObject(res?.data, activeDAO.id, 'role_id');
+        const access = res?.data?.find((val) => val.dao_id === activeDAO.id)?.access;
+        dispatch(changeAccess({ access: access! }));
+        dispatch(
+          changeRoles({
+            roles: roles,
+          })
+        );
+      });
     dispatch(
       changeActiveDao({
         activeDao: '' + activeDAO.id,
@@ -96,23 +113,9 @@ const SidebarDao: React.FC = () => {
       })
     );
     dispatch(changeTokenGating({ token_gating: activeDAO.token_gating }));
-    const localData = localStorage.getItem('signUp');
-    const parsedData = !!localData && JSON.parse(localData);
-    const member_id = !!parsedData && parsedData.member_id;
-    getDao(member_id)
-      .unwrap()
-      .then((res) => {
-        const roles = getArrayFromObject(res?.data, activeDAO.id, 'role_id');
-        const access = res?.data?.find((val) => val.dao_id === activeDAO.id)?.access;
-        dispatch(changeAccess({ access: access! }));
-        dispatch(
-          changeRoles({
-            roles: roles,
-          })
-        );
-      });
+    setInitial(getInitial(activeDAO.name));
     navigate(`/dashboard/1/${activeDAO.id}`);
-  }, [activeDAO.id, dispatch, member_id]);
+  }, [activeDAO.id, activeDAO]);
 
   const handleToggleSelect = () => {
     setActiveSelect(!activeSelect);
@@ -127,6 +130,7 @@ const SidebarDao: React.FC = () => {
   const handleChangeDao = (dao: DAOType) => {
     if (dao.id !== activeDAO.id) {
       setActiveDAO(dao);
+      setInitial(getInitial(dao.name));
       setActiveSelect(false);
     }
   };
@@ -156,9 +160,11 @@ const SidebarDao: React.FC = () => {
           {!!activeDAO.profilePicture ? (
             <img src={activeDAO.profilePicture} alt="" />
           ) : (
-            getInitial(activeDAO.name)
+            initial
+            // getInitial(activeDAO.name)
           )}
         </div>
+
         <p className="sidebar-dao__btn-name">{activeDAO.name}</p>
         <div className="sidebar-dao__btn-arrow">
           <ArrowLeftIcon />
@@ -169,7 +175,7 @@ const SidebarDao: React.FC = () => {
         active={activeSelect}
         onClickOutside={handleClickOut}
       >
-        {DAOList.map((dao) => (
+        {DAOList.filter((val) => val.id !== activeDAO.id).map((dao) => (
           <Select.Item
             className={clsx('sidebar-dao__select-item', {
               active: dao.id === activeDAO.id,
@@ -181,6 +187,7 @@ const SidebarDao: React.FC = () => {
               {!!dao.profilePicture ? (
                 <img src={dao.profilePicture} alt="" />
               ) : (
+                // initial
                 getInitial(dao.name)
               )}
             </div>

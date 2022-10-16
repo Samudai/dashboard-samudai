@@ -173,7 +173,9 @@ const ProjectsBoard = () => {
                 </div>
               </div>
               <div className={styles.body}>
-                {project && <Board project={project} newTask={newTask} />}
+                {project && (
+                  <Board project={project} newTask={newTask} setNewTask={setNewTask} />
+                )}
               </div>
             </div>
             <PopupBox active={newColumn.active} onClose={newColumn.close}>

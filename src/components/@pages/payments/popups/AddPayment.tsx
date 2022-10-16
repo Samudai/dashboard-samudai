@@ -229,7 +229,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
 
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  e.preventDefault();
     let transaction_hash: GnosisTypes.SafeTransactionResponse =
       {} as GnosisTypes.SafeTransactionResponse;
     let proposalId = '';
