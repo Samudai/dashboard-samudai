@@ -1,8 +1,8 @@
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import clsx from 'clsx';
+import { daoPaymentObject } from 'store/services/payments/model';
 import { IPayment } from 'utils/types/Payments';
 import PaymentsTableItem from './PaymentsTableItem';
-import { daoPaymentObject } from 'store/services/payments/model';
 import './styles/PaymentsTable.scss';
 
 interface PaymentsTableProps {
@@ -20,6 +20,7 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({ data, className, upcoming
           <div className="payments-table__col payments-table__col_date">Date</div>
           <div className="payments-table__col payments-table__col_amount">Amount</div>
           <div className="payments-table__col payments-table__col_currency">Currency</div>
+          <div className="payments-table__col payments-table__col_request">Request</div>
           <div className="payments-table__col payments-table__col_approved">Approved</div>
           <div className="payments-table__col payments-table__col_status">Status</div>
         </div>

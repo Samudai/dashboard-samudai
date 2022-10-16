@@ -5,15 +5,15 @@ import './Popup.scss';
 
 interface PopupProps {
   className?: string;
-  children: React.ReactNode;
+  children?: React.ReactNode;
   onClose?: (() => void) | null;
-  header?: () => JSX.Element;
+  header?: React.ReactNode;
 }
 
 const Popup: React.FC<PopupProps> = ({
   className,
   children,
-  header: Header,
+  header,
   onClose,
 }) => {
   const ref = useRef<HTMLDivElement>(null);
@@ -21,7 +21,7 @@ const Popup: React.FC<PopupProps> = ({
   return (
     <div className={clsx('popup', className)} ref={ref} data-role="popup">
       <header className="popup__header">
-        {Header && <Header />}
+        {header}
         {onClose && <CloseButton className="popup__close" onClick={onClose} />}
       </header>
       <div className="popup__body">{children}</div>
