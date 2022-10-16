@@ -30,16 +30,17 @@ const Routing = () => {
 
     const check = async () => {
       if (!!web3Modal.cachedProvider) {
-        window.location.pathname !==
-        ('/gcaluser' ||
-          '/gcaldao' ||
-          '/githubuser' ||
-          '/githuborg' ||
-          '/notion' ||
-          '/discordtemp' ||
-          '/botstemp')
-          ? navigate(url)
-          : navigate('/check');
+        navigate('/check');
+        // window.location.pathname !==
+        // ('/gcaluser' ||
+        //   '/gcaldao' ||
+        //   '/githubuser' ||
+        //   '/githuborg' ||
+        //   '/notion' ||
+        //   '/discordtemp' ||
+        //   '/botstemp')
+        //   ? navigate(url)
+        //   : navigate('/check');
       } else {
         navigate(url);
       }
