@@ -27,19 +27,21 @@ const Routing = () => {
   const url = window.location.href.replace(window.location.origin, '');
   useEffect(() => {
     const url = window.location.href.replace(window.location.origin, '');
-
+    const locationCheck = [
+      '/gcaluser',
+      '/gcaldao',
+      '/githubuser',
+      '/githuborg',
+      '/notion',
+      '/discordtemp',
+      '/botstemp',
+    ];
     const check = async () => {
       if (!!web3Modal.cachedProvider) {
-        window.location.pathname ===
-        ('/gcaluser' ||
-          '/gcaldao' ||
-          '/githubuser' ||
-          '/githuborg' ||
-          '/notion' ||
-          '/discordtemp' ||
-          '/botstemp')
-          ? navigate(url)
-          : navigate('/check');
+        locationCheck.forEach(
+          (val) => window.location.pathname.includes(val) && navigate(url)
+        );
+        navigate('/check');
       } else {
         navigate(url);
       }

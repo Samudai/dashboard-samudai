@@ -35,16 +35,14 @@ const ConnectWalletComp: React.FC = () => {
       const parsedData = JSON.parse(localData!);
       const discord = parsedData.discord;
       const activeDAO = store.getState().commonReducer.activeDao;
-      !(
-        window.location.pathname ===
+      window.location.pathname !==
         ('/gcaluser' ||
           '/gcaldao' ||
           '/githubuser' ||
           '/githuborg' ||
           '/notion' ||
           '/discordtemp' ||
-          '/botstemp')
-      ) &&
+          '/botstemp') &&
         axios
           .post(`${process.env.REACT_APP_GATEWAY}api/member/login`, {
             walletAddress: account,
@@ -81,7 +79,6 @@ const ConnectWalletComp: React.FC = () => {
               store.dispatch(changeProvider({ provider: provider }));
               store.dispatch(changeAccount({ account: account }));
               console.log(provider);
-              alert();
               navigate('/dashboard/1');
             } else {
               navigate(url);
