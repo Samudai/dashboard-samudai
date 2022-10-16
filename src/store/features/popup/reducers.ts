@@ -16,6 +16,12 @@ const reducers = {
   ) => {
     state.taskAdd = payload;
   },
+  editProfileToggle: (
+    state: PopupSliceState,
+    { payload }: PayloadAction<boolean>
+  ) => {
+    state.isEditProfile = payload;
+  }
 };
 
 export default reducers;
