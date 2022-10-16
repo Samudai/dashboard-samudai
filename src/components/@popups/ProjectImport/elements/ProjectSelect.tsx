@@ -2,6 +2,7 @@ import Select from 'react-select';
 import colors from 'root/constants/colors';
 import { selectStyles } from 'root/constants/selectStyles';
 import styles from '../styles/ProjectSelect.module.scss';
+
 interface ProjectSelectProps<T> {
   className?: string;
   value: T;
@@ -22,17 +23,21 @@ function ProjectSelect<T extends { id: string; name: string }>({
       options={options.map((v) => ({ ...v, value: v.id }))}
       classNamePrefix="rs"
       isSearchable={false}
-      onChange={val => onChange(val as T)}
+      onChange={(val) => onChange(val as T)}
       styles={{
         ...selectStyles,
         singleValue: (base, state) => ({
           ...selectStyles.singleValue?.(base, state),
           '> p': {
             color: colors.white,
-          }
+          },
         }),
       }}
-      formatOptionLabel={(value: T) => <p className={styles.name}>{value.name}</p>}
+      formatOptionLabel={(value: T) => (
+        <p className={styles.name} style={{ color: 'white' }}>
+          {value.name}
+        </p>
+      )}
     />
   );
 }

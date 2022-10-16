@@ -5,7 +5,10 @@ import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import { selectPopups, taskAddToggle } from 'store/features/popup/slice';
 import { updateItem } from 'store/features/projects/slice';
 import { getTaskByTaskIdResponse } from 'store/services/projects/model';
-import { useUpdateColumnsMutation, useUpdateRowMutation } from 'store/services/projects/totalProjects';
+import {
+  useUpdateColumnsMutation,
+  useUpdateRowMutation,
+} from 'store/services/projects/totalProjects';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import TaskAdd from 'components/@popups/TaskAdd/TaskAdd';
@@ -18,13 +21,13 @@ import { KanbanHelper, dynamicColumnType } from 'utils/helpers/KanbanHelper';
 import { IProject, TaskStatus } from 'utils/types/Project';
 import styles from './styles/Board.module.scss';
 
-
 interface BoardProps {
   project: ProjectResponse;
   newTask?: boolean;
+  setNewTask?: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-const Board: React.FC<BoardProps> = ({ project, newTask }) => {
+const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
   // const [project, setProject] = useState<ProjectResponse>(project1);
   const tasks = KanbanHelper.getListItems(project);
   const [detailsId, setDetailsId] = useState(project?.tasks?.[0]?.task_id);
@@ -69,8 +72,8 @@ const Board: React.FC<BoardProps> = ({ project, newTask }) => {
         col: colNew?.id,
         updated_by: member_id,
       })
-      .unwrap()
-      .then((res) => {
+        .unwrap()
+        .then((res) => {
           // dispatch(
           //   updateItem({
           //     project_id: project.project_id!,
@@ -89,8 +92,8 @@ const Board: React.FC<BoardProps> = ({ project, newTask }) => {
         position: newItem.position,
         project_id: project.project_id!,
       })
-      .unwrap()
-      .then((res) => {
+        .unwrap()
+        .then((res) => {
           // dispatch(
           //   updateItem({
           //     project_id: project.project_id!,
@@ -181,7 +184,13 @@ const Board: React.FC<BoardProps> = ({ project, newTask }) => {
           status={KanbanHelper.getListItems(project)}
         />
       </PopupBox>
-      <PopupBox active={taskAddPopUp.active} onClose={taskAddPopUp.close}>
+      <PopupBox
+        active={taskAddPopUp.active}
+        onClose={() => {
+          setNewTask?.(false);
+          taskAddPopUp.close();
+        }}
+      >
         <TaskAdd
           close={taskAddPopUp.close}
           columns={tasks}

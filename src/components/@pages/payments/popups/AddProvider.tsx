@@ -100,7 +100,10 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-
+    if (!addressValue.value || !nameValue || !chainId) {
+      toast('Failure', 5000, 'Input Field cannot be empty', '')();
+      return;
+    }
     if (addressValue.value && onSubmit) {
       if (!!providerEth && provider.value === 'gnosis') {
         // const gnosis = new Gnosis(providerEth, chain.chain_id);
@@ -109,7 +112,7 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
         try {
           const res = await onSubmit({
             provider_type: provider.value,
-            chain_id: chain.chain_id,
+            chain_id: chainId!,
             address: addressValue.value,
             name: nameValue,
           });
@@ -122,7 +125,7 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
           onSubmit({
             // TODO parcel check needs to be added
             provider_type: provider.value,
-            chain_id: chain.chain_id,
+            chain_id: chainId!,
             address: addressValue.value,
             name: nameValue,
           });

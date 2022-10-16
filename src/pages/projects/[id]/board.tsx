@@ -78,11 +78,12 @@ const ProjectsBoard = () => {
       val.tasks = taskData?.data || [];
       console.log(projectData, taskData);
       setProject(val);
+      if (showSettings) {
+        settingsPopup.open();
+      }
+      dispatch(changeShowSettings({ showSettings: false }));
     }
-    if (showSettings) {
-      settingsPopup.open();
-    }
-    dispatch(changeShowSettings({ showSettings: false }));
+
     console.log('Dao Changed to', daoid);
   }, [daoid, projectData, taskData, showSettings]);
 
@@ -172,7 +173,9 @@ const ProjectsBoard = () => {
                 </div>
               </div>
               <div className={styles.body}>
-                {project && <Board project={project} newTask={newTask} />}
+                {project && (
+                  <Board project={project} newTask={newTask} setNewTask={setNewTask} />
+                )}
               </div>
             </div>
             <PopupBox active={newColumn.active} onClose={newColumn.close}>

@@ -33,30 +33,117 @@ const bootStrap = async () => {
         items: {
           type: 'object',
           properties: {
-            issuer: {
+            issuanceDate: {
               type: 'string',
-              description: 'The issuer of the credential',
-              title: 'Issuer',
+              title: 'Issuance Date',
+              description: 'The date the credential was issued',
             },
-            receiver: {
-              type: 'string',
-              description: 'The receiver of the credential',
-              title: 'Receiver',
-            },
-            dao: {
-              type: 'string',
-              description: 'The dao of the credential',
-              title: 'Dao',
-            },
-            task: {
-              type: 'string',
-              description: 'The task of the credential',
-              title: 'Task',
-            },
-            status: {
-              type: 'string',
-              description: 'The status of the credential',
-              title: 'Status',
+            badges: {
+              type: 'array',
+              items: {
+                type: 'object',
+                properties: {
+                  provider: {
+                    type: 'string',
+                    title: 'Provider',
+                    description: 'The provider of the badge',
+                  },
+                  badgePhoto: {
+                    type: 'string',
+                    title: 'Badge Photo',
+                    description: 'The photo of the badge',
+                  },
+                  credential: {
+                    type: 'object',
+                    properties: {
+                      credentialType: {
+                        type: 'array',
+                        items: {
+                          type: 'string',
+                        },
+                      }, //Might have to change this
+                      proof: {
+                        type: 'object',
+                        properties: {
+                          jws: {
+                            type: 'string',
+                            title: 'JWS',
+                            description: 'The JWS of the credential',
+                          },
+                          created: {
+                            type: 'string',
+                            title: 'Created',
+                            description: 'The date the credential was created',
+                          },
+                          proofOfPurpose: {
+                            type: 'string',
+                            title: 'Proof of Purpose',
+                            description: 'The purpose of the proof',
+                          },
+                        },
+                      },
+                      issuer: {
+                        type: 'string',
+                        title: 'Issuer',
+                        description: 'The issuer of the credential',
+                      },
+                      context: {
+                        type: 'array',
+                        items: {
+                          type: 'string',
+                        },
+                      },
+                      issuanceDate: {
+                        type: 'string',
+                        title: 'Issuance Date',
+                        description: 'The date the credential was issued',
+                      },
+                      credentialSubject: {
+                        type: 'object',
+                        properties: {
+                          task: {
+                            type: 'string',
+                            title: 'Task',
+                            description: 'The task the credential is for',
+                          },
+                          project: {
+                            type: 'string',
+                            title: 'Project',
+                            description: 'The project the credential is for',
+                          },
+                          bounty: {
+                            type: 'string',
+                            title: 'Bounty',
+                            description: 'The bounty the credential is for',
+                          },
+                          Clan: {
+                            type: 'string',
+                            title: 'Clan',
+                            description: 'The clan the credential is for',
+                          },
+                          skill: {
+                            type: 'array',
+                            items: {
+                              type: 'string',
+                            },
+                          },
+                          timeSpent: {
+                            type: 'string',
+                            title: 'Time Spent',
+                            description: 'The time spent on the task',
+                          },
+                          context: {
+                            type: 'array',
+                            items: {
+                              type: 'string',
+                            },
+                          },
+                        },
+                      },
+                    },
+                  },
+                },
+              },
             },
           },
         },

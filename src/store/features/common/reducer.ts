@@ -115,6 +115,12 @@ const reducers = {
   ) => {
     state.showSettings = payload.showSettings;
   },
+  changeStreamId: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ streamId: string }>
+  ) => {
+    state.streamId = payload.streamId;
+  },
 };
 
 export default reducers;

@@ -79,35 +79,34 @@ const AddPeople: React.FC<AddPeopleProps> = ({ title, className, onAddUser, user
           <span>Add</span>
         </Button>
         {/* Select */}
-        {activeSelect ||
-          (true && (
-            <div className={styles.select}>
-              <Select
-                // value={''}
-                inputValue={value}
-                onInputChange={handleChange}
-                onChange={(value) => onAddUser(value as unknown as IMember)}
-                options={list.map((u) => ({ ...u, value: u.username }))}
-                classNamePrefix="rs"
-                placeholder="Name..."
-                styles={addPeopleStyles}
-                formatOptionLabel={(user: IMember) => (
-                  <React.Fragment>
-                    <div className={styles.selectIcon}>
-                      <img
-                        src={user.profile_picture || '/mockup/img/header-avatar.png'}
-                        alt="user"
-                        className="img-cover"
-                      />
-                    </div>
-                    <p className={styles.selectName}>
-                      <Highlighter search={value} text={user.username} />
-                    </p>
-                  </React.Fragment>
-                )}
-              />
-            </div>
-          ))}
+        {activeSelect && (
+          <div className={styles.select}>
+            <Select
+              // value={''}
+              inputValue={value}
+              onInputChange={handleChange}
+              onChange={(value) => onAddUser(value as unknown as IMember)}
+              options={list.map((u) => ({ ...u, value: u.username }))}
+              classNamePrefix="rs"
+              placeholder="Name..."
+              styles={addPeopleStyles}
+              formatOptionLabel={(user: IMember) => (
+                <React.Fragment>
+                  <div className={styles.selectIcon}>
+                    <img
+                      src={user.profile_picture || '/mockup/img/header-avatar.png'}
+                      alt="user"
+                      className="img-cover"
+                    />
+                  </div>
+                  <p className={styles.selectName}>
+                    <Highlighter search={value} text={user.username} />
+                  </p>
+                </React.Fragment>
+              )}
+            />
+          </div>
+        )}
       </div>
     </div>
   );

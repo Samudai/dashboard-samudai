@@ -16,6 +16,7 @@ import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
+import { toast } from 'utils/toast';
 import { Steps, progressList } from '../utils';
 import ProjectSelect from './ProjectSelect';
 import styles from '../styles/Done.module.scss';
@@ -135,6 +136,9 @@ const Done: React.FC<DoneProps> = ({ setStep }) => {
           className={clsx(styles.btn, styles.btnAdd)}
           onClick={() => {
             console.log(options);
+            if (!activeDepartment.id || !activeDb.name || !activeProject.id) {
+              return toast('Failure', 5000, 'Input Field cannot be empty', '')();
+            }
             const porpVal = (options || [])?.map((item) => {
               if (item.name === activeDb.name) {
                 return item.select?.options;
