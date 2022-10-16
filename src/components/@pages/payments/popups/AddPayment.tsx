@@ -2,12 +2,18 @@ import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import Select from 'react-select';
 import { IProviderList, providerValues } from '../utils/constants';
+import {
+  GnosisChainValues,
+  IChainList,
+  ParcelChainValues,
+} from '../utils/providerConstants';
 import { paymentsSelectStyles } from '../utils/selectStyles';
 import { Auth } from '@samudai_xyz/gateway-consumer-types';
 import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import axios from 'axios';
 import clsx from 'clsx';
 import { ethers } from 'ethers';
+import { connect } from 'http2';
 import {
   selectAccount,
   selectActiveDao,
@@ -27,16 +33,10 @@ import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import Complete from 'ui/Complete/Complete';
 import { parcelSign } from 'utils/parcelUtils';
+import { toast } from 'utils/toast';
 import { IPaymentCurrency } from 'utils/types/Payments';
 import PaymentsCustomControl from '../PaymentsCustomControl';
 import styles from '../styles/AddPayment.module.scss';
-import { connect } from 'http2';
-import {
-  GnosisChainValues,
-  IChainList,
-  ParcelChainValues,
-} from '../utils/providerConstants';
-
 
 require('dotenv').config();
 
@@ -56,21 +56,27 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
   const account = useTypedSelector(selectAccount);
   const [getParcelBalance] = useGetParcelBalanceMutation();
   const { data: ProviderData } = useGetProviderQuery(daoid!);
-  let safeParcel: IProviderList[] = [{
-    id: 0,
-    name: "Select Safe Address",
-    chain_id: 0,
-  }];
-  let safeGnosis: IProviderList[] = [{
-    id: 0,
-    name: "Select Safe Address",
-    chain_id: 0,
-  }];
-  let safeWallet: IProviderList[] = [{
-    id: 0,
-    name: "Select Wallet Address",
-    chain_id: 0,
-  }];
+  let safeParcel: IProviderList[] = [
+    {
+      id: 0,
+      name: 'Select Safe Address',
+      chain_id: 0,
+    },
+  ];
+  let safeGnosis: IProviderList[] = [
+    {
+      id: 0,
+      name: 'Select Safe Address',
+      chain_id: 0,
+    },
+  ];
+  let safeWallet: IProviderList[] = [
+    {
+      id: 0,
+      name: 'Select Wallet Address',
+      chain_id: 0,
+    },
+  ];
 
   ProviderData?.data?.data.forEach((item) => {
     if (item.provider_type === 'gnosis') {
@@ -171,7 +177,6 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
             });
         }
       } else if (provider.name === 'wallet') {
-
         // const baseURL = `https://eth-mainnet.g.alchemy.com/v2/93abA8Tod5wqSRnXxJvYnD3_gAyMSBX3`;
 
         // const data = JSON.stringify({
@@ -197,7 +202,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
         // };
 
         // console.log('wallet', connectedWallet);
-        console.log(providerEth?._network.name)
+        console.log(providerEth?._network.name);
         // res.forEach((item: GnosisTypes.SafeBalanceUsdResponse, id: number) => {
         //   currencyVal.push({
         //     currency: !!item.token ? item.token.name : 'ETH',
@@ -222,14 +227,10 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
     safeWalletData?.name,
   ]);
 
-  useEffect(() => {
-
-  }, [address])
-
-
+  useEffect(() => {}, [address]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-  e.preventDefault();
+    e.preventDefault();
     let transaction_hash: GnosisTypes.SafeTransactionResponse =
       {} as GnosisTypes.SafeTransactionResponse;
     let proposalId = '';
@@ -292,8 +293,8 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
           provider.name === 'gnosis'
             ? safeGnosisData.name
             : provider.name === 'parcel'
-              ? safeParcelData.name
-              : safeWalletData.name,
+            ? safeParcelData.name
+            : safeWalletData.name,
         receiver: 'cd40455c-ac28-4cca-9519-459c3e10ccd8' || address, //TODO fetch UUID of receive from backend
         currency: 'ETH',
         amount: bounty,
@@ -302,8 +303,8 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
           provider.name === 'gnosis'
             ? transaction_hash.safeTxHash
             : provider.name === 'parcel'
-              ? proposalId
-              : hash,
+            ? proposalId
+            : hash,
         payment_type: provider.name,
         initiated_at: date,
         created_by: member_id,
@@ -312,8 +313,8 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
           provider.name === 'gnosis'
             ? safeGnosisData.chain_id!
             : provider.name === 'parcel'
-              ? safeParcelData.chain_id!
-              : safeWalletData.chain_id!,
+            ? safeParcelData.chain_id!
+            : safeWalletData.chain_id!,
       },
     });
     setComplete(true);
@@ -406,7 +407,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                   className={styles.input}
                   placeholder="Wallet Address"
                 />
-                <PopupSubtitle text="Chain" className='add-payments__chain-subtitle' />
+                <PopupSubtitle text="Chain" className="add-payments__chain-subtitle" />
                 <Select
                   formatOptionLabel={PaymentsCustomControl}
                   isSearchable={false}

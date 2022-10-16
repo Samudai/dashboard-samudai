@@ -121,13 +121,11 @@ const TaskAdd: React.FC<TaskAddProps> = ({
   useEffect(() => {
     const fun = async () => {
       try {
-        alert();
         console.log(repos);
         const res = await getPrs({
           dao_id: daoid!,
           github_repos: repos,
         }).unwrap();
-        alert();
         console.log(res);
       } catch (err) {
         console.log(err);

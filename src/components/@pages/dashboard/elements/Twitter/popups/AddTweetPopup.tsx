@@ -9,6 +9,7 @@ import Popup from 'components/@popups/components/Popup/Popup';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
+import { toast } from 'utils/toast';
 
 interface AddTweetPopupProps {
   onClose: () => void;
@@ -20,6 +21,10 @@ const AddTweetPopup: React.FC<AddTweetPopupProps> = ({ onClose }) => {
   const { daoid } = useParams();
   const activeDAO = useTypedSelector(selectActiveDao);
   const handleAddTweet = () => {
+    if (link.length === 0) {
+      toast('Failure', 5000, 'Input Field cannot be empty', '')();
+      return;
+    }
     const id = link.split('/').slice(-1)[0];
     addTweet({ tweetId: id, linkId: daoid! }).then(() => {
       clearLink();

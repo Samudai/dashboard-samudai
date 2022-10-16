@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import ReactPaginate from 'react-paginate';
 import { NavLink } from 'react-router-dom';
 import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
@@ -9,6 +10,7 @@ import ProjectImport from 'components/@popups/ProjectImport/ProjectImport';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import { ProjectCard } from 'components/project';
 import Button from 'ui/@buttons/Button/Button';
+import NavButton from 'ui/@buttons/NavButton/NavButton';
 import LayoutGridIcon from 'ui/SVG/LayoutGridIcon';
 import LayoutRowIcon from 'ui/SVG/LayoutRowIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
@@ -28,8 +30,26 @@ interface ProjectsProps {
 const Projects: React.FC<ProjectsProps> = ({ projects, fetch1 }) => {
   const projectImport = usePopup();
   const projectCreate = usePopup();
+  const [page, setPage] = useState(0);
+  const MAX_ELEMENTS_PER_PAGE = 3;
+  const COUNT_SHOW_PAGES = projects.length / MAX_ELEMENTS_PER_PAGE;
   const [cardLayout, setCardLayout] = useState<LayoutType>(LayoutType.BLOCKS);
   const [maxView, setMaxView] = useState<number>(3);
+
+  const handleNavPage = (next: number) => {
+    let nextPage = page + next;
+    if (nextPage <= 0 || nextPage >= COUNT_SHOW_PAGES) return;
+
+    if (nextPage !== 0) {
+      setPage(nextPage);
+    }
+  };
+
+  const handleChangePage = (page?: number) => {
+    if (page !== undefined) {
+      setPage(page);
+    }
+  };
 
   const handleShowMore = () => {
     setMaxView(maxView === 3 ? projects.length : 3);
@@ -88,16 +108,35 @@ const Projects: React.FC<ProjectsProps> = ({ projects, fetch1 }) => {
       </header>
       <div className={styles.body}>
         <ul className={clsx(styles.list, variant === 'row' && styles.listRow)}>
-          {projects.slice(0, maxView).map((project, id) => (
-            <ProjectCard
-              className={styles.card}
-              variant={variant}
-              project={project}
-              key={id}
-            />
-          ))}
+          {projects
+            .slice(
+              page * MAX_ELEMENTS_PER_PAGE,
+              page * MAX_ELEMENTS_PER_PAGE + MAX_ELEMENTS_PER_PAGE
+            )
+            .map((project, id) => (
+              <ProjectCard
+                className={styles.card}
+                variant={variant}
+                project={project}
+                key={id}
+              />
+            ))}
         </ul>
       </div>
+      <ReactPaginate
+        className={styles.paginate}
+        pageClassName={styles.paginatePage}
+        activeClassName={styles.paginatePageActive}
+        pageCount={Math.ceil(projects.length / MAX_ELEMENTS_PER_PAGE)}
+        forcePage={page}
+        marginPagesDisplayed={0}
+        pageRangeDisplayed={COUNT_SHOW_PAGES}
+        breakLabel={false}
+        onClick={({ nextSelectedPage }) => handleChangePage(nextSelectedPage)}
+        previousLabel={<NavButton onClick={() => handleNavPage(-1)} />}
+        nextLabel={<NavButton variant="next" onClick={() => handleNavPage(1)} />}
+      />
+
       <PopupBox active={projectImport.active} onClose={projectImport.close}>
         <ProjectImport onClose={projectImport.close} fetch1={fetch1} />
       </PopupBox>

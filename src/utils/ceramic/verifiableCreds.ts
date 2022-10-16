@@ -30,10 +30,15 @@ export const claimVC = async (
 
       const streamIdResult: string = result.id.toString();
       const addCeramicStream = await axios.post(
-        `${process.env.REACT_APP_API_URL}/api/member/update/ceramic`,
+        `${process.env.REACT_APP_GATEWAY}api/member/update/ceramic`,
         {
           memberId,
           streamId: streamIdResult,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem('jwt')}`,
+          },
         }
       );
 

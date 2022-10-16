@@ -14,6 +14,7 @@ import Radio from 'ui/@form/Radio/Radio';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import Members from 'ui/Members/Members';
 import PlusIcon from 'ui/SVG/PlusIcon';
+import { toast } from 'utils/toast';
 import { DiscussionType } from 'utils/types/Discussions';
 import { IUser } from 'utils/types/User';
 import ParticipantsAdd from './ParticipantsAdd';
@@ -48,6 +49,11 @@ const DiscussionsCreate: React.FC<DiscussionsCreateProps> = ({
   };
 
   const handleSubmit = () => {
+    if (!topic || !description) {
+      toast('Failure', 5000, 'Input Field cannot be empty', '')();
+      return;
+    }
+
     try {
       createDiscussion({
         discussion: {

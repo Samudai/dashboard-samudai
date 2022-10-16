@@ -31,6 +31,7 @@ export const selectTokenVal = (state: RootState) => state.commonReducer.token_va
 export const selectTaskid = (state: RootState) => state.commonReducer.taskid;
 export const selectUserName = (state: RootState) => state.commonReducer.userName;
 export const selectShowSettings = (state: RootState) => state.commonReducer.showSettings;
+export const selectStreamId = (state: RootState) => state.commonReducer.streamId;
 
 export const {
   changeActiveDao,
@@ -52,6 +53,7 @@ export const {
   changeTaskid,
   changeUserName,
   changeShowSettings,
+  changeStreamId,
 } = commonSlice.actions;
 
 export default commonSlice.reducer;

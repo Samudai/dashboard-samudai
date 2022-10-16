@@ -9,6 +9,7 @@ import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import MarkIcon from 'ui/SVG/MarkIcon';
+import { toast } from 'utils/toast';
 import PaymentsCustomControl from '../PaymentsCustomControl';
 import '../styles/AddWallet.scss';
 
@@ -131,6 +132,10 @@ const AddWallet: React.FC<AddWalletProps> = ({ onSubmit, onClose }) => {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!addressValue || !nameValue) {
+      toast('Failure', 5000, 'Input Field cannot be empty', '')();
+      return;
+    }
 
     if (addressValue && onSubmit) {
       onSubmit({

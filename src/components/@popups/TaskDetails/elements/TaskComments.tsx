@@ -5,6 +5,7 @@ import FileInput from 'ui/@form/FileInput/FileInput';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import AttachmentIcon from 'ui/SVG/AttachmentIcon';
 import SendIcon from 'ui/SVG/SendIcon';
+import { toast } from 'utils/toast';
 import TaskCommentItem from './TaskCommentItem';
 import styles from '../styles/TaskComments.module.scss';
 
@@ -41,6 +42,7 @@ const TaskComments: React.FC<TaskCommentsProps> = ({
   const [addComment] = useAddCommentsMutation();
   const [files, setFiles] = useState<File[]>([]);
   const handleAddComment = () => {
+    if (!text) toast('Failure', 5000, 'Input Field cannot be empty', '')();
     const localData = localStorage.getItem('signUp');
     const parsedData = !!localData && JSON.parse(localData);
     const member_id = !!parsedData && parsedData.member_id;

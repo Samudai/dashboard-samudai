@@ -33,8 +33,8 @@ const Routing = () => {
       '/githubuser',
       '/githuborg',
       '/notion',
-      '/discordtemp',
-      '/botstemp',
+      '/discord',
+      '/bot',
     ];
     const check = async () => {
       if (!!web3Modal.cachedProvider) {

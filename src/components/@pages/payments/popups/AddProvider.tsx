@@ -100,7 +100,10 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-
+    if (!addressValue.value || !nameValue || !chainId) {
+      toast('Failure', 5000, 'Input Field cannot be empty', '')();
+      return;
+    }
     if (addressValue.value && onSubmit) {
       if (!!providerEth && provider.value === 'gnosis') {
         // const gnosis = new Gnosis(providerEth, chain.chain_id);

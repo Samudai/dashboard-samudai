@@ -44,6 +44,7 @@ export interface member {
   }[];
   created_at: string;
   updated_at: string;
+  ceramic_stream: string | null;
 }
 
 export interface createClanRequest {

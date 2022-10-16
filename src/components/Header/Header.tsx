@@ -4,6 +4,7 @@ import clsx from 'clsx';
 import routes from 'root/router/routes';
 import {
   changeProfilePicture,
+  changeStreamId,
   changeUserName,
   selectProfilePicture,
 } from 'store/features/common/slice';
@@ -41,6 +42,11 @@ const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
         dispatch(
           changeProfilePicture({
             profilePicture: res.data?.member?.profile_picture || '',
+          })
+        );
+        dispatch(
+          changeStreamId({
+            streamId: res.data?.member?.ceramic_stream || '',
           })
         );
         dispatch(

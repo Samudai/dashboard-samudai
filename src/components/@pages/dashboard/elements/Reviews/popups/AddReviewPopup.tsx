@@ -12,6 +12,7 @@ import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import InputStars from 'ui/@form/InputStars/InputStars';
 import TextArea from 'ui/@form/TextArea/TextArea';
+import { toast } from 'utils/toast';
 // import styles from 'components/@pages/dashboard/styles/popups/BlogsPopup.module.scss';
 import styles from '../styles/AddReviewPopup.module.scss';
 
@@ -42,6 +43,7 @@ const AddReview: React.FC<AddReviewProps> = ({ onClose, onClose1, fetchData }) =
 
   const addBlogHandler = () => {
     if (!computedForm.isValid) {
+      toast('Failure', 5000, 'Review fields cannot be empty', '')();
       return;
     }
     const localData = localStorage.getItem('signUp');

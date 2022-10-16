@@ -27,6 +27,7 @@ import DatePicker from 'ui/@form/date-picker/date-picker';
 import Highlighter from 'ui/Highlighter/Highlighter';
 import UserInfo from 'ui/UserInfo/UserInfo';
 import { toast } from 'utils/toast';
+import { gitHubAdmin } from 'utils/urls';
 import styles from '../styles/Project.module.scss';
 
 interface ProjectProps {
@@ -177,9 +178,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose }) =>
                 className={styles.integrationsBtn}
                 onClick={() => {
                   localStorage.setItem('active', daoid!);
-                  window.open(
-                    'https://github.com/apps/samudai-dev/installations/new?state=test'
-                  );
+                  window.open(gitHubAdmin());
                 }}
               >
                 <img src="/img/socials/github.svg" alt="icon" />
