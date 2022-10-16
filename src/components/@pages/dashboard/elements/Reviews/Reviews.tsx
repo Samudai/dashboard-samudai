@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import React from 'react';
-import { useParams } from 'react-router-dom';
 import AddReviewPopup from './popups/AddReviewPopup';
 import ReviewPopup from './popups/ReviewPopUp';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
@@ -29,7 +28,7 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
   const [data, setData] = useState<any[]>([]);
   const reviewPopupState = usePopup();
   const reviewAdd = usePopup();
-  const { daoid } = useParams();
+
   const activeDAO = useTypedSelector(selectActiveDao);
   const [loading, setLoading] = useState(false);
   const [getReview] = useLazyGetReviewQuery();
@@ -38,7 +37,7 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
 
   const fetchData = () => {
     setLoading(true);
-    getReview(daoid!)
+    getReview(activeDAO)
       .unwrap()
       .then((res) => {
         console.log(res.data);
@@ -55,7 +54,7 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
 
   useEffect(() => {
     fetchData();
-  }, [daoid]);
+  }, [activeDAO]);
 
   return (
     <Block className={clsx(styles.root, className)}>
@@ -69,10 +68,12 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
         <Skeleton loading={loading} skeleton={<ReviewsSkeleton />}>
           {data.length > 0 ? (
             <div className={styles.main}>
+              <div style={{ display: 'flex', justifyContent: 'center' }}>
                 <button className={styles.reviewsPreviewBtn} onClick={reviewAdd.open}>
                   <FavoriteIcon />
                   <span>Post a Review</span>
                 </button>
+              </div>
               <h4 className={styles.suptitle}>Overall rating</h4>
               <div className={styles.info}>
                 <span className={styles.infoAverage}>
@@ -89,12 +90,10 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
           ) : (
             <div className={styles.reviewsPreview}>
               <h2 className={styles.reviewsPreviewTitle}>Reviews</h2>
-
               <button className={styles.reviewsPreviewBtn} onClick={reviewAdd.open}>
                 <FavoriteIcon />
                 <span>Post a Review</span>
               </button>
-
               <ReviewPreview className={styles.reviewsPreviewPreview} />
             </div>
           )}
@@ -109,15 +108,15 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
           total={data.length}
         />
       </PopupBox>
-
-      <PopupBox active={reviewAdd.active} onClose={reviewAdd.close}>
-        <AddReviewPopup
-          onClose={reviewPopupState.close}
-          fetchData={fetchData}
-          onClose1={reviewAdd.close}
-        />
-      </PopupBox>
-
+      {access && (
+        <PopupBox active={reviewAdd.active} onClose={reviewAdd.close}>
+          <AddReviewPopup
+            onClose={reviewPopupState.close}
+            fetchData={fetchData}
+            onClose1={reviewAdd.close}
+          />
+        </PopupBox>
+      )}
     </Block>
   );
 };
