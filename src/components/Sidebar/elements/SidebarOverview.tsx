@@ -21,7 +21,7 @@ const SidebarOverview = () => {
       <nav className="sidebar-overview__nav">
         <RouteLink
           onClick={onClick}
-          to={`/discovery/1`}
+          to={'/' + daoid + `/discovery`}
           icon={<SearchStatusIcon />}
           title="Discovery"
         />

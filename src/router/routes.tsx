@@ -117,7 +117,7 @@ const router: IRoute[] = [
     ],
   },
   {
-    path: '/discovery/:daoid',
+    path: '/:daoid/discovery/',
     component: React.lazy(() => import('pages/discovery')),
     sidebar: true,
     access: [],
