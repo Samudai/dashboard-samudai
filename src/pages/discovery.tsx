@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import clsx from 'clsx';
 import { mockup_discovery } from 'root/mockup/discovery';
 import routes from 'root/router/routes';
@@ -45,13 +46,14 @@ const tabs = [
 ];
 
 const Discovery: React.FC = () => {
+  const { daoid } = useParams();
   const [role, setRole] = useState<Roles>(Roles.ADMIN);
   const [sort, setSort] = useState<DiscoverySortType>(
     getSortList(role === Roles.ADMIN)[0]
   );
   const [rangeBounty, setRangeBounty] = useState({ min: 0, max: 0 });
   const [filter, setFilter] = useState<DiscoveryFilterType>(getDefaultDiscoveryFilter());
-  const [search, setSearch,, clearSearch] = useInput('');
+  const [search, setSearch, , clearSearch] = useInput('');
   const filterPopup = usePopup();
 
   const items = useMemo(() => {
@@ -90,8 +92,8 @@ const Discovery: React.FC = () => {
     /* 
       Clear all data
     */
-   setFilter(getDefaultDiscoveryFilter());
-   clearSearch();
+    setFilter(getDefaultDiscoveryFilter());
+    clearSearch();
   }, [role]);
 
   return (
@@ -118,7 +120,11 @@ const Discovery: React.FC = () => {
           }
           className={styles.header}
         >
-          <Back to={routes.dashboard} className={styles.back} title="Back To Dashboard" />
+          <Back
+            to={'/' + daoid + '/dashboard/1'}
+            className={styles.back}
+            title="Back To Dashboard"
+          />
         </RouteHeader>
         <div className={styles.panel}>
           <div className={styles.panelLeft}>
