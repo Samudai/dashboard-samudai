@@ -7,6 +7,7 @@ import {
   changeAccess,
   changeActiveDao,
   changeActiveDaoName,
+  changeGuildId,
   changeRoles,
   changeTokenGating,
   selectActiveDao,
@@ -23,12 +24,13 @@ const SidebarDao: React.FC = () => {
   const [activeSelect, setActiveSelect] = useState<boolean>(false);
   const [initial, setInitial] = useState<string>('');
   const [DAOList, setDAOList] = useState<DAOType[]>([
-    { id: '', name: '', token_gating: true },
+    { id: '', name: '', token_gating: true, guildId: '' },
   ]);
   const [activeDAO, setActiveDAO] = useState<DAOType>({
     id: '',
     name: '',
     token_gating: true,
+    guildId: '',
   });
   const currentDao = useTypedSelector(selectActiveDao);
   const localData = localStorage.getItem('signUp');
@@ -55,6 +57,7 @@ const SidebarDao: React.FC = () => {
             name: val.name,
             profilePicture: val.profile_picture,
             token_gating: val.token_gating,
+            guildId: val.guild_id,
           } as DAOType;
         });
         dispatch(
@@ -67,11 +70,17 @@ const SidebarDao: React.FC = () => {
             activeDaoName: activeDAO.name,
           })
         );
+        dispatch(
+          changeGuildId({
+            guildId: activeDAO.guildId,
+          })
+        );
         setInitial(getInitial(activeDAO.name));
         dispatch(changeTokenGating({ token_gating: response?.data?.[0].token_gating! }));
         setDAOList(dao! || []);
         setActiveDAO(dao![0] || ({} as DAOType));
-        navigate(`/dashboard/1/${dao![0].id}`);
+        if (!!dao![0].id) navigate(`/${dao![0].id}/dashboard/1`);
+        // else navigate(`/dashboard/1`)
       } catch (err) {
         console.error(err);
       }
@@ -96,25 +105,31 @@ const SidebarDao: React.FC = () => {
             roles: roles,
           })
         );
+        dispatch(
+          changeActiveDao({
+            activeDao: '' + activeDAO.id,
+          })
+        );
+        dispatch(
+          changeActiveDaoName({
+            activeDaoName: activeDAO.name,
+          })
+        );
+        dispatch(
+          changeGuildId({
+            guildId: activeDAO.guildId,
+          })
+        );
+        dispatch(
+          changeTokenGating({
+            token_gating: activeDAO.token_gating,
+          })
+        );
       });
-    dispatch(
-      changeActiveDao({
-        activeDao: '' + activeDAO.id,
-      })
-    );
-    dispatch(
-      changeActiveDaoName({
-        activeDaoName: activeDAO.name,
-      })
-    );
-    dispatch(
-      changeTokenGating({
-        token_gating: activeDAO.token_gating,
-      })
-    );
+
     dispatch(changeTokenGating({ token_gating: activeDAO.token_gating }));
     setInitial(getInitial(activeDAO.name));
-    navigate(`/dashboard/1/${activeDAO.id}`);
+    if (!!activeDAO.id) navigate(`/${activeDAO.id}/dashboard/1`);
   }, [activeDAO.id, activeDAO]);
 
   const handleToggleSelect = () => {

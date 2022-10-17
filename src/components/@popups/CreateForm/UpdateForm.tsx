@@ -80,7 +80,7 @@ const UpdateForm: React.FC<CreateFormProps> = ({ onClose, retreivedData, form_id
               ? FormEnums.QuestionType.TEXT
               : item.type === AnswerType.SINGLE_SELECT
               ? FormEnums.QuestionType.SELECT
-              : FormEnums.QuestionType.multi_select,
+              : FormEnums.QuestionType.MULTISELECT,
           select: item.options.map((item) => item.value),
         })),
       },

@@ -53,6 +53,10 @@ export const discussionApi = createApi({
       }),
       invalidatesTags: ['discussion', 'message'],
     }),
+    checkIsParticipant: builder.query<any, { discussionId: string; memberId: string }>({
+      query: ({ discussionId, memberId }) =>
+        `/api/discussion/isparticipant/${discussionId}/${memberId}`,
+    }),
     createDiscussion: builder.mutation<any, creatDiscussionRequest>({
       query: (body) => ({
         url: `/api/discussion/create`,
@@ -71,4 +75,5 @@ export const {
   useLazyGetMessagesQuery,
   useCreateMessageMutation,
   useAddParticipantMutation,
+  useLazyCheckIsParticipantQuery,
 } = discussionApi;

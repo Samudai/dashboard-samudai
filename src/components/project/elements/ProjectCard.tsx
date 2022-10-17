@@ -54,7 +54,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
       onClick={() => {
         dispatch(changeProjectid({ projectid: project.project_id! }));
         setTimeout(() => {
-          navigate(`/projects/${daoid}/${project.project_id}/board`);
+          navigate(`/${daoid}/projects/${project.project_id}/board`);
         }, 100);
       }}
     >

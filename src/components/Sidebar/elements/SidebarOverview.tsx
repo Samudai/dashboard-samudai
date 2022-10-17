@@ -11,8 +11,6 @@ import '../styles/SidebarOverview.scss';
 const SidebarOverview = () => {
   const dispatch = useTypedDispatch();
   const { daoid } = useParams();
-  console.log(`${routes.dashboard}/1/${daoid}`);
-  console.log();
   const onClick = () => dispatch(toggleExtendedSidebar(false));
 
   return (
@@ -21,13 +19,13 @@ const SidebarOverview = () => {
       <nav className="sidebar-overview__nav">
         <RouteLink
           onClick={onClick}
-          to={`/dashboard/1/${daoid}`}
+          to={`/${daoid}/dashboard/1`}
           icon={SidebarIcons.Dashboard}
           title="Dashboard"
         />
         <RouteLink
           onClick={onClick}
-          to={routes.projectsTotal + '/' + daoid}
+          to={'/' + daoid + routes.projectsTotal}
           icon={SidebarIcons.ProjectBoard}
           // amount={}
           title="Project Board"
