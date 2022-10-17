@@ -15,7 +15,7 @@ import GithubUser from 'pages/GitHub/GithubUser';
 import Login from 'pages/Login/Login';
 import Notion from 'pages/Notion/Notion';
 import SignUp from 'pages/sign-up/SignUp';
-import ConnectWallet from 'utils/Connectwallet';
+import CheckFile from 'utils/CheckFile';
 import ProtectedRoutes from './ProtectedRoutes';
 import { router } from './routes';
 
@@ -86,7 +86,7 @@ const Routing = () => {
       <Route path="/githuborg" element={<GithubOrg />} />
       <Route path="/gcaluser" element={<GCalUser />} />
       <Route path="/gcaldao" element={<GCalDao />} />
-      <Route path="/check" element={<ConnectWallet />} />
+      <Route path="/check" element={<CheckFile />} />
       <Route element={<ProtectedRoutes />}>
         {filteredRoutes.map((route) => (
           <Route

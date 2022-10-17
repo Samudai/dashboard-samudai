@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
+import { DiscordEvent } from 'store/services/Dashboard/model';
 import usePopup from 'hooks/usePopup';
 import EventInfo from 'components/@popups/EventInfo/EventInfo';
 import Block from 'components/Block/Block';
@@ -10,7 +11,7 @@ import EventItem from './EventItem';
 import styles from '../styles/EventList.module.scss';
 
 interface EventListProps {
-  events: IEvent[];
+  events: DiscordEvent[];
   className?: string;
 }
 
@@ -18,11 +19,13 @@ const EventList: React.FC<EventListProps> = ({ events, className }) => {
   const eventInfo = usePopup();
   const listRef = useRef<HTMLUListElement>(null);
   const [overflow, setOverflow] = useState<boolean>(false);
-  const [showEvent, setShowEvent] = useState<IEvent | null>(events[0]);
+  const [showEvent, setShowEvent] = useState<DiscordEvent | null>(
+    events[0] || ({} as DiscordEvent)
+  );
 
-  const list = groupByDay(events, 'date', 'DESC');
+  const list = groupByDay(events, 'scheduled_start_timestamp', 'DESC');
 
-  const handleShowEvent = (item: IEvent) => {
+  const handleShowEvent = (item: DiscordEvent) => {
     eventInfo.open();
     setShowEvent(item);
   };

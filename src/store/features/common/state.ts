@@ -26,6 +26,7 @@ export interface CommonSliceState {
   userName: string;
   showSettings: boolean;
   streamId: string | null;
+  guildId: string | null;
 }
 
 export const initialState: CommonSliceState = {
@@ -53,4 +54,5 @@ export const initialState: CommonSliceState = {
   userName: '',
   showSettings: false,
   streamId: null,
+  guildId: null,
 };

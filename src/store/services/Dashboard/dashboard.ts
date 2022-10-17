@@ -1,7 +1,9 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import store from 'store/store';
 import {
+  DiscordEventsRes,
   addReviewRequest,
+  addUserReviewReq,
   createFormReq,
   dashboardIdResponse,
   getBlogResponse,
@@ -27,7 +29,7 @@ export const dashboardApi = createApi({
       return headers;
     },
   }),
-  tagTypes: ['tweets', 'blog', 'review'],
+  tagTypes: ['tweets', 'blog', 'review', 'userReview'],
   endpoints: (builder) => ({
     getTweet: builder.query<any, string>({
       query: (daoId) => `/api/twitter/get/featured/${daoId}`,
@@ -66,9 +68,27 @@ export const dashboardApi = createApi({
       }),
       invalidatesTags: ['tweets'],
     }),
+    getUserReview: builder.query<any, string>({
+      query: (memberId) => `/api/member/review/get/${memberId}`,
+      providesTags: ['userReview'],
+    }),
+    addUserReviews: builder.mutation<any, addUserReviewReq>({
+      query: (body) => ({
+        url: `/api/member/review/create`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['userReview'],
+    }),
     getReview: builder.query<any, string>({
       query: (daoId) => `/api/dao/review/get/${daoId}`,
       providesTags: ['review'],
+    }),
+    getGuildEvents: builder.query<DiscordEventsRes, string>({
+      query: (guildId) => `/api/discord/get/events/byguild/${guildId}`,
+    }),
+    getMemberEvents: builder.query<DiscordEventsRes, string>({
+      query: (daoId) => `/api/discord/get/events/bymember/${daoId}`,
     }),
     addReviews: builder.mutation<any, addReviewRequest>({
       query: (body) => ({
@@ -112,4 +132,8 @@ export const {
   useCreateFormMutation,
   useLazyGetFormQuery,
   useUpdateFormMutation,
+  useLazyGetUserReviewQuery,
+  useAddUserReviewsMutation,
+  useLazyGetGuildEventsQuery,
+  useLazyGetMemberEventsQuery,
 } = dashboardApi;
