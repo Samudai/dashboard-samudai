@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ceramicInit } from './ceramic/ceramic';
+import connectSocket from './socket-notification/connectSocket';
 import { Siwe } from '@samudai_xyz/web3-sdk';
 import axios from 'axios';
 import { ethers } from 'ethers';
@@ -97,6 +98,8 @@ const ConnectWalletComp: React.FC = () => {
   };
   useEffect(() => {
     connectWallet();
+    const { member_id } = JSON.parse(localStorage.getItem('signUp')!);
+    connectSocket(member_id);
   }, []);
 
   return (
