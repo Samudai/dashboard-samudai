@@ -10,6 +10,7 @@ import {
   githubUserRequest,
   onBoardingUpdateResponse,
   onboardingUpdateRequest,
+  typeOfMemberReq,
   uploadProfilePicRequest,
 } from './model';
 
@@ -31,6 +32,13 @@ export const loginApi = createApi({
     login: builder.mutation<LoginResponse, LoginRequest>({
       query: (body) => ({
         url: `/api/member/login`,
+        method: 'POST',
+        body,
+      }),
+    }),
+    typeOfMember: builder.mutation<any, typeOfMemberReq>({
+      query: (body) => ({
+        url: `api/onboarding/member/add`,
         method: 'POST',
         body,
       }),
@@ -135,4 +143,5 @@ export const {
   useOnboardingUpdateAdminMutation,
   useLazyCheckUserNameQuery,
   useCreateDepartmentMutation,
+  useTypeOfMemberMutation,
 } = loginApi;

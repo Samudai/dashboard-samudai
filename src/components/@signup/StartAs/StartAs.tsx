@@ -1,7 +1,10 @@
 import { useEffect } from 'react';
 import Modal from '../Modal/Modal';
 import clsx from 'clsx';
+import { useTypeOfMemberMutation } from 'store/services/Login/login';
 import { SignUpState } from 'pages/sign-up/types';
+import { toast } from 'utils/toast';
+import { getMemberId } from 'utils/utils';
 import { ControlButton, ModalTitle } from '../elements';
 import { StartAsProps } from '../types';
 import './StartAs.scss';
@@ -9,6 +12,8 @@ import './StartAs.scss';
 type AccountType = SignUpState['account_type'];
 
 const StartAs: React.FC<StartAsProps> = ({ state, setState, onNextModal }) => {
+  const [typeOfMember] = useTypeOfMemberMutation();
+
   const onChangeAccountType = (type: AccountType) => {
     const localData = localStorage.getItem('signUp');
     console.log(localData, !!localData);
@@ -22,6 +27,22 @@ const StartAs: React.FC<StartAsProps> = ({ state, setState, onNextModal }) => {
 
   const getActiveBtn = (type: AccountType) => {
     return state.account_type === type ? '--active' : null;
+  };
+
+  const handleNext = async () => {
+    try {
+      const res = await typeOfMember({
+        member_id: getMemberId(),
+        step_id: 'type_of_member',
+        value: {
+          user: state.account_type!,
+        },
+      });
+      console.log(res);
+      onNextModal?.();
+    } catch (err: any) {
+      toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+    }
   };
 
   useEffect(() => {
@@ -47,7 +68,7 @@ const StartAs: React.FC<StartAsProps> = ({ state, setState, onNextModal }) => {
         </button>
       </div>
       <div className="modal-controls startas__controls">
-        {!!state.account_type && <ControlButton title="Next" onClick={onNextModal} />}
+        {!!state.account_type && <ControlButton title="Next" onClick={handleNext} />}
       </div>
     </Modal>
   );

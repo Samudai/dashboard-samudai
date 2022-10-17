@@ -104,3 +104,11 @@ export interface departmentRequest {
   daoId: string;
   departments: string[];
 }
+
+export interface typeOfMemberReq {
+  member_id: string;
+  step_id: 'type_of_member';
+  value: {
+    user: 'admin' | 'contributor';
+  };
+}
