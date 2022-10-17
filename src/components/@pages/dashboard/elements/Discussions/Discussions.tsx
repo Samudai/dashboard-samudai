@@ -30,7 +30,7 @@ const Discussions: React.FC = () => {
   });
 
   const handleLink = () => {
-    navigate(routes.dicussions + '/' + daoid);
+    navigate('/' + daoid + routes.dicussions);
   };
 
   useEffect(() => {

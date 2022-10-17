@@ -24,7 +24,7 @@ const Routing = () => {
   const navigate = useNavigate();
   const { checkAuth } = useLogin();
   const web3Modal = new Web3Modal({ cacheProvider: true });
-  const url = window.location.href.replace(window.location.origin, '');
+
   useEffect(() => {
     const url = window.location.href.replace(window.location.origin, '');
     const locationCheck = [

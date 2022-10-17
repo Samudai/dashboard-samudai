@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import Modal from '../Modal/Modal';
 import routes from 'root/router/routes';
 import MarkIcon from 'ui/SVG/MarkIcon';
+import { getMemberId } from 'utils/utils';
 import { ControlButton, ModalTitle } from '../elements';
 import { CompleteProps } from '../types';
 import './Complete.scss';
@@ -11,7 +12,7 @@ const Complete: React.FC<CompleteProps> = ({ state }) => {
 
   const onClickControl = () => {
     if (state.account_type === 'admin') navigate('/dashboard/1');
-    else navigate('/profile/me');
+    else navigate(`/profile/${getMemberId()}`);
   };
 
   return (

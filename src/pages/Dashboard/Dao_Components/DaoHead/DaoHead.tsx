@@ -49,7 +49,7 @@ const DaoHead: React.FC = () => {
           <CollaborateIcon />
           <span>Request to Collaborate</span>
         </button> */}
-        <NavLink to={routes.payments + '/' + daoid} className="page-dao__header-payments">
+        <NavLink to={'/' + daoid + routes.payments} className="page-dao__header-payments">
           <WalletIcon />
         </NavLink>
         <div className="page-dao__widget">

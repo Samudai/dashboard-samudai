@@ -25,7 +25,7 @@ import Switch from 'ui/Switch/Switch';
 import { initLit } from 'utils/lit-protocol/litProtocol';
 import styles from 'styles/pages/token-gating.module.scss';
 
-interface TokenGatingProps { }
+interface TokenGatingProps {}
 
 const token_type = [
   {
@@ -97,7 +97,7 @@ const TokenGating: React.FC<TokenGatingProps> = () => {
       formData.chain?.name.toLocaleLowerCase(),
       formData.tokenType?.name,
       window.location.origin,
-      '/dashboard/1/' + activeDao,
+      '/' + activeDao + '/dashboard/1',
       activeDao,
       formData.contractAddress,
       '',

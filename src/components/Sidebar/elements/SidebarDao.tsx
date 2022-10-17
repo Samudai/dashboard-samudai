@@ -71,7 +71,8 @@ const SidebarDao: React.FC = () => {
         dispatch(changeTokenGating({ token_gating: response?.data?.[0].token_gating! }));
         setDAOList(dao! || []);
         setActiveDAO(dao![0] || ({} as DAOType));
-        navigate(`/dashboard/1/${dao![0].id}`);
+        if (!!dao![0].id) navigate(`/${dao![0].id}/dashboard/1`);
+        // else navigate(`/dashboard/1`)
       } catch (err) {
         console.error(err);
       }
@@ -96,25 +97,26 @@ const SidebarDao: React.FC = () => {
             roles: roles,
           })
         );
+        dispatch(
+          changeActiveDao({
+            activeDao: '' + activeDAO.id,
+          })
+        );
+        dispatch(
+          changeActiveDaoName({
+            activeDaoName: activeDAO.name,
+          })
+        );
+        dispatch(
+          changeTokenGating({
+            token_gating: activeDAO.token_gating,
+          })
+        );
       });
-    dispatch(
-      changeActiveDao({
-        activeDao: '' + activeDAO.id,
-      })
-    );
-    dispatch(
-      changeActiveDaoName({
-        activeDaoName: activeDAO.name,
-      })
-    );
-    dispatch(
-      changeTokenGating({
-        token_gating: activeDAO.token_gating,
-      })
-    );
+
     dispatch(changeTokenGating({ token_gating: activeDAO.token_gating }));
     setInitial(getInitial(activeDAO.name));
-    navigate(`/dashboard/1/${activeDAO.id}`);
+    if (!!activeDAO.id) navigate(`/${activeDAO.id}/dashboard/1`);
   }, [activeDAO.id, activeDAO]);
 
   const handleToggleSelect = () => {
