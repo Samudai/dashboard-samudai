@@ -71,6 +71,7 @@ const ConnectWalletComp: React.FC = () => {
             localStorage.setItem('jwt', `${res?.data?.jwt}`);
             console.log('member does not exist', res?.data?.member?.member_id);
             return res;
+            connectSocket(res?.data?.member?.member_id);
           })
           .then((res: any) => {
             if (!res?.data?.member?.discord) {
@@ -101,7 +102,7 @@ const ConnectWalletComp: React.FC = () => {
   useEffect(() => {
     connectWallet();
     const { member_id } = JSON.parse(localStorage.getItem('signUp')!);
-    connectSocket(member_id);
+    if (member_id) connectSocket(member_id);
   }, []);
 
   return (
