@@ -10,9 +10,9 @@ import advancedFormat from 'dayjs/plugin/advancedFormat';
   Do not explicitly set "en" locale, 
   some functions may not work correctly.
 */
-dayjs.locale('', { ...enLocale, weekStart: 1 }); 
+dayjs.locale('en', { ...enLocale, weekStart: 1 }); 
 
-[relativeTime, weekday, quarterOfYear, isBetween, advancedFormat].map((p) => dayjs.extend(p));
+[relativeTime, weekday, quarterOfYear, isBetween].map((p) => dayjs.extend(p));
 
 
 (window as any).d = dayjs;

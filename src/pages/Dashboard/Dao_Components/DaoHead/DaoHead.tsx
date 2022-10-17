@@ -20,11 +20,10 @@ import './DaoHead.scss';
 const DaoHead: React.FC = () => {
   const addWidget = usePopup();
   const disscussion = usePopup();
-
+  const { daoid } = useParams();
   const { id, is_private } = useTypedSelector(selectDaoViewActive);
   const activeDaoName = useTypedSelector(selectActiveDaoName);
   const dispatch = useTypedDispatch();
-  const { daoid } = useParams();
 
   const onTogglePrivate = () => {
     dispatch(togglePrivateView(id));
