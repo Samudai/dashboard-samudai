@@ -160,6 +160,12 @@ const router: IRoute[] = [
     access: [],
   },
   {
+    path: '/form/:link',
+    component: React.lazy(() => import('pages/pipeline-form')),
+    sidebar: false,
+    access: []
+  },
+  {
     path: '/jobs/:daoid',
     component: React.lazy(() => import('pages/jobs')),
     sidebar: true,

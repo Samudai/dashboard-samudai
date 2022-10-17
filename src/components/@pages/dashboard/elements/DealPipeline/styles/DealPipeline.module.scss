@@ -20,7 +20,7 @@
     height: 75%;
 
     [data-fill] {
-      stroke-width: 2px;
+      strokewidth: 2px;
       fill: $clr-black;
       stroke: $clr-black;
     }
@@ -28,4 +28,7 @@
 }
 .list {
   margin-top: 24px;
+}
+.createForm[data-role='popup'] {
+  padding: 45px 30px 40px;
 }

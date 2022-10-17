@@ -39,7 +39,7 @@ $duration: 2s;
   animation: rotator $duration linear infinite;
 }
 .spinnerPath {
-  stroke-width: 23px;
+  strokeWidth: 23px;
   stroke: url('#loader-gradient');
   stroke-dashoffset: 0;
   stroke-dasharray: $offset;

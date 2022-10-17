@@ -7,12 +7,12 @@ import { useTypedDispatch } from 'hooks/useStore';
 import RouteLink from 'ui/RouteLink';
 import SidebarIcons from 'ui/SVG/sidebar';
 import '../styles/SidebarOverview.scss';
+import SearchStatusIcon from 'ui/SVG/SearchStatusIcon';
+import PaymentsIcon from 'ui/SVG/PaymentsIcon';
 
 const SidebarOverview = () => {
   const dispatch = useTypedDispatch();
   const { daoid } = useParams();
-  console.log(`${routes.dashboard}/1/${daoid}`);
-  console.log();
   const onClick = () => dispatch(toggleExtendedSidebar(false));
 
   return (
@@ -21,42 +21,33 @@ const SidebarOverview = () => {
       <nav className="sidebar-overview__nav">
         <RouteLink
           onClick={onClick}
+          to={`/discovery/1`}
+          icon={<SearchStatusIcon />}
+          title="Discovery"
+        />
+        <RouteLink
+          onClick={onClick}
           to={`/dashboard/1/${daoid}`}
-          icon={SidebarIcons.Dashboard}
+          icon={<SidebarIcons.Dashboard />}
           title="Dashboard"
         />
         <RouteLink
           onClick={onClick}
-          to={routes.projectsTotal + '/' + daoid}
-          icon={SidebarIcons.ProjectBoard}
-          // amount={}
-          title="Project Board"
-        />
-        <RouteLink
-          onClick={onClick}
-          to={routes.jobs + '/' + daoid}
-          icon={SidebarIcons.JobsBoard}
-          title="Jobs Boards"
-        />
-        <RouteLink
-          onClick={onClick}
-          to={routes.team + '/' + daoid}
-          icon={SidebarIcons.Team}
-          amount={55}
-          title="Team"
-          amountSmall
-        />
-        <RouteLink
-          onClick={onClick}
-          to={routes.rewards}
-          icon={SidebarIcons.Rewards}
-          title="Rewards"
+          to={routes.payments + '/' + undefined}
+          icon={<PaymentsIcon />}
+          title="Payments"
         />
         <RouteLink
           onClick={onClick}
           to={routes.messages + '/' + daoid}
-          icon={SidebarIcons.Sms}
+          icon={<SidebarIcons.Sms />}
           title="Messages"
+        />
+        <RouteLink
+          onClick={onClick}
+          to={routes.rewards}
+          icon={<SidebarIcons.Rewards />}
+          title="Rewards"
         />
       </nav>
     </div>

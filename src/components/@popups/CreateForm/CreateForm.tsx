@@ -10,9 +10,10 @@ import Button from 'ui/@buttons/Button/Button';
 import { toast } from 'utils/toast';
 import CreateFormItem from './CreateFormItem';
 import styles from './styles/CreateForm.module.scss';
+import React from 'react';
 
 interface CreateFormProps {
-  onClose: () => void;
+  onClose?: () => void;
 }
 
 const MAX_QUESTIONS_LENGTH = 10;
@@ -78,7 +79,7 @@ const CreateForm: React.FC<CreateFormProps> = ({ onClose }) => {
       },
     };
     const res = createForm(payload).unwrap();
-    onClose();
+    onClose?.();
     console.log(res);
     try {
     } catch (err: any) {
@@ -86,7 +87,7 @@ const CreateForm: React.FC<CreateFormProps> = ({ onClose }) => {
     }
   };
   return (
-    <Popup className={styles.root}>
+    <React.Fragment>
       {/* prettier-ignore */}
       <PopupTitle
         icon="/img/icons/create-form.png"
@@ -112,7 +113,7 @@ const CreateForm: React.FC<CreateFormProps> = ({ onClose }) => {
           <span>Publish</span>
         </Button>
       </footer>
-    </Popup>
+    </React.Fragment>
   );
 };
 

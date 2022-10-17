@@ -24,7 +24,6 @@ const DaoHead: React.FC = () => {
   const { id, is_private } = useTypedSelector(selectDaoViewActive);
   const activeDaoName = useTypedSelector(selectActiveDaoName);
   const dispatch = useTypedDispatch();
-  const { daoid } = useParams();
 
   const onTogglePrivate = () => {
     dispatch(togglePrivateView(id));
@@ -49,9 +48,6 @@ const DaoHead: React.FC = () => {
           <CollaborateIcon />
           <span>Request to Collaborate</span>
         </button> */}
-        <NavLink to={routes.payments + '/' + daoid} className="page-dao__header-payments">
-          <WalletIcon />
-        </NavLink>
         <div className="page-dao__widget">
           {access === AccessEnums.AccessType.MANAGE_DAO && (
             <>

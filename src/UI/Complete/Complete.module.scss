@@ -23,7 +23,7 @@
   transform: rotate(-9deg);
 
   :global(.svg-fill) {
-    stroke-width: 2px;
+    strokeWidth: 2px;
     stroke: $clr-black-main;
     fill: $clr-black-main;
   }
