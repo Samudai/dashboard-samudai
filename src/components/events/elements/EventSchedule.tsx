@@ -1,12 +1,13 @@
 import clsx from 'clsx';
 import dayjs, { Dayjs } from 'dayjs';
+import { DiscordEvent } from 'store/services/Dashboard/model';
 import { getCells, getWeekNames } from 'utils/calendar';
 import { groupByDay } from 'utils/sortByDate';
 import { IEvent } from 'utils/types/Event';
 import styles from '../styles/EventSchedule.module.scss';
 
 interface EventScheduleProps {
-  events: IEvent[];
+  events: DiscordEvent[];
   month: Dayjs;
 }
 
@@ -22,7 +23,7 @@ function getActiveDays<T extends { date: string }>(month: Dayjs, items: T[]) {
 }
 
 const EventSchedule: React.FC<EventScheduleProps> = ({ events, month }) => {
-  const groupEvents = groupByDay(events, 'date', 'DESC');
+  const groupEvents = groupByDay(events, 'scheduled_start_timestamp', 'DESC');
   const activeDays = getActiveDays(month, groupEvents);
   const currentWeekDay = dayjs().weekday();
 
@@ -64,7 +65,7 @@ const EventSchedule: React.FC<EventScheduleProps> = ({ events, month }) => {
                       <ul className={styles.eventsList}>
                         {evs.items.slice(0, 3).map((item) => (
                           <li className={styles.eventsListItem} key={item.id}>
-                            <span>{item.title}</span>
+                            <span>{item.name}</span>
                           </li>
                         ))}
                       </ul>

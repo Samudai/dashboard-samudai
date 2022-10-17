@@ -7,6 +7,7 @@ import { useTypedSelector } from 'hooks/useStore';
 import CreateForm from 'components/@popups/CreateForm/CreateForm';
 import UpdateForm from 'components/@popups/CreateForm/UpdateForm';
 import { GetFormDataItemType } from 'components/@popups/CreateForm/utils/createFormData';
+import Popup from 'components/@popups/components/Popup/Popup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Block from 'components/Block/Block';
 import Button from 'ui/@buttons/Button/Button';
@@ -74,7 +75,9 @@ const DealPipeline: React.FC<DealPipelineProps> = (props) => {
         </ul>
       </Block.Scrollable>
       <PopupBox active={createFormPopup.active} onClose={createFormPopup.close}>
-        <CreateForm onClose={createFormPopup.close} />
+        <Popup className={styles.createForm}>
+          <CreateForm onClose={createFormPopup.close} />
+        </Popup>
       </PopupBox>
       <PopupBox active={updateFormPopup.active} onClose={updateFormPopup.close}>
         <UpdateForm

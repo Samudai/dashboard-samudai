@@ -7,6 +7,7 @@ import clsx from 'clsx';
 import { mockup_messages } from 'root/mockup/messages';
 import {
   useAddParticipantMutation,
+  useLazyCheckIsParticipantQuery,
   useLazyGetMessagesQuery,
 } from 'store/services/Discussion/discussion';
 import useInput from 'hooks/useInput';
@@ -37,6 +38,7 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
   const [showControl, setShowControl] = useState<boolean>(false);
   const [fetchMessages, { isSuccess }] = useLazyGetMessagesQuery();
   const [addParticipant] = useAddParticipantMutation();
+  const [check] = useLazyCheckIsParticipantQuery();
 
   useEffect(() => {
     const list = listRef.current;
@@ -55,7 +57,6 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
           setMessage(reversed);
         }
       })
-      .then(() => {})
       .catch((err) => {
         console.error(err);
       });
@@ -72,9 +73,17 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
     }
   };
 
+  const checkOptIn = async () => {
+    const res = await check({ discussionId: id!, memberId: getMemberId() }).unwrap();
+    if (!res?.data?.isParticipant) {
+      setShowControl(true);
+    }
+  };
+
   useEffect(() => {
     console.log('check');
     fetch();
+    checkOptIn();
   }, [id, fetch]);
 
   const title = items?.find((val) => val.discussion_id === id)?.topic;

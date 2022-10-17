@@ -31,6 +31,7 @@ import Loader from 'components/Loader/Loader';
 import SidebarIcons from 'ui/SVG/sidebar';
 import NoteIcon from 'ui/SVG/NoteIcon';
 import ProjectsNoteIcon from 'ui/SVG/ProjectsNoteIcon';
+import routes from 'root/router/routes';
 
 const Dao = () => {
   const activeDao = useTypedSelector(selectActiveDao);
@@ -138,16 +139,19 @@ const Dao = () => {
                   className="page-dao__tabs-btn page-dao__tabs-btn_explore"
                   title="Projects"
                   icon={<ProjectsNoteIcon />}
+                  link={routes.projectsTotal + '/1'}
                 />
                 <DaoTabButton
                   className="page-dao__tabs-btn page-dao__tabs-btn_contributors"
                   title="Jobs"
                   icon={<SidebarIcons.JobsBoard />}
+                  link={routes.jobs + '/1'}
                 />
                 <DaoTabButton
                   className="page-dao__tabs-btn page-dao__tabs-btn_find"
                   title="Team"
                   icon={<TeamIcon />}
+                  link={routes.team + '/1'}
                 />
               </div>
               <div className="page-dao__dashboard">
@@ -175,7 +179,7 @@ const Dao = () => {
           </div>
         )}
     </React.Fragment>
-  ) : (
+  )  : (
     <div></div>
   );
 };

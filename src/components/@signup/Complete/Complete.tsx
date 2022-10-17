@@ -12,7 +12,7 @@ const Complete: React.FC<CompleteProps> = ({ state }) => {
 
   const onClickControl = () => {
     if (state.account_type === 'admin') navigate('/dashboard/1');
-    else navigate(`/profile/${getMemberId()}`);
+    else navigate(`/${getMemberId()}/profile`);
   };
 
   return (

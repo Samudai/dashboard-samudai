@@ -7,6 +7,7 @@ import {
   changeAccess,
   changeActiveDao,
   changeActiveDaoName,
+  changeGuildId,
   changeRoles,
   changeTokenGating,
   selectActiveDao,
@@ -23,12 +24,13 @@ const SidebarDao: React.FC = () => {
   const [activeSelect, setActiveSelect] = useState<boolean>(false);
   const [initial, setInitial] = useState<string>('');
   const [DAOList, setDAOList] = useState<DAOType[]>([
-    { id: '', name: '', token_gating: true },
+    { id: '', name: '', token_gating: true, guildId: '' },
   ]);
   const [activeDAO, setActiveDAO] = useState<DAOType>({
     id: '',
     name: '',
     token_gating: true,
+    guildId: '',
   });
   const currentDao = useTypedSelector(selectActiveDao);
   const localData = localStorage.getItem('signUp');
@@ -55,6 +57,7 @@ const SidebarDao: React.FC = () => {
             name: val.name,
             profilePicture: val.profile_picture,
             token_gating: val.token_gating,
+            guildId: val.guild_id,
           } as DAOType;
         });
         dispatch(
@@ -65,6 +68,11 @@ const SidebarDao: React.FC = () => {
         dispatch(
           changeActiveDaoName({
             activeDaoName: activeDAO.name,
+          })
+        );
+        dispatch(
+          changeGuildId({
+            guildId: activeDAO.guildId,
           })
         );
         setInitial(getInitial(activeDAO.name));
@@ -105,6 +113,11 @@ const SidebarDao: React.FC = () => {
         dispatch(
           changeActiveDaoName({
             activeDaoName: activeDAO.name,
+          })
+        );
+        dispatch(
+          changeGuildId({
+            guildId: activeDAO.guildId,
           })
         );
         dispatch(

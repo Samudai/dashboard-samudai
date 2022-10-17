@@ -30,6 +30,13 @@ export interface blogData {
   dao_id: string;
   link: string;
   created_at: string;
+  metadata: {
+    ogTitle: string;
+    ogDescription: string;
+    ogImage: {
+      url: string;
+    };
+  };
 }
 
 export interface addReviewRequest {
@@ -121,4 +128,40 @@ export interface getFormRes {
       }[];
     };
   };
+}
+
+export interface addUserReviewReq {
+  review: {
+    member_id: string;
+    reviewer_id: string;
+    content: string;
+    rating: number;
+  };
+}
+
+export interface DiscordEventsRes {
+  message: string;
+  error?: any;
+  data: DiscordEvent[];
+}
+
+export interface DiscordEvent {
+  id: string;
+  guild_id: string;
+  channel_id: string;
+  creator_id: string;
+  name: string;
+  description: string;
+  scheduled_start_timestamp: string;
+  scheduled_end_timestamp: string;
+  user_count: number;
+  image: string;
+  users: {
+    id: string;
+    bot: boolean;
+    username: string;
+    discriminator: string;
+    avatar: string;
+    created_at: string;
+  }[];
 }

@@ -1,7 +1,7 @@
 import dayjs from 'dayjs';
 
 interface DataBaseProps {
-  date?: string;
+  scheduled_start_timestamp?: string;
   created_at?: string;
   updated_at?: string;
 }
@@ -18,7 +18,7 @@ export function groupByDay<T extends DataBaseProps, K extends keyof DataBaseProp
   sortProp: K,
   orderBy?: OrderByType
 ) {
-  if (data.length === 0) {
+  if ((data || []).length === 0) {
     return [] as GroupByDayResult<T>[];
   }
   const str_format = 'YYYY-MM-DD';

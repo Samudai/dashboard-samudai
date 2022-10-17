@@ -5,7 +5,10 @@ import ReviewPopup from './popups/ReviewPopUp';
 import axios from 'axios';
 import clsx from 'clsx';
 import { selectActiveDao } from 'store/features/common/slice';
-import { useLazyGetReviewQuery } from 'store/services/Dashboard/dashboard';
+import {
+  useAddUserReviewsMutation,
+  useLazyGetUserReviewQuery,
+} from 'store/services/Dashboard/dashboard';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
@@ -27,12 +30,28 @@ const Reviews1: React.FC<ReviewsProps> = ({ className }) => {
   const [data, setData] = useState<any[]>([]);
   const reviewPopupState = usePopup();
   const reviewAdd = usePopup();
+  const [getReview] = useLazyGetUserReviewQuery();
 
   const activeDAO = useTypedSelector(selectActiveDao);
   const [loading, setLoading] = useState(false);
   const [totalRatings, setTotalRatings] = useState(0);
 
-  const fetchData = () => {};
+  const fetchData = () => {
+    setLoading(true);
+    getReview(activeDAO)
+      .unwrap()
+      .then((res) => {
+        console.log(res.data);
+        setData(res?.data?.reviews || []);
+        setLoading(false);
+        console.log(res);
+        let totalRatings = 0;
+        res?.data?.reviews?.forEach((item: any) => {
+          totalRatings += Number(item.rating);
+        });
+        setTotalRatings(totalRatings);
+      });
+  };
 
   useEffect(() => {
     fetchData();
@@ -93,6 +112,7 @@ const Reviews1: React.FC<ReviewsProps> = ({ className }) => {
           onClose={reviewPopupState.close}
           fetchData={fetchData}
           onClose1={reviewAdd.close}
+          user
         />
       </PopupBox>
     </Block>

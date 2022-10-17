@@ -5,6 +5,8 @@ import { replaceParam } from 'root/router/utils';
 import { toggleExtendedSidebar } from 'store/features/app/slice';
 import { useTypedDispatch } from 'hooks/useStore';
 import RouteLink from 'ui/RouteLink';
+import PaymentsIcon from 'ui/SVG/PaymentsIcon';
+import SearchStatusIcon from 'ui/SVG/SearchStatusIcon';
 import SidebarIcons from 'ui/SVG/sidebar';
 import '../styles/SidebarOverview.scss';
 
@@ -19,42 +21,33 @@ const SidebarOverview = () => {
       <nav className="sidebar-overview__nav">
         <RouteLink
           onClick={onClick}
+          to={`/discovery/1`}
+          icon={<SearchStatusIcon />}
+          title="Discovery"
+        />
+        <RouteLink
+          onClick={onClick}
+          icon={<SidebarIcons.Dashboard />}
           to={`/${daoid}/dashboard/1`}
-          icon={SidebarIcons.Dashboard}
           title="Dashboard"
         />
         <RouteLink
           onClick={onClick}
-          to={'/' + daoid + routes.projectsTotal}
-          icon={SidebarIcons.ProjectBoard}
-          // amount={}
-          title="Project Board"
-        />
-        <RouteLink
-          onClick={onClick}
-          to={routes.jobs + '/' + daoid}
-          icon={SidebarIcons.JobsBoard}
-          title="Jobs Boards"
-        />
-        <RouteLink
-          onClick={onClick}
-          to={routes.team + '/' + daoid}
-          icon={SidebarIcons.Team}
-          amount={55}
-          title="Team"
-          amountSmall
-        />
-        <RouteLink
-          onClick={onClick}
-          to={routes.rewards}
-          icon={SidebarIcons.Rewards}
-          title="Rewards"
+          to={'/' + daoid + routes.payments}
+          icon={<PaymentsIcon />}
+          title="Payments"
         />
         <RouteLink
           onClick={onClick}
           to={routes.messages + '/' + daoid}
-          icon={SidebarIcons.Sms}
+          icon={<SidebarIcons.Sms />}
           title="Messages"
+        />
+        <RouteLink
+          onClick={onClick}
+          to={routes.rewards}
+          icon={<SidebarIcons.Rewards />}
+          title="Rewards"
         />
       </nav>
     </div>

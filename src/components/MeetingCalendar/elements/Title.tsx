@@ -10,7 +10,7 @@ interface CalendarMeetingTitleProps {
 
 const Title: React.FC<CalendarMeetingTitleProps> = ({ currentWeeks }) => {
   const todayId = dayjs().weekday();
-
+  
   return (
     <div className="meeting-calendar__row meeting-calendar__row_title">
       {titleDays.map((day) => (
