@@ -121,6 +121,12 @@ const reducers = {
   ) => {
     state.streamId = payload.streamId;
   },
+  changeGuildId: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ guildId: string }>
+  ) => {
+    state.guildId = payload.guildId;
+  },
 };
 
 export default reducers;

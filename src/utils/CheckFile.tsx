@@ -69,9 +69,11 @@ const ConnectWalletComp: React.FC = () => {
             store.dispatch(changeAccount({ account: account }));
             localStorage.setItem('jwt', `${res?.data?.jwt}`);
             console.log('member does not exist', res?.data?.member?.member_id);
+            return res;
           })
           .then((res: any) => {
             if (!res?.data?.member?.discord) {
+              console.log(res);
               // localStorage.clear()
               navigate('/signup');
             } else if (url === '' || url === '/' || '/check') {

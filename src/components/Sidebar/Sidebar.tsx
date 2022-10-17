@@ -33,7 +33,7 @@ const Sidebar: React.FC<SidebarProps> = ({ mini, className, onToggle }) => {
           src={require('images/logo.png')}
           alt="logo"
           style={{ cursor: 'pointer' }}
-          onClick={() => navigate(`/dashboard/1/${daoid}`)}
+          onClick={() => navigate(`/${daoid}/dashboard/1`)}
         />
         <button className="sidebar__toggle" onClick={(e) => onToggle && onToggle(e)}>
           <ArrowLeftIcon />

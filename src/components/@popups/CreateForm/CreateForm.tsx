@@ -73,7 +73,7 @@ const CreateForm: React.FC<CreateFormProps> = ({ onClose }) => {
               ? FormEnums.QuestionType.TEXT
               : item.type === AnswerType.SINGLE_SELECT
               ? FormEnums.QuestionType.SELECT
-              : FormEnums.QuestionType.multi_select,
+              : FormEnums.QuestionType.MULTISELECT,
           select: item.options.map((item) => item.value),
         })),
       },

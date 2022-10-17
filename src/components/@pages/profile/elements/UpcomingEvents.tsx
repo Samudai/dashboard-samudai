@@ -1,16 +1,24 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
-import { IEvent } from 'utils/types/Event';
+import { useLazyGetMemberEventsQuery } from 'store/services/Dashboard/dashboard';
+import { DiscordEvent } from 'store/services/Dashboard/model';
 import useRequest from 'hooks/useRequest';
 import Block from 'components/Block/Block';
 import { EventList } from 'components/events';
+import { IEvent } from 'utils/types/Event';
+import { getMemberId } from 'utils/utils';
 import '../styles/UpcomingEvents.scss';
 
 const UpcomingEvents: React.FC = () => {
-  const [data, setData] = useState<IEvent[]>([]);
-  const [fetchData, loading] = useRequest(async function () {
-    const { data } = await axios.get<IEvent[]>('/mockup/user/events.json');
-    setData(data);
+  const [data, setData] = useState<DiscordEvent[]>([]);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [getDiscordEvents] = useLazyGetMemberEventsQuery();
+
+  const [fetchData] = useRequest(async function () {
+    setLoading(true);
+    const response = await getDiscordEvents(getMemberId()).unwrap();
+    setData(response?.data || []);
+    setLoading(false);
   });
 
   useEffect(() => {
@@ -23,7 +31,12 @@ const UpcomingEvents: React.FC = () => {
         <Block.Title>Upcoming Events</Block.Title>
       </Block.Header>
       <Block.Scrollable className="upcoming-events__content">
-        <EventList className="upcoming-events__list" events={data} />
+        {!loading && data.length > 0 && (
+          <EventList className="upcoming-events__list" events={data} />
+        )}
+        {!loading && data.length === 0 && (
+          <div style={{ color: 'white' }}>No upcoming events</div>
+        )}
       </Block.Scrollable>
     </Block>
   );

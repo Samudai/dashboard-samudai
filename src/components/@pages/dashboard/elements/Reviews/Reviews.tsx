@@ -41,11 +41,11 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
       .unwrap()
       .then((res) => {
         console.log(res.data);
-        setData(res?.data || []);
+        setData(res?.data?.reviews || []);
         setLoading(false);
         console.log(res);
         let totalRatings = 0;
-        res?.data?.forEach((item: any) => {
+        res?.data?.reviews?.forEach((item: any) => {
           totalRatings += Number(item.rating);
         });
         setTotalRatings(totalRatings);

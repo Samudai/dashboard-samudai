@@ -5,10 +5,10 @@ import { replaceParam } from 'root/router/utils';
 import { toggleExtendedSidebar } from 'store/features/app/slice';
 import { useTypedDispatch } from 'hooks/useStore';
 import RouteLink from 'ui/RouteLink';
+import PaymentsIcon from 'ui/SVG/PaymentsIcon';
+import SearchStatusIcon from 'ui/SVG/SearchStatusIcon';
 import SidebarIcons from 'ui/SVG/sidebar';
 import '../styles/SidebarOverview.scss';
-import SearchStatusIcon from 'ui/SVG/SearchStatusIcon';
-import PaymentsIcon from 'ui/SVG/PaymentsIcon';
 
 const SidebarOverview = () => {
   const dispatch = useTypedDispatch();
@@ -27,13 +27,13 @@ const SidebarOverview = () => {
         />
         <RouteLink
           onClick={onClick}
-          to={`/dashboard/1/${daoid}`}
           icon={<SidebarIcons.Dashboard />}
+          to={`/${daoid}/dashboard/1`}
           title="Dashboard"
         />
         <RouteLink
           onClick={onClick}
-          to={routes.payments + '/' + undefined}
+          to={'/' + daoid + routes.payments}
           icon={<PaymentsIcon />}
           title="Payments"
         />

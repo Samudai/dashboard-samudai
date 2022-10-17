@@ -20,7 +20,7 @@ import './DaoHead.scss';
 const DaoHead: React.FC = () => {
   const addWidget = usePopup();
   const disscussion = usePopup();
-
+  const { daoid } = useParams();
   const { id, is_private } = useTypedSelector(selectDaoViewActive);
   const activeDaoName = useTypedSelector(selectActiveDaoName);
   const dispatch = useTypedDispatch();
@@ -48,6 +48,9 @@ const DaoHead: React.FC = () => {
           <CollaborateIcon />
           <span>Request to Collaborate</span>
         </button> */}
+        <NavLink to={'/' + daoid + routes.payments} className="page-dao__header-payments">
+          <WalletIcon />
+        </NavLink>
         <div className="page-dao__widget">
           {access === AccessEnums.AccessType.MANAGE_DAO && (
             <>

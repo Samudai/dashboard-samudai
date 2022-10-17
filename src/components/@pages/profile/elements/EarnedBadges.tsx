@@ -32,7 +32,7 @@ const EarnedBadges: React.FC = () => {
             };
           })
         );
-        toast('Success', 5000, 'Successfull', '')();
+        toast('Success', 5000, 'Successfully fetched earned badges', '')();
       } catch (err: any) {
         toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
       }
