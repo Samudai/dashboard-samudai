@@ -227,6 +227,7 @@ export interface updateProjectReq {
   poc_member_id: string;
   discord_channel: string;
   captain: string;
+  project_type: ProjectEnums.ProjectType;
 }
 
 export interface taskUpdateReq {

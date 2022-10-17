@@ -100,6 +100,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose }) =>
       poc_member_id: project.poc_member_id!,
       discord_channel: project.discord_channel!,
       captain: project.captain!,
+      project_type: project.project_type,
     };
     try {
       const res = await updateProject(payload).unwrap();
