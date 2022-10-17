@@ -137,7 +137,7 @@ const Dao = () => {
                 className="page-dao__tabs-btn page-dao__tabs-btn_explore"
                 title="Projects"
                 icon={<ProjectsNoteIcon />}
-                link={routes.projectsTotal + '/1'}
+                link={'/' + daoid + routes.projectsTotal}
               />
               <DaoTabButton
                 className="page-dao__tabs-btn page-dao__tabs-btn_contributors"
