@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import DaoHead from './Dao_Components/DaoHead/DaoHead';
 import DaoTabButton from './Dao_Components/DaoTabButton/DaoTabButton';
 import { createLayout, replaceWidgets } from 'data/view/utils';
+import routes from 'root/router/routes';
 import {
   changeTokenGating,
   changeTokenVal,
@@ -19,19 +20,18 @@ import {
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import AdminWidget from 'components/@pages/dashboard/elements/AdminWidget';
 import Header from 'components/Header/Header';
+import Loader from 'components/Loader/Loader';
 import Button from 'ui/@buttons/Button/Button';
 import CommandIcon from 'ui/SVG/CommandIcon';
+import NoteIcon from 'ui/SVG/NoteIcon';
+import ProjectsNoteIcon from 'ui/SVG/ProjectsNoteIcon';
 import ChartIcons from 'ui/SVG/chart';
+import SidebarIcons from 'ui/SVG/sidebar';
 import TeamIcon from 'ui/SVG/sidebar/TeamIcon';
 import { verifyLitAccess } from 'utils/lit-protocol/litProtocol';
 import { toast } from 'utils/toast';
 import { IWidget } from 'utils/types/DAO';
 import './Dashboard.scss';
-import Loader from 'components/Loader/Loader';
-import SidebarIcons from 'ui/SVG/sidebar';
-import NoteIcon from 'ui/SVG/NoteIcon';
-import ProjectsNoteIcon from 'ui/SVG/ProjectsNoteIcon';
-import routes from 'root/router/routes';
 
 const Dao = () => {
   const activeDao = useTypedSelector(selectActiveDao);
@@ -53,8 +53,7 @@ const Dao = () => {
           dispatch(
             updateLayoutView({
               viewId: 1,
-              widgets: res.data?.dashboards?.[0]?.widgets || widgets
-              ,
+              widgets: res.data?.dashboards?.[0]?.widgets || widgets,
             })
           );
           setFetchDashboard(true);
@@ -88,7 +87,7 @@ const Dao = () => {
       })
     );
   };
-  
+
   const handleVerify = async () => {
     try {
       const res = await verifyLitAccess(activeDao);
@@ -127,59 +126,58 @@ const Dao = () => {
     <React.Fragment>
       {/* <NotificationsExample /> */}
       <Header hello />
-      {
-        isLoading ? (
-          <Loader />
-        ) : (
-          <div className="page-dao">
-            <div className="container page-dao__container">
-              <DaoHead />
-              <div className="page-dao__tabs">
-                <DaoTabButton
-                  className="page-dao__tabs-btn page-dao__tabs-btn_explore"
-                  title="Projects"
-                  icon={<ProjectsNoteIcon />}
-                  link={routes.projectsTotal + '/1'}
-                />
-                <DaoTabButton
-                  className="page-dao__tabs-btn page-dao__tabs-btn_contributors"
-                  title="Jobs"
-                  icon={<SidebarIcons.JobsBoard />}
-                  link={routes.jobs + '/1'}
-                />
-                <DaoTabButton
-                  className="page-dao__tabs-btn page-dao__tabs-btn_find"
-                  title="Team"
-                  icon={<TeamIcon />}
-                  link={routes.team + '/1'}
-                />
-              </div>
-              <div className="page-dao__dashboard">
-                {createLayout(widgets).map((row, rowId) => (
-                  <div className={`page-dao__row page-dao__row_${rowId}`} key={rowId}>
-                    {row.map((col, colId) => (
-                      <div className="page-dao__col" key={colId}>
-                        {col.map((widget) => (
-                          <AdminWidget
-                            currentWidget={currentWidget}
-                            setCurrentWidget={setCurrentWidget}
-                            isDraggable={isDraggable}
-                            setDraggable={setDraggable}
-                            onDrop={onReplaceWidgets}
-                            widget={widget}
-                            key={widget.name}
-                          />
-                        ))}
-                      </div>
-                    ))}
-                  </div>
-                ))}
-              </div>
+      {isLoading ? (
+        <Loader />
+      ) : (
+        <div className="page-dao">
+          <div className="container page-dao__container">
+            <DaoHead />
+            <div className="page-dao__tabs">
+              <DaoTabButton
+                className="page-dao__tabs-btn page-dao__tabs-btn_explore"
+                title="Projects"
+                icon={<ProjectsNoteIcon />}
+                link={routes.projectsTotal + '/1'}
+              />
+              <DaoTabButton
+                className="page-dao__tabs-btn page-dao__tabs-btn_contributors"
+                title="Jobs"
+                icon={<SidebarIcons.JobsBoard />}
+                link={routes.jobs + '/1'}
+              />
+              <DaoTabButton
+                className="page-dao__tabs-btn page-dao__tabs-btn_find"
+                title="Team"
+                icon={<TeamIcon />}
+                link={routes.team + '/1'}
+              />
+            </div>
+            <div className="page-dao__dashboard">
+              {createLayout(widgets).map((row, rowId) => (
+                <div className={`page-dao__row page-dao__row_${rowId}`} key={rowId}>
+                  {row.map((col, colId) => (
+                    <div className="page-dao__col" key={colId}>
+                      {col.map((widget) => (
+                        <AdminWidget
+                          currentWidget={currentWidget}
+                          setCurrentWidget={setCurrentWidget}
+                          isDraggable={isDraggable}
+                          setDraggable={setDraggable}
+                          onDrop={onReplaceWidgets}
+                          widget={widget}
+                          key={widget.name}
+                        />
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              ))}
             </div>
           </div>
-        )}
+        </div>
+      )}
     </React.Fragment>
-  )  : (
+  ) : (
     <div></div>
   );
 };
