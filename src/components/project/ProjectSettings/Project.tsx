@@ -103,7 +103,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose }) =>
       project_type: project.project_type,
     };
     try {
-      const res = await updateProject(payload).unwrap();
+      const res = await updateProject({ project: payload }).unwrap();
       if (res.data) onClose && onClose();
     } catch (err: any) {
       console.error(err);

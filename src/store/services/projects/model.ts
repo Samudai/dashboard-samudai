@@ -212,22 +212,24 @@ export interface gitHubReposRes {
 }
 
 export interface updateProjectReq {
-  project_id: string;
-  link_id: string;
-  type: ProjectEnums.LinkType;
-  title: string;
-  description: string;
-  visibility: ProjectEnums.Visibility;
-  start_date?: string;
-  end_date?: string;
-  created_by: string;
-  updated_by: string;
-  department: string;
-  github_repos: string[];
-  poc_member_id: string;
-  discord_channel: string;
-  captain: string;
-  project_type: ProjectEnums.ProjectType;
+  project: {
+    project_id: string;
+    link_id: string;
+    type: ProjectEnums.LinkType;
+    title: string;
+    description: string;
+    visibility: ProjectEnums.Visibility;
+    start_date?: string;
+    end_date?: string;
+    created_by: string;
+    updated_by: string;
+    department: string;
+    github_repos: string[];
+    poc_member_id: string;
+    discord_channel: string;
+    captain: string;
+    project_type: ProjectEnums.ProjectType;
+  };
 }
 
 export interface taskUpdateReq {

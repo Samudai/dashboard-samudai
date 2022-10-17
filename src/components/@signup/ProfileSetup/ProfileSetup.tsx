@@ -118,7 +118,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
       const localData = localStorage.getItem('signUp');
       const parsedData = JSON.parse(localData!);
       const member_id = parsedData.member_id;
-      const account_type = parsedData.account_type;
+      const account_type = state.account_type;
       const discord = parsedData.discord;
       const twitterSocial = !!state.twitter
         ? {
