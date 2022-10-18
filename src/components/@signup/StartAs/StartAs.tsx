@@ -32,8 +32,8 @@ const StartAs: React.FC<StartAsProps> = ({ state, setState, onNextModal }) => {
   const handleNext = async () => {
     try {
       const res = await typeOfMember({
-        member_id: getMemberId(),
-        step_id: 'type_of_member',
+        memberId: getMemberId(),
+        stepId: 'TYPE_OF_MEMBER',
         value: {
           user: state.account_type!,
         },

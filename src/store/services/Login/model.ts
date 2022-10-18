@@ -106,8 +106,8 @@ export interface departmentRequest {
 }
 
 export interface typeOfMemberReq {
-  member_id: string;
-  step_id: 'type_of_member';
+  memberId: string;
+  stepId: 'TYPE_OF_MEMBER';
   value: {
     user: 'admin' | 'contributor';
   };
