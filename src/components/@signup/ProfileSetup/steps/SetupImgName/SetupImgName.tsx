@@ -53,12 +53,13 @@ const SetupImgName: React.FC<SetupImgNameProps> = ({
   };
 
   const onChangeName: ChangeNameType = ({ target: { value } }) => {
+    setState((prev) => ({ ...prev, nickname: value }));
     checkUserName(value.trim().toLowerCase())
       .unwrap()
       .then((res) => {
         if (!res.data?.exist) setIsValid(true);
+        else setIsValid(false);
       });
-    isValid && setState((prev) => ({ ...prev, nickname: value }));
   };
 
   return (
