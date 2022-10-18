@@ -198,7 +198,7 @@ const SidebarDao: React.FC = () => {
             key={dao.id}
             onClick={() => handleChangeDao(dao)}
           >
-            <div className="sidebar-dao__btn-icon" style={{ marginLeft: '12px' }}>
+            <div className="sidebar-dao__btn-icon">
               {!!dao.profilePicture ? (
                 <img src={dao.profilePicture} alt="" />
               ) : (

@@ -94,6 +94,22 @@ const SelectRole: React.FC<SelectRoleProps> = ({ roles, setFormData, id, formDat
               ...selectStyles.input?.(base, state),
               color: colors.white,
             }),
+            multiValue: (base) => ({
+              ...base,
+              alignItems: 'center',
+              background: colors.black,
+              borderRadius: 15,
+              paddingRight: 10,
+            }),
+            multiValueRemove: (base) => ({
+              background: 'transparent',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              svg: {
+                fill: colors.blackMain,
+              },
+            }),
           }}
           placeholder="select roles"
           formatOptionLabel={(data: { value: string }) => (
