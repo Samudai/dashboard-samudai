@@ -31,15 +31,6 @@ const TotalProjects = () => {
   const parsedData = !!localData && JSON.parse(localData);
   const member_id = !!parsedData && parsedData.member_id;
 
-  const payload = {
-    member_id: member_id,
-    daos: [
-      {
-        dao_id: daoid!,
-        roles,
-      },
-    ],
-  };
   const [getProjects, { data: getProjectsData, isSuccess, isLoading }] =
     useGetProjectByMemberIdMutation();
   // if (isSuccess && getProjectsData) {
@@ -56,6 +47,15 @@ const TotalProjects = () => {
     }
   };
   const fetchProjects1 = useCallback(async () => {
+    const payload = {
+      member_id: member_id,
+      daos: [
+        {
+          dao_id: daoid!,
+          roles,
+        },
+      ],
+    };
     getProjects(payload)
       .unwrap()
       .then((res) => {
@@ -65,7 +65,8 @@ const TotalProjects = () => {
       .catch((err) => {
         console.error(err);
       });
-  }, []);
+  }, [daoid]);
+
   // useEffect(() => {
   //   fetchProjects();
   // }, []);

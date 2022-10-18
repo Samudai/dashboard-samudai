@@ -27,6 +27,8 @@ export interface CommonSliceState {
   showSettings: boolean;
   streamId: string | null;
   guildId: string | null;
+  url: string | null;
+  discordLoader: null | boolean;
 }
 
 export const initialState: CommonSliceState = {
@@ -55,4 +57,6 @@ export const initialState: CommonSliceState = {
   showSettings: false,
   streamId: null,
   guildId: null,
+  url: null,
+  discordLoader: null,
 };

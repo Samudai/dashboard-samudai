@@ -4,13 +4,19 @@ import Discord from '../icons/Discord';
 import Github from '../icons/Github';
 import Notion from '../icons/Notion';
 import styles from 'root/components/@popups/ProjectCreate/ProjectCreate.module.scss';
-import { changeSnapshot, selectSnapshot } from 'store/features/common/slice';
+import {
+  changeDiscordLoader,
+  changeSnapshot,
+  selectDiscordLoader,
+  selectSnapshot,
+} from 'store/features/common/slice';
 import {
   useLazyGetLatestDaoForMemberQuery,
   useSnapshotAuthMutation,
 } from 'store/services/Login/login';
 import useInput from 'hooks/useInput';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import Loader from 'components/Loader/Loader';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import { gcaldao, gcaluser } from 'utils/gcalUrl';
 import { discordBot, discordOAuth, gitHubContributor, notionAuth } from 'utils/urls';
@@ -36,6 +42,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
   const [daoId, setDaoId] = useState<string>('');
   const [snapshotAuth] = useSnapshotAuthMutation();
   const snapshotBool = useTypedSelector(selectSnapshot);
+  const discordLoader = useTypedSelector(selectDiscordLoader);
 
   const handleBot = () => {
     daoData(memberId)
@@ -212,7 +219,10 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
               const host = encodeURIComponent(window.location.origin + '/bot');
               window.open(discordBot(host), '_blank');
               setSkip(false);
-              handleBot();
+              setTimeout(() => {
+                dispatch(changeDiscordLoader({ discordLoader: true }));
+                handleBot();
+              }, 20000);
             }}
           />
         </div>

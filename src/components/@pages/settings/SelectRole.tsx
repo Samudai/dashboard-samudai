@@ -1,10 +1,13 @@
 import React, { useEffect, useLayoutEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import Select from 'react-select';
 import { FilterOptionOption } from 'react-select/dist/declarations/src/filters';
 import colors from 'root/constants/colors';
 import { selectStyles } from 'root/constants/selectStyles';
+import { selectActiveDao } from 'store/features/common/slice';
 import { roles } from 'store/services/Settings/model';
 import useDelayedSearch from 'hooks/useDelayedSearch';
+import { useTypedSelector } from 'hooks/useStore';
 import { FormDataType } from 'pages/settings/access-managment';
 import Highlighter from 'ui/Highlighter/Highlighter';
 import { JobRole } from 'utils/types/Jobs';
@@ -24,6 +27,9 @@ const SelectRole: React.FC<SelectRoleProps> = ({ roles, setFormData, id, formDat
   const [list, setList] = useState<roles[]>(roles);
   const [defaultOptions, setDefaultOptions] = useState<any>([]);
   const [load, setLoad] = useState(false);
+  const { daoid } = useParams();
+  const activeDao = useTypedSelector(selectActiveDao);
+
   console.log(formData);
   useEffect(() => {
     const defaultOptions: any[] = [];
@@ -37,7 +43,7 @@ const SelectRole: React.FC<SelectRoleProps> = ({ roles, setFormData, id, formDat
     });
     setDefaultOptions(defaultOptions);
     setLoad(true);
-  }, [formData, id, list]);
+  }, [formData, id, list, daoid, activeDao]);
 
   const searchDelay = useDelayedSearch((value: string) => {
     const search = value.toLowerCase().trim();

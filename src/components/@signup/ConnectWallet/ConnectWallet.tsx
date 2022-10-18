@@ -6,7 +6,12 @@ import { Siwe } from '@samudai_xyz/web3-sdk';
 import axios from 'axios';
 import { ethers } from 'ethers';
 import Web3Modal from 'web3modal';
-import { changeAccount, changeJwt, changeProvider } from 'store/features/common/slice';
+import {
+  changeAccount,
+  changeJwt,
+  changeProvider,
+  changeUrl,
+} from 'store/features/common/slice';
 import { useLoginMutation } from 'store/services/Login/login';
 import { useTypedDispatch } from 'hooks/useStore';
 import { ceramicInit } from 'utils/ceramic/ceramic';
@@ -74,6 +79,7 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal }) => {
                 );
                 dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
                 localStorage.setItem('jwt', `${res?.data?.jwt}`);
+                dispatch(changeUrl({ url: '/dashboard/1' }));
                 navigate('/dashboard/1');
                 console.log('member exists', res?.data?.member?.member_id);
               }

@@ -1,8 +1,11 @@
 import React, { useEffect } from 'react';
 import { changeJwt } from 'store/features/common/slice';
+import { changeDiscordLoader } from 'store/features/common/slice';
 import store from 'store/store';
+import { useTypedDispatch } from 'hooks/useStore';
 
 function BotsTemp() {
+  const dispatch = useTypedDispatch();
   useEffect(() => {
     const localData = localStorage.getItem('signUp');
     let storedData = JSON.parse(localData!);

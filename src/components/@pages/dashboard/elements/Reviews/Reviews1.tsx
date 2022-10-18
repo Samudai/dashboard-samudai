@@ -16,6 +16,7 @@ import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
 import Rating from 'ui/Rating/Rating';
 import FavoriteIcon from 'ui/SVG/FavoriteIcon';
+import { getMemberId } from 'utils/utils';
 import ReviewPreview from './ReviewPreview';
 import ReviewsItem from './ReviewsItem';
 import ReviewsSkeleton from './ReviewsSkeleton';
@@ -38,7 +39,7 @@ const Reviews1: React.FC<ReviewsProps> = ({ className }) => {
 
   const fetchData = () => {
     setLoading(true);
-    getReview(activeDAO)
+    getReview(getMemberId())
       .unwrap()
       .then((res) => {
         console.log(res.data);
@@ -55,7 +56,7 @@ const Reviews1: React.FC<ReviewsProps> = ({ className }) => {
 
   useEffect(() => {
     fetchData();
-  }, [activeDAO]);
+  }, []);
 
   return (
     <Block className={clsx(styles.root, className)}>

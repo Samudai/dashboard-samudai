@@ -115,7 +115,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
       }));
     };
     fun();
-  }, [daoid]);
+  }, [daoid, activeDao]);
 
   console.log(formData);
 
