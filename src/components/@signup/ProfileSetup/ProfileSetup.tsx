@@ -19,13 +19,14 @@ import { ProfileSetupProps } from '../types';
 import { SetupBiography, SetupImgName, SetupSkills, SetupSocials } from './steps';
 import './ProfileSetup.scss';
 
-const step_titles2 = ['Your Departments', 'Your Departments'];
 const step_titles1 = ['Profile Set-up', 'Add Portfolio Links'];
+const step_titles2 = ['Your Departments', 'Your Departments'];
 
 const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModal }) => {
   const dispatch = useTypedDispatch();
   const navigate = useNavigate();
   const [step, setStep] = useState<number>(1);
+  const [enableNext, setEnableNext] = useState<boolean>(false);
   const [openOpensea, setOpenOpensea] = useState<boolean>(false);
   const [onboardingUpdate] = useOnboardingUpdateMutation();
   const [adminOboarded] = useOnboardingUpdateAdminMutation();
@@ -43,83 +44,11 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
   };
 
   const onChangeStep = () => {
-    // if (account_type === 'admin') {
-    //   setState({ ...state, account_type: 'admin' });
-    //   const localData = localStorage.getItem('signUp');
-    //   const parsedData = JSON.parse(localData!);
-    //   const member_id = parsedData.member_id;
-    //   const account_type = parsedData.account_type;
-    //   const discord = parsedData.discord;
-    //   const twitterSocial = !!state.twitter
-    //     ? {
-    //         member_id: member_id,
-    //         type: 'twitter',
-    //         url: state.twitter,
-    //       }
-    //     : null;
-    //   const dribbleSocial = !!state.dribbble
-    //     ? {
-    //         member_id: member_id,
-    //         type: 'dribbble',
-    //         url: state.dribbble,
-    //       }
-    //     : null;
-    //   const behanceSocial = !!state.behance
-    //     ? {
-    //         member_id: member_id,
-    //         type: 'behance',
-    //         url: state.behance,
-    //       }
-    //     : null;
-    //   const mirrorSocial = !!state.mirror
-    //     ? {
-    //         member_id: member_id,
-    //         type: 'mirror',
-    //         url: state.mirror,
-    //       }
-    //     : null;
-    //   const payload = {
-    //     member: {
-    //       member_id: member_id,
-    //       username: state.nickname || discord.username,
-    //       did: 'User did',
-    //       open_for_opportunity: true,
-    //       captain: false,
-    //       profile_picture: profile_picture,
-    //       name: discord.username,
-    //       email: discord.email,
-    //       about: '',
-    //       skills: [],
-    //     },
-    //     socials: [
-    //       !!twitterSocial ? twitterSocial : null,
-    //       !!dribbleSocial ? dribbleSocial : null,
-    //       !!behanceSocial ? behanceSocial : null,
-    //       !!mirrorSocial ? mirrorSocial : null,
-    //     ].filter((social) => !!social),
-    //     onBoarding: {
-    //       member_id: member_id,
-    //       admin: account_type === 'admin',
-    //       contributor: account_type === 'contributor',
-    //       type_of_work: [],
-    //     },
-    //   } as unknown as onboardingUpdateRequest;
-    //   onboardingUpdate(payload)
-    //     .unwrap()
-    //     .then((res) => {
-    //       console.log(res);
-    //       onNextModal?.();
-    //     })
-    //     .catch((err) => {
-    //       navigate('/signup');
-    //       console.log(err);
-    //     });
-    // } else
     if (step >= step_titles1.length) {
       const localData = localStorage.getItem('signUp');
       const parsedData = JSON.parse(localData!);
       const member_id = parsedData.member_id;
-      const account_type = state.account_type;
+      const account_type = localStorage.getItem('account_type');
       const discord = parsedData.discord;
       const twitterSocial = !!state.twitter
         ? {
@@ -154,14 +83,13 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
       const payload = {
         member: {
           member_id: member_id,
-          username: state.nickname.trim().toLowerCase() || discord.username,
+          username: state.nickname.trim().toLowerCase() || discord?.username || '',
           did: did!,
           open_for_opportunity: true,
           captain: false,
           profile_picture: profile_picture,
-
-          name: discord.username,
-          email: discord.email,
+          name: discord?.username || '',
+          email: discord?.email || '',
           about: '',
           skills: [],
         },
@@ -252,6 +180,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
     const account_type = parsedData.account_type;
     if (account_type === 'admin') onChangeStep();
   }, []);
+
   return (
     <Modal className="profile-setup">
       <header className="profile-setup__header">
@@ -267,6 +196,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
           onOpenOpensea={() => setOpenOpensea(true)}
           state={state}
           setState={setState}
+          setEnableNext={setEnableNext}
         />
       )}
       {/* {step === 2 && <SetupBiography state={state} setState={setState} />} */}
@@ -278,7 +208,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
       )}
       <div className="modal-controls profile-setup__controls">
         {/* <ControlButton title="Skip" onClick={onChangeStep} variant="outline" /> */}
-        <ControlButton title="Next" onClick={onChangeStep} />
+        <ControlButton title="Next" onClick={onChangeStep} disabled={!enableNext} />
       </div>
       <SetupOpensea
         active={openOpensea}

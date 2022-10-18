@@ -95,7 +95,7 @@ const ConnectWalletComp: React.FC = () => {
             return res;
           })
           .then((res: any) => {
-            if (!res?.data?.member?.discord) {
+            if (!res?.data?.isOnboarded) {
               console.log(res);
               // localStorage.clear()
               navigate('/signup');

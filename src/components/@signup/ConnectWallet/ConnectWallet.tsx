@@ -14,12 +14,16 @@ import {
 } from 'store/features/common/slice';
 import { useLoginMutation } from 'store/services/Login/login';
 import { useTypedDispatch } from 'hooks/useStore';
+import { SignUpModals, SignUpState } from 'pages/sign-up/types';
 import { ceramicInit } from 'utils/ceramic/ceramic';
 import { ConnectList, ControlButton, ModalTitle } from '../elements';
 import { ConnectWalletProps } from '../types';
 import './ConnectWallet.scss';
 
-const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal }) => {
+const ConnectWallet: React.FC<ConnectWalletProps> = ({
+  onNextModal,
+  onNextModalSkip,
+}) => {
   const dispatch = useTypedDispatch();
   // const [domain, setDomain] = useState<string>(window.location.host);
   // const [cookies, setCookie] = useCookies(['walletSignature']);
@@ -56,19 +60,35 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal }) => {
           })
             .unwrap()
             .then((res) => {
-              if (!res?.data?.member?.discord) {
+              if (!res?.data?.isOnboarded) {
                 // navigate('/dashboard');
-                localStorage.setItem(
-                  'signUp',
-                  JSON.stringify({
-                    walletAddress: accounts,
-                    member_id: res?.data?.member?.member_id || 'test',
-                  })
-                );
+
                 dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
                 localStorage.setItem('jwt', `${res?.data?.jwt}`);
                 console.log('member does not exist', res?.data?.member?.member_id);
-                onNextModal?.();
+                if (res?.data?.goTo?.step === 2) {
+                  localStorage.setItem(
+                    'signUp',
+                    JSON.stringify({
+                      walletAddress: accounts,
+                      member_id: res?.data?.member?.member_id || 'test',
+                    })
+                  );
+                  onNextModal?.();
+                } else if (res?.data?.goTo?.step! > 2) {
+                  const step = res?.data?.goTo?.step;
+                  localStorage.setItem(
+                    'signUp',
+                    JSON.stringify({
+                      walletAddress: accounts,
+                      member_id: res?.data?.member?.member_id || 'test',
+                      account_type: 'contributor',
+                    })
+                  );
+                  step === 3 && onNextModalSkip?.(SignUpModals.ConnectApps);
+                  step === 4 && onNextModalSkip?.(SignUpModals.ProfileSetup);
+                  step === 5 && onNextModalSkip?.(SignUpModals.ProfileSetup);
+                }
               } else {
                 localStorage.setItem(
                   'signUp',

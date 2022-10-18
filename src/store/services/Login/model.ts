@@ -10,6 +10,11 @@ export interface LoginRequest {
 
 export interface LoginResponse {
   data?: {
+    isOnboarded: boolean;
+    goTo?: {
+      step: number;
+      name: string;
+    };
     member: MemberResponse;
     jwt: string;
   };
@@ -107,7 +112,7 @@ export interface departmentRequest {
 
 export interface typeOfMemberReq {
   memberId: string;
-  stepId: 'TYPE_OF_MEMBER';
+  stepId: 'type_of_member';
   value: {
     user: 'admin' | 'contributor';
   };

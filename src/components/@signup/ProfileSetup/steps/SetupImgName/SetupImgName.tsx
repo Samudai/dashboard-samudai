@@ -15,12 +15,14 @@ import './SetupImgName.scss';
 
 type SetupImgNameProps = BasicStepProps & {
   onOpenOpensea: () => void;
+  setEnableNext: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
 const SetupImgName: React.FC<SetupImgNameProps> = ({
   state,
   setState,
   onOpenOpensea,
+  setEnableNext,
 }) => {
   const dispatch = useTypedDispatch();
   const [checkUserName] = useLazyCheckUserNameQuery();
@@ -57,8 +59,13 @@ const SetupImgName: React.FC<SetupImgNameProps> = ({
     checkUserName(value.trim().toLowerCase())
       .unwrap()
       .then((res) => {
-        if (!res.data?.exist) setIsValid(true);
-        else setIsValid(false);
+        if (!res.data?.exist) {
+          setIsValid(true);
+          setEnableNext(true);
+        } else {
+          setIsValid(false);
+          setEnableNext(false);
+        }
       });
   };
 
@@ -89,21 +96,20 @@ const SetupImgName: React.FC<SetupImgNameProps> = ({
           </label>
         </button>
         <p className="setup-img__upload-or">or</p>
-        {state.account_type === 'contributor' && (
-          <button className="setup-img__upload-input" onClick={onOpenOpensea}>
-            <div className="setup-img__upload-block">
-              <div
-                className={clsx('setup-img__upload-img', {
-                  active: typeof state.img === 'string',
-                })}
-              >
-                <GalleryIcon />
-                {typeof state.img === 'string' && <img src={state.img} alt="img" />}
-              </div>
-              <p className="setup-img__upload-text">Use NFT</p>
+
+        <button className="setup-img__upload-input" onClick={onOpenOpensea}>
+          <div className="setup-img__upload-block">
+            <div
+              className={clsx('setup-img__upload-img', {
+                active: typeof state.img === 'string',
+              })}
+            >
+              <GalleryIcon />
+              {typeof state.img === 'string' && <img src={state.img} alt="img" />}
             </div>
-          </button>
-        )}
+            <p className="setup-img__upload-text">Use NFT</p>
+          </div>
+        </button>
       </div>
       <h4 className="setup-img__title profile-setup__title">Add Alias</h4>
       <Input

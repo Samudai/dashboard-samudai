@@ -11,7 +11,7 @@ const Complete: React.FC<CompleteProps> = ({ state }) => {
   const navigate = useNavigate();
 
   const onClickControl = () => {
-    if (state.account_type === 'admin') navigate('/dashboard/1');
+    if (localStorage.getItem('account_type') === 'admin') navigate('/dashboard/1');
     else navigate(`/${getMemberId()}/profile`);
   };
 

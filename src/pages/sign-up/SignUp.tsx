@@ -4,10 +4,15 @@ import { CSSTransition, SwitchTransition } from 'react-transition-group';
 import { toggleSidebar } from 'store/features/app/slice';
 import useLogin from 'hooks/useLogin';
 import { useTypedDispatch } from 'hooks/useStore';
-import { Complete, ConnectApps, ConnectWallet, ProfileSetup, StartAs } from 'components/@signup';
+import {
+  Complete,
+  ConnectApps,
+  ConnectWallet,
+  ProfileSetup,
+  StartAs,
+} from 'components/@signup';
 import 'styles/pages/sign-up.scss';
 import { SignUpModals, SignUpState } from './types';
-
 
 require('dotenv').config();
 
@@ -115,7 +120,10 @@ const SignUp: React.FC = () => {
           <div className="sign-up__modal">
             {getActiveModal(
               SignUpModals.ConnectWallet,
-              <ConnectWallet onNextModal={() => onNextModal(SignUpModals.StartAs)} />
+              <ConnectWallet
+                onNextModal={() => onNextModal(SignUpModals.StartAs)}
+                onNextModalSkip={onNextModal}
+              />
             )}
             {getActiveModal(
               SignUpModals.StartAs,

@@ -4,12 +4,7 @@ import Discord from '../icons/Discord';
 import Github from '../icons/Github';
 import Notion from '../icons/Notion';
 import styles from 'root/components/@popups/ProjectCreate/ProjectCreate.module.scss';
-import {
-  changeDiscordLoader,
-  changeSnapshot,
-  selectDiscordLoader,
-  selectSnapshot,
-} from 'store/features/common/slice';
+import { changeSnapshot, selectSnapshot } from 'store/features/common/slice';
 import {
   useLazyGetLatestDaoForMemberQuery,
   useSnapshotAuthMutation,
@@ -42,7 +37,6 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
   const [daoId, setDaoId] = useState<string>('');
   const [snapshotAuth] = useSnapshotAuthMutation();
   const snapshotBool = useTypedSelector(selectSnapshot);
-  const discordLoader = useTypedSelector(selectDiscordLoader);
 
   const handleBot = () => {
     daoData(memberId)
@@ -220,7 +214,6 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
               window.open(discordBot(host), '_blank');
               setSkip(false);
               setTimeout(() => {
-                dispatch(changeDiscordLoader({ discordLoader: true }));
                 handleBot();
               }, 20000);
             }}
