@@ -10,7 +10,7 @@ const SetupSkillsSelected: React.FC<SetupSkillsSelectedType> = ({
   onRemoveSkill,
 }) => {
   return (
-    <div className="setup-skills__skills-selected" style={{ border: '2px solid orange' }}>
+    <div className="setup-skills__skills-selected">
       <ul className="setup-skills__skills-list">
         {skills.map((skill) => (
           <UserSkill

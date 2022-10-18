@@ -13,12 +13,13 @@ import {
 import { onboardingUpdateRequest } from 'store/services/Login/model';
 import { useTypedDispatch } from 'hooks/useStore';
 import { useTypedSelector } from 'hooks/useStore';
+import { toast } from 'utils/toast';
 import { ControlButton, ModalTitle } from '../elements';
 import { ProfileSetupProps } from '../types';
 import { SetupBiography, SetupImgName, SetupSkills, SetupSocials } from './steps';
 import './ProfileSetup.scss';
 
-const step_titles2 = ['Profile Set-up', 'Your Departments'];
+const step_titles2 = ['Your Departments', 'Your Departments'];
 const step_titles1 = ['Profile Set-up', 'Add Portfolio Links'];
 
 const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModal }) => {
@@ -153,7 +154,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
       const payload = {
         member: {
           member_id: member_id,
-          username: state.nickname || discord.username,
+          username: state.nickname.trim().toLowerCase() || discord.username,
           did: did!,
           open_for_opportunity: true,
           captain: false,
@@ -185,41 +186,60 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
           .unwrap()
           .then((res) => {
             console.log(res);
+            onboardingUpdate(payload)
+              .unwrap()
+              .then((res) => {
+                try {
+                  if (account_type === 'admin') {
+                    adminOboarded({
+                      daoId: localStorage.getItem('daoId') || '',
+                      onboarding: true,
+                      member_id: member_id,
+                      updated_by: member_id,
+                    }).then(() => {
+                      onNextModal?.();
+                    });
+                  }
+                } catch (err) {
+                  toast('Failure', 5000, 'Please Try Again', '')();
+                  console.log(err);
+                }
+              })
+              .catch((err) => {
+                toast('Failure', 5000, 'Please Try Again', '')();
+                console.log(err);
+                return;
+              });
           })
           .catch((err) => {
             console.log(err);
+            toast('Failure', 5000, 'Please Try Again', '')();
+            return;
+          });
+      } else {
+        onboardingUpdate(payload)
+          .unwrap()
+          .then((res) => {
+            console.log(res);
+            onNextModal?.();
+          })
+          .catch((err) => {
+            toast('Failure', 5000, 'Please Try Again', '')();
+            console.log(err);
+            return;
           });
       }
-      onboardingUpdate(payload)
-        .unwrap()
-        .then((res) => {
-          console.log(res);
-          onNextModal?.();
-        })
-        .catch((err) => {
-          navigate('/signup');
-          console.log(err);
-        })
-        .then(() => {
-          try {
-            if (account_type === 'admin') {
-              adminOboarded({
-                daoId: localStorage.getItem('daoId') || '',
-                onboarding: true,
-                member_id: member_id,
-                updated_by: member_id,
-              });
-            }
-          } catch (err) {
-            console.log(err);
-          }
-        });
     } else {
       if (account_type !== 'admin') {
-        checkUserName(state.nickname)
+        checkUserName(state.nickname.toLowerCase().trim())
           .unwrap()
           .then((res) => {
             if (!res.data?.exist) setStep(step + 1);
+          })
+          .catch((err) => {
+            toast('Failure', 5000, 'Please Try Again', '')();
+            console.log(err);
+            return;
           });
       } else {
         setStep(step + 1);

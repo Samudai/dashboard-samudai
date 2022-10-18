@@ -20,4 +20,10 @@ export const settingRoutes: IRoute[] = [
     sidebar: true,
     access: [],
   },
+  {
+    path: '/:daoid/settings/departments',
+    component: React.lazy(() => import('pages/settings/departments')),
+    sidebar: true,
+    access: [],
+  },
 ];

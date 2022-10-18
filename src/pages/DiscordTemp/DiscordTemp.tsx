@@ -7,6 +7,7 @@ import { discordRequest } from 'store/services/Login/model';
 function DiscordTemp() {
   const [discordUpdate] = useDiscordMutation();
   const navigate = useNavigate();
+  const jwt = localStorage.getItem('jwt');
   useEffect(() => {
     const fragment = new URLSearchParams(window.location.hash.slice(1));
     const [accessToken, tokenType] = [
@@ -42,6 +43,7 @@ function DiscordTemp() {
               localStorage.setItem('discordId', 'true');
               localStorage.setItem('discord', 'true');
               localStorage.setItem('signUp', JSON.stringify(storedData));
+              localStorage.setItem('jwt', jwt!);
               window.opener = null;
               window.open('', '_self');
               window.close();
@@ -49,6 +51,10 @@ function DiscordTemp() {
         })
         .catch((err) => {
           console.error(err);
+          localStorage.setItem('jwt', jwt!);
+          window.opener = null;
+          window.open('', '_self');
+          window.close();
         });
     }
   }, []);

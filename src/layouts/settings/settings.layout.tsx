@@ -16,6 +16,7 @@ const SettingsLayout: React.FC<SettingsLayoutProps> = ({ children, className }) 
     'Token Gating': '/' + daoid + '/settings/token-gating',
     Payments: '/' + daoid + '/payments/',
     Integrations: '/' + daoid + '/settings/integrations',
+    Departments: '/' + daoid + '/settings/departments',
   };
   return (
     <div className={clsx(styles.root, className)}>

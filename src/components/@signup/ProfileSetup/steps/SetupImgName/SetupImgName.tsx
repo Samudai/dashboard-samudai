@@ -10,6 +10,7 @@ import { uploadProfilePicRequest } from 'store/services/Login/model';
 import { useTypedDispatch } from 'hooks/useStore';
 import Input from 'ui/@form/Input/Input';
 import GalleryIcon from 'ui/SVG/GalleryIcon';
+import { toast } from 'utils/toast';
 import './SetupImgName.scss';
 
 type SetupImgNameProps = BasicStepProps & {
@@ -27,7 +28,10 @@ const SetupImgName: React.FC<SetupImgNameProps> = ({
   const [isValid, setIsValid] = useState<boolean>(false);
   const onChangeImageInput = (e: React.ChangeEvent<HTMLInputElement>) => {
     const img = e.target.files && e.target.files[0];
-    if (img!.size > 1000000) return;
+    if (img!.size > 1000000) {
+      toast('Failure', 5000, 'Please Select an Image less than 1MB', '')();
+      return;
+    }
     setState((prev) => ({ ...prev, img }));
     const localData = localStorage.getItem('signUp');
     const member_id =
@@ -49,7 +53,7 @@ const SetupImgName: React.FC<SetupImgNameProps> = ({
   };
 
   const onChangeName: ChangeNameType = ({ target: { value } }) => {
-    checkUserName(value)
+    checkUserName(value.trim().toLowerCase())
       .unwrap()
       .then((res) => {
         if (!res.data?.exist) setIsValid(true);

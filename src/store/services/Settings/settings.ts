@@ -1,9 +1,11 @@
 import store from '../../store';
+import { departmentRequest } from '../Login/model';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import {
   createAccessRequest,
   getAccessResponse,
   getConnectionResponse,
+  getDepartmentsRes,
   getRolesResponse,
   getTokenTesponse,
 } from './model';
@@ -25,6 +27,16 @@ export const settingsApi = createApi({
   }),
   tagTypes: ['roles', 'access', 'connection'],
   endpoints: (builder) => ({
+    getDepartments: builder.query<getDepartmentsRes, string>({
+      query: (id) => `api/dao/department/get/${id}`,
+    }),
+    createDepartment: builder.mutation<any, departmentRequest>({
+      query: (body) => ({
+        url: `/api/dao/department/create`,
+        method: 'POST',
+        body,
+      }),
+    }),
     getRoles: builder.query<getRolesResponse, string>({
       query: (id) => `api/dao/role/get/${id}`,
     }),
@@ -99,4 +111,6 @@ export const {
   useDeleteGcalMutation,
   useLazyGetTokenGatingQuery,
   useDeleteTokenMutation,
+  useLazyGetDepartmentsQuery,
+  useCreateDepartmentMutation,
 } = settingsApi;
