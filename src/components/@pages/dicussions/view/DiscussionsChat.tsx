@@ -45,7 +45,7 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
     if (list) {
       list.scrollTop = list.scrollHeight;
     }
-  }, [items.length]);
+  }, [message]);
 
   const fetch = useCallback(async () => {
     fetchMessages(id!)

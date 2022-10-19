@@ -9,6 +9,11 @@
     position: relative;
   }
 }
+.meeting-calendar__cell.--today {
+  .meeting-calendar__cell-content {
+    background: $clr-orange;
+  }
+}
 .meeting-calendar__cell-wrapper {
   width: 100%;
   padding: 2.5px;

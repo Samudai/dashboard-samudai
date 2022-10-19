@@ -6,35 +6,28 @@ import VideoIcon from 'ui/SVG/VideoIcon';
 import styles from '../styles/Tooltip.module.scss';
 
 interface TooltipProps {
-  active?: boolean;
-  data: Dayjs | null;
+  position: { x: number, y: number };
+  active: boolean;
+  data: any;
 }
 
-const Tooltip: React.FC<TooltipProps> = ({ active, data }) => {
+const Tooltip: React.FC<TooltipProps> = ({ position, data, active }) => {
   const ref = useRef<HTMLDivElement>(null);
 
-  const mouseMove = (e: MouseEvent) => {
+  useEffect(() => {
     const element = ref.current;
 
-    if (element) {
+    if(element) {
       const coords = element.getBoundingClientRect();
-
-      let top = e.clientY - coords.height / 2;
-      let left = e.clientX + 30;
+      const offsetTop = coords.height / 2;
+      const offsetLeft = 30;
 
       Object.assign(element.style, {
-        top: top + 'px',
-        left: left + 'px',
-      });
+        top: position.y - offsetTop + 'px',
+        left: position.x + offsetLeft + 'px'
+      })
     }
-  };
-
-  useEffect(() => {
-    window.addEventListener('mousemove', mouseMove);
-    return () => {
-      window.removeEventListener('mousemove', mouseMove);
-    };
-  });
+  }, [position]);
 
   return (
     <CSSTransition
