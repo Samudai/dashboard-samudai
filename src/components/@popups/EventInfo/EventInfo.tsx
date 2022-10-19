@@ -1,7 +1,7 @@
 import Popup from '../components/Popup/Popup';
 import PopupBox from '../components/PopupBox/PopupBox';
 import dayjs from 'dayjs';
-import { IEvent } from 'utils/types/Event';
+import { DiscordEvent } from 'store/services/Dashboard/model';
 import { ModalTitle } from 'components/@signup/elements';
 import CalendarIcon from 'ui/SVG/CalendarIcon';
 import CameraIcon from 'ui/SVG/CameraIcon';
@@ -10,23 +10,30 @@ import LinkIcon from 'ui/SVG/LinkIcon';
 import LocationIcon from 'ui/SVG/LocationIcon';
 import NoteIcon from 'ui/SVG/NoteIcon';
 import ProfileUsersIcon from 'ui/SVG/ProfileUsersIcon';
+import { IEvent } from 'utils/types/Event';
 import { PopupShowProps } from '../types';
 import './EventInfo.scss';
 
 interface EventInfoProps extends PopupShowProps {
-  event: IEvent;
+  event: DiscordEvent;
 }
 
 const EventInfo: React.FC<EventInfoProps> = ({ active, onClose, event }) => {
-  const diff = +event.time_to.split(':')[0] - +event.time_from.split(':')[0];
+  const date1 = dayjs(event.scheduled_end_timestamp);
+  const date2 = dayjs(event.scheduled_end_timestamp);
 
+  const diff =
+    +event.scheduled_end_timestamp.split(':')[0] -
+    +event.scheduled_end_timestamp.split(':')[0];
+  const httpRegex =
+    /^https?:\/\/(?:www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b(?:[-a-zA-Z0-9()@:%_\+.~#?&\/=]*)$/;
   return (
     <PopupBox className="event-info" active={active} onClose={onClose}>
       <Popup className="event-info__popup">
         <ModalTitle
           className="event-info__title"
           icon="/img/icons/wall-clock.png"
-          title={event.title}
+          title={event.name}
         />
         <ul className="event-info__list">
           <li className="event-info__item">
@@ -34,28 +41,35 @@ const EventInfo: React.FC<EventInfoProps> = ({ active, onClose, event }) => {
               <LocationIcon />
             </div>
             <div className="event-info__value">
-              <p className="event-info__text">{event.location}</p>
+              <p className="event-info__text">{event?.entity_metadata?.location || ''}</p>
             </div>
           </li>
 
-          <li className="event-info__item">
-            <div className="event-info__icon">
-              <CameraIcon />
-            </div>
-            <div className="event-info__value">
-              <a
-                href={event.link}
-                target="_blank"
-                className="event-info__link"
-                rel="noreferrer"
-              >
-                <p>
-                  Join <span>{event.location}</span>
-                </p>
-                <LinkIcon />
-              </a>
-            </div>
-          </li>
+          {!!event?.entity_metadata?.location && (
+            <li className="event-info__item">
+              <div className="event-info__icon">
+                <CameraIcon />
+              </div>
+              <div className="event-info__value">
+                <a
+                  href={
+                    !!event?.entity_metadata?.location &&
+                    httpRegex.test(event?.entity_metadata?.location)
+                      ? event?.entity_metadata?.location
+                      : '#'
+                  }
+                  target="_blank"
+                  className="event-info__link"
+                  rel="noreferrer"
+                >
+                  <p>
+                    Join <span>{event?.entity_metadata?.location}</span>
+                  </p>
+                  <LinkIcon />
+                </a>
+              </div>
+            </li>
+          )}
 
           <li className="event-info__item">
             <div className="event-info__icon">
@@ -63,7 +77,7 @@ const EventInfo: React.FC<EventInfoProps> = ({ active, onClose, event }) => {
             </div>
             <div className="event-info__value">
               <p className="event-info__text">
-                {dayjs(event.date).format('ddd, MM, YYYY')}
+                {dayjs(event.scheduled_start_timestamp).format('ddd, MM, YYYY')}
               </p>
             </div>
           </li>
@@ -74,18 +88,23 @@ const EventInfo: React.FC<EventInfoProps> = ({ active, onClose, event }) => {
             </div>
             <div className="event-info__value">
               <p className="event-info__text">
-                {event.time_from} - {event.time_to} AM ({diff} hours)
+                {dayjs(event.scheduled_start_timestamp).format('hh.mm')}{' '}
+                {dayjs(event.scheduled_start_timestamp).format('a')}
+                {` - `}
+                {dayjs(event.scheduled_end_timestamp).format('hh.mm')}{' '}
+                {dayjs(event.scheduled_end_timestamp).format('a')}
+                {/* {dayjs(event.scheduled_end_timestamp).format('a')} ({hours} hours) */}
               </p>
             </div>
           </li>
 
-          <li className="event-info__item --members">
+          {/* <li className="event-info__item --members">
             <div className="event-info__icon">
               <ProfileUsersIcon />
             </div>
             <div className="event-info__value">
               <ul className="event-info__members">
-                {event.members.map((member) => (
+                {event?.users?.map((member) => (
                   <li className="event-info__members-item" key={member.id}>
                     <div className="event-info__members-img">
                       <img src={member.avatar} alt="avatar" />
@@ -95,7 +114,7 @@ const EventInfo: React.FC<EventInfoProps> = ({ active, onClose, event }) => {
                 ))}
               </ul>
             </div>
-          </li>
+          </li> */}
 
           <li className="event-info__item --description">
             <div className="event-info__icon">

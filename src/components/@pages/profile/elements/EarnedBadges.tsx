@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import axios from 'axios';
 import { selectProvider, selectStreamId } from 'store/features/common/slice';
 import { useTypedSelector } from 'hooks/useStore';
@@ -11,6 +12,7 @@ import '../styles/EarnedBadges.scss';
 const EarnedBadges: React.FC = () => {
   const [data, setData] = useState<any[]>([]);
   const streamId = useTypedSelector(selectStreamId);
+  const { memberid } = useParams();
   const providerEth = useTypedSelector(selectProvider);
   const fetchBadges = async () => {
     const { data } = await axios.get<any[]>('/mockup/earned-badges.json');
@@ -20,10 +22,7 @@ const EarnedBadges: React.FC = () => {
   useEffect(() => {
     const fun = async () => {
       try {
-        const signer = providerEth?.getSigner();
-        const ceramic = await ceramicInit(signer!);
-        const res = await getVerifiableCredentials(ceramic!, streamId);
-        console.log(res);
+        const res = await getVerifiableCredentials(memberid!);
         setData(
           (res || []).map((val: { issuanceDate: any; badges: { badgePhoto: any } }) => {
             return {
@@ -33,6 +32,7 @@ const EarnedBadges: React.FC = () => {
           })
         );
         toast('Success', 5000, 'Successfully fetched earned badges', '')();
+        // setData([]);
       } catch (err: any) {
         toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
       }

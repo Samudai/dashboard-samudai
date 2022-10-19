@@ -62,3 +62,16 @@ export interface getTokenTesponse {
     }[];
   } | null;
 }
+
+export interface getDepartmentsRes {
+  message: string;
+  error: any;
+  data: department[];
+}
+
+export interface department {
+  department_id: string;
+  dao_id: string;
+  name: string;
+  created_at: string;
+}

@@ -53,6 +53,22 @@ const SelectMembers: React.FC<SelectMembersProps> = () => {
             ...selectStyles.input?.(base, state),
             color: colors.white,
           }),
+          multiValue: (base) => ({
+            ...base,
+            alignItems: 'center',
+            background: colors.black,
+            borderRadius: 15,
+            paddingRight: 10
+          }),
+          multiValueRemove: (base) => ({
+            background: "transparent",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            "svg": {
+              fill: colors.blackMain
+            }
+          })
         }}
         formatOptionLabel={(user: IMember) => (
           <div className={styles.content}>

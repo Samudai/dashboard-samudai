@@ -6,7 +6,11 @@ import {
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { Project } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import store from 'store/store';
-import { getClanByMemberIdRequest, getMemberByIdResponse } from './model';
+import {
+  createConnectionReq,
+  getClanByMemberIdRequest,
+  getMemberByIdResponse,
+} from './model';
 
 require('dotenv').config();
 
@@ -55,6 +59,13 @@ export const userProfileApi = createApi({
         body,
       }),
     }),
+    createConnection: builder.mutation<any, createConnectionReq>({
+      query: (body) => ({
+        url: `/api/member/connection/create`,
+        method: 'POST',
+        body,
+      }),
+    }),
   }),
 });
 
@@ -62,4 +73,5 @@ export const {
   useGetMemberByIdMutation,
   useAddProjectsByMemberMutation,
   useGetProjectByMemberIdMutation,
+  useCreateConnectionMutation,
 } = userProfileApi;

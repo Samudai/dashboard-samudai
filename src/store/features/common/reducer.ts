@@ -134,6 +134,15 @@ const reducers = {
   ) => {
     state.socket = payload.socket;
   },
+  changeUrl: (state: CommonSliceState, { payload }: PayloadAction<{ url: string }>) => {
+    state.url = payload.url;
+  },
+  changeDiscordLoader: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ discordLoader: boolean }>
+  ) => {
+    state.discordLoader = payload.discordLoader;
+  },
 };
 
 export default reducers;

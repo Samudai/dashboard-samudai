@@ -41,6 +41,7 @@ const Sidebar: React.FC<SidebarProps> = ({ mini, className, onToggle }) => {
       </header>
       <div className="sidebar__search">
         <SidebarSearch
+          active={!!mini}
           placeholder="Keyword"
           name="search"
           value={searchValue}

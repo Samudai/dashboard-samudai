@@ -45,7 +45,7 @@ const ExpectedEvents: React.FC = () => {
           loading={loading}
           skeleton={<ExpectedEventsSkeleton />}
         >
-          {data?.slice(0, 5).map((item) => (
+          {data?.slice(0, 3).map((item) => (
             <ExpectedEventsItem {...item} key={item.id} />
           ))}
         </Skeleton>

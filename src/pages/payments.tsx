@@ -48,7 +48,7 @@ const Payments: React.FC = (props) => {
     dispatch(addWallet(wallets));
     dispatch(addProvider(providers));
     dispatch(addChainList(chainList?.data || []));
-  }, [data, dispatch, isSuccess, chainList]);
+  }, [data, dispatch, isSuccess, chainList, daoid]);
 
   useEffect(() => {
     refetch();

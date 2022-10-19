@@ -10,16 +10,19 @@ import { uploadProfilePicRequest } from 'store/services/Login/model';
 import { useTypedDispatch } from 'hooks/useStore';
 import Input from 'ui/@form/Input/Input';
 import GalleryIcon from 'ui/SVG/GalleryIcon';
+import { toast } from 'utils/toast';
 import './SetupImgName.scss';
 
 type SetupImgNameProps = BasicStepProps & {
   onOpenOpensea: () => void;
+  setEnableNext: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
 const SetupImgName: React.FC<SetupImgNameProps> = ({
   state,
   setState,
   onOpenOpensea,
+  setEnableNext,
 }) => {
   const dispatch = useTypedDispatch();
   const [checkUserName] = useLazyCheckUserNameQuery();
@@ -27,7 +30,10 @@ const SetupImgName: React.FC<SetupImgNameProps> = ({
   const [isValid, setIsValid] = useState<boolean>(false);
   const onChangeImageInput = (e: React.ChangeEvent<HTMLInputElement>) => {
     const img = e.target.files && e.target.files[0];
-    if (img!.size > 1000000) return;
+    if (img!.size > 1000000) {
+      toast('Failure', 5000, 'Please Select an Image less than 1MB', '')();
+      return;
+    }
     setState((prev) => ({ ...prev, img }));
     const localData = localStorage.getItem('signUp');
     const member_id =
@@ -49,12 +55,18 @@ const SetupImgName: React.FC<SetupImgNameProps> = ({
   };
 
   const onChangeName: ChangeNameType = ({ target: { value } }) => {
-    checkUserName(value)
+    setState((prev) => ({ ...prev, nickname: value }));
+    checkUserName(value.trim().toLowerCase())
       .unwrap()
       .then((res) => {
-        if (!res.data?.exist) setIsValid(true);
+        if (!res.data?.exist) {
+          setIsValid(true);
+          setEnableNext(true);
+        } else {
+          setIsValid(false);
+          setEnableNext(false);
+        }
       });
-    isValid && setState((prev) => ({ ...prev, nickname: value }));
   };
 
   return (
@@ -84,21 +96,20 @@ const SetupImgName: React.FC<SetupImgNameProps> = ({
           </label>
         </button>
         <p className="setup-img__upload-or">or</p>
-        {state.account_type === 'contributor' && (
-          <button className="setup-img__upload-input" onClick={onOpenOpensea}>
-            <div className="setup-img__upload-block">
-              <div
-                className={clsx('setup-img__upload-img', {
-                  active: typeof state.img === 'string',
-                })}
-              >
-                <GalleryIcon />
-                {typeof state.img === 'string' && <img src={state.img} alt="img" />}
-              </div>
-              <p className="setup-img__upload-text">Use NFT</p>
+
+        <button className="setup-img__upload-input" onClick={onOpenOpensea}>
+          <div className="setup-img__upload-block">
+            <div
+              className={clsx('setup-img__upload-img', {
+                active: typeof state.img === 'string',
+              })}
+            >
+              <GalleryIcon />
+              {typeof state.img === 'string' && <img src={state.img} alt="img" />}
             </div>
-          </button>
-        )}
+            <p className="setup-img__upload-text">Use NFT</p>
+          </div>
+        </button>
       </div>
       <h4 className="setup-img__title profile-setup__title">Add Alias</h4>
       <Input

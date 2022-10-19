@@ -80,7 +80,7 @@ export const loginApi = createApi({
     }),
     createDepartment: builder.mutation<any, departmentRequest>({
       query: (body) => ({
-        url: `/api/dao/department/create`,
+        url: `/api/dao/department/onboarding/create`,
         method: 'POST',
         body,
       }),

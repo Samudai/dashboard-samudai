@@ -72,13 +72,13 @@ const EventList: React.FC<EventListProps> = ({ events, className }) => {
           </ul>
         </Block.Scrollable>
       </Block>
-      {/* {showEvent && (
+      {showEvent && (
         <EventInfo
           active={eventInfo.active}
           onClose={eventInfo.close}
           event={showEvent}
         />
-      )} */}
+      )}
     </React.Fragment>
   );
 };

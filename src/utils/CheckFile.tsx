@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ceramicInit } from './ceramic/ceramic';
 import connectSocket from './notification/connectSocket';
@@ -11,17 +11,40 @@ import {
   changeActiveDao,
   changeJwt,
   changeProvider,
+  selectUrl,
 } from 'store/features/common/slice';
 import store from 'store/store';
+import { useTypedSelector } from 'hooks/useStore';
 import Loader from 'components/Loader/Loader';
+import checkIfValidUUID from './checkIfValidUUID';
+import { getMemberId } from './utils';
 
 require('dotenv').config();
 
 const ConnectWalletComp: React.FC = () => {
   const web3modal = new Web3Modal({ cacheProvider: true });
+  const loadUrl = useTypedSelector(selectUrl);
   const navigate = useNavigate();
-  let location = useLocation();
-  const url = window.location.href.replace(window.location.origin, '');
+  // const url = window.location.href.replace(window.location.origin, '');
+  const [url, setUrl] = useState(
+    window.location.href.replace(window.location.origin, '')
+  );
+
+  const routesFun = () => {
+    const path = loadUrl!.split('/');
+    if (!!path[1] && checkIfValidUUID(path[1])) {
+      if (!!path[2] && path[2] === 'profile') {
+        navigate(`/${path[1]}/profile`);
+      } else {
+        //  path[1] = activeDAO.id;
+        const newPath = path.join('/');
+        navigate(`${newPath}`);
+      }
+    } else {
+      navigate('/dashboard/1');
+    }
+  };
+
   const connectWallet = async () => {
     try {
       const web3Provider = await web3modal.connect();
@@ -76,7 +99,7 @@ const ConnectWalletComp: React.FC = () => {
             return res;
           })
           .then((res: any) => {
-            if (!res?.data?.member?.discord) {
+            if (!res?.data?.isOnboarded) {
               console.log(res);
               // localStorage.clear()
               navigate('/signup');
@@ -85,9 +108,15 @@ const ConnectWalletComp: React.FC = () => {
               store.dispatch(changeProvider({ provider: provider }));
               store.dispatch(changeAccount({ account: account }));
               console.log(provider);
-              navigate('/dashboard/1');
+              // routesFun();
+              if (!!loadUrl) {
+                loadUrl !== ('/check' || '/' || '/signup')
+                  ? navigate(loadUrl)
+                  : navigate('/dashboard/1');
+              }
+              // !!loadUrl ? loadUrl!=='/check' ? navigate(loadUrl) : navigate('/dashboard/1');
             } else {
-              navigate(url);
+              routesFun();
             }
           })
           .catch((err) => {

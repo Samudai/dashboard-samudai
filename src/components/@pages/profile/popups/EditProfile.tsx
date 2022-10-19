@@ -1,9 +1,14 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import axios from 'axios';
+import { useLazyCheckUserNameQuery } from 'store/services/Login/login';
+import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
 import Popup from 'components/@popups/components/Popup/Popup';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
+import { toast } from 'utils/toast';
 import { ISkill } from 'utils/types/User';
 import { toggleArrayItem } from 'utils/use';
+import { getMemberId } from 'utils/utils';
 import EditProfileSkills from './EditProfileSkills';
 import PorfolioLinks from './PorfolioLinks';
 import ProfilePicture from './ProfilePicture';
@@ -29,6 +34,12 @@ interface FormDataType {
 }
 
 const EditProfile: React.FC<EditProfileProps> = ({ onClose }) => {
+  const [getMemberDetails] = useGetMemberByIdMutation();
+  const [checkUserName] = useLazyCheckUserNameQuery();
+  const [isValid, setIsValid] = useState<boolean>(true);
+  const [defaultUserName, setDefaultUserName] = useState<string>('');
+  const [profilePic, setProfilePic] = useState<null | File>(null);
+
   const [formData, setFormData] = useState<FormDataType>({
     name: '',
     username: '',
@@ -42,9 +53,57 @@ const EditProfile: React.FC<EditProfileProps> = ({ onClose }) => {
     },
   });
 
+  useEffect(() => {
+    const fun = async () => {
+      try {
+        const res = await getMemberDetails({
+          member: { type: 'member_id', value: getMemberId() },
+        }).unwrap();
+        setDefaultUserName(res.data?.member?.username || '');
+        const socials: any = { twitter: '', behance: '', dribbble: '', mirror: '' };
+        const fileName = res.data?.member?.profile_picture?.substring(
+          res.data?.member?.profile_picture.lastIndexOf('/') + 1
+        );
+        if (!!fileName && !!res.data?.member?.profile_picture) {
+          const response = await axios.get(res.data?.member?.profile_picture, {
+            headers: {
+              authorization: `Bearer ${localStorage.getItem('jwt')}`,
+            },
+          });
+          const blob = await response.data.blob();
+          const file = new File([blob], fileName, { type: blob.type });
+          setProfilePic(file);
+        }
+        res.data?.socials?.forEach((val) => (socials[val.type] = val.url));
+        const data: FormDataType = {
+          name: res.data?.member?.name || '',
+          username: res.data?.member?.username || '',
+          skills: [],
+          avatar: !!profilePic ? profilePic : null,
+          links: socials as FormDataLinksType,
+        };
+        setFormData(data);
+        console.log(res);
+      } catch (err: any) {
+        toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+      }
+    };
+    fun();
+  }, []);
+
   const handleChange = (name: keyof Omit<FormDataType, 'links'>) => {
     return (e: React.ChangeEvent<HTMLInputElement>) => {
       setFormData({ ...formData, [name]: e.target.value });
+      if (name === 'username') {
+        checkUserName(e.target.value.trim().toLowerCase())
+          .unwrap()
+          .then((res) => {
+            setFormData({ ...formData, [name]: e.target.value });
+            if (!res.data?.exist) setIsValid(true);
+            else if (defaultUserName === e.target.value) setIsValid(true);
+            else setIsValid(false);
+          });
+      }
     };
   };
 
@@ -59,9 +118,11 @@ const EditProfile: React.FC<EditProfileProps> = ({ onClose }) => {
   };
 
   const handleRemoveSkill = (skill: ISkill) => {
-    setFormData({ ...formData, skills: formData.skills.filter(s => s.id !== skill.id) });
+    setFormData({
+      ...formData,
+      skills: formData.skills.filter((s) => s.id !== skill.id),
+    });
   };
-
 
   const handleAvatar = (file: File) => {
     setFormData({ ...formData, avatar: file });
@@ -71,10 +132,7 @@ const EditProfile: React.FC<EditProfileProps> = ({ onClose }) => {
     <Popup className={styles.root} onClose={onClose}>
       <h2 className={styles.title}>Edit Profile</h2>
       <div className={styles.main}>
-        <ProfilePicture   
-          avatar={formData.avatar}  
-          onChange={handleAvatar} 
-        />
+        <ProfilePicture avatar={formData.avatar} onChange={handleAvatar} />
         <Input
           placeholder="Name"
           value={formData.name}
@@ -82,20 +140,24 @@ const EditProfile: React.FC<EditProfileProps> = ({ onClose }) => {
           title="Name"
           className={styles.input}
         />
-        <Input
-          placeholder="Username"
-          value={formData.username}
-          onChange={handleChange('username')}
-          title="Username"
-          className={styles.input}
-        />
+        <div>
+          <Input
+            placeholder="Username"
+            value={formData.username}
+            onChange={handleChange('username')}
+            title="Username"
+            className={styles.input}
+          />
+          {!isValid && (
+            <h6 className="setup-img__title profile-setup__title">
+              Please enter a different username
+            </h6>
+          )}
+        </div>
       </div>
       <div className={styles.extra}>
-        <PorfolioLinks 
-          links={formData.links} 
-          onChange={handleLinks} 
-        />
-        <EditProfileSkills 
+        <PorfolioLinks links={formData.links} onChange={handleLinks} />
+        <EditProfileSkills
           skills={formData.skills}
           onAddSkill={handleAddSkill}
           onRemoveSkill={handleRemoveSkill}

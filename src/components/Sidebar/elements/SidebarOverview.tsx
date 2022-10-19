@@ -3,7 +3,8 @@ import { useParams } from 'react-router-dom';
 import routes from 'root/router/routes';
 import { replaceParam } from 'root/router/utils';
 import { toggleExtendedSidebar } from 'store/features/app/slice';
-import { useTypedDispatch } from 'hooks/useStore';
+import { selectActiveDao } from 'store/features/common/slice';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import RouteLink from 'ui/RouteLink';
 import PaymentsIcon from 'ui/SVG/PaymentsIcon';
 import SearchStatusIcon from 'ui/SVG/SearchStatusIcon';
@@ -12,6 +13,7 @@ import '../styles/SidebarOverview.scss';
 
 const SidebarOverview = () => {
   const dispatch = useTypedDispatch();
+  const activeDao = useTypedSelector(selectActiveDao);
   const { daoid } = useParams();
   const onClick = () => dispatch(toggleExtendedSidebar(false));
 
@@ -21,25 +23,25 @@ const SidebarOverview = () => {
       <nav className="sidebar-overview__nav">
         <RouteLink
           onClick={onClick}
-          to={`/discovery/1`}
+          to={'/' + activeDao + `/discovery`}
           icon={<SearchStatusIcon />}
           title="Discovery"
         />
         <RouteLink
           onClick={onClick}
           icon={<SidebarIcons.Dashboard />}
-          to={`/${daoid}/dashboard/1`}
+          to={`/${activeDao}/dashboard/1`}
           title="Dashboard"
         />
         <RouteLink
           onClick={onClick}
-          to={'/' + daoid + routes.payments}
+          to={'/' + activeDao + routes.payments}
           icon={<PaymentsIcon />}
           title="Payments"
         />
         <RouteLink
           onClick={onClick}
-          to={routes.messages + '/' + daoid}
+          to={routes.messages + '/' + activeDao}
           icon={<SidebarIcons.Sms />}
           title="Messages"
         />
