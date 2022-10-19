@@ -82,7 +82,7 @@ const AddPeople: React.FC<AddPeopleProps> = ({ title, className, onAddUser, user
         {activeSelect && (
           <div className={styles.select}>
             <Select
-              // value={''}
+              // value={null}
               inputValue={value}
               onInputChange={handleChange}
               onChange={(value) => onAddUser(value as unknown as IMember)}
