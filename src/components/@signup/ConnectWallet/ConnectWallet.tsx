@@ -85,6 +85,7 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({
                       account_type: 'contributor',
                     })
                   );
+                  localStorage.setItem('account_type', 'contributor');
                   step === 3 && onNextModalSkip?.(SignUpModals.ConnectApps);
                   step === 4 && onNextModalSkip?.(SignUpModals.ProfileSetup);
                   step === 5 && onNextModalSkip?.(SignUpModals.ProfileSetup);

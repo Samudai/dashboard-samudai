@@ -22,6 +22,7 @@ const StartAs: React.FC<StartAsProps> = ({ state, setState, onNextModal }) => {
         ? { ...JSON.parse(localData), account_type: type }
         : { account_type: type };
     localStorage.setItem('signUp', JSON.stringify(storedData));
+    localStorage.setItem('account_type', type);
     setState((prev) => ({ ...prev, account_type: type }));
   };
 
