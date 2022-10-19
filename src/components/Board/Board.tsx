@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { DragDropContext, DropResult, Droppable } from 'react-beautiful-dnd';
 import { useParams, useSearchParams } from 'react-router-dom';
-import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
+import { NotificationsEnums, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import { selectPopups, taskAddToggle } from 'store/features/popup/slice';
 import { updateItem } from 'store/features/projects/slice';
 import { getTaskByTaskIdResponse } from 'store/services/projects/model';
@@ -18,6 +18,7 @@ import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import BoardCard from 'components/Board/elements/BoardCard';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import { KanbanHelper, dynamicColumnType } from 'utils/helpers/KanbanHelper';
+import sendNotification from 'utils/notification/sendNotification';
 import { IProject, TaskStatus } from 'utils/types/Project';
 import styles from './styles/Board.module.scss';
 
@@ -80,6 +81,26 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
           //     task: newItem,
           //   })
           // );
+          const newColumn = dropResult.destination?.droppableId;
+          const columns = tasks.map((item) => {
+            return { name: item.name, id: item.id };
+          });
+          const newColumnId = columns.find((item) => item.name === newColumn)?.id;
+          if (newColumnId === columns.length - 1) {
+            console.log('in review');
+            sendNotification({
+              to: [newItem?.poc_member_id!],
+              for: NotificationsEnums.NotificationFor.ADMIN,
+              from: member_id,
+              origin: '/projects/updatetask',
+              by: NotificationsEnums.NotificationCreatedby.MEMBER,
+              metadata: {
+                id: newItem?.task_id!,
+                // id: paymentMock.payment_id,
+              },
+              type: NotificationsEnums.SocketEventsToService.TASK_REVIEW,
+            });
+          }
           console.log(res);
         })
         .catch((err) => {
@@ -100,12 +121,33 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
           //     task: newItem,
           //   })
           // );
+          const newColumn = dropResult.destination?.droppableId;
+          const columns = tasks.map((item) => {
+            return { name: item.name, id: item.id };
+          });
+          const newColumnId = columns.find((item) => item.name === newColumn)?.id;
+          if (newColumnId === columns.length - 1) {
+            console.log('in review');
+            sendNotification({
+              to: [newItem?.poc_member_id!],
+              for: NotificationsEnums.NotificationFor.ADMIN,
+              from: member_id,
+              origin: '/projects/updatetask',
+              by: NotificationsEnums.NotificationCreatedby.MEMBER,
+              metadata: {
+                id: newItem?.task_id!,
+                // id: paymentMock.payment_id,
+              },
+              type: NotificationsEnums.SocketEventsToService.TASK_REVIEW,
+            });
+          }
           console.log(res);
         })
         .catch((err) => {
           console.log(err);
         });
     }
+    console.log('newItem:', newItem);
   };
 
   const handleClickDetails = (id: string) => {
