@@ -99,9 +99,12 @@ export interface addPaymentsRequest {
   payment: {
     sender: string;
     receiver: string;
-    dao: string;
-    amount: string;
-    currency: string;
+    dao_id: string;
+    value: {
+      amount: string;
+      currency: string;
+      contract_address: string;
+    };
     task_id?: string;
     transaction_hash: string;
     payment_type: string;
@@ -118,10 +121,7 @@ export interface addPaymentsResponse {
     message: string;
     error: string;
   };
-  data?: {
-    message: string;
-    data: paymentResObj[];
-  };
+  data?: paymentResObj;
 }
 
 interface paymentResObj {

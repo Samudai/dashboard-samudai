@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ceramicInit } from './ceramic/ceramic';
-import connectSocket from './socket-notification/connectSocket';
+import connectSocket from './notification/connectSocket';
 import { Siwe } from '@samudai_xyz/web3-sdk';
 import axios from 'axios';
 import { ethers } from 'ethers';
@@ -70,8 +70,10 @@ const ConnectWalletComp: React.FC = () => {
             store.dispatch(changeAccount({ account: account }));
             localStorage.setItem('jwt', `${res?.data?.jwt}`);
             console.log('member does not exist', res?.data?.member?.member_id);
-            return res;
             connectSocket(res?.data?.member?.member_id);
+            // store.dispatch({ type: 'socket/connect' });
+
+            return res;
           })
           .then((res: any) => {
             if (!res?.data?.member?.discord) {
@@ -103,6 +105,7 @@ const ConnectWalletComp: React.FC = () => {
     connectWallet();
     const { member_id } = JSON.parse(localStorage.getItem('signUp')!);
     if (member_id) connectSocket(member_id);
+    // if (member_id) store.dispatch({ type: 'socket/connect' });
   }, []);
 
   return (

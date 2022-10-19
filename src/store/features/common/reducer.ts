@@ -1,6 +1,7 @@
 import { PayloadAction } from '@reduxjs/toolkit';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types/';
 import { ethers } from 'ethers';
+import { Socket } from 'socket.io-client';
 import { CommonSliceState } from './state';
 
 const reducers = {
@@ -126,6 +127,12 @@ const reducers = {
     { payload }: PayloadAction<{ guildId: string }>
   ) => {
     state.guildId = payload.guildId;
+  },
+  setNotificationSocket: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ socket: Socket }>
+  ) => {
+    state.socket = payload.socket;
   },
 };
 
