@@ -3,8 +3,10 @@ import { setNotificationSocket } from 'store/features/common/slice';
 import store from 'store/store';
 import { toast } from 'utils/toast';
 
+
 const listenNotification = () => {
   const socket = store.getState().commonReducer.socket;
+  const provider = store.getState().commonReducer.provider;
   if (socket) {
     socket.on('memberCreated', (member: any) => {
       console.log(member);
@@ -16,9 +18,9 @@ const listenNotification = () => {
       store.dispatch(setNotificationSocket({ socket }));
     });
 
-    socket.on('payment_notification', (payment: any) => {
+    socket.on(NotificationsEnums.SocketEventsFromService.PAYMENT_NOTIFICATION, (payment: any) => {
       console.log(payment);
-      toast('Attention', 5000, 'success', 'Payment Received')();
+      toast('Attention', 5000, 'New Incoming Payment', 'A new Payment has been initiated for you')();
       // store.dispatch(setNotificationSocket({ socket }));
     });
 

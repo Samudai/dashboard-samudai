@@ -13,16 +13,12 @@ import { paymentsApi } from './services/payments/payments';
 import { tasksApi } from './services/projects/tasks';
 import { userClansProfileApi } from './services/userProfile/clans';
 import { userProfileApi } from './services/userProfile/userProfile';
-import { socketMiddleware } from 'store/features/socketNotifications/reducer';
 import { configureStore } from '@reduxjs/toolkit';
 import { logger } from 'redux-logger';
-import SocketClient from 'store/features/socketNotifications/SocketClient';
 import { discussionApi } from 'store/services/Discussion/discussion';
 import { loginApi } from 'store/services/Login/login';
 import { settingsApi } from 'store/services/Settings/settings';
 import { projectApi } from 'store/services/projects/totalProjects';
-
-export const socket = new SocketClient();
 
 require('dotenv').config();
 
@@ -51,7 +47,6 @@ const store = configureStore({
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat([
       // logger,
-      socketMiddleware(socket),
       projectApi.middleware,
       paymentsApi.middleware,
       loginApi.middleware,

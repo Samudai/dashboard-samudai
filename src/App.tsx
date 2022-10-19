@@ -15,6 +15,7 @@ import { toggleScroll } from 'utils/use';
 import { getMemberId } from 'utils/utils';
 
 const socket = store.getState().commonReducer.socket;
+const provider = store.getState().commonReducer.provider;
 
 const App = () => {
   const dispatch = useTypedDispatch();
@@ -28,9 +29,6 @@ const App = () => {
   useEffect(() => {
     const member_id = getMemberId();
     if (member_id) connectSocket(member_id);
-    // store.dispatch({ type: 'socket/connect' });
-    // console.log(socket);
-    // store.dispatch(setNotificationSocket({ socket }));
 
     listenNotification();
   }, [socket]);
