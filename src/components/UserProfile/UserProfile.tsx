@@ -1,30 +1,31 @@
 import { useEffect, useState } from 'react';
-import UserControls from './UserControls';
-import UserInfo from './UserInfo';
-import UserSettings from './UserSettings';
+import { useParams } from 'react-router-dom';
 import { changeProfilePicture } from 'store/features/common/slice';
 import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
 import { getMemberByIdResponse } from 'store/services/userProfile/model';
 import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch } from 'hooks/useStore';
-import styles from './styles/UserProfile.module.scss';
+import UserControls from './UserControls';
+import UserInfo from './UserInfo';
+import UserSettings from './UserSettings';
 import UserStat from './UserStat';
+import styles from './styles/UserProfile.module.scss';
 
 const UserProfile: React.FC = () => {
   const [fetchUserProfile] = useGetMemberByIdMutation();
   const dispatch = useTypedDispatch();
+  const { memberid } = useParams();
+  const data = useParams();
   const [userData, setUserData] = useState<getMemberByIdResponse>(
     {} as getMemberByIdResponse
   );
   const [totalDaos, setTotalDaos] = useState<number>(0);
   useEffect(() => {
-    const localData = localStorage.getItem('signUp');
-    const parsedData = JSON.parse(localData!);
-    const id = parsedData.member_id;
+    console.log(data);
     fetchUserProfile({
       member: {
         type: 'member_id',
-        value: id,
+        value: memberid!,
       },
     })
       .unwrap()
@@ -40,7 +41,7 @@ const UserProfile: React.FC = () => {
       .catch((err) => {
         console.error(err);
       });
-  }, []);
+  }, [memberid]);
 
   const [getDao] = useLazyGetDaoQuery();
   const fetchDao = async () => {

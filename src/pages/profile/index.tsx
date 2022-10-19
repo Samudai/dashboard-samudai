@@ -1,4 +1,5 @@
 import { Suspense, useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import clsx from 'clsx';
 import ContributorLayout from 'root/layouts/ContributorLayout/ContributorLayout';
 import { editProfileToggle, selectPopups } from 'store/features/popup/slice';
@@ -26,7 +27,7 @@ import styles from 'styles/pages/profile.module.scss';
 const Tabs = {
   Profile: 'profile',
   Projects: 'projects',
-  Clans: 'clans',
+  // Clans: 'clans',
 };
 
 const Profile = () => {
@@ -38,35 +39,31 @@ const Profile = () => {
   );
   const dispatch = useTypedDispatch();
   const clanPopup = usePopup();
+  const { memberid } = useParams();
 
   useEffect(() => {
-    const localData = localStorage.getItem('signUp');
-    const parsedData = JSON.parse(localData!);
-    if (parsedData) {
-      const id = parsedData.member_id;
-      fetchUserProfile({
-        member: {
-          type: 'member_id',
-          value: id,
-        },
+    console.log('memberid', memberid);
+    fetchUserProfile({
+      member: {
+        type: 'member_id',
+        value: memberid!,
+      },
+    })
+      .unwrap()
+      .then((res) => {
+        console.log({ res });
+        setUserData(res);
       })
-        .unwrap()
-        .then((res) => {
-          console.log({ res });
-          setUserData(res);
-        })
-        .catch((err) => {
-          console.error(err);
-        });
-    }
-  }, []);
+      .catch((err) => {
+        console.error(err);
+      });
+  }, [memberid]);
 
   const isProfile = tabActive === Tabs.Profile;
-  
+
   const handleEditOpen = () => {
     dispatch(editProfileToggle(true));
-  }
-
+  };
 
   const handleCloseEdit = () => {
     dispatch(editProfileToggle(false));
@@ -100,16 +97,16 @@ const Profile = () => {
             </Button>
           )}
           {tabActive === Tabs.Projects && <ProjectCreator />}
-          {tabActive === Tabs.Clans && (
+          {/* {tabActive === Tabs.Clans && (
             <Button color="green" onClick={clanPopup.open}>
               <PlusIcon />
               <span>Create Clan</span>
             </Button>
-          )}
+          )} */}
         </header>
         {tabActive === Tabs.Profile && <ProfileIndex userData={userData} />}
         {tabActive === Tabs.Projects && <ProfileProjects />}
-        {tabActive === Tabs.Clans && <ProfileClans />}
+        {/* {tabActive === Tabs.Clans && <ProfileClans />} */}
       </div>
       <PopupBox active={clanPopup.active} onClose={clanPopup.close}>
         <ClanSetup onClose={clanPopup.close} />

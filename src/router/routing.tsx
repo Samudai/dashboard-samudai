@@ -1,11 +1,12 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
 import Web3Modal from 'web3modal';
 import MainLayout from 'root/layouts/main/main.layout';
+import { changeUrl, selectUrl } from 'store/features/common/slice';
 import { selectUserData } from 'store/features/user/slice';
 import useLogin from 'hooks/useLogin';
-import { useTypedSelector } from 'hooks/useStore';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import BotsTemp from 'pages/DiscordTemp/BotsTemp';
 import DiscordTemp from 'pages/DiscordTemp/DiscordTemp';
 import GCalDao from 'pages/Gcal/GcalDao';
@@ -24,9 +25,11 @@ const Routing = () => {
   const navigate = useNavigate();
   const { checkAuth } = useLogin();
   const web3Modal = new Web3Modal({ cacheProvider: true });
+  const urlLoad = useTypedSelector(selectUrl);
+  const dispatch = useTypedDispatch();
+  const [url, setUrl] = useState<string>(urlLoad!);
 
   useEffect(() => {
-    const url = window.location.href.replace(window.location.origin, '');
     const locationCheck = [
       '/gcaluser',
       '/gcaldao',
@@ -41,6 +44,14 @@ const Routing = () => {
         locationCheck.forEach(
           (val) => window.location.pathname.includes(val) && navigate(url)
         );
+        let url = window.location.href.replace(window.location.origin, '');
+        if (!urlLoad) {
+          if (url === '/' || url === '/login' || url === '/signup' || url === '/')
+            url = '/dashboard/1';
+          dispatch(changeUrl({ url: url }));
+          setUrl(url);
+        }
+
         navigate('/check');
       } else {
         navigate(url);

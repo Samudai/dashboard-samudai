@@ -35,7 +35,7 @@ import './Dashboard.scss';
 
 const Dao = () => {
   const activeDao = useTypedSelector(selectActiveDao);
-  const [getDashboard, { isLoading }] = useLazyGetDashboardIdQuery();
+  const [getDashboard, { isFetching }] = useLazyGetDashboardIdQuery();
   const activeDaoName = useTypedSelector(selectActiveDaoName);
   const [updateDashboard] = useUpdateDashboardMutation();
   const token_gating = useTypedSelector(selectTokenGating);
@@ -45,6 +45,7 @@ const Dao = () => {
   const [fetchDashboard, setFetchDashboard] = useState<boolean>(false);
   const navigate = useNavigate();
   const { daoid } = useParams();
+
   useEffect(() => {
     daoid &&
       getDashboard(daoid)
@@ -61,7 +62,7 @@ const Dao = () => {
         .catch((err) => {
           console.log(err);
         });
-  }, [daoid]);
+  }, [daoid, activeDao]);
 
   useEffect(() => {
     fetchDashboard &&
@@ -126,7 +127,7 @@ const Dao = () => {
     <React.Fragment>
       {/* <NotificationsExample /> */}
       <Header hello />
-      {isLoading ? (
+      {isFetching ? (
         <Loader />
       ) : (
         <div className="page-dao">

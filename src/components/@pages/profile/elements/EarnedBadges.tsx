@@ -20,19 +20,20 @@ const EarnedBadges: React.FC = () => {
   useEffect(() => {
     const fun = async () => {
       try {
-        const signer = providerEth?.getSigner();
-        const ceramic = await ceramicInit(signer!);
-        const res = await getVerifiableCredentials(ceramic!, streamId);
-        console.log(res);
-        setData(
-          (res || []).map((val: { issuanceDate: any; badges: { badgePhoto: any } }) => {
-            return {
-              id: val.issuanceDate,
-              icon: val.badges?.badgePhoto || '/img/icons/badge-1.svg',
-            };
-          })
-        );
-        toast('Success', 5000, 'Successfully fetched earned badges', '')();
+        // const signer = providerEth?.getSigner();
+        // const ceramic = await ceramicInit(signer!);
+        // const res = await getVerifiableCredentials(ceramic!, streamId);
+        // console.log(res);
+        // setData(
+        //   (res || []).map((val: { issuanceDate: any; badges: { badgePhoto: any } }) => {
+        //     return {
+        //       id: val.issuanceDate,
+        //       icon: val.badges?.badgePhoto || '/img/icons/badge-1.svg',
+        //     };
+        //   })
+        // );
+        // toast('Success', 5000, 'Successfully fetched earned badges', '')();
+        setData([]);
       } catch (err: any) {
         toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
       }

@@ -33,6 +33,9 @@ export const selectUserName = (state: RootState) => state.commonReducer.userName
 export const selectShowSettings = (state: RootState) => state.commonReducer.showSettings;
 export const selectStreamId = (state: RootState) => state.commonReducer.streamId;
 export const selectGuildId = (state: RootState) => state.commonReducer.guildId;
+export const selectUrl = (state: RootState) => state.commonReducer.url;
+export const selectDiscordLoader = (state: RootState) =>
+  state.commonReducer.discordLoader;
 
 export const {
   changeActiveDao,
@@ -56,6 +59,8 @@ export const {
   changeShowSettings,
   changeStreamId,
   changeGuildId,
+  changeUrl,
+  changeDiscordLoader,
 } = commonSlice.actions;
 
 export default commonSlice.reducer;

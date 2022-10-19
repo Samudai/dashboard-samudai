@@ -38,9 +38,7 @@ const SetupSkills: React.FC<BasicStepProps> = ({ state, setState }) => {
         <div
           style={{
             width: '100%',
-            overflowY: 'scroll',
             position: 'relative',
-            border: '2px solid orange',
           }}
         >
           <button
@@ -54,11 +52,6 @@ const SetupSkills: React.FC<BasicStepProps> = ({ state, setState }) => {
             onClick={() => {
               onAddDepartment(text.trim());
             }}
-            onKeyDown={(event) => {
-              if (event.key === 'Enter') {
-                onAddDepartment(text.trim());
-              }
-            }}
           >
             Add
           </button>
@@ -67,6 +60,12 @@ const SetupSkills: React.FC<BasicStepProps> = ({ state, setState }) => {
             className={styles.textarea}
             value={text}
             onChange={setText}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter') {
+                if (text.trim() === '') return;
+                onAddDepartment(text.trim());
+              }
+            }}
           />
         </div>
       </ul>

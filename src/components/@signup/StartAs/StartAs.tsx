@@ -17,11 +17,12 @@ const StartAs: React.FC<StartAsProps> = ({ state, setState, onNextModal }) => {
   const onChangeAccountType = (type: AccountType) => {
     const localData = localStorage.getItem('signUp');
     console.log(localData, !!localData);
-    let sotredData =
+    let storedData =
       localData !== null
         ? { ...JSON.parse(localData), account_type: type }
         : { account_type: type };
-    localStorage.setItem('signUp', JSON.stringify(sotredData));
+    localStorage.setItem('signUp', JSON.stringify(storedData));
+    localStorage.setItem('account_type', type!);
     setState((prev) => ({ ...prev, account_type: type }));
   };
 
@@ -32,8 +33,8 @@ const StartAs: React.FC<StartAsProps> = ({ state, setState, onNextModal }) => {
   const handleNext = async () => {
     try {
       const res = await typeOfMember({
-        member_id: getMemberId(),
-        step_id: 'type_of_member',
+        memberId: getMemberId(),
+        stepId: 'type_of_member',
         value: {
           user: state.account_type!,
         },
