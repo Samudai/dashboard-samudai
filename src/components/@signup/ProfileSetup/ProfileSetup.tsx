@@ -79,17 +79,21 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
           }
         : null;
       const did = localStorage.getItem('did');
-
+      const oldData: any = JSON.parse(sessionStorage.getItem('new')!);
       const payload = {
         member: {
           member_id: member_id,
-          username: state.nickname.trim().toLowerCase() || discord?.username || '',
+          username:
+            state.nickname.trim().toLowerCase() ||
+            discord?.username ||
+            oldData?.discord?.username ||
+            '',
           did: did!,
           open_for_opportunity: true,
           captain: false,
           profile_picture: profile_picture,
-          name: discord?.username || '',
-          email: discord?.email || '',
+          name: discord?.username || oldData?.discord?.username || '',
+          email: discord?.email || oldData?.email || '',
           about: '',
           skills: [],
         },
@@ -125,6 +129,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
                       member_id: member_id,
                       updated_by: member_id,
                     }).then(() => {
+                      sessionStorage.removeItem('new');
                       onNextModal?.();
                     });
                   }
@@ -149,6 +154,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
           .unwrap()
           .then((res) => {
             console.log(res);
+            sessionStorage.removeItem('new');
             onNextModal?.();
           })
           .catch((err) => {
