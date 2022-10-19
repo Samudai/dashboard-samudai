@@ -110,3 +110,11 @@ export interface getClanByMemberIdRequest {
     value: string;
   };
 }
+
+export interface createConnectionReq {
+  connection: {
+    sender_id: string;
+    receiver_id: string;
+    status: 'pending';
+  };
+}

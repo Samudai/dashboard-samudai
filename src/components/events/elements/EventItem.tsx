@@ -16,6 +16,8 @@ const EventItem: React.FC<EventItemProps> = ({ item, showDetailEvent }) => {
   const handleShowEvent = (e: React.MouseEvent<HTMLLIElement>) => {
     showDetailEvent();
   };
+  const httpRegex =
+    /^https?:\/\/(?:www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b(?:[-a-zA-Z0-9()@:%_\+.~#?&\/=]*)$/;
 
   return (
     <li className={styles.root} onClick={handleShowEvent}>
@@ -27,7 +29,21 @@ const EventItem: React.FC<EventItemProps> = ({ item, showDetailEvent }) => {
               <div className={styles.infoIcon}>
                 <CameraIcon />
               </div>
-              <p className={styles.infoName}>{item.channel_id}</p>
+              <p className={styles.infoName}>
+                <a
+                  href={
+                    !!item?.entity_metadata?.location &&
+                    httpRegex.test(item?.entity_metadata?.location)
+                      ? item?.entity_metadata?.location
+                      : '#'
+                  }
+                  target="_blank"
+                  className="event-info__link"
+                  rel="noreferrer"
+                >
+                  {item?.entity_metadata?.location?.slice(8, 14) || ''}
+                </a>
+              </p>
             </div>
             <div className={clsx(styles.infoItem, styles.infoItemStart)}>
               <div className={styles.infoIcon}>
@@ -35,7 +51,9 @@ const EventItem: React.FC<EventItemProps> = ({ item, showDetailEvent }) => {
               </div>
               <p className={styles.infoName}>
                 {!!item.scheduled_start_timestamp &&
-                  dayjs(item.scheduled_start_timestamp).format('a')}
+                  `${dayjs(item.scheduled_start_timestamp).format('hh.mm')}  ${dayjs(
+                    item.scheduled_start_timestamp
+                  ).format('A')}`}
               </p>
             </div>
           </div>

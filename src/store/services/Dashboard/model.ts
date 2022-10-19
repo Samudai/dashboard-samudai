@@ -146,6 +146,9 @@ export interface DiscordEventsRes {
 }
 
 export interface DiscordEvent {
+  entity_metadata: {
+    location?: string;
+  };
   id: string;
   guild_id: string;
   channel_id: string;

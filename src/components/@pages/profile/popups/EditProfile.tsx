@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import axios from 'axios';
 import { useLazyCheckUserNameQuery } from 'store/services/Login/login';
 import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
 import Popup from 'components/@popups/components/Popup/Popup';
@@ -37,6 +38,7 @@ const EditProfile: React.FC<EditProfileProps> = ({ onClose }) => {
   const [checkUserName] = useLazyCheckUserNameQuery();
   const [isValid, setIsValid] = useState<boolean>(true);
   const [defaultUserName, setDefaultUserName] = useState<string>('');
+  const [profilePic, setProfilePic] = useState<null | File>(null);
 
   const [formData, setFormData] = useState<FormDataType>({
     name: '',
@@ -59,12 +61,25 @@ const EditProfile: React.FC<EditProfileProps> = ({ onClose }) => {
         }).unwrap();
         setDefaultUserName(res.data?.member?.username || '');
         const socials: any = { twitter: '', behance: '', dribbble: '', mirror: '' };
+        const fileName = res.data?.member?.profile_picture?.substring(
+          res.data?.member?.profile_picture.lastIndexOf('/') + 1
+        );
+        if (!!fileName && !!res.data?.member?.profile_picture) {
+          const response = await axios.get(res.data?.member?.profile_picture, {
+            headers: {
+              authorization: `Bearer ${localStorage.getItem('jwt')}`,
+            },
+          });
+          const blob = await response.data.blob();
+          const file = new File([blob], fileName, { type: blob.type });
+          setProfilePic(file);
+        }
         res.data?.socials?.forEach((val) => (socials[val.type] = val.url));
         const data: FormDataType = {
           name: res.data?.member?.name || '',
           username: res.data?.member?.username || '',
           skills: [],
-          avatar: null,
+          avatar: !!profilePic ? profilePic : null,
           links: socials as FormDataLinksType,
         };
         setFormData(data);

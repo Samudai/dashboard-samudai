@@ -41,7 +41,7 @@ const EventPopup: React.FC<PopupShowProps> = ({ active, onClose, data }) => {
 
   useEffect(() => {
     fetchEvents();
-  }, []);
+  }, [data]);
 
   return (
     <PopupBox className="events-popup" active={active} onClose={onClose}>
@@ -70,10 +70,12 @@ const EventPopup: React.FC<PopupShowProps> = ({ active, onClose, data }) => {
           </div>
           <div className="events-popup__body-right">
             <h3 className="events-popup__body-title">Upcoming Events</h3>
-            <EventList className="events-popup__events" events={events} />
+            {events.length > 0 && (
+              <EventList className="events-popup__events" events={events} />
+            )}
           </div>
         </div>
-        {/* <EventCreate active={eventCreate.active} onClose={eventCreate.close} /> */}
+        <EventCreate active={eventCreate.active} onClose={eventCreate.close} />
       </Popup>
     </PopupBox>
   );

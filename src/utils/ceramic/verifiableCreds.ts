@@ -101,7 +101,12 @@ export const claimVC = async (
 export const getVerifiableCredentials = async (memberId: string) => {
   try {
     const result = await axios.get(
-      `${process.env.REACT_APP_GATEWAY}api/web3/verifiablecred/get/${memberId}`
+      `${process.env.REACT_APP_GATEWAY}api/web3/verifiablecred/get/${memberId}`,
+      {
+        headers: {
+          authorization: `Bearer ${localStorage.getItem('jwt')}`,
+        },
+      }
     );
     return result.data.data.verifiableCredentials;
   } catch (err) {
