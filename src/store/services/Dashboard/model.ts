@@ -117,19 +117,20 @@ export interface getFormRes {
   message: string;
   error?: any;
   data?: {
-    form: {
-      dao_id: string;
-      form_id: string;
-      type: FormEnums.FormType;
-      questions: {
-        question: string;
-        type: FormEnums.QuestionType;
-        select: string[];
-      }[];
-    };
+    form: form;
   };
 }
 
+export interface form {
+  dao_id: string;
+  form_id: string;
+  type: FormEnums.FormType;
+  questions: {
+    question: string;
+    type: FormEnums.QuestionType;
+    select: string[];
+  }[];
+}
 export interface addUserReviewReq {
   review: {
     member_id: string;

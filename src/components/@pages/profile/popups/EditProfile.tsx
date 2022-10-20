@@ -1,7 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import { useLazyCheckUserNameQuery } from 'store/services/Login/login';
+import { changeProfilePicture } from 'store/features/common/slice';
+import {
+  useLazyCheckUserNameQuery,
+  useUploadProfilePicMutation,
+} from 'store/services/Login/login';
 import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
+import { useTypedDispatch } from 'hooks/useStore';
 import Popup from 'components/@popups/components/Popup/Popup';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
@@ -38,8 +43,7 @@ const EditProfile: React.FC<EditProfileProps> = ({ onClose }) => {
   const [checkUserName] = useLazyCheckUserNameQuery();
   const [isValid, setIsValid] = useState<boolean>(true);
   const [defaultUserName, setDefaultUserName] = useState<string>('');
-  const [profilePic, setProfilePic] = useState<null | File>(null);
-
+  const [picUrl, setPicUrl] = useState<string>('');
   const [formData, setFormData] = useState<FormDataType>({
     name: '',
     username: '',
@@ -52,7 +56,9 @@ const EditProfile: React.FC<EditProfileProps> = ({ onClose }) => {
       mirror: '',
     },
   });
-
+  const [uploadProfilePic] = useUploadProfilePicMutation();
+  const dispatch = useTypedDispatch();
+  // dispatch(changeProfilePicture({ profilePicture: res.data }));
   useEffect(() => {
     const fun = async () => {
       try {
@@ -61,25 +67,12 @@ const EditProfile: React.FC<EditProfileProps> = ({ onClose }) => {
         }).unwrap();
         setDefaultUserName(res.data?.member?.username || '');
         const socials: any = { twitter: '', behance: '', dribbble: '', mirror: '' };
-        const fileName = res.data?.member?.profile_picture?.substring(
-          res.data?.member?.profile_picture.lastIndexOf('/') + 1
-        );
-        if (!!fileName && !!res.data?.member?.profile_picture) {
-          const response = await axios.get(res.data?.member?.profile_picture, {
-            headers: {
-              authorization: `Bearer ${localStorage.getItem('jwt')}`,
-            },
-          });
-          const blob = await response.data.blob();
-          const file = new File([blob], fileName, { type: blob.type });
-          setProfilePic(file);
-        }
         res.data?.socials?.forEach((val) => (socials[val.type] = val.url));
         const data: FormDataType = {
           name: res.data?.member?.name || '',
           username: res.data?.member?.username || '',
           skills: [],
-          avatar: !!profilePic ? profilePic : null,
+          avatar: null,
           links: socials as FormDataLinksType,
         };
         setFormData(data);
@@ -125,7 +118,26 @@ const EditProfile: React.FC<EditProfileProps> = ({ onClose }) => {
   };
 
   const handleAvatar = (file: File) => {
+    if (file!.size > 1000000) {
+      toast('Failure', 5000, 'Please Select an Image less than 1MB', '')();
+      return;
+    }
     setFormData({ ...formData, avatar: file });
+    const member_id = getMemberId();
+    let imageData = new FormData();
+    imageData.append('file', file!);
+    imageData.append('memberId', member_id);
+    imageData.append('typeOfProfilePicture', '0');
+    imageData.append('nftProfilePicture', '');
+    uploadProfilePic(imageData)
+      .unwrap()
+      .then((res) => {
+        console.log(res);
+        setPicUrl(res.data);
+      })
+      .catch((err) => {
+        toast('Failure', 5000, 'Please Try Again', '')();
+      });
   };
 
   return (

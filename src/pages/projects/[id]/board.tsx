@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { NavLink, useParams } from 'react-router-dom';
+import { NavLink, useNavigate, useParams } from 'react-router-dom';
 import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { members } from 'root/members';
@@ -41,6 +41,7 @@ import styles from 'styles/pages/projects-board.module.scss';
 const ProjectsBoard = () => {
   const { id, daoid } = useParams();
   const newColumn = usePopup();
+  const navigate = useNavigate();
   const settingsPopup = usePopup();
   const attachmentsPopup = usePopup();
   const [newTask, setNewTask] = useState(false);
@@ -71,7 +72,7 @@ const ProjectsBoard = () => {
   // };
 
   useEffect(() => {
-    if (projectSuccess && (taskSuccess || taskError)) {
+    if (!!activeDAO && projectSuccess && (taskSuccess || taskError)) {
       console.log(projectData, taskData);
       dispatch(changeProjectid({ projectid: projectData.data?.project?.project_id! }));
       const val = { ...projectData?.data?.project };
@@ -85,7 +86,7 @@ const ProjectsBoard = () => {
     }
 
     console.log('Dao Changed to', daoid);
-  }, [daoid, projectData, taskData, showSettings]);
+  }, [daoid, projectData, taskData, showSettings, activeDAO]);
 
   // useEffect(() => {
   //   if (showSettings) {
@@ -158,18 +159,6 @@ const ProjectsBoard = () => {
                     <PlusIcon />
                     <span>Add/Remove Column</span>
                   </Button>
-                  {/* <Button
-                    className="page-pb__header-btn"
-                    color="orange"
-                    onClick={() =>
-                      window.open(
-                        'https://github.com/apps/samudai-dev/installations/new?state=test'
-                      )
-                    }
-                  >
-                    <PlusIcon />
-                    <span>GitHub</span>
-                  </Button> */}
                 </div>
               </div>
               <div className={styles.body}>

@@ -55,7 +55,10 @@ const SidebarDao: React.FC = () => {
         navigate(`/${path[1]}/profile`);
       } else {
         path[1] = activeDAO.id;
-        const newPath = path.join('/');
+        let newPath: string;
+        if (path[2] === 'dashboard') newPath = path.slice(0, 4).join('/');
+        else newPath = path.slice(0, 3).join('/');
+        // const newPath = path.join('/');
         navigate(`${newPath}`);
       }
     } else {
