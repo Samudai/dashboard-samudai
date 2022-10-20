@@ -11,6 +11,7 @@ import { useImportNotionMutation } from 'store/services/projects/totalProjects';
 import { useTypedSelector } from 'hooks/useStore';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
 import Button from 'ui/@buttons/Button/Button';
+import { toast } from 'utils/toast';
 import { Steps } from '../utils';
 import ProjectSelect from './ProjectSelect';
 import styles from '../styles/Done.module.scss';
@@ -130,6 +131,9 @@ const DropDown: React.FC<DoneProps> = ({ setStep, onClose, fetch1 }) => {
           color="orange"
           className={clsx(styles.btn, styles.btnAdd)}
           onClick={() => {
+            if (!activeDone.name) {
+              return toast('Failure', 5000, 'Done Field cannot be empty', '')();
+            }
             notion({
               dao_id: activeDao,
               member_id: member_id,

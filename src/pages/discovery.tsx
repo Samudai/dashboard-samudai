@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import clsx from 'clsx';
-import { Roles } from 'utils/types/User';
 import { mockup_discovery } from 'root/mockup/discovery';
 import routes from 'root/router/routes';
 import useInput from 'hooks/useInput';
@@ -25,17 +25,35 @@ import Input from 'ui/@form/Input/Input';
 import RouteHeader from 'ui/RouteHeader/RouteHeader';
 import Magnifier from 'ui/SVG/Magnifier';
 import SettingsIcon from 'ui/SVG/SettingsIcon';
+import TabNavigation from 'ui/TabNavigation/TabNavigation';
 import UserSkill from 'ui/UserSkill/UserSkill';
+import { Roles } from 'utils/types/User';
 import styles from 'styles/pages/discovery.module.scss';
 
+const tabs = [
+  {
+    name: 'DAO',
+    value: Roles.ADMIN,
+  },
+  {
+    name: 'Contributor',
+    value: Roles.CONTRIBUTOR,
+  },
+  {
+    name: 'Captain',
+    value: Roles.CAPTAIN,
+  },
+];
+
 const Discovery: React.FC = () => {
-  const [role, setRole] = useState<Roles>(Roles.CONTRIBUTOR); // Remove
+  const { daoid } = useParams();
+  const [role, setRole] = useState<Roles>(Roles.ADMIN);
   const [sort, setSort] = useState<DiscoverySortType>(
     getSortList(role === Roles.ADMIN)[0]
   );
   const [rangeBounty, setRangeBounty] = useState({ min: 0, max: 0 });
   const [filter, setFilter] = useState<DiscoveryFilterType>(getDefaultDiscoveryFilter());
-  const [search, setSearch] = useInput('');
+  const [search, setSearch, , clearSearch] = useInput('');
   const filterPopup = usePopup();
 
   const items = useMemo(() => {
@@ -47,8 +65,6 @@ const Discovery: React.FC = () => {
   const handleClearFilter = () => {
     setFilter({ ...getDefaultDiscoveryFilter(), bounty: rangeBounty });
   };
-
-  console.log(filter);
 
   useEffect(() => {
     let minBounty = items[0].bounty_earned;
@@ -72,10 +88,28 @@ const Discovery: React.FC = () => {
     setRangeBounty(bounty);
   }, []);
 
+  useEffect(() => {
+    /* 
+      Clear all data
+    */
+    setFilter(getDefaultDiscoveryFilter());
+    clearSearch();
+  }, [role]);
+
   return (
     <div className={styles.root}>
       <Header hello />
       <div className={clsx('container', styles.container)}>
+        <TabNavigation className={styles.tabs}>
+          {tabs.map((tab) => (
+            <TabNavigation.Button
+              active={role === tab.value}
+              onClick={() => setRole(tab.value)}
+            >
+              {tab.name}
+            </TabNavigation.Button>
+          ))}
+        </TabNavigation>
         <RouteHeader
           title={
             role === Roles.ADMIN
@@ -86,7 +120,11 @@ const Discovery: React.FC = () => {
           }
           className={styles.header}
         >
-          <Back to={routes.dashboard} className={styles.back} title="Back To Dashboard" />
+          <Back
+            to={'/' + daoid + '/dashboard/1'}
+            className={styles.back}
+            title="Back To Dashboard"
+          />
         </RouteHeader>
         <div className={styles.panel}>
           <div className={styles.panelLeft}>

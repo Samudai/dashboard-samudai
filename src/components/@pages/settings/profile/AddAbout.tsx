@@ -27,6 +27,10 @@ const AddAbout: React.FC<AddAboutProps> = ({ onCloseModal, daoData, setValue }) 
   const [text, setText, _, clearText] = useInput<HTMLTextAreaElement>('');
 
   const handleSubmit = () => {
+    if (!text) {
+      toast('Failure', 5000, 'Input Field cannot be empty', '')();
+      return;
+    }
     const dao = daoData;
     dao.about = text;
 

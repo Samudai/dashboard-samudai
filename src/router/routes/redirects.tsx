@@ -3,7 +3,7 @@ import { IRoute } from '../types';
 
 export const redirectRoutes: IRoute[] = [
   {
-    path: '/settings/:daoid/*',
+    path: '/:daoid/settings/*',
     component: () => <Navigate replace to="/settings/access-managment" />,
     sidebar: true,
     access: [],

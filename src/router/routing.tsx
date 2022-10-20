@@ -1,11 +1,12 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
 import Web3Modal from 'web3modal';
 import MainLayout from 'root/layouts/main/main.layout';
+import { changeUrl, selectUrl } from 'store/features/common/slice';
 import { selectUserData } from 'store/features/user/slice';
 import useLogin from 'hooks/useLogin';
-import { useTypedSelector } from 'hooks/useStore';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import BotsTemp from 'pages/DiscordTemp/BotsTemp';
 import DiscordTemp from 'pages/DiscordTemp/DiscordTemp';
 import GCalDao from 'pages/Gcal/GcalDao';
@@ -15,7 +16,7 @@ import GithubUser from 'pages/GitHub/GithubUser';
 import Login from 'pages/Login/Login';
 import Notion from 'pages/Notion/Notion';
 import SignUp from 'pages/sign-up/SignUp';
-import ConnectWallet from 'utils/Connectwallet';
+import CheckFile from 'utils/CheckFile';
 import ProtectedRoutes from './ProtectedRoutes';
 import { router } from './routes';
 
@@ -24,23 +25,34 @@ const Routing = () => {
   const navigate = useNavigate();
   const { checkAuth } = useLogin();
   const web3Modal = new Web3Modal({ cacheProvider: true });
-  const url = window.location.href.replace(window.location.origin, '');
-  useEffect(() => {
-    const url = window.location.href.replace(window.location.origin, '');
+  const urlLoad = useTypedSelector(selectUrl);
+  const dispatch = useTypedDispatch();
+  const [url, setUrl] = useState<string>(urlLoad!);
 
+  useEffect(() => {
+    const locationCheck = [
+      '/gcaluser',
+      '/gcaldao',
+      '/githubuser',
+      '/githuborg',
+      '/notion',
+      '/discord',
+      '/bot',
+    ];
     const check = async () => {
       if (!!web3Modal.cachedProvider) {
+        locationCheck.forEach(
+          (val) => window.location.pathname.includes(val) && navigate(url)
+        );
+        let url = window.location.href.replace(window.location.origin, '');
+        if (!urlLoad) {
+          if (url === '/' || url === '/login' || url === '/signup' || url === '/')
+            url = '/dashboard/1';
+          dispatch(changeUrl({ url: url }));
+          setUrl(url);
+        }
+
         navigate('/check');
-        // window.location.pathname !==
-        // ('/gcaluser' ||
-        //   '/gcaldao' ||
-        //   '/githubuser' ||
-        //   '/githuborg' ||
-        //   '/notion' ||
-        //   '/discordtemp' ||
-        //   '/botstemp')
-        //   ? navigate(url)
-        //   : navigate('/check');
       } else {
         navigate(url);
       }
@@ -85,7 +97,7 @@ const Routing = () => {
       <Route path="/githuborg" element={<GithubOrg />} />
       <Route path="/gcaluser" element={<GCalUser />} />
       <Route path="/gcaldao" element={<GCalDao />} />
-      <Route path="/check" element={<ConnectWallet />} />
+      <Route path="/check" element={<CheckFile />} />
       <Route element={<ProtectedRoutes />}>
         {filteredRoutes.map((route) => (
           <Route

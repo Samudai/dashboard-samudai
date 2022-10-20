@@ -25,6 +25,10 @@ export interface CommonSliceState {
   token_val: string;
   userName: string;
   showSettings: boolean;
+  streamId: string | null;
+  guildId: string | null;
+  url: string | null;
+  discordLoader: null | boolean;
 }
 
 export const initialState: CommonSliceState = {
@@ -51,4 +55,8 @@ export const initialState: CommonSliceState = {
   token_val: '',
   userName: '',
   showSettings: false,
+  streamId: null,
+  guildId: null,
+  url: null,
+  discordLoader: null,
 };

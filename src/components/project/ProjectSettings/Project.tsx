@@ -27,6 +27,7 @@ import DatePicker from 'ui/@form/date-picker/date-picker';
 import Highlighter from 'ui/Highlighter/Highlighter';
 import UserInfo from 'ui/UserInfo/UserInfo';
 import { toast } from 'utils/toast';
+import { gitHubAdmin } from 'utils/urls';
 import styles from '../styles/Project.module.scss';
 
 interface ProjectProps {
@@ -43,7 +44,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose }) =>
   const [checkGithubRepos] = useLazyCheckGithubReposQuery();
   const [updateProject] = useUpdateProjectMutation();
   const [connected, setConnected] = useState<boolean>(false);
-  const [title, setTitle] = useInput(project.title);
+  const [title, setTitle] = useInput(project?.title || '');
   const [text, setText] = useInput(project.description);
   const [startDate, setStartDate] = useState<Dayjs | null>(dayjs(project.start_date));
   const [deadline, setDeadline] = useState<Dayjs | null>(dayjs(project.end_date));
@@ -99,9 +100,10 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose }) =>
       poc_member_id: project.poc_member_id!,
       discord_channel: project.discord_channel!,
       captain: project.captain!,
+      project_type: project.project_type,
     };
     try {
-      const res = await updateProject(payload).unwrap();
+      const res = await updateProject({ project: payload }).unwrap();
       if (res.data) onClose && onClose();
     } catch (err: any) {
       console.error(err);
@@ -177,9 +179,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose }) =>
                 className={styles.integrationsBtn}
                 onClick={() => {
                   localStorage.setItem('active', daoid!);
-                  window.open(
-                    'https://github.com/apps/samudai-dev/installations/new?state=test'
-                  );
+                  window.open(gitHubAdmin());
                 }}
               >
                 <img src="/img/socials/github.svg" alt="icon" />

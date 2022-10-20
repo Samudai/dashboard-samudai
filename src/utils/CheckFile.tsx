@@ -1,0 +1,140 @@
+import { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { ceramicInit } from './ceramic/ceramic';
+import { Siwe } from '@samudai_xyz/web3-sdk';
+import axios from 'axios';
+import { ethers } from 'ethers';
+import Web3Modal from 'web3modal';
+import {
+  changeAccount,
+  changeActiveDao,
+  changeJwt,
+  changeProvider,
+  selectUrl,
+} from 'store/features/common/slice';
+import store from 'store/store';
+import { useTypedSelector } from 'hooks/useStore';
+import Loader from 'components/Loader/Loader';
+import checkIfValidUUID from './checkIfValidUUID';
+import { getMemberId } from './utils';
+
+require('dotenv').config();
+
+const ConnectWalletComp: React.FC = () => {
+  const web3modal = new Web3Modal({ cacheProvider: true });
+  const loadUrl = useTypedSelector(selectUrl);
+  const navigate = useNavigate();
+  // const url = window.location.href.replace(window.location.origin, '');
+  const [url, setUrl] = useState(
+    window.location.href.replace(window.location.origin, '')
+  );
+
+  const routesFun = () => {
+    const path = loadUrl!.split('/');
+    if (!!path[1] && checkIfValidUUID(path[1])) {
+      if (!!path[2] && path[2] === 'profile') {
+        navigate(`/${path[1]}/profile`);
+      } else {
+        //  path[1] = activeDAO.id;
+        const newPath = path.slice(0, 3).join('/');
+        navigate(`${newPath}`);
+      }
+    } else {
+      navigate('/dashboard/1');
+    }
+  };
+
+  const connectWallet = async () => {
+    try {
+      const web3Provider = await web3modal.connect();
+      const provider = new ethers.providers.Web3Provider(web3Provider);
+      const signer = provider.getSigner();
+      const account = await signer.getAddress();
+      console.log('provider:', provider);
+      store.dispatch(changeProvider({ provider: provider }));
+      store.dispatch(changeAccount({ account: account }));
+      localStorage.getItem('did');
+      const localData = localStorage.getItem('signUp');
+      const parsedData = JSON.parse(localData!);
+      const discord = parsedData.discord;
+      const activeDAO = store.getState().commonReducer.activeDao;
+      window.location.pathname !==
+        ('/gcaluser' ||
+          '/gcaldao' ||
+          '/githubuser' ||
+          '/githuborg' ||
+          '/notion' ||
+          '/discordtemp' ||
+          '/botstemp') &&
+        axios
+          .post(`${process.env.REACT_APP_GATEWAY}api/member/login`, {
+            walletAddress: account,
+            chainId: 10,
+            member: {
+              did: localStorage.getItem('did'),
+            },
+          })
+          .then(({ data: res }) => {
+            store.dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
+            localStorage.setItem('jwt', `${res?.data?.jwt}`);
+            localStorage.setItem(
+              'signUp',
+              JSON.stringify({
+                walletAddress: account,
+                member_id: res?.data?.member?.member_id || 'test',
+                discord: discord,
+              })
+            );
+
+            store.dispatch(changeActiveDao({ activeDao: activeDAO }));
+            store.dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
+            store.dispatch(changeProvider({ provider: provider }));
+            store.dispatch(changeAccount({ account: account }));
+            localStorage.setItem('jwt', `${res?.data?.jwt}`);
+            console.log('member does not exist', res?.data?.member?.member_id);
+            return res;
+          })
+          .then((res: any) => {
+            if (!res?.data?.isOnboarded) {
+              console.log(res);
+              // localStorage.clear()
+              navigate('/signup');
+            } else if (url === '' || url === '/' || '/check') {
+              store.dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
+              store.dispatch(changeProvider({ provider: provider }));
+              store.dispatch(changeAccount({ account: account }));
+              console.log(provider);
+              // routesFun();
+              if (!!loadUrl) {
+                loadUrl !== ('/check' || '/' || '/signup')
+                  ? navigate(loadUrl)
+                  : navigate('/dashboard/1');
+              }
+              // !!loadUrl ? loadUrl!=='/check' ? navigate(loadUrl) : navigate('/dashboard/1');
+            } else {
+              routesFun();
+            }
+          })
+          .catch((err) => {
+            console.error(err);
+
+            navigate('/signup');
+          });
+    } catch (err) {
+      // console.log(res);
+      console.error(err);
+      navigate('/signup');
+    }
+  };
+  useEffect(() => {
+    connectWallet();
+  }, []);
+
+  return (
+    <>
+      <Loader />
+    </>
+  );
+};
+
+export default ConnectWalletComp;

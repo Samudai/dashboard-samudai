@@ -10,7 +10,6 @@ function GCal() {
   const code = searchParams.get('code');
   const localData = localStorage.getItem('signUp');
   const storedData = !!localData ? JSON.parse(localData) : null;
-  debugger;
   useEffect(() => {
     const localData = localStorage.getItem('signUp');
     let storedData = JSON.parse(localData!);

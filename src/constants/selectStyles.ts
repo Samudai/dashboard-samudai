@@ -33,13 +33,18 @@ export const selectStyles: StylesConfig<any> = {
     flexWrap: 'wrap',
     alignItems: 'center',
   }),
-  singleValue: () => ({
+  singleValue: (base) => ({
+    display: "flex",
+    alignItems: "center",
     width: '0',
     whiteSpace: 'nowrap',
   }),
   indicatorsContainer: () => ({
     padding: 0,
+    display: "flex",
+    alignItems: "center"
   }),
+  indicatorSeparator: () => ({}),
   dropdownIndicator: () => ({
     svg: {
       width: 22,

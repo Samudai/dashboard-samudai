@@ -36,6 +36,7 @@ const ReviewPopup: React.FC<ReviewPopupProps> = ({
 
   const handleNavPage = (next: number) => {
     let nextPage = page + next;
+    if (nextPage <= 0 || nextPage >= COUNT_SHOW_PAGES) return;
 
     if (nextPage !== 0) {
       setPage(nextPage);
@@ -70,14 +71,20 @@ const ReviewPopup: React.FC<ReviewPopupProps> = ({
         )}
       </div>
       <ul className={clsx(styles.list, 'orange-scrollbar')}>
-        {reviews.slice(page, MAX_ELEMENTS_PER_PAGE).map((review) => (
-          <ReviewsPopupItem
-            content={(review as any).content}
-            rating={(review as any).rating}
-            createdAt={review.created_at}
-            key={review.id}
-          />
-        ))}
+        {/* {reviews.slice(page, MAX_ELEMENTS_PER_PAGE).map((review) => ( */}
+        {reviews
+          .slice(
+            page * MAX_ELEMENTS_PER_PAGE,
+            page * MAX_ELEMENTS_PER_PAGE + MAX_ELEMENTS_PER_PAGE
+          )
+          .map((review) => (
+            <ReviewsPopupItem
+              content={(review as any).content}
+              rating={(review as any).rating}
+              createdAt={review.created_at}
+              key={review.id}
+            />
+          ))}
       </ul>
       <ReactPaginate
         className={styles.paginate}

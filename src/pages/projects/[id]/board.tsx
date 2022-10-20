@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { NavLink, useParams } from 'react-router-dom';
+import { NavLink, useNavigate, useParams } from 'react-router-dom';
 import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { members } from 'root/members';
@@ -41,6 +41,7 @@ import styles from 'styles/pages/projects-board.module.scss';
 const ProjectsBoard = () => {
   const { id, daoid } = useParams();
   const newColumn = usePopup();
+  const navigate = useNavigate();
   const settingsPopup = usePopup();
   const attachmentsPopup = usePopup();
   const [newTask, setNewTask] = useState(false);
@@ -71,20 +72,21 @@ const ProjectsBoard = () => {
   // };
 
   useEffect(() => {
-    if (projectSuccess && (taskSuccess || taskError)) {
+    if (!!activeDAO && projectSuccess && (taskSuccess || taskError)) {
       console.log(projectData, taskData);
       dispatch(changeProjectid({ projectid: projectData.data?.project?.project_id! }));
       const val = { ...projectData?.data?.project };
       val.tasks = taskData?.data || [];
       console.log(projectData, taskData);
       setProject(val);
+      if (showSettings) {
+        settingsPopup.open();
+      }
+      dispatch(changeShowSettings({ showSettings: false }));
     }
-    if (showSettings) {
-      settingsPopup.open();
-    }
-    dispatch(changeShowSettings({ showSettings: false }));
+
     console.log('Dao Changed to', daoid);
-  }, [daoid, projectData, taskData, showSettings]);
+  }, [daoid, projectData, taskData, showSettings, activeDAO]);
 
   // useEffect(() => {
   //   if (showSettings) {
@@ -106,7 +108,7 @@ const ProjectsBoard = () => {
                 <div className={styles.headerIcon}>
                   <img src={'/img/icons/moon.png'} alt="icon" />
                 </div>
-                <NavLink to={`/projects/${daoid}`} className={styles.back}>
+                <NavLink to={`/${daoid}/projects`} className={styles.back}>
                   <div className={styles.backIcon}>
                     <ArrowLeftIcon />
                   </div>
@@ -157,22 +159,12 @@ const ProjectsBoard = () => {
                     <PlusIcon />
                     <span>Add/Remove Column</span>
                   </Button>
-                  {/* <Button
-                    className="page-pb__header-btn"
-                    color="orange"
-                    onClick={() =>
-                      window.open(
-                        'https://github.com/apps/samudai-dev/installations/new?state=test'
-                      )
-                    }
-                  >
-                    <PlusIcon />
-                    <span>GitHub</span>
-                  </Button> */}
                 </div>
               </div>
               <div className={styles.body}>
-                {project && <Board project={project} newTask={newTask} />}
+                {project && (
+                  <Board project={project} newTask={newTask} setNewTask={setNewTask} />
+                )}
               </div>
             </div>
             <PopupBox active={newColumn.active} onClose={newColumn.close}>

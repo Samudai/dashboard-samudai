@@ -115,6 +115,27 @@ const reducers = {
   ) => {
     state.showSettings = payload.showSettings;
   },
+  changeStreamId: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ streamId: string }>
+  ) => {
+    state.streamId = payload.streamId;
+  },
+  changeGuildId: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ guildId: string }>
+  ) => {
+    state.guildId = payload.guildId;
+  },
+  changeUrl: (state: CommonSliceState, { payload }: PayloadAction<{ url: string }>) => {
+    state.url = payload.url;
+  },
+  changeDiscordLoader: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ discordLoader: boolean }>
+  ) => {
+    state.discordLoader = payload.discordLoader;
+  },
 };
 
 export default reducers;

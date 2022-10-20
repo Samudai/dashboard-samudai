@@ -12,8 +12,8 @@ interface MeetingCalendarCellsProps {
 }
 
 const Cells: React.FC<MeetingCalendarCellsProps> = ({ date, currentProjects }) => {
-  const [activeTooltip, setActiveTooltip] = useState(false);
-  const [data, setData] = useState<Dayjs | null>(null);
+  // const [activeTooltip, setActiveTooltip] = useState(false);
+  // const [data, setData] = useState<Dayjs | null>(null);
   /* 
       [data, setData] field 
       These fields are for monitoring the prompt to appear when assigned to an active day.
@@ -24,16 +24,17 @@ const Cells: React.FC<MeetingCalendarCellsProps> = ({ date, currentProjects }) =
 
   return (
     <div className="meetings-calendar-cells">
-      <Tooltip active={activeTooltip} data={data} />
+      {/* <Tooltip active={activeTooltip} data={data} /> */}
       {getCells({ month: date }).map((row, rowId) => (
         <ul className="meeting-calendar__row" key={rowId}>
           {row.map((col, colId) => (
             <CellItem
               {...col}
               currentProjects={currentProjects}
+              isToday={col.detail.is_today}
               key={colId}
-              setActiveTooltip={setActiveTooltip}
-              setTooltipData={setData}
+              // setActiveTooltip={setActiveTooltip}
+              // setTooltipData={setData}
             />
           ))}
         </ul>

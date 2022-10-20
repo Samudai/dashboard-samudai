@@ -4,7 +4,9 @@ import clsx from 'clsx';
 import routes from 'root/router/routes';
 import {
   changeProfilePicture,
+  changeStreamId,
   changeUserName,
+  selectActiveDao,
   selectProfilePicture,
 } from 'store/features/common/slice';
 import { selectUserData } from 'store/features/user/slice';
@@ -12,6 +14,7 @@ import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Notification from 'ui/SVG/Notification';
 import Settings from 'ui/SVG/Settings';
+import { getMemberId } from 'utils/utils';
 import styles from './Header.module.scss';
 
 interface HeaderProps {
@@ -44,6 +47,11 @@ const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
           })
         );
         dispatch(
+          changeStreamId({
+            streamId: res.data?.member?.ceramic_stream || '',
+          })
+        );
+        dispatch(
           changeUserName({
             userName: res.data?.member?.username || '',
           })
@@ -55,6 +63,7 @@ const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
   }, []);
   const user = useTypedSelector(selectUserData);
   const { daoid } = useParams();
+  const activeDao = useTypedSelector(selectActiveDao);
   const profilePicture = useTypedSelector(selectProfilePicture);
   return (
     <header className={clsx(styles.root, className)}>
@@ -70,14 +79,14 @@ const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
           <div className={styles.control}>
             <NavLink
               className={clsx(styles.controlBtn, styles.controlBtnActive)}
-              to={routes.notifications + '/' + daoid}
+              to={'/' + daoid + routes.notifications}
             >
               <div className={styles.controlBtnWrap}>
                 <Notification />
               </div>
             </NavLink>
             <NavLink
-              to={'/settings/' + daoid + '/access-managment'}
+              to={'/' + activeDao + '/settings/access-managment'}
               className={styles.controlBtn}
             >
               <div className={styles.controlBtnWrap}>
@@ -87,7 +96,7 @@ const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
           </div>
           <div className={styles.user}>
             <NavLink
-              to={routes.profile.replace(':daoid', daoid!)}
+              to={routes.profile.replace(':memberid', getMemberId())}
               className={styles.userImg}
             >
               <img src={profilePicture} alt="avatar" />

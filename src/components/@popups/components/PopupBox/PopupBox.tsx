@@ -31,7 +31,7 @@ const PopupBox: React.FC<PopupBoxProps> = ({
   const transitionClassName = effect === 'default' ? 'popup-box' : `popup-${effect}`;
 
   const handleClickWrapper = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (e.target === e.currentTarget && onClose) {
+    if (e.button !== 2 && e.target === e.currentTarget && onClose) {
       onClose();
     }
   };
@@ -51,7 +51,9 @@ const PopupBox: React.FC<PopupBoxProps> = ({
       mountOnEnter
       unmountOnExit
     >
-      <div className={clsx('popup-box custom-scrollbar', `popup-box-${effect}`, className)}>
+      <div
+        className={clsx('popup-box custom-scrollbar', `popup-box-${effect}`, className)}
+      >
         <div
           className={clsx('popup-box__scrollable', popupClassName || 'popup-box__fade')}
           onMouseDown={handleClickWrapper}

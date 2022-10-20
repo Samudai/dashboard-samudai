@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import DaoHead from './Dao_Components/DaoHead/DaoHead';
 import DaoTabButton from './Dao_Components/DaoTabButton/DaoTabButton';
 import { createLayout, replaceWidgets } from 'data/view/utils';
+import routes from 'root/router/routes';
 import {
   changeTokenGating,
   changeTokenVal,
@@ -19,19 +20,22 @@ import {
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import AdminWidget from 'components/@pages/dashboard/elements/AdminWidget';
 import Header from 'components/Header/Header';
+import Loader from 'components/Loader/Loader';
 import Button from 'ui/@buttons/Button/Button';
 import CommandIcon from 'ui/SVG/CommandIcon';
+import NoteIcon from 'ui/SVG/NoteIcon';
+import ProjectsNoteIcon from 'ui/SVG/ProjectsNoteIcon';
 import ChartIcons from 'ui/SVG/chart';
+import SidebarIcons from 'ui/SVG/sidebar';
 import TeamIcon from 'ui/SVG/sidebar/TeamIcon';
 import { verifyLitAccess } from 'utils/lit-protocol/litProtocol';
 import { toast } from 'utils/toast';
 import { IWidget } from 'utils/types/DAO';
 import './Dashboard.scss';
-import Loader from 'components/Loader/Loader';
 
 const Dao = () => {
   const activeDao = useTypedSelector(selectActiveDao);
-  const [getDashboard, { isLoading }] = useLazyGetDashboardIdQuery();
+  const [getDashboard, { isFetching }] = useLazyGetDashboardIdQuery();
   const activeDaoName = useTypedSelector(selectActiveDaoName);
   const [updateDashboard] = useUpdateDashboardMutation();
   const token_gating = useTypedSelector(selectTokenGating);
@@ -41,6 +45,7 @@ const Dao = () => {
   const [fetchDashboard, setFetchDashboard] = useState<boolean>(false);
   const navigate = useNavigate();
   const { daoid } = useParams();
+
   useEffect(() => {
     daoid &&
       getDashboard(daoid)
@@ -49,8 +54,7 @@ const Dao = () => {
           dispatch(
             updateLayoutView({
               viewId: 1,
-              widgets: res.data?.dashboards?.[0]?.widgets || widgets
-              ,
+              widgets: widgets || res.data?.dashboards?.[0]?.widgets || widgets,
             })
           );
           setFetchDashboard(true);
@@ -58,7 +62,7 @@ const Dao = () => {
         .catch((err) => {
           console.log(err);
         });
-  }, [daoid]);
+  }, [daoid, activeDao]);
 
   useEffect(() => {
     fetchDashboard &&
@@ -84,7 +88,7 @@ const Dao = () => {
       })
     );
   };
-  
+
   const handleVerify = async () => {
     try {
       const res = await verifyLitAccess(activeDao);
@@ -123,54 +127,56 @@ const Dao = () => {
     <React.Fragment>
       {/* <NotificationsExample /> */}
       <Header hello />
-      {
-        isLoading ? (
-          <Loader />
-        ) : (
-          <div className="page-dao">
-            <div className="container page-dao__container">
-              <DaoHead />
-              <div className="page-dao__tabs">
-                <DaoTabButton
-                  className="page-dao__tabs-btn page-dao__tabs-btn_explore"
-                  title="Explore DAOs"
-                  icon={<CommandIcon />}
-                />
-                <DaoTabButton
-                  className="page-dao__tabs-btn page-dao__tabs-btn_contributors"
-                  title="Find Contributors"
-                  icon={<TeamIcon />}
-                />
-                <DaoTabButton
-                  className="page-dao__tabs-btn page-dao__tabs-btn_find"
-                  title="Find Captains"
-                  icon={<ChartIcons.User />}
-                />
-              </div>
-              <div className="page-dao__dashboard">
-                {createLayout(widgets).map((row, rowId) => (
-                  <div className={`page-dao__row page-dao__row_${rowId}`} key={rowId}>
-                    {row.map((col, colId) => (
-                      <div className="page-dao__col" key={colId}>
-                        {col.map((widget) => (
-                          <AdminWidget
-                            currentWidget={currentWidget}
-                            setCurrentWidget={setCurrentWidget}
-                            isDraggable={isDraggable}
-                            setDraggable={setDraggable}
-                            onDrop={onReplaceWidgets}
-                            widget={widget}
-                            key={widget.name}
-                          />
-                        ))}
-                      </div>
-                    ))}
-                  </div>
-                ))}
-              </div>
+      {isFetching ? (
+        <Loader />
+      ) : (
+        <div className="page-dao">
+          <div className="container page-dao__container">
+            <DaoHead />
+            <div className="page-dao__tabs">
+              <DaoTabButton
+                className="page-dao__tabs-btn page-dao__tabs-btn_explore"
+                title="Projects"
+                icon={<ProjectsNoteIcon />}
+                link={'/' + daoid + routes.projectsTotal}
+              />
+              <DaoTabButton
+                className="page-dao__tabs-btn page-dao__tabs-btn_contributors"
+                title="Jobs"
+                icon={<SidebarIcons.JobsBoard />}
+                link={'/' + daoid + routes.jobs}
+              />
+              <DaoTabButton
+                className="page-dao__tabs-btn page-dao__tabs-btn_find"
+                title="Team"
+                icon={<TeamIcon />}
+                link={'/' + daoid + routes.team}
+              />
+            </div>
+            <div className="page-dao__dashboard">
+              {createLayout(widgets).map((row, rowId) => (
+                <div className={`page-dao__row page-dao__row_${rowId}`} key={rowId}>
+                  {row.map((col, colId) => (
+                    <div className="page-dao__col" key={colId}>
+                      {col.map((widget) => (
+                        <AdminWidget
+                          currentWidget={currentWidget}
+                          setCurrentWidget={setCurrentWidget}
+                          isDraggable={isDraggable}
+                          setDraggable={setDraggable}
+                          onDrop={onReplaceWidgets}
+                          widget={widget}
+                          key={widget.name}
+                        />
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              ))}
             </div>
           </div>
-        )}
+        </div>
+      )}
     </React.Fragment>
   ) : (
     <div></div>

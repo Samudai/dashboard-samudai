@@ -5,6 +5,7 @@ import Popup from 'components/@popups/components/Popup/Popup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import ConnectIcon from 'ui/SVG/ConnectIcon';
 import DisconnectIcon from 'ui/SVG/DisconnectIcon';
+import { notionAuth } from 'utils/urls';
 import styles from './styles/IntegrationsConnectItem.module.scss';
 
 interface IntegrationsConnectItemProps {
@@ -37,7 +38,8 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
   const handleConnect = () => {
     if (!isConnected) {
       if (name === 'Notion') {
-        window.open(process.env.REACT_APP_NOTION_AUTH);
+        const host = encodeURIComponent(window.location.origin + '/notion');
+        window.open(notionAuth(host));
       } else {
         open();
       }

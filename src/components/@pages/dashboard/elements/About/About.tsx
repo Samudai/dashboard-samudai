@@ -87,7 +87,7 @@ const About: React.FC = () => {
 
   useEffect(() => {
     fetchDao(daoid!);
-  }, [daoid]);
+  }, [daoid, activeDAO]);
 
   useEffect(() => {
     document.body.addEventListener('click', onClickOutsideInput);

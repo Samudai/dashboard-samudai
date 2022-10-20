@@ -25,7 +25,7 @@ const DiscussionItem: React.FC<DiscussionItemProps> = ({
   return (
     <NavLink
       className={clsx(styles.root, className, minimum && styles.rootMinimum)}
-      to={routes.dicussions + '/' + daoid + '/' + data.discussion_id}
+      to={'/' + daoid + routes.dicussions + '/' + data.discussion_id}
       data-active={active}
     >
       <ul className={styles.wrapper}>

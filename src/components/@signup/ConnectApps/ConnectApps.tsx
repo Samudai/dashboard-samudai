@@ -11,8 +11,10 @@ import {
 } from 'store/services/Login/login';
 import useInput from 'hooks/useInput';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import Loader from 'components/Loader/Loader';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import { gcaldao, gcaluser } from 'utils/gcalUrl';
+import { discordBot, discordOAuth, gitHubContributor, notionAuth } from 'utils/urls';
 import { ConnectList, ControlButton, ModalTitle } from '../elements';
 import { ConnectAppsProps } from '../types';
 import './ConnectApps.scss';
@@ -114,7 +116,8 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
           title="Discord"
           icon={<Discord />}
           onClick={() => {
-            window.open(process.env.REACT_APP_DISCORD_OAUTH2_LINK);
+            const host = encodeURIComponent(window.location.origin + '/discord');
+            window.open(discordOAuth(host));
           }}
         />
         {connected && ((botsConnected && id === 'admin') || id !== 'admin') && (
@@ -132,14 +135,16 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
               title="Github"
               icon={<Github />}
               onClick={() => {
-                window.open(process.env.REACT_APP_GITHUB_CONTRIBUTOR);
+                const host = encodeURIComponent(window.location.origin + '/githubuser');
+                window.open(gitHubContributor(host));
               }}
             />
             <ConnectList.Item
               title="Notion"
               icon={<Notion />}
               onClick={() => {
-                window.open(process.env.REACT_APP_NOTION_AUTH);
+                const host = encodeURIComponent(window.location.origin + '/notion');
+                window.open(notionAuth(host));
               }}
             />
             {id === 'admin' && (
@@ -205,9 +210,12 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
             title="Connect Discord Bots"
             disabled={!skip}
             onClick={() => {
-              window.open(process.env.REACT_APP_DISCORD_BOT, '_blank');
+              const host = encodeURIComponent(window.location.origin + '/bot');
+              window.open(discordBot(host), '_blank');
               setSkip(false);
-              handleBot();
+              setTimeout(() => {
+                handleBot();
+              }, 20000);
             }}
           />
         </div>

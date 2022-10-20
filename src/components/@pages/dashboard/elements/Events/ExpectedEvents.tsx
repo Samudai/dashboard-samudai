@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { selectActiveDao } from 'store/features/common/slice';
+import { selectActiveDao, selectGuildId } from 'store/features/common/slice';
+import { useLazyGetGuildEventsQuery } from 'store/services/Dashboard/dashboard';
+import { DiscordEvent } from 'store/services/Dashboard/model';
 import usePopup from 'hooks/usePopup';
 import useRequest from 'hooks/useRequest';
 import { useTypedSelector } from 'hooks/useStore';
@@ -15,17 +17,13 @@ import '../../styles/ExpectedEvents.scss';
 const ExpectedEvents: React.FC = () => {
   const eventPopup = usePopup();
   const { daoid } = useParams();
+  const [getDiscordEvents] = useLazyGetGuildEventsQuery();
   const activeDAO = useTypedSelector(selectActiveDao);
-  const [data, setData] = useState<any[]>([]);
+  const guildId = useTypedSelector(selectGuildId);
+  const [data, setData] = useState<DiscordEvent[]>([]);
   const [fetchData, loading] = useRequest(async function () {
-    gcalGetEvents(
-      daoid!,
-      new Date().toISOString(),
-      new Date(new Date().setDate(new Date().getDate() + 5)).toISOString()
-    ).then((res) => {
-      !!res && res?.items && setData(res.items);
-      // console.log(res.items);
-    });
+    const response = await getDiscordEvents(guildId!).unwrap();
+    setData(response?.data || []);
   });
 
   const media = { '< 400': 'small' };
@@ -47,7 +45,7 @@ const ExpectedEvents: React.FC = () => {
           loading={loading}
           skeleton={<ExpectedEventsSkeleton />}
         >
-          {data?.slice(0, 5).map((item) => (
+          {data?.slice(0, 3).map((item) => (
             <ExpectedEventsItem {...item} key={item.id} />
           ))}
         </Skeleton>

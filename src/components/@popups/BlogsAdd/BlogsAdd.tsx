@@ -7,6 +7,7 @@ import useInput from 'hooks/useInput';
 import { useTypedSelector } from 'hooks/useStore';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
+import { toast } from 'utils/toast';
 import styles from './BlogsAdd.module.scss';
 
 interface BlogsAddProps {
@@ -21,6 +22,11 @@ const BlogsAdd: React.FC<BlogsAddProps> = ({ onClose, onClose1, fetchData }) => 
   const { daoid } = useParams();
   const activeDAO = useTypedSelector(selectActiveDao);
   const addBlogHandler = () => {
+    //form validation
+    if (link.length === 0) {
+      toast('Failure', 5000, 'Input Field cannot be empty', '')();
+      return;
+    }
     addBlog({
       blog: {
         dao_id: daoid!,

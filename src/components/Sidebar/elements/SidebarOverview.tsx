@@ -3,16 +3,18 @@ import { useParams } from 'react-router-dom';
 import routes from 'root/router/routes';
 import { replaceParam } from 'root/router/utils';
 import { toggleExtendedSidebar } from 'store/features/app/slice';
-import { useTypedDispatch } from 'hooks/useStore';
+import { selectActiveDao } from 'store/features/common/slice';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import RouteLink from 'ui/RouteLink';
+import PaymentsIcon from 'ui/SVG/PaymentsIcon';
+import SearchStatusIcon from 'ui/SVG/SearchStatusIcon';
 import SidebarIcons from 'ui/SVG/sidebar';
 import '../styles/SidebarOverview.scss';
 
 const SidebarOverview = () => {
   const dispatch = useTypedDispatch();
+  const activeDao = useTypedSelector(selectActiveDao);
   const { daoid } = useParams();
-  console.log(`${routes.dashboard}/1/${daoid}`);
-  console.log();
   const onClick = () => dispatch(toggleExtendedSidebar(false));
 
   return (
@@ -21,42 +23,33 @@ const SidebarOverview = () => {
       <nav className="sidebar-overview__nav">
         <RouteLink
           onClick={onClick}
-          to={`/dashboard/1/${daoid}`}
-          icon={SidebarIcons.Dashboard}
+          to={'/' + activeDao + `/discovery`}
+          icon={<SearchStatusIcon />}
+          title="Discovery"
+        />
+        <RouteLink
+          onClick={onClick}
+          icon={<SidebarIcons.Dashboard />}
+          to={`/${activeDao}/dashboard/1`}
           title="Dashboard"
         />
         <RouteLink
           onClick={onClick}
-          to={routes.projectsTotal + '/' + daoid}
-          icon={SidebarIcons.ProjectBoard}
-          // amount={}
-          title="Project Board"
+          to={'/' + activeDao + routes.payments}
+          icon={<PaymentsIcon />}
+          title="Payments"
         />
         <RouteLink
           onClick={onClick}
-          to={routes.jobs + '/' + daoid}
-          icon={SidebarIcons.JobsBoard}
-          title="Jobs Boards"
-        />
-        <RouteLink
-          onClick={onClick}
-          to={routes.team + '/' + daoid}
-          icon={SidebarIcons.Team}
-          amount={55}
-          title="Team"
-          amountSmall
+          to={routes.messages + '/' + activeDao}
+          icon={<SidebarIcons.Sms />}
+          title="Messages"
         />
         <RouteLink
           onClick={onClick}
           to={routes.rewards}
-          icon={SidebarIcons.Rewards}
+          icon={<SidebarIcons.Rewards />}
           title="Rewards"
-        />
-        <RouteLink
-          onClick={onClick}
-          to={routes.messages + '/' + daoid}
-          icon={SidebarIcons.Sms}
-          title="Messages"
         />
       </nav>
     </div>

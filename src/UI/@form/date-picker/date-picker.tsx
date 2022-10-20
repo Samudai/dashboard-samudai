@@ -25,13 +25,18 @@ const DatePicker: React.FC<DatePickerProps> = ({ placeholder, value, className, 
   const handleClickDate = (date: Dayjs) => {
     if (!date.isSame(value, 'D')) {
       onChange(date);
-    }
+    } 
   };
 
   const handleClickOutside = (e: MouseEvent) => {
     if (rootRef.current && !e.composedPath().includes(rootRef.current)) {
       setActiveCalendar(false);
     }
+  };
+
+  const handleChangeDate = (date: Dayjs) => {
+    onChange(date);
+    setActiveCalendar(false);
   };
 
   useEffect(() => {
@@ -63,7 +68,7 @@ const DatePicker: React.FC<DatePickerProps> = ({ placeholder, value, className, 
       {activeCalendar && (
         <DatePickerCalendar 
           selected={value} 
-          onChange={handleClickDate} 
+          onChange={handleChangeDate} 
         />
       )}
     </div>

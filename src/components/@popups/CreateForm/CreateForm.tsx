@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import React from 'react';
 import Popup from '../components/Popup/Popup';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
 import { AnswerType, GetFormDataItemType, getFormDataItem } from './utils/createFormData';
@@ -12,7 +13,7 @@ import CreateFormItem from './CreateFormItem';
 import styles from './styles/CreateForm.module.scss';
 
 interface CreateFormProps {
-  onClose: () => void;
+  onClose?: () => void;
 }
 
 const MAX_QUESTIONS_LENGTH = 10;
@@ -54,7 +55,10 @@ const CreateForm: React.FC<CreateFormProps> = ({ onClose }) => {
       taostCall('Please fill all questions');
       return;
     }
-    const optionsValid = data.every((item) => item.options.length > 0);
+    const optionsValid = data.every((item) => {
+      if (item.type !== 'Text') return item.options.length > 0;
+      return true;
+    });
 
     if (!optionsValid) {
       taostCall('Please fill all options');
@@ -72,13 +76,13 @@ const CreateForm: React.FC<CreateFormProps> = ({ onClose }) => {
               ? FormEnums.QuestionType.TEXT
               : item.type === AnswerType.SINGLE_SELECT
               ? FormEnums.QuestionType.SELECT
-              : FormEnums.QuestionType.multi_select,
+              : FormEnums.QuestionType.MULTISELECT,
           select: item.options.map((item) => item.value),
         })),
       },
     };
     const res = createForm(payload).unwrap();
-    onClose();
+    onClose?.();
     console.log(res);
     try {
     } catch (err: any) {
@@ -86,7 +90,7 @@ const CreateForm: React.FC<CreateFormProps> = ({ onClose }) => {
     }
   };
   return (
-    <Popup className={styles.root}>
+    <React.Fragment>
       {/* prettier-ignore */}
       <PopupTitle
         icon="/img/icons/create-form.png"
@@ -112,7 +116,7 @@ const CreateForm: React.FC<CreateFormProps> = ({ onClose }) => {
           <span>Publish</span>
         </Button>
       </footer>
-    </Popup>
+    </React.Fragment>
   );
 };
 

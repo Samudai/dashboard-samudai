@@ -1,7 +1,8 @@
-import { SignUpStateGetSet } from 'pages/sign-up/types';
+import { SignUpModals, SignUpStateGetSet } from 'pages/sign-up/types';
 
 export interface BasicModalProps {
   onNextModal?: () => void;
+  onNextModalSkip?: (modal: SignUpModals) => void;
 }
 export type BasicStepProps = SignUpStateGetSet;
 

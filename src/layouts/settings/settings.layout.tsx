@@ -11,11 +11,12 @@ interface SettingsLayoutProps {
 const SettingsLayout: React.FC<SettingsLayoutProps> = ({ children, className }) => {
   const { daoid } = useParams();
   const Pages = {
-    Profile: '/settings/' + daoid,
-    'Access Managment': '/settings/' + daoid + '/access-managment',
-    'Token Gating': '/settings/' + daoid + '/token-gating',
-    Payments: '/payments/' + daoid,
-    Integrations: '/settings/' + daoid + '/integrations',
+    Profile: '/' + daoid + '/settings',
+    'Access Managment': '/' + daoid + '/settings/access-managment',
+    'Token Gating': '/' + daoid + '/settings/token-gating',
+    Payments: '/' + daoid + '/payments/',
+    Integrations: '/' + daoid + '/settings/integrations',
+    Departments: '/' + daoid + '/settings/departments',
   };
   return (
     <div className={clsx(styles.root, className)}>

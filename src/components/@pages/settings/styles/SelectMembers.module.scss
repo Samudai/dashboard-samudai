@@ -22,24 +22,30 @@
 .content {
   display: flex;
   align-items: center;
+  padding: 2px 5px;
 }
 .contentImg {
-  width: 36px;
-  height: 36px;
+  width: 28px;
+  height: 28px;
   flex-shrink: 0;
   border-radius: 50%;
 }
 .contentName {
-  margin-left: 16px;
+  margin-left: 8px;
   font: $font16;
   color: $clr-gray-dark;
   text-transform: capitalize;
 
-  span {
+  // span {
+  //   color: $clr-white;
+  // }
+}
+:global(.rs__menu-list) {
+  .contentName span {
     color: $clr-white;
   }
 }
-// New 
+// New
 .suptitle {
   font: $fontMedium;
   color: $clr-gray-dark;

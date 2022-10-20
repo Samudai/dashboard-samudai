@@ -8,7 +8,7 @@ const SidebarNewProject = (props: React.ButtonHTMLAttributes<HTMLButtonElement>)
   const projectCreate = usePopup();
 
   return (
-    <div>
+    <React.Fragment>
       <button
         {...props}
         className="sidebar-newproject"
@@ -41,7 +41,7 @@ const SidebarNewProject = (props: React.ButtonHTMLAttributes<HTMLButtonElement>)
       <PopupBox active={projectCreate.active} onClose={projectCreate.close}>
         <ProjectCreate onClose={projectCreate.close} />
       </PopupBox>
-    </div>
+    </React.Fragment>
   );
 };
 

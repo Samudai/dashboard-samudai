@@ -25,6 +25,8 @@ const AddSubTaskPopUp: React.FC<BlogsAddProps> = ({ onClose, id, projectId }) =>
   const { daoid } = useParams();
   const activeDAO = useTypedSelector(selectActiveDao);
   const addSubTask = async () => {
+    if (link.trim().length === 0)
+      toast('Failure', 5000, 'Input Field cannot be empty', '')();
     try {
       const res = await createTask({
         subtask: {

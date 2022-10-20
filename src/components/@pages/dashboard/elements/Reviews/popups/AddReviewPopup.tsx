@@ -2,7 +2,10 @@ import { useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import clsx from 'clsx';
 import { selectActiveDao } from 'store/features/common/slice';
-import { useAddReviewsMutation } from 'store/services/Dashboard/dashboard';
+import {
+  useAddReviewsMutation,
+  useAddUserReviewsMutation,
+} from 'store/services/Dashboard/dashboard';
 import useInput from 'hooks/useInput';
 import { useTypedSelector } from 'hooks/useStore';
 import Popup from 'components/@popups/components/Popup/Popup';
@@ -12,6 +15,8 @@ import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import InputStars from 'ui/@form/InputStars/InputStars';
 import TextArea from 'ui/@form/TextArea/TextArea';
+import { toast } from 'utils/toast';
+import { getMemberId } from 'utils/utils';
 // import styles from 'components/@pages/dashboard/styles/popups/BlogsPopup.module.scss';
 import styles from '../styles/AddReviewPopup.module.scss';
 
@@ -19,10 +24,12 @@ interface AddReviewProps {
   onClose: () => void;
   fetchData: () => void;
   onClose1: () => void;
+  user?: boolean;
 }
 
-const AddReview: React.FC<AddReviewProps> = ({ onClose, onClose1, fetchData }) => {
+const AddReview: React.FC<AddReviewProps> = ({ onClose, onClose1, fetchData, user }) => {
   const [addReview] = useAddReviewsMutation();
+  const [addUserReview] = useAddUserReviewsMutation();
   const { daoid } = useParams();
   const activeDAO = useTypedSelector(selectActiveDao);
   const [stars, setStars] = useState(0);
@@ -42,33 +49,53 @@ const AddReview: React.FC<AddReviewProps> = ({ onClose, onClose1, fetchData }) =
 
   const addBlogHandler = () => {
     if (!computedForm.isValid) {
+      toast('Failure', 5000, 'Review fields cannot be empty', '')();
       return;
     }
-    const localData = localStorage.getItem('signUp');
-    const data = JSON.parse(localData!);
-    const member_id = data.member_id;
-
-    addReview({
-      review: {
-        dao_id: daoid!,
-        content: computedForm.linkValue,
-        member_id,
-        rating: computedForm.starsValue,
-      },
-    })
-      .unwrap()
-      .then((res) => {
-        console.log(res);
-        clearlink();
-        onClose1();
-        onClose();
-        setTimeout(() => {
-          fetchData();
-        }, 3000);
+    !user &&
+      addReview({
+        review: {
+          dao_id: daoid!,
+          content: computedForm.linkValue,
+          member_id: getMemberId(),
+          rating: computedForm.starsValue,
+        },
       })
-      .catch((err) => {
-        console.error(err);
-      });
+        .unwrap()
+        .then((res) => {
+          console.log(res);
+          clearlink();
+          onClose1();
+          onClose();
+          setTimeout(() => {
+            fetchData();
+          }, 3000);
+        })
+        .catch((err) => {
+          console.error(err);
+        });
+    user &&
+      addUserReview({
+        review: {
+          member_id: daoid!,
+          content: computedForm.linkValue,
+          reviewer_id: getMemberId(),
+          rating: computedForm.starsValue,
+        },
+      })
+        .unwrap()
+        .then((res) => {
+          console.log(res);
+          clearlink();
+          onClose1();
+          onClose();
+          setTimeout(() => {
+            fetchData();
+          }, 3000);
+        })
+        .catch((err) => {
+          console.error(err);
+        });
   };
 
   return (

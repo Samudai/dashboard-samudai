@@ -49,18 +49,18 @@
   width: 100%;
 }
 .page-dao__tabs-btn_explore {
-  .svg-stroke {
+  [data-stroke] {
     stroke: $clr-orange;
   }
 }
 .page-dao__tabs-btn_contributors {
   margin: 0 15px;
-  .svg-stroke {
+  [data-stroke] {
     stroke: $clr-green;
   }
 }
 .page-dao__tabs-btn_find {
-  .svg-stroke {
+  [data-stroke] {
     stroke: $clr-lavender;
   }
 }

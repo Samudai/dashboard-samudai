@@ -10,6 +10,11 @@ export interface LoginRequest {
 
 export interface LoginResponse {
   data?: {
+    isOnboarded: boolean;
+    goTo?: {
+      step: number;
+      name: string;
+    };
     member: MemberResponse;
     jwt: string;
   };
@@ -103,4 +108,12 @@ export interface getLatestDaoForMemberResponse {
 export interface departmentRequest {
   daoId: string;
   departments: string[];
+}
+
+export interface typeOfMemberReq {
+  memberId: string;
+  stepId: 'type_of_member';
+  value: {
+    user: 'admin' | 'contributor';
+  };
 }

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import ProposalsDetails from '../../popups/Proposal/ProposalsDetails';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import { Snapshot } from '@samudai_xyz/web3-sdk';
 import axios from 'axios';
@@ -22,6 +23,7 @@ import Skeleton from 'components/Skeleton/Skeleton';
 import Button from 'ui/@buttons/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import { toast } from 'utils/toast';
+import ProposalView from './ProposalView';
 import ProposalsItem from './ProposalsItem';
 import ProposalsSkeleton from './ProposalsSkeleton';
 import '../../styles/Proposals.scss';
@@ -29,11 +31,12 @@ import styles from '../../styles/Reviews.module.scss';
 
 const Proposals: React.FC = () => {
   const proposalsPopup = usePopup();
+  const connectSnapshot = usePopup();
+  const detailsPopup = usePopup();
   const [getDao] = useLazyGetDaoQuery();
   const { daoid } = useParams();
   const activeDAO = useTypedSelector(selectActiveDao);
   const providerEth = useTypedSelector(selectProvider);
-  const connectSnapshot = usePopup();
 
   const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
 
@@ -59,18 +62,46 @@ const Proposals: React.FC = () => {
     fetchData();
   }, []);
 
+  const handleView = () => {
+    detailsPopup.open();
+  };
+
   return (
     <React.Fragment>
       <Block className="proposals">
         <Block.Header className="proposals__header">
           <Block.Title>Recent Proposals</Block.Title>
           <div className="proposals__header-right">
+            <Button color="orange" className="proposals__header-add">
+              <PlusIcon />
+              <span>Add new</span>
+            </Button>
             <Block.Link
               className="proposals__header-link"
               onClick={proposalsPopup.open}
             />
           </div>
         </Block.Header>
+        <ProposalView
+          title="Request for verification of ABToken"
+          status="Pending"
+          onDetails={handleView}
+        />
+        <ProposalView
+          title="Request for verification of ABToken Request for verification of ABToken Request for verification of ABToken"
+          status="Passed"
+          onDetails={handleView}
+        />
+        <ProposalView
+          title="Request for verification of ABToken"
+          status="Failed"
+          onDetails={handleView}
+        />
+        <ProposalView
+          title="Request for verification of ABToken"
+          status="Pending"
+          onDetails={handleView}
+        />
         {data.length > 0 ? (
           <Block.Scrollable>
             <Skeleton
@@ -83,10 +114,7 @@ const Proposals: React.FC = () => {
             </Skeleton>
           </Block.Scrollable>
         ) : access ? (
-          <button
-            className={styles.reviewsPreviewBtn}
-            onClick={connectSnapshot.open}
-          >
+          <button className={styles.reviewsPreviewBtn} onClick={connectSnapshot.open}>
             <span>Connect Snapshot</span>
           </button>
         ) : (
@@ -112,6 +140,9 @@ const Proposals: React.FC = () => {
         <Popup className={styles1.popup}>
           <ConnectSnapshot fetch1={fetchData} />
         </Popup>
+      </PopupBox>
+      <PopupBox active={detailsPopup.active} onClose={detailsPopup.close}>
+        <ProposalsDetails createAvailable={false} onClose={detailsPopup.close} />
       </PopupBox>
     </React.Fragment>
   );

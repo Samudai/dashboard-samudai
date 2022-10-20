@@ -1,24 +1,20 @@
-
-
-
 .payments-table {
 }
 .payments-table__row {
-
-  &_title .payments-table__row-content{
+  &_title .payments-table__row-content {
     padding-bottom: 0 20px 36px;
     border-bottom: 1px solid $clr-black;
     .payments-table__col {
       color: $clr-gray-dark;
-      
+
       &_status {
         padding-left: 15px;
       }
     }
   }
-  &:not(.payments-table__row_title) .payments-table__row-content{
+  &:not(.payments-table__row_title) .payments-table__row-content {
     border-radius: 12px;
-    transition: .1s ease-in;
+    transition: 0.1s ease-in;
     transition-property: box-shadow, background;
 
     &:hover {
@@ -38,9 +34,9 @@
   display: flex;
   align-items: center;
 
-  &_filter {
-    width: 11.6%;
-  }
+  // &_filter {
+  //   width: 11.6%;
+  // }
   &_type {
     width: 15.6%;
   }
@@ -53,8 +49,11 @@
   &_currency {
     width: 13.4%;
   }
-  &_approved {
+  &_request {
     width: 16.5%;
+  }
+  &_approved {
+    width: 12%;
   }
   &_status {
     flex-grow: 1;
@@ -136,6 +135,25 @@
     .payments-table__status-label {
       color: $clr-orange;
       border: 1px solid $clr-orange;
+    }
+  }
+}
+.payments-table__approve {
+  font: $fontMedium;
+  color: $clr-white;
+
+  strong {
+    color: $clr-orange;
+  }
+
+  svg {
+    transform: translateY(3px);
+    margin-left: 7px;
+    width: 16px;
+    flex-shrink: 0;
+    [data-stroke] {
+      fill: $clr-green;
+      stroke: $clr-black;
     }
   }
 }

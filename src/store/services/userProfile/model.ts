@@ -11,6 +11,27 @@ export interface getMemberByIdResponse {
   };
   error?: string;
 }
+
+export interface updateMemberReq {
+  member: {
+    member_id: string;
+    username: string;
+    did: string;
+    open_for_opportunity: boolean;
+    captain: boolean;
+    name: string;
+    email: string;
+    about: string;
+    skills: string;
+    profile_picture: string;
+    ceramic_stream: string;
+  };
+  socials: {
+    member_id: '';
+    type: '';
+    url: '';
+  }[];
+}
 export interface member {
   member_id: string;
   username: string;
@@ -44,6 +65,7 @@ export interface member {
   }[];
   created_at: string;
   updated_at: string;
+  ceramic_stream: string | null;
 }
 
 export interface createClanRequest {
@@ -107,5 +129,13 @@ export interface getClanByMemberIdRequest {
   member: {
     type: string;
     value: string;
+  };
+}
+
+export interface createConnectionReq {
+  connection: {
+    sender_id: string;
+    receiver_id: string;
+    status: 'pending';
   };
 }
