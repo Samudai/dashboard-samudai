@@ -1,4 +1,8 @@
 import { useState } from 'react';
+import clsx from 'clsx';
+import usePopup from 'hooks/usePopup';
+import Popup from 'components/@popups/components/Popup/Popup';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import FileInput from 'ui/@form/FileInput/FileInput';
 import GalleryIcon from 'ui/SVG/GalleryIcon';
 import styles from '../styles/ProfilePicture.module.scss';
@@ -8,30 +12,35 @@ interface ProfilePictureProps {
   onChange: (file: File) => void;
 }
 
-const ProfilePicture: React.FC<ProfilePictureProps> = ({
-  avatar,
-  onChange
-}) => {
+const ProfilePicture: React.FC<ProfilePictureProps> = ({ avatar, onChange }) => {
+  const openSea = usePopup();
   return (
     <div className={styles.root}>
       <h3 className={styles.title} data-role="title">
         Your profile picture
       </h3>
       <div className={styles.row}>
-        <FileInput accept="images/*" className={styles.inputRoot} onChange={onChange}>
+        <FileInput accept="image/*" className={styles.inputRoot} onChange={onChange}>
           <div className={styles.input}>
             <p className={styles.inputRounded}>
-              <GalleryIcon />
+              <div
+                className={clsx('setup-img__upload-img', {
+                  active: avatar instanceof File,
+                })}
+              >
+                <GalleryIcon />
+                {avatar instanceof File && (
+                  <img src={URL.createObjectURL(avatar)} alt="img" />
+                )}
+              </div>
             </p>
           </div>
           <p className={styles.inputText}>Upload</p>
         </FileInput>
         <p className={styles.or}>or</p>
-        <button className={styles.inputRoot}>
+        <button className={styles.inputRoot} onClick={openSea.open}>
           <div className={styles.input}>
-            <p className={styles.inputRounded}>
-              NFT
-            </p>
+            <p className={styles.inputRounded}>NFT</p>
           </div>
           <p className={styles.inputText}>Use NFT</p>
         </button>

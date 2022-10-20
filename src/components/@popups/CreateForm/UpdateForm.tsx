@@ -62,7 +62,10 @@ const UpdateForm: React.FC<CreateFormProps> = ({ onClose, retreivedData, form_id
       taostCall('Please fill all questions');
       return;
     }
-    const optionsValid = data.every((item) => item.options.length > 0);
+    const optionsValid = data.every((item) => {
+      if (item.type !== 'Text') return item.options.length > 0;
+      return true;
+    });
 
     if (!optionsValid) {
       taostCall('Please fill all options');

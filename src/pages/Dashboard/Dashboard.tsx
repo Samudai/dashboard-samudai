@@ -54,7 +54,7 @@ const Dao = () => {
           dispatch(
             updateLayoutView({
               viewId: 1,
-              widgets: res.data?.dashboards?.[0]?.widgets || widgets,
+              widgets: widgets || res.data?.dashboards?.[0]?.widgets || widgets,
             })
           );
           setFetchDashboard(true);

@@ -73,9 +73,9 @@ const TotalProjects = () => {
 
   useEffect(() => {
     // fetchProjects();
-    fetchProjects1();
+    activeDAO && fetchProjects1();
     console.log('Dao Changed to', daoid);
-  }, [daoid]);
+  }, [daoid, activeDAO]);
 
   return (
     <div className={styles.root}>

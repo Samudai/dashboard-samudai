@@ -99,7 +99,10 @@ export const dashboardApi = createApi({
       invalidatesTags: ['review'],
     }),
     getForm: builder.query<getFormRes, string>({
-      query: (daoId) => `/api/form/deal/get/${daoId}`,
+      query: (daoId) => `/api/form/deal/get/dao/${daoId}`,
+    }),
+    getFormbyFormId: builder.query<getFormRes, string>({
+      query: (formId) => `/api/form/deal/get/${formId}`,
     }),
     createForm: builder.mutation<any, createFormReq>({
       query: (body) => ({
@@ -110,7 +113,7 @@ export const dashboardApi = createApi({
     }),
     updateForm: builder.mutation<any, updateFormReq>({
       query: (body) => ({
-        url: `/api/form/deal/form/update`,
+        url: `/api/form/deal/update`,
         method: 'POST',
         body,
       }),
@@ -136,4 +139,5 @@ export const {
   useAddUserReviewsMutation,
   useLazyGetGuildEventsQuery,
   useLazyGetMemberEventsQuery,
+  useLazyGetFormbyFormIdQuery,
 } = dashboardApi;

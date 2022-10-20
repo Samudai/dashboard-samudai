@@ -11,6 +11,27 @@ export interface getMemberByIdResponse {
   };
   error?: string;
 }
+
+export interface updateMemberReq {
+  member: {
+    member_id: string;
+    username: string;
+    did: string;
+    open_for_opportunity: boolean;
+    captain: boolean;
+    name: string;
+    email: string;
+    about: string;
+    skills: string;
+    profile_picture: string;
+    ceramic_stream: string;
+  };
+  socials: {
+    member_id: '';
+    type: '';
+    url: '';
+  }[];
+}
 export interface member {
   member_id: string;
   username: string;

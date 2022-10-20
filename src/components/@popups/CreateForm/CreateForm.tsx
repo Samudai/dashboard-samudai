@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import React from 'react';
 import Popup from '../components/Popup/Popup';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
 import { AnswerType, GetFormDataItemType, getFormDataItem } from './utils/createFormData';
@@ -10,7 +11,6 @@ import Button from 'ui/@buttons/Button/Button';
 import { toast } from 'utils/toast';
 import CreateFormItem from './CreateFormItem';
 import styles from './styles/CreateForm.module.scss';
-import React from 'react';
 
 interface CreateFormProps {
   onClose?: () => void;
@@ -55,7 +55,10 @@ const CreateForm: React.FC<CreateFormProps> = ({ onClose }) => {
       taostCall('Please fill all questions');
       return;
     }
-    const optionsValid = data.every((item) => item.options.length > 0);
+    const optionsValid = data.every((item) => {
+      if (item.type !== 'Text') return item.options.length > 0;
+      return true;
+    });
 
     if (!optionsValid) {
       taostCall('Please fill all options');

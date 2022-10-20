@@ -1,13 +1,14 @@
+import { useNavigate, useParams } from 'react-router-dom';
+import { useLazyGetFormbyFormIdQuery } from 'store/services/Dashboard/dashboard';
 import CreateForm from 'components/@popups/CreateForm/CreateForm';
-import { useNavigate } from 'react-router-dom';
 import styles from 'styles/pages/pipeline-form.module.scss';
 
-interface PipelineFormProps {
-
-}
+interface PipelineFormProps {}
 
 const PipelineFormPage: React.FC<PipelineFormProps> = (props) => {
   const navigate = useNavigate();
+  const { formid } = useParams();
+  const [getForm] = useLazyGetFormbyFormIdQuery();
 
   return (
     <div className={styles.root}>
@@ -26,6 +27,6 @@ const PipelineFormPage: React.FC<PipelineFormProps> = (props) => {
       </div>
     </div>
   );
-}
+};
 
 export default PipelineFormPage;
