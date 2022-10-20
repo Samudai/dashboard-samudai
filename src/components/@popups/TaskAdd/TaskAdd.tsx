@@ -5,14 +5,17 @@ import Popup from '../components/Popup/Popup';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
 import AddPeople from '../components/elements/AddPeople';
-import { Provider, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
-import { GnosisFetch, GnosisTypes } from '@samudai_xyz/web3-sdk';
+import { Auth, Provider, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
+import { Gnosis, GnosisFetch, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
 import dayjs, { Dayjs } from 'dayjs';
 import { ethers } from 'ethers';
 import { members } from 'root/members';
-import { selectActiveDao } from 'store/features/common/slice';
-import { useGetProviderQuery } from 'store/services/payments/payments';
+import { selectActiveDao, selectProvider } from 'store/features/common/slice';
+import {
+  useGetParcelBalanceMutation,
+  useGetProviderQuery,
+} from 'store/services/payments/payments';
 import {
   useCreateTaskMutation,
   useGetPRsMutation,
@@ -24,7 +27,9 @@ import Input from 'ui/@form/Input/Input';
 import Select from 'ui/@form/Select/Select';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import DatePicker from 'ui/@form/date-picker/date-picker';
+import { parcelSign } from 'utils/parcelUtils';
 import { toast } from 'utils/toast';
+import { IPaymentCurrency } from 'utils/types/Payments';
 import { IUser } from 'utils/types/User';
 import styles1 from './ProviderSelect.module.scss';
 import styles from './TaskAdd.module.scss';
@@ -67,7 +72,10 @@ const TaskAdd: React.FC<TaskAddProps> = ({
   const [createTask] = useCreateTaskMutation();
   const { daoid } = useParams();
   const activeDao = useTypedSelector(selectActiveDao);
+  const providerEth = useTypedSelector(selectProvider);
   const { data: providerData, isSuccess } = useGetProviderQuery(daoid!);
+  const [getParcelBalance] = useGetParcelBalanceMutation();
+
   const [name, setName] = useInput('');
   const [deadline, setDeadline] = useState<Dayjs | null>(dayjs());
   const [contributors, setContributors] = useState<IMember[]>([]);
@@ -75,11 +83,17 @@ const TaskAdd: React.FC<TaskAddProps> = ({
   const [bounty, setBounty, _, clearBounty] = useInput('');
   const [github, setGithub] = useState<gitHubDropDown>({} as gitHubDropDown);
   const [options, setOptions] = useState<Provider[]>([] as Provider[]);
-  const [activeProvider, selectActiveProvider] = useState<Provider>({} as Provider);
+  const [activeProvider, setActiveProvider] = useState<Provider>({} as Provider);
   const [balance, setBalance] = useState<string>('');
   const [tokenType, setTokenType] = useState<string>('');
   const [tokenAddress, setTokenAddress] = useState<string>('');
   const [getPrs] = useGetPRsMutation();
+  const [currency, setCurrency] = useState<IPaymentCurrency>({} as IPaymentCurrency);
+  const [currencyList, setCurrencyList] = useState<IPaymentCurrency[]>(
+    [] as IPaymentCurrency[]
+  );
+  const [sdkVale, setSdkValue] = useState<Gnosis | null>(null);
+
   const [providerList, setProviderList] = useState<
     {
       provider: Provider;
@@ -88,7 +102,6 @@ const TaskAdd: React.FC<TaskAddProps> = ({
       tokenAddress: string;
     }[]
   >([]);
-  // const [active, selectActiveProvider] = useState<Provider>({} as Provider);
   console.log(selectedColumn);
   const [col, setCol] = useState(selectedColumn || columns[0]);
 
@@ -97,7 +110,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
   };
 
   const onClickProvider = (provider: Provider) => {
-    selectActiveProvider(provider);
+    setActiveProvider(provider);
   };
   const handleAddProvider = () => {
     if (!activeProvider.name) return;
@@ -111,7 +124,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
         tokenAddress: tokenAddress,
       },
     ]);
-    selectActiveProvider({} as Provider);
+    setActiveProvider({} as Provider);
     clearBounty();
     setBalance('');
     setTokenType('');
@@ -150,6 +163,72 @@ const TaskAdd: React.FC<TaskAddProps> = ({
     }
   }, [activeProvider.id, daoid]);
 
+  useEffect(() => {
+    const getCurrency = async () => {
+      const provider = activeProvider;
+
+      setCurrency({} as IPaymentCurrency);
+      setCurrencyList([] as IPaymentCurrency[]);
+      let value;
+      let currencyVal: IPaymentCurrency[] = [];
+      if (provider.provider_type === 'gnosis') {
+        if (!!providerEth && !!provider.chain_id) {
+          value = new Gnosis(providerEth, provider.chain_id);
+          const res = (await value.getSafeBalance(
+            provider.address!
+          )) as GnosisTypes.SafeBalanceUsdResponse[];
+          console.log('here:', res);
+          if (res.length > 0) {
+            res.forEach((item: GnosisTypes.SafeBalanceUsdResponse, id: number) => {
+              currencyVal.push({
+                currency: !!item.token ? item.token.name : 'ETH',
+                balance: item.balance,
+                token_address: item.tokenAddress,
+                value: !!item.token ? item.token.name : 'ETH',
+              });
+            });
+            setCurrency(currencyVal[0]);
+            setCurrencyList(currencyVal);
+          }
+        }
+      } else if (provider.provider_type === 'parcel') {
+        if (!!provider.chain_id) {
+          setCurrency({} as IPaymentCurrency);
+          setCurrencyList([] as IPaymentCurrency[]);
+          const auth: Auth = await parcelSign(providerEth!);
+          const payload = {
+            auth,
+            chainId: provider.chain_id,
+            safeAddress: provider.address,
+          };
+          getParcelBalance(payload)
+            .unwrap()
+            .then((res) => {
+              if (
+                (res?.data?.balances as GnosisTypes.SafeBalanceUsdResponse[]).length > 0
+              ) {
+                res.data?.balances.forEach((item: GnosisTypes.SafeBalanceUsdResponse) => {
+                  currencyVal.push({
+                    currency: !!item.token ? item.token.name : 'ETH',
+                    balance: item.balance,
+                    token_address: item.tokenAddress,
+                    value: !!item.token ? item.token.name : 'ETH',
+                  });
+                });
+                setCurrency(currencyVal[0]);
+                setCurrencyList(currencyVal);
+              }
+            });
+        }
+      } else if (provider.provider_type === 'wallet') {
+        console.log(providerEth?._network.name);
+      }
+
+      if (value) setSdkValue(value);
+    };
+    getCurrency();
+  }, [activeProvider.id, daoid]);
+
   const handleSubmit = async () => {
     if (!name) return toast('Failure', 5000, 'Invalid Title', 'Title cannot be empty')();
 
@@ -167,7 +246,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
     const payout = providerList.map((item) => {
       return {
         payout_amount: Number(item.value),
-        payout_currency: item.token,
+        payout_currency: currency.currency || 'ETH',
         safe_address: item.provider.address,
         token_address: !!item.tokenAddress ? item.tokenAddress : undefined,
       };
@@ -347,7 +426,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
       {!personal && (
         <>
           <ul className={styles.row} data-row-second>
-            <li className={styles.col}>
+            <li className={styles.col} style={{ width: '40%' }}>
               <p
                 className={styles.githubTitle}
                 style={{ marginBottom: '17px', color: '#52585E' }}
@@ -380,13 +459,40 @@ const TaskAdd: React.FC<TaskAddProps> = ({
                 </Select.List>
               </Select>
             </li>
-            <li className={styles.col}>
+
+            <li className={styles.col} style={{ width: '30%' }}>
               <Input
                 title="Bounty/Payout"
                 value={bounty}
                 placeholder={balance || '$amount'}
                 onChange={setBounty}
               />
+            </li>
+            <li className={styles.col} style={{ marginTop: '32px' }}>
+              <Select className={clsx(styles1.root)} closeClickItem closeClickOuside>
+                <Select.Button className={styles1.btn} arrow>
+                  <div className={styles1.content}>
+                    <p className={styles1.name}>{currency.currency}</p>
+                  </div>
+                </Select.Button>
+                <Select.List className={styles1.list}>
+                  {(currencyList || [])
+                    ?.filter((val) => val.token_address !== currency.token_address)
+                    .map((cur) => (
+                      <Select.Item
+                        key={cur.token_address}
+                        className={styles1.item}
+                        onClick={(value) =>
+                          setCurrency(value as unknown as IPaymentCurrency)
+                        }
+                      >
+                        <div className={styles1.content}>
+                          <p className={styles1.name}>{cur.currency}</p>
+                        </div>
+                      </Select.Item>
+                    ))}
+                </Select.List>
+              </Select>
             </li>
           </ul>
           <ul className={styles.row} data-row-second>

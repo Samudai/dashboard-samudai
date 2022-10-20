@@ -1,6 +1,3 @@
-
-
-
 .root,
 .container {
   &::after {
@@ -95,6 +92,23 @@
 }
 .user {
   margin-left: 29px;
+}
+
+.logout {
+  margin-left: 29px;
+  cursor: pointer;
+  svg {
+    width: 24px;
+    height: 24px;
+    :global(.svg-stroke) {
+      stroke: white;
+    }
+  }
+
+  &::after {
+    visibility: visible;
+    opacity: 1;
+  }
 }
 .userImg {
   width: 50px;

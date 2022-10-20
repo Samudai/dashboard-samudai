@@ -97,7 +97,7 @@ const EditProfile: React.FC<EditProfileProps> = ({ onClose }) => {
           .then((res) => {
             setFormData({ ...formData, [name]: e.target.value });
             if (!res.data?.exist) setIsValid(true);
-            else if (defaultUserName === e.target.value) setIsValid(true);
+            else if (defaultUserName === e.target.value.toLowerCase()) setIsValid(true);
             else setIsValid(false);
           });
       }
@@ -164,6 +164,7 @@ const EditProfile: React.FC<EditProfileProps> = ({ onClose }) => {
       };
 
       const res = await memberUpdate(payload).unwrap();
+      toast('Success', 5000, 'Reload the page to get the updated profile', '')();
       onClose?.();
     } catch (err: any) {
       toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
