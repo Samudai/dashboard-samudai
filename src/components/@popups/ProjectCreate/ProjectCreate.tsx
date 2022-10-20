@@ -105,10 +105,6 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
         'Deadline cannot be before start date'
       )();
 
-    if (!department.name) {
-      return toast('Failure', 5000, 'Invalid Department', 'Department cannot be empty')();
-    }
-
     addProjectApi({
       project: {
         start_date: startDate?.toISOString(), //TODO: timestamp without timeZone

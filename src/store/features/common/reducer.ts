@@ -143,6 +143,12 @@ const reducers = {
   ) => {
     state.discordLoader = payload.discordLoader;
   },
+  changeWeb3ModalProvider: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ web3ModalProvider: any }>
+  ) => {
+    state.web3ModalProvider = payload.web3ModalProvider;
+  },
 };
 
 export default reducers;

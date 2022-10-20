@@ -37,6 +37,8 @@ export const selectSocket = (state: RootState) => state.commonReducer.socket;
 export const selectUrl = (state: RootState) => state.commonReducer.url;
 export const selectDiscordLoader = (state: RootState) =>
   state.commonReducer.discordLoader;
+export const selectWeb3ModalProvider = (state: RootState) =>
+  state.commonReducer.web3ModalProvider;
 
 export const {
   changeActiveDao,
@@ -63,6 +65,7 @@ export const {
   setNotificationSocket,
   changeUrl,
   changeDiscordLoader,
+  changeWeb3ModalProvider,
 } = commonSlice.actions;
 
 export default commonSlice.reducer;

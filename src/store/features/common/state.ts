@@ -30,6 +30,7 @@ export interface CommonSliceState {
   guildId: string | null;
   url: string | null;
   discordLoader: null | boolean;
+  web3ModalProvider: any;
 }
 
 export const initialState: CommonSliceState = {
@@ -61,4 +62,5 @@ export const initialState: CommonSliceState = {
   guildId: null,
   url: null,
   discordLoader: null,
+  web3ModalProvider: null,
 };

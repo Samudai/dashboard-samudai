@@ -2,6 +2,7 @@ import model from './model.json';
 import { CeramicClient } from '@ceramicnetwork/http-client';
 import { TileDocument } from '@ceramicnetwork/stream-tile';
 import axios from 'axios';
+import store from 'store/store';
 import { IVerifiableCredential } from 'utils/types/verifiableCred';
 
 export const claimVC = async (

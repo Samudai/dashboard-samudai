@@ -39,9 +39,7 @@ const PaymentsHistory: React.FC = () => {
     refetch,
     isFetching,
   } = useGetPaymentByDaoQuery(daoid!);
-  const [paymentsRes, setPaymentsRes] = useState<daoPaymentObject[]>(
-    paymentsData?.data?.data || []
-  );
+  const [paymentsRes, setPaymentsRes] = useState<daoPaymentObject[]>([]);
   const addPayment = usePopup();
   const [paymentTab, setPaymentTab] = useState<string>(Tabs['Past Transactions']);
 
@@ -68,8 +66,8 @@ const PaymentsHistory: React.FC = () => {
 
   useEffect(() => {
     refetch();
-    setPaymentsRes(paymentsData?.data?.data || []);
-  }, [paymentsData, isSuccess, daoid, providerEth]);
+    setPaymentsRes(paymentsData?.data || []);
+  }, [paymentsData, isSuccess, daoid]);
   const payments = paymentsRes?.filter((item) => item.status === paymentTab);
   return (
     <>
@@ -96,11 +94,13 @@ const PaymentsHistory: React.FC = () => {
             <span>New Payment</span>
           </Button>
         </header>
-        <PaymentsTable
-          className="payments-history__table"
-          data={payments}
-          upcoming={Tabs['Upcoming Payments'] === paymentTab}
-        />
+        {isSuccess && (
+          <PaymentsTable
+            className="payments-history__table"
+            data={payments}
+            upcoming={Tabs['Upcoming Payments'] === paymentTab}
+          />
+        )}
         <PopupBox active={addPayment.active} onClose={addPayment.toggle}>
           <AddPayment onSubmit={handleAddPayment} onClose={addPayment.toggle} />
         </PopupBox>

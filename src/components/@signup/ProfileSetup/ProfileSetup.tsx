@@ -207,7 +207,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
       )}
       {/* {step === 2 && <SetupBiography state={state} setState={setState} />} */}
       {step === 2 && account_type === 'admin' && (
-        <SetupSkills state={state} setState={setState} />
+        <SetupSkills state={state} setState={setState} setEnableNext={setEnableNext} />
       )}
       {step === 2 && account_type !== 'admin' && (
         <SetupSocials state={state} setState={setState} />
