@@ -22,14 +22,14 @@ export interface updateMemberReq {
     name: string;
     email: string;
     about: string;
-    skills: string;
+    skills: string[];
     profile_picture: string;
-    ceramic_stream: string;
+    ceramic_stream?: string;
   };
   socials: {
-    member_id: '';
-    type: '';
-    url: '';
+    member_id: string;
+    type: string;
+    url: string;
   }[];
 }
 export interface member {

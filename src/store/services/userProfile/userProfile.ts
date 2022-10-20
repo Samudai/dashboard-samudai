@@ -29,7 +29,7 @@ export const userProfileApi = createApi({
       return headers;
     },
   }),
-  tagTypes: ['Project'],
+  tagTypes: ['Project', 'Member'],
   endpoints: (builder) => ({
     getProjectByMemberId: builder.mutation<
       getProjectByMemberIdResponse,
@@ -59,6 +59,7 @@ export const userProfileApi = createApi({
         method: 'POST',
         body,
       }),
+      invalidatesTags: ['Member'],
     }),
     updateMember: builder.mutation<any, updateMemberReq>({
       query: (body) => ({
@@ -66,6 +67,7 @@ export const userProfileApi = createApi({
         method: 'POST',
         body,
       }),
+      invalidatesTags: ['Member'],
     }),
     createConnection: builder.mutation<any, createConnectionReq>({
       query: (body) => ({
