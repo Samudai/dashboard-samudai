@@ -40,8 +40,6 @@ const SidebarDao: React.FC = () => {
   const localData = localStorage.getItem('signUp');
   const parsedData = !!localData && JSON.parse(localData);
   const member_id = !!parsedData && parsedData.member_id;
-  // const [DAOList, setDAOList] = useState<DAOType[]>(mockup_daos);
-  // const [activeDAO, setActiveDAO] = useState<DAOType>(mockup_daos[0]);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const { daoid } = useParams();
   const navigate = useNavigate();
