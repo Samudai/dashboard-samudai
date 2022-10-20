@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import SetupSkillsInput from './elements/SetupSkillsInput';
 import SetupSkillsSelected from './elements/SetupSkillsSelected';
 import styles from 'root/components/@popups/ProjectCreate/ProjectCreate.module.scss';
@@ -8,7 +8,10 @@ import { BasicStepProps } from 'components/@signup/types';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import './SetupSkills.scss';
 
-const SetupSkills: React.FC<BasicStepProps> = ({ state, setState }) => {
+const SetupSkills: React.FC<BasicStepProps> = ({ state, setState, setEnableNext }) => {
+  useEffect(() => {
+    setEnableNext?.(true);
+  }, []);
   const onAddDepartment = (name: string) => {
     if (!name) return;
     setState((prev) => ({ ...prev, department: [...state.department, name] }));

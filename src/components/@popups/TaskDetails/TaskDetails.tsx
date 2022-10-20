@@ -23,6 +23,7 @@ import {
   selectProvider,
   selectStreamId,
   selectUserName,
+  selectWeb3ModalProvider,
 } from 'store/features/common/slice';
 import { useLazyGetTaskDetailsQuery } from 'store/services/projects/tasks';
 import usePopup from 'hooks/usePopup';
@@ -38,6 +39,7 @@ import UserInfo from 'ui/UserInfo/UserInfo';
 import UserSkill from 'ui/UserSkill/UserSkill';
 import { ceramicInit } from 'utils/ceramic/ceramic';
 import { claimVC } from 'utils/ceramic/verifiableCreds';
+import { swichNetwork } from 'utils/changeChain';
 import { toCamelCase } from 'utils/format';
 import { dynamicColumnType } from 'utils/helpers/KanbanHelper';
 import { toast } from 'utils/toast';
@@ -64,6 +66,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
   const contributorPopup = usePopup();
   const profilePopup = usePopup();
   const providerEth = useTypedSelector(selectProvider);
+  const web3Modal = useTypedSelector(selectWeb3ModalProvider);
   const streamId = useTypedSelector(selectStreamId);
   const activeDaoName = useTypedSelector(selectActiveDaoName);
   const [profile, setProfile] = useState<IMember | null>(null);
@@ -140,12 +143,28 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
       ],
     };
     try {
-      const signer = providerEth?.getSigner();
-      const ceramic = await ceramicInit(signer!);
-      const res = await claimVC(ceramic!, streamId, payload, getMemberId());
-      console.log(res);
-      setLoad(false);
-      toast('Success', 5000, 'Successfull', '')();
+      let chainId: number = await providerEth!
+        .getNetwork()
+        .then((network) => network.chainId);
+      if (chainId !== 1) {
+        await window.ethereum!.request({
+          method: 'wallet_switchEthereumChain',
+          params: [{ chainId: '0x1' }],
+        });
+        const signer = providerEth?.getSigner();
+        const ceramic = await ceramicInit(signer!);
+        const res = await claimVC(ceramic!, streamId, payload, getMemberId());
+        console.log(res);
+        setLoad(false);
+        toast('Success', 5000, 'Successfull', '')();
+      } else {
+        const signer = providerEth?.getSigner();
+        const ceramic = await ceramicInit(signer!);
+        const res = await claimVC(ceramic!, streamId, payload, getMemberId());
+        console.log(res);
+        setLoad(false);
+        toast('Success', 5000, 'Successfull', '')();
+      }
     } catch (err: any) {
       setLoad(false);
       toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
@@ -169,7 +188,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
                     claimCredentials();
                   }}
                 >
-                  Claim verifiable cresentials
+                  Claim verifiable credentials
                 </Button>
               )}
               {statusName?.name !== 'done' && (

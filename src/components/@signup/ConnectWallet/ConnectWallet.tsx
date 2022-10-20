@@ -11,11 +11,13 @@ import {
   changeJwt,
   changeProvider,
   changeUrl,
+  changeWeb3ModalProvider,
 } from 'store/features/common/slice';
 import { useLoginMutation } from 'store/services/Login/login';
 import { useTypedDispatch } from 'hooks/useStore';
 import { SignUpModals, SignUpState } from 'pages/sign-up/types';
 import { ceramicInit } from 'utils/ceramic/ceramic';
+import { toast } from 'utils/toast';
 import { ConnectList, ControlButton, ModalTitle } from '../elements';
 import { ConnectWalletProps } from '../types';
 import './ConnectWallet.scss';
@@ -34,9 +36,19 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({
   const ConnectWalletHandler = async () => {
     try {
       const web3Provider = await web3modal.connect();
+      dispatch(changeWeb3ModalProvider({ web3ModalProvider: web3Provider }));
       const provider = new ethers.providers.Web3Provider(web3Provider);
       const signer = provider.getSigner();
       const ceramic = await ceramicInit(signer);
+      web3Provider.on('accountsChanged', async (accounts: string[]) => {
+        localStorage.clear();
+        navigate('/signup');
+        toast('Attention', 5000, 'Wallet changed, please login again', '');
+      });
+      web3Provider.on('disconnect', (error: { code: number; message: string }) => {
+        localStorage.clear();
+        navigate('/signup');
+      });
       console.log(ceramic);
       if (ceramic !== null) {
         const did = ceramic?.did?.id;

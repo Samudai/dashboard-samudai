@@ -70,10 +70,8 @@ export interface getPaymentBYDaoResponse {
     message: string;
     error: string;
   };
-  data?: {
-    message: string;
-    data: daoPaymentObject[];
-  };
+
+  data?: daoPaymentObject[];
 }
 
 export interface daoPaymentObject {

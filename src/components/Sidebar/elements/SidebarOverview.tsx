@@ -23,15 +23,15 @@ const SidebarOverview = () => {
       <nav className="sidebar-overview__nav">
         <RouteLink
           onClick={onClick}
-          to={'/' + activeDao + `/discovery`}
-          icon={<SearchStatusIcon />}
-          title="Discovery"
-        />
-        <RouteLink
-          onClick={onClick}
           icon={<SidebarIcons.Dashboard />}
           to={`/${activeDao}/dashboard/1`}
           title="Dashboard"
+        />
+        <RouteLink
+          onClick={onClick}
+          to={'/' + activeDao + `/discovery`}
+          icon={<SearchStatusIcon />}
+          title="Discovery"
         />
         <RouteLink
           onClick={onClick}
