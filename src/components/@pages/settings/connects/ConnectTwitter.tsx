@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types/';
 import {
   selectActiveDao,
   selectActiveDaoName,
@@ -15,6 +16,8 @@ import TextArea from 'ui/@form/TextArea/TextArea';
 import CopyIcon from 'ui/SVG/CopyIcon';
 import { Twitter } from 'ui/SVG/socials';
 import { generateTweetSignature } from 'utils/Twittter/verify';
+import { RequestType } from 'utils/activity/sendActivityUpdate';
+import { updateActivity } from 'utils/activity/updateActivity';
 import styles from './styles/ConnectTwitter.module.scss';
 
 interface ConnectTwitterProps {
@@ -69,6 +72,15 @@ const ConnectTwitter: React.FC<ConnectTwitterProps> = ({
     verifyTwitter(payload)
       .then(() => {
         changeConnected?.();
+        updateActivity({
+          actionObj: {
+            type: 'twitterAdded',
+            value: {},
+          },
+          visibility: ActivityEnums.Visibility.PUBLIC,
+          context: ActivityEnums.Context.DAO,
+          type: RequestType.DAO,
+        });
         onCloseModal?.();
       })
       .catch((err) => {

@@ -1,9 +1,14 @@
 import { useEffect, useState } from 'react';
+import { RequestType } from '../../../utils/activity/sendActivityUpdate';
 import ProjectSelect from '../ProjectImport/elements/ProjectSelect';
 import Popup from '../components/Popup/Popup';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
-import { NotificationsEnums, ProjectEnums } from '@samudai_xyz/gateway-consumer-types';
+import {
+  ActivityEnums,
+  NotificationsEnums,
+  ProjectEnums,
+} from '@samudai_xyz/gateway-consumer-types';
 import dayjs, { Dayjs } from 'dayjs';
 import { selectActiveDao, selectRoles } from 'store/features/common/slice';
 import { addSingleProject } from 'store/features/projects/projectSlice';
@@ -21,6 +26,7 @@ import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Input from 'ui/@form/Input/Input';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import DatePicker from 'ui/@form/date-picker/date-picker';
+import { updateActivity } from 'utils/activity/updateActivity';
 import sendNotification from 'utils/notification/sendNotification';
 import { toast } from 'utils/toast';
 import { IUser } from 'utils/types/User';
@@ -146,7 +152,18 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
           metadata: {
             id: res.data.project_id!,
           },
-          type: NotificationsEnums.SocketEventsToService.PROJECT_ADDED,
+          type: NotificationsEnums.SocketEventsToService.ADDED_TO_PROJECT,
+        });
+        updateActivity({
+          actionObj: {
+            type: 'projectCreated',
+            value: {
+              title: res.data.title,
+            },
+          },
+          visibility: ActivityEnums.Visibility.PUBLIC,
+          context: ActivityEnums.Context.PROJECT,
+          type: RequestType.PROJECT,
         });
         onClose?.();
       })

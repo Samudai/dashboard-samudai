@@ -1,6 +1,6 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
-import { DAO } from '@samudai_xyz/gateway-consumer-types/dist/types';
+import { ActivityEnums, DAO } from '@samudai_xyz/gateway-consumer-types';
 import { setConstantValue } from 'typescript';
 import { selectActiveDao } from 'store/features/common/slice';
 import { useUpdateDaoMutation } from 'store/services/Dao/dao';
@@ -10,6 +10,8 @@ import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Button from 'ui/@buttons/Button/Button';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import { Snapchat } from 'ui/SVG/socials';
+import { RequestType } from 'utils/activity/sendActivityUpdate';
+import { updateActivity } from 'utils/activity/updateActivity';
 import { toast } from 'utils/toast';
 import styles from './styles/AddAbout.module.scss';
 
@@ -41,6 +43,15 @@ const AddAbout: React.FC<AddAboutProps> = ({ onCloseModal, daoData, setValue }) 
       .then(() => {
         setValue(text);
         toast('Success', 5000, 'About DAO Updated', 'Successfully updated About DAO.')();
+        updateActivity({
+          actionObj: {
+            type: 'AboutDAOCreated',
+            value: {},
+          },
+          visibility: ActivityEnums.Visibility.PUBLIC,
+          context: ActivityEnums.Context.PROJECT,
+          type: RequestType.DAO,
+        });
         onCloseModal && onCloseModal();
       })
       .catch((err) => {

@@ -18,6 +18,36 @@ const getAction = (actionObj: ActionObj) => {
   if (actionObj.type === 'taskUpdate') {
     return `${username} updated task : '${actionObj.value.title}' from ${actionObj.value.from} to ${actionObj.value.to}`;
   }
+  if (actionObj.type === 'projectCreated') {
+    return `${username} created project : '${actionObj.value.title}' `;
+  }
+  if (actionObj.type === 'reviewsAdded') {
+    return `${username} added Review' `;
+  }
+  if (actionObj.type === 'snapshotAdded') {
+    return `${username} updated Snapshot connection' `;
+  }
+  if (actionObj.type === 'blogsAdded') {
+    return `${username} Added Blogs' `;
+  }
+  if (actionObj.type === 'discussionAdded') {
+    return `${username} created a new Discussion: ${actionObj.value.title}' `;
+  }
+  if (actionObj.type === 'taskAdded') {
+    return `${username} created a new task: ${actionObj.value.title}' `;
+  }
+  if (actionObj.type === 'daoAccessUpdate') {
+    return `${username} updated Access for DAO' `;
+  }
+  if (actionObj.type === 'projectCommonAccessUpdate') {
+    return `${username} updated Access for Manage Project across DAO' `;
+  }
+  if (actionObj.type === 'taskCommonAccessUpdate') {
+    return `${username} updated Access for Manage Task across DAO' `;
+  }
+  if (actionObj.type === 'viewCommonAccessUpdate') {
+    return `${username} updated view Access for DAO' `;
+  }
 };
 
 const getExtras = (type: RequestType, extras: any) => {
@@ -49,5 +79,5 @@ export const updateActivity: {
   };
   payload.visibility = data.visibility;
   payload.access = 'Member';
-  sendActivityUpdate(payload, data.type, getExtras(data.type, data.extras));
+  sendActivityUpdate(payload, data.type, data.extras);
 };
