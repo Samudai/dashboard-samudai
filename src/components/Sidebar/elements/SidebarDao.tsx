@@ -40,8 +40,6 @@ const SidebarDao: React.FC = () => {
   const localData = localStorage.getItem('signUp');
   const parsedData = !!localData && JSON.parse(localData);
   const member_id = !!parsedData && parsedData.member_id;
-  // const [DAOList, setDAOList] = useState<DAOType[]>(mockup_daos);
-  // const [activeDAO, setActiveDAO] = useState<DAOType>(mockup_daos[0]);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const { daoid } = useParams();
   const navigate = useNavigate();
@@ -55,7 +53,10 @@ const SidebarDao: React.FC = () => {
         navigate(`/${path[1]}/profile`);
       } else {
         path[1] = activeDAO.id;
-        const newPath = path.join('/');
+        let newPath: string;
+        if (path[2] === 'dashboard') newPath = path.slice(0, 4).join('/');
+        else newPath = path.slice(0, 3).join('/');
+        // const newPath = path.join('/');
         navigate(`${newPath}`);
       }
     } else {

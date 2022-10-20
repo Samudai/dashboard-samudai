@@ -10,6 +10,7 @@ import {
   createConnectionReq,
   getClanByMemberIdRequest,
   getMemberByIdResponse,
+  updateMemberReq,
 } from './model';
 
 require('dotenv').config();
@@ -59,6 +60,13 @@ export const userProfileApi = createApi({
         body,
       }),
     }),
+    updateMember: builder.mutation<any, updateMemberReq>({
+      query: (body) => ({
+        url: `/api/member/update`,
+        method: 'POST',
+        body,
+      }),
+    }),
     createConnection: builder.mutation<any, createConnectionReq>({
       query: (body) => ({
         url: `/api/member/connection/create`,
@@ -74,4 +82,5 @@ export const {
   useAddProjectsByMemberMutation,
   useGetProjectByMemberIdMutation,
   useCreateConnectionMutation,
+  useUpdateMemberMutation,
 } = userProfileApi;

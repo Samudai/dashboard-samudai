@@ -1,7 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { DragDropContext, DropResult, Droppable } from 'react-beautiful-dnd';
 import { useParams, useSearchParams } from 'react-router-dom';
-import { NotificationsEnums, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
+import {
+  ActivityEnums,
+  NotificationsEnums,
+  ProjectResponse,
+} from '@samudai_xyz/gateway-consumer-types';
 import { selectPopups, taskAddToggle } from 'store/features/popup/slice';
 import { updateItem } from 'store/features/projects/slice';
 import { getTaskByTaskIdResponse } from 'store/services/projects/model';
@@ -17,6 +21,8 @@ import TaskDetails from 'components/@popups/TaskDetails/TaskDetails';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import BoardCard from 'components/Board/elements/BoardCard';
 import PlusIcon from 'ui/SVG/PlusIcon';
+import { RequestType } from 'utils/activity/sendActivityUpdate';
+import { updateActivity } from 'utils/activity/updateActivity';
 import { KanbanHelper, dynamicColumnType } from 'utils/helpers/KanbanHelper';
 import sendNotification from 'utils/notification/sendNotification';
 import { IProject, TaskStatus } from 'utils/types/Project';
@@ -90,7 +96,7 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
             console.log('in review');
             sendNotification({
               to: [newItem?.poc_member_id!],
-              for: NotificationsEnums.NotificationFor.ADMIN,
+              for: NotificationsEnums.NotificationFor.MEMBER,
               from: member_id,
               origin: '/projects/updatetask',
               by: NotificationsEnums.NotificationCreatedby.MEMBER,
@@ -101,6 +107,23 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
               type: NotificationsEnums.SocketEventsToService.TASK_REVIEW,
             });
           }
+          updateActivity({
+            actionObj: {
+              type: 'taskUpdate',
+              value: {
+                title: newItem?.title!,
+                from: dropResult.source?.droppableId!,
+                to: dropResult.destination?.droppableId!,
+              },
+            },
+            visibility: ActivityEnums.Visibility.PUBLIC,
+            context: ActivityEnums.Context.TASK,
+            type: RequestType.TASK,
+            extras: {
+              task_id: newItem.task_id!,
+              project_id: newItem.project_id!,
+            },
+          });
           console.log(res);
         })
         .catch((err) => {
@@ -130,7 +153,7 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
             console.log('in review');
             sendNotification({
               to: [newItem?.poc_member_id!],
-              for: NotificationsEnums.NotificationFor.ADMIN,
+              for: NotificationsEnums.NotificationFor.MEMBER,
               from: member_id,
               origin: '/projects/updatetask',
               by: NotificationsEnums.NotificationCreatedby.MEMBER,
@@ -141,6 +164,23 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
               type: NotificationsEnums.SocketEventsToService.TASK_REVIEW,
             });
           }
+          updateActivity({
+            actionObj: {
+              type: 'taskUpdate',
+              value: {
+                title: newItem?.title!,
+                from: dropResult.source?.droppableId!,
+                to: dropResult.destination?.droppableId!,
+              },
+            },
+            visibility: ActivityEnums.Visibility.PUBLIC,
+            context: ActivityEnums.Context.TASK,
+            type: RequestType.TASK,
+            extras: {
+              task_id: newItem.task_id!,
+              project_id: newItem.project_id!,
+            },
+          });
           console.log(res);
         })
         .catch((err) => {

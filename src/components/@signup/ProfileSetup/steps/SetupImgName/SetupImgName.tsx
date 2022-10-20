@@ -11,6 +11,7 @@ import { useTypedDispatch } from 'hooks/useStore';
 import Input from 'ui/@form/Input/Input';
 import GalleryIcon from 'ui/SVG/GalleryIcon';
 import { toast } from 'utils/toast';
+import { getMemberId } from 'utils/utils';
 import './SetupImgName.scss';
 
 type SetupImgNameProps = BasicStepProps & {
@@ -35,10 +36,8 @@ const SetupImgName: React.FC<SetupImgNameProps> = ({
       return;
     }
     setState((prev) => ({ ...prev, img }));
-    const localData = localStorage.getItem('signUp');
-    const member_id =
-      JSON.parse(localData!) && JSON.parse(localStorage.getItem('signUp')!).member_id;
-    let formData = new FormData(); //formdata object
+    const member_id = getMemberId();
+    let formData = new FormData();
     formData.append('file', img!);
     formData.append('memberId', member_id);
     formData.append('typeOfProfilePicture', '0');
@@ -50,7 +49,7 @@ const SetupImgName: React.FC<SetupImgNameProps> = ({
         dispatch(changeProfilePicture({ profilePicture: res.data }));
       })
       .catch((err) => {
-        console.error(err);
+        toast('Failure', 5000, 'Please Try Again', '')();
       });
   };
 

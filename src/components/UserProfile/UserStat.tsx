@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
+import { useDispatch } from 'react-redux';
 import { NavLink, useNavigate, useParams } from 'react-router-dom';
+import { changeActiveDaoName } from 'store/features/common/slice';
 import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
 import PeopleIcon from 'ui/SVG/PeopleIcon';
 import PersonAddIcon from 'ui/SVG/PersonAddIcon';
@@ -20,6 +22,7 @@ const UserStat: React.FC<UserStatProps> = (props) => {
   const [getDao] = useLazyGetDaoQuery();
   const { memberid } = useParams();
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const [daos, setDaos] = useState<any[]>([]);
 
   const fetchDao = async () => {
@@ -81,6 +84,7 @@ const UserStat: React.FC<UserStatProps> = (props) => {
                   alt="dao-logo"
                   className="img-cover"
                   onClick={() => {
+                    dispatch(changeActiveDaoName({ activeDaoName: dao?.name }));
                     navigate(`/${dao?.dao_id}/dashboard/1`);
                   }}
                 />
