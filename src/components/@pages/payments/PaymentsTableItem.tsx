@@ -1,7 +1,7 @@
 import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import { goToURL } from './utils/constants';
 import { PaymentEnums } from '@samudai_xyz/gateway-consumer-types';
-import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
+import { Gnosis, GnosisTypes, GnosisFetch } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
 import { selectProvider } from 'store/features/common/slice';
@@ -14,6 +14,7 @@ import VerifyIcon from 'ui/SVG/VerifyIcon';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import { toast } from 'utils/toast';
 import { IPayment } from 'utils/types/Payments';
+
 
 interface ownProps {
   upcoming: boolean;
@@ -51,7 +52,10 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
   const [pay, setPay] = useState<'confirm' | 'pay' | 'pending' | ''>('');
   const [updatePaymentStatus] = useUpdatePaymentStatusMutation();
   const [amount, setAmount] = useState<number>(0);
+  const [transactionHash, setTransactionHash] = useState<string>('');
 
+  console.log(currency)
+  
   const handlePayOnClick = async () => {
     if (pay === 'confirm') {
       const res = await sdkVale?.confirmTransaction(transaction_hash, sender);
@@ -114,6 +118,8 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
           } = res as GnosisTypes.TransactionDetails;
           setApprovers((confirmations || [])?.length || 0);
           setConfirmationReq(val?.confirmation);
+
+          setTransactionHash(val?.safeMultisigTransactionResponse?.transactionHash);
         })
         .catch((err) => {
           toast('Failure', 5000, 'Something went wrong', 'error')();
@@ -166,7 +172,9 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
             >
               {upcoming && payment_type !== 'parcel' && pay}
               {!upcoming && payment_type && 'paid'}
-              {payment_type === 'parcel' && 'pending'}
+              {upcoming && payment_type === 'parcel' && 'pending'}
+             {/* {upcoming && pay} */}
+              
             </span>
           </div>
         </div>
@@ -174,7 +182,7 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
           <div
             className="claimBtn"
             onClick={() => {
-              window.open(goToURL(chain_id, transaction_hash), '_blank');
+              window.open(goToURL(chain_id, transactionHash), '_blank');
             }}
           >
             <LinkIcon />
