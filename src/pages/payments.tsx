@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types/payment/types';
 import {
+  changeDaoId,
   selectAccount,
   selectActiveDao,
   selectProvider,
@@ -48,6 +49,7 @@ const Payments: React.FC = (props) => {
     dispatch(addWallet(wallets));
     dispatch(addProvider(providers));
     dispatch(addChainList(chainList?.data || []));
+    dispatch(changeDaoId({ daoid: daoid! }));
   }, [data, dispatch, isSuccess, chainList, daoid]);
 
   useEffect(() => {

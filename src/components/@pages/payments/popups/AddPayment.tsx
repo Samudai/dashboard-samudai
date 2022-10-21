@@ -11,7 +11,7 @@ import {
 import { paymentsSelectStyles } from '../utils/selectStyles';
 import { Auth, NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 import { NotificationPartialData } from '@samudai_xyz/gateway-consumer-types';
-import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
+import { Gnosis, GnosisTypes, UserTokenBalance } from '@samudai_xyz/web3-sdk';
 import axios from 'axios';
 import clsx from 'clsx';
 import { ethers } from 'ethers';
@@ -181,39 +181,15 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
           });
       }
     } else if (provider.name === 'wallet') {
-      // const baseURL = `https://eth-mainnet.g.alchemy.com/v2/93abA8Tod5wqSRnXxJvYnD3_gAyMSBX3`;
-
-      // const data = JSON.stringify({
-      //   "jsonrpc": "2.0",
-      //   "method": "alchemy_getTokenBalances",
-      //   "headers": {
-      //     "Content-Type": "application/json"
-      //   },
-      //   "params": [
-      //     `${connectedWallet}`,
-      //     "erc20",
-      //   ],
-      //   "id": 42
-      // });
-
-      // const config = {
-      //   method: 'post',
-      //   url: baseURL,
-      //   headers: {
-      //     'Content-Type': 'application/json'
-      //   },
-      //   data : data
-      // };
-
-      // console.log('wallet', connectedWallet);
-      console.log(providerEth?._network.name);
-      // res.forEach((item: GnosisTypes.SafeBalanceUsdResponse, id: number) => {
-      //   currencyVal.push({
-      //     currency: !!item.token ? item.token.name : 'ETH',
-      //     balance: item.balance,
-      //     token_address: item.tokenAddress,
-      //     value: !!item.token ? item.token.name : 'ETH',
-      // });
+      setCurrency({} as IPaymentCurrency);
+      setCurrencyList([] as IPaymentCurrency[]);
+      const tokenBalance = new UserTokenBalance();
+      let chainId: number = await providerEth!
+        .getNetwork()
+        .then((network) => network.chainId);
+      const res = await tokenBalance.getBalance(chainId!, connectedWallet!);
+      console.log(chainId!, connectedWallet!);
+      console.log(res);
     }
 
     if (value) setSdkValue(value);

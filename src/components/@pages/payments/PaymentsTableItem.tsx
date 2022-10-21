@@ -51,7 +51,7 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
       const res = await sdkVale?.confirmTransaction(transaction_hash, sender);
       await updatePaymentStatus({
         paymentId: payment_id,
-        status: PaymentEnums.PaymentStatus.PAID,
+        status: PaymentEnums.PaymentStatus.PENDING,
         completedAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
       });
@@ -62,7 +62,7 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
         await sdkVale?.executeTransaction(transaction_hash, sender);
         await updatePaymentStatus({
           paymentId: payment_id,
-          status: PaymentEnums.PaymentStatus.PENDING,
+          status: PaymentEnums.PaymentStatus.PAID,
           completedAt: new Date().toISOString(),
           updatedAt: new Date().toISOString(),
         });

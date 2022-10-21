@@ -8,6 +8,7 @@ import { addPaymentsRequest, daoPaymentObject } from 'store/services/payments/mo
 import {
   useAddPaymentsMutation,
   useGetPaymentByDaoQuery,
+  useLazyGetPaymentByDaoQuery,
 } from 'store/services/payments/payments';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
@@ -67,7 +68,7 @@ const PaymentsHistory: React.FC = () => {
   useEffect(() => {
     refetch();
     setPaymentsRes(paymentsData?.data || []);
-  }, [paymentsData, isSuccess, daoid]);
+  }, [paymentsData, isSuccess, daoid, activeDao]);
   const payments = paymentsRes?.filter((item) => item.status === paymentTab);
   return (
     <>

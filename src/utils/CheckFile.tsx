@@ -40,6 +40,7 @@ const ConnectWalletComp: React.FC = () => {
         navigate(`/${path[1]}/profile`);
       } else {
         //  path[1] = activeDAO.id;
+        dispatch(changeActiveDao({ activeDao: path[1] }));
         const newPath = path.slice(0, 3).join('/');
         navigate(`${newPath}`);
       }

@@ -122,6 +122,7 @@ export const {
   useGetChainListQuery,
   useAddProviderMutation,
   useGetPaymentByDaoQuery,
+  useLazyGetPaymentByDaoQuery,
   useAddPaymentsMutation,
   useGetParcelBalanceMutation,
   useUpdatePaymentStatusMutation,
