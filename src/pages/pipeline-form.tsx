@@ -4,6 +4,7 @@ import { useLazyGetFormbyFormIdQuery } from 'store/services/Dashboard/dashboard'
 import CreateForm from 'components/@popups/CreateForm/CreateForm';
 import UpdateForm from 'components/@popups/CreateForm/UpdateForm';
 import { GetFormDataItemType } from 'components/@popups/CreateForm/utils/createFormData';
+import Button from 'ui/@buttons/Button/Button';
 import { toast } from 'utils/toast';
 import styles from 'styles/pages/pipeline-form.module.scss';
 
@@ -15,6 +16,13 @@ const PipelineFormPage: React.FC<PipelineFormProps> = (props) => {
   const [getForm] = useLazyGetFormbyFormIdQuery();
   const [data, setData] = useState<GetFormDataItemType[]>([]);
   const [show, setShow] = useState(false);
+  const [account, setAccount] = useState('');
+
+  const connectWallet = async () => {
+    const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+    const account = accounts[0];
+    setAccount(account);
+  };
 
   useEffect(() => {
     const fun = async () => {
@@ -42,24 +50,35 @@ const PipelineFormPage: React.FC<PipelineFormProps> = (props) => {
         toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
       }
     };
-    fun();
-  }, [formid]);
+    if (!!account) {
+      fun();
+    } else {
+      connectWallet();
+    }
+  }, [formid, account]);
 
   return (
     <div className={styles.root}>
-      <div className="container">
-        <header className={styles.head}>
-          <img
-            src={require('images/logo.png')}
-            alt="logo"
-            style={{ cursor: 'pointer' }}
-            onClick={() => navigate(`/dashboard/1`)}
-          />
-        </header>
-        <div className={styles.form}>
-          {show && <UpdateForm retreivedData={data} form_id={formid!} isResponse />}
+      {!!account ? (
+        <div className="container">
+          <header className={styles.head}>
+            <img
+              src={require('images/logo.png')}
+              alt="logo"
+              style={{ cursor: 'pointer' }}
+              onClick={() => navigate(`/dashboard/1`)}
+            />
+          </header>
+          <div className={styles.form}>
+            {show && <UpdateForm retreivedData={data} form_id={formid!} isResponse />}
+          </div>
         </div>
-      </div>
+      ) : (
+        <Button color="green" onClick={connectWallet}>
+          {' '}
+          Connect Wallet
+        </Button>
+      )}
     </div>
   );
 };

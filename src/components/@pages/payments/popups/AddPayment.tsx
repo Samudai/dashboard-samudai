@@ -157,18 +157,19 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
             currencyVal.push({
               currency: !!item.token
                 ? item.token.name
-                : safeGnosisData.chain_id === (1 || 5)
+                : safeGnosisData.chain_id === 1 || safeGnosisData.chain_id === 5
                 ? 'ETH'
                 : 'MATIC',
-              balance: item.balance,
+              balance: ethers.utils.formatEther(item.balance),
               token_address: item.tokenAddress,
               value: !!item.token
                 ? item.token.name
-                : safeGnosisData.chain_id === (1 || 5)
+                : safeGnosisData.chain_id === 1 || safeGnosisData.chain_id === 5
                 ? 'ETH'
                 : 'MATIC',
             });
           });
+
           setCurrency(currencyVal[0]);
           setCurrencyList(currencyVal);
         }
@@ -193,14 +194,14 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                 currencyVal.push({
                   currency: !!item.token
                     ? item.token.name
-                    : safeParcelData.chain_id === (1 || 5)
+                    : safeGnosisData.chain_id === 1 || safeGnosisData.chain_id === 5
                     ? 'ETH'
                     : 'MATIC',
-                  balance: item.balance,
+                  balance: ethers.utils.formatEther(item.balance),
                   token_address: item.tokenAddress,
                   value: !!item.token
                     ? item.token.name
-                    : safeParcelData.chain_id === (1 || 5)
+                    : safeGnosisData.chain_id === 1 || safeGnosisData.chain_id === 5
                     ? 'ETH'
                     : 'MATIC',
                 });
