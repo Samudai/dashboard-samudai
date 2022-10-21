@@ -255,7 +255,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
       {} as GnosisTypes.SafeTransactionResponse;
     let proposalId = '';
     let hash = '';
-     if (!!receiver && !!address && !!bounty) {
+    if (!receiver && !address && !bounty) {
       toast('Failure', 5000, 'Input Field cannot be empty', '')();
       return;
     }
@@ -292,7 +292,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
         } else {
           await window.ethereum!.request({
             method: 'wallet_switchEthereumChain',
-            params: [{ chainId: ethers.utils.hexlify(safeGnosisData.chain_id!) }],
+            params: [{ chainId: '0x05' }],
           });
           transaction_hash = (await (sdkVale as Gnosis).createSingleGnosisTx(
             address,
@@ -303,44 +303,43 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
         }
       } else if (provider.name === 'parcel') {
         if (chainId !== safeParcelData.chain_id) {
-          await window.ethereum!.request({
-            method: 'wallet_switchEthereumChain',
-            params: [{ chainId: ethers.utils.hexlify(safeGnosisData.chain_id!) }],
-          });
-          {
-            const auth: Auth = await parcelSign(providerEth!);
-            const headers = {
-              authorization: 'Bearer ' + localStorage.getItem('jwt'),
-              daoId: daoid!,
-            };
+          // await window.ethereum!.request({
+          //   method: 'wallet_switchEthereumChain',
+          //   params: [{ chainId: ethers.utils.hexlify(safeGnosisData.chain_id!) }],
+          // });
 
-            const res = await axios.post(
-              `${process.env.REACT_APP_GATEWAY}api/parcel/create`,
-              {
-                auth,
-                chainId: safeParcelData.chain_id,
-                safeAddress: safeParcelData.name,
-                txData: {
-                  proposalName: 'samudaiTransaction',
-                  description: 'Transaction from samudai',
-                  disbursement: [
-                    {
-                      token_address: currency.token_address,
-                      amount: bounty,
-                      address: receiver,
-                      tag_name: 'payout',
-                      category: 'Bounty',
-                      comment: 'Bounty from Samudai',
-                      amount_type: 'TOKEN',
-                      referenceLink: '',
-                    },
-                  ],
-                },
+          const auth: Auth = await parcelSign(providerEth!);
+          const headers = {
+            authorization: 'Bearer ' + localStorage.getItem('jwt'),
+            daoId: daoid!,
+          };
+
+          const res = await axios.post(
+            `${process.env.REACT_APP_GATEWAY}api/parcel/create`,
+            {
+              auth,
+              chainId: safeParcelData.chain_id,
+              safeAddress: safeParcelData.name,
+              txData: {
+                proposalName: 'samudaiTransaction',
+                description: 'Transaction from samudai',
+                disbursement: [
+                  {
+                    token_address: currency.token_address,
+                    amount: bounty,
+                    address: address,
+                    tag_name: 'payout',
+                    category: 'Bounty',
+                    comment: 'Bounty from Samudai',
+                    amount_type: 'TOKEN',
+                    referenceLink: '',
+                  },
+                ],
               },
-              { headers }
-            );
-            proposalId = res.data.data.result.proposalId;
-          }
+            },
+            { headers }
+          );
+          proposalId = res.data.data.result.proposalId;
         } else {
           const auth: Auth = await parcelSign(providerEth!);
           const headers = {

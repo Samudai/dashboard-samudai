@@ -17,6 +17,7 @@ import {
   updatePaymentStatusRequest,
   updatePaymentStatusResponse,
   updateProviderRequest,
+  updateStatusReq,
 } from './model';
 
 require('dotenv').config();
@@ -94,7 +95,10 @@ export const paymentsApi = createApi({
       }),
       invalidatesTags: ['Payments'],
     }),
-    updatePaymentStatus: builder.mutation<updatePaymentStatusResponse, updatePaymentStatusRequest>({
+    updatePaymentStatus: builder.mutation<
+      updatePaymentStatusResponse,
+      updatePaymentStatusRequest
+    >({
       query: (body) => ({
         url: `/api/payment/update/status`,
         method: 'POST',

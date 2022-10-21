@@ -24,7 +24,6 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
   sender,
   receiver,
   dao,
-  amount,
   currency,
   task_id,
   transaction_hash,
@@ -35,6 +34,7 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
   payment_type,
   created_by,
   status,
+  value,
 }) => {
   const objDate = dayjs(created_at);
   const [sdkVale, setSdkVale] = useState<Gnosis | null>(null);
@@ -42,27 +42,39 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
   const providerEth = useTypedSelector(selectProvider);
   const [pay, setPay] = useState<'confirm' | 'pay' | 'pending' | ''>('');
   const [updatePaymentStatus] = useUpdatePaymentStatusMutation();
+  const [temp, setTemp] = useState<boolean>(false);
+  const [amount, setAmount] = useState<number>(0);
 
   const handlePayOnClick = async () => {
     if (pay === 'confirm') {
       const res = await sdkVale?.confirmTransaction(transaction_hash, sender);
+      await updatePaymentStatus({
+        paymentId: payment_id,
+        status: PaymentEnums.PaymentStatus.PAID,
+        completedAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      });
+      toast('Success', 5000, 'Payment Successfull', '')();
       console.log(res);
     } else if (pay === 'pay') {
       try {
         await sdkVale?.executeTransaction(transaction_hash, sender);
-        updatePaymentStatus({
+        await updatePaymentStatus({
           paymentId: payment_id,
-          status: PaymentEnums.PaymentStatus.PAID,
+          status: PaymentEnums.PaymentStatus.PENDING,
           completedAt: new Date().toISOString(),
           updatedAt: new Date().toISOString(),
         });
+        toast('Success', 5000, 'Payment Successfull', '')();
+        setTemp(!temp);
       } catch (err) {
-        console.error('Payment Failed', err);
+        toast('Failure', 5000, 'Payment Failed', '')();
       }
     }
   };
 
   useEffect(() => {
+    setAmount(value.reduce((acc, curr) => acc + Number(curr.amount), 0));
     if (payment_type === 'gnosis') {
       const sdk = new Gnosis(providerEth!, 5);
       setSdkVale(sdk);
@@ -82,9 +94,9 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
         })
         .catch((err) => {
           //error toast
-          toast('Failure', 5000, 'Something went wrong', 'error');
+          toast('Failure', 5000, 'Something went wrong', 'error')();
         });
-
+      console.log('!!here');
       sdk
         ?.getTransactionDetails(transaction_hash)
         .then((res) => {
@@ -92,10 +104,10 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
           setApprovers((confirmations || [])?.length || 0);
         })
         .catch((err) => {
-          toast('Failure', 5000, 'Something went wrong', 'error');
+          toast('Failure', 5000, 'Something went wrong', 'error')();
         });
     }
-  }, [payment_type, providerEth, sender]);
+  }, [payment_type, providerEth, sender, temp]);
 
   return (
     <li className="payments-table__row">
@@ -140,7 +152,7 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
               style={{ cursor: pay === 'pay' || 'confirm' ? 'pointer' : '' }}
               onClick={handlePayOnClick}
             >
-              {upcoming && payment_type === 'gnosis' ? 'pay' : status}
+              {upcoming && pay}
             </span>
           </div>
         </div>
