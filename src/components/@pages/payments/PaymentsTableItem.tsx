@@ -8,9 +8,10 @@ import { daoPaymentObject } from 'store/services/payments/model';
 import { useUpdatePaymentStatusMutation } from 'store/services/payments/payments';
 import { useTypedSelector } from 'hooks/useStore';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
-import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
-import { IPayment } from 'utils/types/Payments';
 import VerifyIcon from 'ui/SVG/VerifyIcon';
+import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
+import { toast } from 'utils/toast';
+import { IPayment } from 'utils/types/Payments';
 
 interface ownProps {
   upcoming: boolean;
@@ -37,6 +38,7 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
 }) => {
   const objDate = dayjs(created_at);
   const [sdkVale, setSdkVale] = useState<Gnosis | null>(null);
+  const [approvers, setApprovers] = useState<number>(0);
   const providerEth = useTypedSelector(selectProvider);
   const [pay, setPay] = useState<'confirm' | 'pay' | 'pending' | ''>('');
   const [updatePaymentStatus] = useUpdatePaymentStatusMutation();
@@ -64,18 +66,34 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
     if (payment_type === 'gnosis') {
       const sdk = new Gnosis(providerEth!, 5);
       setSdkVale(sdk);
-      sdk?.isTransactionExecutable(transaction_hash, sender).then((res) => {
-        const { isConfirmation, isOwner, isExecutable } =
-          res as GnosisTypes.SafeExecutionStatus;
-        console.log(res);
-        if (!isConfirmation && isOwner && !isExecutable) {
-          setPay('pending');
-        } else if (isConfirmation && isOwner && !isExecutable) {
-          setPay('confirm');
-        } else if (!isConfirmation && isOwner && isExecutable) {
-          setPay('pay');
-        }
-      });
+      sdk
+        ?.isTransactionExecutable(transaction_hash, sender)
+        .then((res) => {
+          const { isConfirmation, isOwner, isExecutable } =
+            res as GnosisTypes.SafeExecutionStatus;
+          console.log(res);
+          if (!isConfirmation && isOwner && !isExecutable) {
+            setPay('pending');
+          } else if (isConfirmation && isOwner && !isExecutable) {
+            setPay('confirm');
+          } else if (!isConfirmation && isOwner && isExecutable) {
+            setPay('pay');
+          }
+        })
+        .catch((err) => {
+          //error toast
+          toast('Failure', 5000, 'Something went wrong', 'error');
+        });
+
+      sdk
+        ?.getTransactionDetails(transaction_hash)
+        .then((res) => {
+          const { confirmations } = res as GnosisTypes.SafeMultisigTransactionResponse;
+          setApprovers((confirmations || [])?.length || 0);
+        })
+        .catch((err) => {
+          toast('Failure', 5000, 'Something went wrong', 'error');
+        });
     }
   }, [payment_type, providerEth, sender]);
 
@@ -112,7 +130,7 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
         </div>
         <div className="payments-table__col payments-table__col_approved">
           <p className="payments-table__approve">
-            <strong>2</strong>{' '}of 4 <VerifyIcon />
+            <strong>{approvers}</strong> of 4 <VerifyIcon />
           </p>
         </div>
         <div className="payments-table__col payments-table__col_status">

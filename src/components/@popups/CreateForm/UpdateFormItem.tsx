@@ -149,7 +149,6 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
               {answerType === AnswerType.SINGLE_SELECT && (
                 <Radio
                   onChange={isResponse ? handleSelect.bind(null, option) : () => {}}
-                  // onChange={() => {}}
                   className={styles.selectRadio}
                   checked={option.selected}
                 />
@@ -157,12 +156,10 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
               {answerType === AnswerType.MULTI_SELECT && (
                 <Checkbox
                   onClick={isResponse ? (e) => handleSelect(option) : () => {}}
-                  // onClick={() => {}}
                   className={styles.selectCheckbox}
                   active={option.selected}
                 />
               )}
-              {/* <div>{option.value}</div> */}
               <TextInput
                 value={option.value}
                 onChange={

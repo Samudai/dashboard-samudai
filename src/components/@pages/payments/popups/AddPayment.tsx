@@ -255,6 +255,15 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
       {} as GnosisTypes.SafeTransactionResponse;
     let proposalId = '';
     let hash = '';
+     if (!!receiver && !!address && !!bounty) {
+      toast('Failure', 5000, 'Input Field cannot be empty', '')();
+      return;
+    }
+
+    if (address.length !== 42) {
+      toast('Failure', 5000, 'Invalid Address', '')();
+      return;
+    }
 
     if (provider.name === 'gnosis') {
       if (!!providerEth) {
