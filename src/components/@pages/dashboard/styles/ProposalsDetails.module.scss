@@ -25,13 +25,11 @@
   &[data-status='pending'] {
     color: $clr-lavender;
   }
-
-  &[data-status='passed'] {
+  &[data-status='active'] {
     color: $clr-green;
   }
-
-  &[data-status='failed'] {
-    color: $clr-red;
+  &[data-status='closed'] {
+    color: $clr-orange;
   }
 }
 .headBtn {
@@ -165,7 +163,7 @@
     width: 100%;
 
     &:last-of-type {
-      .votingProgress [data-role="progress-line"] {
+      .votingProgress [data-role='progress-line'] {
         background-color: $clr-orange;
       }
     }
@@ -176,7 +174,7 @@
   color: $clr-gray;
 }
 .votingProgress {
-  [data-role="progress-line"] {
+  [data-role='progress-line'] {
     background-color: $clr-green;
   }
 }
@@ -187,5 +185,27 @@
 
   strong {
     color: $clr-white;
+  }
+}
+
+.voteBtn {
+  margin-top: 19px;
+  padding: 14px;
+  min-width: 183px;
+  background: $clr-black;
+  box-shadow: 0px 36px 20px rgba(19, 19, 20, 0.25);
+  border-radius: 15px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    width: 20px;
+    flex-shrink: 0;
+
+    [data-stroke] {
+      stroke: $clr-green;
+    }
   }
 }

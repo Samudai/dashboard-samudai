@@ -1,7 +1,7 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import store from 'store/store';
-import { getDaoResponse } from './model';
 import { DAO } from '@samudai_xyz/gateway-consumer-types';
+import store from 'store/store';
+import { getDaoResponse, getSingleDaoResponse } from './model';
 
 require('dotenv').config();
 
@@ -23,6 +23,9 @@ export const daoApi = createApi({
     getDao: builder.query<getDaoResponse, string>({
       query: (memberId) => `/api/dao/getformember/${memberId}`,
     }),
+    getDaoByDaoId: builder.query<getSingleDaoResponse, string>({
+      query: (daoId) => `/api/dao/get/${daoId}`,
+    }),
     updateDao: builder.mutation<DAO, any>({
       query: (body) => ({
         url: `/api/dao/update`,
@@ -33,4 +36,10 @@ export const daoApi = createApi({
   }),
 });
 
-export const { useGetDaoQuery, useLazyGetDaoQuery, useUpdateDaoMutation } = daoApi;
+export const {
+  useGetDaoQuery,
+  useLazyGetDaoQuery,
+  useGetDaoByDaoIdQuery,
+  useLazyGetDaoByDaoIdQuery,
+  useUpdateDaoMutation,
+} = daoApi;

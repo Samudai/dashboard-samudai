@@ -18,13 +18,13 @@ const ProposalsSkeleton: React.FC = () => (
             <Skeleton.Text className={styles.line} />
             <Skeleton.Text className={styles.text} />
           </div>
+          <div className="proposals-item__col proposals-item__col-status">
+            <Skeleton.Button className={styles.status} />
+          </div>
           <div className="proposals-item__progress proposals-item__progress_against">
             <Skeleton.Text className={styles.line} />
             <Skeleton.Text className={styles.text} />
           </div>
-        </div>
-        <div className="proposals-item__col proposals-item__col-status">
-          <Skeleton.Button className={styles.status} />
         </div>
       </li>
     ))}

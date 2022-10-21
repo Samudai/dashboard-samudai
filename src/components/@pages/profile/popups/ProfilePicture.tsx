@@ -2,18 +2,19 @@ import { useState } from 'react';
 import clsx from 'clsx';
 import usePopup from 'hooks/usePopup';
 import UseOpensea from 'components/@popups/UseOpensea/UseOpensea';
-import Popup from 'components/@popups/components/Popup/Popup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import FileInput from 'ui/@form/FileInput/FileInput';
 import GalleryIcon from 'ui/SVG/GalleryIcon';
 import styles from '../styles/ProfilePicture.module.scss';
 
+
 interface ProfilePictureProps {
   avatar: File | null;
   onChange: (file: File) => void;
+  handleNFT: (file: string) => void;
 }
 
-const ProfilePicture: React.FC<ProfilePictureProps> = ({ avatar, onChange }) => {
+const ProfilePicture: React.FC<ProfilePictureProps> = ({ avatar, onChange,handleNFT }) => {
   const openSea = usePopup();
   return (
     <div className={styles.root}>
@@ -47,7 +48,7 @@ const ProfilePicture: React.FC<ProfilePictureProps> = ({ avatar, onChange }) => 
         </button>
       </div>
       <PopupBox active={openSea.active} onClose={openSea.close}>
-        <UseOpensea />
+        <UseOpensea handleNFT={handleNFT} onClose={openSea.close}/>
       </PopupBox>
     </div>
   );

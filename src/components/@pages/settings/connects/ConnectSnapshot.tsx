@@ -9,6 +9,10 @@ import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import { Snapchat } from 'ui/SVG/socials';
 import styles from './styles/ConnectSnapshot.module.scss';
+import { updateActivity } from 'utils/activity/updateActivity';
+import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types/';
+import { RequestType } from 'utils/activity/sendActivityUpdate';
+
 
 interface ConnectSnapshotProps {
   onCloseModal?: () => void;
@@ -33,6 +37,15 @@ const ConnectSnapshot: React.FC<ConnectSnapshotProps> = ({
       .unwrap()
       .then(() => {
         setConnected?.(true);
+        updateActivity({
+          actionObj: {
+            type: 'snapshotAdded',
+            value: {},
+          },
+          visibility: ActivityEnums.Visibility.PUBLIC,
+          context: ActivityEnums.Context.DAO,
+          type: RequestType.DAO,
+        });
         fetch1 && fetch1();
         onCloseModal && onCloseModal();
       })

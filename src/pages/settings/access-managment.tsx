@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import {
+  AccessEnums,
+  ActivityEnums,
+  NotificationsEnums,
+} from '@samudai_xyz/gateway-consumer-types';
 import SettingsLayout from 'root/layouts/settings/settings.layout';
 import { selectActiveDao } from 'store/features/common/slice';
 import { roles } from 'store/services/Settings/model';
@@ -10,12 +14,18 @@ import {
   useLazyGetRolesQuery,
   useUpdateAccessMutation,
 } from 'store/services/Settings/settings';
+import store from 'store/store';
 import { useTypedSelector } from 'hooks/useStore';
 import AccessManagmentItem from 'components/@pages/settings/AccessManagmentItem';
 import SelectMembers from 'components/@pages/settings/SelectMembers';
 import SelectRole from 'components/@pages/settings/SelectRole';
 import Loader from 'components/Loader/Loader';
 import Button from 'ui/@buttons/Button/Button';
+import { RequestType } from 'utils/activity/sendActivityUpdate';
+import { updateActivity } from 'utils/activity/updateActivity';
+import sendNotification from 'utils/notification/sendNotification';
+import { toast } from 'utils/toast';
+import { getMemberId } from 'utils/utils';
 import styles from 'styles/pages/access-managment.module.scss';
 
 interface AccessManagmentProps {}
@@ -130,9 +140,40 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
     })
       .unwrap()
       .then((res) => {
+        toast('Success', 5000, 'Updated Access', 'Successfully updated Dao Access');
+        sendNotification({
+          to: [daoid!],
+          for: NotificationsEnums.NotificationFor.ADMIN,
+          from: getMemberId(),
+          origin: '/access/updateDao',
+          by: NotificationsEnums.NotificationCreatedby.MEMBER,
+          metadata: {
+            id: daoid!,
+            // id: paymentMock.payment_id,
+          },
+          type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
+        });
+        updateActivity({
+          actionObj: {
+            type: 'daoAccessUpdate',
+            value: {},
+          },
+          visibility: ActivityEnums.Visibility.PUBLIC,
+          context: ActivityEnums.Context.DAO,
+          type: RequestType.DAO,
+          extras: {
+            daoId: daoid,
+          },
+        });
         console.log(res);
       })
       .catch((err) => {
+        toast(
+          'Failure',
+          5000,
+          'Unable to update access',
+          'There was an error while updating access. Please refresh the page and try again'
+        );
         console.log(err);
       });
   };
@@ -148,9 +189,40 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
     })
       .unwrap()
       .then((res) => {
+        toast('Success', 5000, 'Updated Access', 'Successfully updated Project Access');
+        sendNotification({
+          to: [daoid!],
+          for: NotificationsEnums.NotificationFor.ADMIN,
+          from: getMemberId(),
+          origin: '/access/updateProject',
+          by: NotificationsEnums.NotificationCreatedby.MEMBER,
+          metadata: {
+            id: daoid!,
+            // id: paymentMock.payment_id,
+          },
+          type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
+        });
+        updateActivity({
+          actionObj: {
+            type: 'projectCommonAccessUpdate',
+            value: {},
+          },
+          visibility: ActivityEnums.Visibility.PUBLIC,
+          context: ActivityEnums.Context.DAO,
+          type: RequestType.DAO,
+          extras: {
+            daoId: daoid,
+          },
+        });
         console.log(res);
       })
       .catch((err) => {
+        toast(
+          'Failure',
+          5000,
+          'Unable to update access',
+          'There was an error while updating access. Please refresh the page and try again'
+        );
         console.log(err);
       });
   };
@@ -166,9 +238,40 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
     })
       .unwrap()
       .then((res) => {
+        toast('Success', 5000, 'Updated Access', 'Successfully updated Task Access');
+        sendNotification({
+          to: [daoid!],
+          for: NotificationsEnums.NotificationFor.ADMIN,
+          from: getMemberId(),
+          origin: '/access/updateTask',
+          by: NotificationsEnums.NotificationCreatedby.MEMBER,
+          metadata: {
+            id: daoid!,
+            // id: paymentMock.payment_id,
+          },
+          type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
+        });
+        updateActivity({
+          actionObj: {
+            type: 'taskCommonAccessUpdate',
+            value: {},
+          },
+          visibility: ActivityEnums.Visibility.PUBLIC,
+          context: ActivityEnums.Context.DAO,
+          type: RequestType.DAO,
+          extras: {
+            daoId: daoid,
+          },
+        });
         console.log(res);
       })
       .catch((err) => {
+        toast(
+          'Failure',
+          5000,
+          'Unable to update access',
+          'There was an error while updating access. Please refresh the page and try again'
+        );
         console.log(err);
       });
   };
@@ -184,9 +287,46 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
     })
       .unwrap()
       .then((res) => {
+        toast('Success', 5000, 'Updated Access', 'Successfully updated View Access');
+        sendNotification({
+          to: [daoid!],
+          for: NotificationsEnums.NotificationFor.ADMIN,
+          from: getMemberId(),
+          origin: '/access/updateView',
+          by: NotificationsEnums.NotificationCreatedby.MEMBER,
+          metadata: {
+            id: daoid!,
+            extra: {
+              header: 'View Access Updated',
+              body: `${
+                store.getState().commonReducer.userName
+              } updated view access for DAO`,
+            },
+            // id: paymentMock.payment_id,
+          },
+          type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
+        });
+        updateActivity({
+          actionObj: {
+            type: 'viewCommonAccessUpdate',
+            value: {},
+          },
+          visibility: ActivityEnums.Visibility.PUBLIC,
+          context: ActivityEnums.Context.DAO,
+          type: RequestType.DAO,
+          extras: {
+            daoId: daoid,
+          },
+        });
         console.log(res);
       })
       .catch((err) => {
+        toast(
+          'Failure',
+          5000,
+          'Unable to update access',
+          'There was an error while updating access. Please refresh the page and try again'
+        );
         console.log(err);
       });
   };

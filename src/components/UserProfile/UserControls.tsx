@@ -1,11 +1,15 @@
 import React, { memo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useCreateConnectionMutation } from 'store/services/userProfile/userProfile';
+import usePopup from 'hooks/usePopup';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Button from 'ui/@buttons/Button/Button';
 import LinkIcon from 'ui/SVG/LinkIcon';
+import LockIcon from 'ui/SVG/LockIcon';
 import PersonAddIcon from 'ui/SVG/PersonAddIcon';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
+import ClaimSubdomain from './ClaimSubdomain';
 import styles from './styles/UserControls.module.scss';
 
 interface UserInfoProps {
@@ -15,6 +19,7 @@ interface UserInfoProps {
 
 const UserControls: React.FC<UserInfoProps> = memo(({ call, feed }) => {
   const { memberid } = useParams();
+  const subDomain = usePopup();
   const [createConnection] = useCreateConnectionMutation();
   const [connect, setConnect] = useState<boolean>(false);
   const showConnect = memberid !== getMemberId();
@@ -53,11 +58,15 @@ const UserControls: React.FC<UserInfoProps> = memo(({ call, feed }) => {
         </Button>
       )}
       {feed && (
-        <a href="/#" target="_blank" className={`${styles.btn} ${styles.btnFeed}`}>
+        <button className={styles.claimBtn} onClick={subDomain.open}>
           <LinkIcon />
-          <span>Go to feed</span>
-        </a>
+          {/* <LockIcon /> */}
+          <span>Claim Subdomain</span>
+        </button>
       )}
+      <PopupBox active={subDomain.active} onClose={subDomain.close}>
+        <ClaimSubdomain onClose={subDomain.close} />
+      </PopupBox>
     </div>
   );
 });

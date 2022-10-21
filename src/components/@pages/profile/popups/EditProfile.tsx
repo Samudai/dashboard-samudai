@@ -38,6 +38,7 @@ interface FormDataType {
   links: FormDataLinksType;
   skills: ISkill[];
   avatar: File | null;
+  NFT: string | null;
 }
 
 const EditProfile: React.FC<EditProfileProps> = ({ onClose }) => {
@@ -45,10 +46,12 @@ const EditProfile: React.FC<EditProfileProps> = ({ onClose }) => {
   const [memberUpdate] = useUpdateMemberMutation();
   const [checkUserName] = useLazyCheckUserNameQuery();
   const [isValid, setIsValid] = useState<boolean>(true);
+  const [load, setLoad] = useState<boolean>(true);
   const [defaultUserName, setDefaultUserName] = useState<string>('');
   const [picUrl, setPicUrl] = useState<string>('');
   const [data, setData] = useState<member>();
   const [formData, setFormData] = useState<FormDataType>({
+    NFT: null,
     name: '',
     username: '',
     skills: [],
@@ -62,7 +65,6 @@ const EditProfile: React.FC<EditProfileProps> = ({ onClose }) => {
   });
   const [uploadProfilePic] = useUploadProfilePicMutation();
   const dispatch = useTypedDispatch();
-
   useEffect(() => {
     const fun = async () => {
       try {
@@ -78,6 +80,7 @@ const EditProfile: React.FC<EditProfileProps> = ({ onClose }) => {
           username: res.data?.member?.username || '',
           skills: [],
           avatar: null,
+          NFT: null,
           links: socials as FormDataLinksType,
         };
         setFormData(data);
@@ -107,13 +110,14 @@ const EditProfile: React.FC<EditProfileProps> = ({ onClose }) => {
 
   const handleSave = async () => {
     try {
-      if (formData.avatar) {
+      setLoad(false);
+      if (formData.avatar || formData.NFT) {
         const member_id = getMemberId();
         let imageData = new FormData();
         imageData.append('file', formData.avatar!);
         imageData.append('memberId', member_id);
-        imageData.append('typeOfProfilePicture', '0');
-        imageData.append('nftProfilePicture', '');
+        imageData.append('typeOfProfilePicture', !!formData.NFT ? '1' : '0');
+        imageData.append('nftProfilePicture', !!formData.NFT ? formData.NFT : '');
         uploadProfilePic(imageData)
           .unwrap()
           .then((res) => {
@@ -122,6 +126,7 @@ const EditProfile: React.FC<EditProfileProps> = ({ onClose }) => {
             dispatch(changeProfilePicture({ profilePicture: res.data }));
           })
           .catch((err) => {
+            setLoad(true);
             toast('Failure', 5000, 'Profile Picture update failed', '')();
           });
       }
@@ -165,9 +170,12 @@ const EditProfile: React.FC<EditProfileProps> = ({ onClose }) => {
       };
 
       const res = await memberUpdate(payload).unwrap();
+      setLoad(true);
+
       toast('Success', 5000, 'Reload the page to get the updated profile', '')();
       onClose?.();
     } catch (err: any) {
+      setLoad(true);
       toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
     }
   };
@@ -194,14 +202,22 @@ const EditProfile: React.FC<EditProfileProps> = ({ onClose }) => {
       toast('Failure', 5000, 'Please Select an Image less than 1MB', '')();
       return;
     }
-    setFormData({ ...formData, avatar: file });
+    setFormData({ ...formData, avatar: file, NFT: null });
+  };
+
+  const handleNFT = (file: string) => {
+    setFormData({ ...formData, NFT: file, avatar: null });
   };
 
   return (
     <Popup className={styles.root} onClose={onClose}>
       <h2 className={styles.title}>Edit Profile</h2>
       <div className={styles.main}>
-        <ProfilePicture avatar={formData.avatar} onChange={handleAvatar} />
+        <ProfilePicture
+          avatar={formData.avatar}
+          onChange={handleAvatar}
+          handleNFT={handleNFT}
+        />
         <Input
           placeholder="Name"
           value={formData.name}
@@ -226,11 +242,11 @@ const EditProfile: React.FC<EditProfileProps> = ({ onClose }) => {
       </div>
       <div className={styles.extra}>
         <PorfolioLinks links={formData.links} onChange={handleLinks} />
-        <EditProfileSkills
+        {/* <EditProfileSkills
           skills={formData.skills}
           onAddSkill={handleAddSkill}
           onRemoveSkill={handleRemoveSkill}
-        />
+        /> */}
       </div>
       <div className={styles.controls}>
         <Button color="green" className={styles.saveBtn} onClick={handleSave}>

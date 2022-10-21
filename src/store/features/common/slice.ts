@@ -33,6 +33,7 @@ export const selectUserName = (state: RootState) => state.commonReducer.userName
 export const selectShowSettings = (state: RootState) => state.commonReducer.showSettings;
 export const selectStreamId = (state: RootState) => state.commonReducer.streamId;
 export const selectGuildId = (state: RootState) => state.commonReducer.guildId;
+export const selectSocket = (state: RootState) => state.commonReducer.socket;
 export const selectUrl = (state: RootState) => state.commonReducer.url;
 export const selectDiscordLoader = (state: RootState) =>
   state.commonReducer.discordLoader;
@@ -61,6 +62,7 @@ export const {
   changeShowSettings,
   changeStreamId,
   changeGuildId,
+  setNotificationSocket,
   changeUrl,
   changeDiscordLoader,
   changeWeb3ModalProvider,

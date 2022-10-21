@@ -3,12 +3,11 @@ import { useSearchParams } from 'react-router-dom';
 import axios from 'axios';
 import { changeGcal, changeJwt } from 'store/features/common/slice';
 import store from 'store/store';
-import Loader from "components/Loader/Loader";
-
+import Loader from 'components/Loader/Loader';
 
 function GCal() {
   const [searchParams] = useSearchParams();
-  const code = searchParams.get('code');
+  const code = decodeURIComponent(searchParams.get('code')!);
   const localData = localStorage.getItem('signUp');
   const storedData = !!localData ? JSON.parse(localData) : null;
   const member_id = storedData?.member_id;

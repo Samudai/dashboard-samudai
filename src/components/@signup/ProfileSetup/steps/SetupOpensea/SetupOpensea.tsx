@@ -111,7 +111,7 @@ const SetupOpensea: React.FC<SetupOpenseaProps> = ({
       />
       <div className="setup-opensea__nfts">
         <ul className="setup-opensea__list">
-          {data.map((item, id) => (
+          {data?.map((item, id) => (
             <li
               className={clsx(
                 'setup-opensea__item',
