@@ -39,6 +39,7 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
   const objDate = dayjs(created_at);
   const [sdkVale, setSdkVale] = useState<Gnosis | null>(null);
   const [approvers, setApprovers] = useState<number>(0);
+  const [confirmationReq, setConfirmationReq] = useState<number>(0);
   const providerEth = useTypedSelector(selectProvider);
   const [pay, setPay] = useState<'confirm' | 'pay' | 'pending' | ''>('');
   const [updatePaymentStatus] = useUpdatePaymentStatusMutation();
@@ -100,8 +101,12 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
       sdk
         ?.getTransactionDetails(transaction_hash)
         .then((res) => {
-          const { confirmations } = res as GnosisTypes.SafeMultisigTransactionResponse;
+          const val = res as GnosisTypes.TransactionDetails;
+          const {
+            safeMultisigTransactionResponse: { confirmations },
+          } = res as GnosisTypes.TransactionDetails;
           setApprovers((confirmations || [])?.length || 0);
+          setConfirmationReq(val?.confirmation);
         })
         .catch((err) => {
           toast('Failure', 5000, 'Something went wrong', 'error')();
@@ -142,7 +147,7 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
         </div>
         <div className="payments-table__col payments-table__col_approved">
           <p className="payments-table__approve">
-            <strong>{approvers}</strong> of 4 <VerifyIcon />
+            <strong>{approvers}</strong> of {confirmationReq} <VerifyIcon />
           </p>
         </div>
         <div className="payments-table__col payments-table__col_status">
@@ -152,7 +157,7 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
               style={{ cursor: pay === 'pay' || 'confirm' ? 'pointer' : '' }}
               onClick={handlePayOnClick}
             >
-              {upcoming && pay}
+              {(upcoming && pay) || 'pending'}
             </span>
           </div>
         </div>

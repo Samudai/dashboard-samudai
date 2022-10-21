@@ -265,6 +265,9 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
       return;
     }
 
+    if (Number(bounty) > Number(currency.value)) {
+      return toast('Failure', 5000, 'Insufficient Balance', '')();
+    }
     if (provider.name === 'gnosis') {
       if (!!providerEth) {
         const connectedWallet = await providerEth.getSigner().getAddress();
@@ -360,7 +363,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                   {
                     token_address: currency.token_address,
                     amount: bounty,
-                    address: receiver,
+                    address: address,
                     tag_name: 'payout',
                     category: 'Bounty',
                     comment: 'Bounty from Samudai',
