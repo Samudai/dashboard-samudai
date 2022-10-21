@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import Select from 'react-select';
 import Popup from '../../../@popups/components/Popup/Popup';
 import PopupTitle from '../../../@popups/components/PopupTitle/PopupTitle';
+import { ProviderDetails } from '../model/model';
 import {
   GnosisChainValues,
   IChainList,
@@ -22,7 +23,6 @@ import Input from 'ui/@form/Input/Input';
 import MarkIcon from 'ui/SVG/MarkIcon';
 import PaymentsCustomControl from '../PaymentsCustomControl';
 import '../styles/AddProvider.scss';
-import { ProviderDetails } from '../model/model';
 
 export interface ChangeAddressProps {
   onClose?: () => void;
@@ -41,7 +41,10 @@ const ChangeAddress: React.FC<ChangeAddressProps> = ({
 
   const providerEth = useTypedSelector(selectProvider);
   const [provider, setProvider] = useState<IProviderList>(providerValues[0]);
-  const [chain, setChain] = useState<IChainList>(GnosisChainValues[0]);
+  const [chain, setChain] = useState<IChainList>(
+    GnosisChainValues.find((c) => c.chain_id === selectedProvider.chain_id) ||
+      GnosisChainValues[0]
+  );
   const [complete, setComplete] = useState<boolean>(false);
   const [address, setAddress, addressValue] = useInput(selectedProvider.address);
   const [name, setName, nameValue] = useInput(selectedProvider.name);
@@ -53,13 +56,21 @@ const ChangeAddress: React.FC<ChangeAddressProps> = ({
 
   const getSelectedProviderChain = (): IChainList => {
     if (selectedProvider.provider_type === 'gnosis') {
-      return GnosisChainValues.filter((item) => provider.value === selectedProvider.provider_type && selectedProvider.chain_id === item.chain_id)[0];
+      return GnosisChainValues.filter(
+        (item) =>
+          provider.value === selectedProvider.provider_type &&
+          selectedProvider.chain_id === item.chain_id
+      )[0];
     } else if (selectedProvider.provider_type === 'parcel') {
-      return ParcelChainValues.filter((item) => provider.value === selectedProvider.provider_type && selectedProvider.chain_id === item.chain_id)[0];
+      return ParcelChainValues.filter(
+        (item) =>
+          provider.value === selectedProvider.provider_type &&
+          selectedProvider.chain_id === item.chain_id
+      )[0];
     } else {
       return GnosisChainValues[0];
     }
-  }
+  };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();

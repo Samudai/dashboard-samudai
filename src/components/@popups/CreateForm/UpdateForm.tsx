@@ -102,6 +102,55 @@ const UpdateForm: React.FC<CreateFormProps> = ({
       toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
     }
   };
+
+  const handleSubmit = async () => {
+    //form validate
+    if (
+      data.some((item) => {
+        if (item.type === AnswerType.TEXT) {
+          return item.text === '';
+        }
+      })
+    ) {
+      taostCall('Please fill all the answers');
+      return;
+    }
+
+    const filteredData = data.filter((item) => item.type !== AnswerType.TEXT);
+    const optionsValid = filteredData.every((item) => {
+      return item.options.some((option) => option.selected === true);
+    });
+    if (!optionsValid) {
+      taostCall('Please select option(s)');
+      return;
+    }
+
+    const payload = {
+      response: {
+        wallet: '',
+        form_id: form_id,
+        responses: data.map((item) => ({
+          question: item.question,
+          type:
+            item.type === AnswerType.TEXT
+              ? FormEnums.QuestionType.TEXT
+              : item.type === AnswerType.SINGLE_SELECT
+              ? FormEnums.QuestionType.SELECT
+              : FormEnums.QuestionType.MULTISELECT,
+          select: (item.options || [])?.map((item) => item.value),
+          answer:
+            item.type === AnswerType.TEXT
+              ? item.text
+              : (item.options || [])
+                  ?.filter((item) => item.selected)
+                  .map((item) => item.value),
+          attachment: null,
+        })),
+      },
+    };
+    console.log(payload);
+  };
+
   return (
     <Popup className={styles.root}>
       {/* prettier-ignore */}
@@ -126,7 +175,11 @@ const UpdateForm: React.FC<CreateFormProps> = ({
         {/* <Button color="green" className={styles.controlsBtn}>
           <span>Save</span>
         </Button> */}
-        <Button color="orange" className={styles.controlsBtn} onClick={handlePublish}>
+        <Button
+          color="orange"
+          className={styles.controlsBtn}
+          onClick={!isResponse ? handlePublish : handleSubmit}
+        >
           <span>{!isResponse ? 'Publish' : 'Submit'}</span>
         </Button>
       </footer>

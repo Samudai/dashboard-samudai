@@ -10,6 +10,7 @@ import {
   ParcelChainValues,
 } from '../utils/providerConstants';
 import { paymentsSelectStyles } from '../utils/selectStyles';
+import { currencyAdd } from '../utils/util';
 import {
   Auth,
   IMember,
@@ -154,10 +155,18 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
         if (res.length > 0) {
           res.forEach((item: GnosisTypes.SafeBalanceUsdResponse, id: number) => {
             currencyVal.push({
-              currency: !!item.token ? item.token.name : 'ETH',
+              currency: !!item.token
+                ? item.token.name
+                : safeGnosisData.chain_id === (1 || 5)
+                ? 'ETH'
+                : 'MATIC',
               balance: item.balance,
               token_address: item.tokenAddress,
-              value: !!item.token ? item.token.name : 'ETH',
+              value: !!item.token
+                ? item.token.name
+                : safeGnosisData.chain_id === (1 || 5)
+                ? 'ETH'
+                : 'MATIC',
             });
           });
           setCurrency(currencyVal[0]);
@@ -182,10 +191,18 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
             ) {
               res.data?.balances.forEach((item: GnosisTypes.SafeBalanceUsdResponse) => {
                 currencyVal.push({
-                  currency: !!item.token ? item.token.name : 'ETH',
+                  currency: !!item.token
+                    ? item.token.name
+                    : safeParcelData.chain_id === (1 || 5)
+                    ? 'ETH'
+                    : 'MATIC',
                   balance: item.balance,
                   token_address: item.tokenAddress,
-                  value: !!item.token ? item.token.name : 'ETH',
+                  value: !!item.token
+                    ? item.token.name
+                    : safeParcelData.chain_id === (1 || 5)
+                    ? 'ETH'
+                    : 'MATIC',
                 });
               });
               setCurrency(currencyVal[0]);
@@ -200,6 +217,8 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
       let chainId: number = await providerEth!
         .getNetwork()
         .then((network) => network.chainId);
+      const signer = providerEth?.getSigner();
+      const bal = await signer?.getBalance();
       const res = await tokenBalance.getBalance(chainId!, connectedWallet!);
       console.log(chainId!, connectedWallet!);
       (res as UserTokenBalanceResponse[]).forEach((item) => {
@@ -210,6 +229,8 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
           value: item.symbol || 'ETH',
         });
       });
+
+      currencyVal.push(currencyAdd(chainId, ethers.utils.formatEther(bal!)));
       setCurrency(currencyVal[0]);
       setCurrencyList(currencyVal);
     }
@@ -538,6 +559,12 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
               placeholder="Receiver Name"
               onChange={(e) => setReceiver(e.target.value)}
             />
+            <Input
+              value={address}
+              className={styles.input}
+              placeholder="Address of the recipient"
+              onChange={setAddress}
+            />
             {/* <PopupSubtitle text="Select Receiver" className={styles.mSuptitle} />
             <Select
               value={selectedReceiver}
@@ -561,7 +588,9 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                 <Input
                   value={bounty}
                   className={styles.mInput}
-                  placeholder="$amount"
+                  placeholder={
+                    !currency.balance ? '$amount' : currency.balance.slice(0, 4)
+                  }
                   onChange={setBounty}
                 />
               </div>

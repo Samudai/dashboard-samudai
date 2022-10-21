@@ -146,9 +146,14 @@ const ConnectWalletComp: React.FC = () => {
     }
   };
   useEffect(() => {
-    connectWallet();
-    const { member_id } = JSON.parse(localStorage.getItem('signUp')!);
-    if (member_id) connectSocket(member_id);
+    if (window.location.pathname.split('/')[2] === 'form') {
+      navigate(window.location.pathname);
+    } else {
+      connectWallet();
+      const { member_id } = JSON.parse(localStorage.getItem('signUp')!);
+      if (member_id) connectSocket(member_id);
+    }
+
     // if (member_id) store.dispatch({ type: 'socket/connect' });
   }, []);
 
