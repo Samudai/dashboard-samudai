@@ -4,7 +4,7 @@ import {
   getProjectByMemberIdResponse,
 } from '../projects/model';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { Project } from '@samudai_xyz/gateway-consumer-types/dist/types';
+import { Connection, Project } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import store from 'store/store';
 import {
   createConnectionReq,
@@ -29,8 +29,16 @@ export const userProfileApi = createApi({
       return headers;
     },
   }),
-  tagTypes: ['Project', 'Member'],
+  tagTypes: ['Project', 'Member', 'Connections'],
   endpoints: (builder) => ({
+    getConnectionsByReceiverId: builder.query<any, string>({
+      query: (id) => `/api/member/connection/receiver/${id}`,
+      providesTags: ['Connections'],
+    }),
+    getConnectionsBySenderId: builder.query<any, string>({
+      query: (id) => `/api/member/connection/sender/${id}`,
+      providesTags: ['Connections'],
+    }),
     getProjectByMemberId: builder.mutation<
       getProjectByMemberIdResponse,
       getProjectByMemberIdQRequest
@@ -75,11 +83,14 @@ export const userProfileApi = createApi({
         method: 'POST',
         body,
       }),
+      invalidatesTags: ['Connections'],
     }),
   }),
 });
 
 export const {
+  useLazyGetConnectionsByReceiverIdQuery,
+  useLazyGetConnectionsBySenderIdQuery,
   useGetMemberByIdMutation,
   useAddProjectsByMemberMutation,
   useGetProjectByMemberIdMutation,

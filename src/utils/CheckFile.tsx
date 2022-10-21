@@ -20,6 +20,7 @@ import Loader from 'components/Loader/Loader';
 import checkIfValidUUID from './checkIfValidUUID';
 import { toast } from './toast';
 import { getMemberId } from './utils';
+import mixpanel from './mixpanel/mixpanelInit';
 
 require('dotenv').config();
 
@@ -108,6 +109,9 @@ const ConnectWalletComp: React.FC = () => {
             localStorage.setItem('jwt', `${res?.data?.jwt}`);
             console.log('member does not exist', res?.data?.member?.member_id);
             connectSocket(res?.data?.member?.member_id);
+            mixpanel.register({
+              member_id: res?.data?.member?.member_id,
+            })
             // store.dispatch({ type: 'socket/connect' });
 
             return res;

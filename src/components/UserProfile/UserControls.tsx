@@ -1,6 +1,10 @@
-import React, { memo, useState } from 'react';
+import React, { memo, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { useCreateConnectionMutation } from 'store/services/userProfile/userProfile';
+import {
+  useCreateConnectionMutation,
+  useLazyGetConnectionsByReceiverIdQuery,
+  useLazyGetConnectionsBySenderIdQuery,
+} from 'store/services/userProfile/userProfile';
 import usePopup from 'hooks/usePopup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Button from 'ui/@buttons/Button/Button';
@@ -19,16 +23,33 @@ interface UserInfoProps {
 
 const UserControls: React.FC<UserInfoProps> = memo(({ call, feed }) => {
   const { memberid } = useParams();
+  const memberIdOnProfile = memberid;
+  const memberId = getMemberId();
   const subDomain = usePopup();
   const [createConnection] = useCreateConnectionMutation();
   const [connect, setConnect] = useState<boolean>(false);
-  const showConnect = memberid !== getMemberId();
+  const showConnect = memberIdOnProfile !== memberId;
+  const showClaim = memberIdOnProfile === memberId;
+  const [getForSender] = useLazyGetConnectionsBySenderIdQuery();
+  const [getForReceiver] = useLazyGetConnectionsByReceiverIdQuery();
+  const [connections, setConnections] = useState<any[]>([]);
+
+  useEffect(() => {
+    const fn = async () => {
+      const rData = await getForReceiver(memberId).unwrap();
+      const sData = await getForSender(memberId).unwrap();
+      const connectionsData = [...rData, ...sData];
+      setConnections(connectionsData);
+      console.log('connections', connections);
+    };
+    fn();
+  }, []);
 
   const handleConnect = async () => {
     try {
       const payload = {
-        sender_id: getMemberId(),
-        receiver_id: memberid!,
+        sender_id: memberId,
+        receiver_id: memberIdOnProfile!,
         status: 'pending' as const,
       };
       const res = await createConnection({ connection: payload });
@@ -57,7 +78,7 @@ const UserControls: React.FC<UserInfoProps> = memo(({ call, feed }) => {
           <span>Request Sent</span>
         </Button>
       )}
-      {feed && (
+      {feed && showClaim && (
         <button className={styles.claimBtn} onClick={subDomain.open}>
           <LinkIcon />
           {/* <LockIcon /> */}
