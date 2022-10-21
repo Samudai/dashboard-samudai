@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import clsx from 'clsx';
 import usePopup from 'hooks/usePopup';
+import UseOpensea from 'components/@popups/UseOpensea/UseOpensea';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import FileInput from 'ui/@form/FileInput/FileInput';
@@ -45,6 +46,9 @@ const ProfilePicture: React.FC<ProfilePictureProps> = ({ avatar, onChange }) => 
           <p className={styles.inputText}>Use NFT</p>
         </button>
       </div>
+      <PopupBox active={openSea.active} onClose={openSea.close}>
+        <UseOpensea />
+      </PopupBox>
     </div>
   );
 };

@@ -20,6 +20,7 @@ import {
 } from 'store/services/projects/totalProjects';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import MembersInvite from 'components/@pages/project/elements/MembersInvite';
 import TaskAddColumn from 'components/@popups/TaskAdd/TaskAddColumn';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Board from 'components/Board/Board';
@@ -42,6 +43,7 @@ const ProjectsBoard = () => {
   const { id, daoid } = useParams();
   const newColumn = usePopup();
   const navigate = useNavigate();
+  const membersPopup = usePopup();
   const settingsPopup = usePopup();
   const attachmentsPopup = usePopup();
   const [newTask, setNewTask] = useState(false);
@@ -116,6 +118,7 @@ const ProjectsBoard = () => {
                 </NavLink>
                 <div className={styles.panel}>
                   <p className={styles.panelTitle}>Team Members</p>
+                  {/* <ProjectMembers members={members} /> */}
                   <Members
                     users={members.map((u) => ({
                       member_id: u.member_id,
@@ -125,7 +128,7 @@ const ProjectsBoard = () => {
                     className={styles.panelMembers}
                     hideMore
                   />
-                  <button className={styles.panelAddMember}>
+                  <button className={styles.panelAddMember} onClick={membersPopup.open}>
                     <PlusIcon />
                   </button>
                   <button className={styles.panelBtn} onClick={attachmentsPopup.open}>
@@ -183,6 +186,9 @@ const ProjectsBoard = () => {
             </PopupBox>
             <PopupBox active={attachmentsPopup.active} onClose={attachmentsPopup.close}>
               <ProjectAttachments onClose={attachmentsPopup.close} />
+            </PopupBox>
+            <PopupBox active={membersPopup.active} onClose={membersPopup.close}>
+              <MembersInvite onClose={membersPopup.close} members={members} />
             </PopupBox>
           </div>
         </>
