@@ -150,7 +150,8 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
           <span>{Number(amount).toFixed(2)}</span>
         </div>
         <div className="payments-table__col payments-table__col_currency">
-          <span>{currency || 'ETH'}</span>
+          <span>{`${value[0].currency} ` || 'ETH '}</span>
+          {value.length > 1 && <span>+{value.length - 1}</span>}
         </div>
         <div className="payments-table__col payments-table__col_request">
           <div className="payments-table__user">

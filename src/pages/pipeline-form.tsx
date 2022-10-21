@@ -17,6 +17,7 @@ const PipelineFormPage: React.FC<PipelineFormProps> = (props) => {
   const [data, setData] = useState<GetFormDataItemType[]>([]);
   const [show, setShow] = useState(false);
   const [account, setAccount] = useState('');
+  const [daoid, setDaoid] = useState('');
 
   const connectWallet = async () => {
     const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
@@ -45,19 +46,20 @@ const PipelineFormPage: React.FC<PipelineFormProps> = (props) => {
           })),
         }));
         setData(modifiedData as GetFormDataItemType[]);
+        setDaoid(res?.data?.data?.form?.dao_id!);
         setShow(true);
       } catch (err: any) {
         toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
       }
     };
-    if (!!account || true) {
+    if (!!account) {
       fun();
     }
   }, [formid, account]);
 
   return (
     <div className={styles.root}>
-      {!!account || true ? (
+      {!!account ? (
         <div className="container">
           <header className={styles.head}>
             <img
@@ -74,6 +76,7 @@ const PipelineFormPage: React.FC<PipelineFormProps> = (props) => {
                 form_id={formid!}
                 account={account}
                 isResponse
+                daoid={daoid}
               />
             )}
           </div>

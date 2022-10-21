@@ -22,6 +22,7 @@ interface CreateFormProps {
   form_id: string;
   isResponse?: boolean;
   account?: string;
+  daoid?: string;
 }
 
 const MAX_QUESTIONS_LENGTH = 10;
@@ -32,6 +33,7 @@ const UpdateForm: React.FC<CreateFormProps> = ({
   form_id,
   isResponse,
   account,
+  daoid,
 }) => {
   const navigate = useNavigate();
   const [data, setData] = useState<GetFormDataItemType[]>([
@@ -39,7 +41,7 @@ const UpdateForm: React.FC<CreateFormProps> = ({
   ]);
 
   useEffect(() => {
-    if (retreivedData.length) {
+    if ((retreivedData||[]).length) {
       setData(retreivedData);
     }
   }, []);
@@ -157,7 +159,7 @@ const UpdateForm: React.FC<CreateFormProps> = ({
     };
 
     try {
-      const res = await createResponse(payload).unwrap();
+      const res = await createResponse({ response: payload, daoId: daoid! }).unwrap();
       debugger;
       navigate('/dashboard/1');
       console.log(res);

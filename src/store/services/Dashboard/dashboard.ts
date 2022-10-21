@@ -112,7 +112,7 @@ export const dashboardApi = createApi({
         body,
       }),
     }),
-    createResponse: builder.mutation<any, FormResponse>({
+    createResponse: builder.mutation<any, { response: FormResponse; daoId: string }>({
       query: (body) => ({
         url: `/api/form/deal/response/create`,
         method: 'POST',

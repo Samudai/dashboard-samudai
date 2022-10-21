@@ -70,6 +70,7 @@ const PaymentsHistory: React.FC = () => {
     refetch();
     setPaymentsRes(paymentsData?.data || []);
   }, [paymentsData, isSuccess, daoid, activeDao, temp]);
+  
   const payments = paymentsRes?.filter((item) => item.status === paymentTab);
   return (
     <>
