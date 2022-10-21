@@ -1,12 +1,15 @@
 import { useParams } from 'react-router-dom';
+import { RequestType } from '../../../utils/activity/sendActivityUpdate';
 import Popup from '../components/Popup/Popup';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
+import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 import { selectActiveDao } from 'store/features/common/slice';
 import { useAddBlogMutation } from 'store/services/Dashboard/dashboard';
 import useInput from 'hooks/useInput';
 import { useTypedSelector } from 'hooks/useStore';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
+import { updateActivity } from 'utils/activity/updateActivity';
 import { toast } from 'utils/toast';
 import styles from './BlogsAdd.module.scss';
 
@@ -36,6 +39,15 @@ const BlogsAdd: React.FC<BlogsAddProps> = ({ onClose, onClose1, fetchData }) => 
       .unwrap()
       .then((res) => {
         console.log(res);
+        updateActivity({
+          actionObj: {
+            type: 'blogsAdded',
+            value: {},
+          },
+          visibility: ActivityEnums.Visibility.PUBLIC,
+          context: ActivityEnums.Context.DAO,
+          type: RequestType.DAO,
+        });
         clearlink();
         onClose1();
         onClose();

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Select from 'react-select';
+import { updateActivity } from '../../../utils/activity/updateActivity';
 import Popup from '../components/Popup/Popup';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
@@ -19,6 +20,9 @@ import { DiscussionType } from 'utils/types/Discussions';
 import { IUser } from 'utils/types/User';
 import ParticipantsAdd from './ParticipantsAdd';
 import styles from './styles/DiscussionsCreate.module.scss';
+import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
+import { RequestType } from 'utils/activity/sendActivityUpdate';
+
 
 interface DiscussionsCreateProps {
   onClose: () => void;
@@ -66,8 +70,19 @@ const DiscussionsCreate: React.FC<DiscussionsCreateProps> = ({
         },
       })
         .unwrap()
-        .then(() => {
+        .then((res) => {
           fetchDiscussions();
+          updateActivity({
+            actionObj: {
+              type: 'discussionAdded',
+              value: {
+                title: res.data.topic
+              },
+            },
+            visibility: ActivityEnums.Visibility.PRIVATE,
+            context: ActivityEnums.Context.DAO,
+            type: RequestType.DAO,
+          });
           onClose();
         })
         .catch((err) => {

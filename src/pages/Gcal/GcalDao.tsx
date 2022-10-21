@@ -13,7 +13,7 @@ function GCal() {
   useEffect(() => {
     const localData = localStorage.getItem('signUp');
     let storedData = JSON.parse(localData!);
-    const code = searchParams.get('code');
+    const code = decodeURIComponent(searchParams.get('code')!);
     const member_id = storedData?.member_id;
     const jwt = localStorage.getItem('jwt');
     store.dispatch(changeJwt({ jwt: jwt! }));

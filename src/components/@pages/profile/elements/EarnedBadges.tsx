@@ -31,10 +31,14 @@ const EarnedBadges: React.FC = () => {
             };
           })
         );
-        toast('Success', 5000, 'Successfully fetched earned badges', '')();
         // setData([]);
       } catch (err: any) {
-        toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+        toast(
+          'Failure',
+          5000,
+          'Something went wrong while fetching verifiable credentials',
+          err?.data?.message
+        )();
       }
     };
     fun();

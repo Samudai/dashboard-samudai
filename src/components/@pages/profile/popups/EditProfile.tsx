@@ -5,6 +5,8 @@ import {
   useLazyCheckUserNameQuery,
   useUploadProfilePicMutation,
 } from 'store/services/Login/login';
+import { member } from 'store/services/userProfile/model';
+import { useUpdateMemberMutation } from 'store/services/userProfile/userProfile';
 import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch } from 'hooks/useStore';
 import Popup from 'components/@popups/components/Popup/Popup';
@@ -36,15 +38,20 @@ interface FormDataType {
   links: FormDataLinksType;
   skills: ISkill[];
   avatar: File | null;
+  NFT: string | null;
 }
 
 const EditProfile: React.FC<EditProfileProps> = ({ onClose }) => {
   const [getMemberDetails] = useGetMemberByIdMutation();
+  const [memberUpdate] = useUpdateMemberMutation();
   const [checkUserName] = useLazyCheckUserNameQuery();
   const [isValid, setIsValid] = useState<boolean>(true);
+  const [load, setLoad] = useState<boolean>(true);
   const [defaultUserName, setDefaultUserName] = useState<string>('');
   const [picUrl, setPicUrl] = useState<string>('');
+  const [data, setData] = useState<member>();
   const [formData, setFormData] = useState<FormDataType>({
+    NFT: null,
     name: '',
     username: '',
     skills: [],
@@ -58,13 +65,13 @@ const EditProfile: React.FC<EditProfileProps> = ({ onClose }) => {
   });
   const [uploadProfilePic] = useUploadProfilePicMutation();
   const dispatch = useTypedDispatch();
-  // dispatch(changeProfilePicture({ profilePicture: res.data }));
   useEffect(() => {
     const fun = async () => {
       try {
         const res = await getMemberDetails({
           member: { type: 'member_id', value: getMemberId() },
         }).unwrap();
+        setData(res?.data?.member);
         setDefaultUserName(res.data?.member?.username || '');
         const socials: any = { twitter: '', behance: '', dribbble: '', mirror: '' };
         res.data?.socials?.forEach((val) => (socials[val.type] = val.url));
@@ -73,6 +80,7 @@ const EditProfile: React.FC<EditProfileProps> = ({ onClose }) => {
           username: res.data?.member?.username || '',
           skills: [],
           avatar: null,
+          NFT: null,
           links: socials as FormDataLinksType,
         };
         setFormData(data);
@@ -93,11 +101,83 @@ const EditProfile: React.FC<EditProfileProps> = ({ onClose }) => {
           .then((res) => {
             setFormData({ ...formData, [name]: e.target.value });
             if (!res.data?.exist) setIsValid(true);
-            else if (defaultUserName === e.target.value) setIsValid(true);
+            else if (defaultUserName === e.target.value.toLowerCase()) setIsValid(true);
             else setIsValid(false);
           });
       }
     };
+  };
+
+  const handleSave = async () => {
+    try {
+      setLoad(false);
+      if (formData.avatar || formData.NFT) {
+        const member_id = getMemberId();
+        let imageData = new FormData();
+        imageData.append('file', formData.avatar!);
+        imageData.append('memberId', member_id);
+        imageData.append('typeOfProfilePicture', !!formData.NFT ? '1' : '0');
+        imageData.append('nftProfilePicture', !!formData.NFT ? formData.NFT : '');
+        uploadProfilePic(imageData)
+          .unwrap()
+          .then((res) => {
+            console.log(res);
+            setPicUrl(res.data);
+            dispatch(changeProfilePicture({ profilePicture: res.data }));
+          })
+          .catch((err) => {
+            setLoad(true);
+            toast('Failure', 5000, 'Profile Picture update failed', '')();
+          });
+      }
+
+      const payload = {
+        member: {
+          member_id: getMemberId(),
+          username: formData.username.toLowerCase().trim(),
+          did: data?.did || '',
+          open_for_opportunity: data?.open_for_opportunity || false,
+          captain: data?.captain || false,
+          name: formData.name,
+          email: data?.email || '',
+          about: data?.about || '',
+          skills: [],
+          profile_picture: picUrl || data?.profile_picture || '',
+          ceramin_stream: data?.ceramic_stream || '',
+        },
+        socials: [
+          {
+            member_id: getMemberId(),
+            type: 'twitter',
+            url: formData.links.twitter,
+          },
+          {
+            member_id: getMemberId(),
+            type: 'behance',
+            url: formData.links.behance,
+          },
+          {
+            member_id: getMemberId(),
+            type: 'dribbble',
+            url: formData.links.dribbble,
+          },
+          {
+            member_id: getMemberId(),
+            type: 'mirror',
+            url: formData.links.mirror,
+          },
+        ],
+      };
+
+      const res = await memberUpdate(payload).unwrap();
+      setLoad(true);
+
+      toast('Success', 5000, 'Reload the page to get the updated profile', '')();
+      onClose?.();
+    } catch (err: any) {
+      setLoad(true);
+      toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+    }
   };
 
   const handleLinks = (name: keyof FormDataLinksType) => {
@@ -122,29 +202,22 @@ const EditProfile: React.FC<EditProfileProps> = ({ onClose }) => {
       toast('Failure', 5000, 'Please Select an Image less than 1MB', '')();
       return;
     }
-    setFormData({ ...formData, avatar: file });
-    const member_id = getMemberId();
-    let imageData = new FormData();
-    imageData.append('file', file!);
-    imageData.append('memberId', member_id);
-    imageData.append('typeOfProfilePicture', '0');
-    imageData.append('nftProfilePicture', '');
-    uploadProfilePic(imageData)
-      .unwrap()
-      .then((res) => {
-        console.log(res);
-        setPicUrl(res.data);
-      })
-      .catch((err) => {
-        toast('Failure', 5000, 'Please Try Again', '')();
-      });
+    setFormData({ ...formData, avatar: file, NFT: null });
+  };
+
+  const handleNFT = (file: string) => {
+    setFormData({ ...formData, NFT: file, avatar: null });
   };
 
   return (
     <Popup className={styles.root} onClose={onClose}>
       <h2 className={styles.title}>Edit Profile</h2>
       <div className={styles.main}>
-        <ProfilePicture avatar={formData.avatar} onChange={handleAvatar} />
+        <ProfilePicture
+          avatar={formData.avatar}
+          onChange={handleAvatar}
+          handleNFT={handleNFT}
+        />
         <Input
           placeholder="Name"
           value={formData.name}
@@ -169,14 +242,14 @@ const EditProfile: React.FC<EditProfileProps> = ({ onClose }) => {
       </div>
       <div className={styles.extra}>
         <PorfolioLinks links={formData.links} onChange={handleLinks} />
-        <EditProfileSkills
+        {/* <EditProfileSkills
           skills={formData.skills}
           onAddSkill={handleAddSkill}
           onRemoveSkill={handleRemoveSkill}
-        />
+        /> */}
       </div>
       <div className={styles.controls}>
-        <Button color="green" className={styles.saveBtn}>
+        <Button color="green" className={styles.saveBtn} onClick={handleSave}>
           <span>Save</span>
         </Button>
       </div>

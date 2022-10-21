@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import { RequestType } from '../../../../../../utils/activity/sendActivityUpdate';
+import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { selectActiveDao } from 'store/features/common/slice';
 import {
@@ -15,6 +17,7 @@ import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import InputStars from 'ui/@form/InputStars/InputStars';
 import TextArea from 'ui/@form/TextArea/TextArea';
+import { updateActivity } from 'utils/activity/updateActivity';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 // import styles from 'components/@pages/dashboard/styles/popups/BlogsPopup.module.scss';
@@ -86,6 +89,15 @@ const AddReview: React.FC<AddReviewProps> = ({ onClose, onClose1, fetchData, use
         .unwrap()
         .then((res) => {
           console.log(res);
+          updateActivity({
+            actionObj: {
+              type: 'reviewsAdded',
+              value: {},
+            },
+            visibility: ActivityEnums.Visibility.PUBLIC,
+            context: ActivityEnums.Context.DAO,
+            type: RequestType.DAO,
+          });
           clearlink();
           onClose1();
           onClose();

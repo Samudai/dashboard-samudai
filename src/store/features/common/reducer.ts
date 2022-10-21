@@ -1,6 +1,7 @@
 import { PayloadAction } from '@reduxjs/toolkit';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types/';
 import { ethers } from 'ethers';
+import { Socket } from 'socket.io-client';
 import { CommonSliceState } from './state';
 
 const reducers = {
@@ -127,6 +128,12 @@ const reducers = {
   ) => {
     state.guildId = payload.guildId;
   },
+  setNotificationSocket: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ socket: Socket }>
+  ) => {
+    state.socket = payload.socket;
+  },
   changeUrl: (state: CommonSliceState, { payload }: PayloadAction<{ url: string }>) => {
     state.url = payload.url;
   },
@@ -135,6 +142,12 @@ const reducers = {
     { payload }: PayloadAction<{ discordLoader: boolean }>
   ) => {
     state.discordLoader = payload.discordLoader;
+  },
+  changeWeb3ModalProvider: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ web3ModalProvider: any }>
+  ) => {
+    state.web3ModalProvider = payload.web3ModalProvider;
   },
 };
 

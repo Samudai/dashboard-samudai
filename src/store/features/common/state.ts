@@ -5,6 +5,7 @@ export interface CommonSliceState {
   activeDao: string;
   activeDaoName: string;
   provider: ethers.providers.Web3Provider | null;
+  socket: any | null;
   account: string | null;
   jwt: string;
   roles: string[];
@@ -29,12 +30,14 @@ export interface CommonSliceState {
   guildId: string | null;
   url: string | null;
   discordLoader: null | boolean;
+  web3ModalProvider: any;
 }
 
 export const initialState: CommonSliceState = {
   activeDao: '',
   activeDaoName: '',
   provider: null,
+  socket: null,
   account: null,
   jwt: '',
   roles: [],
@@ -59,4 +62,5 @@ export const initialState: CommonSliceState = {
   guildId: null,
   url: null,
   discordLoader: null,
+  web3ModalProvider: null,
 };

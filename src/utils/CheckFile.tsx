@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ceramicInit } from './ceramic/ceramic';
+import connectSocket from './notification/connectSocket';
 import { Siwe } from '@samudai_xyz/web3-sdk';
 import axios from 'axios';
 import { ethers } from 'ethers';
@@ -10,12 +11,14 @@ import {
   changeActiveDao,
   changeJwt,
   changeProvider,
+  changeWeb3ModalProvider,
   selectUrl,
 } from 'store/features/common/slice';
 import store from 'store/store';
-import { useTypedSelector } from 'hooks/useStore';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Loader from 'components/Loader/Loader';
 import checkIfValidUUID from './checkIfValidUUID';
+import { toast } from './toast';
 import { getMemberId } from './utils';
 
 require('dotenv').config();
@@ -24,6 +27,7 @@ const ConnectWalletComp: React.FC = () => {
   const web3modal = new Web3Modal({ cacheProvider: true });
   const loadUrl = useTypedSelector(selectUrl);
   const navigate = useNavigate();
+  const dispatch = useTypedDispatch();
   // const url = window.location.href.replace(window.location.origin, '');
   const [url, setUrl] = useState(
     window.location.href.replace(window.location.origin, '')
@@ -47,6 +51,17 @@ const ConnectWalletComp: React.FC = () => {
   const connectWallet = async () => {
     try {
       const web3Provider = await web3modal.connect();
+      dispatch(changeWeb3ModalProvider({ web3ModalProvider: web3Provider }));
+
+      web3Provider.on('accountsChanged', async (accounts: string[]) => {
+        localStorage.clear();
+        navigate('/signup');
+        toast('Attention', 5000, 'Wallet changed, please login again', '');
+      });
+      web3Provider.on('disconnect', (error: { code: number; message: string }) => {
+        localStorage.clear();
+        navigate('/signup');
+      });
       const provider = new ethers.providers.Web3Provider(web3Provider);
       const signer = provider.getSigner();
       const account = await signer.getAddress();
@@ -92,6 +107,9 @@ const ConnectWalletComp: React.FC = () => {
             store.dispatch(changeAccount({ account: account }));
             localStorage.setItem('jwt', `${res?.data?.jwt}`);
             console.log('member does not exist', res?.data?.member?.member_id);
+            connectSocket(res?.data?.member?.member_id);
+            // store.dispatch({ type: 'socket/connect' });
+
             return res;
           })
           .then((res: any) => {
@@ -128,6 +146,9 @@ const ConnectWalletComp: React.FC = () => {
   };
   useEffect(() => {
     connectWallet();
+    const { member_id } = JSON.parse(localStorage.getItem('signUp')!);
+    if (member_id) connectSocket(member_id);
+    // if (member_id) store.dispatch({ type: 'socket/connect' });
   }, []);
 
   return (

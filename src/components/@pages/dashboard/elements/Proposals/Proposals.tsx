@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import ClanBadges from '../../../profile/elements/clan/ClanBadges';
 import ProposalsDetails from '../../popups/Proposal/ProposalsDetails';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import { Snapshot } from '@samudai_xyz/web3-sdk';
@@ -37,11 +38,14 @@ const Proposals: React.FC = () => {
   const { daoid } = useParams();
   const activeDAO = useTypedSelector(selectActiveDao);
   const providerEth = useTypedSelector(selectProvider);
-
+  const [selectedProposal, setSelectedProposal] = useState<any>(null);
   const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
 
   const [data, setData] = useState<any[]>([]);
-  const [fetchData, loading] = useRequest(async function () {
+  const [loading1, setLoading1] = useState(true);
+
+  const fetchData = async function () {
+    setLoading1(true);
     let chainId: number = await providerEth!
       .getNetwork()
       .then((network) => network.chainId);
@@ -56,13 +60,15 @@ const Proposals: React.FC = () => {
     const recentVal = await snap.getRecentProposals();
     console.log('recentVal:', recentVal);
     setData(recentVal.data.proposals);
-  });
+    setLoading1(false);
+  };
 
   useEffect(() => {
     fetchData();
   }, []);
 
-  const handleView = () => {
+  const handleView = (item: any) => {
+    setSelectedProposal(item);
     detailsPopup.open();
   };
 
@@ -82,37 +88,28 @@ const Proposals: React.FC = () => {
             />
           </div>
         </Block.Header>
-        <ProposalView
-          title="Request for verification of ABToken"
-          status="Pending"
-          onDetails={handleView}
-        />
-        <ProposalView
-          title="Request for verification of ABToken Request for verification of ABToken Request for verification of ABToken"
-          status="Passed"
-          onDetails={handleView}
-        />
-        <ProposalView
-          title="Request for verification of ABToken"
-          status="Failed"
-          onDetails={handleView}
-        />
-        <ProposalView
-          title="Request for verification of ABToken"
-          status="Pending"
-          onDetails={handleView}
-        />
-        {data.length > 0 ? (
-          <Block.Scrollable>
-            <Skeleton
-              className="proposals__list"
-              component="ul"
-              loading={loading}
-              skeleton={<ProposalsSkeleton />}
-            >
-              {data.slice(0, 5).map(ProposalsItem)}
-            </Skeleton>
-          </Block.Scrollable>
+        {data.length > 0 && !loading1 ? (
+          data.slice(0, 5).map((item, index) => {
+            return (
+              <ProposalView
+                title={`${item.title}`}
+                status={
+                  item.state === 'pending'
+                    ? 'Pending'
+                    : item.state === 'closed'
+                    ? 'Closed'
+                    : item.state === 'active'
+                    ? 'Active'
+                    : item.state
+                }
+                onDetails={() => handleView(item)}
+              />
+            );
+          })
+        ) : access && data.length === 0 ? (
+          <button className={styles.reviewsPreviewBtn} disabled>
+            <span>No Proposals to fetch</span>
+          </button>
         ) : access ? (
           <button className={styles.reviewsPreviewBtn} onClick={connectSnapshot.open}>
             <span>Connect Snapshot</span>
@@ -142,7 +139,11 @@ const Proposals: React.FC = () => {
         </Popup>
       </PopupBox>
       <PopupBox active={detailsPopup.active} onClose={detailsPopup.close}>
-        <ProposalsDetails createAvailable={false} onClose={detailsPopup.close} />
+        <ProposalsDetails
+          createAvailable={false}
+          onClose={detailsPopup.close}
+          data={selectedProposal}
+        />
       </PopupBox>
     </React.Fragment>
   );
