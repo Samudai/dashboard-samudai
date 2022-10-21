@@ -23,6 +23,7 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({ data, className, upcoming
           <div className="payments-table__col payments-table__col_request">Request</div>
           <div className="payments-table__col payments-table__col_approved">Approved</div>
           <div className="payments-table__col payments-table__col_status">Status</div>
+          <div className="payments-table__col payments-table__col_status">Link</div>
         </div>
       </div>
       <TransitionGroup className="payments-table__items" component="ul">

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { goToURL } from './utils/constants';
 import { PaymentEnums } from '@samudai_xyz/gateway-consumer-types';
 import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
@@ -8,6 +9,7 @@ import { daoPaymentObject } from 'store/services/payments/model';
 import { useUpdatePaymentStatusMutation } from 'store/services/payments/payments';
 import { useTypedSelector } from 'hooks/useStore';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
+import LinkIcon from 'ui/SVG/LinkIcon';
 import VerifyIcon from 'ui/SVG/VerifyIcon';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import { toast } from 'utils/toast';
@@ -35,6 +37,7 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
   created_by,
   status,
   value,
+  chain_id,
 }) => {
   const objDate = dayjs(created_at);
   const [sdkVale, setSdkVale] = useState<Gnosis | null>(null);
@@ -162,6 +165,16 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
             </span>
           </div>
         </div>
+        {payment_type !== 'parcel' && (
+          <div
+            className="claimBtn"
+            onClick={() => {
+              window.open(goToURL(chain_id, transaction_hash), '_blank');
+            }}
+          >
+            <LinkIcon />
+          </div>
+        )}
       </div>
     </li>
   );

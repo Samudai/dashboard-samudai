@@ -96,6 +96,7 @@ export interface daoPaymentObject {
   payment_type: string;
   created_by: string;
   status: string;
+  chain_id: number;
 }
 
 export interface addPaymentsRequest {
