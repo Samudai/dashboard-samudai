@@ -27,6 +27,7 @@ interface CreateFormItemProps {
   onItemAdd: () => void;
   onDataRemove: () => void;
   onDataChange: (data: GetFormDataItemType) => void;
+  isResponse?: boolean;
 }
 
 const UpdateFormItem: React.FC<CreateFormItemProps> = ({
@@ -35,6 +36,7 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
   onItemAdd,
   onDataChange,
   onDataRemove,
+  isResponse,
 }) => {
   const [answerType, setAnswerType] = useState(data.type || AnswerType.TEXT);
 
@@ -90,13 +92,15 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
   return (
     <li className={styles.root}>
       <div className={styles.head}>
-        <h3 className={styles.headTitle}>
-          <span>Question</span>
-          {!isFirst && (
-            <CloseButton className={styles.headRemoveBtn} onClick={onDataRemove} />
-          )}
-        </h3>
-        {isFirst && (
+        {!isResponse && (
+          <h3 className={styles.headTitle}>
+            <span>Question</span>
+            {!isFirst && (
+              <CloseButton className={styles.headRemoveBtn} onClick={onDataRemove} />
+            )}
+          </h3>
+        )}
+        {isFirst && !isResponse && (
           <button className={styles.headAddItem} onClick={onItemAdd}>
             <PlusIcon />
             <span>Add Question</span>
@@ -105,47 +109,55 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
       </div>
       <Input
         value={data.question}
-        onChange={handleQuestion}
+        onChange={!isResponse ? handleQuestion : () => {}}
         className={styles.question}
         icon={<p className={styles.questionIndex}>{data.id}.</p>}
+        // disabled={isResponse}
       />
-      <PopupSubtitle text="Select Answer Type" className={styles.selectTypeSubtitle} />
-      <Select
-        className={styles.type}
-        value={{ value: answerType }}
-        options={Object.values(AnswerType).map((value) => ({ value }))}
-        onChange={handleAnswerType as any}
-        formatOptionLabel={(data: { value: AnswerType }) => (
-          <p className={styles.typeName}>{data.value}</p>
-        )}
-        classNamePrefix="rs"
-        isSearchable={false}
-        styles={selectStyles}
-      />
-      {/* {answerType === AnswerType.TEXT && (
+      {!isResponse && (
+        <>
+          <PopupSubtitle
+            text="Select Answer Type"
+            className={styles.selectTypeSubtitle}
+          />
+          <Select
+            className={styles.type}
+            value={{ value: answerType }}
+            options={Object.values(AnswerType).map((value) => ({ value }))}
+            onChange={handleAnswerType as any}
+            formatOptionLabel={(data: { value: AnswerType }) => (
+              <p className={styles.typeName}>{data.value}</p>
+            )}
+            classNamePrefix="rs"
+            isSearchable={false}
+            styles={selectStyles}
+          />
+        </>
+      )}
+      {isResponse && answerType === AnswerType.TEXT && (
         <Input
           placeholder="Write the answer"
           className={styles.inputText}
           value={data.text}
           onChange={handleText}
         />
-      )} */}
+      )}
       {[AnswerType.SINGLE_SELECT, AnswerType.MULTI_SELECT].includes(answerType) && (
         <ul className={styles.select}>
           {data.options.map((option) => (
             <li className={styles.selectOption} key={option.value}>
               {answerType === AnswerType.SINGLE_SELECT && (
                 <Radio
-                  // onChange={handleSelect.bind(null, option)}
-                  onChange={() => {}}
+                  onChange={isResponse ? handleSelect.bind(null, option) : () => {}}
+                  // onChange={() => {}}
                   className={styles.selectRadio}
                   checked={option.selected}
                 />
               )}
               {answerType === AnswerType.MULTI_SELECT && (
                 <Checkbox
-                  // onClick={(e) => handleSelect.bind(null, option, e)}
-                  onClick={() => {}}
+                  onClick={isResponse ? (e) => handleSelect(option) : () => {}}
+                  // onClick={() => {}}
                   className={styles.selectCheckbox}
                   active={option.selected}
                 />
@@ -153,20 +165,29 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
               {/* <div>{option.value}</div> */}
               <TextInput
                 value={option.value}
-                onChange={(e) => handleOptionChange(option.id, { ...option, value: e })}
+                onChange={
+                  !isResponse
+                    ? (e) => handleOptionChange(option.id, { ...option, value: e })
+                    : () => {}
+                }
                 className={styles.selectName}
                 classNameAll={styles.selectNameAll}
+                disabled={isResponse}
               />
-              <CloseButton
-                className={styles.selectRemoveBtn}
-                onClick={handleOptionRemove.bind(null, option.id)}
-              />
+              {!isResponse && (
+                <CloseButton
+                  className={styles.selectRemoveBtn}
+                  onClick={handleOptionRemove.bind(null, option.id)}
+                />
+              )}
             </li>
           ))}
-          <li className={styles.addOptionsBtn} onClick={handleOptionAdd}>
-            <PlusIcon />
-            <span>Add Options</span>
-          </li>
+          {!isResponse && (
+            <li className={styles.addOptionsBtn} onClick={handleOptionAdd}>
+              <PlusIcon />
+              <span>Add Options</span>
+            </li>
+          )}
         </ul>
       )}
       {/* {answerType === AnswerType.ATTACHMENT && (

@@ -1,6 +1,10 @@
+import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useLazyGetFormbyFormIdQuery } from 'store/services/Dashboard/dashboard';
 import CreateForm from 'components/@popups/CreateForm/CreateForm';
+import UpdateForm from 'components/@popups/CreateForm/UpdateForm';
+import { GetFormDataItemType } from 'components/@popups/CreateForm/utils/createFormData';
+import { toast } from 'utils/toast';
 import styles from 'styles/pages/pipeline-form.module.scss';
 
 interface PipelineFormProps {}
@@ -9,6 +13,37 @@ const PipelineFormPage: React.FC<PipelineFormProps> = (props) => {
   const navigate = useNavigate();
   const { formid } = useParams();
   const [getForm] = useLazyGetFormbyFormIdQuery();
+  const [data, setData] = useState<GetFormDataItemType[]>([]);
+  const [show, setShow] = useState(false);
+
+  useEffect(() => {
+    const fun = async () => {
+      try {
+        const res = await getForm(formid!);
+        const modifiedData = res?.data?.data?.form?.questions.map((item, index) => ({
+          id: index + 1,
+          question: item.question,
+          type:
+            item.type === 'text'
+              ? 'Text'
+              : item.type === 'select'
+              ? 'Single-Select'
+              : 'Multi-Select',
+          text: '',
+          options: item.select.map((item, index) => ({
+            id: index + 1,
+            value: item,
+            selected: false,
+          })),
+        }));
+        setData(modifiedData as GetFormDataItemType[]);
+        setShow(true);
+      } catch (err: any) {
+        toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+      }
+    };
+    fun();
+  }, [formid]);
 
   return (
     <div className={styles.root}>
@@ -22,7 +57,7 @@ const PipelineFormPage: React.FC<PipelineFormProps> = (props) => {
           />
         </header>
         <div className={styles.form}>
-          <CreateForm />
+          {show && <UpdateForm retreivedData={data} form_id={formid!} isResponse />}
         </div>
       </div>
     </div>

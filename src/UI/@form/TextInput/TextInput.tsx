@@ -9,6 +9,7 @@ interface TextInputProps<T> {
   inputValue?: T;
   onChange?: (value: T) => void;
   onInputChange?: (value: T) => void;
+  disabled?: boolean;
 }
 
 type TType = string | number;
@@ -18,6 +19,7 @@ function TextInput<T extends TType>({
   value,
   onChange,
   classNameAll,
+  disabled,
 }: TextInputProps<T>) {
   const [inputValue, setInputValue] = useState<T>((value || '') as T);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -69,6 +71,7 @@ function TextInput<T extends TType>({
             onChange={handleChange}
             onBlur={handleBlur}
             data-role="input"
+            disabled={disabled}
           />
         )}
       </div>

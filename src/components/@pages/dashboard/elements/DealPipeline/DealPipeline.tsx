@@ -84,6 +84,7 @@ const DealPipeline: React.FC<DealPipelineProps> = (props) => {
           onClose={updateFormPopup.close}
           retreivedData={data}
           form_id={formId}
+          isResponse={false}
         />
       </PopupBox>
     </Block>

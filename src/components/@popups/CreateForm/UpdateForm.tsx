@@ -13,14 +13,20 @@ import UpdateFormItem from './UpdateFormItem';
 import styles from './styles/CreateForm.module.scss';
 
 interface CreateFormProps {
-  onClose: () => void;
+  onClose?: () => void;
   retreivedData: GetFormDataItemType[];
   form_id: string;
+  isResponse?: boolean;
 }
 
 const MAX_QUESTIONS_LENGTH = 10;
 
-const UpdateForm: React.FC<CreateFormProps> = ({ onClose, retreivedData, form_id }) => {
+const UpdateForm: React.FC<CreateFormProps> = ({
+  onClose,
+  retreivedData,
+  form_id,
+  isResponse,
+}) => {
   const [data, setData] = useState<GetFormDataItemType[]>([
     getFormDataItem(1, AnswerType.TEXT),
   ]);
@@ -89,7 +95,7 @@ const UpdateForm: React.FC<CreateFormProps> = ({ onClose, retreivedData, form_id
       },
     };
     const res = await updateForm(payload).unwrap();
-    onClose();
+    onClose?.();
     console.log(res);
     try {
     } catch (err: any) {
@@ -112,6 +118,7 @@ const UpdateForm: React.FC<CreateFormProps> = ({ onClose, retreivedData, form_id
             onDataChange={handleChangeItem.bind(null, item.id)}
             isFirst={index === 0}
             key={index}
+            isResponse={isResponse}
           />
         ))}
       </ul>
@@ -120,7 +127,7 @@ const UpdateForm: React.FC<CreateFormProps> = ({ onClose, retreivedData, form_id
           <span>Save</span>
         </Button> */}
         <Button color="orange" className={styles.controlsBtn} onClick={handlePublish}>
-          <span>Publish</span>
+          <span>{!isResponse ? 'Publish' : 'Submit'}</span>
         </Button>
       </footer>
     </Popup>
