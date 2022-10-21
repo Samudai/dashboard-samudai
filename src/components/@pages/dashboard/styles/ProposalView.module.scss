@@ -39,11 +39,11 @@
   &[data-status='pending'] {
     color: $clr-lavender;
   }
-  &[data-status='passed'] {
+  &[data-status='active'] {
     color: $clr-green;
   }
-  &[data-status='failed'] {
-    color: $clr-red;
+  &[data-status='closed'] {
+    color: $clr-orange;
   }
 }
 .viewBtn {

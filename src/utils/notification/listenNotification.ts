@@ -31,20 +31,20 @@ const listenNotification = () => {
       }
     );
 
-    socket.on(
-      NotificationsEnums.SocketEventsFromService.MEMBER_CONNECTED,
-      (payment: any) => {
-        console.log(payment);
-        toast('Attention', 5000, 'Success', 'Member Connected')();
-        // store.dispatch(setNotificationSocket({ socket }));
-      }
-    );
+    // socket.on(
+    //   NotificationsEnums.SocketEventsFromService.MEMBER_CONNECTED,
+    //   (payment: any) => {
+    //     console.log(payment);
+    //     toast('Attention', 5000, 'Success', 'Member Connected')();
+    //     // store.dispatch(setNotificationSocket({ socket }));
+    //   }
+    // );
 
     socket.on(
       NotificationsEnums.SocketEventsFromService.REVIEW_NOTIFICATION,
       (payment: any) => {
         console.log(payment);
-        toast('Attention', 5000, 'success', 'Please review this task')();
+        toast('Attention', 5000, 'success', 'You have new notifications')();
         // store.dispatch(setNotificationSocket({ socket }));
       }
     );

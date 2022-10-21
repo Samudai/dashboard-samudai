@@ -1,32 +1,60 @@
+import { useEffect, useState } from 'react';
 import dayjs from 'dayjs';
+import { selectProvider } from 'store/features/common/slice';
+import { useTypedSelector } from 'hooks/useStore';
 import Popup from 'components/@popups/components/Popup/Popup';
+import Button from 'ui/@buttons/Button/Button';
 import Progress from 'ui/Progress/Progress';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import CalendarIcon from 'ui/SVG/CalendarIcon';
 import LinkIcon from 'ui/SVG/LinkIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import WorldIcon from 'ui/SVG/WorldIcon';
+import { numFormatter, walletFormatter } from 'utils/utils';
 import styles from '../../styles/ProposalsDetails.module.scss';
 
 interface ProposalsDetailsProps {
   createAvailable?: boolean;
   onClose?: () => void;
+  data: any;
 }
 
 const ProposalsDetails: React.FC<ProposalsDetailsProps> = ({
   createAvailable,
   onClose,
+  data,
 }) => {
+  const providerEth = useTypedSelector(selectProvider);
+  const [author, setAuthor] = useState(data.author);
+
+  const getENS = async () => {
+    const name = await providerEth!.lookupAddress(data.author);
+    var address = await providerEth!.resolveName('alice.eth');
+    if (address === data.author) setAuthor(name);
+    console.log(name);
+    console.log(address, data.author);
+  };
+
+  useEffect(() => {
+    getENS();
+  }, []);
+
   return (
     <Popup
       className={styles.root}
       onClose={onClose}
-      header={<h3 className={styles.title}>Request for verification of ABToken</h3>}
+      header={<h3 className={styles.title}>{data.title}</h3>}
     >
       {/* Head */}
       <div className={styles.head}>
-        <p className={styles.headStatus} data-status={'Pending'.toLowerCase()}>
-          Pending
+        <p className={styles.headStatus} data-status={data.state.toLowerCase()}>
+          {data.state === 'pending'
+            ? 'Pending'
+            : data.state === 'closed'
+            ? 'Closed'
+            : data.state === 'active'
+            ? 'Active'
+            : data.state}
         </p>
         {createAvailable ? (
           <button className={styles.headBtn}>
@@ -47,34 +75,54 @@ const ProposalsDetails: React.FC<ProposalsDetailsProps> = ({
             <CalendarIcon />
             <span>Start Date</span>
           </p>
-          <p className={styles.infoValue}>{dayjs().format('ddd, Do MMM, YYYY')}</p>
+          <p className={styles.infoValue}>
+            {dayjs.unix(data.start).format('ddd, D MMM, YYYY')}
+          </p>
         </li>
         <li className={styles.infoItem}>
           <p className={styles.infoTtl}>
             <CalendarIcon />
             <span>End Date</span>
           </p>
-          <p className={styles.infoValue}>{dayjs().format('ddd, Do MMM, YYYY')}</p>
+          <p className={styles.infoValue}>
+            {dayjs.unix(data.end).format('ddd, D MMM, YYYY')}
+          </p>
         </li>
         <li className={styles.infoItem}>
-          <p className={styles.infoTtl}>Voting Type</p>
-          <p className={styles.infoValue}>Quadratic Voting</p>
+          <p className={styles.infoTtl}>Voting Strategy</p>
+          <p className={styles.infoValue}>
+            {data.type === 'single-choice' ? 'Single Choice Voting' : `data.type`}
+          </p>
         </li>
         <li className={styles.infoItem}>
           <p className={styles.infoTtl}>Author</p>
           <p className={styles.infoValue}>
+            {/* TODO: Update Icon to Image */}
             <div className={styles.infoUser}>
               <img src="/mockup/img/user-1.png" alt="img-cover" />
             </div>
-            @alenawilliams01
+            <a
+              className={styles.infoLink}
+              target="_blank"
+              href={`https://etherscan.io/address/${data.author}`} //TODO: href to samudai profile
+            >
+              {' '}
+              {data.author.slice(-4) === '.eth'
+                ? `${data.author}`
+                : `@${walletFormatter(data.author)}`}
+            </a>
           </p>
         </li>
         <li className={styles.infoItem}>
           <p className={styles.infoTtl}>
             <WorldIcon data-world />
           </p>
-          <a href="https://site.com/shots/" className={styles.infoLink}>
-            https://site.com/shots/
+          <a
+            target="_blank"
+            href={`https://snapshot.org/#/${data.space.id}/proposal/${data.id}`}
+            className={styles.infoLink}
+          >
+            {`https://snapshot.org/${data.space.id}/`}
             <LinkIcon />
           </a>
         </li>
@@ -82,26 +130,38 @@ const ProposalsDetails: React.FC<ProposalsDetailsProps> = ({
       {/* Voting */}
       <ul className={styles.voting}>
         <li className={styles.votingItem + ' ' + styles.votingItemTitle}>
-          <div className={styles.votingCol + ' ' + styles.votingColTtl} data-title="Voting Choices"></div>
-          <div className={styles.votingCol + ' ' + styles.votingColData} data-title="Voted For"></div>
-          <div className={styles.votingCol + ' ' + styles.votingColData} data-title="Votes Against  "></div>
+          <div
+            className={styles.votingCol + ' ' + styles.votingColTtl}
+            data-title="Voting Choices"
+          ></div>
+          <div
+            className={styles.votingCol + ' ' + styles.votingColData}
+            data-title="Votes"
+          ></div>
+          <div
+            className={styles.votingCol + ' ' + styles.votingColData}
+            data-title="Vote"
+          ></div>
         </li>
-        {Array.from({ length: 5 }).map((_, id) => (
+        {data.choices.map((item: string, id: number) => (
           <li className={styles.votingItem} key={id}>
             <div className={styles.votingCol + ' ' + styles.votingColTtl}>
-              <p className={styles.votingTitle}>Membership</p>
+              <p className={styles.votingTitle}>{item}</p>
             </div>
             <div className={styles.votingCol + ' ' + styles.votingColData}>
-              <Progress percent={64} className={styles.votingProgress} hideText />
+              <Progress
+                percent={(data.scores[id] / data.scores_total) * 100}
+                className={styles.votingProgress}
+                hideText
+              />
               <p className={styles.votingInfo}>
-                <strong>120</strong> votes
+                <strong>{numFormatter(data.scores[id])}</strong> votes
               </p>
             </div>
             <div className={styles.votingCol + ' ' + styles.votingColData}>
-              <Progress percent={12} className={styles.votingProgress} hideText />
-              <p className={styles.votingInfo}>
-                <strong>60</strong> votes
-              </p>
+              <button className={styles.voteBtn}>
+                <span>Vote</span>
+              </button>
             </div>
           </li>
         ))}
