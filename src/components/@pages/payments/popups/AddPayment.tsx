@@ -138,6 +138,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
   const [searchMember] = useLazySearchMemberQuery();
   const [receiversData, setReceiversData] = useState<Member[]>([]);
   const [selectedReceiver, setSelectedReceiver] = useState<Member>({} as Member);
+  const [chainId, setChainId] = useState<number>(0);
 
   // const [balance, setBalance] = useState<>('');
 
@@ -218,6 +219,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
       let chainId: number = await providerEth!
         .getNetwork()
         .then((network) => network.chainId);
+      setChainId(chainId);
       const signer = providerEth?.getSigner();
       const bal = await signer?.getBalance();
       const res = await tokenBalance.getBalance(chainId!, connectedWallet!);
@@ -548,8 +550,8 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                   formatOptionLabel={PaymentsCustomControl}
                   isSearchable={false}
                   styles={paymentsSelectStyles}
-                  options={GnosisChainValues}
-                  value={chain}
+                  options={GnosisChainValues.filter((i) => i.chain_id === chainId)}
+                  value={GnosisChainValues.find((i) => i.chain_id === chainId)}
                   onChange={(value) => setChain(value as IChainList)}
                 />
               </>

@@ -50,16 +50,14 @@ const PipelineFormPage: React.FC<PipelineFormProps> = (props) => {
         toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
       }
     };
-    if (!!account) {
+    if (!!account || true) {
       fun();
-    } else {
-      connectWallet();
     }
   }, [formid, account]);
 
   return (
     <div className={styles.root}>
-      {!!account ? (
+      {!!account || true ? (
         <div className="container">
           <header className={styles.head}>
             <img
@@ -70,14 +68,35 @@ const PipelineFormPage: React.FC<PipelineFormProps> = (props) => {
             />
           </header>
           <div className={styles.form}>
-            {show && <UpdateForm retreivedData={data} form_id={formid!} isResponse />}
+            {show && (
+              <UpdateForm
+                retreivedData={data}
+                form_id={formid!}
+                account={account}
+                isResponse
+              />
+            )}
           </div>
         </div>
       ) : (
-        <Button color="green" onClick={connectWallet}>
-          {' '}
-          Connect Wallet
-        </Button>
+        <div
+          style={{
+            height: '100vh',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <Button
+            color="green"
+            onClick={connectWallet}
+            style={{
+              width: '200px',
+            }}
+          >
+            Connect Wallet
+          </Button>
+        </div>
       )}
     </div>
   );

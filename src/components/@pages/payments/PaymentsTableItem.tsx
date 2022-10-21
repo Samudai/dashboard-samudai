@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import { goToURL } from './utils/constants';
 import { PaymentEnums } from '@samudai_xyz/gateway-consumer-types';
 import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
@@ -17,10 +17,14 @@ import { IPayment } from 'utils/types/Payments';
 
 interface ownProps {
   upcoming: boolean;
+  setTemp: Dispatch<SetStateAction<boolean>>;
+  temp: boolean;
 }
 
 const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
   upcoming,
+  setTemp,
+  temp,
   id,
   payment_id,
   sender,
@@ -46,7 +50,6 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
   const providerEth = useTypedSelector(selectProvider);
   const [pay, setPay] = useState<'confirm' | 'pay' | 'pending' | ''>('');
   const [updatePaymentStatus] = useUpdatePaymentStatusMutation();
-  const [temp, setTemp] = useState<boolean>(false);
   const [amount, setAmount] = useState<number>(0);
 
   const handlePayOnClick = async () => {
@@ -59,6 +62,7 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
         updatedAt: new Date().toISOString(),
       });
       toast('Success', 5000, 'Payment Successfull', '')();
+      setTemp(!temp);
       console.log(res);
     } else if (pay === 'pay') {
       try {
@@ -80,7 +84,7 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
   useEffect(() => {
     setAmount(value.reduce((acc, curr) => acc + Number(curr.amount), 0));
     if (payment_type === 'gnosis') {
-      const sdk = new Gnosis(providerEth!, 5);
+      const sdk = new Gnosis(providerEth!, chain_id);
       setSdkVale(sdk);
       sdk
         ?.isTransactionExecutable(transaction_hash, sender)
@@ -115,7 +119,7 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
           toast('Failure', 5000, 'Something went wrong', 'error')();
         });
     }
-  }, [payment_type, providerEth, sender, temp]);
+  }, [payment_type, providerEth, sender]);
 
   return (
     <li className="payments-table__row">
@@ -160,8 +164,9 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
               style={{ cursor: pay === 'pay' || 'confirm' ? 'pointer' : '' }}
               onClick={upcoming ? handlePayOnClick : () => {}}
             >
-              {upcoming && pay && 'pending'}
-              {!upcoming && 'paid'}
+              {upcoming && payment_type !== 'parcel' && pay}
+              {!upcoming && payment_type && 'paid'}
+              {payment_type === 'parcel' && 'pending'}
             </span>
           </div>
         </div>

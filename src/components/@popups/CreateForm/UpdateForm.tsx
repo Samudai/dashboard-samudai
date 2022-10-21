@@ -1,10 +1,14 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Popup from '../components/Popup/Popup';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
 import { AnswerType, GetFormDataItemType, getFormDataItem } from './utils/createFormData';
 import { FormEnums } from '@samudai_xyz/gateway-consumer-types';
 import { selectActiveDao } from 'store/features/common/slice';
-import { useUpdateFormMutation } from 'store/services/Dashboard/dashboard';
+import {
+  useCreateResponseMutation,
+  useUpdateFormMutation,
+} from 'store/services/Dashboard/dashboard';
 import { useTypedSelector } from 'hooks/useStore';
 import Button from 'ui/@buttons/Button/Button';
 import { toast } from 'utils/toast';
@@ -17,6 +21,7 @@ interface CreateFormProps {
   retreivedData: GetFormDataItemType[];
   form_id: string;
   isResponse?: boolean;
+  account?: string;
 }
 
 const MAX_QUESTIONS_LENGTH = 10;
@@ -26,7 +31,9 @@ const UpdateForm: React.FC<CreateFormProps> = ({
   retreivedData,
   form_id,
   isResponse,
+  account,
 }) => {
+  const navigate = useNavigate();
   const [data, setData] = useState<GetFormDataItemType[]>([
     getFormDataItem(1, AnswerType.TEXT),
   ]);
@@ -38,6 +45,7 @@ const UpdateForm: React.FC<CreateFormProps> = ({
   }, []);
 
   const [updateForm] = useUpdateFormMutation();
+  const [createResponse] = useCreateResponseMutation();
   const activeDAO = useTypedSelector(selectActiveDao);
 
   const handleAddItem = (type: AnswerType) => {
@@ -126,28 +134,36 @@ const UpdateForm: React.FC<CreateFormProps> = ({
     }
 
     const payload = {
-      response: {
-        wallet: '',
-        form_id: form_id,
-        responses: data.map((item) => ({
-          question: item.question,
-          type:
-            item.type === AnswerType.TEXT
-              ? FormEnums.QuestionType.TEXT
-              : item.type === AnswerType.SINGLE_SELECT
-              ? FormEnums.QuestionType.SELECT
-              : FormEnums.QuestionType.MULTISELECT,
-          select: (item.options || [])?.map((item) => item.value),
-          answer:
-            item.type === AnswerType.TEXT
-              ? item.text
-              : (item.options || [])
-                  ?.filter((item) => item.selected)
-                  .map((item) => item.value),
-          attachment: null,
-        })),
-      },
+      response_id: '',
+      wallet: account!,
+      form_id: form_id,
+      responses: data.map((item) => ({
+        question: item.question,
+        type:
+          item.type === AnswerType.TEXT
+            ? FormEnums.QuestionType.TEXT
+            : item.type === AnswerType.SINGLE_SELECT
+            ? FormEnums.QuestionType.SELECT
+            : FormEnums.QuestionType.MULTISELECT,
+        select: (item.options || [])?.map((item) => item.value),
+        answer:
+          item.type === AnswerType.TEXT
+            ? [item.text]
+            : (item.options || [])
+                ?.filter((item) => item.selected)
+                .map((item) => item.value),
+        attachment: '',
+      })),
     };
+
+    try {
+      const res = await createResponse(payload).unwrap();
+      debugger;
+      navigate('/dashboard/1');
+      console.log(res);
+    } catch (err: any) {
+      toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+    }
     console.log(payload);
   };
 

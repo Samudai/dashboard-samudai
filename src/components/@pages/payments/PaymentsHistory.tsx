@@ -43,6 +43,7 @@ const PaymentsHistory: React.FC = () => {
   const [paymentsRes, setPaymentsRes] = useState<daoPaymentObject[]>([]);
   const addPayment = usePopup();
   const [paymentTab, setPaymentTab] = useState<string>(Tabs['Past Transactions']);
+  const [temp, setTemp] = useState<boolean>(false);
 
   const handleAddPayment = (payment: any) => {
     addPaymentTrigger(payment)
@@ -68,7 +69,7 @@ const PaymentsHistory: React.FC = () => {
   useEffect(() => {
     refetch();
     setPaymentsRes(paymentsData?.data || []);
-  }, [paymentsData, isSuccess, daoid, activeDao]);
+  }, [paymentsData, isSuccess, daoid, activeDao, temp]);
   const payments = paymentsRes?.filter((item) => item.status === paymentTab);
   return (
     <>
@@ -100,6 +101,8 @@ const PaymentsHistory: React.FC = () => {
             className="payments-history__table"
             data={payments}
             upcoming={Tabs['Upcoming Payments'] === paymentTab}
+            setTemp={setTemp}
+            temp={temp}
           />
         )}
         <PopupBox active={addPayment.active} onClose={addPayment.toggle}>
