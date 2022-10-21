@@ -1,9 +1,11 @@
+import { useEffect, useState } from 'react';
 import { NavLink, useParams } from 'react-router-dom';
 import DaoView from '../DaoViewBtn/DaoViewBtn';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types/';
 import routes from 'root/router/routes';
 import { selectAccess, selectActiveDaoName } from 'store/features/common/slice';
 import { selectDaoViewActive, togglePrivateView } from 'store/features/dao/slice';
+import { useLazyGetDaoByDaoIdQuery } from 'store/services/Dao/dao';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import AddWidget from 'components/@popups/AddWidget/AddWidget';
@@ -23,19 +25,31 @@ const DaoHead: React.FC = () => {
   const { daoid } = useParams();
   const { id, is_private } = useTypedSelector(selectDaoViewActive);
   const activeDaoName = useTypedSelector(selectActiveDaoName);
+  const [daoName, setDaoName] = useState('Dao');
   const dispatch = useTypedDispatch();
-
+  const [daoData] = useLazyGetDaoByDaoIdQuery();
+  const [loaded, setLoaded] = useState(false);
   const onTogglePrivate = () => {
     dispatch(togglePrivateView(id));
   };
 
+  useEffect(() => {
+    const fn = async () => {
+      try {
+        const data = await daoData(daoid!).unwrap();
+        console.log(data);
+        setDaoName(data.data!.dao.name);
+      } catch (e) {
+        console.error(e);
+      }
+    };
+    fn();
+  }, [daoid]);
+
   const access = useTypedSelector(selectAccess);
 
   return (
-    <RouteHeader
-      className="page-dao__header"
-      title={`${activeDaoName} Activity Dashboard`}
-    >
+    <RouteHeader className="page-dao__header" title={`${daoName} Activity Dashboard`}>
       {/* <div className="page-dao__header-center">
         <DaoView />
         <div className="page-dao-view__switch" onClick={onTogglePrivate}>

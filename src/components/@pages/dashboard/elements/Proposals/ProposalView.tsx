@@ -3,7 +3,7 @@ import styles from '../../styles/ProposalView.module.scss';
 
 interface ProposalViewProps {
   title: string;
-  status: string;   
+  status: string;
   onDetails: () => void;
 }
 

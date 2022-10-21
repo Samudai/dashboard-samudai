@@ -1,10 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import {
-  AccessEnums,
-  ProjectEnums,
-  ProjectResponse,
-} from '@samudai_xyz/gateway-consumer-types';
+import { toast } from '../../../utils/toast';
+import { AccessEnums, ActivityEnums, NotificationsEnums, ProjectEnums, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import { selectActiveDao } from 'store/features/common/slice';
 import { roles } from 'store/services/Settings/model';
 import { useLazyGetRolesQuery } from 'store/services/Settings/settings';
@@ -15,11 +12,15 @@ import { FormDataType } from 'pages/settings/access-managment';
 import AccessManagmentItem from 'components/@pages/settings/AccessManagmentItem';
 import SelectMembers from 'components/@pages/settings/SelectMembers';
 import SelectRole from 'components/@pages/settings/SelectRole1';
+import Loader from 'components/Loader/Loader';
 import Button from 'ui/@buttons/Button/Button';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import styles from '../styles/Managment.module.scss';
-import Loader from 'components/Loader/Loader';
-import { toast } from '../../../utils/toast';
+import sendNotification from 'utils/notification/sendNotification';
+import { getMemberId } from 'utils/utils';
+import { updateActivity } from 'utils/activity/updateActivity';
+import { RequestType } from 'utils/activity/sendActivityUpdate';
+
 
 interface ManagmentProps {
   project: ProjectResponse;
@@ -99,7 +100,31 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
     updateAccess(payload)
       .unwrap()
       .then((res) => {
-        toast('Success', 5000, 'Successfully Updated', 'Successfully Updated')();
+        toast('Success', 5000, 'Successfully Updated', 'Successfully Updated Access')();
+        sendNotification({
+          to: [daoid!],
+          for: NotificationsEnums.NotificationFor.ADMIN,
+          from: getMemberId(),
+          origin: '/access/updateProjectAccess',
+          by: NotificationsEnums.NotificationCreatedby.MEMBER,
+          metadata: {
+            id: daoid!,
+            // id: paymentMock.payment_id,
+          },
+          type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
+        });
+        updateActivity({
+          actionObj: {
+            type: 'daoAccessUpdate',
+            value: {},
+          },
+          visibility: ActivityEnums.Visibility.PUBLIC,
+          context: ActivityEnums.Context.DAO,
+          type: RequestType.DAO,
+          extras: {
+            daoId: daoid,
+          },
+        });
         console.log(res);
       })
       .catch((err) => {

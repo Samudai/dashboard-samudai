@@ -5,7 +5,13 @@ import Popup from '../components/Popup/Popup';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
 import AddPeople from '../components/elements/AddPeople';
-import { Auth, Provider, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
+import {
+  ActivityEnums,
+  NotificationsEnums,
+  Provider,
+  TaskResponse,
+  Auth
+} from '@samudai_xyz/gateway-consumer-types';
 import { Gnosis, GnosisFetch, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
 import dayjs, { Dayjs } from 'dayjs';
@@ -27,6 +33,9 @@ import Input from 'ui/@form/Input/Input';
 import Select from 'ui/@form/Select/Select';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import DatePicker from 'ui/@form/date-picker/date-picker';
+import { RequestType } from 'utils/activity/sendActivityUpdate';
+import { updateActivity } from 'utils/activity/updateActivity';
+import sendNotification from 'utils/notification/sendNotification';
 import { parcelSign } from 'utils/parcelUtils';
 import { toast } from 'utils/toast';
 import { IPaymentCurrency } from 'utils/types/Payments';
@@ -267,8 +276,39 @@ const TaskAdd: React.FC<TaskAddProps> = ({
       },
     };
     try {
-      await createTask(payload).unwrap();
-      close();
+      await createTask(payload)
+        .unwrap()
+        .then((res) => {
+          console.log(res);
+          sendNotification({
+            to: payload.task.assignee_member,
+            for: NotificationsEnums.NotificationFor.MEMBER,
+            from: member_id,
+            origin: '/projects/createtask',
+            by: NotificationsEnums.NotificationCreatedby.MEMBER,
+            metadata: {
+              id: res?.data!.task_id!,
+              // id: paymentMock.payment_id,
+            },
+            type: NotificationsEnums.SocketEventsToService.TASK_REVIEW,
+          });
+          updateActivity({
+            actionObj: {
+              type: 'taskUpdate',
+              value: {
+                title: payload?.task.title!,
+              },
+            },
+            visibility: ActivityEnums.Visibility.PUBLIC,
+            context: ActivityEnums.Context.TASK,
+            type: RequestType.TASK,
+            extras: {
+              task_id: res?.data!.task_id!,
+              project_id: payload?.task.project_id!,
+            },
+          });
+          close();
+        });
     } catch (e) {
       console.error(e);
     }

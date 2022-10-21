@@ -5,6 +5,7 @@ export interface CommonSliceState {
   activeDao: string;
   activeDaoName: string;
   provider: ethers.providers.Web3Provider | null;
+  socket: any | null;
   account: string | null;
   jwt: string;
   roles: string[];
@@ -36,6 +37,7 @@ export const initialState: CommonSliceState = {
   activeDao: '',
   activeDaoName: '',
   provider: null,
+  socket: null,
   account: null,
   jwt: '',
   roles: [],

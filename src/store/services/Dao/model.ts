@@ -5,6 +5,13 @@ export interface getDaoResponse {
   data?: daoData[];
   error?: string;
 }
+
+export interface getSingleDaoResponse {
+  message: string;
+  data?: { dao: daoData };
+  error?: string;
+}
+
 export interface daoData {
   member_id: string;
   dao_id: string;
