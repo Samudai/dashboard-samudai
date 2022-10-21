@@ -4,12 +4,13 @@ import {
   getProjectByMemberIdResponse,
 } from '../projects/model';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { Project } from '@samudai_xyz/gateway-consumer-types/dist/types';
+import { Project } from '@samudai_xyz/gateway-consumer-types';
 import store from 'store/store';
 import {
   createConnectionReq,
   getClanByMemberIdRequest,
   getMemberByIdResponse,
+  searchMemberRes,
   updateMemberReq,
 } from './model';
 
@@ -76,6 +77,9 @@ export const userProfileApi = createApi({
         body,
       }),
     }),
+    searchMember: builder.query<searchMemberRes, string>({
+      query: (value) => `/api/search/member/${value}`,
+    }),
   }),
 });
 
@@ -85,4 +89,5 @@ export const {
   useGetProjectByMemberIdMutation,
   useCreateConnectionMutation,
   useUpdateMemberMutation,
+  useLazySearchMemberQuery,
 } = userProfileApi;

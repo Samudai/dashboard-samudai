@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import Select from 'react-select';
+import AsyncSelect from 'react-select/async';
 import sendNotification from '../../../../utils/notification/sendNotification';
 import { IProviderList, providerValues } from '../utils/constants';
 import {
@@ -9,9 +10,15 @@ import {
   ParcelChainValues,
 } from '../utils/providerConstants';
 import { paymentsSelectStyles } from '../utils/selectStyles';
-import { Auth, NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
+import {
+  Auth,
+  IMember,
+  Member,
+  NotificationsEnums,
+} from '@samudai_xyz/gateway-consumer-types';
 import { NotificationPartialData } from '@samudai_xyz/gateway-consumer-types';
 import { Gnosis, GnosisTypes, UserTokenBalance } from '@samudai_xyz/web3-sdk';
+import { UserTokenBalanceResponse } from '@samudai_xyz/web3-sdk/dist/types/tokenBalance/utils/types';
 import axios from 'axios';
 import clsx from 'clsx';
 import { ethers } from 'ethers';
@@ -27,6 +34,7 @@ import {
   useGetParcelBalanceMutation,
   useGetProviderQuery,
 } from 'store/services/payments/payments';
+import { useLazySearchMemberQuery } from 'store/services/userProfile/userProfile';
 import useInput from 'hooks/useInput';
 import { useTypedSelector } from 'hooks/useStore';
 import Popup from 'components/@popups/components/Popup/Popup';
@@ -35,6 +43,7 @@ import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import Complete from 'ui/Complete/Complete';
+import { debounceFunction } from 'utils/helperFunctions';
 import { parcelSign } from 'utils/parcelUtils';
 import { toast } from 'utils/toast';
 import { IPaymentCurrency } from 'utils/types/Payments';
@@ -121,10 +130,14 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
   );
   const [chain, setChain] = useState<IChainList>(GnosisChainValues[0]);
   const [complete, setComplete] = useState<boolean>(false);
-  const [receiver, setReceiver] = useInput('');
+  const [receiver, setReceiver] = useState('');
   const [address, setAddress] = useInput('');
   const [bounty, setBounty] = useInput('');
   const [sdkVale, setSdkValue] = useState<Gnosis | null>(null);
+  const [searchMember] = useLazySearchMemberQuery();
+  const [receiversData, setReceiversData] = useState<Member[]>([]);
+  const [selectedReceiver, setSelectedReceiver] = useState<Member>({} as Member);
+
   // const [balance, setBalance] = useState<>('');
 
   const getCurrency = async () => {
@@ -189,7 +202,16 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
         .then((network) => network.chainId);
       const res = await tokenBalance.getBalance(chainId!, connectedWallet!);
       console.log(chainId!, connectedWallet!);
-      console.log(res);
+      (res as UserTokenBalanceResponse[]).forEach((item) => {
+        currencyVal.push({
+          currency: item.symbol || 'ETH',
+          balance: item.balance || '0',
+          token_address: item.contractAddress || '',
+          value: item.symbol || 'ETH',
+        });
+      });
+      setCurrency(currencyVal[0]);
+      setCurrencyList(currencyVal);
     }
 
     if (value) setSdkValue(value);
@@ -221,6 +243,20 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
     safeWalletData?.chain_id,
     safeWalletData?.name,
   ]);
+
+  // useEffect(() => {
+  //   console.log('receiver', receiver);
+  //   if (receiver.trim().length === 0) return;
+  //   const fun = async () => {
+  //     try {
+  //       const res = await searchMember(receiver).unwrap();
+  //       setReceiversData(res.data || []);
+  //     } catch (err) {
+  //       console.error(err);
+  //     }
+  //   };
+  //   fun();
+  // }, [receiver]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -386,7 +422,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
             ? safeGnosisData.name
             : provider.name === 'parcel'
             ? safeParcelData.name
-            : safeWalletData.name,
+            : connectedWallet!,
         receiver: address, //TODO fetch UUID of receive from backend
         value: {
           currency: currency.currency,
@@ -409,27 +445,10 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
             ? safeGnosisData.chain_id!
             : provider.name === 'parcel'
             ? safeParcelData.chain_id!
-            : safeWalletData.chain_id!,
+            : chainId!,
       },
     });
     setComplete(true);
-  };
-
-  const handleSelectProvider = (provider: IProviderList) => {
-    setProvider(provider);
-  };
-  const handleSafeParcelProvider = (safe: IProviderList) => {
-    setSafeParcelData(safe);
-  };
-  const handleSafeWalletProvider = (safe: IProviderList) => {
-    setSafeWalletData(safe);
-  };
-  const handleSafeGnosisProvider = (safe: IProviderList) => {
-    setSafeGnosisData(safe);
-  };
-
-  const handleSelectCurrency = (currency: IPaymentCurrency) => {
-    setCurrency(currency);
   };
 
   const allowButton = [receiver, address, bounty].every((val) => val.trim() !== '');
@@ -517,14 +536,25 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
               value={receiver}
               className={styles.input}
               placeholder="Receiver Name"
-              onChange={setReceiver}
+              onChange={(e) => setReceiver(e.target.value)}
             />
-            <Input
-              value={address}
-              className={styles.input}
-              placeholder="Address of the recipient"
-              onChange={setAddress}
-            />
+            {/* <PopupSubtitle text="Select Receiver" className={styles.mSuptitle} />
+            <Select
+              value={selectedReceiver}
+              options={receiversData
+                .map((item) => ({ ...item, value: item.member_id }))
+                .filter((i) => i.member_id !== currency.currency)}
+              onChange={(value) =>{
+                setReceiver(value.)
+                setSelectedReceiver(value as Member)}}
+              isSearchable={false}
+              className={styles.currency}
+              classNamePrefix="rs"
+              formatOptionLabel={({ username }: Member) => (
+                <div className={styles.currencyName}>{username}</div>
+              )}
+              styles={paymentsSelectStyles}
+            /> */}
             <div className={styles.row}>
               <div className={styles.col}>
                 <PopupSubtitle text="Bounty/Payout" className={styles.mSuptitle} />

@@ -155,9 +155,10 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
             <span
               className="payments-table__status-label"
               style={{ cursor: pay === 'pay' || 'confirm' ? 'pointer' : '' }}
-              onClick={handlePayOnClick}
+              onClick={upcoming ? handlePayOnClick : () => {}}
             >
-              {(upcoming && pay) || 'pending'}
+              {upcoming && pay && 'pending'}
+              {!upcoming && 'paid'}
             </span>
           </div>
         </div>
