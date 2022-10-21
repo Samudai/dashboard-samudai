@@ -81,6 +81,11 @@ export interface daoPaymentObject {
   receiver: string;
   dao: string;
   amount: string;
+  value: {
+    amount: string;
+    currency: string;
+    contract_address: string;
+  }[];
   currency: string;
   task_id: string;
   transaction_hash: string;
@@ -91,6 +96,7 @@ export interface daoPaymentObject {
   payment_type: string;
   created_by: string;
   status: string;
+  chain_id: number;
 }
 
 export interface addPaymentsRequest {
@@ -222,4 +228,11 @@ export interface getParcelSafesResponse {
       safeAddress: string;
     }[];
   };
+}
+
+export interface updateStatusReq {
+  paymentId: string;
+  completedAt: string;
+  updatedAt: string;
+  status: string;
 }

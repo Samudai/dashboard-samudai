@@ -41,6 +41,7 @@ const ConnectWalletComp: React.FC = () => {
         navigate(`/${path[1]}/profile`);
       } else {
         //  path[1] = activeDAO.id;
+        dispatch(changeActiveDao({ activeDao: path[1] }));
         const newPath = path.slice(0, 3).join('/');
         navigate(`${newPath}`);
       }
@@ -149,9 +150,14 @@ const ConnectWalletComp: React.FC = () => {
     }
   };
   useEffect(() => {
-    connectWallet();
-    const { member_id } = JSON.parse(localStorage.getItem('signUp')!);
-    if (member_id) connectSocket(member_id);
+    if (window.location.pathname.split('/')[2] === 'form') {
+      navigate(window.location.pathname);
+    } else {
+      connectWallet();
+      const { member_id } = JSON.parse(localStorage.getItem('signUp')!);
+      if (member_id) connectSocket(member_id);
+    }
+
     // if (member_id) store.dispatch({ type: 'socket/connect' });
   }, []);
 

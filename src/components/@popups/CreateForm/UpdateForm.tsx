@@ -1,10 +1,14 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Popup from '../components/Popup/Popup';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
 import { AnswerType, GetFormDataItemType, getFormDataItem } from './utils/createFormData';
 import { FormEnums } from '@samudai_xyz/gateway-consumer-types';
 import { selectActiveDao } from 'store/features/common/slice';
-import { useUpdateFormMutation } from 'store/services/Dashboard/dashboard';
+import {
+  useCreateResponseMutation,
+  useUpdateFormMutation,
+} from 'store/services/Dashboard/dashboard';
 import { useTypedSelector } from 'hooks/useStore';
 import Button from 'ui/@buttons/Button/Button';
 import { toast } from 'utils/toast';
@@ -13,25 +17,37 @@ import UpdateFormItem from './UpdateFormItem';
 import styles from './styles/CreateForm.module.scss';
 
 interface CreateFormProps {
-  onClose: () => void;
+  onClose?: () => void;
   retreivedData: GetFormDataItemType[];
   form_id: string;
+  isResponse?: boolean;
+  account?: string;
+  daoid?: string;
 }
 
 const MAX_QUESTIONS_LENGTH = 10;
 
-const UpdateForm: React.FC<CreateFormProps> = ({ onClose, retreivedData, form_id }) => {
+const UpdateForm: React.FC<CreateFormProps> = ({
+  onClose,
+  retreivedData,
+  form_id,
+  isResponse,
+  account,
+  daoid,
+}) => {
+  const navigate = useNavigate();
   const [data, setData] = useState<GetFormDataItemType[]>([
     getFormDataItem(1, AnswerType.TEXT),
   ]);
 
   useEffect(() => {
-    if (retreivedData.length) {
+    if ((retreivedData||[]).length) {
       setData(retreivedData);
     }
   }, []);
 
   const [updateForm] = useUpdateFormMutation();
+  const [createResponse] = useCreateResponseMutation();
   const activeDAO = useTypedSelector(selectActiveDao);
 
   const handleAddItem = (type: AnswerType) => {
@@ -89,13 +105,70 @@ const UpdateForm: React.FC<CreateFormProps> = ({ onClose, retreivedData, form_id
       },
     };
     const res = await updateForm(payload).unwrap();
-    onClose();
+    onClose?.();
     console.log(res);
     try {
     } catch (err: any) {
       toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
     }
   };
+
+  const handleSubmit = async () => {
+    //form validate
+    if (
+      data.some((item) => {
+        if (item.type === AnswerType.TEXT) {
+          return item.text === '';
+        }
+      })
+    ) {
+      taostCall('Please fill all the answers');
+      return;
+    }
+
+    const filteredData = data.filter((item) => item.type !== AnswerType.TEXT);
+    const optionsValid = filteredData.every((item) => {
+      return item.options.some((option) => option.selected === true);
+    });
+    if (!optionsValid) {
+      taostCall('Please select option(s)');
+      return;
+    }
+
+    const payload = {
+      response_id: '',
+      wallet: account!,
+      form_id: form_id,
+      responses: data.map((item) => ({
+        question: item.question,
+        type:
+          item.type === AnswerType.TEXT
+            ? FormEnums.QuestionType.TEXT
+            : item.type === AnswerType.SINGLE_SELECT
+            ? FormEnums.QuestionType.SELECT
+            : FormEnums.QuestionType.MULTISELECT,
+        select: (item.options || [])?.map((item) => item.value),
+        answer:
+          item.type === AnswerType.TEXT
+            ? [item.text]
+            : (item.options || [])
+                ?.filter((item) => item.selected)
+                .map((item) => item.value),
+        attachment: '',
+      })),
+    };
+
+    try {
+      const res = await createResponse({ response: payload, daoId: daoid! }).unwrap();
+      debugger;
+      navigate('/dashboard/1');
+      console.log(res);
+    } catch (err: any) {
+      toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+    }
+    console.log(payload);
+  };
+
   return (
     <Popup className={styles.root}>
       {/* prettier-ignore */}
@@ -112,6 +185,7 @@ const UpdateForm: React.FC<CreateFormProps> = ({ onClose, retreivedData, form_id
             onDataChange={handleChangeItem.bind(null, item.id)}
             isFirst={index === 0}
             key={index}
+            isResponse={isResponse}
           />
         ))}
       </ul>
@@ -119,8 +193,12 @@ const UpdateForm: React.FC<CreateFormProps> = ({ onClose, retreivedData, form_id
         {/* <Button color="green" className={styles.controlsBtn}>
           <span>Save</span>
         </Button> */}
-        <Button color="orange" className={styles.controlsBtn} onClick={handlePublish}>
-          <span>Publish</span>
+        <Button
+          color="orange"
+          className={styles.controlsBtn}
+          onClick={!isResponse ? handlePublish : handleSubmit}
+        >
+          <span>{!isResponse ? 'Publish' : 'Submit'}</span>
         </Button>
       </footer>
     </Popup>

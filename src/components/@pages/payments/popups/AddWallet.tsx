@@ -142,7 +142,7 @@ const AddWallet: React.FC<AddWalletProps> = ({ onSubmit, onClose }) => {
         address: addressValue,
         provider_type: 'wallet',
         chain_id: chain.chain_id,
-        name: nameValue,
+        name: nameValue.trim(),
       });
       setComplete(true);
     }

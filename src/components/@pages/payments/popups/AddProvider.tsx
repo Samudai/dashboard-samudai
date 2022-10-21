@@ -114,7 +114,7 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
             provider_type: provider.value,
             chain_id: chainId!,
             address: addressValue.value,
-            name: nameValue,
+            name: nameValue.trim(),
           });
           setComplete(true);
         } catch (err: any) {

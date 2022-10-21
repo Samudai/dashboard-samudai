@@ -1,4 +1,5 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { FormResponse } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import store from 'store/store';
 import {
   DiscordEventsRes,
@@ -111,6 +112,13 @@ export const dashboardApi = createApi({
         body,
       }),
     }),
+    createResponse: builder.mutation<any, { response: FormResponse; daoId: string }>({
+      query: (body) => ({
+        url: `/api/form/deal/response/create`,
+        method: 'POST',
+        body,
+      }),
+    }),
     updateForm: builder.mutation<any, updateFormReq>({
       query: (body) => ({
         url: `/api/form/deal/update`,
@@ -140,4 +148,5 @@ export const {
   useLazyGetGuildEventsQuery,
   useLazyGetMemberEventsQuery,
   useLazyGetFormbyFormIdQuery,
+  useCreateResponseMutation,
 } = dashboardApi;

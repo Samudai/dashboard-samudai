@@ -121,7 +121,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
         link_id: activeDAO,
         description: text,
         type: ProjectEnums.LinkType.DAO,
-        project_type: ProjectEnums.ProjectType.DEFAULT,
+        project_type: ProjectEnums.ProjectType.INVESTMENT,
         project_id: '',
         completed: false,
       },

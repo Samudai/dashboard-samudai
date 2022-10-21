@@ -149,6 +149,12 @@ const reducers = {
   ) => {
     state.web3ModalProvider = payload.web3ModalProvider;
   },
+  changeDaoId: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ daoid: string }>
+  ) => {
+    state.daoid = payload.daoid;
+  },
 };
 
 export default reducers;
