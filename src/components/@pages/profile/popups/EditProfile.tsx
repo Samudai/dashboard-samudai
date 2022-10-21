@@ -62,6 +62,7 @@ const EditProfile: React.FC<EditProfileProps> = ({ onClose }) => {
   });
   const [uploadProfilePic] = useUploadProfilePicMutation();
   const dispatch = useTypedDispatch();
+
   useEffect(() => {
     const fun = async () => {
       try {
