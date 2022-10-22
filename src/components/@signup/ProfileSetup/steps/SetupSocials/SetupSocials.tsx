@@ -19,24 +19,28 @@ const SetupSocials: React.FC<BasicStepProps> = ({ state, setState }) => {
           icon={<Socials.Twitter />}
           value={state.twitter}
           onChange={onChangeInput('twitter')}
+          placeholder="https://twitter.com/username"
         />
         <SetupSocialsItem
           modifier="--behance"
           icon={<Socials.Behance />}
           value={state.behance}
           onChange={onChangeInput('behance')}
+          placeholder="https://twitter.com/username"
         />
         <SetupSocialsItem
           modifier="--dribbble"
           icon={<Socials.Dribbble />}
           value={state.dribbble}
           onChange={onChangeInput('dribbble')}
+          placeholder="https://twitter.com/username"
         />
         <SetupSocialsItem
           modifier="--mirror"
           icon={<Socials.Mirror />}
           value={state.mirror}
           onChange={onChangeInput('mirror')}
+          placeholder="https://twitter.com/username"
         />
       </div>
     </React.Fragment>

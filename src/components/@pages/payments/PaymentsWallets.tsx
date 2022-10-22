@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import { ProviderDetails } from './model/model';
+import { ProviderType } from '@samudai_xyz/gateway-consumer-types/dist/types/payment/enums';
 import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types/payment/types';
 import clsx from 'clsx';
 import { selectActiveDao } from 'store/features/common/slice';
@@ -19,10 +21,9 @@ import Loader from 'components/Loader/Loader';
 import Button from 'ui/@buttons/Button/Button';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import Switch from 'ui/Switch/Switch';
-import './styles/PaymentsWallets.scss';
+import Hint from 'ui/hint/hint';
 import { getMemberId } from 'utils/utils';
-import { ProviderDetails } from './model/model';
-import { ProviderType } from '@samudai_xyz/gateway-consumer-types/dist/types/payment/enums';
+import './styles/PaymentsWallets.scss';
 
 const PaymentsWallets: React.FC = () => {
   const addWallet = usePopup();
@@ -30,7 +31,8 @@ const PaymentsWallets: React.FC = () => {
   const changeAddress = usePopup();
   const wallets = useTypedSelector(walletList);
   const activeDao = useTypedSelector(selectActiveDao);
-  const [addProviderApi, { isSuccess, isLoading: providerLoader1 }] = useAddProviderMutation();
+  const [addProviderApi, { isSuccess, isLoading: providerLoader1 }] =
+    useAddProviderMutation();
   const { refetch } = useGetProviderQuery(daoid!);
   const [deleteProvider, { isLoading: providerLoader2 }] = useDeleteProviderMutation();
   const [changeDefault, { isLoading: providerLoader3 }] = useChangeDefaultMutation();
@@ -39,7 +41,9 @@ const PaymentsWallets: React.FC = () => {
     wallets.filter((item) => item.is_default === true)[0];
   const [main, setMain] = useState<Provider>({} as Provider);
   const [data, setData] = useState<Provider[]>([]);
-  const [selectedWallet, setSelectedWallet] = useState<ProviderDetails>({} as ProviderDetails);
+  const [selectedWallet, setSelectedWallet] = useState<ProviderDetails>(
+    {} as ProviderDetails
+  );
   const [is_default, setIs_default] = useState<boolean>(false);
 
   const handleAddWallet = (wallet: {
@@ -81,12 +85,12 @@ const PaymentsWallets: React.FC = () => {
           </Button>
         </div>
         <ul className="payments-desk__list">
-          {
-            providerLoader1 || providerLoader2 || providerLoader3 ? (
-              <Loader />
-            ) :
-              data.map((item: Provider) => (
-                <li className="payments-desk__item" key={item.id}>
+          {providerLoader1 || providerLoader2 || providerLoader3 ? (
+            <Loader />
+          ) : (
+            data.map((item: Provider) => (
+              <li className="payments-desk__item" key={item.id}>
+                <Hint text={item.address} maxWidth={600} margin={2}>
                   <div className="payments-desk__label">
                     <div className="payments-desk__icon">
                       <img src={'/img/tokens/eth.svg'} alt="token" />
@@ -99,61 +103,62 @@ const PaymentsWallets: React.FC = () => {
                       {item.name}
                     </p>
                   </div>
-                  <div>{item.address.slice(0, 4) + '...' + item.address.slice(63)}</div>
-                  <div className="payments-desk__settings">
-                    <SettingsDropdown className="payments-desk__settings-dropdown">
-                      <SettingsDropdown.Item className="payments-desk__settings-item">
-                        <span>Make it the main</span>
-                        <div
-                          onClick={() => {
-                            changeDefault({
-                              providerId: item.id!,
-                              daoId: daoid!,
-                            });
-                          }}
-                        >
-                          <Switch
-                            className="payments-desk__settings-switch"
-                            active={main?.id === item.id}
-                          />
-                        </div>
-                      </SettingsDropdown.Item>
-                      <SettingsDropdown.Item className="payments-desk__settings-item">
-                        <span
-                          onClick={() =>
-                            deleteProvider(item.id!.toString())
-                              .unwrap()
-                              .then((res) => console.log(res))
-                              .catch((err) => console.error(err))
-                          }
-                          style={{ cursor: 'pointer' }}
-                        >
-                          Delete Wallet
-                        </span>
-                      </SettingsDropdown.Item>
-                      <SettingsDropdown.Item className="payments-desk__settings-item">
-                        <span
-                          style={{ cursor: 'pointer' }}
-                          onClick={() => {
-                            setIs_default(main?.id === item.id);
-                            setSelectedWallet({
-                              id: item.id!,
-                              name: item.name,
-                              address: item.address,
-                              chain_id: item.chain_id,
-                              provider_type: item.provider_type,
-                            });
-                            changeAddress.open();
-                          }}
-                        >
-                          Change address
-                        </span>
-                      </SettingsDropdown.Item>
-                    </SettingsDropdown>
-                  </div>
-                </li>
-              ))
-          }
+                </Hint>
+                <div>{item.address.slice(0, 4) + '...' + item.address.slice(63)}</div>
+                <div className="payments-desk__settings">
+                  <SettingsDropdown className="payments-desk__settings-dropdown">
+                    <SettingsDropdown.Item className="payments-desk__settings-item">
+                      <span>Make it the main</span>
+                      <div
+                        onClick={() => {
+                          changeDefault({
+                            providerId: item.id!,
+                            daoId: daoid!,
+                          });
+                        }}
+                      >
+                        <Switch
+                          className="payments-desk__settings-switch"
+                          active={main?.id === item.id}
+                        />
+                      </div>
+                    </SettingsDropdown.Item>
+                    <SettingsDropdown.Item className="payments-desk__settings-item">
+                      <span
+                        onClick={() =>
+                          deleteProvider(item.id!.toString())
+                            .unwrap()
+                            .then((res) => console.log(res))
+                            .catch((err) => console.error(err))
+                        }
+                        style={{ cursor: 'pointer' }}
+                      >
+                        Delete Wallet
+                      </span>
+                    </SettingsDropdown.Item>
+                    <SettingsDropdown.Item className="payments-desk__settings-item">
+                      <span
+                        style={{ cursor: 'pointer' }}
+                        onClick={() => {
+                          setIs_default(main?.id === item.id);
+                          setSelectedWallet({
+                            id: item.id!,
+                            name: item.name,
+                            address: item.address,
+                            chain_id: item.chain_id,
+                            provider_type: item.provider_type,
+                          });
+                          changeAddress.open();
+                        }}
+                      >
+                        Change address
+                      </span>
+                    </SettingsDropdown.Item>
+                  </SettingsDropdown>
+                </div>
+              </li>
+            ))
+          )}
         </ul>
       </div>
       <PopupBox active={addWallet.active} onClose={addWallet.close}>

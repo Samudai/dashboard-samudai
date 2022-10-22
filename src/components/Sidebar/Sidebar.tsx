@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { getMemberByIdResponse } from '../../store/services/userProfile/model';
 import SidebarDao from './elements/SidebarDao';
 import SidebarNewProject from './elements/SidebarNewProject';
 import SidebarOverview from './elements/SidebarOverview';
@@ -7,8 +8,14 @@ import SidebarSearch from './elements/SidebarSearch';
 import SidebarTheme from './elements/SidebarTheme';
 import clsx from 'clsx';
 import { selectApp } from 'store/features/app/slice';
-import { useTypedSelector } from 'hooks/useStore';
+import { setMemberData } from 'store/features/common/slice';
+import {
+  useGetMemberByIdMutation,
+  useLazyGetConnectionsByMemberIdQuery,
+} from 'store/services/userProfile/userProfile';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
+import { getMemberId } from 'utils/utils';
 import './styles/Sidebar.scss';
 
 interface SidebarProps {
@@ -18,13 +25,35 @@ interface SidebarProps {
 }
 
 const Sidebar: React.FC<SidebarProps> = ({ mini, className, onToggle }) => {
+  const [fetchUserProfile] = useGetMemberByIdMutation();
+  const dispatch = useTypedDispatch();
+  const memberId = getMemberId();
   const navigate = useNavigate();
   const { daoid } = useParams();
+  const [getConnections] = useLazyGetConnectionsByMemberIdQuery();
+  const [connections, setConnections] = useState<any[]>([]);
   const [searchValue, setSearchValue] = useState('');
   const { sidebarActive } = useTypedSelector(selectApp);
   const onChangeSearchValue = ({
     target: { value },
   }: React.ChangeEvent<HTMLInputElement>) => setSearchValue(value);
+
+  useEffect(() => {
+    const fn = async () => {
+      const member = await fetchUserProfile({
+        member: {
+          type: 'member_id',
+          value: memberId,
+        },
+      }).unwrap();
+      const connData = await getConnections(memberId).unwrap();
+      // const connectionsData = [...rData?.data.connections, ...sData?.data.connections];
+      dispatch(
+        setMemberData({ member: member.data!.member, connections: connData.data })
+      );
+    };
+    fn();
+  }, []);
 
   return sidebarActive ? (
     <aside className={clsx('sidebar', className, { mini })}>

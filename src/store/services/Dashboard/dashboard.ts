@@ -1,7 +1,10 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { Activity, FormResponse } from '@samudai_xyz/gateway-consumer-types';
 import store from 'store/store';
 import {
   DiscordEventsRes,
+  FormResponses,
+  activityResponse,
   addReviewRequest,
   addUserReviewReq,
   createFormReq,
@@ -37,6 +40,9 @@ export const dashboardApi = createApi({
     }),
     getDashboardId: builder.query<dashboardIdResponse, string>({
       query: (daoId) => `/api/dashboard/list/${daoId}`,
+    }),
+    getActivity: builder.query<activityResponse, string>({
+      query: (daoId) => `/api/activity/dao/get/${daoId}`,
     }),
     updateDashboard: builder.mutation<any, updateDashBoardRequest>({
       query: (body) => ({
@@ -104,9 +110,19 @@ export const dashboardApi = createApi({
     getFormbyFormId: builder.query<getFormRes, string>({
       query: (formId) => `/api/form/deal/get/${formId}`,
     }),
+    responsesByFormID: builder.query<FormResponses, string>({
+      query: (formId) => `/api/form/deal/response/getbyform/${formId}`,
+    }),
     createForm: builder.mutation<any, createFormReq>({
       query: (body) => ({
         url: `/api/form/deal/create`,
+        method: 'POST',
+        body,
+      }),
+    }),
+    createResponse: builder.mutation<any, { response: FormResponse; daoId: string }>({
+      query: (body) => ({
+        url: `/api/form/deal/response/create`,
         method: 'POST',
         body,
       }),
@@ -124,6 +140,7 @@ export const dashboardApi = createApi({
 export const {
   useGetTweetQuery,
   useLazyGetTweetQuery,
+  useLazyGetActivityQuery,
   useAddTweetMutation,
   useLazyGetDefaultProviderQuery,
   useAddBlogMutation,
@@ -140,4 +157,6 @@ export const {
   useLazyGetGuildEventsQuery,
   useLazyGetMemberEventsQuery,
   useLazyGetFormbyFormIdQuery,
+  useCreateResponseMutation,
+  useLazyResponsesByFormIDQuery,
 } = dashboardApi;

@@ -1,4 +1,4 @@
-import { FormEnums } from '@samudai_xyz/gateway-consumer-types';
+import { Activity, FormEnums, FormResponse } from '@samudai_xyz/gateway-consumer-types';
 import { IWidget } from 'utils/types/DAO';
 
 export interface getDefaultProviderRequest {
@@ -66,6 +66,14 @@ export interface dashboardIdResponse {
   };
 }
 
+export interface activityResponse {
+  message: string;
+  data: {
+    activity: Activity[];
+    dao_id: string;
+  };
+}
+
 export interface updateDashBoardRequest {
   widgets: IWidget[];
 }
@@ -119,6 +127,12 @@ export interface getFormRes {
   data?: {
     form: form;
   };
+}
+
+export interface FormResponses {
+  message: string;
+  error?: any;
+  data?: FormResponse[];
 }
 
 export interface form {

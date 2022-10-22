@@ -3,23 +3,33 @@ import { useParams } from 'react-router-dom';
 import { changeProfilePicture } from 'store/features/common/slice';
 import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
 import { getMemberByIdResponse } from 'store/services/userProfile/model';
-import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
+import { useGetMemberByIdMutation, useLazyGetConnectionsByReceiverIdQuery, useLazyGetConnectionsBySenderIdQuery } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch } from 'hooks/useStore';
+import { getMemberId } from 'utils/utils';
 import UserControls from './UserControls';
 import UserInfo from './UserInfo';
 import UserSettings from './UserSettings';
 import UserStat from './UserStat';
 import styles from './styles/UserProfile.module.scss';
 
+
 const UserProfile: React.FC = () => {
   const [fetchUserProfile] = useGetMemberByIdMutation();
   const dispatch = useTypedDispatch();
   const { memberid } = useParams();
+  const memberId = getMemberId();
   const data = useParams();
   const [userData, setUserData] = useState<getMemberByIdResponse>(
     {} as getMemberByIdResponse
   );
   const [totalDaos, setTotalDaos] = useState<number>(0);
+
+  useEffect(() => {
+    const fn = async () => {
+    };
+    fn();
+  }, []);
+
   useEffect(() => {
     console.log(data);
     fetchUserProfile({

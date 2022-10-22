@@ -1,5 +1,7 @@
+import { getMemberByIdResponse } from '../../services/userProfile/model';
 import { PayloadAction } from '@reduxjs/toolkit';
-import { AccessEnums } from '@samudai_xyz/gateway-consumer-types/';
+import { Member } from '@samudai_xyz/gateway-consumer-types';
+import { AccessEnums, Connection } from '@samudai_xyz/gateway-consumer-types/';
 import { ethers } from 'ethers';
 import { Socket } from 'socket.io-client';
 import { CommonSliceState } from './state';
@@ -148,6 +150,27 @@ const reducers = {
     { payload }: PayloadAction<{ web3ModalProvider: any }>
   ) => {
     state.web3ModalProvider = payload.web3ModalProvider;
+  },
+  changeDaoId: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ daoid: string }>
+  ) => {
+    state.daoid = payload.daoid;
+  },
+  setMemberData: (
+    state: CommonSliceState,
+    {
+      payload,
+    }: PayloadAction<{
+      member: any;
+      connections: { total: number; connections: Connection[] };
+    }>
+  ) => {
+    const member = {
+      data: payload.member,
+      connections: payload.connections,
+    };
+    state.member = member;
   },
 };
 

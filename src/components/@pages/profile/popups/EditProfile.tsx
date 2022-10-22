@@ -109,6 +109,9 @@ const EditProfile: React.FC<EditProfileProps> = ({ onClose }) => {
   };
 
   const handleSave = async () => {
+    if (!formData.name.trim()) return toast('Failure', 5000, 'Name is required', '')();
+    if (!formData.username.trim())
+      return toast('Failure', 5000, 'Username is required', '')();
     try {
       setLoad(false);
       if (formData.avatar || formData.NFT) {

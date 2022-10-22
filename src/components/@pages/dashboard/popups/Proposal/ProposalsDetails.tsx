@@ -101,16 +101,16 @@ const ProposalsDetails: React.FC<ProposalsDetailsProps> = ({
             <div className={styles.infoUser}>
               <img src="/mockup/img/user-1.png" alt="img-cover" />
             </div>
-            <a
+            <span
               className={styles.infoLink}
-              target="_blank"
-              href={`https://etherscan.io/address/${data.author}`} //TODO: href to samudai profile
+              onClick={() =>
+                window.open(`https://etherscan.io/address/${data.author}`, '_blank')
+              } //TODO: href to samudai profile
             >
-              {' '}
               {data.author.slice(-4) === '.eth'
                 ? `${data.author}`
                 : `@${walletFormatter(data.author)}`}
-            </a>
+            </span>
           </p>
         </li>
         <li className={styles.infoItem}>
@@ -121,6 +121,7 @@ const ProposalsDetails: React.FC<ProposalsDetailsProps> = ({
             target="_blank"
             href={`https://snapshot.org/#/${data.space.id}/proposal/${data.id}`}
             className={styles.infoLink}
+            rel="noreferrer"
           >
             {`https://snapshot.org/${data.space.id}/`}
             <LinkIcon />
@@ -159,9 +160,12 @@ const ProposalsDetails: React.FC<ProposalsDetailsProps> = ({
               </p>
             </div>
             <div className={styles.votingCol + ' ' + styles.votingColData}>
-              <button className={styles.voteBtn}>
+              <Button
+                className={styles.voteBtn}
+                style={{ minWidth: '100px', padding: '6px', margin: '0' }}
+              >
                 <span>Vote</span>
-              </button>
+              </Button>
             </div>
           </li>
         ))}

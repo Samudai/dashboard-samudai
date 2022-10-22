@@ -3,6 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { useDiscordMutation } from 'store/services/Login/login';
 import { discordRequest } from 'store/services/Login/model';
+import Loader from "components/Loader/Loader";
+import styles from 'styles/pages/pipeline-form.module.scss';
+import { toast } from "utils/toast";
+
 
 function DiscordTemp() {
   const [discordUpdate] = useDiscordMutation();
@@ -50,15 +54,24 @@ function DiscordTemp() {
             });
         })
         .catch((err) => {
-          console.error(err);
-          localStorage.setItem('jwt', jwt!);
-          window.opener = null;
-          window.open('', '_self');
-          window.close();
+         console.log(err);
+         // window.opener = null;
+         // window.open('', '_self');
+         // window.close();
+         toast(
+           'Failure',
+           10000,
+           'Failed to connect notion, please close this tab and retry again',
+           ''
+         )();
         });
     }
   }, []);
-  return <div></div>;
+  return (
+    <div className={styles.root}>
+      <Loader />
+    </div>
+  );
 }
 
 export default DiscordTemp;

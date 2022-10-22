@@ -46,13 +46,13 @@ const SidebarDao: React.FC = () => {
 
   const [getDao] = useLazyGetDaoQuery();
 
-  const routesFun = () => {
+  const routesFun = (bool?: true) => {
     const path = window.location.pathname.split('/');
     if (!!path[1] && checkIfValidUUID(path[1])) {
       if (!!path[2] && path[2] === 'profile') {
         navigate(`/${path[1]}/profile`);
       } else {
-        path[1] = activeDAO.id;
+        path[1] = bool ? activeDAO.id : daoid!;
         let newPath: string;
         if (path[2] === 'dashboard') newPath = path.slice(0, 4).join('/');
         else if (path[2] === 'settings') newPath = path.slice(0, 4).join('/');
@@ -104,7 +104,7 @@ const SidebarDao: React.FC = () => {
         setInitial(getInitial(activeDAO.name));
         dispatch(changeTokenGating({ token_gating: response?.data?.[0].token_gating! }));
         setDAOList(dao! || []);
-        setActiveDAO(dao![0] || ({} as DAOType));
+        setActiveDAO(dao?.find((val) => val.id === daoid) || dao![0] || ({} as DAOType));
         if (!!dao![0].id) {
           if (!!loadUrl) {
             if (loadUrl === '/' || '/signup' || '/check')
@@ -165,7 +165,7 @@ const SidebarDao: React.FC = () => {
     dispatch(changeTokenGating({ token_gating: activeDAO.token_gating }));
     setInitial(getInitial(activeDAO.name));
 
-    if (!!activeDAO.id) routesFun();
+    if (!!activeDAO.id) routesFun(true);
   }, [activeDAO.id, activeDAO]);
 
   const handleToggleSelect = () => {

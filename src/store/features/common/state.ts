@@ -1,5 +1,8 @@
-import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import { getMemberByIdResponse } from '../../services/userProfile/model';
+import { AccessEnums, Connection, Member } from '@samudai_xyz/gateway-consumer-types';
 import { ethers } from 'ethers';
+import { StringLiteral } from 'typescript';
+import { member } from 'store/services/userProfile/model';
 
 export interface CommonSliceState {
   activeDao: string;
@@ -25,12 +28,20 @@ export interface CommonSliceState {
   token_gating: boolean;
   token_val: string;
   userName: string;
+  member: {
+    data: any | null;
+    connections: {
+      connections: Connection[]
+      total: number;
+    };
+  } | null;
   showSettings: boolean;
   streamId: string | null;
   guildId: string | null;
   url: string | null;
   discordLoader: null | boolean;
   web3ModalProvider: any;
+  daoid: string;
 }
 
 export const initialState: CommonSliceState = {
@@ -54,6 +65,13 @@ export const initialState: CommonSliceState = {
   access: null,
   projectid: '',
   taskid: '',
+  member: {
+    data: null,
+    connections: {
+      connections: [],
+      total: 0,
+    },
+  },
   token_gating: true,
   token_val: '',
   userName: '',
@@ -63,4 +81,5 @@ export const initialState: CommonSliceState = {
   url: null,
   discordLoader: null,
   web3ModalProvider: null,
+  daoid: '',
 };

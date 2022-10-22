@@ -281,3 +281,23 @@ export interface bulkTaskPositionUpdateRequest {
     col: number;
   }[];
 }
+
+export interface getTaskFormResponse {
+  message: string;
+  data?: {
+    responses: {
+      response_id: string;
+      project_id: string;
+      response_type: string;
+      mongo_object: string;
+      title: string;
+      col: number;
+      position: number;
+      discussion_id?: string;
+      updated_by?: string;
+      created_at: string;
+      updated_at?: string;
+    }[];
+  };
+  error?: any;
+}

@@ -4,6 +4,9 @@ import axios from 'axios';
 import { changeGcal, changeJwt } from 'store/features/common/slice';
 import store from 'store/store';
 import Loader from 'components/Loader/Loader';
+import styles from 'styles/pages/pipeline-form.module.scss';
+import { toast } from "utils/toast";
+
 
 function GCal() {
   const [searchParams] = useSearchParams();
@@ -45,13 +48,23 @@ function GCal() {
         window.close();
       })
       .catch((err) => {
-        console.error(err);
-        window.opener = null;
-        window.open('', '_self');
-        window.close();
+       console.log(err);
+       // window.opener = null;
+       // window.open('', '_self');
+       // window.close();
+       toast(
+         'Failure',
+         10000,
+         'Failed to connect notion, please close this tab and retry again',
+         ''
+       )();
       });
   }, [code]);
-  return <Loader />;
+  return (
+    <div className={styles.root}>
+      <Loader />
+    </div>
+  );
 }
 
 export default GCal;

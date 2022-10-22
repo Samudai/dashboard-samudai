@@ -79,6 +79,7 @@ const ReviewPopup: React.FC<ReviewPopupProps> = ({
           )
           .map((review) => (
             <ReviewsPopupItem
+              review={review}
               content={(review as any).content}
               rating={(review as any).rating}
               createdAt={review.created_at}

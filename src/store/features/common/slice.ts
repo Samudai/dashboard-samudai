@@ -39,6 +39,10 @@ export const selectDiscordLoader = (state: RootState) =>
   state.commonReducer.discordLoader;
 export const selectWeb3ModalProvider = (state: RootState) =>
   state.commonReducer.web3ModalProvider;
+export const selectDaoid = (state: RootState) => state.commonReducer.daoid;
+export const selectMember = (state: RootState) => state.commonReducer.member;
+export const selectMemberData = (state: RootState) => state.commonReducer.member?.data;
+export const selectMemberConnections = (state: RootState) => state.commonReducer.member?.connections;
 
 export const {
   changeActiveDao,
@@ -66,6 +70,8 @@ export const {
   changeUrl,
   changeDiscordLoader,
   changeWeb3ModalProvider,
+  changeDaoId,
+  setMemberData,
 } = commonSlice.actions;
 
 export default commonSlice.reducer;
