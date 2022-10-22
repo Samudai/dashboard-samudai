@@ -1,26 +1,20 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ceramicInit } from './ceramic/ceramic';
+import mixpanel from './mixpanel/mixpanelInit';
 import connectSocket from './notification/connectSocket';
 import { Siwe } from '@samudai_xyz/web3-sdk';
 import axios from 'axios';
 import { ethers } from 'ethers';
 import Web3Modal from 'web3modal';
-import {
-  changeAccount,
-  changeActiveDao,
-  changeJwt,
-  changeProvider,
-  changeWeb3ModalProvider,
-  selectUrl,
-} from 'store/features/common/slice';
+import { changeAccount, changeActiveDao, changeJwt, changeProvider, changeWeb3ModalProvider, selectUrl } from 'store/features/common/slice';
 import store from 'store/store';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Loader from 'components/Loader/Loader';
 import checkIfValidUUID from './checkIfValidUUID';
 import { toast } from './toast';
 import { getMemberId } from './utils';
-import mixpanel from './mixpanel/mixpanelInit';
+
 
 require('dotenv').config();
 
@@ -110,6 +104,7 @@ const ConnectWalletComp: React.FC = () => {
             localStorage.setItem('jwt', `${res?.data?.jwt}`);
             console.log('member does not exist', res?.data?.member?.member_id);
             connectSocket(res?.data?.member?.member_id);
+            
             mixpanel.register({
               member_id: res?.data?.member?.member_id,
             })
@@ -149,6 +144,7 @@ const ConnectWalletComp: React.FC = () => {
       navigate('/signup');
     }
   };
+
   useEffect(() => {
     if (window.location.pathname.split('/')[2] === 'form') {
       navigate(window.location.pathname);

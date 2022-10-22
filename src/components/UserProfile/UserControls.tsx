@@ -1,5 +1,7 @@
 import React, { memo, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import { useTypedSelector } from '../../hooks/useStore';
+import { selectMemberConnections } from '../../store/features/common/slice';
 import {
   useCreateConnectionMutation,
   useLazyGetConnectionsByReceiverIdQuery,
@@ -30,22 +32,13 @@ const UserControls: React.FC<UserInfoProps> = memo(({ call, feed }) => {
   const [connect, setConnect] = useState<boolean>(false);
   const showConnect = memberIdOnProfile !== memberId;
   const showClaim = memberIdOnProfile === memberId;
-  const [getForSender] = useLazyGetConnectionsBySenderIdQuery();
-  const [getForReceiver] = useLazyGetConnectionsByReceiverIdQuery();
-  const [connections, setConnections] = useState<any[]>([]);
-
-  useEffect(() => {
-    const fn = async () => {
-      const rData = await getForReceiver(memberId).unwrap();
-      const sData = await getForSender(memberId).unwrap();
-      const connectionsData = [...rData, ...sData];
-      setConnections(connectionsData);
-      console.log('connections', connections);
-    };
-    fn();
-  }, []);
+  const connections = useTypedSelector(selectMemberConnections);
+  const connectionStatus = connections!.connections.find(
+    (connection: any) => connection.member_id === memberIdOnProfile
+  );
 
   const handleConnect = async () => {
+    alert('pressed');
     try {
       const payload = {
         sender_id: memberId,
@@ -63,9 +56,27 @@ const UserControls: React.FC<UserInfoProps> = memo(({ call, feed }) => {
   return (
     <div className={styles.root}>
       {call && showConnect && !connect && (
-        <button className={`${styles.btn} ${styles.btnCall}`} onClick={handleConnect}>
+        <button
+          className={`${styles.btn} ${styles.btnCall}`}
+          onClick={
+            connectionStatus?.status === 'pending' ||
+            connectionStatus?.status === 'accepted'
+              ? () => {}
+              : handleConnect
+          }
+        >
           <PersonAddIcon />
-          <span>Connect</span>
+          <span>
+            {
+              connectionStatus?.status === 'pending'
+                ? 'Pending'
+                : connectionStatus?.status === 'accepted'
+                ? 'Connected'
+                : connectionStatus?.status === 'declined'
+                ? 'Connect'
+                : 'Connect' //conenction status === 'revoked'
+            }
+          </span>
         </button>
       )}
       {call && showConnect && connect && (
