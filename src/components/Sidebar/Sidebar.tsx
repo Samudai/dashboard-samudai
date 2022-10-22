@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { getMemberByIdResponse } from '../../store/services/userProfile/model';
+import SideBarLogout from './elements/SideBarLogout';
 import SidebarDao from './elements/SidebarDao';
 import SidebarNewProject from './elements/SidebarNewProject';
 import SidebarOverview from './elements/SidebarOverview';
@@ -15,6 +16,7 @@ import {
 } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
+import Logout from 'ui/SVG/Logout';
 import { getMemberId } from 'utils/utils';
 import './styles/Sidebar.scss';
 
@@ -38,6 +40,10 @@ const Sidebar: React.FC<SidebarProps> = ({ mini, className, onToggle }) => {
     target: { value },
   }: React.ChangeEvent<HTMLInputElement>) => setSearchValue(value);
 
+  const handleLogout = () => {
+    localStorage.clear();
+    navigate('/signup');
+  };
   useEffect(() => {
     const fn = async () => {
       const member = await fetchUserProfile({
@@ -83,11 +89,17 @@ const Sidebar: React.FC<SidebarProps> = ({ mini, className, onToggle }) => {
       <div className="sidebar__overview">
         <SidebarOverview />
       </div>
+      {/* <div className="sidebar__theme">
+        <SidebarTheme />
+      </div>
       <div className="sidebar__newproject">
         <SidebarNewProject />
-      </div>
-      <div className="sidebar__theme">
-        <SidebarTheme />
+      </div> */}
+      <div></div>
+      <div></div>
+
+      <div className="sidebar__newproject">
+        <SideBarLogout />
       </div>
     </aside>
   ) : null;

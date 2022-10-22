@@ -69,7 +69,7 @@ const ConnectListItem: React.FC<ConnectListItemProps> = ({
   const [connected, setConnected] = useState(false);
   return (
     <li className={clsx('connect-list-item', className)}>
-      {!apps[lcaseTitle] || title.toLowerCase() === 'ethereum' ? (
+      {!apps?.[lcaseTitle] || title.toLowerCase() === 'ethereum' ? (
         <div className="connect-list-item__content">
           <div className="connect-list-item__icon">
             {typeof icon === 'string' ? <img src={icon} alt="icon" /> : icon}

@@ -6,20 +6,19 @@ import { IBlog } from 'utils/types/Blogs';
 
 const BlogsItem: React.FC<{ item: blogData }> = ({ item }) => {
   return (
-    // <Popup className={styles.root}>
     <li
       className="blogs-item"
       onClick={() => {
         window.open(item.link, '_blank');
       }}
+      style={{ background: '#2B2E31', borderRadius: '15px', marginRight: '20px' }}
     >
-      <div className="blogs-item__img">
+      <div className="blogs-item__img" style={{ marginTop: '10px' }}>
         <img src={item?.metadata?.ogImage?.url || ''} alt="img" className="img-cover" />
       </div>
-      <h3 className="blogs-item__title">{cutText(item.metadata.ogTitle, 10)}</h3>
+      <h3 className="blogs-item__title">{cutText(item.metadata.ogTitle, 19)}</h3>
       <p className="blogs-item__text">{cutText(item.metadata.ogDescription, 52)}</p>
     </li>
-    // </Popup>
   );
 };
 
