@@ -128,24 +128,26 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
   };
 
   useEffect(() => {
-    const apps: any = sessionStorage.getItem('apps');
-    if (!!apps) {
+    const val: any = sessionStorage.getItem('apps');
+    const apps = JSON.parse(val);
+    if (apps.length > 0) {
       const obj: any = {};
-      JSON.parse(apps)?.map((i: any) => {
+      apps?.forEach((i: any) => {
         const a = Object.keys(i).map((key) => {
           return key;
         });
-        console.log(a[0]);
         const valu = i[a[0]];
-        console.log(valu);
         obj[a[0]] = valu;
       });
-      if (obj.snapshot) setSnapshot(true);
-      if (obj.gnosis) setGnosis(true);
+      if (obj?.snapshot) setSnapshot(true);
+      if (obj?.gnosis) setGnosis(true);
       if (localStorage.account_type === 'contributor') {
-        if (obj.discord) setNext(true);
+        if (obj?.discord) setNext(true);
       } else {
-        if (obj['discord bots']) setNext(true);
+        setConnected(true);
+        console.log(obj);
+        if (obj?.['discord bots']) setNext(true);
+        else setNext(false);
       }
     }
   }, []);
@@ -174,13 +176,11 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
   }, []);
 
   useEffect(() => {
-    console.log('useEffect');
     let localData = localStorage.getItem('signUp');
     let parsedData = JSON.parse(localData!);
     setId(parsedData.account_type);
     setDiscordId(localStorage.getItem('discordId') || '');
     setMemberId(parsedData.member_id || '');
-    console.log({ parsedData });
   }, []);
 
   const disabled = connected && ((botsConnected && id === 'admin') || id !== 'admin');

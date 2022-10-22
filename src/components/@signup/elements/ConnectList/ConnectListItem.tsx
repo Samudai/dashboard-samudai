@@ -23,19 +23,21 @@ const ConnectListItem: React.FC<ConnectListItemProps> = ({
   const gcal = useTypedSelector(selectGcal);
   const snapshot = useTypedSelector(selectSnapshot);
   const [apps, setApps] = useState<any>({});
+  const lcaseTitle = title.toLowerCase();
 
   useEffect(() => {
-    const apps: any = sessionStorage.getItem('apps');
+    const val: any = sessionStorage.getItem('apps');
+    const vals = JSON.parse(val);
 
-    if (apps !== undefined || apps !== null) {
+    if (vals !== undefined || vals !== null || vals.length > 0) {
       const obj: any = {};
-      JSON.parse(apps)?.map((i: any) => {
+      vals?.forEach((i: any) => {
         const a = Object.keys(i).map((key) => {
           return key;
         });
-        console.log(a[0]);
+
         const valu = i[a[0]];
-        console.log(valu);
+
         obj[a[0]] = valu;
       });
       setApps(obj);
@@ -67,8 +69,7 @@ const ConnectListItem: React.FC<ConnectListItemProps> = ({
   const [connected, setConnected] = useState(false);
   return (
     <li className={clsx('connect-list-item', className)}>
-      {(!!apps && Object.keys(apps).length > 0 && !apps?.title.toLowerCase()) ||
-      title.toLowerCase() === 'ethereum' ? (
+      {!apps[lcaseTitle] || title.toLowerCase() === 'ethereum' ? (
         <div className="connect-list-item__content">
           <div className="connect-list-item__icon">
             {typeof icon === 'string' ? <img src={icon} alt="icon" /> : icon}
