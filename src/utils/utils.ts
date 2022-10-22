@@ -42,3 +42,4 @@ export const numFormatter = (num: number) => {
 export const walletFormatter = (address: number) => {
   return `${address}`.slice(0, 6) + '...' + `${address}`.slice(-4);
 };
+

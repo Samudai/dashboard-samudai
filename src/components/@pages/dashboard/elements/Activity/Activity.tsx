@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import ActivityPopup from '../../popups/Activity/ActivityPopup';
 import axios from 'axios';
+import { useLazyGetActivityQuery } from 'store/services/Dashboard/dashboard';
 import usePopup from 'hooks/usePopup';
 import useRequest from 'hooks/useRequest';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
@@ -13,14 +15,56 @@ import '../../styles/Activity.scss';
 const Activity: React.FC = (props = {}) => {
   const { active, open, close } = usePopup();
   const [data, setData] = useState<any[]>([]);
-  const [fetchData, loading] = useRequest(async function () {
-    const { data } = await axios.get<any[]>('/mockup/activity.json');
-    setData(data);
-  });
+  const { daoid } = useParams();
+  const [getActivity, { isLoading }] = useLazyGetActivityQuery();
+
+  // const [fetchData, loading] = useRequest(async function () {
+  //   const { data } = await axios.get<any[]>('/mockup/activity.json');
+  //   setData(data);
+  // });
+
+  const getTime = (timestamp: number) => {
+    const now = Date.now();
+    const diff = (now - timestamp) / 60;
+    if (diff < 60) {
+      return `${diff} minutes ago`;
+    }
+    const time = new Date(timestamp);
+    const mins = time.getMinutes();
+    const hours = time.getHours();
+    const am = hours > 12 ? 'PM' : 'AM';
+    if (diff < 24 * 60 * 60) return `${hours}:${mins} ${am}`;
+    return `${time.getDate()}/${time.getMonth()}/${time.getFullYear()}`;
+  };
+
+  const removeFirstWord = (str: any) => {
+    const indexOfSpace = str.indexOf(' ');
+
+    if (indexOfSpace === -1) {
+      return '';
+    }
+
+    return str.substring(indexOfSpace + 1);
+  };
 
   useEffect(() => {
-    fetchData();
-  }, []);
+    getActivity(daoid!)
+      .unwrap()
+      .then((res) => {
+        console.log('activity', res);
+        const data = res.data.activity.map((item, id) => {
+          return {
+            idx: id,
+            img: item.member.profile_picture,
+            name: item.member.username,
+            action: removeFirstWord(item.action),
+            time: getTime(item.timestamp),
+          };
+        });
+        console.log('activity resp', data);
+        setData(data);
+      });
+  }, [daoid]);
 
   return (
     <Block className="activity">
@@ -32,7 +76,7 @@ const Activity: React.FC = (props = {}) => {
         <Skeleton
           className="activity__list"
           component="ul"
-          loading={loading}
+          loading={isLoading}
           skeleton={<ActivitySkeleton />}
         >
           {data.map(RecentActivityItem)}

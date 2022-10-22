@@ -1,5 +1,5 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { FormResponse } from '@samudai_xyz/gateway-consumer-types/dist/types';
+import { Activity, FormResponse } from '@samudai_xyz/gateway-consumer-types';
 import store from 'store/store';
 import {
   DiscordEventsRes,
@@ -12,6 +12,7 @@ import {
   getFormRes,
   updateDashBoardRequest,
   updateFormReq,
+  activityResponse,
 } from './model';
 
 require('dotenv').config();
@@ -38,6 +39,9 @@ export const dashboardApi = createApi({
     }),
     getDashboardId: builder.query<dashboardIdResponse, string>({
       query: (daoId) => `/api/dashboard/list/${daoId}`,
+    }),
+    getActivity: builder.query<activityResponse, string>({
+      query: (daoId) => `/api/activity/dao/get/${daoId}`,
     }),
     updateDashboard: builder.mutation<any, updateDashBoardRequest>({
       query: (body) => ({
@@ -132,6 +136,7 @@ export const dashboardApi = createApi({
 export const {
   useGetTweetQuery,
   useLazyGetTweetQuery,
+  useLazyGetActivityQuery,
   useAddTweetMutation,
   useLazyGetDefaultProviderQuery,
   useAddBlogMutation,
