@@ -79,6 +79,30 @@
     margin-right: 6px;
   }
 }
+.meeting-calendar__meeting.--today {
+  display: none;
+  margin-top: auto;
+  font: $fontSmall;
+  color: $clr-black;
+  position: relative;
+  z-index: 2;
+  white-space: nowrap;
+
+  display: flex;
+  align-items: center;
+
+  &::before {
+    content: '';
+    display: block;
+    width: 6px;
+    height: 6px;
+    background:$clr-black;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-right: 6px;
+  }
+}
+
 
 // Modificator
 .meetings-calendar-cells {

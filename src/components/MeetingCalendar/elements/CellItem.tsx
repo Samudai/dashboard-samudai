@@ -12,14 +12,10 @@ type CellItemProps = CalendarCell & {
   isToday?: boolean;
 };
 
-const CellItem: FC<CellItemProps> = ({
-  date,
-  currentProjects,
-  isToday
-}) => {
+const CellItem: FC<CellItemProps> = ({ date, currentProjects, isToday }) => {
   const ref = useRef<HTMLLIElement>(null);
   const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
-  const [tooltipShow, setTooltipShow] = useState(false)
+  const [tooltipShow, setTooltipShow] = useState(false);
   const currentProject = getCurrentDateProject(date, currentProjects);
 
   const handleMouseEnter = () => {
@@ -27,22 +23,22 @@ const CellItem: FC<CellItemProps> = ({
       const coords = ref.current.getBoundingClientRect();
 
       setTooltipPos({
-        y: coords.top + (ref.current.offsetHeight / 2),
-        x: coords.left + (ref.current.offsetWidth / 2)  ,
+        y: coords.top + ref.current.offsetHeight / 2,
+        x: coords.left + ref.current.offsetWidth / 2,
       });
       setTooltipShow(true);
     }
   };
-  
+
   const handleMouseMove = (e: React.MouseEvent<HTMLLIElement>) => {
-    if(ref.current) {
+    if (ref.current) {
       const coords = ref.current.getBoundingClientRect();
 
-      if(e.clientX > coords.right || e.clientY > coords.bottom) {
+      if (e.clientX > coords.right || e.clientY > coords.bottom) {
         setTooltipShow(false);
       }
     }
-  }
+  };
 
   const handleMouseLeave = () => {
     setTooltipShow(false);
@@ -52,8 +48,8 @@ const CellItem: FC<CellItemProps> = ({
     <li
       ref={ref}
       className={clsx('meeting-calendar__cell', {
-        active: currentProject,
-        '--today': isToday
+        '--today': isToday,
+        active: !isToday && currentProject,
       })}
       onMouseEnter={handleMouseEnter}
       onMouseMove={handleMouseMove}
@@ -64,7 +60,12 @@ const CellItem: FC<CellItemProps> = ({
         <div className="meeting-calendar__cell-content">
           <span className="meeting-calendar__cell-day">{formatDateToDay(date)}</span>
           {currentProject && (
-            <span className="meeting-calendar__meeting">
+            <span
+              className={clsx('meeting-calendar__meeting', {
+                '--today': isToday,
+                active: !isToday && currentProject,
+              })}
+            >
               {currentProject.meetings.length} meeting
             </span>
           )}

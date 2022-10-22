@@ -1,15 +1,13 @@
 import { Line } from 'react-chartjs-2';
-import { ChartData } from 'chart.js';
-import { ChartLineProps } from '../types';
 import { getLineOptions, tooltipVerticalLine } from '../utils/settings';
 import { chartDateFormatter, getGradient } from '../utils/utils';
+import { ChartData } from 'chart.js';
+import { ChartLineProps } from '../types';
 
 const ChartLine: React.FC<ChartLineProps> = (props) => {
   const { values, period, tab } = props;
   const data: ChartData<'line'> = {
-    labels: values
-      .slice(0, period.value)
-      .map(({ date }) => chartDateFormatter(date)),
+    labels: values.slice(0, period.value).map(({ date }) => chartDateFormatter(date)),
     datasets: [
       {
         cubicInterpolationMode: 'monotone',
@@ -25,11 +23,7 @@ const ChartLine: React.FC<ChartLineProps> = (props) => {
   };
 
   return (
-    <Line
-      data={data}
-      options={getLineOptions(tab)}
-      plugins={[tooltipVerticalLine]}
-    />
+    <Line data={data} options={getLineOptions(tab)} plugins={[tooltipVerticalLine]} />
   );
 };
 

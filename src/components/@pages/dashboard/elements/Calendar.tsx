@@ -21,11 +21,12 @@ const Calendar: React.FC = () => {
   const [fetchData, loading] = useRequest(async function () {
     const data = await gcalGetEvents(
       daoid!,
-      new Date().toISOString(),
-      new Date(new Date().setDate(new Date().getDate() + 100)).toISOString()
+      new Date(new Date().setDate(new Date().getDate() - 30)).toISOString(),
+      new Date(new Date().setDate(new Date().getDate() + 30)).toISOString()
     );
     const obj: any = {};
     const output: { meetings: (string | null)[]; date: string }[] = [];
+    console.log('calendar data', data);
     data?.items?.forEach((val: { start: { dateTime: string } }) => {
       if (val.start.dateTime.slice(0, 10) in obj) {
         output.forEach((item) => {

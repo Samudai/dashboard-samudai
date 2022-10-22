@@ -58,15 +58,15 @@ const ConnectWalletComp: React.FC = () => {
       const web3Provider = await web3modal.connect();
       dispatch(changeWeb3ModalProvider({ web3ModalProvider: web3Provider }));
 
-      web3Provider.on('accountsChanged', async (accounts: string[]) => {
-        localStorage.clear();
-        navigate('/signup');
-        toast('Attention', 5000, 'Wallet changed, please login again', '');
-      });
-      web3Provider.on('disconnect', (error: { code: number; message: string }) => {
-        localStorage.clear();
-        navigate('/signup');
-      });
+      // web3Provider.on('accountsChanged', async (accounts: string[]) => {
+      //   localStorage.clear();
+      //   navigate('/signup');
+      //   toast('Attention', 5000, 'Wallet changed, please login again', '');
+      // });
+      // web3Provider.on('disconnect', (error: { code: number; message: string }) => {
+      //   localStorage.clear();
+      //   navigate('/signup');
+      // });
       const provider = new ethers.providers.Web3Provider(web3Provider);
       const signer = provider.getSigner();
       const account = await signer.getAddress();
