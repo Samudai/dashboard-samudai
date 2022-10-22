@@ -13,6 +13,7 @@ import PlusIcon from 'ui/SVG/PlusIcon';
 import WorldIcon from 'ui/SVG/WorldIcon';
 import { numFormatter, walletFormatter } from 'utils/utils';
 import styles from '../../styles/ProposalsDetails.module.scss';
+import { castVote } from 'utils/snapshot/snapshot';
 
 interface ProposalsDetailsProps {
   createAvailable?: boolean;
@@ -37,18 +38,22 @@ const ProposalsDetails: React.FC<ProposalsDetailsProps> = ({
   };
 
   const handleClick = async () => {
-    const snap = new Snapshot(data.space.id);
+    //const snap = new Snapshot(data.space.id);
     const signer = providerEth!.getSigner();
     const address = await signer.getAddress();
-    console.log('address', address);
-    const res = await snap.castVote(
-      data.id,
-      1,
-      address,
-      providerEth!,
-      'Voted on Samudai'
-    );
-    console.log('proposal response', res);
+    // console.log('address', address);
+    // const res = await snap.castVote(
+    //   data.id,
+    //   1,
+    //   address,
+    //   providerEth!,
+    //   'Voted on Samudai'
+    // );
+
+
+
+    const result = await castVote(data.space.id, providerEth!, address, data.id, data.type, 1, 'Voted on Samudai');
+    console.log('proposal response', result);
   };
 
   useEffect(() => {
