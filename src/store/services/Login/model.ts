@@ -11,6 +11,7 @@ export interface LoginRequest {
 export interface LoginResponse {
   data?: {
     isOnboarded: boolean;
+    member_type: 'admin' | 'contributor' | null;
     goTo?: {
       step: number;
       name: string;

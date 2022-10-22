@@ -1,7 +1,7 @@
-import { useTypedDispatch } from 'hooks/useStore';
 import React, { ChangeEvent, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { fetchUser } from 'store/features/user/async';
+import { useTypedDispatch } from 'hooks/useStore';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import './Login.scss';
@@ -15,9 +15,11 @@ const Login: React.FC = () => {
   const dispatch = useTypedDispatch();
   const navigate = useNavigate();
 
-
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    dispatch(fetchUser());
+    localStorage.setItem('access_token', Date.now().toString());
+    navigate('/signup');
     const loginValue = login.trim();
     const passwordValue = password.trim();
 
@@ -28,7 +30,7 @@ const Login: React.FC = () => {
     if (loginValue === log && passwordValue === pass) {
       dispatch(fetchUser());
       localStorage.setItem('access_token', Date.now().toString());
-      navigate('/signup')
+      navigate('/signup');
     } else {
       setPassword('');
     }

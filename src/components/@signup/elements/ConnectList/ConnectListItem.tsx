@@ -8,6 +8,8 @@ interface ConnectListItemProps {
   icon: string | JSX.Element;
   title: string;
   onClick: () => void;
+  disabled?: boolean;
+  content?: string;
 }
 
 const ConnectListItem: React.FC<ConnectListItemProps> = ({
@@ -15,6 +17,8 @@ const ConnectListItem: React.FC<ConnectListItemProps> = ({
   title,
   className,
   onClick,
+  disabled,
+  content,
 }) => {
   const gcal = useTypedSelector(selectGcal);
   const snapshot = useTypedSelector(selectSnapshot);
@@ -49,18 +53,20 @@ const ConnectListItem: React.FC<ConnectListItemProps> = ({
           {typeof icon === 'string' ? <img src={icon} alt="icon" /> : icon}
         </div>
         <p className="connect-list-item__title">{title}</p>
-        {!connected ? (
-          <button className="connect-list-item__btn" onClick={onClick}>
-            Connect
-          </button>
-        ) : (
-          <span
-            className="connect-list-item__btn"
-            style={{ color: 'orange', cursor: 'default' }}
-          >
-            Connected
-          </span>
-        )}
+        {!connected
+          ? !disabled && (
+              <button className="connect-list-item__btn" onClick={onClick}>
+                Connect
+              </button>
+            )
+          : disabled && (
+              <span
+                className="connect-list-item__btn"
+                style={{ color: 'orange', cursor: 'default' }}
+              >
+                {!!content ? content : 'Connected'}
+              </span>
+            )}
       </div>
     </li>
   );
