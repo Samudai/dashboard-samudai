@@ -3,7 +3,9 @@ import { useSearchParams } from 'react-router-dom';
 import { changeJwt } from 'store/features/common/slice';
 import { useGithubUserMutation } from 'store/services/Login/login';
 import store from 'store/store';
-
+import Loader from 'components/Loader/Loader';
+import { toast } from 'utils/toast';
+import styles from 'styles/pages/pipeline-form.module.scss';
 
 const GithubUser = () => {
   const [searchParams] = useSearchParams();
@@ -34,13 +36,23 @@ const GithubUser = () => {
         window.close();
       })
       .catch((err) => {
-        console.error(err);
-        window.opener = null;
-        window.open('', '_self');
-        window.close();
+        console.log(err);
+        // window.opener = null;
+        // window.open('', '_self');
+        // window.close();
+        toast(
+          'Failure',
+          10000,
+          'Failed to connect notion, please close this tab and retry again',
+          ''
+        )();
       });
   }, []);
-  return <div></div>;
+  return (
+    <div className={styles.root}>
+      <Loader />
+    </div>
+  );
 };
 
 export default GithubUser;

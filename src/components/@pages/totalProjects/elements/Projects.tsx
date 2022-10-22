@@ -32,7 +32,8 @@ const Projects: React.FC<ProjectsProps> = ({ projects, fetch1 }) => {
   const projectCreate = usePopup();
   const [page, setPage] = useState(0);
   const MAX_ELEMENTS_PER_PAGE = 3;
-  const COUNT_SHOW_PAGES = projects.length / MAX_ELEMENTS_PER_PAGE;
+  const COUNT_SHOW_PAGES =
+    projects.filter((val) => val.access !== 'hidden').length / MAX_ELEMENTS_PER_PAGE;
   const [cardLayout, setCardLayout] = useState<LayoutType>(LayoutType.BLOCKS);
   const [maxView, setMaxView] = useState<number>(3);
 
@@ -109,6 +110,7 @@ const Projects: React.FC<ProjectsProps> = ({ projects, fetch1 }) => {
       <div className={styles.body}>
         <ul className={clsx(styles.list, variant === 'row' && styles.listRow)}>
           {projects
+            .filter((val) => val.access !== 'hidden')
             .slice(
               page * MAX_ELEMENTS_PER_PAGE,
               page * MAX_ELEMENTS_PER_PAGE + MAX_ELEMENTS_PER_PAGE
@@ -127,7 +129,9 @@ const Projects: React.FC<ProjectsProps> = ({ projects, fetch1 }) => {
         className={styles.paginate}
         pageClassName={styles.paginatePage}
         activeClassName={styles.paginatePageActive}
-        pageCount={Math.ceil(projects.length / MAX_ELEMENTS_PER_PAGE)}
+        pageCount={Math.ceil(
+          projects.filter((val) => val.access !== 'hidden').length / MAX_ELEMENTS_PER_PAGE
+        )}
         forcePage={page}
         marginPagesDisplayed={0}
         pageRangeDisplayed={COUNT_SHOW_PAGES}

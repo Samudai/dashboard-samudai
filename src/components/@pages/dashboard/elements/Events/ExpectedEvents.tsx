@@ -35,7 +35,7 @@ const ExpectedEvents: React.FC = () => {
   return (
     <Block media={media} className="expected-events">
       <Block.Header className="expected-events__header">
-        <Block.Title>Expected Events</Block.Title>
+        <Block.Title>Upcoming Events</Block.Title>
         <Block.Link onClick={eventPopup.open} />
       </Block.Header>
       <Block.Scrollable>

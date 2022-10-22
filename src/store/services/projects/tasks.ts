@@ -4,6 +4,7 @@ import {
   assignTask,
   createSubTaskReq,
   getTaskByTaskIdResponse,
+  getTaskFormResponse,
   getTasksByProjectIdResponse,
   updateSubTaskReq,
 } from './model';
@@ -31,6 +32,10 @@ export const tasksApi = createApi({
 
     getTaskDetails: builder.query<getTaskByTaskIdResponse, string>({
       query: (id) => `/api/task/${id}`,
+      providesTags: ['Task'],
+    }),
+    getTaskForForm: builder.query<getTaskFormResponse, string>({
+      query: (id) => `/api/taskformresponse/get/project/${id}`,
       providesTags: ['Task'],
     }),
     createSubTask: builder.mutation<any, createSubTaskReq>({
@@ -74,4 +79,5 @@ export const {
   useUpdateSubTaskMutation,
   useDeleteSubTaskMutation,
   useAssignTaskMutation,
+  useGetTaskForFormQuery,
 } = tasksApi;

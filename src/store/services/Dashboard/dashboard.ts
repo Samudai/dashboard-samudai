@@ -1,18 +1,8 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { FormResponse } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import store from 'store/store';
-import {
-  DiscordEventsRes,
-  addReviewRequest,
-  addUserReviewReq,
-  createFormReq,
-  dashboardIdResponse,
-  getBlogResponse,
-  getDefaultProviderRequest,
-  getFormRes,
-  updateDashBoardRequest,
-  updateFormReq,
-} from './model';
+import { DiscordEventsRes, addReviewRequest, addUserReviewReq, createFormReq, dashboardIdResponse, getBlogResponse, getDefaultProviderRequest, getFormRes, updateDashBoardRequest, updateFormReq, FormResponses } from './model';
+
 
 require('dotenv').config();
 
@@ -105,6 +95,9 @@ export const dashboardApi = createApi({
     getFormbyFormId: builder.query<getFormRes, string>({
       query: (formId) => `/api/form/deal/get/${formId}`,
     }),
+    responsesByFormID: builder.query<FormResponses, string>({
+      query: (formId) => `/api/form/deal/response/getbyform/${formId}`,
+    }),
     createForm: builder.mutation<any, createFormReq>({
       query: (body) => ({
         url: `/api/form/deal/create`,
@@ -149,4 +142,5 @@ export const {
   useLazyGetMemberEventsQuery,
   useLazyGetFormbyFormIdQuery,
   useCreateResponseMutation,
+  useLazyResponsesByFormIDQuery,
 } = dashboardApi;

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { NavLink, useNavigate, useParams } from 'react-router-dom';
 import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
+import { ProjectEnums } from '@samudai_xyz/gateway-consumer-types/';
 import clsx from 'clsx';
 import { members } from 'root/members';
 import { mockup_users } from 'root/mockup/users';
@@ -14,6 +15,7 @@ import {
 } from 'store/features/common/slice';
 import { selectPopups, taskAddToggle } from 'store/features/popup/slice';
 import { selectProjectById } from 'store/features/projects/slice';
+import { useGetTaskForFormQuery } from 'store/services/projects/tasks';
 import {
   useGetProjectByIdQuery,
   useGetTasksByProjectIdQuery,
@@ -145,7 +147,7 @@ const ProjectsBoard = () => {
                     <PlusIcon />
                     <span>New Task</span>
                   </Button>
-                </div>
+              </div>
               </RouteHeader>
               <div className={styles.underHeader}>
                 <div className={styles.urls}>
@@ -153,16 +155,20 @@ const ProjectsBoard = () => {
                   <span className={styles.urlsCurrent}>{project?.title}</span>
                   <span className={styles.urlsCurrent}>Tasks</span>
                 </div>
-                <div className="page-pb__controls">
-                  <Button
-                    className="page-pb__header-btn"
-                    color="green"
-                    onClick={newColumn.open}
-                  >
-                    <PlusIcon />
-                    <span>Add/Remove Column</span>
-                  </Button>
-                </div>
+                {project?.project_type === ProjectEnums.ProjectType.INVESTMENT && (
+                  <>
+                    <div className="page-pb__controls">
+                      <Button
+                        className="page-pb__header-btn"
+                        color="green"
+                        onClick={newColumn.open}
+                      >
+                        <PlusIcon />
+                        <span>Add/Remove Column</span>
+                      </Button>
+                    </div>
+                  </>
+                )}
               </div>
               <div className={styles.body}>
                 {project && (
