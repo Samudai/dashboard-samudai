@@ -57,16 +57,20 @@ export const gcalGetEvents = async (
     const result = await axios.get(
       `${process.env.REACT_APP_GATEWAY}api/plugin/gcal/get/access/${member_id}`
     );
-    if (result.data.refresh_token) {
+    console.log('calendar result', result);
+    if (result.data.data.access_token.refresh_token) {
       const request = await axios.post(`https://www.googleapis.com/oauth2/v4/token`, {
         client_id: process.env.REACT_APP_GOOGLE_CLIENT_ID,
-        client_secret: process.env.CLIENT_SECRET,
-        refresh_token: result.data.refresh_token,
+        client_secret: process.env.REACT_APP_GOOGLE_CLIENT_SECRET,
+        refresh_token: result.data.data.access_token.refresh_token,
         grant_type: 'refresh_token',
       });
 
       const events = await axios.get(
-        `https://www.googleapis.com/calendar/v3/calendars/primary/events?key=AIzaSyAMBmD0Kp8aA3PyIAN2CESY7ciKAs_p3jA&timeMin=${start_date}&timeMax=${end_date}&singleEvents=true`,
+        `https://www.googleapis.com/calendar/v3/calendars/${
+          result.data.data.email
+        }/events?key=${process.env
+          .REACT_APP_GOOGLE_API_KEY!}&timeMin=${start_date}&timeMax=${end_date}&singleEvents=true`,
         {
           headers: {
             Authorization: `Bearer ${request.data.access_token}`,
@@ -97,7 +101,7 @@ export const gcalCreateEvent = async (
       const request = await axios.post(`https://www.googleapis.com/oauth2/v4/token`, {
         client_id: process.env.REACT_APP_GOOGLE_CLIENT_ID,
         client_secret: process.env.CLIENT_SECRET,
-        refresh_token: result.data.refresh_token,
+        refresh_token: result.data.data.access_token.refresh_token,
         grant_type: 'refresh_token',
       });
 
@@ -156,7 +160,7 @@ export const gcalCreateEvent = async (
             useDefault: true,
           },
         };
-        
+
         const eventResult = await axios.post(
           'https://www.googleapis.com/calendar/v3/calendars/primary/events?key=AIzaSyAMBmD0Kp8aA3PyIAN2CESY7ciKAs_p3jA',
           event,

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Snapshot } from '@samudai_xyz/web3-sdk/';
 import dayjs from 'dayjs';
 import { selectProvider } from 'store/features/common/slice';
 import { useTypedSelector } from 'hooks/useStore';
@@ -26,7 +27,7 @@ const ProposalsDetails: React.FC<ProposalsDetailsProps> = ({
 }) => {
   const providerEth = useTypedSelector(selectProvider);
   const [author, setAuthor] = useState(data.author);
-
+  console.log('proposalData', data);
   const getENS = async () => {
     const name = await providerEth!.lookupAddress(data.author);
     var address = await providerEth!.resolveName('alice.eth');
@@ -35,8 +36,23 @@ const ProposalsDetails: React.FC<ProposalsDetailsProps> = ({
     console.log(address, data.author);
   };
 
+  const handleClick = async () => {
+    const snap = new Snapshot(data.space.id);
+    const signer = providerEth!.getSigner();
+    const address = await signer.getAddress();
+    console.log('address', address);
+    const res = await snap.castVote(
+      data.id,
+      1,
+      address,
+      providerEth!,
+      'Voted on Samudai'
+    );
+    console.log('proposal response', res);
+  };
+
   useEffect(() => {
-    getENS();
+    // getENS();
   }, []);
 
   return (
@@ -141,7 +157,7 @@ const ProposalsDetails: React.FC<ProposalsDetailsProps> = ({
           ></div>
           <div
             className={styles.votingCol + ' ' + styles.votingColData}
-            data-title="Vote"
+            data-title=""
           ></div>
         </li>
         {data.choices.map((item: string, id: number) => (
@@ -160,12 +176,17 @@ const ProposalsDetails: React.FC<ProposalsDetailsProps> = ({
               </p>
             </div>
             <div className={styles.votingCol + ' ' + styles.votingColData}>
-              <Button
-                className={styles.voteBtn}
-                style={{ minWidth: '100px', padding: '6px', margin: '0' }}
-              >
-                <span>Vote</span>
-              </Button>
+              {data.state === 'active' ? (
+                <Button
+                  className={styles.voteBtn}
+                  onClick={handleClick}
+                  style={{ minWidth: '100px', padding: '6px', margin: '' }}
+                >
+                  <span>Vote</span>
+                </Button>
+              ) : (
+                ''
+              )}
             </div>
           </li>
         ))}

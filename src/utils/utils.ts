@@ -43,3 +43,24 @@ export const walletFormatter = (address: number) => {
   return `${address}`.slice(0, 6) + '...' + `${address}`.slice(-4);
 };
 
+export const textLengthFormatter = (text: string, length: number) => {
+  return text.length > length ? text.slice(0, length) + ' ...' : text;
+};
+
+export const getInitial = (name: string) => {
+  const output = name
+    .split('.')
+    .join(',')
+    .split(' ')
+    .join(',')
+    .split('-')
+    .join(',')
+    .split('_')
+    .join(',');
+
+  const initials = output
+    .split(',')
+    .map((val) => val[0])
+    .join('');
+  return initials.slice(0, 2).toUpperCase();
+};

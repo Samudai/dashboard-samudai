@@ -29,6 +29,7 @@ import ChartIcons from 'ui/SVG/chart';
 import SidebarIcons from 'ui/SVG/sidebar';
 import TeamIcon from 'ui/SVG/sidebar/TeamIcon';
 import { verifyLitAccess } from 'utils/lit-protocol/litProtocol';
+import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
 import { IWidget } from 'utils/types/DAO';
 import './Dashboard.scss';
@@ -58,6 +59,10 @@ const Dao = () => {
             })
           );
           setFetchDashboard(true);
+          mixpanel.track('Page Visit', {
+            daoId: daoid,
+            daoName: activeDaoName,
+          });
         })
         .catch((err) => {
           console.log(err);

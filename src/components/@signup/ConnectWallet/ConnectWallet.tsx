@@ -32,7 +32,7 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({
   const [login] = useLoginMutation();
   const web3modal = new Web3Modal({ cacheProvider: true });
   const navigate = useNavigate();
-  
+
   const ConnectWalletHandler = async () => {
     try {
       const web3Provider = await web3modal.connect();
@@ -40,15 +40,15 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({
       const provider = new ethers.providers.Web3Provider(web3Provider);
       const signer = provider.getSigner();
       const ceramic = await ceramicInit(signer);
-      web3Provider.on('accountsChanged', async (accounts: string[]) => {
-        localStorage.clear();
-        navigate('/signup');
-        toast('Attention', 5000, 'Wallet changed, please login again', '');
-      });
-      web3Provider.on('disconnect', (error: { code: number; message: string }) => {
-        localStorage.clear();
-        navigate('/signup');
-      });
+      // web3Provider.on('accountsChanged', async (accounts: string[]) => {
+      //   localStorage.clear();
+      //   navigate('/signup');
+      //   toast('Attention', 5000, 'Wallet changed, please login again', '');
+      // });
+      // web3Provider.on('disconnect', (error: { code: number; message: string }) => {
+      //   localStorage.clear();
+      //   navigate('/signup');
+      // });
       console.log(ceramic);
       if (ceramic !== null) {
         const did = ceramic?.did?.id;
