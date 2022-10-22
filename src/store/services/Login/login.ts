@@ -1,6 +1,7 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import store from 'store/store';
 import {
+  AppsSendReq,
   LoginRequest,
   LoginResponse,
   departmentRequest,
@@ -60,6 +61,13 @@ export const loginApi = createApi({
     snapshotAuth: builder.mutation<any, { daoId: string; snapshot: string }>({
       query: (body) => ({
         url: `/api/dao/add/snapshot`,
+        method: 'POST',
+        body,
+      }),
+    }),
+    connectAppsSend: builder.mutation<any, AppsSendReq>({
+      query: (body) => ({
+        url: `/api/onboarding/member/add`,
         method: 'POST',
         body,
       }),
@@ -144,4 +152,5 @@ export const {
   useLazyCheckUserNameQuery,
   useCreateDepartmentMutation,
   useTypeOfMemberMutation,
+  useConnectAppsSendMutation,
 } = loginApi;

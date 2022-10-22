@@ -14,6 +14,7 @@ import { onboardingUpdateRequest } from 'store/services/Login/model';
 import { useTypedDispatch } from 'hooks/useStore';
 import { useTypedSelector } from 'hooks/useStore';
 import { toast } from 'utils/toast';
+import { getMemberId } from 'utils/utils';
 import { ControlButton, ModalTitle } from '../elements';
 import { ProfileSetupProps } from '../types';
 import { SetupBiography, SetupImgName, SetupSkills, SetupSocials } from './steps';
@@ -78,6 +79,14 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
             url: state.mirror,
           }
         : null;
+      const fiverrSocial = !!state.fiverr
+        ? {
+            member_id: member_id,
+            type: 'fiverr',
+            url: state.fiverr,
+          }
+        : null;
+
       const did = localStorage.getItem('did');
       const oldData: any = JSON.parse(sessionStorage.getItem('new')!);
       const payload = {
@@ -102,6 +111,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
           !!dribbleSocial ? dribbleSocial : null,
           !!behanceSocial ? behanceSocial : null,
           !!mirrorSocial ? mirrorSocial : null,
+          !!fiverrSocial ? fiverrSocial : null,
         ].filter((social) => !!social),
         onBoarding: {
           member_id: member_id,
@@ -130,7 +140,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
                       updated_by: member_id,
                     }).then(() => {
                       sessionStorage.removeItem('new');
-                      onNextModal?.();
+                      navigate('/dashboard/1');
                     });
                   }
                 } catch (err) {
@@ -155,7 +165,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
           .then((res) => {
             console.log(res);
             sessionStorage.removeItem('new');
-            onNextModal?.();
+            navigate(`/${getMemberId()}/profile`);
           })
           .catch((err) => {
             toast('Failure', 5000, 'Please Try Again', '')();

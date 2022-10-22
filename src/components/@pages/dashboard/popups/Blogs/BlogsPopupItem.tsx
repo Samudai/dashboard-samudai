@@ -20,22 +20,18 @@ const BlogsPopupItem: React.FC<BlogsPopupItemProps> = ({ blog: item }) => {
           <div
             className={styles.blogImage}
             onClick={() => {
-              window.open(item.link);
+              window.open(item.link, '_blank');
             }}
           >
-            <a href="/#" className="blogs-item__anchor">
-              <div className="blogs-item__img">
-                <img
-                  src={item?.metadata?.ogImage?.url || ''}
-                  alt="img"
-                  className="img-cover"
-                />
-              </div>
-              <h3 className="blogs-item__title">{cutText(item.metadata.ogTitle, 10)}</h3>
-              <p className="blogs-item__text">
-                {cutText(item.metadata.ogDescription, 52)}
-              </p>
-            </a>
+            <div className="blogs-item__img">
+              <img
+                src={item?.metadata?.ogImage?.url || ''}
+                alt="img"
+                className="img-cover"
+              />
+            </div>
+            <h3 className="blogs-item__title">{cutText(item.metadata.ogTitle, 10)}</h3>
+            <p className="blogs-item__text">{cutText(item.metadata.ogDescription, 52)}</p>
           </div>
         </div>
       </li>

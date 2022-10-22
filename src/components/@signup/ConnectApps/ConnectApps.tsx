@@ -4,9 +4,15 @@ import Discord from '../icons/Discord';
 import Github from '../icons/Github';
 import Notion from '../icons/Notion';
 import Snapshot from '../icons/Snapshot';
+import { Gnosis } from '@samudai_xyz/web3-sdk';
 import styles from 'root/components/@popups/ProjectCreate/ProjectCreate.module.scss';
-import { changeSnapshot, selectSnapshot } from 'store/features/common/slice';
 import {
+  changeSnapshot,
+  selectProvider,
+  selectSnapshot,
+} from 'store/features/common/slice';
+import {
+  useConnectAppsSendMutation,
   useLazyGetLatestDaoForMemberQuery,
   useSnapshotAuthMutation,
 } from 'store/services/Login/login';
@@ -15,7 +21,9 @@ import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Loader from 'components/Loader/Loader';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import { gcaldao, gcaluser } from 'utils/gcalUrl';
+import { toast } from 'utils/toast';
 import { discordBot, discordOAuth, gitHubContributor, notionAuth } from 'utils/urls';
+import { getMemberId } from 'utils/utils';
 import { ConnectList, ControlButton, ModalTitle } from '../elements';
 import { ConnectAppsProps } from '../types';
 import './ConnectApps.scss';
@@ -25,25 +33,30 @@ require('dotenv').config();
 const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
   const dispatch = useTypedDispatch();
   const [id, setId] = useState<string>('');
+  const providerEth = useTypedSelector(selectProvider);
   const [memberId, setMemberId] = useState<string>('');
   const [discordId, setDiscordId] = useState<string>('');
   const [submitBtn, setSubmitBtn] = useState<boolean>(false);
   const [text, setText, trimText, cleartext] = useInput<HTMLTextAreaElement>('');
+  const [gtext, setGText, trimGText, cleargtext] = useInput<HTMLTextAreaElement>('');
   const [skip, setSkip] = useState<boolean>(true);
+  const [next, setNext] = useState<boolean>(true);
   const [content, setContent] = useState<string>('');
   let timer: ReturnType<typeof setTimeout>;
   const [daoData] = useLazyGetLatestDaoForMemberQuery();
   const [connected, setConnected] = useState<boolean>(false);
   const [botsConnected, setBotsConnected] = useState<boolean>(false);
   const [snapshot, setSnapshot] = useState<boolean>(false);
+  const [gnosis, setGnosis] = useState<boolean>(false);
   const [daoId, setDaoId] = useState<string>('');
   const [snapshotAuth] = useSnapshotAuthMutation();
+  const [connectApps] = useConnectAppsSendMutation();
   const snapshotBool = useTypedSelector(selectSnapshot);
 
-  const handleBot = () => {
+  const handleBot = async () => {
     daoData(memberId)
       .unwrap()
-      .then((res) => {
+      .then(async (res) => {
         console.log('res:', res.data);
         if (!!res?.data) {
           clearTimeout(timer);
@@ -51,6 +64,13 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
           localStorage.setItem('daoId', res.data);
           setBotsConnected(true);
           setContent('Connected');
+          await connectApps({
+            member_id: getMemberId(),
+            step_id: 'INTEGRATIONS',
+            value: {
+              'discord bots': true,
+            },
+          }).unwrap();
           // onNextModal?.();
         } else {
           timer = setTimeout(() => {
@@ -60,24 +80,76 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
       });
   };
 
-  const handleNextAdmin = () => {
-    if (snapshot && !!text.trim()) {
+  const handleNextAdmin = async (val: string) => {
+    if (val === 'snapshot' && snapshot && !!text.trim()) {
       try {
-        snapshotAuth({
+        await snapshotAuth({
           daoId,
           snapshot: text.trim(),
-        }).then((res) => {
-          console.log('res:', res);
-          dispatch(changeSnapshot({ snapshot: true }));
-          setSnapshot(false);
-        });
+        })
+          .then((res) => {
+            console.log('res:', res);
+            dispatch(changeSnapshot({ snapshot: true }));
+          })
+          .then(async () =>
+            connectApps({
+              member_id: getMemberId(),
+              step_id: 'INTEGRATIONS',
+              value: {
+                snapshot: text.trim(),
+              },
+            })
+              .unwrap()
+              .catch((err) => console.error(err))
+          );
+        setSnapshot(false);
       } catch (err) {
         console.log(err);
       }
-    } else {
-      onNextModal?.();
+    } else if (gnosis && gtext.trim()) {
+      let chainId: number = await providerEth!
+        .getNetwork()
+        .then((network) => network.chainId);
+      const gnosis = new Gnosis(providerEth!, chainId);
+      const res = await gnosis.verifySafe(gtext.trim());
+      if (res) {
+        await connectApps({
+          member_id: getMemberId(),
+          step_id: 'INTEGRATIONS',
+          value: {
+            gnosis: gtext.trim(),
+          },
+        }).unwrap();
+        setGnosis(false);
+      } else {
+        toast('Failure', 5000, 'Failed to verify Gnosis Safe address', '');
+      }
     }
   };
+
+  useEffect(() => {
+    const apps: any = sessionStorage.getItem('apps');
+    if (!!apps) {
+      const obj: any = {};
+      JSON.parse(apps)?.map((i: any) => {
+        const a = Object.keys(i).map((key) => {
+          return key;
+        });
+        console.log(a[0]);
+        const valu = i[a[0]];
+        console.log(valu);
+        obj[a[0]] = valu;
+      });
+      if (obj.snapshot) setSnapshot(true);
+      if (obj.gnosis) setGnosis(true);
+      if (localStorage.account_type === 'contributor') {
+        if (obj.discord) setNext(true);
+      } else {
+        if (obj['discord bots']) setNext(true);
+      }
+    }
+  }, []);
+
   useEffect(() => {
     function checkUserData() {
       const localData = localStorage.getItem('discord');
@@ -124,23 +196,23 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
             const host = encodeURIComponent(window.location.origin + '/discord');
             window.open(discordOAuth(host));
           }}
-          disabled={false}
+          disabled={connected}
         />
         {id === 'admin' && (
           <ConnectList.Item
-            title="Discord Bots"
+            title="Discord Bot"
             icon={<Discord />}
             content={content}
             onClick={() => {
+              setContent('Fetching data...');
               const host = encodeURIComponent(window.location.origin + '/bot');
               window.open(discordBot(host), '_blank');
               setSkip(false);
-              setContent('Fetching data...');
               setTimeout(() => {
                 handleBot();
               }, 20000);
             }}
-            disabled={!!discordId && !daoId}
+            disabled={!connected}
           />
         )}
 
@@ -175,6 +247,46 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
           />
           {id === 'admin' && (
             <>
+              {!gnosis ? (
+                <ConnectList.Item
+                  title="Gnosis"
+                  icon={<Notion />}
+                  onClick={() => {
+                    setGnosis(true);
+                  }}
+                  disabled={!disabled}
+                />
+              ) : (
+                <ul className={styles.row}>
+                  <div
+                    style={{
+                      width: '100%',
+                      position: 'relative',
+                    }}
+                  >
+                    <button
+                      style={{
+                        position: 'absolute',
+                        top: '28px',
+                        right: '3px',
+                        color: 'wheat',
+                        width: '60px',
+                      }}
+                      onClick={() => {
+                        gtext.length ? handleNextAdmin('gnosis') : setGnosis(false);
+                      }}
+                    >
+                      {!gtext.length ? 'Cancel' : 'Add'}
+                    </button>
+                    <TextArea
+                      placeholder="Type Safe Address..."
+                      className={styles.textarea}
+                      value={gtext}
+                      onChange={setGText}
+                    />
+                  </div>
+                </ul>
+              )}
               {!snapshot ? (
                 <ConnectList.Item
                   title="SnapShot"
@@ -189,7 +301,6 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
                   <div
                     style={{
                       width: '100%',
-                      overflowY: 'scroll',
                       position: 'relative',
                     }}
                   >
@@ -202,10 +313,10 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
                         width: '60px',
                       }}
                       onClick={() => {
-                        text.length ? handleNextAdmin() : setSnapshot(false);
+                        handleNextAdmin('snapshot');
                       }}
                     >
-                      {!text.length ? 'Cancel' : 'Submit'}
+                      {!text.length ? 'Cancel' : 'Add'}
                     </button>
                     <TextArea
                       placeholder="Type text..."
@@ -220,12 +331,12 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
           )}
         </>
       </ConnectList>
-      {id !== 'admin' && !!discordId && (
+      {((id !== 'admin' && !!discordId) || (id !== 'admin' && next)) && (
         <div className="modal-controls connect-apps__controls">
           <ControlButton title="Next" onClick={onNextModal} />
         </div>
       )}
-      {id === 'admin' && !!discordId && !!daoId && (
+      {((id === 'admin' && !!discordId && !!daoId) || (id === 'admin' && next)) && (
         <div className="modal-controls connect-apps__controls">
           <ControlButton title="Next" onClick={onNextModal} />
         </div>

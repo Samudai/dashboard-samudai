@@ -75,6 +75,11 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({
             .then((res) => {
               if (!res?.data?.isOnboarded) {
                 sessionStorage.setItem('new', JSON.stringify(res?.data?.member));
+
+                sessionStorage.setItem(
+                  'apps',
+                  JSON.stringify(res?.data?.onboardingIntegration)
+                );
                 dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
                 localStorage.setItem('jwt', `${res?.data?.jwt}`);
                 console.log('member does not exist', res?.data?.member?.member_id);
