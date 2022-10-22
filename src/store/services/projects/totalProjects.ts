@@ -1,29 +1,7 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import store from 'store/store';
-import {
-  IGetNotionProperties,
-  addColumnRequest,
-  addCommentRequest,
-  bulkTaskPositionUpdateRequest,
-  createTaskRequest,
-  createTaskResponse,
-  getAccessResponse,
-  getDepartmentByDaoIdResponse,
-  getNotionDatabaseResponse,
-  getProjectByIdResponse,
-  getProjectByLinkResponse,
-  getTaskByTaskIdResponse,
-  getTasksByProjectIdResponse,
-  gitHubReposRes,
-  importNotionRequest,
-  personalTaskResponse,
-  taskUpdateReq,
-  updateColumnHeadsRequest,
-  updateColumnsRequest,
-  updatePositionRequest,
-  updateProjectAccessRequest,
-  updateProjectReq,
-} from './model';
+import { IGetNotionProperties, addColumnRequest, addCommentRequest, bulkTaskPositionUpdateRequest, createTaskRequest, createTaskResponse, getAccessResponse, getDepartmentByDaoIdResponse, getNotionDatabaseResponse, getProjectByIdResponse, getProjectByLinkResponse, getTaskByTaskIdResponse, getTasksByProjectIdResponse, gitHubReposRes, importNotionRequest, personalTaskResponse, taskUpdateReq, updateColumnHeadsRequest, updateColumnsRequest, updatePositionRequest, updateProjectAccessRequest, updateProjectReq } from './model';
+
 
 require('dotenv').config();
 
@@ -52,6 +30,10 @@ export const projectApi = createApi({
       providesTags: ['Task'],
     }),
     getProjectByLinkId: builder.query<getProjectByLinkResponse, string>({
+      query: (id) => `/api/project/getall/${id}`,
+      providesTags: ['Task'],
+    }),
+    getMonthlyProgressByDaoId: builder.query<any, string>({
       query: (id) => `/api/project/getall/${id}`,
       providesTags: ['Task'],
     }),
@@ -196,6 +178,7 @@ export const projectApi = createApi({
 
 export const {
   useGetProjectByIdQuery,
+  useLazyGetMonthlyProgressByDaoIdQuery,
   useCreateTaskMutation,
   useGetTasksByProjectIdQuery,
   useLazyGetTasksByProjectIdQuery,

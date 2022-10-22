@@ -64,3 +64,4 @@ export const getInitial = (name: string) => {
     .join('');
   return initials.slice(0, 2).toUpperCase();
 };
+

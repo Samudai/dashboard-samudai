@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { Snapshot } from '@samudai_xyz/web3-sdk/';
 import dayjs from 'dayjs';
 import { selectProvider } from 'store/features/common/slice';
 import { useTypedSelector } from 'hooks/useStore';
@@ -11,9 +10,9 @@ import CalendarIcon from 'ui/SVG/CalendarIcon';
 import LinkIcon from 'ui/SVG/LinkIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import WorldIcon from 'ui/SVG/WorldIcon';
+import { castVote } from 'utils/snapshot/snapshot';
 import { numFormatter, walletFormatter } from 'utils/utils';
 import styles from '../../styles/ProposalsDetails.module.scss';
-import { castVote } from 'utils/snapshot/snapshot';
 
 interface ProposalsDetailsProps {
   createAvailable?: boolean;
@@ -38,22 +37,24 @@ const ProposalsDetails: React.FC<ProposalsDetailsProps> = ({
   };
 
   const handleClick = async () => {
-    //const snap = new Snapshot(data.space.id);
-    const signer = providerEth!.getSigner();
-    const address = await signer.getAddress();
-    // console.log('address', address);
-    // const res = await snap.castVote(
-    //   data.id,
-    //   1,
-    //   address,
+    window.open(
+      `https://snapshot.org/#/${data.space.id}/proposal/${data.id}`,
+      '_blank' // <- This is what makes it open in a new window.
+    );
+
+    // const signer = providerEth!.getSigner();
+    // const address = await signer.getAddress();
+
+    // const result = await castVote(
+    //   data.space.id,
     //   providerEth!,
+    //   address,
+    //   data.id,
+    //   data.type,
+    //   1,
     //   'Voted on Samudai'
     // );
-
-
-
-    const result = await castVote(data.space.id, providerEth!, address, data.id, data.type, 1, 'Voted on Samudai');
-    console.log('proposal response', result);
+    // console.log('proposal response', result);
   };
 
   useEffect(() => {

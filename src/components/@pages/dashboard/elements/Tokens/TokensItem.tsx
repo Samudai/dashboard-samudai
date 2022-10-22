@@ -19,7 +19,9 @@ const TokensItem: React.FC<any> = ({
         <span>{!title ? token?.symbol || 'ETH' : 'Token'}</span>
       </div>
       <div className="tokens-item__col tokens-item__col_amount">
-        <span>{!title ? !!fiatBalance && `${fiatBalance}$` : 'Value'}</span>
+        <span>
+          {!title ? !!fiatBalance && `$${fiatBalance.toLocaleString('en-US')}` : 'Value'}
+        </span>
       </div>
       <div className="tokens-item__col tokens-item__col_total">
         <span>
