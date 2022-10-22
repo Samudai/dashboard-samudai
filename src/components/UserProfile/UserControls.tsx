@@ -1,6 +1,12 @@
-import React, { memo, useState } from 'react';
+import React, { memo, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { useCreateConnectionMutation } from 'store/services/userProfile/userProfile';
+import { useTypedSelector } from '../../hooks/useStore';
+import { selectMemberConnections } from '../../store/features/common/slice';
+import {
+  useCreateConnectionMutation,
+  useLazyGetConnectionsByReceiverIdQuery,
+  useLazyGetConnectionsBySenderIdQuery,
+} from 'store/services/userProfile/userProfile';
 import usePopup from 'hooks/usePopup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Button from 'ui/@buttons/Button/Button';
@@ -19,16 +25,24 @@ interface UserInfoProps {
 
 const UserControls: React.FC<UserInfoProps> = memo(({ call, feed }) => {
   const { memberid } = useParams();
+  const memberIdOnProfile = memberid;
+  const memberId = getMemberId();
   const subDomain = usePopup();
   const [createConnection] = useCreateConnectionMutation();
   const [connect, setConnect] = useState<boolean>(false);
-  const showConnect = memberid !== getMemberId();
+  const showConnect = memberIdOnProfile !== memberId;
+  const showClaim = memberIdOnProfile === memberId;
+  const connections = useTypedSelector(selectMemberConnections);
+  const connectionStatus = connections!.connections.find(
+    (connection: any) => connection.member_id === memberIdOnProfile
+  );
 
   const handleConnect = async () => {
+    alert('pressed');
     try {
       const payload = {
-        sender_id: getMemberId(),
-        receiver_id: memberid!,
+        sender_id: memberId,
+        receiver_id: memberIdOnProfile!,
         status: 'pending' as const,
       };
       const res = await createConnection({ connection: payload });
@@ -42,9 +56,27 @@ const UserControls: React.FC<UserInfoProps> = memo(({ call, feed }) => {
   return (
     <div className={styles.root}>
       {call && showConnect && !connect && (
-        <button className={`${styles.btn} ${styles.btnCall}`} onClick={handleConnect}>
+        <button
+          className={`${styles.btn} ${styles.btnCall}`}
+          onClick={
+            connectionStatus?.status === 'pending' ||
+            connectionStatus?.status === 'accepted'
+              ? () => {}
+              : handleConnect
+          }
+        >
           <PersonAddIcon />
-          <span>Connect</span>
+          <span>
+            {
+              connectionStatus?.status === 'pending'
+                ? 'Pending'
+                : connectionStatus?.status === 'accepted'
+                ? 'Connected'
+                : connectionStatus?.status === 'declined'
+                ? 'Connect'
+                : 'Connect' //conenction status === 'revoked'
+            }
+          </span>
         </button>
       )}
       {call && showConnect && connect && (
@@ -57,7 +89,7 @@ const UserControls: React.FC<UserInfoProps> = memo(({ call, feed }) => {
           <span>Request Sent</span>
         </Button>
       )}
-      {feed && (
+      {feed && showClaim && (
         <button className={styles.claimBtn} onClick={subDomain.open}>
           <LinkIcon />
           {/* <LockIcon /> */}

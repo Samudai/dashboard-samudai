@@ -1,8 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { NavLink, useNavigate, useParams } from 'react-router-dom';
-import { changeActiveDaoName } from 'store/features/common/slice';
+import {
+  changeActiveDaoName,
+  selectMemberConnections,
+} from 'store/features/common/slice';
 import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
+import { useTypedSelector } from 'hooks/useStore';
 import PeopleIcon from 'ui/SVG/PeopleIcon';
 import PersonAddIcon from 'ui/SVG/PersonAddIcon';
 import { toast } from 'utils/toast';
@@ -18,12 +22,31 @@ const images = [
   '/mockup/img/daos/logo-5.png',
 ];
 
+const getInitial = (name: string) => {
+  const output = name
+    .split('.')
+    .join(',')
+    .split(' ')
+    .join(',')
+    .split('-')
+    .join(',')
+    .split('_')
+    .join(',');
+
+  const initials = output
+    .split(',')
+    .map((val) => val[0])
+    .join('');
+  return initials.slice(0, 2).toUpperCase();
+};
+
 const UserStat: React.FC<UserStatProps> = (props) => {
   const [getDao] = useLazyGetDaoQuery();
   const { memberid } = useParams();
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [daos, setDaos] = useState<any[]>([]);
+  const connections = useTypedSelector(selectMemberConnections);
 
   const fetchDao = async () => {
     if (!!memberid) {
@@ -31,6 +54,8 @@ const UserStat: React.FC<UserStatProps> = (props) => {
         const response = await getDao(memberid!).unwrap();
         console.log('response:', response);
         setDaos(response?.data || []);
+
+        console.log('dao list', response);
       } catch (err: any) {
         toast(
           'Failure',
@@ -54,10 +79,12 @@ const UserStat: React.FC<UserStatProps> = (props) => {
             <PersonAddIcon className={styles.blocksIcon} data-green />
           </div>
           <div className={styles.blocksData}>
-            <p className={styles.blocksValue}>200+</p>
-            <p className={styles.blocksPercentage} data-green>
-              +2%
+            <p className={styles.blocksValue}>
+              {connections?.total ? connections?.total : '0'}
             </p>
+            {/* <p className={styles.blocksPercentage} data-green>
+              +2%
+            </p> */}
           </div>
         </div>
         <div className={styles.blocksItem}>
@@ -79,15 +106,26 @@ const UserStat: React.FC<UserStatProps> = (props) => {
           <ul className={styles.daosList}>
             {daos?.slice(0, 4).map((dao) => (
               <li className={styles.daosItem} key={dao}>
-                <img
-                  src={dao?.profile_picture || '/mockup/img/daos/logo-1.png'}
-                  alt="dao-logo"
-                  className="img-cover"
-                  onClick={() => {
-                    dispatch(changeActiveDaoName({ activeDaoName: dao?.name }));
-                    navigate(`/${dao?.dao_id}/dashboard/1`);
-                  }}
-                />
+                {dao?.profile_picture ? (
+                  <img
+                    src={dao?.profile_picture || '/mockup/img/daos/logo-1.png'}
+                    alt="dao-logo"
+                    className="img-cover"
+                    onClick={() => {
+                      dispatch(changeActiveDaoName({ activeDaoName: dao?.name }));
+                      navigate(`/${dao?.dao_id}/dashboard/1`);
+                    }}
+                  />
+                ) : (
+                  <div className="sidebar-dao__btn-icon">
+                    {!!dao.profilePicture ? (
+                      <img src={dao.profilePicture} alt="" />
+                    ) : (
+                      // initial
+                      getInitial(dao.name)
+                    )}
+                  </div>
+                )}
               </li>
             ))}
           </ul>
