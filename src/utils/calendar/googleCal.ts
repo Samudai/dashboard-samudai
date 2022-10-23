@@ -1,9 +1,11 @@
+import { cache, cachedAxios } from '../axios-cache/axiosCache';
 import axios from 'axios';
 import dayjs from 'dayjs';
 import { randomBytes } from 'ethers/lib/utils';
 import { gapi } from 'gapi-script';
 import { changeGcal } from 'store/features/common/slice';
 import store from 'store/store';
+import { textLengthFormatter } from '../utils';
 
 require('dotenv').config();
 const headers = {
@@ -58,7 +60,6 @@ export const gcalGetEvents = async (
     const result = await axios.get(
       `${process.env.REACT_APP_GATEWAY}api/plugin/gcal/get/access/${member_id}`
     );
-    // console.log('calendar result', result);
     if (result.data.data.access_token.refresh_token) {
       const request = await axios.post(`https://www.googleapis.com/oauth2/v4/token`, {
         client_id: process.env.REACT_APP_GOOGLE_CLIENT_ID,
@@ -67,7 +68,7 @@ export const gcalGetEvents = async (
         grant_type: 'refresh_token',
       });
 
-      const events = await axios.get(
+      const events = await cachedAxios.get(
         `https://www.googleapis.com/calendar/v3/calendars/${
           result.data.data.email
         }/events?key=${process.env
@@ -78,6 +79,7 @@ export const gcalGetEvents = async (
           },
         }
       );
+
       return events.data;
     }
     return null;
@@ -97,9 +99,22 @@ export const gcalDataArrange = (data: any) => {
           item.meetings.push({
             title: val.summary,
             date: dayjs(val.start.dateTime),
-            time: `${dayjs(val.start.dateTime).get('hour')}:${dayjs(
-              val.start.dateTime
-            ).get('minute')}`,
+            time: `${dayjs(val.start.dateTime).format('HH:mm')}}`,
+            popup: {
+              name: textLengthFormatter(val.summary, 15),
+              scheduled_start_timestamp: dayjs(val.start.dateTime),
+              scheduled_end_timestamp: dayjs(val.end.dateTime),
+              id: val.id,
+              link: val.htmlLink,
+              location: {
+                entity_metadata: {
+                  location: val.location
+                    ? val.location
+                    : val.conferenceData?.entryPoints[0].uri || '',
+                  platform: val.conferenceData ? 'zoom' : 'google',
+                },
+              },
+            },
           });
         }
       });
@@ -111,6 +126,7 @@ export const gcalDataArrange = (data: any) => {
       });
     }
   });
+  // console.log('calendar', output);
   return output;
 };
 

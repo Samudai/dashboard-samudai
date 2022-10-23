@@ -14,7 +14,7 @@ import { EventList, EventSchedule } from 'components/events';
 import Button from 'ui/@buttons/Button/Button';
 import NavButton from 'ui/@buttons/NavButton/NavButton';
 import PlusIcon from 'ui/SVG/PlusIcon';
-import { gcalDataArrange, gcalGetEvents } from 'utils/calendar/googleCal';
+import { gcalDataArrange } from 'utils/calendar/googleCal';
 import { IEvent } from 'utils/types/Event';
 import { PopupShowProps } from '../types';
 import './EventPopup.scss';
@@ -24,10 +24,26 @@ const EventPopup: React.FC<PopupShowProps> = ({ active, onClose, dData, gData })
   const eventCreate = usePopup();
   const [month, setMonth] = useState<dayjs.Dayjs>(dayjs);
   const [events, setEvents] = useState<any[]>([]);
+  const [googleData, setGoogleData] = useState<any[]>([]);
+  const [finalEvents, setFinalEvents] = useState<any>([]);
+  // console.log('calendar gdata', gData);
+  // console.log('calendar ddata', dData);
 
   const [fetchEvents] = useRequest(async () => {
     setEvents(dData || []);
   });
+
+  const setGdata = () => {
+    const meetingsFlat: any[] = [];
+    gData?.map((item) => {
+      item.meetings.map((meeting: any) => {
+        // console.log('calendar popup', meeting.popup);
+        meetingsFlat.push(meeting.popup);
+      });
+    });
+    console.log('calendar popup', meetingsFlat);
+    setGoogleData(meetingsFlat);
+  };
 
   const isCurrentMonth = month.isSame(dayjs(), 'M');
 
@@ -43,7 +59,15 @@ const EventPopup: React.FC<PopupShowProps> = ({ active, onClose, dData, gData })
 
   useEffect(() => {
     fetchEvents();
-  }, [dData]);
+    setGdata();
+  }, [dData, gData]);
+
+  useEffect(() => {
+    // const collatedEvents = [...events];
+    const collatedEvents = [...events, ...googleData];
+    setFinalEvents(collatedEvents);
+    console.log('calendar final', finalEvents);
+  }, [googleData, events]);
 
   return (
     <PopupBox className="events-popup" active={active} onClose={onClose}>
@@ -68,12 +92,12 @@ const EventPopup: React.FC<PopupShowProps> = ({ active, onClose, dData, gData })
         {/* Body */}
         <div className="events-popup__body">
           <div className="events-popup__body-left">
-            <EventSchedule events={events} month={month} />
+            <EventSchedule events={finalEvents} month={month} />
           </div>
           <div className="events-popup__body-right">
             <h3 className="events-popup__body-title">Upcoming Events</h3>
             {events.length > 0 && (
-              <EventList className="events-popup__events" events={events} />
+              <EventList className="events-popup__events" events={finalEvents} />
             )}
           </div>
         </div>

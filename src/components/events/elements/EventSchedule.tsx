@@ -7,7 +7,7 @@ import { IEvent } from 'utils/types/Event';
 import styles from '../styles/EventSchedule.module.scss';
 
 interface EventScheduleProps {
-  events: DiscordEvent[];
+  events: any[];
   month: Dayjs;
 }
 

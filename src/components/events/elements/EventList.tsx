@@ -11,7 +11,7 @@ import EventItem from './EventItem';
 import styles from '../styles/EventList.module.scss';
 
 interface EventListProps {
-  events: DiscordEvent[];
+  events: any[];
   className?: string;
 }
 

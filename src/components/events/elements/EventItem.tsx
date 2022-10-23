@@ -8,7 +8,7 @@ import { IEvent } from 'utils/types/Event';
 import styles from '../styles/EventItem.module.scss';
 
 interface EventItemProps {
-  item: DiscordEvent;
+  item: any;
   showDetailEvent: () => void;
 }
 
@@ -41,7 +41,7 @@ const EventItem: React.FC<EventItemProps> = ({ item, showDetailEvent }) => {
                   className="event-info__link"
                   rel="noreferrer"
                 >
-                  {item?.entity_metadata?.location?.slice(8, 14) || ''}
+                  {item?.entity_metadata?.location?.slice(8, 14) || item?.link?.slice(8, 14) || ''}
                 </a>
               </p>
             </div>
