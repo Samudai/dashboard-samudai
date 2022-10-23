@@ -26,3 +26,9 @@ export function getGradient(arrColors: ChartGradientType[]) {
     return gradient;
   }
 }
+
+export function filterData<T extends { date: string }>(data: T[]) {
+  return data.filter(({ date }) => {
+    return !dayjs(date).isBefore(dayjs().subtract(1, 'd'));
+  })
+}
