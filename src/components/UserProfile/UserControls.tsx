@@ -17,6 +17,7 @@ import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import ClaimSubdomain from './ClaimSubdomain';
 import styles from './styles/UserControls.module.scss';
+import mixpanel from 'utils/mixpanel/mixpanelInit';
 
 interface UserInfoProps {
   call?: boolean;
@@ -46,6 +47,12 @@ const UserControls: React.FC<UserInfoProps> = memo(({ call, feed }) => {
         status: 'pending' as const,
       };
       const res = await createConnection({ connection: payload });
+      mixpanel.track('member_connection_request', {
+        sender_id: memberId,
+        receiver_id: memberIdOnProfile,
+        status: 'pending',
+        timestamp: new Date().toUTCString(),
+      })
       setConnect(true);
       console.log(res);
     } catch (err: any) {

@@ -22,6 +22,7 @@ import ParticipantsAdd from './ParticipantsAdd';
 import styles from './styles/DiscussionsCreate.module.scss';
 import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 import { RequestType } from 'utils/activity/sendActivityUpdate';
+import mixpanel from 'utils/mixpanel/mixpanelInit';
 
 
 interface DiscussionsCreateProps {
@@ -71,6 +72,16 @@ const DiscussionsCreate: React.FC<DiscussionsCreateProps> = ({
       })
         .unwrap()
         .then((res) => {
+          console.log(res)
+          mixpanel.track("create_discussion", {
+            discussion_id: res.data.id,
+            dao_id: activeDao,
+            topic: topic,
+            created_by: member_id,
+            category: associated,
+            closedStatus: false,
+            timestamp: new Date().toUTCString(),
+          })
           fetchDiscussions();
           updateActivity({
             actionObj: {
