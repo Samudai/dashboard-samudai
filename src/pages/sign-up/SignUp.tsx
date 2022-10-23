@@ -23,6 +23,7 @@ const initialState: SignUpState = {
   biography: '',
   skills: [],
   twitter: '',
+  fiverr: '',
   behance: '',
   dribbble: '',
   mirror: '',

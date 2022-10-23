@@ -21,9 +21,6 @@ interface ReviewPopupProps {
   total: number;
 }
 
-const MAX_ELEMENTS_PER_PAGE = 4;
-const COUNT_SHOW_PAGES = 4;
-
 const ReviewPopup: React.FC<ReviewPopupProps> = ({
   reviews,
   fetchData,
@@ -32,6 +29,11 @@ const ReviewPopup: React.FC<ReviewPopupProps> = ({
   total,
 }) => {
   const [page, setPage] = useState(0);
+  const MAX_ELEMENTS_PER_PAGE = 10;
+  const [COUNT_SHOW_PAGES, SET_COUNT_SHOW_PAGES] = useState(
+    Math.ceil(reviews.length / MAX_ELEMENTS_PER_PAGE)
+  );
+
   const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
 
   const handleNavPage = (next: number) => {

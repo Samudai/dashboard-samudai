@@ -1,6 +1,3 @@
-
-
-
 .connect-wallet__subtitle {
   margin-top: 34px;
   font: 500 16px/1.25 $lato;
@@ -25,16 +22,6 @@
 
   .connect-list-item__btn {
     display: block;
-  }
-
-  .connect-list-item__title {
-    transition: color $app-transition;
-  }
-
-  &:hover {
-    .connect-list-item__title {
-      color: $clr-orange;
-    }
   }
 }
 .connect-wallet__controls {

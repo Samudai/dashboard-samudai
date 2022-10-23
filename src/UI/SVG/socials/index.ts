@@ -7,3 +7,4 @@ export { default as Behance } from "./Behance";
 export { default as Dribbble } from "./Dribbble";
 export { default as Mirror } from "./Mirror";
 export { default as Snapchat } from "./Snapchat";
+export { default as Fiverr } from './Fiverr';

@@ -15,6 +15,7 @@ export interface SignUpState {
   twitter: string;
   behance: string;
   dribbble: string;
+  fiverr: string;
   mirror: string;
   department: string[];
 }

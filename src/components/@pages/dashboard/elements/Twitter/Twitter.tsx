@@ -29,8 +29,7 @@ const Twitter: React.FC = () => {
   // const { data: tweetData } = useGetTweetQuery(activeDAO);
   const [data, setData] = useState<any[]>([]);
   const [fetchData, loading] = useRequest(async function () {
-    const res = await getTweet(daoid!);
-    console.log('fetchData', res.data);
+    const res = await getTweet(daoid!).unwrap();
     setData(res?.data?.data || []);
   });
 
@@ -64,7 +63,7 @@ const Twitter: React.FC = () => {
         >
           {data.length > 0 ? (
             <ul className={styles.list}>
-              {data.length > 0 && data?.map(BlockTwitterItem)}
+              {data.length > 0 && data?.slice(0, 2).map(BlockTwitterItem)}
             </ul>
           ) : (
             <div className={styles.preview}>

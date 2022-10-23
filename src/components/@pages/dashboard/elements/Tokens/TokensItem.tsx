@@ -1,5 +1,7 @@
 import clsx from 'clsx';
 import { ethers } from 'ethers';
+import { cutText } from 'utils/format';
+import { numFormatter } from 'utils/utils';
 
 const TokensItem: React.FC<any> = ({
   price,
@@ -16,20 +18,25 @@ const TokensItem: React.FC<any> = ({
   return (
     <li className={clsx('tokens-item', className, { active })} key={tokenAddress}>
       <div className="tokens-item__col tokens-item__col_price">
-        <span>{!title ? token?.symbol || 'ETH' : 'Token'}</span>
-      </div>
-      <div className="tokens-item__col tokens-item__col_amount">
         <span>
-          {!title ? !!fiatBalance && `$${fiatBalance.toLocaleString('en-US')}` : 'Value'}
+          {!title ? (token?.symbol && cutText(token?.symbol, 5)) || 'ETH' : 'Token'}
         </span>
       </div>
-      <div className="tokens-item__col tokens-item__col_total">
+      <div
+        className="tokens-item__col tokens-item__col_amount"
+        style={{ textAlign: 'left' }}
+      >
         <span>
+          {!title ? !!fiatBalance && `$${numFormatter(Number(fiatBalance))}` : 'Value'}
+        </span>
+      </div>
+      <div
+        className="tokens-item__col tokens-item__col_total"
+        style={{ textAlign: 'left' }}
+      >
+        <span style={{ marginLeft: '13px' }}>
           {!title
-            ? ethers.utils
-                .formatEther(balance || 0)
-                .toString()
-                .slice(0, 4) || ''
+            ? Number(ethers.utils.formatEther(balance || 0).toString()).toFixed(2) || ''
             : 'Balance'}
         </span>
       </div>

@@ -42,7 +42,9 @@ export const selectWeb3ModalProvider = (state: RootState) =>
 export const selectDaoid = (state: RootState) => state.commonReducer.daoid;
 export const selectMember = (state: RootState) => state.commonReducer.member;
 export const selectMemberData = (state: RootState) => state.commonReducer.member?.data;
-export const selectMemberConnections = (state: RootState) => state.commonReducer.member?.connections;
+export const selectMemberConnections = (state: RootState) =>
+  state.commonReducer.member?.connections;
+export const selectGnosis = (state: RootState) => state.commonReducer.gnosis;
 
 export const {
   changeActiveDao,
@@ -72,6 +74,7 @@ export const {
   changeWeb3ModalProvider,
   changeDaoId,
   setMemberData,
+  changeGnosis,
 } = commonSlice.actions;
 
 export default commonSlice.reducer;

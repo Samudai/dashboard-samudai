@@ -16,6 +16,7 @@ export interface CommonSliceState {
   gcal: boolean;
   notion: boolean;
   snapshot: boolean;
+  gnosis: boolean;
   dropdown: any;
   notionProject: {
     department: string;
@@ -31,7 +32,7 @@ export interface CommonSliceState {
   member: {
     data: any | null;
     connections: {
-      connections: Connection[]
+      connections: Connection[];
       total: number;
     };
   } | null;
@@ -56,6 +57,7 @@ export const initialState: CommonSliceState = {
   gcal: false,
   notion: false,
   snapshot: false,
+  gnosis: false,
   dropdown: [],
   notionProject: {
     department: '',

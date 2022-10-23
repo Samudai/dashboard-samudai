@@ -36,7 +36,7 @@ export const doneData: ProgressBarData = {
       align: 'center',
       baseline: 'middle',
       font: '400 14px Lato',
-      maxWidth: 53,
+      maxWidth: 100,
     },
   },
 };

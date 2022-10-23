@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import React from 'react';
+import { useParams } from 'react-router-dom';
 import AddReviewPopup from './popups/AddReviewPopup';
 import ReviewPopup from './popups/ReviewPopUp';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
@@ -12,8 +13,10 @@ import { useTypedSelector } from 'hooks/useStore';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
+import Button from 'ui/@buttons/Button/Button';
 import Rating from 'ui/Rating/Rating';
 import FavoriteIcon from 'ui/SVG/FavoriteIcon';
+import PlusIcon from 'ui/SVG/PlusIcon';
 import ReviewPreview from './ReviewPreview';
 import ReviewsItem from './ReviewsItem';
 import ReviewsSkeleton from './ReviewsSkeleton';
@@ -28,6 +31,7 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
   const [data, setData] = useState<any[]>([]);
   const reviewPopupState = usePopup();
   const reviewAdd = usePopup();
+  const { daoid } = useParams();
 
   const activeDAO = useTypedSelector(selectActiveDao);
   const [loading, setLoading] = useState(false);
@@ -37,30 +41,40 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
 
   const fetchData = () => {
     setLoading(true);
-    getReview(activeDAO)
+    getReview(daoid!)
       .unwrap()
       .then((res) => {
         console.log(res.data);
-        setData(res?.data?.reviews || []);
+        setData(res?.data || []);
         setLoading(false);
         console.log(res);
         let totalRatings = 0;
-        res?.data?.reviews?.forEach((item: any) => {
+        res?.data?.forEach((item: any) => {
           totalRatings += Number(item.rating);
         });
         setTotalRatings(totalRatings);
+      })
+      .catch((err) => {
+        setLoading(false);
       });
   };
 
   useEffect(() => {
     fetchData();
-  }, [activeDAO]);
+  }, [activeDAO, daoid]);
 
   return (
     <Block className={clsx(styles.root, className)}>
       {data.length > 0 && (
         <Block.Header className={styles.header}>
           <Block.Title>Reviews</Block.Title>
+          {data.length > 0 && (
+            <div style={{ marginLeft: '38%' }}>
+              <Button onClick={reviewAdd.open}>
+                <PlusIcon /> Post
+              </Button>
+            </div>
+          )}
           <Block.Link onClick={reviewPopupState.open} />
         </Block.Header>
       )}
@@ -68,12 +82,6 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
         <Skeleton loading={loading} skeleton={<ReviewsSkeleton />}>
           {data.length > 0 ? (
             <div className={styles.main}>
-              <div style={{ display: 'flex', justifyContent: 'center' }}>
-                <button className={styles.reviewsPreviewBtn} onClick={reviewAdd.open}>
-                  <FavoriteIcon />
-                  <span>Post a Review</span>
-                </button>
-              </div>
               <h4 className={styles.suptitle}>Overall rating</h4>
               <div className={styles.info}>
                 <span className={styles.infoAverage}>

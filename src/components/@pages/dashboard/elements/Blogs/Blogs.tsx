@@ -43,7 +43,7 @@ const Blogs: React.FC = (props = {}) => {
 
   useEffect(() => {
     fetchData();
-  }, [daoid]);
+  }, [daoid, activeDAO]);
 
   return (
     <Block {...props} className="blogs">
@@ -59,7 +59,7 @@ const Blogs: React.FC = (props = {}) => {
             loading={loading}
             skeleton={<BlogsSkeleton />}
           >
-            {data.map((item) => (
+            {data?.slice(0, 3).map((item) => (
               <BlogsItem key={item.id} item={item} />
             ))}
           </Skeleton>

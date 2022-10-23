@@ -20,8 +20,8 @@ const MainLayout: React.FC<MainLayoutProps> = ({ sidebar, component: Component }
   const { extendedSidebarActive } = useTypedSelector(selectApp);
   const dispatch = useTypedDispatch();
 
-  const onToggle = () => {
-    dispatch(toggleExtendedSidebar());
+  const onToggle = (action: boolean) => {
+    dispatch(toggleExtendedSidebar(action));
   };
 
   useEffect(() => {

@@ -6,6 +6,7 @@ import useRequest from 'hooks/useRequest';
 import Block from 'components/Block/Block';
 import ProgressBar from 'components/ProgressBar/ProgressBar';
 import Skeleton from 'components/Skeleton/Skeleton';
+import { toast } from 'utils/toast';
 import MonthlyPlanSkeleton from './MonthlyPlanSkeleton';
 import '../../styles/MonthlyPlan.scss';
 
@@ -17,25 +18,27 @@ const MonthlyPlan: React.FC = () => {
 
   useEffect(() => {
     const fn = async () => {
-      await getProgress(daoid!)
-        .unwrap()
-        .then((res) => {
-          console.log('monthly', res);
-          let count = 0;
-          let completed = 0;
-          res.data.projects.map((item: any) => {
-            count += item.task_count;
-            completed += item.completed_task_count;
-          });
-          setTotal(count);
-          targetData.value = count;
-          targetData.duration = count;
-          console.log('monthly', targetData);
-          setComplete(completed);
-          doneData.value = completed;
-          doneData.duration = count;
-          console.log('monthly', doneData);
+      try {
+        const res = await getProgress(daoid!).unwrap();
+
+        console.log('monthly', res);
+        let count = 0;
+        let completed = 0;
+        res.data.projects.map((item: any) => {
+          count += item.task_count;
+          completed += item.completed_task_count;
         });
+        setTotal(count);
+        targetData.value = count;
+        targetData.duration = count;
+        console.log('monthly', targetData);
+        setComplete(completed);
+        doneData.value = completed;
+        doneData.duration = count;
+        console.log('monthly', doneData);
+      } catch (err) {
+        toast('Failure', 5000, 'Work Plan fetching failed', '');
+      }
     };
     fn();
   }, []);
