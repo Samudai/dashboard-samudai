@@ -9,6 +9,7 @@ import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Loader from 'components/Loader/Loader';
 import Sidebar from 'components/Sidebar/Sidebar';
 import styles from './main-layout.module.scss';
+import SidebarGroup from 'components/Sidebar';
 
 interface MainLayoutProps {
   component: IRoute['component'];
@@ -31,21 +32,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ sidebar, component: Component }
 
   return (
     <div className={clsx(styles.root, sidebar && styles.rootSidebar)}>
-      {sidebar && (
-        <React.Fragment>
-          <div
-            className={clsx(
-              styles.sidebarExtended,
-              extendedSidebarActive && styles.sidebarActive
-            )}
-          >
-            <Sidebar onToggle={onToggle} />
-          </div>
-          <div className={styles.sidebar}>
-            <Sidebar onToggle={onToggle} mini />
-          </div>
-        </React.Fragment>
-      )}
+      {sidebar && <SidebarGroup />}
       <div className={styles.content} id="app-content">
         <Suspense fallback={<Loader />}>
           <Component />

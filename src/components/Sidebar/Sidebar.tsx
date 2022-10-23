@@ -17,16 +17,17 @@ import {
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import Logout from 'ui/SVG/Logout';
+import Magnifier from 'ui/SVG/Magnifier';
 import { getMemberId } from 'utils/utils';
 import './styles/Sidebar.scss';
 
 interface SidebarProps {
   mini?: boolean;
   className?: string;
-  onToggle?: (action: boolean) => void;
+  onFocus?: (focus: boolean) => void;
 }
 
-const Sidebar: React.FC<SidebarProps> = ({ mini, className, onToggle }) => {
+const Sidebar: React.FC<SidebarProps> = ({ mini, className, onFocus }) => {
   const [fetchUserProfile] = useGetMemberByIdMutation();
   const dispatch = useTypedDispatch();
   const memberId = getMemberId();
@@ -58,11 +59,7 @@ const Sidebar: React.FC<SidebarProps> = ({ mini, className, onToggle }) => {
   }, []);
 
   return sidebarActive ? (
-    <aside
-      className={clsx('sidebar', className, { mini })}
-      onMouseEnter={(e) => onToggle && onToggle(true)}
-      onMouseLeave={(e) => onToggle && onToggle(false)}
-    >
+    <aside className={clsx('sidebar', className, { mini })}>
       <header className="sidebar__header">
         <img
           src={require('images/logo.png')}
@@ -70,18 +67,21 @@ const Sidebar: React.FC<SidebarProps> = ({ mini, className, onToggle }) => {
           style={{ cursor: 'pointer' }}
           onClick={() => navigate(`/${daoid}/dashboard/1`)}
         />
-        {/* <button className="sidebar__toggle" onClick={(e) => onToggle && onToggle(true)}>
-          <ArrowLeftIcon />
-        </button> */}
       </header>
       <div className="sidebar__search">
-        <SidebarSearch
-          active={!!mini}
-          placeholder="Keyword"
-          name="search"
-          value={searchValue}
-          onChange={onChangeSearchValue}
-        />
+        <div className="sidebar-search">
+          <Magnifier className="sidebar-search__magnifier" />
+          <input
+            type="text"
+            className="sidebar-search__input"
+            placeholder="Keyword"
+            name="search"
+            value={searchValue}
+            onChange={onChangeSearchValue}
+            onFocus={() => onFocus?.(true)}
+            onBlur={() => onFocus?.(false)}
+          />
+        </div>
       </div>
       <div className="sidebar__dao">
         <SidebarDao />
