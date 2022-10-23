@@ -99,7 +99,7 @@ export const gcalDataArrange = (data: any) => {
           item.meetings.push({
             title: val.summary,
             date: dayjs(val.start.dateTime),
-            time: `${dayjs(val.start.dateTime).format('HH:mm')}}`,
+            time: `${dayjs(val.start.dateTime).format('HH:mm')}`,
             popup: {
               name: textLengthFormatter(val.summary, 15),
               scheduled_start_timestamp: dayjs(val.start.dateTime),
