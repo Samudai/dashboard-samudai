@@ -12,11 +12,11 @@ export const sendDaoAnalytics = async (
   type?: string,
   extras?: any
 ) => {
-  const url = `${process.env.REACT_APP_GATEWAY}api/dao/analytics/send`;
+  const url = `${process.env.REACT_APP_GATEWAY}api/dao/analytics/dao/add`;
 
   const res = await axios.post(
     url,
-    { analytics: { data } },
+    { analytics: { ...data } },
     {
       headers: {
         Authorization: `Bearer ${localStorage.getItem('jwt')}`,

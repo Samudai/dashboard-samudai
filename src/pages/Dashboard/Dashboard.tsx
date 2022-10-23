@@ -67,7 +67,7 @@ const Dao = () => {
           });
           sendDaoAnalytics({
             dao_id: daoid,
-            member_id: getMemberId(),
+            member_id: getMemberId() || '',
           });
         })
         .catch((err) => {
