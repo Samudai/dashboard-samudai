@@ -42,6 +42,7 @@ const ExpectedEvents: React.FC = () => {
 
   useEffect(() => {
     fetchData();
+    fetchGData();
   }, [daoid]);
 
   return (

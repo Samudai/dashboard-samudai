@@ -10,6 +10,8 @@ import Button from 'ui/@buttons/Button/Button';
 import MarkIcon from 'ui/SVG/MarkIcon';
 import { toast } from 'utils/toast';
 import './styles/ClaimSubdomain.scss';
+import mixpanel from 'utils/mixpanel/mixpanelInit';
+import { getMemberId } from 'utils/utils';
 
 interface IProps {
   onClose: () => void;
@@ -23,8 +25,14 @@ const ClaimSubdomain: React.FC<IProps> = ({ onClose }) => {
       setLoad(true);
       const sdk = new Subdomain(provider!);
       const res = await sdk.claimSubdomain(userName);
+
       setLoad(false);
       if (res === true) {
+        mixpanel.track('subdomain_claimed', { 
+          member_id: getMemberId(),
+          timestamp: new Date().toUTCString(),
+          subdomain: `${userName}.samudai.xyz`
+        })
         toast('Success', 50000, 'Successfully Claimed', '')();
         onClose();
       } else {

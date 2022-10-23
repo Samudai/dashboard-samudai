@@ -114,9 +114,11 @@ const ConnectWalletComp: React.FC = () => {
             console.log('member does not exist', res?.data?.member?.member_id);
             connectSocket(res?.data?.member?.member_id);
 
-            // mixpanel.register({
-            //   member_id: res?.data?.member?.member_id,
-            // });
+            mixpanel.register({
+              member_id: res?.data?.member?.member_id,
+              dao_id: activeDAO !== '' ? activeDAO :  null,
+              timestamp: new Date().toUTCString(),
+            });
             // store.dispatch({ type: 'socket/connect' });
 
             return res;
