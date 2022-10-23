@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import clsx from 'clsx';
 import { mockup_blogs } from 'root/mockup/blogs';
 import { selectAccess } from 'store/features/common/slice';
 import { blogData } from 'store/services/Dashboard/model';
@@ -38,7 +39,7 @@ const BlogsPopup: React.FC<BlogsPopupProps> = ({ blogs, fetchData, onClose1 }) =
           </Button>
         )}
       </div>
-      <ul className={styles.blogs}>
+      <ul className={clsx(styles.blogs, 'orange-scrollbar')}>
         {blogs.map((blog) => (
           <BlogsPopupItem blog={blog} key={blog.id} />
         ))}

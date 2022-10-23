@@ -1,38 +1,67 @@
-import { useEffect } from 'react';
-import MonthlyPlanSkeleton from './MonthlyPlanSkeleton';
+import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import { doneData, targetData } from './utils/data';
+import { useLazyGetMonthlyProgressByDaoIdQuery } from 'store/services/projects/totalProjects';
 import useRequest from 'hooks/useRequest';
 import Block from 'components/Block/Block';
 import ProgressBar from 'components/ProgressBar/ProgressBar';
 import Skeleton from 'components/Skeleton/Skeleton';
+import { toast } from 'utils/toast';
+import MonthlyPlanSkeleton from './MonthlyPlanSkeleton';
 import '../../styles/MonthlyPlan.scss';
 
 const MonthlyPlan: React.FC = () => {
-  const [fetchData, loading] = useRequest(async function () {});
+  const [getProgress] = useLazyGetMonthlyProgressByDaoIdQuery();
+  const { daoid } = useParams();
+  const [total, setTotal] = useState<number>(0);
+  const [complete, setComplete] = useState<number>(0);
 
   useEffect(() => {
-    fetchData();
+    const fn = async () => {
+      try {
+        const res = await getProgress(daoid!).unwrap();
+
+        console.log('monthly', res);
+        let count = 0;
+        let completed = 0;
+        res.data.projects.map((item: any) => {
+          count += item.task_count;
+          completed += item.completed_task_count;
+        });
+        setTotal(count);
+        targetData.value = count;
+        targetData.duration = count;
+        console.log('monthly', targetData);
+        setComplete(completed);
+        doneData.value = completed;
+        doneData.duration = count;
+        console.log('monthly', doneData);
+      } catch (err) {
+        toast('Failure', 5000, 'Work Plan fetching failed', '');
+      }
+    };
+    fn();
   }, []);
 
   return (
     <Block className="mountly-plan">
       <Block.Header>
-        <Block.Title>Mountly Plan</Block.Title>
+        <Block.Title>Work Plan</Block.Title>
       </Block.Header>
       <Block.Scrollable>
         <Skeleton
           className="mountly-plan__content"
-          loading={loading}
+          loading={false}
           skeleton={<MonthlyPlanSkeleton />}
         >
           <div className="mountly-plan__info">
-            <p className="mountly-plan__status">Project finished</p>
+            <p className="mountly-plan__status">Tasks finished</p>
             <ul className="mountly-plan__values">
               <li className="mountly-plan__value orange">
-                <span>Target</span> <strong>80</strong>
+                <span>Total</span> <strong>{total}</strong>
               </li>
               <li className="mountly-plan__value green">
-                <span>Done</span> <strong>72</strong>
+                <span>Done</span> <strong>{complete}</strong>
               </li>
             </ul>
           </div>

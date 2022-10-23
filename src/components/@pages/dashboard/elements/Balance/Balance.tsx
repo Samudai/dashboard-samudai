@@ -31,7 +31,7 @@ const Balance: React.FC = (props = {}) => {
 
   const [data, setData] = useState<string>('');
   const [token, setToken] = useState<string>('');
-  const [fiatBalance, setFiatBalance] = useState<string>('');
+  const [fiatBalance, setFiatBalance] = useState<number>(0);
   const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
 
   useEffect(() => {
@@ -40,13 +40,16 @@ const Balance: React.FC = (props = {}) => {
       const gnosis = new GnosisFetch(res.data?.address!, res.data?.chain_id!);
       const bal = await gnosis.getSafeBalance();
       const balance = bal as GnosisTypes.SafeBalanceUsdResponse[];
-
+      console.log('gnosis', balance);
       if (balance[0] && balance[0].balance && balance[0].fiatBalance) {
+        let totalBal = 0;
+        balance.map((item) => (totalBal += parseFloat(item.fiatBalance)));
         setData(ethers.utils.formatEther(balance[0].balance).toString().slice(0, 6));
         setToken(balance[0]?.token?.symbol || 'ETH');
-        setFiatBalance(balance[0].fiatBalance);
+        // setFiatBalance(balance[0].fiatBalance);
+        setFiatBalance(Math.round(totalBal * 100) / 100);
       }
-      console.log('bal:');
+      console.log('bal:', bal);
     };
     fun();
   }, [daoid]);
@@ -66,7 +69,7 @@ const Balance: React.FC = (props = {}) => {
             <div className="total-balance__sum">
               <h2 className="total-balance__sum-token">{!!data && data}</h2>
               <h3 className="total-balance__sum-dollar">
-                ${!!fiatBalance && fiatBalance}
+                ${!!fiatBalance && fiatBalance.toLocaleString('en-US')}
               </h3>
             </div>
             <div className="total-balance__token">{token}</div>

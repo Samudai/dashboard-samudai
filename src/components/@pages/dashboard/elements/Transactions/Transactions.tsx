@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import { GnosisFetch } from '@samudai_xyz/web3-sdk';
-import { GnosisTypes } from '@samudai_xyz/web3-sdk';
-import axios from 'axios';
-import { selectActiveDao, selectProvider } from 'store/features/common/slice';
+import {
+  selectAccess,
+  selectActiveDao,
+  selectProvider,
+} from 'store/features/common/slice';
 import { useLazyGetDefaultProviderQuery } from 'store/services/Dashboard/dashboard';
 import useRequest from 'hooks/useRequest';
 import { useTypedSelector } from 'hooks/useStore';
@@ -24,6 +27,8 @@ const Transactions: React.FC = () => {
   const { daoid } = useParams();
   const activeDAO = useTypedSelector(selectActiveDao);
   const [defaultProvider] = useLazyGetDefaultProviderQuery();
+  const navigate = useNavigate();
+  const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
 
   useEffect(() => {
     const fun = async () => {
@@ -32,8 +37,8 @@ const Transactions: React.FC = () => {
         setLoading(true);
         const gnosis = new GnosisFetch(res?.data?.address!, res?.data?.chain_id!);
         const bal = await gnosis.getRecentTransactions();
-        // console.log(bal);
-        bal?.results && setData([...bal?.results?.slice(0, 5)]);
+        console.log('gnosis bal', bal);
+        bal?.results && setData([...bal?.results?.slice(0, 7)]);
         setLoading(false);
       } catch (err) {
         console.error(err);
@@ -43,9 +48,10 @@ const Transactions: React.FC = () => {
   }, [daoid]);
 
   return (
-    <Block className="transactions">
+    <Block className="transactions" style={{ padding: '27px 31px 17px 13px' }}>
       <Block.Header className="transactions__header">
         <Block.Title>Recent Transactions</Block.Title>
+        {access && <Block.Link onClick={() => navigate(`/${daoid}/payments`)} />}
       </Block.Header>
       {data.length > 0 ? (
         <Block.Scrollable>

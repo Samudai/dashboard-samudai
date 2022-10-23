@@ -3,7 +3,6 @@ import { Activity, FormResponse } from '@samudai_xyz/gateway-consumer-types';
 import store from 'store/store';
 import {
   DiscordEventsRes,
-  FormResponses,
   activityResponse,
   addReviewRequest,
   addUserReviewReq,
@@ -43,6 +42,9 @@ export const dashboardApi = createApi({
     }),
     getActivity: builder.query<activityResponse, string>({
       query: (daoId) => `/api/activity/dao/get/${daoId}`,
+    }),
+    getProjectActivity: builder.query<activityResponse, string>({
+      query: (projectId) => `/api/activity/project/get/${projectId}`,
     }),
     updateDashboard: builder.mutation<any, updateDashBoardRequest>({
       query: (body) => ({
@@ -110,7 +112,7 @@ export const dashboardApi = createApi({
     getFormbyFormId: builder.query<getFormRes, string>({
       query: (formId) => `/api/form/deal/get/${formId}`,
     }),
-    responsesByFormID: builder.query<FormResponses, string>({
+    responsesByFormID: builder.query<FormResponse, string>({
       query: (formId) => `/api/form/deal/response/getbyform/${formId}`,
     }),
     createForm: builder.mutation<any, createFormReq>({
@@ -141,6 +143,7 @@ export const {
   useGetTweetQuery,
   useLazyGetTweetQuery,
   useLazyGetActivityQuery,
+  useLazyGetProjectActivityQuery,
   useAddTweetMutation,
   useLazyGetDefaultProviderQuery,
   useAddBlogMutation,

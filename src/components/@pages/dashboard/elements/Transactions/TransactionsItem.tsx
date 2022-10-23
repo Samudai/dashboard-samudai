@@ -1,4 +1,5 @@
 import { ethers } from 'ethers';
+import LinkIcon from 'ui/SVG/LinkIcon';
 
 const TransactionsItem: React.FC<any> = ({
   transactionHash,
@@ -17,7 +18,11 @@ const TransactionsItem: React.FC<any> = ({
         <h4 className="transactions-item__name">Gnosis Safe Transaction</h4>
         <p className="transactions-item__id">
           TX{' '}
-          <span onClick={() => navigator.clipboard.writeText(transactionHash)}>
+          <span
+            onClick={() =>
+              window.open(`https://etherscan.io/tx/${transactionHash}`, '_blank')
+            }
+          >
             {!!transactionHash
               ? transactionHash.slice(0, 4) + '...' + transactionHash.slice(63)
               : ''}

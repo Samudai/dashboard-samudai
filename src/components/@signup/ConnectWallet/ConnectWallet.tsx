@@ -18,6 +18,7 @@ import { useTypedDispatch } from 'hooks/useStore';
 import { SignUpModals, SignUpState } from 'pages/sign-up/types';
 import { ceramicInit } from 'utils/ceramic/ceramic';
 import { toast } from 'utils/toast';
+import { getMemberId } from 'utils/utils';
 import { ConnectList, ControlButton, ModalTitle } from '../elements';
 import { ConnectWalletProps } from '../types';
 import './ConnectWallet.scss';
@@ -32,23 +33,24 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({
   const [login] = useLoginMutation();
   const web3modal = new Web3Modal({ cacheProvider: true });
   const navigate = useNavigate();
-  
+
   const ConnectWalletHandler = async () => {
+    localStorage.removeItem('discord bot');
     try {
       const web3Provider = await web3modal.connect();
       dispatch(changeWeb3ModalProvider({ web3ModalProvider: web3Provider }));
       const provider = new ethers.providers.Web3Provider(web3Provider);
       const signer = provider.getSigner();
       const ceramic = await ceramicInit(signer);
-      web3Provider.on('accountsChanged', async (accounts: string[]) => {
-        localStorage.clear();
-        navigate('/signup');
-        toast('Attention', 5000, 'Wallet changed, please login again', '');
-      });
-      web3Provider.on('disconnect', (error: { code: number; message: string }) => {
-        localStorage.clear();
-        navigate('/signup');
-      });
+      // web3Provider.on('accountsChanged', async (accounts: string[]) => {
+      //   localStorage.clear();
+      //   navigate('/signup');
+      //   toast('Attention', 5000, 'Wallet changed, please login again', '');
+      // });
+      // web3Provider.on('disconnect', (error: { code: number; message: string }) => {
+      //   localStorage.clear();
+      //   navigate('/signup');
+      // });
       console.log(ceramic);
       if (ceramic !== null) {
         const did = ceramic?.did?.id;
@@ -73,8 +75,12 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({
             .unwrap()
             .then((res) => {
               if (!res?.data?.isOnboarded) {
-                // navigate('/dashboard');
                 sessionStorage.setItem('new', JSON.stringify(res?.data?.member));
+
+                sessionStorage.setItem(
+                  'apps',
+                  JSON.stringify(res?.data?.onboardingIntegration || [])
+                );
                 dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
                 localStorage.setItem('jwt', `${res?.data?.jwt}`);
                 console.log('member does not exist', res?.data?.member?.member_id);
@@ -94,10 +100,10 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({
                     JSON.stringify({
                       walletAddress: accounts,
                       member_id: res?.data?.member?.member_id || 'test',
-                      account_type: 'contributor',
+                      account_type: res?.data?.member_type!,
                     })
                   );
-                  localStorage.setItem('account_type', 'contributor');
+                  localStorage.setItem('account_type', res?.data?.member_type!);
                   step === 3 && onNextModalSkip?.(SignUpModals.ConnectApps);
                   step === 4 && onNextModalSkip?.(SignUpModals.ProfileSetup);
                   step === 5 && onNextModalSkip?.(SignUpModals.ProfileSetup);
@@ -110,15 +116,19 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({
                     member_id: res?.data?.member?.member_id || 'test',
                   })
                 );
+                const isContributor = res?.data?.member_type === 'contributor';
                 dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
                 localStorage.setItem('jwt', `${res?.data?.jwt}`);
-                dispatch(changeUrl({ url: '/dashboard/1' }));
-                navigate('/dashboard/1');
-                console.log('member exists', res?.data?.member?.member_id);
+                dispatch(
+                  changeUrl({
+                    url: !isContributor ? '/dashboard/1' : `/${getMemberId()}/profile`,
+                  })
+                );
+                navigate(!isContributor ? '/dashboard/1' : `/${getMemberId()}/profile`);
               }
             })
             .catch((err) => {
-              console.error(err);
+              toast('Failure', 1000, 'Something went wrong', '');
             });
         }
       }
@@ -139,9 +149,6 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({
           title="Ethereum"
           onClick={() => {
             ConnectWalletHandler();
-            // onNextModal?.();
-
-            // navigate('/dashboard/1');
           }}
         />
         {/* <ConnectList.Item

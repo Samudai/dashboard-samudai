@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import EventCreate from '../EventCreate/EventCreate';
 import Popup from '../components/Popup/Popup';
 import PopupBox from '../components/PopupBox/PopupBox';
@@ -13,18 +14,19 @@ import { EventList, EventSchedule } from 'components/events';
 import Button from 'ui/@buttons/Button/Button';
 import NavButton from 'ui/@buttons/NavButton/NavButton';
 import PlusIcon from 'ui/SVG/PlusIcon';
+import { gcalDataArrange, gcalGetEvents } from 'utils/calendar/googleCal';
 import { IEvent } from 'utils/types/Event';
 import { PopupShowProps } from '../types';
 import './EventPopup.scss';
 
-const EventPopup: React.FC<PopupShowProps> = ({ active, onClose, data }) => {
+const EventPopup: React.FC<PopupShowProps> = ({ active, onClose, dData, gData }) => {
   const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
   const eventCreate = usePopup();
   const [month, setMonth] = useState<dayjs.Dayjs>(dayjs);
   const [events, setEvents] = useState<any[]>([]);
 
   const [fetchEvents] = useRequest(async () => {
-    setEvents(data || []);
+    setEvents(dData || []);
   });
 
   const isCurrentMonth = month.isSame(dayjs(), 'M');
@@ -41,7 +43,7 @@ const EventPopup: React.FC<PopupShowProps> = ({ active, onClose, data }) => {
 
   useEffect(() => {
     fetchEvents();
-  }, [data]);
+  }, [dData]);
 
   return (
     <PopupBox className="events-popup" active={active} onClose={onClose}>

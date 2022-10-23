@@ -25,9 +25,6 @@ const UserInfo: React.FC<UserInfoProps> = ({ data, className }) => {
         <h4 className={styles.name} data-role="ui-name">
           {data?.username}
         </h4>
-        <p className={styles.id} data-role="ui-id">
-          @{data?.member_id}
-        </p>
       </div>
     </div>
   );

@@ -1,13 +1,16 @@
-import Themes from "root/data/Themes";
-import { PayloadAction } from "@reduxjs/toolkit";
-import { AppSliceState } from "./state";
+import { PayloadAction } from '@reduxjs/toolkit';
+import Themes from 'root/data/Themes';
+import { AppSliceState } from './state';
 
 const reducers = {
-  changeTheme: (state: AppSliceState, {payload}: PayloadAction<Themes>) => {
+  changeTheme: (state: AppSliceState, { payload }: PayloadAction<Themes>) => {
     state.theme = payload;
   },
-  toggleExtendedSidebar: (state: AppSliceState, { payload }: PayloadAction<boolean | undefined>) => {
-    if(payload !== undefined) {
+  toggleExtendedSidebar: (
+    state: AppSliceState,
+    { payload }: PayloadAction<boolean | undefined>
+  ) => {
+    if (payload !== undefined) {
       state.extendedSidebarActive = payload;
     } else {
       state.extendedSidebarActive = !state.extendedSidebarActive;
@@ -15,7 +18,7 @@ const reducers = {
   },
   toggleSidebar: (state: AppSliceState, { payload }: PayloadAction<boolean>) => {
     state.sidebarActive = payload;
-  }
+  },
 };
 
 export default reducers;

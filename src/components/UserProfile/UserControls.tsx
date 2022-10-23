@@ -33,7 +33,7 @@ const UserControls: React.FC<UserInfoProps> = memo(({ call, feed }) => {
   const showConnect = memberIdOnProfile !== memberId;
   const showClaim = memberIdOnProfile === memberId;
   const connections = useTypedSelector(selectMemberConnections);
-  const connectionStatus = connections!.connections.find(
+  const connectionStatus = connections!.connections?.find(
     (connection: any) => connection.member_id === memberIdOnProfile
   );
 

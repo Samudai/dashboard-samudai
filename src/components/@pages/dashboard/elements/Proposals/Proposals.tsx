@@ -78,10 +78,10 @@ const Proposals: React.FC = () => {
         <Block.Header className="proposals__header">
           <Block.Title>Recent Proposals</Block.Title>
           <div className="proposals__header-right">
-            <Button color="orange" className="proposals__header-add">
+            {/* <Button color="orange" className="proposals__header-add">
               <PlusIcon />
               <span>Add new</span>
-            </Button>
+            </Button> */}
             <Block.Link
               className="proposals__header-link"
               onClick={proposalsPopup.open}

@@ -35,7 +35,12 @@ const Tokens: React.FC = () => {
         console.log(bal);
         const balance = bal as GnosisTypes.SafeBalanceUsdResponse[];
         if (!!bal) {
+          console.log('balance', balance);
+          balance.sort(
+            ({ fiatBalance: a }, { fiatBalance: b }) => parseFloat(b) - parseFloat(a)
+          );
           setData([{ 1: 'token', 2: 'Price', 3: 'Balance', title: true }, ...balance]);
+          console.log('useData', data);
           setLoading(false);
         }
       } catch (err) {

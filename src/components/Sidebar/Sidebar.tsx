@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { getMemberByIdResponse } from '../../store/services/userProfile/model';
+import SideBarLogout from './elements/SideBarLogout';
 import SidebarDao from './elements/SidebarDao';
 import SidebarNewProject from './elements/SidebarNewProject';
 import SidebarOverview from './elements/SidebarOverview';
@@ -15,13 +16,14 @@ import {
 } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
+import Logout from 'ui/SVG/Logout';
 import { getMemberId } from 'utils/utils';
 import './styles/Sidebar.scss';
 
 interface SidebarProps {
   mini?: boolean;
   className?: string;
-  onToggle?: (e: React.MouseEvent<HTMLButtonElement>) => void;
+  onToggle?: (action: boolean) => void;
 }
 
 const Sidebar: React.FC<SidebarProps> = ({ mini, className, onToggle }) => {
@@ -56,7 +58,11 @@ const Sidebar: React.FC<SidebarProps> = ({ mini, className, onToggle }) => {
   }, []);
 
   return sidebarActive ? (
-    <aside className={clsx('sidebar', className, { mini })}>
+    <aside
+      className={clsx('sidebar', className, { mini })}
+      onMouseEnter={(e) => onToggle && onToggle(true)}
+      onMouseLeave={(e) => onToggle && onToggle(false)}
+    >
       <header className="sidebar__header">
         <img
           src={require('images/logo.png')}
@@ -64,9 +70,9 @@ const Sidebar: React.FC<SidebarProps> = ({ mini, className, onToggle }) => {
           style={{ cursor: 'pointer' }}
           onClick={() => navigate(`/${daoid}/dashboard/1`)}
         />
-        <button className="sidebar__toggle" onClick={(e) => onToggle && onToggle(e)}>
+        {/* <button className="sidebar__toggle" onClick={(e) => onToggle && onToggle(true)}>
           <ArrowLeftIcon />
-        </button>
+        </button> */}
       </header>
       <div className="sidebar__search">
         <SidebarSearch
@@ -83,11 +89,17 @@ const Sidebar: React.FC<SidebarProps> = ({ mini, className, onToggle }) => {
       <div className="sidebar__overview">
         <SidebarOverview />
       </div>
+      {/* <div className="sidebar__theme">
+        <SidebarTheme />
+      </div>
       <div className="sidebar__newproject">
         <SidebarNewProject />
-      </div>
-      <div className="sidebar__theme">
-        <SidebarTheme />
+      </div> */}
+      <div></div>
+      <div></div>
+
+      <div className="sidebar__newproject">
+        <SideBarLogout />
       </div>
     </aside>
   ) : null;

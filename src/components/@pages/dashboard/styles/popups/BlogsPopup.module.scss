@@ -1,11 +1,9 @@
-
-
-
-.root[data-role="popup"] {
+.root[data-role='popup'] {
   max-width: 688px;
   width: 100%;
   padding: 70px 53px 45px;
 }
+
 .head {
   display: flex;
   align-items: center;
@@ -39,4 +37,6 @@
   margin-top: 36px;
   display: grid;
   grid-template-columns: 50% 50%;
+  height: 70vh;
+  overflow: hidden auto;
 }

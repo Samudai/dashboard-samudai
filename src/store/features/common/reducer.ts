@@ -58,6 +58,12 @@ const reducers = {
   ) => {
     state.snapshot = payload.snapshot;
   },
+  changeGnosis: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ gnosis: boolean }>
+  ) => {
+    state.gnosis = payload.gnosis;
+  },
   changeDropdown: (
     state: CommonSliceState,
     { payload }: PayloadAction<{ dropdown: any }>
