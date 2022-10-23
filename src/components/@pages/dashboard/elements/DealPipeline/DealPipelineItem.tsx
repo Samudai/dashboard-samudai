@@ -5,6 +5,7 @@ import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Button from 'ui/@buttons/Button/Button';
 import CalendarIcon from 'ui/SVG/CalendarIcon';
 import ClockIcon from 'ui/SVG/ClockIcon';
+import MarkIcon from 'ui/SVG/MarkIcon';
 import styles from './styles/DealPipelineItem.module.scss';
 
 interface DealPipelineItemProps {
@@ -40,6 +41,9 @@ const DealPipelineItem: React.FC<DealPipelineItemProps> = ({
       </div>
       <div className={styles.colControls}>
         <Button color="green" className={styles.viewBtn} onClick={viewPopUp.open}>
+          {/* <div className={styles.markIcon}>
+            <MarkIcon />
+          </div> */}
           <span>View</span>
         </Button>
       </div>

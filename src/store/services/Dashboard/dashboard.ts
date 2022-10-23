@@ -115,6 +115,9 @@ export const dashboardApi = createApi({
     responsesByFormID: builder.query<FormResponse, string>({
       query: (formId) => `/api/form/deal/response/getbyform/${formId}`,
     }),
+    responsesByDaoID: builder.query<any, string>({
+      query: (daoid) => `/api/form/deal/response/getbydao/${daoid}`,
+    }),
     createForm: builder.mutation<any, createFormReq>({
       query: (body) => ({
         url: `/api/form/deal/create`,
@@ -162,4 +165,5 @@ export const {
   useLazyGetFormbyFormIdQuery,
   useCreateResponseMutation,
   useLazyResponsesByFormIDQuery,
+  useLazyResponsesByDaoIDQuery,
 } = dashboardApi;

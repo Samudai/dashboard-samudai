@@ -3,8 +3,8 @@ import { CSSTransition } from 'react-transition-group';
 import { Dayjs } from 'dayjs';
 import ClockIcon from 'ui/SVG/ClockIcon';
 import VideoIcon from 'ui/SVG/VideoIcon';
+import { cutText } from 'utils/format';
 import styles from '../styles/Tooltip.module.scss';
-
 
 interface TooltipProps {
   position: { x: number; y: number };
@@ -50,9 +50,9 @@ const Tooltip: React.FC<TooltipProps> = ({ position, data, active }) => {
       mountOnEnter
     >
       <div className={styles.root} ref={ref}>
-        <div className={styles.icon}>
+        {/* <div className={styles.icon}>
           <img src="/img/icons/user-laptop.png" alt="icon" />
-        </div>
+        </div> */}
         <div className={styles.content}>
           <h3 className={styles.title}>{data.title}</h3>
           <ul className={styles.info}>
@@ -60,16 +60,28 @@ const Tooltip: React.FC<TooltipProps> = ({ position, data, active }) => {
               {data.length &&
                 data.map((item: any) => (
                   <>
-                    <VideoIcon className={styles.infoIcon} />
-                    <p className={styles.infoValue}>{item.title}</p>
+                    <div
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        marginBottom: '5px',
+                      }}
+                    >
+                      <div style={{ display: 'flex' }}>
+                        <VideoIcon className={styles.infoIcon} />
+                        <p style={{ color: '#a0a0a0e0' }} className={styles.infoValue}>
+                          {cutText(item.title, 32)}
+                        </p>
+                      </div>
+                      <div style={{ display: 'flex' }}>
+                        <ClockIcon className={styles.infoIcon} />
+                        <p className={styles.infoValue}>
+                          <p style={{ color: '#fdc087' }}>{item.time}</p>
+                        </p>
+                      </div>
+                    </div>
                   </>
                 ))}
-            </li>
-            <li className={styles.infoItem}>
-              <ClockIcon className={styles.infoIcon} />
-              <p className={styles.infoValue}>
-                <strong>{data.time}</strong> am
-              </p>
             </li>
           </ul>
         </div>

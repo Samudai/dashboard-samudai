@@ -97,9 +97,7 @@ export const gcalDataArrange = (data: any) => {
           item.meetings.push({
             title: val.summary,
             date: dayjs(val.start.dateTime),
-            time: `${dayjs(val.start.dateTime).get('hour')}:${dayjs(
-              val.start.dateTime
-            ).get('minute')}`,
+            time: `${dayjs(val.start.dateTime).format('HH:mm')}`,
           });
         }
       });

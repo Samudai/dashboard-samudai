@@ -13,8 +13,10 @@ import { useTypedSelector } from 'hooks/useStore';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
+import Button from 'ui/@buttons/Button/Button';
 import Rating from 'ui/Rating/Rating';
 import FavoriteIcon from 'ui/SVG/FavoriteIcon';
+import PlusIcon from 'ui/SVG/PlusIcon';
 import ReviewPreview from './ReviewPreview';
 import ReviewsItem from './ReviewsItem';
 import ReviewsSkeleton from './ReviewsSkeleton';
@@ -66,6 +68,13 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
       {data.length > 0 && (
         <Block.Header className={styles.header}>
           <Block.Title>Reviews</Block.Title>
+          {data.length > 0 && (
+            <div style={{ marginLeft: '38%' }}>
+              <Button onClick={reviewAdd.open}>
+                <PlusIcon /> Post
+              </Button>
+            </div>
+          )}
           <Block.Link onClick={reviewPopupState.open} />
         </Block.Header>
       )}
@@ -73,12 +82,6 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
         <Skeleton loading={loading} skeleton={<ReviewsSkeleton />}>
           {data.length > 0 ? (
             <div className={styles.main}>
-              <div style={{ display: 'flex', justifyContent: 'center' }}>
-                <button className={styles.reviewsPreviewBtn} onClick={reviewAdd.open}>
-                  <FavoriteIcon />
-                  <span>Post a Review</span>
-                </button>
-              </div>
               <h4 className={styles.suptitle}>Overall rating</h4>
               <div className={styles.info}>
                 <span className={styles.infoAverage}>

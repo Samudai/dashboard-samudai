@@ -65,7 +65,7 @@ const ViewForm: React.FC<ViewFormProps> = ({
         {/* <Button color="green" className={styles.controlsBtn}>
           <span>Save</span>
         </Button> */}
-        <Button color="orange" className={styles.controlsBtn} onClick={() => {}}>
+        <Button color="orange" className={styles.controlsBtn} onClick={onClose}>
           <span>Close</span>
         </Button>
       </footer>
