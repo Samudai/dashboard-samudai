@@ -22,6 +22,7 @@ import { getMemberId } from 'utils/utils';
 import { ConnectList, ControlButton, ModalTitle } from '../elements';
 import { ConnectWalletProps } from '../types';
 import './ConnectWallet.scss';
+import mixpanel from "utils/mixpanel/mixpanelInit";
 
 const ConnectWallet: React.FC<ConnectWalletProps> = ({
   onNextModal,
@@ -51,7 +52,7 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({
       //   localStorage.clear();
       //   navigate('/signup');
       // });
-      console.log(ceramic);
+      //console.log(ceramic);
       if (ceramic !== null) {
         const did = ceramic?.did?.id;
         const accounts = await signer.getAddress();
@@ -126,6 +127,15 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({
                 );
                 navigate(!isContributor ? '/dashboard/1' : `/${getMemberId()}/profile`);
               }
+
+              // mixpanel.track('Login', {
+              //   'Wallet Address': accounts,
+              //   member_id: res?.data?.member?.member_id || 'test',
+              // })
+              console.log('triggering connect wallet event');
+              mixpanel.time_event('signup');
+              mixpanel.time_event('connect_wallet');
+              console.log('triggered connect wallet event');
             })
             .catch((err) => {
               toast('Failure', 1000, 'Something went wrong', '');

@@ -28,6 +28,7 @@ import { getMemberId } from 'utils/utils';
 import { ConnectList, ControlButton, ModalTitle } from '../elements';
 import { ConnectAppsProps } from '../types';
 import './ConnectApps.scss';
+import mixpanel from "utils/mixpanel/mixpanelInit";
 
 require('dotenv').config();
 
@@ -207,6 +208,12 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
           title="Discord"
           icon={<Discord />}
           onClick={() => {
+            mixpanel.track('connect_discord', {
+              step: 'connect_apps',
+              member_id: getMemberId(),
+              type_of_member: localStorage.account_type,
+              timestamp: new Date().toUTCString(),
+            });
             const host = encodeURIComponent(window.location.origin + '/discord');
             window.open(discordOAuth(host));
           }}
@@ -235,6 +242,12 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
             title="Google Calendar"
             icon="/img/socials/google-calendar.svg"
             onClick={() => {
+              mixpanel.track('connect_google_calendar', {
+                step: 'connect_apps',
+                member_id: getMemberId(),
+                type_of_member: localStorage.account_type,
+                timestamp: new Date().toUTCString(),
+               })
               id !== 'admin'
                 ? window.open(gcaluser(), '_blank')
                 : window.open(gcaldao(), '_blank');
@@ -245,6 +258,11 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
             title="Github"
             icon={<Github />}
             onClick={() => {
+              mixpanel.track('connect_github', {
+                step: 'connect_apps',
+                member_id: getMemberId(),
+                type_of_member: localStorage.account_type,
+              })
               const host = encodeURIComponent(window.location.origin + '/githubuser');
               window.open(gitHubContributor(host));
             }}
@@ -254,6 +272,12 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
             title="Notion"
             icon={<Notion />}
             onClick={() => {
+              mixpanel.track('connect_notion', {
+                step: 'connect_apps',
+                member_id: getMemberId(),
+                type_of_member: localStorage.account_type,
+                 timestamp: new Date().toUTCString(),
+              })
               const host = encodeURIComponent(window.location.origin + '/notion');
               window.open(notionAuth(host));
             }}
@@ -266,6 +290,12 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
                   title="Gnosis"
                   icon={<Notion />}
                   onClick={() => {
+                    mixpanel.track('connect_gnosis', {
+                      step: 'connect_apps',
+                      member_id: getMemberId(),
+                      type_of_member: localStorage.account_type,
+                        timestamp: new Date().toUTCString(),
+                    })
                     setGnosis(true);
                   }}
                   disabled={!disabled}
@@ -306,6 +336,12 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
                   title="SnapShot"
                   icon={<Snapshot />}
                   onClick={() => {
+                    mixpanel.track('connect_snapshot', {
+                      step: 'connect_apps',
+                      member_id: getMemberId(),
+                      type_of_member: localStorage.account_type,
+                      timestamp: new Date().toUTCString(),
+                    })
                     dispatch(changeSnapshot({ snapshot: true }));
                   }}
                   disabled={!disabled}
@@ -347,12 +383,23 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
       </ConnectList>
       {((id !== 'admin' && !!discordId) || (id !== 'admin' && next)) && (
         <div className="modal-controls connect-apps__controls">
-          <ControlButton title="Next" onClick={onNextModal} />
+          <ControlButton title="Next" onClick={() => {
+            mixpanel.track('start_as', {
+                user_type: id,
+            })
+            mixpanel.time_event('connected_apps_contributor')
+            onNextModal?.()}} />
         </div>
       )}
       {((id === 'admin' && !!discordId && !!daoId) || (id === 'admin' && next)) && (
         <div className="modal-controls connect-apps__controls">
-          <ControlButton title="Next" onClick={onNextModal} />
+          <ControlButton title="Next" onClick={() => {
+            mixpanel.track('start_as', {
+                user_type: id,
+            })
+            mixpanel.time_event('connected_apps_admin')
+            onNextModal?.()
+          }} />
         </div>
       )}
       {/* {id === 'admin' && !!discordId && !daoId && (
