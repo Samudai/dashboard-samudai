@@ -3,18 +3,18 @@ import Cells from './elements/Cells';
 import Label from './elements/Label';
 import MeetingCalendarSkeleton from './elements/MeetingCalendarSkeleton';
 import Title from './elements/Title';
+import { CalendarProjects } from './utils/types';
 import { getCurrentProjects, getCurrentWeeks } from './utils/utils';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
-import Skeleton from 'components/Skeleton/Skeleton';
 import Block from 'components/Block/Block';
+import Skeleton from 'components/Skeleton/Skeleton';
 import NavButton from 'ui/@buttons/NavButton/NavButton';
-import { CalendarProjects } from './utils/types';
-import skeletonStyles from './styles/Skeleton.module.scss';
 import './styles/MeetingCalendar.scss';
+import skeletonStyles from './styles/Skeleton.module.scss';
 
 interface MeetingCalendarProps {
-  data: CalendarProjects;
+  data: any;
   month: dayjs.ConfigType;
   loading?: boolean;
   className?: string;
@@ -26,13 +26,14 @@ const MeetingCalendar: React.FC<MeetingCalendarProps> = ({
   month,
   onChangeMonth,
   loading = false,
-  data = [],
+  data,
 }) => {
   const [currentMonth, setCurrentMonth] = useState<dayjs.Dayjs>(dayjs());
-
+  // console.log('calendar', data);
   const media = { '< 400': 'small' };
   const currentWeeks = getCurrentWeeks(currentMonth, data);
   const currentProjects = getCurrentProjects(currentMonth, data);
+  // console.log('calendar', currentProjects);
 
   const onClickPrev = () => {
     const prevMonth = currentMonth.subtract(1, 'month');
@@ -63,11 +64,7 @@ const MeetingCalendar: React.FC<MeetingCalendarProps> = ({
             ) : (
               <Label date={currentMonth} />
             )}
-            <NavButton
-              onClick={onClickNext}
-              disabled={loading}
-              variant="next"
-            />
+            <NavButton onClick={onClickNext} disabled={loading} variant="next" />
           </header>
         }
       >

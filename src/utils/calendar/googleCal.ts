@@ -57,7 +57,7 @@ export const gcalGetEvents = async (
     const result = await axios.get(
       `${process.env.REACT_APP_GATEWAY}api/plugin/gcal/get/access/${member_id}`
     );
-    console.log('calendar result', result);
+    // console.log('calendar result', result);
     if (result.data.data.access_token.refresh_token) {
       const request = await axios.post(`https://www.googleapis.com/oauth2/v4/token`, {
         client_id: process.env.REACT_APP_GOOGLE_CLIENT_ID,

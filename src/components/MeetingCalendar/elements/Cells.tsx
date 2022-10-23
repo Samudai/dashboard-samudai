@@ -8,10 +8,11 @@ import '../styles/Cells.scss';
 
 interface MeetingCalendarCellsProps {
   date: dayjs.Dayjs;
-  currentProjects: CalendarProjects;
+  currentProjects: any;
 }
 
 const Cells: React.FC<MeetingCalendarCellsProps> = ({ date, currentProjects }) => {
+  // console.log('calendar data', currentProjects);
   // const [activeTooltip, setActiveTooltip] = useState(false);
   // const [data, setData] = useState<Dayjs | null>(null);
   /* 

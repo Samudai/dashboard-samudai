@@ -25,26 +25,43 @@ const Calendar: React.FC = () => {
       new Date(new Date().setDate(new Date().getDate() + 30)).toISOString()
     );
     const obj: any = {};
-    const output: { meetings: (string | null)[]; date: string }[] = [];
-    console.log('calendar data', data);
-    data?.items?.forEach((val: { start: { dateTime: string } }) => {
+    const output: { meetings: any; date: string }[] = [];
+    // console.log('calendar data', data);
+    // // const data = []
+    // data.items.forEach((item: any) => {
+    //   console.log(item);
+    // data.push({
+    //   title: item.summary,
+    //   date: dayjs(item.start.dateTime),
+    //   time: `${dayjs(item.start.dateTime).get('hour')} : ${dayjs(
+    //     item.start.dateTime
+    //   ).get('minute')}`,
+    // });
+    // });
+    data?.items?.forEach((val: any) => {
       if (val.start.dateTime.slice(0, 10) in obj) {
+        // console.log('calendar', val);
         output.forEach((item) => {
           if (item.date === val.start.dateTime.slice(0, 10)) {
-            item.meetings.push(null);
+            item.meetings.push({
+              title: val.summary,
+              date: dayjs(val.start.dateTime),
+              time: `${dayjs(val.start.dateTime).get('hour')}:${dayjs(
+                val.start.dateTime
+              ).get('minute')}`,
+            });
           }
         });
       } else {
         obj[val.start.dateTime.slice(0, 10)] = 1;
         output.push({
-          meetings: [null],
+          meetings: [],
           date: val.start.dateTime.slice(0, 10),
         });
       }
     });
-
+    // console.log('calendar output', output);
     setData(output);
-    // console.log('calendar:', data);
   });
 
   const media = { '< 400': 'small' };
