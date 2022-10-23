@@ -112,17 +112,19 @@ const About: React.FC = () => {
                 ref={wrapperRef}
                 // className={clsx('about-dao__wrapper', { editable: isEditable })}
                 onClick={() => {
-                  showText.open();
                   return onClickInputWrapper;
                 }}
                 onKeyUp={onCancel}
               >
                 <TextArea
                   ref={ref}
-                  value={textLengthFormatter(value, 450) + ' Read More'}
+                  value={textLengthFormatter(value, 200)}
                   // onChange={onChange}
-                  onClick={() => showText.open}
+                  extraText={'Read More'}
+                  onClickPass={showText.open}
                   disabled={true}
+                  changeColor
+                  // className={color}
                 />
               </div>
             </Skeleton>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import React from 'react';
+import { useParams } from 'react-router-dom';
 import AddReviewPopup from './popups/AddReviewPopup';
 import ReviewPopup from './popups/ReviewPopUp';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
@@ -28,6 +29,7 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
   const [data, setData] = useState<any[]>([]);
   const reviewPopupState = usePopup();
   const reviewAdd = usePopup();
+  const { daoid } = useParams();
 
   const activeDAO = useTypedSelector(selectActiveDao);
   const [loading, setLoading] = useState(false);
@@ -37,7 +39,7 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
 
   const fetchData = () => {
     setLoading(true);
-    getReview(activeDAO)
+    getReview(daoid!)
       .unwrap()
       .then((res) => {
         console.log(res.data);
@@ -49,12 +51,15 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
           totalRatings += Number(item.rating);
         });
         setTotalRatings(totalRatings);
+      })
+      .catch((err) => {
+        setLoading(false);
       });
   };
 
   useEffect(() => {
     fetchData();
-  }, [activeDAO]);
+  }, [activeDAO, daoid]);
 
   return (
     <Block className={clsx(styles.root, className)}>

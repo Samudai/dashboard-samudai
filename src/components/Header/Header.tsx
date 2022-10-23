@@ -108,13 +108,6 @@ const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
               <img src={profilePicture} alt="avatar" />
             </NavLink>
           </div>
-          <div
-            className={styles.logout}
-            onClick={handleLogout}
-            style={{ height: '20px' }}
-          >
-            <Logout />
-          </div>
         </div>
       </div>
     </header>

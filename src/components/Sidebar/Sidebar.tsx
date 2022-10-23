@@ -23,7 +23,7 @@ import './styles/Sidebar.scss';
 interface SidebarProps {
   mini?: boolean;
   className?: string;
-  onToggle?: (e: React.MouseEvent<HTMLButtonElement>) => void;
+  onToggle?: (action: boolean) => void;
 }
 
 const Sidebar: React.FC<SidebarProps> = ({ mini, className, onToggle }) => {
@@ -62,7 +62,11 @@ const Sidebar: React.FC<SidebarProps> = ({ mini, className, onToggle }) => {
   }, []);
 
   return sidebarActive ? (
-    <aside className={clsx('sidebar', className, { mini })}>
+    <aside
+      className={clsx('sidebar', className, { mini })}
+      onMouseEnter={(e) => onToggle && onToggle(true)}
+      onMouseLeave={(e) => onToggle && onToggle(false)}
+    >
       <header className="sidebar__header">
         <img
           src={require('images/logo.png')}
@@ -70,9 +74,9 @@ const Sidebar: React.FC<SidebarProps> = ({ mini, className, onToggle }) => {
           style={{ cursor: 'pointer' }}
           onClick={() => navigate(`/${daoid}/dashboard/1`)}
         />
-        <button className="sidebar__toggle" onClick={(e) => onToggle && onToggle(e)}>
+        {/* <button className="sidebar__toggle" onClick={(e) => onToggle && onToggle(true)}>
           <ArrowLeftIcon />
-        </button>
+        </button> */}
       </header>
       <div className="sidebar__search">
         <SidebarSearch

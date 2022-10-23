@@ -33,7 +33,7 @@ const Transactions: React.FC = () => {
         const gnosis = new GnosisFetch(res?.data?.address!, res?.data?.chain_id!);
         const bal = await gnosis.getRecentTransactions();
         console.log('gnosis bal', bal);
-        bal?.results && setData([...bal?.results?.slice(0, 5)]);
+        bal?.results && setData([...bal?.results?.slice(0, 7)]);
         setLoading(false);
       } catch (err) {
         console.error(err);
@@ -43,7 +43,7 @@ const Transactions: React.FC = () => {
   }, [daoid]);
 
   return (
-    <Block className="transactions">
+    <Block className="transactions" style={{ padding: '27px 31px 17px 13px' }}>
       <Block.Header className="transactions__header">
         <Block.Title>Recent Transactions</Block.Title>
       </Block.Header>
