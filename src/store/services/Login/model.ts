@@ -121,7 +121,7 @@ export interface typeOfMemberReq {
 }
 
 export interface AppsSendReq {
-  member_id: string;
-  step_id: 'INTEGRATIONS';
+  memberId: string;
+  stepId: 'INTEGRATIONS';
   value: any;
 }

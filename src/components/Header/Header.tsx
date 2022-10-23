@@ -67,10 +67,7 @@ const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
   const { daoid } = useParams();
   const activeDao = useTypedSelector(selectActiveDao);
   const profilePicture = useTypedSelector(selectProfilePicture);
-  const handleLogout = () => {
-    localStorage.clear();
-    navigate('/signup');
-  };
+
   return (
     <header className={clsx(styles.root, className)}>
       <div className={`container ${styles.container}`} data-role="header-container">

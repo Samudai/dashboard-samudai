@@ -35,6 +35,7 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({
   const navigate = useNavigate();
 
   const ConnectWalletHandler = async () => {
+    localStorage.removeItem('discord bot');
     try {
       const web3Provider = await web3modal.connect();
       dispatch(changeWeb3ModalProvider({ web3ModalProvider: web3Provider }));
@@ -78,7 +79,7 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({
 
                 sessionStorage.setItem(
                   'apps',
-                  JSON.stringify(res?.data?.onboardingIntegration)
+                  JSON.stringify(res?.data?.onboardingIntegration || [])
                 );
                 dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
                 localStorage.setItem('jwt', `${res?.data?.jwt}`);

@@ -7,6 +7,7 @@ import Snapshot from '../icons/Snapshot';
 import { Gnosis } from '@samudai_xyz/web3-sdk';
 import styles from 'root/components/@popups/ProjectCreate/ProjectCreate.module.scss';
 import {
+  changeGnosis,
   changeSnapshot,
   selectProvider,
   selectSnapshot,
@@ -40,7 +41,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
   const [text, setText, trimText, cleartext] = useInput<HTMLTextAreaElement>('');
   const [gtext, setGText, trimGText, cleargtext] = useInput<HTMLTextAreaElement>('');
   const [skip, setSkip] = useState<boolean>(true);
-  const [next, setNext] = useState<boolean>(true);
+  const [next, setNext] = useState<boolean>(false);
   const [content, setContent] = useState<string>('');
   let timer: ReturnType<typeof setTimeout>;
   const [daoData] = useLazyGetLatestDaoForMemberQuery();
@@ -62,15 +63,15 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
           clearTimeout(timer);
           setDaoId(res.data);
           localStorage.setItem('daoId', res.data);
-          setBotsConnected(true);
-          setContent('Connected');
           await connectApps({
-            member_id: getMemberId(),
-            step_id: 'INTEGRATIONS',
+            memberId: getMemberId(),
+            stepId: 'INTEGRATIONS',
             value: {
-              'discord bots': true,
+              'discord bot': res.data,
             },
           }).unwrap();
+          setContent('Connected');
+          setBotsConnected(true);
           // onNextModal?.();
         } else {
           timer = setTimeout(() => {
@@ -93,8 +94,8 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
           })
           .then(async () =>
             connectApps({
-              member_id: getMemberId(),
-              step_id: 'INTEGRATIONS',
+              memberId: getMemberId(),
+              stepId: 'INTEGRATIONS',
               value: {
                 snapshot: text.trim(),
               },
@@ -114,12 +115,13 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
       const res = await gnosis.verifySafe(gtext.trim());
       if (res) {
         await connectApps({
-          member_id: getMemberId(),
-          step_id: 'INTEGRATIONS',
+          memberId: getMemberId(),
+          stepId: 'INTEGRATIONS',
           value: {
             gnosis: gtext.trim(),
           },
         }).unwrap();
+        dispatch(changeGnosis({ gnosis: true }));
         setGnosis(false);
       } else {
         toast('Failure', 5000, 'Failed to verify Gnosis Safe address', '');
@@ -139,15 +141,27 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
         const valu = i[a[0]];
         obj[a[0]] = valu;
       });
-      if (obj?.snapshot) setSnapshot(true);
-      if (obj?.gnosis) setGnosis(true);
+      if (obj?.snapshot) {
+        dispatch(changeSnapshot({ snapshot: true }));
+        setSnapshot(false);
+      }
+      if (obj?.gnosis) {
+        dispatch(changeGnosis({ gnosis: true }));
+        setGnosis(false);
+      }
       if (localStorage.account_type === 'contributor') {
-        if (obj?.discord) setNext(true);
+        if (obj?.discord) {
+          setConnected(true);
+          setNext(true);
+        }
       } else {
         setConnected(true);
         console.log(obj);
-        if (obj?.['discord bots']) setNext(true);
-        else setNext(false);
+        if (obj?.['discord bot']) {
+          setBotsConnected(true);
+          setNext(true);
+          localStorage.setItem('daoId', obj['discord bot']);
+        }
       }
     }
   }, []);
@@ -292,7 +306,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
                   title="SnapShot"
                   icon={<Snapshot />}
                   onClick={() => {
-                    setSnapshot(true);
+                    dispatch(changeSnapshot({ snapshot: true }));
                   }}
                   disabled={!disabled}
                 />

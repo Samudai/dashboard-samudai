@@ -140,6 +140,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
                       updated_by: member_id,
                     }).then(() => {
                       sessionStorage.removeItem('new');
+                      sessionStorage.removeItem('apps');
                       navigate('/dashboard/1');
                     });
                   }
@@ -165,6 +166,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
           .then((res) => {
             console.log(res);
             sessionStorage.removeItem('new');
+            sessionStorage.removeItem('apps');
             navigate(`/${getMemberId()}/profile`);
           })
           .catch((err) => {

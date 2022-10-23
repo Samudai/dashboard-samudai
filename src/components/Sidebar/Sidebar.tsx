@@ -40,10 +40,6 @@ const Sidebar: React.FC<SidebarProps> = ({ mini, className, onToggle }) => {
     target: { value },
   }: React.ChangeEvent<HTMLInputElement>) => setSearchValue(value);
 
-  const handleLogout = () => {
-    localStorage.clear();
-    navigate('/signup');
-  };
   useEffect(() => {
     const fn = async () => {
       const member = await fetchUserProfile({

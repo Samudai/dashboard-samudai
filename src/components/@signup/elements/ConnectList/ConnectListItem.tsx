@@ -27,17 +27,15 @@ const ConnectListItem: React.FC<ConnectListItemProps> = ({
 
   useEffect(() => {
     const val: any = sessionStorage.getItem('apps');
-    const vals = JSON.parse(val);
+    const vals = !!val && JSON.parse(val);
 
-    if (vals !== undefined || vals !== null || vals.length > 0) {
+    if (!!vals && vals.length > 0) {
       const obj: any = {};
       vals?.forEach((i: any) => {
         const a = Object.keys(i).map((key) => {
           return key;
         });
-
         const valu = i[a[0]];
-
         obj[a[0]] = valu;
       });
       setApps(obj);
