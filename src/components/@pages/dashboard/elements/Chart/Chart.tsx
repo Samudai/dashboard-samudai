@@ -23,6 +23,7 @@ import ChartTooltip from './ChartTooltip';
 import Line from './extensions/Line';
 import { ChartPeriodType, ChartTabType } from './types';
 import './styles/Chart.scss';
+import { filterData } from './utils/utils';
 
 ChartJS.register(
   CategoryScale,
@@ -40,7 +41,7 @@ const Chart: React.FC = () => {
   const [activePeriod, setActivePeriod] = useState<ChartPeriodType>(chartPeriod[0]);
   const [fetchData, loading] = useRequest(async function (period: number) {
     const { data } = await axios.get<any[]>('/mockup/chart.json');
-    setData(data.slice(0, period));
+    setData(filterData(data).slice(0, period));
   });
 
   const onChangeTab = (tab: ChartTabType) => {
