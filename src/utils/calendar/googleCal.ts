@@ -1,4 +1,5 @@
 import axios from 'axios';
+import dayjs from 'dayjs';
 import { randomBytes } from 'ethers/lib/utils';
 import { gapi } from 'gapi-script';
 import { changeGcal } from 'store/features/common/slice';
@@ -83,6 +84,34 @@ export const gcalGetEvents = async (
   } catch (err) {
     console.log(err);
   }
+};
+
+export const gcalDataArrange = (data: any) => {
+  const obj: any = {};
+  const output: { meetings: any; date: string }[] = [];
+  data?.items?.forEach((val: any) => {
+    if (val.start.dateTime.slice(0, 10) in obj) {
+      // console.log('calendar', val);
+      output.forEach((item) => {
+        if (item.date === val.start.dateTime.slice(0, 10)) {
+          item.meetings.push({
+            title: val.summary,
+            date: dayjs(val.start.dateTime),
+            time: `${dayjs(val.start.dateTime).get('hour')}:${dayjs(
+              val.start.dateTime
+            ).get('minute')}`,
+          });
+        }
+      });
+    } else {
+      obj[val.start.dateTime.slice(0, 10)] = 1;
+      output.push({
+        meetings: [],
+        date: val.start.dateTime.slice(0, 10),
+      });
+    }
+  });
+  return output;
 };
 
 export const gcalCreateEvent = async (

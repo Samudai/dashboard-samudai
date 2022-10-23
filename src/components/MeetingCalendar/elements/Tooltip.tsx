@@ -5,11 +5,23 @@ import ClockIcon from 'ui/SVG/ClockIcon';
 import VideoIcon from 'ui/SVG/VideoIcon';
 import styles from '../styles/Tooltip.module.scss';
 
+
 interface TooltipProps {
   position: { x: number; y: number };
   active: boolean;
   data: any;
 }
+
+/*
+data = {
+  title: val.summary,
+  date: dayjs(val.start.dateTime),
+  time: `${dayjs(val.start.dateTime).get('hour')}:${dayjs(
+    val.start.dateTime
+  ).get('minute')}`,
+}
+
+*/
 
 const Tooltip: React.FC<TooltipProps> = ({ position, data, active }) => {
   const ref = useRef<HTMLDivElement>(null);
