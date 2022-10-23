@@ -11,9 +11,15 @@ type CellItemProps = CalendarCell & {
   currentProjects: any;
   tooltipId?: string;
   isToday?: boolean;
+  scrollIntoView: (pos: () => number) => void;
 };
 
-const CellItem: FC<CellItemProps> = ({ date, currentProjects, isToday }) => {
+const CellItem: FC<CellItemProps> = ({
+  date,
+  currentProjects,
+  isToday,
+  scrollIntoView,
+}) => {
   const ref = useRef<HTMLLIElement>(null);
   const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
   const [tooltipShow, setTooltipShow] = useState(false);
@@ -63,6 +69,12 @@ const CellItem: FC<CellItemProps> = ({ date, currentProjects, isToday }) => {
   const handleMouseLeave = () => {
     setTooltipShow(false);
   };
+
+  useEffect(() => {
+    if (isToday) {
+      scrollIntoView(() => ref.current?.offsetTop || 0);
+    }
+  }, [isToday]);
 
   return (
     <li
