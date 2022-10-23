@@ -9,7 +9,7 @@ import { useTypedSelector } from 'hooks/useStore';
 import EventPopup from 'components/@popups/EventPopup/EventPopup';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
-import { gcalGetEvents } from 'utils/calendar/googleCal';
+import { gcalDataArrange, gcalGetEvents } from 'utils/calendar/googleCal';
 import ExpectedEventsItem from './ExpectedEventsItem';
 import ExpectedEventsSkeleton from './ExpectedEventsSkeleton';
 import '../../styles/ExpectedEvents.scss';
@@ -21,9 +21,21 @@ const ExpectedEvents: React.FC = () => {
   const activeDAO = useTypedSelector(selectActiveDao);
   const guildId = useTypedSelector(selectGuildId);
   const [data, setData] = useState<DiscordEvent[]>([]);
+  const [gData, setGData] = useState<any[]>([]);
   const [fetchData, loading] = useRequest(async function () {
     const response = await getDiscordEvents(guildId!).unwrap();
     setData(response?.data || []);
+  });
+
+  const [fetchGData, loading1] = useRequest(async function () {
+    const data = await gcalGetEvents(
+      daoid!,
+      new Date(new Date().setDate(new Date().getDate() - 30)).toISOString(),
+      new Date(new Date().setDate(new Date().getDate() + 30)).toISOString()
+    );
+    const output = gcalDataArrange(data);
+    // console.log('calendar output', output);
+    setGData(output);
   });
 
   const media = { '< 400': 'small' };
@@ -49,7 +61,12 @@ const ExpectedEvents: React.FC = () => {
             <ExpectedEventsItem {...item} key={item.id} />
           ))}
         </Skeleton>
-        <EventPopup active={eventPopup.active} onClose={eventPopup.close} data={data} />
+        <EventPopup
+          active={eventPopup.active}
+          onClose={eventPopup.close}
+          dData={data}
+          gData={gData}
+        />
       </Block.Scrollable>
     </Block>
   );

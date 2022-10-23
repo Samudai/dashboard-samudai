@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { sendDaoAnalytics } from '../../utils/activity/sendDaoAnalytics';
+import { getMemberId } from '../../utils/utils';
 import DaoHead from './Dao_Components/DaoHead/DaoHead';
 import DaoTabButton from './Dao_Components/DaoTabButton/DaoTabButton';
 import { createLayout, replaceWidgets } from 'data/view/utils';
@@ -62,6 +64,10 @@ const Dao = () => {
           mixpanel.track('Page Visit', {
             daoId: daoid,
             daoName: activeDaoName,
+          });
+          sendDaoAnalytics({
+            dao_id: daoid,
+            member_id: getMemberId(),
           });
         })
         .catch((err) => {

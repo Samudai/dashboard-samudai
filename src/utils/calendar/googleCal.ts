@@ -1,4 +1,5 @@
 import axios from 'axios';
+import dayjs from 'dayjs';
 import { randomBytes } from 'ethers/lib/utils';
 import { gapi } from 'gapi-script';
 import { changeGcal } from 'store/features/common/slice';
@@ -57,7 +58,7 @@ export const gcalGetEvents = async (
     const result = await axios.get(
       `${process.env.REACT_APP_GATEWAY}api/plugin/gcal/get/access/${member_id}`
     );
-    console.log('calendar result', result);
+    // console.log('calendar result', result);
     if (result.data.data.access_token.refresh_token) {
       const request = await axios.post(`https://www.googleapis.com/oauth2/v4/token`, {
         client_id: process.env.REACT_APP_GOOGLE_CLIENT_ID,
@@ -83,6 +84,34 @@ export const gcalGetEvents = async (
   } catch (err) {
     console.log(err);
   }
+};
+
+export const gcalDataArrange = (data: any) => {
+  const obj: any = {};
+  const output: { meetings: any; date: string }[] = [];
+  data?.items?.forEach((val: any) => {
+    if (val.start.dateTime.slice(0, 10) in obj) {
+      // console.log('calendar', val);
+      output.forEach((item) => {
+        if (item.date === val.start.dateTime.slice(0, 10)) {
+          item.meetings.push({
+            title: val.summary,
+            date: dayjs(val.start.dateTime),
+            time: `${dayjs(val.start.dateTime).get('hour')}:${dayjs(
+              val.start.dateTime
+            ).get('minute')}`,
+          });
+        }
+      });
+    } else {
+      obj[val.start.dateTime.slice(0, 10)] = 1;
+      output.push({
+        meetings: [],
+        date: val.start.dateTime.slice(0, 10),
+      });
+    }
+  });
+  return output;
 };
 
 export const gcalCreateEvent = async (

@@ -1,13 +1,14 @@
-import { FC, useRef, useState } from 'react';
+import { FC, useEffect, useRef, useState } from 'react';
 import { CalendarProjects } from '../utils/types';
 import { formatDateToDay, getCurrentDateProject } from '../utils/utils';
 import clsx from 'clsx';
+import dayjs from 'dayjs';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import { CalendarCell } from 'utils/calendar';
 import Tooltip from './Tooltip';
 
 type CellItemProps = CalendarCell & {
-  currentProjects: CalendarProjects;
+  currentProjects: any;
   tooltipId?: string;
   isToday?: boolean;
 };
@@ -16,7 +17,26 @@ const CellItem: FC<CellItemProps> = ({ date, currentProjects, isToday }) => {
   const ref = useRef<HTMLLIElement>(null);
   const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
   const [tooltipShow, setTooltipShow] = useState(false);
-  const currentProject = getCurrentDateProject(date, currentProjects);
+  const [data, setData] = useState([]);
+  const currentProject: any = getCurrentDateProject(date, currentProjects);
+  // console.log('calendar project', currentProject);
+
+  useEffect(() => {
+    const dataObj =
+      (currentProject &&
+        currentProject.meetings?.map((projectItem: any) => {
+          return {
+            title: projectItem.title || '',
+            description: 'meeting description',
+            date: currentProject.date,
+            time: projectItem.time || '',
+          };
+        })) ||
+      [];
+    if (dataObj.length < 1) setTooltipShow(false);
+    setData(dataObj);
+    // console.log('calendar dataObj', dataObj);
+  });
 
   const handleMouseEnter = () => {
     if (ref.current) {
@@ -55,7 +75,7 @@ const CellItem: FC<CellItemProps> = ({ date, currentProjects, isToday }) => {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
-      <Tooltip data={null} position={tooltipPos} active={tooltipShow} />
+      <Tooltip data={data} position={tooltipPos} active={tooltipShow} />
       <button className="meeting-calendar__cell-wrapper">
         <div className="meeting-calendar__cell-content">
           <span className="meeting-calendar__cell-day">{formatDateToDay(date)}</span>

@@ -8,6 +8,7 @@ import useRequest from 'hooks/useRequest';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
+import { getTime } from 'utils/utils';
 import RecentActivityItem from './ActivityItem';
 import ActivitySkeleton from './ActivitySkeleton';
 import '../../styles/Activity.scss';
@@ -22,20 +23,6 @@ const Activity: React.FC = (props = {}) => {
   //   const { data } = await axios.get<any[]>('/mockup/activity.json');
   //   setData(data);
   // });
-
-  const getTime = (timestamp: number) => {
-    const now = Date.now();
-    const diff = (now - timestamp) / 60;
-    if (diff < 60) {
-      return `${diff} minutes ago`;
-    }
-    const time = new Date(timestamp);
-    const mins = time.getMinutes();
-    const hours = time.getHours();
-    const am = hours > 12 ? 'PM' : 'AM';
-    if (diff < 24 * 60 * 60) return `${hours}:${mins} ${am}`;
-    return `${time.getDate()}/${time.getMonth()}/${time.getFullYear()}`;
-  };
 
   const removeFirstWord = (str: any) => {
     const indexOfSpace = str.indexOf(' ');
