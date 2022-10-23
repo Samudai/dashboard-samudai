@@ -1,3 +1,4 @@
+import { editProfileToggle } from 'store/features/popup/slice';
 import { selectUserData } from 'store/features/user/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Block from 'components/Block/Block';
@@ -5,7 +6,6 @@ import PenIcon from 'ui/SVG/PenIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import UserSkill from 'ui/UserSkill/UserSkill';
 import '../styles/Skills.scss';
-import { editProfileToggle } from 'store/features/popup/slice';
 
 const tools = [
   '/img/skills/illustrator.svg',
@@ -25,15 +25,15 @@ const Skills: React.FC<IProps> = ({ skills }) => {
 
   const handleEdit = () => {
     dispatch(editProfileToggle(true));
-  }
+  };
 
   return (
     <Block className="dashboard-skills">
       <Block.Header>
         <Block.Title>Skills / Tech Stack</Block.Title>
-        <button className="dashboard-skills__edit" onClick={handleEdit}>
+        {/* <button className="dashboard-skills__edit" onClick={handleEdit}>
           <PenIcon />
-        </button>
+        </button> */}
       </Block.Header>
       <Block.Scrollable className="dashboard-skills__list">
         {/* {skills?.map((skill) => (
@@ -54,7 +54,7 @@ const Skills: React.FC<IProps> = ({ skills }) => {
           </button>
         </div>
       </Block.Scrollable>
-      <Block.Scrollable className="dashboard-skills__tools">
+      {/* <Block.Scrollable className="dashboard-skills__tools">
         <ul className="dashboard-skills__tools-list">
           {tools.map((tool, id) => (
             <li className="dashboard-skills__tools-item" key={id}>
@@ -62,7 +62,7 @@ const Skills: React.FC<IProps> = ({ skills }) => {
             </li>
           ))}
         </ul>
-      </Block.Scrollable>
+      </Block.Scrollable> */}
     </Block>
   );
 };
