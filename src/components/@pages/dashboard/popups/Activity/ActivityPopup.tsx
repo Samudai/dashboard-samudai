@@ -7,6 +7,7 @@ import {
   useLazyGetActivityQuery,
   useLazyGetProjectActivityQuery,
 } from 'store/services/Dashboard/dashboard';
+import { activityResponse } from 'store/services/Dashboard/model';
 import { getProjectByMemberIdResponse } from 'store/services/projects/model';
 import { useGetProjectByMemberIdMutation } from 'store/services/userProfile/userProfile';
 import { useTypedSelector } from 'hooks/useStore';
@@ -20,7 +21,6 @@ import { ProjectHelper } from 'utils/helpers/ProjectHelper';
 import { IProject } from 'utils/types/Project';
 import ActivityLogs from './ActivityLogs';
 import styles from './styles/ActivityPopup.module.scss';
-import { activityResponse } from 'store/services/Dashboard/model';
 
 interface ActivityPopupProps {}
 
@@ -41,8 +41,8 @@ interface ActivityPopupProps {}
 // }
 
 const ActivityPopup: React.FC<ActivityPopupProps> = () => {
-  const [projects, setProjects] = useState<ProjectResponse[]>([]);
-  const [active, setActive] = useState<ProjectResponse | null>(null);
+  const [projects, setProjects] = useState<any[]>([]);
+  const [active, setActive] = useState<any | null>(null);
   const [getProjects, { data, isSuccess }] = useGetProjectByMemberIdMutation();
   const [activity, setActivity] = useState<any>();
   const [getPActivity] = useLazyGetProjectActivityQuery();
@@ -52,6 +52,7 @@ const ActivityPopup: React.FC<ActivityPopupProps> = () => {
   const localData = localStorage.getItem('signUp');
   const parsedData = !!localData && JSON.parse(localData);
   const member_id = !!parsedData && parsedData.member_id;
+
   const payload = {
     member_id: member_id,
     daos: [
@@ -65,23 +66,23 @@ const ActivityPopup: React.FC<ActivityPopupProps> = () => {
   useEffect(() => {
     (async () => {
       try {
-        // const data = await ProjectApi.getAll();
-        // setProjects(data);
-        // setActive(data[0]);
+        const data = await ProjectApi.getAll();
+        setProjects(data);
+        setActive(data[0]);
 
-        getProjects(payload)
-          .unwrap()
-          .then(async (res) => {
-            console.log('projectsData', res);
-            const data = res.data.map((item) => {
-              return item;
-            });
-            const projectActivity = await getPActivity(data[0]?.project_id!).unwrap();
-            console.log('projectActivity', projectActivity);
-            setProjects(data);
-            setActive(data![0]);
-            setActivity(projectActivity);
-          });
+        // getProjects(payload)
+        //   .unwrap()
+        //   .then(async (res) => {
+        //     console.log('projectsData', res);
+        //     const data = res.data.map((item) => {
+        //       return item;
+        //     });
+        //     const projectActivity = await getPActivity(data[0]?.project_id!).unwrap();
+        //     console.log('projectActivity', projectActivity);
+        //     setProjects(data);
+        //     setActive(data![0]);
+        //     setActivity(projectActivity);
+        //   });
       } catch (e) {
         console.log(e);
       }

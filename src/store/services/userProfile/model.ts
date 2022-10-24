@@ -38,6 +38,7 @@ export interface member {
   did: string;
   open_for_opportunity: boolean;
   captain: boolean;
+  subdomain: null | string;
   name: string;
   email: string;
   phone?: string | null;

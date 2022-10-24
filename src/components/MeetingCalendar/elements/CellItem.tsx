@@ -42,7 +42,7 @@ const CellItem: FC<CellItemProps> = ({
     if (dataObj.length < 1) setTooltipShow(false);
     setData(dataObj);
     // console.log('calendar dataObj', dataObj);
-  });
+  }, []);
 
   const handleMouseEnter = () => {
     if (ref.current) {

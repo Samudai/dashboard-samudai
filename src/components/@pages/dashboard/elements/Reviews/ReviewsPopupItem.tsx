@@ -28,7 +28,7 @@ const ReviewsPopupItem: React.FC<ReviewsPopupItemProps> = ({
           data={{
             member_id: review?.member_id || '',
             username: review?.member.username || '',
-            profile_picture: review?.img || '/img/icons/user-1.png',
+            profile_picture: review?.member?.profile_picture || '/img/icons/user-1.png',
           }}
         />
       </div>

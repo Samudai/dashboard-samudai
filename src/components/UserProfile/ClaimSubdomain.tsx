@@ -1,23 +1,34 @@
 import React, { useState } from 'react';
+import Confetti from 'react-confetti';
 import { Subdomain } from '@samudai_xyz/web3-sdk';
+import clsx from 'clsx';
 import { selectProvider, selectUserName } from 'store/features/common/slice';
+import { useUpdateSubDomainMutation } from 'store/services/userProfile/userProfile';
+import useInput from 'hooks/useInput';
 import { useTypedSelector } from 'hooks/useStore';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Loader from 'components/Loader/Loader';
 import Button from 'ui/@buttons/Button/Button';
+import Input from 'ui/@form/Input/Input';
 import MarkIcon from 'ui/SVG/MarkIcon';
-import { toast } from 'utils/toast';
-import './styles/ClaimSubdomain.scss';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
+import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
+import './styles/ClaimSubdomain.scss';
 
 interface IProps {
   onClose: () => void;
+  setNewDomain: React.Dispatch<React.SetStateAction<string>>;
 }
-const ClaimSubdomain: React.FC<IProps> = ({ onClose }) => {
+const ClaimSubdomain: React.FC<IProps> = ({ onClose, setNewDomain }) => {
   const [load, setLoad] = useState<boolean>(false);
+  const [confetti, setConfetti] = useState<boolean>(false);
+  const [link, setLink, _, clearLink] = useInput('');
+  const [sure, setSure] = useState<boolean>(false);
+  const [show, setShow] = useState<boolean>(true);
+  const [updateSubDomain] = useUpdateSubDomainMutation();
   const userName = useTypedSelector(selectUserName);
   const provider = useTypedSelector(selectProvider);
   const handleClaim = async () => {
@@ -25,16 +36,24 @@ const ClaimSubdomain: React.FC<IProps> = ({ onClose }) => {
       setLoad(true);
       const sdk = new Subdomain(provider!);
       const res = await sdk.claimSubdomain(userName);
-
+      const update = await updateSubDomain({
+        memberId: getMemberId(),
+        subdomain: `${userName}.samudai.xyz`,
+      }).unwrap();
       setLoad(false);
       if (res === true) {
-        mixpanel.track('subdomain_claimed', { 
+        mixpanel.track('subdomain_claimed', {
           member_id: getMemberId(),
           timestamp: new Date().toUTCString(),
-          subdomain: `${userName}.samudai.xyz`
-        })
+          subdomain: `${userName}.samudai.xyz`,
+        });
         toast('Success', 50000, 'Successfully Claimed', '')();
-        onClose();
+        setNewDomain(`${userName}.samudai.xyz`);
+        setShow(false);
+        setConfetti(true);
+        setTimeout(() => {
+          onClose();
+        }, 3000);
       } else {
         toast('Failure', 5000, 'Something went wrong', '')();
       }
@@ -48,22 +67,92 @@ const ClaimSubdomain: React.FC<IProps> = ({ onClose }) => {
     <>
       {!load && (
         <Popup className="add-payments add-payments_complete">
+          <Confetti
+            gravity={0.4}
+            run={confetti}
+            numberOfPieces={4000}
+            {...{
+              width: 10000,
+              height: 10000,
+            }}
+          />
           <PopupTitle
             className="add-payments__title"
             icon="/img/icons/complete.png"
             title={'Claim a Samudai Subdomain'}
           />
-          <div className="add-payments__mark">
+          {/* <div className="add-payments__mark">
             <MarkIcon />
+          </div> */}
+          <div style={{ display: 'flex' }}>
+            {!sure && show && (
+              <Input
+                className="subdomain_input"
+                inputHeight="37px"
+                placeholder="Enter a name"
+                value={link}
+                onChange={setLink}
+              ></Input>
+            )}
+            <p
+              className="add-payments__thx"
+              style={{
+                marginTop: '60px',
+                marginLeft: '10px',
+                marginBottom: !show ? '30px' : '',
+                color: '#b2ffc3',
+                font: '600 18px/1.43 "Lato", sans-serif',
+              }}
+            >
+              {sure && link}.samudai.eth
+            </p>
           </div>
-          <p className="add-payments__thx">{userName}.samudai.eth</p>
-          <Button
-            className="add-payments__complete-btn"
-            color="green"
-            onClick={handleClaim}
-          >
-            <span>Claim</span>
-          </Button>
+          {sure && show && (
+            <span style={{ color: '#e3625a', marginTop: '20px' }}>
+              You can only claim this ONCE. Do you want to continue?
+            </span>
+          )}
+          {!sure && (
+            <div style={{ marginTop: '50px', minWidth: '30px' }}>
+              <Button
+                // className={clsx(styles.add - payments__complete - btn, styles.marginTop)}
+                color="orange"
+                style={{ width: '100px' }}
+                onClick={() => {
+                  !!link && setSure(true);
+                }}
+              >
+                <span>Claim</span>
+              </Button>
+            </div>
+          )}
+          {sure && show && (
+            <div
+              style={{
+                marginTop: '50px',
+                minWidth: '30px',
+                display: 'flex',
+                justifyContent: 'space-around',
+              }}
+            >
+              <Button
+                // className={clsx(styles.add - payments__complete - btn, styles.marginTop)}
+                color="orange"
+                style={{ width: '100px', marginRight: '70px' }}
+                onClick={() => onClose()}
+              >
+                <span>Cancel</span>
+              </Button>
+              <Button
+                // className={clsx(styles.add - payments__complete - btn, styles.marginTop)}
+                color="green"
+                style={{ width: '100px' }}
+                onClick={handleClaim}
+              >
+                <span>Yes</span>
+              </Button>
+            </div>
+          )}
         </Popup>
       )}
       {load && <Loader />}

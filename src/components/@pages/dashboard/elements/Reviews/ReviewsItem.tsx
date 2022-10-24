@@ -15,13 +15,16 @@ const ReviewsItem: React.FC<any> = ({
   return (
     <li className={styles.reviewsItem} key={id}>
       <div className={styles.reviewsItemUser}>
-        <NavLink to={'#' + id}>
-          <img
-            className="img-cover"
-            src={`/mockup/img/user-${Number(id) % 2 ? '1' : '2'}.png`}
-            alt="user-img"
-          />
-        </NavLink>
+        {/* <NavLink to={'#' + id}> */}
+        <img
+          className="img-cover"
+          src={
+            member?.profile_picture ||
+            `/mockup/img/user-${Number(id) % 2 ? '1' : '2'}.png`
+          }
+          alt="user"
+        />
+        {/* </NavLink> */}
       </div>
       <div className={styles.reviewsItemContent}>
         <h4 className={styles.reviewsItemName}>{member?.username || ''}</h4>
