@@ -2,20 +2,28 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import axios from 'axios';
 import clsx from 'clsx';
+import { selectEventPopUp, setEventPopUp } from 'store/features/common/slice';
 import { useLazyGetMemberEventsQuery } from 'store/services/Dashboard/dashboard';
 import { DiscordEvent } from 'store/services/Dashboard/model';
 import useRequest from 'hooks/useRequest';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import ExpectedEventsItem from 'components/@pages/dashboard/elements/Events/ExpectedEventsItem';
+import ExpectedEventsSkeleton from 'components/@pages/dashboard/elements/Events/ExpectedEventsSkeleton';
 import ReviewsSkeleton from 'components/@pages/dashboard/elements/Reviews/ReviewsSkeleton';
 // import styles from 'components/@pages/profile/styles/ContributorEvents.module.scss';
 import styles from 'components/@pages/dashboard/styles/Reviews.module.scss';
 import Settings from 'components/@pages/profile/elements/SkillsIcon';
 // import '../styles/UpcomingEvents.scss';
 import 'components/@pages/profile/styles/Skills.scss';
+import EventPopup from 'components/@popups/EventPopup/EventPopup';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
 import { EventList } from 'components/events';
+import CalendarIcon from 'ui/SVG/CalendarIcon';
 import FavoriteIcon from 'ui/SVG/FavoriteIcon';
 import PenIcon from 'ui/SVG/PenIcon';
+import { gcalDataArrange, gcalGetEvents } from 'utils/calendar/googleCal';
 import { IEvent } from 'utils/types/Event';
 import { getMemberId } from 'utils/utils';
 
@@ -23,34 +31,68 @@ const UpcomingEvents: React.FC = () => {
   const [data, setData] = useState<DiscordEvent[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [getDiscordEvents] = useLazyGetMemberEventsQuery();
-  const { memberid } = useParams();
+  const { memberid, daoid } = useParams();
+  const [gData, setGData] = useState<any[]>([]);
 
   const [fetchData] = useRequest(async function () {
     setLoading(true);
     const response = await getDiscordEvents(getMemberId()).unwrap();
-    setData(response?.data || []);
+    // setData(response?.data || []);
+    setData([]);
     console.log('response::', response);
     setLoading(false);
   });
 
+  const [fetchGData, loading1] = useRequest(async function () {
+    const data = await gcalGetEvents(
+      memberid!,
+      new Date(new Date().setDate(new Date().getDate() - 30)).toISOString(),
+      new Date(new Date().setDate(new Date().getDate() + 30)).toISOString()
+    );
+    const output = gcalDataArrange(data);
+    // console.log('calendar output', output);
+    setGData(output);
+  });
+
   useEffect(() => {
     fetchData();
+    fetchGData();
   }, []);
 
   const sameMember = getMemberId() === memberid;
+  const dispatch = useTypedDispatch();
+  const eventPopupBool = useTypedSelector(selectEventPopUp);
 
   return data.length > 0 ? (
-    <Block className="upcoming-events small">
-      <Block.Header className="upcoming-events__header">
+    <Block className="expected-events small">
+      <Block.Header className="expected-events__header">
         <Block.Title>Upcoming Events</Block.Title>
+        <Block.Link onClick={() => dispatch(setEventPopUp({ eventPopUp: true }))} />
       </Block.Header>
       <Block.Scrollable className="upcoming-events__content">
-        {!loading && data.length > 0 && (
-          <EventList className="upcoming-events__list" events={data} />
-        )}
-        {!loading && data.length === 0 && (
+        <Skeleton
+          className="expected-events__list"
+          component="ul"
+          loading={loading}
+          skeleton={<ExpectedEventsSkeleton />}
+        >
+          {data?.slice(0, 4).map((item) => (
+            <ExpectedEventsItem {...item} key={item.id} />
+          ))}
+        </Skeleton>
+        {/* {!loading && data.length === 0 && (
           <div style={{ color: 'white' }}>No upcoming events</div>
-        )}
+        )} */}
+        <PopupBox
+          active={eventPopupBool}
+          onClose={() => dispatch(setEventPopUp({ eventPopUp: false }))}
+        >
+          <EventPopup
+            onClose={() => dispatch(setEventPopUp({ eventPopUp: false }))}
+            dData={data}
+            gData={gData}
+          />
+        </PopupBox>
       </Block.Scrollable>
     </Block>
   ) : (
@@ -67,12 +109,11 @@ const UpcomingEvents: React.FC = () => {
               Upcoming Events
             </h2>
             {sameMember && (
-              <button className={styles.reviewsPreviewBtn1} onClick={() => {}}>
-                <FavoriteIcon />
-                <span>Add Skills</span>
-              </button>
+              <div style={{ color: '#fdc087', marginTop: '100px' }}>
+                No Events to display
+              </div>
             )}
-            <Settings style={{ height: '200px' }} />
+            <CalendarIcon style={{ height: '200px' }} />
           </div>
         </Skeleton>
       </Block.Scrollable>
