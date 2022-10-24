@@ -1,8 +1,12 @@
 import React from 'react';
+import { useParams } from 'react-router-dom';
+import { updateActivity } from '../../../../utils/activity/updateActivity';
+import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 import { TaskResponse } from '@samudai_xyz/gateway-consumer-types/';
 import dayjs from 'dayjs';
 import { mockup_users } from 'root/mockup/users';
 import { useAssignTaskMutation } from 'store/services/projects/tasks';
+import store from 'store/store';
 import Button from 'ui/@buttons/Button/Button';
 import EyeIcon from 'ui/SVG/EyeIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
@@ -33,6 +37,7 @@ const AddContributor: React.FC<AddContributorProps> = ({
   onClose,
 }) => {
   const [assignTask] = useAssignTaskMutation();
+  const { daoid } = useParams();
   const handleAddDelete = async (id: string, type: 'add' | 'delete') => {
     try {
       const res = await assignTask({
@@ -47,6 +52,41 @@ const AddContributor: React.FC<AddContributorProps> = ({
           updated_by: getMemberId(),
         },
       }).unwrap();
+      updateActivity({
+        dao_id: daoid!,
+        member_id: getMemberId(),
+        project_id: '',
+        task_id: task?.task_id!,
+        discussion_id: '',
+        job_id: '',
+        payment_id: '',
+        bounty_id: '',
+        action_type: ActivityEnums.ActionType.CONTRIBUTOR_ADDED_TO_TASK,
+        visibility: ActivityEnums.Visibility.PUBLIC,
+        member: {
+          username: store.getState().commonReducer?.member?.data.username || '',
+          profile_picture:
+            store.getState().commonReducer?.member?.data.profile_picture || '',
+        },
+        dao: {
+          dao_name: store.getState().commonReducer?.activeDaoName || '',
+          profile_picture: store.getState().commonReducer?.profilePicture || '',
+        },
+        project: {
+          project_name: '',
+        },
+        task: {
+          task_name: task?.title!,
+        },
+        action: {
+          message: '',
+        },
+        metadata: {
+          task_id: task?.task_id!,
+          title: task?.title!,
+          member_id: id,
+        },
+      });
       await getTaskDetails?.();
       // onClose?.();
     } catch (err: any) {

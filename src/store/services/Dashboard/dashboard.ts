@@ -41,10 +41,10 @@ export const dashboardApi = createApi({
       query: (daoId) => `/api/dashboard/list/${daoId}`,
     }),
     getActivity: builder.query<activityResponse, string>({
-      query: (daoId) => `/api/activity/dao/get/${daoId}`,
+      query: (daoId) => `/api/activity/dao/${daoId}`,
     }),
     getProjectActivity: builder.query<activityResponse, string>({
-      query: (projectId) => `/api/activity/project/get/${projectId}`,
+      query: (projectId) => `/api/activity/project/${projectId}`,
       providesTags: ['projectActivity'],
     }),
     updateDashboard: builder.mutation<any, updateDashBoardRequest>({

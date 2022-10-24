@@ -7,10 +7,10 @@ import PopupTitle from '../components/PopupTitle/PopupTitle';
 import AddPeople from '../components/elements/AddPeople';
 import {
   ActivityEnums,
+  Auth,
   NotificationsEnums,
   Provider,
   TaskResponse,
-  Auth
 } from '@samudai_xyz/gateway-consumer-types';
 import { Gnosis, GnosisFetch, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
@@ -26,6 +26,7 @@ import {
   useCreateTaskMutation,
   useGetPRsMutation,
 } from 'store/services/projects/totalProjects';
+import store from 'store/store';
 import useInput from 'hooks/useInput';
 import { useTypedSelector } from 'hooks/useStore';
 import Button from 'ui/@buttons/Button/Button';
@@ -40,6 +41,7 @@ import { parcelSign } from 'utils/parcelUtils';
 import { toast } from 'utils/toast';
 import { IPaymentCurrency } from 'utils/types/Payments';
 import { IUser } from 'utils/types/User';
+import { getMemberId } from 'utils/utils';
 import styles1 from './ProviderSelect.module.scss';
 import styles from './TaskAdd.module.scss';
 
@@ -293,20 +295,40 @@ const TaskAdd: React.FC<TaskAddProps> = ({
             type: NotificationsEnums.SocketEventsToService.TASK_REVIEW,
           });
           updateActivity({
-            actionObj: {
-              type: 'taskUpdate',
-              value: {
-                title: payload?.task.title!,
-              },
-            },
+            dao_id: daoid!,
+            member_id: getMemberId(),
+            project_id: id === 'me' ? projectId! : id!,
+            task_id: res.data?.task_id!,
+            discussion_id: '',
+            job_id: '',
+            payment_id: '',
+            bounty_id: '',
+            action_type: ActivityEnums.ActionType.TASK_CREATED,
             visibility: ActivityEnums.Visibility.PUBLIC,
-            context: ActivityEnums.Context.TASK,
-            type: RequestType.TASK,
-            extras: {
-              task_id: res?.data!.task_id!,
-              project_id: payload?.task.project_id!,
+            member: {
+              username: store.getState().commonReducer?.member?.data.username || '',
+              profile_picture:
+                store.getState().commonReducer?.member?.data.profile_picture || '',
+            },
+            dao: {
+              dao_name: store.getState().commonReducer?.activeDaoName || '',
+              profile_picture: store.getState().commonReducer?.profilePicture || '',
+            },
+            project: {
+              project_name: '',
+            },
+            task: {
+              task_name: name,
+            },
+            action: {
+              message: '',
+            },
+            metadata: {
+              id: res?.data!.task_id!,
+              title: name,
             },
           });
+          // });
           close();
         });
     } catch (e) {

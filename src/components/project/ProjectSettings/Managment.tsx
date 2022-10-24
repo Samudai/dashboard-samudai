@@ -1,12 +1,19 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { toast } from '../../../utils/toast';
-import { AccessEnums, ActivityEnums, NotificationsEnums, ProjectEnums, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
+import {
+  AccessEnums,
+  ActivityEnums,
+  NotificationsEnums,
+  ProjectEnums,
+  ProjectResponse,
+} from '@samudai_xyz/gateway-consumer-types';
 import { selectActiveDao } from 'store/features/common/slice';
 import { roles } from 'store/services/Settings/model';
 import { useLazyGetRolesQuery } from 'store/services/Settings/settings';
 import { useLazyGetProjectAccessQuery } from 'store/services/projects/totalProjects';
 import { useUpdateProjectAccessMutation } from 'store/services/projects/totalProjects';
+import store from 'store/store';
 import { useTypedSelector } from 'hooks/useStore';
 import { FormDataType } from 'pages/settings/access-managment';
 import AccessManagmentItem from 'components/@pages/settings/AccessManagmentItem';
@@ -15,12 +22,11 @@ import SelectRole from 'components/@pages/settings/SelectRole1';
 import Loader from 'components/Loader/Loader';
 import Button from 'ui/@buttons/Button/Button';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
-import styles from '../styles/Managment.module.scss';
+import { RequestType } from 'utils/activity/sendActivityUpdate';
+import { updateActivity } from 'utils/activity/updateActivity';
 import sendNotification from 'utils/notification/sendNotification';
 import { getMemberId } from 'utils/utils';
-import { updateActivity } from 'utils/activity/updateActivity';
-import { RequestType } from 'utils/activity/sendActivityUpdate';
-
+import styles from '../styles/Managment.module.scss';
 
 interface ManagmentProps {
   project: ProjectResponse;
@@ -114,15 +120,36 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
           type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
         });
         updateActivity({
-          actionObj: {
-            type: 'daoAccessUpdate',
-            value: {},
-          },
+          dao_id: daoid!,
+          member_id: getMemberId(),
+          project_id: project.project_id!,
+          task_id: '',
+          discussion_id: '',
+          job_id: '',
+          payment_id: '',
+          bounty_id: '',
+          action_type: ActivityEnums.ActionType.PROJECT_ACCESS_UPDATED,
           visibility: ActivityEnums.Visibility.PUBLIC,
-          context: ActivityEnums.Context.DAO,
-          type: RequestType.DAO,
-          extras: {
-            daoId: daoid,
+          member: {
+            username: store.getState().commonReducer?.member?.data.username || '',
+            profile_picture:
+              store.getState().commonReducer?.member?.data.profile_picture || '',
+          },
+          dao: {
+            dao_name: store.getState().commonReducer?.activeDaoName || '',
+            profile_picture: store.getState().commonReducer?.profilePicture || '',
+          },
+          project: {
+            project_name: project.title,
+          },
+          task: {
+            task_name: '',
+          },
+          action: {
+            message: '',
+          },
+          metadata: {
+            title: project.title,
           },
         });
         console.log(res);

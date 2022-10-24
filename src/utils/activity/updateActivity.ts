@@ -1,118 +1,143 @@
-import { Activity, ActivityEnums } from '@samudai_xyz/gateway-consumer-types/';
-import { Visibility } from '@samudai_xyz/gateway-consumer-types/dist/types/jobs/enums';
+import { Action } from '@remix-run/router';
+import { Activity } from '@samudai_xyz/gateway-consumer-types';
+import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 import store from 'store/store';
 import { getMemberId } from 'utils/utils';
 import { RequestType, sendActivityUpdate } from './sendActivityUpdate';
 
 export declare type ActionObj = {
-  type: string;
-  value: {
-    title?: string;
-    from?: string;
-    to?: string;
-  };
+  message: string;
 };
 
-const getAction = (actionObj: ActionObj) => {
-  const username = store.getState().commonReducer.userName;
+const getAction = (data: Activity) => {
+  const username: any = store.getState().commonReducer.userName;
 
   // Task
-  if (actionObj.type === 'taskCreated') {
-    return `${username} created a new task: ${actionObj.value.title}' `;
+  if (data.action_type === ActivityEnums.ActionType.TASK_CREATED) {
+    return `${username} created a new task: ${data.metadata?.title} `;
   }
-  if (actionObj.type === 'taskUpdated') {
-    return `${username} updated task: '${actionObj.value.title}' from ${actionObj.value.from} to ${actionObj.value.to}`;
+  if (data.action_type === ActivityEnums.ActionType.TASK_UPDATED) {
+    return `${username} updated task: ${data.metadata?.title}' from ${data.metadata?.from} to ${data.metadata?.to}`;
   }
 
   // Project
-  if (actionObj.type === 'projectCreated') {
-    return `${username} created project: '${actionObj.value.title}' `;
+  if (data.action_type === ActivityEnums.ActionType.PROJECT_CREATED) {
+    return `${username} created project: ${data.metadata?.title || ''} `;
   }
-  if (actionObj.type === 'projectUpdated') {
-    return `${username} updated project: '${actionObj.value.title}' `;
+  if (data.action_type === ActivityEnums.ActionType.PROJECT_UPDATED) {
+    return `${username} updated project: ${data.metadata?.title || ''} `;
+  }
+  if (data.action_type === ActivityEnums.ActionType.PROJECT_ACCESS_UPDATED) {
+    return `${username} updated access for project: ${data.metadata?.title || ''} `;
   }
 
   // Reviews
-  if (actionObj.type === 'reviewAdded') {
-    return `${username} added Review' `;
+  if (data.action_type === ActivityEnums.ActionType.REVIEW_ADDED) {
+    return `${username} added Review `;
   }
 
   // Integrations
-  if (actionObj.type === 'snapshotAdded') {
-    return `${username} added Snapshot connection' `;
+  if (data.action_type === ActivityEnums.ActionType.SNAPSHOT_ADDED) {
+    return `${username} added Snapshot connection `;
   }
-  if (actionObj.type === 'snapshotUpdated') {
-    return `${username} updated Snapshot connection' `;
+  if (data.action_type === ActivityEnums.ActionType.SNAPSHOT_UPDATED) {
+    return `${username} updated Snapshot connection `;
   }
+
+  if (data.action_type === ActivityEnums.ActionType.ABOUT_ADDED) {
+    return `${username} updated About Dao `;
+  }
+
+  if (data.action_type === ActivityEnums.ActionType.GITHUB_ADDED) {
+    return `${username} added Github connection `;
+  }
+  if (data.action_type === ActivityEnums.ActionType.GITHUB_UPDATED) {
+    return `${username} updated Github connection `;
+  }
+
+  if (data.action_type === ActivityEnums.ActionType.GCAL_ADDED) {
+    return `${username} added Google Calendar connection `;
+  }
+  if (data.action_type === ActivityEnums.ActionType.GCAL_UPDATED) {
+    return `${username} updated Google Calendar connection `;
+  }
+  if (data.action_type === ActivityEnums.ActionType.GCAL_EVENT_CREATED) {
+    return `${username} created a new Google Calendar event ${
+      data.metadata?.event_title || ''
+    }`;
+  }
+
+  if (data.action_type === ActivityEnums.ActionType.TWITTER_ADDED) {
+    return `${username} updated Twitter connection `;
+  }
+  if (data.action_type === ActivityEnums.ActionType.TWITTER_UPDATED) {
+    return `${username} updated Twitter connection `;
+  }
+
   // similarly for Gcal, twitter, etc
 
   // Blogs
-  if (actionObj.type === 'blogAdded') {
-    return `${username} Added Blogs' `;
+  if (data.action_type === ActivityEnums.ActionType.BLOG_ADDED) {
+    return `${username} Added Blogs `;
+  }
+  if (data.action_type === ActivityEnums.ActionType.BLOG_UPDATED) {
+    return `${username} Added Blogs `;
   }
 
   // Discussions
-  if (actionObj.type === 'discussionAdded') {
-    return `${username} created a new Discussion: ${actionObj.value.title}' `;
+  if (data.action_type === ActivityEnums.ActionType.DISCUSSION_ADDED) {
+    return `${username} created a new Discussion: ${data.metadata?.title || ''} `;
   }
-  if (actionObj.type === 'discussionUpdated') {
-    return `${username} updated discussion: ${actionObj.value.title}' `;
+  if (data.action_type === ActivityEnums.ActionType.DISCUSSION_UPDATED) {
+    return `${username} updated discussion: ${data.metadata?.title || ''} `;
   }
 
   // Access
-  if (actionObj.type === 'daoAccessUpdated') {
-    return `${username} updated Access for DAO' `;
+  if (data.action_type === ActivityEnums.ActionType.DAO_ACCESS_UPDATED) {
+    return `${username} updated Access for DAO `;
   }
 
   // Common Access
-  if (actionObj.type === 'projectCommonAccessUpdated') {
-    return `${username} updated Access for Manage Project across DAO' `;
+  if (data.action_type === ActivityEnums.ActionType.PROJECT_COMMON_ACCESS_UPDATED) {
+    return `${username} updated Access for Manage Project across DAO `;
   }
-  if (actionObj.type === 'taskCommonAccessUpdated') {
-    return `${username} updated Access for Manage Task across DAO' `;
+  if (data.action_type === ActivityEnums.ActionType.TASK_COMMON_ACCESS_UPDATED) {
+    return `${username} updated Access for Manage Task across DAO `;
   }
-  if (actionObj.type === 'viewCommonAccessUpdated') {
-    return `${username} updated view Access for DAO' `;
+  if (data.action_type === ActivityEnums.ActionType.VIEW_COMMON_ACCESS_UPDATED) {
+    return `${username} updated view Access for DAO `;
   }
 
-  // 
+  // Connections
+  if (data.action_type === ActivityEnums.ActionType.CONNECTION_SENT) {
+    return `${username} sent Connection Request to ${data.metadata?.to || ''} `;
+  }
+  if (data.action_type === ActivityEnums.ActionType.CONNECTION_ACCEPTED) {
+    return `${username} accepted Connection Request ${data.metadata?.from || ''} `;
+  }
+  if (data.action_type === ActivityEnums.ActionType.CONNECTION_REJECTED) {
+    return `${username} rejected Connection Request ${data.metadata?.from || ''} `;
+  }
 
+  if (data.action_type === ActivityEnums.ActionType.CONTRIBUTOR_ADDED_TO_TASK) {
+    return `${username} added new members to task: ${data.metadata?.title || ''} `;
+  }
+  if (data.action_type === ActivityEnums.ActionType.CONTRIBUTOR_ADDED_TO_PROJECT) {
+    return `${username} added new members to project: ${data.metadata?.title || ''} `;
+  }
 };
 
-const getExtras = (type: RequestType, extras: any) => {
-  if (type === RequestType.TASK) {
-    return {
-      taskId: extras.task_id,
-      projectId: extras.project_id,
-    };
-  }
-};
+// const getExtras = (type: RequestType, extras: any) => {
+//   if (type === RequestType.TASK) {
+//     return {
+//       taskId: extras.task_id,
+//       projectId: extras.project_id,
+//     };
+//   }
+// };
 
 export const updateActivity: {
   (data: {
-    actionObj: ActionObj;
-    visibility: ActivityEnums.Visibility;
-    context: ActivityEnums.Context;
-    type: RequestType;
-    extras?: any;
-  }): void;
-} = (data: any) => {
-  const payload = {} as Activity;
-  payload.action = getAction(data.actionObj)!;
-  payload.timestamp = Date.now();
-  payload.context = data.context;
-  payload.member = {
-    member_id: getMemberId(),
-    username: store.getState().commonReducer.userName,
-    profile_picture: store.getState().commonReducer.profilePicture,
-  };
-  payload.visibility = data.visibility;
-  payload.access = 'Member';
-  sendActivityUpdate(payload, data.type, data.extras);
-};
-
-/*
-{
     dao_id: string;
     member_id: string;
     project_id?: string;
@@ -121,28 +146,33 @@ export const updateActivity: {
     job_id?: string;
     payment_id?: string;
     bounty_id?: string;
-    action_type: ActionType;
-    visibility: Visibility;
+    action_type: ActivityEnums.ActionType;
+    visibility: ActivityEnums.Visibility;
     member: {
-        username: string;
-        profile_picture: string;
+      username: string;
+      profile_picture: string;
     };
     dao: {
-        dao_name: string;
-        profile_picture: string;
+      dao_name: string;
+      profile_picture: string;
     };
     project?: {
-        project_name: string;
+      project_name: string;
     };
     task?: {
-        task_name: string;
+      task_name: string;
     };
     action: {
-        message: string;
+      message: string;
     };
     metadata?: {
-        [key: string]: any;
+      [key: string]: any;
     };
-    timestamp_property: any;
+  }): void;
+} = (data: any) => {
+  let payload = {} as Activity;
+  payload = data;
+  payload.action.message = getAction(data)!;
+  console.log('activity', payload);
+  sendActivityUpdate(payload);
 };
-*/

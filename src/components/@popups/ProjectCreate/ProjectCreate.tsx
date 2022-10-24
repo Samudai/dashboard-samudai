@@ -18,6 +18,7 @@ import {
   useAddProjectsByMemberMutation,
   useGetProjectByMemberIdMutation,
 } from 'store/services/userProfile/userProfile';
+import store from 'store/store';
 import useInput from 'hooks/useInput';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import AddPeople from 'components/@popups/components/elements/AddPeople';
@@ -151,15 +152,40 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
           type: NotificationsEnums.SocketEventsToService.ADDED_TO_PROJECT,
         });
         updateActivity({
-          actionObj: {
-            type: 'projectCreated',
-            value: {
-              title: res.data.title,
-            },
+          dao_id: activeDAO,
+          member_id: getMemberId(),
+          project_id: res.data.project_id!,
+          task_id: '',
+          discussion_id: '',
+          job_id: '',
+          payment_id: '',
+          bounty_id: '',
+          action_type: ActivityEnums.ActionType.PROJECT_CREATED,
+          visibility: isOpen
+            ? ActivityEnums.Visibility.PUBLIC
+            : ActivityEnums.Visibility.PRIVATE,
+          member: {
+            username: store.getState().commonReducer?.member?.data.username || '',
+            profile_picture:
+              store.getState().commonReducer?.member?.data.profile_picture || '',
           },
-          visibility: ActivityEnums.Visibility.PUBLIC,
-          context: ActivityEnums.Context.PROJECT,
-          type: RequestType.PROJECT,
+          dao: {
+            dao_name: store.getState().commonReducer?.activeDaoName || '',
+            profile_picture: store.getState().commonReducer?.profilePicture || '',
+          },
+          project: {
+            project_name: title,
+          },
+          task: {
+            task_name: '',
+          },
+          action: {
+            message: '',
+          },
+          metadata: {
+            title: title,
+            id: res.data.project_id,
+          },
         });
         onClose?.();
       })

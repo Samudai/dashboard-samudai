@@ -4,9 +4,11 @@ import { updateActivity } from '../../../utils/activity/updateActivity';
 import Popup from '../components/Popup/Popup';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
+import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { selectActiveDao } from 'store/features/common/slice';
 import { useCreateDiscussionMutation } from 'store/services/Discussion/discussion';
+import store from 'store/store';
 import useInput from 'hooks/useInput';
 import { useTypedSelector } from 'hooks/useStore';
 import Button from 'ui/@buttons/Button/Button';
@@ -15,14 +17,14 @@ import Radio from 'ui/@form/Radio/Radio';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import Members from 'ui/Members/Members';
 import PlusIcon from 'ui/SVG/PlusIcon';
+import { RequestType } from 'utils/activity/sendActivityUpdate';
+import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
 import { DiscussionType } from 'utils/types/Discussions';
 import { IUser } from 'utils/types/User';
+import { getMemberId } from 'utils/utils';
 import ParticipantsAdd from './ParticipantsAdd';
 import styles from './styles/DiscussionsCreate.module.scss';
-import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
-import { RequestType } from 'utils/activity/sendActivityUpdate';
-import mixpanel from 'utils/mixpanel/mixpanelInit';
 
 
 interface DiscussionsCreateProps {
@@ -72,8 +74,8 @@ const DiscussionsCreate: React.FC<DiscussionsCreateProps> = ({
       })
         .unwrap()
         .then((res) => {
-          console.log(res)
-          mixpanel.track("create_discussion", {
+          console.log(res);
+          mixpanel.track('create_discussion', {
             discussion_id: res.data.id,
             dao_id: activeDao,
             topic: topic,
@@ -81,18 +83,41 @@ const DiscussionsCreate: React.FC<DiscussionsCreateProps> = ({
             category: associated,
             closedStatus: false,
             timestamp: new Date().toUTCString(),
-          })
+          });
           fetchDiscussions();
           updateActivity({
-            actionObj: {
-              type: 'discussionAdded',
-              value: {
-                title: res.data.topic
-              },
+            dao_id: activeDao,
+            member_id: getMemberId(),
+            project_id: '',
+            task_id: '',
+            discussion_id: res.data.discussion_id,
+            job_id: '',
+            payment_id: '',
+            bounty_id: '',
+            action_type: ActivityEnums.ActionType.DISCUSSION_ADDED,
+            visibility: ActivityEnums.Visibility.PUBLIC,
+            member: {
+              username: store.getState().commonReducer?.member?.data.username || '',
+              profile_picture:
+                store.getState().commonReducer?.member?.data.profile_picture || '',
             },
-            visibility: ActivityEnums.Visibility.PRIVATE,
-            context: ActivityEnums.Context.DAO,
-            type: RequestType.DAO,
+            dao: {
+              dao_name: store.getState().commonReducer?.activeDaoName || '',
+              profile_picture: store.getState().commonReducer?.profilePicture || '',
+            },
+            project: {
+              project_name: '',
+            },
+            task: {
+              task_name: '',
+            },
+            action: {
+              message: '',
+            },
+            metadata: {
+              title: topic,
+              id: res.data.discussion_id,
+            },
           });
           onClose();
         })

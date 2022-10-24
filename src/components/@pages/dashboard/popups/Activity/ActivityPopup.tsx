@@ -22,7 +22,9 @@ import { IProject } from 'utils/types/Project';
 import ActivityLogs from './ActivityLogs';
 import styles from './styles/ActivityPopup.module.scss';
 
-interface ActivityPopupProps {}
+interface ActivityPopupProps {
+  projectsData: any;
+}
 
 // {
 //   id: string;
@@ -40,7 +42,7 @@ interface ActivityPopupProps {}
 //   updated_at: string;
 // }
 
-const ActivityPopup: React.FC<ActivityPopupProps> = () => {
+const ActivityPopup: React.FC<ActivityPopupProps> = ({ projectsData }) => {
   const [projects, setProjects] = useState<any[]>([]);
   const [active, setActive] = useState<any | null>(null);
   const [getProjects, { data, isSuccess }] = useGetProjectByMemberIdMutation();
@@ -66,23 +68,20 @@ const ActivityPopup: React.FC<ActivityPopupProps> = () => {
   useEffect(() => {
     (async () => {
       try {
-        const data = await ProjectApi.getAll();
-        setProjects(data);
-        setActive(data[0]);
-
-        // getProjects(payload)
-        //   .unwrap()
-        //   .then(async (res) => {
-        //     console.log('projectsData', res);
-        //     const data = res.data.map((item) => {
-        //       return item;
-        //     });
-        //     const projectActivity = await getPActivity(data[0]?.project_id!).unwrap();
-        //     console.log('projectActivity', projectActivity);
-        //     setProjects(data);
-        //     setActive(data![0]);
-        //     setActivity(projectActivity);
-        //   });
+        // const data = await ProjectApi.getAll();
+        // setProjects(data);
+        // setActive(data[0]);
+        console.log('activity projects', projectsData);
+        // const projects = await getProjects(payload).unwrap();
+        // console.log('projectsData', projects);
+        // const data = projects.data.map((item) => {
+        //   return item;
+        // });
+        const projectActivity = await getPActivity(projectsData[0]?.project_id!).unwrap();
+        console.log('projectActivity', projectActivity);
+        setProjects(projectsData);
+        setActive(projectsData![0]);
+        setActivity(projectActivity.data);
       } catch (e) {
         console.log(e);
       }
@@ -96,7 +95,7 @@ const ActivityPopup: React.FC<ActivityPopupProps> = () => {
           active!.project_id!
         ).unwrap();
         console.log('projectActivity', projectActivity);
-        setActivity(projectActivity.data.activity);
+        setActivity(projectActivity.data);
       } catch (e) {
         console.error(e);
       }
@@ -113,7 +112,7 @@ const ActivityPopup: React.FC<ActivityPopupProps> = () => {
         <div className={styles.wrapper}>
           <div className={styles.content}>
             <div className={styles.info}>
-              <ProjectCard project={active} className={styles.infoCard} />
+              {/* <ProjectCard project={active} className={styles.infoCard} />
               <div className={styles.infoBlock}>
                 <div className={styles.infoBlockInner}>
                   <h4 className={styles.suptitle}>Team Members</h4>
@@ -122,14 +121,14 @@ const ActivityPopup: React.FC<ActivityPopupProps> = () => {
                     className={styles.members}
                   />
                   <h4 className={styles.suptitle}>Project Progress</h4>
-                  {/* <Progress
+                  <Progress
                     // percent={ProjectHelper.getStatistics(active).progress}
                     className={styles.progress}
-                  /> */}
+                  />
                 </div>
-              </div>
+              </div> */}
             </div>
-            <ActivityLogs project={active} />
+            <ActivityLogs activity={activity} />
           </div>
           <div className={styles.sidebar}>
             <h3 className={styles.sidebarTitle}>Projects</h3>
@@ -144,7 +143,7 @@ const ActivityPopup: React.FC<ActivityPopupProps> = () => {
                   key={project.project_id}
                 >
                   <BookIcon className={styles.sidebarItemIcon} />
-                  <p className={styles.sidebarItemName}>{project.title}</p>
+                  <p className={styles.sidebarItemName}>{project.project_name}</p>
                 </li>
               ))}
             </ul>
