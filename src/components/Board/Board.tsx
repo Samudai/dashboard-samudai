@@ -118,7 +118,7 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
             },
             visibility: ActivityEnums.Visibility.PUBLIC,
             context: ActivityEnums.Context.TASK,
-            type: RequestType.TASK,
+            type: RequestType.PROJECT,
             extras: {
               task_id: newItem.task_id!,
               project_id: newItem.project_id!,
@@ -175,7 +175,7 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
             },
             visibility: ActivityEnums.Visibility.PUBLIC,
             context: ActivityEnums.Context.TASK,
-            type: RequestType.TASK,
+            type: RequestType.PROJECT,
             extras: {
               task_id: newItem.task_id!,
               project_id: newItem.project_id!,

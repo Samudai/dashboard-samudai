@@ -9,6 +9,7 @@ import projectsReducer from './features/projects/slice';
 import userReducer from './features/user/slice';
 import { daoApi } from './services/Dao/dao';
 import { dashboardApi } from './services/Dashboard/dashboard';
+import { daoAnalyticsApi } from './services/DaoAnalytics/daoAnalytics';
 import { paymentsApi } from './services/payments/payments';
 import { tasksApi } from './services/projects/tasks';
 import { userClansProfileApi } from './services/userProfile/clans';
@@ -39,6 +40,7 @@ const store = configureStore({
     [userProfileApi.reducerPath]: userProfileApi.reducer,
     [userClansProfileApi.reducerPath]: userClansProfileApi.reducer,
     [daoApi.reducerPath]: daoApi.reducer,
+    [daoAnalyticsApi.reducerPath]: daoAnalyticsApi.reducer,
     [dashboardApi.reducerPath]: dashboardApi.reducer,
     [settingsApi.reducerPath]: settingsApi.reducer,
     [discussionApi.reducerPath]: discussionApi.reducer,
@@ -53,6 +55,7 @@ const store = configureStore({
       userProfileApi.middleware,
       userClansProfileApi.middleware,
       daoApi.middleware,
+      daoAnalyticsApi.middleware,
       dashboardApi.middleware,
       settingsApi.middleware,
       discussionApi.middleware,

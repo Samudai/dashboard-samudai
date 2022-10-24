@@ -31,7 +31,7 @@ export const dashboardApi = createApi({
       return headers;
     },
   }),
-  tagTypes: ['tweets', 'blog', 'review', 'userReview'],
+  tagTypes: ['tweets', 'blog', 'review', 'userReview', 'projectActivity'],
   endpoints: (builder) => ({
     getTweet: builder.query<any, string>({
       query: (daoId) => `/api/twitter/get/featured/${daoId}`,
@@ -45,6 +45,7 @@ export const dashboardApi = createApi({
     }),
     getProjectActivity: builder.query<activityResponse, string>({
       query: (projectId) => `/api/activity/project/get/${projectId}`,
+      providesTags: ['projectActivity'],
     }),
     updateDashboard: builder.mutation<any, updateDashBoardRequest>({
       query: (body) => ({

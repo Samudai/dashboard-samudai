@@ -1,13 +1,14 @@
+import { Member } from '@samudai_xyz/gateway-consumer-types';
 import dayjs from 'dayjs';
-import { IUser } from 'utils/types/User';
 import Rating from 'ui/Rating/Rating';
 import LocationIcon from 'ui/SVG/LocationIcon';
 import MedalIcon from 'ui/SVG/MedalIcon';
 import ChartIcons from 'ui/SVG/chart';
+import { IUser } from 'utils/types/User';
 import styles from '../styles/TeamUser.module.scss';
 
 interface TeamUserProps {
-  user: IUser;
+  user: Member;
 }
 
 const TeamUser: React.FC<TeamUserProps> = ({ user }) => {
@@ -18,16 +19,20 @@ const TeamUser: React.FC<TeamUserProps> = ({ user }) => {
       </p>
       <div className={styles.user}>
         <div className={styles.userImg}>
-          <img src={user.avatar} alt="avatar" className="img-cover" />
+          <img
+            src={user.profile_picture || '/mockup/img/header-avatar.png'}
+            alt="avatar"
+            className="img-cover"
+          />
         </div>
-        <h5 className={styles.userName}>{user.fullname}</h5>
-        <p className={styles.userProf}>{user.profession}</p>
-        <p className={styles.userId}>@{user.link}</p>
+        <h5 className={styles.userName}>{user.username}</h5>
+        <p className={styles.userProf}>{user.member_id}</p>
+        <p className={styles.userId}>@{user.username}</p>
       </div>
       <div className={styles.data}>
         <div className={styles.dataLeft}>
           <p className={styles.dataSubtitle}>
-            Rating <span className={styles.dataRating}>{user.rating}</span>
+            Rating <span className={styles.dataRating}>{` 4 `}</span>
           </p>
           <div className={styles.dataDown}>
             <p className={styles.dataLabel}>5.0</p>
@@ -42,15 +47,15 @@ const TeamUser: React.FC<TeamUserProps> = ({ user }) => {
       <ul className={styles.info}>
         <li className={styles.infoItem}>
           <LocationIcon className={styles.infoIcon} data-green />
-          <p className={styles.infoValue}>{user.location}</p>
+          <p className={styles.infoValue}>{`user.location`}</p>
         </li>
         <li className={styles.infoItem}>
           <MedalIcon className={styles.infoIcon} data-orange />
-          <p className={styles.infoValue}>Сredibility score in  community : 200</p>
+          <p className={styles.infoValue}>Сredibility score in community : 200</p>
         </li>
         <li className={styles.infoItem}>
           <ChartIcons.User className={styles.infoIcon} data-lavender />
-          <p className={styles.infoValue}>{user.role} Role</p>
+          <p className={styles.infoValue}>{`user.role`} Role</p>
         </li>
       </ul>
     </div>

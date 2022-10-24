@@ -6,12 +6,21 @@ import { ChartLineProps } from '../types';
 
 const ChartLine: React.FC<ChartLineProps> = (props) => {
   const { values, period, tab } = props;
+
   const data: ChartData<'line'> = {
-    labels: values.slice(0, period.value).map(({ date }) => chartDateFormatter(date)),
+    labels: values
+      .slice(0, period.value)
+      .reverse()
+      .slice(-period.value)
+      .map(({ date }) => chartDateFormatter(date)),
     datasets: [
       {
         cubicInterpolationMode: 'monotone',
-        data: values.slice(0, period.value).map(({ value }) => value),
+        data: values
+          .slice(0, period.value)
+          .reverse()
+          .slice(-period.value)
+          .map(({ value }) => value),
         borderColor: tab.color,
         borderWidth: 2,
         fill: true,
@@ -23,7 +32,11 @@ const ChartLine: React.FC<ChartLineProps> = (props) => {
   };
 
   return (
-    <Line data={data} options={getLineOptions(tab)} plugins={[tooltipVerticalLine]} />
+    <Line
+      data={data}
+      options={getLineOptions(tab)}
+      plugins={[tooltipVerticalLine]}
+    />
   );
 };
 

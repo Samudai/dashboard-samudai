@@ -15,39 +15,68 @@ export declare type ActionObj = {
 
 const getAction = (actionObj: ActionObj) => {
   const username = store.getState().commonReducer.userName;
-  if (actionObj.type === 'taskUpdate') {
-    return `${username} updated task : '${actionObj.value.title}' from ${actionObj.value.from} to ${actionObj.value.to}`;
+
+  // Task
+  if (actionObj.type === 'taskCreated') {
+    return `${username} created a new task: ${actionObj.value.title}' `;
   }
+  if (actionObj.type === 'taskUpdated') {
+    return `${username} updated task: '${actionObj.value.title}' from ${actionObj.value.from} to ${actionObj.value.to}`;
+  }
+
+  // Project
   if (actionObj.type === 'projectCreated') {
-    return `${username} created project : '${actionObj.value.title}' `;
+    return `${username} created project: '${actionObj.value.title}' `;
   }
-  if (actionObj.type === 'reviewsAdded') {
+  if (actionObj.type === 'projectUpdated') {
+    return `${username} updated project: '${actionObj.value.title}' `;
+  }
+
+  // Reviews
+  if (actionObj.type === 'reviewAdded') {
     return `${username} added Review' `;
   }
+
+  // Integrations
   if (actionObj.type === 'snapshotAdded') {
+    return `${username} added Snapshot connection' `;
+  }
+  if (actionObj.type === 'snapshotUpdated') {
     return `${username} updated Snapshot connection' `;
   }
-  if (actionObj.type === 'blogsAdded') {
+  // similarly for Gcal, twitter, etc
+
+  // Blogs
+  if (actionObj.type === 'blogAdded') {
     return `${username} Added Blogs' `;
   }
+
+  // Discussions
   if (actionObj.type === 'discussionAdded') {
     return `${username} created a new Discussion: ${actionObj.value.title}' `;
   }
-  if (actionObj.type === 'taskAdded') {
-    return `${username} created a new task: ${actionObj.value.title}' `;
+  if (actionObj.type === 'discussionUpdated') {
+    return `${username} updated discussion: ${actionObj.value.title}' `;
   }
-  if (actionObj.type === 'daoAccessUpdate') {
+
+  // Access
+  if (actionObj.type === 'daoAccessUpdated') {
     return `${username} updated Access for DAO' `;
   }
-  if (actionObj.type === 'projectCommonAccessUpdate') {
+
+  // Common Access
+  if (actionObj.type === 'projectCommonAccessUpdated') {
     return `${username} updated Access for Manage Project across DAO' `;
   }
-  if (actionObj.type === 'taskCommonAccessUpdate') {
+  if (actionObj.type === 'taskCommonAccessUpdated') {
     return `${username} updated Access for Manage Task across DAO' `;
   }
-  if (actionObj.type === 'viewCommonAccessUpdate') {
+  if (actionObj.type === 'viewCommonAccessUpdated') {
     return `${username} updated view Access for DAO' `;
   }
+
+  // 
+
 };
 
 const getExtras = (type: RequestType, extras: any) => {
@@ -81,3 +110,39 @@ export const updateActivity: {
   payload.access = 'Member';
   sendActivityUpdate(payload, data.type, data.extras);
 };
+
+/*
+{
+    dao_id: string;
+    member_id: string;
+    project_id?: string;
+    task_id?: string;
+    discussion_id?: string;
+    job_id?: string;
+    payment_id?: string;
+    bounty_id?: string;
+    action_type: ActionType;
+    visibility: Visibility;
+    member: {
+        username: string;
+        profile_picture: string;
+    };
+    dao: {
+        dao_name: string;
+        profile_picture: string;
+    };
+    project?: {
+        project_name: string;
+    };
+    task?: {
+        task_name: string;
+    };
+    action: {
+        message: string;
+    };
+    metadata?: {
+        [key: string]: any;
+    };
+    timestamp_property: any;
+};
+*/

@@ -1,20 +1,21 @@
+import { Member } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { Navigation, Pagination } from 'swiper';
 import { Swiper, SwiperProps, SwiperSlide } from 'swiper/react';
-import { IUser } from 'utils/types/User';
 import { mockup_projectFiles } from 'root/mockup/files';
 import { mockup_projects } from 'root/mockup/projects';
 import ProjectActive from 'components/project/elements/ProjectActive';
 import NavButton from 'ui/@buttons/NavButton/NavButton';
 import SkillList from 'ui/SkillList/SkillList';
 import { tryRandomInt } from 'utils/random';
+import { IUser } from 'utils/types/User';
 import TeamChart from './TeamChart';
 import TeamFiles from './TeamFiles';
 import TeamUpdate from './TeamUpdate';
 import styles from '../styles/TeamInfo.module.scss';
 
 interface TeamInfoProps {
-  user: IUser;
+  user: Member;
 }
 
 const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
@@ -44,12 +45,12 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
             <p>Closed Tasks</p>
           </div>
           <div className={styles.taskChart}>
-            <TeamChart
+            {/* <TeamChart
               data={Array.from({ length: 15 }).map((_, id) => ({
                 date: `2022-09-${id + 1}`,
                 value: tryRandomInt(10, 100),
               }))}
-            />
+            /> */}
           </div>
         </div>
         <div className={styles.tasksCol}>
@@ -58,13 +59,13 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
             <p>Open Tasks</p>
           </div>
           <div className={styles.taskChart}>
-            <TeamChart
+            {/* <TeamChart
               data={Array.from({ length: 15 }).map((_, id) => ({
                 date: `2022-09-${id + 1}`,
                 value: tryRandomInt(10, 100),
               }))}
               color="rgb(178, 255, 195)"
-            />
+            /> */}
           </div>
         </div>
       </li>
@@ -89,7 +90,7 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
       {/* Skills */}
       <li className={styles.skills}>
         <h3 className={styles.title}>Skills</h3>
-        <SkillList className={styles.skillsList} skills={user.skills} />
+        <SkillList className={styles.skillsList} skills={[] || user.skills} />
       </li>
       {/* Bounty */}
       <li className={styles.bounty}>

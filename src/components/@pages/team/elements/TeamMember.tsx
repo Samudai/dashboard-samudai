@@ -1,27 +1,28 @@
+import { Member } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { IUser } from 'utils/types/User';
 import styles from '../styles/TeamMember.module.scss';
 
 interface TeamMemberProps {
-  data: IUser;
+  data: Member;
   active: boolean;
   onClick: () => void;
 }
 
-const TeamMember: React.FC<TeamMemberProps> = ({
-  active,
-  data,
-  onClick
-}) => {
+const TeamMember: React.FC<TeamMemberProps> = ({ active, data, onClick }) => {
   return (
     <li className={clsx(styles.root, active && styles.rootActive)} onClick={onClick}>
       <div className={styles.left}>
         <div className={styles.img}>
-          <img src={data.avatar} alt="avatar" className='img-cover' />
+          <img
+            src={data.profile_picture || '/mockup/img/header-avatar.png'}
+            alt="avatar"
+            className="img-cover"
+          />
         </div>
         <div className={styles.content}>
-          <h4 className={styles.name}>{data.fullname}</h4>
-          <p className={styles.prof}>{data.profession}</p>
+          <h4 className={styles.name}>{data.username}</h4>
+          <p className={styles.prof}>{data.member_id}</p>
         </div>
       </div>
       <div className={styles.right}>
@@ -30,6 +31,6 @@ const TeamMember: React.FC<TeamMemberProps> = ({
       </div>
     </li>
   );
-}
+};
 
 export default TeamMember;

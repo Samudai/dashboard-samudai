@@ -7,6 +7,7 @@ import {
   useLazyGetActivityQuery,
   useLazyGetProjectActivityQuery,
 } from 'store/services/Dashboard/dashboard';
+import { activityResponse } from 'store/services/Dashboard/model';
 import { getProjectByMemberIdResponse } from 'store/services/projects/model';
 import { useGetProjectByMemberIdMutation } from 'store/services/userProfile/userProfile';
 import { useTypedSelector } from 'hooks/useStore';
@@ -20,7 +21,6 @@ import { ProjectHelper } from 'utils/helpers/ProjectHelper';
 import { IProject } from 'utils/types/Project';
 import ActivityLogs from './ActivityLogs';
 import styles from './styles/ActivityPopup.module.scss';
-import { activityResponse } from 'store/services/Dashboard/model';
 
 interface ActivityPopupProps {}
 

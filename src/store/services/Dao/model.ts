@@ -1,8 +1,14 @@
-import { AccessEnums } from '@samudai_xyz/gateway-consumer-types/';
+import { AccessEnums, Member } from '@samudai_xyz/gateway-consumer-types/';
 
 export interface getDaoResponse {
   message: string;
   data?: daoData[];
+  error?: string;
+}
+
+export interface getDaoMembersResponse {
+  message: string;
+  data?: { members: Member[] };
   error?: string;
 }
 
