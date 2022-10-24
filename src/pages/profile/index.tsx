@@ -17,6 +17,7 @@ import Header from 'components/Header/Header';
 import Loader from 'components/Loader/Loader';
 import { ProjectCreator } from 'components/project';
 import Button from 'ui/@buttons/Button/Button';
+import MedalIcon from 'ui/SVG/MedalIcon';
 import PenIcon from 'ui/SVG/PenIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
@@ -92,8 +93,8 @@ const Profile = () => {
           </TabNavigation>
           {tabActive === Tabs.Profile && (
             <Button color="green" onClick={handleEditOpen}>
-              <PenIcon />
-              <span>Edit Profile</span>
+              <MedalIcon />
+              <span>Credentials</span>
             </Button>
           )}
           {tabActive === Tabs.Projects && <ProjectCreator />}

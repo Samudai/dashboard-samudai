@@ -90,6 +90,21 @@ export const userProfileApi = createApi({
       }),
       invalidatesTags: ['Connections'],
     }),
+    updateSkills: builder.mutation<any, { memberId: string; skills: string[] }>({
+      query: (body) => ({
+        url: `/api/member/update/skills`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Member'],
+    }),
+    updateSubDomain: builder.mutation<any, { memberId: string; subdomain: string }>({
+      query: (body) => ({
+        url: `/api/member/update/subdomain`,
+        method: 'POST',
+        body,
+      }),
+    }),
     searchMember: builder.query<searchMemberRes, string>({
       query: (value) => `/api/search/member/${value}`,
     }),
@@ -106,4 +121,6 @@ export const {
   useCreateConnectionMutation,
   useUpdateMemberMutation,
   useLazySearchMemberQuery,
+  useUpdateSubDomainMutation,
+  useUpdateSkillsMutation,
 } = userProfileApi;

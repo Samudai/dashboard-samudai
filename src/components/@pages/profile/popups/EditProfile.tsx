@@ -245,11 +245,11 @@ const EditProfile: React.FC<EditProfileProps> = ({ onClose }) => {
       </div>
       <div className={styles.extra}>
         <PorfolioLinks links={formData.links} onChange={handleLinks} />
-        {/* <EditProfileSkills
+        <EditProfileSkills
           skills={formData.skills}
           onAddSkill={handleAddSkill}
           onRemoveSkill={handleRemoveSkill}
-        /> */}
+        />
       </div>
       <div className={styles.controls}>
         <Button color="green" className={styles.saveBtn} onClick={handleSave}>

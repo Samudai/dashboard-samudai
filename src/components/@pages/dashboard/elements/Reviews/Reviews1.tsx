@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import React from 'react';
+import { useParams } from 'react-router-dom';
 import AddReviewPopup from './popups/AddReviewPopup';
 import ReviewPopup from './popups/ReviewPopUp';
 import axios from 'axios';
@@ -32,11 +33,11 @@ const Reviews1: React.FC<ReviewsProps> = ({ className }) => {
   const reviewPopupState = usePopup();
   const reviewAdd = usePopup();
   const [getReview] = useLazyGetUserReviewQuery();
-
+  const { memberid } = useParams();
   const activeDAO = useTypedSelector(selectActiveDao);
   const [loading, setLoading] = useState(false);
   const [totalRatings, setTotalRatings] = useState(0);
-
+  const sameProfile = getMemberId() === memberid;
   const fetchData = () => {
     setLoading(true);
     getReview(getMemberId())
@@ -70,10 +71,12 @@ const Reviews1: React.FC<ReviewsProps> = ({ className }) => {
         <Skeleton loading={loading} skeleton={<ReviewsSkeleton />}>
           {data.length > 0 ? (
             <div className={styles.main}>
-              <button className={styles.reviewsPreviewBtn} onClick={reviewAdd.open}>
-                <FavoriteIcon />
-                <span>Post a Review</span>
-              </button>
+              {!sameProfile && (
+                <button className={styles.reviewsPreviewBtn} onClick={reviewAdd.open}>
+                  <FavoriteIcon />
+                  <span>Post a Review</span>
+                </button>
+              )}
               <h4 className={styles.suptitle}>Overall rating</h4>
               <div className={styles.info}>
                 <span className={styles.infoAverage}>
@@ -90,10 +93,12 @@ const Reviews1: React.FC<ReviewsProps> = ({ className }) => {
           ) : (
             <div className={styles.reviewsPreview}>
               <h2 className={styles.reviewsPreviewTitle}>Reviews</h2>
-              <button className={styles.reviewsPreviewBtn} onClick={reviewAdd.open}>
-                <FavoriteIcon />
-                <span>Post a Review</span>
-              </button>
+              {!sameProfile && (
+                <button className={styles.reviewsPreviewBtn} onClick={reviewAdd.open}>
+                  <FavoriteIcon />
+                  <span>Post a Review</span>
+                </button>
+              )}
               <ReviewPreview className={styles.reviewsPreviewPreview} />
             </div>
           )}
@@ -106,6 +111,8 @@ const Reviews1: React.FC<ReviewsProps> = ({ className }) => {
           openAddPopup={reviewAdd.open}
           average={totalRatings / data.length}
           total={data.length}
+          sameProfile={sameProfile}
+          contributor={true}
         />
       </PopupBox>
       <PopupBox active={reviewAdd.active} onClose={reviewAdd.close}>

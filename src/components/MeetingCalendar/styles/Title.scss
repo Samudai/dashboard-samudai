@@ -1,7 +1,5 @@
-
-
-
-$colors: $clr-green, $clr-yellow, $clr-blue, $clr-orange, $clr-green, $clr-lavender, $clr-blue;
+$colors: $clr-green, $clr-yellow, $clr-blue, $clr-orange, $clr-green, $clr-lavender,
+  $clr-blue;
 
 .meeting-calendar__row_title {
   position: sticky;
@@ -20,6 +18,7 @@ $colors: $clr-green, $clr-yellow, $clr-blue, $clr-orange, $clr-green, $clr-laven
 .meeting-calendar__title {
   display: flex;
   align-items: center;
+  justify-content: center;
 }
 .meeting-calendar__title-day {
   padding: 4px 16px;

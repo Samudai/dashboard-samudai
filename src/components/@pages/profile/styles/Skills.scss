@@ -1,9 +1,7 @@
-
-
-
 .block.dashboard-skills {
   border-radius: 0;
   background: none;
+  cursor: default;
 }
 .dashboard-skills__edit {
   svg {
@@ -12,7 +10,7 @@
     transition: filter $app-transition;
 
     .svg-stroke {
-      stroke: #66657A;
+      stroke: #66657a;
     }
   }
   &:hover svg {
@@ -53,7 +51,7 @@
   }
 }
 
-// Skills 
+// Skills
 .dashboard-skills__skills {
   margin-top: 28px;
   border-radius: 20px;

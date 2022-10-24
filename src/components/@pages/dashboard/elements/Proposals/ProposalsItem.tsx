@@ -1,4 +1,5 @@
 import clsx from 'clsx';
+import Button from 'ui/@buttons/Button/Button';
 import Progress from 'ui/Progress/Progress';
 
 const ProposalsItem = ({ id, title, choices, scores, state }: any) => {
@@ -6,6 +7,7 @@ const ProposalsItem = ({ id, title, choices, scores, state }: any) => {
   return (
     <li className="proposals-item" key={id}>
       <div
+        style={{ maxWidth: '59%' }}
         className="proposals-item__col proposals-item__col-info"
         onClick={() => {
           window.open(
@@ -18,7 +20,7 @@ const ProposalsItem = ({ id, title, choices, scores, state }: any) => {
       >
         <p className="proposals-item__action">{title}</p>
       </div>
-      <div className="proposals-item__col proposals-item__col-progress">
+      {/* <div className="proposals-item__col proposals-item__col-progress">
         {choices.length > 0 &&
           choices.map((choice: string, i: number) => {
             if (i > 2) return null;
@@ -33,7 +35,7 @@ const ProposalsItem = ({ id, title, choices, scores, state }: any) => {
               </>
             );
           })}
-      </div>
+      </div> */}
       <div className="proposals-item__col proposals-item__col-status">
         <div
           className={clsx(
@@ -44,6 +46,9 @@ const ProposalsItem = ({ id, title, choices, scores, state }: any) => {
           {state}
         </div>
       </div>
+      <Button color="green" onClick={() => {}} style={{ padding: '8px 22px' }}>
+        <span>View</span>
+      </Button>
       {/* <div className="proposals-item__col proposals-item__col-controls">
         <button className="proposals-item__btn">
           <ArrowDownIcon />

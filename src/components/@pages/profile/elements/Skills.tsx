@@ -1,11 +1,25 @@
+import { useState } from 'react';
+import { useParams } from 'react-router-dom';
+import clsx from 'clsx';
+import { editProfileToggle } from 'store/features/popup/slice';
 import { selectUserData } from 'store/features/user/slice';
+import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import ReviewPreview from 'components/@pages/dashboard/elements/Reviews/ReviewPreview';
+import ReviewsSkeleton from 'components/@pages/dashboard/elements/Reviews/ReviewsSkeleton';
+import styles from 'components/@pages/dashboard/styles/Reviews.module.scss';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import SkillsAdd from 'components/@signup/ProfileSetup/steps/SetupSkills/SkillsAdd';
 import Block from 'components/Block/Block';
+import Skeleton from 'components/Skeleton/Skeleton';
+import FavoriteIcon from 'ui/SVG/FavoriteIcon';
 import PenIcon from 'ui/SVG/PenIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
+import VerifyIcon from 'ui/SVG/VerifyIcon';
 import UserSkill from 'ui/UserSkill/UserSkill';
+import { getMemberId } from 'utils/utils';
+import Settings from './SkillsIcon';
 import '../styles/Skills.scss';
-import { editProfileToggle } from 'store/features/popup/slice';
 
 const tools = [
   '/img/skills/illustrator.svg',
@@ -21,40 +35,66 @@ interface IProps {
 
 const Skills: React.FC<IProps> = ({ skills }) => {
   const dispatch = useTypedDispatch();
+  const popup = usePopup();
+  const { memberid } = useParams();
+  const [skillsData, setSkillsData] = useState(skills);
   // const data = useTypedSelector(selectUserData);
 
   const handleEdit = () => {
     dispatch(editProfileToggle(true));
-  }
+  };
 
-  return (
+  const sameMember = getMemberId() === memberid;
+  return (skillsData || []).length > 0 ? (
     <Block className="dashboard-skills">
       <Block.Header>
-        <Block.Title>Skills / Tech Stack</Block.Title>
-        <button className="dashboard-skills__edit" onClick={handleEdit}>
-          <PenIcon />
-        </button>
+        <Block.Title>Skills</Block.Title>
+        {sameMember && (
+          <button className="dashboard-skills__edit" onClick={popup.open}>
+            <PenIcon />
+          </button>
+        )}
       </Block.Header>
       <Block.Scrollable className="dashboard-skills__list">
-        {/* {skills?.map((skill) => (
+        {skillsData?.map((skill, idx) => (
           <UserSkill
             className="dashboard-skills__list-item"
             key={skill}
-            skill={{
-              name: skill,
-              id: 1,
-              icon: '',
-            }}
+            skill={skill}
+            hideCross={true}
           />
-        ))} */}
-        <div className="dashboard-skills__list-item dashboard-skills__list-item_add">
-          <button className="dashboard-skills__teck-btn">
-            <PlusIcon />
-            <span>Add tech stack</span>
-          </button>
-        </div>
+        ))}
       </Block.Scrollable>
-      <Block.Scrollable className="dashboard-skills__tools">
+      <PopupBox active={popup.active} onClose={popup.close}>
+        <SkillsAdd onClose={popup.close} data={skillsData} changeSkills={setSkillsData} />
+      </PopupBox>
+    </Block>
+  ) : (
+    <Block className={clsx(styles.root)}>
+      <Block.Header>
+        {/* <button className="dashboard-skills__edit" onClick={popup.open}>
+          <PenIcon />
+        </button> */}
+      </Block.Header>
+      <Block.Scrollable>
+        {(skillsData || [])?.length === 0 && (
+          <Skeleton loading={false} skeleton={<ReviewsSkeleton />}>
+            <div className={styles.reviewsPreview} style={{ marginTop: '0px' }}>
+              <h2 className={styles.reviewsPreviewTitle} style={{}}>
+                Skills
+              </h2>
+              {sameMember && (
+                <button className={styles.reviewsPreviewBtn1} onClick={popup.open}>
+                  <FavoriteIcon />
+                  <span>Add Skills</span>
+                </button>
+              )}
+              <Settings style={{ height: '200px' }} />
+            </div>
+          </Skeleton>
+        )}
+      </Block.Scrollable>
+      {/* <Block.Scrollable className="dashboard-skills__tools">
         <ul className="dashboard-skills__tools-list">
           {tools.map((tool, id) => (
             <li className="dashboard-skills__tools-item" key={id}>
@@ -62,7 +102,10 @@ const Skills: React.FC<IProps> = ({ skills }) => {
             </li>
           ))}
         </ul>
-      </Block.Scrollable>
+      </Block.Scrollable> */}
+      <PopupBox active={popup.active} onClose={popup.close}>
+        <SkillsAdd onClose={popup.close} changeSkills={setSkillsData} />
+      </PopupBox>
     </Block>
   );
 };

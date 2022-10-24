@@ -16,8 +16,11 @@ const UpcomingEvents: React.FC = () => {
 
   const [fetchData] = useRequest(async function () {
     setLoading(true);
-    const response = await getDiscordEvents(getMemberId()).unwrap();
+    const response = await getDiscordEvents(
+      '8daf9c85-fc79-438d-b970-b58bced5624e' || getMemberId()
+    ).unwrap();
     setData(response?.data || []);
+    console.log('response::', response);
     setLoading(false);
   });
 
