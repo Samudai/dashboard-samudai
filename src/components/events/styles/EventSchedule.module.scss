@@ -77,6 +77,9 @@ $border: 1px solid $clr-black;
   font: 700 16px/1.25 $lato;
   color: $clr-gray-dark;
   text-align: right;
+  &.dateToday {
+    color: $clr-orange;
+  }
 }
 // Events
 .events {
@@ -112,6 +115,9 @@ $border: 1px solid $clr-black;
     &:nth-child(#{$len}n + #{$i}) {
       background-color: $clr-lavender;
     }
+  }
+  &.eventsListItemToday {
+    background-color: $clr-orange;
   }
 }
 

@@ -62,19 +62,23 @@ const EventSchedule: React.FC<EventScheduleProps> = ({ events, month }) => {
                   )}
                   key={cell_id}
                 >
-                  <p className={styles.day}>{cell.date.format('D')}</p>
+                  <p
+                    className={clsx(styles.day, cell.detail.is_today && styles.dateToday)}
+                  >
+                    {cell.date.format('D')}
+                  </p>
                   <div className={styles.events}>
                     {evs && (
                       <ul className={styles.eventsList}>
                         {evs.items.slice(0, 2).map((item) => (
-                          <li className={styles.eventsListItem} key={item.id}>
-                            <span
-                              onClick={() => {
-                                
-                              }}
-                            >
-                              {item.name}
-                            </span>
+                          <li
+                            className={clsx(
+                              styles.eventsListItem,
+                              cell.detail.is_today && styles.eventsListItemToday
+                            )}
+                            key={item.id}
+                          >
+                            <span>{item.name}</span>
                           </li>
                         ))}
                         {evs.items.length > 2 && (

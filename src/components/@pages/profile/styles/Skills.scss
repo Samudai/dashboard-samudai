@@ -85,3 +85,26 @@
 .dashboard-skills__tools-item {
   margin: 0 5px;
 }
+
+.expected-events {
+  padding: 32px 30px 40px 16px;
+}
+.expected-events__list {
+  margin-top: 27px;
+}
+
+.expected-events.small {
+  padding: 32px 15.5px 37px;
+  border-radius: 25px;
+
+  .expected-events__header {
+    padding-left: 19.5px;
+  }
+}
+.block.upcoming-events {
+  background: transparent;
+  border: none;
+}
+.upcoming-events__content {
+  margin-top: 24px;
+}
