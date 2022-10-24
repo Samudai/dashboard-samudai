@@ -62,6 +62,9 @@ const Activity: React.FC = (props = {}) => {
         const projects = Object.values(uniq).map((item: any) => item);
         setProject(projects);
         setData(data);
+      })
+      .catch(() => {
+        setData([]);
       });
   }, [daoid]);
 

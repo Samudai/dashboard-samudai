@@ -30,11 +30,13 @@ const ReviewsPopupItem: React.FC<ReviewsPopupItemProps> = ({
             username: review?.member.username || '',
             profile_picture: review?.member?.profile_picture || '/img/icons/user-1.png',
           }}
+          rating={rating || 0}
         />
+        {/* <Rating rate={rating || 0} className={styles.rating} /> */}
       </div>
       <div className={styles.right}>
         <div className={styles.rightHead}>
-          <Rating rate={rating || 0} className={styles.rating} />
+          <div></div>
           <p className={styles.date}>{dayjs(createdAt).format('DD MMM YYYY  h:mm A')}</p>
         </div>
         <p className={styles.name}>{review?.name || ''}</p>

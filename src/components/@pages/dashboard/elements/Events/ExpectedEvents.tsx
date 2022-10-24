@@ -1,12 +1,18 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { selectActiveDao, selectGuildId } from 'store/features/common/slice';
+import {
+  selectActiveDao,
+  selectEventPopUp,
+  selectGuildId,
+  setEventPopUp,
+} from 'store/features/common/slice';
 import { useLazyGetGuildEventsQuery } from 'store/services/Dashboard/dashboard';
 import { DiscordEvent } from 'store/services/Dashboard/model';
 import usePopup from 'hooks/usePopup';
 import useRequest from 'hooks/useRequest';
-import { useTypedSelector } from 'hooks/useStore';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import EventPopup from 'components/@popups/EventPopup/EventPopup';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
 import { gcalDataArrange, gcalGetEvents } from 'utils/calendar/googleCal';
@@ -17,8 +23,10 @@ import '../../styles/ExpectedEvents.scss';
 const ExpectedEvents: React.FC = () => {
   const eventPopup = usePopup();
   const { daoid } = useParams();
+  const dispatch = useTypedDispatch();
   const [getDiscordEvents] = useLazyGetGuildEventsQuery();
   const activeDAO = useTypedSelector(selectActiveDao);
+  const eventPopupBool = useTypedSelector(selectEventPopUp);
   const guildId = useTypedSelector(selectGuildId);
   const [data, setData] = useState<DiscordEvent[]>([]);
   const [gData, setGData] = useState<any[]>([]);
@@ -49,7 +57,7 @@ const ExpectedEvents: React.FC = () => {
     <Block media={media} className="expected-events">
       <Block.Header className="expected-events__header">
         <Block.Title>Upcoming Events</Block.Title>
-        <Block.Link onClick={eventPopup.open} />
+        <Block.Link onClick={() => dispatch(setEventPopUp({ eventPopUp: true }))} />
       </Block.Header>
       <Block.Scrollable>
         <Skeleton
@@ -62,12 +70,16 @@ const ExpectedEvents: React.FC = () => {
             <ExpectedEventsItem {...item} key={item.id} />
           ))}
         </Skeleton>
-        <EventPopup
-          active={eventPopup.active}
-          onClose={eventPopup.close}
-          dData={data}
-          gData={gData}
-        />
+        <PopupBox
+          active={eventPopupBool}
+          onClose={() => dispatch(setEventPopUp({ eventPopUp: false }))}
+        >
+          <EventPopup
+            onClose={() => dispatch(setEventPopUp({ eventPopUp: false }))}
+            dData={data}
+            gData={gData}
+          />
+        </PopupBox>
       </Block.Scrollable>
     </Block>
   );

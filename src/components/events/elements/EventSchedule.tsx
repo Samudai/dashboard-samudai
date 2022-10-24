@@ -27,6 +27,9 @@ const EventSchedule: React.FC<EventScheduleProps> = ({ events, month }) => {
   const activeDays = getActiveDays(month, groupEvents);
   const currentWeekDay = dayjs().weekday();
 
+  const httpRegex =
+    /^https?:\/\/(?:www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b(?:[-a-zA-Z0-9()@:%_\+.~#?&\/=]*)$/;
+
   return (
     <div className={styles.root}>
       <ul className={styles.schedule}>
@@ -63,11 +66,22 @@ const EventSchedule: React.FC<EventScheduleProps> = ({ events, month }) => {
                   <div className={styles.events}>
                     {evs && (
                       <ul className={styles.eventsList}>
-                        {evs.items.slice(0, 3).map((item) => (
+                        {evs.items.slice(0, 2).map((item) => (
                           <li className={styles.eventsListItem} key={item.id}>
-                            <span>{item.name}</span>
+                            <span
+                              onClick={() => {
+                                
+                              }}
+                            >
+                              {item.name}
+                            </span>
                           </li>
                         ))}
+                        {evs.items.length > 2 && (
+                          <li className={styles.eventsListItem} key={1}>
+                            <span>+{evs.items.length - 2}</span>
+                          </li>
+                        )}
                       </ul>
                     )}
                   </div>

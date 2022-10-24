@@ -83,7 +83,7 @@ const ConnectListItem: React.FC<ConnectListItemProps> = ({
             : (connected || !disabled) && (
                 <span
                   className="connect-list-item__btn"
-                  style={{ color: 'orange', cursor: 'default' }}
+                  style={{ color: '#fdc087', cursor: 'default' }}
                 >
                   {!!content ? content : 'Connected'}
                 </span>
@@ -98,7 +98,7 @@ const ConnectListItem: React.FC<ConnectListItemProps> = ({
 
           <span
             className="connect-list-item__btn"
-            style={{ color: 'orange', cursor: 'default' }}
+            style={{ color: '#fdc087', cursor: 'default' }}
           >
             Connected
           </span>

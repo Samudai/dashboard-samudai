@@ -178,6 +178,12 @@ const reducers = {
     };
     state.member = member;
   },
+  setEventPopUp: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ eventPopUp: boolean }>
+  ) => {
+    state.eventPopUp = payload.eventPopUp;
+  },
 };
 
 export default reducers;

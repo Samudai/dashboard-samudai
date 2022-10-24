@@ -23,6 +23,8 @@ import ReviewsItem from './ReviewsItem';
 import ReviewsSkeleton from './ReviewsSkeleton';
 import styles from '../../styles/Reviews.module.scss';
 import styles1 from '../Reviews/styles/ReviewPopup.module.scss';
+import Button from "ui/@buttons/Button/Button";
+import PlusIcon from "ui/SVG/PlusIcon";
 
 interface ReviewsProps {
   className?: string;
@@ -72,10 +74,11 @@ const Reviews1: React.FC<ReviewsProps> = ({ className }) => {
           {data.length > 0 ? (
             <div className={styles.main}>
               {!sameProfile && (
-                <button className={styles.reviewsPreviewBtn} onClick={reviewAdd.open}>
-                  <FavoriteIcon />
-                  <span>Post a Review</span>
-                </button>
+                <div style={{ marginLeft: '38%' }}>
+                  <Button onClick={reviewAdd.open}>
+                    <PlusIcon /> Post
+                  </Button>
+                </div>
               )}
               <h4 className={styles.suptitle}>Overall rating</h4>
               <div className={styles.info}>

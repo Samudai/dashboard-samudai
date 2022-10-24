@@ -1,17 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 import clsx from 'clsx';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import DiscussionsMessage from './DiscussionsMessage';
 
-const DiscussionsItem: React.FC<any> = ({ topic, messages = [] }) => {
+const DiscussionsItem: React.FC<any> = ({ topic, discussion_id, messages = [] }) => {
   const [active, setActive] = useState<boolean>(false);
   const mainRef = useRef<HTMLLIElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const { daoid } = useParams();
 
   const onClickBtn = () => {
     setActive(!active);
   };
-
+  const navigate = useNavigate();
   const onClickOutside = (event: MouseEvent) => {
     const target = event.target as Element;
     if (target.closest('.dao-discussions-item') !== mainRef.current && active) {
@@ -35,7 +37,12 @@ const DiscussionsItem: React.FC<any> = ({ topic, messages = [] }) => {
       <div className="dao-discussions-item__wrapper">
         <button className="dao-discussions-item__btn" onClick={onClickBtn}>
           <span className="dao-discussions-item__btn-circle"></span>
-          <p className="dao-discussions-item__btn-topic">{topic}</p>
+          <p
+            className="dao-discussions-item__btn-topic"
+            onClick={() => navigate(`/${daoid}/discussions/${discussion_id}`)}
+          >
+            {topic}
+          </p>
           <div className="dao-discussions-item__btn-arrow">
             <ArrowLeftIcon />
           </div>

@@ -107,53 +107,55 @@ const UserStat: React.FC<UserStatProps> = (props) => {
           </div>
         </div>
       </div>
-      <div className={styles.daos}>
-        <h3 className={styles.daosTitle}>Dao</h3>
-        <div className={styles.daosGroup}>
-          <ul className={styles.daosList}>
-            {daos?.slice(0, 4).map((dao) => (
-              <li className={styles.daosItem} key={dao}>
-                {dao?.profile_picture ? (
-                  <Hint text={dao?.name}>
-                    <div>
-                      <img
-                        src={dao?.profile_picture || '/mockup/img/daos/logo-1.png'}
-                        alt="dao-logo"
-                        className="img-cover"
+      {daos.length > 0 && (
+        <div className={styles.daos}>
+          <h3 className={styles.daosTitle}>Dao</h3>
+          <div className={styles.daosGroup}>
+            <ul className={styles.daosList}>
+              {daos?.slice(0, 4).map((dao) => (
+                <li className={styles.daosItem} key={dao}>
+                  {dao?.profile_picture ? (
+                    <Hint text={dao?.name}>
+                      <div>
+                        <img
+                          src={dao?.profile_picture || '/mockup/img/daos/logo-1.png'}
+                          alt="dao-logo"
+                          className="img-cover"
+                          onClick={() => {
+                            dispatch(changeActiveDaoName({ activeDaoName: dao?.name }));
+                            navigate(`/${dao?.dao_id}/dashboard/1`);
+                          }}
+                        />
+                      </div>
+                    </Hint>
+                  ) : (
+                    <Hint text={dao?.name}>
+                      <div
+                        className="sidebar-dao__btn-icon"
+                        style={{ cursor: 'pointer' }}
                         onClick={() => {
                           dispatch(changeActiveDaoName({ activeDaoName: dao?.name }));
                           navigate(`/${dao?.dao_id}/dashboard/1`);
                         }}
-                      />
-                    </div>
-                  </Hint>
-                ) : (
-                  <Hint text={dao?.name}>
-                    <div
-                      className="sidebar-dao__btn-icon"
-                      style={{ cursor: 'pointer' }}
-                      onClick={() => {
-                        dispatch(changeActiveDaoName({ activeDaoName: dao?.name }));
-                        navigate(`/${dao?.dao_id}/dashboard/1`);
-                      }}
-                    >
-                      {!!dao.profilePicture ? (
-                        <img src={dao.profilePicture} alt="" />
-                      ) : (
-                        // initial
-                        getInitial(dao.name)
-                      )}
-                    </div>
-                  </Hint>
-                )}
-              </li>
-            ))}
-          </ul>
-          {daos?.length > 4 && (
-            <div className={styles.daosMore}>{`+${daos.length - 4}`}</div>
-          )}
+                      >
+                        {!!dao.profilePicture ? (
+                          <img src={dao.profilePicture} alt="" />
+                        ) : (
+                          // initial
+                          getInitial(dao.name)
+                        )}
+                      </div>
+                    </Hint>
+                  )}
+                </li>
+              ))}
+            </ul>
+            {daos?.length > 4 && (
+              <div className={styles.daosMore}>{`+${daos.length - 4}`}</div>
+            )}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 };

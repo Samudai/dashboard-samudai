@@ -5,6 +5,8 @@ import MeetingCalendarSkeleton from './elements/MeetingCalendarSkeleton';
 import { getCurrentProjects, getCurrentWeeks, titleDays } from './utils/utils';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
+import { selectEventPopUp, setEventPopUp } from 'store/features/common/slice';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
 import NavButton from 'ui/@buttons/NavButton/NavButton';
@@ -66,22 +68,29 @@ const MeetingCalendar: React.FC<MeetingCalendarProps> = ({
       bodyRef.current.scrollTop = yPos;
     }
   };
-
+  const dispatch = useTypedDispatch();
+  const eventPopupBool = useTypedSelector(selectEventPopUp);
   return (
     <Block media={media} className={clsx('meeting-calendar', className)}>
       <Skeleton
         loading={loading}
         skeleton={<MeetingCalendarSkeleton />}
         afterStart={
-          <header className="meeting-calendar__header">
-            <NavButton onClick={onClickPrev} disabled={loading} />
-            {loading ? (
-              <Skeleton.Title className={skeletonStyles.title} />
-            ) : (
-              <Label date={currentMonth} />
-            )}
-            <NavButton onClick={onClickNext} disabled={loading} variant="next" />
-          </header>
+          <>
+            <header className="meeting-calendar__header">
+              <NavButton onClick={onClickPrev} disabled={loading} />
+              {loading ? (
+                <Skeleton.Title className={skeletonStyles.title} />
+              ) : (
+                <Label date={currentMonth} />
+              )}
+              <NavButton onClick={onClickNext} disabled={loading} variant="next" />
+            </header>
+            <Block.Link
+              onClick={() => dispatch(setEventPopUp({ eventPopUp: true }))}
+              style={{ position: 'relative', top: '-27px', right: '10px' }}
+            />
+          </>
         }
       >
         <div className="meeting-calendar__body" ref={bodyRef}>

@@ -43,6 +43,7 @@ export interface CommonSliceState {
   discordLoader: null | boolean;
   web3ModalProvider: any;
   daoid: string;
+  eventPopUp: boolean;
 }
 
 export const initialState: CommonSliceState = {
@@ -84,4 +85,5 @@ export const initialState: CommonSliceState = {
   discordLoader: null,
   web3ModalProvider: null,
   daoid: '',
+  eventPopUp: false,
 };
