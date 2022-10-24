@@ -4,6 +4,7 @@ import { Discussion } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
 import routes from 'root/router/routes';
+import Button from 'ui/@buttons/Button/Button';
 import Members from 'ui/Members/Members';
 import { IDiscussion } from 'utils/types/Discussions';
 import styles from '../styles/DiscussionItem.module.scss';
@@ -62,6 +63,9 @@ const DiscussionItem: React.FC<DiscussionItemProps> = ({
             className={styles.members}
             // users={data.participants.map((m) => m.avatar)}
           />
+          <Button color="green" style={{ padding: '10px 22px' }}>
+            Join
+          </Button>
         </li>
       </ul>
     </NavLink>

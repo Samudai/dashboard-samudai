@@ -7,7 +7,6 @@ import { changeGcal } from 'store/features/common/slice';
 import store from 'store/store';
 import { textLengthFormatter } from '../utils';
 
-
 require('dotenv').config();
 const headers = {
   authorization: 'Bearer ' + store.getState().commonReducer.jwt,
@@ -94,6 +93,7 @@ export const gcalDataArrange = (data: any) => {
   const output: { meetings: any; date: string }[] = [];
   data?.items?.forEach((val: any) => {
     if (val.start.dateTime.slice(0, 10) in obj) {
+      console.log('calendar::', val.summary === 'Zoom' ? val : '');
       // console.log('calendar', val);
       output.forEach((item) => {
         if (item.date === val.start.dateTime.slice(0, 10)) {
@@ -106,12 +106,16 @@ export const gcalDataArrange = (data: any) => {
               scheduled_start_timestamp: dayjs(val.start.dateTime),
               scheduled_end_timestamp: dayjs(val.end.dateTime),
               id: val.id,
-              link: val.htmlLink,
+              link:
+                val.conferenceData?.conferenceSolution?.name === 'Zoom Meeting'
+                  ? val.conferenceData?.entryPoints[0].uri
+                  : val.location || val.hangoutLink || '#',
               location: {
                 entity_metadata: {
-                  location: val.location
-                    ? val.location
-                    : val.conferenceData?.entryPoints[0].uri || '',
+                  location:
+                    val.conferenceData?.conferenceSolution?.name === 'Zoom Meeting'
+                      ? val.conferenceData?.entryPoints[0].uri
+                      : val.location || '',
                   platform: val.conferenceData ? 'zoom' : 'google',
                 },
               },

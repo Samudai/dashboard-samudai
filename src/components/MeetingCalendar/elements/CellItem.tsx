@@ -25,7 +25,7 @@ const CellItem: FC<CellItemProps> = ({
   const [tooltipShow, setTooltipShow] = useState(false);
   const [data, setData] = useState([]);
   const currentProject: any = getCurrentDateProject(date, currentProjects);
-  // console.log('calendar project', currentProject);
+  console.log('calendar project', currentProject, !!currentProject?.meetings.length);
 
   useEffect(() => {
     const dataObj =
@@ -45,6 +45,7 @@ const CellItem: FC<CellItemProps> = ({
   }, []);
 
   const handleMouseEnter = () => {
+    if (!currentProject?.meetings.length) return;
     if (ref.current) {
       const coords = ref.current.getBoundingClientRect();
 
@@ -81,7 +82,7 @@ const CellItem: FC<CellItemProps> = ({
       ref={ref}
       className={clsx('meeting-calendar__cell', {
         '--today': isToday,
-        active: !isToday && currentProject,
+        active: !isToday && !!currentProject?.meetings.length,
       })}
       onMouseEnter={handleMouseEnter}
       onMouseMove={handleMouseMove}
@@ -91,14 +92,14 @@ const CellItem: FC<CellItemProps> = ({
       <button className="meeting-calendar__cell-wrapper">
         <div className="meeting-calendar__cell-content">
           <span className="meeting-calendar__cell-day">{formatDateToDay(date)}</span>
-          {currentProject && (
+          {currentProject && !!currentProject?.meetings.length && (
             <span
               className={clsx('meeting-calendar__meeting', {
                 '--today': isToday,
                 active: !isToday && currentProject,
               })}
             >
-              {currentProject.meetings.length} meeting
+              {`${currentProject?.meetings.length} meeting`}
             </span>
           )}
           <PlusIcon className="meeting-calendar__plus-icon" />

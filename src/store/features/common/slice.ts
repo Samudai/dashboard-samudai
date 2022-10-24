@@ -45,6 +45,7 @@ export const selectMemberData = (state: RootState) => state.commonReducer.member
 export const selectMemberConnections = (state: RootState) =>
   state.commonReducer.member?.connections;
 export const selectGnosis = (state: RootState) => state.commonReducer.gnosis;
+export const selectEventPopUp = (state: RootState) => state.commonReducer.eventPopUp;
 
 export const {
   changeActiveDao,
@@ -75,6 +76,7 @@ export const {
   changeDaoId,
   setMemberData,
   changeGnosis,
+  setEventPopUp,
 } = commonSlice.actions;
 
 export default commonSlice.reducer;

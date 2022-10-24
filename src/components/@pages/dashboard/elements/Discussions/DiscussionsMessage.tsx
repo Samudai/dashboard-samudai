@@ -3,9 +3,17 @@ import { getTime } from 'utils/utils';
 const DiscussionsMessage: React.FC<any> = ({ idx, sender, content, created_at }) => {
   return (
     <li className="dao-discussions-message" key={idx}>
-      <p className="dao-discussions-message__user-name">{sender.username.slice(0, 20)}</p>
+      <p
+        className="dao-discussions-message__user-name"
+        style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between' }}
+      >
+        <div>{sender.username.slice(0, 20)}</div>{' '}
+        <div style={{ color: '#52585e', font: '400 14px/1.25 "Lato", sans-serif' }}>
+          {getTime(created_at)}
+        </div>
+      </p>
       <p className="dao-discussions-message__text">{content}</p>
-      <p className="dao-discussions-message__timestamp">{getTime(created_at)}</p>
+      {/* <p className="dao-discussions-message__timestamp">{getTime(created_at)}</p> */}
     </li>
   );
 };

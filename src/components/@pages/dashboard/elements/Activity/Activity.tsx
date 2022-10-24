@@ -50,6 +50,9 @@ const Activity: React.FC = (props = {}) => {
         });
         console.log('activity resp', data);
         setData(data);
+      })
+      .catch(() => {
+        setData([]);
       });
   }, [daoid]);
 

@@ -62,6 +62,16 @@ const layout: IWidget[] = [
     popup_id: 10,
   },
   {
+    id: WidgetList.Links,
+    name: 'Links',
+    active: true,
+    draggable: true,
+    col_id: 1,
+    row_id: 0,
+    order: 0,
+    popup_id: 1,
+  },
+  {
     id: WidgetList.AboutDao,
     name: 'About DAO',
     active: true,

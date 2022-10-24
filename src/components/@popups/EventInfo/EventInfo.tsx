@@ -10,6 +10,7 @@ import LinkIcon from 'ui/SVG/LinkIcon';
 import LocationIcon from 'ui/SVG/LocationIcon';
 import NoteIcon from 'ui/SVG/NoteIcon';
 import ProfileUsersIcon from 'ui/SVG/ProfileUsersIcon';
+import { cutText } from 'utils/format';
 import { IEvent } from 'utils/types/Event';
 import { PopupShowProps } from '../types';
 import './EventInfo.scss';
@@ -19,12 +20,6 @@ interface EventInfoProps extends PopupShowProps {
 }
 
 const EventInfo: React.FC<EventInfoProps> = ({ active, onClose, event }) => {
-  const date1 = dayjs(event?.scheduled_end_timestamp);
-  const date2 = dayjs(event?.scheduled_end_timestamp);
-
-  const diff =
-    +event?.scheduled_end_timestamp.split(':')[0] -
-    +event?.scheduled_end_timestamp.split(':')[0];
   const httpRegex =
     /^https?:\/\/(?:www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b(?:[-a-zA-Z0-9()@:%_\+.~#?&\/=]*)$/;
   return (
@@ -42,7 +37,7 @@ const EventInfo: React.FC<EventInfoProps> = ({ active, onClose, event }) => {
             </div>
             <div className="event-info__value">
               <p className="event-info__text">
-                {event?.entity_metadata?.location || event?.link || ''}
+                {cutText(event?.entity_metadata?.location || event?.link || '', 50)}
               </p>
             </div>
           </li>
@@ -59,6 +54,8 @@ const EventInfo: React.FC<EventInfoProps> = ({ active, onClose, event }) => {
                       !!event?.entity_metadata?.location &&
                       httpRegex.test(event?.entity_metadata?.location)
                         ? event?.entity_metadata?.location
+                        : event?.link
+                        ? event?.link
                         : '#'
                     }
                     target="_blank"
@@ -66,7 +63,12 @@ const EventInfo: React.FC<EventInfoProps> = ({ active, onClose, event }) => {
                     rel="noreferrer"
                   >
                     <p>
-                      Join <span>{event?.entity_metadata?.location || event?.link}</span>
+                      <span>
+                        {cutText(
+                          event?.link || event?.entity_metadata?.location || '',
+                          45
+                        )}
+                      </span>
                     </p>
                     <LinkIcon />
                   </a>

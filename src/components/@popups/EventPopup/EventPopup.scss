@@ -1,6 +1,3 @@
-
-
-
 .events-popup {
 }
 .events-popup__popup {
@@ -33,7 +30,8 @@
     color: $clr-white;
   }
 }
-.events-popup__header-btn {}
+.events-popup__header-btn {
+}
 
 // Body
 .events-popup__body {
@@ -56,10 +54,10 @@
 .events-popup__events {
   margin-top: 22px;
 
-  [data-role="event-list"] {
+  [data-role='event-list'] {
     max-height: 570px;
     &.listPd {
-      padding-right: 11px;
+      padding-right: 20px;
     }
   }
 }
