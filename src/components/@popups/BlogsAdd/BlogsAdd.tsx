@@ -13,6 +13,9 @@ import Input from 'ui/@form/Input/Input';
 import { updateActivity } from 'utils/activity/updateActivity';
 import { toast } from 'utils/toast';
 import styles from './BlogsAdd.module.scss';
+import { getMemberId } from 'utils/utils';
+import store from 'store/store';
+
 
 interface BlogsAddProps {
   onClose: () => void;
@@ -41,13 +44,29 @@ const BlogsAdd: React.FC<BlogsAddProps> = ({ onClose, onClose1, fetchData }) => 
       .then((res) => {
         console.log(res);
         updateActivity({
-          actionObj: {
-            type: 'blogsAdded',
-            value: {},
-          },
+          dao_id: daoid!,
+          member_id: getMemberId(),
+          action_type: ActivityEnums.ActionType.BLOG_ADDED,
           visibility: ActivityEnums.Visibility.PUBLIC,
-          context: ActivityEnums.Context.DAO,
-          type: RequestType.DAO,
+          member: {
+            username: store.getState().commonReducer?.member?.data.username || '',
+            profile_picture:
+              store.getState().commonReducer?.member?.data.profile_picture || '',
+          },
+          dao: {
+            dao_name: store.getState().commonReducer?.activeDaoName || '',
+            profile_picture: store.getState().commonReducer?.profilePicture || '',
+          },
+          project: {
+            project_name: '',
+          },
+          task: {
+            task_name: '',
+          },
+          action: {
+            message: '',
+          },
+          metadata: {},
         });
         clearlink();
         onClose1();

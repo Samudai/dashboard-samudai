@@ -48,7 +48,7 @@ const NotificationsCenter: React.FC = (props = {}) => {
             loading={loadingRequests}
             skeleton={<RequestsSkeleton />}
           >
-            {requests.map(NotificationsRequest)}
+            {/* {requests.map(NotificationsRequest)} */}
           </Skeleton>
         </div>
         <div className="notifications__col notifications__col_payments">

@@ -3,4 +3,6 @@ export interface PopupShowProps {
   onClose: () => void;
   dData?: any[];
   gData?: any[];
+  setGdata?: () => void;
+  contributor?: boolean;
 }

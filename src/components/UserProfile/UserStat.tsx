@@ -7,9 +7,12 @@ import {
 } from 'store/features/common/slice';
 import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
 import { useTypedSelector } from 'hooks/useStore';
+import InformationIcon from 'ui/SVG/InformationIcon';
 import PeopleIcon from 'ui/SVG/PeopleIcon';
 import PersonAddIcon from 'ui/SVG/PersonAddIcon';
+import Hint from 'ui/hint/hint';
 import { toast } from 'utils/toast';
+import { getMemberId } from 'utils/utils';
 import styles from './styles/UserStat.module.scss';
 
 interface UserStatProps {}
@@ -73,7 +76,11 @@ const UserStat: React.FC<UserStatProps> = (props) => {
   return (
     <div className={styles.root}>
       <div className={styles.blocks}>
-        <div className={styles.blocksItem}>
+        <div
+          className={styles.blocksItem}
+          style={{ cursor: 'pointer' }}
+          onClick={() => navigate(`/${memberid}/connections`)}
+        >
           <div className={styles.blocksHead}>
             <h4 className={styles.blocksTitle}>Connections</h4>
             <PersonAddIcon className={styles.blocksIcon} data-green />
@@ -90,50 +97,70 @@ const UserStat: React.FC<UserStatProps> = (props) => {
         <div className={styles.blocksItem}>
           <div className={styles.blocksHead}>
             <h4 className={styles.blocksTitle}>Clans</h4>
-            <PeopleIcon className={styles.blocksIcon} data-lavender />
+            <InformationIcon className={styles.blocksIcon} data-lavender />
           </div>
           <div className={styles.blocksData}>
-            <p className={styles.blocksValue}>12</p>
-            <p className={styles.blocksPercentage} data-lavender>
-              +12%
+            <p
+              className={styles.blocksValue}
+              style={{ font: '600 17px/1 "Lato", sans-serif', marginTop: '5px' }}
+            >
+              Coming Soon..
             </p>
+            {/* <p className={styles.blocksPercentage} data-lavender>
+              +12%
+            </p> */}
           </div>
         </div>
       </div>
-      <div className={styles.daos}>
-        <h3 className={styles.daosTitle}>Dao</h3>
-        <div className={styles.daosGroup}>
-          <ul className={styles.daosList}>
-            {daos?.slice(0, 4).map((dao) => (
-              <li className={styles.daosItem} key={dao}>
-                {dao?.profile_picture ? (
-                  <img
-                    src={dao?.profile_picture || '/mockup/img/daos/logo-1.png'}
-                    alt="dao-logo"
-                    className="img-cover"
-                    onClick={() => {
-                      dispatch(changeActiveDaoName({ activeDaoName: dao?.name }));
-                      navigate(`/${dao?.dao_id}/dashboard/1`);
-                    }}
-                  />
-                ) : (
-                  <div className="sidebar-dao__btn-icon">
-                    {!!dao.profilePicture ? (
-                      <img src={dao.profilePicture} alt="" />
-                    ) : (
-                      // initial
-                      getInitial(dao.name)
-                    )}
-                  </div>
-                )}
-              </li>
-            ))}
-          </ul>
-          {daos?.length > 4 && (
-            <div className={styles.daosMore}>{`+${daos.length - 4}`}</div>
-          )}
+      {daos.length > 0 && (
+        <div className={styles.daos}>
+          <h3 className={styles.daosTitle}>Dao</h3>
+          <div className={styles.daosGroup}>
+            <ul className={styles.daosList}>
+              {daos?.slice(0, 4).map((dao) => (
+                <li className={styles.daosItem} key={dao}>
+                  {dao?.profile_picture ? (
+                    <Hint text={dao?.name}>
+                      <div>
+                        <img
+                          src={dao?.profile_picture || '/mockup/img/daos/logo-1.png'}
+                          alt="dao-logo"
+                          className="img-cover"
+                          onClick={() => {
+                            dispatch(changeActiveDaoName({ activeDaoName: dao?.name }));
+                            navigate(`/${dao?.dao_id}/dashboard/1`);
+                          }}
+                        />
+                      </div>
+                    </Hint>
+                  ) : (
+                    <Hint text={dao?.name}>
+                      <div
+                        className="sidebar-dao__btn-icon"
+                        style={{ cursor: 'pointer' }}
+                        onClick={() => {
+                          dispatch(changeActiveDaoName({ activeDaoName: dao?.name }));
+                          navigate(`/${dao?.dao_id}/dashboard/1`);
+                        }}
+                      >
+                        {!!dao.profilePicture ? (
+                          <img src={dao.profilePicture} alt="" />
+                        ) : (
+                          // initial
+                          getInitial(dao.name)
+                        )}
+                      </div>
+                    </Hint>
+                  )}
+                </li>
+              ))}
+            </ul>
+            {daos?.length > 4 && (
+              <div className={styles.daosMore}>{`+${daos.length - 4}`}</div>
+            )}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 };

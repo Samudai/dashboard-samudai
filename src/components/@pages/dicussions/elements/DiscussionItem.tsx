@@ -1,19 +1,66 @@
 import React from 'react';
 import { NavLink, useParams } from 'react-router-dom';
-import { Discussion } from '@samudai_xyz/gateway-consumer-types';
+import { DiscussionResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
 import routes from 'root/router/routes';
+import Button from 'ui/@buttons/Button/Button';
 import Members from 'ui/Members/Members';
+import { cutText } from 'utils/format';
 import { IDiscussion } from 'utils/types/Discussions';
 import styles from '../styles/DiscussionItem.module.scss';
 
 interface DiscussionItemProps {
   className?: string;
-  data: Discussion;
+  data: DiscussionResponse;
   minimum?: boolean;
   active?: boolean;
 }
+
+const members = [
+  {
+    member_id: '123',
+    username: 'ram',
+    profile_picture: '',
+    name: 'Ramanathan',
+  },
+  {
+    member_id: '123',
+    username: 'ram',
+    profile_picture: '',
+    name: 'Ramanathan',
+  },
+  {
+    member_id: '123',
+    username: 'ram',
+    profile_picture: '',
+    name: 'Ramanathan',
+  },
+  {
+    member_id: '123',
+    username: 'ram',
+    profile_picture: '',
+    name: 'Ramanathan',
+  },
+  {
+    member_id: '123',
+    username: 'ram',
+    profile_picture: '',
+    name: 'Ramanathan',
+  },
+  {
+    member_id: '123',
+    username: 'ram',
+    profile_picture: '',
+    name: 'Ramanathan',
+  },
+  {
+    member_id: '123',
+    username: 'ram',
+    profile_picture: '',
+    name: 'Ramanathan',
+  },
+];
 
 const DiscussionItem: React.FC<DiscussionItemProps> = ({
   data,
@@ -22,6 +69,9 @@ const DiscussionItem: React.FC<DiscussionItemProps> = ({
   active,
 }) => {
   const { daoid } = useParams();
+  const capitaliseFirstLetter = (string: string) => {
+    return string.charAt(0).toUpperCase() + string.slice(1);
+  };
   return (
     <NavLink
       className={clsx(styles.root, className, minimum && styles.rootMinimum)}
@@ -29,11 +79,11 @@ const DiscussionItem: React.FC<DiscussionItemProps> = ({
       data-active={active}
     >
       <ul className={styles.wrapper}>
-        <li className={styles.colTopic}>
-          <p className={styles.title}>{data.topic}</p>
+        <li className={styles.colTopic} style={{ marginBottom: '10px' }}>
+          <p className={styles.title}>{cutText(data?.topic, 100)}</p>
           {minimum && (
-            <p className={styles.type} data-type={data.category.toLowerCase()}>
-              {data.category}s
+            <p className={styles.type} data-type={data?.category?.toLowerCase()}>
+              {capitaliseFirstLetter(data?.category)}
             </p>
           )}
         </li>
@@ -44,24 +94,24 @@ const DiscussionItem: React.FC<DiscussionItemProps> = ({
               <div className={styles.authorImg}>
                 <img src={'/mockup/img/user-1.png'} alt="img" className="img-cover" />
               </div>
-              <p className={styles.authorName}>{data?.created_by}</p>
+              <p className={styles.authorName}>{data?.created_by?.name}</p>
             </li>
             <li className={styles.colCreated}>
-              <p className={styles.name}>{dayjs(data.created_at).fromNow()}</p>
+              <p className={styles.name}>{dayjs(data?.created_at).fromNow()}</p>
             </li>
             <li className={styles.colType}>
-              <p className={styles.type} data-type={data.category.toLowerCase()}>
-                {data.category}s
+              <p className={styles.type} data-type={data?.category?.toLowerCase()}>
+                {capitaliseFirstLetter(data?.category)}
               </p>
             </li>
           </React.Fragment>
         )}
         <li className={styles.colParticipants}>
           <p className={styles.name}>Participants</p>
-          <Members
-            className={styles.members}
-            // users={data.participants.map((m) => m.avatar)}
-          />
+          <Members className={styles.members} users={members || data.participants} />
+          <Button color="green" style={{ padding: '10px 22px' }}>
+            Join
+          </Button>
         </li>
       </ul>
     </NavLink>

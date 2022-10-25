@@ -35,13 +35,21 @@
     .typeName {
       color: $clr-orange;
     }
-    [data-checked="true"] span {
+    [data-checked='true'] span {
       background-color: $clr-orange;
+    }
+  }
+  &:nth-child(3) {
+    .typeName {
+      color: $clr-green;
+    }
+    [data-checked='true'] span {
+      background-color: $clr-green;
     }
   }
 }
 .typeRadio {
-  &[data-checked="true"] span {
+  &[data-checked='true'] span {
     background-color: $clr-lavender;
   }
 }
@@ -66,5 +74,4 @@
   margin-top: 4.5px;
 }
 .members {
-
 }

@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
+import Line from './extensions/Line';
 import ChartSkeleton from './skeleton/ChartSkeleton';
 import TabsSkeleton from './skeleton/ChartTabsSkeleton';
 import { chartPeriod, chartTabs } from './utils/settings';
+import { filterData } from './utils/utils';
 import axios from 'axios';
 import {
   CategoryScale,
@@ -14,16 +17,15 @@ import {
   Tooltip,
 } from 'chart.js';
 import clsx from 'clsx';
+import { useLazyGetPageVisitsQuery } from 'store/services/DaoAnalytics/daoAnalytics';
 import useRequest from 'hooks/useRequest';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
 import ChartIcons from 'ui/SVG/chart';
 import ChartTab from './ChartTab';
 import ChartTooltip from './ChartTooltip';
-import Line from './extensions/Line';
 import { ChartPeriodType, ChartTabType } from './types';
 import './styles/Chart.scss';
-import { filterData } from './utils/utils';
 
 ChartJS.register(
   CategoryScale,
@@ -39,14 +41,29 @@ const Chart: React.FC = () => {
   const [data, setData] = useState<any[]>([]);
   const [activeTab, setActiveTab] = useState<ChartTabType>(chartTabs[0]);
   const [activePeriod, setActivePeriod] = useState<ChartPeriodType>(chartPeriod[0]);
+  const [fetchPageVisits] = useLazyGetPageVisitsQuery();
+  const { daoid } = useParams();
+  const [pageVisitData, setPageVisitData] = useState<any[]>([]);
   const [fetchData, loading] = useRequest(async function (period: number) {
     const { data } = await axios.get<any[]>('/mockup/chart.json');
+    // console.log('analytics date', activePeriod);
+    // console.log('analytics', data.slice(0, activePeriod.value));
     setData(filterData(data).slice(0, period));
   });
 
   const onChangeTab = (tab: ChartTabType) => {
     setActiveTab(tab);
   };
+
+  useEffect(() => {
+    const fn = async () => {
+      const data = await fetchPageVisits(daoid!).unwrap();
+      console.log('analytics data', data.data.analytics);
+      setPageVisitData(data.data.analytics);
+      console.log('analytics period', activePeriod);
+    };
+    fn();
+  }, [daoid]);
 
   useEffect(() => {
     fetchData(activePeriod.value);
@@ -100,7 +117,7 @@ const Chart: React.FC = () => {
             </div>
           </Block.Header>
           <div className="chart__container">
-            <Line values={data} period={activePeriod} tab={activeTab} />
+            <Line values={pageVisitData} period={activePeriod} tab={activeTab} />
           </div>
         </Skeleton>
       </Block>

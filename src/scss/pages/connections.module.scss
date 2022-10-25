@@ -1,7 +1,3 @@
-
-
-
-
 .container {
   padding-left: 80px;
   padding-right: 80px;
@@ -68,7 +64,7 @@
   padding: 0 30px;
   flex: 0 0 (100% / 2);
 
-  [data-role="head"]:hover {
+  [data-role='head']:hover {
     .controls {
       opacity: 1;
     }
@@ -89,5 +85,13 @@
   }
   + .controlsButton {
     margin-top: 11px;
+  }
+}
+
+.hideButton {
+  filter: none;
+  transition: opacity $app-transition;
+  &:hover {
+    display: inline-block;
   }
 }

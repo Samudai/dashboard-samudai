@@ -10,16 +10,12 @@ export enum RequestType {
   MEMBER = 'member',
 }
 
-export const sendActivityUpdate = async (
-  activityData: Activity,
-  type: string,
-  extras: any
-) => {
-  const url = `${process.env.REACT_APP_GATEWAY}api/activity/${type}/add`;
+export const sendActivityUpdate = async (activityData: Activity) => {
+  const url = `${process.env.REACT_APP_GATEWAY}api/activity/add`;
 
   const res = await axios.post(
     url,
-    { ...extras, activity: activityData },
+    { activity: activityData },
     {
       headers: {
         Authorization: `Bearer ${localStorage.getItem('jwt')}`,
@@ -27,4 +23,5 @@ export const sendActivityUpdate = async (
       },
     }
   );
+  console.log('send activity', res);
 };

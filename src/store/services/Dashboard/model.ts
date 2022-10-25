@@ -68,10 +68,7 @@ export interface dashboardIdResponse {
 
 export interface activityResponse {
   message: string;
-  data: {
-    activity: Activity[];
-    dao_id: string;
-  }
+  data: Activity[];
 }
 
 export interface updateDashBoardRequest {

@@ -18,7 +18,7 @@ const Activity: React.FC = (props = {}) => {
   const [data, setData] = useState<any[]>([]);
   const { daoid } = useParams();
   const [getActivity, { isLoading }] = useLazyGetActivityQuery();
-
+  const [projects, setProject] = useState<any[]>([]);
   // const [fetchData, loading] = useRequest(async function () {
   //   const { data } = await axios.get<any[]>('/mockup/activity.json');
   //   setData(data);
@@ -35,21 +35,36 @@ const Activity: React.FC = (props = {}) => {
   };
 
   useEffect(() => {
+    // fetchData();
     getActivity(daoid!)
       .unwrap()
       .then((res) => {
         console.log('activity', res);
-        const data = res.data.activity.map((item, id) => {
+        const data = res.data.map((item, id) => {
           return {
             idx: id,
             img: item.member.profile_picture,
             name: item.member.username,
-            action: removeFirstWord(item.action),
-            time: getTime(item.timestamp),
+            action: removeFirstWord(item.action.message),
+            time: getTime(item.timestamp_property),
           };
         });
         console.log('activity resp', data);
+        let uniq: any = {};
+        res.data.forEach((item) => {
+          if (item.project_id) {
+            uniq[item.project_id] = {
+              project_id: item.project_id,
+              project_name: item.project?.project_name,
+            };
+          }
+        });
+        const projects = Object.values(uniq).map((item: any) => item);
+        setProject(projects);
         setData(data);
+      })
+      .catch(() => {
+        setData([]);
       });
   }, [daoid]);
 
@@ -70,7 +85,7 @@ const Activity: React.FC = (props = {}) => {
         </Skeleton>
       </Block.Scrollable>
       <PopupBox active={active} onClose={close}>
-        <ActivityPopup />
+        <ActivityPopup projectsData={projects} />
       </PopupBox>
     </Block>
   );

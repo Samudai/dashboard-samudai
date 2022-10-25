@@ -24,10 +24,10 @@ const JobSavedItem: React.FC<JobSavedItemProps> = (props) => {
         <ArchiveIcon className={styles.headArchive} />
       </header>
       <div className={styles.skills}>
-        <SkillList
+        {/* <SkillList
           className={styles.skillsList}
           skills={props.skills.slice(0, 2).map((s) => SkillHelper.create(s))}
-        />
+        /> */}
       </div>
       <ul className={styles.info}>
         <li className={styles.infoCol}>

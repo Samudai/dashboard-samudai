@@ -19,6 +19,8 @@ interface ReviewPopupProps {
   fetchData: () => void;
   average: number;
   total: number;
+  sameProfile?: boolean;
+  contributor?: boolean;
 }
 
 const ReviewPopup: React.FC<ReviewPopupProps> = ({
@@ -27,6 +29,8 @@ const ReviewPopup: React.FC<ReviewPopupProps> = ({
   openAddPopup,
   average,
   total,
+  sameProfile,
+  contributor,
 }) => {
   const [page, setPage] = useState(0);
   const MAX_ELEMENTS_PER_PAGE = 10;
@@ -65,7 +69,7 @@ const ReviewPopup: React.FC<ReviewPopupProps> = ({
             <p className={styles.controlsBased}>Based on {total} rewiews</p>
           </div>
         </div>
-        {access && (
+        {access && (!contributor || !sameProfile) && (
           <button className={styles.controlsBtn} onClick={openAddPopup}>
             <FavoriteIcon />
             <span>Post a Review</span>

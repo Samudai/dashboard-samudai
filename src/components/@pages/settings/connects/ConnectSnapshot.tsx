@@ -1,5 +1,7 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
+import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
+//import { Visibility } from '@samudai_xyz/gateway-consumer-types';
 import { selectActiveDao } from 'store/features/common/slice';
 import { useSnapshotAuthMutation } from 'store/services/Login/login';
 import useInput from 'hooks/useInput';
@@ -8,11 +10,11 @@ import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import { Snapchat } from 'ui/SVG/socials';
-import styles from './styles/ConnectSnapshot.module.scss';
-import { updateActivity } from 'utils/activity/updateActivity';
-import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types/';
 import { RequestType } from 'utils/activity/sendActivityUpdate';
-
+import { updateActivity } from 'utils/activity/updateActivity';
+import { getMemberId } from 'utils/utils';
+import styles from './styles/ConnectSnapshot.module.scss';
+import store from 'store/store';
 
 interface ConnectSnapshotProps {
   onCloseModal?: () => void;
@@ -38,13 +40,29 @@ const ConnectSnapshot: React.FC<ConnectSnapshotProps> = ({
       .then(() => {
         setConnected?.(true);
         updateActivity({
-          actionObj: {
-            type: 'snapshotAdded',
-            value: {},
-          },
+          dao_id: daoid!,
+          member_id: getMemberId(),
+          action_type: ActivityEnums.ActionType.SNAPSHOT_ADDED,
           visibility: ActivityEnums.Visibility.PUBLIC,
-          context: ActivityEnums.Context.DAO,
-          type: RequestType.DAO,
+          member: {
+            username: store.getState().commonReducer?.member?.data.username || '',
+            profile_picture:
+              store.getState().commonReducer?.member?.data.profile_picture || '',
+          },
+          dao: {
+            dao_name: store.getState().commonReducer?.activeDaoName || '',
+            profile_picture: store.getState().commonReducer?.profilePicture || '',
+          },
+          project: {
+            project_name: '',
+          },
+          task: {
+            task_name: '',
+          },
+          action: {
+            message: '',
+          },
+          metadata: {},
         });
         fetch1 && fetch1();
         onCloseModal && onCloseModal();

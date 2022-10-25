@@ -1,6 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { selectGuildId } from '../../../../store/features/common/slice';
+import {
+  selectEventPopUp,
+  selectGuildId,
+  setEventPopUp,
+} from '../../../../store/features/common/slice';
 import { gcalDataArrange } from '../../../../utils/calendar/googleCal';
 import axios from 'axios';
 import dayjs from 'dayjs';
@@ -8,8 +12,9 @@ import { selectActiveDao } from 'store/features/common/slice';
 import { useLazyGetGuildEventsQuery } from 'store/services/Dashboard/dashboard';
 import usePopup from 'hooks/usePopup';
 import useRequest from 'hooks/useRequest';
-import { useTypedSelector } from 'hooks/useStore';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import EventPopup from 'components/@popups/EventPopup/EventPopup';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Block from 'components/Block/Block';
 import MeetingCalendar from 'components/MeetingCalendar/MeetingCalendar';
 import { gcalGetEvents } from 'utils/calendar/googleCal';
@@ -37,6 +42,8 @@ const Calendar: React.FC = () => {
 
   const guildId = useTypedSelector(selectGuildId);
   const [getDiscordEvents] = useLazyGetGuildEventsQuery();
+  const dispatch = useTypedDispatch();
+  const eventPopupBool = useTypedSelector(selectEventPopUp);
   const [dData, setDData] = useState<any[]>([]);
   const [fetchDData, loading1] = useRequest(async function () {
     const response = await getDiscordEvents(guildId!).unwrap();
@@ -53,7 +60,6 @@ const Calendar: React.FC = () => {
     <Block media={media} className="block-calendar">
       <Block.Header className="block-calendar__header">
         <Block.Title className="block-calendar__header-title">Calendar</Block.Title>
-        <Block.Link onClick={eventPopup.open} />
       </Block.Header>
       <MeetingCalendar
         data={data}
@@ -62,12 +68,19 @@ const Calendar: React.FC = () => {
         onChangeMonth={setCurrentMonth}
         className="block-calendar__calendar"
       />
-      <EventPopup
-        active={eventPopup.active}
-        onClose={eventPopup.close}
-        gData={data}
-        dData={dData}
-      />
+      <PopupBox
+        active={eventPopupBool}
+        onClose={() => dispatch(setEventPopUp({ eventPopUp: false }))}
+      >
+        <EventPopup
+          onClose={() => dispatch(setEventPopUp({ eventPopUp: false }))}
+          dData={dData}
+          gData={data}
+        />
+      </PopupBox>
+      {/* <PopupBox active={eventPopup.active} onClose={eventPopup.close}>
+        <EventPopup onClose={eventPopup.close} gData={data} dData={dData} />
+      </PopupBox> */}
     </Block>
   );
 };

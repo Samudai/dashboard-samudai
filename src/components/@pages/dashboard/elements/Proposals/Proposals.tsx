@@ -5,6 +5,7 @@ import ProposalsDetails from '../../popups/Proposal/ProposalsDetails';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import { Snapshot } from '@samudai_xyz/web3-sdk';
 import axios from 'axios';
+import clsx from 'clsx';
 import {
   selectAccess,
   selectActiveDao,
@@ -74,7 +75,7 @@ const Proposals: React.FC = () => {
 
   return (
     <React.Fragment>
-      <Block className="proposals">
+      <Block className="proposals orange-scrollbar">
         <Block.Header className="proposals__header">
           <Block.Title>Recent Proposals</Block.Title>
           <div className="proposals__header-right">
@@ -82,30 +83,34 @@ const Proposals: React.FC = () => {
               <PlusIcon />
               <span>Add new</span>
             </Button> */}
-            <Block.Link
+            {/* <Block.Link
               className="proposals__header-link"
               onClick={proposalsPopup.open}
-            />
+            /> */}
           </div>
         </Block.Header>
         {data.length > 0 && !loading1 ? (
-          data.slice(0, 5).map((item, index) => {
-            return (
-              <ProposalView
-                title={`${item.title}`}
-                status={
-                  item.state === 'pending'
-                    ? 'Pending'
-                    : item.state === 'closed'
-                    ? 'Closed'
-                    : item.state === 'active'
-                    ? 'Active'
-                    : item.state
-                }
-                onDetails={() => handleView(item)}
-              />
-            );
-          })
+          <ul className="orange-scrollbar ul">
+            {data.map((item, index) => {
+              return (
+                <li>
+                  <ProposalView
+                    title={`${item.title}`}
+                    status={
+                      item.state === 'pending'
+                        ? 'Pending'
+                        : item.state === 'closed'
+                        ? 'Closed'
+                        : item.state === 'active'
+                        ? 'Active'
+                        : item.state
+                    }
+                    onDetails={() => handleView(item)}
+                  />
+                </li>
+              );
+            })}
+          </ul>
         ) : access && data.length === 0 ? (
           <button className={styles.reviewsPreviewBtn} disabled>
             <span>No Proposals to fetch</span>

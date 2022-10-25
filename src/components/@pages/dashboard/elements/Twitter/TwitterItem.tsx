@@ -34,7 +34,12 @@ const BlockTwitterItem: React.FC<tweet> = ({
             </h4>
             <span className={styles.itemId}>@{id}</span>
           </div>
-          <div className={styles.itemSocials}>
+          <div
+            className={styles.itemSocials}
+            onClick={() => {
+              window.open(`https://twitter.com/${id}`, '_blank');
+            }}
+          >
             <button className={styles.itemSocialsBtn}>
               <Twitter />
             </button>

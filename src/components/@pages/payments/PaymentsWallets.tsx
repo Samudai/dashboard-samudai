@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { ProviderDetails } from './model/model';
 import { ProviderType } from '@samudai_xyz/gateway-consumer-types/dist/types/payment/enums';
@@ -18,10 +18,13 @@ import AddWallet from 'components/@pages/payments/popups/AddWallet';
 import ChangeAddress from 'components/@pages/payments/popups/ChangeAddress';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Loader from 'components/Loader/Loader';
+import styles from 'components/UserProfile/styles/UserControls.module.scss';
 import Button from 'ui/@buttons/Button/Button';
+import CopyIcon from 'ui/SVG/CopyIcon';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import Switch from 'ui/Switch/Switch';
 import Hint from 'ui/hint/hint';
+import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import './styles/PaymentsWallets.scss';
 
@@ -70,6 +73,11 @@ const PaymentsWallets: React.FC = () => {
     // setData([...data, wallet]);
   };
 
+  const handleCopyToClipboard = (address: string) => {
+    navigator.clipboard.writeText(address);
+    return toast('Success', 2000, 'Wallet Address Copied', '')();
+  };
+
   useEffect(() => {
     setData(wallets);
     setMain(mainWallet(wallets));
@@ -91,24 +99,42 @@ const PaymentsWallets: React.FC = () => {
             data.map((item: Provider) => (
               <li className="payments-desk__item" key={item.id}>
                 <Hint text={item.address} maxWidth={600} margin={2}>
-                  <div className="payments-desk__label">
-                    <div className="payments-desk__icon">
-                      <img src={'/img/tokens/eth.svg'} alt="token" />
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                    }}
+                  >
+                    <div className="payments-desk__label">
+                      {/* <div className="payments-desk__icon">
+                      <img src={'/img/providers/gnosis.svg'} alt="provider" />
+                    </div> */}
+                      <p className="payments-desk__name">{item.name}</p>
                     </div>
-                    <p
-                      className={clsx('payments-desk__name', {
-                        '--main': item.id === main?.id,
-                      })}
+                    <button
+                      className={styles.claimBtn}
+                      style={{
+                        background: '#52585E',
+                        justifyContent: 'center',
+                        padding: '7px',
+                        font: '600 12px/1.43 "Lato", sans-serif',
+                        maxWidth: '100px',
+                        minWidth: '100px',
+                        marginLeft: '12px',
+                      }}
+                      onClick={() => handleCopyToClipboard(item.address)}
                     >
-                      {item.name}
-                    </p>
+                      <CopyIcon />
+                      <span>
+                        {item.address.slice(0, 5) + '...' + item.address.slice(63)}
+                      </span>
+                    </button>
                   </div>
                 </Hint>
-                <div>{item.address.slice(0, 4) + '...' + item.address.slice(63)}</div>
                 <div className="payments-desk__settings">
                   <SettingsDropdown className="payments-desk__settings-dropdown">
                     <SettingsDropdown.Item className="payments-desk__settings-item">
-                      <span>Make it the main</span>
+                      <span>Default</span>
                       <div
                         onClick={() => {
                           changeDefault({

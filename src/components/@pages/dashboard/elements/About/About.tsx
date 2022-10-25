@@ -32,7 +32,7 @@ const About: React.FC = () => {
   const [isEditable, setEditable] = useState<boolean>(false);
   const aboutPopup = usePopup();
   const showText = usePopup();
-  const [daoData, setDaoData] = useState<DAO>();
+  const [daoData, setDaoData] = useState<any>();
   const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
 
   const onChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -69,6 +69,7 @@ const About: React.FC = () => {
           snapshot: data!.snapshot,
           owner_id: data!.owner_id,
           onboarding: data!.onboarding,
+          dao_type: data!.dao_type,
           created_at: data!.created_at,
           updated_at: data!.updated_at,
         });

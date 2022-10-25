@@ -1,7 +1,7 @@
 import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import { goToURL } from './utils/constants';
 import { PaymentEnums } from '@samudai_xyz/gateway-consumer-types';
-import { Gnosis, GnosisTypes, GnosisFetch } from '@samudai_xyz/web3-sdk';
+import { Gnosis, GnosisFetch, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
 import { selectProvider } from 'store/features/common/slice';
@@ -14,7 +14,6 @@ import VerifyIcon from 'ui/SVG/VerifyIcon';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import { toast } from 'utils/toast';
 import { IPayment } from 'utils/types/Payments';
-
 
 interface ownProps {
   upcoming: boolean;
@@ -51,11 +50,11 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
   const providerEth = useTypedSelector(selectProvider);
   const [pay, setPay] = useState<'confirm' | 'pay' | 'pending' | ''>('');
   const [updatePaymentStatus] = useUpdatePaymentStatusMutation();
-  const [amount, setAmount] = useState<number>(0);
+  const [amount, setAmount] = useState<string>('');
   const [transactionHash, setTransactionHash] = useState<string>('');
 
-  console.log(currency)
-  
+  console.log(currency);
+
   const handlePayOnClick = async () => {
     if (pay === 'confirm') {
       const res = await sdkVale?.confirmTransaction(transaction_hash, sender);
@@ -86,7 +85,8 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
   };
 
   useEffect(() => {
-    setAmount(value.reduce((acc, curr) => acc + Number(curr.amount), 0));
+    // setAmount(!!value && value?.reduce((acc, curr) => acc + Number(curr.amount), 0));
+    setAmount(value.amount);
     if (payment_type === 'gnosis') {
       const sdk = new Gnosis(providerEth!, chain_id);
       setSdkVale(sdk);
@@ -150,13 +150,13 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
           <span>{Number(amount).toFixed(2)}</span>
         </div>
         <div className="payments-table__col payments-table__col_currency">
-          <span>{`${value[0].currency} ` || 'ETH '}</span>
-          {value.length > 1 && <span>+{value.length - 1}</span>}
+          <span>{`${value?.currency} ` || 'ETH '}</span>
+          {/* {value.length > 1 && <span>+{value.length - 1}</span>} */}
         </div>
         <div className="payments-table__col payments-table__col_request">
           <div className="payments-table__user">
-            <span className="payments-table__user-name">{sender.slice(0, 6)}</span>
-            <span className="payments-table__user-id">@{created_by.slice(0, 6)}</span>
+            <span className="payments-table__user-name">{sender.slice(0, 7)}</span>
+            <span className="payments-table__user-id">@{created_by.slice(0, 7)}</span>
           </div>
         </div>
         <div className="payments-table__col payments-table__col_approved">
@@ -174,8 +174,7 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
               {upcoming && payment_type !== 'parcel' && pay}
               {!upcoming && payment_type && 'paid'}
               {upcoming && payment_type === 'parcel' && 'pending'}
-             {/* {upcoming && pay} */}
-              
+              {/* {upcoming && pay} */}
             </span>
           </div>
         </div>

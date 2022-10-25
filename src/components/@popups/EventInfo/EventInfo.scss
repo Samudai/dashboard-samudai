@@ -1,6 +1,3 @@
-
-
-
 .event-info {
 }
 .event-info__popup {
@@ -15,6 +12,7 @@
 }
 .event-info__item {
   display: flex;
+  overflow-wrap: anywhere;
   &:not(.--members, .--description) {
     align-items: center;
   }
@@ -39,10 +37,11 @@
 .event-info__text {
   font: $fontMedium;
   color: $clr-white;
+  overflow-wrap: anywhere;
 }
 .event-info__link {
   font: $fontMedium;
-  color: $clr-lavender;
+  color: $clr-orange;
 
   white-space: nowrap;
 

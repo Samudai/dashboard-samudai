@@ -1,9 +1,17 @@
-
-
-
 .proposals {
   padding: 26px 21px 21px 27px;
+  // max-height: 70vh;
+  // overflow: hidden auto;
+
+  // max-height: 600px;
 }
+
+.ul {
+  max-height: 70vh;
+  overflow: hidden auto;
+  padding-right: 10px;
+}
+
 .proposals__header {
 }
 .proposals__header-right {
@@ -39,20 +47,24 @@
 
   &-info {
     padding-left: 0;
-    flex-grow: 1;
+    flex-grow: 2;
   }
-  &-progress {
-    width: 42%;
+  // &-progress {
+  //   width: 42%;
 
-    align-items: stretch;
-    justify-content: space-around;
-  }
+  //   align-items: stretch;
+  //   justify-content: space-around;
+  // }
   &-status {
-    width: 20%;
-    justify-content: center;
+    // width: -20%;
+    // justify-content: center;
 
+    // padding-right: 0;
+    // justify-content: flex-end;
+    flex-grow: 1;
     padding-right: 0;
-    justify-content: flex-end;
+
+    justify-content: flex-start;
   }
   &-controls {
     flex-grow: 1;
@@ -87,13 +99,13 @@
   }
 
   &_for {
-    [data-role="progress-line"] {
+    [data-role='progress-line'] {
       background-color: $clr-green;
     }
   }
 
   &_against {
-    [data-role="progress-line"] {
+    [data-role='progress-line'] {
       background-color: $clr-orange;
     }
   }

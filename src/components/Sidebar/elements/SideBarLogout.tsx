@@ -13,7 +13,6 @@ const SideBarLogout = (props: React.ButtonHTMLAttributes<HTMLButtonElement>) => 
     <React.Fragment>
       <button
         {...props}
-        className="sidebar-newproject"
         onClick={() => {
           localStorage.clear();
           navigate('/signup');

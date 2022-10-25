@@ -5,14 +5,16 @@ import MeetingCalendarSkeleton from './elements/MeetingCalendarSkeleton';
 import { getCurrentProjects, getCurrentWeeks, titleDays } from './utils/utils';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
+import { selectEventPopUp, setEventPopUp } from 'store/features/common/slice';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
 import NavButton from 'ui/@buttons/NavButton/NavButton';
 import { getCells } from 'utils/calendar';
 import './styles/Cells.scss';
 import './styles/MeetingCalendar.scss';
-import './styles/Title.scss';
 import skeletonStyles from './styles/Skeleton.module.scss';
+import './styles/Title.scss';
 
 interface MeetingCalendarProps {
   data: any;
@@ -54,39 +56,49 @@ const MeetingCalendar: React.FC<MeetingCalendarProps> = ({
       onChangeMonth(nextMonth);
     }
   };
-  
+
   const scrollIntoView = (getYPosition: () => number) => {
     const bodyEl = bodyRef.current;
     const titleEl = titleRef.current;
 
     if (bodyEl && titleEl) {
-      titleEl.style.display = "none";
+      titleEl.style.display = 'none';
       let yPos = getYPosition();
-      titleEl.style.display = "";
+      titleEl.style.display = '';
       bodyRef.current.scrollTop = yPos;
     }
   };
-
+  const dispatch = useTypedDispatch();
+  const eventPopupBool = useTypedSelector(selectEventPopUp);
   return (
     <Block media={media} className={clsx('meeting-calendar', className)}>
       <Skeleton
         loading={loading}
         skeleton={<MeetingCalendarSkeleton />}
         afterStart={
-          <header className="meeting-calendar__header">
-            <NavButton onClick={onClickPrev} disabled={loading} />
-            {loading ? (
-              <Skeleton.Title className={skeletonStyles.title} />
-            ) : (
-              <Label date={currentMonth} />
-            )}
-            <NavButton onClick={onClickNext} disabled={loading} variant="next" />
-          </header>
+          <>
+            <header className="meeting-calendar__header">
+              <NavButton onClick={onClickPrev} disabled={loading} />
+              {loading ? (
+                <Skeleton.Title className={skeletonStyles.title} />
+              ) : (
+                <Label date={currentMonth} />
+              )}
+              <NavButton onClick={onClickNext} disabled={loading} variant="next" />
+            </header>
+            <Block.Link
+              onClick={() => dispatch(setEventPopUp({ eventPopUp: true }))}
+              style={{ position: 'relative', top: '-27px', right: '10px' }}
+            />
+          </>
         }
       >
         <div className="meeting-calendar__body" ref={bodyRef}>
           {/* Title */}
-          <div className="meeting-calendar__row meeting-calendar__row_title" ref={titleRef}>
+          <div
+            className="meeting-calendar__row meeting-calendar__row_title"
+            ref={titleRef}
+          >
             {titleDays.map((day) => (
               <div className="meeting-calendar__cell" key={day.id}>
                 <div
@@ -96,7 +108,7 @@ const MeetingCalendar: React.FC<MeetingCalendarProps> = ({
                   })}
                 >
                   <span className="meeting-calendar__title-day">{day.name}</span>
-                  <span className="meeting-calendar__title-circle"></span>
+                  {/* <span className="meeting-calendar__title-circle"></span> */}
                 </div>
               </div>
             ))}

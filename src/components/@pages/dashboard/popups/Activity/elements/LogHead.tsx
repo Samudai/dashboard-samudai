@@ -4,23 +4,27 @@ import styles from '../styles/LogHead.module.scss';
 
 interface LogHeadProps {
   user: IUser;
-  addedAt: string;
+  data?: any;
+  addedAt?: string;
   children?: React.ReactNode;
 }
 
-const LogHead: React.FC<LogHeadProps> = ({ addedAt, user, children }) => {
+const LogHead: React.FC<LogHeadProps> = ({ user, data, addedAt, children }) => {
   return (
     <div className={styles.root}>
       <div className={styles.avatar}>
-        <img src={user.avatar} alt="avatar" className="img-cover" />
+        <img
+          src={data.member.profile_picture || user.avatar}
+          alt="avatar"
+          className="img-cover"
+        />
       </div>
       <div className={styles.content}>
         <p className={styles.text}>
-          <strong data-role="name">{user.fullname}</strong>{" "}
-          {children}
+          <strong data-role="name">{data.member.name}</strong> {children}
         </p>
         <p className={styles.added}>
-          Added at {dayjs(addedAt).format('h:mm')}
+          Added at {dayjs(data.timestamp_property).format('h:mm')}
         </p>
       </div>
     </div>

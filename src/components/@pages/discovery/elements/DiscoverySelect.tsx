@@ -1,5 +1,5 @@
-import Select from 'ui/@form/Select/Select';
 import { DiscoverySortType } from '../utils/types';
+import Select from 'ui/@form/Select/Select';
 import styles from '../styles/DiscoverySelect.module.scss';
 
 interface DiscoverySelectProps {
@@ -8,7 +8,11 @@ interface DiscoverySelectProps {
   handleChange: (item: DiscoverySortType) => void;
 }
 
-const DiscoverySelect: React.FC<DiscoverySelectProps> = ({ active, items, handleChange }) => {
+const DiscoverySelect: React.FC<DiscoverySelectProps> = ({
+  active,
+  items,
+  handleChange,
+}) => {
   return (
     <Select className={styles.root} closeClickItem closeClickOuside>
       <Select.Button className={styles.btn} arrow>

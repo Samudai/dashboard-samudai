@@ -1,24 +1,22 @@
+import { TeamMember as TeamMemberData } from '@samudai_xyz/gateway-consumer-types';
+import { Member } from '@samudai_xyz/gateway-consumer-types/';
 import useInput from 'hooks/useInput';
-import { IUser } from 'utils/types/User';
 import Input from 'ui/@form/Input/Input';
 import Magnifier from 'ui/SVG/Magnifier';
 import SettingsIcon from 'ui/SVG/SettingsIcon';
-import styles from '../styles/TeamSidebar.module.scss';
+import { IUser } from 'utils/types/User';
 import TeamMember from './TeamMember';
+import styles from '../styles/TeamSidebar.module.scss';
 
 interface TeamSidebarProps {
-  active: IUser;
-  changeActiveUser: (u: IUser) => void;
-  users: IUser[]
+  active: TeamMemberData;
+  changeActiveUser: (u: TeamMemberData) => void;
+  users: TeamMemberData[];
 }
 
-const TeamSidebar: React.FC<TeamSidebarProps> = ({
-  active,
-  changeActiveUser,
-  users
-}) => {
+const TeamSidebar: React.FC<TeamSidebarProps> = ({ active, changeActiveUser, users }) => {
   const [search, setSearch] = useInput('');
-  
+  console.log('TeamSidebar', users);
   return (
     <div className={styles.root} data-role="sidebar">
       <header className={styles.head}>
@@ -27,22 +25,20 @@ const TeamSidebar: React.FC<TeamSidebarProps> = ({
           <SettingsIcon />
         </button>
       </header>
-      <Input 
-        placeholder='Search Job'
+      <Input
+        placeholder="Search Job"
         value={search}
         onChange={setSearch}
         className={styles.input}
-        icon={
-          <Magnifier className={styles.inputMagnifier} />
-        }
+        icon={<Magnifier className={styles.inputMagnifier} />}
       />
       <ul className={styles.userList}>
-        {users.map(u => (
-          <TeamMember 
-            active={u.id === active.id}
+        {users.map((u) => (
+          <TeamMember
+            active={u.member_id === active.member_id}
             onClick={() => changeActiveUser(u)}
-            data={u} 
-            key={u.id} 
+            data={u}
+            key={u.member_id}
           />
         ))}
       </ul>

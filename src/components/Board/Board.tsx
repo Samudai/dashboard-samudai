@@ -13,6 +13,7 @@ import {
   useUpdateColumnsMutation,
   useUpdateRowMutation,
 } from 'store/services/projects/totalProjects';
+import store from 'store/store';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import TaskAdd from 'components/@popups/TaskAdd/TaskAdd';
@@ -26,6 +27,7 @@ import { updateActivity } from 'utils/activity/updateActivity';
 import { KanbanHelper, dynamicColumnType } from 'utils/helpers/KanbanHelper';
 import sendNotification from 'utils/notification/sendNotification';
 import { IProject, TaskStatus } from 'utils/types/Project';
+import { getMemberId } from 'utils/utils';
 import styles from './styles/Board.module.scss';
 
 interface BoardProps {
@@ -45,9 +47,8 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
   const taskAddPopUp = usePopup();
   const { taskAdd } = useTypedSelector(selectPopups);
   const dispatch = useTypedDispatch();
-  const localdata = localStorage.getItem('signUp');
-  const parsedData = JSON.parse(localdata!);
-  const member_id = parsedData?.member_id;
+  const { daoid } = useParams();
+  const member_id = getMemberId();
 
   useEffect(() => {
     if (newTask) {
@@ -107,21 +108,78 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
               type: NotificationsEnums.SocketEventsToService.TASK_REVIEW,
             });
           }
-          updateActivity({
-            actionObj: {
-              type: 'taskUpdate',
-              value: {
+          if (newColumnId === columns.length) {
+            updateActivity({
+              dao_id: daoid!,
+              member_id: getMemberId(),
+              project_id: newItem.project_id!,
+              task_id: newItem.task_id!,
+              discussion_id: '',
+              job_id: '',
+              payment_id: '',
+              bounty_id: '',
+              action_type: ActivityEnums.ActionType.TASK_COMPLETED,
+              visibility: ActivityEnums.Visibility.PUBLIC,
+              member: {
+                username: store.getState().commonReducer?.member?.data.username || '',
+                profile_picture:
+                  store.getState().commonReducer?.member?.data.profile_picture || '',
+              },
+              dao: {
+                dao_name: store.getState().commonReducer?.activeDaoName || '',
+                profile_picture: store.getState().commonReducer?.profilePicture || '',
+              },
+              project: {
+                project_name: '',
+              },
+              task: {
+                task_name: newItem?.title!,
+              },
+              action: {
+                message: '',
+              },
+              metadata: {
+                id: newItem?.task_id!,
                 title: newItem?.title!,
                 from: dropResult.source?.droppableId!,
                 to: dropResult.destination?.droppableId!,
               },
-            },
+            });
+          }
+          updateActivity({
+            dao_id: daoid!,
+            member_id: getMemberId(),
+            project_id: newItem.project_id!,
+            task_id: newItem.task_id!,
+            discussion_id: '',
+            job_id: '',
+            payment_id: '',
+            bounty_id: '',
+            action_type: ActivityEnums.ActionType.TASK_UPDATED,
             visibility: ActivityEnums.Visibility.PUBLIC,
-            context: ActivityEnums.Context.TASK,
-            type: RequestType.TASK,
-            extras: {
-              task_id: newItem.task_id!,
-              project_id: newItem.project_id!,
+            member: {
+              username: store.getState().commonReducer?.member?.data.username || '',
+              profile_picture:
+                store.getState().commonReducer?.member?.data.profile_picture || '',
+            },
+            dao: {
+              dao_name: store.getState().commonReducer?.activeDaoName || '',
+              profile_picture: store.getState().commonReducer?.profilePicture || '',
+            },
+            project: {
+              project_name: '',
+            },
+            task: {
+              task_name: newItem?.title!,
+            },
+            action: {
+              message: '',
+            },
+            metadata: {
+              id: newItem?.task_id!,
+              title: newItem?.title!,
+              from: dropResult.source?.droppableId!,
+              to: dropResult.destination?.droppableId!,
             },
           });
           console.log(res);
@@ -165,20 +223,39 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
             });
           }
           updateActivity({
-            actionObj: {
-              type: 'taskUpdate',
-              value: {
-                title: newItem?.title!,
-                from: dropResult.source?.droppableId!,
-                to: dropResult.destination?.droppableId!,
-              },
-            },
+            dao_id: daoid!,
+            member_id: getMemberId(),
+            project_id: newItem.project_id!,
+            task_id: newItem.task_id!,
+            discussion_id: '',
+            job_id: '',
+            payment_id: '',
+            bounty_id: '',
+            action_type: ActivityEnums.ActionType.TASK_UPDATED,
             visibility: ActivityEnums.Visibility.PUBLIC,
-            context: ActivityEnums.Context.TASK,
-            type: RequestType.TASK,
-            extras: {
-              task_id: newItem.task_id!,
-              project_id: newItem.project_id!,
+            member: {
+              username: store.getState().commonReducer?.member?.data.username || '',
+              profile_picture:
+                store.getState().commonReducer?.member?.data.profile_picture || '',
+            },
+            dao: {
+              dao_name: store.getState().commonReducer?.activeDaoName || '',
+              profile_picture: store.getState().commonReducer?.profilePicture || '',
+            },
+            project: {
+              project_name: '',
+            },
+            task: {
+              task_name: newItem?.task_id!,
+            },
+            action: {
+              message: '',
+            },
+            metadata: {
+              id: newItem?.task_id!,
+              title: newItem?.task_id!,
+              from: dropResult.source?.droppableId!,
+              to: dropResult.destination?.droppableId!,
             },
           });
           console.log(res);

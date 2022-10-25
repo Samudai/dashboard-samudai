@@ -6,23 +6,18 @@ import { Siwe } from '@samudai_xyz/web3-sdk';
 import axios from 'axios';
 import { ethers } from 'ethers';
 import Web3Modal from 'web3modal';
-import {
-  changeAccount,
-  changeJwt,
-  changeProvider,
-  changeUrl,
-  changeWeb3ModalProvider,
-} from 'store/features/common/slice';
+import { changeAccount, changeJwt, changeProvider, changeUrl, changeWeb3ModalProvider } from 'store/features/common/slice';
 import { useLoginMutation } from 'store/services/Login/login';
 import { useTypedDispatch } from 'hooks/useStore';
 import { SignUpModals, SignUpState } from 'pages/sign-up/types';
 import { ceramicInit } from 'utils/ceramic/ceramic';
+import mixpanel from "utils/mixpanel/mixpanelInit";
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import { ConnectList, ControlButton, ModalTitle } from '../elements';
 import { ConnectWalletProps } from '../types';
 import './ConnectWallet.scss';
-import mixpanel from "utils/mixpanel/mixpanelInit";
+
 
 const ConnectWallet: React.FC<ConnectWalletProps> = ({
   onNextModal,
@@ -77,7 +72,11 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({
             .then((res) => {
               if (!res?.data?.isOnboarded) {
                 sessionStorage.setItem('new', JSON.stringify(res?.data?.member));
-
+                localStorage.removeItem('google calendar')
+                localStorage.removeItem('discord bot')
+                localStorage.removeItem('discordId');
+                localStorage.removeItem('discord');
+                localStorage.removeItem('github');
                 sessionStorage.setItem(
                   'apps',
                   JSON.stringify(res?.data?.onboardingIntegration || [])

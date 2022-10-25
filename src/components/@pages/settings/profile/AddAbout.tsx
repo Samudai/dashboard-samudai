@@ -4,6 +4,7 @@ import { ActivityEnums, DAO } from '@samudai_xyz/gateway-consumer-types';
 import { setConstantValue } from 'typescript';
 import { selectActiveDao } from 'store/features/common/slice';
 import { useUpdateDaoMutation } from 'store/services/Dao/dao';
+import store from 'store/store';
 import useInput from 'hooks/useInput';
 import { useTypedSelector } from 'hooks/useStore';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
@@ -13,6 +14,7 @@ import { Snapchat } from 'ui/SVG/socials';
 import { RequestType } from 'utils/activity/sendActivityUpdate';
 import { updateActivity } from 'utils/activity/updateActivity';
 import { toast } from 'utils/toast';
+import { getMemberId } from 'utils/utils';
 import styles from './styles/AddAbout.module.scss';
 
 interface AddAboutProps {
@@ -44,13 +46,29 @@ const AddAbout: React.FC<AddAboutProps> = ({ onCloseModal, daoData, setValue }) 
         setValue(text);
         toast('Success', 5000, 'About DAO Updated', 'Successfully updated About DAO.')();
         updateActivity({
-          actionObj: {
-            type: 'AboutDAOCreated',
-            value: {},
-          },
+          dao_id: daoid!,
+          member_id: getMemberId(),
+          action_type: ActivityEnums.ActionType.ABOUT_ADDED,
           visibility: ActivityEnums.Visibility.PUBLIC,
-          context: ActivityEnums.Context.PROJECT,
-          type: RequestType.DAO,
+          member: {
+            username: store.getState().commonReducer?.member?.data.username || '',
+            profile_picture:
+              store.getState().commonReducer?.member?.data.profile_picture || '',
+          },
+          dao: {
+            dao_name: store.getState().commonReducer?.activeDaoName || '',
+            profile_picture: store.getState().commonReducer?.profilePicture || '',
+          },
+          project: {
+            project_name: '',
+          },
+          task: {
+            task_name: '',
+          },
+          action: {
+            message: '',
+          },
+          metadata: {},
         });
         onCloseModal && onCloseModal();
       })

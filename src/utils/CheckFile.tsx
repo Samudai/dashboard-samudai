@@ -116,7 +116,7 @@ const ConnectWalletComp: React.FC = () => {
 
             mixpanel.register({
               member_id: res?.data?.member?.member_id,
-              dao_id: activeDAO !== '' ? activeDAO :  null,
+              dao_id: activeDAO !== '' ? activeDAO : null,
               timestamp: new Date().toUTCString(),
             });
             // store.dispatch({ type: 'socket/connect' });

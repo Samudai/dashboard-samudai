@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useOutletContext, useParams } from 'react-router-dom';
 import DiscussionsList from '../elements/DicussionsList';
 import DiscussionsItem from '../elements/DiscussionItem';
-import { Discussion, Message } from '@samudai_xyz/gateway-consumer-types';
+import { DiscussionResponse, Message } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { mockup_messages } from 'root/mockup/messages';
 import {
@@ -32,7 +32,7 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
   const [search, setSearch] = useInput('');
   const [text, setText, _, clearText] = useInput<HTMLTextAreaElement>('');
   const listRef = useRef<HTMLUListElement>(null);
-  const items = useOutletContext<Discussion[]>();
+  const items = useOutletContext<DiscussionResponse[]>();
   const { id } = useParams();
   const [message, setMessage] = useState<Message[]>([]);
   const [showControl, setShowControl] = useState<boolean>(false);
@@ -144,7 +144,7 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
                 />
               ))}
             </ul>
-            {showControl ? (
+            {showControl && (
               <ControlPanel
                 className={styles.panel}
                 value={text}
@@ -152,10 +152,6 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
                 clear={clearText}
                 fetch={fetch}
               />
-            ) : (
-              <Button color="orange" onClick={handleOptIn}>
-                Opt-In
-              </Button>
             )}
           </Workspace>
         </Content>

@@ -65,6 +65,7 @@ const SetupSkills: React.FC<BasicStepProps> = ({ state, setState, setEnableNext 
             onChange={setText}
             onKeyDown={(event) => {
               if (event.key === 'Enter') {
+                event.preventDefault();
                 if (text.trim() === '') return;
                 onAddDepartment(text.trim());
               }

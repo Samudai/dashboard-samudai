@@ -1,19 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import {
-  AccessEnums,
-  ActivityEnums,
-  NotificationsEnums,
-} from '@samudai_xyz/gateway-consumer-types';
+import { AccessEnums, ActivityEnums, NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
+import { DAO } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import SettingsLayout from 'root/layouts/settings/settings.layout';
 import { selectActiveDao } from 'store/features/common/slice';
 import { roles } from 'store/services/Settings/model';
-import {
-  useCreateAccessMutation,
-  useLazyGetAccessQuery,
-  useLazyGetRolesQuery,
-  useUpdateAccessMutation,
-} from 'store/services/Settings/settings';
+import { useCreateAccessMutation, useLazyGetAccessQuery, useLazyGetRolesQuery, useUpdateAccessMutation } from 'store/services/Settings/settings';
 import store from 'store/store';
 import { useTypedSelector } from 'hooks/useStore';
 import AccessManagmentItem from 'components/@pages/settings/AccessManagmentItem';
@@ -27,6 +19,7 @@ import sendNotification from 'utils/notification/sendNotification';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import styles from 'styles/pages/access-managment.module.scss';
+
 
 interface AccessManagmentProps {}
 export interface FormDataType {
@@ -154,15 +147,36 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
           type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
         });
         updateActivity({
-          actionObj: {
-            type: 'daoAccessUpdate',
-            value: {},
-          },
+          dao_id: daoid!,
+          member_id: getMemberId(),
+          project_id: '',
+          task_id: '',
+          discussion_id: '',
+          job_id: '',
+          payment_id: '',
+          bounty_id: '',
+          action_type: ActivityEnums.ActionType.DAO_ACCESS_UPDATED,
           visibility: ActivityEnums.Visibility.PUBLIC,
-          context: ActivityEnums.Context.DAO,
-          type: RequestType.DAO,
-          extras: {
-            daoId: daoid,
+          member: {
+            username: store.getState().commonReducer?.member?.data.username || '',
+            profile_picture:
+              store.getState().commonReducer?.member?.data.profile_picture || '',
+          },
+          dao: {
+            dao_name: store.getState().commonReducer?.activeDaoName || '',
+            profile_picture: store.getState().commonReducer?.profilePicture || '',
+          },
+          project: {
+            project_name: '',
+          },
+          task: {
+            task_name: '',
+          },
+          action: {
+            message: '',
+          },
+          metadata: {
+
           },
         });
         console.log(res);
@@ -203,16 +217,35 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
           type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
         });
         updateActivity({
-          actionObj: {
-            type: 'projectCommonAccessUpdate',
-            value: {},
-          },
+          dao_id: daoid!,
+          member_id: getMemberId(),
+          project_id: '',
+          task_id: '',
+          discussion_id: '',
+          job_id: '',
+          payment_id: '',
+          bounty_id: '',
+          action_type: ActivityEnums.ActionType.PROJECT_COMMON_ACCESS_UPDATED,
           visibility: ActivityEnums.Visibility.PUBLIC,
-          context: ActivityEnums.Context.DAO,
-          type: RequestType.DAO,
-          extras: {
-            daoId: daoid,
+          member: {
+            username: store.getState().commonReducer?.member?.data.username || '',
+            profile_picture:
+              store.getState().commonReducer?.member?.data.profile_picture || '',
           },
+          dao: {
+            dao_name: store.getState().commonReducer?.activeDaoName || '',
+            profile_picture: store.getState().commonReducer?.profilePicture || '',
+          },
+          project: {
+            project_name: '',
+          },
+          task: {
+            task_name: '',
+          },
+          action: {
+            message: '',
+          },
+          metadata: {},
         });
         console.log(res);
       })
@@ -252,16 +285,35 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
           type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
         });
         updateActivity({
-          actionObj: {
-            type: 'taskCommonAccessUpdate',
-            value: {},
-          },
+          dao_id: daoid!,
+          member_id: getMemberId(),
+          project_id: '',
+          task_id: '',
+          discussion_id: '',
+          job_id: '',
+          payment_id: '',
+          bounty_id: '',
+          action_type: ActivityEnums.ActionType.TASK_COMMON_ACCESS_UPDATED,
           visibility: ActivityEnums.Visibility.PUBLIC,
-          context: ActivityEnums.Context.DAO,
-          type: RequestType.DAO,
-          extras: {
-            daoId: daoid,
+          member: {
+            username: store.getState().commonReducer?.member?.data.username || '',
+            profile_picture:
+              store.getState().commonReducer?.member?.data.profile_picture || '',
           },
+          dao: {
+            dao_name: store.getState().commonReducer?.activeDaoName || '',
+            profile_picture: store.getState().commonReducer?.profilePicture || '',
+          },
+          project: {
+            project_name: '',
+          },
+          task: {
+            task_name: '',
+          },
+          action: {
+            message: '',
+          },
+          metadata: {},
         });
         console.log(res);
       })
@@ -307,16 +359,35 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
           type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
         });
         updateActivity({
-          actionObj: {
-            type: 'viewCommonAccessUpdate',
-            value: {},
-          },
+          dao_id: daoid!,
+          member_id: getMemberId(),
+          project_id: '',
+          task_id: '',
+          discussion_id: '',
+          job_id: '',
+          payment_id: '',
+          bounty_id: '',
+          action_type: ActivityEnums.ActionType.VIEW_COMMON_ACCESS_UPDATED,
           visibility: ActivityEnums.Visibility.PUBLIC,
-          context: ActivityEnums.Context.DAO,
-          type: RequestType.DAO,
-          extras: {
-            daoId: daoid,
+          member: {
+            username: store.getState().commonReducer?.member?.data.username || '',
+            profile_picture:
+              store.getState().commonReducer?.member?.data.profile_picture || '',
           },
+          dao: {
+            dao_name: store.getState().commonReducer?.activeDaoName || '',
+            profile_picture: store.getState().commonReducer?.profilePicture || '',
+          },
+          project: {
+            project_name: '',
+          },
+          task: {
+            task_name: '',
+          },
+          action: {
+            message: '',
+          },
+          metadata: {},
         });
         console.log(res);
       })

@@ -4,6 +4,7 @@ import {
   AccessEnums,
   Discussion,
   DiscussionEnums,
+  DiscussionResponse,
 } from '@samudai_xyz/gateway-consumer-types/';
 import clsx from 'clsx';
 import { mockup_discussions } from 'root/mockup/dicussions';
@@ -30,8 +31,8 @@ const Discussions: React.FC = () => {
   const [daoData] = useLazyGetDaoByDaoIdQuery();
   const activeDao = useTypedSelector(selectActiveDao);
   const { daoid } = useParams();
-  const [items, setItems] = useState<Discussion[]>([]);
-  const [items1, setItems1] = useState<Discussion[]>([]);
+  const [items, setItems] = useState<DiscussionResponse[]>([]);
+  const [items1, setItems1] = useState<DiscussionResponse[]>([]);
   const [filter, setFilter] = useState<DiscussionEnums.DiscussionCategory[]>(
     Object.values(DiscussionEnums.DiscussionCategory)
   );
@@ -93,6 +94,10 @@ const Discussions: React.FC = () => {
     };
     fn();
   }, [daoid]);
+  //capitalise first letter js
+  const capitaliseFirstLetter = (string: string) => {
+    return string.charAt(0).toUpperCase() + string.slice(1);
+  };
 
   return (
     <div className={styles.root}>
@@ -127,7 +132,7 @@ const Discussions: React.FC = () => {
                       key={type}
                     >
                       <Checkbox active={active} className={styles.filterCheckbox} />
-                      <p className={styles.filterName}>{type}</p>
+                      <p className={styles.filterName}>{capitaliseFirstLetter(type)}</p>
                     </SettingsDropdown.Item>
                   );
                 })}

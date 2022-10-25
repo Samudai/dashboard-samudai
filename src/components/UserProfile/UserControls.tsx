@@ -13,24 +13,26 @@ import Button from 'ui/@buttons/Button/Button';
 import LinkIcon from 'ui/SVG/LinkIcon';
 import LockIcon from 'ui/SVG/LockIcon';
 import PersonAddIcon from 'ui/SVG/PersonAddIcon';
+import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import ClaimSubdomain from './ClaimSubdomain';
 import styles from './styles/UserControls.module.scss';
-import mixpanel from 'utils/mixpanel/mixpanelInit';
 
 interface UserInfoProps {
   call?: boolean;
   feed?: boolean;
+  subdomain?: string | null;
 }
 
-const UserControls: React.FC<UserInfoProps> = memo(({ call, feed }) => {
+const UserControls: React.FC<UserInfoProps> = memo(({ call, feed, subdomain }) => {
   const { memberid } = useParams();
   const memberIdOnProfile = memberid;
   const memberId = getMemberId();
   const subDomain = usePopup();
   const [createConnection] = useCreateConnectionMutation();
   const [connect, setConnect] = useState<boolean>(false);
+  const [newDomain, setNewDomain] = useState<string>('');
   const showConnect = memberIdOnProfile !== memberId;
   const showClaim = memberIdOnProfile === memberId;
   const connections = useTypedSelector(selectMemberConnections);
@@ -52,7 +54,7 @@ const UserControls: React.FC<UserInfoProps> = memo(({ call, feed }) => {
         receiver_id: memberIdOnProfile,
         status: 'pending',
         timestamp: new Date().toUTCString(),
-      })
+      });
       setConnect(true);
       console.log(res);
     } catch (err: any) {
@@ -96,15 +98,21 @@ const UserControls: React.FC<UserInfoProps> = memo(({ call, feed }) => {
           <span>Request Sent</span>
         </Button>
       )}
-      {feed && showClaim && (
+      {feed && showClaim && !subdomain && (
         <button className={styles.claimBtn} onClick={subDomain.open}>
-          <LinkIcon />
+          {!newDomain && <LinkIcon />}
           {/* <LockIcon /> */}
-          <span>Claim Subdomain</span>
+          <span>{newDomain ? newDomain : 'Claim Subdomain'}</span>
         </button>
       )}
+      {feed && showClaim && !!subdomain && (
+        <button className={styles.claimBtn}>
+          <span>{subdomain}</span>
+        </button>
+      )}
+
       <PopupBox active={subDomain.active} onClose={subDomain.close}>
-        <ClaimSubdomain onClose={subDomain.close} />
+        <ClaimSubdomain onClose={subDomain.close} setNewDomain={setNewDomain} />
       </PopupBox>
     </div>
   );

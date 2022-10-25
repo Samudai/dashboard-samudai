@@ -84,7 +84,7 @@ export const gcalGetEvents = async (
     }
     return null;
   } catch (err) {
-    console.log(err);
+    return Error();
   }
 };
 
@@ -93,6 +93,7 @@ export const gcalDataArrange = (data: any) => {
   const output: { meetings: any; date: string }[] = [];
   data?.items?.forEach((val: any) => {
     if (val.start.dateTime.slice(0, 10) in obj) {
+      console.log('calendar::', val.summary === 'Zoom' ? val : '');
       // console.log('calendar', val);
       output.forEach((item) => {
         if (item.date === val.start.dateTime.slice(0, 10)) {
@@ -105,12 +106,16 @@ export const gcalDataArrange = (data: any) => {
               scheduled_start_timestamp: dayjs(val.start.dateTime),
               scheduled_end_timestamp: dayjs(val.end.dateTime),
               id: val.id,
-              link: val.htmlLink,
+              link:
+                val.conferenceData?.conferenceSolution?.name === 'Zoom Meeting'
+                  ? val.conferenceData?.entryPoints[0].uri
+                  : val.location || val.hangoutLink || '#',
               location: {
                 entity_metadata: {
-                  location: val.location
-                    ? val.location
-                    : val.conferenceData?.entryPoints[0].uri || '',
+                  location:
+                    val.conferenceData?.conferenceSolution?.name === 'Zoom Meeting'
+                      ? val.conferenceData?.entryPoints[0].uri
+                      : val.location || '',
                   platform: val.conferenceData ? 'zoom' : 'google',
                 },
               },
@@ -136,16 +141,18 @@ export const gcalCreateEvent = async (
   isMeet: boolean,
   summary: string,
   start: string,
-  end: string
+  end: string,
+  location: string,
+  description: string
 ) => {
   try {
     const result = await axios.get(
-      `${process.env.REACT_APP_GATEWAY}/api/plugin/gcal/access/${member_id}`
+      `${process.env.REACT_APP_GATEWAY}api/plugin/gcal/get/access/${member_id}`
     );
-    if (result.data.refresh_token) {
+    if (result.data.data.access_token.refresh_token) {
       const request = await axios.post(`https://www.googleapis.com/oauth2/v4/token`, {
         client_id: process.env.REACT_APP_GOOGLE_CLIENT_ID,
-        client_secret: process.env.CLIENT_SECRET,
+        client_secret: process.env.REACT_APP_GOOGLE_CLIENT_SECRET,
         refresh_token: result.data.data.access_token.refresh_token,
         grant_type: 'refresh_token',
       });
@@ -154,11 +161,12 @@ export const gcalCreateEvent = async (
       attendees.forEach((attendee) => {
         attendeeArray.push({ email: attendee });
       });
+
       if (isMeet) {
         let event = {
           summary: summary,
-          location: 'some text',
-          description: 'some text',
+          location,
+          description,
           start: {
             dateTime: start,
           },
@@ -179,7 +187,9 @@ export const gcalCreateEvent = async (
         };
 
         const eventResult = await axios.post(
-          'https://www.googleapis.com/calendar/v3/calendars/primary/events?key=AIzaSyAMBmD0Kp8aA3PyIAN2CESY7ciKAs_p3jA&conferenceDataVersion=1',
+          `https://www.googleapis.com/calendar/v3/calendars/${
+            result.data.data.email
+          }/events?key=${process.env.REACT_APP_GOOGLE_API_KEY!}&conferenceDataVersion=1`,
           event,
           {
             headers: {
@@ -207,11 +217,13 @@ export const gcalCreateEvent = async (
         };
 
         const eventResult = await axios.post(
-          'https://www.googleapis.com/calendar/v3/calendars/primary/events?key=AIzaSyAMBmD0Kp8aA3PyIAN2CESY7ciKAs_p3jA',
+          `https://www.googleapis.com/calendar/v3/calendars/${
+            result.data.data.email
+          }/events?key=${process.env.REACT_APP_GOOGLE_API_KEY!}`,
           event,
           {
             headers: {
-              Authorization: `Bearer ${store.getState().commonReducer.jwt}`,
+              Authorization: `Bearer ${request.data.access_token}`,
             },
           }
         );

@@ -1,6 +1,7 @@
 import {
   Discussion,
   DiscussionEnums,
+  DiscussionResponse,
   Message,
 } from '@samudai_xyz/gateway-consumer-types';
 
@@ -18,7 +19,7 @@ export interface creatDiscussionRequest {
 
 export interface getDiscussionResponse {
   message: string;
-  data: Discussion[];
+  data: DiscussionResponse[];
   error?: string;
 }
 
