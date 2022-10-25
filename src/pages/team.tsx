@@ -50,7 +50,7 @@ const Team: React.FC<TeamProps> = () => {
     const fn = async () => {
       const teamData: any = await fetchTeamData(daoid!).unwrap();
       console.log('team', teamData.data);
-      const member_id = teamData.data[1].member_id;
+      const member_id = teamData.data[0].member_id;
       const memberData: any = await fetchMember({
         daoId: daoid!,
         memberId: member_id,

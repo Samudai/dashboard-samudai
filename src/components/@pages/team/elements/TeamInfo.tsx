@@ -90,7 +90,8 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
       {/* Skills */}
       <li className={styles.skills}>
         <h3 className={styles.title}>Skills</h3>
-        <SkillList className={styles.skillsList} skills={[] || user.skills} />
+        <SkillList className={styles.skillsList} skills={[]} />
+        {/* <SkillList className={styles.skillsList} skills={[] || user.skills} /> */}
       </li>
       {/* Bounty */}
       <li className={styles.bounty}>
@@ -110,6 +111,13 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
           */}
           {/* >>> First Item */}
           <TeamUpdate>
+            {/* {
+              user.last_activity.map(activity => {
+                return (
+
+                )
+              })
+            } */}
             <TeamUpdate.Title>
               <span data-name>Davea Balter</span> uploaded 1 files in{' '}
               <span data-project>Fitness app Project</span>
