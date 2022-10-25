@@ -1,8 +1,7 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { DAO } from '@samudai_xyz/gateway-consumer-types';
+import { DAO, TeamMember, TeamMemberResponse } from '@samudai_xyz/gateway-consumer-types';
 import store from 'store/store';
 import { getDaoMembersResponse, getDaoResponse, getSingleDaoResponse } from './model';
-
 
 require('dotenv').config();
 
@@ -24,8 +23,14 @@ export const daoApi = createApi({
     getDao: builder.query<getDaoResponse, string>({
       query: (memberId) => `/api/dao/getformember/${memberId}`,
     }),
-    getDaoMembers: builder.query<getDaoMembersResponse, string>({
-      query: (daoId) => `/api/dao/member/getall/${daoId}`,
+    getDaoMembers: builder.query<TeamMember, string>({
+      query: (daoId) => `/api/dao/member/list/${daoId}`,
+    }),
+    getDaoMemberInfo: builder.query<
+      TeamMemberResponse,
+      { daoId: string; memberId: string }
+    >({
+      query: (body) => `/api/dao/member/team/${body.daoId}/${body.memberId}`,
     }),
     getDaoByDaoId: builder.query<getSingleDaoResponse, string>({
       query: (daoId) => `/api/dao/get/${daoId}`,
@@ -44,6 +49,7 @@ export const {
   useGetDaoQuery,
   useLazyGetDaoQuery,
   useLazyGetDaoMembersQuery,
+  useLazyGetDaoMemberInfoQuery,
   useGetDaoByDaoIdQuery,
   useLazyGetDaoByDaoIdQuery,
   useUpdateDaoMutation,

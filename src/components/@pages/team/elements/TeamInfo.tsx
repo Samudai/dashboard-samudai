@@ -1,4 +1,4 @@
-import { Member } from '@samudai_xyz/gateway-consumer-types';
+import { Member, TeamMemberResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { Navigation, Pagination } from 'swiper';
 import { Swiper, SwiperProps, SwiperSlide } from 'swiper/react';
@@ -15,7 +15,7 @@ import TeamUpdate from './TeamUpdate';
 import styles from '../styles/TeamInfo.module.scss';
 
 interface TeamInfoProps {
-  user: Member;
+  user: TeamMemberResponse;
 }
 
 const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
@@ -90,7 +90,8 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
       {/* Skills */}
       <li className={styles.skills}>
         <h3 className={styles.title}>Skills</h3>
-        <SkillList className={styles.skillsList} skills={[] || user.skills} />
+        <SkillList className={styles.skillsList} skills={[]} />
+        {/* <SkillList className={styles.skillsList} skills={[] || user.skills} /> */}
       </li>
       {/* Bounty */}
       <li className={styles.bounty}>
@@ -110,6 +111,13 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
           */}
           {/* >>> First Item */}
           <TeamUpdate>
+            {/* {
+              user.last_activity.map(activity => {
+                return (
+
+                )
+              })
+            } */}
             <TeamUpdate.Title>
               <span data-name>Davea Balter</span> uploaded 1 files in{' '}
               <span data-project>Fitness app Project</span>
