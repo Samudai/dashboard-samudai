@@ -150,7 +150,7 @@ export const gcalCreateEvent = async (
     if (result.data.refresh_token) {
       const request = await axios.post(`https://www.googleapis.com/oauth2/v4/token`, {
         client_id: process.env.REACT_APP_GOOGLE_CLIENT_ID,
-        client_secret: process.env.CLIENT_SECRET,
+        client_secret: process.env.REACT_APP_GOOGLE_CLIENT_SECRET,
         refresh_token: result.data.data.access_token.refresh_token,
         grant_type: 'refresh_token',
       });
@@ -184,7 +184,9 @@ export const gcalCreateEvent = async (
         };
 
         const eventResult = await axios.post(
-          'https://www.googleapis.com/calendar/v3/calendars/primary/events?key=AIzaSyAMBmD0Kp8aA3PyIAN2CESY7ciKAs_p3jA&conferenceDataVersion=1',
+          `https://www.googleapis.com/calendar/v3/calendars/${
+            result.data.data.email
+          }/events?key=${process.env.REACT_APP_GOOGLE_API_KEY!}&conferenceDataVersion=1`,
           event,
           {
             headers: {
@@ -212,11 +214,13 @@ export const gcalCreateEvent = async (
         };
 
         const eventResult = await axios.post(
-          'https://www.googleapis.com/calendar/v3/calendars/primary/events?key=AIzaSyAMBmD0Kp8aA3PyIAN2CESY7ciKAs_p3jA',
+          `https://www.googleapis.com/calendar/v3/calendars/${
+            result.data.data.email
+          }/events?key=${process.env.REACT_APP_GOOGLE_API_KEY!}`,
           event,
           {
             headers: {
-              Authorization: `Bearer ${store.getState().commonReducer.jwt}`,
+              Authorization: `Bearer ${request.data.access_token}`,
             },
           }
         );
