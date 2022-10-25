@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { getDaoMembersResponse } from '../store/services/Dao/model';
-import { Member } from '@samudai_xyz/gateway-consumer-types';
+import { TeamMember, TeamMemberResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { mockup_users } from 'root/mockup/users';
-import { useLazyGetDaoMembersQuery } from 'store/services/Dao/dao';
+import {
+  useLazyGetDaoMemberInfoQuery,
+  useLazyGetDaoMembersQuery,
+} from 'store/services/Dao/dao';
 import { useScrollbar } from 'hooks/useScrollbar';
 import TeamInfo from 'components/@pages/team/elements/TeamInfo';
 import TeamSidebar from 'components/@pages/team/elements/TeamSidebar';
@@ -22,21 +25,38 @@ interface TeamProps {}
 */
 
 const Team: React.FC<TeamProps> = () => {
-  const [candidatActive, setCandidatActive] = useState({} as Member); // On change
+  const [candidatActive, setCandidatActive] = useState({} as TeamMember); // On change
+  const [selectedMember, setSelectedMember] = useState({} as TeamMemberResponse); // On click
+  const [taskCount, setTaskCount] = useState(0); // On change
   // const [candidats, setCandidats] = useState<Member[]>(mockup_users); // Fetch user + statistic
   const { ref, isScrollbar } = useScrollbar<HTMLDivElement>(true); // For margin
 
-  const [memberData, setMemberData] = useState<Member[]>([]);
+  const [memberData, setMemberData] = useState<TeamMember[]>([]);
+  const [fetchMember, loading1] = useLazyGetDaoMemberInfoQuery();
   const [fetchTeamData, loading] = useLazyGetDaoMembersQuery();
   const { daoid } = useParams();
-  const handleChangeActiveUser = (u: Member) => {
+
+  const handleChangeActiveUser = async (u: TeamMember) => {
     setCandidatActive(u);
+    const memberData: any = await fetchMember({
+      daoId: daoid!,
+      memberId: u.member_id,
+    }).unwrap();
+    console.log('team memdata', memberData);
+    setSelectedMember(memberData.data);
   };
 
   useEffect(() => {
     const fn = async () => {
-      const teamData: getDaoMembersResponse = await fetchTeamData(daoid!).unwrap();
+      const teamData: any = await fetchTeamData(daoid!).unwrap();
       console.log('team', teamData.data);
+      const member_id = teamData.data[1].member_id;
+      const memberData: any = await fetchMember({
+        daoId: daoid!,
+        memberId: member_id,
+      }).unwrap();
+      console.log('team memdata', memberData);
+      setSelectedMember(memberData.data);
       setCandidatActive(teamData.data?.members[0]!);
       setMemberData(teamData.data?.members || []);
     };
@@ -57,7 +77,7 @@ const Team: React.FC<TeamProps> = () => {
         <div className={styles.content}>
           <div className={styles.teamInfo}>
             {[TeamUser, TeamInfo].map((Component) => (
-              <Component user={candidatActive} key={Component.name} />
+              <Component user={selectedMember} key={Component.name} />
             ))}
           </div>
         </div>

@@ -69,6 +69,7 @@ const About: React.FC = () => {
           snapshot: data!.snapshot,
           owner_id: data!.owner_id,
           onboarding: data!.onboarding,
+          dao_type: data!.dao_type,
           created_at: data!.created_at,
           updated_at: data!.updated_at,
         });

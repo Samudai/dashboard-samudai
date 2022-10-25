@@ -1,3 +1,4 @@
+import { TeamMember as TeamMemberData } from '@samudai_xyz/gateway-consumer-types';
 import { Member } from '@samudai_xyz/gateway-consumer-types/';
 import useInput from 'hooks/useInput';
 import Input from 'ui/@form/Input/Input';
@@ -8,12 +9,16 @@ import TeamMember from './TeamMember';
 import styles from '../styles/TeamSidebar.module.scss';
 
 interface TeamSidebarProps {
-  active: Member;
-  changeActiveUser: (u: Member) => void;
-  users: Member[];
+  active: TeamMemberData;
+  changeActiveUser: (u: TeamMemberData) => void;
+  users: TeamMemberData[];
 }
 
-const TeamSidebar: React.FC<TeamSidebarProps> = ({ active, changeActiveUser, users }) => {
+const TeamSidebar: React.FC<TeamSidebarProps> = ({
+  active,
+  changeActiveUser,
+  users,
+}) => {
   const [search, setSearch] = useInput('');
 
   return (

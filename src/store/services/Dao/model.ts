@@ -1,4 +1,5 @@
-import { AccessEnums, Member } from '@samudai_xyz/gateway-consumer-types/';
+import { DAOEnums } from '@samudai_xyz/gateway-consumer-types';
+import { AccessEnums, TeamMember } from '@samudai_xyz/gateway-consumer-types/';
 
 export interface getDaoResponse {
   message: string;
@@ -8,7 +9,7 @@ export interface getDaoResponse {
 
 export interface getDaoMembersResponse {
   message: string;
-  data?: { members: Member[] };
+  data?: { members: TeamMember[] };
   error?: string;
 }
 
@@ -34,6 +35,7 @@ export interface daoData {
     discord_role_id: string;
   }[];
   token_gating: boolean;
+  dao_type: DAOEnums.DAOType;
   access: AccessEnums.AccessType;
   created_at: string;
   updated_at?: string;

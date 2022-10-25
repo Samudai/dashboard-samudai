@@ -1,10 +1,10 @@
-import { Member } from '@samudai_xyz/gateway-consumer-types';
+import { TeamMember as TeamMemberData } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { IUser } from 'utils/types/User';
 import styles from '../styles/TeamMember.module.scss';
 
 interface TeamMemberProps {
-  data: Member;
+  data: TeamMemberData;
   active: boolean;
   onClick: () => void;
 }
@@ -26,7 +26,7 @@ const TeamMember: React.FC<TeamMemberProps> = ({ active, data, onClick }) => {
         </div>
       </div>
       <div className={styles.right}>
-        <h4 className={styles.task}>12</h4>
+        <h4 className={styles.task}>{data.task_count}</h4>
         <h4 className={styles.subtitle}>Tasks</h4>
       </div>
     </li>

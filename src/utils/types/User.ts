@@ -22,6 +22,7 @@ export interface IUser {
     dribbble: string | null;
   };
   skills: ISkill[]; //empty
+  task_count?: number;
   updated_at: string;
   created_at: string;
   role: Roles; //no

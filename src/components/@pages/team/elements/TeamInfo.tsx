@@ -1,4 +1,4 @@
-import { Member } from '@samudai_xyz/gateway-consumer-types';
+import { Member, TeamMemberResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { Navigation, Pagination } from 'swiper';
 import { Swiper, SwiperProps, SwiperSlide } from 'swiper/react';
@@ -15,7 +15,7 @@ import TeamUpdate from './TeamUpdate';
 import styles from '../styles/TeamInfo.module.scss';
 
 interface TeamInfoProps {
-  user: Member;
+  user: TeamMemberResponse;
 }
 
 const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
