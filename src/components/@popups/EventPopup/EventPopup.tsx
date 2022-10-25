@@ -18,13 +18,15 @@ import { gcalDataArrange } from 'utils/calendar/googleCal';
 import { IEvent } from 'utils/types/Event';
 import './EventPopup.scss';
 
+
 export interface PopupShowProps {
   onClose: () => void;
   dData?: any[];
   gData?: any[];
+  contributor?: boolean;
 }
 
-const EventPopup: React.FC<PopupShowProps> = ({ onClose, dData, gData }) => {
+const EventPopup: React.FC<PopupShowProps> = ({ onClose, dData, gData, contributor }) => {
   const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
   const eventCreate = usePopup();
   const [month, setMonth] = useState<dayjs.Dayjs>(dayjs);
@@ -123,7 +125,12 @@ const EventPopup: React.FC<PopupShowProps> = ({ onClose, dData, gData }) => {
           )}
         </div>
       </div>
-      <EventCreate active={eventCreate.active} onClose={eventCreate.close} />
+      <EventCreate
+        active={eventCreate.active}
+        onClose={eventCreate.close}
+        setGdata={setGdata}
+        contributor
+      />
     </Popup>
     // </PopupBox>
   );

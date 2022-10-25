@@ -6,14 +6,16 @@ export interface IMember {
   member_id: string;
   username: string;
   profile_picture?: string | null;
+  name?: string;
 }
 interface UserInfoProps {
   className?: string;
   data?: IMember;
   rating?: number;
+  removeRating?: boolean;
 }
 
-const UserInfo: React.FC<UserInfoProps> = ({ data, rating, className }) => {
+const UserInfo: React.FC<UserInfoProps> = ({ data, rating, className, removeRating }) => {
   return (
     <div className={clsx(styles.root, className)}>
       <div className={styles.img} data-role="ui-img">
@@ -22,12 +24,13 @@ const UserInfo: React.FC<UserInfoProps> = ({ data, rating, className }) => {
           alt="avatar"
           className="img-cover"
         />
-      </div>¯
+      </div>
+      ¯
       <div className={styles.content}>
-        <h4 className={styles.name} data-role="ui-name" style={{marginBottom:'10px'}}>
+        <h4 className={styles.name} data-role="ui-name" style={{ marginBottom: '10px' }}>
           {data?.username}
         </h4>
-        <Rating rate={rating || 0} className={styles.rating} />
+        {!removeRating && <Rating rate={rating || 0} className={styles.rating} />}
       </div>
     </div>
   );

@@ -18,6 +18,7 @@
 .tasksCol {
   flex: 0 0 50%;
   display: flex;
+  justify-content: space-between;
 }
 .taskValue {
   white-space: nowrap;
@@ -69,7 +70,7 @@
   height: 8px;
   border-radius: 10px;
   background: $clr-black;
-  transition: .1s ease-out;
+  transition: 0.1s ease-out;
   transition-property: width, background;
 
   &Active {
@@ -116,11 +117,17 @@
   }
 
   &::before {
-    content: "";
+    content: '';
     display: block;
     width: 1px;
     height: calc(100% - 30px);
-    background: linear-gradient(to Bottom, $clr-gray-dark, $clr-gray-dark 50%, transparent 50%, transparent);
+    background: linear-gradient(
+      to Bottom,
+      $clr-gray-dark,
+      $clr-gray-dark 50%,
+      transparent 50%,
+      transparent
+    );
     background-size: 100% 10px;
     position: absolute;
     left: 6px;

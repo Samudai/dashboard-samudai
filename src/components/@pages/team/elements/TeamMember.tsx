@@ -10,6 +10,7 @@ interface TeamMemberProps {
 }
 
 const TeamMember: React.FC<TeamMemberProps> = ({ active, data, onClick }) => {
+  console.log('TeamMemberData', data);
   return (
     <li className={clsx(styles.root, active && styles.rootActive)} onClick={onClick}>
       <div className={styles.left}>

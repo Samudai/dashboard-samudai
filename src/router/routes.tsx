@@ -82,7 +82,7 @@ const router: IRoute[] = [
     ],
   },
   {
-    path: ':daoid/connections',
+    path: ':memberid/connections',
     component: React.lazy(() => import('pages/connections')),
     sidebar: true,
     access: [],

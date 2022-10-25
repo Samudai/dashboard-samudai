@@ -84,7 +84,7 @@ export const gcalGetEvents = async (
     }
     return null;
   } catch (err) {
-    console.log(err);
+    return Error();
   }
 };
 
@@ -141,13 +141,15 @@ export const gcalCreateEvent = async (
   isMeet: boolean,
   summary: string,
   start: string,
-  end: string
+  end: string,
+  location: string,
+  description: string
 ) => {
   try {
     const result = await axios.get(
-      `${process.env.REACT_APP_GATEWAY}/api/plugin/gcal/access/${member_id}`
+      `${process.env.REACT_APP_GATEWAY}api/plugin/gcal/get/access/${member_id}`
     );
-    if (result.data.refresh_token) {
+    if (result.data.data.access_token.refresh_token) {
       const request = await axios.post(`https://www.googleapis.com/oauth2/v4/token`, {
         client_id: process.env.REACT_APP_GOOGLE_CLIENT_ID,
         client_secret: process.env.REACT_APP_GOOGLE_CLIENT_SECRET,
@@ -159,11 +161,12 @@ export const gcalCreateEvent = async (
       attendees.forEach((attendee) => {
         attendeeArray.push({ email: attendee });
       });
+
       if (isMeet) {
         let event = {
           summary: summary,
-          location: 'some text',
-          description: 'some text',
+          location,
+          description,
           start: {
             dateTime: start,
           },

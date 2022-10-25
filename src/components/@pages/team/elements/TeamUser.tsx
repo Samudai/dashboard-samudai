@@ -26,12 +26,12 @@ const TeamUser: React.FC<TeamUserProps> = ({ user }) => {
             className="img-cover"
           />
         </div>
-        <h5 className={styles.userName}>{user?.member?.username}</h5>
-        <p className={styles.userProf}>{user?.member?.member_id}</p>
+        <h5 className={styles.userName}>{user?.member?.name || user?.member?.username}</h5>
+        {/* <p className={styles.userProf}>{user?.member?.member_id}</p> */}
         <p className={styles.userId}>@{user?.member?.username}</p>
       </div>
       <div className={styles.data}>
-        <div className={styles.dataLeft}>
+        {/* <div className={styles.dataLeft}>
           <p className={styles.dataSubtitle}>
             Rating <span className={styles.dataRating}>{` 4 `}</span>
           </p>
@@ -39,21 +39,21 @@ const TeamUser: React.FC<TeamUserProps> = ({ user }) => {
             <p className={styles.dataLabel}>5.0</p>
             <Rating rate={5} className={styles.dataStars} />
           </div>
-        </div>
+        </div> */}
         <div className={styles.dataRight}>
           <p className={styles.dataTask}>26</p>
           <p className={styles.dataSubtitle}>Tasks</p>
         </div>
       </div>
       <ul className={styles.info}>
-        <li className={styles.infoItem}>
+        {/* <li className={styles.infoItem}>
           <LocationIcon className={styles.infoIcon} data-green />
           <p className={styles.infoValue}>{`user.location`}</p>
         </li>
         <li className={styles.infoItem}>
           <MedalIcon className={styles.infoIcon} data-orange />
           <p className={styles.infoValue}>Сredibility score in community : 200</p>
-        </li>
+        </li> */}
         <li className={styles.infoItem}>
           <ChartIcons.User className={styles.infoIcon} data-lavender />
           <p className={styles.infoValue}>{`user.role`} Role</p>

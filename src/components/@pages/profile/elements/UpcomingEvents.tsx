@@ -20,9 +20,9 @@ import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
 import { EventList } from 'components/events';
-import CalendarIcon from 'ui/SVG/CalendarIcon';
 import FavoriteIcon from 'ui/SVG/FavoriteIcon';
 import PenIcon from 'ui/SVG/PenIcon';
+import CalendarIcon from 'ui/SVG/stack/Calendar';
 import { gcalDataArrange, gcalGetEvents } from 'utils/calendar/googleCal';
 import { IEvent } from 'utils/types/Event';
 import { getMemberId } from 'utils/utils';
@@ -91,6 +91,7 @@ const UpcomingEvents: React.FC = () => {
             onClose={() => dispatch(setEventPopUp({ eventPopUp: false }))}
             dData={data}
             gData={gData}
+            contributor
           />
         </PopupBox>
       </Block.Scrollable>

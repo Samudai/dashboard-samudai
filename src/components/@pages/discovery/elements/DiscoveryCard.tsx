@@ -1,5 +1,4 @@
 import { useNavigate } from 'react-router-dom';
-import { DiscoveryUser } from 'utils/types/Discovery';
 import clsx from 'clsx';
 import routes from 'root/router/routes';
 import { replaceParam } from 'root/router/utils';
@@ -9,6 +8,7 @@ import ProfileUsersIcon from 'ui/SVG/ProfileUsersIcon';
 import RoundedDollarIcon from 'ui/SVG/RoundedDollarIcon';
 import UserInfo from 'ui/UserInfo/UserInfo';
 import UserSkill from 'ui/UserSkill/UserSkill';
+import { DiscoveryUser } from 'utils/types/Discovery';
 import styles from '../styles/DiscoveryCard.module.scss';
 
 interface DiscoveryCardProps {

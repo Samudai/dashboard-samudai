@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
-import { IConnectList } from 'utils/types/Connections';
 import ContributorLayout from 'root/layouts/ContributorLayout/ContributorLayout';
 import routes from 'root/router/routes';
 import useRequest from 'hooks/useRequest';
@@ -10,7 +9,9 @@ import BackButton from 'ui/@buttons/Back/Back';
 import Button from 'ui/@buttons/Button/Button';
 import RouteHeader from 'ui/RouteHeader/RouteHeader';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
+import { IConnectList } from 'utils/types/Connections';
 import styles from 'styles/pages/connections.module.scss';
+import ConnectionItem from './ConnectionItem';
 
 enum TabType {
   Requests,
@@ -60,41 +61,44 @@ const Connections: React.FC = () => {
         </TabNavigation>
         <div className={styles.list}>
           <ul className={styles.cards}>
+            {/* <ConnectionItem items={connections.connected} /> */}
             {activeTab === TabType.Connected &&
               connections.connected?.map((user) => (
-                <UserCard
-                  className={styles.card}
-                  key={user.id}
-                  user={user}
-                  controls={
-                    <div className={styles.controls}>
-                      <Button color="green" className={styles.controlsButton}>
-                        <span>Profile</span>
-                      </Button>
-                      <Button className={styles.controlsButton}>
-                        <span>Message</span>
-                      </Button>
-                    </div>
-                  }
-                />
+                <ConnectionItem key={user.id} data={user} />
+                // <UserCard
+                //   className={styles.card}
+                //   key={user.id}
+                //   user={user}
+                //   controls={
+                //     <div className={styles.controls}>
+                //       <Button color="green" className={styles.controlsButton}>
+                //         <span>Profile</span>
+                //       </Button>
+                //       <Button className={styles.controlsButton}>
+                //         <span>Message</span>
+                //       </Button>
+                //     </div>
+                //   }
+                // />
               ))}
             {activeTab === TabType.Requests &&
               connections.requests?.map((user) => (
-                <UserCard
-                  className={styles.card}
-                  key={user.id}
-                  user={user}
-                  controls={
-                    <div className={styles.controls}>
-                      <Button color="green" className={styles.controlsButton}>
-                        <span>Profile</span>
-                      </Button>
-                      <Button className={styles.controlsButton}>
-                        <span>Confirm</span>
-                      </Button>
-                    </div>
-                  }
-                />
+                <ConnectionItem key={user.id} data={user} />
+                // <UserCard
+                //   className={styles.card}
+                //   key={user.id}
+                //   user={user}
+                //   controls={
+                //     <div className={styles.controls}>
+                //       <Button color="green" className={styles.controlsButton}>
+                //         <span>Profile</span>
+                //       </Button>
+                //       <Button className={styles.controlsButton}>
+                //         <span>Confirm</span>
+                //       </Button>
+                //     </div>
+                //   }
+                // />
               ))}
           </ul>
         </div>

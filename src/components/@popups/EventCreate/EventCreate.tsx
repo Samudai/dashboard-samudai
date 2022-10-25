@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
+import { useParams } from 'react-router-dom';
 import Select, { components } from 'react-select';
 import Popup from '../components/Popup/Popup';
 import PopupBox from '../components/PopupBox/PopupBox';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
+import { eventCreateStyles } from './eventCreate.styles';
 import clsx from 'clsx';
 import dayjs, { Dayjs } from 'dayjs';
+import { mockup_users } from 'root/mockup/users';
 import useInput from 'hooks/useInput';
 import Button from 'ui/@buttons/Button/Button';
 import CloseButton from 'ui/@buttons/Close/Close';
@@ -15,13 +18,20 @@ import DatePicker from 'ui/@form/date-picker/date-picker';
 import Highlighter from 'ui/Highlighter/Highlighter';
 import ClockIcon from 'ui/SVG/ClockIcon';
 import Magnifier from 'ui/SVG/Magnifier';
+import { gcalCreateEvent } from 'utils/calendar/googleCal';
+import { toast } from 'utils/toast';
+import { IUser } from 'utils/types/User';
+import { getMemberId } from 'utils/utils';
 import { PopupShowProps } from '../types';
 import styles from './EventCreate.module.scss';
-import { IUser } from 'utils/types/User';
-import { mockup_users } from 'root/mockup/users';
-import { eventCreateStyles } from './eventCreate.styles';
 
-const EventCreate: React.FC<PopupShowProps> = ({ active, onClose }) => {
+const EventCreate: React.FC<PopupShowProps> = ({
+  active,
+  onClose,
+  setGdata,
+  contributor,
+}) => {
+  const { daoid } = useParams();
   const [title, setTitle] = useInput('');
   const [location, setLocation] = useInput('');
   const [link, setLink] = useInput('');
@@ -43,8 +53,23 @@ const EventCreate: React.FC<PopupShowProps> = ({ active, onClose }) => {
     setMember(value);
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const handleSubmit = async () => {
+    try {
+      const res = await gcalCreateEvent(
+        contributor ? getMemberId() : daoid,
+        [],
+        !!link,
+        title,
+        dayjs().toISOString(),
+        dayjs().toISOString(),
+        location,
+        description
+      );
+      setGdata?.();
+      onClose?.();
+    } catch (err: any) {
+      toast('Failure', 5000, 'Create event failed', 'err?.data?.message');
+    }
   };
 
   const filterMembers = member.trim()
@@ -66,7 +91,7 @@ const EventCreate: React.FC<PopupShowProps> = ({ active, onClose }) => {
             </>
           }
         />
-        <form className={styles.form} onSubmit={handleSubmit}>
+        <form className={styles.form}>
           <div className={styles.formField}>
             <PopupSubtitle text="Title" className={styles.formTitle} />
             <Input
@@ -180,7 +205,7 @@ const EventCreate: React.FC<PopupShowProps> = ({ active, onClose }) => {
             </div>
           </div>
 
-          <Button type="submit" className={styles.submit}>
+          <Button className={styles.submit} onClick={handleSubmit}>
             <span>Create</span>
           </Button>
         </form>

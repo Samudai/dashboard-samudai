@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { Discussion } from '@samudai_xyz/gateway-consumer-types';
+import { Discussion, DiscussionResponse } from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import routes from 'root/router/routes';
 import { selectActiveDao } from 'store/features/common/slice';
@@ -14,12 +14,13 @@ import DiscussionsItem from './DiscussionsItem';
 import DiscussionsSkeleton from './DiscussionsSkeleton';
 import '../../styles/Discussions.scss';
 
+
 const Discussions: React.FC = () => {
   const activeDao = useTypedSelector(selectActiveDao);
   const [discussions] = useGetDiscussionsMutation();
   const { daoid } = useParams();
   const navigate = useNavigate();
-  const [data, setData] = useState<Discussion[]>([]);
+  const [data, setData] = useState<DiscussionResponse[]>([]);
   const [fetchData, loading] = useRequest(async function () {
     try {
       const response = await discussions(daoid! + '?empty=true').unwrap();

@@ -163,10 +163,10 @@ const JobInfo: React.FC<JobInfoProps> = ({ data, type }) => {
       {/* Skills & Tags */}
       <div className={styles.item}>
         <h3 className={styles.name}>Skills</h3>
-        <SkillList
+        {/* <SkillList
           skills={data.skills.map((s) => SkillHelper.create(s))}
           className={styles.skills}
-        />
+        /> */}
         <ul className={styles.tags}>
           {data.tags.map((tag) => (
             <li className={styles.tagsItem} key={tag}>

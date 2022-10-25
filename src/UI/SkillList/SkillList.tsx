@@ -5,7 +5,7 @@ import styles from './SkillList.module.scss';
 
 interface SkillListProps {
   className?: string;
-  skills?: ISkill[];
+  skills?: string[];
 }
 
 const SkillList: React.FC<SkillListProps> = ({ skills, className }) => {
@@ -14,7 +14,7 @@ const SkillList: React.FC<SkillListProps> = ({ skills, className }) => {
       <ul className={styles.list}>
         {skills?.map((skill, id) => (
           <li className={styles.item} key={id}>
-            {/* <UserSkill skill={skill} /> */}
+            <UserSkill skill={skill} />
           </li>
         ))}
       </ul>

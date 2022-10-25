@@ -14,13 +14,9 @@ interface TeamSidebarProps {
   users: TeamMemberData[];
 }
 
-const TeamSidebar: React.FC<TeamSidebarProps> = ({
-  active,
-  changeActiveUser,
-  users,
-}) => {
+const TeamSidebar: React.FC<TeamSidebarProps> = ({ active, changeActiveUser, users }) => {
   const [search, setSearch] = useInput('');
-
+  console.log('TeamSidebar', users);
   return (
     <div className={styles.root} data-role="sidebar">
       <header className={styles.head}>

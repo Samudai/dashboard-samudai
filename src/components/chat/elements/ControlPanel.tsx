@@ -84,7 +84,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
         onChange={onChange}
         placeholder="Type message..."
       />
-      <div className={styles.control}>
+      <div className={styles.control} style={{ paddingLeft: '60%' }}>
         {/* <button className={styles.controlItem}>
           <img src="/img/icons/chat-smile.svg" alt="icon" />
         </button>
@@ -107,7 +107,6 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
           <img src="/img/icons/chat-send.svg" alt="icon" />
         </button>
       </div>
-      {/* <Picker /> */}
     </div>
   );
 };

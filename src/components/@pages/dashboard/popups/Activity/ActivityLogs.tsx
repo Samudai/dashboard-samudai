@@ -28,12 +28,12 @@ const ActivityLogs: React.FC<ActivityLogsProps> = (activity) => {
       const date = dayjs(item.timestamp_property).format('YYYY-MM-DD');
       days[date].push(item);
     });
-    console.log('activity log', days);
+
     setData(days);
   };
 
   useEffect(() => {
-    console.log('activity log', activity.activity);
+
     getUniqueDays(activity.activity);
   }, [activity]);
 

@@ -13,6 +13,7 @@ import TeamInfo from 'components/@pages/team/elements/TeamInfo';
 import TeamSidebar from 'components/@pages/team/elements/TeamSidebar';
 import TeamUser from 'components/@pages/team/elements/TeamUser';
 import Header from 'components/Header/Header';
+import { toast } from 'utils/toast';
 import { IUser } from 'utils/types/User';
 import styles from 'styles/pages/team.module.scss';
 
@@ -42,7 +43,7 @@ const Team: React.FC<TeamProps> = () => {
       daoId: daoid!,
       memberId: u.member_id,
     }).unwrap();
-    console.log('team memdata', memberData);
+    // console.log('team memdata', memberData);
     setSelectedMember(memberData.data);
   };
 
@@ -55,10 +56,10 @@ const Team: React.FC<TeamProps> = () => {
         daoId: daoid!,
         memberId: member_id,
       }).unwrap();
-      console.log('team memdata', memberData);
+      // console.log('team memdata', teamData.data);
       setSelectedMember(memberData.data);
-      setCandidatActive(teamData.data?.members[0]!);
-      setMemberData(teamData.data?.members || []);
+      setCandidatActive(teamData?.data?.[0]!);
+      setMemberData(teamData?.data || []);
     };
     fn();
   }, [daoid]);

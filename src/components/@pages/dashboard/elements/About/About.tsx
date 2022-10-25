@@ -32,7 +32,7 @@ const About: React.FC = () => {
   const [isEditable, setEditable] = useState<boolean>(false);
   const aboutPopup = usePopup();
   const showText = usePopup();
-  const [daoData, setDaoData] = useState<DAO>();
+  const [daoData, setDaoData] = useState<any>();
   const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
 
   const onChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {

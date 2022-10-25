@@ -12,6 +12,7 @@ import PeopleIcon from 'ui/SVG/PeopleIcon';
 import PersonAddIcon from 'ui/SVG/PersonAddIcon';
 import Hint from 'ui/hint/hint';
 import { toast } from 'utils/toast';
+import { getMemberId } from 'utils/utils';
 import styles from './styles/UserStat.module.scss';
 
 interface UserStatProps {}
@@ -75,7 +76,11 @@ const UserStat: React.FC<UserStatProps> = (props) => {
   return (
     <div className={styles.root}>
       <div className={styles.blocks}>
-        <div className={styles.blocksItem}>
+        <div
+          className={styles.blocksItem}
+          style={{ cursor: 'pointer' }}
+          onClick={() => navigate(`/${memberid}/connections`)}
+        >
           <div className={styles.blocksHead}>
             <h4 className={styles.blocksTitle}>Connections</h4>
             <PersonAddIcon className={styles.blocksIcon} data-green />

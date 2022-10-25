@@ -38,7 +38,8 @@ const Blogs: React.FC = (props = {}) => {
         setData(res?.data || []);
         setLoading(false);
         console.log(res);
-      });
+      })
+      .catch((err) => console.error(err));
   };
 
   useEffect(() => {
