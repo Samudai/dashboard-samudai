@@ -81,32 +81,31 @@ const TotalProjects = () => {
     <div className={styles.root}>
       <Header hello />
       <div className={styles.content}>
-        <div className={clsx('container', styles.container)}>
-          {isLoading ? (
-            <Loader />
-          ) : (
-            <>
-              <RouteHeader
-                title={
-                  projects1.filter((val) => val.access !== 'hidden').length +
-                  ' Total Projects'
-                }
-              >
-                <div className={styles.rate}>
-                  <p className={styles.rateName}>On time completed rate</p>
-                  <p className={styles.rateValue}>90%</p>
-                  <div className={styles.rateStats}>
-                    <ChartIcons.Increase />
-                    <span>3.1%</span>
-                  </div>
+        {isLoading ? (
+          <Loader />
+        ) : (
+          <div className={clsx('container', styles.container)}>
+            <RouteHeader
+              title={
+                projects1.filter((val) => val.access !== 'hidden').length +
+                ' Total Projects'
+              }
+            >
+              <div className={styles.rate}>
+                <p className={styles.rateName}>On time completed rate</p>
+                <p className={styles.rateValue}>90%</p>
+                <div className={styles.rateStats}>
+                  <ChartIcons.Increase />
+                  <span>3.1%</span>
                 </div>
-              </RouteHeader>
-              <Projects projects={projects1} fetch1={fetchProjects1} />
-              <Calendar projects={projects1} />
-            </>
-          )}
-          {/* <Progress statistic={ProjectHelper.countStatusAll(projects)} /> */}
-        </div>
+              </div>
+            </RouteHeader>
+            <Projects projects={projects1} fetch1={fetchProjects1} />
+            <Calendar projects={projects1} />
+
+            {/* <Progress statistic={ProjectHelper.countStatusAll(projects)} /> */}
+          </div>
+        )}
       </div>
     </div>
   );

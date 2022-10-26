@@ -12,6 +12,7 @@ import { FormDataType } from 'pages/settings/access-managment';
 import Highlighter from 'ui/Highlighter/Highlighter';
 import { JobRole } from 'utils/types/Jobs';
 import styles from './styles/SelectRole.module.scss';
+import { selectRoleStyles } from './utils/select-role.styles';
 
 // const roles = Object.values(JobRole);
 
@@ -83,6 +84,7 @@ const SelectRole: React.FC<SelectRoleProps> = ({ roles, setFormData, id, formDat
         <Select
           defaultValue={defaultOptions}
           classNamePrefix="rs"
+          className={styles.selectRole}
           inputValue={search}
           isClearable={true}
           isMulti={true}
@@ -94,32 +96,10 @@ const SelectRole: React.FC<SelectRoleProps> = ({ roles, setFormData, id, formDat
               label: value.role_id,
             };
           })}
-          styles={{
-            ...selectStyles,
-            input: (base, state) => ({
-              ...selectStyles.input?.(base, state),
-              color: colors.white,
-            }),
-            multiValue: (base) => ({
-              ...base,
-              alignItems: 'center',
-              background: colors.black,
-              borderRadius: 15,
-              paddingRight: 10,
-            }),
-            multiValueRemove: (base) => ({
-              background: 'transparent',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              svg: {
-                fill: colors.blackMain,
-              },
-            }),
-          }}
+          styles={selectRoleStyles}
           placeholder="select roles"
           formatOptionLabel={(data: { value: string }) => (
-            <div className={styles.label}>
+            <div className={styles.label} data-select-label>
               <Highlighter search={search} text={data?.value} />
             </div>
           )}

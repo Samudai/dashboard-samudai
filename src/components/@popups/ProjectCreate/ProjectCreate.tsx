@@ -219,7 +219,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
         placeholder="Title of project"
         onChange={setTitle}
       />
-      <PopupSubtitle className={styles.subtitle} text="Start Date" />
+      {/* <PopupSubtitle className={styles.subtitle} text="Start Date" />
       <ul className={styles.row}>
         <li className={styles.colLeft}>
           <DatePicker value={startDate} onChange={setStartDate} />
@@ -228,6 +228,16 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
       <PopupSubtitle className={styles.subtitle} text="End Date" />
       <ul className={styles.row}>
         <li className={styles.colRight}>
+          <DatePicker value={deadline} onChange={setDeadline} />
+        </li>
+      </ul> */}
+      <ul className={`${styles.row} ${styles.rowDates}`}>
+        <li className={styles.colLeft}>
+          <PopupSubtitle className={styles.subtitleCol} text="Start Date" />
+          <DatePicker value={startDate} onChange={setStartDate} />
+        </li>
+        <li className={styles.colRight}>
+          <PopupSubtitle className={styles.subtitleCol} text="End Date" />
           <DatePicker value={deadline} onChange={setDeadline} />
         </li>
       </ul>

@@ -259,7 +259,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose }) =>
       </AccessManagmentItem>
       <AccessManagmentItem className={styles.centerItem} title="Save">
         <Button color="orange" className={styles.shareBtn} onClick={handleSave}>
-          <span>save</span>
+          <span>Save</span>
         </Button>
       </AccessManagmentItem>
 

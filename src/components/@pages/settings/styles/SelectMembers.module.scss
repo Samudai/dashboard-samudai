@@ -1,5 +1,13 @@
 .root {
   position: relative;
+
+  [data-select-avatar] {
+    width: 20px;
+    height: 20px;
+  }
+  [data-select-name] {
+    color: $clr-white;
+  }
 }
 
 .list {
@@ -34,7 +42,6 @@
   margin-left: 8px;
   font: $font16;
   color: $clr-gray-dark;
-  text-transform: capitalize;
 
   // span {
   //   color: $clr-white;
