@@ -148,7 +148,7 @@ const ProjectsBoard = () => {
                 </>
               )}
             </div>
-            <div className={styles.body}>
+            <div className={clsx(styles.body, "orange-scrollbar")}>
               {project && (
                 <Board project={project} newTask={newTask} setNewTask={setNewTask} />
               )}

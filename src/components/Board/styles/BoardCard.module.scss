@@ -24,7 +24,7 @@
 
   svg {
     width: 100%;
-    :global(.svg-stroke) {
+    [data-stroke] {
       stroke: $clr-gray-dark;
     }
   }
@@ -62,11 +62,11 @@
 }
 .infoIcon {
   width: 100%;
-  :global(.svg-full) {
+  [data-stroke] {
     stroke: $clr-gray-dark;
   }
-  :global(.svg-fill) {
-    fill: $clr-gray-dark;
+  [data-full] {
+    stroke: $clr-gray-dark;
   }
 }
 .infoValue {

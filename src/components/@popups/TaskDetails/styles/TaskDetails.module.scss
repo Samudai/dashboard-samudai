@@ -169,8 +169,8 @@
     width: 18px;
     flex-shrink: 0;
 
-    :global(.svg-fill) {
-      fill: $clr-white;
+    [data-stroke] {
+      stroke: $clr-white;
     }
   }
 

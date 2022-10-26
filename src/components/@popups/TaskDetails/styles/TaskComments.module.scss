@@ -40,8 +40,8 @@
   svg {
     width: 100%;
 
-    [data-fill] {
-      fill: $clr-gray-dark  ;
+    [data-stroke] {
+      stroke: $clr-gray-dark  ;
     }
   }
 }
