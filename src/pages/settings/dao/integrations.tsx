@@ -10,7 +10,6 @@ import ConnectSnapshot from 'components/@pages/settings/connects/ConnectSnapshot
 import ConnectTwitter from 'components/@pages/settings/connects/ConnectTwitter';
 import styles from 'styles/pages/integrations.module.scss';
 import Loader from 'components/Loader/Loader';
-import { getSettingsPages } from './utils/settings-pages';
 import React from 'react';
 
 interface IntegrationsProps {}

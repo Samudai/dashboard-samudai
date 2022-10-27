@@ -19,7 +19,6 @@ import sendNotification from 'utils/notification/sendNotification';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import styles from 'styles/pages/access-managment.module.scss';
-import { getSettingsPages } from './utils/settings-pages';
 
 
 interface AccessManagmentProps {}

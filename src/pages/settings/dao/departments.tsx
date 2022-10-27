@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { getSettingsPages } from './utils/settings-pages';
-import SettingsLayout from 'root/layouts/settings/settings.layout';
 import { selectActiveDao } from 'store/features/common/slice';
 import {
   useCreateDepartmentMutation,

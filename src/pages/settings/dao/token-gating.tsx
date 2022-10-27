@@ -24,7 +24,6 @@ import Input from 'ui/@form/Input/Input';
 import Switch from 'ui/Switch/Switch';
 import { initLit } from 'utils/lit-protocol/litProtocol';
 import styles from 'styles/pages/token-gating.module.scss';
-import { getSettingsPages } from './utils/settings-pages';
 
 interface TokenGatingProps {}
 

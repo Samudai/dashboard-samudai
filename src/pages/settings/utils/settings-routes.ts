@@ -14,10 +14,10 @@ export const getSettingsRoutes = (daoid?: string): SettingsRoute[] => ([
   }, {
     name: 'Contributor',
     baseUrl: '/' + daoid + '/settings/contributor',
-    initial: '/access-managment',
+    initial: '',
     paths: {
       Profile: '',
-      'Connected Apss': '/apps'
+      'Connected Apps': '/apps'
     }
   }
 ]);
