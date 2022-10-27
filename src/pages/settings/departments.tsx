@@ -1,31 +1,27 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
-import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import clsx from 'clsx';
 import SettingsLayout from 'root/layouts/settings/settings.layout';
 import { selectActiveDao } from 'store/features/common/slice';
-import { roles } from 'store/services/Settings/model';
 import {
   useCreateDepartmentMutation,
   useLazyGetDepartmentsQuery,
 } from 'store/services/Settings/settings';
 import useInput from 'hooks/useInput';
 import { useTypedSelector } from 'hooks/useStore';
-import AccessManagmentItem from 'components/@pages/settings/AccessManagmentItem';
-import SelectMembers from 'components/@pages/settings/SelectMembers';
-import SelectRole from 'components/@pages/settings/SelectRole';
-import Popup from 'components/@popups/components/Popup/Popup';
-import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
 import SetupSkillsSelected from 'components/@signup/ProfileSetup/steps/SetupSkills/elements/SetupSkillsSelected';
 import Loader from 'components/Loader/Loader';
 import Button from 'ui/@buttons/Button/Button';
+import Input from 'ui/@form/Input/Input';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import { toast } from 'utils/toast';
-import styles from 'styles/pages/access-managment.module.scss';
+import styles from 'styles/pages/settings-departments.module.scss';
 
 interface AccessManagmentProps {}
 
 const AccessManagment: React.FC<AccessManagmentProps> = () => {
-  const [text, setText, trimText, cleartext] = useInput<HTMLTextAreaElement>('');
+  const [text, setText, trimText, cleartext] = useInput<HTMLInputElement>('');
   const [getDepartments] = useLazyGetDepartmentsQuery();
   const [createDepartment] = useCreateDepartmentMutation();
   const { daoid } = useParams();
@@ -68,35 +64,47 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
     setFormData(department);
   };
 
+  const handleAddDepartment = (ev: React.FocusEvent<HTMLFormElement>) => {
+    ev.preventDefault();
+    if (text.trim() === '') {
+      console.log('wrk')
+      toast(
+        'Attention',
+        3000,
+        'Department creation',
+        'Department name cannot be empty'
+      );
+      return;
+    }
+    handleSave();
+  };
+
   return (
     <SettingsLayout>
       {load ? (
-        <Popup className={styles.root}>
-          <div
-            style={{
-              marginTop: '20px',
-              color: 'white',
-              font: '500 16px/1.25 "Lato", sans-serif',
-            }}
-          >
-            {/* <PopupSubtitle text="Added Departments" className={styles.rateSubtitle} /> */}
-            <span>Added Departments</span>
-          </div>
+        <div className={styles.root}>
+          <h2 className={styles.title}>Added Departments</h2>
+          {formData.length > 0 ? (
+            <SetupSkillsSelected skills={formData} onRemoveSkill={() => {}} />
+          ) : (
+            <p className={styles.noDepartments}>No departments.</p>
+          )}
+          <form className={styles.form} onSubmit={handleAddDepartment}>
+            <h2 className={styles.title}>Add new Department</h2>
 
-          <SetupSkillsSelected skills={formData} onRemoveSkill={() => {}} />
+            <Input
+              placeholder="Deparment name"
+              className={styles.input}
+              value={text}
+              onChange={setText}
+            />
 
-          <div
-            style={{
-              marginTop: '20px',
-              color: 'white',
-              font: '500 16px/1.25 "Lato", sans-serif',
-            }}
-          >
-            {/* <PopupSubtitle text="Add new Department" className={styles.rateSubtitle} /> */}
-            <span>Add new Department</span>
-          </div>
+            <Button color="orange" className={styles.addBtn} type="submit">
+              <span>Add</span>
+            </Button>
+          </form>
 
-          <ul className={styles.row}>
+          {/* <ul className={styles.row}>
             <div
               style={{
                 width: '100%',
@@ -104,21 +112,6 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
                 marginTop: '20px',
               }}
             >
-              <button
-                style={{
-                  position: 'absolute',
-                  top: '28px',
-                  right: '3px',
-                  color: 'wheat',
-                  width: '60px',
-                }}
-                onClick={() => {
-                  if (text.trim().length === 0) return;
-                  handleSave();
-                }}
-              >
-                Add
-              </button>
               <TextArea
                 style={{ minHeight: '100px' }}
                 placeholder="Type text..."
@@ -133,20 +126,8 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
                 }}
               />
             </div>
-            {/* <div style={{ display: 'flex', justifyContent: 'end', marginRight: '10px' }}>
-              <Button
-                color="green"
-                className={styles.saveBtn}
-                onClick={handleSave}
-                disabled={formData.length === 0}
-              >
-                <span>Save</span>
-              </Button>
-            </div> */}
-          </ul>
-
-          {/* <SetupSkillsInput selectedSkills={state.department} onAddSkill={onAddDepartment} /> */}
-        </Popup>
+          </ul> */}
+        </div>
       ) : (
         <Loader />
       )}

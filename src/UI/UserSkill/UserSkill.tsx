@@ -46,7 +46,7 @@ const UserSkill: React.FC<UserSkillProps> = ({
           {placeholder && <i> {placeholder}</i>}
         </p>
         {!hideCross && (
-          <div style={{ marginLeft: '5px', width: '12px' }}>
+          <div className="ui-user-skill__closeBtn">
             <CloseButton />
           </div>
         )}
