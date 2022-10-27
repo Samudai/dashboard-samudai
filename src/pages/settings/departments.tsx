@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
-import clsx from 'clsx';
+import { getSettingsPages } from './utils/settings-pages';
 import SettingsLayout from 'root/layouts/settings/settings.layout';
 import { selectActiveDao } from 'store/features/common/slice';
 import {
@@ -14,7 +13,6 @@ import SetupSkillsSelected from 'components/@signup/ProfileSetup/steps/SetupSkil
 import Loader from 'components/Loader/Loader';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
-import TextArea from 'ui/@form/TextArea/TextArea';
 import { toast } from 'utils/toast';
 import styles from 'styles/pages/settings-departments.module.scss';
 
@@ -67,20 +65,13 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
   const handleAddDepartment = (ev: React.FocusEvent<HTMLFormElement>) => {
     ev.preventDefault();
     if (text.trim() === '') {
-      console.log('wrk')
-      toast(
-        'Attention',
-        3000,
-        'Department creation',
-        'Department name cannot be empty'
-      );
       return;
     }
     handleSave();
   };
 
   return (
-    <SettingsLayout>
+    <React.Fragment>
       {load ? (
         <div className={styles.root}>
           <h2 className={styles.title}>Added Departments</h2>
@@ -103,35 +94,11 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
               <span>Add</span>
             </Button>
           </form>
-
-          {/* <ul className={styles.row}>
-            <div
-              style={{
-                width: '100%',
-                position: 'relative',
-                marginTop: '20px',
-              }}
-            >
-              <TextArea
-                style={{ minHeight: '100px' }}
-                placeholder="Type text..."
-                className={styles.textarea}
-                value={text}
-                onChange={setText}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter') {
-                    if (text.trim() === '') return;
-                    handleSave();
-                  }
-                }}
-              />
-            </div>
-          </ul> */}
         </div>
       ) : (
         <Loader />
       )}
-    </SettingsLayout>
+    </React.Fragment>
   );
 };
 

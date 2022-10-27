@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { AccessEnums, ActivityEnums, NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 import { DAO } from '@samudai_xyz/gateway-consumer-types/dist/types';
@@ -19,6 +19,7 @@ import sendNotification from 'utils/notification/sendNotification';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import styles from 'styles/pages/access-managment.module.scss';
+import { getSettingsPages } from './utils/settings-pages';
 
 
 interface AccessManagmentProps {}
@@ -403,7 +404,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
   };
 
   return (
-    <SettingsLayout>
+    <React.Fragment>
       {load ? (
         <ul className={styles.root}>
           <AccessManagmentItem title="Manage DAO">
@@ -486,7 +487,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
       ) : (
         <Loader />
       )}
-    </SettingsLayout>
+    </React.Fragment>
   );
 };
 
