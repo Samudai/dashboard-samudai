@@ -7,3 +7,18 @@
   background: $clr-black-main;
   padding: 30px 33px;
 }
+
+.dashboard-skills__edit {
+  svg {
+    max-width: 24px;
+    width: 100%;
+    transition: filter $app-transition;
+
+    .svg-stroke {
+      stroke: #66657a;
+    }
+  }
+  &:hover svg {
+    filter: brightness(1.1);
+  }
+}

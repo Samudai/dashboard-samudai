@@ -21,29 +21,10 @@ interface ownProps {
   temp: boolean;
 }
 
-const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
-  upcoming,
-  setTemp,
-  temp,
-  id,
-  payment_id,
-  sender,
-  receiver,
-  dao,
-  currency,
-  task_id,
-  transaction_hash,
-  initiated_at,
-  completed_at,
-  created_at,
-  updated_at,
-  payment_type,
-  created_by,
-  status,
-  value,
-  chain_id,
-}) => {
-  const objDate = dayjs(created_at);
+const PaymentsTableItem: React.FC<any & ownProps> = (data) => {
+  const objDate = data.executionDate
+    ? dayjs(data.executionDate)
+    : dayjs(data.submissionDate);
   const [sdkVale, setSdkVale] = useState<Gnosis | null>(null);
   const [approvers, setApprovers] = useState<number>(0);
   const [confirmationReq, setConfirmationReq] = useState<number>(0);
@@ -53,31 +34,34 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
   const [amount, setAmount] = useState<string>('');
   const [transactionHash, setTransactionHash] = useState<string>('');
 
-  console.log(currency);
+  // console.log(currency);
 
   const handlePayOnClick = async () => {
     if (pay === 'confirm') {
-      const res = await sdkVale?.confirmTransaction(transaction_hash, sender);
-      await updatePaymentStatus({
-        paymentId: payment_id,
-        status: PaymentEnums.PaymentStatus.PENDING,
-        completedAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-      });
+      const res = await sdkVale?.confirmTransaction(
+        data.transactionHash,
+        data.amountDetails.from
+      );
+      // await updatePaymentStatus({
+      //   paymentId: payment_id || '',
+      //   status: PaymentEnums.PaymentStatus.PENDING,
+      //   completedAt: new Date().toISOString(),
+      //   updatedAt: new Date().toISOString(),
+      // });
       toast('Success', 5000, 'Payment Successfull', '')();
-      setTemp(!temp);
+      // setTemp(!temp);
       console.log(res);
     } else if (pay === 'pay') {
       try {
-        await sdkVale?.executeTransaction(transaction_hash, sender);
-        await updatePaymentStatus({
-          paymentId: payment_id,
-          status: PaymentEnums.PaymentStatus.PAID,
-          completedAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString(),
-        });
+        await sdkVale?.executeTransaction(data.transactionHash, data.amountDetals.sender);
+        // await updatePaymentStatus({
+        //   paymentId: payment_id,
+        //   status: PaymentEnums.PaymentStatus.PAID,
+        //   completedAt: new Date().toISOString(),
+        //   updatedAt: new Date().toISOString(),
+        // });
         toast('Success', 5000, 'Payment Successfull', '')();
-        setTemp(!temp);
+        // setTemp(!temp);
       } catch (err) {
         toast('Failure', 5000, 'Payment Failed', '')();
       }
@@ -86,46 +70,46 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
 
   useEffect(() => {
     // setAmount(!!value && value?.reduce((acc, curr) => acc + Number(curr.amount), 0));
-    setAmount(value.amount);
-    if (payment_type === 'gnosis') {
-      const sdk = new Gnosis(providerEth!, chain_id);
-      setSdkVale(sdk);
-      sdk
-        ?.isTransactionExecutable(transaction_hash, sender)
-        .then((res) => {
-          const { isConfirmation, isOwner, isExecutable } =
-            res as GnosisTypes.SafeExecutionStatus;
-          console.log(res);
-          if (!isConfirmation && isOwner && !isExecutable) {
-            setPay('pending');
-          } else if (isConfirmation && isOwner && !isExecutable) {
-            setPay('confirm');
-          } else if (!isConfirmation && isOwner && isExecutable) {
-            setPay('pay');
-          }
-        })
-        .catch((err) => {
-          //error toast
-          toast('Failure', 5000, 'Something went wrong', 'error')();
-        });
-      console.log('!!here');
-      sdk
-        ?.getTransactionDetails(transaction_hash)
-        .then((res) => {
-          const val = res as GnosisTypes.TransactionDetails;
-          const {
-            safeMultisigTransactionResponse: { confirmations },
-          } = res as GnosisTypes.TransactionDetails;
-          setApprovers((confirmations || [])?.length || 0);
-          setConfirmationReq(val?.confirmation);
+    setAmount(data.amountDetails.amount);
+    // if (payment_type === data.paymentType) {
+    //   const sdk = new Gnosis(providerEth!, chain_id);
+    //   setSdkVale(sdk);
+    //   sdk
+    //     ?.isTransactionExecutable(transaction_hash, sender)
+    //     .then((res) => {
+    //       const { isConfirmation, isOwner, isExecutable } =
+    //         res as GnosisTypes.SafeExecutionStatus;
+    //       console.log(res);
+    //       if (!isConfirmation && isOwner && !isExecutable) {
+    //         setPay('pending');
+    //       } else if (isConfirmation && isOwner && !isExecutable) {
+    //         setPay('confirm');
+    //       } else if (!isConfirmation && isOwner && isExecutable) {
+    //         setPay('pay');
+    //       }
+    //     })
+    //     .catch((err) => {
+    //       //error toast
+    //       toast('Failure', 5000, 'Something went wrong', 'error')();
+    //     });
+    //   console.log('!!here');
+    //   sdk
+    //     ?.getTransactionDetails(transaction_hash)
+    //     .then((res) => {
+    //       const val = res as GnosisTypes.TransactionDetails;
+    //       const {
+    //         safeMultisigTransactionResponse: { confirmations },
+    //       } = res as GnosisTypes.TransactionDetails;
+    //       setApprovers((confirmations || [])?.length || 0);
+    //       setConfirmationReq(val?.confirmation);
 
-          setTransactionHash(val?.safeMultisigTransactionResponse?.transactionHash);
-        })
-        .catch((err) => {
-          toast('Failure', 5000, 'Something went wrong', 'error')();
-        });
-    }
-  }, [payment_type, providerEth, sender]);
+    //       setTransactionHash(val?.safeMultisigTransactionResponse?.transactionHash);
+    //     })
+    //     .catch((err) => {
+    //       toast('Failure', 5000, 'Something went wrong', 'error')();
+    //     });
+    // }
+  }, [data, providerEth]);
 
   return (
     <li className="payments-table__row">
@@ -135,7 +119,7 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
             <div className="payments-table__type-icon">
               <img src={'/img/providers/gnosis.svg'} alt="icon" />
             </div>
-            <p className="payments-table__type-name">{payment_type}</p>
+            <p className="payments-table__type-name">{data.paymentType}</p>
           </div>
         </div>
         <div className="payments-table__col payments-table__col_date">
@@ -150,39 +134,46 @@ const PaymentsTableItem: React.FC<daoPaymentObject & ownProps> = ({
           <span>{Number(amount).toFixed(2)}</span>
         </div>
         <div className="payments-table__col payments-table__col_currency">
-          <span>{`${value?.currency} ` || 'ETH '}</span>
+          {/* <span>{`${data?.t} ` || 'ETH '}</span> */}
+          <span>{`${data?.amountDetails?.tokenInfo?.symbol} ` || 'ETH '}</span>
           {/* {value.length > 1 && <span>+{value.length - 1}</span>} */}
         </div>
         <div className="payments-table__col payments-table__col_request">
           <div className="payments-table__user">
-            <span className="payments-table__user-name">{sender.slice(0, 7)}</span>
-            <span className="payments-table__user-id">@{created_by.slice(0, 7)}</span>
+            <span className="payments-table__user-name">
+              {data?.amountDetails?.from?.slice(0, 7) || ''}
+            </span>
+            <span className="payments-table__user-id">
+              @{data?.amountDetails?.from?.slice(0, 7) || ''}
+            </span>
           </div>
         </div>
         <div className="payments-table__col payments-table__col_approved">
           <p className="payments-table__approve">
-            <strong>{approvers}</strong> of {confirmationReq} <VerifyIcon />
+            <strong>{data?.confirmations?.length}</strong> of{' '}
+            {data?.confirmationsRequired} <VerifyIcon />
           </p>
         </div>
         <div className="payments-table__col payments-table__col_status">
-          <div className={clsx('payments-table__status', `--${status}`)}>
+          <div className={clsx('payments-table__status', `--${data.status}`)}>
             <span
               className="payments-table__status-label"
               style={{ cursor: pay === 'pay' || 'confirm' ? 'pointer' : '' }}
-              onClick={upcoming ? handlePayOnClick : () => {}}
+              // onClick={upcoming ? handlePayOnClick : () => {}}
             >
-              {upcoming && payment_type !== 'parcel' && pay}
+              {data.status === 'pending' ? 'Pending' : 'Paid'}
+              {/* {upcoming && payment_type !== 'parcel' && pay}
               {!upcoming && payment_type && 'paid'}
-              {upcoming && payment_type === 'parcel' && 'pending'}
+              {upcoming && payment_type === 'parcel' && 'pending'} */}
               {/* {upcoming && pay} */}
             </span>
           </div>
         </div>
-        {payment_type !== 'parcel' && (
+        {data.paymentType !== 'parcel' && (
           <div
             className="claimBtn"
             onClick={() => {
-              window.open(goToURL(chain_id, transactionHash), '_blank');
+              window.open(goToURL(data.chainId, data.transactionHash), '_blank');
             }}
           >
             <LinkIcon />

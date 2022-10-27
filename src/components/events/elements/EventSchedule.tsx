@@ -82,7 +82,13 @@ const EventSchedule: React.FC<EventScheduleProps> = ({ events, month }) => {
                           </li>
                         ))}
                         {evs.items.length > 2 && (
-                          <li className={styles.eventsListItem} key={1}>
+                          <li
+                            className={clsx(
+                              styles.eventsListItem,
+                              cell.detail.is_today && styles.eventsListItemToday
+                            )}
+                            key={1}
+                          >
                             <span>+{evs.items.length - 2}</span>
                           </li>
                         )}

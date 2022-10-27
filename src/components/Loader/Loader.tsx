@@ -6,7 +6,7 @@ interface LoaderProps {
 
 const Loader: React.FC<LoaderProps> = ({ text }) => {
   return (
-    <div className={styles.root}>
+    <div className={styles.root} data-loader>
       <div className={styles.logos}>
         <picture>
           <source srcSet="/img/loader.webp" type="image/webp" />

@@ -18,11 +18,11 @@ const UserInfo: React.FC<IProps> = memo(({ userData }) => {
           alt="avatar"
         />
       </div>
-      <h3 className={styles.name}>{user?.username || user?.name}</h3>
-      {/* <p className={styles.location}>
-        <img src="/mockup/img/us.png" alt="us" />
-        <span>{user.location}</span>
-      </p> */}
+      <h3 className={styles.name}>{user?.name || user?.username}</h3>
+      <p className={styles.location}>
+        {/* <img src="/mockup/img/us.png" alt="us" /> */}
+        <h4 style={{ color: 'rgb(82, 88, 94)' }}>@{user.username || ''}</h4>
+      </p>
       {/* <p className={styles.rating}>
         <span>Rating</span>
         <strong>{user.rating}</strong>

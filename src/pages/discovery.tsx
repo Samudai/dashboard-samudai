@@ -1,8 +1,16 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import {
+  DiscoverDAOResponse,
+  DiscoverMemberResponse,
+} from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { mockup_discovery } from 'root/mockup/discovery';
 import routes from 'root/router/routes';
+import {
+  useLazyDiscoveryDaoQuery,
+  useLazyDiscoveryMemberQuery,
+} from 'store/services/Discovery/Discovery';
 import useInput from 'hooks/useInput';
 import usePopup from 'hooks/usePopup';
 import DiscoveryCard from 'components/@pages/discovery/elements/DiscoveryCard';
@@ -27,6 +35,7 @@ import Magnifier from 'ui/SVG/Magnifier';
 import SettingsIcon from 'ui/SVG/SettingsIcon';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
 import UserSkill from 'ui/UserSkill/UserSkill';
+import { toast } from 'utils/toast';
 import { Roles } from 'utils/types/User';
 import styles from 'styles/pages/discovery.module.scss';
 
@@ -39,14 +48,16 @@ const tabs = [
     name: 'Contributor',
     value: Roles.CONTRIBUTOR,
   },
-  {
-    name: 'Captain',
-    value: Roles.CAPTAIN,
-  },
+  // {
+  //   name: 'Captain',
+  //   value: Roles.CAPTAIN,
+  // },
 ];
 
 const Discovery: React.FC = () => {
   const { daoid } = useParams();
+  const [daoData, setDaoData] = useState<any[]>([]);
+  const [memberData, setMemberData] = useState<any[]>([]);
   const [role, setRole] = useState<Roles>(Roles.ADMIN);
   const [sort, setSort] = useState<DiscoverySortType>(
     getSortList(role === Roles.ADMIN)[0]
@@ -56,37 +67,55 @@ const Discovery: React.FC = () => {
   const [search, setSearch, , clearSearch] = useInput('');
   const filterPopup = usePopup();
 
-  const items = useMemo(() => {
-    return filterValues(mockup_discovery, filter).sort((a, b) => {
-      return (+a[sort.type] - +b[sort.type]) * sort.sign;
-    });
-  }, [filter, sort]);
+  const [getDiscoveryDao] = useLazyDiscoveryDaoQuery();
+  const [getDiscoveryMember] = useLazyDiscoveryMemberQuery();
+
+  useEffect(() => {
+    const fun = async () => {
+      try {
+        const res = await getDiscoveryDao().unwrap();
+        const res2 = await getDiscoveryMember().unwrap();
+        setDaoData(res?.data || ([] as DiscoverDAOResponse[]));
+        setMemberData(res2?.data || ([] as DiscoverMemberResponse[]));
+      } catch (err) {
+        toast('Failure', 5000, 'Error in fetching discovery data', '');
+      }
+    };
+    fun();
+  }, [daoid]);
+
+  // const items = useMemo(() => {
+  //   const type = Roles.ADMIN ? 'projects_ongoing' : 'tasks_ongoing';
+  //   return ((role === Roles.ADMIN ? daoData : memberData) || []).sort((a, b) => {
+  //     return (+a[type] - +b[type]) * sort.sign;
+  //   });
+  // }, [filter, sort]);
 
   const handleClearFilter = () => {
     setFilter({ ...getDefaultDiscoveryFilter(), bounty: rangeBounty });
   };
 
-  useEffect(() => {
-    let minBounty = items[0].bounty_earned;
-    let maxBounty = items[0].bounty_earned;
+  // useEffect(() => {
+  //   let minBounty = items[0].bounty_earned;
+  //   let maxBounty = items[0].bounty_earned;
 
-    for (let { bounty_earned } of items) {
-      if (bounty_earned < minBounty) {
-        minBounty = bounty_earned;
-      }
-      if (bounty_earned > maxBounty) {
-        maxBounty = bounty_earned;
-      }
-    }
+  //   for (let { bounty_earned } of items) {
+  //     if (bounty_earned < minBounty) {
+  //       minBounty = bounty_earned;
+  //     }
+  //     if (bounty_earned > maxBounty) {
+  //       maxBounty = bounty_earned;
+  //     }
+  //   }
 
-    const bounty = {
-      min: minBounty,
-      max: maxBounty,
-    };
+  //   const bounty = {
+  //     min: minBounty,
+  //     max: maxBounty,
+  //   };
 
-    setFilter((prev) => ({ ...prev, bounty }));
-    setRangeBounty(bounty);
-  }, []);
+  //   setFilter((prev) => ({ ...prev, bounty }));
+  //   setRangeBounty(bounty);
+  // }, []);
 
   useEffect(() => {
     /* 
@@ -126,7 +155,7 @@ const Discovery: React.FC = () => {
             title="Back To Dashboard"
           />
         </RouteHeader>
-        <div className={styles.panel}>
+        {/* <div className={styles.panel}>
           <div className={styles.panelLeft}>
             <Input
               placeholder="Search..."
@@ -154,7 +183,7 @@ const Discovery: React.FC = () => {
               handleChange={(item: DiscoverySortType) => setSort(item)}
             />
           </div>
-        </div>
+        </div> */}
         {/* {filter.skills.length > 0 && (
           <div className={styles.filter}>
             <ul className={styles.filterSkills}>
@@ -173,11 +202,11 @@ const Discovery: React.FC = () => {
         )} */}
         <div className={styles.body}>
           <ul className={styles.list}>
-            {items.map((item) => (
+            {(role === Roles.ADMIN ? daoData : memberData || []).map((item) => (
               <DiscoveryCard
                 type={role === Roles.ADMIN ? 'dao' : 'profile'}
                 data={item}
-                key={item.id}
+                key={role === Roles.ADMIN ? item?.dao_id : item?.member_id}
               />
             ))}
           </ul>

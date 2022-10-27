@@ -8,6 +8,7 @@ import useDelayedSearch from 'hooks/useDelayedSearch';
 import Highlighter from 'ui/Highlighter/Highlighter';
 import { IUser } from 'utils/types/User';
 import styles from './styles/SelectMembers.module.scss';
+import { selectRoleStyles } from './utils/select-role.styles';
 
 interface SelectMembersProps {}
 interface IMember {
@@ -47,39 +48,17 @@ const SelectMembers: React.FC<SelectMembersProps> = () => {
         onInputChange={handleSearch}
         options={list.map((item) => ({ ...item, value: item.username }))}
         placeholder=""
-        styles={{
-          ...selectStyles,
-          input: (base, state) => ({
-            ...selectStyles.input?.(base, state),
-            color: colors.white,
-          }),
-          multiValue: (base) => ({
-            ...base,
-            alignItems: 'center',
-            background: colors.black,
-            borderRadius: 15,
-            paddingRight: 10
-          }),
-          multiValueRemove: (base) => ({
-            background: "transparent",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            "svg": {
-              fill: colors.blackMain
-            }
-          })
-        }}
+        styles={selectRoleStyles}
         formatOptionLabel={(user: IMember) => (
           <div className={styles.content}>
-            <div className={styles.contentImg}>
+            <div className={styles.contentImg} data-select-avatar>
               <img
                 src={user.profile_picture || '/mockup/img/header-avatar.png'}
                 alt="avatar"
                 className="img-cover"
               />
             </div>
-            <p className={styles.contentName}>
+            <p className={styles.contentName} data-select-name>
               <Highlighter search={search} text={user.username} />
             </p>
           </div>

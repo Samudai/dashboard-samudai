@@ -1,6 +1,7 @@
 import { getMemberByIdResponse } from '../../services/userProfile/model';
 import { PayloadAction } from '@reduxjs/toolkit';
 import { Member } from '@samudai_xyz/gateway-consumer-types';
+import { WebNotification } from '@samudai_xyz/gateway-consumer-types';
 import { AccessEnums, Connection } from '@samudai_xyz/gateway-consumer-types/';
 import { ethers } from 'ethers';
 import { Socket } from 'socket.io-client';
@@ -183,6 +184,18 @@ const reducers = {
     { payload }: PayloadAction<{ eventPopUp: boolean }>
   ) => {
     state.eventPopUp = payload.eventPopUp;
+  },
+  changeReviewsData: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ reviewsData: WebNotification[] }>
+  ) => {
+    state.reviewsData = payload.reviewsData;
+  },
+  changePaymentsData: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ paymentsData: WebNotification[] }>
+  ) => {
+    state.paymentsData = payload.paymentsData;
   },
 };
 

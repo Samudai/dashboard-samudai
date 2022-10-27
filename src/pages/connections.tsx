@@ -1,7 +1,12 @@
 import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import axios from 'axios';
 import ContributorLayout from 'root/layouts/ContributorLayout/ContributorLayout';
 import routes from 'root/router/routes';
+import {
+  useLazyGetConnectionsByMemberIdQuery,
+  useLazyGetConnectionsByReceiverIdQuery,
+} from 'store/services/userProfile/userProfile';
 import useRequest from 'hooks/useRequest';
 import Header from 'components/Header/Header';
 import UserCard from 'components/UserCard/UserCard';
@@ -20,16 +25,24 @@ enum TabType {
 
 const Connections: React.FC = () => {
   const [activeTab, setActiveTab] = useState<TabType>(TabType.Connected);
-  const [connections, setConnections] = useState<IConnectList>({} as IConnectList);
+  const [connections, setConnections] = useState<any[]>([]);
+  const [requests, setRequests] = useState<any[]>([]);
+  const { memberid } = useParams();
+  const [getRequests] = useLazyGetConnectionsByReceiverIdQuery();
+  const [getConnections] = useLazyGetConnectionsByMemberIdQuery();
 
-  const [fetchConnections, loading] = useRequest(async () => {
-    const { data } = await axios.get<IConnectList>('/mockup/connections.json');
-    if (!data) return;
-    setConnections(data);
+  const [fetchConnections, loading1] = useRequest(async () => {
+    const res = await getRequests(memberid!).unwrap();
+    setRequests(res?.data?.connections);
+  });
+  const [fetRequests, loading2] = useRequest(async () => {
+    const res = await getConnections(memberid!).unwrap();
+    setConnections(res?.data?.connections);
   });
 
   useEffect(() => {
     fetchConnections();
+    fetRequests();
   }, []);
 
   return (
@@ -52,18 +65,25 @@ const Connections: React.FC = () => {
             active={activeTab === TabType.Requests}
             onClick={() => setActiveTab(TabType.Requests)}
           >
-            {connections.requests?.length && <span className={styles.navLabel}></span>}
-            <span className={styles.navName}>Requests</span>
-            {connections.requests?.length && (
-              <span className={styles.navCount}>{connections.requests.length}</span>
+            {requests?.length && (
+              <span
+                className={styles.navLabel}
+                style={{ height: '100%', width: '25%', textAlign: 'right' }}
+              >
+                {requests?.length}
+              </span>
             )}
+            <span className={styles.navName}>Requests</span>
+            {/* {connections.requests?.length && (
+              <span className={styles.navCount}>{connections.length}</span>
+            )} */}
           </TabNavigation.Button>
         </TabNavigation>
         <div className={styles.list}>
           <ul className={styles.cards}>
             {/* <ConnectionItem items={connections.connected} /> */}
             {activeTab === TabType.Connected &&
-              connections.connected?.map((user) => (
+              connections?.map((user) => (
                 <ConnectionItem key={user.id} data={user} />
                 // <UserCard
                 //   className={styles.card}
@@ -82,7 +102,7 @@ const Connections: React.FC = () => {
                 // />
               ))}
             {activeTab === TabType.Requests &&
-              connections.requests?.map((user) => (
+              requests?.map((user) => (
                 <ConnectionItem key={user.id} data={user} />
                 // <UserCard
                 //   className={styles.card}

@@ -1,3 +1,5 @@
+import { Key } from 'react';
+import { useNavigate } from 'react-router-dom';
 import clsx from 'clsx';
 import styles from 'components/@pages/discovery/styles/DiscoveryCard.module.scss';
 import Button from 'ui/@buttons/Button/Button';
@@ -10,13 +12,17 @@ import { IConnection } from 'utils/types/Connections';
 import styles1 from 'styles/pages/connections.module.scss';
 
 interface DiscoverySelectProps {
-  data: IConnection;
+  data: any;
   handleChange?: (item: any) => void;
 }
 
 const ConnectionItem: React.FC<DiscoverySelectProps> = ({ data, handleChange }) => {
+  const navigate = useNavigate();
   return (
-    <div className={clsx(styles.root, styles[''])}>
+    <div
+      className={clsx(styles.root, styles[''])}
+      onClick={() => navigate(`/${data.member_id}/profile`)}
+    >
       <div className={styles.wrapper}>
         <div className={styles.body}>
           <div
@@ -28,10 +34,10 @@ const ConnectionItem: React.FC<DiscoverySelectProps> = ({ data, handleChange }) 
           >
             <UserInfo
               data={{
-                member_id: '123',
-                username: 'ram',
-                profile_picture: '',
-                name: 'Ramanathan',
+                member_id: data?.member_id || '',
+                username: data?.username || '',
+                profile_picture: data?.profile_picture || '',
+                name: data?.name || '',
               }}
               removeRating
               className={styles.user}
@@ -49,10 +55,10 @@ const ConnectionItem: React.FC<DiscoverySelectProps> = ({ data, handleChange }) 
             {
               <li className={styles.infoItem}>
                 <ul className={styles.infoSkills}>
-                  {data?.skills?.slice(0, 2).map((skill) => (
+                  {data?.skills?.slice(0, 2).map((skill: any) => (
                     <UserSkill
                       className={styles.infoSkillsItem}
-                      skill={'Tech'}
+                      skill={skill}
                       key={skill}
                       hideCross
                     />

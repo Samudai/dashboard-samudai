@@ -21,7 +21,7 @@ import Magnifier from 'ui/SVG/Magnifier';
 import { gcalCreateEvent } from 'utils/calendar/googleCal';
 import { toast } from 'utils/toast';
 import { IUser } from 'utils/types/User';
-import { getMemberId } from 'utils/utils';
+import { getMemberId, textLengthFormatter } from 'utils/utils';
 import { PopupShowProps } from '../types';
 import styles from './EventCreate.module.scss';
 
@@ -30,6 +30,8 @@ const EventCreate: React.FC<PopupShowProps> = ({
   onClose,
   setGdata,
   contributor,
+  googleData,
+  setGoogleData,
 }) => {
   const { daoid } = useParams();
   const [title, setTitle] = useInput('');
@@ -55,7 +57,7 @@ const EventCreate: React.FC<PopupShowProps> = ({
 
   const handleSubmit = async () => {
     try {
-      const res = await gcalCreateEvent(
+      const val = await gcalCreateEvent(
         contributor ? getMemberId() : daoid,
         [],
         !!link,
@@ -65,7 +67,34 @@ const EventCreate: React.FC<PopupShowProps> = ({
         location,
         description
       );
-      setGdata?.();
+      console.log('new event', val);
+      // setGdata?.();
+      const res = {
+        title: val.summary,
+        date: dayjs(val.start.dateTime),
+        time: `${dayjs(val.start.dateTime).format('HH:mm')}`,
+        popup: {
+          name: textLengthFormatter(val.summary, 15),
+          scheduled_start_timestamp: dayjs(val.start.dateTime),
+          scheduled_end_timestamp: dayjs(val.end.dateTime),
+          id: val.id,
+          link:
+            val.conferenceData?.conferenceSolution?.name === 'Zoom Meeting'
+              ? val.conferenceData?.entryPoints[0].uri
+              : val.location || val.hangoutLink || '#',
+          location: {
+            entity_metadata: {
+              location:
+                val.conferenceData?.conferenceSolution?.name === 'Zoom Meeting'
+                  ? val.conferenceData?.entryPoints[0].uri
+                  : val.location || '',
+              platform: val.conferenceData ? 'zoom' : 'google',
+            },
+          },
+        },
+      };
+      console.log('new event', res);
+      setGoogleData?.([res.popup, ...googleData]);
       onClose?.();
     } catch (err: any) {
       toast('Failure', 5000, 'Create event failed', 'err?.data?.message');

@@ -1,5 +1,6 @@
 import { getMemberByIdResponse } from '../../services/userProfile/model';
 import { AccessEnums, Connection, Member } from '@samudai_xyz/gateway-consumer-types';
+import { WebNotification } from '@samudai_xyz/gateway-consumer-types';
 import { ethers } from 'ethers';
 import { StringLiteral } from 'typescript';
 import { member } from 'store/services/userProfile/model';
@@ -44,6 +45,8 @@ export interface CommonSliceState {
   web3ModalProvider: any;
   daoid: string;
   eventPopUp: boolean;
+  reviewsData: WebNotification[];
+  paymentsData: WebNotification[];
 }
 
 export const initialState: CommonSliceState = {
@@ -86,4 +89,6 @@ export const initialState: CommonSliceState = {
   web3ModalProvider: null,
   daoid: '',
   eventPopUp: false,
+  reviewsData: [] as WebNotification[],
+  paymentsData: [] as WebNotification[],
 };

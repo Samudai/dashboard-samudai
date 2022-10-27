@@ -94,6 +94,19 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
                 <span className={styles.infoVotes}>{data?.length} Votes</span>
               </div>
               <ul className={styles.list}>{data?.slice(0, 2).map(ReviewsItem)}</ul>
+              {data.length > 2 && (
+                <p
+                  style={{
+                    color: '#fdc087',
+                    marginTop: '10px',
+                    textAlign: 'right',
+                    marginRight: '20px',
+                    font: '400 14px/1.25 "Lato", sans-serif',
+                  }}
+                >
+                  +{data.length - 2} more
+                </p>
+              )}
             </div>
           ) : (
             <div className={styles.reviewsPreview}>

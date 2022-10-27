@@ -27,7 +27,7 @@ const ReviewsItem: React.FC<any> = ({
         {/* </NavLink> */}
       </div>
       <div className={styles.reviewsItemContent}>
-        <h4 className={styles.reviewsItemName}>{member?.username || ''}</h4>
+        <h4 className={styles.reviewsItemName}>{member?.name || ''}</h4>
         <Rating className={styles.reviewsItemRating} rate={rating} />
         <div className={styles.reviewsItemMessage}>
           <p style={{ color: 'white' }}>{cutText(content, 97)}</p>

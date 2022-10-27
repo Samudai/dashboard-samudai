@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import clsx from 'clsx';
 import { editProfileToggle } from 'store/features/popup/slice';
@@ -45,6 +45,11 @@ const Skills: React.FC<IProps> = ({ skills }) => {
   };
 
   const sameMember = getMemberId() === memberid;
+
+  useEffect(() => {
+    setSkillsData(skills);
+  }, [skills]);
+
   return (skillsData || []).length > 0 ? (
     <Block className="dashboard-skills">
       <Block.Header>

@@ -273,3 +273,20 @@
   font: $fontSmall;
   color: $clr-white;
 }
+
+
+// Colors
+$colors: $clr-green, $clr-lavender, $clr-orange;
+$length: length($colors);
+
+.root {
+  @for $i from 1 through $length {
+    &:nth-child(#{$length}n + #{$i}) {
+      .headerIcon {
+        [data-fill] {
+          fill: nth($colors, $i);;
+        }
+      }
+    }
+  } 
+}

@@ -1,14 +1,12 @@
-
-
-
-.root {}
+.root {
+}
 .content {
   padding-top: 19px;
 }
 .container {
 }
 
-.underHeader{
+.underHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -40,7 +38,7 @@
   color: $clr-gray-dark;
 
   &::before {
-    content: "";
+    content: '';
     display: block;
     width: 8px;
     height: 8px;
@@ -55,7 +53,7 @@
   font: $fontSmall;
   color: $clr-gray-dark;
   &:not(:last-child)::after {
-    content: " > ";
+    content: ' > ';
   }
 }
 .back {
@@ -80,7 +78,7 @@
 
     [data-stroke] {
       stroke: $clr-orange;
-      strokeWidth: 2px;
+      strokewidth: 2px;
     }
   }
 }
@@ -91,7 +89,7 @@
 }
 .body {
   margin-top: 28px;
-  padding: 0 10.25px;
+  // padding: 0 10.25px;
   overflow: auto;
 }
 /* Panel */

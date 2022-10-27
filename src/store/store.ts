@@ -8,16 +8,18 @@ import projectSlice from './features/projects/projectSlice';
 import projectsReducer from './features/projects/slice';
 import userReducer from './features/user/slice';
 import { daoApi } from './services/Dao/dao';
-import { dashboardApi } from './services/Dashboard/dashboard';
 import { daoAnalyticsApi } from './services/DaoAnalytics/daoAnalytics';
+import { dashboardApi } from './services/Dashboard/dashboard';
 import { paymentsApi } from './services/payments/payments';
 import { tasksApi } from './services/projects/tasks';
 import { userClansProfileApi } from './services/userProfile/clans';
 import { userProfileApi } from './services/userProfile/userProfile';
 import { configureStore } from '@reduxjs/toolkit';
 import { logger } from 'redux-logger';
+import { discoveryApi } from 'store/services/Discovery/Discovery';
 import { discussionApi } from 'store/services/Discussion/discussion';
 import { loginApi } from 'store/services/Login/login';
+import { notificationsApi } from 'store/services/Notifications/Notifications';
 import { settingsApi } from 'store/services/Settings/settings';
 import { projectApi } from 'store/services/projects/totalProjects';
 
@@ -45,6 +47,8 @@ const store = configureStore({
     [settingsApi.reducerPath]: settingsApi.reducer,
     [discussionApi.reducerPath]: discussionApi.reducer,
     [tasksApi.reducerPath]: tasksApi.reducer,
+    [notificationsApi.reducerPath]: notificationsApi.reducer,
+    [discoveryApi.reducerPath]: discoveryApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat([
@@ -60,6 +64,8 @@ const store = configureStore({
       settingsApi.middleware,
       discussionApi.middleware,
       tasksApi.middleware,
+      notificationsApi.middleware,
+      discoveryApi.middleware,
     ]),
   devTools: process.env.NODE_ENV !== 'production',
 });
