@@ -325,14 +325,16 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
       let chainId: number = await providerEth!
         .getNetwork()
         .then((network) => network.chainId);
-      let transaction_hash: GnosisTypes.SafeTransactionResponse =
-        {} as GnosisTypes.SafeTransactionResponse;
+      let transaction_hash:
+        | GnosisTypes.SafeTransactionResponse
+        | GnosisTypes.ErrorResponse = {} as GnosisTypes.SafeTransactionResponse;
       let proposalId = '';
       let hash = '';
 
       if (!!receiver && !!address && !!bounty) {
         if (provider.name === 'gnosis') {
           if (chainId === safeGnosisData.chain_id) {
+            const sdkVale = new Gnosis(providerEth!, chainId);
             transaction_hash = (await (sdkVale as Gnosis).createSingleGnosisTx(
               address,
               ethers.utils.parseEther(bounty).toString(),
@@ -580,8 +582,10 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                 />
               </div>
             </div>
-            {allowButton && (
+            {allowButton && (                 
+              // TODO: Add on click
               <Button type="submit" color="orange" className={styles.submitBtn}>
+                {' '}
                 <span>Pay</span>
               </Button>
             )}

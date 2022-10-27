@@ -85,7 +85,9 @@ export interface daoPaymentObject {
     amount: string;
     currency: string;
     contract_address: string;
-  }[];
+    logo: string;
+    name: string;
+  };
   currency: string;
   task_id: string;
   transaction_hash: string;

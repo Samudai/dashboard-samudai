@@ -6,10 +6,9 @@ $duration: 0.3s;
 [data-task-container] {
   overflow: hidden auto;
   position: fixed;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
+  // width: 100%;
+  // height: 100%;
   background: rgba(#000, 0.5);
 }
 [data-task-scrollable] {

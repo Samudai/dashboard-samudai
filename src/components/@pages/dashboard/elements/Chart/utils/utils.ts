@@ -2,6 +2,9 @@ import dayjs from 'dayjs';
 import { ChartGradientType } from '../types';
 
 export function chartValueFomatter(number: number): string {
+  if(number < 1000) {
+    return number.toString();
+  }
   let value = (number / 1000).toFixed(1);
   let [output, decimal] = value.split('.');
 

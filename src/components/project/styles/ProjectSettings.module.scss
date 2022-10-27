@@ -19,7 +19,15 @@
 }
 .right {
   flex: 1 1 auto;
+  height: auto;
   padding-inline: 55px 25px;
+  display: flex;
+  flex-direction: column;
+
+  [data-loader] {
+    max-width: 350px;
+    margin: auto;
+  }
 }
 .tabs {
   max-width: 262px;

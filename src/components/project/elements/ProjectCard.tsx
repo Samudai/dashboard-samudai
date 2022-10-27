@@ -44,6 +44,8 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   const isPrivate = visibility === ProjectVisibilty.MEMBER;
   const navigate = useNavigate();
   const dispatch = useTypedDispatch();
+
+  console.log('count', project)
   return (
     <Component
       className={clsx(
@@ -130,9 +132,9 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
             <div className={styles.left} data-role="left">
               <BookIcon className={styles.headerIcon} />
               <TextOverflow className={styles.headerName}>{project.title}</TextOverflow>
-              <p className={styles.infoValue} style={{ marginLeft: '10px' }}>
+              {/* <p className={styles.infoValue} style={{ marginLeft: '10px' }}>
                 <span>{project?.task_count}</span>
-              </p>
+              </p> */}
               <button className={styles.btn}>
                 <PenIcon
                   onClick={() => {
@@ -151,13 +153,13 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
               >
                 {!isPrivate ? (
                   <>
-                    {/* <li className={clsx(styles.rowInfoItem, styles.rowInfoItemProgress)}>
+                    <li className={clsx(styles.rowInfoItem, styles.rowInfoItemProgress)}>
                       <p className={styles.rowInfoText}>Project Progress</p>
                       <ProgressLine
                         className={styles.rowInfoProgressLine}
                         percent={progress}
                       />
-                    </li> */}
+                    </li>
                     {department && (
                       <li
                         className={clsx(styles.rowInfoItem, styles.rowInfoItemDepartment)}

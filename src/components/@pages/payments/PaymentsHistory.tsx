@@ -1,9 +1,16 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import { defaultProviderData } from '../../../store/services/Dashboard/model';
 import { getMemberIdfromAddress } from '../../../utils/utils';
+import { alchemy } from './utils/Alchemy';
 import { NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
-import { Gnosis } from '@samudai_xyz/web3-sdk';
+import { Gnosis, GnosisFetch } from '@samudai_xyz/web3-sdk';
+import { TokenMetadataResponse } from 'alchemy-sdk';
+import dayjs from 'dayjs';
+import { BigNumber, ethers } from 'ethers';
 import { selectActiveDao, selectProvider } from 'store/features/common/slice';
+import { providerList } from 'store/features/payments/paymentsSlice';
+import { useLazyGetDefaultProviderQuery } from 'store/services/Dashboard/dashboard';
 import { addPaymentsRequest, daoPaymentObject } from 'store/services/payments/model';
 import {
   useAddPaymentsMutation,
@@ -25,13 +32,13 @@ import './styles/PaymentsHistory.scss';
 
 const Tabs = {
   'Past Transactions': 'paid',
-  'Upcoming Payments': 'pending',
+  'Pending Payments': 'pending',
 };
 
 const PaymentsHistory: React.FC = () => {
   const { daoid } = useParams();
   const activeDao = useTypedSelector(selectActiveDao);
-  const providerEth = useTypedSelector(selectProvider);
+  const providerEth: any = useTypedSelector(selectProvider);
   const [addPaymentTrigger, { isLoading }] = useAddPaymentsMutation();
   const member_id = getMemberId();
   const {
@@ -44,6 +51,10 @@ const PaymentsHistory: React.FC = () => {
   const addPayment = usePopup();
   const [paymentTab, setPaymentTab] = useState<string>(Tabs['Past Transactions']);
   const [temp, setTemp] = useState<boolean>(false);
+  const providers: any = useTypedSelector(providerList);
+  const [getDefaultProvider] = useLazyGetDefaultProviderQuery();
+
+  // console.log('payment history', providers);
 
   const handleAddPayment = (payment: any) => {
     addPaymentTrigger(payment)
@@ -66,12 +77,277 @@ const PaymentsHistory: React.FC = () => {
       });
   };
 
+  const transactionData = (
+    gnosisTransactions: any,
+    paymentType: any,
+    chainId: any,
+    safeAddress: any
+  ) => {
+    const a: any = {};
+    // const b: any = {};
+    console.log('payment trns', gnosisTransactions);
+    const paymentData: any = [];
+
+    gnosisTransactions.results.map((item: any) => {
+      const amountDetails = {
+        amount: '',
+        to: '',
+        from: '',
+        transactionHash: '',
+        tokenInfo: {
+          address: '',
+          decimals: 0,
+          logoUri: '',
+          name: '',
+          symbol: '',
+          type: '',
+        },
+      };
+      const paymentObj = {
+        executor: '',
+        executionDate: '',
+        confirmations: '',
+        safeTxHash: '',
+        transactionHash: '',
+        confirmationsRequired: '',
+        submissionDate: '',
+        isSuccessful: false,
+        txType: '',
+        isExecuted: false,
+        amountDetails: amountDetails,
+        extras: '',
+        status: 'pending',
+        paymentType: paymentType,
+        chainId: chainId,
+      };
+
+      if (item?.transfers?.[0]?.to === safeAddress) {
+        console.log('payment incoming', item);
+        return;
+      }
+
+      a[item.txType] = 'item';
+      if (item?.isExecuted) {
+        paymentObj.executor = item?.executor;
+        paymentObj.executionDate = item?.executionDate;
+        paymentObj.confirmations = item?.confirmations?.map(
+          (signer: any) => signer.owner
+        );
+        paymentObj.safeTxHash = item?.safeTxHash;
+        paymentObj.transactionHash = item?.transactionHash
+          ? item?.transactionHash
+          : item?.txHash;
+        paymentObj.confirmationsRequired = item?.confirmationsRequired;
+        paymentObj.submissionDate = item?.submissionDate;
+        paymentObj.isExecuted = item?.isExecuted;
+        paymentObj.isSuccessful = item?.isSuccessful;
+        paymentObj.txType = item?.txType;
+
+        amountDetails.to = item?.transfers?.[0]?.to;
+        amountDetails.from = item?.transfers?.[0]?.from;
+        amountDetails.tokenInfo = { ...item?.transfers?.[0]?.tokenInfo };
+        paymentObj.status = 'paid';
+        if (item?.transfers?.[0]?.tokenInfo?.decimals) {
+          amountDetails.amount = ethers.utils.formatUnits(
+            BigNumber.from(item.transfers[0].value),
+            item.transfers[0].tokenInfo.decimals
+          );
+        } else {
+          // console.log('payment outlier', item);
+        }
+        paymentObj.amountDetails = amountDetails;
+      } else if (item.txType === 'ETHEREUM_TRANSACTION') {
+        if (item.transfers[0].type === 'ERC20_TRANSFER') {
+          amountDetails.to = item.transfers[0].to;
+          paymentObj.confirmations = item?.confirmations?.map(
+            (signer: any) => signer.owner
+          );
+          paymentObj.txType = item?.txType;
+
+          paymentObj.confirmationsRequired = item?.confirmationsRequired;
+          amountDetails.from = item.transfers[0].from;
+          if (!item.transfers[0].from) return;
+          amountDetails.tokenInfo = { ...item.transfers[0].tokenInfo };
+          amountDetails.amount = ethers.utils.formatUnits(
+            BigNumber.from(item.transfers[0].value),
+            item.transfers[0].tokenInfo.decimals
+          );
+          paymentObj.amountDetails = amountDetails;
+          paymentObj.isExecuted = item?.isExecuted;
+          paymentObj.safeTxHash = item?.safeTxHash;
+          paymentObj.isSuccessful = false;
+          paymentObj.isExecuted = false;
+          paymentObj.status = 'pending';
+          paymentObj.executionDate = item?.executionDate;
+          paymentObj.extras = item;
+          paymentObj.submissionDate = item?.submissionDate;
+          // console.log('payment incomplete', item);
+          paymentData.push(paymentObj);
+          return;
+        }
+      } else if (item.txType === '') {
+      }
+
+      if (item.txType === 'MULTISIG_TRANSACTION') {
+        // a[item?.transfers?.[0]?.type] = 'item';
+        if (item?.dataDecoded?.method === 'transfer') {
+          // console.log('payment decoded', item);
+
+          amountDetails.to = item?.dataDecoded?.parameters?.[0]?.value;
+          amountDetails.amount = item?.dataDecoded?.parameters?.[1]?.value;
+          // amountDetails.from = item?.transfers?.[0]?.from;
+          // amountDetails.tokenInfo = { ...item?.transfers?.[0]?.tokenInfo };
+          paymentObj.txType = item?.txType;
+          paymentObj.submissionDate = item?.submissionDate;
+          paymentObj.confirmations = item?.confirmations?.map(
+            (signer: any) => signer.owner
+          );
+
+          paymentObj.confirmationsRequired = item?.confirmationsRequired;
+          if (item?.transfers?.[0]?.tokenInfo?.decimals)
+            amountDetails.amount = ethers.utils.formatUnits(
+              BigNumber.from(item?.transfers?.[0]?.value),
+              item?.transfers?.[0]?.tokenInfo?.decimals
+            );
+          paymentObj.amountDetails = amountDetails;
+        } else if (item?.transfers?.[0]?.type === 'ETHER_TRANSFER') {
+          amountDetails.to = item.transfers[0].to;
+          amountDetails.from = item.transfers[0].from;
+          amountDetails.tokenInfo.symbol = 'ETH';
+          paymentObj.submissionDate = item?.submissionDate;
+          amountDetails.tokenInfo.decimals = 18;
+          amountDetails.tokenInfo.name = 'Ethereum';
+          amountDetails.amount = ethers.utils.formatUnits(
+            BigNumber.from(item.transfers[0].value),
+            18
+          );
+          paymentObj.txType = item?.txType;
+          paymentObj.amountDetails = amountDetails;
+        } else if (item.transfers?.[0]?.type === 'ERC20_TRANSFER') {
+          amountDetails.to = item.transfers[0].to;
+          amountDetails.from = item.transfers[0].from;
+          amountDetails.tokenInfo = { ...item.transfers[0].tokenInfo };
+          amountDetails.amount = ethers.utils.formatUnits(
+            BigNumber.from(item.transfers[0].value),
+            item.transfers[0].tokenInfo.decimals
+          );
+          paymentObj.amountDetails = amountDetails;
+          paymentData.push(paymentObj);
+        } else if (item?.dataDecoded?.length) {
+          amountDetails.to = item.dataDecoded.parameters[0].value;
+          paymentObj.txType = item?.txType;
+          return;
+          // amountDetails.from = item.transfers[0].from;
+          // amountDetails.tokenInfo = { ...item.transfers[0].tokenInfo };
+          // amountDetails.amount = ethers.utils.formatUnits(
+          //   BigNumber.from(item.transfers[0].value),
+          //   item.transfers[0].tokenInfo.decimals
+          // );
+          // paymentObj.amountDetails = amountDetails;
+        } else {
+          // console.log('payment decoded', item?.transfers?.[0]?.type);
+          // console.log('payment decoded', item);
+          if (item?.dataDecoded?.method === 'addOwnerWithThreshold')
+            console.log('payment addOwnerWithThreshold');
+          if (item?.dataDecoded?.method === 'removeOwner')
+            console.log('payment removeOwner');
+          if (item?.dataDecoded?.method === 'swapOwner') console.log('payment swapOwner');
+          if (item?.dataDecoded?.method === 'changeThreshold')
+            console.log('payment changeThreshold');
+          if (item?.dataDecoded?.method === 'multicall') console.log('payment multicall');
+          return;
+        }
+      } else if (item.txType === 'ETHEREUM_TRANSACTION') {
+        if (item.transfers[0].type === 'ERC20_TRANSFER') {
+          amountDetails.to = item.transfers[0].to;
+          amountDetails.from = item.transfers[0].from;
+          paymentObj.txType = item?.txType;
+          amountDetails.tokenInfo = { ...item.transfers[0].tokenInfo };
+          amountDetails.amount = ethers.utils.formatUnits(
+            BigNumber.from(item.transfers[0].value),
+            item.transfers[0].tokenInfo.decimals
+          );
+          paymentObj.amountDetails = amountDetails;
+        } else {
+          console.log('payment decoded', item);
+        }
+        console.log('payment decoded', item);
+      } else {
+        // console.log('payment decoded', item);
+      }
+      paymentObj.extras = item;
+      paymentData.push(paymentObj);
+    });
+
+    //{
+    //  "MULTISIG_TRANSACTION": "item",
+    //  "ETHEREUM_TRANSACTION": "item"
+    // console.log('payment types', a);
+    // console.log('payment data', paymentData);
+    return paymentData;
+  };
+
+  const getTransactions = async () => {
+    const defaultProviderData: any = await getDefaultProvider(daoid!).unwrap();
+    // console.log('payment provider', defaultProviderData);
+    if (defaultProviderData.data) {
+      const gnosis = new GnosisFetch(
+        defaultProviderData.data.address,
+        defaultProviderData.data.chain_id
+      );
+      const gnosisTransactions = await gnosis.getRecentTransactions();
+      console.log('payment gnosis transactions', gnosisTransactions);
+
+      const paymentData = transactionData(
+        gnosisTransactions,
+        'gnosis',
+        defaultProviderData.data.chain_id,
+        defaultProviderData.data.address
+      );
+      return paymentData;
+    } else if (providers.length) {
+      const gnosis = new GnosisFetch(
+        providers?.[0].data.address,
+        providers?.[0].data.chain_id
+      );
+      const gnosisTransactions = await gnosis.getRecentTransactions();
+      console.log('payment gnosis transactions', gnosisTransactions);
+
+      const paymentData = transactionData(
+        gnosisTransactions,
+        'gnosis',
+        providers[0].data.chain_id,
+        providers[0].data.address
+      );
+      return paymentData;
+    } else {
+      console.log('no provider set');
+    }
+  };
+
   useEffect(() => {
-    refetch();
-    setPaymentsRes(paymentsData?.data || []);
+    const fn = async () => {
+      const transactionData = await getTransactions();
+      console.log('payment pending', transactionData);
+
+      setPaymentsRes(transactionData || []);
+
+      // const alchemyObj = alchemy(transactionData?.txn?.[0].chain_id);
+      // console.log('payment alchemy', alchemyObj);
+    };
+    fn();
+  }, [providers]);
+
+  useEffect(() => {});
+
+  useEffect(() => {
+    // refetch();
+    // setPaymentsRes(paymentsData?.data || []);
+    // console.log('payment pend', paymentsData?.data);
   }, [paymentsData, isSuccess, daoid, activeDao, temp]);
-  
+
   const payments = paymentsRes?.filter((item) => item.status === paymentTab);
+
   return (
     <>
       <div className="payments-history">
@@ -101,7 +377,7 @@ const PaymentsHistory: React.FC = () => {
           <PaymentsTable
             className="payments-history__table"
             data={payments}
-            upcoming={Tabs['Upcoming Payments'] === paymentTab}
+            upcoming={Tabs['Pending Payments'] === paymentTab}
             setTemp={setTemp}
             temp={temp}
           />
