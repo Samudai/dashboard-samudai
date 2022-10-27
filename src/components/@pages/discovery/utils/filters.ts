@@ -4,19 +4,19 @@ import { DiscoveryFilterType, DiscoverySortType, DiscoveryTeamSize } from './typ
 export function getSortList(isDao: boolean): DiscoverySortType[] {
   if (isDao) {
     return [
-      { type: 'team_size', name: 'Team Size', sign: 1 },
-      { type: 'team_size', name: 'Team Size (DESC)', sign: -1 },
-      { type: 'open_bounties', name: 'Open Bounties', sign: 1 },
-      { type: 'open_bounties', name: 'Open Bounties (DESC)', sign: -1 },
-      { type: 'projects_count', name: 'Ongoing Projects', sign: 1 },
-      { type: 'projects_count', name: 'Ongoing Projects (DESC)', sign: -1 },
+      // { type: 'team_size', name: 'Team Size', sign: 1 },
+      // { type: 'team_size', name: 'Team Size (DESC)', sign: -1 },
+      // { type: 'open_bounties', name: 'Open Bounties', sign: 1 },
+      // { type: 'open_bounties', name: 'Open Bounties (DESC)', sign: -1 },
+      { type: 'projects_ongoing', name: 'Ongoing Projects', sign: 1 },
+      { type: 'projects_ongoing', name: 'Ongoing Projects (DESC)', sign: -1 },
     ];
   }
   return [
-    { type: 'bounty_earned', name: 'Bounty Earned', sign: 1 },
-    { type: 'bounty_earned', name: 'Bounty Earned (DESC)', sign: -1 },
-    { type: 'projects_count', name: 'Ongoing Projecs', sign: 1 },
-    { type: 'projects_count', name: 'Ongoing Projecs (DESC)', sign: -1 },
+    // { type: 'bounty_earned', name: 'Bounty Earned', sign: 1 },
+    // { type: 'bounty_earned', name: 'Bounty Earned (DESC)', sign: -1 },
+    { type: 'tasks_ongoing', name: 'Ongoing Projecs', sign: 1 },
+    { type: 'tasks_ongoing', name: 'Ongoing Projecs (DESC)', sign: -1 },
   ];
 }
 
@@ -39,11 +39,11 @@ export const getDefaultDiscoveryFilter = () => ({
   teamSize: [],
 });
 
-export const filterValues = (items: DiscoveryUser[], filter: DiscoveryFilterType) => {
+export const filterValues = (items: any[], filter: DiscoveryFilterType) => {
   if (filter.isAll) {
     return items;
   }
-  let result: DiscoveryUser[] = [];
+  let result: any[] = [];
 
   for (let item of items) {
     let { bounty_earned, team_size, user } = item;
@@ -68,7 +68,7 @@ export const filterValues = (items: DiscoveryUser[], filter: DiscoveryFilterType
       let inRange = false;
 
       for (let { id } of filter.skills) {
-        if (!!user.skills.find((s) => s.id === id)) {
+        if (!!user.skills.find((s: { id: string | number }) => s.id === id)) {
           inRange = true;
         }
       }

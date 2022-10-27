@@ -58,6 +58,7 @@
 .infoIcon {
   width: 20px;
   flex-shrink: 0;
+  margin-right: 5px;
 
   &[data-clr-orange] [data-stroke] {
     stroke: $clr-orange;

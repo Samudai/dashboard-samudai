@@ -16,6 +16,7 @@ import { userClansProfileApi } from './services/userProfile/clans';
 import { userProfileApi } from './services/userProfile/userProfile';
 import { configureStore } from '@reduxjs/toolkit';
 import { logger } from 'redux-logger';
+import { discoveryApi } from 'store/services/Discovery/Discovery';
 import { discussionApi } from 'store/services/Discussion/discussion';
 import { loginApi } from 'store/services/Login/login';
 import { notificationsApi } from 'store/services/Notifications/Notifications';
@@ -47,6 +48,7 @@ const store = configureStore({
     [discussionApi.reducerPath]: discussionApi.reducer,
     [tasksApi.reducerPath]: tasksApi.reducer,
     [notificationsApi.reducerPath]: notificationsApi.reducer,
+    [discoveryApi.reducerPath]: discoveryApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat([
@@ -63,6 +65,7 @@ const store = configureStore({
       discussionApi.middleware,
       tasksApi.middleware,
       notificationsApi.middleware,
+      discoveryApi.middleware,
     ]),
   devTools: process.env.NODE_ENV !== 'production',
 });

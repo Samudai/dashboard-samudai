@@ -91,7 +91,7 @@ const DaoSocialsPopup: React.FC<PorfolioLinksProps> = ({ links, onChange }) => {
             onClick={() =>
               setSocials([
                 ...socials,
-                { name: '', value: '', icon: <></>, id: socials.length + 1 },
+                { name: 'Link', value: '', icon: <></>, id: socials.length + 1 },
               ])
             }
           >
