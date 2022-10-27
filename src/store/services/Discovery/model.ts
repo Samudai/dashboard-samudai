@@ -1,6 +1,7 @@
 import {
   DiscoverDAOResponse,
   DiscoverMemberResponse,
+  FavouriteDAO,
 } from '@samudai_xyz/gateway-consumer-types';
 
 export interface DiscoveryDaoResp {
@@ -19,4 +20,10 @@ export interface FavDAOReq {
     dao_id: string;
     member_id: string;
   };
+}
+
+export interface FavouriteDaoRes {
+  message: string;
+  error?: any;
+  data?: { favourite_list: FavouriteDAO[] };
 }

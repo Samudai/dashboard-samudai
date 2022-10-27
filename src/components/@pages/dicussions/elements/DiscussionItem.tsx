@@ -69,8 +69,15 @@ const DiscussionItem: React.FC<DiscussionItemProps> = ({
   active,
 }) => {
   const { daoid } = useParams();
+  const [optedIn, setOptedIn] = React.useState(data?.opted_in);
   const capitaliseFirstLetter = (string: string) => {
     return string.charAt(0).toUpperCase() + string.slice(1);
+  };
+
+  const handleOptIn = async () => {
+    setOptedIn(true);
+    try {
+    } catch (err) {}
   };
   return (
     <NavLink
@@ -109,9 +116,11 @@ const DiscussionItem: React.FC<DiscussionItemProps> = ({
         <li className={styles.colParticipants}>
           <p className={styles.name}>Participants</p>
           <Members className={styles.members} users={members || data.participants} />
-          <Button color="green" style={{ padding: '10px 22px' }}>
-            Join
-          </Button>
+          {!optedIn && (
+            <Button color="green" style={{ padding: '10px 22px' }} onClick={handleOptIn}>
+              Join
+            </Button>
+          )}
         </li>
       </ul>
     </NavLink>

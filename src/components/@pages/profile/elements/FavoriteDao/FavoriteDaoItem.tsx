@@ -1,9 +1,11 @@
+import { useNavigate } from 'react-router-dom';
 import HeartIcon from 'ui/SVG/HeartIcon';
 import VerifyIcon from 'ui/SVG/VerifyIcon';
 
-const FavoriteDaoItem: React.FC<any> = ({ img, name, id, verified }) => {
+const FavoriteDaoItem: React.FC<any> = ({ dao_id, img, name, id, verified }) => {
+  const navigate = useNavigate();
   return (
-    <li className="favorite-dao-item">
+    <li className="favorite-dao-item" onClick={() => navigate(`/${dao_id}/dashboard/1`)}>
       <div className="favorite-dao-item__img">
         <img src={img} alt="img" />
       </div>

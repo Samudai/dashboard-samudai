@@ -186,7 +186,13 @@ const ProposalsDetails: React.FC<ProposalsDetailsProps> = ({
                 <Button
                   className={styles.voteBtn}
                   onClick={handleClick}
-                  style={{ minWidth: '100px', padding: '6px', margin: '' }}
+                  style={{
+                    minWidth: '100px',
+                    padding: '6px',
+                    marginTop: '0px',
+                    position: 'relative',
+                    top: '-3px',
+                  }}
                 >
                   <span>Vote</span>
                 </Button>

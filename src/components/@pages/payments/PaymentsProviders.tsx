@@ -130,6 +130,7 @@ const PaymentsProviders: React.FC = () => {
                         maxWidth: '100px',
                         minWidth: '100px',
                         marginLeft: '12px',
+                        boxShadow: '0px 3px 8px rgb(19 19 20 / 20%)',
                       }}
                       onClick={() => handleCopyToClipboard(item.address)}
                     >

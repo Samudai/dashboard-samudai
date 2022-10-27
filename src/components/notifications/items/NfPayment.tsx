@@ -35,9 +35,7 @@ const NfPayment: React.FC<NfPaymentProps> = ({ controls, data, time }) => {
         </li>
         <li className={clsx(styles.col, styles.colName)}>
           <p className={clsx('nf-title')}>{data?.metaData?.receiver?.name}</p>
-          <p className={clsx('nf-title', styles.id)}>
-            {data?.metaData?.receiver?.username}
-          </p>
+          <p className={clsx('nf-title', styles.id)}>{data?.metaData?.receiver?.name}</p>
         </li>
         {/* <li className={clsx(styles.col, styles.colStatus)}>
           <p className={styles.status}>Delivered</p>
