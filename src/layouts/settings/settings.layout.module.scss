@@ -1,9 +1,14 @@
 .root {
+  padding-bottom: 80px;
 }
 .container {
-  padding-top: 53px;
+  padding-top: 45px;
+}
+.pages {
+  display: inline-block;
 }
 .title {
+  margin-top: 40px;
   font: 700 28px/1.29 $lato;
   color: $clr-gray;
 }

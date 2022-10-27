@@ -110,7 +110,7 @@ const TokenGating: React.FC<TokenGatingProps> = () => {
     chainData.find((c) => c.chain.name === formData.chain?.name)?.token_type || [];
 
   return editable ? (
-    <SettingsLayout>
+    <React.Fragment>
       <div className={styles.root}>
         <TokenGatingList>
           <TokenGatingList.Item active>
@@ -175,9 +175,9 @@ const TokenGating: React.FC<TokenGatingProps> = () => {
       <PopupBox active={donePopup.active} onClose={donePopup.close}>
         <SettingsDone onClose={donePopup.close} />
       </PopupBox>
-    </SettingsLayout>
+    </React.Fragment>
   ) : (
-    <SettingsLayout>
+    <React.Fragment>
       <div className={styles.root}>
         <div className={styles.gatting}>
           <p className={styles.gattingName}> Token gating Enabled</p>
@@ -205,7 +205,7 @@ const TokenGating: React.FC<TokenGatingProps> = () => {
       <PopupBox active={deletePopup.active} onClose={deletePopup.close}>
         <DeleteTokenGating onClose={deletePopup.close} setEditable={setEditable} />
       </PopupBox>
-    </SettingsLayout>
+    </React.Fragment>
   );
 };
 

@@ -29,7 +29,6 @@ const MainLayout: React.FC<MainLayoutProps> = ({ sidebar, component: Component }
     if (!user) return;
     dispatch(fetchProjects());
   }, [user]);
-
   return (
     <div className={clsx(styles.root, sidebar && styles.rootSidebar)}>
       {sidebar && <SidebarGroup />}
