@@ -21,6 +21,7 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
   setTemp,
   temp,
 }) => {
+  console.log('payment data', data);
   return (
     <div className={clsx('payments-table', className)}>
       <div className="payments-table__row payments-table__row_title">
