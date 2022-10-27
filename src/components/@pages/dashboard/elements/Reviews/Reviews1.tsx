@@ -15,16 +15,16 @@ import { useTypedSelector } from 'hooks/useStore';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
+import Button from 'ui/@buttons/Button/Button';
 import Rating from 'ui/Rating/Rating';
 import FavoriteIcon from 'ui/SVG/FavoriteIcon';
+import PlusIcon from 'ui/SVG/PlusIcon';
 import { getMemberId } from 'utils/utils';
 import ReviewPreview from './ReviewPreview';
 import ReviewsItem from './ReviewsItem';
 import ReviewsSkeleton from './ReviewsSkeleton';
 import styles from '../../styles/Reviews.module.scss';
 import styles1 from '../Reviews/styles/ReviewPopup.module.scss';
-import Button from "ui/@buttons/Button/Button";
-import PlusIcon from "ui/SVG/PlusIcon";
 
 interface ReviewsProps {
   className?: string;
@@ -42,7 +42,7 @@ const Reviews1: React.FC<ReviewsProps> = ({ className }) => {
   const sameProfile = getMemberId() === memberid;
   const fetchData = () => {
     setLoading(true);
-    getReview(getMemberId())
+    getReview(memberid!)
       .unwrap()
       .then((res) => {
         console.log(res.data);
@@ -59,13 +59,20 @@ const Reviews1: React.FC<ReviewsProps> = ({ className }) => {
 
   useEffect(() => {
     fetchData();
-  }, []);
+  }, [memberid]);
 
   return (
     <Block className={clsx(styles.root, className)}>
       {data.length > 0 && (
         <Block.Header className={styles.header}>
           <Block.Title>Reviews</Block.Title>
+          {data.length > 0 && !sameProfile && (
+            <div style={{ marginLeft: '54%' }}>
+              <Button onClick={reviewAdd.open}>
+                <PlusIcon /> Post
+              </Button>
+            </div>
+          )}
           <Block.Link onClick={reviewPopupState.open} />
         </Block.Header>
       )}
@@ -73,13 +80,13 @@ const Reviews1: React.FC<ReviewsProps> = ({ className }) => {
         <Skeleton loading={loading} skeleton={<ReviewsSkeleton />}>
           {data.length > 0 ? (
             <div className={styles.main}>
-              {!sameProfile && (
-                <div style={{ marginLeft: '38%' }}>
+              {/* {!sameProfile && (
+                <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
                   <Button onClick={reviewAdd.open}>
                     <PlusIcon /> Post
                   </Button>
                 </div>
-              )}
+              )} */}
               <h4 className={styles.suptitle}>Overall rating</h4>
               <div className={styles.info}>
                 <span className={styles.infoAverage}>
@@ -92,9 +99,25 @@ const Reviews1: React.FC<ReviewsProps> = ({ className }) => {
                 <span className={styles.infoVotes}>{data?.length} Votes</span>
               </div>
               <ul className={styles.list}>{data?.slice(0, 2).map(ReviewsItem)}</ul>
+              {data.length > 2 && (
+                <p
+                  style={{
+                    color: '#fdc087',
+                    marginTop: '10px',
+                    textAlign: 'right',
+                    marginRight: '20px',
+                    font: '400 14px/1.25 "Lato", sans-serif',
+                  }}
+                >
+                  +{data.length - 2} more
+                </p>
+              )}
             </div>
           ) : (
-            <div className={styles.reviewsPreview}>
+            <div
+              className={styles.reviewsPreview}
+              style={{ display: 'flex', justifyContent: 'flex-end', margin: '0' }}
+            >
               <h2 className={styles.reviewsPreviewTitle}>Reviews</h2>
               {!sameProfile && (
                 <button className={styles.reviewsPreviewBtn} onClick={reviewAdd.open}>

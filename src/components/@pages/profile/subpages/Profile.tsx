@@ -21,14 +21,14 @@ const Profile: React.FC<IProps> = ({ userData }) => {
         <SocialPortfolio social={userData?.data?.socials} />
         <Skills skills={userData?.data?.member.skills} />
         <UpcomingEvents />
+        <FavoriteDao />
         {/* <SavedJobs /> */}
         {/* <Bounty /> */}
       </div>
       <div className={styles.tableRight}>
         <EarnedBadges />
-        <Reviews className={styles.profileReviews} />
         <ActiveProjects />
-        <FavoriteDao />
+        <Reviews />
       </div>
     </div>
   );

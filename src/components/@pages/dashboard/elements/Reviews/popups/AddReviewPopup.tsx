@@ -41,7 +41,7 @@ interface AddReviewProps {
 const AddReview: React.FC<AddReviewProps> = ({ onClose, onClose1, fetchData, user }) => {
   const [addReview] = useAddReviewsMutation();
   const [addUserReview] = useAddUserReviewsMutation();
-  const { daoid } = useParams();
+  const { daoid, memberid } = useParams();
   const activeDAO = useTypedSelector(selectActiveDao);
   const [stars, setStars] = useState(0);
   const [link, setLink, _, clearlink] = useInput<HTMLTextAreaElement>('');
@@ -113,9 +113,9 @@ const AddReview: React.FC<AddReviewProps> = ({ onClose, onClose1, fetchData, use
     user &&
       addUserReview({
         review: {
-          member_id: daoid!,
+          reviewer_id: memberid!,
           content: computedForm.linkValue,
-          reviewer_id: getMemberId(),
+          member_id: getMemberId(),
           rating: computedForm.starsValue,
         },
       })

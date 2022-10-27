@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import ActivityPopup from '../../popups/Activity/ActivityPopup';
 import axios from 'axios';
+import clsx from 'clsx';
 import { useLazyGetActivityQuery } from 'store/services/Dashboard/dashboard';
 import usePopup from 'hooks/usePopup';
 import useRequest from 'hooks/useRequest';
+import styles from 'components/@pages/dashboard/styles/Reviews.module.scss';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
@@ -61,7 +63,7 @@ const Activity: React.FC = (props = {}) => {
         });
         const projects = Object.values(uniq).map((item: any) => item);
         setProject(projects);
-        setData(data);
+        setData([]);
       })
       .catch(() => {
         setData([]);
@@ -75,14 +77,44 @@ const Activity: React.FC = (props = {}) => {
         <Block.Link onClick={open} />
       </Block.Header>
       <Block.Scrollable>
-        <Skeleton
-          className="activity__list"
-          component="ul"
-          loading={isLoading}
-          skeleton={<ActivitySkeleton />}
-        >
-          {data.map(RecentActivityItem)}
-        </Skeleton>
+        {data.length > 0 ? (
+          <Skeleton
+            className="activity__list"
+            component="ul"
+            loading={isLoading}
+            skeleton={<ActivitySkeleton />}
+          >
+            {data?.map(RecentActivityItem)}
+          </Skeleton>
+        ) : (
+          <Block className={clsx(styles.root)}>
+            <Block.Header>
+              {/* <button className="dashboard-skills__edit" onClick={popup.open}>
+          <PenIcon />
+        </button> */}
+            </Block.Header>
+            <Block.Scrollable>
+              <Skeleton loading={false} skeleton={<ActivitySkeleton />}>
+                <header>
+                  <div
+                    className={styles.reviewsPreview}
+                    style={{ marginTop: '0px', minHeight: '100px' }}
+                  >
+                    {
+                      <div style={{ color: '#fdc087', marginTop: '20px' }}>
+                        No Activity yet
+                      </div>
+                    }
+                    {/* <CalendarIcon style={{ height: '200px' }} /> */}
+                  </div>
+                </header>
+              </Skeleton>
+            </Block.Scrollable>
+            {/* <PopupBox active={popup.active} onClose={popup.close}>
+        <SkillsAdd onClose={popup.close} changeSkills={setSkillsData} />
+      </PopupBox> */}
+          </Block>
+        )}
       </Block.Scrollable>
       <PopupBox active={active} onClose={close}>
         <ActivityPopup projectsData={projects} />

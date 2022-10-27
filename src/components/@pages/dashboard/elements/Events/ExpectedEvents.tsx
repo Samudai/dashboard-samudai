@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import ReviewsSkeleton from '../Reviews/ReviewsSkeleton';
+import clsx from 'clsx';
 import {
   selectActiveDao,
   selectEventPopUp,
@@ -11,10 +13,12 @@ import { DiscordEvent } from 'store/services/Dashboard/model';
 import usePopup from 'hooks/usePopup';
 import useRequest from 'hooks/useRequest';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import styles from 'components/@pages/dashboard/styles/Reviews.module.scss';
 import EventPopup from 'components/@popups/EventPopup/EventPopup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
+import CalendarIcon from 'ui/SVG/CalendarIcon';
 import { gcalDataArrange, gcalGetEvents } from 'utils/calendar/googleCal';
 import ExpectedEventsItem from './ExpectedEventsItem';
 import ExpectedEventsSkeleton from './ExpectedEventsSkeleton';
@@ -34,7 +38,6 @@ const ExpectedEvents: React.FC = () => {
     const response = await getDiscordEvents(guildId!).unwrap();
     setData(response?.data || []);
   });
-
   const [fetchGData, loading1] = useRequest(async function () {
     const data = await gcalGetEvents(
       daoid!,
@@ -53,7 +56,7 @@ const ExpectedEvents: React.FC = () => {
     fetchGData();
   }, [daoid]);
 
-  return (
+  return data.length > 0 ? (
     <Block media={media} className="expected-events">
       <Block.Header className="expected-events__header">
         <Block.Title>Upcoming Events</Block.Title>
@@ -81,6 +84,37 @@ const ExpectedEvents: React.FC = () => {
           />
         </PopupBox>
       </Block.Scrollable>
+    </Block>
+  ) : (
+    <Block className={clsx(styles.root)}>
+      <Block.Header>
+        {/* <button className="dashboard-skills__edit" onClick={popup.open}>
+          <PenIcon />
+        </button> */}
+      </Block.Header>
+      <Block.Scrollable>
+        <Skeleton loading={false} skeleton={<ReviewsSkeleton />}>
+          <header>
+            <div className={styles.reviewsPreview} style={{ marginTop: '0px' }}>
+              <h2
+                className={styles.reviewsPreviewTitle}
+                style={{ font: '600 24px/1.125 "Lato", sans-serif' }}
+              >
+                Upcoming Events
+              </h2>
+              {
+                <div style={{ color: '#fdc087', marginTop: '100px' }}>
+                  No Events to display
+                </div>
+              }
+              <CalendarIcon style={{ height: '200px' }} />
+            </div>
+          </header>
+        </Skeleton>
+      </Block.Scrollable>
+      {/* <PopupBox active={popup.active} onClose={popup.close}>
+        <SkillsAdd onClose={popup.close} changeSkills={setSkillsData} />
+      </PopupBox> */}
     </Block>
   );
 };
