@@ -7,6 +7,7 @@ import { FormEnums } from '@samudai_xyz/gateway-consumer-types';
 import { selectActiveDao } from 'store/features/common/slice';
 import {
   useCreateResponseMutation,
+  useLazyResponsesByFormIDQuery,
   useUpdateFormMutation,
 } from 'store/services/Dashboard/dashboard';
 import { useTypedSelector } from 'hooks/useStore';
@@ -19,7 +20,7 @@ import styles from './styles/CreateForm.module.scss';
 
 interface ViewFormProps {
   onClose?: () => void;
-  retreivedData: any; //GetFormDataItemType[];
+  retreivedData?: any; //GetFormDataItemType[];
   form_id: string;
   isResponse?: boolean;
   account?: string;
@@ -36,14 +37,23 @@ const ViewForm: React.FC<ViewFormProps> = ({
 }) => {
   const navigate = useNavigate();
   const [data, setData] = useState<any[]>([]);
-
+  const [getResponse] = useLazyResponsesByFormIDQuery();
   useEffect(() => {
-    console.log(retreivedData);
+    const fun = async () => {
+      try {
+        const res = await getResponse(form_id).unwrap();
+        setData(res?.data?.response || []);
+      } catch (err) {
+        console.error(err);
+      }
+    };
     if ((retreivedData || []).length) {
       setData(retreivedData);
+    } else {
+      fun();
     }
     console.log('retreivedData', retreivedData);
-  }, []);
+  }, [form_id]);
 
   const [updateForm] = useUpdateFormMutation();
   const [createResponse] = useCreateResponseMutation();

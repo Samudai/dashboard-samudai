@@ -22,6 +22,7 @@ interface ProjectCardProps {
   department?: boolean;
   project: ProjectResponse;
   visibility?: ProjectEnums.Visibility;
+  isPin?: boolean;
 }
 
 const ProjectCard: React.FC<ProjectCardProps> = ({
@@ -31,6 +32,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   component: Component = 'div',
   department,
   visibility = ProjectVisibilty.PUBLIC,
+  isPin,
 }) => {
   // const contributors = ProjectHelper.getContributorsAll(project);
   // const comments = ProjectHelper.getCommentsAll(project);
@@ -45,7 +47,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   const navigate = useNavigate();
   const dispatch = useTypedDispatch();
 
-  console.log('count', project)
+  console.log('count', project);
   return (
     <Component
       className={clsx(
@@ -81,11 +83,15 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                 </div>
                 {/* <div>Department: {project.department}</div> */}
                 <button className={styles.btn}>
-                  <PenIcon
-                    onClick={() => {
-                      dispatch(changeShowSettings({ showSettings: true }));
-                    }}
-                  />
+                  {!isPin ? (
+                    <PenIcon
+                      onClick={() => {
+                        dispatch(changeShowSettings({ showSettings: true }));
+                      }}
+                    />
+                  ) : (
+                    <div></div>
+                  )}
                 </button>
               </div>
             )}

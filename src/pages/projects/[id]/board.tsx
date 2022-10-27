@@ -11,6 +11,7 @@ import {
   selectShowSettings,
 } from 'store/features/common/slice';
 import { selectPopups, taskAddToggle } from 'store/features/popup/slice';
+import { useGetTaskForFormQuery } from 'store/services/projects/tasks';
 import {
   useGetProjectByIdQuery,
   useGetTasksByProjectIdQuery,
@@ -48,7 +49,7 @@ const ProjectsBoard = () => {
     data: projectData,
     isSuccess: projectSuccess,
     isFetching: loader1,
-    isLoading
+    isLoading,
   } = useGetProjectByIdQuery(id!);
   const {
     data: taskData,
@@ -56,18 +57,26 @@ const ProjectsBoard = () => {
     isError: taskError,
     isFetching: loader2,
   } = useGetTasksByProjectIdQuery(id!);
+  const {
+    data: taskForFormData,
+    isSuccess: taskForFormSuccess,
+    isError: taskForFormError,
+    isFetching: loader3,
+  } = useGetTaskForFormQuery(id!);
   const activeDAO = useTypedSelector(selectActiveDao);
   const showSettings = useTypedSelector(selectShowSettings);
   const { taskAdd } = useTypedSelector(selectPopups);
   const dispatch = useTypedDispatch();
 
   useEffect(() => {
-    if (!!activeDAO && projectSuccess && (taskSuccess || taskError)) {
+    if (!!activeDAO && projectSuccess && (taskSuccess || taskForFormSuccess)) {
       console.log(projectData, taskData);
       dispatch(changeProjectid({ projectid: projectData.data?.project?.project_id! }));
       const val = { ...projectData?.data?.project };
-      val.tasks = taskData?.data || [];
-      console.log(projectData, taskData);
+      val.tasks =
+        projectData.data.project.project_type !== ProjectEnums.ProjectType.INVESTMENT
+          ? taskData?.data || []
+          : taskForFormData?.data || [];
       setProject(val);
       if (showSettings) {
         settingsPopup.open();
@@ -148,7 +157,7 @@ const ProjectsBoard = () => {
                 </>
               )}
             </div>
-            <div className={clsx(styles.body, "orange-scrollbar")}>
+            <div className={clsx(styles.body, 'orange-scrollbar')}>
               {project && (
                 <Board project={project} newTask={newTask} setNewTask={setNewTask} />
               )}

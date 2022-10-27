@@ -34,7 +34,7 @@ const ConnectWalletComp: React.FC = () => {
     window.location.href.replace(window.location.origin, '')
   );
 
-  const routesFun = () => {
+  const routesFun = async () => {
     const path = loadUrl!.split('/');
     if (!!path[1] && checkIfValidUUID(path[1])) {
       if (!!path[2] && path[2] === 'profile') {
@@ -48,6 +48,21 @@ const ConnectWalletComp: React.FC = () => {
         else newPath = path.slice(0, 3).join('/');
         navigate(`${newPath}`);
       }
+    } else if (path[1] === 'invite' && !!getMemberId()) {
+      //http://localhost:3000/invite/project/b066a76ee
+
+      const { data } = await axios.get(
+        `${process.env.REACT_APP_API_URL}/app/project/invite/${
+          path[path.length - 1] || path[path.length - 2]
+        }/${getMemberId()}`,
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem('jwt')}`,
+          },
+        }
+      );
+      if (data)
+        navigate(`/${data?.data?.link_id}/projects/${data?.data?.project_id}/board`);
     } else {
       navigate('/dashboard/1');
     }

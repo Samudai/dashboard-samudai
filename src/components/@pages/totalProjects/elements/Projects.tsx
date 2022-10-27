@@ -121,6 +121,7 @@ const Projects: React.FC<ProjectsProps> = ({ projects, fetch1 }) => {
                 variant={variant}
                 project={project}
                 key={id}
+                isPin
               />
             ))}
         </ul>

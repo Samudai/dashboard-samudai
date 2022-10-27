@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { DragDropContext, DropResult, Droppable } from 'react-beautiful-dnd';
+import ScrollContainer from 'react-indiana-drag-scroll';
 import { useParams, useSearchParams } from 'react-router-dom';
 import {
   ActivityEnums,
   NotificationsEnums,
+  ProjectEnums,
   ProjectResponse,
 } from '@samudai_xyz/gateway-consumer-types';
 import { selectPopups, taskAddToggle } from 'store/features/popup/slice';
@@ -16,6 +18,7 @@ import {
 import store from 'store/store';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import ViewForm from 'components/@popups/CreateForm/ViewForm';
 import TaskAdd from 'components/@popups/TaskAdd/TaskAdd';
 import TaskAddColumn from 'components/@popups/TaskAdd/TaskAddColumn';
 import TaskDetails from 'components/@popups/TaskDetails/TaskDetails';
@@ -57,15 +60,6 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
       taskAddPopUp.close();
     }
   }, [newTask]);
-
-  // useEffect(() => {
-  //   if (project.tasks?.length === 0) {
-  //     fetchTasks(project.project_id).then((res) => {
-  //       setProject({ ...project, tasks: res.data?.data || [] });
-  //     });
-  //   }
-  //   console.log('project:', project);
-  // }, [project.project_id]);
 
   const handleDragEnd = (dropResult: DropResult) => {
     const oldIndex = dropResult.source.droppableId;
@@ -287,61 +281,72 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
   return (
     <React.Fragment>
       <DragDropContext onDragEnd={handleDragEnd}>
-        <div className={styles.root}>
-          <div className={styles.container}>
-            <div className={styles.workspace}>
-              {tasks.map((col) => (
-                <Droppable droppableId={col.name} key={col.name}>
-                  {(provided) => (
-                    <div
-                      {...provided.droppableProps}
-                      ref={provided.innerRef}
-                      className={styles.col}
-                    >
-                      <header className={styles.head}>
-                        <h4 className={styles.headTitle}>{col.name}</h4>
-                        <button
-                          className={styles.headBtn}
-                          onClick={() => {
-                            console.log(col);
-                            setSelectedColumn(col);
-                            taskAddPopUp.open();
-                          }}
-                        >
-                          {/* <span style={{ color: 'white' }}>{col.items?.length}</span> */}
-                          <PlusIcon />
-                        </button>
-                      </header>
-                      <div className={styles.cards}>
-                        {col.items.map((item, idx) => (
-                          <BoardCard
-                            className={styles.item}
-                            item={item}
-                            index={idx}
-                            key={item.task_id}
-                            onClick={handleClickDetails}
-                          />
-                        ))}
-                        {provided.placeholder}
+        <ScrollContainer hideScrollbars={false} className="orange-scrollbar">
+          <div className={styles.root}>
+            <div className={styles.container}>
+              <div className={styles.workspace}>
+                {tasks.map((col) => (
+                  <Droppable droppableId={col.name} key={col.name}>
+                    {(provided) => (
+                      <div
+                        {...provided.droppableProps}
+                        ref={provided.innerRef}
+                        className={styles.col}
+                      >
+                        <header className={styles.head}>
+                          <h4 className={styles.headTitle}>{col.name}</h4>
+                          <button
+                            className={styles.headBtn}
+                            onClick={() => {
+                              console.log(col);
+                              setSelectedColumn(col);
+                              taskAddPopUp.open();
+                            }}
+                          >
+                            {/* <span style={{ color: 'white' }}>{col.items?.length}</span> */}
+                            <PlusIcon />
+                          </button>
+                        </header>
+                        <div className={styles.cards}>
+                          {col.items.map((item, idx) => (
+                            <BoardCard
+                              className={styles.item}
+                              item={item}
+                              index={idx}
+                              key={item.task_id}
+                              onClick={handleClickDetails}
+                            />
+                          ))}
+                          {provided.placeholder}
+                        </div>
                       </div>
-                    </div>
-                  )}
-                </Droppable>
-              ))}
+                    )}
+                  </Droppable>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
+        </ScrollContainer>
       </DragDropContext>
       <PopupBox
         active={taskDetails.active}
         onClose={taskDetails.close}
         className={styles.taskDetails}
       >
-        <TaskDetails
-          project={project}
-          task={project?.tasks?.find((task) => task.task_id === detailsId)}
-          status={KanbanHelper.getListItems(project)}
-        />
+        {project.project_type !== ProjectEnums.ProjectType.INVESTMENT ? (
+          <TaskDetails
+            project={project}
+            task={project?.tasks?.find((task) => task.task_id === detailsId)}
+            status={KanbanHelper.getListItems(project)}
+          />
+        ) : (
+          <ViewForm
+            onClose={taskDetails.close}
+            form_id={
+              project?.tasks?.find((task) => task.task_id === detailsId)?.response_id!
+            }
+          />
+        )}
       </PopupBox>
       <PopupBox
         active={taskAddPopUp.active}

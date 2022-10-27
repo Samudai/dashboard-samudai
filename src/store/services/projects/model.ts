@@ -187,6 +187,7 @@ export interface getAccessResponse {
     roles: string[];
     created_at: string;
     updated_at: string;
+    invite_link: string;
   }[];
   error?: string;
 }

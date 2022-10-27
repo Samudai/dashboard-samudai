@@ -104,6 +104,7 @@ const Routing = () => {
       <Route path="/gcaldao" element={<GCalDao />} />
       <Route path="/:formid/form" element={<PipelineFormPage />} />
       <Route path="/check" element={<CheckFile />} />
+      <Route path="/invite/project/:inviteid" element={<CheckFile />} />
       <Route element={<ProtectedRoutes />}>
         {filteredRoutes.map((route) => (
           <Route

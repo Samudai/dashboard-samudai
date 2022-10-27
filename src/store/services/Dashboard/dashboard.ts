@@ -1,5 +1,9 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { Activity, FormResponse } from '@samudai_xyz/gateway-consumer-types';
+import {
+  Activity,
+  FormResponse,
+  MemberReviewResponse,
+} from '@samudai_xyz/gateway-consumer-types';
 import store from 'store/store';
 import {
   DiscordEventsRes,
@@ -77,7 +81,7 @@ export const dashboardApi = createApi({
       }),
       invalidatesTags: ['tweets'],
     }),
-    getUserReview: builder.query<any, string>({
+    getUserReview: builder.query<{ data?: { reviews: MemberReviewResponse[] } }, string>({
       query: (memberId) => `/api/member/review/get/${memberId}`,
       providesTags: ['userReview'],
     }),
@@ -110,12 +114,13 @@ export const dashboardApi = createApi({
     getForm: builder.query<getFormRes, string>({
       query: (daoId) => `/api/form/deal/get/dao/${daoId}`,
     }),
+    responsesByFormID: builder.query<any, string>({
+      query: (formId) => `/api/form/deal/response/getbyform/${formId}`,
+    }),
     getFormbyFormId: builder.query<getFormRes, string>({
       query: (formId) => `/api/form/deal/get/${formId}`,
     }),
-    responsesByFormID: builder.query<FormResponse, string>({
-      query: (formId) => `/api/form/deal/response/getbyform/${formId}`,
-    }),
+
     responsesByDaoID: builder.query<any, string>({
       query: (daoid) => `/api/form/deal/response/getbydao/${daoid}`,
     }),
