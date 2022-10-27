@@ -18,7 +18,6 @@ import { gcalDataArrange } from 'utils/calendar/googleCal';
 import { IEvent } from 'utils/types/Event';
 import './EventPopup.scss';
 
-
 export interface PopupShowProps {
   onClose: () => void;
   dData?: any[];
@@ -33,6 +32,7 @@ const EventPopup: React.FC<PopupShowProps> = ({ onClose, dData, gData, contribut
   const [events, setEvents] = useState<any[]>([]);
   const [googleData, setGoogleData] = useState<any[]>([]);
   const [finalEvents, setFinalEvents] = useState<any>([]);
+  const [temp, setTemp] = useState<boolean>(true);
   // console.log('calendar gdata', gData);
   // console.log('calendar ddata', dData);
 
@@ -68,7 +68,7 @@ const EventPopup: React.FC<PopupShowProps> = ({ onClose, dData, gData, contribut
   useEffect(() => {
     fetchEvents();
     setGdata();
-  }, [dData, gData]);
+  }, [dData, gData, temp]);
 
   useEffect(() => {
     // const collatedEvents = [...events];
@@ -129,6 +129,8 @@ const EventPopup: React.FC<PopupShowProps> = ({ onClose, dData, gData, contribut
         active={eventCreate.active}
         onClose={eventCreate.close}
         setGdata={setGdata}
+        googleData={googleData}
+        setGoogleData={setGoogleData}
         contributor
       />
     </Popup>

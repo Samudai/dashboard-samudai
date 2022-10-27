@@ -11,6 +11,7 @@ import {
   changeRoles,
   changeTokenGating,
   selectActiveDao,
+  selectActiveDaoName,
   selectUrl,
 } from 'store/features/common/slice';
 import { daoApi, useLazyGetDaoQuery } from 'store/services/Dao/dao';
@@ -37,6 +38,7 @@ const SidebarDao: React.FC = () => {
     guildId: '',
   });
   const currentDao = useTypedSelector(selectActiveDao);
+  const activeDaoName = useTypedSelector(selectActiveDaoName);
   const localData = localStorage.getItem('signUp');
   const parsedData = !!localData && JSON.parse(localData);
   const member_id = !!parsedData && parsedData.member_id;
@@ -101,7 +103,7 @@ const SidebarDao: React.FC = () => {
             guildId: activeDAO.guildId,
           })
         );
-        setInitial(getInitial(activeDAO.name));
+        setInitial(getInitial(activeDaoName));
         dispatch(changeTokenGating({ token_gating: response?.data?.[0].token_gating! }));
         setDAOList(dao! || []);
         setActiveDAO(dao?.find((val) => val.id === daoid) || dao![0] || ({} as DAOType));
@@ -163,7 +165,7 @@ const SidebarDao: React.FC = () => {
       });
 
     dispatch(changeTokenGating({ token_gating: activeDAO.token_gating }));
-    setInitial(getInitial(activeDAO.name));
+    setInitial(getInitial(activeDaoName));
 
     if (!!activeDAO.id) routesFun(true);
   }, [activeDAO.id, activeDAO]);
@@ -211,12 +213,12 @@ const SidebarDao: React.FC = () => {
           {!!activeDAO.profilePicture ? (
             <img src={activeDAO.profilePicture} alt="" />
           ) : (
-            initial
-            // getInitial(activeDAO.name)
+            // initial
+            getInitial(activeDaoName)
           )}
         </div>
 
-        <p className="sidebar-dao__btn-name">{activeDAO.name}</p>
+        <p className="sidebar-dao__btn-name">{activeDaoName}</p>
         <div className="sidebar-dao__btn-arrow">
           <ArrowLeftIcon />
         </div>

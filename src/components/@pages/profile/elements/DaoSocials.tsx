@@ -1,5 +1,11 @@
+import { useState } from 'react';
+import usePopup from 'hooks/usePopup';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Block from 'components/Block/Block';
-import Socials from 'components/Socials/Socials';
+import Socials from 'components/Socials/DAOSocials';
+import PenIcon from 'ui/SVG/PenIcon';
+import { ISkill } from 'utils/types/User';
+import DaoSocialsPopup from './DaoSocialsPopup';
 import '../styles/DaoSocials.scss';
 
 interface IProps {
@@ -8,17 +14,75 @@ interface IProps {
     url: string;
   }[];
 }
+
+interface FormDataType {
+  name: string;
+  username: string;
+  links: FormDataLinksType;
+  skills: ISkill[];
+  avatar: File | null;
+  NFT: string | null;
+}
+
+interface FormDataLinksType {
+  twitter: string;
+  discord: string;
+  dribbble: string;
+  mirror: string;
+  behance: string;
+}
+
 const SocialPortfolio: React.FC<IProps> = ({ social }) => {
+  const popup = usePopup();
+
+  const [formData, setFormData] = useState<FormDataType>({
+    NFT: null,
+    name: '',
+    username: '',
+    skills: [],
+    avatar: null,
+    links: {
+      discord: '',
+      twitter: '',
+      behance: '',
+      dribbble: '',
+      mirror: '',
+    },
+  });
+
+  const handleLinks = (name: keyof FormDataLinksType) => {
+    return (e: React.ChangeEvent<HTMLInputElement>) => {
+      setFormData({ ...formData, links: { ...formData.links, [name]: e.target.value } });
+    };
+  };
+
   return (
     <Block className="social-portfolio">
       <div style={{ marginTop: '0' }}>
         <Block.Scrollable className="social-portfolio__content">
-          <div style={{ marginBottom: '30px' }}>
+          <div
+            style={{
+              marginBottom: '30px',
+              display: 'flex',
+              justifyContent: 'space-between',
+            }}
+          >
             <Block.Title>Socials</Block.Title>
+            <button className="dashboard-skills__edit" onClick={popup.open}>
+              <Block.Link />
+              {/* <PenIcon /> */}
+            </button>
           </div>
           <Socials social={social} />
         </Block.Scrollable>
       </div>
+      <PopupBox active={popup.active} onClose={popup.close}>
+        <DaoSocialsPopup
+          links={formData.links}
+          onChange={handleLinks}
+          onClose={popup.close}
+        />
+      </PopupBox>
     </Block>
   );
 };

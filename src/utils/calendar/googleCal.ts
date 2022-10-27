@@ -93,7 +93,6 @@ export const gcalDataArrange = (data: any) => {
   const output: { meetings: any; date: string }[] = [];
   data?.items?.forEach((val: any) => {
     if (val.start.dateTime.slice(0, 10) in obj) {
-      console.log('calendar::', val.summary === 'Zoom' ? val : '');
       // console.log('calendar', val);
       output.forEach((item) => {
         if (item.date === val.start.dateTime.slice(0, 10)) {
