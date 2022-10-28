@@ -56,7 +56,6 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   const dispatch = useTypedDispatch();
 
   const handlePinned = async (e: any) => {
-    debugger;
     e.stopPropagation();
     setBookmark(!bookmark);
     try {
@@ -68,7 +67,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
       }).unwrap();
     } catch (err: any) {
       setBookmark(bookmark);
-      toast('Failure', 5000, 'error', err?.data?.message);
+      toast('Failure', 5000, 'error', err?.data?.message)();
     }
   };
   return (

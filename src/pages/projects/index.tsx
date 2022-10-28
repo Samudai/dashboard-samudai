@@ -85,12 +85,7 @@ const TotalProjects = () => {
           <Loader />
         ) : (
           <div className={clsx('container', styles.container)}>
-            <RouteHeader
-              title={
-                projects1.filter((val) => val.access !== 'hidden').length +
-                ' Total Projects'
-              }
-            >
+            <RouteHeader title={projects1.length + ' Total Projects'}>
               <div className={styles.rate}>
                 <p className={styles.rateName}>On time completed rate</p>
                 <p className={styles.rateValue}>90%</p>

@@ -1,5 +1,6 @@
 import { Key } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { MembersEnums } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { useUpdateConnectionMutation } from 'store/services/userProfile/userProfile';
 import styles from 'components/@pages/discovery/styles/DiscoveryCard.module.scss';
@@ -11,6 +12,7 @@ import UserInfo from 'ui/UserInfo/ConnectionUserInfo';
 import UserSkill from 'ui/UserSkill/UserSkill';
 import { toast } from 'utils/toast';
 import { IConnection } from 'utils/types/Connections';
+import { getMemberId } from 'utils/utils';
 import styles1 from 'styles/pages/connections.module.scss';
 
 interface DiscoverySelectProps {
@@ -30,9 +32,11 @@ const ConnectionItem: React.FC<DiscoverySelectProps> = ({
     console.log(data);
     const res = await updateConnection({
       id: data.id,
-      sender_id: data.sender_id,
-      receiver_id: data.receiver_id,
-      status: status ? 'accept' : 'reject',
+      sender_id: data.member_id,
+      receiver_id: getMemberId(),
+      status: status
+        ? MembersEnums.InviteStatus.ACCEPTED
+        : MembersEnums.InviteStatus.DECLINED,
     }).unwrap();
   };
   const handleMessage = (e: any) => {

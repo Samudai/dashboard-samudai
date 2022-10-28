@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import * as Socials from 'UI/SVG/socials';
@@ -34,22 +34,16 @@ type OrderType = {
 
 const order: OrderType[] = [
   {
+    id: 5,
+    value: '',
+    name: 'discord',
+    icon: <Socials.DiscordDAOSocials />,
+  },
+  {
     id: 1,
     value: '',
     name: 'twitter',
     icon: <Socials.Twitter />,
-  },
-  {
-    id: 2,
-    value: '',
-    name: 'behance',
-    icon: <Socials.Behance />,
-  },
-  {
-    id: 3,
-    value: '',
-    name: 'dribble',
-    icon: <Socials.Dribbble />,
   },
   {
     id: 4,
@@ -58,21 +52,26 @@ const order: OrderType[] = [
     icon: <Socials.Mirror />,
   },
   {
-    id: 5,
+    id: 3,
     value: '',
-    name: 'discord',
-    icon: <Socials.DiscordDAOSocials />,
+    name: 'website',
+    icon: <Socials.Dribbble />,
   },
 ];
 
-const DaoSocialsPopup: React.FC<PorfolioLinksProps> = ({ links, onChange }) => {
+const DaoSocialsPopup: React.FC<PorfolioLinksProps> = ({ links, onChange, onClose }) => {
   const [socials, setSocials] = useState(order);
   const { daoid } = useParams();
+
   const access: boolean =
     useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
 
+  useEffect(() => {
+    setSocials(order.map((item) => ({ ...item, value: links[item.name] })));
+  }, []);
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>, id: number) => {
-    const newSocials = socials.map((item) => {
+    const newSocials = socials?.map((item: any) => {
       if (item.id === id) {
         return {
           ...item,
@@ -87,7 +86,7 @@ const DaoSocialsPopup: React.FC<PorfolioLinksProps> = ({ links, onChange }) => {
   const handleSave = async () => {
     try {
       const payload = {
-        daoSocial: socials.map((item) => {
+        daoSocial: socials?.map((item: any) => {
           return {
             type: item.name,
             url: item.value,
@@ -96,6 +95,7 @@ const DaoSocialsPopup: React.FC<PorfolioLinksProps> = ({ links, onChange }) => {
         }),
       };
       const res = await updateSocial(payload).unwrap();
+      onClose?.();
     } catch (err: any) {
       toast('Failure', 5000, 'Save Failed', '');
     }
@@ -120,7 +120,7 @@ const DaoSocialsPopup: React.FC<PorfolioLinksProps> = ({ links, onChange }) => {
         )}
       </div>
       <ul className={styles.list}>
-        {socials.map((item: any) => (
+        {socials?.map((item: any) => (
           <li className={styles.listItem} key={item.name}>
             <div className={styles.icon}>{item?.icon || ''}</div>
             <Input

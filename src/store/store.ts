@@ -20,6 +20,7 @@ import { discoveryApi } from 'store/services/Discovery/Discovery';
 import { discussionApi } from 'store/services/Discussion/discussion';
 import { loginApi } from 'store/services/Login/login';
 import { notificationsApi } from 'store/services/Notifications/Notifications';
+import { searchApi } from 'store/services/Search/Search';
 import { settingsApi } from 'store/services/Settings/settings';
 import { projectApi } from 'store/services/projects/totalProjects';
 
@@ -49,6 +50,7 @@ const store = configureStore({
     [tasksApi.reducerPath]: tasksApi.reducer,
     [notificationsApi.reducerPath]: notificationsApi.reducer,
     [discoveryApi.reducerPath]: discoveryApi.reducer,
+    [searchApi.reducerPath]: searchApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat([
@@ -66,6 +68,7 @@ const store = configureStore({
       tasksApi.middleware,
       notificationsApi.middleware,
       discoveryApi.middleware,
+      searchApi.middleware,
     ]),
   devTools: process.env.NODE_ENV !== 'production',
 });

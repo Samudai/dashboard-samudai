@@ -12,44 +12,41 @@ import './DAOSocials.scss';
 
 interface SocialsProps {
   className?: string;
-  social?: {
-    type: string;
-    url: string;
-  }[];
+  social?: any;
 }
 
 const Socials: React.FC<SocialsProps> = ({ className, social }) => {
   // const user = useTypedSelector(selectUserData);
   const [updateSocial] = useUpdateDaoSocialsMutation();
-  const [socials, setSocials] = useState<any>({});
+  const [socials, setSocials] = useState<any>(social);
 
-  useEffect(() => {
-    const user: any = {};
-    social?.forEach((val) => {
-      user[val.type] = val.url;
-    });
-    setSocials(user);
-  }, []);
+  // useEffect(() => {
+  //   const user: any = {};
+  //   social?.forEach((val) => {
+  //     user[val.type] = val.url;
+  //   });
+  //   setSocials(user);
+  // }, []);
 
   return (
     <div className={clsx('socials', className)}>
       <ul className="socials__list">
         <SocialsItem
           className="icon-discord"
-          href={socials?.discord}
+          href={social?.discord}
           icon={<SocialIcons.Discord />}
         />
         <SocialsItem
           className="icon-dribbble"
-          href={socials?.twitter}
+          href={social?.twitter}
           icon={<SocialIcons.Twitter />}
         />
         <SocialsItem
           className="icon-discord"
-          href={socials?.mirror}
+          href={social?.mirror}
           icon={<SocialIcons.Mirror />}
         />
-        <SocialsItem className="icon-dribbble" href={socials?.website} icon={<></>} />
+        <SocialsItem className="icon-dribbble" href={social?.website} icon={<></>} />
       </ul>
     </div>
   );
