@@ -32,13 +32,13 @@ export interface FormDataLinksType {
 
 export type FormDataLinkFilledType = {
   [T in keyof FormDataLinksType]?: boolean;
-}
+};
 
 interface FormDataType {
   name: string;
   username: string;
   links: FormDataLinksType;
-  skills: ISkill[];
+  skills: string[];
   avatar: File | null;
   NFT: string | null;
 }
@@ -191,14 +191,14 @@ const EditProfile: React.FC<EditProfileProps> = ({ onClose }) => {
     };
   };
 
-  const handleAddSkill = (skill: ISkill) => {
+  const handleAddSkill = (skill: string) => {
     setFormData({ ...formData, skills: [...formData.skills, skill] });
   };
 
-  const handleRemoveSkill = (skill: ISkill) => {
+  const handleRemoveSkill = (skill: string) => {
     setFormData({
       ...formData,
-      skills: formData.skills.filter((s) => s.id !== skill.id),
+      skills: formData.skills.filter((s) => s !== skill),
     });
   };
 

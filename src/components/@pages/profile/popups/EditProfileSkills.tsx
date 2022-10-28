@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Select from 'react-select';
+import { MultiValueLabel } from 'react-select/dist/declarations/src/components/MultiValue';
 import clsx from 'clsx';
 import colors from 'root/constants/colors';
 import { selectStyles } from 'root/constants/selectStyles';
@@ -12,9 +13,9 @@ import styles from '../styles/EditProfileSkills.module.scss';
 
 interface EditProfileSkillsProps {
   className?: string;
-  skills: ISkill[];
-  onAddSkill: (skill: ISkill) => void;
-  onRemoveSkill: (skill: ISkill) => void;
+  skills: string[];
+  onAddSkill: (skill: string) => void;
+  onRemoveSkill: (skill: string) => void;
 }
 
 const EditProfileSkills: React.FC<EditProfileSkillsProps> = ({
@@ -24,15 +25,15 @@ const EditProfileSkills: React.FC<EditProfileSkillsProps> = ({
   onRemoveSkill,
 }) => {
   const [inputValue, setInputvalue] = useState('');
-  const [list, setList] = useState<ISkill[]>([]);
+  const [list, setList] = useState<string[]>([]);
 
   const getSkills = useDelayedSearch((value: string) => {
     let search = value.trim().toLowerCase();
     if (search !== '') {
-      const skills = SkillHelper.getDafault().filter((skill) =>
-        skill.name.toLowerCase().includes(search)
-      );
-      setList([SkillHelper.create(search, false), ...skills]);
+      // const skills = SkillHelper.getDafault().filter((skill) =>
+      //   skill.name.toLowerCase().includes(search)
+      // );
+      setList([]);
     } else {
       setList([]);
     }
@@ -51,10 +52,13 @@ const EditProfileSkills: React.FC<EditProfileSkillsProps> = ({
         placeholder="Input skill"
         inputValue={inputValue}
         onInputChange={handleChange}
-        options={list.map((item) => ({ ...item, value: item.name }))}
-        onChange={(skill) => onAddSkill(skill as ISkill)}
-        formatOptionLabel={(data: ISkill) => (
-          <UserSkill skill={data.name} className={styles.option} />
+        options={list.map((item) => item)}
+        onChange={(skill) => {
+          console.log(skill);
+          onAddSkill(skill as string);
+        }}
+        formatOptionLabel={(data: string) => (
+          <UserSkill skill={data} className={styles.option} />
         )}
         className={styles.input}
         styles={{
@@ -69,8 +73,8 @@ const EditProfileSkills: React.FC<EditProfileSkillsProps> = ({
       <h3 className={clsx(styles.title, styles.titleSkill)}>Your skills</h3>
       <ul className={styles.skills}>
         {skills.map((skill) => (
-          <li className={styles.skillItem} key={skill.name}>
-            <UserSkill skill={skill.name} onRemove={() => onRemoveSkill(skill)} />
+          <li className={styles.skillItem} key={skill}>
+            <UserSkill skill={skill} onRemove={() => onRemoveSkill(skill)} />
           </li>
         ))}
       </ul>

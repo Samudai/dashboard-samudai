@@ -20,7 +20,6 @@ export const discoveryApi = createApi({
       return headers;
     },
   }),
-  tagTypes: ['dao'],
   endpoints: (builder) => ({
     discoveryDao: builder.query<DiscoveryDaoResp, void>({
       query: () => `/api/discovery/dao`,

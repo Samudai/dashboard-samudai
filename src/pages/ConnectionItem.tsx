@@ -1,6 +1,7 @@
 import { Key } from 'react';
 import { useNavigate } from 'react-router-dom';
 import clsx from 'clsx';
+import { useUpdateConnectionMutation } from 'store/services/userProfile/userProfile';
 import styles from 'components/@pages/discovery/styles/DiscoveryCard.module.scss';
 import Button from 'ui/@buttons/Button/Button';
 import Select from 'ui/@form/Select/Select';
@@ -8,20 +9,41 @@ import BookIcon from 'ui/SVG/BookIcon';
 import RoundedDollarIcon from 'ui/SVG/RoundedDollarIcon';
 import UserInfo from 'ui/UserInfo/ConnectionUserInfo';
 import UserSkill from 'ui/UserSkill/UserSkill';
+import { toast } from 'utils/toast';
 import { IConnection } from 'utils/types/Connections';
 import styles1 from 'styles/pages/connections.module.scss';
 
 interface DiscoverySelectProps {
   data: any;
   handleChange?: (item: any) => void;
+  connected?: boolean;
 }
 
-const ConnectionItem: React.FC<DiscoverySelectProps> = ({ data, handleChange }) => {
+const ConnectionItem: React.FC<DiscoverySelectProps> = ({
+  data,
+  handleChange,
+  connected,
+}) => {
   const navigate = useNavigate();
+  const [updateConnection] = useUpdateConnectionMutation();
+  const handleRequest = async (status: boolean) => {
+    console.log(data);
+    const res = await updateConnection({
+      id: data.id,
+      sender_id: data.sender_id,
+      receiver_id: data.receiver_id,
+      status: status ? 'accept' : 'reject',
+    }).unwrap();
+  };
+  const handleMessage = (e: any) => {
+    e.stopPropagation();
+    toast('Success', 5000, 'Messaging feature coming soon', '')();
+  };
   return (
     <div
       className={clsx(styles.root, styles[''])}
       onClick={() => navigate(`/${data.member_id}/profile`)}
+      style={{ cursor: 'pointer' }}
     >
       <div className={styles.wrapper}>
         <div className={styles.body}>
@@ -43,12 +65,39 @@ const ConnectionItem: React.FC<DiscoverySelectProps> = ({ data, handleChange }) 
               className={styles.user}
             />
             <div className={styles1.hideButton}>
-              <Button color="green" className={styles1.controlsButton}>
-                <span>Profile</span>
-              </Button>
-              <Button className={styles1.controlsButton}>
-                <span>Message</span>
-              </Button>
+              {!connected && (
+                <>
+                  <Button
+                    color="green"
+                    className={styles1.controlsButton}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleRequest(true);
+                    }}
+                  >
+                    <span>Accept</span>
+                  </Button>
+                  <Button
+                    className={styles1.controlsButton}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleRequest(false);
+                    }}
+                  >
+                    <span>Reject</span>
+                  </Button>
+                </>
+              )}
+              {!!connected && (
+                <>
+                  <Button color="green" className={styles1.controlsButton}>
+                    <span>Profile</span>
+                  </Button>
+                  <Button className={styles1.controlsButton} onClick={handleMessage}>
+                    <span>Message</span>
+                  </Button>
+                </>
+              )}
             </div>
           </div>
           <ul className={styles.info}>
