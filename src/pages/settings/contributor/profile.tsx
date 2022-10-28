@@ -3,6 +3,7 @@ import clsx from 'clsx';
 import { changeProfilePicture } from 'store/features/common/slice';
 import {
   useLazyCheckUserNameQuery,
+  useUpdateProfilePicMutation,
   useUploadProfilePicMutation,
 } from 'store/services/Login/login';
 import { member } from 'store/services/userProfile/model';
@@ -54,7 +55,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
   const [defaultUserName, setDefaultUserName] = useState<string>('');
   const [picUrl, setPicUrl] = useState<string>('');
   const [data, setData] = useState<member>();
-  const [uploadProfilePic] = useUploadProfilePicMutation();
+  const [uploadProfilePic] = useUpdateProfilePicMutation();
   const dispatch = useTypedDispatch();
 
   const [userLinks, setUserLinks] = useState(getDefaultLinks());

@@ -70,7 +70,7 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
         : null;
     if (newItem && colNew) {
       updateColumn({
-        taskId: newItem?.task_id,
+        task_id: newItem?.task_id,
         col: colNew?.id,
         updated_by: member_id,
       })

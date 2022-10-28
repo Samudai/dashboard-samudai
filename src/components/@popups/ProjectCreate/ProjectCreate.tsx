@@ -12,6 +12,7 @@ import {
 import dayjs, { Dayjs } from 'dayjs';
 import { selectActiveDao, selectRoles } from 'store/features/common/slice';
 import { addSingleProject } from 'store/features/projects/projectSlice';
+import { useLazySearchMemberByDaoQuery } from 'store/services/Search/Search';
 import { getProjectByMemberIdQRequest } from 'store/services/projects/model';
 import { useLazyGetDepartmentByDaoIdQuery } from 'store/services/projects/totalProjects';
 import {
@@ -21,7 +22,7 @@ import {
 import store from 'store/store';
 import useInput from 'hooks/useInput';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import AddPeople from 'components/@popups/components/elements/AddPeople';
+import AddPeople from 'components/@popups/components/elements/AddPeopleDao';
 import Button from 'ui/@buttons/Button/Button';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Input from 'ui/@form/Input/Input';
@@ -51,6 +52,7 @@ interface IMember {
   member_id: string;
   profile_picture: string | null;
   username: string;
+  name: string;
 }
 
 const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
@@ -68,7 +70,6 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
   const dispatch = useTypedDispatch();
   const activeDAO = useTypedSelector(selectActiveDao);
   const roles = useTypedSelector(selectRoles);
-
   const [addProjectApi] = useAddProjectsByMemberMutation();
 
   const [getProjects, { data: getProjectsData, isSuccess }] =
@@ -114,7 +115,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
         total_col: 5,
         department: departmentList.find((dep) => dep.name === department?.name)?.id,
         // github_repos: [link],
-        poc_member_id: member_id,
+        poc_member_id: leads[0]?.member_id,
         visibility: isOpen
           ? ProjectEnums.Visibility.PUBLIC
           : ProjectEnums.Visibility.PRIVATE,

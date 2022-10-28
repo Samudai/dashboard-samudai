@@ -74,7 +74,19 @@ const ProjectsBoard = () => {
       dispatch(changeProjectid({ projectid: projectData.data?.project?.project_id! }));
       const val = { ...projectData?.data?.project };
       val.tasks =
-        projectData.data.project.project_type !== ProjectEnums.ProjectType.INVESTMENT
+        projectData?.data.project.project_type !== ProjectEnums.ProjectType.INVESTMENT
+          ? taskData?.data || []
+          : taskForFormData?.data || [];
+      setProject(val);
+      if (showSettings) {
+        settingsPopup.open();
+      }
+      dispatch(changeShowSettings({ showSettings: false }));
+    } else if (!!activeDAO && projectSuccess) {
+      dispatch(changeProjectid({ projectid: projectData.data?.project?.project_id! }));
+      const val = { ...projectData?.data?.project };
+      val.tasks =
+        projectData?.data.project.project_type !== ProjectEnums.ProjectType.INVESTMENT
           ? taskData?.data || []
           : taskForFormData?.data || [];
       setProject(val);
@@ -83,7 +95,6 @@ const ProjectsBoard = () => {
       }
       dispatch(changeShowSettings({ showSettings: false }));
     }
-
     console.log('Dao Changed to', daoid);
   }, [daoid, projectData, taskData, showSettings, activeDAO]);
 

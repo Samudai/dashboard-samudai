@@ -46,7 +46,7 @@ const DashboardAlert: React.FC<IProps> = ({ onClose }) => {
           <div style={{ display: 'flex' }}></div>
 
           <span style={{ color: '#e3625a', marginTop: '20px' }}>
-            You can only claim this ONCE. Do you want to continue?
+            Your DAO has not onboardedon Samudai, ask them to anboard touse dahsboard.
           </span>
 
           <div style={{ marginTop: '50px', minWidth: '30px' }}>
@@ -58,7 +58,7 @@ const DashboardAlert: React.FC<IProps> = ({ onClose }) => {
                 onClose();
               }}
             >
-              <span>Claim</span>
+              <span>Okay</span>
             </Button>
           </div>
         </Popup>

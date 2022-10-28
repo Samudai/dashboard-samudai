@@ -132,7 +132,7 @@ export const projectApi = createApi({
     }),
     updateColumns: builder.mutation<any, updateColumnsRequest>({
       query: (body) => ({
-        url: `/api/update/column`,
+        url: `/api/task/update/column`,
         method: 'POST',
         body,
       }),
