@@ -23,6 +23,20 @@
     background: #007aff;
   }
 
+  &:nth-child(5) .icon {
+    background: #1cb96f;
+  }
+  
+  &:nth-child(6) .icon {
+    background: #007bb5;
+  }
+
+  &:nth-child(7) .icon {
+    svg {
+      max-width: 100%;
+    }
+  }
+
   &.pd {
     padding-right: 24px;
   }

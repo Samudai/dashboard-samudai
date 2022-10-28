@@ -29,8 +29,7 @@ const SidebarGroup: React.FC<SidebarGroupProps> = (props) => {
       <Sidebar mini />
       <Sidebar
         className={clsx(
-          styles.sidebarOnHover,
-          (extendedSidebarActive || inputFocus) && styles.sidebarActive
+          styles.sidebarOnHover, extendedSidebarActive && styles.sidebarActive
         )}
         onFocus={setInputFocus}
       />

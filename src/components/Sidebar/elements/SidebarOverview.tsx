@@ -23,7 +23,6 @@ const SidebarOverview = () => {
 
   return (
     <div className="sidebar-overview">
-      <h4 className="sidebar-overview__title">Overview</h4>
       <nav className="sidebar-overview__nav">
         <div
           onClick={(e) => {
