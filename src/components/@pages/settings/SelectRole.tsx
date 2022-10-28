@@ -2,17 +2,17 @@ import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import Select from 'react-select';
 import { FilterOptionOption } from 'react-select/dist/declarations/src/filters';
+import { selectRoleStyles } from './utils/select-role.styles';
 import colors from 'root/constants/colors';
 import { selectStyles } from 'root/constants/selectStyles';
 import { selectActiveDao } from 'store/features/common/slice';
 import { roles } from 'store/services/Settings/model';
 import useDelayedSearch from 'hooks/useDelayedSearch';
 import { useTypedSelector } from 'hooks/useStore';
-import { FormDataType } from 'pages/settings/access-managment';
+import { FormDataType } from 'pages/settings/dao/access-managment';
 import Highlighter from 'ui/Highlighter/Highlighter';
 import { JobRole } from 'utils/types/Jobs';
 import styles from './styles/SelectRole.module.scss';
-import { selectRoleStyles } from './utils/select-role.styles';
 
 // const roles = Object.values(JobRole);
 

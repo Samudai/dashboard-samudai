@@ -1,4 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
+import {
+  useLazyGetDaoSocialsQuery,
+  useUpdateDaoSocialsMutation,
+} from 'store/services/Dashboard/dashboard';
 import usePopup from 'hooks/usePopup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Block from 'components/Block/Block';
@@ -27,32 +32,41 @@ interface FormDataType {
 interface FormDataLinksType {
   twitter: string;
   discord: string;
-  dribbble: string;
   mirror: string;
-  behance: string;
+  website: string;
 }
 
-const SocialPortfolio: React.FC<IProps> = ({ social }) => {
+const SocialPortfolio: React.FC<IProps> = () => {
   const popup = usePopup();
+  const { daoid } = useParams();
+  const [getDaoSocials] = useLazyGetDaoSocialsQuery();
+  const [social, setSocial] = useState<any[]>([]);
 
-  const [formData, setFormData] = useState<FormDataType>({
-    NFT: null,
-    name: '',
-    username: '',
-    skills: [],
-    avatar: null,
+  useEffect(() => {
+    const fun = async () => {
+      try {
+        const res = await getDaoSocials(daoid!).unwrap();
+        setSocial(res?.data?.socials);
+        console.log('socials', res);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+    fun();
+  }, [daoid]);
+
+  const [formData, setFormData] = useState<any>({
     links: {
       discord: '',
       twitter: '',
-      behance: '',
-      dribbble: '',
       mirror: '',
+      website: '',
     },
   });
 
   const handleLinks = (name: keyof FormDataLinksType) => {
     return (e: React.ChangeEvent<HTMLInputElement>) => {
-      setFormData({ ...formData, links: { ...formData.links, [name]: e.target.value } });
+      setFormData({ links: { ...formData.links, [name]: e.target.value } });
     };
   };
 
@@ -78,7 +92,7 @@ const SocialPortfolio: React.FC<IProps> = ({ social }) => {
       </div>
       <PopupBox active={popup.active} onClose={popup.close}>
         <DaoSocialsPopup
-          links={formData.links}
+          links={formData?.links || []}
           onChange={handleLinks}
           onClose={popup.close}
         />

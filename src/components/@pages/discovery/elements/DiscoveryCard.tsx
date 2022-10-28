@@ -3,7 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import clsx from 'clsx';
 import routes from 'root/router/routes';
 import { replaceParam } from 'root/router/utils';
-import { useCreateFavDaoMutation } from 'store/services/Discovery/Discovery';
+import {
+  useCreateFavDaoMutation,
+  useRemoveFavDaoMutation,
+} from 'store/services/Discovery/Discovery';
 import Button from 'ui/@buttons/Button/Button';
 import BookIcon from 'ui/SVG/BookIcon';
 import HeartIconDiscovery from 'ui/SVG/HeartIconDiscovery';
@@ -20,12 +23,15 @@ import styles from '../styles/DiscoveryCard.module.scss';
 interface DiscoveryCardProps {
   type: 'dao' | 'profile';
   data: any;
+  favDaoId: string;
 }
 
-const DiscoveryCard: React.FC<DiscoveryCardProps> = ({ type, data }) => {
+const DiscoveryCard: React.FC<DiscoveryCardProps> = ({ type, data, favDaoId: fav }) => {
   const navigate = useNavigate();
-  const [show, setShow] = useState(false);
+  const [favDaoId, setFavDoId] = useState(fav);
+  const [show, setShow] = useState(!!favDaoId);
   const [createFavDao] = useCreateFavDaoMutation();
+  const [removeFavDao] = useRemoveFavDaoMutation();
 
   const handleClickButton = () => {
     if (type === 'dao') {
@@ -47,9 +53,20 @@ const DiscoveryCard: React.FC<DiscoveryCardProps> = ({ type, data }) => {
         },
       };
       const res = await createFavDao(payload).unwrap();
+      setFavDoId(res?.data?.favourite_id);
     } catch (err) {
       setShow(false);
       console.error('cannot favourite dao: ', err);
+    }
+  };
+  const removeFavourite = async (e: any) => {
+    e.stopPropagation();
+    setShow(false);
+    try {
+      const res = await removeFavDao(favDaoId).unwrap();
+    } catch (err) {
+      setShow(false);
+      console.error('cannot remove favourite dao: ', err);
     }
   };
 
@@ -99,7 +116,7 @@ const DiscoveryCard: React.FC<DiscoveryCardProps> = ({ type, data }) => {
                 <div
                   style={{ opacity: '100' }}
                   className={clsx('favorite-dao-item__heart_red', styles.headBtn)}
-                  onClick={(e) => {}}
+                  onClick={removeFavourite}
                 >
                   <HeartIconDiscovery />
                 </div>

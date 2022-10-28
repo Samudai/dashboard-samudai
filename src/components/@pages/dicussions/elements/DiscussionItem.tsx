@@ -4,10 +4,13 @@ import { DiscussionResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
 import routes from 'root/router/routes';
+import { useAddParticipantMutation } from 'store/services/Discussion/discussion';
 import Button from 'ui/@buttons/Button/Button';
 import Members from 'ui/Members/Members';
 import { cutText } from 'utils/format';
+import { toast } from 'utils/toast';
 import { IDiscussion } from 'utils/types/Discussions';
+import { getMemberId } from 'utils/utils';
 import styles from '../styles/DiscussionItem.module.scss';
 
 interface DiscussionItemProps {
@@ -69,9 +72,22 @@ const DiscussionItem: React.FC<DiscussionItemProps> = ({
   active,
 }) => {
   const { daoid } = useParams();
+  const [optedIn, setOptedIn] = React.useState(data?.opted_in);
   const capitaliseFirstLetter = (string: string) => {
     return string.charAt(0).toUpperCase() + string.slice(1);
   };
+  const [addParticipant] = useAddParticipantMutation();
+  const handleOptIn = async () => {
+    try {
+      setOptedIn(true);
+      const res = await addParticipant({
+        participant: { discussion_id: data?.discussion_id!, member_id: getMemberId() },
+      }).unwrap();
+    } catch (err: any) {
+      toast('Failure', 5000, 'Cannot Opt-In', err?.data?.message)();
+    }
+  };
+
   return (
     <NavLink
       className={clsx(styles.root, className, minimum && styles.rootMinimum)}
@@ -92,7 +108,11 @@ const DiscussionItem: React.FC<DiscussionItemProps> = ({
             <li className={styles.colAuthor}>
               <p className={styles.name}>By</p>
               <div className={styles.authorImg}>
-                <img src={'/mockup/img/user-1.png'} alt="img" className="img-cover" />
+                <img
+                  src={data?.created_by?.profile_picture || '/mockup/img/user-1.png'}
+                  alt="img"
+                  className="img-cover"
+                />
               </div>
               <p className={styles.authorName}>{data?.created_by?.name}</p>
             </li>
@@ -109,9 +129,11 @@ const DiscussionItem: React.FC<DiscussionItemProps> = ({
         <li className={styles.colParticipants}>
           <p className={styles.name}>Participants</p>
           <Members className={styles.members} users={members || data.participants} />
-          <Button color="green" style={{ padding: '10px 22px' }}>
-            Join
-          </Button>
+          {!optedIn && (
+            <Button color="green" style={{ padding: '10px 22px' }} onClick={handleOptIn}>
+              Join
+            </Button>
+          )}
         </li>
       </ul>
     </NavLink>

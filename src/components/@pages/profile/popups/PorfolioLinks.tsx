@@ -1,13 +1,15 @@
 import * as Socials from 'UI/SVG/socials';
+import clsx from 'clsx';
 import Input from 'ui/@form/Input/Input';
-import { FormDataLinksType } from './EditProfile';
+import { FormDataLinkFilledType, FormDataLinksType } from './EditProfile';
+import PorfolioLinksItem from './PorfolioLinksItem';
 import styles from '../styles/PorfolioLinks.module.scss';
 
 interface PorfolioLinksProps {
+  className?: string;
   links: FormDataLinksType;
-  onChange: (
-    name: keyof FormDataLinksType
-  ) => (e: React.ChangeEvent<HTMLInputElement>) => void;
+  filledLinks?: FormDataLinksType;
+  onChange: (name: keyof FormDataLinksType) => (value: string) => void;
 }
 
 type OrderType = {
@@ -34,21 +36,24 @@ const order: OrderType[] = [
   },
 ];
 
-const PorfolioLinks: React.FC<PorfolioLinksProps> = ({ links, onChange }) => {
+const PorfolioLinks: React.FC<PorfolioLinksProps> = ({
+  className,
+  links,
+  filledLinks,
+  onChange,
+}) => {
   return (
-    <div className={styles.root}>
-      <h3 className={styles.title}>Portfolio Links</h3>
+    <div className={clsx(styles.root, className)}>
       <ul className={styles.list}>
         {order.map((item) => (
-          <li className={styles.listItem} key={item.name}>
-            <div className={styles.icon}>{item.icon}</div>
-            <Input
-              value={links[item.name]}
-              onChange={onChange(item.name)}
-              placeholder={item.name}
-              className={styles.input}
-            />
-          </li>
+          <PorfolioLinksItem
+            icon={item.icon}
+            value={links[item.name]}
+            onChange={onChange(item.name)}
+            initialValue={filledLinks?.[item.name]}
+            placeholder={item.name}
+            key={item.name}
+          />
         ))}
       </ul>
     </div>

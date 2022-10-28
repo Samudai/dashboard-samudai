@@ -526,7 +526,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
               <Input
                 title="Bounty/Payout"
                 value={bounty}
-                placeholder={balance || '$amount'}
+                placeholder={balance || 'Amount'}
                 onChange={setBounty}
               />
             </li>

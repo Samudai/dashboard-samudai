@@ -15,7 +15,7 @@ import { useLazyGetProjectAccessQuery } from 'store/services/projects/totalProje
 import { useUpdateProjectAccessMutation } from 'store/services/projects/totalProjects';
 import store from 'store/store';
 import { useTypedSelector } from 'hooks/useStore';
-import { FormDataType } from 'pages/settings/access-managment';
+import { FormDataType } from 'pages/settings/dao/access-managment';
 import AccessManagmentItem from 'components/@pages/settings/AccessManagmentItem';
 import SelectMembers from 'components/@pages/settings/SelectMembers';
 import SelectRole from 'components/@pages/settings/SelectRole1';
@@ -167,7 +167,7 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
         setRoles(roles?.data?.data?.roles || []);
         const access = await getAccess(project?.project_id!);
         setLoad(true);
-        setFormData((prev) => ({
+        setFormData((prev: any) => ({
           ...prev,
           dao: {
             roles:

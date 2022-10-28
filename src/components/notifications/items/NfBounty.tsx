@@ -28,9 +28,9 @@ const NfBounty: React.FC<NfBountyProps> = ({ data, time }) => {
         <p className={clsx('nf-title', styles.person)}>Recipient</p>
         <p className="nf-title">Phyllis Hall</p>
       </li> */}
-      <li className={clsx(styles.col, styles.colAmount)}>
+      {/* <li className={clsx(styles.col, styles.colAmount)}>
         <p className={clsx('nf-title', styles.amount)}>1550.00 $</p>
-      </li>
+      </li> */}
     </NfCard>
   );
 };

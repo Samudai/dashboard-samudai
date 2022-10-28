@@ -16,10 +16,13 @@ import {
 } from 'store/services/projects/totalProjects';
 import useDelayedSearch from 'hooks/useDelayedSearch';
 import useInput from 'hooks/useInput';
+import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import AccessManagmentItem from 'components/@pages/settings/AccessManagmentItem';
 import styles1 from 'components/@pages/settings/styles/SelectRole.module.scss';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
+import ShareProject from 'components/UserProfile/ShareProjectPopUp';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import TextArea from 'ui/@form/TextArea/TextArea';
@@ -152,6 +155,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose }) =>
       window.removeEventListener('storage', checkUserData);
     };
   }, []);
+  const sharePopUp = usePopup();
 
   return (
     <div className={styles.root}>
@@ -264,10 +268,13 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose }) =>
       </AccessManagmentItem>
 
       <AccessManagmentItem className={styles.centerItem} title="Share Project">
-        <Button color="lavender" className={styles.shareBtn}>
+        <Button color="lavender" className={styles.shareBtn} onClick={sharePopUp.open}>
           <span>Share</span>
         </Button>
       </AccessManagmentItem>
+      <PopupBox active={sharePopUp.active} onClose={sharePopUp.close}>
+        <ShareProject onClose={sharePopUp.close} projectId={project.project_id!} />
+      </PopupBox>
     </div>
   );
 };

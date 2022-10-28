@@ -100,10 +100,12 @@ const TotalProjects = () => {
                 </div>
               </div>
             </RouteHeader>
+            <Progress
+              statistic={ProjectHelper.countStatusAll(projects)}
+              projects={projects1}
+            />
             <Projects projects={projects1} fetch1={fetchProjects1} />
             <Calendar projects={projects1} />
-
-            {/* <Progress statistic={ProjectHelper.countStatusAll(projects)} /> */}
           </div>
         )}
       </div>

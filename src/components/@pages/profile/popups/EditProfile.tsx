@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import axios from 'axios';
 import { changeProfilePicture } from 'store/features/common/slice';
 import {
   useLazyCheckUserNameQuery,
@@ -14,7 +13,6 @@ import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import { toast } from 'utils/toast';
 import { ISkill } from 'utils/types/User';
-import { toggleArrayItem } from 'utils/use';
 import { getMemberId } from 'utils/utils';
 import EditProfileSkills from './EditProfileSkills';
 import PorfolioLinks from './PorfolioLinks';
@@ -32,11 +30,15 @@ export interface FormDataLinksType {
   mirror: string;
 }
 
+export type FormDataLinkFilledType = {
+  [T in keyof FormDataLinksType]?: boolean;
+};
+
 interface FormDataType {
   name: string;
   username: string;
   links: FormDataLinksType;
-  skills: ISkill[];
+  skills: string[];
   avatar: File | null;
   NFT: string | null;
 }
@@ -184,19 +186,19 @@ const EditProfile: React.FC<EditProfileProps> = ({ onClose }) => {
   };
 
   const handleLinks = (name: keyof FormDataLinksType) => {
-    return (e: React.ChangeEvent<HTMLInputElement>) => {
-      setFormData({ ...formData, links: { ...formData.links, [name]: e.target.value } });
+    return (value: string) => {
+      setFormData({ ...formData, links: { ...formData.links, [name]: value } });
     };
   };
 
-  const handleAddSkill = (skill: ISkill) => {
+  const handleAddSkill = (skill: string) => {
     setFormData({ ...formData, skills: [...formData.skills, skill] });
   };
 
-  const handleRemoveSkill = (skill: ISkill) => {
+  const handleRemoveSkill = (skill: string) => {
     setFormData({
       ...formData,
-      skills: formData.skills.filter((s) => s.id !== skill.id),
+      skills: formData.skills.filter((s) => s !== skill),
     });
   };
 

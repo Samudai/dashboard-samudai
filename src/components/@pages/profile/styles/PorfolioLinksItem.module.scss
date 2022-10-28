@@ -1,0 +1,88 @@
+.listItem {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+
+  + .listItem {
+    margin-top: 27px;
+  }
+
+  &:nth-child(1) .icon {
+    background: #55acee;
+  }
+
+  &:nth-child(2) .icon {
+    background: #1769ff;
+  }
+
+  &:nth-child(3) .icon {
+    background: #f26798;
+  }
+
+  &:nth-child(4) .icon {
+    background: #007aff;
+  }
+
+  &.pd {
+    padding-right: 24px;
+  }
+}
+
+.icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    max-width: 50%;
+    width: 100%;
+    max-height: 80%;
+
+    [data-fill] {
+      fill: $clr-white;
+    }
+  }
+}
+
+.input {
+  margin-left: 24px;
+
+  [data-role='input'] {
+    &::placeholder {
+      text-transform: capitalize;
+    }
+  }
+}
+.value {
+  max-width: calc(100% - 40px);
+  flex-grow: 1;
+  padding-left: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.valueLink {
+  font: $font16;
+  color: $clr-lavender;
+  white-space: nowrap;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 10px;
+}
+.valueEditBtn {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+
+  [data-stroke] {
+    stroke: $clr-white;
+  }
+}

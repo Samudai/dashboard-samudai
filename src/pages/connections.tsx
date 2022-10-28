@@ -84,7 +84,7 @@ const Connections: React.FC = () => {
             {/* <ConnectionItem items={connections.connected} /> */}
             {activeTab === TabType.Connected &&
               connections?.map((user) => (
-                <ConnectionItem key={user.id} data={user} />
+                <ConnectionItem key={user.id} data={user} connected />
                 // <UserCard
                 //   className={styles.card}
                 //   key={user.id}

@@ -41,7 +41,6 @@ const UserControls: React.FC<UserInfoProps> = memo(({ call, feed, subdomain }) =
   );
 
   const handleConnect = async () => {
-    alert('pressed');
     try {
       const payload = {
         sender_id: memberId,

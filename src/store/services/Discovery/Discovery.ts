@@ -1,5 +1,10 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { DiscoveryDaoResp, DiscoveryMemberResp, FavDAOReq } from './model';
+import {
+  DiscoveryDaoResp,
+  DiscoveryMemberResp,
+  FavDAOReq,
+  FavouriteDaoRes,
+} from './model';
 
 require('dotenv').config();
 
@@ -15,7 +20,6 @@ export const discoveryApi = createApi({
       return headers;
     },
   }),
-  tagTypes: ['dao'],
   endpoints: (builder) => ({
     discoveryDao: builder.query<DiscoveryDaoResp, void>({
       query: () => `/api/discovery/dao`,
@@ -23,12 +27,12 @@ export const discoveryApi = createApi({
     discoveryMember: builder.query<DiscoveryMemberResp, void>({
       query: () => `/api/discovery/member`,
     }),
-    getFavDaos: builder.query<DiscoveryMemberResp, string>({
-      query: (memberId) => `/api/favourites/get/${memberId}`,
+    getFavDaos: builder.query<FavouriteDaoRes, string>({
+      query: (memberId) => `/api/dao/favourites/get/${memberId}`,
     }),
-    removeFavDao: builder.query<any, string>({
-      query: (daoId) => `/api/dao/favourites/delete/${daoId}`,
-    }),
+    // removeFavDao: builder.query<any, string>({
+    //   query: (daoId) => `/api/dao/favourites/delete/${daoId}`,
+    // }),
     createFavDao: builder.mutation<any, FavDAOReq>({
       query: (body) => ({
         url: `/api/dao/favourites/create`,
@@ -36,13 +40,12 @@ export const discoveryApi = createApi({
         body,
       }),
     }),
-    // removeFavDao: builder.mutation<any, string>({
-    //   query: (id) => ({
-    //     url: `/api/dao/favourites/delete/${id}`,
-    //     method: 'POST',
-    //     body,
-    //   }),
-    // }),
+    removeFavDao: builder.mutation<any, string>({
+      query: (favouriteId) => ({
+        url: `/api/dao/favourites/delete/${favouriteId}`,
+        method: 'DELETE',
+      }),
+    }),
   }),
 });
 
@@ -50,4 +53,6 @@ export const {
   useLazyDiscoveryDaoQuery,
   useLazyDiscoveryMemberQuery,
   useCreateFavDaoMutation,
+  useLazyGetFavDaosQuery,
+  useRemoveFavDaoMutation,
 } = discoveryApi;

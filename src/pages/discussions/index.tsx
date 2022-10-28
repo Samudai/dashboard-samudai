@@ -10,7 +10,7 @@ import clsx from 'clsx';
 import { mockup_discussions } from 'root/mockup/dicussions';
 import { selectAccess, selectActiveDao } from 'store/features/common/slice';
 import { useLazyGetDaoByDaoIdQuery } from 'store/services/Dao/dao';
-import { useGetDiscussionsMutation } from 'store/services/Discussion/discussion';
+import { useLazyGetDiscussionsByMemberIdQuery } from 'store/services/Discussion/discussion';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
 import DiscussionsCreate from 'components/@popups/DiscussionsCreate/DiscussionsCreate';
@@ -24,10 +24,11 @@ import PlusIcon from 'ui/SVG/PlusIcon';
 import SettingsIcon from 'ui/SVG/SettingsIcon';
 import ChartIcons from 'ui/SVG/chart';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
+import { getMemberId } from 'utils/utils';
 import styles from 'styles/pages/discussions.module.scss';
 
 const Discussions: React.FC = () => {
-  const [discussions] = useGetDiscussionsMutation();
+  const [discussions] = useLazyGetDiscussionsByMemberIdQuery();
   const [daoData] = useLazyGetDaoByDaoIdQuery();
   const activeDao = useTypedSelector(selectActiveDao);
   const { daoid } = useParams();
@@ -68,10 +69,11 @@ const Discussions: React.FC = () => {
 
   const fetchDiscussions = async () => {
     try {
-      const response = await discussions(daoid!).unwrap();
+      const response = await discussions(`${getMemberId()}?daoId=${daoid!}`).unwrap();
       setLoaded(true);
-      setItems(response.data);
-      setItems1(response.data);
+      setItems(response?.data);
+      setItems1(response?.data);
+      console.log('discussion::', response.data);
     } catch (error) {
       console.log(error);
     }
@@ -79,7 +81,7 @@ const Discussions: React.FC = () => {
 
   useEffect(() => {
     fetchDiscussions();
-  }, []);
+  }, [daoid]);
 
   useEffect(() => {
     const fn = async () => {

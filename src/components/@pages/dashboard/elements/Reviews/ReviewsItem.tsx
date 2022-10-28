@@ -11,6 +11,7 @@ const ReviewsItem: React.FC<any> = ({
   rating,
   content,
   member,
+  profile_picture,
 }) => {
   return (
     <li className={styles.reviewsItem} key={id}>
@@ -18,16 +19,13 @@ const ReviewsItem: React.FC<any> = ({
         {/* <NavLink to={'#' + id}> */}
         <img
           className="img-cover"
-          src={
-            member?.profile_picture ||
-            `/mockup/img/user-${Number(id) % 2 ? '1' : '2'}.png`
-          }
+          src={profile_picture || `/mockup/img/user-${Number(id) % 2 ? '1' : '2'}.png`}
           alt="user"
         />
         {/* </NavLink> */}
       </div>
       <div className={styles.reviewsItemContent}>
-        <h4 className={styles.reviewsItemName}>{member?.name || ''}</h4>
+        <h4 className={styles.reviewsItemName}>{name || ''}</h4>
         <Rating className={styles.reviewsItemRating} rate={rating} />
         <div className={styles.reviewsItemMessage}>
           <p style={{ color: 'white' }}>{cutText(content, 97)}</p>

@@ -125,6 +125,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
         project_type: ProjectEnums.ProjectType.DEFAULT,
         project_id: '',
         completed: false,
+        pinned: false,
       },
     })
       .unwrap() //TODO: add back to reducer

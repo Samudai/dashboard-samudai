@@ -20,11 +20,12 @@ interface InputProps {
   onChange?: InputType['onChange'];
   onFocus?: InputType['onFocus'];
   onBlur?: InputType['onBlur'];
+  error?: string | false;
   inputHeight?: string;
 }
 
 const Input = React.forwardRef<HTMLDivElement, InputProps>(
-  ({ title, value, className, icon, controls, inputRef, inputHeight, ...props }, ref) => {
+  ({ title, value, className, icon, controls, inputRef, inputHeight, error, ...props }, ref) => {
     return (
       <div ref={ref} className={clsx('ui-input', className)}>
         {title && (
@@ -45,6 +46,9 @@ const Input = React.forwardRef<HTMLDivElement, InputProps>(
           />
           {controls}
         </div>
+        {error && (
+          <p className="ui-input__error" data-role="error">{error}</p>
+        )}
       </div>
     );
   }

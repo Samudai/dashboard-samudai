@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { DragDropContext, DropResult, Droppable } from 'react-beautiful-dnd';
+import ScrollContainer from 'react-indiana-drag-scroll';
 import { useParams, useSearchParams } from 'react-router-dom';
 import {
   ActivityEnums,
   NotificationsEnums,
+  ProjectEnums,
   ProjectResponse,
 } from '@samudai_xyz/gateway-consumer-types';
 import { selectPopups, taskAddToggle } from 'store/features/popup/slice';
@@ -16,6 +18,7 @@ import {
 import store from 'store/store';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import ViewForm from 'components/@popups/CreateForm/ViewForm';
 import TaskAdd from 'components/@popups/TaskAdd/TaskAdd';
 import TaskAddColumn from 'components/@popups/TaskAdd/TaskAddColumn';
 import TaskDetails from 'components/@popups/TaskDetails/TaskDetails';
@@ -58,15 +61,6 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
     }
   }, [newTask]);
 
-  // useEffect(() => {
-  //   if (project.tasks?.length === 0) {
-  //     fetchTasks(project.project_id).then((res) => {
-  //       setProject({ ...project, tasks: res.data?.data || [] });
-  //     });
-  //   }
-  //   console.log('project:', project);
-  // }, [project.project_id]);
-
   const handleDragEnd = (dropResult: DropResult) => {
     const oldIndex = dropResult.source.droppableId;
     const newItem = KanbanHelper.insertItem(tasks, dropResult);
@@ -92,7 +86,9 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
           const columns = tasks.map((item) => {
             return { name: item.name, id: item.id };
           });
-          const newColumnId = columns.find((item) => item.name === newColumn)?.id;
+          const newColumnId = columns.find(
+            (item) => item.id.toString() === newColumn
+          )?.id;
           if (newColumnId === columns.length - 1) {
             console.log('in review');
             sendNotification({
@@ -286,6 +282,11 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
 
   return (
     <React.Fragment>
+      {/* <ScrollContainer
+        hideScrollbars={false}
+        className="orange-scrollbar"
+        onClick={() => console.log('scrolll')}
+      > */}
       <DragDropContext onDragEnd={handleDragEnd}>
         <div className={styles.root}>
           <div className={styles.container}>
@@ -319,7 +320,9 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
                             item={item}
                             index={idx}
                             key={item.task_id}
-                            onClick={handleClickDetails}
+                            onClick={() =>
+                              handleClickDetails(item.task_id || item.mongo_object || '')
+                            }
                           />
                         ))}
                         {provided.placeholder}
@@ -332,16 +335,21 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
           </div>
         </div>
       </DragDropContext>
+      {/* </ScrollContainer> */}
       <PopupBox
         active={taskDetails.active}
         onClose={taskDetails.close}
         className={styles.taskDetails}
       >
-        <TaskDetails
-          project={project}
-          task={project?.tasks?.find((task) => task.task_id === detailsId)}
-          status={KanbanHelper.getListItems(project)}
-        />
+        {project.project_type !== ProjectEnums.ProjectType.INVESTMENT ? (
+          <TaskDetails
+            project={project}
+            task={project?.tasks?.find((task) => task.task_id === detailsId)}
+            status={KanbanHelper.getListItems(project)}
+          />
+        ) : (
+          <ViewForm onClose={taskDetails.close} form_id={detailsId!} />
+        )}
       </PopupBox>
       <PopupBox
         active={taskAddPopUp.active}

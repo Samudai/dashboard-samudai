@@ -34,7 +34,7 @@ export const tasksApi = createApi({
       query: (id) => `/api/task/${id}`,
       providesTags: ['Task'],
     }),
-    getTaskForForm: builder.query<getTaskFormResponse, string>({
+    getTaskForForm: builder.query<getTasksByProjectIdResponse, string>({
       query: (id) => `/api/taskformresponse/get/project/${id}`,
       providesTags: ['Task'],
     }),
