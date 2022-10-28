@@ -53,6 +53,7 @@ const PaymentsHistory: React.FC = () => {
   const [temp, setTemp] = useState<boolean>(false);
   const providers: any = useTypedSelector(providerList);
   const [getDefaultProvider] = useLazyGetDefaultProviderQuery();
+  const [payments, setPayments] = useState<any>([]);
 
   // console.log('payment history', providers);
 
@@ -79,6 +80,7 @@ const PaymentsHistory: React.FC = () => {
 
   const transactionData = (
     gnosisTransactions: any,
+    pendingTransactions: any,
     paymentType: any,
     chainId: any,
     safeAddress: any
@@ -87,7 +89,11 @@ const PaymentsHistory: React.FC = () => {
     // const b: any = {};
     console.log('payment trns', gnosisTransactions);
     const paymentData: any = [];
+    const alchemyObj = alchemy(chainId);
 
+    const sdk = new Gnosis(providerEth!, chainId);
+
+    const coins: any = {};
     gnosisTransactions.results.map((item: any) => {
       const amountDetails = {
         amount: '',
@@ -116,12 +122,15 @@ const PaymentsHistory: React.FC = () => {
         isExecuted: false,
         amountDetails: amountDetails,
         extras: '',
-        status: 'pending',
+        status: '',
         paymentType: paymentType,
         chainId: chainId,
+        safeAddress: safeAddress,
+        paymentId: '',
+        received: false,
       };
 
-      if (item?.transfers?.[0]?.to === safeAddress) {
+      if (item?.transfers?.[0]?.to === safeAddress && item?.isExecuted) {
         console.log('payment incoming', item);
         return;
       }
@@ -158,44 +167,77 @@ const PaymentsHistory: React.FC = () => {
         paymentObj.amountDetails = amountDetails;
       } else if (item.txType === 'ETHEREUM_TRANSACTION') {
         if (item.transfers[0].type === 'ERC20_TRANSFER') {
-          amountDetails.to = item.transfers[0].to;
-          paymentObj.confirmations = item?.confirmations?.map(
-            (signer: any) => signer.owner
-          );
-          paymentObj.txType = item?.txType;
+          if (item?.transfers?.[0]?.blockNumber) {
+            paymentObj.status = 'paid';
+            paymentObj.received = true;
+            amountDetails.to = item.transfers[0].to;
+            paymentObj.txType = item?.txType;
 
-          paymentObj.confirmationsRequired = item?.confirmationsRequired;
-          amountDetails.from = item.transfers[0].from;
-          if (!item.transfers[0].from) return;
-          amountDetails.tokenInfo = { ...item.transfers[0].tokenInfo };
-          amountDetails.amount = ethers.utils.formatUnits(
-            BigNumber.from(item.transfers[0].value),
-            item.transfers[0].tokenInfo.decimals
-          );
-          paymentObj.amountDetails = amountDetails;
-          paymentObj.isExecuted = item?.isExecuted;
-          paymentObj.safeTxHash = item?.safeTxHash;
-          paymentObj.isSuccessful = false;
-          paymentObj.isExecuted = false;
-          paymentObj.status = 'pending';
-          paymentObj.executionDate = item?.executionDate;
-          paymentObj.extras = item;
-          paymentObj.submissionDate = item?.submissionDate;
-          // console.log('payment incomplete', item);
-          paymentData.push(paymentObj);
-          return;
+            amountDetails.from = item.transfers[0].from;
+            if (!item.transfers[0].from) return;
+            amountDetails.tokenInfo = { ...item.transfers[0].tokenInfo };
+            amountDetails.amount = ethers.utils.formatUnits(
+              BigNumber.from(item.transfers[0].value),
+              item.transfers[0].tokenInfo.decimals
+            );
+            paymentObj.amountDetails = amountDetails;
+            paymentObj.safeTxHash = item?.safeTxHash;
+            paymentObj.transactionHash = item?.txHash;
+            paymentObj.isSuccessful = true;
+            paymentObj.isExecuted = true;
+            paymentObj.status = 'paid';
+            paymentObj.executionDate = item?.executionDate;
+            paymentObj.extras = item;
+            paymentObj.submissionDate = item?.executionDate;
+            // console.log('payment incomplete', item);
+            paymentData.push(paymentObj);
+            return;
+          } else {
+            amountDetails.to = item.transfers[0].to;
+            paymentObj.confirmations = item?.confirmations?.map(
+              (signer: any) => signer.owner
+            );
+            paymentObj.txType = item?.txType;
+
+            paymentObj.confirmationsRequired = item?.confirmationsRequired;
+            amountDetails.from = item.transfers[0].from;
+            if (!item.transfers[0].from) return;
+            amountDetails.tokenInfo = { ...item.transfers[0].tokenInfo };
+            amountDetails.amount = ethers.utils.formatUnits(
+              BigNumber.from(item.transfers[0].value),
+              item.transfers[0].tokenInfo.decimals
+            );
+            paymentObj.amountDetails = amountDetails;
+            paymentObj.isExecuted = item?.isExecuted;
+            paymentObj.safeTxHash = item?.safeTxHash;
+            paymentObj.isSuccessful = false;
+            paymentObj.isExecuted = false;
+            paymentObj.status = 'pending';
+            paymentObj.executionDate = item?.executionDate;
+            paymentObj.extras = item;
+            paymentObj.submissionDate = item?.submissionDate;
+            // console.log('payment incomplete', item);
+
+            // paymentData.push(paymentObj);
+            return;
+          }
+        } else {
+          // console.log('payment outlier', item);
         }
-      } else if (item.txType === '') {
+      } else {
+        // console.log('payment outlier', item);
       }
 
       if (item.txType === 'MULTISIG_TRANSACTION') {
         // a[item?.transfers?.[0]?.type] = 'item';
         if (item?.dataDecoded?.method === 'transfer') {
           // console.log('payment decoded', item);
+          paymentObj.safeTxHash = item?.safeTxHash;
 
           amountDetails.to = item?.dataDecoded?.parameters?.[0]?.value;
           amountDetails.amount = item?.dataDecoded?.parameters?.[1]?.value;
-          // amountDetails.from = item?.transfers?.[0]?.from;
+          amountDetails.tokenInfo.address = item?.to;
+          amountDetails.from = safeAddress;
           // amountDetails.tokenInfo = { ...item?.transfers?.[0]?.tokenInfo };
           paymentObj.txType = item?.txType;
           paymentObj.submissionDate = item?.submissionDate;
@@ -204,15 +246,40 @@ const PaymentsHistory: React.FC = () => {
           );
 
           paymentObj.confirmationsRequired = item?.confirmationsRequired;
-          if (item?.transfers?.[0]?.tokenInfo?.decimals)
+          if (item?.transfers?.[0]?.tokenInfo?.decimals) {
             amountDetails.amount = ethers.utils.formatUnits(
               BigNumber.from(item?.transfers?.[0]?.value),
               item?.transfers?.[0]?.tokenInfo?.decimals
             );
+          } else if (coins[item.to]) {
+            amountDetails.tokenInfo = coins[item.to];
+          } else {
+            const fn = async () => {
+              const coin = await alchemyObj.core.getTokenMetadata(item.to);
+              const coinDetails = {
+                logoUri: coin.logo || '',
+                name: coin.name || '',
+                symbol: coin.symbol || '',
+                decimals: coin.decimals || 0,
+                address: item.to || '',
+                type: '',
+              };
+              coins[item.to] = coinDetails;
+              amountDetails.tokenInfo = coinDetails;
+              amountDetails.to = item?.dataDecoded?.parameters?.[0]?.value;
+
+              amountDetails.amount = ethers.utils.formatUnits(
+                BigNumber.from(item?.dataDecoded?.parameters?.[1]?.value),
+                coinDetails?.decimals
+              );
+            };
+            fn();
+          }
           paymentObj.amountDetails = amountDetails;
         } else if (item?.transfers?.[0]?.type === 'ETHER_TRANSFER') {
           amountDetails.to = item.transfers[0].to;
           amountDetails.from = item.transfers[0].from;
+          paymentObj.safeTxHash = item?.safeTxHash;
           amountDetails.tokenInfo.symbol = 'ETH';
           paymentObj.submissionDate = item?.submissionDate;
           amountDetails.tokenInfo.decimals = 18;
@@ -231,9 +298,11 @@ const PaymentsHistory: React.FC = () => {
             BigNumber.from(item.transfers[0].value),
             item.transfers[0].tokenInfo.decimals
           );
+          paymentObj.safeTxHash = item?.safeTxHash;
           paymentObj.amountDetails = amountDetails;
           paymentData.push(paymentObj);
         } else if (item?.dataDecoded?.length) {
+          paymentObj.safeTxHash = item?.safeTxHash;
           amountDetails.to = item.dataDecoded.parameters[0].value;
           paymentObj.txType = item?.txType;
           return;
@@ -275,7 +344,82 @@ const PaymentsHistory: React.FC = () => {
       } else {
         // console.log('payment decoded', item);
       }
+
       paymentObj.extras = item;
+      paymentData.push(paymentObj);
+    });
+
+    pendingTransactions.results.map((item: any) => {
+      const amountDetails = {
+        amount: '',
+        to: item?.dataDecoded?.parameters?.[0]?.value,
+        from: safeAddress,
+        transactionHash: '',
+        tokenInfo: {
+          address: '',
+          decimals: 0,
+          logoUri: '',
+          name: '',
+          symbol: '',
+          type: '',
+        },
+      };
+      const paymentObj = {
+        executor: '',
+        executionDate: '',
+        confirmations: item.confirmations.map((o: any) => o.owner),
+        safeTxHash: item.safeTxHash,
+        transactionHash: '',
+        confirmationsRequired: '',
+        submissionDate: item.submissionDate,
+        isSuccessful: false,
+        txType: '',
+        isExecuted: false,
+        amountDetails: amountDetails,
+        status: 'pending',
+        paymentType: paymentType,
+        chainId: chainId,
+        safeAddress: safeAddress,
+        paymentId: '',
+        received: false,
+        extras: item,
+      };
+      if (item.dataDecoded) {
+        if (coins[item.to]) {
+          console.log('payment decoded here', coins[item.to]);
+          amountDetails.tokenInfo = coins[item.to];
+          amountDetails.amount = ethers.utils.formatUnits(
+            BigNumber.from(item?.dataDecoded?.parameters?.[1]?.value),
+            amountDetails.tokenInfo?.decimals
+          );
+        } else {
+          const fn = async () => {
+            const coin = await alchemyObj.core.getTokenMetadata(item.to);
+            const coinDetails = {
+              logoUri: coin.logo || '',
+              name: coin.name || '',
+              symbol: coin.symbol || '',
+              decimals: coin.decimals || 0,
+              address: item.to || '',
+              type: '',
+            };
+            coins[item.to] = coinDetails;
+            amountDetails.tokenInfo = coinDetails;
+
+            amountDetails.amount = ethers.utils.formatUnits(
+              BigNumber.from(item?.dataDecoded?.parameters?.[1]?.value),
+              coinDetails?.decimals
+            );
+          };
+          fn();
+        }
+      } else {
+        amountDetails.to = item.to;
+        amountDetails.tokenInfo.symbol = 'ETH';
+        amountDetails.tokenInfo.decimals = 18;
+        amountDetails.tokenInfo.name = 'Ethereum';
+        amountDetails.amount = ethers.utils.formatUnits(BigNumber.from(item.value), 18);
+      }
       paymentData.push(paymentObj);
     });
 
@@ -298,8 +442,12 @@ const PaymentsHistory: React.FC = () => {
       const gnosisTransactions = await gnosis.getRecentTransactions();
       console.log('payment gnosis transactions', gnosisTransactions);
 
+      const pendingTransactions = await gnosis.getPendingTransactions();
+      console.log('payment gnosis pending transactions', pendingTransactions);
+
       const paymentData = transactionData(
         gnosisTransactions,
+        pendingTransactions,
         'gnosis',
         defaultProviderData.data.chain_id,
         defaultProviderData.data.address
@@ -313,8 +461,12 @@ const PaymentsHistory: React.FC = () => {
       const gnosisTransactions = await gnosis.getRecentTransactions();
       console.log('payment gnosis transactions', gnosisTransactions);
 
+      const pendingTransactions = await gnosis.getPendingTransactions();
+      console.log('payment gnosis pending transactions', pendingTransactions);
+
       const paymentData = transactionData(
         gnosisTransactions,
+        pendingTransactions,
         'gnosis',
         providers[0].data.chain_id,
         providers[0].data.address
@@ -323,6 +475,16 @@ const PaymentsHistory: React.FC = () => {
     } else {
       console.log('no provider set');
     }
+  };
+
+  const updateStatus = (txHash: string, status: string) => {
+    const data: any = paymentsRes;
+    data.map((item: any) => {
+      if (item.transactionHash === txHash) {
+        item.status = status;
+      }
+    });
+    setPaymentsRes(data);
   };
 
   useEffect(() => {
@@ -343,10 +505,10 @@ const PaymentsHistory: React.FC = () => {
   useEffect(() => {
     // refetch();
     // setPaymentsRes(paymentsData?.data || []);
+    const payments = paymentsRes?.filter((item) => item.status === paymentTab);
+    setPayments(payments || []);
     // console.log('payment pend', paymentsData?.data);
-  }, [paymentsData, isSuccess, daoid, activeDao, temp]);
-
-  const payments = paymentsRes?.filter((item) => item.status === paymentTab);
+  }, [paymentsData, isSuccess, daoid, activeDao, temp, paymentsRes, paymentTab]);
 
   return (
     <>
@@ -377,6 +539,7 @@ const PaymentsHistory: React.FC = () => {
           <PaymentsTable
             className="payments-history__table"
             data={payments}
+            updateStatus={updateStatus}
             upcoming={Tabs['Pending Payments'] === paymentTab}
             setTemp={setTemp}
             temp={temp}
