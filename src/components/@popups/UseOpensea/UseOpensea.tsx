@@ -77,7 +77,10 @@ const UseOpensea: React.FC<UseOpenseaProps> = ({ handleNFT, onClose }) => {
       <Button
         color="orange"
         className={styles.useBtn}
-        onClick={() => selected && handleNFT(selected.id.toString())}
+        onClick={async () => {
+          selected && handleNFT(selected.img.toString());
+          onClose();
+        }}
       >
         <span>Use</span>
       </Button>

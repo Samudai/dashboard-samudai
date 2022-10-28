@@ -86,7 +86,9 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
           const columns = tasks.map((item) => {
             return { name: item.name, id: item.id };
           });
-          const newColumnId = columns.find((item) => item.name === newColumn)?.id;
+          const newColumnId = columns.find(
+            (item) => item.id.toString() === newColumn
+          )?.id;
           if (newColumnId === columns.length - 1) {
             console.log('in review');
             sendNotification({
@@ -280,58 +282,60 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
 
   return (
     <React.Fragment>
+      {/* <ScrollContainer
+        hideScrollbars={false}
+        className="orange-scrollbar"
+        onClick={() => console.log('scrolll')}
+      > */}
       <DragDropContext onDragEnd={handleDragEnd}>
-        <ScrollContainer hideScrollbars={false} className="orange-scrollbar">
-          <div className={styles.root}>
-            <div className={styles.container}>
-              <div className={styles.workspace}>
-                {tasks.map((col) => (
-                  <Droppable droppableId={col.id.toString()} key={col.name}>
-                    {(provided) => (
-                      <div
-                        {...provided.droppableProps}
-                        ref={provided.innerRef}
-                        className={styles.col}
-                      >
-                        <header className={styles.head}>
-                          <h4 className={styles.headTitle}>{col.name}</h4>
-                          <button
-                            className={styles.headBtn}
-                            onClick={() => {
-                              console.log(col);
-                              setSelectedColumn(col);
-                              taskAddPopUp.open();
-                            }}
-                          >
-                            {/* <span style={{ color: 'white' }}>{col.items?.length}</span> */}
-                            <PlusIcon />
-                          </button>
-                        </header>
-                        <div className={styles.cards}>
-                          {col.items.map((item, idx) => (
-                            <BoardCard
-                              className={styles.item}
-                              item={item}
-                              index={idx}
-                              key={item.task_id}
-                              onClick={() =>
-                                handleClickDetails(
-                                  item.task_id || item.mongo_object || ''
-                                )
-                              }
-                            />
-                          ))}
-                          {provided.placeholder}
-                        </div>
+        <div className={styles.root}>
+          <div className={styles.container}>
+            <div className={styles.workspace}>
+              {tasks.map((col) => (
+                <Droppable droppableId={col.name} key={col.name}>
+                  {(provided) => (
+                    <div
+                      {...provided.droppableProps}
+                      ref={provided.innerRef}
+                      className={styles.col}
+                    >
+                      <header className={styles.head}>
+                        <h4 className={styles.headTitle}>{col.name}</h4>
+                        <button
+                          className={styles.headBtn}
+                          onClick={() => {
+                            console.log(col);
+                            setSelectedColumn(col);
+                            taskAddPopUp.open();
+                          }}
+                        >
+                          {/* <span style={{ color: 'white' }}>{col.items?.length}</span> */}
+                          <PlusIcon />
+                        </button>
+                      </header>
+                      <div className={styles.cards}>
+                        {col.items.map((item, idx) => (
+                          <BoardCard
+                            className={styles.item}
+                            item={item}
+                            index={idx}
+                            key={item.task_id}
+                            onClick={() =>
+                              handleClickDetails(item.task_id || item.mongo_object || '')
+                            }
+                          />
+                        ))}
+                        {provided.placeholder}
                       </div>
-                    )}
-                  </Droppable>
-                ))}
-              </div>
+                    </div>
+                  )}
+                </Droppable>
+              ))}
             </div>
           </div>
-        </ScrollContainer>
+        </div>
       </DragDropContext>
+      {/* </ScrollContainer> */}
       <PopupBox
         active={taskDetails.active}
         onClose={taskDetails.close}

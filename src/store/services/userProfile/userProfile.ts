@@ -11,6 +11,7 @@ import {
   getClanByMemberIdRequest,
   getMemberByIdResponse,
   searchMemberRes,
+  updateConnectionReq,
   updateMemberReq,
 } from './model';
 
@@ -43,6 +44,15 @@ export const userProfileApi = createApi({
     getConnectionsBySenderId: builder.query<any, string>({
       query: (id) => `/api/member/connection/sender/${id}`,
       providesTags: ['Connections'],
+    }),
+
+    updateConnection: builder.mutation<any, updateConnectionReq>({
+      query: (body) => ({
+        url: `/api/member/connection/update`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Connections'],
     }),
     getProjectByMemberId: builder.mutation<
       getProjectByMemberIdResponse,
@@ -123,4 +133,5 @@ export const {
   useLazySearchMemberQuery,
   useUpdateSubDomainMutation,
   useUpdateSkillsMutation,
+  useUpdateConnectionMutation,
 } = userProfileApi;

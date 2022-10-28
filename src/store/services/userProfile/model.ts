@@ -146,3 +146,10 @@ export interface searchMemberRes {
   data?: Member[];
   error?: string;
 }
+
+export interface updateConnectionReq {
+  id: string;
+  sender_id: string;
+  receiver_id: string;
+  status: string;
+}

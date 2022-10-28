@@ -33,7 +33,7 @@ interface FormDataType {
   name: string;
   username: string;
   links: FormDataLinksType;
-  skills: ISkill[];
+  skills: string[];
   avatar: File | null;
   NFT: string | null;
 }
@@ -59,6 +59,11 @@ const Profile: React.FC<ProfileProps> = (props) => {
 
   const [userLinks, setUserLinks] = useState(getDefaultLinks());
 
+  interface IData {
+    id: number;
+    img: string;
+  }
+
   const [formData, setFormData] = useState<FormDataType>({
     NFT: null,
     name: '',
@@ -83,7 +88,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
         const data: FormDataType = {
           name: res.data?.member?.name || '',
           username: res.data?.member?.username || '',
-          skills: [],
+          skills: res?.data?.member?.skills || [],
           avatar: null,
           NFT: null,
           links: socials,
@@ -149,7 +154,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
           name: formData.name,
           email: data?.email || '',
           about: data?.about || '',
-          skills: [],
+          skills: data?.skills || [],
           profile_picture: picUrl || data?.profile_picture || '',
           ceramin_stream: data?.ceramic_stream || '',
         },
@@ -193,14 +198,14 @@ const Profile: React.FC<ProfileProps> = (props) => {
     };
   };
 
-  const handleAddSkill = (skill: ISkill) => {
+  const handleAddSkill = (skill: string) => {
     setFormData({ ...formData, skills: [...formData.skills, skill] });
   };
 
-  const handleRemoveSkill = (skill: ISkill) => {
+  const handleRemoveSkill = (skill: string) => {
     setFormData({
       ...formData,
-      skills: formData.skills.filter((s) => s.id !== skill.id),
+      skills: formData.skills.filter((s) => s !== skill),
     });
   };
 
@@ -220,7 +225,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
     <div className={styles.root}>
       <ProfilePicture
         className={styles.avatar}
-        avatar={formData.avatar}
+        avatar={formData.avatar || formData.NFT}
         onChange={handleAvatar}
         handleNFT={handleNFT}
       />
@@ -254,12 +259,12 @@ const Profile: React.FC<ProfileProps> = (props) => {
         filledLinks={userLinks}
         onChange={handleLinks}
       />
-      <EditProfileSkills
+      {/* <EditProfileSkills
         className={styles.skills}
         skills={formData.skills}
         onAddSkill={handleAddSkill}
         onRemoveSkill={handleRemoveSkill}
-      />
+      /> */}
       <Button color="green" className={styles.saveBtn} onClick={handleSave}>
         <span>Save</span>
       </Button>
