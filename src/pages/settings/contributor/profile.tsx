@@ -14,7 +14,6 @@ import { useTypedDispatch } from 'hooks/useStore';
 import EditProfileSkills from 'components/@pages/profile/popups/EditProfileSkills';
 import PorfolioLinks, {
   FormDataLinksType,
-  getDefaultLinks,
 } from 'components/@pages/profile/popups/PorfolioLinks';
 import ProfilePicture from 'components/@pages/profile/popups/ProfilePicture';
 import Button from 'ui/@buttons/Button/Button';
@@ -34,6 +33,16 @@ interface FormDataType {
   avatar: File | null;
   NFT: string | null;
 }
+
+const getDefaultLinks = () => ({
+  twitter: '',
+  behance: '',
+  dribbble: '',
+  mirror: '',
+  fiverr: '',
+  linkedIn: '',
+  github: '',
+});
 
 const Profile: React.FC<ProfileProps> = (props) => {
   const [getMemberDetails] = useGetMemberByIdMutation();
