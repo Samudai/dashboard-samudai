@@ -1,7 +1,30 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import store from 'store/store';
-import { IGetNotionProperties, addColumnRequest, addCommentRequest, bulkTaskPositionUpdateRequest, createTaskRequest, createTaskResponse, getAccessResponse, getDepartmentByDaoIdResponse, getNotionDatabaseResponse, getProjectByIdResponse, getProjectByLinkResponse, getTaskByTaskIdResponse, getTasksByProjectIdResponse, gitHubReposRes, importNotionRequest, personalTaskResponse, taskUpdateReq, updateColumnHeadsRequest, updateColumnsRequest, updatePositionRequest, updateProjectAccessRequest, updateProjectReq } from './model';
-
+import {
+  IGetNotionProperties,
+  addColumnRequest,
+  addCommentRequest,
+  bulkTaskPositionUpdateRequest,
+  createTaskRequest,
+  createTaskResponse,
+  getAccessResponse,
+  getDepartmentByDaoIdResponse,
+  getNotionDatabaseResponse,
+  getProjectByIdResponse,
+  getProjectByLinkResponse,
+  getTaskByTaskIdResponse,
+  getTasksByProjectIdResponse,
+  gitHubReposRes,
+  importNotionRequest,
+  personalTaskResponse,
+  taskUpdateReq,
+  updateColumnHeadsRequest,
+  updateColumnsRequest,
+  updatePinnedRequest,
+  updatePositionRequest,
+  updateProjectAccessRequest,
+  updateProjectReq,
+} from './model';
 
 require('dotenv').config();
 
@@ -109,7 +132,7 @@ export const projectApi = createApi({
     }),
     updateColumns: builder.mutation<any, updateColumnsRequest>({
       query: (body) => ({
-        url: `/api/task/update/column`,
+        url: `/api/update/column`,
         method: 'POST',
         body,
       }),
@@ -122,6 +145,14 @@ export const projectApi = createApi({
         body,
       }),
       invalidatesTags: ['Task', 'Project'],
+    }),
+    updatePinned: builder.mutation<any, updatePinnedRequest>({
+      query: (body) => ({
+        url: `/api/project/update/pinned`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Project'],
     }),
     updateRow: builder.mutation<any, updatePositionRequest>({
       query: (body) => ({
@@ -203,4 +234,5 @@ export const {
   useGetPRsMutation,
   useTaskUpdateMutation,
   useBulkTaskPositionUpdateMutation,
+  useUpdatePinnedMutation,
 } = projectApi;

@@ -10,6 +10,7 @@ import routes from 'root/router/routes';
 import {
   useLazyDiscoveryDaoQuery,
   useLazyDiscoveryMemberQuery,
+  useLazyGetFavDaosQuery,
 } from 'store/services/Discovery/Discovery';
 import useInput from 'hooks/useInput';
 import usePopup from 'hooks/usePopup';
@@ -37,6 +38,7 @@ import TabNavigation from 'ui/TabNavigation/TabNavigation';
 import UserSkill from 'ui/UserSkill/UserSkill';
 import { toast } from 'utils/toast';
 import { Roles } from 'utils/types/User';
+import { getMemberId } from 'utils/utils';
 import styles from 'styles/pages/discovery.module.scss';
 
 const tabs = [
@@ -58,6 +60,7 @@ const Discovery: React.FC = () => {
   const { daoid } = useParams();
   const [daoData, setDaoData] = useState<any[]>([]);
   const [memberData, setMemberData] = useState<any[]>([]);
+  const [favDaos, setFavDaos] = useState<any>({});
   const [role, setRole] = useState<Roles>(Roles.ADMIN);
   const [sort, setSort] = useState<DiscoverySortType>(
     getSortList(role === Roles.ADMIN)[0]
@@ -69,14 +72,21 @@ const Discovery: React.FC = () => {
 
   const [getDiscoveryDao] = useLazyDiscoveryDaoQuery();
   const [getDiscoveryMember] = useLazyDiscoveryMemberQuery();
+  const [getFavoriteDaos] = useLazyGetFavDaosQuery();
 
   useEffect(() => {
     const fun = async () => {
       try {
         const res = await getDiscoveryDao().unwrap();
         const res2 = await getDiscoveryMember().unwrap();
+        const res3 = await getFavoriteDaos(getMemberId()).unwrap();
         setDaoData(res?.data || ([] as DiscoverDAOResponse[]));
         setMemberData(res2?.data || ([] as DiscoverMemberResponse[]));
+        const daoToFavMap = res3?.data?.favourite_list?.reduce((acc: any, dao) => {
+          acc[dao?.dao_id] = dao?.favourite_id;
+          return acc;
+        }, {});
+        setFavDaos(daoToFavMap || {});
       } catch (err) {
         toast('Failure', 5000, 'Error in fetching discovery data', '');
       }
@@ -206,6 +216,7 @@ const Discovery: React.FC = () => {
               <DiscoveryCard
                 type={role === Roles.ADMIN ? 'dao' : 'profile'}
                 data={item}
+                favDaoId={favDaos[item.dao_id]}
                 key={role === Roles.ADMIN ? item?.dao_id : item?.member_id}
               />
             ))}

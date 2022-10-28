@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Select from 'react-select';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import {
@@ -29,8 +29,10 @@ interface CreateFormItemProps {
 }
 
 const ViewFormItem: React.FC<CreateFormItemProps> = ({ data, isFirst, id }) => {
-  const [answerType, setAnswerType] = useState(data.type || AnswerType.TEXT);
-
+  const [answerType, setAnswerType] = useState();
+  useEffect(() => {
+    setAnswerType(data?.type || AnswerType.TEXT);
+  }, []);
   return (
     <li className={styles.root}>
       <div className={styles.head}>
@@ -47,7 +49,7 @@ const ViewFormItem: React.FC<CreateFormItemProps> = ({ data, isFirst, id }) => {
         <Input className={styles.inputText} value={data.answer[0]} />
       )}
       {[FormEnums.QuestionType.SELECT, FormEnums.QuestionType.MULTISELECT].includes(
-        answerType
+        answerType!
       ) && (
         <ul className={styles.select}>
           {data.select.map((option: any) => (

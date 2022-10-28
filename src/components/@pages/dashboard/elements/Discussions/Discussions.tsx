@@ -4,7 +4,7 @@ import { Discussion, DiscussionResponse } from '@samudai_xyz/gateway-consumer-ty
 import axios from 'axios';
 import routes from 'root/router/routes';
 import { selectActiveDao } from 'store/features/common/slice';
-import { useGetDiscussionsMutation } from 'store/services/Discussion/discussion';
+import { useLazyGetDiscussionsQuery } from 'store/services/Discussion/discussion';
 import { DiscussionData } from 'store/services/Discussion/model';
 import useRequest from 'hooks/useRequest';
 import { useTypedSelector } from 'hooks/useStore';
@@ -14,10 +14,9 @@ import DiscussionsItem from './DiscussionsItem';
 import DiscussionsSkeleton from './DiscussionsSkeleton';
 import '../../styles/Discussions.scss';
 
-
 const Discussions: React.FC = () => {
   const activeDao = useTypedSelector(selectActiveDao);
-  const [discussions] = useGetDiscussionsMutation();
+  const [discussions] = useLazyGetDiscussionsQuery();
   const { daoid } = useParams();
   const navigate = useNavigate();
   const [data, setData] = useState<DiscussionResponse[]>([]);

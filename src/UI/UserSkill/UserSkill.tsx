@@ -10,6 +10,7 @@ type UserSkillProps = {
   skill: string;
   placeholder?: string;
   hideCross?: boolean;
+  onRemove?: () => void;
 } & React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>;
 
 const UserSkill: React.FC<UserSkillProps> = ({
@@ -17,6 +18,7 @@ const UserSkill: React.FC<UserSkillProps> = ({
   skill,
   placeholder,
   hideCross,
+  onRemove,
   ...props
 }) => {
   const firstLetter = skill.slice(0, 1);
@@ -46,7 +48,7 @@ const UserSkill: React.FC<UserSkillProps> = ({
           {placeholder && <i> {placeholder}</i>}
         </p>
         {!hideCross && (
-          <div style={{ marginLeft: '5px', width: '12px' }}>
+          <div className="ui-user-skill__closeBtn" onClick={onRemove}>
             <CloseButton />
           </div>
         )}

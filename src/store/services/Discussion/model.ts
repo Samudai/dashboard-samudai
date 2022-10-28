@@ -42,6 +42,11 @@ export interface getMessageResponse {
   data: Message[];
   error?: string;
 }
+export interface getDiscussionByMemberIdResponse {
+  message: string;
+  data: DiscussionResponse[];
+  error?: string;
+}
 
 export interface createMessageReq {
   message: {

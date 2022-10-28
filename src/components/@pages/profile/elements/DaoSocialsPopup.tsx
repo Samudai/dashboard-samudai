@@ -1,11 +1,14 @@
 import { useState } from 'react';
+import { useParams } from 'react-router-dom';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import * as Socials from 'UI/SVG/socials';
 import { selectAccess } from 'store/features/common/slice';
+import { useUpdateDaoSocialsMutation } from 'store/services/Dashboard/dashboard';
 import { useTypedSelector } from 'hooks/useStore';
 import Popup from 'components/@popups/components/Popup/Popup';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
+import { toast } from 'utils/toast';
 import styles from './DaoSocialsPopup.module.scss';
 
 interface PorfolioLinksProps {
@@ -18,9 +21,8 @@ interface PorfolioLinksProps {
 interface FormDataLinksType {
   twitter: string;
   discord: string;
-  dribbble: string;
   mirror: string;
-  behance: string;
+  website: string;
 }
 
 type OrderType = {
@@ -65,6 +67,7 @@ const order: OrderType[] = [
 
 const DaoSocialsPopup: React.FC<PorfolioLinksProps> = ({ links, onChange }) => {
   const [socials, setSocials] = useState(order);
+  const { daoid } = useParams();
   const access: boolean =
     useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
 
@@ -80,12 +83,29 @@ const DaoSocialsPopup: React.FC<PorfolioLinksProps> = ({ links, onChange }) => {
     });
     setSocials(newSocials);
   };
+  const [updateSocial] = useUpdateDaoSocialsMutation();
+  const handleSave = async () => {
+    try {
+      const payload = {
+        daoSocial: socials.map((item) => {
+          return {
+            type: item.name,
+            url: item.value,
+            dao_id: daoid!,
+          };
+        }),
+      };
+      const res = await updateSocial(payload).unwrap();
+    } catch (err: any) {
+      toast('Failure', 5000, 'Save Failed', '');
+    }
+  };
 
   return (
     <Popup className={styles.popup}>
       <div className={styles.head}>
         <h2 className={styles.headTitle}>Socials</h2>
-        {access && (
+        {false && (
           <Button
             color="orange"
             onClick={() =>
@@ -113,7 +133,7 @@ const DaoSocialsPopup: React.FC<PorfolioLinksProps> = ({ links, onChange }) => {
         ))}
       </ul>
       <div style={{ marginTop: '35px', display: 'flex', flexDirection: 'row-reverse' }}>
-        <Button>Save</Button>
+        <Button onClick={handleSave}>Save</Button>
       </div>
     </Popup>
   );

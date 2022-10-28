@@ -1,11 +1,16 @@
 import React from 'react';
-import { TaskStatus } from 'utils/types/Project';
-import { ProjectHelper } from 'utils/helpers/ProjectHelper';
+import { Navigate, useNavigate } from 'react-router-dom';
+import { ProjectEnums, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
+import { changeProjectid, selectActiveDao } from 'store/features/common/slice';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import ChartIcons from 'ui/SVG/chart';
+import { ProjectHelper } from 'utils/helpers/ProjectHelper';
+import { TaskStatus } from 'utils/types/Project';
 import styles from '../styles/Progress.module.scss';
 
 interface ProgressProps {
   statistic: ReturnType<typeof ProjectHelper.countStatusAll>;
+  projects: ProjectResponse[];
 }
 
 const replaceName = (status: string) => {
@@ -18,25 +23,88 @@ const replaceName = (status: string) => {
   );
 };
 
-const Progress: React.FC<ProgressProps> = ({ statistic }) => {
+const Progress: React.FC<ProgressProps> = ({ statistic, projects }) => {
   const items = Object.entries(statistic);
-
+  const activeDAO = useTypedSelector(selectActiveDao);
+  const navigate = useNavigate();
+  const investment = projects.filter(
+    (project) => project?.project_type === ProjectEnums.ProjectType.INVESTMENT
+  );
+  const defaultProject = projects
+    .filter((project) => project?.project_type === ProjectEnums.ProjectType.DEFAULT)
+    .filter((project) => project?.visibility === ProjectEnums.Visibility.PUBLIC);
+  const favorite = projects
+    .filter((project) => project?.pinned === true)
+    .filter((project) => project?.visibility === ProjectEnums.Visibility.PUBLIC);
+  const dispatch = useTypedDispatch();
   return (
     <div className={styles.root}>
       <ul className={styles.list}>
-        {items.map(([projectName, count]) => (
-           <li className={styles.item}  key={projectName}>
-           <div className={styles.itemWrapper}>
-             <div className={styles.itemContent}>
-               <ChartIcons.FavoriteChart className={styles.itemIcon} />
-               <p className={styles.itemInfo}>
-                 <strong>{count}</strong>
-                 <span>{replaceName(projectName)}</span>
-               </p>
-             </div>
-           </div>
-         </li>
+        {investment.length > 0 && (
+          <li
+            className={styles.item}
+            key={1}
+            onClick={() => {
+              dispatch(changeProjectid({ projectid: investment[0].project_id! }));
+
+              navigate(`/${activeDAO}/projects/${investment?.[0]?.project_id}/board`);
+            }}
+          >
+            <div className={styles.itemWrapper}>
+              <div className={styles.itemContent}>
+                <ChartIcons.FavoriteChart className={styles.itemIcon} />
+                <p className={styles.itemInfo}>
+                  <strong>{investment?.[0]?.task_count}</strong>
+                  <span>{'Investment'}</span>
+                </p>
+              </div>
+            </div>
+          </li>
+        )}
+        <li
+          className={styles.item}
+          key={2}
+          onClick={() => {
+            dispatch(changeProjectid({ projectid: defaultProject[0].project_id! }));
+            navigate(`/${activeDAO}/projects/${defaultProject?.[0]?.project_id}/board`);
+          }}
+        >
+          <div className={styles.itemWrapper}>
+            <div className={styles.itemContent}>
+              <ChartIcons.FavoriteChart className={styles.itemIcon} />
+              <p className={styles.itemInfo}>
+                <strong>{defaultProject?.[0]?.task_count}</strong>
+                <span>{'Other Tasks/Bounties'}</span>
+              </p>
+            </div>
+          </div>
+        </li>
+        {favorite.slice(0, investment.length > 0 ? 2 : 3).map((project, idx) => (
+          <li className={styles.item} key={idx + 4}>
+            <div className={styles.itemWrapper}>
+              <div className={styles.itemContent}>
+                <ChartIcons.FavoriteChart className={styles.itemIcon} />
+                <p className={styles.itemInfo}>
+                  <strong>{project?.task_count}</strong>
+                  <span>{project.title}</span>
+                </p>
+              </div>
+            </div>
+          </li>
         ))}
+        {/* {items.map(([projectName, count]) => (
+          <li className={styles.item} key={projectName}>
+            <div className={styles.itemWrapper}>
+              <div className={styles.itemContent}>
+                <ChartIcons.FavoriteChart className={styles.itemIcon} />
+                <p className={styles.itemInfo}>
+                  <strong>{count}</strong>
+                  <span>{replaceName(projectName)}</span>
+                </p>
+              </div>
+            </div>
+          </li>
+        ))} */}
       </ul>
     </div>
   );

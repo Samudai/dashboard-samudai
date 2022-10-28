@@ -98,6 +98,13 @@ export interface updateColumnHeadsRequest {
   updated_by: string;
 }
 
+export interface updatePinnedRequest {
+  projectId: string;
+  linkId: string;
+  pinned: boolean;
+  updatedBy: string;
+}
+
 export interface updatePositionRequest {
   task_id: string;
   position: number;
@@ -187,6 +194,7 @@ export interface getAccessResponse {
     roles: string[];
     created_at: string;
     updated_at: string;
+    invite_link: string;
   }[];
   error?: string;
 }

@@ -4,6 +4,7 @@ import {
   addParticipantReq,
   creatDiscussionRequest,
   createMessageReq,
+  getDiscussionByMemberIdResponse,
   getDiscussionResponse,
   getMessageResponse,
 } from './model';
@@ -28,6 +29,9 @@ export const discussionApi = createApi({
     getMessages: builder.query<getMessageResponse, string>({
       query: (id) => `/api/discussion/message/${id}`,
     }),
+    getDiscussionsByMemberId: builder.query<getDiscussionByMemberIdResponse, string>({
+      query: (id) => `/api/discussion/getfor/${id}`,
+    }),
     createMessage: builder.mutation<any, createMessageReq>({
       query: (body) => ({
         url: `/api/discussion/message/create`,
@@ -37,13 +41,13 @@ export const discussionApi = createApi({
       }),
       invalidatesTags: ['message', 'discussion'],
     }),
-    getDiscussions: builder.mutation<getDiscussionResponse, string>({
+    getDiscussions: builder.query<getDiscussionResponse, string>({
       query: (id) => ({
         url: `/api/discussion/getall/${id}`,
-        method: 'POST',
+        method: 'GET',
         // headers: { daoId: daoId },
       }),
-      invalidatesTags: ['discussion'],
+      providesTags: ['discussion'],
     }),
     addParticipant: builder.mutation<any, addParticipantReq>({
       query: (body) => ({
@@ -71,9 +75,10 @@ export const discussionApi = createApi({
 
 export const {
   useCreateDiscussionMutation,
-  useGetDiscussionsMutation,
+  useLazyGetDiscussionsQuery,
   useLazyGetMessagesQuery,
   useCreateMessageMutation,
   useAddParticipantMutation,
   useLazyCheckIsParticipantQuery,
+  useLazyGetDiscussionsByMemberIdQuery,
 } = discussionApi;
