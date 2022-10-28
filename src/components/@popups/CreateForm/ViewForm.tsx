@@ -11,6 +11,7 @@ import {
   useUpdateFormMutation,
 } from 'store/services/Dashboard/dashboard';
 import { useTypedSelector } from 'hooks/useStore';
+import Loader from 'components/Loader/Loader';
 import Button from 'ui/@buttons/Button/Button';
 import { toast } from 'utils/toast';
 import CreateFormItem from './CreateFormItem';
@@ -37,29 +38,35 @@ const ViewForm: React.FC<ViewFormProps> = ({
 }) => {
   const navigate = useNavigate();
   const [data, setData] = useState<any[]>([]);
+  const [load, setLoad] = useState<boolean>(false);
   const [getResponse] = useLazyResponsesByFormIDQuery();
   useEffect(() => {
     const fun = async () => {
       try {
+        setLoad(false);
         const res = await getResponse(form_id).unwrap();
-        setData(res?.data?.response || []);
+        setData(res?.data?.response.responses);
+        console.log(res?.data?.response.responses);
+        setLoad(true);
       } catch (err) {
+        setLoad(true);
         console.error(err);
       }
     };
     if ((retreivedData || []).length) {
+      console.log(retreivedData);
       setData(retreivedData);
+      setLoad(true);
     } else {
       fun();
     }
-    console.log('retreivedData', retreivedData);
   }, [form_id]);
 
   const [updateForm] = useUpdateFormMutation();
   const [createResponse] = useCreateResponseMutation();
   const activeDAO = useTypedSelector(selectActiveDao);
-  console.log(data);
-  return (
+
+  return load ? (
     <Popup className={styles.root}>
       {/* prettier-ignore */}
       <PopupTitle
@@ -67,9 +74,10 @@ const ViewForm: React.FC<ViewFormProps> = ({
         title={<><strong>View</strong> Response</>}
       />
       <ul className={styles.body}>
-        {retreivedData?.map((val: any, index: any) => (
-          <ViewFormItem data={val} isFirst={index === 0} key={index} id={index} />
-        ))}
+        {load &&
+          data?.map((val: any, index: any) => (
+            <ViewFormItem data={val} isFirst={index === 0} key={index} id={index} />
+          ))}
       </ul>
       <footer className={styles.controls}>
         {/* <Button color="green" className={styles.controlsBtn}>
@@ -80,6 +88,8 @@ const ViewForm: React.FC<ViewFormProps> = ({
         </Button>
       </footer>
     </Popup>
+  ) : (
+    <Loader />
   );
 };
 

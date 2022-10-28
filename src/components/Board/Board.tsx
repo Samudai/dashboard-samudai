@@ -286,7 +286,7 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
             <div className={styles.container}>
               <div className={styles.workspace}>
                 {tasks.map((col) => (
-                  <Droppable droppableId={col.name} key={col.name}>
+                  <Droppable droppableId={col.id.toString()} key={col.name}>
                     {(provided) => (
                       <div
                         {...provided.droppableProps}
@@ -314,7 +314,11 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
                               item={item}
                               index={idx}
                               key={item.task_id}
-                              onClick={handleClickDetails}
+                              onClick={() =>
+                                handleClickDetails(
+                                  item.task_id || item.mongo_object || ''
+                                )
+                              }
                             />
                           ))}
                           {provided.placeholder}
@@ -340,12 +344,7 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
             status={KanbanHelper.getListItems(project)}
           />
         ) : (
-          <ViewForm
-            onClose={taskDetails.close}
-            form_id={
-              project?.tasks?.find((task) => task.task_id === detailsId)?.response_id!
-            }
-          />
+          <ViewForm onClose={taskDetails.close} form_id={detailsId!} />
         )}
       </PopupBox>
       <PopupBox

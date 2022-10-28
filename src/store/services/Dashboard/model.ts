@@ -174,3 +174,11 @@ export interface DiscordEvent {
     created_at: string;
   }[];
 }
+
+export interface updateDaosocialsReq {
+  daoSocial: {
+    dao_id: string;
+    type: string;
+    url: string;
+  }[];
+}

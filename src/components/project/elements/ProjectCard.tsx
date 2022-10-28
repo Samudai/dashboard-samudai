@@ -5,14 +5,20 @@ import clsx from 'clsx';
 import { members as contributors } from 'root/members';
 import { changeProjectid } from 'store/features/common/slice';
 import { changeShowSettings } from 'store/features/common/slice';
+import { useUpdatePinnedMutation } from 'store/services/projects/totalProjects';
 import { useTypedDispatch } from 'hooks/useStore';
 import ProgressLine from 'ui/Progress/Progress';
+import ArchiveIcon from 'ui/SVG/ArchiveIcon';
 import BookIcon from 'ui/SVG/BookIcon';
 import LockIcon from 'ui/SVG/LockIcon';
 import PenIcon from 'ui/SVG/PenIcon';
 import PeopleIcon from 'ui/SVG/PeopleIcon';
+import PlusIcon from 'ui/SVG/PlusIcon';
 import TextOverflow from 'ui/TextOverflow/TextOverflow';
+import { cutText } from 'utils/format';
+import { toast } from 'utils/toast';
 import { IProject, ProjectVisibilty } from 'utils/types/Project';
+import { getMemberId } from 'utils/utils';
 import styles from '../styles/ProjectCard.module.scss';
 
 interface ProjectCardProps {
@@ -37,6 +43,8 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   // const contributors = ProjectHelper.getContributorsAll(project);
   // const comments = ProjectHelper.getCommentsAll(project);
   // const { progress, hours } = ProjectHelper.getStatistics(project);
+  const [bookmark, setBookmark] = React.useState(project?.pinned);
+  const [updatePinned] = useUpdatePinnedMutation();
   const { daoid } = useParams();
   const progress =
     project?.task_count === 0
@@ -47,7 +55,22 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   const navigate = useNavigate();
   const dispatch = useTypedDispatch();
 
-  console.log('count', project);
+  const handlePinned = async (e: any) => {
+    debugger;
+    e.stopPropagation();
+    setBookmark(!bookmark);
+    try {
+      const res = await updatePinned({
+        projectId: project.project_id!,
+        pinned: !bookmark,
+        linkId: daoid!,
+        updatedBy: getMemberId(),
+      }).unwrap();
+    } catch (err: any) {
+      setBookmark(bookmark);
+      toast('Failure', 5000, 'error', err?.data?.message);
+    }
+  };
   return (
     <Component
       className={clsx(
@@ -78,11 +101,11 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                 <div className={styles.headerLeft}>
                   <BookIcon className={styles.headerIcon} />
                   <TextOverflow className={styles.headerName}>
-                    {project.title}
+                    {cutText(project.title, 20)}
                   </TextOverflow>
                 </div>
                 {/* <div>Department: {project.department}</div> */}
-                <button className={styles.btn}>
+                <button className={clsx(!!bookmark ? styles.btn1 : styles.btn)}>
                   {!isPin ? (
                     <PenIcon
                       onClick={() => {
@@ -90,7 +113,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                       }}
                     />
                   ) : (
-                    <div></div>
+                    <ArchiveIcon onClick={(e) => handlePinned(e)} />
                   )}
                 </button>
               </div>
@@ -141,12 +164,16 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
               {/* <p className={styles.infoValue} style={{ marginLeft: '10px' }}>
                 <span>{project?.task_count}</span>
               </p> */}
-              <button className={styles.btn}>
-                <PenIcon
-                  onClick={() => {
-                    dispatch(changeShowSettings({ showSettings: true }));
-                  }}
-                />
+              <button className={clsx(!!bookmark ? styles.btn1 : styles.btn)}>
+                {!isPin ? (
+                  <PenIcon
+                    onClick={() => {
+                      dispatch(changeShowSettings({ showSettings: true }));
+                    }}
+                  />
+                ) : (
+                  <ArchiveIcon onClick={(e) => handlePinned(e)} />
+                )}
               </button>
             </div>
             <div className={styles.center} data-role="center">

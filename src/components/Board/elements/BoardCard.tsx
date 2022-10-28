@@ -1,13 +1,14 @@
-import { TaskResponse } from '@samudai_xyz/gateway-consumer-types';
-import clsx from 'clsx';
-import { ITask } from 'utils/types/Project';
-import Members from 'ui/Members/Members';
 import React from 'react';
 import { Draggable, DraggableProvidedDraggableProps } from 'react-beautiful-dnd';
+import { TaskResponse } from '@samudai_xyz/gateway-consumer-types';
+import clsx from 'clsx';
+import Members from 'ui/Members/Members';
 import AttachmentIcon from 'ui/SVG/AttachmentIcon';
 import CommentsIcon from 'ui/SVG/CommentsIcon';
 import PenIcon from 'ui/SVG/PenIcon';
+import { cutText } from 'utils/format';
 import { FileHelper } from 'utils/helpers/FileHelper';
+import { ITask } from 'utils/types/Project';
 import styles from '../styles/BoardCard.module.scss';
 
 interface BoardCardProps {
@@ -27,9 +28,12 @@ const BoardCard: React.FC<BoardCardProps> = ({ item, index, className, onClick }
     ...styles,
     cursor: isDragging ? 'grab' : 'pointer',
   });
-
   return (
-    <Draggable draggableId={item.task_id.toString()} index={index} key={item.task_id}>
+    <Draggable
+      draggableId={item.task_id.toString() || item.mongo_object?.toString() || ''}
+      index={index}
+      key={item.task_id || item.mongo_object?.toString() || ''}
+    >
       {(provided, snapshot) => (
         <div
           ref={provided.innerRef}
@@ -40,7 +44,7 @@ const BoardCard: React.FC<BoardCardProps> = ({ item, index, className, onClick }
           onClick={() => onClick(item.task_id)}
         >
           <div className={styles.head}>
-            <h5 className={styles.headName}>{title}</h5>
+            <h5 className={styles.headName}>{cutText(title, 20)}</h5>
             <button className={styles.headSettings}>
               <PenIcon />
             </button>
