@@ -17,7 +17,7 @@ const getAction = (data: Activity) => {
     return `${username} created a new task: ${data.metadata?.title} `;
   }
   if (data.action_type === ActivityEnums.ActionType.TASK_UPDATED) {
-    return `${username} updated task: ${data.metadata?.title}' from ${data.metadata?.from} to ${data.metadata?.to}`;
+    return `${username} updated task: ${data.metadata?.title} from ${data.metadata?.from} to ${data.metadata?.to}`;
   }
 
   // Project

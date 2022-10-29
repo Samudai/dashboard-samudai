@@ -89,6 +89,12 @@ export interface updateColumnsRequest {
   updated_by: string;
 }
 
+export interface updateInvestmentColumnsRequest {
+  response_id: string;
+  col: number;
+  updated_by: string;
+}
+
 export interface updateColumnHeadsRequest {
   project_id: string;
   columns: {
@@ -110,6 +116,15 @@ export interface updatePositionRequest {
   position: number;
   updated_by: string;
   project_id: string;
+}
+
+export interface updateInvestmentPositionRequest {
+  taskResponsePosition: {
+    response_id: string;
+    position: number;
+    updated_by: string;
+    project_id: string;
+  };
 }
 
 export interface importNotionRequest {
