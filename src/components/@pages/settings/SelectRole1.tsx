@@ -1,14 +1,15 @@
 import React, { useEffect, useLayoutEffect, useState } from 'react';
 import Select from 'react-select';
+import { selectRoleStyles } from './utils/select-role.styles';
 import colors from 'root/constants/colors';
 import { selectStyles } from 'root/constants/selectStyles';
 import { roles } from 'store/services/Settings/model';
 import useDelayedSearch from 'hooks/useDelayedSearch';
-import { FormDataType } from 'pages/settings/access-managment';
+import { FormDataType } from 'pages/settings/dao/access-managment';
+import Loader from 'components/Loader/Loader';
 import Highlighter from 'ui/Highlighter/Highlighter';
 import { JobRole } from 'utils/types/Jobs';
 import styles from './styles/SelectRole.module.scss';
-import Loader from 'components/Loader/Loader';
 
 // const roles = Object.values(JobRole);
 
@@ -27,7 +28,7 @@ const SelectRole: React.FC<SelectRoleProps> = ({ roles, setFormData, id, formDat
 
   useEffect(() => {
     const accessArray: any[] = [];
-    console.log(formData)
+    console.log(formData);
     roles?.forEach((val) => {
       if (formData[id].roles.includes(val.role_id)) {
         accessArray.push({
@@ -41,8 +42,8 @@ const SelectRole: React.FC<SelectRoleProps> = ({ roles, setFormData, id, formDat
   }, [formData, id, list, roles]);
 
   useEffect(() => {
-    setLoad(true)
-  }, [defaultOptions])
+    setLoad(true);
+  }, [defaultOptions]);
 
   const searchDelay = useDelayedSearch((value: string) => {
     const search = value.toLowerCase().trim();
@@ -59,7 +60,7 @@ const SelectRole: React.FC<SelectRoleProps> = ({ roles, setFormData, id, formDat
     searchDelay(value);
   };
   const handleChange = (e: any) => {
-    setFormData((prev) => ({
+    setFormData((prev: any) => ({
       ...prev,
       [id]: {
         roles: Array.isArray(e) ? e.map((x) => x.label) : [],
@@ -71,34 +72,29 @@ const SelectRole: React.FC<SelectRoleProps> = ({ roles, setFormData, id, formDat
   return (
     <div className={styles.root}>
       <h3 className={styles.suptitle}>Roles</h3>
-        <Select
-          value={defaultOptions}
-          classNamePrefix="rs"
-          isClearable={true}
-          inputValue={search}
-          isMulti
-          onChange={handleChange}
-          onInputChange={handleSearch}
-          options={list.map((value) => {
-            return {
-              value: value.name,
-              label: value.role_id,
-            };
-          })}
-          styles={{
-            ...selectStyles,
-            input: (base, state) => ({
-              ...selectStyles.input?.(base, state),
-              color: colors.white,
-            }),
-          }}
-          placeholder="Select Roles"
-          formatOptionLabel={(data: { value: string }) => (
-            <div className={styles.label}>
-              <Highlighter search={search} text={data?.value} />
-            </div>
-          )}
-        />
+      <Select
+        value={defaultOptions}
+        classNamePrefix="rs"
+        isClearable={true}
+        inputValue={search}
+        isMulti
+        onChange={handleChange}
+        onInputChange={handleSearch}
+        options={list.map((value) => {
+          return {
+            value: value.name,
+            label: value.role_id,
+          };
+        })}
+        // menuIsOpen
+        styles={selectRoleStyles}
+        placeholder="Select Roles"
+        formatOptionLabel={(data: { value: string }) => (
+          <div className={styles.label} data-select-label>
+            <Highlighter search={search} text={data?.value} />
+          </div>
+        )}
+      />
     </div>
   );
 };

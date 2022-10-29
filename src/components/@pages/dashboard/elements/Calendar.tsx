@@ -1,10 +1,20 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import {
+  selectEventPopUp,
+  selectGuildId,
+  setEventPopUp,
+} from '../../../../store/features/common/slice';
+import { gcalDataArrange } from '../../../../utils/calendar/googleCal';
 import axios from 'axios';
 import dayjs from 'dayjs';
 import { selectActiveDao } from 'store/features/common/slice';
+import { useLazyGetGuildEventsQuery } from 'store/services/Dashboard/dashboard';
+import usePopup from 'hooks/usePopup';
 import useRequest from 'hooks/useRequest';
-import { useTypedSelector } from 'hooks/useStore';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import EventPopup from 'components/@popups/EventPopup/EventPopup';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Block from 'components/Block/Block';
 import MeetingCalendar from 'components/MeetingCalendar/MeetingCalendar';
 import { gcalGetEvents } from 'utils/calendar/googleCal';
@@ -18,32 +28,26 @@ const Calendar: React.FC = () => {
   const [data, setData] = useState<any[]>([]);
   const [currentMonth, setCurrentMonth] = useState<dayjs.Dayjs>(dayjs());
   const activeDAO = useTypedSelector(selectActiveDao);
+  const eventPopup = usePopup();
   const [fetchData, loading] = useRequest(async function () {
     const data = await gcalGetEvents(
       daoid!,
-      new Date().toISOString(),
-      new Date(new Date().setDate(new Date().getDate() + 100)).toISOString()
+      new Date(new Date().setDate(new Date().getDate() - 30)).toISOString(),
+      new Date(new Date().setDate(new Date().getDate() + 30)).toISOString()
     );
-    const obj: any = {};
-    const output: { meetings: (string | null)[]; date: string }[] = [];
-    data?.items?.forEach((val: { start: { dateTime: string } }) => {
-      if (val.start.dateTime.slice(0, 10) in obj) {
-        output.forEach((item) => {
-          if (item.date === val.start.dateTime.slice(0, 10)) {
-            item.meetings.push(null);
-          }
-        });
-      } else {
-        obj[val.start.dateTime.slice(0, 10)] = 1;
-        output.push({
-          meetings: [null],
-          date: val.start.dateTime.slice(0, 10),
-        });
-      }
-    });
-
+    const output = gcalDataArrange(data);
+    // console.log('calendar output', output);
     setData(output);
-    // console.log('calendar:', data);
+  });
+
+  const guildId = useTypedSelector(selectGuildId);
+  const [getDiscordEvents] = useLazyGetGuildEventsQuery();
+  const dispatch = useTypedDispatch();
+  const eventPopupBool = useTypedSelector(selectEventPopUp);
+  const [dData, setDData] = useState<any[]>([]);
+  const [fetchDData, loading1] = useRequest(async function () {
+    const response = await getDiscordEvents(guildId!).unwrap();
+    setDData(response?.data || []);
   });
 
   const media = { '< 400': 'small' };
@@ -64,6 +68,19 @@ const Calendar: React.FC = () => {
         onChangeMonth={setCurrentMonth}
         className="block-calendar__calendar"
       />
+      <PopupBox
+        active={eventPopupBool}
+        onClose={() => dispatch(setEventPopUp({ eventPopUp: false }))}
+      >
+        <EventPopup
+          onClose={() => dispatch(setEventPopUp({ eventPopUp: false }))}
+          dData={dData}
+          gData={data}
+        />
+      </PopupBox>
+      {/* <PopupBox active={eventPopup.active} onClose={eventPopup.close}>
+        <EventPopup onClose={eventPopup.close} gData={data} dData={dData} />
+      </PopupBox> */}
     </Block>
   );
 };

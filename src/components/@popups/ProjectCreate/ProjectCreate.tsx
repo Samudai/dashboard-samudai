@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { RequestType } from '../../../utils/activity/sendActivityUpdate';
 import ProjectSelect from '../ProjectImport/elements/ProjectSelect';
+import ReposSelect from '../ProjectImport/elements/ReposSelect';
 import Popup from '../components/Popup/Popup';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
@@ -12,15 +13,21 @@ import {
 import dayjs, { Dayjs } from 'dayjs';
 import { selectActiveDao, selectRoles } from 'store/features/common/slice';
 import { addSingleProject } from 'store/features/projects/projectSlice';
+import { useLazySearchMemberByDaoQuery } from 'store/services/Search/Search';
 import { getProjectByMemberIdQRequest } from 'store/services/projects/model';
-import { useLazyGetDepartmentByDaoIdQuery } from 'store/services/projects/totalProjects';
+import {
+  useLazyCheckGithubReposQuery,
+  useLazyGetDepartmentByDaoIdQuery,
+  useLazyGetReposQuery,
+} from 'store/services/projects/totalProjects';
 import {
   useAddProjectsByMemberMutation,
   useGetProjectByMemberIdMutation,
 } from 'store/services/userProfile/userProfile';
+import store from 'store/store';
 import useInput from 'hooks/useInput';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import AddPeople from 'components/@popups/components/elements/AddPeople';
+import AddPeople from 'components/@popups/components/elements/AddPeopleDao';
 import Button from 'ui/@buttons/Button/Button';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Input from 'ui/@form/Input/Input';
@@ -50,6 +57,7 @@ interface IMember {
   member_id: string;
   profile_picture: string | null;
   username: string;
+  name: string;
 }
 
 const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
@@ -67,8 +75,13 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
   const dispatch = useTypedDispatch();
   const activeDAO = useTypedSelector(selectActiveDao);
   const roles = useTypedSelector(selectRoles);
-
   const [addProjectApi] = useAddProjectsByMemberMutation();
+  const [repos, setRepos] = useState<string[]>([] as string[]);
+  const [selected, setSelected] = useState<string[]>([] as string[]);
+  const [repo, setRepo] = useState<string>('');
+  const [getRepos] = useLazyGetReposQuery();
+  const [list, setList] = useState<string[]>([] as string[]);
+  const [checkGithubRepos] = useLazyCheckGithubReposQuery();
 
   const [getProjects, { data: getProjectsData, isSuccess }] =
     useGetProjectByMemberIdMutation();
@@ -82,6 +95,23 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
           return { id: val.department_id, name: val.name };
         });
         setDepartmentList(dep || ([] as dep[]));
+      } catch (err) {
+        console.error(err);
+      }
+    };
+    fun();
+  }, [activeDAO]);
+
+  useEffect(() => {
+    const fun = async () => {
+      try {
+        const res = await checkGithubRepos(activeDAO);
+        const val = res?.data?.data?.exists;
+        if (val) {
+          const repos = await getRepos(activeDAO);
+          setRepos(repos?.data?.data?.repos || ([] as string[]));
+          setList(repos?.data?.data?.repos || ([] as string[]));
+        }
       } catch (err) {
         console.error(err);
       }
@@ -112,8 +142,8 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
         title,
         total_col: 5,
         department: departmentList.find((dep) => dep.name === department?.name)?.id,
-        // github_repos: [link],
-        poc_member_id: member_id,
+        github_repos: selected,
+        poc_member_id: leads[0]?.member_id,
         visibility: isOpen
           ? ProjectEnums.Visibility.PUBLIC
           : ProjectEnums.Visibility.PRIVATE,
@@ -124,6 +154,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
         project_type: ProjectEnums.ProjectType.DEFAULT,
         project_id: '',
         completed: false,
+        pinned: false,
       },
     })
       .unwrap() //TODO: add back to reducer
@@ -151,15 +182,40 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
           type: NotificationsEnums.SocketEventsToService.ADDED_TO_PROJECT,
         });
         updateActivity({
-          actionObj: {
-            type: 'projectCreated',
-            value: {
-              title: res.data.title,
-            },
+          dao_id: activeDAO,
+          member_id: getMemberId(),
+          project_id: res.data.project_id!,
+          task_id: '',
+          discussion_id: '',
+          job_id: '',
+          payment_id: '',
+          bounty_id: '',
+          action_type: ActivityEnums.ActionType.PROJECT_CREATED,
+          visibility: isOpen
+            ? ActivityEnums.Visibility.PUBLIC
+            : ActivityEnums.Visibility.PRIVATE,
+          member: {
+            username: store.getState().commonReducer?.member?.data.username || '',
+            profile_picture:
+              store.getState().commonReducer?.member?.data.profile_picture || '',
           },
-          visibility: ActivityEnums.Visibility.PUBLIC,
-          context: ActivityEnums.Context.PROJECT,
-          type: RequestType.PROJECT,
+          dao: {
+            dao_name: store.getState().commonReducer?.activeDaoName || '',
+            profile_picture: store.getState().commonReducer?.profilePicture || '',
+          },
+          project: {
+            project_name: title,
+          },
+          task: {
+            task_name: '',
+          },
+          action: {
+            message: '',
+          },
+          metadata: {
+            title: title,
+            id: res.data.project_id,
+          },
         });
         onClose?.();
       })
@@ -193,7 +249,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
         placeholder="Title of project"
         onChange={setTitle}
       />
-      <PopupSubtitle className={styles.subtitle} text="Start Date" />
+      {/* <PopupSubtitle className={styles.subtitle} text="Start Date" />
       <ul className={styles.row}>
         <li className={styles.colLeft}>
           <DatePicker value={startDate} onChange={setStartDate} />
@@ -202,6 +258,16 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
       <PopupSubtitle className={styles.subtitle} text="End Date" />
       <ul className={styles.row}>
         <li className={styles.colRight}>
+          <DatePicker value={deadline} onChange={setDeadline} />
+        </li>
+      </ul> */}
+      <ul className={`${styles.row} ${styles.rowDates}`}>
+        <li className={styles.colLeft}>
+          <PopupSubtitle className={styles.subtitleCol} text="Start Date" />
+          <DatePicker value={startDate} onChange={setStartDate} />
+        </li>
+        <li className={styles.colRight}>
+          <PopupSubtitle className={styles.subtitleCol} text="End Date" />
           <DatePicker value={deadline} onChange={setDeadline} />
         </li>
       </ul>
@@ -235,12 +301,17 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
         onChange={setText}
       />
 
-      <div className={styles.github}>
-        <div className={styles.githubIcon}>
-          <img src="/img/socials/github.svg" alt="github" />
-        </div>
-        <p className={styles.githubText}>Github Link</p>
-      </div>
+      {repos.length > 0 && (
+        <>
+          <div className={styles.github}>
+            <div className={styles.githubIcon}>
+              <img src="/img/socials/github.svg" alt="github" />
+            </div>
+            <p className={styles.githubText}>Github Repos</p>
+          </div>
+          <ReposSelect options={repos} setRepos={setSelected} />
+        </>
+      )}
       <ul className={styles.row}>
         <li className={styles.colLeft}>
           <Input value={link} placeholder="Type link" onChange={setLink} />

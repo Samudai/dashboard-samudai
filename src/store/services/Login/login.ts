@@ -1,6 +1,7 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import store from 'store/store';
 import {
+  AppsSendReq,
   LoginRequest,
   LoginResponse,
   departmentRequest,
@@ -38,7 +39,7 @@ export const loginApi = createApi({
     }),
     typeOfMember: builder.mutation<any, typeOfMemberReq>({
       query: (body) => ({
-        url: `api/onboarding/member/add`,
+        url: `/api/onboarding/member/add`,
         method: 'POST',
         body,
       }),
@@ -60,6 +61,13 @@ export const loginApi = createApi({
     snapshotAuth: builder.mutation<any, { daoId: string; snapshot: string }>({
       query: (body) => ({
         url: `/api/dao/add/snapshot`,
+        method: 'POST',
+        body,
+      }),
+    }),
+    connectAppsSend: builder.mutation<any, AppsSendReq>({
+      query: (body) => ({
+        url: `/api/onboarding/member/add`,
         method: 'POST',
         body,
       }),
@@ -88,6 +96,14 @@ export const loginApi = createApi({
     uploadProfilePic: builder.mutation<{ message: string; data: string }, FormData>({
       query: (body) => ({
         url: `/api/member/uploadProfilePicture`,
+        // mode: 'no-cors',
+        method: 'POST',
+        body,
+      }),
+    }),
+    updateProfilePic: builder.mutation<{ message: string; data: string }, FormData>({
+      query: (body) => ({
+        url: `/api/member/update/pfp`,
         // mode: 'no-cors',
         method: 'POST',
         body,
@@ -144,4 +160,6 @@ export const {
   useLazyCheckUserNameQuery,
   useCreateDepartmentMutation,
   useTypeOfMemberMutation,
+  useConnectAppsSendMutation,
+  useUpdateProfilePicMutation,
 } = loginApi;

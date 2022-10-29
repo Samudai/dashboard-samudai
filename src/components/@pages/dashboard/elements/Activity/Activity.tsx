@@ -1,11 +1,16 @@
 import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import ActivityPopup from '../../popups/Activity/ActivityPopup';
 import axios from 'axios';
+import clsx from 'clsx';
+import { useLazyGetActivityQuery } from 'store/services/Dashboard/dashboard';
 import usePopup from 'hooks/usePopup';
 import useRequest from 'hooks/useRequest';
+import styles from 'components/@pages/dashboard/styles/Reviews.module.scss';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
+import { getTime } from 'utils/utils';
 import RecentActivityItem from './ActivityItem';
 import ActivitySkeleton from './ActivitySkeleton';
 import '../../styles/Activity.scss';
@@ -13,14 +18,57 @@ import '../../styles/Activity.scss';
 const Activity: React.FC = (props = {}) => {
   const { active, open, close } = usePopup();
   const [data, setData] = useState<any[]>([]);
-  const [fetchData, loading] = useRequest(async function () {
-    const { data } = await axios.get<any[]>('/mockup/activity.json');
-    setData(data);
-  });
+  const { daoid } = useParams();
+  const [getActivity, { isLoading }] = useLazyGetActivityQuery();
+  const [projects, setProject] = useState<any[]>([]);
+  // const [fetchData, loading] = useRequest(async function () {
+  //   const { data } = await axios.get<any[]>('/mockup/activity.json');
+  //   setData(data);
+  // });
+
+  const removeFirstWord = (str: any) => {
+    const indexOfSpace = str.indexOf(' ');
+
+    if (indexOfSpace === -1) {
+      return '';
+    }
+
+    return str.substring(indexOfSpace + 1);
+  };
 
   useEffect(() => {
-    fetchData();
-  }, []);
+    // fetchData();
+    getActivity(daoid!)
+      .unwrap()
+      .then((res) => {
+        console.log('activity', res);
+        const data = res.data.map((item, id) => {
+          return {
+            idx: id,
+            img: item.member.profile_picture,
+            name: item.member.username,
+            action: removeFirstWord(item.action.message),
+            time: getTime(item.timestamp_property),
+          };
+        });
+        console.log('activity resp', data);
+        let uniq: any = {};
+        res.data.forEach((item) => {
+          if (item.project_id) {
+            uniq[item.project_id] = {
+              project_id: item.project_id,
+              project_name: item.project?.project_name,
+            };
+          }
+        });
+        const projects = Object.values(uniq).map((item: any) => item);
+        setProject(projects);
+        setData(data);
+      })
+      .catch(() => {
+        setData([]);
+      });
+  }, [daoid]);
 
   return (
     <Block className="activity">
@@ -29,17 +77,47 @@ const Activity: React.FC = (props = {}) => {
         <Block.Link onClick={open} />
       </Block.Header>
       <Block.Scrollable>
-        <Skeleton
-          className="activity__list"
-          component="ul"
-          loading={loading}
-          skeleton={<ActivitySkeleton />}
-        >
-          {data.map(RecentActivityItem)}
-        </Skeleton>
+        {data.length > 0 ? (
+          <Skeleton
+            className="activity__list"
+            component="ul"
+            loading={isLoading}
+            skeleton={<ActivitySkeleton />}
+          >
+            {data?.map(RecentActivityItem)}
+          </Skeleton>
+        ) : (
+          <Block className={clsx(styles.root)}>
+            <Block.Header>
+              {/* <button className="dashboard-skills__edit" onClick={popup.open}>
+          <PenIcon />
+        </button> */}
+            </Block.Header>
+            <Block.Scrollable>
+              <Skeleton loading={false} skeleton={<ActivitySkeleton />}>
+                <header>
+                  <div
+                    className={styles.reviewsPreview}
+                    style={{ marginTop: '0px', minHeight: '100px' }}
+                  >
+                    {
+                      <div style={{ color: '#fdc087', marginTop: '20px' }}>
+                        No Activity yet
+                      </div>
+                    }
+                    {/* <CalendarIcon style={{ height: '200px' }} /> */}
+                  </div>
+                </header>
+              </Skeleton>
+            </Block.Scrollable>
+            {/* <PopupBox active={popup.active} onClose={popup.close}>
+        <SkillsAdd onClose={popup.close} changeSkills={setSkillsData} />
+      </PopupBox> */}
+          </Block>
+        )}
       </Block.Scrollable>
       <PopupBox active={active} onClose={close}>
-        <ActivityPopup />
+        <ActivityPopup projectsData={projects} />
       </PopupBox>
     </Block>
   );

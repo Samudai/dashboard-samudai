@@ -1,8 +1,12 @@
 import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import axios from 'axios';
-import { IConnectList } from 'utils/types/Connections';
 import ContributorLayout from 'root/layouts/ContributorLayout/ContributorLayout';
 import routes from 'root/router/routes';
+import {
+  useLazyGetConnectionsByMemberIdQuery,
+  useLazyGetConnectionsByReceiverIdQuery,
+} from 'store/services/userProfile/userProfile';
 import useRequest from 'hooks/useRequest';
 import Header from 'components/Header/Header';
 import UserCard from 'components/UserCard/UserCard';
@@ -10,7 +14,9 @@ import BackButton from 'ui/@buttons/Back/Back';
 import Button from 'ui/@buttons/Button/Button';
 import RouteHeader from 'ui/RouteHeader/RouteHeader';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
+import { IConnectList } from 'utils/types/Connections';
 import styles from 'styles/pages/connections.module.scss';
+import ConnectionItem from './ConnectionItem';
 
 enum TabType {
   Requests,
@@ -19,16 +25,24 @@ enum TabType {
 
 const Connections: React.FC = () => {
   const [activeTab, setActiveTab] = useState<TabType>(TabType.Connected);
-  const [connections, setConnections] = useState<IConnectList>({} as IConnectList);
+  const [connections, setConnections] = useState<any[]>([]);
+  const [requests, setRequests] = useState<any[]>([]);
+  const { memberid } = useParams();
+  const [getRequests] = useLazyGetConnectionsByReceiverIdQuery();
+  const [getConnections] = useLazyGetConnectionsByMemberIdQuery();
 
-  const [fetchConnections, loading] = useRequest(async () => {
-    const { data } = await axios.get<IConnectList>('/mockup/connections.json');
-    if (!data) return;
-    setConnections(data);
+  const [fetchConnections, loading1] = useRequest(async () => {
+    const res = await getRequests(memberid!).unwrap();
+    setRequests(res?.data?.connections);
+  });
+  const [fetRequests, loading2] = useRequest(async () => {
+    const res = await getConnections(memberid!).unwrap();
+    setConnections(res?.data?.connections);
   });
 
   useEffect(() => {
     fetchConnections();
+    fetRequests();
   }, []);
 
   return (
@@ -51,50 +65,60 @@ const Connections: React.FC = () => {
             active={activeTab === TabType.Requests}
             onClick={() => setActiveTab(TabType.Requests)}
           >
-            {connections.requests?.length && <span className={styles.navLabel}></span>}
-            <span className={styles.navName}>Requests</span>
-            {connections.requests?.length && (
-              <span className={styles.navCount}>{connections.requests.length}</span>
+            {requests?.length && (
+              <span
+                className={styles.navLabel}
+                style={{ height: '100%', width: '25%', textAlign: 'right' }}
+              >
+                {requests?.length}
+              </span>
             )}
+            <span className={styles.navName}>Requests</span>
+            {/* {connections.requests?.length && (
+              <span className={styles.navCount}>{connections.length}</span>
+            )} */}
           </TabNavigation.Button>
         </TabNavigation>
         <div className={styles.list}>
           <ul className={styles.cards}>
+            {/* <ConnectionItem items={connections.connected} /> */}
             {activeTab === TabType.Connected &&
-              connections.connected?.map((user) => (
-                <UserCard
-                  className={styles.card}
-                  key={user.id}
-                  user={user}
-                  controls={
-                    <div className={styles.controls}>
-                      <Button color="green" className={styles.controlsButton}>
-                        <span>Profile</span>
-                      </Button>
-                      <Button className={styles.controlsButton}>
-                        <span>Message</span>
-                      </Button>
-                    </div>
-                  }
-                />
+              connections?.map((user) => (
+                <ConnectionItem key={user.id} data={user} connected />
+                // <UserCard
+                //   className={styles.card}
+                //   key={user.id}
+                //   user={user}
+                //   controls={
+                //     <div className={styles.controls}>
+                //       <Button color="green" className={styles.controlsButton}>
+                //         <span>Profile</span>
+                //       </Button>
+                //       <Button className={styles.controlsButton}>
+                //         <span>Message</span>
+                //       </Button>
+                //     </div>
+                //   }
+                // />
               ))}
             {activeTab === TabType.Requests &&
-              connections.requests?.map((user) => (
-                <UserCard
-                  className={styles.card}
-                  key={user.id}
-                  user={user}
-                  controls={
-                    <div className={styles.controls}>
-                      <Button color="green" className={styles.controlsButton}>
-                        <span>Profile</span>
-                      </Button>
-                      <Button className={styles.controlsButton}>
-                        <span>Confirm</span>
-                      </Button>
-                    </div>
-                  }
-                />
+              requests?.map((user) => (
+                <ConnectionItem key={user.id} data={user} />
+                // <UserCard
+                //   className={styles.card}
+                //   key={user.id}
+                //   user={user}
+                //   controls={
+                //     <div className={styles.controls}>
+                //       <Button color="green" className={styles.controlsButton}>
+                //         <span>Profile</span>
+                //       </Button>
+                //       <Button className={styles.controlsButton}>
+                //         <span>Confirm</span>
+                //       </Button>
+                //     </div>
+                //   }
+                // />
               ))}
           </ul>
         </div>

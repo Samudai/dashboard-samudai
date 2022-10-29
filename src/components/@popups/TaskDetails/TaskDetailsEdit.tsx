@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import Linkify from 'react-linkify';
+import { useParams } from 'react-router-dom';
 import Popup from '../components/Popup/Popup';
 import TaskAttachments from './elements/TaskAttachments';
 import TaskComments from './elements/TaskComments';
@@ -8,13 +9,12 @@ import TaskInfo from './elements/TaskInfo';
 import TaskSubtasks from './elements/TaskSubtasks';
 import AddContributor from './views/AddContributor';
 import UserProfileDetails from './views/UserProfileDetails';
-import {
-  ProjectResponse,
-  TaskResponse,
-} from '@samudai_xyz/gateway-consumer-types/dist/types';
+import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
+import { ProjectResponse, TaskResponse } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import { clsx } from 'clsx';
 import dayjs from 'dayjs';
 import { useTaskUpdateMutation } from 'store/services/projects/totalProjects';
+import store from 'store/store';
 import useInput from 'hooks/useInput';
 import usePopup from 'hooks/usePopup';
 import Button from 'ui/@buttons/Button/Button';
@@ -26,11 +26,13 @@ import PenIcon from 'ui/SVG/PenIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import UserInfo from 'ui/UserInfo/UserInfo';
 import UserSkill from 'ui/UserSkill/UserSkill';
+import { updateActivity } from 'utils/activity/updateActivity';
 import { toCamelCase } from 'utils/format';
 import { dynamicColumnType } from 'utils/helpers/KanbanHelper';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import styles from './styles/TaskDetails.module.scss';
+
 
 interface IMember {
   member_id: string;
@@ -57,6 +59,7 @@ const TaskDetailsEdit: React.FC<TaskDetailsProps> = ({
   const [description, setDescription] = useInput<HTMLTextAreaElement>(
     task?.description || ''
   );
+  const {daoid} = useParams();
   const [title, setTitle] = useInput<HTMLTextAreaElement>(task?.title || '');
   const [profile, setProfile] = useState<IMember | null>(null);
   const [deadlineDate, setDeadlineDate] = useState();

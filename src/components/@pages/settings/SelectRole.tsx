@@ -2,13 +2,14 @@ import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import Select from 'react-select';
 import { FilterOptionOption } from 'react-select/dist/declarations/src/filters';
+import { selectRoleStyles } from './utils/select-role.styles';
 import colors from 'root/constants/colors';
 import { selectStyles } from 'root/constants/selectStyles';
 import { selectActiveDao } from 'store/features/common/slice';
 import { roles } from 'store/services/Settings/model';
 import useDelayedSearch from 'hooks/useDelayedSearch';
 import { useTypedSelector } from 'hooks/useStore';
-import { FormDataType } from 'pages/settings/access-managment';
+import { FormDataType } from 'pages/settings/dao/access-managment';
 import Highlighter from 'ui/Highlighter/Highlighter';
 import { JobRole } from 'utils/types/Jobs';
 import styles from './styles/SelectRole.module.scss';
@@ -83,6 +84,7 @@ const SelectRole: React.FC<SelectRoleProps> = ({ roles, setFormData, id, formDat
         <Select
           defaultValue={defaultOptions}
           classNamePrefix="rs"
+          className={styles.selectRole}
           inputValue={search}
           isClearable={true}
           isMulti={true}
@@ -94,32 +96,10 @@ const SelectRole: React.FC<SelectRoleProps> = ({ roles, setFormData, id, formDat
               label: value.role_id,
             };
           })}
-          styles={{
-            ...selectStyles,
-            input: (base, state) => ({
-              ...selectStyles.input?.(base, state),
-              color: colors.white,
-            }),
-            multiValue: (base) => ({
-              ...base,
-              alignItems: 'center',
-              background: colors.black,
-              borderRadius: 15,
-              paddingRight: 10,
-            }),
-            multiValueRemove: (base) => ({
-              background: 'transparent',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              svg: {
-                fill: colors.blackMain,
-              },
-            }),
-          }}
+          styles={selectRoleStyles}
           placeholder="select roles"
           formatOptionLabel={(data: { value: string }) => (
-            <div className={styles.label}>
+            <div className={styles.label} data-select-label>
               <Highlighter search={search} text={data?.value} />
             </div>
           )}

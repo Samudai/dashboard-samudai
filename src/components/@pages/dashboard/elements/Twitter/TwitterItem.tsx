@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router-dom';
+import clsx from 'clsx';
 import { tweet } from 'store/services/Dashboard/model';
 import CommentsIcon from 'ui/SVG/CommentsIcon';
 import HeartIcon from 'ui/SVG/HeartIcon';
@@ -28,12 +29,17 @@ const BlockTwitterItem: React.FC<tweet> = ({
           </div>
           <div className={styles.itemUser}>
             <h4 className={styles.itemName}>
-              <span>{name}</span>
+              <span style={{ color: 'white' }}>{name}</span>
               {verified && <VerifyIcon />}
             </h4>
             <span className={styles.itemId}>@{id}</span>
           </div>
-          <div className={styles.itemSocials}>
+          <div
+            className={styles.itemSocials}
+            onClick={() => {
+              window.open(`https://twitter.com/${id}`, '_blank');
+            }}
+          >
             <button className={styles.itemSocialsBtn}>
               <Twitter />
             </button>
@@ -53,21 +59,37 @@ const BlockTwitterItem: React.FC<tweet> = ({
             </span>
           ))} */}
         </div>
-        <p className={styles.itemDate}>{!!date && date.slice(0, 10)}</p>
+        {/* <p className={styles.itemDate}>{!!date && date.slice(0, 10)}</p> */}
         <div className={styles.itemInfo}>
-          <NavLink to="#" className={styles.itemInfoItem} data-role="comments">
+          <NavLink
+            to="#"
+            className={clsx(styles.itemInfoItem, styles.comments)}
+            data-role="comments"
+            style={{ cursor: 'default' }}
+          >
             <CommentsIcon />
             {comments}
           </NavLink>
-          <NavLink to="#" className={styles.itemInfoItem} data-role="shared">
+          <NavLink
+            to="#"
+            className={clsx(styles.itemInfoItem, styles.shared)}
+            data-role="shared"
+            style={{ cursor: 'default' }}
+          >
             <SharedIcon />
             {shared}
           </NavLink>
-          <NavLink to="#" className={styles.itemInfoItem} data-role="likes">
+          <NavLink
+            to="#"
+            className={clsx(styles.itemInfoItem, styles.heart)}
+            data-role="likes"
+            style={{ cursor: 'default' }}
+          >
             <HeartIcon />
             {likes}
           </NavLink>
         </div>
+        {/* <div className={styles.line}></div> */}
       </div>
     </li>
   );

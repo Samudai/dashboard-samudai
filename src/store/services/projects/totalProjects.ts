@@ -20,6 +20,9 @@ import {
   taskUpdateReq,
   updateColumnHeadsRequest,
   updateColumnsRequest,
+  updateInvestmentColumnsRequest,
+  updateInvestmentPositionRequest,
+  updatePinnedRequest,
   updatePositionRequest,
   updateProjectAccessRequest,
   updateProjectReq,
@@ -52,6 +55,10 @@ export const projectApi = createApi({
       providesTags: ['Task'],
     }),
     getProjectByLinkId: builder.query<getProjectByLinkResponse, string>({
+      query: (id) => `/api/project/getall/${id}`,
+      providesTags: ['Task'],
+    }),
+    getMonthlyProgressByDaoId: builder.query<any, string>({
       query: (id) => `/api/project/getall/${id}`,
       providesTags: ['Task'],
     }),
@@ -133,6 +140,14 @@ export const projectApi = createApi({
       }),
       invalidatesTags: ['Task'],
     }),
+    updateInvestmentColumns: builder.mutation<any, updateInvestmentColumnsRequest>({
+      query: (body) => ({
+        url: `/api/taskformresponse/update/column`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Task'],
+    }),
     updateColumnHeads: builder.mutation<any, updateColumnHeadsRequest>({
       query: (body) => ({
         url: `/api/task/update/columns`,
@@ -141,9 +156,25 @@ export const projectApi = createApi({
       }),
       invalidatesTags: ['Task', 'Project'],
     }),
+    updatePinned: builder.mutation<any, updatePinnedRequest>({
+      query: (body) => ({
+        url: `/api/project/update/pinned`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Project'],
+    }),
     updateRow: builder.mutation<any, updatePositionRequest>({
       query: (body) => ({
         url: `/api/task/update/position`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Task'],
+    }),
+    updateInvestmentRow: builder.mutation<any, updateInvestmentPositionRequest>({
+      query: (body) => ({
+        url: `/api/taskformresponse/update/position`,
         method: 'POST',
         body,
       }),
@@ -196,6 +227,7 @@ export const projectApi = createApi({
 
 export const {
   useGetProjectByIdQuery,
+  useLazyGetMonthlyProgressByDaoIdQuery,
   useCreateTaskMutation,
   useGetTasksByProjectIdQuery,
   useLazyGetTasksByProjectIdQuery,
@@ -207,8 +239,10 @@ export const {
   useGetProjectByLinkIdQuery,
   useAddColumnMutation,
   useUpdateColumnsMutation,
+  useUpdateInvestmentColumnsMutation,
   useUpdateColumnHeadsMutation,
   useUpdateRowMutation,
+  useUpdateInvestmentRowMutation,
   useLazyGetPersonalTasksQuery,
   useGetPersonalTasksQuery,
   useGetAssignedTaskQuery,
@@ -220,4 +254,5 @@ export const {
   useGetPRsMutation,
   useTaskUpdateMutation,
   useBulkTaskPositionUpdateMutation,
+  useUpdatePinnedMutation,
 } = projectApi;

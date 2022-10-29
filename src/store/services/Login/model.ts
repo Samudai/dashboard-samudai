@@ -11,6 +11,8 @@ export interface LoginRequest {
 export interface LoginResponse {
   data?: {
     isOnboarded: boolean;
+    onboardingIntegration: any[];
+    member_type: 'admin' | 'contributor' | null;
     goTo?: {
       step: number;
       name: string;
@@ -116,4 +118,10 @@ export interface typeOfMemberReq {
   value: {
     user: 'admin' | 'contributor';
   };
+}
+
+export interface AppsSendReq {
+  memberId: string;
+  stepId: 'INTEGRATIONS';
+  value: any;
 }

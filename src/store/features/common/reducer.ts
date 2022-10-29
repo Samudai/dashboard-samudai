@@ -1,5 +1,8 @@
+import { getMemberByIdResponse } from '../../services/userProfile/model';
 import { PayloadAction } from '@reduxjs/toolkit';
-import { AccessEnums } from '@samudai_xyz/gateway-consumer-types/';
+import { Member } from '@samudai_xyz/gateway-consumer-types';
+import { WebNotification } from '@samudai_xyz/gateway-consumer-types';
+import { AccessEnums, Connection } from '@samudai_xyz/gateway-consumer-types/';
 import { ethers } from 'ethers';
 import { Socket } from 'socket.io-client';
 import { CommonSliceState } from './state';
@@ -55,6 +58,12 @@ const reducers = {
     { payload }: PayloadAction<{ snapshot: boolean }>
   ) => {
     state.snapshot = payload.snapshot;
+  },
+  changeGnosis: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ gnosis: boolean }>
+  ) => {
+    state.gnosis = payload.gnosis;
   },
   changeDropdown: (
     state: CommonSliceState,
@@ -148,6 +157,45 @@ const reducers = {
     { payload }: PayloadAction<{ web3ModalProvider: any }>
   ) => {
     state.web3ModalProvider = payload.web3ModalProvider;
+  },
+  changeDaoId: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ daoid: string }>
+  ) => {
+    state.daoid = payload.daoid;
+  },
+  setMemberData: (
+    state: CommonSliceState,
+    {
+      payload,
+    }: PayloadAction<{
+      member: any;
+      connections: { total: number; connections: Connection[] };
+    }>
+  ) => {
+    const member = {
+      data: payload.member,
+      connections: payload.connections,
+    };
+    state.member = member;
+  },
+  setEventPopUp: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ eventPopUp: boolean }>
+  ) => {
+    state.eventPopUp = payload.eventPopUp;
+  },
+  changeReviewsData: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ reviewsData: WebNotification[] }>
+  ) => {
+    state.reviewsData = payload.reviewsData;
+  },
+  changePaymentsData: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ paymentsData: WebNotification[] }>
+  ) => {
+    state.paymentsData = payload.paymentsData;
   },
 };
 

@@ -8,6 +8,8 @@ interface ConnectListItemProps {
   icon: string | JSX.Element;
   title: string;
   onClick: () => void;
+  disabled?: boolean;
+  content?: string;
 }
 
 const ConnectListItem: React.FC<ConnectListItemProps> = ({
@@ -15,21 +17,42 @@ const ConnectListItem: React.FC<ConnectListItemProps> = ({
   title,
   className,
   onClick,
+  disabled,
+  content,
 }) => {
   const gcal = useTypedSelector(selectGcal);
   const snapshot = useTypedSelector(selectSnapshot);
+  const [apps, setApps] = useState<any>({});
+  const lcaseTitle = title.toLowerCase();
 
   useEffect(() => {
-    if (title.toLocaleLowerCase() === 'google calendar' && gcal) {
+    const val: any = sessionStorage.getItem('apps');
+    const vals = !!val && JSON.parse(val);
+
+    if (!!vals && vals.length > 0) {
+      const obj: any = {};
+      vals?.forEach((i: any) => {
+        const a = Object.keys(i).map((key) => {
+          return key;
+        });
+        const valu = i[a[0]];
+        obj[a[0]] = valu;
+      });
+      setApps(obj);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (title.toLowerCase() === 'google calendar' && gcal) {
       setConnected(true);
-    } else if (title.toLocaleLowerCase() === 'snapshot' && snapshot) {
+    } else if (title.toLowerCase() === 'snapshot' && snapshot) {
       setConnected(true);
     }
   }, [gcal, snapshot]);
 
   useEffect(() => {
     function checkUserData() {
-      const connectedApp = title.toLocaleLowerCase();
+      const connectedApp = title.toLowerCase();
       const localData = localStorage.getItem(connectedApp);
       if (!!localData) {
         setConnected(localData === 'true');
@@ -44,24 +67,43 @@ const ConnectListItem: React.FC<ConnectListItemProps> = ({
   const [connected, setConnected] = useState(false);
   return (
     <li className={clsx('connect-list-item', className)}>
-      <div className="connect-list-item__content">
-        <div className="connect-list-item__icon">
-          {typeof icon === 'string' ? <img src={icon} alt="icon" /> : icon}
+      {!apps?.[lcaseTitle] || title.toLowerCase() === 'ethereum' ? (
+        <div className="connect-list-item__content">
+          <div className="connect-list-item__icon">
+            {typeof icon === 'string' ? <img src={icon} alt="icon" /> : icon}
+          </div>
+          <p className="connect-list-item__title">{title}</p>
+          {!connected
+            ? !disabled &&
+              !content && (
+                <button className="connect-list-item__btn" onClick={onClick}>
+                  Connect
+                </button>
+              )
+            : (connected || !disabled) && (
+                <span
+                  className="connect-list-item__btn"
+                  style={{ color: '#fdc087', cursor: 'default' }}
+                >
+                  {!!content ? content : 'Connected'}
+                </span>
+              )}
         </div>
-        <p className="connect-list-item__title">{title}</p>
-        {!connected ? (
-          <button className="connect-list-item__btn" onClick={onClick}>
-            Connect
-          </button>
-        ) : (
+      ) : (
+        <div className="connect-list-item__content">
+          <div className="connect-list-item__icon">
+            {typeof icon === 'string' ? <img src={icon} alt="icon" /> : icon}
+          </div>
+          <p className="connect-list-item__title">{title}</p>
+
           <span
             className="connect-list-item__btn"
-            style={{ color: 'orange', cursor: 'default' }}
+            style={{ color: '#fdc087', cursor: 'default' }}
           >
             Connected
           </span>
-        )}
-      </div>
+        </div>
+      )}
     </li>
   );
 };

@@ -1,31 +1,43 @@
-import { Dayjs } from 'dayjs';
 import React, { useEffect, useRef } from 'react';
 import { CSSTransition } from 'react-transition-group';
+import { Dayjs } from 'dayjs';
 import ClockIcon from 'ui/SVG/ClockIcon';
 import VideoIcon from 'ui/SVG/VideoIcon';
+import { cutText } from 'utils/format';
 import styles from '../styles/Tooltip.module.scss';
 
 interface TooltipProps {
-  position: { x: number, y: number };
+  position: { x: number; y: number };
   active: boolean;
   data: any;
 }
 
+/*
+data = {
+  title: val.summary,
+  date: dayjs(val.start.dateTime),
+  time: `${dayjs(val.start.dateTime).get('hour')}:${dayjs(
+    val.start.dateTime
+  ).get('minute')}`,
+}
+
+*/
+
 const Tooltip: React.FC<TooltipProps> = ({ position, data, active }) => {
   const ref = useRef<HTMLDivElement>(null);
-
+  // console.log('calendar data', data);
   useEffect(() => {
     const element = ref.current;
 
-    if(element) {
+    if (element) {
       const coords = element.getBoundingClientRect();
       const offsetTop = coords.height / 2;
       const offsetLeft = 30;
 
       Object.assign(element.style, {
         top: position.y - offsetTop + 'px',
-        left: position.x + offsetLeft + 'px'
-      })
+        left: position.x + offsetLeft + 'px',
+      });
     }
   }, [position]);
 
@@ -38,19 +50,38 @@ const Tooltip: React.FC<TooltipProps> = ({ position, data, active }) => {
       mountOnEnter
     >
       <div className={styles.root} ref={ref}>
-        <div className={styles.icon}>
+        {/* <div className={styles.icon}>
           <img src="/img/icons/user-laptop.png" alt="icon" />
-        </div>
+        </div> */}
         <div className={styles.content}>
-          <h3 className={styles.title}>Google job interview</h3>
+          <h3 className={styles.title}>{data.title}</h3>
           <ul className={styles.info}>
             <li className={styles.infoItem}>
-              <VideoIcon className={styles.infoIcon} />
-              <p className={styles.infoValue}>Zoom meeting</p>
-            </li>
-            <li className={styles.infoItem}>
-              <ClockIcon className={styles.infoIcon} />
-              <p className={styles.infoValue}><strong>09.00</strong> am</p>
+              {data.length &&
+                data.map((item: any) => (
+                  <>
+                    <div
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        marginBottom: '5px',
+                      }}
+                    >
+                      <div style={{ display: 'flex' }}>
+                        <VideoIcon className={styles.infoIcon} />
+                        <p style={{ color: '#a0a0a0e0' }} className={styles.infoValue}>
+                          {cutText(item.title, 32)}
+                        </p>
+                      </div>
+                      <div style={{ display: 'flex' }}>
+                        <ClockIcon className={styles.infoIcon} />
+                        <p className={styles.infoValue}>
+                          <p style={{ color: '#fdc087' }}>{item.time}</p>
+                        </p>
+                      </div>
+                    </div>
+                  </>
+                ))}
             </li>
           </ul>
         </div>

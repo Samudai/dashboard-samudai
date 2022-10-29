@@ -4,6 +4,7 @@ import Balance from 'components/@pages/dashboard/elements/Balance/Balance';
 import Blogs from 'components/@pages/dashboard/elements/Blogs/Blogs';
 import Calendar from 'components/@pages/dashboard/elements/Calendar';
 import Chart from 'components/@pages/dashboard/elements/Chart/Chart';
+import DealPipeline from 'components/@pages/dashboard/elements/DealPipeline/DealPipeline';
 import Discussions from 'components/@pages/dashboard/elements/Discussions/Discussions';
 import Events from 'components/@pages/dashboard/elements/Events/ExpectedEvents';
 import MonthlyPlan from 'components/@pages/dashboard/elements/MonthlyPlan/MonthlyPlan';
@@ -16,7 +17,8 @@ import Reviews from 'components/@pages/dashboard/elements/Reviews/Reviews';
 import Tokens from 'components/@pages/dashboard/elements/Tokens/Tokens';
 import Transactions from 'components/@pages/dashboard/elements/Transactions/Transactions';
 import Twitter from 'components/@pages/dashboard/elements/Twitter/Twitter';
-import DealPipeline from 'components/@pages/dashboard/elements/DealPipeline/DealPipeline';
+import Links from 'components/@pages/profile/elements/DaoSocials';
+import SocialPortfolio from 'components/@pages/profile/elements/SocialPortfolio';
 import { WidgetList } from 'utils/types/DAO';
 
 interface WidgetComponent {
@@ -25,7 +27,7 @@ interface WidgetComponent {
 }
 
 export const widgets: WidgetComponent[] = [
-  // { id: WidgetList.Chart, component: Chart },
+  { id: WidgetList.Chart, component: Chart },
   { id: WidgetList.Calendar, component: Calendar },
   { id: WidgetList.Proposals, component: Proposals },
   { id: WidgetList.Blogs, component: Blogs },
@@ -43,5 +45,6 @@ export const widgets: WidgetComponent[] = [
   { id: WidgetList.Portfolio, component: Portfolio },
   { id: WidgetList.Notifications, component: Notifications },
   { id: WidgetList.Discussions, component: Discussions },
-  { id: WidgetList.DealPipeline, component: DealPipeline }
+  { id: WidgetList.DealPipeline, component: DealPipeline },
+  { id: WidgetList.Links, component: Links },
 ];

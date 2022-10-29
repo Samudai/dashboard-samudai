@@ -3,8 +3,13 @@ import { useParams } from 'react-router-dom';
 import { changeProfilePicture } from 'store/features/common/slice';
 import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
 import { getMemberByIdResponse } from 'store/services/userProfile/model';
-import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
+import {
+  useGetMemberByIdMutation,
+  useLazyGetConnectionsByReceiverIdQuery,
+  useLazyGetConnectionsBySenderIdQuery,
+} from 'store/services/userProfile/userProfile';
 import { useTypedDispatch } from 'hooks/useStore';
+import { getMemberId } from 'utils/utils';
 import UserControls from './UserControls';
 import UserInfo from './UserInfo';
 import UserSettings from './UserSettings';
@@ -15,11 +20,18 @@ const UserProfile: React.FC = () => {
   const [fetchUserProfile] = useGetMemberByIdMutation();
   const dispatch = useTypedDispatch();
   const { memberid } = useParams();
+  const memberId = getMemberId();
   const data = useParams();
   const [userData, setUserData] = useState<getMemberByIdResponse>(
     {} as getMemberByIdResponse
   );
   const [totalDaos, setTotalDaos] = useState<number>(0);
+  const [subdomain, setSubdomain] = useState<string | null>(null);
+  useEffect(() => {
+    const fn = async () => {};
+    fn();
+  }, []);
+
   useEffect(() => {
     console.log(data);
     fetchUserProfile({
@@ -31,6 +43,7 @@ const UserProfile: React.FC = () => {
       .unwrap()
       .then((res) => {
         console.log({ res });
+        setSubdomain(res?.data?.member?.subdomain || null);
         dispatch(
           changeProfilePicture({
             profilePicture: res.data?.member?.profile_picture || '',
@@ -70,7 +83,7 @@ const UserProfile: React.FC = () => {
           <UserInfo userData={userData} />
         </div>
         <div className={styles.controls}>
-          <UserControls call feed />
+          <UserControls call feed subdomain={subdomain}/>
         </div>
         <div className={styles.stat}>
           <UserStat />
@@ -83,9 +96,9 @@ const UserProfile: React.FC = () => {
         {/* <div className="user-profile__extra">
           <UserExtra userData={userData} />
         </div> */}
-        <div className={styles.settings}>
+        {/* <div className={styles.settings}>
           <UserSettings />
-        </div>
+        </div> */}
       </div>
     </div>
   );

@@ -43,12 +43,12 @@ const ExpectedEventsItem: React.FC<any> = ({
           </div>
         </div>
       </div>
-      <div className="expected-events-item__controls">
+      {/* <div className="expected-events-item__controls">
         <button className="expected-events-item__btn-book">
           <span>Book a ticket</span>
           <TicketStarIcon />
         </button>
-      </div>
+      </div> */}
     </li>
   );
 };

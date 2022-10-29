@@ -1,14 +1,14 @@
+import React, { useEffect, useRef, useState } from 'react';
+import Head from './elements/Head';
+import Days from './views/Days';
+import Months from './views/Months';
+import Weeks from './views/Weeks';
 import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
 import { IProject } from 'utils/types/Project';
 import { Tabs } from './utils';
-import React, { useEffect, useRef, useState } from 'react';
-import Head from './elements/Head';
 import styles from './styles/ProjectCalendar.module.scss';
-import Days from './views/Days';
-import Months from './views/Months';
-import Weeks from './views/Weeks';
 
 interface ProjectCalendarProps {
   projects: ProjectResponse[];
@@ -56,7 +56,11 @@ const ProjectCalendar: React.FC<ProjectCalendarProps> = ({ projects }) => {
       <div className={styles.body}>
         <div ref={contentRef} className={clsx('orange-scrollbar', styles.scrollable)}>
           <ul className={styles.grid}>
-            <Component month={month} projects={projects} handleScroll={handleScroll} />
+            <Component
+              month={month}
+              projects={projects.filter((val) => val.access !== 'hidden')}
+              handleScroll={handleScroll}
+            />
           </ul>
         </div>
       </div>

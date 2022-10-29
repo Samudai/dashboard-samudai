@@ -2,8 +2,8 @@ export function beautifySum(x: string | number) {
   return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 }
 export function cutText(text: string, length: number) {
-  if (text.length <= length) return text;
-  return text.slice(0, length) + ' ...';
+  if (text?.length <= length) return text;
+  return text?.slice(0, length) + ' ...';
 }
 export function parseTime(time: string) {
   const ms = 1;
@@ -24,10 +24,10 @@ export function parseTime(time: string) {
 export function toCamelCase(str: string) {
   if (str === '') return str;
 
-  let splitted = str.split(" ");
+  let splitted = str.split(' ');
   let result = splitted[0].toLowerCase();
 
-  for( let i = 1; i < splitted.length; i++ ) {
+  for (let i = 1; i < splitted.length; i++) {
     let word = splitted[i];
     result += word[0].toUpperCase() + word.slice(1).toLowerCase();
   }

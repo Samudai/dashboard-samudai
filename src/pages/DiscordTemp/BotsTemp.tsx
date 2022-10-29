@@ -3,6 +3,8 @@ import { changeJwt } from 'store/features/common/slice';
 import { changeDiscordLoader } from 'store/features/common/slice';
 import store from 'store/store';
 import { useTypedDispatch } from 'hooks/useStore';
+import Loader from 'components/Loader/Loader';
+import styles from 'styles/pages/pipeline-form.module.scss';
 
 function BotsTemp() {
   const dispatch = useTypedDispatch();
@@ -12,6 +14,7 @@ function BotsTemp() {
     const jwt = localStorage.getItem('jwt');
     store.dispatch(changeJwt({ jwt: jwt! }));
     localStorage.setItem('discordId', 'true');
+    localStorage.setItem('discord bot', 'true');
     localStorage.setItem('discord', 'true');
     localStorage.setItem('signUp', JSON.stringify(storedData));
     localStorage.setItem('jwt', jwt!);
@@ -19,7 +22,11 @@ function BotsTemp() {
     window.open('', '_self');
     window.close();
   }, []);
-  return <div></div>;
+  return (
+    <div className={styles.root}>
+      <Loader />
+    </div>
+  );
 }
 
 export default BotsTemp;

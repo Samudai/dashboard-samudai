@@ -1,13 +1,10 @@
-
-
-
 .tokens {
   padding: 25px 34px 0 29px;
   border-radius: 25px;
 }
 .tokens__content {
   margin-top: 26px;
-  max-height: 295px;
+  max-height: 100%;
   padding-bottom: 20px;
 }
 .tokens__list {
@@ -33,6 +30,7 @@
 }
 .tokens-item__col {
   width: (100% / 3);
+  align-content: left;
   span {
     font: $fontMedium;
     color: $clr-white;

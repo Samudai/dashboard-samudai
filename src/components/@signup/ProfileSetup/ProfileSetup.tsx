@@ -14,10 +14,12 @@ import { onboardingUpdateRequest } from 'store/services/Login/model';
 import { useTypedDispatch } from 'hooks/useStore';
 import { useTypedSelector } from 'hooks/useStore';
 import { toast } from 'utils/toast';
+import { getMemberId } from 'utils/utils';
 import { ControlButton, ModalTitle } from '../elements';
 import { ProfileSetupProps } from '../types';
 import { SetupBiography, SetupImgName, SetupSkills, SetupSocials } from './steps';
 import './ProfileSetup.scss';
+import mixpanel from 'utils/mixpanel/mixpanelInit';
 
 const step_titles1 = ['Profile Set-up', 'Add Portfolio Links'];
 const step_titles2 = ['Your Departments', 'Your Departments'];
@@ -78,6 +80,14 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
             url: state.mirror,
           }
         : null;
+      const fiverrSocial = !!state.fiverr
+        ? {
+            member_id: member_id,
+            type: 'fiverr',
+            url: state.fiverr,
+          }
+        : null;
+
       const did = localStorage.getItem('did');
       const oldData: any = JSON.parse(sessionStorage.getItem('new')!);
       const payload = {
@@ -102,6 +112,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
           !!dribbleSocial ? dribbleSocial : null,
           !!behanceSocial ? behanceSocial : null,
           !!mirrorSocial ? mirrorSocial : null,
+          !!fiverrSocial ? fiverrSocial : null,
         ].filter((social) => !!social),
         onBoarding: {
           member_id: member_id,
@@ -121,16 +132,31 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
             onboardingUpdate(payload)
               .unwrap()
               .then((res) => {
+                mixpanel.track('create_departments_onboarding', {
+                  daoId: localStorage.getItem('daoId')!,
+                  departments: JSON.stringify(state.department),
+                })
                 try {
-                  if (account_type === 'admin') {
+                  if (account_type === 'admin') { 
                     adminOboarded({
                       daoId: localStorage.getItem('daoId') || '',
                       onboarding: true,
                       member_id: member_id,
                       updated_by: member_id,
                     }).then(() => {
+                      mixpanel.track('connected_apps_admin', {
+                        member_id: member_id,
+                        dao_id: localStorage.getItem('daoId') || '',
+                        apps: sessionStorage.getItem('apps') || '',
+                      });
+                      mixpanel.track('signup', {
+                        member_id: member_id,
+                        dao_id: localStorage.getItem('daoId') || '',
+                        account_type: account_type,
+                      })
                       sessionStorage.removeItem('new');
-                      onNextModal?.();
+                      sessionStorage.removeItem('apps');
+                      navigate('/dashboard/1');
                     });
                   }
                 } catch (err) {
@@ -154,8 +180,29 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
           .unwrap()
           .then((res) => {
             console.log(res);
+            mixpanel.track('profile_setup_contributor', {
+              member_id: member_id,
+              twitterSocial: !!twitterSocial ? twitterSocial : null,
+              dribbleSocial: !!dribbleSocial ? dribbleSocial : null,
+              behanceSocial: !!behanceSocial ? behanceSocial : null,
+              mirrorSocial: !!mirrorSocial ? mirrorSocial : null,
+              fiverrSocial: !!fiverrSocial ? fiverrSocial : null,
+            })
+            mixpanel.track('connected_apps_contributor', {
+              member_id: member_id,
+              apps: sessionStorage.getItem('apps'),
+            })
+            mixpanel.track('signup', {
+              member_id: member_id,
+              account_type: account_type,
+              timestamp: new Date().toUTCString(),
+            })
+
             sessionStorage.removeItem('new');
-            onNextModal?.();
+            sessionStorage.removeItem('apps');
+            navigate(`/${getMemberId()}/profile`);
+
+         
           })
           .catch((err) => {
             toast('Failure', 5000, 'Please Try Again', '')();

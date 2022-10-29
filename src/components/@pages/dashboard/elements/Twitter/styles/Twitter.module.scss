@@ -1,5 +1,6 @@
 .root {
-  padding: 26px 24px 0;
+  padding: 5px 25px 0;
+  padding-bottom: 0;
   border-radius: 25px;
 }
 .list {
@@ -9,7 +10,20 @@
   justify-content: space-between;
   padding-bottom: 20px;
 }
-
+.line {
+  position: relative;
+  &::after {
+    content: '';
+    display: block;
+    width: calc(100% + 10px);
+    height: 1px;
+    background: $clr-black;
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+  }
+}
 // Item
 .item {
   height: auto;
@@ -103,7 +117,8 @@
   color: $clr-gray-dark;
 }
 .itemInfo {
-  margin-top: 16px;
+  margin-top: 8px;
+  // margin-bottom: 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -128,10 +143,35 @@
       transition-property: fill, stroke;
     }
   }
-  &:hover {
+  // &:hover {
+  //   [data-stroke],
+  //   [data-full] {
+  //     stroke: #fff;
+  //   }
+  // }
+}
+.comments {
+  svg {
     [data-stroke],
     [data-full] {
-      stroke: #fff;
+      stroke: #1f9bf0;
+    }
+  }
+}
+
+.shared {
+  svg {
+    [data-stroke],
+    [data-full] {
+      stroke: #04ba7c;
+    }
+  }
+}
+.heart {
+  svg {
+    [data-stroke],
+    [data-full] {
+      stroke: #f91780;
     }
   }
 }

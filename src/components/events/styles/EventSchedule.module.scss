@@ -1,12 +1,12 @@
-
-
-
-$colors: $clr-green, $clr-orange, $clr-blue, $clr-lavender, $clr-yellow, $clr-lavender, $clr-lavender;
+$colors: $clr-green, $clr-orange, $clr-blue, $clr-lavender, $clr-yellow, $clr-lavender,
+  $clr-lavender;
 $len: length($colors);
 $border: 1px solid $clr-black;
 
-.root {}
-.schedule {}
+.root {
+}
+.schedule {
+}
 .row {
   display: flex;
 
@@ -47,7 +47,7 @@ $border: 1px solid $clr-black;
   }
 
   &.wekkActive::after {
-    content: "";
+    content: '';
     display: block;
     width: 8px;
     height: 8px;
@@ -77,6 +77,9 @@ $border: 1px solid $clr-black;
   font: 700 16px/1.25 $lato;
   color: $clr-gray-dark;
   text-align: right;
+  &.dateToday {
+    color: $clr-orange;
+  }
 }
 // Events
 .events {
@@ -85,12 +88,12 @@ $border: 1px solid $clr-black;
   flex-direction: column;
 }
 .eventsList {
-  margin: auto 0;
+  margin: 0 0;
   width: 100%;
   padding: 2px;
 }
 .eventsListItem {
-  padding: 2px 4px;
+  padding: 0px 4px;
   border-radius: 5px;
   overflow: hidden;
 
@@ -98,18 +101,23 @@ $border: 1px solid $clr-black;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-
+    display: table;
+    margin: 0 0;
     font: 500 10px/1.6 $lato;
     color: $clr-black-main;
   }
 
   + .eventsListItem {
     margin-top: 2px;
+    // background-color: $clr-lavender;
   }
   @for $i from 1 through $len {
     &:nth-child(#{$len}n + #{$i}) {
-      background-color: nth($colors, $i)
+      background-color: $clr-lavender;
     }
+  }
+  &.eventsListItemToday {
+    background-color: $clr-orange;
   }
 }
 
@@ -123,7 +131,7 @@ $border: 1px solid $clr-black;
   &.weekActive:not(.weekToday) {
     @for $i from 1 through $len {
       &:nth-child(#{$len}n + #{$i}):after {
-        background-color: nth($colors, $i)
+        background-color: nth($colors, $i);
       }
     }
   }

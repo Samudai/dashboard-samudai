@@ -1,9 +1,17 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
+import { updateActivity } from '../../../../utils/activity/updateActivity';
+import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 import { TaskResponse } from '@samudai_xyz/gateway-consumer-types/';
 import dayjs from 'dayjs';
 import { mockup_users } from 'root/mockup/users';
+import { useLazySearchMemberQuery } from 'store/services/Search/Search';
 import { useAssignTaskMutation } from 'store/services/projects/tasks';
+import store from 'store/store';
+import useDebounce from 'hooks/useDebounce';
+import useInput from 'hooks/useInput';
 import Button from 'ui/@buttons/Button/Button';
+import Input from 'ui/@form/Input/Input';
 import EyeIcon from 'ui/SVG/EyeIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import UserInfo from 'ui/UserInfo/UserInfo';
@@ -33,7 +41,12 @@ const AddContributor: React.FC<AddContributorProps> = ({
   onClose,
 }) => {
   const [assignTask] = useAssignTaskMutation();
-  const handleAddDelete = async (id: string, type: 'add' | 'delete') => {
+  const { daoid } = useParams();
+  const [search, setSearch, _, clearSearch] = useInput('');
+  const [searchMember] = useLazySearchMemberQuery();
+  const [asigneeUsers, setAsigneeUsers] = useState<IMember[]>([]);
+  const [ids, setIds] = useState<string[]>([]);
+  const handleAddDelete = async (id: string, type: 'add' | 'delete', user: IMember) => {
     try {
       const res = await assignTask({
         taskAssign: {
@@ -47,18 +60,84 @@ const AddContributor: React.FC<AddContributorProps> = ({
           updated_by: getMemberId(),
         },
       }).unwrap();
+      updateActivity({
+        dao_id: daoid!,
+        member_id: getMemberId(),
+        project_id: '',
+        task_id: task?.task_id!,
+        discussion_id: '',
+        job_id: '',
+        payment_id: '',
+        bounty_id: '',
+        action_type: ActivityEnums.ActionType.CONTRIBUTOR_ADDED_TO_TASK,
+        visibility: ActivityEnums.Visibility.PUBLIC,
+        member: {
+          username: store.getState().commonReducer?.member?.data.username || '',
+          profile_picture:
+            store.getState().commonReducer?.member?.data.profile_picture || '',
+        },
+        dao: {
+          dao_name: store.getState().commonReducer?.activeDaoName || '',
+          profile_picture: store.getState().commonReducer?.profilePicture || '',
+        },
+        project: {
+          project_name: '',
+        },
+        task: {
+          task_name: task?.title!,
+        },
+        action: {
+          message: '',
+        },
+        metadata: {
+          task_id: task?.task_id!,
+          title: task?.title!,
+          member_id: id,
+        },
+      });
+      if (type === 'add') {
+        setIds([...ids, id]);
+        setAsigneeUsers([...asigneeUsers, user]);
+        clearSearch();
+      } else {
+        setIds(ids.filter((item) => item !== id));
+        setAsigneeUsers(asigneeUsers.filter((item) => item.member_id !== id));
+        clearSearch();
+      }
       await getTaskDetails?.();
       // onClose?.();
     } catch (err: any) {
-      toast('Failure', 5000, 'Someting went wrong', err?.data?.message);
+      toast('Failure', 5000, 'Someting went wrong', err?.data?.message)();
     }
   };
+  const fun = async () => {
+    if (search.length === 0) setAsigneeUsers(user || ([] as IMember[]));
+    if (search.length < 3) return;
+    try {
+      const res = await searchMember(search).unwrap();
+      setAsigneeUsers(res?.data || ([] as IMember[]));
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const searchFun = useDebounce(fun, 500);
+  useEffect(() => {
+    setIds(task?.assignee_member || []);
+    searchFun(undefined);
+  }, [search]);
 
   return (
     <React.Fragment>
       <h3 className={styles.head}>Add Contributors</h3>
+      <Input
+        title="Seacrh Contributors"
+        value={search}
+        onChange={setSearch}
+        placeholder="Search Contributors"
+      />
       <ul className={styles.list}>
-        {user?.map((user) => (
+        {asigneeUsers?.map((user) => (
           <li className={styles.item} key={user.member_id}>
             {/* <div className={styles.itemHead}>
               <p>Members since {dayjs(user.created_at).format('DD, MMM YYYY')}</p>
@@ -74,11 +153,11 @@ const AddContributor: React.FC<AddContributorProps> = ({
                 >
                   <EyeIcon />
                 </button> */}
-                {!task?.assignee_member?.includes(user?.member_id) ? (
+                {!ids?.includes(user?.member_id) ? (
                   <Button
                     color="orange"
                     className={styles.addBtn}
-                    onClick={() => handleAddDelete(user?.member_id, 'add')}
+                    onClick={() => handleAddDelete(user?.member_id, 'add', user)}
                   >
                     <PlusIcon />
                     <span>Add</span>
@@ -87,7 +166,7 @@ const AddContributor: React.FC<AddContributorProps> = ({
                   <Button
                     color="lavender"
                     className={styles.addBtn}
-                    onClick={() => handleAddDelete(user?.member_id, 'delete')}
+                    onClick={() => handleAddDelete(user?.member_id, 'delete', user)}
                   >
                     <PlusIcon />
                     <span>Remove</span>

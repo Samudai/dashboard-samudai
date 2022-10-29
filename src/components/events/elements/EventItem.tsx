@@ -8,7 +8,7 @@ import { IEvent } from 'utils/types/Event';
 import styles from '../styles/EventItem.module.scss';
 
 interface EventItemProps {
-  item: DiscordEvent;
+  item: any;
   showDetailEvent: () => void;
 }
 
@@ -29,11 +29,13 @@ const EventItem: React.FC<EventItemProps> = ({ item, showDetailEvent }) => {
               <div className={styles.infoIcon}>
                 <CameraIcon />
               </div>
-              <p className={styles.infoName}>
+              <p className={styles.infoName} style={{ marginRight: '12px' }}>
                 <a
                   href={
-                    !!item?.entity_metadata?.location &&
-                    httpRegex.test(item?.entity_metadata?.location)
+                    !!item.link
+                      ? item.link
+                      : !!item?.entity_metadata?.location &&
+                        httpRegex.test(item?.entity_metadata?.location)
                       ? item?.entity_metadata?.location
                       : '#'
                   }
@@ -41,7 +43,10 @@ const EventItem: React.FC<EventItemProps> = ({ item, showDetailEvent }) => {
                   className="event-info__link"
                   rel="noreferrer"
                 >
-                  {item?.entity_metadata?.location?.slice(8, 14) || ''}
+                  Join
+                  {/* {item?.entity_metadata?.location?.slice(8, 14) ||
+                    item?.link?.slice(8, 14) ||
+                    ''} */}
                 </a>
               </p>
             </div>

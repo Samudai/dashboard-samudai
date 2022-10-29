@@ -1,12 +1,19 @@
-import React, { memo, useState } from 'react';
+import React, { memo, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { useCreateConnectionMutation } from 'store/services/userProfile/userProfile';
+import { useTypedSelector } from '../../hooks/useStore';
+import { selectMemberConnections } from '../../store/features/common/slice';
+import {
+  useCreateConnectionMutation,
+  useLazyGetConnectionsByReceiverIdQuery,
+  useLazyGetConnectionsBySenderIdQuery,
+} from 'store/services/userProfile/userProfile';
 import usePopup from 'hooks/usePopup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Button from 'ui/@buttons/Button/Button';
 import LinkIcon from 'ui/SVG/LinkIcon';
 import LockIcon from 'ui/SVG/LockIcon';
 import PersonAddIcon from 'ui/SVG/PersonAddIcon';
+import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import ClaimSubdomain from './ClaimSubdomain';
@@ -15,23 +22,38 @@ import styles from './styles/UserControls.module.scss';
 interface UserInfoProps {
   call?: boolean;
   feed?: boolean;
+  subdomain?: string | null;
 }
 
-const UserControls: React.FC<UserInfoProps> = memo(({ call, feed }) => {
+const UserControls: React.FC<UserInfoProps> = memo(({ call, feed, subdomain }) => {
   const { memberid } = useParams();
+  const memberIdOnProfile = memberid;
+  const memberId = getMemberId();
   const subDomain = usePopup();
   const [createConnection] = useCreateConnectionMutation();
   const [connect, setConnect] = useState<boolean>(false);
-  const showConnect = memberid !== getMemberId();
+  const [newDomain, setNewDomain] = useState<string>('');
+  const showConnect = memberIdOnProfile !== memberId;
+  const showClaim = memberIdOnProfile === memberId;
+  const connections = useTypedSelector(selectMemberConnections);
+  const connectionStatus = connections!.connections?.find(
+    (connection: any) => connection.member_id === memberIdOnProfile
+  );
 
   const handleConnect = async () => {
     try {
       const payload = {
-        sender_id: getMemberId(),
-        receiver_id: memberid!,
+        sender_id: memberId,
+        receiver_id: memberIdOnProfile!,
         status: 'pending' as const,
       };
       const res = await createConnection({ connection: payload });
+      mixpanel.track('member_connection_request', {
+        sender_id: memberId,
+        receiver_id: memberIdOnProfile,
+        status: 'pending',
+        timestamp: new Date().toUTCString(),
+      });
       setConnect(true);
       console.log(res);
     } catch (err: any) {
@@ -42,9 +64,27 @@ const UserControls: React.FC<UserInfoProps> = memo(({ call, feed }) => {
   return (
     <div className={styles.root}>
       {call && showConnect && !connect && (
-        <button className={`${styles.btn} ${styles.btnCall}`} onClick={handleConnect}>
+        <button
+          className={`${styles.btn} ${styles.btnCall}`}
+          onClick={
+            connectionStatus?.status === 'pending' ||
+            connectionStatus?.status === 'accepted'
+              ? () => {}
+              : handleConnect
+          }
+        >
           <PersonAddIcon />
-          <span>Connect</span>
+          <span>
+            {
+              connectionStatus?.status === 'pending'
+                ? 'Pending'
+                : connectionStatus?.status === 'accepted'
+                ? 'Connected'
+                : connectionStatus?.status === 'declined'
+                ? 'Connect'
+                : 'Connect' //conenction status === 'revoked'
+            }
+          </span>
         </button>
       )}
       {call && showConnect && connect && (
@@ -57,15 +97,21 @@ const UserControls: React.FC<UserInfoProps> = memo(({ call, feed }) => {
           <span>Request Sent</span>
         </Button>
       )}
-      {feed && (
+      {feed && showClaim && !subdomain && (
         <button className={styles.claimBtn} onClick={subDomain.open}>
-          <LinkIcon />
+          {!newDomain && <LinkIcon />}
           {/* <LockIcon /> */}
-          <span>Claim Subdomain</span>
+          <span>{newDomain ? newDomain : 'Claim Subdomain'}</span>
         </button>
       )}
+      {feed && showClaim && !!subdomain && (
+        <button className={styles.claimBtn}>
+          <span>{subdomain}</span>
+        </button>
+      )}
+
       <PopupBox active={subDomain.active} onClose={subDomain.close}>
-        <ClaimSubdomain onClose={subDomain.close} />
+        <ClaimSubdomain onClose={subDomain.close} setNewDomain={setNewDomain} />
       </PopupBox>
     </div>
   );

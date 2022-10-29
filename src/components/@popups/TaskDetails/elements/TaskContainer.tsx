@@ -1,5 +1,6 @@
 import clsx from 'clsx';
 import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { CSSTransition } from 'react-transition-group';
 import '../styles/TaskContainer.scss';
 
@@ -33,7 +34,7 @@ const TaskContainer: React.FC<TaskContainerProps> = ({
     }
   });
 
-  return (
+  const RenderElement =  (
     <CSSTransition
       classNames="task-container"
       in={active}
@@ -50,6 +51,8 @@ const TaskContainer: React.FC<TaskContainerProps> = ({
       </div>
     </CSSTransition>
   );
+
+  return createPortal(RenderElement, document.getElementById("app")!);
 };
 
 export default TaskContainer;

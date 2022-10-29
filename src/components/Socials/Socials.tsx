@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import clsx from 'clsx';
 import { selectUserData } from 'store/features/user/slice';
 import { useTypedSelector } from 'hooks/useStore';
@@ -15,46 +16,51 @@ interface SocialsProps {
 
 const Socials: React.FC<SocialsProps> = ({ className, social }) => {
   // const user = useTypedSelector(selectUserData);
-  const user: any = {};
-  social?.forEach((val) => {
-    user[val.type] = val.url;
-  });
+  const [socials, setSocials] = useState<any>({});
 
-  return user ? (
+  useEffect(() => {
+    const user: any = {};
+    social?.forEach((val) => {
+      user[val.type] = val.url;
+    });
+    setSocials(user);
+  }, []);
+
+  return (
     <div className={clsx('socials', className)}>
       <ul className="socials__list">
         <SocialsItem
           className="icon-discord"
-          href={'true'}
+          href={socials?.discord}
           icon={<SocialIcons.Discord />}
         />
-        {/* <SocialsItem
+        <SocialsItem
           className="icon-linkedin"
-          href={user?.linkedIn}
+          href={socials?.linkedIn}
           icon={<SocialIcons.LinkedIn />}
         />
         <SocialsItem
           className="icon-github"
-          href={user?.github}
+          href={socials?.github}
           icon={<SocialIcons.Github />}
-        /> */}
+        />
         <SocialsItem
           className="icon-behance"
-          href={user?.behance}
+          href={socials?.behance}
           icon={<SocialIcons.Behance />}
         />
         <SocialsItem
           className="icon-dribbble"
-          href={user?.dribbble}
+          href={socials?.dribbble}
           icon={<SocialIcons.Dribbble />}
         />
         <SocialsItem
           className="icon-dribbble"
-          href={user?.twitter}
+          href={socials?.twitter}
           icon={<SocialIcons.Twitter />}
         />
       </ul>
     </div>
-  ) : null;
+  );
 };
 export default Socials;

@@ -1,19 +1,24 @@
 import { getColorClass } from './utils/findColorClass';
 import clsx from 'clsx';
+import CloseButton from 'ui/@buttons/Close/Close';
+import DangerIcon from 'ui/SVG/DangerIcon';
+import { SkillHelper } from 'utils/helpers/SkillHelper';
 import { ISkill } from 'utils/types/User';
 import './UserSkill.scss';
-import { SkillHelper } from 'utils/helpers/SkillHelper';
-
 
 type UserSkillProps = {
   skill: string;
   placeholder?: string;
+  hideCross?: boolean;
+  onRemove?: () => void;
 } & React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>;
 
 const UserSkill: React.FC<UserSkillProps> = ({
   className,
   skill,
   placeholder,
+  hideCross,
+  onRemove,
   ...props
 }) => {
   const firstLetter = skill.slice(0, 1);
@@ -42,6 +47,11 @@ const UserSkill: React.FC<UserSkillProps> = ({
           {skill}
           {placeholder && <i> {placeholder}</i>}
         </p>
+        {!hideCross && (
+          <div className="ui-user-skill__closeBtn" onClick={onRemove}>
+            <CloseButton />
+          </div>
+        )}
         {props.children}
       </div>
     </div>

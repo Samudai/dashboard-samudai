@@ -1,11 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types/';
-import {
-  selectActiveDao,
-  selectActiveDaoName,
-  selectProvider,
-} from 'store/features/common/slice';
+import { selectActiveDao, selectActiveDaoName, selectProvider } from 'store/features/common/slice';
 import { useVerifyTwitterMutation } from 'store/services/Settings/settings';
 import useInput from 'hooks/useInput';
 import { useTypedSelector } from 'hooks/useStore';
@@ -19,6 +15,9 @@ import { generateTweetSignature } from 'utils/Twittter/verify';
 import { RequestType } from 'utils/activity/sendActivityUpdate';
 import { updateActivity } from 'utils/activity/updateActivity';
 import styles from './styles/ConnectTwitter.module.scss';
+import { getMemberId } from '../../../../utils/utils';
+import store from 'store/store';
+
 
 interface ConnectTwitterProps {
   onCloseModal?: () => void;
@@ -73,13 +72,29 @@ const ConnectTwitter: React.FC<ConnectTwitterProps> = ({
       .then(() => {
         changeConnected?.();
         updateActivity({
-          actionObj: {
-            type: 'twitterAdded',
-            value: {},
-          },
+          dao_id: daoid!,
+          member_id: getMemberId(),
+          action_type: ActivityEnums.ActionType.TWITTER_ADDED,
           visibility: ActivityEnums.Visibility.PUBLIC,
-          context: ActivityEnums.Context.DAO,
-          type: RequestType.DAO,
+          member: {
+            username: store.getState().commonReducer?.member?.data.username || '',
+            profile_picture:
+              store.getState().commonReducer?.member?.data.profile_picture || '',
+          },
+          dao: {
+            dao_name: store.getState().commonReducer?.activeDaoName || '',
+            profile_picture: store.getState().commonReducer?.profilePicture || '',
+          },
+          project: {
+            project_name: '',
+          },
+          task: {
+            task_name: '',
+          },
+          action: {
+            message: '',
+          },
+          metadata: {},
         });
         onCloseModal?.();
       })

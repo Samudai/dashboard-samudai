@@ -1,3 +1,4 @@
+import { getDefaultProviderRequest } from '../Dashboard/model';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import store from 'store/store';
 import {
@@ -17,6 +18,7 @@ import {
   updatePaymentStatusRequest,
   updatePaymentStatusResponse,
   updateProviderRequest,
+  updateStatusReq,
 } from './model';
 
 require('dotenv').config();
@@ -46,6 +48,10 @@ export const paymentsApi = createApi({
     }),
     getPaymentByDao: builder.query<getPaymentBYDaoResponse, string>({
       query: (id) => `/api/payment/get/dao/${id}`,
+      providesTags: ['Payments'],
+    }),
+    getDefaultProvider: builder.query<getDefaultProviderRequest, string>({
+      query: (dao_id) => `/api/provider/get/default/${dao_id}`,
       providesTags: ['Payments'],
     }),
     addProvider: builder.mutation<addProviderResponse, addProviderRequest>({
@@ -94,7 +100,10 @@ export const paymentsApi = createApi({
       }),
       invalidatesTags: ['Payments'],
     }),
-    updatePaymentStatus: builder.mutation<updatePaymentStatusResponse, updatePaymentStatusRequest>({
+    updatePaymentStatus: builder.mutation<
+      updatePaymentStatusResponse,
+      updatePaymentStatusRequest
+    >({
       query: (body) => ({
         url: `/api/payment/update/status`,
         method: 'POST',
@@ -117,7 +126,9 @@ export const {
   useLazyGetProviderQuery,
   useGetChainListQuery,
   useAddProviderMutation,
+  useLazyGetDefaultProviderQuery,
   useGetPaymentByDaoQuery,
+  useLazyGetPaymentByDaoQuery,
   useAddPaymentsMutation,
   useGetParcelBalanceMutation,
   useUpdatePaymentStatusMutation,

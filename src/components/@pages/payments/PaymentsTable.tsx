@@ -1,3 +1,4 @@
+import { Dispatch, SetStateAction } from 'react';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import clsx from 'clsx';
 import { daoPaymentObject } from 'store/services/payments/model';
@@ -9,9 +10,20 @@ interface PaymentsTableProps {
   className?: string;
   data?: daoPaymentObject[];
   upcoming: boolean;
+  setTemp: Dispatch<SetStateAction<boolean>>;
+  temp: boolean;
+  updateStatus: any;
 }
 
-const PaymentsTable: React.FC<PaymentsTableProps> = ({ data, className, upcoming }) => {
+const PaymentsTable: React.FC<PaymentsTableProps> = ({
+  data,
+  className,
+  upcoming,
+  setTemp,
+  temp,
+  updateStatus,
+}) => {
+  console.log('payment data', data);
   return (
     <div className={clsx('payments-table', className)}>
       <div className="payments-table__row payments-table__row_title">
@@ -20,9 +32,10 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({ data, className, upcoming
           <div className="payments-table__col payments-table__col_date">Date</div>
           <div className="payments-table__col payments-table__col_amount">Amount</div>
           <div className="payments-table__col payments-table__col_currency">Currency</div>
-          <div className="payments-table__col payments-table__col_request">Request</div>
+          <div className="payments-table__col payments-table__col_request">Receiver</div>
           <div className="payments-table__col payments-table__col_approved">Approved</div>
           <div className="payments-table__col payments-table__col_status">Status</div>
+          <div className="payments-table__col payments-table__col_status">Link</div>
         </div>
       </div>
       <TransitionGroup className="payments-table__items" component="ul">
@@ -30,7 +43,13 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({ data, className, upcoming
           ?.sort((a, b) => +b.id - +a.id)
           .map((item) => (
             <CSSTransition key={item.id} timeout={500} classNames="table-item">
-              <PaymentsTableItem {...item} upcoming={upcoming} />
+              <PaymentsTableItem
+                data={item}
+                upcoming={upcoming}
+                setTemp={setTemp}
+                updateStat={updateStatus}
+                temp={temp}
+              />
             </CSSTransition>
           ))}
       </TransitionGroup>

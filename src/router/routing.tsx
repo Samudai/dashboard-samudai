@@ -15,6 +15,7 @@ import GithubOrg from 'pages/GitHub/GithubOrg';
 import GithubUser from 'pages/GitHub/GithubUser';
 import Login from 'pages/Login/Login';
 import Notion from 'pages/Notion/Notion';
+import PipelineFormPage from 'pages/pipeline-form';
 import SignUp from 'pages/sign-up/SignUp';
 import CheckFile from 'utils/CheckFile';
 import ProtectedRoutes from './ProtectedRoutes';
@@ -57,7 +58,11 @@ const Routing = () => {
         navigate(url);
       }
     };
-    check();
+    if (window.location.pathname.split('/')[2] === 'form') {
+      navigate(window.location.pathname);
+    } else {
+      check();
+    }
   }, []);
 
   useEffect(() => {
@@ -97,7 +102,9 @@ const Routing = () => {
       <Route path="/githuborg" element={<GithubOrg />} />
       <Route path="/gcaluser" element={<GCalUser />} />
       <Route path="/gcaldao" element={<GCalDao />} />
+      <Route path="/:formid/form" element={<PipelineFormPage />} />
       <Route path="/check" element={<CheckFile />} />
+      <Route path="/invite/project/:inviteid" element={<CheckFile />} />
       <Route element={<ProtectedRoutes />}>
         {filteredRoutes.map((route) => (
           <Route

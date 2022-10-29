@@ -7,21 +7,26 @@ import FileInput from 'ui/@form/FileInput/FileInput';
 import GalleryIcon from 'ui/SVG/GalleryIcon';
 import styles from '../styles/ProfilePicture.module.scss';
 
-
 interface ProfilePictureProps {
-  avatar: File | null;
+  avatar: File | string | null;
+  className?: string;
   onChange: (file: File) => void;
   handleNFT: (file: string) => void;
 }
 
-const ProfilePicture: React.FC<ProfilePictureProps> = ({ avatar, onChange,handleNFT }) => {
+const ProfilePicture: React.FC<ProfilePictureProps> = ({
+  avatar,
+  className,
+  onChange,
+  handleNFT,
+}) => {
   const openSea = usePopup();
   return (
-    <div className={styles.root}>
+    <div className={clsx(styles.root, className)}>
       <h3 className={styles.title} data-role="title">
         Your profile picture
       </h3>
-      <div className={styles.row}>
+      <div className={styles.row} data-role="row">
         <FileInput accept="image/*" className={styles.inputRoot} onChange={onChange}>
           <div className={styles.input}>
             <p className={styles.inputRounded}>
@@ -41,14 +46,21 @@ const ProfilePicture: React.FC<ProfilePictureProps> = ({ avatar, onChange,handle
         </FileInput>
         <p className={styles.or}>or</p>
         <button className={styles.inputRoot} onClick={openSea.open}>
-          <div className={styles.input}>
-            <p className={styles.inputRounded}>NFT</p>
+          <div className="setup-img__upload-block">
+            <div
+              className={clsx('setup-img__upload-img', {
+                active: typeof avatar === 'string',
+              })}
+            >
+              <GalleryIcon />
+              {typeof avatar === 'string' && <img src={avatar} alt="img" />}
+            </div>
           </div>
           <p className={styles.inputText}>Use NFT</p>
         </button>
       </div>
       <PopupBox active={openSea.active} onClose={openSea.close}>
-        <UseOpensea handleNFT={handleNFT} onClose={openSea.close}/>
+        <UseOpensea handleNFT={handleNFT} onClose={openSea.close} />
       </PopupBox>
     </div>
   );

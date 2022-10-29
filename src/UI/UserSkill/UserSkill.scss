@@ -74,3 +74,11 @@ $color_types: (
     color: $clr-gray-dark;
   }
 }
+.ui-user-skill__closeBtn {
+  margin-left: 8px;
+  width: 12px;
+
+  button {
+    width: 100%;
+  }
+}

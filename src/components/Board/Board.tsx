@@ -1,20 +1,26 @@
 import React, { useEffect, useState } from 'react';
 import { DragDropContext, DropResult, Droppable } from 'react-beautiful-dnd';
+import ScrollContainer from 'react-indiana-drag-scroll';
 import { useParams, useSearchParams } from 'react-router-dom';
 import {
   ActivityEnums,
   NotificationsEnums,
+  ProjectEnums,
   ProjectResponse,
 } from '@samudai_xyz/gateway-consumer-types';
 import { selectPopups, taskAddToggle } from 'store/features/popup/slice';
-import { updateItem } from 'store/features/projects/slice';
+import { updateInvestmentItem, updateItem } from 'store/features/projects/slice';
 import { getTaskByTaskIdResponse } from 'store/services/projects/model';
 import {
   useUpdateColumnsMutation,
+  useUpdateInvestmentColumnsMutation,
+  useUpdateInvestmentRowMutation,
   useUpdateRowMutation,
 } from 'store/services/projects/totalProjects';
+import store from 'store/store';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import ViewForm from 'components/@popups/CreateForm/ViewForm';
 import TaskAdd from 'components/@popups/TaskAdd/TaskAdd';
 import TaskAddColumn from 'components/@popups/TaskAdd/TaskAddColumn';
 import TaskDetails from 'components/@popups/TaskDetails/TaskDetails';
@@ -26,6 +32,7 @@ import { updateActivity } from 'utils/activity/updateActivity';
 import { KanbanHelper, dynamicColumnType } from 'utils/helpers/KanbanHelper';
 import sendNotification from 'utils/notification/sendNotification';
 import { IProject, TaskStatus } from 'utils/types/Project';
+import { getMemberId } from 'utils/utils';
 import styles from './styles/Board.module.scss';
 
 interface BoardProps {
@@ -41,13 +48,15 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
   const [selectedColumn, setSelectedColumn] = useState<dynamicColumnType | null>(null);
   const [updateColumn, { isLoading: loader1 }] = useUpdateColumnsMutation();
   const [updateRow, { isLoading: loader2 }] = useUpdateRowMutation();
+  const [updateInvestmentColumn, { isLoading: loader3 }] =
+    useUpdateInvestmentColumnsMutation();
+  const [updateInvestmentRow, { isLoading: loader4 }] = useUpdateInvestmentRowMutation();
   const taskDetails = usePopup();
   const taskAddPopUp = usePopup();
   const { taskAdd } = useTypedSelector(selectPopups);
   const dispatch = useTypedDispatch();
-  const localdata = localStorage.getItem('signUp');
-  const parsedData = JSON.parse(localdata!);
-  const member_id = parsedData?.member_id;
+  const { daoid } = useParams();
+  const member_id = getMemberId();
 
   useEffect(() => {
     if (newTask) {
@@ -57,15 +66,6 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
     }
   }, [newTask]);
 
-  // useEffect(() => {
-  //   if (project.tasks?.length === 0) {
-  //     fetchTasks(project.project_id).then((res) => {
-  //       setProject({ ...project, tasks: res.data?.data || [] });
-  //     });
-  //   }
-  //   console.log('project:', project);
-  // }, [project.project_id]);
-
   const handleDragEnd = (dropResult: DropResult) => {
     const oldIndex = dropResult.source.droppableId;
     const newItem = KanbanHelper.insertItem(tasks, dropResult);
@@ -73,119 +73,298 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
       newItem?.status !== oldIndex
         ? tasks.find((item) => (item.name === newItem?.status ? item.id : null))
         : null;
-    if (newItem && colNew) {
-      updateColumn({
-        taskId: newItem?.task_id,
-        col: colNew?.id,
-        updated_by: member_id,
-      })
-        .unwrap()
-        .then((res) => {
-          // dispatch(
-          //   updateItem({
-          //     project_id: project.project_id!,
-          //     task: newItem,
-          //   })
-          // );
-          const newColumn = dropResult.destination?.droppableId;
-          const columns = tasks.map((item) => {
-            return { name: item.name, id: item.id };
-          });
-          const newColumnId = columns.find((item) => item.name === newColumn)?.id;
-          if (newColumnId === columns.length - 1) {
-            console.log('in review');
-            sendNotification({
-              to: [newItem?.poc_member_id!],
-              for: NotificationsEnums.NotificationFor.MEMBER,
-              from: member_id,
-              origin: '/projects/updatetask',
-              by: NotificationsEnums.NotificationCreatedby.MEMBER,
-              metadata: {
-                id: newItem?.task_id!,
-                // id: paymentMock.payment_id,
-              },
-              type: NotificationsEnums.SocketEventsToService.TASK_REVIEW,
+    if (project.project_type === 'investment') {
+      if (newItem && colNew) {
+        updateInvestmentColumn({
+          response_id: newItem?.response_id!,
+          col: colNew?.id,
+          updated_by: member_id,
+        })
+          .unwrap()
+          .then((res) => {
+            dispatch(
+              updateInvestmentItem({
+                project_id: project.project_id!,
+                task: newItem,
+              })
+            );
+            const newColumn = dropResult.destination?.droppableId;
+            const columns = tasks.map((item) => {
+              return { name: item.name, id: item.id };
             });
-          }
-          updateActivity({
-            actionObj: {
-              type: 'taskUpdate',
-              value: {
+            const newColumnId = columns.find(
+              (item) => item.id.toString() === newColumn
+            )?.id;
+            if (newColumnId === columns.length - 1) {
+              console.log('in review');
+              sendNotification({
+                to: [newItem?.poc_member_id!],
+                for: NotificationsEnums.NotificationFor.MEMBER,
+                from: member_id,
+                origin: `projects/${newItem?.project_id}/updateInvestmentTask/${newItem?.response_id}`,
+                by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                metadata: {
+                  id: newItem?.response_id!,
+                  // id: paymentMock.payment_id,
+                },
+                type: NotificationsEnums.SocketEventsToService.TASK_REVIEW,
+              });
+            }
+            if (newColumnId === columns.length) {
+              updateActivity({
+                dao_id: daoid!,
+                member_id: getMemberId(),
+                project_id: newItem.project_id!,
+                task_id: newItem.response_id!,
+                discussion_id: '',
+                job_id: '',
+                payment_id: '',
+                bounty_id: '',
+                action_type: ActivityEnums.ActionType.TASK_COMPLETED,
+                visibility: ActivityEnums.Visibility.PUBLIC,
+                member: {
+                  username: store.getState().commonReducer?.member?.data.username || '',
+                  profile_picture:
+                    store.getState().commonReducer?.member?.data.profile_picture || '',
+                },
+                dao: {
+                  dao_name: store.getState().commonReducer?.activeDaoName || '',
+                  profile_picture: store.getState().commonReducer?.profilePicture || '',
+                },
+                project: {
+                  project_name: '',
+                },
+                task: {
+                  task_name: newItem?.title!,
+                },
+                action: {
+                  message: '',
+                },
+                metadata: {
+                  id: newItem?.response_id!,
+                  title: newItem?.title!,
+                  from: dropResult.source?.droppableId!,
+                  to: dropResult.destination?.droppableId!,
+                },
+              });
+            }
+            updateActivity({
+              dao_id: daoid!,
+              member_id: getMemberId(),
+              project_id: newItem.project_id!,
+              task_id: newItem.response_id!,
+              discussion_id: '',
+              job_id: '',
+              payment_id: '',
+              bounty_id: '',
+              action_type: ActivityEnums.ActionType.TASK_UPDATED,
+              visibility: ActivityEnums.Visibility.PUBLIC,
+              member: {
+                username: store.getState().commonReducer?.member?.data.username || '',
+                profile_picture:
+                  store.getState().commonReducer?.member?.data.profile_picture || '',
+              },
+              dao: {
+                dao_name: store.getState().commonReducer?.activeDaoName || '',
+                profile_picture: store.getState().commonReducer?.profilePicture || '',
+              },
+              project: {
+                project_name: '',
+              },
+              task: {
+                task_name: newItem?.title!,
+              },
+              action: {
+                message: '',
+              },
+              metadata: {
+                id: newItem?.response_id!,
                 title: newItem?.title!,
                 from: dropResult.source?.droppableId!,
                 to: dropResult.destination?.droppableId!,
               },
-            },
-            visibility: ActivityEnums.Visibility.PUBLIC,
-            context: ActivityEnums.Context.TASK,
-            type: RequestType.TASK,
-            extras: {
-              task_id: newItem.task_id!,
-              project_id: newItem.project_id!,
-            },
+            });
+            console.log(res);
+          })
+          .catch((err) => {
+            console.log(err);
           });
-          console.log(res);
+      } else if (newItem) {
+        updateInvestmentRow({
+          taskResponsePosition: {
+            response_id: newItem?.response_id!,
+            updated_by: member_id,
+            position: newItem.position,
+            project_id: project.project_id!,
+          },
         })
-        .catch((err) => {
-          console.log(err);
-        });
-    } else if (newItem) {
-      updateRow({
-        task_id: newItem?.task_id,
-        updated_by: member_id,
-        position: newItem.position,
-        project_id: project.project_id!,
-      })
-        .unwrap()
-        .then((res) => {
-          // dispatch(
-          //   updateItem({
-          //     project_id: project.project_id!,
-          //     task: newItem,
-          //   })
-          // );
-          const newColumn = dropResult.destination?.droppableId;
-          const columns = tasks.map((item) => {
-            return { name: item.name, id: item.id };
+          .unwrap()
+          .then((res) => {
+            dispatch(
+              updateInvestmentItem({
+                project_id: project.project_id!,
+                task: newItem,
+              })
+            );
+            const newColumn = dropResult.destination?.droppableId;
+            const columns = tasks.map((item) => {
+              return { name: item.name, id: item.id };
+            });
+            const newColumnId = columns.find((item) => item.name === newColumn)?.id;
+            if (newColumnId === columns.length - 1) {
+              console.log('in review');
+            }
+            console.log(res);
+          })
+          .catch((err) => {
+            console.log(err);
           });
-          const newColumnId = columns.find((item) => item.name === newColumn)?.id;
-          if (newColumnId === columns.length - 1) {
-            console.log('in review');
-            sendNotification({
-              to: [newItem?.poc_member_id!],
-              for: NotificationsEnums.NotificationFor.MEMBER,
-              from: member_id,
-              origin: '/projects/updatetask',
-              by: NotificationsEnums.NotificationCreatedby.MEMBER,
+      }
+    } else {
+      if (newItem && colNew) {
+        updateColumn({
+          task_id: newItem?.task_id,
+          col: colNew?.id,
+          updated_by: member_id,
+        })
+          .unwrap()
+          .then((res) => {
+            dispatch(
+              updateItem({
+                project_id: project.project_id!,
+                task: newItem,
+              })
+            );
+            const newColumn = dropResult.destination?.droppableId;
+            const columns = tasks.map((item) => {
+              return { name: item.name, id: item.id };
+            });
+            const newColumnId = columns.find(
+              (item) => item.id.toString() === newColumn
+            )?.id;
+            if (newColumnId === columns.length - 1) {
+              console.log('in review');
+              sendNotification({
+                to: [newItem?.poc_member_id!],
+                for: NotificationsEnums.NotificationFor.MEMBER,
+                from: member_id,
+                origin: `projects/${newItem?.project_id}/updateTask/${newItem?.task_id}`,
+                by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                metadata: {
+                  id: newItem?.task_id!,
+                  // id: paymentMock.payment_id,
+                },
+                type: NotificationsEnums.SocketEventsToService.TASK_REVIEW,
+              });
+            }
+            if (newColumnId === columns.length) {
+              updateActivity({
+                dao_id: daoid!,
+                member_id: getMemberId(),
+                project_id: newItem.project_id!,
+                task_id: newItem.task_id!,
+                discussion_id: '',
+                job_id: '',
+                payment_id: '',
+                bounty_id: '',
+                action_type: ActivityEnums.ActionType.TASK_COMPLETED,
+                visibility: ActivityEnums.Visibility.PUBLIC,
+                member: {
+                  username: store.getState().commonReducer?.member?.data.username || '',
+                  profile_picture:
+                    store.getState().commonReducer?.member?.data.profile_picture || '',
+                },
+                dao: {
+                  dao_name: store.getState().commonReducer?.activeDaoName || '',
+                  profile_picture: store.getState().commonReducer?.profilePicture || '',
+                },
+                project: {
+                  project_name: '',
+                },
+                task: {
+                  task_name: newItem?.title!,
+                },
+                action: {
+                  message: '',
+                },
+                metadata: {
+                  id: newItem?.task_id!,
+                  title: newItem?.title!,
+                  from: dropResult.source?.droppableId!,
+                  to: dropResult.destination?.droppableId!,
+                },
+              });
+            }
+            updateActivity({
+              dao_id: daoid!,
+              member_id: getMemberId(),
+              project_id: newItem.project_id!,
+              task_id: newItem.task_id!,
+              discussion_id: '',
+              job_id: '',
+              payment_id: '',
+              bounty_id: '',
+              action_type: ActivityEnums.ActionType.TASK_UPDATED,
+              visibility: ActivityEnums.Visibility.PUBLIC,
+              member: {
+                username: store.getState().commonReducer?.member?.data.username || '',
+                profile_picture:
+                  store.getState().commonReducer?.member?.data.profile_picture || '',
+              },
+              dao: {
+                dao_name: store.getState().commonReducer?.activeDaoName || '',
+                profile_picture: store.getState().commonReducer?.profilePicture || '',
+              },
+              project: {
+                project_name: '',
+              },
+              task: {
+                task_name: newItem?.title!,
+              },
+              action: {
+                message: '',
+              },
               metadata: {
                 id: newItem?.task_id!,
-                // id: paymentMock.payment_id,
-              },
-              type: NotificationsEnums.SocketEventsToService.TASK_REVIEW,
-            });
-          }
-          updateActivity({
-            actionObj: {
-              type: 'taskUpdate',
-              value: {
                 title: newItem?.title!,
                 from: dropResult.source?.droppableId!,
                 to: dropResult.destination?.droppableId!,
               },
-            },
-            visibility: ActivityEnums.Visibility.PUBLIC,
-            context: ActivityEnums.Context.TASK,
-            type: RequestType.TASK,
-            extras: {
-              task_id: newItem.task_id!,
-              project_id: newItem.project_id!,
-            },
+            });
+            console.log(res);
+          })
+          .catch((err) => {
+            console.log(err);
           });
-          console.log(res);
+      } else if (newItem) {
+        updateRow({
+          task_id: newItem?.task_id,
+          updated_by: member_id,
+          position: newItem.position,
+          project_id: project.project_id!,
         })
-        .catch((err) => {
-          console.log(err);
-        });
+          .unwrap()
+          .then((res) => {
+            dispatch(
+              updateItem({
+                project_id: project.project_id!,
+                task: newItem,
+              })
+            );
+            const newColumn = dropResult.destination?.droppableId;
+            const columns = tasks.map((item) => {
+              return { name: item.name, id: item.id };
+            });
+            const newColumnId = columns.find((item) => item.name === newColumn)?.id;
+            if (newColumnId === columns.length - 1) {
+              console.log('in review');
+            }
+            console.log(res);
+          })
+          .catch((err) => {
+            console.log(err);
+          });
+      }
     }
     console.log('newItem:', newItem);
   };
@@ -209,6 +388,11 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
 
   return (
     <React.Fragment>
+      {/* <ScrollContainer
+        hideScrollbars={false}
+        className="orange-scrollbar"
+        onClick={() => console.log('scrolll')}
+      > */}
       <DragDropContext onDragEnd={handleDragEnd}>
         <div className={styles.root}>
           <div className={styles.container}>
@@ -242,7 +426,9 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
                             item={item}
                             index={idx}
                             key={item.task_id}
-                            onClick={handleClickDetails}
+                            onClick={() =>
+                              handleClickDetails(item.task_id || item.mongo_object || '')
+                            }
                           />
                         ))}
                         {provided.placeholder}
@@ -255,16 +441,21 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
           </div>
         </div>
       </DragDropContext>
+      {/* </ScrollContainer> */}
       <PopupBox
         active={taskDetails.active}
         onClose={taskDetails.close}
         className={styles.taskDetails}
       >
-        <TaskDetails
-          project={project}
-          task={project?.tasks?.find((task) => task.task_id === detailsId)}
-          status={KanbanHelper.getListItems(project)}
-        />
+        {project.project_type !== ProjectEnums.ProjectType.INVESTMENT ? (
+          <TaskDetails
+            project={project}
+            task={project?.tasks?.find((task) => task.task_id === detailsId)}
+            status={KanbanHelper.getListItems(project)}
+          />
+        ) : (
+          <ViewForm onClose={taskDetails.close} form_id={detailsId!} />
+        )}
       </PopupBox>
       <PopupBox
         active={taskAddPopUp.active}

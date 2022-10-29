@@ -1,5 +1,6 @@
-import dayjs from 'dayjs';
 import React, { useState } from 'react';
+import dayjs from 'dayjs';
+import { blogData } from 'store/services/Dashboard/model';
 import Rating from 'ui/Rating/Rating';
 import UserInfo from 'ui/UserInfo/UserInfo';
 import styles from './styles/ReviewsPopupItem.module.scss';
@@ -8,6 +9,7 @@ interface ReviewsPopupItemProps {
   content?: string;
   rating?: number;
   createdAt?: string;
+  review: any;
   // ...rest props
 }
 
@@ -15,6 +17,7 @@ const ReviewsPopupItem: React.FC<ReviewsPopupItemProps> = ({
   content,
   createdAt,
   rating,
+  review,
 }) => {
   const [visibleAllContent, setVisibleAllContent] = useState(false);
 
@@ -23,19 +26,22 @@ const ReviewsPopupItem: React.FC<ReviewsPopupItemProps> = ({
       <div className={styles.left}>
         <UserInfo
           data={{
-            member_id: '123',
-            username: 'Alena Williams',
-            profile_picture: '/img/icons/user-1.png',
+            member_id: review?.member_id || '',
+            username: review?.username || '',
+            profile_picture: review?.profile_picture || '/img/icons/user-1.png',
+            name: review?.name || '',
           }}
+          rating={rating || 0}
         />
+        {/* <Rating rate={rating || 0} className={styles.rating} /> */}
       </div>
       <div className={styles.right}>
         <div className={styles.rightHead}>
-          <Rating rate={rating || 0} className={styles.rating} />
+          <div></div>
           <p className={styles.date}>{dayjs(createdAt).format('DD MMM YYYY  h:mm A')}</p>
         </div>
-        <p className={styles.name}>Alena Williams</p>
-        <p className={styles.message}>
+        <p className={styles.name}>{review?.name || ''}</p>
+        <p className={styles.message} style={{ color: 'white' }}>
           {content}
         </p>
       </div>

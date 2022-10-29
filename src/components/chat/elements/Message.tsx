@@ -1,4 +1,4 @@
-import { Message } from '@samudai_xyz/gateway-consumer-types';
+import { Message, MessageResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
 import { Attachment } from 'ui/Attachment';
@@ -9,7 +9,7 @@ import styles from '../styles/Message.module.scss';
 
 interface MessageProps {
   me: boolean;
-  data: Message;
+  data: MessageResponse;
   className?: string;
   showAvatar?: boolean;
   innerRef?: (node: HTMLLIElement) => void;
@@ -29,8 +29,12 @@ const MessageComp: React.FC<MessageProps> = ({
     <li className={clsx(styles.root, me && styles.rootMe, className)}>
       {showAvatar && !me && (
         <div className={styles.avatar}>
-          <img src={'/mockup/img/header-avatar.png'} alt="avatar" className="img-cover" />
-          <span style={{ color: 'white' }}>{data.sender_id.slice(0, 5)}</span>
+          <img
+            src={data?.sender?.profile_picture || '/mockup/img/header-avatar.png'}
+            alt="avatar"
+            className="img-cover"
+          />
+          <span style={{ color: 'white' }}>{data.sender?.name?.slice(0, 5)}</span>
         </div>
       )}
       <div className={styles.body}>

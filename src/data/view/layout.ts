@@ -62,6 +62,16 @@ const layout: IWidget[] = [
     popup_id: 10,
   },
   {
+    id: WidgetList.Links,
+    name: 'Links',
+    active: true,
+    draggable: true,
+    col_id: 1,
+    row_id: 0,
+    order: 0,
+    popup_id: 1,
+  },
+  {
     id: WidgetList.AboutDao,
     name: 'About DAO',
     active: true,
@@ -83,7 +93,7 @@ const layout: IWidget[] = [
   },
   {
     id: WidgetList.ExpectedEvents,
-    name: 'Expected Events',
+    name: 'Upcoming Events',
     active: true,
     draggable: true,
     col_id: 1,
@@ -189,8 +199,8 @@ const layout: IWidget[] = [
     col_id: 0,
     row_id: 3,
     order: 1,
-    popup_id: 17
-  }
+    popup_id: 17,
+  },
 ];
 
 export default layout;

@@ -1,50 +1,49 @@
 /* 
   SCSS Variables 
 */
-$app-transition: .15s ease-in-out;
-$popup-duration: .35s;
-
+$app-transition: 0.25s ease-in-out;
+$popup-duration: 0.35s;
 
 $container: 1305px;
 
 // Colors
-$clr-black-main: #1F2123;
+$clr-black-main: #1f2123;
 
-$clr-yellow: #FFE78C;
-$clr-orange: #FDC087;
-$clr-green: #B2FFC3;
-$clr-lavender: #DDC3F5;
-$clr-blue: #AED4FF;
-$clr-gray: #DEDEDE;
-$clr-gray-dark: #52585E;
-$clr-black: #2B2E31;
-$clr-white: #F9F9F9;
-$clr-red: #E3625A;
+$clr-yellow: #ffe78c;
+$clr-orange: #fdc087;
+$clr-green: #b2ffc3;
+$clr-lavender: #ddc3f5;
+$clr-blue: #aed4ff;
+$clr-gray: #dedede;
+$clr-gray-dark: #52585e;
+$clr-black: #2b2e31;
+$clr-white: #f9f9f9;
+$clr-red: #e3625a;
+$clr-light-gray: #a0a0a0e0;
 
 /* 
   Fonts 
 */
 @mixin lato($weight: 400) {
-  font-family: "Lato", sans-serif;
+  font-family: 'Lato', sans-serif;
   font-weight: 400;
   @content;
 }
 
 @mixin nunito($weight: 400) {
-  font-family: "Nunito", sans-serif;
+  font-family: 'Nunito', sans-serif;
   font-weight: 400;
   @content;
 }
 
-$lato: "Lato", sans-serif;
-$nunito: "Nunito", sans-serif;
-
+$lato: 'Lato', sans-serif;
+$nunito: 'Nunito', sans-serif;
 
 $listStatus: (
   'notStarted': $clr-orange,
   'inWork': $clr-lavender,
   'review': $clr-blue,
-  'done': $clr-green
+  'done': $clr-green,
 );
 
 // Group
@@ -56,7 +55,7 @@ $font16: 500 16px/1.25 $lato;
 
 /* 
   CSS Variables
-*/ 
-:root{
+*/
+:root {
   --index: calc(1vw + 1vh);
 }

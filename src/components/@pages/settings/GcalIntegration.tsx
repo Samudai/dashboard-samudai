@@ -8,7 +8,8 @@ import Popup from 'components/@popups/components/Popup/Popup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import ConnectIcon from 'ui/SVG/ConnectIcon';
 import DisconnectIcon from 'ui/SVG/DisconnectIcon';
-import { gcaldao } from 'utils/gcalUrl';
+import { gcaldao, gcaluser } from 'utils/gcalUrl';
+import { getMemberId } from 'utils/utils';
 import styles from './styles/IntegrationsConnectItem.module.scss';
 
 interface IntegrationsConnectItemProps {
@@ -17,6 +18,7 @@ interface IntegrationsConnectItemProps {
   isConnected?: boolean;
   contentModal?: React.ReactNode;
   value: string;
+  contributor?: boolean;
 }
 
 const GcalIntegration: React.FC<IntegrationsConnectItemProps> = ({
@@ -25,6 +27,7 @@ const GcalIntegration: React.FC<IntegrationsConnectItemProps> = ({
   contentModal,
   isConnected,
   value,
+  contributor,
 }) => {
   const { active, open, close: handleClose } = usePopup();
   const [isConnectedState, setIsConnectedState] = useState(isConnected);
@@ -38,7 +41,9 @@ const GcalIntegration: React.FC<IntegrationsConnectItemProps> = ({
 
   useEffect(() => {
     function checkUserData() {
-      if (localStorage.getItem('gcal') === 'true') {
+      if (localStorage.getItem('gcal') === 'true' && !contributor) {
+        setIsConnectedState(true);
+      } else if (localStorage.getItem('gcal-user') === 'true' && contributor) {
         setIsConnectedState(true);
       }
     }
@@ -51,10 +56,10 @@ const GcalIntegration: React.FC<IntegrationsConnectItemProps> = ({
   const handleConnect = () => {
     if (!isConnectedState) {
       localStorage.setItem('daoId', daoid!);
-      console.log(gcaldao());
-      window.open(gcaldao(), '_blank');
+      !contributor && window.open(gcaldao(), '_blank');
+      contributor && window.open(gcaluser(), '_blank');
     } else {
-      deleteGcal(daoid!)
+      deleteGcal(!contributor ? daoid! : getMemberId())
         .unwrap()
         .then((res) => {
           console.log(res);

@@ -19,10 +19,9 @@ interface ReviewPopupProps {
   fetchData: () => void;
   average: number;
   total: number;
+  sameProfile?: boolean;
+  contributor?: boolean;
 }
-
-const MAX_ELEMENTS_PER_PAGE = 4;
-const COUNT_SHOW_PAGES = 4;
 
 const ReviewPopup: React.FC<ReviewPopupProps> = ({
   reviews,
@@ -30,8 +29,15 @@ const ReviewPopup: React.FC<ReviewPopupProps> = ({
   openAddPopup,
   average,
   total,
+  sameProfile,
+  contributor,
 }) => {
   const [page, setPage] = useState(0);
+  const MAX_ELEMENTS_PER_PAGE = 10;
+  const [COUNT_SHOW_PAGES, SET_COUNT_SHOW_PAGES] = useState(
+    Math.ceil(reviews.length / MAX_ELEMENTS_PER_PAGE)
+  );
+
   const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
 
   const handleNavPage = (next: number) => {
@@ -63,7 +69,7 @@ const ReviewPopup: React.FC<ReviewPopupProps> = ({
             <p className={styles.controlsBased}>Based on {total} rewiews</p>
           </div>
         </div>
-        {access && (
+        {access && (!contributor || !sameProfile) && (
           <button className={styles.controlsBtn} onClick={openAddPopup}>
             <FavoriteIcon />
             <span>Post a Review</span>
@@ -79,6 +85,7 @@ const ReviewPopup: React.FC<ReviewPopupProps> = ({
           )
           .map((review) => (
             <ReviewsPopupItem
+              review={review}
               content={(review as any).content}
               rating={(review as any).rating}
               createdAt={review.created_at}

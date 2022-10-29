@@ -82,7 +82,7 @@ const router: IRoute[] = [
     ],
   },
   {
-    path: '/connections',
+    path: ':memberid/connections',
     component: React.lazy(() => import('pages/connections')),
     sidebar: true,
     access: [],
@@ -159,12 +159,12 @@ const router: IRoute[] = [
     sidebar: true,
     access: [],
   },
-  {
-    path: '/:formid/form',
-    component: React.lazy(() => import('pages/pipeline-form')),
-    sidebar: false,
-    access: [],
-  },
+  // {
+  //   path: '/:formid/form',
+  //   component: React.lazy(() => import('pages/pipeline-form')),
+  //   sidebar: false,
+  //   access: [],
+  // },
   {
     path: '/:daoid/jobs',
     component: React.lazy(() => import('pages/jobs')),

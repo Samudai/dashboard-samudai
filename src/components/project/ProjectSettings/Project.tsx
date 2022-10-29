@@ -9,6 +9,7 @@ import colors from 'root/constants/colors';
 import { selectStyles } from 'root/constants/selectStyles';
 import { mockup_users } from 'root/mockup/users';
 import { selectActiveDao } from 'store/features/common/slice';
+import { IMember } from 'store/services/projects/model';
 import {
   useLazyCheckGithubReposQuery,
   useLazyGetReposQuery,
@@ -16,10 +17,13 @@ import {
 } from 'store/services/projects/totalProjects';
 import useDelayedSearch from 'hooks/useDelayedSearch';
 import useInput from 'hooks/useInput';
+import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import AccessManagmentItem from 'components/@pages/settings/AccessManagmentItem';
 import styles1 from 'components/@pages/settings/styles/SelectRole.module.scss';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
+import ShareProject from 'components/UserProfile/ShareProjectPopUp';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import TextArea from 'ui/@form/TextArea/TextArea';
@@ -33,9 +37,10 @@ import styles from '../styles/Project.module.scss';
 interface ProjectProps {
   project: ProjectResponse;
   onClose?: () => void;
+  users?: IMember[];
 }
 
-const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose }) => {
+const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, users }) => {
   const dispatch = useTypedDispatch();
   const { daoid } = useParams();
   const activeDao = useTypedSelector(selectActiveDao);
@@ -152,6 +157,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose }) =>
       window.removeEventListener('storage', checkUserData);
     };
   }, []);
+  const sharePopUp = usePopup();
 
   return (
     <div className={styles.root}>
@@ -238,14 +244,15 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose }) =>
       </AccessManagmentItem>
       <AccessManagmentItem className={styles.membersItem} title="Members">
         <ul className={clsx(styles.users, 'orange-scrollbar')}>
-          {mockup_users.map((user) => (
-            <li className={styles.usersItem} key={user.id}>
+          {users?.map((user) => (
+            <li className={styles.usersItem} key={user.member_id}>
               <div className={styles.usersLeft}>
                 <UserInfo
                   data={{
-                    member_id: user.link,
-                    username: user.fullname,
-                    profile_picture: user.avatar,
+                    member_id: user.member_id,
+                    username: user.username,
+                    name: user.name,
+                    profile_picture: user.profile_picture,
                   }}
                 />
               </div>
@@ -259,15 +266,18 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose }) =>
       </AccessManagmentItem>
       <AccessManagmentItem className={styles.centerItem} title="Save">
         <Button color="orange" className={styles.shareBtn} onClick={handleSave}>
-          <span>save</span>
+          <span>Save</span>
         </Button>
       </AccessManagmentItem>
 
       <AccessManagmentItem className={styles.centerItem} title="Share Project">
-        <Button color="lavender" className={styles.shareBtn}>
+        <Button color="lavender" className={styles.shareBtn} onClick={sharePopUp.open}>
           <span>Share</span>
         </Button>
       </AccessManagmentItem>
+      <PopupBox active={sharePopUp.active} onClose={sharePopUp.close}>
+        <ShareProject onClose={sharePopUp.close} projectId={project.project_id!} />
+      </PopupBox>
     </div>
   );
 };

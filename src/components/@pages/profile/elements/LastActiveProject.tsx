@@ -1,4 +1,5 @@
 import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
+import { members } from 'root/members';
 import Block from 'components/Block/Block';
 import { ProjectCard } from 'components/project';
 import Members from 'ui/Members/Members';
@@ -28,17 +29,14 @@ const LastActiveProject: React.FC<LastActiveProjectProps> = ({ project }) => {
       </Block.Header>
       <Block.Scrollable className="last-active-project__content">
         <ProjectCard className="last-active-project__card" project={project} />
-        {/* <div className="last-active-project__data">
+        <div className="last-active-project__data">
           <p className="last-active-project__data-title">Team Members</p>
-          <Members
-            users={contributors.map((c) => c.avatar)}
-            className="last-active-project__members"
-          />
+          <Members users={members} className="last-active-project__members" />
           <p className="last-active-project__data-title last-active-project__data-title_progress">
             Project Progress
           </p>
           <Progress percent={progress} className="last-active-project__progress-line" />
-        </div> */}
+        </div>
         <ul className="last-active-project__statuses">
           <li className="last-active-project__status">
             <div className="last-active-project__status-icon">

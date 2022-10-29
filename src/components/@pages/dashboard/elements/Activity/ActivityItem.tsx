@@ -16,3 +16,7 @@ const ActivityItem = ({ idx, img, name, action, time }: any) => {
 };
 
 export default ActivityItem;
+
+/*
+Minute hour day month
+*/

@@ -1,39 +1,45 @@
+import { NotificationContent } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
+import dayjs from 'dayjs';
 import Button from 'ui/@buttons/Button/Button';
 import { NfCard } from '../elements';
 import styles from '../styles/items/Payment.module.scss';
 
 interface NfPaymentProps {
   controls?: boolean;
+  data: NotificationContent;
+  time: number;
 }
 
-const NfPayment: React.FC<NfPaymentProps> = ({ controls }) => {
+const NfPayment: React.FC<NfPaymentProps> = ({ controls, data, time }) => {
   return (
     <NfCard className={styles.root}>
       <ul className={styles.list}>
         <li className={clsx(styles.col, styles.colProvider)}>
           <div className={styles.provider}>
-            <img src="/img/providers/gnosis.svg" alt="provider" />
+            {/* <img src="/img/providers/gnosis.svg" alt="provider" /> */}
           </div>
-          <p className={clsx('nf-title', styles.providerTitle)}>Gnosis</p>
+          <p className={clsx('nf-title', styles.providerTitle)}>
+            {data?.metaData?.onApprove?.provider}
+          </p>
         </li>
         <li className={clsx(styles.col, styles.colDate)}>
-          <p className={clsx('nf-title')}>May 18, 2022</p>
-          <p className={clsx('nf-title', styles.time)}>09:00 PM</p>
+          <p className={clsx('nf-title')}>{dayjs(time).format('MMM D, YYYY')}</p>
+          <p className={clsx('nf-title', styles.time)}>{dayjs(time).format('hh:mm A')}</p>
         </li>
         <li className={clsx(styles.col, styles.colAmount)}>
-          <p className="nf-title">150.00</p>
+          <p className="nf-title">{data?.metaData?.amount}</p>
         </li>
         <li className={clsx(styles.col, styles.colCurrency)}>
-          <p className="nf-title">USDT</p>
+          <p className="nf-title">{data?.metaData?.currency}</p>
         </li>
         <li className={clsx(styles.col, styles.colName)}>
-          <p className={clsx('nf-title')}>Alena Williams</p>
-          <p className={clsx('nf-title', styles.id)}>@alenawilliams01</p>
+          <p className={clsx('nf-title')}>{data?.metaData?.receiver?.name}</p>
+          <p className={clsx('nf-title', styles.id)}>{data?.metaData?.receiver?.name}</p>
         </li>
-        <li className={clsx(styles.col, styles.colStatus)}>
+        {/* <li className={clsx(styles.col, styles.colStatus)}>
           <p className={styles.status}>Delivered</p>
-        </li>
+        </li> */}
       </ul>
       {controls && (
         <div className={styles.control}>

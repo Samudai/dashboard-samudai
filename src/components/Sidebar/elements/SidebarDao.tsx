@@ -11,6 +11,7 @@ import {
   changeRoles,
   changeTokenGating,
   selectActiveDao,
+  selectActiveDaoName,
   selectUrl,
 } from 'store/features/common/slice';
 import { daoApi, useLazyGetDaoQuery } from 'store/services/Dao/dao';
@@ -37,6 +38,7 @@ const SidebarDao: React.FC = () => {
     guildId: '',
   });
   const currentDao = useTypedSelector(selectActiveDao);
+  const activeDaoName = useTypedSelector(selectActiveDaoName);
   const localData = localStorage.getItem('signUp');
   const parsedData = !!localData && JSON.parse(localData);
   const member_id = !!parsedData && parsedData.member_id;
@@ -46,13 +48,13 @@ const SidebarDao: React.FC = () => {
 
   const [getDao] = useLazyGetDaoQuery();
 
-  const routesFun = () => {
+  const routesFun = (bool?: true) => {
     const path = window.location.pathname.split('/');
     if (!!path[1] && checkIfValidUUID(path[1])) {
       if (!!path[2] && path[2] === 'profile') {
         navigate(`/${path[1]}/profile`);
       } else {
-        path[1] = activeDAO.id;
+        path[1] = bool ? activeDAO.id : daoid!;
         let newPath: string;
         if (path[2] === 'dashboard') newPath = path.slice(0, 4).join('/');
         else if (path[2] === 'settings') newPath = path.slice(0, 4).join('/');
@@ -101,10 +103,10 @@ const SidebarDao: React.FC = () => {
             guildId: activeDAO.guildId,
           })
         );
-        setInitial(getInitial(activeDAO.name));
+        setInitial(getInitial(activeDaoName));
         dispatch(changeTokenGating({ token_gating: response?.data?.[0].token_gating! }));
         setDAOList(dao! || []);
-        setActiveDAO(dao![0] || ({} as DAOType));
+        setActiveDAO(dao?.find((val) => val.id === daoid) || dao![0] || ({} as DAOType));
         if (!!dao![0].id) {
           if (!!loadUrl) {
             if (loadUrl === '/' || '/signup' || '/check')
@@ -163,9 +165,9 @@ const SidebarDao: React.FC = () => {
       });
 
     dispatch(changeTokenGating({ token_gating: activeDAO.token_gating }));
-    setInitial(getInitial(activeDAO.name));
+    setInitial(getInitial(activeDaoName));
 
-    if (!!activeDAO.id) routesFun();
+    if (!!activeDAO.id) routesFun(true);
   }, [activeDAO.id, activeDAO]);
 
   const handleToggleSelect = () => {
@@ -211,12 +213,12 @@ const SidebarDao: React.FC = () => {
           {!!activeDAO.profilePicture ? (
             <img src={activeDAO.profilePicture} alt="" />
           ) : (
-            initial
-            // getInitial(activeDAO.name)
+            // initial
+            getInitial(activeDaoName)
           )}
         </div>
 
-        <p className="sidebar-dao__btn-name">{activeDAO.name}</p>
+        <p className="sidebar-dao__btn-name">{activeDaoName}</p>
         <div className="sidebar-dao__btn-arrow">
           <ArrowLeftIcon />
         </div>

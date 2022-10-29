@@ -1,17 +1,21 @@
 import React from 'react';
-import { NavLink, Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 
-const ProfilesItem: React.FC<any> = ({ idx, img, name, rating }) => {
+const ProfilesItem: React.FC<any> = ({ member_id, profile_picture, name, rating }) => {
   return (
     <div className="cb-profiles-slide">
       <div className="cb-profiles-slide__img">
-        <img className="img-cover" src={img} alt="avatar" />
+        <img
+          className="img-cover"
+          src={profile_picture || '/mockup/img/user-1.png'}
+          alt="avatar"
+        />
       </div>
       <h4 className="cb-profiles-slide__name">{name}</h4>
       <p className="cb-profiles-slide__rate">
-        Rating <strong>{rating}</strong>
+        Rating <strong>{!!rating ? rating : ''}</strong>
       </p>
-      <NavLink to={`#${idx}`} className="cb-profiles-slide__profile-link">
+      <NavLink to={`/${member_id}/profile`} className="cb-profiles-slide__profile-link">
         View Profile
       </NavLink>
     </div>

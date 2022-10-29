@@ -62,9 +62,9 @@ const DaoHead: React.FC = () => {
           <CollaborateIcon />
           <span>Request to Collaborate</span>
         </button> */}
-        <NavLink to={'/' + daoid + routes.payments} className="page-dao__header-payments">
+        {/* <NavLink to={'/' + daoid + routes.payments} className="page-dao__header-payments">
           <WalletIcon />
-        </NavLink>
+        </NavLink> */}
         <div className="page-dao__widget">
           {access === AccessEnums.AccessType.MANAGE_DAO && (
             <>

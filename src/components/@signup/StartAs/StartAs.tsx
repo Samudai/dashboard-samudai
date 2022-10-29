@@ -8,6 +8,7 @@ import { getMemberId } from 'utils/utils';
 import { ControlButton, ModalTitle } from '../elements';
 import { StartAsProps } from '../types';
 import './StartAs.scss';
+import mixpanel from "utils/mixpanel/mixpanelInit";
 
 type AccountType = SignUpState['account_type'];
 
@@ -40,6 +41,12 @@ const StartAs: React.FC<StartAsProps> = ({ state, setState, onNextModal }) => {
         },
       });
       console.log(res);
+
+      mixpanel.track('connect_wallet', {
+        member_id: getMemberId(),
+        wallet_address: localStorage.getItem('account'),
+      })
+      mixpanel.time_event('start-as')
       onNextModal?.();
     } catch (err: any) {
       toast('Failure', 5000, 'Something went wrong', err?.data?.message)();

@@ -1,6 +1,3 @@
-
-
-
 .root {
   margin-top: 20px;
   padding: 0 10px;
@@ -31,14 +28,14 @@
   padding: 8px;
   min-width: 100px;
   opacity: 0;
-  transition: opacity .15s ease-out;
+  transition: opacity 0.15s ease-out;
 
   &:hover {
     filter: none;
   }
 }
 .body {
-  margin-top: 26px;
+  margin-top: 0;
 }
 .info {
   display: grid;
@@ -61,6 +58,7 @@
 .infoIcon {
   width: 20px;
   flex-shrink: 0;
+  margin-right: 5px;
 
   &[data-clr-orange] [data-stroke] {
     stroke: $clr-orange;
@@ -79,7 +77,7 @@
 }
 .infoValue {
   margin-left: 2px;
-  font: 900 24px/.83 $lato;
+  font: 900 24px/0.83 $lato;
   color: $clr-white;
 }
 

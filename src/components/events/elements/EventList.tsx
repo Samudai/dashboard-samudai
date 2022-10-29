@@ -11,7 +11,7 @@ import EventItem from './EventItem';
 import styles from '../styles/EventList.module.scss';
 
 interface EventListProps {
-  events: DiscordEvent[];
+  events: any[];
   className?: string;
 }
 
@@ -23,7 +23,13 @@ const EventList: React.FC<EventListProps> = ({ events, className }) => {
     events[0] || ({} as DiscordEvent)
   );
 
-  const list = groupByDay(events, 'scheduled_start_timestamp', 'DESC');
+  const list = groupByDay(
+    events.filter((event) =>
+      dayjs(event.scheduled_start_timestamp).isSame(dayjs(), 'month')
+    ),
+    'scheduled_start_timestamp',
+    'ASC'
+  );
 
   const handleShowEvent = (item: DiscordEvent) => {
     eventInfo.open();

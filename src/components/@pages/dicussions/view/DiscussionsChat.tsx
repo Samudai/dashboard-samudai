@@ -2,7 +2,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useOutletContext, useParams } from 'react-router-dom';
 import DiscussionsList from '../elements/DicussionsList';
 import DiscussionsItem from '../elements/DiscussionItem';
-import { Discussion, Message } from '@samudai_xyz/gateway-consumer-types';
+import {
+  DiscussionResponse,
+  Message,
+  MessageResponse,
+} from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { mockup_messages } from 'root/mockup/messages';
 import {
@@ -32,9 +36,9 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
   const [search, setSearch] = useInput('');
   const [text, setText, _, clearText] = useInput<HTMLTextAreaElement>('');
   const listRef = useRef<HTMLUListElement>(null);
-  const items = useOutletContext<Discussion[]>();
+  const items = useOutletContext<DiscussionResponse[]>();
   const { id } = useParams();
-  const [message, setMessage] = useState<Message[]>([]);
+  const [message, setMessage] = useState<MessageResponse[]>([]);
   const [showControl, setShowControl] = useState<boolean>(false);
   const [fetchMessages, { isSuccess }] = useLazyGetMessagesQuery();
   const [addParticipant] = useAddParticipantMutation();
@@ -63,12 +67,13 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
   }, [fetchMessages, id, isSuccess]);
 
   const handleOptIn = async () => {
+    setShowControl(true);
     try {
       const res = await addParticipant({
         participant: { discussion_id: id!, member_id: getMemberId() },
       }).unwrap();
-      setShowControl(true);
     } catch (err: any) {
+      setShowControl(false);
       toast('Failure', 5000, 'Cannot Opt-In', err?.data?.message)();
     }
   };
@@ -91,13 +96,13 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
   return (
     <div className={styles.root}>
       <div className={styles.left}>
-        <Input
+        {/* <Input
           placeholder="Discussions"
           className={styles.search}
           value={search}
           onChange={setSearch}
           icon={<Magnifier className={styles.searchIcon} />}
-        />
+        /> */}
         <DiscussionsList className={styles.list}>
           {items.map((item) => (
             <DiscussionsItem
@@ -134,28 +139,45 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
             </Settings>
           </Hat>
           <Workspace className={styles.workspace}>
-            <ul className={clsx(styles.messages, 'orange-scrollbar')} ref={listRef}>
-              {(message || [])?.map((message, id, arr) => (
-                <MessageComp
-                  showAvatar
-                  key={id}
-                  me={message.message_id === '1'}
-                  data={message}
-                />
-              ))}
-            </ul>
-            {showControl ? (
-              <ControlPanel
-                className={styles.panel}
-                value={text}
-                onChange={setText}
-                clear={clearText}
-                fetch={fetch}
-              />
-            ) : (
-              <Button color="orange" onClick={handleOptIn}>
-                Opt-In
-              </Button>
+            {showControl && (
+              <ul className={clsx(styles.messages, 'orange-scrollbar')} ref={listRef}>
+                {(message || [])?.map((message, id, arr) => (
+                  <MessageComp
+                    showAvatar
+                    key={id}
+                    me={message.message_id === '1'}
+                    data={message}
+                  />
+                ))}
+                {showControl && (
+                  <ControlPanel
+                    className={styles.panel}
+                    value={text}
+                    onChange={setText}
+                    clear={clearText}
+                    fetch={fetch}
+                  />
+                )}
+              </ul>
+            )}
+            {!showControl && (
+              <div
+                className={styles.optIn}
+                style={{
+                  minHeight: '70vh',
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                }}
+              >
+                <Button
+                  className={styles.optInButton}
+                  onClick={handleOptIn}
+                  color="green"
+                >
+                  Opt-In
+                </Button>
+              </div>
             )}
           </Workspace>
         </Content>

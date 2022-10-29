@@ -1,7 +1,7 @@
 import React from 'react';
 import clsx from 'clsx';
-import { IWidget } from 'utils/types/DAO';
 import Block from 'components/Block/Block';
+import { IWidget } from 'utils/types/DAO';
 import { AdminDraggableProps, DragClasses } from './types';
 import '../../styles/AdminDraggable.scss';
 
@@ -65,11 +65,11 @@ const AdminDraggable: React.FC<AdminDraggableProps> = ({
         onDrop: (e) => dropHandler(e, widget),
       })}
     >
-      <Block.DragButton
+      {/* <Block.DragButton
         isDraggable={widget.draggable}
         isDraggableActive={isDraggable}
         onClickDrag={onClickDragButton}
-      />
+      /> */}
       {children}
     </div>
   );

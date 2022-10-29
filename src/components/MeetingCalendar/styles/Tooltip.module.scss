@@ -1,6 +1,8 @@
 .root {
   position: fixed;
-  padding: 28px;
+  padding: 22px;
+  padding-left: 12px;
+  // padding: 14px 14px 28px 28px;
   background: #35383c;
   border-radius: 25px;
   z-index: 30;
@@ -31,7 +33,7 @@
   width: 73px;
   height: 73px;
   border-radius: 50%;
-  border: 1.5px solid #6A7177;
+  border: 1.5px solid #6a7177;
 
   position: relative;
 
@@ -46,7 +48,7 @@
   }
 
   &::before {
-    content: "";
+    content: '';
     display: block;
     width: 105.5%;
     height: 105.5%;
@@ -75,17 +77,19 @@
 .info {
   padding-top: 8px;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  // align-items: center;
+  // justify-content: space-between;
 }
 
 .infoItem {
- display: flex;
- align-items: center; 
+  // display: flex;
+  // flex-direction: row;
+  align-items: center;
 
- &:nth-child(even) {
-  padding-left: 10px;
- }
+  &:nth-child(even) {
+    padding-left: 10px;
+  }
 }
 
 .infoIcon {
@@ -93,14 +97,14 @@
   flex-shrink: 0;
 
   [data-stroke] {
-    stroke: $clr-gray-dark;
+    stroke: $clr-orange;
   }
 }
 
 .infoValue {
   padding-left: 8px;
   font: $fontMedium;
-  color: #6A7177;
+  color: #6a7177;
 
   strong {
     color: $clr-gray;

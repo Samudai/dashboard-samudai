@@ -1,17 +1,19 @@
 import { useEffect, useState } from 'react';
-import ContributorProfilesSkeleton from './ProfilesSkeleton';
 import axios from 'axios';
 import { Navigation } from 'swiper';
 import { Swiper, SwiperProps, SwiperSlide } from 'swiper/react';
+import { useLazyDiscoveryMemberQuery } from 'store/services/Discovery/Discovery';
 import useRequest from 'hooks/useRequest';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
 import NavButton from 'ui/@buttons/NavButton/NavButton';
 import ProfilesItem from './ProfilesItem';
+import ContributorProfilesSkeleton from './ProfilesSkeleton';
 import '../../styles/Profiles.scss';
 
 const Profiles: React.FC = () => {
   const [data, setData] = useState<any[]>([]);
+  const [getDiscoveryMember] = useLazyDiscoveryMemberQuery();
   const settings: SwiperProps = {
     loop: true,
     slidesPerView: 4,
@@ -23,8 +25,8 @@ const Profiles: React.FC = () => {
     },
   };
   const [fetchData, loading] = useRequest(async function () {
-    const { data } = await axios.get<any[]>('/mockup/contributor-profiles.json');
-    setData(data);
+    const res = await getDiscoveryMember('').unwrap();
+    setData(res.data || []);
   });
 
   useEffect(() => {

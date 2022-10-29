@@ -39,7 +39,19 @@ export const selectDiscordLoader = (state: RootState) =>
   state.commonReducer.discordLoader;
 export const selectWeb3ModalProvider = (state: RootState) =>
   state.commonReducer.web3ModalProvider;
-
+export const selectDaoid = (state: RootState) => state.commonReducer.daoid;
+export const selectMember = (state: RootState) => state.commonReducer.member;
+export const selectMemberData = (state: RootState) => state.commonReducer.member?.data;
+export const selectMemberUsername = (state: RootState) =>
+  state.commonReducer.member?.data.username;
+export const selectMemberProfilePicture = (state: RootState) =>
+  state.commonReducer.member?.data.profile_picture;
+export const selectMemberConnections = (state: RootState) =>
+  state.commonReducer.member?.connections;
+export const selectGnosis = (state: RootState) => state.commonReducer.gnosis;
+export const selectEventPopUp = (state: RootState) => state.commonReducer.eventPopUp;
+export const selectReviewsData = (state: RootState) => state.commonReducer.reviewsData;
+export const selectPaymentsData = (state: RootState) => state.commonReducer.paymentsData;
 export const {
   changeActiveDao,
   changeActiveDaoName,
@@ -66,6 +78,12 @@ export const {
   changeUrl,
   changeDiscordLoader,
   changeWeb3ModalProvider,
+  changeDaoId,
+  setMemberData,
+  changeGnosis,
+  setEventPopUp,
+  changeReviewsData,
+  changePaymentsData,
 } = commonSlice.actions;
 
 export default commonSlice.reducer;

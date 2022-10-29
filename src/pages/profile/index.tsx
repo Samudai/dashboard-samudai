@@ -2,6 +2,7 @@ import { Suspense, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import clsx from 'clsx';
 import ContributorLayout from 'root/layouts/ContributorLayout/ContributorLayout';
+import { selectStreamId } from 'store/features/common/slice';
 import { editProfileToggle, selectPopups } from 'store/features/popup/slice';
 import { getMemberByIdResponse } from 'store/services/userProfile/model';
 import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
@@ -17,9 +18,11 @@ import Header from 'components/Header/Header';
 import Loader from 'components/Loader/Loader';
 import { ProjectCreator } from 'components/project';
 import Button from 'ui/@buttons/Button/Button';
+import MedalIcon from 'ui/SVG/MedalIcon';
 import PenIcon from 'ui/SVG/PenIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
+import { toast } from 'utils/toast';
 import styles from 'styles/pages/profile.module.scss';
 
 // import styles from './Profile.module.scss';
@@ -40,6 +43,7 @@ const Profile = () => {
   const dispatch = useTypedDispatch();
   const clanPopup = usePopup();
   const { memberid } = useParams();
+  const streamId = useTypedSelector(selectStreamId);
 
   useEffect(() => {
     console.log('memberid', memberid);
@@ -91,10 +95,29 @@ const Profile = () => {
             ))}
           </TabNavigation>
           {tabActive === Tabs.Profile && (
-            <Button color="green" onClick={handleEditOpen}>
-              <PenIcon />
-              <span>Edit Profile</span>
-            </Button>
+            <div>
+              {/* <Button color="green" onClick={handleEditOpen}>
+                <MedalIcon />
+                <span>Edit Profile</span>
+              </Button> */}
+              <Button
+                color="green"
+                onClick={() => {
+                  if (!streamId) {
+                    return toast(
+                      'Failure',
+                      5000,
+                      'Error',
+                      'Please add Ceramic stream ID'
+                    )();
+                  }
+                  window.open('https://cerscan.com/mainnet/stream/' + streamId, '_blank');
+                }}
+              >
+                <MedalIcon />
+                <span>Credentials</span>
+              </Button>
+            </div>
           )}
           {tabActive === Tabs.Projects && <ProjectCreator />}
           {/* {tabActive === Tabs.Clans && (

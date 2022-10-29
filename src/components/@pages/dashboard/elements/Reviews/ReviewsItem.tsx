@@ -1,25 +1,34 @@
 import { NavLink } from 'react-router-dom';
 import Rating from 'ui/Rating/Rating';
 import { cutText } from 'utils/format';
-import styles from '../../styles/Reviews.module.scss'; 
+import styles from '../../styles/Reviews.module.scss';
 
-const ReviewsItem: React.FC<any> = ({ id, img, name, member_id, rating, content }) => {
+const ReviewsItem: React.FC<any> = ({
+  id,
+  img,
+  name,
+  member_id,
+  rating,
+  content,
+  member,
+  profile_picture,
+}) => {
   return (
     <li className={styles.reviewsItem} key={id}>
       <div className={styles.reviewsItemUser}>
-        <NavLink to={'#' + id}>
-          <img
-            className="img-cover"
-            src={`/mockup/img/user-${Number(id) % 2 ? '1' : '2'}.png`}
-            alt="user-img"
-          />
-        </NavLink>
+        {/* <NavLink to={'#' + id}> */}
+        <img
+          className="img-cover"
+          src={profile_picture || `/mockup/img/user-${Number(id) % 2 ? '1' : '2'}.png`}
+          alt="user"
+        />
+        {/* </NavLink> */}
       </div>
       <div className={styles.reviewsItemContent}>
-        <h4 className={styles.reviewsItemName}>{member_id.slice(0, 5)}</h4>
+        <h4 className={styles.reviewsItemName}>{name || ''}</h4>
         <Rating className={styles.reviewsItemRating} rate={rating} />
         <div className={styles.reviewsItemMessage}>
-          <p>{cutText(content, 97)}</p>
+          <p style={{ color: 'white' }}>{cutText(content, 97)}</p>
         </div>
       </div>
     </li>

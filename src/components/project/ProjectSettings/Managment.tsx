@@ -1,26 +1,33 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { toast } from '../../../utils/toast';
-import { AccessEnums, ActivityEnums, NotificationsEnums, ProjectEnums, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
+import {
+  AccessEnums,
+  ActivityEnums,
+  NotificationsEnums,
+  ProjectEnums,
+  ProjectResponse,
+} from '@samudai_xyz/gateway-consumer-types';
 import { selectActiveDao } from 'store/features/common/slice';
 import { roles } from 'store/services/Settings/model';
 import { useLazyGetRolesQuery } from 'store/services/Settings/settings';
+import { IMember } from 'store/services/projects/model';
 import { useLazyGetProjectAccessQuery } from 'store/services/projects/totalProjects';
 import { useUpdateProjectAccessMutation } from 'store/services/projects/totalProjects';
+import store from 'store/store';
 import { useTypedSelector } from 'hooks/useStore';
-import { FormDataType } from 'pages/settings/access-managment';
+import { FormDataType } from 'pages/settings/dao/access-managment';
 import AccessManagmentItem from 'components/@pages/settings/AccessManagmentItem';
 import SelectMembers from 'components/@pages/settings/SelectMembers';
 import SelectRole from 'components/@pages/settings/SelectRole1';
 import Loader from 'components/Loader/Loader';
 import Button from 'ui/@buttons/Button/Button';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
-import styles from '../styles/Managment.module.scss';
+import { RequestType } from 'utils/activity/sendActivityUpdate';
+import { updateActivity } from 'utils/activity/updateActivity';
 import sendNotification from 'utils/notification/sendNotification';
 import { getMemberId } from 'utils/utils';
-import { updateActivity } from 'utils/activity/updateActivity';
-import { RequestType } from 'utils/activity/sendActivityUpdate';
-
+import styles from '../styles/Managment.module.scss';
 
 interface ManagmentProps {
   project: ProjectResponse;
@@ -34,6 +41,7 @@ enum Visibility {
 const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
   const [visibility, setVisibility] = useState(Visibility.PUBLIC);
   const [roles, setRoles] = useState<roles[]>([]);
+  const [members, setMembers] = useState<IMember[]>([]);
   const { daoid } = useParams();
   const activeDao = useTypedSelector(selectActiveDao);
   const [load, setLoad] = useState(false);
@@ -79,19 +87,19 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
       projectAccess: [
         {
           access: AccessEnums.AccessType.MANAGE_PROJECT,
-          members: formData.project.members,
+          members: formData.project.members.map((member) => member.member_id),
           roles: formData.project.roles,
           project_id: project.project_id!,
         },
         {
           access: AccessEnums.AccessType.CREATE_TASK,
-          members: formData.task.members,
+          members: formData.task.members.map((member) => member.member_id),
           roles: formData.task.roles,
           project_id: project.project_id!,
         },
         {
           access: AccessEnums.AccessType.VIEW,
-          members: formData.view.members,
+          members: formData.view.members.map((member) => member.member_id),
           roles: formData.view.roles,
           project_id: project.project_id!,
         },
@@ -114,15 +122,36 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
           type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
         });
         updateActivity({
-          actionObj: {
-            type: 'daoAccessUpdate',
-            value: {},
-          },
+          dao_id: daoid!,
+          member_id: getMemberId(),
+          project_id: project.project_id!,
+          task_id: '',
+          discussion_id: '',
+          job_id: '',
+          payment_id: '',
+          bounty_id: '',
+          action_type: ActivityEnums.ActionType.PROJECT_ACCESS_UPDATED,
           visibility: ActivityEnums.Visibility.PUBLIC,
-          context: ActivityEnums.Context.DAO,
-          type: RequestType.DAO,
-          extras: {
-            daoId: daoid,
+          member: {
+            username: store.getState().commonReducer?.member?.data.username || '',
+            profile_picture:
+              store.getState().commonReducer?.member?.data.profile_picture || '',
+          },
+          dao: {
+            dao_name: store.getState().commonReducer?.activeDaoName || '',
+            profile_picture: store.getState().commonReducer?.profilePicture || '',
+          },
+          project: {
+            project_name: project.title,
+          },
+          task: {
+            task_name: '',
+          },
+          action: {
+            message: '',
+          },
+          metadata: {
+            title: project.title,
           },
         });
         console.log(res);
@@ -140,7 +169,7 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
         setRoles(roles?.data?.data?.roles || []);
         const access = await getAccess(project?.project_id!);
         setLoad(true);
-        setFormData((prev) => ({
+        setFormData((prev: any) => ({
           ...prev,
           dao: {
             roles:
@@ -202,7 +231,12 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
           id="project"
           formData={formData}
         />
-        <SelectMembers />
+        <SelectMembers
+          roles={roles}
+          setFormData={setFormData}
+          id="project"
+          formData={formData}
+        />
       </AccessManagmentItem>
       <AccessManagmentItem title="Create Task">
         <SelectRole
@@ -211,7 +245,12 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
           id="task"
           formData={formData}
         />
-        <SelectMembers />
+        <SelectMembers
+          roles={roles}
+          setFormData={setFormData}
+          id="task"
+          formData={formData}
+        />
       </AccessManagmentItem>
       <AccessManagmentItem title="View Task">
         <SelectRole
@@ -220,7 +259,12 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
           id="view"
           formData={formData}
         />
-        <SelectMembers />
+        <SelectMembers
+          roles={roles}
+          setFormData={setFormData}
+          id="view"
+          formData={formData}
+        />
       </AccessManagmentItem>
       <AccessManagmentItem title="Visibility">
         <ul className={styles.visibility}>

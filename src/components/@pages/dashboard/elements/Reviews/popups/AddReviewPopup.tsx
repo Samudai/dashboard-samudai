@@ -1,13 +1,21 @@
 import { useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import { selectMemberProfilePicture } from '../../../../../../store/features/common/slice';
 import { RequestType } from '../../../../../../utils/activity/sendActivityUpdate';
-import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
+import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types/';
 import clsx from 'clsx';
-import { selectActiveDao } from 'store/features/common/slice';
+import { stopCoverage } from 'v8';
+import {
+  selectActiveDao,
+  selectActiveDaoName,
+  selectMemberUsername,
+  selectProfilePicture,
+} from 'store/features/common/slice';
 import {
   useAddReviewsMutation,
   useAddUserReviewsMutation,
 } from 'store/services/Dashboard/dashboard';
+import store from 'store/store';
 import useInput from 'hooks/useInput';
 import { useTypedSelector } from 'hooks/useStore';
 import Popup from 'components/@popups/components/Popup/Popup';
@@ -33,7 +41,7 @@ interface AddReviewProps {
 const AddReview: React.FC<AddReviewProps> = ({ onClose, onClose1, fetchData, user }) => {
   const [addReview] = useAddReviewsMutation();
   const [addUserReview] = useAddUserReviewsMutation();
-  const { daoid } = useParams();
+  const { daoid, memberid } = useParams();
   const activeDAO = useTypedSelector(selectActiveDao);
   const [stars, setStars] = useState(0);
   const [link, setLink, _, clearlink] = useInput<HTMLTextAreaElement>('');
@@ -67,6 +75,31 @@ const AddReview: React.FC<AddReviewProps> = ({ onClose, onClose1, fetchData, use
         .unwrap()
         .then((res) => {
           console.log(res);
+          updateActivity({
+            dao_id: daoid!,
+            member_id: getMemberId(),
+            action_type: ActivityEnums.ActionType.REVIEW_ADDED,
+            visibility: ActivityEnums.Visibility.PUBLIC,
+            member: {
+              username: store.getState().commonReducer?.member?.data.username || '',
+              profile_picture:
+                store.getState().commonReducer?.member?.data.profile_picture || '',
+            },
+            dao: {
+              dao_name: store.getState().commonReducer?.activeDaoName || '',
+              profile_picture: store.getState().commonReducer?.profilePicture || '',
+            },
+            project: {
+              project_name: '',
+            },
+            task: {
+              task_name: '',
+            },
+            action: {
+              message: '',
+            },
+            metadata: {},
+          });
           clearlink();
           onClose1();
           onClose();
@@ -80,23 +113,39 @@ const AddReview: React.FC<AddReviewProps> = ({ onClose, onClose1, fetchData, use
     user &&
       addUserReview({
         review: {
-          member_id: daoid!,
+          reviewer_id: memberid!,
           content: computedForm.linkValue,
-          reviewer_id: getMemberId(),
+          member_id: getMemberId(),
           rating: computedForm.starsValue,
         },
       })
         .unwrap()
         .then((res) => {
-          console.log(res);
+          console.log('add review', res);
           updateActivity({
-            actionObj: {
-              type: 'reviewsAdded',
-              value: {},
-            },
+            dao_id: daoid!,
+            member_id: getMemberId(),
+            action_type: ActivityEnums.ActionType.REVIEW_ADDED,
             visibility: ActivityEnums.Visibility.PUBLIC,
-            context: ActivityEnums.Context.DAO,
-            type: RequestType.DAO,
+            member: {
+              username: store.getState().commonReducer?.member?.data.username || '',
+              profile_picture:
+                store.getState().commonReducer?.member?.data.profile_picture || '',
+            },
+            dao: {
+              dao_name: store.getState().commonReducer?.activeDaoName || '',
+              profile_picture: store.getState().commonReducer?.profilePicture || '',
+            },
+            project: {
+              project_name: '',
+            },
+            task: {
+              task_name: '',
+            },
+            action: {
+              message: '',
+            },
+            metadata: {},
           });
           clearlink();
           onClose1();

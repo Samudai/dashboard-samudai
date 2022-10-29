@@ -17,7 +17,8 @@ export enum WidgetList {
   Proposals,
   Blogs,
   Tokens,
-  DealPipeline
+  DealPipeline,
+  Links,
 }
 
 export interface IWidget {

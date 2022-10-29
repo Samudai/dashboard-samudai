@@ -4,6 +4,8 @@ import { changeJwt, changeNotion } from 'store/features/common/slice';
 import { useNotionAuthMutation } from 'store/services/Login/login';
 import store from 'store/store';
 import Loader from 'components/Loader/Loader';
+import { toast } from 'utils/toast';
+import styles from 'styles/pages/pipeline-form.module.scss';
 
 function Notion() {
   const [searchParams] = useSearchParams();
@@ -36,14 +38,25 @@ function Notion() {
         window.close();
       } catch (err: any) {
         console.log(err);
-        window.opener = null;
-        window.open('', '_self');
-        window.close();
+        // window.opener = null;
+        // window.open('', '_self');
+        // window.close();
+        toast(
+          'Failure',
+          10000,
+          'Failed to connect notion, please close this tab and retry again',
+          ''
+        )();
       }
     };
     fun();
   }, [code]);
-  return <Loader />;
+
+  return (
+    <div className={styles.root}>
+      <Loader />
+    </div>
+  );
 }
 
 export default Notion;

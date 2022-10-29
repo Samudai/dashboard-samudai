@@ -6,6 +6,7 @@ interface SetupSocialsItemProps {
   modifier?: string;
   icon: JSX.Element;
   value: string;
+  placeholder: string;
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
@@ -14,13 +15,14 @@ const SetupSocialsItem: React.FC<SetupSocialsItemProps> = ({
   value,
   modifier,
   onChange,
+  placeholder,
 }) => (
   <div className={clsx('setup-socials__field', modifier)}>
     <div className="setup-socials__icon">{icon}</div>
     <Input
       className="setup-socials__input"
       value={value}
-      placeholder="Link"
+      placeholder={placeholder}
       onChange={onChange}
     />
   </div>

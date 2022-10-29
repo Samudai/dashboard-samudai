@@ -19,6 +19,12 @@
   display: flex;
   justify-content: space-between;
 }
+.rowDates {
+  margin-top: 36px;
+}
+.subtitleCol {
+  margin-bottom: 14px;
+}
 .colLeft {
   max-width: 230px;
   padding-right: 20px;
@@ -40,7 +46,7 @@
     stroke: $clr-gray-dark;
   }
 }
-.textarea {
+textarea.textarea {
   max-height: 105px;
   margin-top: 14px;
   padding: 16px 20px;

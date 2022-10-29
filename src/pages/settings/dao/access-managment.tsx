@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import {
   AccessEnums,
   ActivityEnums,
   NotificationsEnums,
 } from '@samudai_xyz/gateway-consumer-types';
+import { DAO } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import SettingsLayout from 'root/layouts/settings/settings.layout';
 import { selectActiveDao } from 'store/features/common/slice';
 import { roles } from 'store/services/Settings/model';
@@ -14,6 +15,7 @@ import {
   useLazyGetRolesQuery,
   useUpdateAccessMutation,
 } from 'store/services/Settings/settings';
+import { IMember } from 'store/services/projects/model';
 import store from 'store/store';
 import { useTypedSelector } from 'hooks/useStore';
 import AccessManagmentItem from 'components/@pages/settings/AccessManagmentItem';
@@ -32,19 +34,19 @@ interface AccessManagmentProps {}
 export interface FormDataType {
   dao: {
     roles: string[];
-    members: string[];
+    members: IMember[];
   };
   project: {
     roles: string[];
-    members: string[];
+    members: IMember[];
   };
   task: {
     roles: string[];
-    members: string[];
+    members: IMember[];
   };
   view: {
     roles: string[];
-    members: string[];
+    members: IMember[];
   };
 }
 
@@ -134,7 +136,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
       access: {
         dao_id: daoid!,
         roles: formData.dao.roles,
-        members: formData.dao.members,
+        members: formData.dao.members.map((member) => member.member_id),
         access: AccessEnums.AccessType.MANAGE_DAO,
       },
     })
@@ -154,16 +156,35 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
           type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
         });
         updateActivity({
-          actionObj: {
-            type: 'daoAccessUpdate',
-            value: {},
-          },
+          dao_id: daoid!,
+          member_id: getMemberId(),
+          project_id: '',
+          task_id: '',
+          discussion_id: '',
+          job_id: '',
+          payment_id: '',
+          bounty_id: '',
+          action_type: ActivityEnums.ActionType.DAO_ACCESS_UPDATED,
           visibility: ActivityEnums.Visibility.PUBLIC,
-          context: ActivityEnums.Context.DAO,
-          type: RequestType.DAO,
-          extras: {
-            daoId: daoid,
+          member: {
+            username: store.getState().commonReducer?.member?.data.username || '',
+            profile_picture:
+              store.getState().commonReducer?.member?.data.profile_picture || '',
           },
+          dao: {
+            dao_name: store.getState().commonReducer?.activeDaoName || '',
+            profile_picture: store.getState().commonReducer?.profilePicture || '',
+          },
+          project: {
+            project_name: '',
+          },
+          task: {
+            task_name: '',
+          },
+          action: {
+            message: '',
+          },
+          metadata: {},
         });
         console.log(res);
       })
@@ -183,7 +204,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
       access: {
         dao_id: daoid!,
         roles: formData.project.roles,
-        members: formData.project.members,
+        members: formData.project.members.map((member) => member.member_id),
         access: AccessEnums.AccessType.MANAGE_PROJECT,
       },
     })
@@ -203,16 +224,35 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
           type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
         });
         updateActivity({
-          actionObj: {
-            type: 'projectCommonAccessUpdate',
-            value: {},
-          },
+          dao_id: daoid!,
+          member_id: getMemberId(),
+          project_id: '',
+          task_id: '',
+          discussion_id: '',
+          job_id: '',
+          payment_id: '',
+          bounty_id: '',
+          action_type: ActivityEnums.ActionType.PROJECT_COMMON_ACCESS_UPDATED,
           visibility: ActivityEnums.Visibility.PUBLIC,
-          context: ActivityEnums.Context.DAO,
-          type: RequestType.DAO,
-          extras: {
-            daoId: daoid,
+          member: {
+            username: store.getState().commonReducer?.member?.data.username || '',
+            profile_picture:
+              store.getState().commonReducer?.member?.data.profile_picture || '',
           },
+          dao: {
+            dao_name: store.getState().commonReducer?.activeDaoName || '',
+            profile_picture: store.getState().commonReducer?.profilePicture || '',
+          },
+          project: {
+            project_name: '',
+          },
+          task: {
+            task_name: '',
+          },
+          action: {
+            message: '',
+          },
+          metadata: {},
         });
         console.log(res);
       })
@@ -232,7 +272,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
       access: {
         dao_id: daoid!,
         roles: formData.task.roles,
-        members: formData.task.members,
+        members: formData.task.members.map((res) => res.member_id),
         access: AccessEnums.AccessType.CREATE_TASK,
       },
     })
@@ -252,16 +292,35 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
           type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
         });
         updateActivity({
-          actionObj: {
-            type: 'taskCommonAccessUpdate',
-            value: {},
-          },
+          dao_id: daoid!,
+          member_id: getMemberId(),
+          project_id: '',
+          task_id: '',
+          discussion_id: '',
+          job_id: '',
+          payment_id: '',
+          bounty_id: '',
+          action_type: ActivityEnums.ActionType.TASK_COMMON_ACCESS_UPDATED,
           visibility: ActivityEnums.Visibility.PUBLIC,
-          context: ActivityEnums.Context.DAO,
-          type: RequestType.DAO,
-          extras: {
-            daoId: daoid,
+          member: {
+            username: store.getState().commonReducer?.member?.data.username || '',
+            profile_picture:
+              store.getState().commonReducer?.member?.data.profile_picture || '',
           },
+          dao: {
+            dao_name: store.getState().commonReducer?.activeDaoName || '',
+            profile_picture: store.getState().commonReducer?.profilePicture || '',
+          },
+          project: {
+            project_name: '',
+          },
+          task: {
+            task_name: '',
+          },
+          action: {
+            message: '',
+          },
+          metadata: {},
         });
         console.log(res);
       })
@@ -281,7 +340,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
       access: {
         dao_id: daoid!,
         roles: formData.view.roles,
-        members: formData.view.members,
+        members: formData.view.members.map((member) => member.member_id),
         access: AccessEnums.AccessType.VIEW,
       },
     })
@@ -307,16 +366,35 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
           type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
         });
         updateActivity({
-          actionObj: {
-            type: 'viewCommonAccessUpdate',
-            value: {},
-          },
+          dao_id: daoid!,
+          member_id: getMemberId(),
+          project_id: '',
+          task_id: '',
+          discussion_id: '',
+          job_id: '',
+          payment_id: '',
+          bounty_id: '',
+          action_type: ActivityEnums.ActionType.VIEW_COMMON_ACCESS_UPDATED,
           visibility: ActivityEnums.Visibility.PUBLIC,
-          context: ActivityEnums.Context.DAO,
-          type: RequestType.DAO,
-          extras: {
-            daoId: daoid,
+          member: {
+            username: store.getState().commonReducer?.member?.data.username || '',
+            profile_picture:
+              store.getState().commonReducer?.member?.data.profile_picture || '',
           },
+          dao: {
+            dao_name: store.getState().commonReducer?.activeDaoName || '',
+            profile_picture: store.getState().commonReducer?.profilePicture || '',
+          },
+          project: {
+            project_name: '',
+          },
+          task: {
+            task_name: '',
+          },
+          action: {
+            message: '',
+          },
+          metadata: {},
         });
         console.log(res);
       })
@@ -332,7 +410,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
   };
 
   return (
-    <SettingsLayout>
+    <React.Fragment>
       {load ? (
         <ul className={styles.root}>
           <AccessManagmentItem title="Manage DAO">
@@ -342,7 +420,12 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
               id="dao"
               formData={formData}
             />
-            <SelectMembers />
+            <SelectMembers
+              roles={roles || []}
+              setFormData={setFormData}
+              id="dao"
+              formData={formData}
+            />
           </AccessManagmentItem>
           <li className={styles.controls}>
             <Button
@@ -361,7 +444,12 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
               id="project"
               formData={formData}
             />
-            <SelectMembers />
+            <SelectMembers
+              roles={roles || []}
+              setFormData={setFormData}
+              id="project"
+              formData={formData}
+            />
           </AccessManagmentItem>
           <li className={styles.controls}>
             <Button
@@ -380,7 +468,12 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
               id="task"
               formData={formData}
             />
-            <SelectMembers />
+            <SelectMembers
+              roles={roles || []}
+              setFormData={setFormData}
+              id="task"
+              formData={formData}
+            />
           </AccessManagmentItem>
           <li className={styles.controls}>
             <Button
@@ -399,7 +492,12 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
               id="view"
               formData={formData}
             />
-            <SelectMembers />
+            <SelectMembers
+              roles={roles || []}
+              setFormData={setFormData}
+              id="view"
+              formData={formData}
+            />
           </AccessManagmentItem>
           <li className={styles.controls}>
             <Button
@@ -415,7 +513,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
       ) : (
         <Loader />
       )}
-    </SettingsLayout>
+    </React.Fragment>
   );
 };
 

@@ -1,14 +1,14 @@
 import { useOutletContext } from 'react-router-dom';
 import DiscussionsList from '../elements/DicussionsList';
 import DiscussionItem from '../elements/DiscussionItem';
-import { Discussion } from '@samudai_xyz/gateway-consumer-types';
+import { DiscussionResponse } from '@samudai_xyz/gateway-consumer-types';
 import { IDiscussion } from 'utils/types/Discussions';
 import styles from '../styles/DiscussionsIndex.module.scss';
 
 interface DiscussionsIndexProps {}
 
 const DiscussionsIndex: React.FC<DiscussionsIndexProps> = (props) => {
-  const items = useOutletContext<Discussion[]>();
+  const items = useOutletContext<DiscussionResponse[]>();
 
   return (
     <DiscussionsList>

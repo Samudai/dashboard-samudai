@@ -1,4 +1,4 @@
-import { ProjectEnums } from '@samudai_xyz/gateway-consumer-types';
+import { Member, ProjectEnums } from '@samudai_xyz/gateway-consumer-types';
 
 export interface getMemberByIdResponse {
   message: string;
@@ -38,6 +38,7 @@ export interface member {
   did: string;
   open_for_opportunity: boolean;
   captain: boolean;
+  subdomain: null | string;
   name: string;
   email: string;
   phone?: string | null;
@@ -138,4 +139,17 @@ export interface createConnectionReq {
     receiver_id: string;
     status: 'pending';
   };
+}
+
+export interface searchMemberRes {
+  message: string;
+  data?: Member[];
+  error?: string;
+}
+
+export interface updateConnectionReq {
+  id: string;
+  sender_id: string;
+  receiver_id: string;
+  status: string;
 }

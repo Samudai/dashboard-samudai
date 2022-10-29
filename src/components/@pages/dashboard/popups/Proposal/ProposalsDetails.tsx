@@ -10,6 +10,7 @@ import CalendarIcon from 'ui/SVG/CalendarIcon';
 import LinkIcon from 'ui/SVG/LinkIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import WorldIcon from 'ui/SVG/WorldIcon';
+import { castVote } from 'utils/snapshot/snapshot';
 import { numFormatter, walletFormatter } from 'utils/utils';
 import styles from '../../styles/ProposalsDetails.module.scss';
 
@@ -26,7 +27,7 @@ const ProposalsDetails: React.FC<ProposalsDetailsProps> = ({
 }) => {
   const providerEth = useTypedSelector(selectProvider);
   const [author, setAuthor] = useState(data.author);
-
+  console.log('proposalData', data);
   const getENS = async () => {
     const name = await providerEth!.lookupAddress(data.author);
     var address = await providerEth!.resolveName('alice.eth');
@@ -35,8 +36,29 @@ const ProposalsDetails: React.FC<ProposalsDetailsProps> = ({
     console.log(address, data.author);
   };
 
+  const handleClick = async () => {
+    window.open(
+      `https://snapshot.org/#/${data.space.id}/proposal/${data.id}`,
+      '_blank' // <- This is what makes it open in a new window.
+    );
+
+    // const signer = providerEth!.getSigner();
+    // const address = await signer.getAddress();
+
+    // const result = await castVote(
+    //   data.space.id,
+    //   providerEth!,
+    //   address,
+    //   data.id,
+    //   data.type,
+    //   1,
+    //   'Voted on Samudai'
+    // );
+    // console.log('proposal response', result);
+  };
+
   useEffect(() => {
-    getENS();
+    // getENS();
   }, []);
 
   return (
@@ -101,16 +123,16 @@ const ProposalsDetails: React.FC<ProposalsDetailsProps> = ({
             <div className={styles.infoUser}>
               <img src="/mockup/img/user-1.png" alt="img-cover" />
             </div>
-            <a
+            <span
               className={styles.infoLink}
-              target="_blank"
-              href={`https://etherscan.io/address/${data.author}`} //TODO: href to samudai profile
+              onClick={() =>
+                window.open(`https://etherscan.io/address/${data.author}`, '_blank')
+              } //TODO: href to samudai profile
             >
-              {' '}
               {data.author.slice(-4) === '.eth'
                 ? `${data.author}`
                 : `@${walletFormatter(data.author)}`}
-            </a>
+            </span>
           </p>
         </li>
         <li className={styles.infoItem}>
@@ -121,6 +143,7 @@ const ProposalsDetails: React.FC<ProposalsDetailsProps> = ({
             target="_blank"
             href={`https://snapshot.org/#/${data.space.id}/proposal/${data.id}`}
             className={styles.infoLink}
+            rel="noreferrer"
           >
             {`https://snapshot.org/${data.space.id}/`}
             <LinkIcon />
@@ -140,7 +163,7 @@ const ProposalsDetails: React.FC<ProposalsDetailsProps> = ({
           ></div>
           <div
             className={styles.votingCol + ' ' + styles.votingColData}
-            data-title="Vote"
+            data-title=""
           ></div>
         </li>
         {data.choices.map((item: string, id: number) => (
@@ -159,9 +182,23 @@ const ProposalsDetails: React.FC<ProposalsDetailsProps> = ({
               </p>
             </div>
             <div className={styles.votingCol + ' ' + styles.votingColData}>
-              <button className={styles.voteBtn}>
-                <span>Vote</span>
-              </button>
+              {data.state === 'active' ? (
+                <Button
+                  className={styles.voteBtn}
+                  onClick={handleClick}
+                  style={{
+                    minWidth: '100px',
+                    padding: '6px',
+                    marginTop: '0px',
+                    position: 'relative',
+                    top: '-3px',
+                  }}
+                >
+                  <span>Vote</span>
+                </Button>
+              ) : (
+                ''
+              )}
             </div>
           </li>
         ))}

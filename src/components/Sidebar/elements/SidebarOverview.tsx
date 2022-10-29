@@ -4,7 +4,10 @@ import routes from 'root/router/routes';
 import { replaceParam } from 'root/router/utils';
 import { toggleExtendedSidebar } from 'store/features/app/slice';
 import { selectActiveDao } from 'store/features/common/slice';
+import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import DashboardAlert from 'components/UserProfile/DashboardAlert';
 import RouteLink from 'ui/RouteLink';
 import PaymentsIcon from 'ui/SVG/PaymentsIcon';
 import SearchStatusIcon from 'ui/SVG/SearchStatusIcon';
@@ -16,17 +19,24 @@ const SidebarOverview = () => {
   const activeDao = useTypedSelector(selectActiveDao);
   const { daoid } = useParams();
   const onClick = () => dispatch(toggleExtendedSidebar(false));
+  const alertPopup = usePopup();
 
   return (
     <div className="sidebar-overview">
       <h4 className="sidebar-overview__title">Overview</h4>
       <nav className="sidebar-overview__nav">
-        <RouteLink
-          onClick={onClick}
-          icon={<SidebarIcons.Dashboard />}
-          to={`/${activeDao}/dashboard/1`}
-          title="Dashboard"
-        />
+        <div onClick={(e) => {}}>
+          <RouteLink
+            onClick={(e) => {
+              e.stopPropagation();
+              activeDao === '' && alertPopup.open();
+              activeDao !== '' && onClick();
+            }}
+            icon={<SidebarIcons.Dashboard />}
+            to={activeDao !== '' ? `/${activeDao}/dashboard/1` : '#'}
+            title="Dashboard"
+          />
+        </div>
         <RouteLink
           onClick={onClick}
           to={'/' + activeDao + `/discovery`}
@@ -52,6 +62,9 @@ const SidebarOverview = () => {
           title="Rewards"
         />
       </nav>
+      <PopupBox active={alertPopup.active} onClose={alertPopup.close}>
+        <DashboardAlert onClose={alertPopup.close} />
+      </PopupBox>
     </div>
   );
 };

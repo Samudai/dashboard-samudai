@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import { textLengthFormatter } from '../../../../../utils/utils';
 import { AccessEnums, DAO } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { DAOType } from 'root/mockup/daos';
@@ -7,6 +8,7 @@ import { selectAccess, selectActiveDao } from 'store/features/common/slice';
 import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
+import ShowText from 'components/@pages/dashboard/popups/ShowText/ShowText';
 import AddAbout from 'components/@pages/settings/profile/AddAbout';
 import styles1 from 'components/@pages/settings/styles/IntegrationsConnectItem.module.scss';
 import Popup from 'components/@popups/components/Popup/Popup';
@@ -19,8 +21,6 @@ import AboutSkeleton from './AboutSkeleton';
 import '../../styles/About.scss';
 import styles from '../../styles/Reviews.module.scss';
 
-const defaultText = `I live in any area that drives experience — whether it’s initial exploration, critically refining user flows and functionality, or polishing the visuals. I help businesses develop their product and iterate quickly to deliver meaningful, successful results.`;
-
 const About: React.FC = () => {
   const { daoid } = useParams();
   const [getDao] = useLazyGetDaoQuery();
@@ -31,7 +31,8 @@ const About: React.FC = () => {
   const [value, setValue] = useState<string>('');
   const [isEditable, setEditable] = useState<boolean>(false);
   const aboutPopup = usePopup();
-  const [daoData, setDaoData] = useState<DAO>();
+  const showText = usePopup();
+  const [daoData, setDaoData] = useState<any>();
   const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
 
   const onChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -68,6 +69,7 @@ const About: React.FC = () => {
           snapshot: data!.snapshot,
           owner_id: data!.owner_id,
           onboarding: data!.onboarding,
+          dao_type: data!.dao_type,
           created_at: data!.created_at,
           updated_at: data!.updated_at,
         });
@@ -110,14 +112,20 @@ const About: React.FC = () => {
               <div
                 ref={wrapperRef}
                 // className={clsx('about-dao__wrapper', { editable: isEditable })}
-                onClick={onClickInputWrapper}
+                onClick={() => {
+                  return onClickInputWrapper;
+                }}
                 onKeyUp={onCancel}
               >
                 <TextArea
                   ref={ref}
-                  value={value}
-                  onChange={onChange}
-                  disabled={isEditable}
+                  value={textLengthFormatter(value, 200)}
+                  // onChange={onChange}
+                  extraText={'Read More'}
+                  onClickPass={showText.open}
+                  disabled={true}
+                  changeColor
+                  // className={color}
                 />
               </div>
             </Skeleton>
@@ -147,6 +155,11 @@ const About: React.FC = () => {
             setValue={setValue}
             onCloseModal={aboutPopup.close}
           />
+        </Popup>
+      </PopupBox>
+      <PopupBox active={showText.active} onClose={showText.close}>
+        <Popup className={styles1.popup}>
+          <ShowText text={value || ''} title={'About DAO'} />
         </Popup>
       </PopupBox>
     </React.Fragment>

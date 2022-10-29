@@ -2,6 +2,9 @@ import dayjs from 'dayjs';
 import { ChartGradientType } from '../types';
 
 export function chartValueFomatter(number: number): string {
+  if(number < 1000) {
+    return number.toString();
+  }
   let value = (number / 1000).toFixed(1);
   let [output, decimal] = value.split('.');
 
@@ -25,4 +28,10 @@ export function getGradient(arrColors: ChartGradientType[]) {
     });
     return gradient;
   }
+}
+
+export function filterData<T extends { date: string }>(data: T[]) {
+  return data.filter(({ date }) => {
+    return !dayjs(date).isBefore(dayjs().subtract(1, 'd'));
+  })
 }

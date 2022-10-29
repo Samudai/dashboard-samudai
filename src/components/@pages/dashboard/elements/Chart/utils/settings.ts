@@ -13,7 +13,7 @@ export const chartPeriod: ChartPeriodType[] = [
 export const chartTabs: ChartTabType[] = [
   {
     type: 'chart-users',
-    name: 'Daily Active users',
+    name: '24 Hour Page Visits',
     color: colors.blue,
     gradient: [
       { offset: 0, color: 'rgba(174, 212, 255, .5)' },
@@ -69,6 +69,7 @@ export const chartTabs: ChartTabType[] = [
 ];
 
 export function getLineOptions(tab: ChartTabType): ChartOptions<'line'> | any {
+  const scale = 0;
   return {
     responsive: true,
     interaction: {
@@ -84,7 +85,7 @@ export function getLineOptions(tab: ChartTabType): ChartOptions<'line'> | any {
     scales: {
       y: {
         ticks: {
-          stepSize: 1000,
+          stepSize: 50,
           color: colors.darkGray,
           font: {
             family: 'Lato',

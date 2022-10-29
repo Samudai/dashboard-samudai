@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ceramicInit } from './ceramic/ceramic';
+import mixpanel from './mixpanel/mixpanelInit';
 import connectSocket from './notification/connectSocket';
 import { Siwe } from '@samudai_xyz/web3-sdk';
 import axios from 'axios';
@@ -33,16 +34,35 @@ const ConnectWalletComp: React.FC = () => {
     window.location.href.replace(window.location.origin, '')
   );
 
-  const routesFun = () => {
+  const routesFun = async () => {
     const path = loadUrl!.split('/');
     if (!!path[1] && checkIfValidUUID(path[1])) {
       if (!!path[2] && path[2] === 'profile') {
         navigate(`/${path[1]}/profile`);
       } else {
         //  path[1] = activeDAO.id;
-        const newPath = path.slice(0, 3).join('/');
+        dispatch(changeActiveDao({ activeDao: path[1] }));
+        let newPath: string;
+        if (path[2] === 'dashboard') newPath = path.slice(0, 4).join('/');
+        else if (path[2] === 'settings') newPath = path.slice(0, 4).join('/');
+        else newPath = path.slice(0, 3).join('/');
         navigate(`${newPath}`);
       }
+    } else if (path[1] === 'invite' && !!getMemberId()) {
+      //http://localhost:3000/invite/project/b066a76ee
+
+      const { data } = await axios.get(
+        `${process.env.REACT_APP_API_URL}/app/project/invite/${
+          path[path.length - 1] || path[path.length - 2]
+        }/${getMemberId()}`,
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem('jwt')}`,
+          },
+        }
+      );
+      if (data)
+        navigate(`/${data?.data?.link_id}/projects/${data?.data?.project_id}/board`);
     } else {
       navigate('/dashboard/1');
     }
@@ -53,15 +73,15 @@ const ConnectWalletComp: React.FC = () => {
       const web3Provider = await web3modal.connect();
       dispatch(changeWeb3ModalProvider({ web3ModalProvider: web3Provider }));
 
-      web3Provider.on('accountsChanged', async (accounts: string[]) => {
-        localStorage.clear();
-        navigate('/signup');
-        toast('Attention', 5000, 'Wallet changed, please login again', '');
-      });
-      web3Provider.on('disconnect', (error: { code: number; message: string }) => {
-        localStorage.clear();
-        navigate('/signup');
-      });
+      // web3Provider.on('accountsChanged', async (accounts: string[]) => {
+      //   localStorage.clear();
+      //   navigate('/signup');
+      //   toast('Attention', 5000, 'Wallet changed, please login again', '');
+      // });
+      // web3Provider.on('disconnect', (error: { code: number; message: string }) => {
+      //   localStorage.clear();
+      //   navigate('/signup');
+      // });
       const provider = new ethers.providers.Web3Provider(web3Provider);
       const signer = provider.getSigner();
       const account = await signer.getAddress();
@@ -108,6 +128,12 @@ const ConnectWalletComp: React.FC = () => {
             localStorage.setItem('jwt', `${res?.data?.jwt}`);
             console.log('member does not exist', res?.data?.member?.member_id);
             connectSocket(res?.data?.member?.member_id);
+
+            mixpanel.register({
+              member_id: res?.data?.member?.member_id,
+              dao_id: activeDAO !== '' ? activeDAO : null,
+              timestamp: new Date().toUTCString(),
+            });
             // store.dispatch({ type: 'socket/connect' });
 
             return res;
@@ -144,10 +170,16 @@ const ConnectWalletComp: React.FC = () => {
       navigate('/signup');
     }
   };
+
   useEffect(() => {
-    connectWallet();
-    const { member_id } = JSON.parse(localStorage.getItem('signUp')!);
-    if (member_id) connectSocket(member_id);
+    if (window.location.pathname.split('/')[2] === 'form') {
+      navigate(window.location.pathname);
+    } else {
+      connectWallet();
+      const { member_id } = JSON.parse(localStorage.getItem('signUp')!);
+      if (member_id) connectSocket(member_id);
+    }
+
     // if (member_id) store.dispatch({ type: 'socket/connect' });
   }, []);
 
