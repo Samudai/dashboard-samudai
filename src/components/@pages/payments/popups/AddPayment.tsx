@@ -86,13 +86,13 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
       chain_id: 0,
     },
   ];
-  let safeWallet: IProviderList[] = [
-    {
-      id: 0,
-      name: 'Select Wallet Address',
-      chain_id: 0,
-    },
-  ];
+  // let safeWallet: IProviderList[] = [
+  //   {
+  //     id: 0,
+  //     name: 'Select Wallet Address',
+  //     chain_id: 0,
+  //   },
+  // ];
 
   ProviderData?.data?.data.forEach((item) => {
     if (item.provider_type === 'gnosis') {
@@ -112,20 +112,20 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
       });
     }
   });
-  ProviderData?.data?.data.forEach((item) => {
-    if (item.provider_type === 'wallet') {
-      safeWallet.push({
-        id: Number(item.id),
-        name: item.address,
-        chain_id: item?.chain_id,
-      });
-    }
-  });
+  // ProviderData?.data?.data.forEach((item) => {
+  //   if (item.provider_type === 'wallet') {
+  //     safeWallet.push({
+  //       id: Number(item.id),
+  //       name: item.address,
+  //       chain_id: item?.chain_id,
+  //     });
+  //   }
+  // });
 
   const [provider, setProvider] = useState<IProviderList>(providerValues[0]);
   const [safeParcelData, setSafeParcelData] = useState<IProviderList>(safeParcel[0]);
   const [safeGnosisData, setSafeGnosisData] = useState<IProviderList>(safeGnosis[0]);
-  const [safeWalletData, setSafeWalletData] = useState<IProviderList>(safeWallet[0]);
+  // const [safeWalletData, setSafeWalletData] = useState<IProviderList>(safeWallet[0]);
   const [currency, setCurrency] = useState<IPaymentCurrency>({} as IPaymentCurrency);
   const [currencyList, setCurrencyList] = useState<IPaymentCurrency[]>(
     [] as IPaymentCurrency[]
@@ -274,8 +274,8 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
     safeGnosisData?.chain_id,
     safeParcelData?.chain_id,
     safeParcelData?.name,
-    safeWalletData?.chain_id,
-    safeWalletData?.name,
+    // safeWalletData?.chain_id,
+    // safeWalletData?.name,
   ]);
 
   // useEffect(() => {
@@ -390,14 +390,14 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
             proposalId = res.data.data.result.proposalId;
           }
         } else {
-          if (chainId === safeWalletData.chain_id) {
-            hash = await tokenTransaction(
-              providerEth!,
-              bounty,
-              address,
-              currency.token_address
-            );
-          }
+          // if (chainId === safeWalletData.chain_id) {
+          //   hash = await tokenTransaction(
+          //     providerEth!,
+          //     bounty,
+          //     address,
+          //     currency.token_address
+          //   );
+          // }
         }
         const date = new Date().toISOString();
 
@@ -582,7 +582,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                 />
               </div>
             </div>
-            {allowButton && (                 
+            {allowButton && (
               // TODO: Add on click
               <Button type="submit" color="orange" className={styles.submitBtn}>
                 {' '}

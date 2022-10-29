@@ -12,6 +12,7 @@ interface PaymentsTableProps {
   upcoming: boolean;
   setTemp: Dispatch<SetStateAction<boolean>>;
   temp: boolean;
+  updateStatus: any;
 }
 
 const PaymentsTable: React.FC<PaymentsTableProps> = ({
@@ -20,6 +21,7 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
   upcoming,
   setTemp,
   temp,
+  updateStatus,
 }) => {
   console.log('payment data', data);
   return (
@@ -30,7 +32,7 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
           <div className="payments-table__col payments-table__col_date">Date</div>
           <div className="payments-table__col payments-table__col_amount">Amount</div>
           <div className="payments-table__col payments-table__col_currency">Currency</div>
-          <div className="payments-table__col payments-table__col_request">Request</div>
+          <div className="payments-table__col payments-table__col_request">Receiver</div>
           <div className="payments-table__col payments-table__col_approved">Approved</div>
           <div className="payments-table__col payments-table__col_status">Status</div>
           <div className="payments-table__col payments-table__col_status">Link</div>
@@ -42,9 +44,10 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
           .map((item) => (
             <CSSTransition key={item.id} timeout={500} classNames="table-item">
               <PaymentsTableItem
-                {...item}
+                data={item}
                 upcoming={upcoming}
                 setTemp={setTemp}
+                updateStat={updateStatus}
                 temp={temp}
               />
             </CSSTransition>

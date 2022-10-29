@@ -53,7 +53,9 @@ const store = configureStore({
     [searchApi.reducerPath]: searchApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware().concat([
+    getDefaultMiddleware({
+      serializableCheck: false,
+    }).concat([
       // logger,
       projectApi.middleware,
       paymentsApi.middleware,
