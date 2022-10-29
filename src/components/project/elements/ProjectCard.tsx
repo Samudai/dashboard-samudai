@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ProjectEnums, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
@@ -29,6 +29,7 @@ interface ProjectCardProps {
   project: ProjectResponse;
   visibility?: ProjectEnums.Visibility;
   isPin?: boolean;
+  pinned?: boolean;
 }
 
 const ProjectCard: React.FC<ProjectCardProps> = ({
@@ -39,11 +40,12 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   department,
   visibility = ProjectVisibilty.PUBLIC,
   isPin,
+  pinned,
 }) => {
   // const contributors = ProjectHelper.getContributorsAll(project);
   // const comments = ProjectHelper.getCommentsAll(project);
   // const { progress, hours } = ProjectHelper.getStatistics(project);
-  const [bookmark, setBookmark] = React.useState(project?.pinned);
+  const [bookmark, setBookmark] = useState<boolean>(pinned || false);
   const [updatePinned] = useUpdatePinnedMutation();
   const { daoid } = useParams();
   const progress =
@@ -70,6 +72,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
       toast('Failure', 5000, 'error', err?.data?.message)();
     }
   };
+
   return (
     <Component
       className={clsx(

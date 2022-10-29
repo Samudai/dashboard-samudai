@@ -65,24 +65,26 @@ const Progress: React.FC<ProgressProps> = ({ statistic, projects }) => {
             </div>
           </li>
         )}
-        <li
-          className={styles.item}
-          key={2}
-          onClick={() => {
-            dispatch(changeProjectid({ projectid: defaultProject[0].project_id! }));
-            navigate(`/${activeDAO}/projects/${defaultProject?.[0]?.project_id}/board`);
-          }}
-        >
-          <div className={styles.itemWrapper}>
-            <div className={styles.itemContent}>
-              <ChartIcons.FavoriteChart className={styles.itemIcon} />
-              <p className={styles.itemInfo}>
-                <strong>{defaultProject?.[0]?.task_count}</strong>
-                <span>{'Other Tasks/Bounties'}</span>
-              </p>
+        {defaultProject.length > 0 && (
+          <li
+            className={styles.item}
+            key={2}
+            onClick={() => {
+              dispatch(changeProjectid({ projectid: defaultProject[0].project_id! }));
+              navigate(`/${activeDAO}/projects/${defaultProject?.[0]?.project_id}/board`);
+            }}
+          >
+            <div className={styles.itemWrapper}>
+              <div className={styles.itemContent}>
+                <ChartIcons.FavoriteChart className={styles.itemIcon} />
+                <p className={styles.itemInfo}>
+                  <strong>{defaultProject?.[0]?.task_count}</strong>
+                  <span>{'Other Tasks/Bounties'}</span>
+                </p>
+              </div>
             </div>
-          </div>
-        </li>
+          </li>
+        )}
         {favorite.slice(0, investment.length > 0 ? 2 : 3).map((project, idx) => (
           <li
             className={styles.item}

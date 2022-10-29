@@ -7,12 +7,12 @@ import { getResolver } from 'key-did-resolver';
 
 const generateMessageForEntropy = (ethereum_address: string): string => {
   return (
-    'Sign this message to generate your Safient Identity for the following address \n' +
+    'Sign this message to generate your Samudai Identity for the following address \n' +
     ethereum_address +
     '\n This identity lets the application to authenticate to the Samudai \n' +
     '\n' +
     '\n' +
-    'IMPORTANT: Only sign this message if you trust the application and the origin is https://samudai.xyz '
+    'IMPORTANT: Only sign this message if you trust the application and the origin is https://app.samudai.xyz '
   );
 };
 
