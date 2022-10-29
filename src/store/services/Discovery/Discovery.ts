@@ -21,11 +21,11 @@ export const discoveryApi = createApi({
     },
   }),
   endpoints: (builder) => ({
-    discoveryDao: builder.query<DiscoveryDaoResp, void>({
-      query: () => `/api/discovery/dao`,
+    discoveryDao: builder.query<DiscoveryDaoResp, string>({
+      query: (value) => `/api/discovery/dao?${value}`,
     }),
-    discoveryMember: builder.query<DiscoveryMemberResp, void>({
-      query: () => `/api/discovery/member`,
+    discoveryMember: builder.query<DiscoveryMemberResp, string>({
+      query: (value) => `/api/discovery/member?${value}`,
     }),
     getFavDaos: builder.query<FavouriteDaoRes, string>({
       query: (memberId) => `/api/dao/favourites/get/${memberId}`,

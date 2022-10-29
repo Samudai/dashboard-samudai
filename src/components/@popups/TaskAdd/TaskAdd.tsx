@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import Select1 from 'react-select';
+import ReposSelect from '../ProjectImport/elements/ReposSelect';
 import Popup from '../components/Popup/Popup';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
-import AddPeople from '../components/elements/AddPeople';
+import AddPeople from '../components/elements/AddPeopleDao';
 import {
   ActivityEnums,
   Auth,
@@ -69,6 +70,7 @@ interface IMember {
   member_id: string;
   profile_picture: string | null;
   username: string;
+  name: string;
 }
 
 const TaskAdd: React.FC<TaskAddProps> = ({
@@ -92,7 +94,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
   const [contributors, setContributors] = useState<IMember[]>([]);
   const [description, setDescription] = useInput<HTMLTextAreaElement>('');
   const [bounty, setBounty, _, clearBounty] = useInput('');
-  const [github, setGithub] = useState<gitHubDropDown>({} as gitHubDropDown);
+
   const [options, setOptions] = useState<Provider[]>([] as Provider[]);
   const [activeProvider, setActiveProvider] = useState<Provider>({} as Provider);
   const [balance, setBalance] = useState<string>('');
@@ -100,6 +102,8 @@ const TaskAdd: React.FC<TaskAddProps> = ({
   const [tokenAddress, setTokenAddress] = useState<string>('');
   const [getPrs] = useGetPRsMutation();
   const [currency, setCurrency] = useState<IPaymentCurrency>({} as IPaymentCurrency);
+  const [prs, setPrs] = useState<string[]>([]);
+  const [selectedPr, setSelectedPr] = useState<string[]>([]);
   const [currencyList, setCurrencyList] = useState<IPaymentCurrency[]>(
     [] as IPaymentCurrency[]
   );
@@ -150,7 +154,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
           dao_id: daoid!,
           github_repos: repos,
         }).unwrap();
-        console.log(res);
+        setPrs(res?.data?.pull_requests || []);
       } catch (err) {
         console.log(err);
       }
@@ -163,9 +167,11 @@ const TaskAdd: React.FC<TaskAddProps> = ({
       const gnosis = new GnosisFetch(activeProvider.address!, activeProvider.chain_id!);
       gnosis.getSafeBalance().then((res) => {
         const balance = res as GnosisTypes.SafeBalanceUsdResponse[];
-        setBalance(ethers.utils.formatEther(balance[0].balance).toString().slice(0, 6));
-        setTokenType(balance[0]?.token?.symbol || 'ETH');
-        setTokenAddress(balance[0].tokenAddress);
+        setBalance(
+          ethers.utils.formatEther(balance?.[0]?.balance).toString().slice(0, 6)
+        );
+        setTokenType(balance?.[0]?.token?.symbol || 'ETH');
+        setTokenAddress(balance?.[0]?.tokenAddress);
       });
     } else {
       setBalance('');
@@ -275,6 +281,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
         position: 65536,
         payout: payout,
         assignee_member: contributors?.map((val) => val.member_id),
+        github_issue: selectedPr[0],
       },
     };
     try {
@@ -457,28 +464,15 @@ const TaskAdd: React.FC<TaskAddProps> = ({
           ))}
         </Select.List>
       </Select>
-      <ul className={styles.row} data-row-second>
+      {/* <ul className={styles.row} data-row-second>
         <li className={styles.col}>
           <p className={styles.githubTitle}>
             <img src="/img/socials/github.svg" alt="github" />
             <span>Github Branch Link</span>
           </p>
-          {/* <Select
-            value={github}
-            options={currencyList
-              .map((item) => ({ ...item, value: item.currency }))
-              .filter((i) => i.currency !== currency.currency)}
-            onChange={(value) => setCurrency(value as IPaymentCurrency)}
-            isSearchable={false}
-            className={styles.currency}
-            classNamePrefix="rs"
-            formatOptionLabel={({ currency }: IPaymentCurrency) => (
-              <div className={styles.currencyName}>{currency}</div>
-            )}
-            styles={paymentsSelectStyles}
-          /> */}
+          <ReposSelect options={prs || []} setRepos={setSelectedPr} isSingle />
         </li>
-      </ul>
+      </ul> */}
       {providerList.length > 0 && (
         <>
           <PopupSubtitle className={styles.subtitle} text="Selected Providers" />

@@ -4,9 +4,8 @@ import axios from 'axios';
 import { changeGcal, changeJwt } from 'store/features/common/slice';
 import store from 'store/store';
 import Loader from 'components/Loader/Loader';
+import { toast } from 'utils/toast';
 import styles from 'styles/pages/pipeline-form.module.scss';
-import { toast } from "utils/toast";
-
 
 function GCal() {
   const [searchParams] = useSearchParams();
@@ -43,21 +42,22 @@ function GCal() {
         localStorage.setItem('gcal', 'true');
         localStorage.setItem('signUp', JSON.stringify(storedData));
         localStorage.setItem('jwt', jwt!);
+        localStorage.setItem('gcal-user', 'true');
         window.opener = null;
         window.open('', '_self');
         window.close();
       })
       .catch((err) => {
-       console.log(err);
-       // window.opener = null;
-       // window.open('', '_self');
-       // window.close();
-       toast(
-         'Failure',
-         10000,
-         'Failed to connect notion, please close this tab and retry again',
-         ''
-       )();
+        console.log(err);
+        // window.opener = null;
+        // window.open('', '_self');
+        // window.close();
+        toast(
+          'Failure',
+          10000,
+          'Failed to connect notion, please close this tab and retry again',
+          ''
+        )();
       });
   }, [code]);
   return (

@@ -47,7 +47,11 @@ export const settingsApi = createApi({
       query: (id) => `api/web3/tokengating/get/${id}`,
     }),
     getConnected: builder.query<getConnectionResponse, string>({
-      query: (id) => `/api/plugin/list/${id}`,
+      query: (id) => `/api/plugin/list/dao/${id}`,
+      providesTags: ['connection'],
+    }),
+    getConnectedContributor: builder.query<getConnectionResponse, string>({
+      query: (id) => `/api/plugin/list/member/${id}`,
       providesTags: ['connection'],
     }),
     deleteNotion: builder.mutation<any, string>({
@@ -60,6 +64,13 @@ export const settingsApi = createApi({
     deleteGcal: builder.mutation<any, string>({
       query: (id) => ({
         url: `/api/plugin/gcal/delete/${id}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['connection'],
+    }),
+    deleteGitHub: builder.mutation<any, string>({
+      query: (id) => ({
+        url: `/api/plugin/github/delete/${id}`,
         method: 'DELETE',
       }),
       invalidatesTags: ['connection'],
@@ -106,6 +117,7 @@ export const {
   useUpdateAccessMutation,
   useLazyGetAccessQuery,
   useLazyGetConnectedQuery,
+  useLazyGetConnectedContributorQuery,
   useVerifyTwitterMutation,
   useDeleteNotionMutation,
   useDeleteGcalMutation,
@@ -113,4 +125,5 @@ export const {
   useDeleteTokenMutation,
   useLazyGetDepartmentsQuery,
   useCreateDepartmentMutation,
+  useDeleteGitHubMutation,
 } = settingsApi;

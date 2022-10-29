@@ -12,6 +12,11 @@ import {
   useLazyDiscoveryMemberQuery,
   useLazyGetFavDaosQuery,
 } from 'store/services/Discovery/Discovery';
+import {
+  useLazySearchDAOQuery,
+  useLazySearchMemberQuery,
+} from 'store/services/Search/Search';
+import useDebounce from 'hooks/useDebounce';
 import useInput from 'hooks/useInput';
 import usePopup from 'hooks/usePopup';
 import DiscoveryCard from 'components/@pages/discovery/elements/DiscoveryCard';
@@ -70,29 +75,46 @@ const Discovery: React.FC = () => {
   const [search, setSearch, , clearSearch] = useInput('');
   const filterPopup = usePopup();
 
+  const [searchDao] = useLazySearchDAOQuery();
+  const [searchMember] = useLazySearchMemberQuery();
   const [getDiscoveryDao] = useLazyDiscoveryDaoQuery();
   const [getDiscoveryMember] = useLazyDiscoveryMemberQuery();
   const [getFavoriteDaos] = useLazyGetFavDaosQuery();
 
+  const fun1 = async () => {
+    if (search.length > 1 && search.length < 3) return;
+    try {
+      const res = await getDiscoveryDao(!!search ? `query=${search}` : '').unwrap();
+      const res3 = await getFavoriteDaos(getMemberId()).unwrap();
+      setDaoData(res?.data || ([] as DiscoverDAOResponse[]));
+      const daoToFavMap = res3?.data?.favourite_list?.reduce((acc: any, dao: any) => {
+        acc[dao?.dao_id] = dao?.favourite_id;
+        return acc;
+      }, {});
+      setFavDaos(daoToFavMap || {});
+    } catch (err) {
+      toast('Failure', 5000, 'Error in fetching discovery data', '');
+    }
+  };
+  const fun2 = async () => {
+    if (search.length > 1 && search.length < 3) return;
+    try {
+      const res2 = await getDiscoveryMember(!!search ? `query=${search}` : '').unwrap();
+      setMemberData(res2?.data || ([] as DiscoverMemberResponse[]));
+    } catch (err) {
+      toast('Failure', 5000, 'Error in fetching discovery data', '');
+    }
+  };
+  const funDiscovery = useDebounce(fun1, 500);
+  const funMember = useDebounce(fun1, 500);
+
   useEffect(() => {
-    const fun = async () => {
-      try {
-        const res = await getDiscoveryDao().unwrap();
-        const res2 = await getDiscoveryMember().unwrap();
-        const res3 = await getFavoriteDaos(getMemberId()).unwrap();
-        setDaoData(res?.data || ([] as DiscoverDAOResponse[]));
-        setMemberData(res2?.data || ([] as DiscoverMemberResponse[]));
-        const daoToFavMap = res3?.data?.favourite_list?.reduce((acc: any, dao) => {
-          acc[dao?.dao_id] = dao?.favourite_id;
-          return acc;
-        }, {});
-        setFavDaos(daoToFavMap || {});
-      } catch (err) {
-        toast('Failure', 5000, 'Error in fetching discovery data', '');
-      }
-    };
-    fun();
-  }, [daoid]);
+    role === Roles.ADMIN && funDiscovery(undefined);
+  }, [daoid, search, role]);
+
+  useEffect(() => {
+    role !== Roles.ADMIN && funMember(undefined);
+  }, [daoid, search, role]);
 
   // const items = useMemo(() => {
   //   const type = Roles.ADMIN ? 'projects_ongoing' : 'tasks_ongoing';
@@ -143,7 +165,10 @@ const Discovery: React.FC = () => {
           {tabs.map((tab) => (
             <TabNavigation.Button
               active={role === tab.value}
-              onClick={() => setRole(tab.value)}
+              onClick={() => {
+                clearSearch();
+                setRole(tab.value);
+              }}
             >
               {tab.name}
             </TabNavigation.Button>
@@ -165,7 +190,7 @@ const Discovery: React.FC = () => {
             title="Back To Dashboard"
           />
         </RouteHeader>
-        {/* <div className={styles.panel}>
+        <div className={styles.panel}>
           <div className={styles.panelLeft}>
             <Input
               placeholder="Search..."
@@ -174,7 +199,7 @@ const Discovery: React.FC = () => {
               onChange={setSearch}
               icon={<Magnifier className={styles.searchIcon} />}
             />
-            <Button
+            {/* <Button
               color="orange"
               className={styles.filterBtn}
               onClick={filterPopup.open}
@@ -191,9 +216,9 @@ const Discovery: React.FC = () => {
                 (r) => r.name !== sort.name
               )}
               handleChange={(item: DiscoverySortType) => setSort(item)}
-            />
+            /> */}
           </div>
-        </div> */}
+        </div>
         {/* {filter.skills.length > 0 && (
           <div className={styles.filter}>
             <ul className={styles.filterSkills}>

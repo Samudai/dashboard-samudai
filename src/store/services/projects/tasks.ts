@@ -32,11 +32,11 @@ export const tasksApi = createApi({
 
     getTaskDetails: builder.query<getTaskByTaskIdResponse, string>({
       query: (id) => `/api/task/${id}`,
-      providesTags: ['Task'],
+      // providesTags: ['Task'],
     }),
     getTaskForForm: builder.query<getTasksByProjectIdResponse, string>({
       query: (id) => `/api/taskformresponse/get/project/${id}`,
-      providesTags: ['Task'],
+      // providesTags: ['Task'],
     }),
     createSubTask: builder.mutation<any, createSubTaskReq>({
       query: (body) => ({

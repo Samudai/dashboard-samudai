@@ -20,6 +20,8 @@ import {
   taskUpdateReq,
   updateColumnHeadsRequest,
   updateColumnsRequest,
+  updateInvestmentColumnsRequest,
+  updateInvestmentPositionRequest,
   updatePinnedRequest,
   updatePositionRequest,
   updateProjectAccessRequest,
@@ -132,7 +134,15 @@ export const projectApi = createApi({
     }),
     updateColumns: builder.mutation<any, updateColumnsRequest>({
       query: (body) => ({
-        url: `/api/update/column`,
+        url: `/api/task/update/column`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Task'],
+    }),
+    updateInvestmentColumns: builder.mutation<any, updateInvestmentColumnsRequest>({
+      query: (body) => ({
+        url: `/api/taskformresponse/update/column`,
         method: 'POST',
         body,
       }),
@@ -157,6 +167,14 @@ export const projectApi = createApi({
     updateRow: builder.mutation<any, updatePositionRequest>({
       query: (body) => ({
         url: `/api/task/update/position`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Task'],
+    }),
+    updateInvestmentRow: builder.mutation<any, updateInvestmentPositionRequest>({
+      query: (body) => ({
+        url: `/api/taskformresponse/update/position`,
         method: 'POST',
         body,
       }),
@@ -221,8 +239,10 @@ export const {
   useGetProjectByLinkIdQuery,
   useAddColumnMutation,
   useUpdateColumnsMutation,
+  useUpdateInvestmentColumnsMutation,
   useUpdateColumnHeadsMutation,
   useUpdateRowMutation,
+  useUpdateInvestmentRowMutation,
   useLazyGetPersonalTasksQuery,
   useGetPersonalTasksQuery,
   useGetAssignedTaskQuery,

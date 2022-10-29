@@ -25,16 +25,15 @@ const SidebarOverview = () => {
     <div className="sidebar-overview">
       <h4 className="sidebar-overview__title">Overview</h4>
       <nav className="sidebar-overview__nav">
-        <div
-          onClick={(e) => {
-            alertPopup.open();
-            e.stopPropagation();
-          }}
-        >
+        <div onClick={(e) => {}}>
           <RouteLink
-            onClick={onClick}
+            onClick={(e) => {
+              e.stopPropagation();
+              activeDao === '' && alertPopup.open();
+              activeDao !== '' && onClick();
+            }}
             icon={<SidebarIcons.Dashboard />}
-            to={`/${activeDao}/dashboard/1`}
+            to={activeDao !== '' ? `/${activeDao}/dashboard/1` : '#'}
             title="Dashboard"
           />
         </div>

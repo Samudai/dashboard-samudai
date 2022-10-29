@@ -101,6 +101,14 @@ export const loginApi = createApi({
         body,
       }),
     }),
+    updateProfilePic: builder.mutation<{ message: string; data: string }, FormData>({
+      query: (body) => ({
+        url: `/api/member/update/pfp`,
+        // mode: 'no-cors',
+        method: 'POST',
+        body,
+      }),
+    }),
     onboardingUpdate: builder.mutation<onBoardingUpdateResponse, onboardingUpdateRequest>(
       {
         query: (body) => ({
@@ -153,4 +161,5 @@ export const {
   useCreateDepartmentMutation,
   useTypeOfMemberMutation,
   useConnectAppsSendMutation,
+  useUpdateProfilePicMutation,
 } = loginApi;

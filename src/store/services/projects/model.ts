@@ -8,6 +8,12 @@ import {
   TaskResponse,
 } from '@samudai_xyz/gateway-consumer-types';
 
+export interface IMember {
+  member_id: string;
+  username: string;
+  profile_picture: string | null;
+  name?: string;
+}
 export interface addProjectsByMemberResponse {
   data: Project;
   message: string;
@@ -54,6 +60,7 @@ export interface getProjectByLinkResponse {
 
 export interface getTasksByProjectIdResponse {
   data?: TaskResponse[];
+  contributors?: IMember[];
   message: string;
   error?: string;
 }
@@ -74,6 +81,7 @@ export interface createTaskRequest {
     poc_member_id: string;
     deadline?: string;
     assignee_member: string[];
+    github_issue?: string;
     payout?: {
       payout_amount: number;
       payout_currency: string;
@@ -84,7 +92,13 @@ export interface createTaskRequest {
 }
 
 export interface updateColumnsRequest {
-  taskId: string;
+  task_id: string;
+  col: number;
+  updated_by: string;
+}
+
+export interface updateInvestmentColumnsRequest {
+  response_id: string;
   col: number;
   updated_by: string;
 }
@@ -110,6 +124,15 @@ export interface updatePositionRequest {
   position: number;
   updated_by: string;
   project_id: string;
+}
+
+export interface updateInvestmentPositionRequest {
+  taskResponsePosition: {
+    response_id: string;
+    position: number;
+    updated_by: string;
+    project_id: string;
+  };
 }
 
 export interface importNotionRequest {
@@ -190,7 +213,7 @@ export interface getAccessResponse {
     id: string;
     dao_id: string;
     access: AccessEnums.AccessType;
-    members: string[];
+    members: IMember[];
     roles: string[];
     created_at: string;
     updated_at: string;

@@ -9,6 +9,7 @@ import colors from 'root/constants/colors';
 import { selectStyles } from 'root/constants/selectStyles';
 import { mockup_users } from 'root/mockup/users';
 import { selectActiveDao } from 'store/features/common/slice';
+import { IMember } from 'store/services/projects/model';
 import {
   useLazyCheckGithubReposQuery,
   useLazyGetReposQuery,
@@ -36,9 +37,10 @@ import styles from '../styles/Project.module.scss';
 interface ProjectProps {
   project: ProjectResponse;
   onClose?: () => void;
+  users?: IMember[];
 }
 
-const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose }) => {
+const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, users }) => {
   const dispatch = useTypedDispatch();
   const { daoid } = useParams();
   const activeDao = useTypedSelector(selectActiveDao);
@@ -242,14 +244,15 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose }) =>
       </AccessManagmentItem>
       <AccessManagmentItem className={styles.membersItem} title="Members">
         <ul className={clsx(styles.users, 'orange-scrollbar')}>
-          {mockup_users.map((user) => (
-            <li className={styles.usersItem} key={user.id}>
+          {users?.map((user) => (
+            <li className={styles.usersItem} key={user.member_id}>
               <div className={styles.usersLeft}>
                 <UserInfo
                   data={{
-                    member_id: user.link,
-                    username: user.fullname,
-                    profile_picture: user.avatar,
+                    member_id: user.member_id,
+                    username: user.username,
+                    name: user.name,
+                    profile_picture: user.profile_picture,
                   }}
                 />
               </div>

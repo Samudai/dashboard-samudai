@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import { selectActiveDao } from 'store/features/common/slice';
 import {
   useLazyGetDaoSocialsQuery,
   useUpdateDaoSocialsMutation,
 } from 'store/services/Dashboard/dashboard';
 import usePopup from 'hooks/usePopup';
+import { useTypedSelector } from 'hooks/useStore';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Block from 'components/Block/Block';
 import Socials from 'components/Socials/DAOSocials';
@@ -39,21 +41,29 @@ interface FormDataLinksType {
 const SocialPortfolio: React.FC<IProps> = () => {
   const popup = usePopup();
   const { daoid } = useParams();
+  const activeDao = useTypedSelector(selectActiveDao);
   const [getDaoSocials] = useLazyGetDaoSocialsQuery();
   const [social, setSocial] = useState<any[]>([]);
+  const [popupData, setPopUpdata] = useState<any[]>([]);
 
   useEffect(() => {
     const fun = async () => {
       try {
         const res = await getDaoSocials(daoid!).unwrap();
-        setSocial(res?.data?.socials);
-        console.log('socials', res);
+        setPopUpdata(res?.data?.socials);
+        // setSocial(res?.data?.socials);
+        const user: any = {};
+        res?.data?.socials?.forEach((val: any) => {
+          user[val.type] = val.url;
+        });
+        setSocial(user);
+        setFormData({ links: user });
       } catch (err) {
         console.error(err);
       }
     };
     fun();
-  }, [daoid]);
+  }, [daoid, activeDao]);
 
   const [formData, setFormData] = useState<any>({
     links: {
@@ -92,7 +102,7 @@ const SocialPortfolio: React.FC<IProps> = () => {
       </div>
       <PopupBox active={popup.active} onClose={popup.close}>
         <DaoSocialsPopup
-          links={formData?.links || []}
+          links={social || []}
           onChange={handleLinks}
           onClose={popup.close}
         />

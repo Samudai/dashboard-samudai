@@ -25,7 +25,7 @@ const Profiles: React.FC = () => {
     },
   };
   const [fetchData, loading] = useRequest(async function () {
-    const res = await getDiscoveryMember().unwrap();
+    const res = await getDiscoveryMember('').unwrap();
     setData(res.data || []);
   });
 
