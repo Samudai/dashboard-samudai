@@ -1,11 +1,21 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { AccessEnums, ActivityEnums, NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
+import {
+  AccessEnums,
+  ActivityEnums,
+  NotificationsEnums,
+} from '@samudai_xyz/gateway-consumer-types';
 import { DAO } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import SettingsLayout from 'root/layouts/settings/settings.layout';
 import { selectActiveDao } from 'store/features/common/slice';
 import { roles } from 'store/services/Settings/model';
-import { useCreateAccessMutation, useLazyGetAccessQuery, useLazyGetRolesQuery, useUpdateAccessMutation } from 'store/services/Settings/settings';
+import {
+  useCreateAccessMutation,
+  useLazyGetAccessQuery,
+  useLazyGetRolesQuery,
+  useUpdateAccessMutation,
+} from 'store/services/Settings/settings';
+import { IMember } from 'store/services/projects/model';
 import store from 'store/store';
 import { useTypedSelector } from 'hooks/useStore';
 import AccessManagmentItem from 'components/@pages/settings/AccessManagmentItem';
@@ -20,24 +30,23 @@ import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import styles from 'styles/pages/access-managment.module.scss';
 
-
 interface AccessManagmentProps {}
 export interface FormDataType {
   dao: {
     roles: string[];
-    members: string[];
+    members: IMember[];
   };
   project: {
     roles: string[];
-    members: string[];
+    members: IMember[];
   };
   task: {
     roles: string[];
-    members: string[];
+    members: IMember[];
   };
   view: {
     roles: string[];
-    members: string[];
+    members: IMember[];
   };
 }
 
@@ -127,7 +136,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
       access: {
         dao_id: daoid!,
         roles: formData.dao.roles,
-        members: formData.dao.members,
+        members: formData.dao.members.map((member) => member.member_id),
         access: AccessEnums.AccessType.MANAGE_DAO,
       },
     })
@@ -175,9 +184,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
           action: {
             message: '',
           },
-          metadata: {
-
-          },
+          metadata: {},
         });
         console.log(res);
       })
@@ -197,7 +204,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
       access: {
         dao_id: daoid!,
         roles: formData.project.roles,
-        members: formData.project.members,
+        members: formData.project.members.map((member) => member.member_id),
         access: AccessEnums.AccessType.MANAGE_PROJECT,
       },
     })
@@ -265,7 +272,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
       access: {
         dao_id: daoid!,
         roles: formData.task.roles,
-        members: formData.task.members,
+        members: formData.task.members.map((res) => res.member_id),
         access: AccessEnums.AccessType.CREATE_TASK,
       },
     })
@@ -333,7 +340,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
       access: {
         dao_id: daoid!,
         roles: formData.view.roles,
-        members: formData.view.members,
+        members: formData.view.members.map((member) => member.member_id),
         access: AccessEnums.AccessType.VIEW,
       },
     })
@@ -413,7 +420,12 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
               id="dao"
               formData={formData}
             />
-            <SelectMembers />
+            <SelectMembers
+              roles={roles || []}
+              setFormData={setFormData}
+              id="dao"
+              formData={formData}
+            />
           </AccessManagmentItem>
           <li className={styles.controls}>
             <Button
@@ -432,7 +444,12 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
               id="project"
               formData={formData}
             />
-            <SelectMembers />
+            <SelectMembers
+              roles={roles || []}
+              setFormData={setFormData}
+              id="project"
+              formData={formData}
+            />
           </AccessManagmentItem>
           <li className={styles.controls}>
             <Button
@@ -451,7 +468,12 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
               id="task"
               formData={formData}
             />
-            <SelectMembers />
+            <SelectMembers
+              roles={roles || []}
+              setFormData={setFormData}
+              id="task"
+              formData={formData}
+            />
           </AccessManagmentItem>
           <li className={styles.controls}>
             <Button
@@ -470,7 +492,12 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
               id="view"
               formData={formData}
             />
-            <SelectMembers />
+            <SelectMembers
+              roles={roles || []}
+              setFormData={setFormData}
+              id="view"
+              formData={formData}
+            />
           </AccessManagmentItem>
           <li className={styles.controls}>
             <Button

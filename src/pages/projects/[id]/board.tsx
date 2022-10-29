@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { NavLink, useNavigate, useParams } from 'react-router-dom';
-import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
+import { IMember, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import { ProjectEnums } from '@samudai_xyz/gateway-consumer-types/';
 import clsx from 'clsx';
 import { members } from 'root/members';
@@ -36,6 +36,13 @@ import SettingsIcon from 'ui/SVG/Settings';
 import { KanbanHelper } from 'utils/helpers/KanbanHelper';
 import styles from 'styles/pages/projects-board.module.scss';
 
+export interface IMember {
+  member_id: string;
+  username: string;
+  profile_picture: string | null;
+  name?: string;
+}
+
 const ProjectsBoard = () => {
   const { id, daoid } = useParams();
   const newColumn = usePopup();
@@ -68,6 +75,8 @@ const ProjectsBoard = () => {
   const { taskAdd } = useTypedSelector(selectPopups);
   const dispatch = useTypedDispatch();
 
+  const [users, setUsers] = useState<IMember[]>([]);
+
   useEffect(() => {
     if (!!activeDAO && projectSuccess && (taskSuccess || taskForFormSuccess)) {
       console.log(projectData, taskData);
@@ -78,6 +87,7 @@ const ProjectsBoard = () => {
           ? taskData?.data || []
           : taskForFormData?.data || [];
       setProject(val);
+      setUsers(taskData?.contributors || []);
       if (showSettings) {
         settingsPopup.open();
       }
@@ -120,7 +130,7 @@ const ProjectsBoard = () => {
                 <p className={styles.panelTitle}>Team Members</p>
                 {/* <ProjectMembers members={members} /> */}
                 <Members
-                  users={members.map((u) => ({
+                  users={users.map((u) => ({
                     member_id: u.member_id,
                     username: u.username,
                     profile_picture: u.profile_picture || '',
@@ -128,9 +138,9 @@ const ProjectsBoard = () => {
                   className={styles.panelMembers}
                   hideMore
                 />
-                <button className={styles.panelAddMember} onClick={membersPopup.open}>
+                {/* <button className={styles.panelAddMember} onClick={membersPopup.open}>
                   <PlusIcon />
-                </button>
+                </button> */}
                 <button className={styles.panelBtn} onClick={attachmentsPopup.open}>
                   <AttachmentIcon />
                 </button>
@@ -186,7 +196,11 @@ const ProjectsBoard = () => {
             <TaskAdd close={handleTaskAddClose}/>
           </PopupBox> */}
           <PopupBox active={settingsPopup.active} onClose={settingsPopup.close}>
-            <ProjectSettings onClose={settingsPopup.close} project={project!} />
+            <ProjectSettings
+              onClose={settingsPopup.close}
+              project={project!}
+              members={users}
+            />
           </PopupBox>
           <PopupBox active={attachmentsPopup.active} onClose={attachmentsPopup.close}>
             <ProjectAttachments onClose={attachmentsPopup.close} />

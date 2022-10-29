@@ -1,11 +1,15 @@
 import React, { useEffect, useState } from 'react';
-import { useDeleteNotionMutation } from 'store/services/Settings/settings';
+import {
+  useDeleteGitHubMutation,
+  useDeleteNotionMutation,
+} from 'store/services/Settings/settings';
 import usePopup from 'hooks/usePopup';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import ConnectIcon from 'ui/SVG/ConnectIcon';
 import DisconnectIcon from 'ui/SVG/DisconnectIcon';
-import { notionAuth } from 'utils/urls';
+import { gitHubContributor, notionAuth } from 'utils/urls';
+import { getMemberId } from 'utils/utils';
 import styles from './styles/IntegrationsConnectItem.module.scss';
 
 interface IntegrationsConnectItemProps {
@@ -24,28 +28,49 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
   value,
 }) => {
   const [deleteNotion] = useDeleteNotionMutation();
+  const [deleteGitHub] = useDeleteGitHubMutation();
   const { active, open, close: handleClose } = usePopup();
   const [isConnectedState, setIsConnectedState] = useState(false);
-  const localData = localStorage.getItem('signUp');
-  const localDataParse = JSON.parse(localData!);
-  const memberId = localDataParse?.member_id;
   require('dotenv').config();
 
   useEffect(() => {
     setIsConnectedState(isConnected || false);
   }, [isConnected]);
 
-  const handleConnect = () => {
+  useEffect(() => {
+    function checkUserData() {
+      if (localStorage.getItem('git-user') === 'true') {
+        setIsConnectedState(true);
+      } else if (localStorage.getItem('git-user') === 'false') {
+        setIsConnectedState(false);
+      }
+    }
+    window.addEventListener('storage', checkUserData);
+    return () => {
+      window.removeEventListener('storage', checkUserData);
+    };
+  }, []);
+
+  const handleConnect = async () => {
     if (!isConnected) {
-      if (name === 'Notion') {
-        const host = encodeURIComponent(window.location.origin + '/notion');
-        window.open(notionAuth(host));
+      if (name === 'Notion' || name === 'Github') {
+        if (name === 'Notion') {
+          const host = encodeURIComponent(window.location.origin + '/notion');
+          window.open(notionAuth(host));
+        } else if (name === 'Github') {
+          const host = encodeURIComponent(window.location.origin + '/githubuser');
+          window.open(gitHubContributor(host));
+        }
       } else {
         open();
       }
     } else {
       if (name === 'Notion') {
-        deleteNotion(memberId);
+        await deleteNotion(getMemberId()).unwrap();
+        setIsConnectedState(false);
+      } else if (name === 'Github') {
+        await deleteGitHub(getMemberId()).unwrap();
+        localStorage.removeItem('git user');
         setIsConnectedState(false);
       }
     }

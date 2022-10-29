@@ -85,7 +85,7 @@ const AddPeopleSearch: React.FC<AddPeopleProps> = ({
     <div className={clsx(styles.root, className)}>
       <PopupSubtitle text={title} className={styles.subtitle} />
       <div className={styles.body} data-role="ap-body">
-        {users.length > 0 && <Members users={users} className={styles.members} max={1} />}
+        {users.length > 0 && <Members users={users} className={styles.members} max={3} />}
         <Button
           ref={buttonRef}
           color="green"
