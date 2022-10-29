@@ -4,7 +4,7 @@ import Select1 from 'react-select';
 import Popup from '../components/Popup/Popup';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
-import AddPeople from '../components/elements/AddPeople';
+import AddPeople from '../components/elements/AddPeopleDao';
 import {
   ActivityEnums,
   Auth,
@@ -69,6 +69,7 @@ interface IMember {
   member_id: string;
   profile_picture: string | null;
   username: string;
+  name: string;
 }
 
 const TaskAdd: React.FC<TaskAddProps> = ({

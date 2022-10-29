@@ -59,6 +59,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
   const dispatch = useTypedDispatch();
 
   const [userLinks, setUserLinks] = useState(getDefaultLinks());
+  const [subDomain, setSubDomain] = useState<string>('');
 
   interface IData {
     id: number;
@@ -86,6 +87,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
         res.data?.socials?.forEach(
           (val) => (socials[val.type as keyof FormDataLinksType] = val.url)
         );
+        setSubDomain(res.data?.member?.subdomain || '');
         const data: FormDataType = {
           name: res.data?.member?.name || '',
           username: res.data?.member?.username || '',
@@ -249,10 +251,14 @@ const Profile: React.FC<ProfileProps> = (props) => {
           error={!isValid && 'Please enter a different username'}
         />
       </div>
-      <div className={styles.inputWrapper}>
-        <h3 className={styles.inputTitle}>Subdomain</h3>
-        <p className={styles.subdomain}> ivan.domain.eth</p>
-      </div>
+      {subDomain && (
+        <div className={styles.inputWrapper}>
+          <h3 className={styles.inputTitle}>Subdomain</h3>
+          <p className={styles.subdomain} style={{ color: '#b2ffc3' }}>
+            {subDomain}
+          </p>
+        </div>
+      )}
       <h3 className={clsx(styles.inputTitle, styles.inputTitleLinks)}>Portfolio links</h3>
       <PorfolioLinks
         className={styles.portfolioLinks}
