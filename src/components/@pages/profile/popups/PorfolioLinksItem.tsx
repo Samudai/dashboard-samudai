@@ -9,6 +9,7 @@ interface PorfolioLinksItemProps {
   icon: React.ReactNode;
   placeholder?: string;
   initialValue?: string;
+  name: string;
   onChange: (value: string) => void;
 }
 
@@ -17,6 +18,7 @@ const PorfolioLinksItem: React.FC<PorfolioLinksItemProps> = ({
   value,
   placeholder,
   initialValue,
+  name,
   onChange,
 }) => {
   const [showInput, setShowInput] = useState(true);
@@ -32,7 +34,7 @@ const PorfolioLinksItem: React.FC<PorfolioLinksItemProps> = ({
   }, [initialValue]);
 
   return (
-    <li className={clsx(styles.listItem, !showInput && styles.pd)}>
+    <li className={clsx(styles.listItem, !showInput && styles.pd)} data-social={name}>
       <div className={styles.icon}>{icon}</div>
       {showInput && (
         <Input

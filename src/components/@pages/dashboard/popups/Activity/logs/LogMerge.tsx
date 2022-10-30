@@ -3,6 +3,7 @@ import LogItem from '../elements/LogItem';
 import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 import { mockup_users } from 'root/mockup/users';
 import Item from 'components/chat/elements/Item';
+import TeamUpdate from 'components/@pages/team/elements/TeamUpdate';
 
 interface LogMergeProps {
   data: any;

@@ -108,29 +108,35 @@
   margin-top: 32px;
   padding-bottom: 30px;
   min-height: 200px;
-  position: relative;
   max-height: 424px;
   overflow: hidden auto;
+  position: relative;
 
   &::-webkit-scrollbar {
     display: none;
   }
 
-  &::before {
-    content: '';
-    display: block;
-    width: 1px;
-    height: calc(100% - 30px);
-    background: linear-gradient(
-      to Bottom,
-      $clr-gray-dark,
-      $clr-gray-dark 50%,
-      transparent 50%,
-      transparent
-    );
-    background-size: 100% 10px;
-    position: absolute;
-    left: 6px;
-    top: 0;
-  }
+  // &::before {
+  //   content: '';
+  //   display: block;
+  //   width: 1px;
+  //   position: absolute;
+  //   top: 0;
+  //   bottom: 30px;
+  //   background: linear-gradient(
+  //     to Bottom,
+  //     $clr-gray-dark,
+  //     $clr-gray-dark 50%,
+  //     transparent 50%,
+  //     transparent
+  //   );
+  //   background-size: 100% 10px;
+  //   left: 6px;
+  // }
+}
+
+.noInfo {
+  margin-top: 14px;
+  font: $fontMedium;
+  color: $clr-gray-dark;
 }

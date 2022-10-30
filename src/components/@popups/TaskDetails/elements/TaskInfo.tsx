@@ -42,7 +42,7 @@ const TaskInfo: React.FC<TaskInfoProps> = ({
           <p className={styles.infoName}>Timeline</p>
         </div>
         <div className={styles.infoCol}>
-          <p className={styles.infoValue}>
+          <p className={styles.infoValue} data-role="date-picker">
             {!edit ? (
               dayjs(deadline).format('MMM DD, YYYY')
             ) : (
