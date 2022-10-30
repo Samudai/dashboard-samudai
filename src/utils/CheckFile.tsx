@@ -44,7 +44,7 @@ const ConnectWalletComp: React.FC = () => {
         dispatch(changeActiveDao({ activeDao: path[1] }));
         let newPath: string;
         if (path[2] === 'dashboard') newPath = path.slice(0, 4).join('/');
-        else if (path[2] === 'settings') newPath = path.slice(0, 4).join('/');
+        else if (path[2] === 'settings') newPath = path.slice(0, 6).join('/');
         else newPath = path.slice(0, 3).join('/');
         navigate(`${newPath}`);
       }
