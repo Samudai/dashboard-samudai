@@ -65,7 +65,7 @@ const TotalProjects = () => {
       .catch((err) => {
         console.error(err);
       });
-  }, [daoid]);
+  }, [daoid, roles]);
 
   // useEffect(() => {
   //   fetchProjects();
