@@ -5,9 +5,12 @@ import { ProjectEnums } from '@samudai_xyz/gateway-consumer-types/';
 import clsx from 'clsx';
 import { members } from 'root/members';
 import {
+  changeActiveDao,
+  changeDaoId,
   changeProjectid,
   changeShowSettings,
   selectActiveDao,
+  selectProjectid,
   selectShowSettings,
 } from 'store/features/common/slice';
 import { selectPopups, taskAddToggle } from 'store/features/popup/slice';
@@ -50,6 +53,8 @@ const ProjectsBoard = () => {
   const membersPopup = usePopup();
   const settingsPopup = usePopup();
   const attachmentsPopup = usePopup();
+  const activeDAO = useTypedSelector(selectActiveDao);
+  const projectId = useTypedSelector(selectProjectid);
   const [newTask, setNewTask] = useState(false);
   const [project, setProject] = useState<ProjectResponse | null>(null);
   const {
@@ -57,20 +62,19 @@ const ProjectsBoard = () => {
     isSuccess: projectSuccess,
     isFetching: loader1,
     isLoading,
-  } = useGetProjectByIdQuery(id!);
+  } = useGetProjectByIdQuery(id!, { skip: !activeDAO || !projectId });
   const {
     data: taskData,
     isSuccess: taskSuccess,
     isError: taskError,
     isFetching: loader2,
-  } = useGetTasksByProjectIdQuery(id!);
+  } = useGetTasksByProjectIdQuery(id!, { skip: !activeDAO || !projectId });
   const {
     data: taskForFormData,
     isSuccess: taskForFormSuccess,
     isError: taskForFormError,
     isFetching: loader3,
-  } = useGetTaskForFormQuery(id!);
-  const activeDAO = useTypedSelector(selectActiveDao);
+  } = useGetTaskForFormQuery(id!, { skip: !activeDAO || !projectId });
   const showSettings = useTypedSelector(selectShowSettings);
   const { taskAdd } = useTypedSelector(selectPopups);
   const dispatch = useTypedDispatch();
@@ -78,6 +82,8 @@ const ProjectsBoard = () => {
   const [users, setUsers] = useState<IMember[]>([]);
 
   useEffect(() => {
+    dispatch(changeProjectid({ projectid: id! }));
+    dispatch(changeActiveDao({ activeDao: daoid! }));
     if (!!activeDAO && projectSuccess && (taskSuccess || taskForFormSuccess)) {
       console.log(projectData, taskData);
       dispatch(changeProjectid({ projectid: projectData.data?.project?.project_id! }));
@@ -106,7 +112,7 @@ const ProjectsBoard = () => {
       dispatch(changeShowSettings({ showSettings: false }));
     }
     console.log('Dao Changed to', daoid);
-  }, [daoid, projectData, taskData, showSettings, activeDAO]);
+  }, [daoid, projectData, taskData, showSettings, activeDAO, id]);
 
   return isLoading && loader1 ? (
     <Loader />

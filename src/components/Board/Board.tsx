@@ -43,6 +43,7 @@ interface BoardProps {
 
 const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
   // const [project, setProject] = useState<ProjectResponse>(project1);
+  const { daoid, id } = useParams();
   const tasks = KanbanHelper.getListItems(project);
   const [detailsId, setDetailsId] = useState(project?.tasks?.[0]?.task_id);
   const [selectedColumn, setSelectedColumn] = useState<dynamicColumnType | null>(null);
@@ -55,7 +56,6 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
   const taskAddPopUp = usePopup();
   const { taskAdd } = useTypedSelector(selectPopups);
   const dispatch = useTypedDispatch();
-  const { daoid } = useParams();
   const member_id = getMemberId();
 
   useEffect(() => {
@@ -64,7 +64,7 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
     } else {
       taskAddPopUp.close();
     }
-  }, [newTask]);
+  }, [newTask, daoid, id]);
 
   const handleDragEnd = (dropResult: DropResult) => {
     const oldIndex = dropResult.source.droppableId;

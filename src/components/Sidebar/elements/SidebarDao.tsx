@@ -58,6 +58,7 @@ const SidebarDao: React.FC = () => {
         let newPath: string;
         if (path[2] === 'dashboard') newPath = path.slice(0, 4).join('/');
         else if (path[2] === 'settings') newPath = path.slice(0, 6).join('/');
+        else if (path[2] === 'projects') newPath = path.slice(0, 8).join('/');
         else newPath = path.slice(0, 3).join('/');
         // const newPath = path.join('/');
         navigate(`${newPath}`);
