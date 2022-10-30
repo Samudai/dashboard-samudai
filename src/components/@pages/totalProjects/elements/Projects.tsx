@@ -57,7 +57,9 @@ const Projects: React.FC<ProjectsProps> = ({ projects, fetch1 }) => {
   };
 
   const variant = cardLayout === LayoutType.ROWS ? 'row' : 'block';
-  const totalPages = Math.ceil(projects.length / MAX_ELEMENTS_PER_PAGE);
+  const totalPages = Math.ceil(
+    projects.filter((val) => val.access !== 'hidden').length / MAX_ELEMENTS_PER_PAGE
+  );
 
   return (
     <div className={styles.root}>
@@ -107,6 +109,7 @@ const Projects: React.FC<ProjectsProps> = ({ projects, fetch1 }) => {
       <div className={styles.body}>
         <ul className={clsx(styles.list, variant === 'row' && styles.listRow)}>
           {projects
+            .filter((val) => val.access !== 'hidden')
             .slice(
               page * MAX_ELEMENTS_PER_PAGE,
               page * MAX_ELEMENTS_PER_PAGE + MAX_ELEMENTS_PER_PAGE
