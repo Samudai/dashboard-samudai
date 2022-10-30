@@ -13,6 +13,7 @@ function useRequest<T = void>(callback: useRequestPropsCallback<T>): useRequestO
         await callback(payload);
         setLoading(false);
       } catch (err) {
+        setLoading(false);
         console.error(err);
       }
     },

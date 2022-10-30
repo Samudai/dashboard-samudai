@@ -107,8 +107,10 @@ const Profile: React.FC<ProfileProps> = (props) => {
 
   const handleChange = (name: keyof Omit<FormDataType, 'links'>) => {
     return (e: React.ChangeEvent<HTMLInputElement>) => {
-      setFormData({ ...formData, [name]: e.target.value });
       if (name === 'username') {
+        const regex = new RegExp('^(?=[a-z0-9._]{3,18}$)(?!.*[_.]{2})[^_.].*[^_.]$');
+        if (!regex.test(e.target.value.trim().toLowerCase()))
+          return toast('Failure', 5000, 'Please Enter a Valid Username', '')();
         checkUserName(e.target.value.trim().toLowerCase())
           .unwrap()
           .then((res) => {
@@ -118,6 +120,12 @@ const Profile: React.FC<ProfileProps> = (props) => {
             else setIsValid(false);
           });
       }
+      if (name === 'name') {
+        const regex = new RegExp('^(?=.{2,25}$)[a-zA-Z]+(?: [a-zA-Z]+)?$');
+        if (!regex.test(e.target.value.trim().toLowerCase()))
+          return toast('Failure', 5000, 'Please Enter a Valid Name', '')();
+      }
+      setFormData({ ...formData, [name]: e.target.value });
     };
   };
 
