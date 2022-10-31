@@ -108,9 +108,17 @@ const Projects: React.FC = () => {
             </>
           }
         >
-          {items?.slice(0, 5).map((project) => (
-            <ProjectsItem key={project.project_id} project={project} />
-          ))}
+          {(items || [])?.length > 0 ? (
+            items
+              ?.slice(0, 5)
+              .map((project) => (
+                <ProjectsItem key={project.project_id} project={project} />
+              ))
+          ) : (
+            <div style={{ textAlign: 'center', color: '#dedede', marginTop: '10px' }}>
+              No Projects to display
+            </div>
+          )}
         </Skeleton>
       </Block.Scrollable>
     </Block>

@@ -121,7 +121,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
           });
       }
       if (name === 'name') {
-        const regex = new RegExp('^(?=.{2,25}$)[a-zA-Z]+(?: [a-zA-Z]+)?$');
+        const regex = new RegExp('^(?=.{2,20}$)[a-zA-Z]+(?: [a-zA-Z]+)?$');
         if (!regex.test(e.target.value.trim().toLowerCase()))
           return toast('Failure', 5000, 'Please Enter a Valid Name', '')();
       }
@@ -195,8 +195,6 @@ const Profile: React.FC<ProfileProps> = (props) => {
 
       const res = await memberUpdate(payload).unwrap();
       setLoad(true);
-
-      toast('Success', 5000, 'Reload the page to get the updated profile', '')();
     } catch (err: any) {
       setLoad(true);
       toast('Failure', 5000, 'Something went wrong', err?.data?.message)();

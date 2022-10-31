@@ -177,7 +177,6 @@ const EditProfile: React.FC<EditProfileProps> = ({ onClose }) => {
       const res = await memberUpdate(payload).unwrap();
       setLoad(true);
 
-      toast('Success', 5000, 'Reload the page to get the updated profile', '')();
       onClose?.();
     } catch (err: any) {
       setLoad(true);
