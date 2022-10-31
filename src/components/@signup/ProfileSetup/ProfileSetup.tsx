@@ -40,6 +40,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
   const localData = localStorage.getItem('signUp');
   const parsedData = JSON.parse(localData!);
   const account_type = parsedData.account_type;
+  const [loading, setLoading] = useState(false);
 
   const onPrevStep = () => {
     setStep(Math.max(1, step - 1));
@@ -122,6 +123,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
         },
       } as unknown as onboardingUpdateRequest;
       if (account_type === 'admin' && !!state.department) {
+        setLoading(true);
         createDepartment({
           daoId: localStorage.getItem('daoId')!,
           departments: state.department,
@@ -160,17 +162,20 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
                     });
                   }
                 } catch (err) {
+                  setLoading(false);
                   toast('Failure', 5000, 'Please Try Again', '')();
                   console.log(err);
                 }
               })
               .catch((err) => {
+                setLoading(false);
                 toast('Failure', 5000, 'Please Try Again', '')();
                 console.log(err);
                 return;
               });
           })
           .catch((err) => {
+            setLoading(false);
             console.log(err);
             toast('Failure', 5000, 'Please Try Again', '')();
             return;
@@ -259,7 +264,11 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
       )}
       <div className="modal-controls profile-setup__controls">
         {/* <ControlButton title="Skip" onClick={onChangeStep} variant="outline" /> */}
-        <ControlButton title="Next" onClick={onChangeStep} disabled={!enableNext} />
+        <ControlButton
+          title={loading ? 'Loading' : 'Next'}
+          onClick={onChangeStep}
+          disabled={!enableNext || loading}
+        />
       </div>
       <SetupOpensea
         active={openOpensea}
