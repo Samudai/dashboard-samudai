@@ -106,7 +106,7 @@ const Discovery: React.FC = () => {
     }
   };
   const funDiscovery = useDebounce(fun1, 500);
-  const funMember = useDebounce(fun1, 500);
+  const funMember = useDebounce(fun2, 500);
 
   useEffect(() => {
     role === Roles.ADMIN && funDiscovery(undefined);

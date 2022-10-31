@@ -25,16 +25,18 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
   name,
   contentModal,
   isConnected,
-  value,
+  value: value1,
 }) => {
   const [deleteNotion] = useDeleteNotionMutation();
   const [deleteGitHub] = useDeleteGitHubMutation();
   const { active, open, close: handleClose } = usePopup();
   const [isConnectedState, setIsConnectedState] = useState(false);
+  const [value, setValue] = useState<string>('');
   require('dotenv').config();
 
   useEffect(() => {
     setIsConnectedState(isConnected || false);
+    setValue(value1);
   }, [isConnected]);
 
   useEffect(() => {

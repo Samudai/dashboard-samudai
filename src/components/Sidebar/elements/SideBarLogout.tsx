@@ -1,12 +1,8 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import usePopup from 'hooks/usePopup';
-import ProjectCreate from 'components/@popups/ProjectCreate/ProjectCreate';
-import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import '../styles/SidebarNewProject.scss';
+// import '../styles/SidebarNewProject.scss';
 
 const SideBarLogout = (props: React.ButtonHTMLAttributes<HTMLButtonElement>) => {
-  const projectCreate = usePopup();
   const navigate = useNavigate();
 
   return (

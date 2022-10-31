@@ -19,6 +19,7 @@ export interface LoginResponse {
     };
     member: MemberResponse;
     jwt: string;
+    discord_bot?: string;
   };
   message: string;
   error?: string;

@@ -13,13 +13,13 @@ import {
 import { onboardingUpdateRequest } from 'store/services/Login/model';
 import { useTypedDispatch } from 'hooks/useStore';
 import { useTypedSelector } from 'hooks/useStore';
+import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import { ControlButton, ModalTitle } from '../elements';
 import { ProfileSetupProps } from '../types';
 import { SetupBiography, SetupImgName, SetupSkills, SetupSocials } from './steps';
 import './ProfileSetup.scss';
-import mixpanel from 'utils/mixpanel/mixpanelInit';
 
 const step_titles1 = ['Profile Set-up', 'Add Portfolio Links'];
 const step_titles2 = ['Your Departments', 'Your Departments'];
@@ -135,9 +135,9 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
                 mixpanel.track('create_departments_onboarding', {
                   daoId: localStorage.getItem('daoId')!,
                   departments: JSON.stringify(state.department),
-                })
+                });
                 try {
-                  if (account_type === 'admin') { 
+                  if (account_type === 'admin') {
                     adminOboarded({
                       daoId: localStorage.getItem('daoId') || '',
                       onboarding: true,
@@ -153,7 +153,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
                         member_id: member_id,
                         dao_id: localStorage.getItem('daoId') || '',
                         account_type: account_type,
-                      })
+                      });
                       sessionStorage.removeItem('new');
                       sessionStorage.removeItem('apps');
                       navigate('/dashboard/1');
@@ -187,22 +187,20 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
               behanceSocial: !!behanceSocial ? behanceSocial : null,
               mirrorSocial: !!mirrorSocial ? mirrorSocial : null,
               fiverrSocial: !!fiverrSocial ? fiverrSocial : null,
-            })
+            });
             mixpanel.track('connected_apps_contributor', {
               member_id: member_id,
               apps: sessionStorage.getItem('apps'),
-            })
+            });
             mixpanel.track('signup', {
               member_id: member_id,
               account_type: account_type,
               timestamp: new Date().toUTCString(),
-            })
+            });
 
             sessionStorage.removeItem('new');
             sessionStorage.removeItem('apps');
             navigate(`/${getMemberId()}/profile`);
-
-         
           })
           .catch((err) => {
             toast('Failure', 5000, 'Please Try Again', '')();
@@ -244,7 +242,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
         suptitle={`step ${step}/2`}
         title={account_type === 'admin' ? step_titles2[step - 1] : step_titles1[step - 1]}
       />
-      {step === 1 && (
+      {step === 1 && account_type !== 'admin' && (
         <SetupImgName
           onOpenOpensea={() => setOpenOpensea(true)}
           state={state}

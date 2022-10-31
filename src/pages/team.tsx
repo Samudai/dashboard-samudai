@@ -13,8 +13,7 @@ import TeamInfo from 'components/@pages/team/elements/TeamInfo';
 import TeamSidebar from 'components/@pages/team/elements/TeamSidebar';
 import TeamUser from 'components/@pages/team/elements/TeamUser';
 import Header from 'components/Header/Header';
-import { toast } from 'utils/toast';
-import { IUser } from 'utils/types/User';
+import Loader from 'components/Loader/Loader';
 import styles from 'styles/pages/team.module.scss';
 
 interface TeamProps {}
@@ -31,6 +30,7 @@ const Team: React.FC<TeamProps> = () => {
   const [taskCount, setTaskCount] = useState(0); // On change
   // const [candidats, setCandidats] = useState<Member[]>(mockup_users); // Fetch user + statistic
   const { ref, isScrollbar } = useScrollbar<HTMLDivElement>(true); // For margin
+  const [isLoading, setLoading] = useState(false);
 
   const [memberData, setMemberData] = useState<TeamMember[]>([]);
   const [fetchMember, loading1] = useLazyGetDaoMemberInfoQuery();
@@ -39,16 +39,18 @@ const Team: React.FC<TeamProps> = () => {
 
   const handleChangeActiveUser = async (u: TeamMember) => {
     setCandidatActive(u);
+    setLoading(true);
     const memberData: any = await fetchMember({
       daoId: daoid!,
       memberId: u.member_id,
     }).unwrap();
-    // console.log('team memdata', memberData);
     setSelectedMember(memberData.data);
+    setLoading(false);
   };
 
   useEffect(() => {
     const fn = async () => {
+      setLoading(true);
       const teamData: any = await fetchTeamData(daoid!).unwrap();
       console.log('team', teamData.data);
       const member_id = teamData.data[0].member_id;
@@ -60,6 +62,7 @@ const Team: React.FC<TeamProps> = () => {
       setSelectedMember(memberData.data);
       setCandidatActive(teamData?.data?.[0]!);
       setMemberData(teamData?.data || []);
+      setLoading(false);
     };
     fn();
   }, [daoid]);
@@ -77,9 +80,15 @@ const Team: React.FC<TeamProps> = () => {
         </div>
         <div className={styles.content}>
           <div className={styles.teamInfo}>
-            {[TeamUser, TeamInfo].map((Component) => (
-              <Component user={selectedMember} key={Component.name} />
-            ))}
+            {!isLoading ? (
+              [TeamUser, TeamInfo].map((Component) => (
+                <Component user={selectedMember} key={Component.name} />
+              ))
+            ) : (
+              <div className={styles.loader}>
+                <Loader />
+              </div>
+            )}
           </div>
         </div>
       </div>

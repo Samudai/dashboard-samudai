@@ -71,12 +71,7 @@ const DealPipeline: React.FC<DealPipelineProps> = (props) => {
           const res = await getResponses(daoid).unwrap();
           setTempData(res?.data?.response || []);
         } catch (err: any) {
-          toast(
-            'Failure',
-            5000,
-            'Something went wrong while fetching form responses',
-            err?.data?.message
-          )();
+          console.error(err);
         }
       }
     };

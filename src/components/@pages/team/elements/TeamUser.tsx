@@ -1,4 +1,5 @@
 import { Member, TeamMemberResponse } from '@samudai_xyz/gateway-consumer-types';
+import clsx from 'clsx';
 import dayjs from 'dayjs';
 import Rating from 'ui/Rating/Rating';
 import LocationIcon from 'ui/SVG/LocationIcon';
@@ -12,6 +13,7 @@ interface TeamUserProps {
 }
 
 const TeamUser: React.FC<TeamUserProps> = ({ user }) => {
+  console.log(user);
   return (
     <div className={styles.root}>
       <p className={styles.date}>
@@ -26,7 +28,9 @@ const TeamUser: React.FC<TeamUserProps> = ({ user }) => {
             className="img-cover"
           />
         </div>
-        <h5 className={styles.userName}>{user?.member?.name || user?.member?.username}</h5>
+        <h5 className={styles.userName}>
+          {user?.member?.name || user?.member?.username}
+        </h5>
         {/* <p className={styles.userProf}>{user?.member?.member_id}</p> */}
         <p className={styles.userId}>@{user?.member?.username}</p>
       </div>
@@ -54,7 +58,7 @@ const TeamUser: React.FC<TeamUserProps> = ({ user }) => {
           <MedalIcon className={styles.infoIcon} data-orange />
           <p className={styles.infoValue}>Сredibility score in community : 200</p>
         </li> */}
-        <li className={styles.infoItem}>
+        <li className={clsx(styles.infoItem, styles.infoItemRole)}>
           <ChartIcons.User className={styles.infoIcon} data-lavender />
           <p className={styles.infoValue}>{`user.role`} Role</p>
         </li>

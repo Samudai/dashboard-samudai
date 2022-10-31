@@ -2,14 +2,24 @@ import React, { useEffect, useState } from 'react';
 import { DragDropContext, DropResult, Droppable } from 'react-beautiful-dnd';
 import ScrollContainer from 'react-indiana-drag-scroll';
 import { useParams, useSearchParams } from 'react-router-dom';
+import { selectProvider } from '../../store/features/common/slice';
+import { parcelSign } from '../../utils/parcelUtils';
 import {
   ActivityEnums,
+  Auth,
   NotificationsEnums,
+  Payout,
   ProjectEnums,
   ProjectResponse,
+  Provider,
 } from '@samudai_xyz/gateway-consumer-types';
+import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
+import axios from 'axios';
+import { ethers } from 'ethers';
+import { selectAccount } from 'store/features/common/slice';
 import { selectPopups, taskAddToggle } from 'store/features/popup/slice';
 import { updateInvestmentItem, updateItem } from 'store/features/projects/slice';
+import { useAddPaymentsMutation } from 'store/services/payments/payments';
 import { getTaskByTaskIdResponse } from 'store/services/projects/model';
 import {
   useUpdateColumnsMutation,
@@ -43,10 +53,12 @@ interface BoardProps {
 
 const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
   // const [project, setProject] = useState<ProjectResponse>(project1);
+  const { daoid, id } = useParams();
   const tasks = KanbanHelper.getListItems(project);
   const [detailsId, setDetailsId] = useState(project?.tasks?.[0]?.task_id);
   const [selectedColumn, setSelectedColumn] = useState<dynamicColumnType | null>(null);
   const [updateColumn, { isLoading: loader1 }] = useUpdateColumnsMutation();
+  const providerEth = useTypedSelector(selectProvider);
   const [updateRow, { isLoading: loader2 }] = useUpdateRowMutation();
   const [updateInvestmentColumn, { isLoading: loader3 }] =
     useUpdateInvestmentColumnsMutation();
@@ -55,8 +67,9 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
   const taskAddPopUp = usePopup();
   const { taskAdd } = useTypedSelector(selectPopups);
   const dispatch = useTypedDispatch();
-  const { daoid } = useParams();
   const member_id = getMemberId();
+  const account = useTypedSelector(selectAccount);
+  const [addPaymentTrigger, { isLoading }] = useAddPaymentsMutation();
 
   useEffect(() => {
     if (newTask) {
@@ -64,8 +77,161 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
     } else {
       taskAddPopUp.close();
     }
-  }, [newTask]);
+  }, [newTask, daoid, id]);
 
+  const handleAddPayment = (payment: any) => {
+    addPaymentTrigger(payment)
+      .unwrap()
+      .then(async (res) => {
+        console.log(res);
+        // const receiver = await getMemberIdfromAddress(res.data!.receiver);
+        sendNotification({
+          to: [res.data!.receiver],
+          for: NotificationsEnums.NotificationFor.ADMIN,
+          from: member_id,
+          origin: '/payments',
+          by: NotificationsEnums.NotificationCreatedby.MEMBER,
+          metadata: {
+            id: res.data!.payment_id!,
+            // id: paymentMock.payment_id,
+          },
+          type: NotificationsEnums.SocketEventsToService.PAYMENT_CREATED_NOTIFICATION,
+        });
+      });
+  };
+
+  const initiateTransaction = async (
+    provider: Provider,
+    receiverAddress: string,
+    payout: Payout
+  ) => {
+    if (provider.provider_type === 'gnosis') {
+      if (!!providerEth) {
+        const connectedWallet = await providerEth.getSigner().getAddress();
+        // if (!safeOwners.includes(connectedWallet)) {
+        //   toast(
+        //     'Failure',
+        //     5000,
+        //     'Unable to create transaction',
+        //     'You are not an owner of this safe'
+        //   )();
+        //   return;
+        // }
+      }
+    }
+    try {
+      let chainId: number = provider.chain_id;
+      let transaction_hash:
+        | GnosisTypes.SafeTransactionResponse
+        | GnosisTypes.ErrorResponse = {} as GnosisTypes.SafeTransactionResponse;
+      let proposalId = '';
+      let hash = '';
+
+      if (!!receiverAddress && !!payout.payout_amount) {
+        if (provider.name === 'gnosis') {
+          if (chainId === provider.chain_id) {
+            const sdkVale = new Gnosis(providerEth!, chainId);
+            transaction_hash = (await (sdkVale as Gnosis).createSingleGnosisTx(
+              receiverAddress,
+              ethers.utils.parseEther(payout.payout_amount.toString()).toString(),
+              provider.address,
+              account!
+            )) as GnosisTypes.SafeTransactionResponse;
+          } else {
+            await window.ethereum!.request({
+              method: 'wallet_switchEthereumChain',
+              params: [{ chainId: ethers.utils.hexValue(provider.chain_id!) }],
+            });
+            return;
+          }
+        } else if (provider.name === 'parcel') {
+          if (chainId !== provider.chain_id) {
+            await window.ethereum!.request({
+              method: 'wallet_switchEthereumChain',
+              params: [{ chainId: ethers.utils.hexValue(provider.chain_id!) }],
+            });
+            return;
+          } else {
+            const auth: Auth = await parcelSign(providerEth!);
+            const headers = {
+              authorization: 'Bearer ' + localStorage.getItem('jwt'),
+              daoId: daoid!,
+            };
+
+            const res = await axios.post(
+              `${process.env.REACT_APP_GATEWAY}api/parcel/create`,
+              {
+                auth,
+                chainId: provider.chain_id,
+                safeAddress: provider.address,
+                txData: {
+                  proposalName: 'samudaiTransaction',
+                  description: 'Transaction from samudai',
+                  disbursement: [
+                    {
+                      token_address: payout.token_address,
+                      amount: payout.payout_amount,
+                      address: receiverAddress,
+                      tag_name: 'payout',
+                      category: 'Task Payout',
+                      comment: 'Payout from Samudai',
+                      amount_type: 'TOKEN',
+                      referenceLink: '',
+                    },
+                  ],
+                },
+              },
+              { headers }
+            );
+            proposalId = res.data.data.result.proposalId;
+          }
+        } else {
+          // if (chainId === safeWalletData.chain_id) {
+          //   hash = await tokenTransaction(
+          //     providerEth!,
+          //     bounty,
+          //     address,
+          //     currency.token_address
+          //   );
+          // }
+        }
+        const date = new Date().toISOString();
+
+        handleAddPayment({
+          payment: {
+            sender:
+              provider.name === 'gnosis' ? provider.name : provider.name === 'parcel',
+            receiver: receiverAddress, //TODO fetch UUID of receive from backend
+            value: {
+              currency: payout.payout_currency,
+              amount: payout.payout_amount,
+              contract_address: payout.token_address || '',
+            },
+            dao_id: daoid!,
+            transaction_hash:
+              provider.name === 'gnosis'
+                ? transaction_hash.safeTxHash
+                : provider.name === 'parcel'
+                ? proposalId
+                : hash,
+            payment_type: provider.provider_type,
+            initiated_at: date,
+            created_by: member_id,
+            status: provider.name === 'wallet' ? 'paid' : 'pending',
+            chain_id:
+              provider.provider_type === 'gnosis'
+                ? provider.chain_id!
+                : provider.provider_type === 'parcel'
+                ? provider.chain_id!
+                : chainId!,
+          },
+        });
+        // setComplete(true);
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
   const handleDragEnd = (dropResult: DropResult) => {
     const oldIndex = dropResult.source.droppableId;
     const newItem = KanbanHelper.insertItem(tasks, dropResult);
@@ -258,6 +424,16 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
               });
             }
             if (newColumnId === columns.length) {
+              console.log('Done');
+              console.log(newItem, 'newItem');
+
+              newItem.payout.forEach(async (payItem: Payout) => {
+                await initiateTransaction(
+                  payItem.provider,
+                  payItem.receiverAddress,
+                  payItem
+                );
+              });
               updateActivity({
                 dao_id: daoid!,
                 member_id: getMemberId(),
@@ -332,6 +508,7 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
               },
             });
             console.log(res);
+            console.log(newItem, 'newItem');
           })
           .catch((err) => {
             console.log(err);

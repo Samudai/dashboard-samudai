@@ -34,9 +34,9 @@ const TeamUpdate: React.FC<TeamUpdateProps> = ({ children, className }) => {
   return (
     <li className={clsx(styles.root, className)}>
       <div className={styles.dot}></div>
-      <div className={styles.content}>
+      <p className={styles.content}>
         {React.Children.toArray(children).sort(compare)}
-      </div>
+      </p>
     </li>
   );
 };

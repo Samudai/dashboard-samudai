@@ -48,7 +48,7 @@ const Dao = () => {
   const [fetchDashboard, setFetchDashboard] = useState<boolean>(false);
   const navigate = useNavigate();
   const { daoid } = useParams();
-
+  const [tokenGating, setTokenGating] = useState<boolean>(false);
   useEffect(() => {
     daoid &&
       getDashboard(daoid)
@@ -57,7 +57,7 @@ const Dao = () => {
           dispatch(
             updateLayoutView({
               viewId: 1,
-              widgets: res.data?.dashboards?.[0]?.widgets || widgets,
+              widgets: widgets || res.data?.dashboards?.[0]?.widgets || widgets,
             })
           );
           setFetchDashboard(true);
@@ -87,6 +87,10 @@ const Dao = () => {
         });
   }, [widgets]);
 
+  useEffect(() => {
+    setTokenGating(token_gating);
+  }, [token_gating]);
+
   const [isDraggable, setDraggable] = useState<boolean>(false);
   const dispatch = useTypedDispatch();
 
@@ -107,6 +111,7 @@ const Dao = () => {
       if (!!res) {
         dispatch(changeTokenGating({ token_gating: true }));
         dispatch(changeTokenVal({ token_val: 'true' }));
+        setTokenGating(true);
       } else {
         toast('Failure', 3000, 'No Access', '')();
       }

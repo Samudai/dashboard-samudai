@@ -78,7 +78,7 @@ export const initialState: CommonSliceState = {
       total: 0,
     },
   },
-  token_gating: true,
+  token_gating: false,
   token_val: '',
   userName: '',
   showSettings: false,
