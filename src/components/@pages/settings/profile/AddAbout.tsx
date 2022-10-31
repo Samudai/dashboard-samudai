@@ -1,6 +1,7 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
 import { ActivityEnums, DAO } from '@samudai_xyz/gateway-consumer-types';
+import clsx from 'clsx';
 import { setConstantValue } from 'typescript';
 import { selectActiveDao } from 'store/features/common/slice';
 import { useUpdateDaoMutation } from 'store/services/Dao/dao';
@@ -87,17 +88,17 @@ const AddAbout: React.FC<AddAboutProps> = ({
   };
   return (
     <React.Fragment>
-      <PopupTitle
-        icon={require('components/@signup/icons/Snapshot.jpeg')}
-        title="Adding About"
-      />
-      <TextArea
-        placeholder="Enter your about"
-        title="Enter About"
-        value={text}
-        onChange={setText}
-        className={styles.textArea}
-      />
+      <PopupTitle icon={require('./laptop.png')} title="Adding About" />
+      <div>
+        <TextArea
+          placeholder="Enter your about"
+          title="Enter About"
+          value={text}
+          onChange={setText}
+          className={clsx(styles.textArea, 'orange-scrollbar')}
+          style={{ minHeight: '300px', overflowY: 'scroll' }}
+        />
+      </div>
       <Button color="green" className={styles.doneBtn} onClick={handleSubmit}>
         <span>Done</span>
       </Button>

@@ -129,7 +129,7 @@ export const loginApi = createApi({
       }),
     }),
     getLatestDaoForMember: builder.query<getLatestDaoForMemberResponse, string>({
-      query: (memberId) => `/api/dao/getlastestdao/${memberId}`,
+      query: (guildId) => `/api/dao/getbyguildid/${guildId}`,
     }),
     checkUserName: builder.query<
       {

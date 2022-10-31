@@ -30,6 +30,7 @@ function GCal() {
         linkId: member_id,
         code: code,
         redirectUri: window.location.origin + '/gcaluser',
+        member_type: 'memeber',
       })
       .then((res) => {
         console.log(res);

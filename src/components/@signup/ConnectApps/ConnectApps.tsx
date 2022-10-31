@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import ReactSelect, { components } from 'react-select';
 import Modal from '../Modal/Modal';
 import Discord from '../icons/Discord';
 import Github from '../icons/Github';
@@ -6,6 +8,13 @@ import Notion from '../icons/Notion';
 import Snapshot from '../icons/Snapshot';
 import { Gnosis } from '@samudai_xyz/web3-sdk';
 import styles from 'root/components/@popups/ProjectCreate/ProjectCreate.module.scss';
+import { selectStyles } from 'root/constants/selectStyles';
+import {
+  changeDiscordData,
+  changeSlectedDiscord,
+  selectDiscord,
+  selectSelectedDiscord,
+} from 'store/features/Onboarding/slice';
 import {
   changeGnosis,
   changeSnapshot,
@@ -15,8 +24,11 @@ import {
 import {
   useConnectAppsSendMutation,
   useLazyGetLatestDaoForMemberQuery,
+  useOnboardingUpdateAdminMutation,
+  useOnboardingUpdateMutation,
   useSnapshotAuthMutation,
 } from 'store/services/Login/login';
+import { onboardingUpdateRequest } from 'store/services/Login/model';
 import useInput from 'hooks/useInput';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Loader from 'components/Loader/Loader';
@@ -31,11 +43,31 @@ import { ConnectAppsProps } from '../types';
 import './ConnectApps.scss';
 
 require('dotenv').config();
+const githubMock = [
+  {
+    value: 'branch-1',
+    label: 'branch-1',
+  },
+  {
+    value: 'branch-2',
+    label: 'branch-2',
+  },
+  {
+    value: 'branch-3',
+    label: 'branch-3',
+  },
+];
 
+interface dropdown {
+  value: string;
+  label: string;
+}
 const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
   const dispatch = useTypedDispatch();
   const [id, setId] = useState<string>('');
   const providerEth = useTypedSelector(selectProvider);
+  const discordData = useTypedSelector(selectDiscord);
+  const selectedDiscordInfo = useTypedSelector(selectSelectedDiscord);
   const [memberId, setMemberId] = useState<string>('');
   const [discordId, setDiscordId] = useState<string>('');
   const [submitBtn, setSubmitBtn] = useState<boolean>(false);
@@ -54,16 +86,20 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
   const [snapshotAuth] = useSnapshotAuthMutation();
   const [connectApps] = useConnectAppsSendMutation();
   const snapshotBool = useTypedSelector(selectSnapshot);
+  const [onboardingUpdate] = useOnboardingUpdateMutation();
+  const [discordSelected, setDiscordSelected] = useState<dropdown>({} as dropdown);
+
+  const navigate = useNavigate();
 
   const handleBot = async () => {
-    daoData(memberId)
+    localStorage.setItem('daoId', 'fetching data...');
+    daoData(discordSelected.value)
       .unwrap()
       .then(async (res) => {
         console.log('res:', res.data);
-        if (!!res?.data) {
+        if (!!res?.data?.dao?.dao_id) {
           clearTimeout(timer);
-          setDaoId(res.data);
-          localStorage.setItem('daoId', res.data);
+          setDaoId(res.data?.dao?.dao_id);
           await connectApps({
             linkId: getMemberId(),
             stepId: 'INTEGRATIONS',
@@ -72,6 +108,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
             },
           }).unwrap();
           setContent('Connected');
+          localStorage.setItem('daoId', res.data?.dao?.dao_id);
           setBotsConnected(true);
           // onNextModal?.();
         } else {
@@ -95,7 +132,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
           })
           .then(async () =>
             connectApps({
-              linkId: getMemberId(),
+              linkId: localStorage.getItem('daoId')!,
               stepId: 'INTEGRATIONS',
               value: {
                 snapshot: text.trim(),
@@ -116,7 +153,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
       const res = await gnosis.verifySafe(gtext.trim());
       if (res) {
         await connectApps({
-          linkId: getMemberId(),
+          linkId: localStorage.getItem('daoId')!,
           stepId: 'INTEGRATIONS',
           value: {
             gnosis: gtext.trim(),
@@ -129,6 +166,15 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
       }
     }
   };
+
+  useEffect(() => {
+    if (!!discordSelected.value) {
+      sessionStorage.setItem(
+        'apps',
+        JSON.stringify(selectedDiscordInfo.onboardingIntegration)
+      );
+    }
+  }, [discordSelected.value]);
 
   useEffect(() => {
     const val: any = sessionStorage.getItem('apps');
@@ -157,6 +203,8 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
         }
       } else {
         setConnected(true);
+        // const discord = sessionStorage.getItem('guilds');
+        // dispatch(changeDiscordData({ discord: JSON.parse(discord!) }));
         console.log(obj);
         if (obj?.['discord bot']) {
           setBotsConnected(true);
@@ -178,6 +226,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
       window.removeEventListener('storage', checkUserData);
     };
   }, []);
+
   useEffect(() => {
     function checkUserData() {
       let localData = localStorage.getItem('discordId');
@@ -186,6 +235,18 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
     window.addEventListener('storage', checkUserData);
     return () => {
       window.removeEventListener('storage', checkUserData);
+    };
+  }, []);
+
+  useEffect(() => {
+    function checkUserData() {
+      let localData = localStorage.getItem('discordGuilds');
+      dispatch(changeDiscordData({ discord: JSON.parse(localData!) }));
+    }
+    window.addEventListener('storage', checkUserData);
+    return () => {
+      window.removeEventListener('storage', checkUserData);
+      localStorage.removeItem('discordGuilds');
     };
   }, []);
 
@@ -218,16 +279,55 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
           }}
           disabled={connected}
         />
-        {id === 'admin' && (
-          <ConnectList.Item
+        {connected && !content && id === 'admin' && (
+          <ConnectList.Children>
+            <ReactSelect
+              value={discordSelected}
+              classNamePrefix="rs"
+              isSearchable={false}
+              options={discordData.guildsInfo}
+              onChange={(e: any) => {
+                dispatch(
+                  changeSlectedDiscord({
+                    selectedDiscord: discordData.memberGuilds[e?.value],
+                  })
+                );
+                setDiscordSelected(e);
+              }}
+              styles={{
+                ...selectStyles,
+                valueContainer: (base, state) => ({
+                  ...base,
+                  ...selectStyles.valueContainer?.(base, state),
+                  marginRight: 'auto',
+                  paddingLeft: 8,
+                }),
+              }}
+              className={styles.githubSelect}
+              formatOptionLabel={({ value, label }) => (
+                <p style={{ color: 'white' }} className={styles.selectValue}>
+                  {label}
+                </p>
+              )}
+              components={{
+                Control: ({ children, ...props }) => (
+                  <components.Control {...props}>{children}</components.Control>
+                ),
+              }}
+            />
+          </ConnectList.Children>
+        )}
+        {id === 'admin' && !!discordSelected.value && (
+          <ConnectList.Bot
             title="Discord Bot"
             icon={<Discord />}
             content={content}
             onClick={() => {
               setContent('Fetching data...');
               const host = encodeURIComponent(window.location.origin + '/bot');
-              window.open(discordBot(host), '_blank');
+              window.open(discordBot(host, discordSelected.value), '_blank');
               setSkip(false);
+              localStorage.setItem('daoId', 'fetching data...');
               setTimeout(() => {
                 handleBot();
               }, 20000);
@@ -236,148 +336,152 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
           />
         )}
 
-        <>
-          <ConnectList.Item
-            title="Google Calendar"
-            icon="/img/socials/google-calendar.svg"
-            onClick={() => {
-              mixpanel.track('connect_google_calendar', {
-                step: 'connect_apps',
-                member_id: getMemberId(),
-                type_of_member: localStorage.account_type,
-                timestamp: new Date().toUTCString(),
-              });
-              id !== 'admin'
-                ? window.open(gcaluser(), '_blank')
-                : window.open(gcaldao(), '_blank');
-            }}
-            disabled={!disabled}
-          />
-          <ConnectList.Item
-            title="Github"
-            icon={<Github />}
-            onClick={() => {
-              mixpanel.track('connect_github', {
-                step: 'connect_apps',
-                member_id: getMemberId(),
-                type_of_member: localStorage.account_type,
-              });
-              const host = encodeURIComponent(window.location.origin + '/githubuser');
-              window.open(gitHubContributor(host));
-            }}
-            disabled={!disabled}
-          />
-          <ConnectList.Item
-            title="Notion"
-            icon={<Notion />}
-            onClick={() => {
-              mixpanel.track('connect_notion', {
-                step: 'connect_apps',
-                member_id: getMemberId(),
-                type_of_member: localStorage.account_type,
-                timestamp: new Date().toUTCString(),
-              });
-              const host = encodeURIComponent(window.location.origin + '/notion');
-              window.open(notionAuth(host));
-            }}
-            disabled={!disabled}
-          />
-          {id === 'admin' && (
-            <>
-              {!gnosis ? (
-                <ConnectList.Item
-                  title="Gnosis"
-                  icon={<Notion />}
-                  onClick={() => {
-                    mixpanel.track('connect_gnosis', {
-                      step: 'connect_apps',
-                      member_id: getMemberId(),
-                      type_of_member: localStorage.account_type,
-                      timestamp: new Date().toUTCString(),
-                    });
-                    setGnosis(true);
-                  }}
-                  disabled={!disabled}
-                />
-              ) : (
-                <ul className={styles.row}>
-                  <div
-                    style={{
-                      width: '100%',
-                      position: 'relative',
+        {((!selectedDiscordInfo.isOnboarded && !!selectedDiscordInfo.name && !!content) ||
+          (id !== 'admin' && !!discordId) ||
+          (id !== 'admin' && connected)) && (
+          <>
+            <ConnectList.Item
+              title="Google Calendar"
+              icon="/img/socials/google-calendar.svg"
+              onClick={() => {
+                mixpanel.track('connect_google_calendar', {
+                  step: 'connect_apps',
+                  member_id: getMemberId(),
+                  type_of_member: localStorage.account_type,
+                  timestamp: new Date().toUTCString(),
+                });
+                id !== 'admin'
+                  ? window.open(gcaluser(), '_blank')
+                  : window.open(gcaldao(), '_blank');
+              }}
+              disabled={!disabled}
+            />
+            <ConnectList.Item
+              title="Github"
+              icon={<Github />}
+              onClick={() => {
+                mixpanel.track('connect_github', {
+                  step: 'connect_apps',
+                  member_id: getMemberId(),
+                  type_of_member: localStorage.account_type,
+                });
+                const host = encodeURIComponent(window.location.origin + '/githubuser');
+                window.open(gitHubContributor(host));
+              }}
+              disabled={!disabled}
+            />
+            <ConnectList.Item
+              title="Notion"
+              icon={<Notion />}
+              onClick={() => {
+                mixpanel.track('connect_notion', {
+                  step: 'connect_apps',
+                  member_id: getMemberId(),
+                  type_of_member: localStorage.account_type,
+                  timestamp: new Date().toUTCString(),
+                });
+                const host = encodeURIComponent(window.location.origin + '/notion');
+                window.open(notionAuth(host));
+              }}
+              disabled={!disabled}
+            />
+            {id === 'admin' && (
+              <>
+                {!gnosis ? (
+                  <ConnectList.Item
+                    title="Gnosis"
+                    icon={<Notion />}
+                    onClick={() => {
+                      mixpanel.track('connect_gnosis', {
+                        step: 'connect_apps',
+                        member_id: getMemberId(),
+                        type_of_member: localStorage.account_type,
+                        timestamp: new Date().toUTCString(),
+                      });
+                      setGnosis(true);
                     }}
-                  >
-                    <button
+                    disabled={!disabled}
+                  />
+                ) : (
+                  <ul className={styles.row}>
+                    <div
                       style={{
-                        position: 'absolute',
-                        top: '28px',
-                        right: '3px',
-                        color: 'wheat',
-                        width: '60px',
-                      }}
-                      onClick={() => {
-                        gtext.length ? handleNextAdmin('gnosis') : setGnosis(false);
+                        width: '100%',
+                        position: 'relative',
                       }}
                     >
-                      {!gtext.length ? 'Cancel' : 'Add'}
-                    </button>
-                    <TextArea
-                      placeholder="Type Safe Address..."
-                      className={styles.textarea}
-                      value={gtext}
-                      onChange={setGText}
-                    />
-                  </div>
-                </ul>
-              )}
-              {!snapshot ? (
-                <ConnectList.Item
-                  title="SnapShot"
-                  icon={<Snapshot />}
-                  onClick={() => {
-                    mixpanel.track('connect_snapshot', {
-                      step: 'connect_apps',
-                      member_id: getMemberId(),
-                      type_of_member: localStorage.account_type,
-                      timestamp: new Date().toUTCString(),
-                    });
-                  }}
-                  disabled={!disabled}
-                />
-              ) : (
-                <ul className={styles.row}>
-                  <div
-                    style={{
-                      width: '100%',
-                      position: 'relative',
+                      <button
+                        style={{
+                          position: 'absolute',
+                          top: '28px',
+                          right: '3px',
+                          color: 'wheat',
+                          width: '60px',
+                        }}
+                        onClick={() => {
+                          gtext.length ? handleNextAdmin('gnosis') : setGnosis(false);
+                        }}
+                      >
+                        {!gtext.length ? 'Cancel' : 'Add'}
+                      </button>
+                      <TextArea
+                        placeholder="Type Safe Address..."
+                        className={styles.textarea}
+                        value={gtext}
+                        onChange={setGText}
+                      />
+                    </div>
+                  </ul>
+                )}
+                {!snapshot ? (
+                  <ConnectList.Item
+                    title="SnapShot"
+                    icon={<Snapshot />}
+                    onClick={() => {
+                      mixpanel.track('connect_snapshot', {
+                        step: 'connect_apps',
+                        member_id: getMemberId(),
+                        type_of_member: localStorage.account_type,
+                        timestamp: new Date().toUTCString(),
+                      });
                     }}
-                  >
-                    <button
+                    disabled={!disabled}
+                  />
+                ) : (
+                  <ul className={styles.row}>
+                    <div
                       style={{
-                        position: 'absolute',
-                        top: '28px',
-                        right: '3px',
-                        color: 'wheat',
-                        width: '60px',
-                      }}
-                      onClick={() => {
-                        handleNextAdmin('snapshot');
+                        width: '100%',
+                        position: 'relative',
                       }}
                     >
-                      {!text.length ? 'Cancel' : 'Add'}
-                    </button>
-                    <TextArea
-                      placeholder="Type text..."
-                      className={styles.textarea}
-                      value={text}
-                      onChange={setText}
-                    />
-                  </div>
-                </ul>
-              )}
-            </>
-          )}
-        </>
+                      <button
+                        style={{
+                          position: 'absolute',
+                          top: '28px',
+                          right: '3px',
+                          color: 'wheat',
+                          width: '60px',
+                        }}
+                        onClick={() => {
+                          handleNextAdmin('snapshot');
+                        }}
+                      >
+                        {!text.length ? 'Cancel' : 'Add'}
+                      </button>
+                      <TextArea
+                        placeholder="Type text..."
+                        className={styles.textarea}
+                        value={text}
+                        onChange={setText}
+                      />
+                    </div>
+                  </ul>
+                )}
+              </>
+            )}
+          </>
+        )}
       </ConnectList>
       {((id !== 'admin' && !!discordId) || (id !== 'admin' && next)) && (
         <div className="modal-controls connect-apps__controls">
@@ -393,16 +497,73 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
           />
         </div>
       )}
-      {((id === 'admin' && !!discordId && !!daoId) || (id === 'admin' && next)) && (
+      {id === 'admin' &&
+        !!discordId &&
+        !!daoId &&
+        !selectedDiscordInfo.isOnboarded &&
+        !selectedDiscordInfo.dao_id && (
+          <div className="modal-controls connect-apps__controls">
+            <ControlButton
+              title="Next"
+              onClick={() => {
+                mixpanel.track('start_as', {
+                  user_type: id,
+                });
+                mixpanel.time_event('connected_apps_admin');
+                onNextModal?.();
+              }}
+            />
+          </div>
+        )}
+      {id === 'admin' && selectedDiscordInfo.isOnboarded && (
         <div className="modal-controls connect-apps__controls">
           <ControlButton
             title="Next"
             onClick={() => {
-              mixpanel.track('start_as', {
-                user_type: id,
-              });
-              mixpanel.time_event('connected_apps_admin');
-              onNextModal?.();
+              const storageVal = sessionStorage.getItem('memberInfo');
+              const member = JSON.parse(storageVal!);
+              const payload = {
+                member: {
+                  member_id: getMemberId(),
+                  username: member.discord.username || '',
+                  did: member.did!,
+                  open_for_opportunity: true,
+                  captain: false,
+                  profile_picture: member?.profile_picture,
+                  name: member?.discord?.username || '',
+                  email: member?.discord?.email || '',
+                  about: '',
+                  skills: [],
+                },
+                socials: [],
+                onBoarding: {
+                  member_id: getMemberId(),
+                  admin: true,
+                  contributor: false,
+                  type_of_work: [],
+                },
+              } as unknown as onboardingUpdateRequest;
+              onboardingUpdate(payload)
+                .unwrap()
+                .then(() => {
+                  mixpanel.track('connected_apps_admin', {
+                    member_id: getMemberId(),
+                    dao_id: localStorage.getItem('daoId') || '',
+                    apps: sessionStorage.getItem('apps') || '',
+                  });
+                  mixpanel.track('signup', {
+                    member_id: getMemberId(),
+                    dao_id: localStorage.getItem('daoId') || '',
+                    account_type: 'admin',
+                  });
+                  sessionStorage.removeItem('new');
+                  sessionStorage.removeItem('apps');
+                  navigate(`/${selectedDiscordInfo.dao_id}/dashboard/1`);
+                })
+                .catch((err) => {
+                  console.log(err);
+                  toast('Failure', 5000, 'Something went wrong', '');
+                });
             }}
           />
         </div>
