@@ -33,22 +33,32 @@
   color: $clr-lavender;
 }
 .userId {
-  margin-top: 45px;
+  // margin-top: 45px;
+  margin-top: 15px;
   font: $fontMedium;
-  color: $clr-white;
+  // color: $clr-white;
+  color: $clr-lavender;
 }
 .data {
   margin-top: 53px;
   display: flex;
   align-items: flex-end;
+
+  // New
+  margin-top: 30px;
 }
 .dataLeft {
 
 }
 .dataRight {
-  margin-left: auto;
+  // margin-left: auto;
   padding-left: 10px;
-  text-align: right;
+  // text-align: right;
+
+  // New
+  padding-left: 0;
+  text-align: center;
+  flex-grow: 1;
 }
 .dataTask {
   font: 700 24px/1.46 $lato;
@@ -89,6 +99,9 @@
 .info {
   margin-top: 72px;
   max-width: 178px;
+
+  // New
+  margin: 35px auto 0;
 }
 .infoItem {
   display: flex;
@@ -110,6 +123,15 @@
   &[data-lavender] [data-stroke] {
     stroke: $clr-lavender;
   }
+}
+.infoItemRole {
+  justify-content: center;
+  // flex-direction: column;
+  // align-items: center;
+  // .infoValue {
+  //   margin-left: 0;
+  //   margin-top: 8px;
+  // }
 }
 .infoValue {
   margin-left: 8px;

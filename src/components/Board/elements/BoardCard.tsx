@@ -16,9 +16,16 @@ interface BoardCardProps {
   index: number;
   className?: string;
   onClick: (id: string) => void;
+  editPopup: () => void;
 }
 
-const BoardCard: React.FC<BoardCardProps> = ({ item, index, className, onClick }) => {
+const BoardCard: React.FC<BoardCardProps> = ({
+  item,
+  index,
+  className,
+  onClick,
+  editPopup,
+}) => {
   const { title, assignees: contributors, files: attachments, comments } = item;
 
   const getDraggableStyle = (
@@ -45,7 +52,13 @@ const BoardCard: React.FC<BoardCardProps> = ({ item, index, className, onClick }
         >
           <div className={styles.head}>
             <h5 className={styles.headName}>{cutText(title, 20)}</h5>
-            <button className={styles.headSettings}>
+            <button
+              className={styles.headSettings}
+              onClick={(e) => {
+                e.stopPropagation();
+                editPopup();
+              }}
+            >
               <PenIcon />
             </button>
           </div>

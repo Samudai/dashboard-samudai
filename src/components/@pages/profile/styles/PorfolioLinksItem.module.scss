@@ -7,20 +7,34 @@
     margin-top: 27px;
   }
 
-  &:nth-child(1) .icon {
+  &[data-social='twitter'] .icon {
     background: #55acee;
   }
 
-  &:nth-child(2) .icon {
+  &[data-social='behance'] .icon {
     background: #1769ff;
   }
 
-  &:nth-child(3) .icon {
+  &[data-social='dribbble'] .icon {
     background: #f26798;
   }
 
-  &:nth-child(4) .icon {
+  &[data-social='mirror'] .icon {
     background: #007aff;
+  }
+
+  &[data-social='fiverr'] .icon {
+    background: #1cb96f;
+  }
+
+  &[data-social='linkedin'] .icon {
+    background: #007bb5;
+  }
+
+  &[data-social='github'] .icon {
+    svg {
+      max-width: 100%;
+    }
   }
 
   &.pd {

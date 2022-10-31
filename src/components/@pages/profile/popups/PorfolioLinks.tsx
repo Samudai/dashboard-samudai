@@ -1,7 +1,5 @@
 import * as Socials from 'UI/SVG/socials';
 import clsx from 'clsx';
-import Input from 'ui/@form/Input/Input';
-import { FormDataLinkFilledType, FormDataLinksType } from './EditProfile';
 import PorfolioLinksItem from './PorfolioLinksItem';
 import styles from '../styles/PorfolioLinks.module.scss';
 
@@ -12,10 +10,30 @@ interface PorfolioLinksProps {
   onChange: (name: keyof FormDataLinksType) => (value: string) => void;
 }
 
+export type FormDataLinkFilledType = {
+  [T in keyof FormDataLinksType]?: boolean;
+};
+
+export interface FormDataLinksType {
+  twitter: string;
+  behance: string;
+  dribbble: string;
+  mirror: string;
+  fiverr?: string;
+  linkedIn?: string;
+  github?: string;
+}
+
 type OrderType = {
   name: keyof FormDataLinksType;
   icon: JSX.Element;
 };
+type OrderType2 = Record<
+  keyof FormDataLinksType,
+  {
+    icon: JSX.Element;
+  }
+>;
 
 const order: OrderType[] = [
   {
@@ -34,7 +52,43 @@ const order: OrderType[] = [
     name: 'mirror',
     icon: <Socials.Mirror />,
   },
+  {
+    name: 'fiverr',
+    icon: <Socials.Fiverr />,
+  },
+  {
+    name: 'linkedIn',
+    icon: <Socials.LinkedIn />,
+  },
+  {
+    name: 'github',
+    icon: <Socials.Github2 />,
+  },
 ];
+
+const order2: OrderType2 = {
+  behance: {
+    icon: <Socials.Behance />,
+  },
+  twitter: {
+    icon: <Socials.Twitter />,
+  },
+  dribbble: {
+    icon: <Socials.Dribbble />,
+  },
+  fiverr: {
+    icon: <Socials.Fiverr />,
+  },
+  github: {
+    icon: <Socials.Github2 />,
+  },
+  linkedIn: {
+    icon: <Socials.LinkedIn />,
+  },
+  mirror: {
+    icon: <Socials.Mirror />,
+  },
+};
 
 const PorfolioLinks: React.FC<PorfolioLinksProps> = ({
   className,
@@ -45,16 +99,21 @@ const PorfolioLinks: React.FC<PorfolioLinksProps> = ({
   return (
     <div className={clsx(styles.root, className)}>
       <ul className={styles.list}>
-        {order.map((item) => (
-          <PorfolioLinksItem
-            icon={item.icon}
-            value={links[item.name]}
-            onChange={onChange(item.name)}
-            initialValue={filledLinks?.[item.name]}
-            placeholder={item.name}
-            key={item.name}
-          />
-        ))}
+        {Object.entries(links).map(([name, value]) => {
+          let fieldName = name as keyof FormDataLinksType;
+
+          return (
+            <PorfolioLinksItem
+              icon={order2[fieldName].icon}
+              value={value}
+              name={fieldName.toLowerCase()}
+              onChange={onChange(fieldName)}
+              initialValue={filledLinks?.[fieldName]}
+              placeholder={name}
+              key={name}
+            />
+          );
+        })}
       </ul>
     </div>
   );

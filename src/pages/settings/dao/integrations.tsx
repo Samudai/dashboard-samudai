@@ -2,7 +2,12 @@ import { useEffect, useState } from 'react';
 import React from 'react';
 import { useParams } from 'react-router-dom';
 import SettingsLayout from 'root/layouts/settings/settings.layout';
-import { selectActiveDao, selectGcal, selectNotion } from 'store/features/common/slice';
+import {
+  selectActiveDao,
+  selectGcal,
+  selectNotion,
+  selectTwitterData,
+} from 'store/features/common/slice';
 import { useLazyGetConnectedQuery } from 'store/services/Settings/settings';
 import { useTypedSelector } from 'hooks/useStore';
 import GcalIntegration from 'components/@pages/settings/GcalIntegration';
@@ -74,6 +79,7 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
   const [notionConnected, setNotionConnected] = useState(false);
   const [getConnections, { isLoading }] = useLazyGetConnectedQuery();
   const gcalConnected = useTypedSelector(selectGcal);
+  const twitterData = useTypedSelector(selectTwitterData);
 
   useEffect(() => {
     getConnections(daoid!)
@@ -199,8 +205,8 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
             name="Twitter"
             icon="/img/socials/twitter.svg"
             contentModal={<ConnectTwitter />}
-            isConnected={list.twitter.connected}
-            value={list.twitter.value}
+            isConnected={list.twitter.connected || twitterData.connected}
+            value={list.twitter.value || twitterData.value}
           />
         </ul>
       )}

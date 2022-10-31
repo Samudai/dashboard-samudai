@@ -1,5 +1,5 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import dayjs from 'dayjs';
 import { changeProjectid } from 'store/features/common/slice';
@@ -12,6 +12,7 @@ import { IProject } from 'utils/types/Project';
 const ProjectsItem: React.FC<{ project: ProjectResponse }> = ({ project }) => {
   // const { progress } = ProjectHelper.getStatistics(project);
   const dispatch = useTypedDispatch();
+  const { daoid } = useParams();
   const navigate = useNavigate();
   const progress =
     project?.task_count === 0
@@ -25,7 +26,7 @@ const ProjectsItem: React.FC<{ project: ProjectResponse }> = ({ project }) => {
   const handleClick = () => {
     dispatch(changeProjectid({ projectid: project.project_id! }));
     setTimeout(() => {
-      navigate(`/projects/${project.project_id}/board`);
+      navigate(`/${daoid}/projects/${project.project_id}/board`);
     }, 100);
   };
 

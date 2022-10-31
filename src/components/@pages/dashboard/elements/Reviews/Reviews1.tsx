@@ -54,6 +54,9 @@ const Reviews1: React.FC<ReviewsProps> = ({ className }) => {
           totalRatings += Number(item.rating);
         });
         setTotalRatings(totalRatings);
+      })
+      .catch(() => {
+        setLoading(false);
       });
   };
 

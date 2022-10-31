@@ -6,18 +6,23 @@ import { Siwe } from '@samudai_xyz/web3-sdk';
 import axios from 'axios';
 import { ethers } from 'ethers';
 import Web3Modal from 'web3modal';
-import { changeAccount, changeJwt, changeProvider, changeUrl, changeWeb3ModalProvider } from 'store/features/common/slice';
+import {
+  changeAccount,
+  changeJwt,
+  changeProvider,
+  changeUrl,
+  changeWeb3ModalProvider,
+} from 'store/features/common/slice';
 import { useLoginMutation } from 'store/services/Login/login';
 import { useTypedDispatch } from 'hooks/useStore';
 import { SignUpModals, SignUpState } from 'pages/sign-up/types';
 import { ceramicInit } from 'utils/ceramic/ceramic';
-import mixpanel from "utils/mixpanel/mixpanelInit";
+import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import { ConnectList, ControlButton, ModalTitle } from '../elements';
 import { ConnectWalletProps } from '../types';
 import './ConnectWallet.scss';
-
 
 const ConnectWallet: React.FC<ConnectWalletProps> = ({
   onNextModal,
@@ -72,8 +77,8 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({
             .then((res) => {
               if (!res?.data?.isOnboarded) {
                 sessionStorage.setItem('new', JSON.stringify(res?.data?.member));
-                localStorage.removeItem('google calendar')
-                localStorage.removeItem('discord bot')
+                localStorage.removeItem('google calendar');
+                localStorage.removeItem('discord bot');
                 localStorage.removeItem('discordId');
                 localStorage.removeItem('discord');
                 localStorage.removeItem('github');
@@ -83,6 +88,7 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({
                 );
                 dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
                 localStorage.setItem('jwt', `${res?.data?.jwt}`);
+                localStorage.setItem('daoId', `${res?.data?.discord_bot}`);
                 console.log('member does not exist', res?.data?.member?.member_id);
                 if (res?.data?.goTo?.step === 2) {
                   localStorage.setItem(

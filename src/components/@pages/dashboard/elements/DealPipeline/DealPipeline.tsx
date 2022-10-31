@@ -71,12 +71,7 @@ const DealPipeline: React.FC<DealPipelineProps> = (props) => {
           const res = await getResponses(daoid).unwrap();
           setTempData(res?.data?.response || []);
         } catch (err: any) {
-          toast(
-            'Failure',
-            5000,
-            'Something went wrong while fetching form responses',
-            err?.data?.message
-          )();
+          console.error(err);
         }
       }
     };
@@ -86,14 +81,26 @@ const DealPipeline: React.FC<DealPipelineProps> = (props) => {
     <Block className={styles.root}>
       <Block.Header className={styles.marginRight20}>
         <Block.Title>Deal Pipeline</Block.Title>
-        {access && (
-          <Button color="orange" className={styles.applyBtn} onClick={editFormClick}>
-            <div className={styles.markIcon}>
-              <MarkIcon />
-            </div>
-            <span>Edit Form</span>
-          </Button>
-        )}
+
+        <div style={{ display: 'flex' }}>
+          <div style={{ marginRight: '10px' }}>
+            <Button color="green" className={styles.applyBtn} onClick={() => {}}>
+              <div className={styles.markIcon}>
+                <MarkIcon />
+              </div>
+              <span>Apply</span>
+            </Button>
+          </div>
+
+          {access && (
+            <Button color="orange" className={styles.applyBtn} onClick={editFormClick}>
+              <div className={styles.markIcon}>
+                <MarkIcon />
+              </div>
+              <span>Edit Form</span>
+            </Button>
+          )}
+        </div>
       </Block.Header>
       <Block.Scrollable>
         <ul className={styles.list}>

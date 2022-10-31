@@ -1,14 +1,21 @@
 import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import clsx from 'clsx';
-import styles from '../styles/ProjectList.module.scss';
 import ProjectCard from './ProjectCard';
+import styles from '../styles/ProjectList.module.scss';
 
 interface ProjectListProps {
   projects?: ProjectResponse[];
   className?: string;
+  sameMember?: boolean;
+  contributor?: boolean;
 }
 
-const ProjectList: React.FC<ProjectListProps> = ({ projects, className }) => {
+const ProjectList: React.FC<ProjectListProps> = ({
+  projects,
+  className,
+  sameMember,
+  contributor,
+}) => {
   return (
     <div className={clsx(styles.root, className)}>
       <ul className={clsx('orange-scrollbar', styles.list)} data-role="list">

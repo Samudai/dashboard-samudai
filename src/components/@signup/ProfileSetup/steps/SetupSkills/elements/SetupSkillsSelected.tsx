@@ -4,6 +4,7 @@ import { SkillHelper } from 'utils/helpers/SkillHelper';
 interface SetupSkillsSelectedType {
   skills: string[];
   onRemoveSkill: (name: string) => void;
+  hideCross?: boolean;
 }
 const SetupSkillsSelected: React.FC<SetupSkillsSelectedType> = ({
   skills,
@@ -18,6 +19,7 @@ const SetupSkillsSelected: React.FC<SetupSkillsSelectedType> = ({
             className="setup-skills__skills-item"
             onClick={() => onRemoveSkill(skill)}
             key={skill}
+            hideCross
           />
         ))}
       </ul>

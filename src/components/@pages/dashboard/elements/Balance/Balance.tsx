@@ -81,7 +81,7 @@ const Balance: React.FC = (props = {}) => {
             <button
               className={styles.reviewsPreviewBtn}
               onClick={() => {
-                navigate('/payments');
+                navigate(`/${daoid}/payments`);
               }}
             >
               <span>Add a wallet</span>

@@ -101,6 +101,7 @@ const About: React.FC = () => {
       <Block className="about-dao">
         <Block.Header>
           <Block.Title>About DAO</Block.Title>
+          {access && <Block.Link onClick={aboutPopup.open} />}
         </Block.Header>
         {value ? (
           <Block.Scrollable>
@@ -154,6 +155,7 @@ const About: React.FC = () => {
             daoData={daoData!}
             setValue={setValue}
             onCloseModal={aboutPopup.close}
+            value={value}
           />
         </Popup>
       </PopupBox>

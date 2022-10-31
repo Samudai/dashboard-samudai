@@ -47,6 +47,10 @@ export interface CommonSliceState {
   eventPopUp: boolean;
   reviewsData: WebNotification[];
   paymentsData: WebNotification[];
+  twitterdata: {
+    connected: boolean;
+    value: string;
+  };
 }
 
 export const initialState: CommonSliceState = {
@@ -78,7 +82,7 @@ export const initialState: CommonSliceState = {
       total: 0,
     },
   },
-  token_gating: true,
+  token_gating: false,
   token_val: '',
   userName: '',
   showSettings: false,
@@ -91,4 +95,8 @@ export const initialState: CommonSliceState = {
   eventPopUp: false,
   reviewsData: [] as WebNotification[],
   paymentsData: [] as WebNotification[],
+  twitterdata: {
+    connected: false,
+    value: '',
+  },
 };

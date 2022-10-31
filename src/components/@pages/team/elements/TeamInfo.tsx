@@ -1,21 +1,17 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { Member, TeamMemberResponse } from '@samudai_xyz/gateway-consumer-types';
+import { TeamMemberResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { Navigation, Pagination } from 'swiper';
 import { Swiper, SwiperProps, SwiperSlide } from 'swiper/react';
-import { mockup_projectFiles } from 'root/mockup/files';
 import { mockup_projects } from 'root/mockup/projects';
 import { useLazyGetDaoMemberInfoQuery } from 'store/services/Dao/dao';
 import { returnData } from 'components/@pages/dashboard/popups/Activity/logs/LogMerge';
 import styles1 from 'components/UserProfile/styles/UserStat.module.scss';
 import ProjectActive from 'components/project/elements/ProjectActive';
 import NavButton from 'ui/@buttons/NavButton/NavButton';
-import InformationIcon from 'ui/SVG/InformationIcon';
 import ChartIcons from 'ui/SVG/chart';
 import SkillList from 'ui/SkillList/SkillList';
-import { tryRandomInt } from 'utils/random';
-import { IUser } from 'utils/types/User';
 import TeamChart from './TeamChart';
 import TeamFiles from './TeamFiles';
 import TeamUpdate from './TeamUpdate';
@@ -153,7 +149,11 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
       {/* Skills */}
       <li className={styles.skills}>
         <h3 className={styles.title}>Skills</h3>
-        <SkillList className={styles.skillsList} skills={selectedMember?.skills} />
+        {selectedMember.skills && selectedMember.skills.length > 0 ? (
+          <SkillList className={styles.skillsList} skills={selectedMember?.skills} />
+        ) : (
+          <p className={styles.noInfo}>No skills.</p>
+        )}
         {/* <SkillList className={styles.skillsList} skills={[] || user.skills} /> */}
       </li>
       {/* Bounty */}
@@ -165,52 +165,21 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
       {/* Updates */}
       <li className={styles.updates}>
         <h3 className={styles.title}>Latest Update</h3>
-        <ul className={styles.updatesList}>
-          {/* 
-            I don’t know what specific integration will be, 
-            according to the idea, here you need to check 
-            the type of update in the array and display the 
-            desired title + content.
-          */}
-          {/* >>> First Item */}
-          <TeamUpdate>
-            {selectedMember?.last_activity?.map((item: any) => {
+        {selectedMember &&
+        selectedMember.last_activity &&
+        selectedMember.last_activity.length > 0 ? (
+          <ul className={styles.updatesList}>
+            {selectedMember?.last_activity?.map((item: any, id: number) => {
               return (
-                <TeamUpdate.Content>
+                <TeamUpdate key={id}>
                   {returnData(item, selectedMember?.member?.name!)}
-                </TeamUpdate.Content>
+                </TeamUpdate>
               );
             })}
-            {/* <TeamUpdate.Title>
-              <span data-name>Davea Balter</span> uploaded 1 files in{' '}
-              <span data-project>Fitness app Project</span>
-            </TeamUpdate.Title>
-            <TeamUpdate.Date date="2022-09-21T19:53:58.916Z" /> */}
-            {/* <TeamUpdate.Content>
-              <TeamFiles files={mockup_projectFiles.slice(0, 1)} />
-            </TeamUpdate.Content> */}
-          </TeamUpdate>
-          {/* >>> Second Item */}
-          {/* <TeamUpdate>
-            <TeamUpdate.Title>
-              <span data-name>Davea Balter</span> <span data-action>mark as</span>{' '}
-              <span data-status="done">Done</span>{' '}
-              <span data-action>Animationd in Fitness app Project</span>
-            </TeamUpdate.Title>
-            <TeamUpdate.Date date="2022-09-21T16:10:58.916Z" />
-          </TeamUpdate> */}
-          {/* >>> Third Item */}
-          {/* <TeamUpdate>
-            <TeamUpdate.Title>
-              <span data-name>Davea Balter</span> uploaded 3 files in{' '}
-              <span data-project>Sleep app project</span>
-            </TeamUpdate.Title>
-            <TeamUpdate.Date date="2022-08-20T11:53:24.216Z" />
-            <TeamUpdate.Content>
-              <TeamFiles files={mockup_projectFiles.slice(3, 6)} />
-            </TeamUpdate.Content>
-          </TeamUpdate> */}
-        </ul>
+          </ul>
+        ) : (
+          <p className={styles.noInfo}>No actions yet.</p>
+        )}
       </li>
     </ul>
   );

@@ -13,7 +13,9 @@ import {
 } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch } from 'hooks/useStore';
 import EditProfileSkills from 'components/@pages/profile/popups/EditProfileSkills';
-import PorfolioLinks from 'components/@pages/profile/popups/PorfolioLinks';
+import PorfolioLinks, {
+  FormDataLinksType,
+} from 'components/@pages/profile/popups/PorfolioLinks';
 import ProfilePicture from 'components/@pages/profile/popups/ProfilePicture';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
@@ -23,12 +25,6 @@ import { getMemberId } from 'utils/utils';
 import styles from 'styles/pages/settings-profile.module.scss';
 
 interface ProfileProps {}
-export interface FormDataLinksType {
-  twitter: string;
-  behance: string;
-  dribbble: string;
-  mirror: string;
-}
 
 interface FormDataType {
   name: string;
@@ -44,6 +40,9 @@ const getDefaultLinks = () => ({
   behance: '',
   dribbble: '',
   mirror: '',
+  fiverr: '',
+  linkedIn: '',
+  github: '',
 });
 
 const Profile: React.FC<ProfileProps> = (props) => {
@@ -107,8 +106,10 @@ const Profile: React.FC<ProfileProps> = (props) => {
 
   const handleChange = (name: keyof Omit<FormDataType, 'links'>) => {
     return (e: React.ChangeEvent<HTMLInputElement>) => {
-      setFormData({ ...formData, [name]: e.target.value });
       if (name === 'username') {
+        const regex = new RegExp('^(?=[a-z0-9._]{3,18}$)(?!.*[_.]{2})[^_.].*[^_.]$');
+        if (!regex.test(e.target.value.trim().toLowerCase()))
+          return toast('Failure', 5000, 'Please Enter a Valid Username', '')();
         checkUserName(e.target.value.trim().toLowerCase())
           .unwrap()
           .then((res) => {
@@ -118,6 +119,12 @@ const Profile: React.FC<ProfileProps> = (props) => {
             else setIsValid(false);
           });
       }
+      if (name === 'name') {
+        const regex = new RegExp('^(?=.{2,20}$)[a-zA-Z]+(?: [a-zA-Z]+)?$');
+        if (!regex.test(e.target.value.trim().toLowerCase()))
+          return toast('Failure', 5000, 'Please Enter a Valid Name', '')();
+      }
+      setFormData({ ...formData, [name]: e.target.value });
     };
   };
 
@@ -187,8 +194,6 @@ const Profile: React.FC<ProfileProps> = (props) => {
 
       const res = await memberUpdate(payload).unwrap();
       setLoad(true);
-
-      toast('Success', 5000, 'Reload the page to get the updated profile', '')();
     } catch (err: any) {
       setLoad(true);
       toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
