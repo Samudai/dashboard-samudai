@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { selectActiveDao } from 'store/features/common/slice';
 import { useAddTweetMutation } from 'store/services/Dashboard/dashboard';
@@ -17,19 +17,28 @@ interface AddTweetPopupProps {
 
 const AddTweetPopup: React.FC<AddTweetPopupProps> = ({ onClose }) => {
   const [link, setLink, _, clearLink] = useInput('');
+  const [loading, setLoading] = useState(false);
   const [addTweet] = useAddTweetMutation();
   const { daoid } = useParams();
   const activeDAO = useTypedSelector(selectActiveDao);
-  const handleAddTweet = () => {
+  const handleAddTweet = async () => {
     if (link.length === 0) {
       toast('Failure', 5000, 'Input Field cannot be empty', '')();
       return;
     }
+    setLoading(true);
     const id = link.split('/').slice(-1)[0];
-    addTweet({ tweetId: id, linkId: daoid! }).then(() => {
-      clearLink();
-      onClose();
-    });
+    addTweet({ tweetId: id, linkId: daoid! })
+      .unwrap()
+      .then(() => {
+        setLoading(false);
+        clearLink();
+        onClose();
+      })
+      .catch(() => {
+        toast('Failure', 5000, 'Adding featured tweet failed', '')();
+        setLoading(false);
+      });
   };
   return (
     <Popup className={styles.root}>
@@ -40,8 +49,13 @@ const AddTweetPopup: React.FC<AddTweetPopupProps> = ({ onClose }) => {
         value={link}
         onChange={setLink}
       />
-      <Button color="orange" className={styles.addBtn} onClick={handleAddTweet}>
-        <span>Add</span>
+      <Button
+        color="orange"
+        className={styles.addBtn}
+        onClick={handleAddTweet}
+        isLoading={loading}
+      >
+        <span>{!loading ? 'Add' : 'Loading'}</span>
       </Button>
     </Popup>
   );

@@ -197,6 +197,12 @@ const reducers = {
   ) => {
     state.paymentsData = payload.paymentsData;
   },
+  changeTwitterData: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ twitterData: { connected: boolean; value: string } }>
+  ) => {
+    state.twitterdata = payload.twitterData;
+  },
 };
 
 export default reducers;

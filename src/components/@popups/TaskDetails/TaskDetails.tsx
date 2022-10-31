@@ -269,13 +269,15 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
               </Button>
             </div>
             {/* Manager */}
-            <div className={styles.manager}>
-              <UserInfo className={styles.managerInfo} data={project.poc_member} />
-              <button className={styles.managerBtn}>
-                <img src="/img/icons/user-edit.svg" alt="user-edit" />
-                <span>Point of contact</span>
-              </button>
-            </div>
+            {project?.poc_member && (
+              <div className={styles.manager}>
+                <UserInfo className={styles.managerInfo} data={project.poc_member} />
+                <button className={styles.managerBtn}>
+                  <img src="/img/icons/user-edit.svg" alt="user-edit" />
+                  <span>Point of contact</span>
+                </button>
+              </div>
+            )}
             {/* Sub Tasks */}
             <div className={styles.task}>
               <h4 className={styles.subtitle}>Sub Tasks</h4>

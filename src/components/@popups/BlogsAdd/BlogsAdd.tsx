@@ -6,16 +6,15 @@ import PopupTitle from '../components/PopupTitle/PopupTitle';
 import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 import { selectActiveDao } from 'store/features/common/slice';
 import { useAddBlogMutation } from 'store/services/Dashboard/dashboard';
+import store from 'store/store';
 import useInput from 'hooks/useInput';
 import { useTypedSelector } from 'hooks/useStore';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import { updateActivity } from 'utils/activity/updateActivity';
 import { toast } from 'utils/toast';
-import styles from './BlogsAdd.module.scss';
 import { getMemberId } from 'utils/utils';
-import store from 'store/store';
-
+import styles from './BlogsAdd.module.scss';
 
 interface BlogsAddProps {
   onClose: () => void;
@@ -27,6 +26,7 @@ const BlogsAdd: React.FC<BlogsAddProps> = ({ onClose, onClose1, fetchData }) => 
   const [addBlog] = useAddBlogMutation();
   const [link, setLink, _, clearlink] = useInput('');
   const { daoid } = useParams();
+  const [loading, setLoading] = useState(false);
   const activeDAO = useTypedSelector(selectActiveDao);
   const addBlogHandler = () => {
     //form validation
@@ -34,6 +34,7 @@ const BlogsAdd: React.FC<BlogsAddProps> = ({ onClose, onClose1, fetchData }) => 
       toast('Failure', 5000, 'Input Field cannot be empty', '')();
       return;
     }
+    setLoading(true);
     addBlog({
       blog: {
         dao_id: daoid!,
@@ -72,10 +73,12 @@ const BlogsAdd: React.FC<BlogsAddProps> = ({ onClose, onClose1, fetchData }) => 
         onClose1();
         onClose();
         setTimeout(() => {
+          setLoading(false);
           fetchData();
         }, 3000);
       })
       .catch((err) => {
+        setLoading(false);
         console.error(err);
       });
   };
@@ -90,8 +93,13 @@ const BlogsAdd: React.FC<BlogsAddProps> = ({ onClose, onClose1, fetchData }) => 
         value={link}
         onChange={setLink}
       />
-      <Button color="orange" className={styles.addBtn} onClick={addBlogHandler}>
-        <span>Add</span>
+      <Button
+        color="orange"
+        className={styles.addBtn}
+        onClick={addBlogHandler}
+        isLoading={loading}
+      >
+        <span>{!loading ? 'Add' : 'Loading'}</span>
       </Button>
     </Popup>
   );

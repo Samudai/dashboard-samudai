@@ -20,15 +20,23 @@ import styles from './styles/AddAbout.module.scss';
 interface AddAboutProps {
   onCloseModal?: () => void;
   daoData: DAO;
+  value: string;
   setValue: (value: string) => void;
   setConnected?: (state: boolean) => React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-const AddAbout: React.FC<AddAboutProps> = ({ onCloseModal, daoData, setValue }) => {
+const AddAbout: React.FC<AddAboutProps> = ({
+  onCloseModal,
+  daoData,
+  setValue,
+  value,
+}) => {
   const [updateDao] = useUpdateDaoMutation();
   const { daoid } = useParams();
   const activeDao = useTypedSelector(selectActiveDao);
-  const [text, setText, _, clearText] = useInput<HTMLTextAreaElement>('');
+  const [text, setText, _, clearText] = useInput<HTMLTextAreaElement>(
+    !!value ? value : ''
+  );
 
   const handleSubmit = () => {
     if (!text) {

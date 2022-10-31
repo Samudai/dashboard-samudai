@@ -34,6 +34,7 @@ import ViewForm from 'components/@popups/CreateForm/ViewForm';
 import TaskAdd from 'components/@popups/TaskAdd/TaskAdd';
 import TaskAddColumn from 'components/@popups/TaskAdd/TaskAddColumn';
 import TaskDetails from 'components/@popups/TaskDetails/TaskDetails';
+import TaskDetailsEdit from 'components/@popups/TaskDetails/TaskDetailsEdit';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import BoardCard from 'components/Board/elements/BoardCard';
 import PlusIcon from 'ui/SVG/PlusIcon';
@@ -70,7 +71,7 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
   const member_id = getMemberId();
   const account = useTypedSelector(selectAccount);
   const [addPaymentTrigger, { isLoading }] = useAddPaymentsMutation();
-
+  const editPopup = usePopup();
   useEffect(() => {
     if (newTask) {
       taskAddPopUp.open();
@@ -427,13 +428,13 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
               console.log('Done');
               console.log(newItem, 'newItem');
 
-              newItem.payout.forEach(async (payItem: Payout) => {
-                await initiateTransaction(
-                  payItem.provider,
-                  payItem.receiverAddress,
-                  payItem
-                );
-              });
+              // newItem.payout.forEach(async (payItem: Payout) => {
+              //   await initiateTransaction(
+              //     payItem.provider,
+              //     payItem.receiverAddress,
+              //     payItem
+              //   );
+              // });
               updateActivity({
                 dao_id: daoid!,
                 member_id: getMemberId(),
@@ -606,6 +607,7 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
                             onClick={() =>
                               handleClickDetails(item.task_id || item.mongo_object || '')
                             }
+                            editPopup={editPopup.open}
                           />
                         ))}
                         {provided.placeholder}
@@ -646,6 +648,14 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
           columns={tasks}
           repos={project.github_repos || []}
           selectedColumn={selectedColumn!}
+        />
+      </PopupBox>
+      <PopupBox active={editPopup.active} onClose={editPopup.close}>
+        <TaskDetailsEdit
+          onClose={editPopup.close}
+          project={project}
+          task={project?.tasks?.find((task) => task.task_id === detailsId)}
+          status={KanbanHelper.getListItems(project)}
         />
       </PopupBox>
     </React.Fragment>

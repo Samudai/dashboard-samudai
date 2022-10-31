@@ -81,14 +81,26 @@ const DealPipeline: React.FC<DealPipelineProps> = (props) => {
     <Block className={styles.root}>
       <Block.Header className={styles.marginRight20}>
         <Block.Title>Deal Pipeline</Block.Title>
-        {access && (
-          <Button color="orange" className={styles.applyBtn} onClick={editFormClick}>
-            <div className={styles.markIcon}>
-              <MarkIcon />
-            </div>
-            <span>Edit Form</span>
-          </Button>
-        )}
+
+        <div style={{ display: 'flex' }}>
+          <div style={{ marginRight: '10px' }}>
+            <Button color="green" className={styles.applyBtn} onClick={() => {}}>
+              <div className={styles.markIcon}>
+                <MarkIcon />
+              </div>
+              <span>Apply</span>
+            </Button>
+          </div>
+
+          {access && (
+            <Button color="orange" className={styles.applyBtn} onClick={editFormClick}>
+              <div className={styles.markIcon}>
+                <MarkIcon />
+              </div>
+              <span>Edit Form</span>
+            </Button>
+          )}
+        </div>
       </Block.Header>
       <Block.Scrollable>
         <ul className={styles.list}>

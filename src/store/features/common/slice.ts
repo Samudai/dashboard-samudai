@@ -52,6 +52,7 @@ export const selectGnosis = (state: RootState) => state.commonReducer.gnosis;
 export const selectEventPopUp = (state: RootState) => state.commonReducer.eventPopUp;
 export const selectReviewsData = (state: RootState) => state.commonReducer.reviewsData;
 export const selectPaymentsData = (state: RootState) => state.commonReducer.paymentsData;
+export const selectTwitterData = (state: RootState) => state.commonReducer.twitterdata;
 export const {
   changeActiveDao,
   changeActiveDaoName,
@@ -84,6 +85,7 @@ export const {
   setEventPopUp,
   changeReviewsData,
   changePaymentsData,
+  changeTwitterData,
 } = commonSlice.actions;
 
 export default commonSlice.reducer;

@@ -26,6 +26,21 @@ data = {
 const Tooltip: React.FC<TooltipProps> = ({ position, data, active }) => {
   const ref = useRef<HTMLDivElement>(null);
   // console.log('calendar data', data);
+  const convertDate = (date: string): number => {
+    return Number(
+      date
+        .split('')
+        .filter((val, idx) => idx !== 2)
+        .join('')
+    );
+  };
+  const sortData = (data: any) => {
+    const sortedData = data.sort((a: any, b: any) => {
+      return convertDate(a.time) - convertDate(b.time);
+    });
+    console.log('calendar sortedData', sortedData);
+    return sortedData;
+  };
   useEffect(() => {
     const element = ref.current;
 
@@ -57,8 +72,8 @@ const Tooltip: React.FC<TooltipProps> = ({ position, data, active }) => {
           <h3 className={styles.title}>{data.title}</h3>
           <ul className={styles.info}>
             <li className={styles.infoItem}>
-              {data.length &&
-                data.map((item: any) => (
+              {data.length > 0 &&
+                sortData(data).map((item: any) => (
                   <>
                     <div
                       style={{
