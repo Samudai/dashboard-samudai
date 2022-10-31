@@ -179,8 +179,8 @@ const ConnectWalletComp: React.FC = () => {
       navigate(window.location.pathname);
     } else {
       connectWallet();
-      const { member_id } = JSON.parse(localStorage.getItem('signUp')!);
-      if (member_id) connectSocket(member_id);
+      const member_id = getMemberId();
+      if (!!member_id) connectSocket(member_id);
     }
 
     // if (member_id) store.dispatch({ type: 'socket/connect' });
