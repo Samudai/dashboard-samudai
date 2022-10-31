@@ -125,6 +125,8 @@ const TaskAdd: React.FC<TaskAddProps> = ({
     {
       provider: Provider;
       value: string;
+      symbol: string;
+      name: string;
       token: string;
       tokenAddress: string;
     }[]
@@ -141,17 +143,30 @@ const TaskAdd: React.FC<TaskAddProps> = ({
   };
   const handleAddProvider = () => {
     if (!activeProvider.name) return;
-    if (Number(bounty) > Number(balance)) return;
+    // if (Number(bounty) > Number(balance)) {
+    //   toast('Failure', 5000, 'Insufficient Balance', 'Bounty amount is more than the safe balance')()
+    //   return;}
     setProviderList([
       ...providerList,
       {
         provider: activeProvider,
         value: bounty,
+        symbol: currency?.symbol || '',
+        name: currency?.currency || '',
         token: tokenType,
-        tokenAddress: tokenAddress,
+        tokenAddress: currency.token_address,
       },
+
+      //   provider: Provider;
+      // value: string;
+      // receiverAddress: string;
+      // payout_amount: number;
+      // payout_currency: string;
+      // safe_address: string;
+      // token_address?: string;
     ]);
-    setActiveProvider({} as Provider);
+    console.log(activeProvider);
+    // setActiveProvider({} as Provider);
     clearBounty();
     setBalance('');
     setTokenType('');
@@ -211,6 +226,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
             res.forEach((item: GnosisTypes.SafeBalanceUsdResponse, id: number) => {
               currencyVal.push({
                 currency: !!item.token ? item.token.name : 'ETH',
+                symbol: !!item.token ? item.token.symbol : 'ETH',
                 balance: item.balance,
                 token_address: item.tokenAddress,
                 value: !!item.token ? item.token.name : 'ETH',
@@ -239,6 +255,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
                 res.data?.balances.forEach((item: GnosisTypes.SafeBalanceUsdResponse) => {
                   currencyVal.push({
                     currency: !!item.token ? item.token.name : 'ETH',
+                    symbol: !!item.token ? item.token.symbol : 'ETH',
                     balance: item.balance,
                     token_address: item.tokenAddress,
                     value: !!item.token ? item.token.name : 'ETH',
@@ -274,12 +291,16 @@ const TaskAdd: React.FC<TaskAddProps> = ({
     const member_id = parsedData.member_id;
     const payout = providerList.map((item) => {
       return {
+        provider: item.provider,
         payout_amount: Number(item.value),
-        payout_currency: currency.currency || 'ETH',
+        receiverAddress: '0x8aFDb350650E659c3d8cB892afBB989b785a172d',
+        payout_currency: item.name || 'ETH',
+        payout_symbol: item.symbol || 'ETH',
         safe_address: item.provider.address,
-        token_address: !!item.tokenAddress ? item.tokenAddress : undefined,
+        token_address: item.tokenAddress ? item.tokenAddress : undefined,
       };
     });
+    // console.log(payout);
     const date = deadline?.isBefore(dayjs()) ? undefined : deadline?.toISOString();
     const payload = {
       task: {
@@ -296,6 +317,8 @@ const TaskAdd: React.FC<TaskAddProps> = ({
         github_issue: selectedPr[0],
       },
     };
+    console.log(payload);
+    // return;
     try {
       await createTask(payload)
         .unwrap()
@@ -360,6 +383,10 @@ const TaskAdd: React.FC<TaskAddProps> = ({
     setCol(item);
     console.log(col);
   };
+
+  useEffect(() => {
+    console.log(currency);
+  }, [currency]);
 
   const filteredOptions = () => {
     if (providerList.length === 0) return providerData?.data?.data;
@@ -532,10 +559,10 @@ const TaskAdd: React.FC<TaskAddProps> = ({
                 styles={selectStyles}
                 options={(currencyList || [])
                   .filter((val) => val.token_address !== currency.token_address)
-                  .map((cur) => ({ ...cur, value: cur.currency }))}
+                  .map((cur) => ({ ...cur, value: cur.symbol }))}
                 onChange={(cur) => setCurrency(cur)}
-                formatOptionLabel={({ currency }) => (
-                  <p className={styles.selectValue}>{currency}</p>
+                formatOptionLabel={({ symbol }) => (
+                  <p className={styles.selectValue}>{symbol}</p>
                 )}
               />
             </li>
@@ -545,7 +572,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
             color="orange"
             onClick={handleAddProvider}
           >
-            <span>Add Provider</span>
+            <span>Confirm Bounty</span>
           </Button>
         </React.Fragment>
       )}
