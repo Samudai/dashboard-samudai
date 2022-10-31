@@ -181,6 +181,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
             return;
           });
       } else {
+        setLoading(true);
         onboardingUpdate(payload)
           .unwrap()
           .then((res) => {
@@ -208,6 +209,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
             navigate(`/${getMemberId()}/profile`);
           })
           .catch((err) => {
+            setLoading(false);
             toast('Failure', 5000, 'Please Try Again', '')();
             console.log(err);
             return;
