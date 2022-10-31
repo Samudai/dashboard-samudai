@@ -158,7 +158,7 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({
       <ModalTitle icon="/img/icons/wallet.png" title="Connect Wallet" />
       {/* <h4 className="connect-wallet__subtitle">Sign in with:</h4> */}
       <ConnectList className="connect-wallet__connects">
-        <ConnectList.Item
+        <ConnectList.Wallet
           className="connect-wallet__connects-item"
           icon="/img/tokens/eth.svg"
           title="Ethereum"

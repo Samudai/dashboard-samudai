@@ -1,5 +1,6 @@
 import clsx from 'clsx';
 import Item from './ConnectListItem';
+import Wallet from './ConnectListWallet';
 import './ConnectList.scss';
 
 interface ConnectListProps {
@@ -17,4 +18,5 @@ const ConnectList: React.FC<ConnectListProps> = ({ className, children }) => {
 
 export default Object.assign(ConnectList, {
   Item,
+  Wallet,
 });

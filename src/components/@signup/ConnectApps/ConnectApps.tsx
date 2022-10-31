@@ -65,7 +65,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
           setDaoId(res.data);
           localStorage.setItem('daoId', res.data);
           await connectApps({
-            memberId: getMemberId(),
+            linkId: getMemberId(),
             stepId: 'INTEGRATIONS',
             value: {
               'discord bot': res.data,
@@ -95,7 +95,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
           })
           .then(async () =>
             connectApps({
-              memberId: getMemberId(),
+              linkId: getMemberId(),
               stepId: 'INTEGRATIONS',
               value: {
                 snapshot: text.trim(),
@@ -116,7 +116,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
       const res = await gnosis.verifySafe(gtext.trim());
       if (res) {
         await connectApps({
-          memberId: getMemberId(),
+          linkId: getMemberId(),
           stepId: 'INTEGRATIONS',
           value: {
             gnosis: gtext.trim(),
@@ -161,7 +161,6 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
         if (obj?.['discord bot']) {
           setBotsConnected(true);
           setNext(true);
-          localStorage.setItem('daoId', obj['discord bot']);
         }
       }
     }

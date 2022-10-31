@@ -114,7 +114,7 @@ export interface departmentRequest {
 }
 
 export interface typeOfMemberReq {
-  memberId: string;
+  linkId: string;
   stepId: 'type_of_member';
   value: {
     user: 'admin' | 'contributor';
@@ -122,7 +122,7 @@ export interface typeOfMemberReq {
 }
 
 export interface AppsSendReq {
-  memberId: string;
+  linkId: string;
   stepId: 'INTEGRATIONS';
   value: any;
 }

@@ -39,7 +39,7 @@ export const loginApi = createApi({
     }),
     typeOfMember: builder.mutation<any, typeOfMemberReq>({
       query: (body) => ({
-        url: `/api/onboarding/member/add`,
+        url: `/api/onboarding/add`,
         method: 'POST',
         body,
       }),
@@ -67,7 +67,7 @@ export const loginApi = createApi({
     }),
     connectAppsSend: builder.mutation<any, AppsSendReq>({
       query: (body) => ({
-        url: `/api/onboarding/member/add`,
+        url: `/api/onboarding/add`,
         method: 'POST',
         body,
       }),
