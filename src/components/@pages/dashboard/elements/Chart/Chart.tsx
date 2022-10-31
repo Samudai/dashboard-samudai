@@ -27,7 +27,7 @@ import ChartTooltip from './ChartTooltip';
 import { ChartPeriodType, ChartTabType } from './types';
 import './styles/Chart.scss';
 
-ChartJS.register(
+ChartJS?.register(
   CategoryScale,
   LinearScale,
   PointElement,

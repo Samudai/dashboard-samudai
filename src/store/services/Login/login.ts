@@ -60,7 +60,27 @@ export const loginApi = createApi({
     }),
     snapshotAuth: builder.mutation<any, { daoId: string; snapshot: string }>({
       query: (body) => ({
-        url: `/api/dao/add/snapshot`,
+        url: `/api/dao/add/onboarding/snapshot`,
+        method: 'POST',
+        body,
+      }),
+    }),
+    gnosisAuth: builder.mutation<
+      any,
+      {
+        provider: {
+          dao_id: string;
+          name: string;
+          provider_type: string;
+          address: string;
+          chain_id: number;
+          is_default: boolean;
+          created_by: string;
+        };
+      }
+    >({
+      query: (body) => ({
+        url: `/api/provider/create/`,
         method: 'POST',
         body,
       }),
@@ -162,4 +182,5 @@ export const {
   useTypeOfMemberMutation,
   useConnectAppsSendMutation,
   useUpdateProfilePicMutation,
+  useGnosisAuthMutation,
 } = loginApi;

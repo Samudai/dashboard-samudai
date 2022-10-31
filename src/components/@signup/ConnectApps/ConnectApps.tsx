@@ -23,6 +23,7 @@ import {
 } from 'store/features/common/slice';
 import {
   useConnectAppsSendMutation,
+  useGnosisAuthMutation,
   useLazyGetLatestDaoForMemberQuery,
   useOnboardingUpdateAdminMutation,
   useOnboardingUpdateMutation,
@@ -84,6 +85,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
   const [gnosis, setGnosis] = useState<boolean>(false);
   const [daoId, setDaoId] = useState<string>('');
   const [snapshotAuth] = useSnapshotAuthMutation();
+  const [gnosisAuth] = useGnosisAuthMutation();
   const [connectApps] = useConnectAppsSendMutation();
   const snapshotBool = useTypedSelector(selectSnapshot);
   const [onboardingUpdate] = useOnboardingUpdateMutation();
@@ -123,22 +125,25 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
     if (val === 'snapshot' && snapshot && !!text.trim()) {
       try {
         await snapshotAuth({
-          daoId,
+          daoId: selectedDiscordInfo.dao_id!,
           snapshot: text.trim(),
         })
+          .unwrap()
           .then((res) => {
             console.log('res:', res);
-            dispatch(changeSnapshot({ snapshot: true }));
           })
           .then(async () =>
             connectApps({
-              linkId: localStorage.getItem('daoId')!,
+              linkId: selectedDiscordInfo.dao_id!,
               stepId: 'INTEGRATIONS',
               value: {
                 snapshot: text.trim(),
               },
             })
               .unwrap()
+              .then(() => {
+                dispatch(changeSnapshot({ snapshot: true }));
+              })
               .catch((err) => console.error(err))
           );
         setSnapshot(false);
@@ -146,14 +151,22 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
         console.log(err);
       }
     } else if (gnosis && gtext.trim()) {
-      let chainId: number = await providerEth!
-        .getNetwork()
-        .then((network) => network.chainId);
-      const gnosis = new Gnosis(providerEth!, chainId);
+      const gnosis = new Gnosis(providerEth!, 1);
       const res = await gnosis.verifySafe(gtext.trim());
       if (res) {
+        await gnosisAuth({
+          provider: {
+            dao_id: selectedDiscordInfo.dao_id!,
+            name: 'Default Mainnet Provider',
+            provider_type: 'gnosis',
+            address: gtext.trim(),
+            is_default: true,
+            created_by: getMemberId(),
+            chain_id: 1,
+          },
+        }).unwrap();
         await connectApps({
-          linkId: localStorage.getItem('daoId')!,
+          linkId: selectedDiscordInfo.dao_id!,
           stepId: 'INTEGRATIONS',
           value: {
             gnosis: gtext.trim(),
@@ -162,7 +175,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
         dispatch(changeGnosis({ gnosis: true }));
         setGnosis(false);
       } else {
-        toast('Failure', 5000, 'Failed to verify Gnosis Safe address', '');
+        toast('Failure', 5000, 'Failed to add', '');
       }
     }
   };
@@ -173,13 +186,14 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
         'apps',
         JSON.stringify(selectedDiscordInfo.onboardingIntegration)
       );
+      localStorage.setItem('daoId', selectedDiscordInfo.dao_id!);
     }
   }, [discordSelected.value]);
 
   useEffect(() => {
     const val: any = sessionStorage.getItem('apps');
     const apps = JSON.parse(val);
-    if (apps.length > 0) {
+    if (!!apps && apps?.length > 0) {
       const obj: any = {};
       apps?.forEach((i: any) => {
         const a = Object.keys(i).map((key) => {
@@ -212,7 +226,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
         }
       }
     }
-  }, []);
+  }, [discordSelected.value]);
 
   useEffect(() => {
     function checkUserData() {
@@ -336,7 +350,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
           />
         )}
 
-        {((!selectedDiscordInfo.isOnboarded && !!selectedDiscordInfo.name && !!content) ||
+        {((!selectedDiscordInfo.isOnboarded && !!selectedDiscordInfo.name) ||
           (id !== 'admin' && !!discordId) ||
           (id !== 'admin' && connected)) && (
           <>
@@ -444,6 +458,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
                         type_of_member: localStorage.account_type,
                         timestamp: new Date().toUTCString(),
                       });
+                      setSnapshot(true);
                     }}
                     disabled={!disabled}
                   />
@@ -470,7 +485,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
                         {!text.length ? 'Cancel' : 'Add'}
                       </button>
                       <TextArea
-                        placeholder="Type text..."
+                        placeholder="Enter ETH Mainnet address..."
                         className={styles.textarea}
                         value={text}
                         onChange={setText}
@@ -497,24 +512,21 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
           />
         </div>
       )}
-      {id === 'admin' &&
-        !!discordId &&
-        !!daoId &&
-        !selectedDiscordInfo.isOnboarded &&
-        !selectedDiscordInfo.dao_id && (
-          <div className="modal-controls connect-apps__controls">
-            <ControlButton
-              title="Next"
-              onClick={() => {
-                mixpanel.track('start_as', {
-                  user_type: id,
-                });
-                mixpanel.time_event('connected_apps_admin');
-                onNextModal?.();
-              }}
-            />
-          </div>
-        )}
+      {((id === 'admin' && !!discordId && !!daoId) ||
+        (!selectedDiscordInfo.isOnboarded && !!selectedDiscordInfo.dao_id)) && (
+        <div className="modal-controls connect-apps__controls">
+          <ControlButton
+            title="Next"
+            onClick={() => {
+              mixpanel.track('start_as', {
+                user_type: id,
+              });
+              mixpanel.time_event('connected_apps_admin');
+              onNextModal?.();
+            }}
+          />
+        </div>
+      )}
       {id === 'admin' && selectedDiscordInfo.isOnboarded && (
         <div className="modal-controls connect-apps__controls">
           <ControlButton
@@ -548,12 +560,12 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
                 .then(() => {
                   mixpanel.track('connected_apps_admin', {
                     member_id: getMemberId(),
-                    dao_id: localStorage.getItem('daoId') || '',
+                    dao_id: selectedDiscordInfo.dao_id || '',
                     apps: sessionStorage.getItem('apps') || '',
                   });
                   mixpanel.track('signup', {
                     member_id: getMemberId(),
-                    dao_id: localStorage.getItem('daoId') || '',
+                    dao_id: selectedDiscordInfo.dao_id || '',
                     account_type: 'admin',
                   });
                   sessionStorage.removeItem('new');
