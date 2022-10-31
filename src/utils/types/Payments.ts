@@ -15,6 +15,7 @@ export interface IPaymentWallet {
 export interface IPaymentCurrency {
   // id: string;
   currency: string;
+  symbol?: string;
   balance: string;
   token_address: string;
   value: string;

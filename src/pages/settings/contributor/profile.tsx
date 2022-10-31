@@ -13,7 +13,9 @@ import {
 } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch } from 'hooks/useStore';
 import EditProfileSkills from 'components/@pages/profile/popups/EditProfileSkills';
-import PorfolioLinks from 'components/@pages/profile/popups/PorfolioLinks';
+import PorfolioLinks, {
+  FormDataLinksType,
+} from 'components/@pages/profile/popups/PorfolioLinks';
 import ProfilePicture from 'components/@pages/profile/popups/ProfilePicture';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
@@ -23,12 +25,6 @@ import { getMemberId } from 'utils/utils';
 import styles from 'styles/pages/settings-profile.module.scss';
 
 interface ProfileProps {}
-export interface FormDataLinksType {
-  twitter: string;
-  behance: string;
-  dribbble: string;
-  mirror: string;
-}
 
 interface FormDataType {
   name: string;
@@ -44,6 +40,9 @@ const getDefaultLinks = () => ({
   behance: '',
   dribbble: '',
   mirror: '',
+  fiverr: '',
+  linkedIn: '',
+  github: '',
 });
 
 const Profile: React.FC<ProfileProps> = (props) => {

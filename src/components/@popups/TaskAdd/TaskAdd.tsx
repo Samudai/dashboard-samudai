@@ -1,7 +1,6 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import Select1 from 'react-select';
-import ReposSelect from '../ProjectImport/elements/ReposSelect';
+import ReactSelect, { components } from 'react-select';
 import Popup from '../components/Popup/Popup';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
@@ -17,7 +16,7 @@ import { Gnosis, GnosisFetch, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
 import dayjs, { Dayjs } from 'dayjs';
 import { ethers } from 'ethers';
-import { members } from 'root/members';
+import { selectStyles } from 'root/constants/selectStyles';
 import { selectActiveDao, selectProvider } from 'store/features/common/slice';
 import {
   useGetParcelBalanceMutation,
@@ -35,16 +34,29 @@ import Input from 'ui/@form/Input/Input';
 import Select from 'ui/@form/Select/Select';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import DatePicker from 'ui/@form/date-picker/date-picker';
-import { RequestType } from 'utils/activity/sendActivityUpdate';
+import * as Socials from 'ui/SVG/socials';
 import { updateActivity } from 'utils/activity/updateActivity';
 import sendNotification from 'utils/notification/sendNotification';
 import { parcelSign } from 'utils/parcelUtils';
 import { toast } from 'utils/toast';
 import { IPaymentCurrency } from 'utils/types/Payments';
-import { IUser } from 'utils/types/User';
 import { getMemberId } from 'utils/utils';
-import styles1 from './ProviderSelect.module.scss';
 import styles from './TaskAdd.module.scss';
+
+const githubMock = [
+  {
+    value: 'branch-1',
+    label: 'branch-1',
+  },
+  {
+    value: 'branch-2',
+    label: 'branch-2',
+  },
+  {
+    value: 'branch-3',
+    label: 'branch-3',
+  },
+];
 
 type dynamicColumnType = {
   id: number;
@@ -113,6 +125,8 @@ const TaskAdd: React.FC<TaskAddProps> = ({
     {
       provider: Provider;
       value: string;
+      symbol: string;
+      name: string;
       token: string;
       tokenAddress: string;
     }[]
@@ -129,17 +143,30 @@ const TaskAdd: React.FC<TaskAddProps> = ({
   };
   const handleAddProvider = () => {
     if (!activeProvider.name) return;
-    if (Number(bounty) > Number(balance)) return;
+    // if (Number(bounty) > Number(balance)) {
+    //   toast('Failure', 5000, 'Insufficient Balance', 'Bounty amount is more than the safe balance')()
+    //   return;}
     setProviderList([
       ...providerList,
       {
         provider: activeProvider,
         value: bounty,
+        symbol: currency?.symbol || '',
+        name: currency?.currency || '',
         token: tokenType,
-        tokenAddress: tokenAddress,
+        tokenAddress: currency.token_address,
       },
+
+      //   provider: Provider;
+      // value: string;
+      // receiverAddress: string;
+      // payout_amount: number;
+      // payout_currency: string;
+      // safe_address: string;
+      // token_address?: string;
     ]);
-    setActiveProvider({} as Provider);
+    console.log(activeProvider);
+    // setActiveProvider({} as Provider);
     clearBounty();
     setBalance('');
     setTokenType('');
@@ -199,6 +226,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
             res.forEach((item: GnosisTypes.SafeBalanceUsdResponse, id: number) => {
               currencyVal.push({
                 currency: !!item.token ? item.token.name : 'ETH',
+                symbol: !!item.token ? item.token.symbol : 'ETH',
                 balance: item.balance,
                 token_address: item.tokenAddress,
                 value: !!item.token ? item.token.name : 'ETH',
@@ -227,6 +255,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
                 res.data?.balances.forEach((item: GnosisTypes.SafeBalanceUsdResponse) => {
                   currencyVal.push({
                     currency: !!item.token ? item.token.name : 'ETH',
+                    symbol: !!item.token ? item.token.symbol : 'ETH',
                     balance: item.balance,
                     token_address: item.tokenAddress,
                     value: !!item.token ? item.token.name : 'ETH',
@@ -262,12 +291,16 @@ const TaskAdd: React.FC<TaskAddProps> = ({
     const member_id = parsedData.member_id;
     const payout = providerList.map((item) => {
       return {
+        provider: item.provider,
         payout_amount: Number(item.value),
-        payout_currency: currency.currency || 'ETH',
+        receiverAddress: '0x8aFDb350650E659c3d8cB892afBB989b785a172d', //TODO: change this to the actual address of the member
+        payout_currency: item.name || 'ETH',
+        payout_symbol: item.symbol || 'ETH',
         safe_address: item.provider.address,
-        token_address: !!item.tokenAddress ? item.tokenAddress : undefined,
+        token_address: item.tokenAddress ? item.tokenAddress : undefined,
       };
     });
+    // console.log(payout);
     const date = deadline?.isBefore(dayjs()) ? undefined : deadline?.toISOString();
     const payload = {
       task: {
@@ -284,6 +317,8 @@ const TaskAdd: React.FC<TaskAddProps> = ({
         github_issue: selectedPr[0],
       },
     };
+    console.log(payload);
+    // return;
     try {
       await createTask(payload)
         .unwrap()
@@ -348,6 +383,10 @@ const TaskAdd: React.FC<TaskAddProps> = ({
     setCol(item);
     console.log(col);
   };
+
+  useEffect(() => {
+    console.log(currency);
+  }, [currency]);
 
   const filteredOptions = () => {
     if (providerList.length === 0) return providerData?.data?.data;
@@ -444,35 +483,42 @@ const TaskAdd: React.FC<TaskAddProps> = ({
         onChange={setDescription}
       />
       <PopupSubtitle className={styles.subtitle} text="Select Column" />
-      <Select className={clsx(styles1.root)} closeClickItem closeClickOuside>
-        <Select.Button className={styles1.btn} arrow>
-          <div className={styles1.content}>
-            <p className={styles1.name}>{col.name}</p>
-          </div>
-        </Select.Button>
-        <Select.List className={styles1.list}>
-          {columns.map((cur) => (
-            <Select.Item
-              key={cur.id}
-              className={styles1.item}
-              onClick={() => onClickCol(cur)}
-            >
-              <div className={styles1.content}>
-                <p className={styles1.name}>{cur.name}</p>
-              </div>
-            </Select.Item>
-          ))}
-        </Select.List>
-      </Select>
-      {/* <ul className={styles.row} data-row-second>
-        <li className={styles.col}>
-          <p className={styles.githubTitle}>
-            <img src="/img/socials/github.svg" alt="github" />
-            <span>Github Branch Link</span>
-          </p>
-          <ReposSelect options={prs || []} setRepos={setSelectedPr} isSingle />
-        </li>
-      </ul> */}
+      <ReactSelect
+        className={styles.columnSelect}
+        value={col}
+        classNamePrefix="rs"
+        isSearchable={false}
+        styles={selectStyles}
+        options={(columns || []).map((column) => ({ ...column, value: column.name }))}
+        onChange={(column) => onClickCol(column)}
+        formatOptionLabel={({ name }) => <p className={styles.selectValue}>{name}</p>}
+      />
+      <ReactSelect
+        value={githubMock[0]}
+        classNamePrefix="rs"
+        isSearchable={false}
+        options={githubMock}
+        styles={{
+          ...selectStyles,
+          valueContainer: (base, state) => ({
+            ...base,
+            ...selectStyles.valueContainer?.(base, state),
+            marginRight: 'auto',
+            paddingLeft: 8,
+          }),
+        }}
+        className={styles.githubSelect}
+        formatOptionLabel={({ value, label }) => (
+          <p className={styles.selectValue}>{label}</p>
+        )}
+        components={{
+          Control: ({ children, ...props }) => (
+            <components.Control {...props}>
+              <Socials.Github2 className={styles.githubSelectIcon} /> {children}
+            </components.Control>
+          ),
+        }}
+      />
       {providerList.length > 0 && (
         <>
           <PopupSubtitle className={styles.subtitle} text="Selected Providers" />
@@ -480,85 +526,55 @@ const TaskAdd: React.FC<TaskAddProps> = ({
         </>
       )}
       {!personal && (
-        <>
-          <ul className={styles.row} data-row-second>
-            <li className={styles.col} style={{ width: '40%' }}>
-              <p
-                className={styles.githubTitle}
-                style={{ marginBottom: '17px', color: '#52585E' }}
-              >
-                <span>Select Provider</span>
+        <React.Fragment>
+          <PopupSubtitle className={styles.providerSubtitle} text="Select Provider" />
+          <ReactSelect
+            className={styles.selectProvider}
+            value={activeProvider}
+            classNamePrefix="rs"
+            isSearchable={false}
+            styles={selectStyles}
+            options={(options || []).map((pr) => ({ ...pr, value: pr.name }))}
+            onChange={(pr) => onClickProvider(pr)}
+            formatOptionLabel={({ provider_type, name }) => (
+              <p className={styles.selectValue}>
+                {provider_type} - {name}
               </p>
-              {/* <PopupSubtitle className={styles.subtitle} text="Select Provider" /> */}
-              <Select className={clsx(styles1.root)} closeClickItem closeClickOuside>
-                <Select.Button className={styles1.btn} arrow>
-                  <div className={styles1.content}>
-                    <p className={styles1.name}>
-                      {activeProvider.provider_type} - {activeProvider.name}
-                    </p>
-                  </div>
-                </Select.Button>
-                <Select.List className={styles1.list}>
-                  {(options || [])?.map((cur) => (
-                    <Select.Item
-                      key={cur.id}
-                      className={styles1.item}
-                      onClick={() => onClickProvider(cur)}
-                    >
-                      <div className={styles1.content}>
-                        <p className={styles1.name}>
-                          {cur.provider_type} - {cur.name}
-                        </p>
-                      </div>
-                    </Select.Item>
-                  ))}
-                </Select.List>
-              </Select>
-            </li>
-
-            <li className={styles.col} style={{ width: '30%' }}>
+            )}
+          />
+          <PopupSubtitle className={styles.bountySubtitle} text="Bounty/Payout" />
+          <ul className={styles.bountyRow}>
+            <li className={styles.bountyCol}>
               <Input
-                title="Bounty/Payout"
                 value={bounty}
                 placeholder={balance || 'Amount'}
                 onChange={setBounty}
               />
             </li>
-            <li className={styles.col} style={{ marginTop: '32px' }}>
-              <Select className={clsx(styles1.root)} closeClickItem closeClickOuside>
-                <Select.Button className={styles1.btn} arrow>
-                  <div className={styles1.content}>
-                    <p className={styles1.name}>{currency.currency}</p>
-                  </div>
-                </Select.Button>
-                <Select.List className={styles1.list}>
-                  {(currencyList || [])
-                    ?.filter((val) => val.token_address !== currency.token_address)
-                    .map((cur) => (
-                      <Select.Item
-                        key={cur.token_address}
-                        className={styles1.item}
-                        onClick={(value) =>
-                          setCurrency(value as unknown as IPaymentCurrency)
-                        }
-                      >
-                        <div className={styles1.content}>
-                          <p className={styles1.name}>{cur.currency}</p>
-                        </div>
-                      </Select.Item>
-                    ))}
-                </Select.List>
-              </Select>
+            <li className={styles.bountyCol}>
+              <ReactSelect
+                value={currency}
+                classNamePrefix="rs"
+                isSearchable={false}
+                styles={selectStyles}
+                options={(currencyList || [])
+                  .filter((val) => val.token_address !== currency.token_address)
+                  .map((cur) => ({ ...cur, value: cur.symbol }))}
+                onChange={(cur) => setCurrency(cur)}
+                formatOptionLabel={({ symbol }) => (
+                  <p className={styles.selectValue}>{symbol}</p>
+                )}
+              />
             </li>
           </ul>
-          <ul className={styles.row} data-row-second>
-            <div style={{ marginLeft: '75%' }}>
-              <Button color="orange" onClick={handleAddProvider}>
-                <span>Add Provider</span>
-              </Button>
-            </div>
-          </ul>
-        </>
+          <Button
+            className={styles.addProviderBtn}
+            color="orange"
+            onClick={handleAddProvider}
+          >
+            <span>Confirm Bounty</span>
+          </Button>
+        </React.Fragment>
       )}
 
       <Button color="orange" className={styles.submit} onClick={handleSubmit}>

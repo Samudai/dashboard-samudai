@@ -96,7 +96,8 @@ const PaymentsTableItem: React.FC<ownProps> = ({ data, upcoming, updateStat }) =
             id: payIds[data?.safeTxHash] || '',
             // id: paymentMock.payment_id,
           },
-          type: NotificationsEnums.SocketEventsToService.PAYMENT_COMPLETED_NOTIFICATION,
+          type: NotificationsEnums.SocketEventsToService.PAYMENT_CREATED_NOTIFICATION // Uncomment
+          // type: NotificationsEnums.SocketEventsToService.PAYMENT_COMPLETED_NOTIFICATION,
         });
         // updateActivity({
         //   dao_id: daoid!,

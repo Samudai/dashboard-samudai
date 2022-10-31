@@ -1,12 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { getMemberByIdResponse } from '../../store/services/userProfile/model';
-import SideBarLogout from './elements/SideBarLogout';
 import SidebarDao from './elements/SidebarDao';
-import SidebarNewProject from './elements/SidebarNewProject';
 import SidebarOverview from './elements/SidebarOverview';
-import SidebarSearch from './elements/SidebarSearch';
-import SidebarTheme from './elements/SidebarTheme';
 import clsx from 'clsx';
 import { selectApp } from 'store/features/app/slice';
 import { setMemberData } from 'store/features/common/slice';
@@ -15,11 +10,10 @@ import {
   useLazyGetConnectionsByMemberIdQuery,
 } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
-import Logout from 'ui/SVG/Logout';
 import Magnifier from 'ui/SVG/Magnifier';
 import { getMemberId } from 'utils/utils';
 import './styles/Sidebar.scss';
+import LogoutIcon from 'ui/SVG/logout.icon';
 
 interface SidebarProps {
   mini?: boolean;
@@ -40,6 +34,11 @@ const Sidebar: React.FC<SidebarProps> = ({ mini, className, onFocus }) => {
   const onChangeSearchValue = ({
     target: { value },
   }: React.ChangeEvent<HTMLInputElement>) => setSearchValue(value);
+
+  const handleLogout = () => {
+    localStorage.clear();
+    navigate('/signup');
+  };
 
   useEffect(() => {
     const fn = async () => {
@@ -89,18 +88,10 @@ const Sidebar: React.FC<SidebarProps> = ({ mini, className, onFocus }) => {
       <div className="sidebar__overview">
         <SidebarOverview />
       </div>
-      {/* <div className="sidebar__theme">
-        <SidebarTheme />
-      </div>
-      <div className="sidebar__newproject">
-        <SidebarNewProject />
-      </div> */}
-      <div></div>
-      <div></div>
-
-      <div className="sidebar__newproject">
-        <SideBarLogout />
-      </div>
+      <button className='sidebar__logout' onClick={handleLogout}>
+        <LogoutIcon />
+        <span>Logout</span>
+      </button>
     </aside>
   ) : null;
 };
