@@ -493,7 +493,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
         onChange={(column) => onClickCol(column)}
         formatOptionLabel={({ name }) => <p className={styles.selectValue}>{name}</p>}
       />
-      <ReactSelect
+      {/* <ReactSelect
         value={githubMock[0]}
         classNamePrefix="rs"
         isSearchable={false}
@@ -518,7 +518,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
             </components.Control>
           ),
         }}
-      />
+      /> */}
       {providerList.length > 0 && (
         <>
           <PopupSubtitle className={styles.subtitle} text="Selected Providers" />

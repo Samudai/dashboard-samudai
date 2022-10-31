@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import Linkify from 'react-linkify';
 import { useParams } from 'react-router-dom';
 import Popup from '../components/Popup/Popup';
+import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
 import TaskAttachments from './elements/TaskAttachments';
 import TaskComments from './elements/TaskComments';
@@ -23,6 +24,7 @@ import useInput from 'hooks/useInput';
 import usePopup from 'hooks/usePopup';
 import Button from 'ui/@buttons/Button/Button';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
+import Input from 'ui/@form/Input/Input';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import Members from 'ui/Members/Members';
 import AttachmentIcon from 'ui/SVG/AttachmentIcon';
@@ -37,8 +39,6 @@ import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import managerStyles from './styles/TaskDetails.module.scss';
 import styles from './styles/TaskDetailsEdit.module.scss';
-import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
-import Input from 'ui/@form/Input/Input';
 
 interface IMember {
   member_id: string;
@@ -142,7 +142,9 @@ const TaskDetailsEdit: React.FC<TaskDetailsProps> = ({
           className={styles.textArea}
         />
         <div className={clsx(managerStyles.manager, styles.manager)}>
-          <UserInfo className={managerStyles.managerInfo} data={project.poc_member} />
+          {project?.poc_member && (
+            <UserInfo className={managerStyles.managerInfo} data={project.poc_member} />
+          )}
           <button className={managerStyles.managerBtn}>
             <img src="/img/icons/user-edit.svg" alt="user-edit" />
             <span>Point of contact</span>

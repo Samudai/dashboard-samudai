@@ -313,9 +313,9 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
         </>
       )}
       <ul className={styles.row}>
-        <li className={styles.colLeft}>
+        {/* <li className={styles.colLeft}>
           <Input value={link} placeholder="Type link" onChange={setLink} />
-        </li>
+        </li> */}
         <li className={styles.colOpen}>
           <div className={styles.checkbox} onClick={() => setOpen(!isOpen)}>
             <Checkbox value={isOpen} active={isOpen} className={styles.checkboxBlock} />

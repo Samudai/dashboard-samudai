@@ -74,7 +74,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
         <div className={styles.root}>
           <h2 className={styles.title}>Added Departments</h2>
           {formData.length > 0 ? (
-            <SetupSkillsSelected skills={formData} onRemoveSkill={() => {}} />
+            <SetupSkillsSelected skills={formData} onRemoveSkill={() => {}} hideCross />
           ) : (
             <p className={styles.noDepartments}>No departments.</p>
           )}

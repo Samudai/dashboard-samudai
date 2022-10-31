@@ -67,7 +67,7 @@ const Transactions: React.FC = () => {
       ) : (
         <div
           className="transactions__header"
-          style={{ marginTop: '20px', color: 'white' }}
+          style={{ marginTop: '20px', color: '#fdc087' }}
         >
           No recent transactions
         </div>

@@ -109,11 +109,12 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                 {/* <div>Department: {project.department}</div> */}
                 <button className={clsx(!!bookmark ? styles.btn1 : styles.btn)}>
                   {!isPin ? (
-                    <PenIcon
-                      onClick={() => {
-                        dispatch(changeShowSettings({ showSettings: true }));
-                      }}
-                    />
+                    // <PenIcon
+                    //   onClick={() => {
+                    //     dispatch(changeShowSettings({ showSettings: true }));
+                    //   }}
+                    // />
+                    <></>
                   ) : (
                     <ArchiveIcon onClick={(e) => handlePinned(e)} />
                   )}
@@ -168,11 +169,12 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
               </p> */}
               <button className={clsx(!!bookmark ? styles.btn1 : styles.btn)}>
                 {!isPin ? (
-                  <PenIcon
-                    onClick={() => {
-                      dispatch(changeShowSettings({ showSettings: true }));
-                    }}
-                  />
+                  // <PenIcon
+                  //   onClick={() => {
+                  //     dispatch(changeShowSettings({ showSettings: true }));
+                  //   }}
+                  // />
+                  <></>
                 ) : (
                   <ArchiveIcon onClick={(e) => handlePinned(e)} />
                 )}

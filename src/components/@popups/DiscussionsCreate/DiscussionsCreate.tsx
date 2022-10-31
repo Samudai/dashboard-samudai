@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Select from 'react-select';
 import { updateActivity } from '../../../utils/activity/updateActivity';
 import Popup from '../components/Popup/Popup';
@@ -8,7 +8,9 @@ import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { selectActiveDao } from 'store/features/common/slice';
 import { useCreateDiscussionMutation } from 'store/services/Discussion/discussion';
+import { useLazySearchMemberQuery } from 'store/services/Search/Search';
 import store from 'store/store';
+import useDebounce from 'hooks/useDebounce';
 import useInput from 'hooks/useInput';
 import { useTypedSelector } from 'hooks/useStore';
 import Button from 'ui/@buttons/Button/Button';
@@ -26,6 +28,11 @@ import { getMemberId } from 'utils/utils';
 import ParticipantsAdd from './ParticipantsAdd';
 import styles from './styles/DiscussionsCreate.module.scss';
 
+interface IMember {
+  member_id: string;
+  username: string;
+  profile_picture?: string | null;
+}
 
 interface DiscussionsCreateProps {
   onClose: () => void;
@@ -37,6 +44,9 @@ const DiscussionsCreate: React.FC<DiscussionsCreateProps> = ({
   fetchDiscussions,
 }) => {
   const [createDiscussion] = useCreateDiscussionMutation();
+  const [search, setSearch, _, clearSearch] = useInput('');
+  const [searchMember] = useLazySearchMemberQuery();
+  const [asigneeUsers, setAsigneeUsers] = useState<IMember[]>([]);
   const activeDao = useTypedSelector(selectActiveDao);
   const localData = localStorage.getItem('signUp');
   const member_id =
@@ -46,6 +56,22 @@ const DiscussionsCreate: React.FC<DiscussionsCreateProps> = ({
   const [showParticipants, setShowParticipants] = useState(false);
   const [participants, setParticipants] = useState<IUser[]>([]);
   const [associated, setAssociated] = useState<DiscussionType>(DiscussionType.Project);
+
+  const fun = async () => {
+    if (search.length < 3) return setAsigneeUsers([] as IMember[]);
+    try {
+      const res = await searchMember(search).unwrap();
+      setAsigneeUsers(res?.data || ([] as IMember[]));
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const searchFun = useDebounce(fun, 500);
+
+  useEffect(() => {
+    searchFun(undefined);
+  }, [search]);
 
   const handleToggleParticipants = (user: IUser) => {
     if (participants.some((p) => p.id === user.id)) {
@@ -153,7 +179,7 @@ const DiscussionsCreate: React.FC<DiscussionsCreateProps> = ({
         onChange={setDescription}
         className={styles.description}
       />
-      <div className={styles.row}>
+      {/* <div className={styles.row}>
         <PopupSubtitle text="Participants" />
         <Button
           color="orange"
@@ -165,14 +191,20 @@ const DiscussionsCreate: React.FC<DiscussionsCreateProps> = ({
         </Button>
       </div>
       {showParticipants && (
-        <div className={styles.participants}>
-          {/* <Members className={styles.members} users={participants.map((p) => p.avatar)} /> */}
-          <ParticipantsAdd
-            participants={participants}
-            toggleParticipants={handleToggleParticipants}
+         <div className={styles.participants}>
+           <Members className={styles.members} users={asigneeUsers} /> 
+          <Input
+            title="Seacrh Contributors"
+            value={search}
+            onChange={setSearch}
+            placeholder="Search Contributors"
           />
+          // {/* <ParticipantsAdd
+          //   participants={participants}
+          //   toggleParticipants={handleToggleParticipants}
+          // /> 
         </div>
-      )}
+      )} */}
       <PopupSubtitle className={styles.subtitle} text="Associated with" />
       <ul className={styles.type}>
         {Object.values(DiscussionType).map((type) => (

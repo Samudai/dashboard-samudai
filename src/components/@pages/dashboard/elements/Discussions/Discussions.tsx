@@ -51,9 +51,15 @@ const Discussions: React.FC = () => {
           loading={loading}
           skeleton={<DiscussionsSkeleton />}
         >
-          {(data || [])?.map((item) => (
-            <DiscussionsItem {...item} key={item.discussion_id} />
-          ))}
+          {data.length > 0 &&
+            (data || [])?.map((item) => (
+              <DiscussionsItem {...item} key={item.discussion_id} />
+            ))}
+          {data.length === 0 && (
+            <div>
+              <p className="dao-discussions__empty">No discussions yet</p>
+            </div>
+          )}
         </Skeleton>
       </Block.Scrollable>
     </Block>
