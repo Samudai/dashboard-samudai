@@ -10,12 +10,8 @@ import TaskInfo from './elements/TaskInfo';
 import TaskSubtasks from './elements/TaskSubtasks';
 import AddContributor from './views/AddContributor';
 import UserProfileDetails from './views/UserProfileDetails';
-import {
-  ProjectResponse,
-  TaskResponse,
-} from '@samudai_xyz/gateway-consumer-types/dist/types';
-import { Gnosis } from '@samudai_xyz/web3-sdk/dist/types';
-import { SafeTransactionResponse } from '@samudai_xyz/web3-sdk/dist/types/gnosis/utils/types';
+import { ProjectResponse, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
+import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import { clsx } from 'clsx';
 import { members } from 'root/members';
 import {
@@ -190,7 +186,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
         task1?.payout?.[0]?.token_address!!
           ? task1?.payout?.[0]?.token_address!!
           : undefined
-      )) as unknown as SafeTransactionResponse;
+      )) as unknown as GnosisTypes.SafeTransactionResponse;
 
       const payload = {
         payment: {
