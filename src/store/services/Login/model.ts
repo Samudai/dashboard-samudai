@@ -102,9 +102,13 @@ export interface getLatestDaoForMemberResponse {
   message: string;
 }
 
-export interface departmentRequest {
+export interface departmentRequestBulk {
   daoId: string;
   departments: string[];
+}
+export interface departmentRequest {
+  daoId: string;
+  department: string;
 }
 
 export interface typeOfMemberReq {

@@ -5,12 +5,12 @@ import BackButton from '../elements/BackButton/BackButton';
 import SetupOpensea from './steps/SetupOpensea/SetupOpensea';
 import { changeProfilePicture, selectProfilePicture } from 'store/features/common/slice';
 import {
-  useCreateDepartmentMutation,
   useLazyCheckUserNameQuery,
   useOnboardingUpdateAdminMutation,
   useOnboardingUpdateMutation,
 } from 'store/services/Login/login';
 import { onboardingUpdateRequest } from 'store/services/Login/model';
+import { useCreateDepartmentBulkMutation } from 'store/services/Settings/settings';
 import { useTypedDispatch } from 'hooks/useStore';
 import { useTypedSelector } from 'hooks/useStore';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
@@ -33,7 +33,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
   const [onboardingUpdate] = useOnboardingUpdateMutation();
   const [adminOboarded] = useOnboardingUpdateAdminMutation();
   const [checkUserName] = useLazyCheckUserNameQuery();
-  const [createDepartment] = useCreateDepartmentMutation();
+  const [createDepartment] = useCreateDepartmentBulkMutation();
 
   const profile_picture = useTypedSelector(selectProfilePicture);
   console.log('ProfileSetup -> profile_picture', profile_picture);

@@ -194,6 +194,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
 
       const res = await memberUpdate(payload).unwrap();
       setLoad(true);
+      toast('Success', 5000, 'Updated Successfuly', '')();
     } catch (err: any) {
       setLoad(true);
       toast('Failure', 5000, 'Something went wrong', err?.data?.message)();

@@ -106,6 +106,13 @@ export const loginApi = createApi({
         body,
       }),
     }),
+    createDepartmentBulk: builder.mutation<any, departmentRequest>({
+      query: (body) => ({
+        url: `/api/dao/department/onboarding/createbulk`,
+        method: 'POST',
+        body,
+      }),
+    }),
     createDepartment: builder.mutation<any, departmentRequest>({
       query: (body) => ({
         url: `/api/dao/department/onboarding/create`,

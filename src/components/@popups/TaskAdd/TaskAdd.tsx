@@ -16,7 +16,7 @@ import { Gnosis, GnosisFetch, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
 import dayjs, { Dayjs } from 'dayjs';
 import { ethers } from 'ethers';
-import { selectStyles } from 'root/constants/selectStyles';
+import { selectStyles } from 'root/constants/selectStyles1';
 import { selectActiveDao, selectProvider } from 'store/features/common/slice';
 import {
   useGetParcelBalanceMutation,
