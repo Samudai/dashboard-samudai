@@ -180,17 +180,18 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
           <div className={clsx(styles.main, styles[toCamelCase('review')])}>
             <header className={styles.head}>
               <h3 className={styles.headTitle}>Task Details</h3>
-              {statusName?.name === 'done' && (
-                <Button
-                  color="green"
-                  onClick={() => {
-                    setLoad(true);
-                    claimCredentials();
-                  }}
-                >
-                  Claim verifiable credentials
-                </Button>
-              )}
+              {statusName?.name === 'done' &&
+                task1?.assignee_member?.includes(getMemberId()) && (
+                  <Button
+                    color="green"
+                    onClick={() => {
+                      setLoad(true);
+                      claimCredentials();
+                    }}
+                  >
+                    Claim verifiable credentials
+                  </Button>
+                )}
               {statusName?.name !== 'done' && (
                 <button className={styles.headBtn} onClick={editPopup.open}>
                   <PenIcon />

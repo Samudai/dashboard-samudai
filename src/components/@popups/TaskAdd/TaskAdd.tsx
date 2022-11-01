@@ -106,7 +106,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
   const [contributors, setContributors] = useState<IMember[]>([]);
   const [description, setDescription] = useInput<HTMLTextAreaElement>('');
   const [bounty, setBounty, _, clearBounty] = useInput('');
-
+  const [walletAddress, setWalletAddress] = useState('');
   const [options, setOptions] = useState<Provider[]>([] as Provider[]);
   const [activeProvider, setActiveProvider] = useState<Provider>({} as Provider);
   const [balance, setBalance] = useState<string>('');
