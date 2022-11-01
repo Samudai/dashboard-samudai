@@ -81,10 +81,13 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
         className
       )}
       onClick={() => {
-        dispatch(changeProjectid({ projectid: project.project_id! }));
-        setTimeout(() => {
-          navigate(`/${daoid}/projects/${project.project_id}/board`);
-        }, 100);
+        if (!!isPrivate) return;
+        else {
+          dispatch(changeProjectid({ projectid: project.project_id! }));
+          setTimeout(() => {
+            navigate(`/${daoid}/projects/${project.project_id}/board`);
+          }, 100);
+        }
       }}
     >
       <div className={styles.wrapper} data-role="wrapper">

@@ -38,7 +38,7 @@ const ActiveProjects: React.FC = () => {
     // fetchProjects();
     fetchProjects();
     console.log('Dao Changed to', activeDAO);
-  }, [activeDAO]);
+  }, [activeDAO, roles]);
 
   return (
     <Block className="active-projects">
