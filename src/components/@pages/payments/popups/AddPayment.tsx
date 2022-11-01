@@ -153,6 +153,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
   const [chainId, setChainId] = useState<number>(0);
 
   const handleSearch = (value: string) => {
+    if (search === '') return;
     setSearch(value);
   };
 
@@ -169,7 +170,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
 
   const handleChange = (e: any) => {
     console.log(e);
-    setAddress(e?.member_id);
+    setAddress(e?.default_wallet_address);
   };
 
   useEffect(() => {
