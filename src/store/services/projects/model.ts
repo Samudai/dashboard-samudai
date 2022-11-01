@@ -86,6 +86,7 @@ export interface createTaskRequest {
       payout_amount: number;
       payout_currency: string;
       safe_address: string;
+      receiverAddress: string[];
       token_address?: string | undefined;
     }[];
   };
