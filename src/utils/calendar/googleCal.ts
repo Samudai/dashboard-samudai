@@ -125,7 +125,32 @@ export const gcalDataArrange = (data: any) => {
     } else {
       obj[val.start.dateTime.slice(0, 10)] = 1;
       output.push({
-        meetings: [],
+        meetings: [
+          {
+            title: val.summary,
+            date: dayjs(val.start.dateTime),
+            time: `${dayjs(val.start.dateTime).format('HH:mm')}`,
+            popup: {
+              name: textLengthFormatter(val.summary, 15),
+              scheduled_start_timestamp: dayjs(val.start.dateTime),
+              scheduled_end_timestamp: dayjs(val.end.dateTime),
+              id: val.id,
+              link:
+                val.conferenceData?.conferenceSolution?.name === 'Zoom Meeting'
+                  ? val.conferenceData?.entryPoints[0].uri
+                  : val.location || val.hangoutLink || '#',
+              location: {
+                entity_metadata: {
+                  location:
+                    val.conferenceData?.conferenceSolution?.name === 'Zoom Meeting'
+                      ? val.conferenceData?.entryPoints[0].uri
+                      : val.location || '',
+                  platform: val.conferenceData ? 'zoom' : 'google',
+                },
+              },
+            },
+          },
+        ],
         date: val.start.dateTime.slice(0, 10),
       });
     }

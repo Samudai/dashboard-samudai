@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import axios from 'axios';
 import clsx from 'clsx';
+import dayjs from 'dayjs';
 import { selectEventPopUp, setEventPopUp } from 'store/features/common/slice';
 import { useLazyGetMemberEventsQuery } from 'store/services/Dashboard/dashboard';
 import { DiscordEvent } from 'store/services/Dashboard/model';
@@ -33,14 +34,12 @@ const UpcomingEvents: React.FC = () => {
   const [getDiscordEvents] = useLazyGetMemberEventsQuery();
   const { memberid, daoid } = useParams();
   const [gData, setGData] = useState<any[]>([]);
+  const [finalEvents, setFinalEvents] = useState<any>([]);
+  const [googleData, setGoogleData] = useState<any[]>([]);
 
   const [fetchData] = useRequest(async function () {
-    setLoading(true);
     const response = await getDiscordEvents(getMemberId()).unwrap();
-    // setData(response?.data || []);
-    setData([]);
-    console.log('response::', response);
-    setLoading(false);
+    setData(response?.data || []);
   });
 
   const [fetchGData, loading1] = useRequest(async function () {
@@ -52,18 +51,34 @@ const UpcomingEvents: React.FC = () => {
     const output = gcalDataArrange(data);
     // console.log('calendar output', output);
     setGData(output);
+    const meetingsFlat: any[] = [];
+    output?.map((item) => {
+      item.meetings.map((meeting: any) => {
+        // console.log('calendar popup', meeting.popup);
+        meetingsFlat.push(meeting.popup);
+      });
+    });
+    console.log('calendar popup', meetingsFlat);
+    setGoogleData(meetingsFlat);
   });
+  useEffect(() => {
+    // const collatedEvents = [...events];
+    const collatedEvents = [...data, ...googleData];
+    setFinalEvents(collatedEvents);
+    console.log('calendar final', finalEvents);
+    console.log('calendar collated', collatedEvents);
+  }, [googleData, data]);
 
   useEffect(() => {
     fetchData();
     fetchGData();
-  }, []);
+  }, [memberid]);
 
   const sameMember = getMemberId() === memberid;
   const dispatch = useTypedDispatch();
   const eventPopupBool = useTypedSelector(selectEventPopUp);
 
-  return data.length > 0 ? (
+  return finalEvents?.length > 0 ? (
     <Block className="expected-events small">
       <Block.Header className="expected-events__header">
         <Block.Title>Upcoming Events</Block.Title>
@@ -76,9 +91,24 @@ const UpcomingEvents: React.FC = () => {
           loading={loading}
           skeleton={<ExpectedEventsSkeleton />}
         >
-          {data?.slice(0, 4).map((item) => (
-            <ExpectedEventsItem {...item} key={item.id} />
-          ))}
+          {finalEvents
+            .filter(
+              (events: {
+                scheduled_start_timestamp:
+                  | string
+                  | number
+                  | Date
+                  | dayjs.Dayjs
+                  | null
+                  | undefined;
+              }) =>
+                dayjs(events.scheduled_start_timestamp).isSame(dayjs()) ||
+                dayjs(events.scheduled_start_timestamp).isAfter(dayjs())
+            )
+            ?.slice(0, 3)
+            .map((item: any) => (
+              <ExpectedEventsItem {...item} key={item.id} />
+            ))}
         </Skeleton>
         {/* {!loading && data.length === 0 && (
           <div style={{ color: 'white' }}>No upcoming events</div>
