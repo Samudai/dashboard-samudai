@@ -189,6 +189,21 @@ const Profile: React.FC<ProfileProps> = (props) => {
             type: 'mirror',
             url: formData.links.mirror,
           },
+          {
+            member_id: getMemberId(),
+            type: 'linkedIn',
+            url: formData.links.linkedIn!,
+          },
+          {
+            member_id: getMemberId(),
+            type: 'fiverr',
+            url: formData.links.fiverr!,
+          },
+          {
+            member_id: getMemberId(),
+            type: 'github',
+            url: formData.links.github!,
+          },
         ],
       };
 
