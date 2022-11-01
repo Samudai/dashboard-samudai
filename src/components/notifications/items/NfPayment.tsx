@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import { NotificationContent } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
@@ -12,6 +13,7 @@ interface NfPaymentProps {
 }
 
 const NfPayment: React.FC<NfPaymentProps> = ({ controls, data, time }) => {
+  const navigate = useNavigate();
   return (
     <NfCard className={styles.root}>
       <ul className={styles.list}>
@@ -43,13 +45,17 @@ const NfPayment: React.FC<NfPaymentProps> = ({ controls, data, time }) => {
       </ul>
       {controls && (
         <div className={styles.control}>
-          <Button
+          {/* <Button
             color="black"
             className={clsx(styles.controlBtn, styles.controlBtnCancel)}
           >
             <span>Cancel</span>
-          </Button>
-          <Button color="green" className={clsx(styles.controlBtn, styles.controlBtnPay)}>
+          </Button> */}
+          <Button
+            color="green"
+            className={clsx(styles.controlBtn, styles.controlBtnPay)}
+            onClick={() => navigate(`/${data?.metaData?.extra?.dao_id}/payments`)}
+          >
             <span>Pay</span>
           </Button>
         </div>

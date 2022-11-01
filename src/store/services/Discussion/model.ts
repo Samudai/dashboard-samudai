@@ -14,6 +14,7 @@ export interface creatDiscussionRequest {
     category: string;
     category_id?: string;
     closed: boolean;
+    participants: string[];
   };
 }
 

@@ -13,10 +13,7 @@ const UserInfo: React.FC<IProps> = memo(({ userData }) => {
   return user ? (
     <div className={styles.root}>
       <div className={styles.image}>
-        <img
-          src={user?.profile_picture || '/mockup/img/header-avatar.png'}
-          alt="avatar"
-        />
+        <img src={user?.profile_picture || '/mockup/img/user-4.png'} alt="avatar" />
       </div>
       <h3 className={styles.name} style={{ textAlign: 'center', lineHeight: '1' }}>
         {user?.name || user?.username}

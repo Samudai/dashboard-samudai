@@ -42,7 +42,7 @@ const Reviews: React.FC<ReviewsProps> = (props) => {
           )
         );
       } catch (err) {
-        toast('Failure', 5000, 'Unable to fetch notifications', 'Please retry')();
+        toast('Failure', 5000, 'Unable to fetch reviews notifications', 'Please retry')();
       }
     };
     fun();

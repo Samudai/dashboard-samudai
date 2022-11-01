@@ -572,7 +572,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                   value: item.member_id,
                   label: item.username,
                 }))}
-                placeholder=""
+                placeholder="Type to search"
                 styles={selectRoleStyles}
                 formatOptionLabel={(user: IMember) => (
                   <div className={styles1.content}>
@@ -652,7 +652,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
         </Popup>
       ) : (
         <Popup className={styles.root}>
-          <PopupTitle icon="/img/icons/complete.png" title="Done" />
+          <PopupTitle icon="/img/icons/wallet.png" title="Done" />
           <div className={styles.center}>
             <Complete />
             <p className={styles.sent}>

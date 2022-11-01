@@ -159,7 +159,7 @@ const PaymentsTableItem: React.FC<ownProps> = ({ data, upcoming, updateStat }) =
     };
 
     console.log();
-  }, [payIds]);
+  }, [payIds, daoid]);
 
   useEffect(() => {
     // setAmount(!!value && value?.reduce((acc, curr) => acc + Number(curr.amount), 0));

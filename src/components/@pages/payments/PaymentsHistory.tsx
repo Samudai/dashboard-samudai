@@ -46,7 +46,7 @@ const PaymentsHistory: React.FC = () => {
     isSuccess,
     refetch,
     isFetching,
-  } = useGetPaymentByDaoQuery(daoid!);
+  } = useGetPaymentByDaoQuery(daoid!, { skip: !daoid });
   const [paymentsRes, setPaymentsRes] = useState<daoPaymentObject[]>([]);
   const addPayment = usePopup();
   const [paymentTab, setPaymentTab] = useState<string>(Tabs['Past Transactions']);
@@ -64,7 +64,7 @@ const PaymentsHistory: React.FC = () => {
         console.log(res);
         // const receiver = await getMemberIdfromAddress(res.data!.receiver);
         sendNotification({
-          to: [res.data!.receiver],
+          to: [activeDao],
           for: NotificationsEnums.NotificationFor.ADMIN,
           from: member_id,
           origin: '/payments',
@@ -500,12 +500,11 @@ const PaymentsHistory: React.FC = () => {
     fn();
   }, [providers]);
 
-  useEffect(() => {});
-
   useEffect(() => {
     // refetch();
     // setPaymentsRes(paymentsData?.data || []);
     const payments = paymentsRes?.filter((item) => item.status === paymentTab);
+    console.log('payment payments', payments, paymentsRes);
     setPayments(payments || []);
     // console.log('payment pend', paymentsData?.data);
   }, [paymentsData, isSuccess, daoid, activeDao, temp, paymentsRes, paymentTab]);

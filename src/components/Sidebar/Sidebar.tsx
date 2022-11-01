@@ -11,9 +11,9 @@ import {
 } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Magnifier from 'ui/SVG/Magnifier';
+import LogoutIcon from 'ui/SVG/logout.icon';
 import { getMemberId } from 'utils/utils';
 import './styles/Sidebar.scss';
-import LogoutIcon from 'ui/SVG/logout.icon';
 
 interface SidebarProps {
   mini?: boolean;
@@ -23,11 +23,11 @@ interface SidebarProps {
 
 const Sidebar: React.FC<SidebarProps> = ({ mini, className, onFocus }) => {
   const [fetchUserProfile] = useGetMemberByIdMutation();
+  const [getConnections] = useLazyGetConnectionsByMemberIdQuery();
   const dispatch = useTypedDispatch();
   const memberId = getMemberId();
   const navigate = useNavigate();
   const { daoid } = useParams();
-  const [getConnections] = useLazyGetConnectionsByMemberIdQuery();
   const [connections, setConnections] = useState<any[]>([]);
   const [searchValue, setSearchValue] = useState('');
   const { sidebarActive } = useTypedSelector(selectApp);
@@ -88,7 +88,7 @@ const Sidebar: React.FC<SidebarProps> = ({ mini, className, onFocus }) => {
       <div className="sidebar__overview">
         <SidebarOverview />
       </div>
-      <button className='sidebar__logout' onClick={handleLogout}>
+      <button className="sidebar__logout" onClick={handleLogout}>
         <LogoutIcon />
         <span>Logout</span>
       </button>
