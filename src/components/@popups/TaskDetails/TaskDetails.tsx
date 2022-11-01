@@ -14,17 +14,22 @@ import {
   ProjectResponse,
   TaskResponse,
 } from '@samudai_xyz/gateway-consumer-types/dist/types';
+import { Gnosis } from '@samudai_xyz/web3-sdk/dist/types';
+import { SafeTransactionResponse } from '@samudai_xyz/web3-sdk/dist/types/gnosis/utils/types';
 import { clsx } from 'clsx';
 import { members } from 'root/members';
 import {
   changeProjectid,
   changeTaskid,
+  selectAccount,
+  selectActiveDao,
   selectActiveDaoName,
   selectProvider,
   selectStreamId,
   selectUserName,
   selectWeb3ModalProvider,
 } from 'store/features/common/slice';
+import { useAddPaymentsMutation } from 'store/services/payments/payments';
 import { useLazyGetTaskDetailsQuery } from 'store/services/projects/tasks';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
@@ -65,10 +70,13 @@ interface TaskDetailsProps {
 const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status }) => {
   const contributorPopup = usePopup();
   const profilePopup = usePopup();
+  const [addPaymentTrigger, { isLoading }] = useAddPaymentsMutation();
   const providerEth = useTypedSelector(selectProvider);
+  const address = useTypedSelector(selectAccount);
   const web3Modal = useTypedSelector(selectWeb3ModalProvider);
   const streamId = useTypedSelector(selectStreamId);
   const activeDaoName = useTypedSelector(selectActiveDaoName);
+  const activeDao = useTypedSelector(selectActiveDao);
   const [profile, setProfile] = useState<IMember | null>(null);
   const [task, setTask] = useState<TaskResponse>(task1!);
   const [getDetails] = useLazyGetTaskDetailsQuery();
@@ -171,6 +179,43 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
     }
   };
 
+  const handlePayment = async () => {
+    try {
+      const sdk = new Gnosis(providerEth!, task1?.payout?.[0]?.provider?.chain_id!);
+      const res = (await sdk.createBatchGnosisTx(
+        task1?.payout?.[0]?.provider?.address!,
+        task1?.payout?.[0]?.receiver_address!,
+        task1?.payout?.[0]?.payout_amount?.toString()!,
+        address!,
+        task1?.payout?.[0]?.token_address!!
+          ? task1?.payout?.[0]?.token_address!!
+          : undefined
+      )) as unknown as SafeTransactionResponse;
+
+      const payload = {
+        payment: {
+          sender: task1?.payout?.[0]?.provider?.address!,
+          receiver: task1?.payout?.[0]?.receiver_address?.[0]!, //TODO fetch UUID of receive from backend
+          value: {
+            currency: task1?.payout?.[0]?.payout_currency!,
+            amount: task1?.payout?.[0]?.payout_amount!.toString()!,
+            contract_address: task1?.payout?.[0]?.token_address! || '',
+          },
+          dao_id: activeDao!,
+          transaction_hash: res?.safeTxHash,
+          payment_type: 'gnosis',
+          initiated_at: new Date().toISOString(),
+          created_by: getMemberId(),
+          status: 'pending',
+          chain_id: task1?.payout?.[0]?.provider?.chain_id!,
+        },
+      };
+      await addPaymentTrigger(payload).unwrap();
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
   const statusName = status.find((val) => val.id === task?.col);
 
   return (
@@ -180,6 +225,18 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
           <div className={clsx(styles.main, styles[toCamelCase('review')])}>
             <header className={styles.head}>
               <h3 className={styles.headTitle}>Task Details</h3>
+              {!!task1 &&
+                task1?.payout?.length > 0 &&
+                task1?.payout?.[0]?.provider.provider_type === 'gnosis' && (
+                  <Button
+                    color="green"
+                    onClick={() => {
+                      handlePayment();
+                    }}
+                  >
+                    Pay
+                  </Button>
+                )}
               {statusName?.name === 'done' &&
                 task1?.assignee_member?.includes(getMemberId()) && (
                   <Button
@@ -192,6 +249,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
                     Claim verifiable credentials
                   </Button>
                 )}
+
               {statusName?.name !== 'done' && (
                 <button className={styles.headBtn} onClick={editPopup.open}>
                   <PenIcon />

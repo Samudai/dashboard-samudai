@@ -293,7 +293,6 @@ const TaskAdd: React.FC<TaskAddProps> = ({
       return {
         provider: item.provider,
         payout_amount: Number(item.value),
-        receiverAddress: [], //TODO: change this to the actual address of the member
         payout_currency: item.name || 'ETH',
         payout_symbol: item.symbol || 'ETH',
         safe_address: item.provider.address,

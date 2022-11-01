@@ -36,10 +36,6 @@ interface connectedList {
     connected: boolean;
     value: string;
   };
-  notion: {
-    connected: boolean;
-    value: string;
-  };
   gnosis: {
     connected: boolean;
     value: string;
@@ -61,10 +57,6 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
       value: '',
     },
     gcal: {
-      connected: false,
-      value: '',
-    },
-    notion: {
       connected: false,
       value: '',
     },
@@ -132,15 +124,6 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
                 },
               }));
               break;
-            case 'notion':
-              setList((prev) => ({
-                ...prev,
-                notion: {
-                  connected: item.connected,
-                  value: item.connected ? item.value! : '',
-                },
-              }));
-              break;
           }
         });
         console.log(list);
@@ -148,7 +131,7 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
       .catch(() => {
         console.log('error');
       });
-  }, [daoid]);
+  }, [daoid, activeDao]);
 
   useEffect(() => {
     function checkUserData() {
@@ -180,7 +163,7 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
             name="Gnosis"
             icon="/img/providers/gnosis.svg"
             isConnected={list.gnosis.connected}
-            value={list.discord.value}
+            value={list.gnosis.value}
           />
           <IntegrationsConnectItem
             name="Snapshot"
@@ -194,12 +177,6 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
             icon="/img/socials/google-calendar.svg"
             isConnected={list.gcal.connected || gcalConnected}
             value={list.gcal.value}
-          />
-          <IntegrationsConnectItem
-            name="Notion"
-            icon="/img/socials/notion.svg"
-            isConnected={list.notion.connected || notionConnected}
-            value={list.notion.value}
           />
           <IntegrationsConnectItem
             name="Twitter"
