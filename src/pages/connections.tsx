@@ -35,14 +35,14 @@ const Connections: React.FC = () => {
     const res = await getRequests(memberid!).unwrap();
     setRequests(res?.data?.connections);
   });
-  const [fetRequests, loading2] = useRequest(async () => {
+  const [fetchRequests, loading2] = useRequest(async () => {
     const res = await getConnections(memberid!).unwrap();
     setConnections(res?.data?.connections);
   });
 
   useEffect(() => {
     fetchConnections();
-    fetRequests();
+    fetchRequests();
   }, []);
 
   return (
@@ -103,7 +103,12 @@ const Connections: React.FC = () => {
               ))}
             {activeTab === TabType.Requests &&
               requests?.map((user) => (
-                <ConnectionItem key={user.id} data={user} />
+                <ConnectionItem
+                  key={user.id}
+                  data={user}
+                  fetchConnections={fetchConnections}
+                  fetchRequests={fetchRequests}
+                />
                 // <UserCard
                 //   className={styles.card}
                 //   key={user.id}

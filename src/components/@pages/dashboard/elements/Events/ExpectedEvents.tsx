@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import ReviewsSkeleton from '../Reviews/ReviewsSkeleton';
 import clsx from 'clsx';
+import dayjs from 'dayjs';
 import {
   selectActiveDao,
   selectEventPopUp,
@@ -34,6 +35,8 @@ const ExpectedEvents: React.FC = () => {
   const guildId = useTypedSelector(selectGuildId);
   const [data, setData] = useState<DiscordEvent[]>([]);
   const [gData, setGData] = useState<any[]>([]);
+  const [finalEvents, setFinalEvents] = useState<any>([]);
+  const [googleData, setGoogleData] = useState<any[]>([]);
   const [fetchData, loading] = useRequest(async function () {
     const response = await getDiscordEvents(guildId!).unwrap();
     setData(response?.data || []);
@@ -47,7 +50,24 @@ const ExpectedEvents: React.FC = () => {
     const output = gcalDataArrange(data);
     // console.log('calendar output', output);
     setGData(output);
+    const meetingsFlat: any[] = [];
+    output?.map((item) => {
+      item.meetings.map((meeting: any) => {
+        // console.log('calendar popup', meeting.popup);
+        meetingsFlat.push(meeting.popup);
+      });
+    });
+    console.log('calendar popup', meetingsFlat);
+    setGoogleData(meetingsFlat);
   });
+
+  useEffect(() => {
+    // const collatedEvents = [...events];
+    const collatedEvents = [...data, ...googleData];
+    setFinalEvents(collatedEvents);
+    console.log('calendar final', finalEvents);
+    console.log('calendar collated', collatedEvents);
+  }, [googleData, data]);
 
   const media = { '< 400': 'small' };
 
@@ -56,7 +76,7 @@ const ExpectedEvents: React.FC = () => {
     fetchGData();
   }, [daoid]);
 
-  return data.length > 0 ? (
+  return finalEvents?.length > 0 ? (
     <Block media={media} className="expected-events">
       <Block.Header className="expected-events__header">
         <Block.Title>Upcoming Events</Block.Title>
@@ -69,9 +89,24 @@ const ExpectedEvents: React.FC = () => {
           loading={loading}
           skeleton={<ExpectedEventsSkeleton />}
         >
-          {data?.slice(0, 3).map((item) => (
-            <ExpectedEventsItem {...item} key={item.id} />
-          ))}
+          {finalEvents
+            .filter(
+              (events: {
+                scheduled_start_timestamp:
+                  | string
+                  | number
+                  | Date
+                  | dayjs.Dayjs
+                  | null
+                  | undefined;
+              }) =>
+                dayjs(events.scheduled_start_timestamp).isSame(dayjs()) ||
+                dayjs(events.scheduled_start_timestamp).isAfter(dayjs())
+            )
+            ?.slice(0, 3)
+            .map((item: any) => (
+              <ExpectedEventsItem {...item} key={item.id} />
+            ))}
         </Skeleton>
         <PopupBox
           active={eventPopupBool}

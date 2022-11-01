@@ -1,6 +1,3 @@
-
-
-
 .activity {
   padding: 30px 17px 0 27px;
   border-radius: 25px;
@@ -30,8 +27,8 @@
 
   &:first-child::before {
     top: auto;
-    bottom: 0;
-    height: 50%;
+    bottom: 1px;
+    height: 57%;
   }
 
   &:last-child::before {
@@ -42,6 +39,7 @@
   display: flex;
   align-items: center;
   position: relative;
+  top: -10px;
 
   &::after {
     content: '';
@@ -53,6 +51,12 @@
     background: $clr-orange;
     z-index: 3;
   }
+
+  // &:first-child::before {
+  //   top: auto;
+  //   bottom: 1px;
+  //   height: 57%;
+  // }
 }
 .recent-activity-item__user {
   margin-left: 24px;

@@ -189,11 +189,27 @@ const Profile: React.FC<ProfileProps> = (props) => {
             type: 'mirror',
             url: formData.links.mirror,
           },
+          {
+            member_id: getMemberId(),
+            type: 'linkedIn',
+            url: formData.links.linkedIn!,
+          },
+          {
+            member_id: getMemberId(),
+            type: 'fiverr',
+            url: formData.links.fiverr!,
+          },
+          {
+            member_id: getMemberId(),
+            type: 'github',
+            url: formData.links.github!,
+          },
         ],
       };
 
       const res = await memberUpdate(payload).unwrap();
       setLoad(true);
+      toast('Success', 5000, 'Updated Successfuly', '')();
     } catch (err: any) {
       setLoad(true);
       toast('Failure', 5000, 'Something went wrong', err?.data?.message)();

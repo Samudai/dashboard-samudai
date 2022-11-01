@@ -1,5 +1,5 @@
 import store from '../../store';
-import { departmentRequest } from '../Login/model';
+import { departmentRequest, departmentRequestBulk } from '../Login/model';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import {
   createAccessRequest,
@@ -25,10 +25,11 @@ export const settingsApi = createApi({
       return headers;
     },
   }),
-  tagTypes: ['roles', 'access', 'connection'],
+  tagTypes: ['roles', 'access', 'connection', 'departments'],
   endpoints: (builder) => ({
     getDepartments: builder.query<getDepartmentsRes, string>({
       query: (id) => `api/dao/department/get/${id}`,
+      providesTags: ['departments'],
     }),
     createDepartment: builder.mutation<any, departmentRequest>({
       query: (body) => ({
@@ -36,6 +37,22 @@ export const settingsApi = createApi({
         method: 'POST',
         body,
       }),
+      invalidatesTags: ['departments'],
+    }),
+    createDepartmentBulk: builder.mutation<any, departmentRequestBulk>({
+      query: (body) => ({
+        url: `/api/dao/department/onboarding/createbulk`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['departments'],
+    }),
+    deleteDepartments: builder.mutation<any, string>({
+      query: (id) => ({
+        url: `/api/dao/department/delete/${id}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['departments'],
     }),
     getRoles: builder.query<getRolesResponse, string>({
       query: (id) => `api/dao/role/get/${id}`,
@@ -125,5 +142,7 @@ export const {
   useDeleteTokenMutation,
   useLazyGetDepartmentsQuery,
   useCreateDepartmentMutation,
+  useDeleteDepartmentsMutation,
   useDeleteGitHubMutation,
+  useCreateDepartmentBulkMutation,
 } = settingsApi;

@@ -72,6 +72,7 @@ export interface activityResponse {
 }
 
 export interface updateDashBoardRequest {
+  dashboardId: string;
   widgets: IWidget[];
 }
 

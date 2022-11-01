@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import Select from 'react-select';
 import { selectRoleStyles } from './utils/select-role.styles';
 import colors from 'root/constants/colors';
@@ -33,6 +34,7 @@ const SelectMembers: React.FC<SelectMembersProps> = ({
   formData,
 }) => {
   const [defaultOptions, setDefaultOptions] = useState<IMember[]>([]);
+  const { daoid } = useParams();
 
   useEffect(() => {
     // const accessArray: any[] = [];
@@ -48,7 +50,7 @@ const SelectMembers: React.FC<SelectMembersProps> = ({
     console.log('defaultOptions', formData[id]['members']);
     setDefaultOptions(formData[id]['members']);
     console.log({ defaultOptions });
-  }, [defaultOptions, formData, id]);
+  }, [defaultOptions, formData, id, daoid]);
 
   const [search, setSearch] = useState('');
   const activeDAO = useTypedSelector(selectActiveDao);

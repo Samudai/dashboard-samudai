@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import clsx from 'clsx';
+import { selectSelectedDiscord } from 'store/features/Onboarding/slice';
 import { selectGcal, selectSnapshot } from 'store/features/common/slice';
 import { useTypedSelector } from 'hooks/useStore';
 
@@ -24,7 +25,7 @@ const ConnectListItem: React.FC<ConnectListItemProps> = ({
   const snapshot = useTypedSelector(selectSnapshot);
   const [apps, setApps] = useState<any>({});
   const lcaseTitle = title.toLowerCase();
-
+  const selectedDiscordInfo = useTypedSelector(selectSelectedDiscord);
   useEffect(() => {
     const val: any = sessionStorage.getItem('apps');
     const vals = !!val && JSON.parse(val);
@@ -40,7 +41,7 @@ const ConnectListItem: React.FC<ConnectListItemProps> = ({
       });
       setApps(obj);
     }
-  }, []);
+  }, [selectedDiscordInfo.id]);
 
   useEffect(() => {
     if (title.toLowerCase() === 'google calendar' && gcal) {
@@ -65,6 +66,7 @@ const ConnectListItem: React.FC<ConnectListItemProps> = ({
   }, []);
 
   const [connected, setConnected] = useState(false);
+
   return (
     <li className={clsx('connect-list-item', className)}>
       {!apps?.[lcaseTitle] || title.toLowerCase() === 'ethereum' ? (

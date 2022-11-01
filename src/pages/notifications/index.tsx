@@ -35,14 +35,14 @@ const Notifications = () => {
       try {
         const res = await getNotifications(getMemberId()).unwrap();
         setPaymentData(
-          res?.data
+          [...(res?.data || [])]
             ?.reverse()
             ?.filter(
               (item) => item.scope === NotificationsEnums.NotificationScope.PAYMENT
             ) || ([] as WebNotification[])
         );
         setReviewsData(
-          res?.data
+          [...(res?.data || [])]
             ?.reverse()
             ?.filter(
               (item) => item.scope === NotificationsEnums.NotificationScope.REVIEWS

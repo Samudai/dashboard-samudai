@@ -30,6 +30,7 @@ interface connectedList {
 const ConnectedApps: React.FC<ConnectedAppsProps> = (props) => {
   const [ceramic, setCeramic] = useState('');
   const [getConnectedApps] = useLazyGetConnectedContributorQuery();
+  const [notionConnected, setNotionConnected] = useState(false);
   const [list, setList] = useState<connectedList>({
     discord: {
       connected: false,
@@ -82,12 +83,35 @@ const ConnectedApps: React.FC<ConnectedAppsProps> = (props) => {
                 },
               }));
               break;
+            case 'github':
+              setList((prev) => ({
+                ...prev,
+                github: {
+                  connected: item.connected,
+                  value: item.connected ? item.value! : '',
+                },
+              }));
+              break;
           }
         });
       })
       .catch(() => {
         console.log('error');
       });
+  }, []);
+
+  useEffect(() => {
+    function checkUserData() {
+      const connectedApp = 'notion';
+      const localData = localStorage.getItem(connectedApp);
+      if (!!localData) {
+        setNotionConnected(localData === 'true');
+      }
+    }
+    window.addEventListener('storage', checkUserData);
+    return () => {
+      window.removeEventListener('storage', checkUserData);
+    };
   }, []);
 
   return (
@@ -115,7 +139,7 @@ const ConnectedApps: React.FC<ConnectedAppsProps> = (props) => {
         <IntegrationsConnectItem
           name="Notion"
           icon="/img/socials/notion.svg"
-          isConnected={list.notion.connected || false}
+          isConnected={list.notion.connected || notionConnected}
           value={list.notion.value}
         />
         {/* <IntegrationsCeramic

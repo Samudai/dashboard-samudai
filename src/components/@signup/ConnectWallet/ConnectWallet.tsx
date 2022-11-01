@@ -6,6 +6,7 @@ import { Siwe } from '@samudai_xyz/web3-sdk';
 import axios from 'axios';
 import { ethers } from 'ethers';
 import Web3Modal from 'web3modal';
+import { changeDiscordData, changeSlectedDiscord } from 'store/features/Onboarding/slice';
 import {
   changeAccount,
   changeJwt,
@@ -86,8 +87,14 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({
                   'apps',
                   JSON.stringify(res?.data?.onboardingIntegration || [])
                 );
+                const discordGuilds = {
+                  guildsInfo: res?.data?.guildInfo || [],
+                  memberGuilds: res?.data?.memberGuilds || {},
+                };
+                dispatch(changeDiscordData({ discord: discordGuilds }));
                 dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
                 localStorage.setItem('jwt', `${res?.data?.jwt}`);
+                sessionStorage.setItem('memberInfo', JSON.stringify(res?.data?.member));
                 localStorage.setItem('daoId', `${res?.data?.discord_bot}`);
                 console.log('member does not exist', res?.data?.member?.member_id);
                 if (res?.data?.goTo?.step === 2) {
@@ -110,6 +117,7 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({
                     })
                   );
                   localStorage.setItem('account_type', res?.data?.member_type!);
+
                   step === 3 && onNextModalSkip?.(SignUpModals.ConnectApps);
                   step === 4 && onNextModalSkip?.(SignUpModals.ProfileSetup);
                   step === 5 && onNextModalSkip?.(SignUpModals.ProfileSetup);
@@ -158,7 +166,7 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({
       <ModalTitle icon="/img/icons/wallet.png" title="Connect Wallet" />
       {/* <h4 className="connect-wallet__subtitle">Sign in with:</h4> */}
       <ConnectList className="connect-wallet__connects">
-        <ConnectList.Item
+        <ConnectList.Wallet
           className="connect-wallet__connects-item"
           icon="/img/tokens/eth.svg"
           title="Ethereum"

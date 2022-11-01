@@ -16,7 +16,7 @@ import { Gnosis, GnosisFetch, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
 import dayjs, { Dayjs } from 'dayjs';
 import { ethers } from 'ethers';
-import { selectStyles } from 'root/constants/selectStyles';
+import { selectStyles } from 'root/constants/selectStyles1';
 import { selectActiveDao, selectProvider } from 'store/features/common/slice';
 import {
   useGetParcelBalanceMutation,
@@ -106,7 +106,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
   const [contributors, setContributors] = useState<IMember[]>([]);
   const [description, setDescription] = useInput<HTMLTextAreaElement>('');
   const [bounty, setBounty, _, clearBounty] = useInput('');
-
+  const [walletAddress, setWalletAddress] = useState('');
   const [options, setOptions] = useState<Provider[]>([] as Provider[]);
   const [activeProvider, setActiveProvider] = useState<Provider>({} as Provider);
   const [balance, setBalance] = useState<string>('');
@@ -293,7 +293,6 @@ const TaskAdd: React.FC<TaskAddProps> = ({
       return {
         provider: item.provider,
         payout_amount: Number(item.value),
-        receiverAddress: '0x8aFDb350650E659c3d8cB892afBB989b785a172d', //TODO: change this to the actual address of the member
         payout_currency: item.name || 'ETH',
         payout_symbol: item.symbol || 'ETH',
         safe_address: item.provider.address,

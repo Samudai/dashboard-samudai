@@ -39,6 +39,7 @@ import './Dashboard.scss';
 const Dao = () => {
   const activeDao = useTypedSelector(selectActiveDao);
   const [getDashboard, { isFetching }] = useLazyGetDashboardIdQuery();
+  const [dashboardId, setDashboardId] = useState<string>('');
   const activeDaoName = useTypedSelector(selectActiveDaoName);
   const [updateDashboard] = useUpdateDashboardMutation();
   const token_gating = useTypedSelector(selectTokenGating);
@@ -54,10 +55,11 @@ const Dao = () => {
       getDashboard(daoid)
         .unwrap()
         .then((res) => {
+          setDashboardId(res?.data?.dashboards[0]?.dashboard_id || '1');
           dispatch(
             updateLayoutView({
               viewId: 1,
-              widgets: widgets || res.data?.dashboards?.[0]?.widgets || widgets,
+              widgets: res.data?.dashboards?.[0]?.widgets || widgets,
             })
           );
           setFetchDashboard(true);
@@ -77,7 +79,7 @@ const Dao = () => {
 
   useEffect(() => {
     fetchDashboard &&
-      updateDashboard({ widgets: widgets })
+      updateDashboard({ widgets: widgets, dashboardId: dashboardId })
         .unwrap()
         .then((res) => {
           console.log(res);

@@ -19,12 +19,14 @@ const Socials: React.FC<SocialsProps> = ({ className, social }) => {
   const [socials, setSocials] = useState<any>({});
 
   useEffect(() => {
+    console.log('social', social);
     const user: any = {};
     social?.forEach((val) => {
       user[val.type] = val.url;
     });
     setSocials(user);
-  }, []);
+    console.log(user);
+  }, [social]);
 
   return (
     <div className={clsx('socials', className)}>

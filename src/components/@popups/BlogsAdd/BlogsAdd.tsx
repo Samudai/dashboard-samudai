@@ -72,6 +72,7 @@ const BlogsAdd: React.FC<BlogsAddProps> = ({ onClose, onClose1, fetchData }) => 
         clearlink();
         onClose1();
         onClose();
+        toast('Success', 5000, 'Blog Added', '')();
         setTimeout(() => {
           setLoading(false);
           fetchData();
@@ -79,6 +80,7 @@ const BlogsAdd: React.FC<BlogsAddProps> = ({ onClose, onClose1, fetchData }) => 
       })
       .catch((err) => {
         setLoading(false);
+        toast('Failure', 5000, 'Unable to add blog', 'Please check the link')();
         console.error(err);
       });
   };

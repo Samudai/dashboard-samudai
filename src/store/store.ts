@@ -1,3 +1,4 @@
+import onboardingReducer from './features/Onboarding/slice';
 import appReducer from './features/app/slice';
 import commonReducer from './features/common/slice';
 import daoReducer from './features/dao/slice';
@@ -35,6 +36,7 @@ const store = configureStore({
     projectsSlice: projectSlice,
     dao: daoReducer,
     commonReducer: commonReducer,
+    onboardingReducer: onboardingReducer,
     payments: paymentsSlice,
     notifications: notificationReducer,
     [projectApi.reducerPath]: projectApi.reducer,

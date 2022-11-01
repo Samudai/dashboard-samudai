@@ -128,7 +128,7 @@ const DiscussionItem: React.FC<DiscussionItemProps> = ({
         )}
         <li className={styles.colParticipants}>
           <p className={styles.name}>Participants</p>
-          <Members className={styles.members} users={members || data.participants} />
+          <Members className={styles.members} users={data.participants} />
           {!optedIn && (
             <Button color="green" style={{ padding: '10px 22px' }} onClick={handleOptIn}>
               Join
