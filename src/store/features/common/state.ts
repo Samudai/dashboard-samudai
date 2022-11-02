@@ -51,6 +51,7 @@ export interface CommonSliceState {
     connected: boolean;
     value: string;
   };
+  pinnedProjects: string[];
 }
 
 export const initialState: CommonSliceState = {
@@ -99,4 +100,5 @@ export const initialState: CommonSliceState = {
     connected: false,
     value: '',
   },
+  pinnedProjects: [],
 };

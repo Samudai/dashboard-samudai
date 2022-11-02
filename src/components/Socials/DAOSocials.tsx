@@ -20,33 +20,29 @@ const Socials: React.FC<SocialsProps> = ({ className, social }) => {
   const [updateSocial] = useUpdateDaoSocialsMutation();
   const [socials, setSocials] = useState<any>(social);
 
-  // useEffect(() => {
-  //   const user: any = {};
-  //   social?.forEach((val) => {
-  //     user[val.type] = val.url;
-  //   });
-  //   setSocials(user);
-  // }, []);
+  useEffect(() => {
+    setSocials(social);
+  }, [social]);
 
   return (
     <div className={clsx('socials', className)}>
       <ul className="socials__list">
         <SocialsItem
           className="icon-discord"
-          href={social?.discord}
+          href={socials?.discord}
           icon={<SocialIcons.Discord />}
         />
         <SocialsItem
           className="icon-dribbble"
-          href={social?.twitter}
+          href={socials?.twitter}
           icon={<SocialIcons.Twitter />}
         />
         <SocialsItem
-          className="icon-discord"
-          href={social?.mirror}
+          className={clsx(social?.mirror ? 'icon-mirror1' : 'icon-mirror')}
+          href={socials?.mirror}
           icon={<SocialIcons.Mirror />}
         />
-        <SocialsItem className="icon-dribbble" href={social?.website} icon={<></>} />
+        <SocialsItem className="icon-dribbble" href={socials?.website} icon={<></>} />
       </ul>
     </div>
   );

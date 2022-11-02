@@ -3,7 +3,11 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { ProjectEnums, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { members as contributors } from 'root/members';
-import { changeProjectid } from 'store/features/common/slice';
+import {
+  addPinnedProject,
+  changeProjectid,
+  removePinnedProject,
+} from 'store/features/common/slice';
 import { changeShowSettings } from 'store/features/common/slice';
 import { useUpdatePinnedMutation } from 'store/services/projects/totalProjects';
 import { useTypedDispatch } from 'hooks/useStore';
@@ -72,6 +76,14 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
       toast('Failure', 5000, 'error', err?.data?.message)();
     }
   };
+
+  useEffect(() => {
+    if (bookmark) {
+      dispatch(addPinnedProject({ pinned: project.project_id! }));
+    } else {
+      dispatch(removePinnedProject({ pinned: project.project_id! }));
+    }
+  }, [bookmark]);
 
   return (
     <Component

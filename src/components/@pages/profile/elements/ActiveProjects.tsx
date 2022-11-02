@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { useParams } from 'react-router-dom';
 import { selectActiveDao, selectRoles } from 'store/features/common/slice';
 import { selectProjects } from 'store/features/projects/slice';
 import { useGetProjectByMemberIdMutation } from 'store/services/userProfile/userProfile';
@@ -11,11 +12,9 @@ const ActiveProjects: React.FC = () => {
   const activeDAO = useTypedSelector(selectActiveDao);
   const roles = useTypedSelector(selectRoles);
   const dispatch = useTypedDispatch();
-  const localData = localStorage.getItem('signUp');
-  const parsedData = !!localData && JSON.parse(localData);
-  const member_id = !!parsedData && parsedData.member_id;
+  const { memberid } = useParams();
   const payload = {
-    member_id: member_id,
+    member_id: memberid!,
     daos: [
       {
         dao_id: activeDAO,
@@ -38,7 +37,7 @@ const ActiveProjects: React.FC = () => {
     // fetchProjects();
     fetchProjects();
     console.log('Dao Changed to', activeDAO);
-  }, [activeDAO, roles]);
+  }, [activeDAO, roles, memberid]);
 
   return (
     <Block className="active-projects">

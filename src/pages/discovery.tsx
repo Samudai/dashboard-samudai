@@ -33,6 +33,7 @@ import {
 } from 'components/@pages/discovery/utils/types';
 import Filter from 'components/@popups/components/elements/Filter';
 import Header from 'components/Header/Header';
+import Loader from 'components/Loader/Loader';
 import Back from 'ui/@buttons/Back/Back';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
@@ -70,6 +71,7 @@ const Discovery: React.FC = () => {
   const [sort, setSort] = useState<DiscoverySortType>(
     getSortList(role === Roles.ADMIN)[0]
   );
+  const [loading, setLoading] = useState<boolean>(false);
   const [rangeBounty, setRangeBounty] = useState({ min: 0, max: 0 });
   const [filter, setFilter] = useState<DiscoveryFilterType>(getDefaultDiscoveryFilter());
   const [search, setSearch, , clearSearch] = useInput('');
@@ -84,6 +86,7 @@ const Discovery: React.FC = () => {
   const fun1 = async () => {
     if (search.length > 1 && search.length < 3) return;
     try {
+      setLoading(true);
       const res = await getDiscoveryDao(!!search ? `query=${search}` : '').unwrap();
       const res3 = await getFavoriteDaos(getMemberId()).unwrap();
       setDaoData(res?.data || ([] as DiscoverDAOResponse[]));
@@ -92,16 +95,21 @@ const Discovery: React.FC = () => {
         return acc;
       }, {});
       setFavDaos(daoToFavMap || {});
+      setLoading(false);
     } catch (err) {
+      setLoading(false);
       toast('Failure', 5000, 'Error in fetching discovery data', '');
     }
   };
   const fun2 = async () => {
     if (search.length > 1 && search.length < 3) return;
     try {
+      setLoading(true);
       const res2 = await getDiscoveryMember(!!search ? `query=${search}` : '').unwrap();
       setMemberData(res2?.data || ([] as DiscoverMemberResponse[]));
+      setLoading(false);
     } catch (err) {
+      setLoading(false);
       toast('Failure', 5000, 'Error in fetching discovery data', '');
     }
   };
@@ -235,18 +243,22 @@ const Discovery: React.FC = () => {
             </button>
           </div>
         )} */}
-        <div className={styles.body}>
-          <ul className={styles.list}>
-            {(role === Roles.ADMIN ? daoData : memberData || []).map((item) => (
-              <DiscoveryCard
-                type={role === Roles.ADMIN ? 'dao' : 'profile'}
-                data={item}
-                favDaoId={favDaos[item.dao_id]}
-                key={role === Roles.ADMIN ? item?.dao_id : item?.member_id}
-              />
-            ))}
-          </ul>
-        </div>
+        {!loading ? (
+          <div className={styles.body}>
+            <ul className={styles.list}>
+              {(role === Roles.ADMIN ? daoData : memberData || []).map((item) => (
+                <DiscoveryCard
+                  type={role === Roles.ADMIN ? 'dao' : 'profile'}
+                  data={item}
+                  favDaoId={favDaos[item.dao_id]}
+                  key={role === Roles.ADMIN ? item?.dao_id : item?.member_id}
+                />
+              ))}
+            </ul>
+          </div>
+        ) : (
+          <Loader />
+        )}
       </div>
       <Filter active={filterPopup.active} onClose={filterPopup.close}>
         <DiscoveryFilter

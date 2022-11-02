@@ -5,7 +5,11 @@ import {
   ProjectEnums,
   ProjectResponse,
 } from '@samudai_xyz/gateway-consumer-types';
-import { changeProjectid, selectActiveDao } from 'store/features/common/slice';
+import {
+  changeProjectid,
+  selectActiveDao,
+  selectPinnedProjects,
+} from 'store/features/common/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import ChartIcons from 'ui/SVG/chart';
 import { ProjectHelper } from 'utils/helpers/ProjectHelper';
@@ -29,7 +33,9 @@ const replaceName = (status: string) => {
 
 const Progress: React.FC<ProgressProps> = ({ statistic, projects }) => {
   const items = Object.entries(statistic);
+  const dispatch = useTypedDispatch();
   const activeDAO = useTypedSelector(selectActiveDao);
+  const pinnedProjects = useTypedSelector(selectPinnedProjects);
   const navigate = useNavigate();
   const investment = projects
     .filter((project) => project?.project_type === ProjectEnums.ProjectType.INVESTMENT)
@@ -38,9 +44,8 @@ const Progress: React.FC<ProgressProps> = ({ statistic, projects }) => {
     .filter((project) => project?.project_type === ProjectEnums.ProjectType.DEFAULT)
     .filter((project) => project?.access !== AccessEnums.AccessType.HIDDEN);
   const favorite = projects
-    .filter((project) => project?.pinned === true)
-    .filter((project) => project?.access !== AccessEnums.AccessType.HIDDEN);
-  const dispatch = useTypedDispatch();
+    .filter((project) => project?.access !== AccessEnums.AccessType.HIDDEN)
+    .filter((project) => pinnedProjects.includes(project.project_id!));
   return (
     <div className={styles.root}>
       <ul className={styles.list}>

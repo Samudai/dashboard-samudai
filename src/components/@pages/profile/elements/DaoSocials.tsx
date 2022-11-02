@@ -45,25 +45,7 @@ const SocialPortfolio: React.FC<IProps> = () => {
   const [getDaoSocials] = useLazyGetDaoSocialsQuery();
   const [social, setSocial] = useState<any[]>([]);
   const [popupData, setPopUpdata] = useState<any[]>([]);
-
-  useEffect(() => {
-    const fun = async () => {
-      try {
-        const res = await getDaoSocials(daoid!).unwrap();
-        setPopUpdata(res?.data?.socials);
-        // setSocial(res?.data?.socials);
-        const user: any = {};
-        res?.data?.socials?.forEach((val: any) => {
-          user[val.type] = val.url;
-        });
-        setSocial(user);
-        setFormData({ links: user });
-      } catch (err) {
-        console.error(err);
-      }
-    };
-    fun();
-  }, [daoid, activeDao]);
+  const [temp, setTemp] = useState<boolean>(false);
 
   const [formData, setFormData] = useState<any>({
     links: {
@@ -73,6 +55,25 @@ const SocialPortfolio: React.FC<IProps> = () => {
       website: '',
     },
   });
+  const fun = async () => {
+    try {
+      const res = await getDaoSocials(daoid!).unwrap();
+      setPopUpdata(res?.data?.socials);
+      // setSocial(res?.data?.socials);
+      const user: any = {};
+      res?.data?.socials?.forEach((val: any) => {
+        user[val.type] = val.url;
+      });
+      setSocial(user);
+      setFormData({ links: user });
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  useEffect(() => {
+    fun();
+  }, [daoid, activeDao, temp]);
 
   const handleLinks = (name: keyof FormDataLinksType) => {
     return (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -105,6 +106,9 @@ const SocialPortfolio: React.FC<IProps> = () => {
           links={social || []}
           onChange={handleLinks}
           onClose={popup.close}
+          setTemp={setTemp}
+          temp={temp}
+          fun={fun}
         />
       </PopupBox>
     </Block>
