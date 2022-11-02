@@ -34,6 +34,7 @@ interface ProjectCardProps {
   visibility?: ProjectEnums.Visibility;
   isPin?: boolean;
   pinned?: boolean;
+  board?: boolean;
 }
 
 const ProjectCard: React.FC<ProjectCardProps> = ({
@@ -45,6 +46,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   visibility = ProjectVisibilty.PUBLIC,
   isPin,
   pinned,
+  board = false,
 }) => {
   // const contributors = ProjectHelper.getContributorsAll(project);
   // const comments = ProjectHelper.getCommentsAll(project);
@@ -57,7 +59,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
       ? 0
       : ((project?.completed_task_count || 0) * 100) / (project?.task_count || 0);
 
-  const isPrivate = visibility === ProjectVisibilty.MEMBER;
+  const isPrivate = project?.visibility === 'private' && !board;
   const navigate = useNavigate();
   const dispatch = useTypedDispatch();
 

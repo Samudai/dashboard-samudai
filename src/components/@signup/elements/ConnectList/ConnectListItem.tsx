@@ -52,6 +52,12 @@ const ConnectListItem: React.FC<ConnectListItemProps> = ({
   }, [gcal, snapshot]);
 
   useEffect(() => {
+    if (title.toLowerCase() === 'google calendar' && apps?.['google calendar']) {
+      setConnected(true);
+    }
+  }, []);
+
+  useEffect(() => {
     function checkUserData() {
       const connectedApp = title.toLowerCase();
       const localData = localStorage.getItem(connectedApp);

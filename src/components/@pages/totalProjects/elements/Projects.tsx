@@ -122,6 +122,7 @@ const Projects: React.FC<ProjectsProps> = ({ projects, fetch1 }) => {
                 key={id}
                 pinned={project?.pinned}
                 isPin
+                board
               />
             ))}
         </ul>
