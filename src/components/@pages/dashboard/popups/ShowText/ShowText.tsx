@@ -38,6 +38,7 @@ const ShowText: React.FC<ShowTextProps> = ({ onCloseModal, text, title }) => {
         value={text}
         // onChange={setSpaceId}
         className={styles.input}
+        style={{ color: '#a0a0a0e0' }}
       />
       {/* <Button color="green" className={styles.doneBtn}>
         <span>Done</span>

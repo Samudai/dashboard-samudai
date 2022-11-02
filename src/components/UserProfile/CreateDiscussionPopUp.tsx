@@ -5,6 +5,7 @@ import Popup from 'components/@popups/components/Popup/Popup';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Loader from 'components/Loader/Loader';
 import Button from 'ui/@buttons/Button/Button';
+import { cutText } from 'utils/format';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import './styles/ClaimSubdomain.scss';
@@ -25,16 +26,15 @@ const CreateDiscussion: React.FC<IProps> = ({ onClose, data }) => {
         discussion: {
           dao_id: daoid!,
           topic: data?.title,
-          description: data?.body,
+          description: cutText(data?.body, 200),
           created_by: getMemberId(),
-          category: 'Proposal',
+          category: 'proposal',
           category_id: undefined,
           closed: false,
-          participants: [],
         },
+        participants: [],
       }).unwrap();
-      res?.data &&
-        navigate(`/${res?.data?.dao_id}/discussions/${res?.data?.discussion_id}`);
+      res?.data && navigate(`/${daoid}/discussions/${res?.data?.discussion_id}`);
     } catch (err) {
       toast('Failure', 5000, 'Creating discussion failed', '')();
     }

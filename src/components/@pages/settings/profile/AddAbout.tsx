@@ -44,6 +44,13 @@ const AddAbout: React.FC<AddAboutProps> = ({
       toast('Failure', 5000, 'Input Field cannot be empty', '')();
       return;
     }
+    if (text.length > 1500)
+      return toast(
+        'Failure',
+        5000,
+        'Input Field cannot be more than 1500 characters',
+        ''
+      )();
     const dao = daoData;
     dao.about = text;
 

@@ -90,10 +90,10 @@ const Chart: React.FC = () => {
         <Skeleton className="chart__box" loading={loading} skeleton={<ChartSkeleton />}>
           <Block.Header className={clsx('chart__header', activeTab.type)}>
             <div className="chart__header-status">
-              <ChartTooltip active payload={[{ value: 15 }]} />
+              <ChartTooltip active={false} payload={[{ value: 15 }]} />
             </div>
             <div className="chart__controls">
-              <div className="chart__controls-period">
+              <div className="chart__controls-period" style={{ marginRight: '145px' }}>
                 {chartPeriod.map((period) => (
                   <button
                     className={clsx('chart__controls-period-btn', {
@@ -111,7 +111,7 @@ const Chart: React.FC = () => {
                   <ChartIcons.LineChart />
                 </button>
                 <button className="chart__controls-type-btn">
-                  <ChartIcons.BarChart />
+                  {/* <ChartIcons.BarChart /> */}
                 </button>
               </div>
             </div>
