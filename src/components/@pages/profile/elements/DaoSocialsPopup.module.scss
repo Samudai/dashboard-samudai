@@ -79,9 +79,9 @@
 .input {
   margin-left: 24px;
 
-  [data-role='input'] {
-    &::placeholder {
-      text-transform: capitalize;
-    }
-  }
+  // [data-role='input'] {
+  //   &::placeholder {
+  //     text-transform: capitalize;
+  //   }
+  // }
 }

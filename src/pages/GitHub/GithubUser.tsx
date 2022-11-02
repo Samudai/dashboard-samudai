@@ -21,7 +21,7 @@ const GithubUser = () => {
         const res = await gitHubUser({
           code: code || '',
           member_id: member_id,
-          redirectUri: 'http://localhost:3000/githubuser',
+          redirectUri: window.location.origin + '/githubuser',
         }).unwrap();
         localStorage.setItem('github', 'true');
         const localData = localStorage.getItem('signUp');

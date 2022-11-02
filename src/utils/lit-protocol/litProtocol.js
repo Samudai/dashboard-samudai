@@ -25,7 +25,7 @@ export const initLit = async (
     const litNodeClient = new LitJsSdk.LitNodeClient({ alertWhenUnauthorized: false });
     await litNodeClient.connect();
 
-    const authSig = await LitJsSdk.checkAndSignAuthMessage({ chain: chain });
+    const authSig = await LitJsSdk.checkAndSignAuthMessage({ chain });
 
     const resourceId = {
       baseUrl: baseUrl,
@@ -46,14 +46,14 @@ export const initLit = async (
 
     const jwt = await litNodeClient.getSignedToken({
       accessControlConditions,
-      chain: 'ethereum',
+      chain,
       authSig,
       resourceId,
     });
 
     if (jwt) {
       const result = await axios.post(
-        `${process.env.REACT_APP_GATEWAY}api/web3/tokengating/add`,
+        `${process.env.REACT_APP_GATEWAY}/api/web3/tokengating/add`,
         {
           daoId: daoId,
           resourceId: resourceId,
@@ -80,7 +80,7 @@ export const verifyLitAccess = async (daoId) => {
     await litNodeClient.connect();
 
     const result = await axios.get(
-      `${process.env.REACT_APP_GATEWAY}api/web3/tokengating/get/${daoId}`,
+      `${process.env.REACT_APP_GATEWAY}/api/web3/tokengating/get/${daoId}`,
       {
         headers: {
           Authorization: `Bearer ${localStorage.getItem('jwt')}`,
@@ -107,7 +107,7 @@ export const verifyLitAccess = async (daoId) => {
 
     console.log({ accessControlConditions, resourceId, chain });
 
-    const authSig = await LitJsSdk.checkAndSignAuthMessage({ chain: 'ethereum' });
+    const authSig = await LitJsSdk.checkAndSignAuthMessage({ chain: accessControlConditionsData.chain });
     const jwt = await litNodeClient.getSignedToken({
       accessControlConditions: accessControlConditions,
       chain: chain,
@@ -126,7 +126,6 @@ export const verifyLitAccess = async (daoId) => {
     } else {
       return false;
     }
-    return false;
   } catch (err) {
     console.log(err);
     return false;

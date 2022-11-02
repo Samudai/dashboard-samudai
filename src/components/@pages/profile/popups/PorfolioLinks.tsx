@@ -32,6 +32,7 @@ type OrderType2 = Record<
   keyof FormDataLinksType,
   {
     icon: JSX.Element;
+    placeholder: string;
   }
 >;
 
@@ -69,24 +70,31 @@ const order: OrderType[] = [
 const order2: OrderType2 = {
   behance: {
     icon: <Socials.Behance />,
+    placeholder: 'https://www.behance.net/username',
   },
   twitter: {
     icon: <Socials.Twitter />,
+    placeholder: 'https://twitter.com/username',
   },
   dribbble: {
     icon: <Socials.Dribbble />,
+    placeholder: 'https://dribbble.com/username',
   },
   fiverr: {
     icon: <Socials.Fiverr />,
+    placeholder: 'https://fiverr.com/username',
   },
   github: {
     icon: <Socials.Github2 />,
+    placeholder: 'https://github.com/username',
   },
   linkedIn: {
     icon: <Socials.LinkedIn />,
+    placeholder: 'https://linkedin.com/username',
   },
   mirror: {
     icon: <Socials.Mirror />,
+    placeholder: 'https://mirror.xyz/username',
   },
 };
 
@@ -109,7 +117,7 @@ const PorfolioLinks: React.FC<PorfolioLinksProps> = ({
               name={fieldName.toLowerCase()}
               onChange={onChange(fieldName)}
               initialValue={filledLinks?.[fieldName]}
-              placeholder={name}
+              placeholder={order2?.[fieldName]?.placeholder || name}
               key={name}
             />
           );
