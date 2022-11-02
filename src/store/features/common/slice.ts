@@ -53,6 +53,8 @@ export const selectEventPopUp = (state: RootState) => state.commonReducer.eventP
 export const selectReviewsData = (state: RootState) => state.commonReducer.reviewsData;
 export const selectPaymentsData = (state: RootState) => state.commonReducer.paymentsData;
 export const selectTwitterData = (state: RootState) => state.commonReducer.twitterdata;
+export const selectPinnedProjects = (state: RootState) =>
+  state.commonReducer.pinnedProjects;
 export const {
   changeActiveDao,
   changeActiveDaoName,
@@ -86,6 +88,8 @@ export const {
   changeReviewsData,
   changePaymentsData,
   changeTwitterData,
+  addPinnedProject,
+  removePinnedProject,
 } = commonSlice.actions;
 
 export default commonSlice.reducer;

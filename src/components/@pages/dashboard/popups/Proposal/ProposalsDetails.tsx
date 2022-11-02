@@ -1,8 +1,13 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import dayjs from 'dayjs';
 import { selectProvider } from 'store/features/common/slice';
+import { useLazyGetDiscussionsByProposalQuery } from 'store/services/Discussion/discussion';
+import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
 import Popup from 'components/@popups/components/Popup/Popup';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import CreateDiscussionPopUp from 'components/UserProfile/CreateDiscussionPopUp';
 import Button from 'ui/@buttons/Button/Button';
 import Progress from 'ui/Progress/Progress';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
@@ -26,6 +31,8 @@ const ProposalsDetails: React.FC<ProposalsDetailsProps> = ({
   data,
 }) => {
   const providerEth = useTypedSelector(selectProvider);
+  const navigate = useNavigate();
+  const [getDiscussionId] = useLazyGetDiscussionsByProposalQuery();
   const [author, setAuthor] = useState(data.author);
   console.log('proposalData', data);
   const getENS = async () => {
@@ -35,7 +42,17 @@ const ProposalsDetails: React.FC<ProposalsDetailsProps> = ({
     console.log(name);
     console.log(address, data.author);
   };
+  const createPopUp = usePopup();
 
+  const goToDiscussion = async () => {
+    const response = await getDiscussionId(data.id).unwrap();
+
+    !!response?.data?.discussion_id
+      ? navigate(
+          `/${response?.data?.dao_id}/discussions/${response?.data?.discussion_id}`
+        )
+      : createPopUp.open();
+  };
   const handleClick = async () => {
     window.open(
       `https://snapshot.org/#/${data.space.id}/proposal/${data.id}`,
@@ -84,7 +101,7 @@ const ProposalsDetails: React.FC<ProposalsDetailsProps> = ({
             <span>Add Discussion</span>
           </button>
         ) : (
-          <button className={styles.headBtn} data-discuss>
+          <button className={styles.headBtn} data-discuss onClick={goToDiscussion}>
             <span>Discussions</span>
             <ArrowLeftIcon />
           </button>
@@ -203,6 +220,9 @@ const ProposalsDetails: React.FC<ProposalsDetailsProps> = ({
           </li>
         ))}
       </ul>
+      <PopupBox active={createPopUp.active} onClose={createPopUp.close}>
+        <CreateDiscussionPopUp onClose={createPopUp.close} data={data} />
+      </PopupBox>
     </Popup>
   );
 };

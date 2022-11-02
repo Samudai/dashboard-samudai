@@ -21,7 +21,7 @@ function Notion() {
         const res = await notionAuth({
           code: code || '',
           member_id: member_id,
-          redirectUri: 'http://localhost:3000/notion',
+          redirectUri: window.location.origin + '/notion',
         }).unwrap();
         localStorage.setItem('notion', 'true');
         const localData = localStorage.getItem('signUp');

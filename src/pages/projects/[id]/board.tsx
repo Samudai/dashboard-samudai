@@ -147,9 +147,9 @@ const ProjectsBoard = () => {
                 {/* <button className={styles.panelAddMember} onClick={membersPopup.open}>
                   <PlusIcon />
                 </button> */}
-                <button className={styles.panelBtn} onClick={attachmentsPopup.open}>
+                {/* <button className={styles.panelBtn} onClick={attachmentsPopup.open}>
                   <AttachmentIcon />
-                </button>
+                </button> */}
                 <button className={styles.panelBtn} onClick={settingsPopup.open}>
                   <SettingsIcon />
                 </button>

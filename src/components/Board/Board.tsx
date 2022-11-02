@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { DragDropContext, DropResult, Droppable } from 'react-beautiful-dnd';
 import ScrollContainer from 'react-indiana-drag-scroll';
-import { useParams, useSearchParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { selectActiveDao, selectProvider } from '../../store/features/common/slice';
 import { parcelSign } from '../../utils/parcelUtils';
 import {
@@ -71,6 +71,7 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
   const member_id = getMemberId();
   const account = useTypedSelector(selectAccount);
   const activeDao = useTypedSelector(selectActiveDao);
+  const navigate = useNavigate();
   const [addPaymentTrigger, { isLoading }] = useAddPaymentsMutation();
   const editPopup = usePopup();
   useEffect(() => {
@@ -80,6 +81,12 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
       taskAddPopUp.close();
     }
   }, [newTask, daoid, id]);
+
+  useEffect(() => {
+    if (daoid && project.link_id !== daoid) {
+      navigate(`/${daoid}/projects`);
+    }
+  }, [daoid, activeDao]);
 
   const handleAddPayment = (payment: any) => {
     addPaymentTrigger(payment)

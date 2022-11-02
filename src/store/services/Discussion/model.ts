@@ -49,6 +49,15 @@ export interface getDiscussionByMemberIdResponse {
   error?: string;
 }
 
+export interface discussionByProposalRes {
+  message: string;
+  data: {
+    discussion_id: string;
+    dao_id: string;
+  };
+  error?: string;
+}
+
 export interface createMessageReq {
   message: {
     discussion_id: string;

@@ -141,7 +141,7 @@ const TaskDetailsEdit: React.FC<TaskDetailsProps> = ({
           onChange={setDescription}
           className={styles.textArea}
         />
-        <div className={clsx(managerStyles.manager, styles.manager)}>
+        {/* <div className={clsx(managerStyles.manager, styles.manager)}>
           {project?.poc_member && (
             <UserInfo className={managerStyles.managerInfo} data={project.poc_member} />
           )}
@@ -149,7 +149,7 @@ const TaskDetailsEdit: React.FC<TaskDetailsProps> = ({
             <img src="/img/icons/user-edit.svg" alt="user-edit" />
             <span>Point of contact</span>
           </button>
-        </div>
+        </div> */}
         <div className={styles.controls}>
           <Button color="transparent" className={styles.controlsBtn} onClick={onClose}>
             Cancel

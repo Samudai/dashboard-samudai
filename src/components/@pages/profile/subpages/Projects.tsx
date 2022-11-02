@@ -155,7 +155,7 @@ const Projects: React.FC = () => {
   const handleDropDownChange = (value: dropdownItem) => {
     setActiveDropDown(value);
   };
-  const project = data[0];
+  const project = data.find((item) => item.visibility !== 'private');
 
   if (!project) {
     return <Loader />;
