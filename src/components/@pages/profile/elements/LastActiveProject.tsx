@@ -31,7 +31,10 @@ const LastActiveProject: React.FC<LastActiveProjectProps> = ({ project }) => {
         <ProjectCard className="last-active-project__card" project={project} />
         <div className="last-active-project__data">
           <p className="last-active-project__data-title">Team Members</p>
-          <Members users={members} className="last-active-project__members" />
+          <Members
+            users={project.contributor_list}
+            className="last-active-project__members"
+          />
           <p className="last-active-project__data-title last-active-project__data-title_progress">
             Project Progress
           </p>

@@ -237,7 +237,9 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
               <ul className={styles.rowStats}>
                 <li className={styles.rowStatsItem}>
                   <PeopleIcon className={styles.rowStatsIcon} />
-                  <p className={styles.rowStatsValue}>{contributors.length}</p>
+                  <p className={styles.rowStatsValue}>
+                    {project?.contributor_list?.length}
+                  </p>
                 </li>
                 {/* <li className={styles.rowStatsItem}>
                   <CommentsIcon className={styles.rowStatsIcon} />
