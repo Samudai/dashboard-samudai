@@ -5,7 +5,7 @@ import { useLazyGetProjectAccessQuery } from 'store/services/projects/totalProje
 import useInput from 'hooks/useInput';
 import AccessManagmentItem from 'components/@pages/settings/AccessManagmentItem';
 import styles from 'components/@pages/settings/styles/SelectRole.module.scss';
-import { selectRoleStyles } from 'components/@pages/settings/utils/select-role.styles';
+import { selectRoleStyles1 } from 'components/@pages/settings/utils/select-role.styles';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Button from 'ui/@buttons/Button/Button';
@@ -84,7 +84,7 @@ const ShareProject: React.FC<IProps> = ({ onClose, projectId }) => {
                 onChange={handleChange}
                 options={list}
                 // menuIsOpen
-                styles={selectRoleStyles}
+                styles={selectRoleStyles1}
                 placeholder="Select Access"
                 formatOptionLabel={(data: { label: string }) => (
                   <div className={styles.label} data-select-label>
