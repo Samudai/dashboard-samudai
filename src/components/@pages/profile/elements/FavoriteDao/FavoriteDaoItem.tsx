@@ -13,7 +13,7 @@ const FavoriteDaoItem: React.FC<any> = ({
   return (
     <li className="favorite-dao-item" onClick={() => navigate(`/${dao_id}/dashboard/1`)}>
       <div className="favorite-dao-item__img">
-        <img src={profile_picture} alt="img" />
+        <img src={profile_picture || '/mockup/img/user-4.png'} alt="img" />
       </div>
       <div className="favorite-dao-item__content">
         <h3 className="favorite-dao-item__name">

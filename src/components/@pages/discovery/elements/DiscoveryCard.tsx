@@ -152,6 +152,7 @@ const DiscoveryCard: React.FC<DiscoveryCardProps> = ({ type, data, favDaoId: fav
                       className={styles.infoSkillsItem}
                       skill={skill}
                       key={skill}
+                      hideCross
                     />
                   ))}
                 </ul>

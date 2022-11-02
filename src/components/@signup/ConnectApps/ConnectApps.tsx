@@ -415,7 +415,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
                 {!gnosis ? (
                   <ConnectList.Item
                     title="Gnosis"
-                    icon={<Notion />}
+                    icon={'/img/providers/gnosis.svg'}
                     onClick={() => {
                       mixpanel.track('connect_gnosis', {
                         step: 'connect_apps',
@@ -454,6 +454,13 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
                         className={styles.textarea}
                         value={gtext}
                         onChange={setGText}
+                        onKeyDown={(event) => {
+                          if (event.key === 'Enter') {
+                            event.preventDefault();
+                            if (text.trim() === '') return;
+                            !!text && handleNextAdmin('gnosis');
+                          }
+                        }}
                       />
                     </div>
                   </ul>
@@ -500,6 +507,13 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
                         className={styles.textarea}
                         value={text}
                         onChange={setText}
+                        onKeyDown={(event) => {
+                          if (event.key === 'Enter') {
+                            event.preventDefault();
+                            if (text.trim() === '') return;
+                            !!text && handleNextAdmin('snapshot');
+                          }
+                        }}
                       />
                     </div>
                   </ul>

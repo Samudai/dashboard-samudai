@@ -107,8 +107,8 @@ const DiscussionsCreate: React.FC<DiscussionsCreateProps> = ({
           created_by: member_id,
           category: associated,
           closed: false,
-          participants: asigneeUsers,
         },
+        participants: asigneeUsers,
       })
         .unwrap()
         .then((res) => {
