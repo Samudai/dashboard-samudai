@@ -16,6 +16,7 @@ import {
   selectSelectedDiscord,
 } from 'store/features/Onboarding/slice';
 import {
+  changeGcal,
   changeGnosis,
   changeSnapshot,
   selectProvider,
@@ -202,6 +203,9 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
         const valu = i[a[0]];
         obj[a[0]] = valu;
       });
+      if (obj?.['google calendar']) {
+        dispatch(changeGcal({ gcal: true }));
+      }
       if (obj?.snapshot) {
         dispatch(changeSnapshot({ snapshot: true }));
         setSnapshot(false);

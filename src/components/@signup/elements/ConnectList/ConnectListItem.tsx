@@ -51,6 +51,12 @@ const ConnectListItem: React.FC<ConnectListItemProps> = ({
     }
   }, [gcal, snapshot]);
 
+useEffect(() => {
+    if (title.toLowerCase() === 'google calendar' && apps?.['google calendar']) {
+      setConnected(true);
+    } 
+},[selectedDiscordInfo.id])
+
   useEffect(() => {
     if (title.toLowerCase() === 'google calendar' && apps?.['google calendar']) {
       setConnected(true);
@@ -69,7 +75,7 @@ const ConnectListItem: React.FC<ConnectListItemProps> = ({
     return () => {
       window.removeEventListener('storage', checkUserData);
     };
-  }, []);
+  }, [selectedDiscordInfo.id]);
 
   const [connected, setConnected] = useState(false);
 
