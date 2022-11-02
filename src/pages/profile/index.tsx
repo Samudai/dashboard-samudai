@@ -119,7 +119,7 @@ const Profile = () => {
               </Button>
             </div>
           )}
-          {tabActive === Tabs.Projects && <ProjectCreator />}
+          {/* {tabActive === Tabs.Projects && <ProjectCreator />} */}
           {/* {tabActive === Tabs.Clans && (
             <Button color="green" onClick={clanPopup.open}>
               <PlusIcon />

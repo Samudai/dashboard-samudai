@@ -1,7 +1,13 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import { selectActiveDao, selectRoles } from 'store/features/common/slice';
 import { selectProjects } from 'store/features/projects/slice';
-import { useGetProjectByMemberIdMutation } from 'store/services/userProfile/userProfile';
+import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
+import { getMemberByIdResponse } from 'store/services/userProfile/model';
+import {
+  useGetMemberByIdMutation,
+  useGetProjectByMemberIdMutation,
+} from 'store/services/userProfile/userProfile';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Block from 'components/Block/Block';
 import { ProjectList } from 'components/project';
@@ -11,17 +17,34 @@ const ActiveProjects: React.FC = () => {
   const activeDAO = useTypedSelector(selectActiveDao);
   const roles = useTypedSelector(selectRoles);
   const dispatch = useTypedDispatch();
-  const localData = localStorage.getItem('signUp');
-  const parsedData = !!localData && JSON.parse(localData);
-  const member_id = !!parsedData && parsedData.member_id;
+  const { memberid } = useParams();
+  const [getDao] = useLazyGetDaoQuery();
+  const [userData, setUserData] = useState<any[]>([]);
+
+  useEffect(() => {
+    console.log('memberid', memberid);
+    const obj: any = [];
+    getDao(memberid!)
+      .unwrap()
+      .then((res) => {
+        console.log('res', { res });
+        res?.data?.forEach((val) => {
+          obj.push({
+            roles: val.roles.map((role: any) => role.role_id),
+            dao_id: val.dao_id,
+          });
+        });
+        setUserData(obj);
+        console.log({ obj });
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  }, [getDao, memberid]);
+
   const payload = {
-    member_id: member_id,
-    daos: [
-      {
-        dao_id: activeDAO,
-        roles,
-      },
-    ],
+    member_id: memberid!,
+    daos: userData,
   };
   const [getProjects, { data, isSuccess }] = useGetProjectByMemberIdMutation();
 
@@ -37,8 +60,7 @@ const ActiveProjects: React.FC = () => {
   useEffect(() => {
     // fetchProjects();
     fetchProjects();
-    console.log('Dao Changed to', activeDAO);
-  }, [activeDAO, roles]);
+  }, [activeDAO, memberid, userData]);
 
   return (
     <Block className="active-projects">

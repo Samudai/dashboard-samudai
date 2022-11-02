@@ -203,6 +203,18 @@ const reducers = {
   ) => {
     state.twitterdata = payload.twitterData;
   },
+  addPinnedProject: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ pinned: string }>
+  ) => {
+    state.pinnedProjects = [...state.pinnedProjects, payload.pinned];
+  },
+  removePinnedProject: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ pinned: string }>
+  ) => {
+    state.pinnedProjects = state.pinnedProjects.filter((id) => id !== payload.pinned);
+  },
 };
 
 export default reducers;

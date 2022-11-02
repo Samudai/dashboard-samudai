@@ -3,7 +3,11 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { ProjectEnums, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { members as contributors } from 'root/members';
-import { changeProjectid } from 'store/features/common/slice';
+import {
+  addPinnedProject,
+  changeProjectid,
+  removePinnedProject,
+} from 'store/features/common/slice';
 import { changeShowSettings } from 'store/features/common/slice';
 import { useUpdatePinnedMutation } from 'store/services/projects/totalProjects';
 import { useTypedDispatch } from 'hooks/useStore';
@@ -30,6 +34,7 @@ interface ProjectCardProps {
   visibility?: ProjectEnums.Visibility;
   isPin?: boolean;
   pinned?: boolean;
+  board?: boolean;
 }
 
 const ProjectCard: React.FC<ProjectCardProps> = ({
@@ -41,6 +46,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   visibility = ProjectVisibilty.PUBLIC,
   isPin,
   pinned,
+  board = false,
 }) => {
   // const contributors = ProjectHelper.getContributorsAll(project);
   // const comments = ProjectHelper.getCommentsAll(project);
@@ -53,7 +59,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
       ? 0
       : ((project?.completed_task_count || 0) * 100) / (project?.task_count || 0);
 
-  const isPrivate = visibility === ProjectVisibilty.MEMBER;
+  const isPrivate = project?.visibility === 'private' && !board;
   const navigate = useNavigate();
   const dispatch = useTypedDispatch();
 
@@ -72,6 +78,14 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
       toast('Failure', 5000, 'error', err?.data?.message)();
     }
   };
+
+  useEffect(() => {
+    if (bookmark) {
+      dispatch(addPinnedProject({ pinned: project.project_id! }));
+    } else {
+      dispatch(removePinnedProject({ pinned: project.project_id! }));
+    }
+  }, [bookmark]);
 
   return (
     <Component

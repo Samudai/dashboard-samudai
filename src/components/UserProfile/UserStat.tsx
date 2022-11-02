@@ -50,7 +50,7 @@ const UserStat: React.FC<UserStatProps> = (props) => {
   const dispatch = useDispatch();
   const [daos, setDaos] = useState<any[]>([]);
   const connections = useTypedSelector(selectMemberConnections);
-
+  const sameMember = getMemberId() === memberid;
   const fetchDao = async () => {
     if (!!memberid) {
       try {
@@ -78,8 +78,8 @@ const UserStat: React.FC<UserStatProps> = (props) => {
       <div className={styles.blocks}>
         <div
           className={styles.blocksItem}
-          style={{ cursor: 'pointer' }}
-          onClick={() => navigate(`/${memberid}/connections`)}
+          style={{ cursor: sameMember ? 'pointer' : '' }}
+          onClick={() => (sameMember ? navigate(`/${memberid}/connections`) : {})}
         >
           <div className={styles.blocksHead}>
             <h4 className={styles.blocksTitle}>Connections</h4>

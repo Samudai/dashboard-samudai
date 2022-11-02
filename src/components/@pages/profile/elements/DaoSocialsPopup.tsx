@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import * as Socials from 'UI/SVG/socials';
@@ -17,6 +17,9 @@ interface PorfolioLinksProps {
   onChange: (
     name: keyof FormDataLinksType
   ) => (e: React.ChangeEvent<HTMLInputElement>) => void;
+  temp: boolean;
+  setTemp: Dispatch<SetStateAction<boolean>>;
+  fun: () => Promise<void>;
 }
 interface FormDataLinksType {
   twitter: string;
@@ -59,7 +62,14 @@ const order: OrderType[] = [
   },
 ];
 
-const DaoSocialsPopup: React.FC<PorfolioLinksProps> = ({ links, onChange, onClose }) => {
+const DaoSocialsPopup: React.FC<PorfolioLinksProps> = ({
+  links,
+  onChange,
+  onClose,
+  temp,
+  setTemp,
+  fun,
+}) => {
   const [socials, setSocials] = useState(order);
   const { daoid } = useParams();
 
@@ -95,6 +105,10 @@ const DaoSocialsPopup: React.FC<PorfolioLinksProps> = ({ links, onChange, onClos
         }),
       };
       const res = await updateSocial(payload).unwrap();
+      setSocials(socials?.map((item) => ({ ...item, value: links[item.name] })));
+      toast('Success', 5000, 'Socials updated', '')();
+      await fun();
+      setTemp(!temp);
       onClose?.();
     } catch (err: any) {
       toast('Failure', 5000, 'Save Failed', '');

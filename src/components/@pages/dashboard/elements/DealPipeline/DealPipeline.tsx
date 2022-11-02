@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import { selectAccess, selectActiveDao } from 'store/features/common/slice';
 import {
@@ -28,6 +28,7 @@ const DealPipeline: React.FC<DealPipelineProps> = (props) => {
   const createFormPopup = usePopup();
   const updateFormPopup = usePopup();
   const { daoid } = useParams();
+  const navigate = useNavigate();
   const activeDao = useTypedSelector(selectActiveDao);
   const [getForm] = useLazyGetFormQuery();
   const [getResponses] = useLazyResponsesByDaoIDQuery();
@@ -63,6 +64,17 @@ const DealPipeline: React.FC<DealPipelineProps> = (props) => {
       toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
     }
   };
+  const applyFormClick = async () => {
+    try {
+      const res = await getForm(activeDao);
+      window.open(
+        `${window.location.origin}/${res?.data?.data?.form?.form_id!}/form`,
+        '_blank'
+      );
+    } catch (err: any) {
+      toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+    }
+  };
 
   useEffect(() => {
     const fun = async () => {
@@ -84,7 +96,7 @@ const DealPipeline: React.FC<DealPipelineProps> = (props) => {
 
         <div style={{ display: 'flex' }}>
           <div style={{ marginRight: '10px' }}>
-            <Button color="green" className={styles.applyBtn} onClick={() => {}}>
+            <Button color="green" className={styles.applyBtn} onClick={applyFormClick}>
               <div className={styles.markIcon}>
                 <MarkIcon />
               </div>

@@ -84,7 +84,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
     getDetails(task?.task_id!)
       .unwrap()
       .then((res) => {
-        setTask({ ...task, assignees: res?.data?.assignees || [] });
+        setTask({ ...task, assignees: res?.data?.assignees || [], payout: res?.data?.payout || [] });
       });
   };
   useEffect(() => {
@@ -177,25 +177,25 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
 
   const handlePayment = async () => {
     try {
-      const sdk = new Gnosis(providerEth!, task1?.payout?.[0]?.provider?.chain_id!);
+      const sdk = new Gnosis(providerEth!, task?.payout?.[0]?.provider?.chain_id!);
       const res = (await sdk.createBatchGnosisTx(
-        task1?.payout?.[0]?.provider?.address!,
-        task1?.payout?.[0]?.receiver_address!,
-        task1?.payout?.[0]?.payout_amount?.toString()!,
+        task?.payout?.[0]?.provider?.address!,
+        task?.payout?.[0]?.receiver_address!,
+        task?.payout?.[0]?.payout_amount?.toString()!,
         address!,
-        task1?.payout?.[0]?.token_address!!
-          ? task1?.payout?.[0]?.token_address!!
+        task?.payout?.[0]?.token_address!!
+          ? task?.payout?.[0]?.token_address!!
           : undefined
       )) as unknown as GnosisTypes.SafeTransactionResponse;
 
       const payload = {
         payment: {
-          sender: task1?.payout?.[0]?.provider?.address!,
-          receiver: task1?.payout?.[0]?.receiver_address?.[0]!, //TODO fetch UUID of receive from backend
+          sender: task?.payout?.[0]?.provider?.address!,
+          receiver: task?.payout?.[0]?.receiver_address?.[0]!, //TODO fetch UUID of receive from backend
           value: {
-            currency: task1?.payout?.[0]?.payout_currency!,
-            amount: task1?.payout?.[0]?.payout_amount!.toString()!,
-            contract_address: task1?.payout?.[0]?.token_address! || '',
+            currency: task?.payout?.[0]?.payout_currency!,
+            amount: task?.payout?.[0]?.payout_amount!.toString()!,
+            contract_address: task?.payout?.[0]?.token_address! || '',
           },
           dao_id: activeDao!,
           transaction_hash: res?.safeTxHash,
@@ -203,7 +203,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
           initiated_at: new Date().toISOString(),
           created_by: getMemberId(),
           status: 'pending',
-          chain_id: task1?.payout?.[0]?.provider?.chain_id!,
+          chain_id: task?.payout?.[0]?.provider?.chain_id!,
         },
       };
       await addPaymentTrigger(payload).unwrap();
