@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import Select from 'react-select';
 import { selectRoleStyles } from './utils/select-role.styles';
 import colors from 'root/constants/colors';
@@ -25,6 +26,7 @@ const SelectRole: React.FC<SelectRoleProps> = ({ roles, setFormData, id, formDat
   const [list, setList] = useState<roles[]>(roles);
   const [defaultOptions, setDefaultOptions] = useState<any>([]);
   const [load, setLoad] = useState(false);
+  const { daoid } = useParams();
 
   useEffect(() => {
     const accessArray: any[] = [];
@@ -39,7 +41,7 @@ const SelectRole: React.FC<SelectRoleProps> = ({ roles, setFormData, id, formDat
     });
     setDefaultOptions(accessArray);
     console.log(defaultOptions);
-  }, [formData, id, list, roles]);
+  }, [formData, id, list, roles, daoid]);
 
   useEffect(() => {
     setLoad(true);

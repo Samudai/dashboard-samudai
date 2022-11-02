@@ -1,9 +1,12 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { selectActiveDao } from 'store/features/common/slice';
 import {
   useDeleteGitHubMutation,
   useDeleteNotionMutation,
 } from 'store/services/Settings/settings';
 import usePopup from 'hooks/usePopup';
+import { useTypedSelector } from 'hooks/useStore';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import ConnectIcon from 'ui/SVG/ConnectIcon';
@@ -32,6 +35,8 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
   const { active, open, close: handleClose } = usePopup();
   const [isConnectedState, setIsConnectedState] = useState(false);
   const [value, setValue] = useState<string>('');
+  const navigate = useNavigate();
+  const activeDao = useTypedSelector(selectActiveDao);
   require('dotenv').config();
 
   useEffect(() => {
@@ -55,13 +60,15 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
 
   const handleConnect = async () => {
     if (!isConnected) {
-      if (name === 'Notion' || name === 'Github') {
+      if (name === 'Notion' || name === 'Github' || name === 'Gnosis') {
         if (name === 'Notion') {
           const host = encodeURIComponent(window.location.origin + '/notion');
           window.open(notionAuth(host));
         } else if (name === 'Github') {
           const host = encodeURIComponent(window.location.origin + '/githubuser');
           window.open(gitHubContributor(host));
+        } else if (name === 'Gnosis') {
+          navigate(`/${activeDao}/payments`);
         }
       } else {
         open();

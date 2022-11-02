@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { DragDropContext, DropResult, Droppable } from 'react-beautiful-dnd';
 import ScrollContainer from 'react-indiana-drag-scroll';
 import { useParams, useSearchParams } from 'react-router-dom';
-import { selectProvider } from '../../store/features/common/slice';
+import { selectActiveDao, selectProvider } from '../../store/features/common/slice';
 import { parcelSign } from '../../utils/parcelUtils';
 import {
   ActivityEnums,
@@ -70,6 +70,7 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
   const dispatch = useTypedDispatch();
   const member_id = getMemberId();
   const account = useTypedSelector(selectAccount);
+  const activeDao = useTypedSelector(selectActiveDao);
   const [addPaymentTrigger, { isLoading }] = useAddPaymentsMutation();
   const editPopup = usePopup();
   useEffect(() => {
@@ -87,7 +88,7 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
         console.log(res);
         // const receiver = await getMemberIdfromAddress(res.data!.receiver);
         sendNotification({
-          to: [res.data!.receiver],
+          to: [activeDao],
           for: NotificationsEnums.NotificationFor.ADMIN,
           from: member_id,
           origin: '/payments',

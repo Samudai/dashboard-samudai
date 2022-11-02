@@ -104,7 +104,7 @@ const PorfolioLinks: React.FC<PorfolioLinksProps> = ({
 
           return (
             <PorfolioLinksItem
-              icon={order2[fieldName].icon}
+              icon={order2?.[fieldName]?.icon}
               value={value}
               name={fieldName.toLowerCase()}
               onChange={onChange(fieldName)}

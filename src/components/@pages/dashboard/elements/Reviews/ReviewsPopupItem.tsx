@@ -27,9 +27,9 @@ const ReviewsPopupItem: React.FC<ReviewsPopupItemProps> = ({
         <UserInfo
           data={{
             member_id: review?.member_id || '',
-            username: review?.username || '',
+            username: review?.member?.username || '',
             profile_picture: review?.member?.profile_picture || '/img/icons/user-1.png',
-            name: review?.name || '',
+            name: review?.member?.name || '',
           }}
           rating={rating || 0}
         />
@@ -40,7 +40,7 @@ const ReviewsPopupItem: React.FC<ReviewsPopupItemProps> = ({
           <div></div>
           <p className={styles.date}>{dayjs(createdAt).format('DD MMM YYYY  h:mm A')}</p>
         </div>
-        <p className={styles.name}>{review?.member?.name || ''}</p>
+        {/* <p className={styles.name}>{review?.member?.name || ''}</p> */}
         <p className={styles.message} style={{ color: 'white' }}>
           {content}
         </p>

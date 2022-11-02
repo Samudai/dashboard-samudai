@@ -33,7 +33,12 @@ const Payments: React.FC<PaymentsProps> = (props) => {
           )
         );
       } catch (err) {
-        toast('Failure', 5000, 'Unable to fetch notifications', 'Please retry')();
+        toast(
+          'Failure',
+          5000,
+          'Unable to fetch payments notifications',
+          'Please retry'
+        )();
       }
     };
     fun();

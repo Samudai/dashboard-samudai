@@ -102,7 +102,9 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
                     textAlign: 'right',
                     marginRight: '20px',
                     font: '400 14px/1.25 "Lato", sans-serif',
+                    cursor: 'pointer',
                   }}
+                  onClick={reviewPopupState.open}
                 >
                   +{data.length - 2} more
                 </p>

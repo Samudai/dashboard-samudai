@@ -30,6 +30,7 @@ const EventPopup: React.FC<PopupShowProps> = ({ onClose, dData, gData, contribut
   const eventCreate = usePopup();
   const [month, setMonth] = useState<dayjs.Dayjs>(dayjs);
   const [events, setEvents] = useState<any[]>([]);
+
   const [googleData, setGoogleData] = useState<any[]>([]);
   const [finalEvents, setFinalEvents] = useState<any>([]);
   const [temp, setTemp] = useState<boolean>(true);
@@ -105,7 +106,7 @@ const EventPopup: React.FC<PopupShowProps> = ({ onClose, dData, gData, contribut
         </div>
         <div className="events-popup__body-right">
           <h3 className="events-popup__body-title">Upcoming Events</h3>
-          {events.length > 0 && (
+          {finalEvents?.length > 0 && (
             <EventList
               className="events-popup__events"
               events={finalEvents.filter(

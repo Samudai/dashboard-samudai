@@ -30,26 +30,30 @@ import {
   selectProvider,
 } from 'store/features/common/slice';
 import { selectSocket } from 'store/features/common/slice';
+import { useLazySearchMemberQuery } from 'store/services/Search/Search';
 import { addPaymentsRequest } from 'store/services/payments/model';
 import {
   useGetParcelBalanceMutation,
   useGetProviderQuery,
 } from 'store/services/payments/payments';
-import { useLazySearchMemberQuery } from 'store/services/userProfile/userProfile';
+import useDebounce from 'hooks/useDebounce';
 import useInput from 'hooks/useInput';
 import { useTypedSelector } from 'hooks/useStore';
+import { selectRoleStyles } from 'components/@pages/settings/utils/select-role.styles';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import Complete from 'ui/Complete/Complete';
+import Highlighter from 'ui/Highlighter/Highlighter';
 import { debounceFunction } from 'utils/helperFunctions';
 import { parcelSign } from 'utils/parcelUtils';
 import { toast } from 'utils/toast';
 import { tokenTransaction } from 'utils/tokenTransaction/tokentransaction';
 import { IPaymentCurrency } from 'utils/types/Payments';
 import { getMemberId } from 'utils/utils';
+import styles1 from 'styles/pages/discovery.module.scss';
 import PaymentsCustomControl from '../PaymentsCustomControl';
 import styles from '../styles/AddPayment.module.scss';
 
@@ -58,6 +62,12 @@ require('dotenv').config();
 interface AddPaymentProps {
   onClose?: () => void;
   onSubmit: (data: addPaymentsRequest) => void;
+}
+
+interface IMember {
+  member_id: string;
+  profile_picture: string | null;
+  username: string;
 }
 
 const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
@@ -132,14 +142,39 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
   );
   const [chain, setChain] = useState<IChainList>(GnosisChainValues[0]);
   const [complete, setComplete] = useState<boolean>(false);
-  const [receiver, setReceiver] = useState('');
-  const [address, setAddress] = useInput('');
+  const [address, setAddress] = useState('');
   const [bounty, setBounty] = useInput('');
   const [sdkVale, setSdkValue] = useState<Gnosis | null>(null);
   const [searchMember] = useLazySearchMemberQuery();
   const [receiversData, setReceiversData] = useState<Member[]>([]);
+  const [search, setSearch] = useState('');
+  const [memberData, setMemberData] = useState<any[]>([]);
   const [selectedReceiver, setSelectedReceiver] = useState<Member>({} as Member);
   const [chainId, setChainId] = useState<number>(0);
+
+  const handleSearch = (value: string) => {
+    setSearch(value);
+  };
+
+  const fun2 = async () => {
+    if (search.length > 1 && search.length < 3) return;
+    try {
+      const res2 = await searchMember(!!search ? `${search}` : '').unwrap();
+      setMemberData(res2?.data || ([] as Member[]));
+    } catch (err) {
+      toast('Failure', 5000, 'Error in fetching discovery data', '');
+    }
+  };
+  const funMember = useDebounce(fun2, 500);
+
+  const handleChange = (e: any) => {
+    console.log(e);
+    setAddress(e?.default_wallet_address || '');
+  };
+
+  useEffect(() => {
+    funMember(undefined);
+  }, [search]);
 
   // const [balance, setBalance] = useState<>('');
 
@@ -294,7 +329,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!receiver && !address && !bounty) {
+    if (!address && !bounty) {
       toast('Failure', 5000, 'Input Field cannot be empty', '')();
       return;
     }
@@ -331,7 +366,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
       let proposalId = '';
       let hash = '';
 
-      if (!!receiver && !!address && !!bounty) {
+      if (!!address && !!bounty) {
         if (provider.name === 'gnosis') {
           if (chainId === safeGnosisData.chain_id) {
             const sdkVale = new Gnosis(providerEth!, chainId);
@@ -442,7 +477,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
     }
   };
 
-  const allowButton = [receiver, address, bounty].every((val) => val.trim() !== '');
+  const allowButton = [address, bounty].every((val) => val.trim() !== '');
 
   return (
     <React.Fragment>
@@ -523,18 +558,42 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                 />
               </>
             )}
-            <Input
-              value={receiver}
-              className={styles.input}
-              placeholder="Receiver Name"
-              onChange={(e) => setReceiver(e.target.value)}
-            />
-            <Input
-              value={address}
-              className={styles.input}
-              placeholder="Address of the recipient"
-              onChange={setAddress}
-            />
+            <PopupSubtitle text="Select Receiver" className={styles.providerTitle} />
+            <div style={{ marginTop: '20px' }}>
+              <Select
+                classNamePrefix="rs"
+                inputValue={search}
+                isSearchable
+                isClearable
+                onChange={handleChange}
+                onInputChange={handleSearch}
+                options={memberData.map((item) => ({
+                  ...item,
+                  value: item.member_id,
+                  label: item.username,
+                }))}
+                placeholder="Type to search"
+                styles={selectRoleStyles}
+                formatOptionLabel={(user: IMember) => (
+                  <div className={styles1.content}>
+                    {/* <div className={styles1.contentImg} data-select-avatar>
+                    <img
+                      src={user.profile_picture || '/mockup/img/header-avatar.png'}
+                      alt="avatar"
+                      className="img-cover"
+                    />
+                  </div> */}
+                    <p
+                      className={styles1.contentName}
+                      data-select-name
+                      style={{ color: 'white' }}
+                    >
+                      <Highlighter search={search} text={user.username} />
+                    </p>
+                  </div>
+                )}
+              />
+            </div>
             {/* <PopupSubtitle text="Select Receiver" className={styles.mSuptitle} />
             <Select
               value={selectedReceiver}
@@ -593,7 +652,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
         </Popup>
       ) : (
         <Popup className={styles.root}>
-          <PopupTitle icon="/img/icons/complete.png" title="Done" />
+          <PopupTitle icon="/img/icons/wallet.png" title="Done" />
           <div className={styles.center}>
             <Complete />
             <p className={styles.sent}>

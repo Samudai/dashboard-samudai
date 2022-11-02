@@ -19,7 +19,7 @@
   margin-top: 30px;
 }
 .deadline,
-.contributors [data-role="ap-body"] {
+.contributors [data-role='ap-body'] {
   margin-top: 14px;
 }
 .type {
@@ -133,7 +133,8 @@
   }
 }
 
-.columnSelectContent {}
+.columnSelectContent {
+}
 
 .columnSelectName {
   font: $fontMedium;
@@ -170,7 +171,6 @@
   display: flex;
 }
 .bountyCol {
-
   &:first-child {
     flex-grow: 1;
     padding-right: 16px;

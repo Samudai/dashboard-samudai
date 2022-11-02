@@ -12,6 +12,7 @@ import { getProjectByMemberIdResponse } from 'store/services/projects/model';
 import { useGetProjectByMemberIdMutation } from 'store/services/userProfile/userProfile';
 import { useTypedSelector } from 'hooks/useStore';
 import Popup from 'components/@popups/components/Popup/Popup';
+import Loader from 'components/Loader/Loader';
 import { ProjectCard } from 'components/project';
 import Members from 'ui/Members/Members';
 import Progress from 'ui/Progress/Progress';
@@ -45,6 +46,7 @@ interface ActivityPopupProps {
 const ActivityPopup: React.FC<ActivityPopupProps> = ({ projectsData }) => {
   const [projects, setProjects] = useState<any[]>([]);
   const [active, setActive] = useState<any | null>(null);
+  const [load, setLoad] = useState(false);
   const [getProjects, { data, isSuccess }] = useGetProjectByMemberIdMutation();
   const [activity, setActivity] = useState<any>();
   const [getPActivity] = useLazyGetProjectActivityQuery();
@@ -68,6 +70,7 @@ const ActivityPopup: React.FC<ActivityPopupProps> = ({ projectsData }) => {
   useEffect(() => {
     (async () => {
       try {
+        setLoad(false);
         // const data = await ProjectApi.getAll();
         // setProjects(data);
         // setActive(data[0]);
@@ -82,7 +85,9 @@ const ActivityPopup: React.FC<ActivityPopupProps> = ({ projectsData }) => {
         setProjects(projectsData);
         setActive(projectsData![0]);
         setActivity(projectActivity.data);
+        setLoad(true);
       } catch (e) {
+        setLoad(true);
         console.log(e);
       }
     })();
@@ -91,12 +96,15 @@ const ActivityPopup: React.FC<ActivityPopupProps> = ({ projectsData }) => {
   useEffect(() => {
     const fn = async () => {
       try {
+        // setLoad(false);
         const projectActivity: activityResponse = await getPActivity(
           active!.project_id!
         ).unwrap();
         console.log('projectActivity', projectActivity);
         setActivity(projectActivity.data);
+        // setLoad(true);
       } catch (e) {
+        // setLoad(true);
         console.error(e);
       }
     };
@@ -108,7 +116,7 @@ const ActivityPopup: React.FC<ActivityPopupProps> = ({ projectsData }) => {
       <header className={styles.head}>
         <h2 className={styles.headTitle}>Recent Activity</h2>
       </header>
-      {active && (
+      {load && active && (
         <div className={styles.wrapper}>
           <div className={styles.content}>
             <div className={styles.info}>
@@ -150,6 +158,7 @@ const ActivityPopup: React.FC<ActivityPopupProps> = ({ projectsData }) => {
           </div>
         </div>
       )}
+      {!load && <Loader />}
     </Popup>
   );
 };
