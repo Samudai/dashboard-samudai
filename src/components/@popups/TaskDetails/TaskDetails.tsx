@@ -84,7 +84,11 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
     getDetails(task?.task_id!)
       .unwrap()
       .then((res) => {
-        setTask({ ...task, assignees: res?.data?.assignees || [], payout: res?.data?.payout || [] });
+        setTask({
+          ...task,
+          assignees: res?.data?.assignees || [],
+          payout: res?.data?.payout || [],
+        });
       });
   };
   useEffect(() => {
@@ -175,42 +179,42 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
     }
   };
 
-  const handlePayment = async () => {
-    try {
-      const sdk = new Gnosis(providerEth!, task?.payout?.[0]?.provider?.chain_id!);
-      const res = (await sdk.createBatchGnosisTx(
-        task?.payout?.[0]?.provider?.address!,
-        task?.payout?.[0]?.receiver_address!,
-        task?.payout?.[0]?.payout_amount?.toString()!,
-        address!,
-        task?.payout?.[0]?.token_address!!
-          ? task?.payout?.[0]?.token_address!!
-          : undefined
-      )) as unknown as GnosisTypes.SafeTransactionResponse;
+  // const handlePayment = async () => {
+  //   try {
+  //     const sdk = new Gnosis(providerEth!, task?.payout?.[0]?.provider?.chain_id!);
+  //     const res = (await sdk.createBatchGnosisTx(
+  //       task?.payout?.[0]?.provider?.address!,
+  //       task?.payout?.[0]?.receiver_address!,
+  //       task?.payout?.[0]?.payout_amount?.toString()!,
+  //       address!,
+  //       task?.payout?.[0]?.token_address!!
+  //         ? task?.payout?.[0]?.token_address!!
+  //         : undefined
+  //     )) as unknown as GnosisTypes.SafeTransactionResponse;
 
-      const payload = {
-        payment: {
-          sender: task?.payout?.[0]?.provider?.address!,
-          receiver: task?.payout?.[0]?.receiver_address?.[0]!, //TODO fetch UUID of receive from backend
-          value: {
-            currency: task?.payout?.[0]?.payout_currency!,
-            amount: task?.payout?.[0]?.payout_amount!.toString()!,
-            contract_address: task?.payout?.[0]?.token_address! || '',
-          },
-          dao_id: activeDao!,
-          transaction_hash: res?.safeTxHash,
-          payment_type: 'gnosis',
-          initiated_at: new Date().toISOString(),
-          created_by: getMemberId(),
-          status: 'pending',
-          chain_id: task?.payout?.[0]?.provider?.chain_id!,
-        },
-      };
-      await addPaymentTrigger(payload).unwrap();
-    } catch (err) {
-      console.log(err);
-    }
-  };
+  //     const payload = {
+  //       payment: {
+  //         sender: task?.payout?.[0]?.provider?.address!,
+  //         receiver: task?.payout?.[0]?.receiver_address?.[0]!, //TODO fetch UUID of receive from backend
+  //         value: {
+  //           currency: task?.payout?.[0]?.payout_currency!,
+  //           amount: task?.payout?.[0]?.payout_amount!.toString()!,
+  //           contract_address: task?.payout?.[0]?.token_address! || '',
+  //         },
+  //         dao_id: activeDao!,
+  //         transaction_hash: res?.safeTxHash,
+  //         payment_type: 'gnosis',
+  //         initiated_at: new Date().toISOString(),
+  //         created_by: getMemberId(),
+  //         status: 'pending',
+  //         chain_id: task?.payout?.[0]?.provider?.chain_id!,
+  //       },
+  //     };
+  //     await addPaymentTrigger(payload).unwrap();
+  //   } catch (err) {
+  //     console.log(err);
+  //   }
+  // };
 
   const statusName = status.find((val) => val.id === task?.col);
 
@@ -227,7 +231,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
                   <Button
                     color="green"
                     onClick={() => {
-                      handlePayment();
+                      // handlePayment();
                     }}
                   >
                     Pay
