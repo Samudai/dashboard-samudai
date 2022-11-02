@@ -1,6 +1,6 @@
 export const getSettingsRoutes = (daoid?: string): SettingsRoute[] => [
   {
-    name: 'Dao',
+    name: 'DAO',
     baseUrl: '/' + daoid + '/settings/dao',
     initial: '/access-managment',
     paths: {
