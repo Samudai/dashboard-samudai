@@ -117,7 +117,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
         } else {
           timer = setTimeout(() => {
             handleBot();
-          }, 3000);
+          }, 2000);
         }
       });
   };
@@ -126,7 +126,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
     if (val === 'snapshot' && snapshot && !!text.trim()) {
       try {
         await snapshotAuth({
-          daoId: selectedDiscordInfo.dao_id!,
+          daoId: selectedDiscordInfo.dao_id! || daoId,
           snapshot: text.trim(),
         })
           .unwrap()
@@ -135,7 +135,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
           })
           .then(async () =>
             connectApps({
-              linkId: selectedDiscordInfo.dao_id!,
+              linkId: selectedDiscordInfo.dao_id! || daoId,
               stepId: 'INTEGRATIONS',
               value: {
                 snapshot: text.trim(),
@@ -157,7 +157,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
       if (res) {
         await gnosisAuth({
           provider: {
-            dao_id: selectedDiscordInfo.dao_id!,
+            dao_id: selectedDiscordInfo.dao_id! || daoId,
             name: 'Default Mainnet Provider',
             provider_type: 'gnosis',
             address: gtext.trim(),
@@ -167,7 +167,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
           },
         }).unwrap();
         await connectApps({
-          linkId: selectedDiscordInfo.dao_id!,
+          linkId: selectedDiscordInfo.dao_id! || daoId,
           stepId: 'INTEGRATIONS',
           value: {
             gnosis: gtext.trim(),
@@ -187,7 +187,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
         'apps',
         JSON.stringify(selectedDiscordInfo.onboardingIntegration)
       );
-      localStorage.setItem('daoId', selectedDiscordInfo.dao_id!);
+      localStorage.setItem('daoId', selectedDiscordInfo.dao_id! || daoId);
     }
   }, [discordSelected.value]);
 
@@ -271,7 +271,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
   useEffect(() => {
     let localData = localStorage.getItem('signUp');
     let parsedData = JSON.parse(localData!);
-    setId(parsedData.account_type);
+    setId(localStorage.getItem('account_type')!);
     setDiscordId(localStorage.getItem('discordId') || '');
     setMemberId(parsedData.member_id || '');
   }, []);
@@ -299,40 +299,47 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
         />
         {connected && !content && id === 'admin' && (
           <ConnectList.Children>
-            <ReactSelect
-              value={discordSelected}
-              classNamePrefix="rs"
-              isSearchable={false}
-              options={discordData.guildsInfo}
-              onChange={(e: any) => {
-                dispatch(
-                  changeSlectedDiscord({
-                    selectedDiscord: discordData.memberGuilds[e?.value],
-                  })
-                );
-                setDiscordSelected(e);
-              }}
-              styles={{
-                ...selectStyles,
-                valueContainer: (base, state) => ({
-                  ...base,
-                  ...selectStyles.valueContainer?.(base, state),
-                  marginRight: 'auto',
-                  paddingLeft: 8,
-                }),
-              }}
-              className={styles.githubSelect}
-              formatOptionLabel={({ value, label }) => (
-                <p style={{ color: 'white' }} className={styles.selectValue}>
-                  {label}
-                </p>
-              )}
-              components={{
-                Control: ({ children, ...props }) => (
-                  <components.Control {...props}>{children}</components.Control>
-                ),
-              }}
-            />
+            <div style={{ display: 'flex', flexDirection: 'column' }}>
+              <div style={{ color: 'white', padding: '10px' }}>
+                Select a Discord Server
+              </div>
+              <div>
+                <ReactSelect
+                  value={discordSelected}
+                  classNamePrefix="rs"
+                  isSearchable={false}
+                  options={discordData.guildsInfo}
+                  onChange={(e: any) => {
+                    dispatch(
+                      changeSlectedDiscord({
+                        selectedDiscord: discordData.memberGuilds[e?.value],
+                      })
+                    );
+                    setDiscordSelected(e);
+                  }}
+                  styles={{
+                    ...selectStyles,
+                    valueContainer: (base, state) => ({
+                      ...base,
+                      ...selectStyles.valueContainer?.(base, state),
+                      marginRight: 'auto',
+                      paddingLeft: 8,
+                    }),
+                  }}
+                  className={styles.githubSelect}
+                  formatOptionLabel={({ value, label }) => (
+                    <p style={{ color: 'white' }} className={styles.selectValue}>
+                      {label}
+                    </p>
+                  )}
+                  components={{
+                    Control: ({ children, ...props }) => (
+                      <components.Control {...props}>{children}</components.Control>
+                    ),
+                  }}
+                />
+              </div>
+            </div>
           </ConnectList.Children>
         )}
         {id === 'admin' && !!discordSelected.value && (
@@ -348,7 +355,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
               localStorage.setItem('daoId', 'fetching data...');
               setTimeout(() => {
                 handleBot();
-              }, 20000);
+              }, 10000);
             }}
             disabled={!connected}
           />
@@ -437,7 +444,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
                           width: '60px',
                         }}
                         onClick={() => {
-                          gtext.length ? handleNextAdmin('gnosis') : setGnosis(false);
+                          !!gtext ? handleNextAdmin('gnosis') : setGnosis(false);
                         }}
                       >
                         {!gtext.length ? 'Cancel' : 'Add'}
@@ -483,7 +490,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
                           width: '60px',
                         }}
                         onClick={() => {
-                          handleNextAdmin('snapshot');
+                          !!text ? handleNextAdmin('snapshot') : setSnapshot(false);
                         }}
                       >
                         {!text.length ? 'Cancel' : 'Add'}

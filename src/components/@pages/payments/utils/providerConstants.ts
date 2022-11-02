@@ -21,22 +21,13 @@ export const providerValues = [
 
 export const GnosisChainValues: IChainList[] = [
   {
-    id: 9,
-    network: 'EVM',
-    name: 'Rinkeby',
-    chain_id: 4,
-    type: 'testnet',
-    currency: 'RIN',
-    value: 'Rinkeby'
-  },
-  {
     id: 10,
     network: 'EVM',
     name: 'Ethereum',
     chain_id: 1,
     type: 'mainnet',
     currency: 'ETH',
-    value: 'Ethereum'
+    value: 'Ethereum',
   },
   {
     id: 13,
@@ -45,7 +36,7 @@ export const GnosisChainValues: IChainList[] = [
     chain_id: 137,
     type: 'mainnet',
     currency: 'MATIC',
-    value: 'Polygon'
+    value: 'Polygon',
   },
   {
     id: 17,
@@ -54,19 +45,10 @@ export const GnosisChainValues: IChainList[] = [
     chain_id: 5,
     type: 'testnet',
     currency: 'GOR',
-    value: 'Goerli'
+    value: 'Goerli',
   },
 ];
 export const ParcelChainValues: IChainList[] = [
-  {
-    id: 9,
-    network: 'EVM',
-    name: 'Rinkeby',
-    chain_id: 4,
-    type: 'testnet',
-    currency: 'RIN',
-    value: 'Rinkeby'
-  },
   {
     id: 10,
     network: 'EVM',
@@ -74,6 +56,6 @@ export const ParcelChainValues: IChainList[] = [
     chain_id: 1,
     type: 'mainnet',
     currency: 'ETH',
-    value: 'Ethereum'
+    value: 'Ethereum',
   },
 ];

@@ -233,10 +233,8 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
     }
   };
   useEffect(() => {
-    const localData = localStorage.getItem('signUp');
-    const parsedData = JSON.parse(localData!);
-    const account_type = parsedData.account_type;
-    if (account_type === 'admin') onChangeStep();
+    const localData = localStorage.getItem('account_type');
+    if (localData === 'admin') onChangeStep();
   }, []);
 
   return (

@@ -23,7 +23,7 @@ const GithubOrg = () => {
     gitHubUser({
       code: code || '',
       dao_id: localStorage.getItem('active') || '',
-      redirectUri: 'http://localhost:3000/githuborg',
+      redirectUri: window.location.origin + '/githuborg',
       installation_id: Number(installationId),
       setup_action: setupAction || '',
       state: state || '',
