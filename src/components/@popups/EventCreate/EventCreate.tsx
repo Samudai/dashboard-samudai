@@ -37,6 +37,7 @@ const EventCreate: React.FC<PopupShowProps> = ({
   const [title, setTitle] = useInput('');
   const [location, setLocation] = useInput('');
   const [link, setLink] = useInput('');
+  const [emails, setEmails] = useInput('');
   const [time, setTime] = useInput('02:00 - 03:00 PM');
   const [date, setDate] = useState<Dayjs | null>(dayjs());
   const [description, setDescription] = useInput<HTMLTextAreaElement>('');
@@ -55,11 +56,26 @@ const EventCreate: React.FC<PopupShowProps> = ({
     setMember(value);
   };
 
+  function validateEmail(email: string) {
+    var re = /\S+@\S+\.\S+/;
+    return re.test(email);
+  }
+
   const handleSubmit = async () => {
+    const emailsArr = emails.split(',');
+    const emailsValid =
+      (emailsArr.length > 0 && emailsArr.every((email) => validateEmail(email))) ||
+      emails === '';
+    if (!title) {
+      return toast('Failure', 5000, 'Please enter a title for the event', '')();
+    }
+    if (!emailsValid) {
+      return toast('Failure', 5000, 'Please enter valid email addresses', '')();
+    }
     try {
       const val = await gcalCreateEvent(
         contributor ? getMemberId() : daoid,
-        [],
+        emails.split(','),
         !!link,
         title,
         dayjs().toISOString(),
@@ -187,33 +203,11 @@ const EventCreate: React.FC<PopupShowProps> = ({
           <div className={styles.formField}>
             <PopupSubtitle text="To Invite" className={styles.formTitle} />
             <div className={styles.invite}>
-              <Select
-                value={null}
-                options={filterMembers.map((u) => ({ ...u, value: u.fullname }))}
-                inputValue={member}
-                onInputChange={handleChange}
-                onChange={(value) => handleAddItem(value as IUser)}
-                classNamePrefix="rs"
-                styles={eventCreateStyles}
-                className={styles.selectRoot}
-                formatOptionLabel={(user: IUser) => (
-                  <div className={styles.selectContent}>
-                    <div className={styles.selectImg}>
-                      <img src={user.avatar} className="img-cover" alt="img" />
-                    </div>
-                    <p className={styles.selectName}>
-                      <Highlighter search={member} text={user.fullname} />
-                    </p>
-                  </div>
-                )}
-                components={{
-                  Control: ({ children, ...props }) => (
-                    <components.Control {...props}>
-                      <Magnifier className={styles.selectMagnifier} />
-                      {children}
-                    </components.Control>
-                  ),
-                }}
+              <Input
+                className={styles.input}
+                value={emails}
+                placeholder="Enter Comma separated emails"
+                onChange={setEmails}
               />
             </div>
             <div className={styles.members}>
