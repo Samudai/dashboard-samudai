@@ -6,7 +6,7 @@ import clsx from 'clsx';
 import dayjs, { Dayjs } from 'dayjs';
 import { entropyToMnemonic } from 'ethers/lib/utils';
 import colors from 'root/constants/colors';
-import { selectStyles } from 'root/constants/selectStyles';
+import { selectStyles } from 'root/constants/selectStyles1';
 import { mockup_users } from 'root/mockup/users';
 import { selectActiveDao } from 'store/features/common/slice';
 import { IMember } from 'store/services/projects/model';

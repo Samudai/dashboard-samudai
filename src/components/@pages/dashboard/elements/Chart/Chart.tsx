@@ -82,7 +82,8 @@ const Chart: React.FC = () => {
             tab={tab}
             key={tab.type}
             active={tab.type === activeTab.type}
-            onChangeTab={onChangeTab}
+            onChangeTab={() => {}}
+            values={pageVisitData}
           />
         ))}
       </Skeleton>

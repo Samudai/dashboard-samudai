@@ -1,7 +1,7 @@
 import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import Select from 'react-select';
-import { selectRoleStyles } from './utils/select-role.styles';
+import { selectRoleStyles1 } from './utils/select-role.styles';
 import colors from 'root/constants/colors';
 import { selectStyles } from 'root/constants/selectStyles';
 import { roles } from 'store/services/Settings/model';
@@ -89,7 +89,7 @@ const SelectRole: React.FC<SelectRoleProps> = ({ roles, setFormData, id, formDat
           };
         })}
         // menuIsOpen
-        styles={selectRoleStyles}
+        styles={selectRoleStyles1}
         placeholder="Select Roles"
         formatOptionLabel={(data: { value: string }) => (
           <div className={styles.label} data-select-label>
