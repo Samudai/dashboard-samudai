@@ -31,11 +31,11 @@ const DatePickerCalendar: React.FC<DatePickerCalendarProps> = ({
   return (
     <div className={styles.calendar} data-role="calendar">
       <header className={styles.calendarHead}>
-        <NavButton onClick={handlePrevMonth} disabled={isCurrentMonth} />
+        <NavButton type='button' onClick={handlePrevMonth} disabled={isCurrentMonth} />
         <p className={styles.calendarDate}>
           <strong>{month.format('MMM')}</strong> {month.format('YYYY')}
         </p>
-        <NavButton onClick={handleNextMonth} variant="next" />
+        <NavButton type='button' onClick={handleNextMonth} variant="next" />
       </header>
       <ul className={styles.calendarBody}>
         <li className={styles.calendarRow} data-role="title">
