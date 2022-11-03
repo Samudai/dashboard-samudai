@@ -67,6 +67,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
                 style={{ color: '#52585e' }}
                 onClick={() => onChange(null)}
                 data-role="calendar-button"
+                type="button"
               >
                 X
               </button>
@@ -75,6 +76,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
               className={styles.inputBtn}
               onClick={handleToggleCalendar}
               data-role="calendar-button"
+              type="button"
             >
               <CalendarIcon />
             </button>
