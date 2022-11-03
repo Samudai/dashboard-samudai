@@ -1,0 +1,56 @@
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { DAO, TeamMember, TeamMemberResponse } from '@samudai_xyz/gateway-consumer-types';
+import store from 'store/store';
+import { getDaoMembersResponse, getDaoResponse, getSingleDaoResponse } from './model';
+
+require('dotenv').config();
+
+const jwt = localStorage.getItem('jwt');
+export const daoApi = createApi({
+  reducerPath: 'daoApi',
+  baseQuery: fetchBaseQuery({
+    baseUrl: process.env.REACT_APP_GATEWAY,
+    prepareHeaders: (headers, { getState }) => {
+      if (true) {
+        headers.set('authorization', `Bearer ${localStorage.getItem('jwt')}`);
+        headers.set('daoId', store.getState().commonReducer.activeDao);
+      }
+      return headers;
+    },
+  }),
+  tagTypes: ['dao'],
+  endpoints: (builder) => ({
+    getDao: builder.query<getDaoResponse, string>({
+      query: (memberId) => `/api/dao/getformember/${memberId}`,
+    }),
+    getDaoMembers: builder.query<TeamMember, string>({
+      query: (daoId) => `/api/dao/member/list/${daoId}`,
+    }),
+    getDaoMemberInfo: builder.query<
+      TeamMemberResponse,
+      { daoId: string; memberId: string }
+    >({
+      query: (body) => `/api/dao/member/team/${body.daoId}/${body.memberId}`,
+    }),
+    getDaoByDaoId: builder.query<getSingleDaoResponse, string>({
+      query: (daoId) => `/api/dao/get/${daoId}`,
+    }),
+    updateDao: builder.mutation<DAO, any>({
+      query: (body) => ({
+        url: `/api/dao/update`,
+        method: 'POST',
+        body,
+      }),
+    }),
+  }),
+});
+
+export const {
+  useGetDaoQuery,
+  useLazyGetDaoQuery,
+  useLazyGetDaoMembersQuery,
+  useLazyGetDaoMemberInfoQuery,
+  useGetDaoByDaoIdQuery,
+  useLazyGetDaoByDaoIdQuery,
+  useUpdateDaoMutation,
+} = daoApi;

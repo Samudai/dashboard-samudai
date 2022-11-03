@@ -5,10 +5,12 @@
     font-style: $style;
     @if $ttf {
       src: url('#{$url}.woff2') format('woff2'), url('#{$url}.woff') format('woff'),
-        url('#{$url}.ttf') format('truetype'), url('#{$url}.eot') format('embedded-opentype');
+        url('#{$url}.ttf') format('truetype'),
+        url('#{$url}.eot') format('embedded-opentype');
     } @else {
       src: url('#{$url}.woff2') format('woff2'), url('#{$url}.woff') format('woff'),
-        url('#{$url}.otf') format('opentype'), url('#{$url}.eot') format('embedded-opentype');
+        url('#{$url}.otf') format('opentype'),
+        url('#{$url}.eot') format('embedded-opentype');
     }
   }
 }
@@ -25,9 +27,22 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: cover;
+  object-position: center;
+  border-radius: inherit;
+}
+
+@mixin textOverflowVertical($lines: 1) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  text-overflow: ellipsis;
+  overflow: hidden
 }
 
 @function calcSize($size, $per) {
   @return $size * ($per / 100);
+}
+
+@function fullwidth($containerW: 1305px, $paddingW: 40px) {
+  @return calc(100% + (((100vw - 103px) - $containerW) / 2) + $paddingW);
 }

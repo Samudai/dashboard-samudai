@@ -1,48 +1,43 @@
-import { Suspense, useEffect } from 'react';
-import { fetchProjects } from './store/features/projects/async';
-import clsx from 'clsx';
-import Routing from 'root/router/Routing';
-import { selectApp, toggleExtendedSidebar } from 'store/features/app/slice';
-import { selectUserData } from 'store/features/user/slice';
-import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import Activity from 'components/@popups/Activity/Activity';
-import Sidebar from 'components/Sidebar/Sidebar';
+import { useEffect, useState } from 'react';
+import React from 'react';
+import { useTypedDispatch } from './hooks/useStore';
+import { selectSocket } from './store/features/common/slice';
+import connectSocket from './utils/notification/connectSocket';
+import { Socket } from 'socket.io-client';
+import Routing from 'root/router/routing';
+import { setNotificationSocket } from 'store/features/common/slice';
+import { selectPopupsActive } from 'store/features/popup/slice';
+import store from 'store/store';
+import { useTypedSelector } from 'hooks/useStore';
+import FastNotifications from 'components/FastNotifications';
+import listenNotification from 'utils/notification/listenNotification';
+import { toggleScroll } from 'utils/use';
+import { getMemberId } from 'utils/utils';
 
-// Styles in ./src/scss/app.scss
+const socket = store.getState().commonReducer.socket;
+const provider = store.getState().commonReducer.provider;
 
 const App = () => {
-  const user = useTypedSelector(selectUserData);
-  const { extendedSidebarActive, sidebarActive } = useTypedSelector(selectApp);
   const dispatch = useTypedDispatch();
-
-  const onToggle = () => {
-    dispatch(toggleExtendedSidebar());
-  };
+  const activePopups = useTypedSelector(selectPopupsActive);
 
   useEffect(() => {
-    if (!user) return;
-    dispatch(fetchProjects());
-  }, [user]);
+    const isShowPopup = activePopups > 0;
+    toggleScroll(!isShowPopup);
+  }, [activePopups]);
+
+  useEffect(() => {
+    const member_id = getMemberId();
+    if (member_id) connectSocket(member_id);
+
+    listenNotification();
+  }, [socket]);
 
   return (
-    <div className={clsx('app-container', sidebarActive && 'sidebar-active')}>
-      <div
-        className={clsx('app-sidebar-extended', {
-          active: extendedSidebarActive,
-        })}
-      >
-        <Sidebar onToggle={onToggle} />
-      </div>
-      <div className="app-sidebar">
-        <Sidebar onToggle={onToggle} mini />
-      </div>
-      <div className="app-content">
-        <Suspense fallback={<>LOADING</>}>
-          <Routing />
-        </Suspense>
-      </div>
-      <Activity />
-    </div>
+    <React.Fragment>
+      <FastNotifications />
+      <Routing />
+    </React.Fragment>
   );
 };
 

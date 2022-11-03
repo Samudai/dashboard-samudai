@@ -1,0 +1,118 @@
+.root {
+  display: flex;
+  align-items: center;
+  padding: 26.5px 20px;
+
+  + .root {
+    margin-top: 24px;
+  }
+
+  [data-col]:not(:first-child) {
+    padding-left: 14px;
+  }
+
+  &:not(.placeholder) {
+    background: $clr-black-main;
+    border-radius: 15px;
+    cursor: pointer;
+  }
+
+  &.placeholder > * {
+    padding-block: 0;
+
+    &::before {
+      content: attr(data-col-title);
+      font: $fontSmall;
+      color: $clr-gray-dark;
+    }
+  }
+  
+  &.placeholder {
+    padding-bottom: 38px;
+    border-bottom: 1px solid $clr-black;
+    margin-bottom: 39px;
+  }
+}
+
+// Cols
+.colTitle {
+  flex-grow: 1;
+}
+.colDepartment {
+  width: 14.05%;
+}
+.colPeople {
+  width: 10.98%;
+}
+.colTags {
+  width: 27.61%;
+}
+.colPayout {
+  width: 10.22%;
+}
+.colOpen {
+  width: 13.26%;
+
+  .text {
+    display: flex;
+    flex-direction: column;
+  }
+}
+.colСontrols {
+  width: 34px;
+  flex-shrink: 0;
+}
+
+// Elements
+.title {
+  font: $font16;
+  color: $clr-white;
+}
+.text {
+  font: $fontSmall;
+  color: $clr-white;
+}
+.saveBtn {
+  width: 20px;
+  flex-shrink: 0;
+
+  svg {
+    width: 100%;
+
+    [data-full] {
+      stroke: $clr-orange;
+    }
+  }
+
+  &.saveBtnActive [data-full] {
+    fill: $clr-orange;
+  }
+}
+.tags {
+  display: flex;
+  margin: 0 -4px;
+}
+.tagsItem {
+  margin: 0 4px;
+  padding: 8px 14px;
+  background: $clr-black;
+  border-radius: 20px;
+  font: 400 14px/1 $lato;
+  color: $clr-white;
+}
+.tagsMax {
+  margin-left: 12px;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border: 1px dashed $clr-orange;
+  border-radius: 50%;
+  padding: 5px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  font: 600 14px/1.43 $lato;
+  color: $clr-orange;
+}

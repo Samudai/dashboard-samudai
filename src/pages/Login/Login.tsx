@@ -1,33 +1,65 @@
-import { useEffect, useState } from 'react';
-import { useTypedDispatch } from 'hooks/useStore';
+import React, { ChangeEvent, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { fetchUser } from 'store/features/user/async';
+import { useTypedDispatch } from 'hooks/useStore';
+import Button from 'ui/@buttons/Button/Button';
+import Input from 'ui/@form/Input/Input';
 import './Login.scss';
 
 const log = 'USER1_LOG';
 const pass = 'USER1_PASS';
-
+require('dotenv').config();
 const Login: React.FC = () => {
-  const [attempt, setAttempt] = useState<number>(0);
+  const [login, setLogin] = useState<string>('');
+  const [password, setPassword] = useState<string>('');
   const dispatch = useTypedDispatch();
+  const navigate = useNavigate();
 
-  const tryLogin = () => {
-    let uLog = prompt('Login') || '';
-    let uPass = prompt('Password') || '';
+  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (process.env.REACT_APP_ENV === 'local') {
+      dispatch(fetchUser());
+      localStorage.setItem('access_token', Date.now().toString());
+      navigate('/signup');
+    }
+    const loginValue = login.trim();
+    const passwordValue = password.trim();
 
-    if (uLog.trim() === log && uPass.trim() === pass) {
-      localStorage.setItem('token', Date.now().toString());
-      fetchUser(dispatch);
+    if (loginValue === '' || passwordValue === '') {
+      return;
+    }
+
+    if (loginValue === log && passwordValue === pass) {
+      dispatch(fetchUser());
+      localStorage.setItem('access_token', Date.now().toString());
+      navigate('/signup');
     } else {
-      alert('Not valid data');
-      setAttempt(attempt + 1);
+      setPassword('');
     }
   };
 
-  useEffect(() => {
-    setTimeout(tryLogin, 500);
-  }, [attempt]);
-
-  return null;
+  return (
+    <div className="temp-login">
+      <form className="temp-login__block" onSubmit={onSubmit}>
+        <h2 className="team-login__title">Temp Login</h2>
+        <Input
+          className="temp-login__input"
+          value={login}
+          placeholder="Login"
+          onChange={(e: ChangeEvent<HTMLInputElement>) => setLogin(e.target.value)}
+        />
+        <Input
+          className="temp-login__input"
+          value={password}
+          placeholder="Password"
+          onChange={(e: ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)}
+        />
+        <Button className="team-login__btn" type="submit">
+          <span>LOGIN</span>
+        </Button>
+      </form>
+    </div>
+  );
 };
 
 export default Login;

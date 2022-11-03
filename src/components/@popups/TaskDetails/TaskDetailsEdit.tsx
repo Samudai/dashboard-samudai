@@ -1,0 +1,180 @@
+import React, { useState } from 'react';
+import Linkify from 'react-linkify';
+import { useParams } from 'react-router-dom';
+import Popup from '../components/Popup/Popup';
+import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
+import PopupTitle from '../components/PopupTitle/PopupTitle';
+import TaskAttachments from './elements/TaskAttachments';
+import TaskComments from './elements/TaskComments';
+import TaskContainer from './elements/TaskContainer';
+import TaskInfo from './elements/TaskInfo';
+import TaskSubtasks from './elements/TaskSubtasks';
+import AddContributor from './views/AddContributor';
+import UserProfileDetails from './views/UserProfileDetails';
+import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
+import {
+  ProjectResponse,
+  TaskResponse,
+} from '@samudai_xyz/gateway-consumer-types/dist/types';
+import { clsx } from 'clsx';
+import dayjs from 'dayjs';
+import { useTaskUpdateMutation } from 'store/services/projects/totalProjects';
+import store from 'store/store';
+import useInput from 'hooks/useInput';
+import usePopup from 'hooks/usePopup';
+import Button from 'ui/@buttons/Button/Button';
+import Checkbox from 'ui/@form/Checkbox/Checkbox';
+import Input from 'ui/@form/Input/Input';
+import TextArea from 'ui/@form/TextArea/TextArea';
+import Members from 'ui/Members/Members';
+import AttachmentIcon from 'ui/SVG/AttachmentIcon';
+import PenIcon from 'ui/SVG/PenIcon';
+import PlusIcon from 'ui/SVG/PlusIcon';
+import UserInfo from 'ui/UserInfo/UserInfo';
+import UserSkill from 'ui/UserSkill/UserSkill';
+import { updateActivity } from 'utils/activity/updateActivity';
+import { toCamelCase } from 'utils/format';
+import { dynamicColumnType } from 'utils/helpers/KanbanHelper';
+import { toast } from 'utils/toast';
+import { getMemberId } from 'utils/utils';
+import managerStyles from './styles/TaskDetails.module.scss';
+import styles from './styles/TaskDetailsEdit.module.scss';
+
+interface IMember {
+  member_id: string;
+  username: string;
+  profile_picture?: string | null;
+}
+
+interface TaskDetailsProps {
+  task?: TaskResponse;
+  project: ProjectResponse;
+  status: dynamicColumnType[];
+  onClose: () => void;
+}
+
+const TaskDetailsEdit: React.FC<TaskDetailsProps> = ({
+  project,
+  task,
+  status,
+  onClose,
+}) => {
+  const contributorPopup = usePopup();
+  const profilePopup = usePopup();
+  const [updateTask] = useTaskUpdateMutation();
+  const [description, setDescription] = useInput<HTMLTextAreaElement>(
+    task?.description || ''
+  );
+  const { daoid } = useParams();
+  const [title, setTitle] = useInput<HTMLInputElement>(task?.title || '');
+  const [profile, setProfile] = useState<IMember | null>(null);
+  const [deadlineDate, setDeadlineDate] = useState();
+  const [showComments, setShowComments] = useState(false);
+  const handleSave = async () => {
+    try {
+      const payload = {
+        task: {
+          task_id: task?.task_id!,
+          title,
+          description,
+          created_by: task?.created_by!,
+          position: task?.position!,
+          updated_by: getMemberId(),
+          poc_member_id: task?.poc_member_id!,
+          github_issue: task?.github_issue!,
+          tags: task?.tags!,
+          deadline: deadlineDate!,
+          assignee_member: task?.assignee_member!,
+          assignee_clan: task?.assignee_clan!,
+          feedback: task?.feedback!,
+          notion_page: task?.notion_page!,
+          notion_property: '',
+        },
+      };
+      const res = await updateTask(payload);
+      onClose();
+    } catch (err: any) {
+      toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+    }
+  };
+
+  if (!project || !task) {
+    return null;
+  }
+
+  const handleClickShowProfile = (user: IMember) => {
+    setProfile(user);
+    profilePopup.open();
+  };
+
+  const handleCloseContributor = () => {
+    if (!profilePopup.active) {
+      contributorPopup.close();
+    }
+  };
+
+  const statusName = status.find((val) => val.id === task?.col);
+
+  return (
+    <React.Fragment>
+      <Popup className={clsx(styles.root, styles[toCamelCase('review')])}>
+        <PopupTitle icon="/img/icons/write.png" title="Edit Task Details" />
+        <Input
+          title="Title"
+          placeholder="Tiitle..."
+          value={title}
+          onChange={setTitle}
+          className={styles.titleInput}
+        />
+        <TaskInfo
+          // category={task?.}
+          edit
+          setDeadlineDate={setDeadlineDate}
+          deadline={task?.deadline || ''}
+          status={statusName?.name || ''}
+        />
+        <PopupSubtitle text="Description" className={styles.descriptionSubtite} />
+
+        <TextArea
+          placeholder="Description..."
+          value={description}
+          onChange={setDescription}
+          className={styles.textArea}
+        />
+        {/* <div className={clsx(managerStyles.manager, styles.manager)}>
+          {project?.poc_member && (
+            <UserInfo className={managerStyles.managerInfo} data={project.poc_member} />
+          )}
+          <button className={managerStyles.managerBtn}>
+            <img src="/img/icons/user-edit.svg" alt="user-edit" />
+            <span>Point of contact</span>
+          </button>
+        </div> */}
+        <div className={styles.controls}>
+          <Button color="transparent" className={styles.controlsBtn} onClick={onClose}>
+            Cancel
+          </Button>
+          <Button color="orange" className={styles.controlsBtn} onClick={handleSave}>
+            Save
+          </Button>
+        </div>
+      </Popup>
+      <TaskContainer
+        active={contributorPopup.active}
+        onClose={handleCloseContributor}
+        className={styles.addContributor}
+      >
+        <AddContributor onShowProfile={handleClickShowProfile} user={task.assignees} />
+      </TaskContainer>
+      <TaskContainer
+        active={profilePopup.active}
+        onClose={profilePopup.close}
+        className={styles.userProfile}
+      >
+        <UserProfileDetails profile={profile} />
+      </TaskContainer>
+    </React.Fragment>
+  );
+};
+
+export default TaskDetailsEdit;

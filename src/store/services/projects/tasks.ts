@@ -1,0 +1,83 @@
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import store from 'store/store';
+import {
+  assignTask,
+  createSubTaskReq,
+  getTaskByTaskIdResponse,
+  getTaskFormResponse,
+  getTasksByProjectIdResponse,
+  updateSubTaskReq,
+} from './model';
+
+const jwt = localStorage.getItem('jwt');
+export const tasksApi = createApi({
+  reducerPath: 'tasksApi',
+  tagTypes: ['Task', 'Project', 'Subtask'],
+  baseQuery: fetchBaseQuery({
+    baseUrl: process.env.REACT_APP_GATEWAY,
+    prepareHeaders: (headers, { getState }) => {
+      if (true) {
+        headers.set('authorization', `Bearer ${localStorage.getItem('jwt')}`);
+        headers.set('daoId', store.getState().commonReducer.activeDao);
+        headers.set('projectid', store.getState().commonReducer.projectid);
+        headers.set('taskid', store.getState().commonReducer.taskid);
+      }
+      return headers;
+    },
+  }),
+  endpoints: (builder) => ({
+    // getProjectAccess: builder.query<getAccessResponse, string>({
+    //   query: (id) => `/api/projectaccess/get/${id}`,
+    // }),
+
+    getTaskDetails: builder.query<getTaskByTaskIdResponse, string>({
+      query: (id) => `/api/task/${id}`,
+      // providesTags: ['Task'],
+    }),
+    getTaskForForm: builder.query<getTasksByProjectIdResponse, string>({
+      query: (id) => `/api/taskformresponse/get/project/${id}`,
+      // providesTags: ['Task'],
+    }),
+    createSubTask: builder.mutation<any, createSubTaskReq>({
+      query: (body) => ({
+        url: `/api/subtask/create`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Task', 'Subtask'],
+    }),
+    updateSubTask: builder.mutation<any, updateSubTaskReq>({
+      query: (body) => ({
+        url: `/api/subtask/update/status`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Task', 'Subtask'],
+    }),
+    assignTask: builder.mutation<any, assignTask>({
+      query: (body) => ({
+        url: `/api/task/assign`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Task', 'Subtask'],
+    }),
+    deleteSubTask: builder.mutation<any, string>({
+      query: (id) => ({
+        url: `/api/subtask/${id}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['Task', 'Subtask'],
+    }),
+  }),
+});
+
+export const {
+  useCreateSubTaskMutation,
+  useGetTaskDetailsQuery,
+  useLazyGetTaskDetailsQuery,
+  useUpdateSubTaskMutation,
+  useDeleteSubTaskMutation,
+  useAssignTaskMutation,
+  useGetTaskForFormQuery,
+} = tasksApi;

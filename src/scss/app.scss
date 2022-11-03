@@ -1,64 +1,39 @@
 .app {
   max-width: 100%;
   width: 100%;
-}
-
-.app-container {
-  display: flex;
-
-  &.sidebar-active {
-    .app-content {
-      max-width: calc(100% - 95px);
-      margin-left: -39px;
-    }
-    .app-sidebar {
-      display: block;
-    }
-  }
-}
-
-.app-content {
   position: relative;
-  z-index: 20;
-  flex-grow: 1;
 }
 
-.app-sidebar,
-.app-sidebar-extended {
-  overflow: hidden;
-  max-height: 100vh;
+.rs__control--is-focused.rs__control--menu-is-open {
+  z-index: 100;
+  + div {
+    z-index: 99;
+  }
 
+  .rs__indicator {
+    transform: scaleY(-1);
+  }
+}
+.rs__control {
+  .rs__placeholder {
+    width: 0;
+    white-space: nowrap;
+  }
+  .rs__input-container {
+    margin: 0;
+  }
+}
+.rs__menu-list {
   &::-webkit-scrollbar {
-    display: none;
+    width: 8px;
   }
-}
-
-.app-sidebar {
-  display: none;
-  flex: 0 0 134px;
-  padding-right: 39px;
-  width: 100%;
-  position: sticky;
-  left: 0;
-  top: 0;
-  z-index: 25;
-
-  .sidebar {
-    min-height: 100%;
+  &::-webkit-scrollbar-thumb {
+    background: $clr-blue;
+    width: 8px;
+    border-radius: 8px;
   }
-}
-
-.app-sidebar-extended {
-  max-width: 414px;
-  width: 100%;
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 500;
-  transform: translateX(-100%);
-  transition: transform 0.2s ease-in-out;
-
-  &.active {
-    transform: translateX(0);
+  &::-webkit-scrollbar-track {
+    background-color: $clr-black;
+    border-radius: 8px;
   }
 }

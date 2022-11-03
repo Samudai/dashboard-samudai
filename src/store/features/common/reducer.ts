@@ -1,0 +1,220 @@
+import { getMemberByIdResponse } from '../../services/userProfile/model';
+import { PayloadAction } from '@reduxjs/toolkit';
+import { Member } from '@samudai_xyz/gateway-consumer-types';
+import { WebNotification } from '@samudai_xyz/gateway-consumer-types';
+import { AccessEnums, Connection } from '@samudai_xyz/gateway-consumer-types/';
+import { ethers } from 'ethers';
+import { Socket } from 'socket.io-client';
+import { CommonSliceState } from './state';
+
+const reducers = {
+  changeActiveDao: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ activeDao: string }>
+  ) => {
+    state.activeDao = payload.activeDao;
+  },
+  changeActiveDaoName: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ activeDaoName: string }>
+  ) => {
+    state.activeDaoName = payload.activeDaoName;
+  },
+  changeProvider: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ provider: ethers.providers.Web3Provider }>
+  ) => {
+    state.provider = payload.provider;
+  },
+  changeAccount: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ account: string }>
+  ) => {
+    state.account = payload.account;
+  },
+  changeJwt: (state: CommonSliceState, { payload }: PayloadAction<{ jwt: string }>) => {
+    state.jwt = payload.jwt;
+  },
+  changeRoles: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ roles: string[] }>
+  ) => {
+    state.roles = payload.roles;
+  },
+  changeProfilePicture: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ profilePicture: string }>
+  ) => {
+    state.profilePicture = payload.profilePicture;
+  },
+  changeGcal: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ gcal: boolean }>
+  ) => {
+    state.gcal = payload.gcal;
+  },
+  changeSnapshot: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ snapshot: boolean }>
+  ) => {
+    state.snapshot = payload.snapshot;
+  },
+  changeGnosis: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ gnosis: boolean }>
+  ) => {
+    state.gnosis = payload.gnosis;
+  },
+  changeDropdown: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ dropdown: any }>
+  ) => {
+    state.dropdown = payload.dropdown;
+  },
+  changeNotionProject: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ notionProject: any }>
+  ) => {
+    state.notionProject = payload.notionProject;
+  },
+  changeAccess: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ access: AccessEnums.AccessType }>
+  ) => {
+    state.access = payload.access;
+  },
+  changeProjectid: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ projectid: string }>
+  ) => {
+    state.projectid = payload.projectid;
+  },
+  changeNotion: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ notion: boolean }>
+  ) => {
+    state.notion = payload.notion;
+  },
+  changeTokenGating: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ token_gating: boolean }>
+  ) => {
+    state.token_gating = payload.token_gating;
+  },
+  changeTokenVal: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ token_val: string }>
+  ) => {
+    state.token_val = payload.token_val;
+  },
+  changeTaskid: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ taskid: string }>
+  ) => {
+    state.taskid = payload.taskid;
+  },
+  changeUserName: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ userName: string }>
+  ) => {
+    state.userName = payload.userName;
+  },
+  changeShowSettings: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ showSettings: boolean }>
+  ) => {
+    state.showSettings = payload.showSettings;
+  },
+  changeStreamId: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ streamId: string }>
+  ) => {
+    state.streamId = payload.streamId;
+  },
+  changeGuildId: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ guildId: string }>
+  ) => {
+    state.guildId = payload.guildId;
+  },
+  setNotificationSocket: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ socket: Socket }>
+  ) => {
+    state.socket = payload.socket;
+  },
+  changeUrl: (state: CommonSliceState, { payload }: PayloadAction<{ url: string }>) => {
+    state.url = payload.url;
+  },
+  changeDiscordLoader: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ discordLoader: boolean }>
+  ) => {
+    state.discordLoader = payload.discordLoader;
+  },
+  changeWeb3ModalProvider: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ web3ModalProvider: any }>
+  ) => {
+    state.web3ModalProvider = payload.web3ModalProvider;
+  },
+  changeDaoId: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ daoid: string }>
+  ) => {
+    state.daoid = payload.daoid;
+  },
+  setMemberData: (
+    state: CommonSliceState,
+    {
+      payload,
+    }: PayloadAction<{
+      member: any;
+      connections: { total: number; connections: Connection[] };
+    }>
+  ) => {
+    const member = {
+      data: payload.member,
+      connections: payload.connections,
+    };
+    state.member = member;
+  },
+  setEventPopUp: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ eventPopUp: boolean }>
+  ) => {
+    state.eventPopUp = payload.eventPopUp;
+  },
+  changeReviewsData: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ reviewsData: WebNotification[] }>
+  ) => {
+    state.reviewsData = payload.reviewsData;
+  },
+  changePaymentsData: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ paymentsData: WebNotification[] }>
+  ) => {
+    state.paymentsData = payload.paymentsData;
+  },
+  changeTwitterData: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ twitterData: { connected: boolean; value: string } }>
+  ) => {
+    state.twitterdata = payload.twitterData;
+  },
+  addPinnedProject: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ pinned: string }>
+  ) => {
+    state.pinnedProjects = [...state.pinnedProjects, payload.pinned];
+  },
+  removePinnedProject: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ pinned: string }>
+  ) => {
+    state.pinnedProjects = state.pinnedProjects.filter((id) => id !== payload.pinned);
+  },
+};
+
+export default reducers;

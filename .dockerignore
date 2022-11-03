@@ -1,0 +1,10 @@
+site/
+output/
+cache/
+
+.env
+
+npm-debug.log
+**/.git
+**/.DS_Store
+**/node_modules

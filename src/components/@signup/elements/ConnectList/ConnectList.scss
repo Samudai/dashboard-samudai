@@ -1,6 +1,3 @@
-@import 'styles/mixins.scss';
-@import 'styles/vars.scss';
-
 .connect-list {
 }
 .connect-list__list {
@@ -9,7 +6,7 @@
 // List-Item
 .connect-list-item {
   display: flex;
-  cursor: pointer;
+  cursor: default;
   padding: 12px 0;
 
   &::before {
@@ -33,8 +30,14 @@
   flex-shrink: 0;
   position: relative;
 
-  > svg, img {
+  > svg,
+  img {
     width: 100%;
+  }
+
+  img {
+    width: 60%;
+    margin-left: 8px;
   }
 }
 .connect-list-item__title {
@@ -46,10 +49,9 @@
   margin-left: auto;
   padding-left: 10px;
   font: $fontMedium;
-  color: transparent;
-  transition: $app-transition;
+  color: $clr-orange;
   transition-property: color, transform;
-  
+
   &:hover {
     transform: scale(1.1);
   }

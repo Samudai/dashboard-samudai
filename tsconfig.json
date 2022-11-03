@@ -1,7 +1,6 @@
 {
   "compilerOptions": {
     "target": "es5",
-    "plugins": [{ "name": "typescript-plugin-css-modules" }],
     "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "skipLibCheck": true,
@@ -28,8 +27,8 @@
       "store/*": ["store/*"],
       "ui/*": ["UI/*"],
       "utils/*": ["utils/*"],
-      "root/*": ["./*"],
-      "types/*": ["./@types/*"]
+      "root/*": ["./*"]
     }
-  }
+  },
+  "extends": "./tsconfig.paths.json"
 }

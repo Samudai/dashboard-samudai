@@ -1,5 +1,5 @@
-@import 'styles/mixins.scss';
-@import 'styles/vars.scss';
+
+
 
 .popup-title {
   display: flex;
@@ -25,4 +25,8 @@
   font: 600 24px/1.12 $lato;
   color: $clr-white;
   user-select: none;
+
+  > strong {
+    color: $clr-orange;
+  }
 }

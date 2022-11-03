@@ -1,0 +1,132 @@
+.transactions {
+  padding: 47px 31px 42px 13px;
+  border-radius: 25px;
+}
+.transactions__header {
+  padding-left: 20px;
+}
+.transactions__list {
+  margin-top: 26px;
+}
+
+// Item
+.transactions-item {
+  padding: 12.5px;
+  display: flex;
+  align-items: center;
+}
+.transactions-item__col {
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+
+  &_transaction {
+    flex-grow: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-left: 16px;
+  }
+  &_date {
+    width: 19.4%;
+    justify-content: center;
+  }
+  &_sum {
+    width: 23%;
+    justify-content: center;
+  }
+  &_status {
+    width: 20%;
+    justify-content: flex-end;
+    padding-right: 0;
+  }
+}
+.transactions-item__logo {
+  width: 54px;
+  height: 54px;
+  border-radius: 15px;
+  border: 2px solid;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    max-width: ((24 / 54) * 100%);
+    width: 100%;
+  }
+}
+.transactions-item__transaction {
+  padding-left: 16px;
+}
+.transactions-item__name,
+.transactions-item__id,
+.transactions-item__amount,
+.transactions-item__date {
+  font: $fontMedium;
+  color: $clr-white;
+}
+.transactions-item__name {
+}
+.transactions-item__id {
+  margin-top: 8px;
+  line-height: 1.14;
+  color: $clr-gray-dark;
+}
+.transactions-item__date {
+}
+.transactions-item__amount {
+  strong {
+    color: $clr-gray-dark;
+  }
+}
+.transactions-item__status {
+  user-select: none;
+  min-width: 84px;
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: $clr-black;
+  text-transform: capitalize;
+  font: 400 14px/1 $lato;
+  color: $clr-lavender;
+  text-align: center;
+}
+
+.transactions-item {
+  &:nth-child(5n + 1) {
+    .transactions-item__logo {
+      border-color: $clr-orange;
+
+      svg .svg-stroke {
+        stroke: $clr-orange;
+      }
+    }
+  }
+  &:nth-child(5n + 2),
+  &:nth-child(5n + 3) {
+    .transactions-item__logo {
+      border-color: $clr-blue;
+
+      svg .svg-stroke {
+        stroke: $clr-blue;
+      }
+    }
+  }
+  &:nth-child(5n + 4) {
+    .transactions-item__logo {
+      border-color: $clr-green;
+
+      svg .svg-stroke {
+        stroke: $clr-green;
+      }
+    }
+  }
+  &:nth-child(5n + 5) {
+    .transactions-item__logo {
+      border-color: $clr-lavender;
+
+      svg .svg-stroke {
+        stroke: $clr-lavender;
+      }
+    }
+  }
+}

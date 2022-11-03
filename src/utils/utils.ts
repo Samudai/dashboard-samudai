@@ -1,0 +1,80 @@
+import axios from 'axios';
+import store from 'store/store';
+
+export const getMemberId = () => {
+  const localData = localStorage.getItem('signUp');
+  const localDataParse = JSON.parse(localData!);
+  return localDataParse?.member_id || '';
+};
+
+export const getMemberfromAddress = async (walletAddress: string) => {
+  const res = await axios.post(
+    `${process.env.REACT_APP_GATEWAY}api/member/fetch`,
+    {
+      type: 'wallet_address',
+      value: walletAddress,
+    },
+    {
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem('jwt')}`,
+        daoid: store.getState().commonReducer.activeDao,
+      },
+    }
+  );
+  return res.data;
+};
+
+export const getMemberIdfromAddress = async (walletAddress: string) => {
+  const member = await getMemberfromAddress(walletAddress);
+  return member.data.member_id;
+};
+
+export const numFormatter = (num: number) => {
+  if (num > 999 && num < 1000000) {
+    return (num / 1000).toFixed(1) + 'K'; // convert to K for number from > 1000 < 1 million
+  } else if (num > 1000000) {
+    return (num / 1000000).toFixed(1) + 'M'; // convert to M for number from > 1 million
+  } else if (num < 900) {
+    return Math.round(num * 10) / 10; // if value < 1000, nothing to do
+  }
+};
+
+export const walletFormatter = (address: number) => {
+  return `${address}`.slice(0, 6) + '...' + `${address}`.slice(-4);
+};
+
+export const textLengthFormatter = (text: string, length: number) => {
+  return text.length > length ? text.slice(0, length) + ' ...' : text;
+};
+
+export const getInitial = (name: string) => {
+  const output = name
+    .split('.')
+    .join(',')
+    .split(' ')
+    .join(',')
+    .split('-')
+    .join(',')
+    .split('_')
+    .join(',');
+
+  const initials = output
+    .split(',')
+    .map((val) => val[0])
+    .join('');
+  return initials.slice(0, 2).toUpperCase();
+};
+
+export const getTime = (timestamp: number) => {
+  const now = Date.now();
+  const diff = (now - timestamp) / 60;
+  if (diff < 60) {
+    return `${diff} minutes ago`;
+  }
+  const time = new Date(timestamp);
+  const mins = time.getMinutes();
+  const hours = time.getHours();
+  const am = hours > 12 ? 'PM' : 'AM';
+  if (diff * 60 < 1000 * 24 * 60 * 60) return `${hours}:${mins} ${am}`;
+  return `${time.getDate()}/${time.getMonth() + 1}/${time.getFullYear()}`;
+};

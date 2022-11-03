@@ -1,0 +1,204 @@
+import React, { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { sendDaoAnalytics } from '../../utils/activity/sendDaoAnalytics';
+import { getMemberId } from '../../utils/utils';
+import DaoHead from './Dao_Components/DaoHead/DaoHead';
+import DaoTabButton from './Dao_Components/DaoTabButton/DaoTabButton';
+import { createLayout, replaceWidgets } from 'data/view/utils';
+import routes from 'root/router/routes';
+import {
+  changeTokenGating,
+  changeTokenVal,
+  selectActiveDao,
+  selectActiveDaoName,
+  selectTokenGating,
+  selectTokenVal,
+} from 'store/features/common/slice';
+import { selectDaoViewActive, updateLayoutView } from 'store/features/dao/slice';
+import {
+  useLazyGetDashboardIdQuery,
+  useUpdateDashboardMutation,
+} from 'store/services/Dashboard/dashboard';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import AdminWidget from 'components/@pages/dashboard/elements/AdminWidget';
+import Header from 'components/Header/Header';
+import Loader from 'components/Loader/Loader';
+import Button from 'ui/@buttons/Button/Button';
+import CommandIcon from 'ui/SVG/CommandIcon';
+import NoteIcon from 'ui/SVG/NoteIcon';
+import ProjectsNoteIcon from 'ui/SVG/ProjectsNoteIcon';
+import ChartIcons from 'ui/SVG/chart';
+import SidebarIcons from 'ui/SVG/sidebar';
+import TeamIcon from 'ui/SVG/sidebar/TeamIcon';
+import { verifyLitAccess } from 'utils/lit-protocol/litProtocol';
+import mixpanel from 'utils/mixpanel/mixpanelInit';
+import { toast } from 'utils/toast';
+import { IWidget } from 'utils/types/DAO';
+import './Dashboard.scss';
+
+const Dao = () => {
+  const activeDao = useTypedSelector(selectActiveDao);
+  const [getDashboard, { isFetching }] = useLazyGetDashboardIdQuery();
+  const [dashboardId, setDashboardId] = useState<string>('');
+  const activeDaoName = useTypedSelector(selectActiveDaoName);
+  const [updateDashboard] = useUpdateDashboardMutation();
+  const token_gating = useTypedSelector(selectTokenGating);
+  const token_val = useTypedSelector(selectTokenVal);
+  const [currentWidget, setCurrentWidget] = useState<IWidget | null>(null);
+  const { id, widgets } = useTypedSelector(selectDaoViewActive);
+  const [fetchDashboard, setFetchDashboard] = useState<boolean>(false);
+  const navigate = useNavigate();
+  const { daoid } = useParams();
+  const [tokenGating, setTokenGating] = useState<boolean>(false);
+  useEffect(() => {
+    daoid &&
+      getDashboard(daoid)
+        .unwrap()
+        .then((res) => {
+          setDashboardId(res?.data?.dashboards[0]?.dashboard_id || '1');
+          dispatch(
+            updateLayoutView({
+              viewId: 1,
+              widgets: res.data?.dashboards?.[0]?.widgets || widgets,
+            })
+          );
+          setFetchDashboard(true);
+          mixpanel.track('Page Visit', {
+            daoId: daoid,
+            daoName: activeDaoName,
+          });
+          sendDaoAnalytics({
+            dao_id: daoid,
+            member_id: getMemberId() || '',
+          });
+        })
+        .catch((err) => {
+          console.log(err);
+        });
+  }, [daoid, activeDao]);
+
+  useEffect(() => {
+    fetchDashboard &&
+      updateDashboard({ widgets: widgets, dashboardId: dashboardId })
+        .unwrap()
+        .then((res) => {
+          console.log(res);
+        })
+        .catch((err) => {
+          console.log(err);
+        });
+  }, [widgets]);
+
+  useEffect(() => {
+    setTokenGating(token_gating);
+  }, [token_gating]);
+
+  const [isDraggable, setDraggable] = useState<boolean>(false);
+  const dispatch = useTypedDispatch();
+
+  const onReplaceWidgets = (w1: IWidget, w2: IWidget) => {
+    const layout = replaceWidgets(widgets, w1, w2);
+    dispatch(
+      updateLayoutView({
+        viewId: id,
+        widgets: layout,
+      })
+    );
+  };
+
+  const handleVerify = async () => {
+    try {
+      const res = await verifyLitAccess(activeDao);
+      console.log(res);
+      if (!!res) {
+        dispatch(changeTokenGating({ token_gating: true }));
+        dispatch(changeTokenVal({ token_val: 'true' }));
+        setTokenGating(true);
+      } else {
+        toast('Failure', 3000, 'No Access', '')();
+      }
+    } catch (err: any) {
+      toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+    }
+  };
+
+  if (!widgets.length) return null;
+
+  return !!token_gating && !token_val ? (
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flexDirection: 'column',
+        height: '100vh',
+      }}
+    >
+      <div style={{ color: 'white', marginBottom: '20px' }}>
+        {activeDaoName} has been token gated, please verify
+      </div>
+      <Button color="green" style={{ fontSize: '1em' }} onClick={handleVerify}>
+        Verify
+      </Button>
+    </div>
+  ) : (!!token_gating && !!token_val) || !token_gating ? (
+    <React.Fragment>
+      {/* <NotificationsExample /> */}
+      <Header hello />
+      {isFetching ? (
+        <Loader />
+      ) : (
+        <div className="page-dao">
+          <div className="container page-dao__container">
+            <DaoHead />
+            <div className="page-dao__tabs">
+              <DaoTabButton
+                className="page-dao__tabs-btn page-dao__tabs-btn_explore"
+                title="Projects"
+                icon={<ProjectsNoteIcon />}
+                link={'/' + daoid + routes.projectsTotal}
+              />
+              <DaoTabButton
+                className="page-dao__tabs-btn page-dao__tabs-btn_contributors"
+                title="Jobs"
+                icon={<SidebarIcons.JobsBoard />}
+                link={'/' + daoid + routes.jobs}
+              />
+              <DaoTabButton
+                className="page-dao__tabs-btn page-dao__tabs-btn_find"
+                title="Team"
+                icon={<TeamIcon />}
+                link={'/' + daoid + routes.team}
+              />
+            </div>
+            <div className="page-dao__dashboard">
+              {createLayout(widgets).map((row, rowId) => (
+                <div className={`page-dao__row page-dao__row_${rowId}`} key={rowId}>
+                  {row.map((col, colId) => (
+                    <div className="page-dao__col" key={colId}>
+                      {col.map((widget) => (
+                        <AdminWidget
+                          currentWidget={currentWidget}
+                          setCurrentWidget={setCurrentWidget}
+                          isDraggable={isDraggable}
+                          setDraggable={setDraggable}
+                          onDrop={onReplaceWidgets}
+                          widget={widget}
+                          key={widget.name}
+                        />
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </React.Fragment>
+  ) : (
+    <div></div>
+  );
+};
+
+export default Dao;

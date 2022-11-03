@@ -1,0 +1,74 @@
+import { useCallback, useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types/payment/types';
+import {
+  changeDaoId,
+  selectAccount,
+  selectActiveDao,
+  selectProvider,
+} from 'store/features/common/slice';
+import {
+  addChainList,
+  addProvider,
+  addWallet,
+} from 'store/features/payments/paymentsSlice';
+import {
+  useGetChainListQuery,
+  useGetProviderQuery,
+} from 'store/services/payments/payments';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import PaymentsHistory from 'components/@pages/payments/PaymentsHistory';
+import PaymentsProviders from 'components/@pages/payments/PaymentsProviders';
+import PaymentsWallets from 'components/@pages/payments/PaymentsWallets';
+import 'components/@pages/payments/styles/PaymentsSelect.scss';
+import Header from 'components/Header/Header';
+import Loader from 'components/Loader/Loader';
+import 'styles/pages/payments.scss';
+
+const Payments: React.FC = (props) => {
+  const activeDao = useTypedSelector(selectActiveDao);
+  const { daoid } = useParams();
+  const dispatch = useTypedDispatch();
+  const { data, isSuccess, refetch } = useGetProviderQuery(daoid!);
+  const { data: chainList, isSuccess: isChainListSuccess } = useGetChainListQuery();
+  const fetchProviderAndWallets = useCallback(() => {
+    const wallets: Provider[] = [];
+    const providers: Provider[] = [];
+
+    if (isSuccess && data?.data?.data) {
+      if (data?.data?.data.length === 0) {
+        dispatch(addWallet(wallets));
+        dispatch(addProvider(providers));
+        return;
+      }
+      data?.data?.data.forEach((item) => {
+        item.provider_type === 'wallet' ? wallets.push(item) : providers.push(item);
+      });
+    }
+
+    dispatch(addWallet(wallets));
+    dispatch(addProvider(providers));
+    dispatch(addChainList(chainList?.data || []));
+    dispatch(changeDaoId({ daoid: daoid! }));
+  }, [data, dispatch, isSuccess, chainList, daoid]);
+
+  useEffect(() => {
+    refetch();
+    fetchProviderAndWallets();
+  }, [daoid, fetchProviderAndWallets]);
+
+  return (
+    <div className="page-payments">
+      <Header hello />
+      <div className="container page-payments__container">
+        <div className="page-payments__hr">
+          <PaymentsProviders />
+          <PaymentsWallets />
+        </div>
+        <PaymentsHistory />
+      </div>
+    </div>
+  );
+};
+
+export default Payments;

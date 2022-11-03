@@ -1,2 +1,2 @@
-export { createResizer } from './resizer';
+export { resizer } from './resizer';
 export { default as useResize } from './useResize';

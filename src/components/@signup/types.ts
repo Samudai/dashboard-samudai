@@ -1,6 +1,8 @@
-import { SignUpStateGetSet } from "pages/SignUp/types";
+import { SignUpModals, SignUpStateGetSet } from 'pages/sign-up/types';
+
 export interface BasicModalProps {
   onNextModal?: () => void;
+  onNextModalSkip?: (modal: SignUpModals) => void;
 }
 export type BasicStepProps = SignUpStateGetSet;
 
@@ -8,7 +10,7 @@ export type ConnectWalletProps = BasicModalProps;
 export type StartAsProps = BasicModalProps & SignUpStateGetSet;
 export type ConnectAppsProps = BasicModalProps;
 export type ProfileSetupProps = BasicModalProps & SignUpStateGetSet;
-export type CompleteProps = BasicModalProps;
+export type CompleteProps = BasicModalProps & SignUpStateGetSet;
 export type JobsProps = BasicModalProps;
 
 export type ChangeImageType = (img: File | string | null) => void;

@@ -1,0 +1,50 @@
+
+
+
+.root {
+  display: flex;
+  align-items: center;
+}
+.col {
+
+  &.colPerson {
+    width: 22.5%;
+
+    display: flex;
+    align-items: center;
+  }
+  &.colMsg {
+    width: 29.5%;
+    flex-grow: 1;
+  }
+  &.colTime {
+    width: 15%;
+  }
+  &.colFiles {
+    width: 13%;
+
+    display: flex;
+    align-items: center;
+  }
+  &.colLink {
+    width: 15%;
+  }
+  &.colControl {
+    padding-left: 24px;
+  }
+}
+.time {
+  margin-top: 4px;
+  color: $clr-gray-dark;
+}
+.filesIcon {
+  width: 18px;
+  flex-shrink: 0;
+}
+.filesCount {
+  margin-left: 10px;
+}
+.replyBtn {
+  padding: 8px;
+  min-width: 95px;
+}

@@ -1,19 +1,11 @@
-import Twitter from "./Twitter";
-import Discord from "./Discord";
-import LinkedIn from "./LinkedIn";
-import Github from "./Github";
-import Behance from "./Behance";
-import Dribbble from "./Dribbble";
-import Mirror from "./Mirror";
-
-const SocialIcons = Object.assign(() => null, {
-  Twitter,
-  Discord,
-  LinkedIn,
-  Github,
-  Behance,
-  Dribbble,
-  Mirror
-});
-
-export default SocialIcons;
+export { default as Twitter } from './Twitter';
+export { default as Discord } from './Discord';
+export { default as LinkedIn } from './LinkedIn';
+export { default as Github } from './Github';
+export { default as Github2 } from './Github2';
+export { default as Behance } from './Behance';
+export { default as Dribbble } from './Dribbble';
+export { default as Mirror } from './Mirror';
+export { default as Snapchat } from './Snapchat';
+export { default as Fiverr } from './Fiverr';
+export { default as DiscordDAOSocials } from './DiscordDAOSocials';

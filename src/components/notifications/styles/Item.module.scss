@@ -1,0 +1,20 @@
+
+
+
+.root {
+  display: flex;
+
+  + .root {
+    margin-top: 60px;
+  }
+}
+.side {
+  padding-right: 80px;
+}
+.content {
+  flex-grow: 1;
+
+  [data-role="nf-title"] + [data-role="nf-card"] {
+    margin-top: 16px;
+  }
+}

@@ -1,0 +1,142 @@
+import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
+import EventCreate from '../EventCreate/EventCreate';
+import Popup from '../components/Popup/Popup';
+import PopupBox from '../components/PopupBox/PopupBox';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import axios from 'axios';
+import dayjs from 'dayjs';
+import { selectAccess } from 'store/features/common/slice';
+import usePopup from 'hooks/usePopup';
+import useRequest from 'hooks/useRequest';
+import { useTypedSelector } from 'hooks/useStore';
+import { EventList, EventSchedule } from 'components/events';
+import Button from 'ui/@buttons/Button/Button';
+import NavButton from 'ui/@buttons/NavButton/NavButton';
+import PlusIcon from 'ui/SVG/PlusIcon';
+import { gcalDataArrange } from 'utils/calendar/googleCal';
+import { IEvent } from 'utils/types/Event';
+import './EventPopup.scss';
+
+export interface PopupShowProps {
+  onClose: () => void;
+  dData?: any[];
+  gData?: any[];
+  contributor?: boolean;
+}
+
+const EventPopup: React.FC<PopupShowProps> = ({ onClose, dData, gData, contributor }) => {
+  const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
+  const eventCreate = usePopup();
+  const [month, setMonth] = useState<dayjs.Dayjs>(dayjs);
+  const [events, setEvents] = useState<any[]>([]);
+
+  const [googleData, setGoogleData] = useState<any[]>([]);
+  const [finalEvents, setFinalEvents] = useState<any>([]);
+  const [temp, setTemp] = useState<boolean>(true);
+  // console.log('calendar gdata', gData);
+  // console.log('calendar ddata', dData);
+
+  const [fetchEvents] = useRequest(async () => {
+    setEvents(dData || []);
+  });
+
+  const setGdata = () => {
+    const meetingsFlat: any[] = [];
+    gData?.map((item) => {
+      item.meetings.map((meeting: any) => {
+        // console.log('calendar popup', meeting.popup);
+        meetingsFlat.push(meeting.popup);
+      });
+    });
+    console.log('calendar popup', meetingsFlat);
+    setGoogleData(meetingsFlat);
+  };
+
+  const isCurrentMonth = month.isSame(dayjs().subtract(1, 'month'), 'M');
+  const isTwoMonth = month.isSame(dayjs().add(1, 'month'), 'M');
+
+  const handlePrevMonth = () => {
+    if (!isCurrentMonth) {
+      setMonth(month.subtract(1, 'M'));
+    }
+  };
+
+  const handleNextMonth = () => {
+    setMonth(month.add(1, 'M'));
+  };
+
+  useEffect(() => {
+    fetchEvents();
+    setGdata();
+  }, [dData, gData, temp]);
+
+  useEffect(() => {
+    // const collatedEvents = [...events];
+    const collatedEvents = [...events, ...googleData];
+    setFinalEvents(collatedEvents);
+    console.log('calendar final', finalEvents);
+    console.log('calendar collated', collatedEvents);
+  }, [googleData, events]);
+
+  return (
+    // <PopupBox className="events-popup" active={active}>
+    <Popup className="events-popup__popup">
+      {/* Header */}
+      <header className="events-popup__header">
+        <h2 className="events-popup__header-title">Schedule</h2>
+        <div className="events-popup__header-controls">
+          <NavButton onClick={handlePrevMonth} disabled={isCurrentMonth} />
+          <p className="events-popup__header-date">
+            <span>{month.format('MMM')}</span> {month.format('YYYY')}
+          </p>
+          <NavButton onClick={handleNextMonth} variant="next" disabled={isTwoMonth} />
+        </div>
+        {access && (
+          <Button className="events-popup__header-btn" onClick={eventCreate.open}>
+            <PlusIcon />
+            <span>Add Event</span>
+          </Button>
+        )}
+      </header>
+      {/* Body */}
+      <div className="events-popup__body">
+        <div className="events-popup__body-left">
+          <EventSchedule events={finalEvents} month={month} />
+        </div>
+        <div className="events-popup__body-right">
+          <h3 className="events-popup__body-title">Upcoming Events</h3>
+          {finalEvents?.length > 0 && (
+            <EventList
+              className="events-popup__events"
+              events={finalEvents.filter(
+                (events: {
+                  scheduled_start_timestamp:
+                    | string
+                    | number
+                    | Date
+                    | dayjs.Dayjs
+                    | null
+                    | undefined;
+                }) =>
+                  dayjs(events.scheduled_start_timestamp).isSame(dayjs()) ||
+                  dayjs(events.scheduled_start_timestamp).isAfter(dayjs())
+              )}
+            />
+          )}
+        </div>
+      </div>
+      <EventCreate
+        active={eventCreate.active}
+        onClose={eventCreate.close}
+        setGdata={setGdata}
+        googleData={googleData}
+        setGoogleData={setGoogleData}
+        contributor
+      />
+    </Popup>
+    // </PopupBox>
+  );
+};
+
+export default EventPopup;

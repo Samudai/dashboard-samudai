@@ -1,0 +1,17 @@
+
+
+
+.root {
+  border-radius: 10px;
+  background: $clr-black-main;
+}
+
+.inner {
+  padding: 19px 40px 19px 62px;
+  max-width: 805px;
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}

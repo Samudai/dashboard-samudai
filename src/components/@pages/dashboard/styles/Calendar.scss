@@ -1,0 +1,19 @@
+.block-calendar {
+  padding: 25px 15.5px 19px;
+}
+.block-calendar__header {
+  padding-left: 19.5px;
+}
+.block-calendar__calendar {
+  margin-top: -30px;
+}
+
+.block-calendar.small {
+  border-radius: 25px;
+  .block-calendar__calendar {
+    margin-top: 0;
+  }
+  .block-calendar__header-title {
+    display: none;
+  }
+}

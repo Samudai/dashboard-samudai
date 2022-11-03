@@ -1,0 +1,520 @@
+import React, { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
+import {
+  AccessEnums,
+  ActivityEnums,
+  NotificationsEnums,
+} from '@samudai_xyz/gateway-consumer-types';
+import { DAO } from '@samudai_xyz/gateway-consumer-types/dist/types';
+import SettingsLayout from 'root/layouts/settings/settings.layout';
+import { selectActiveDao } from 'store/features/common/slice';
+import { roles } from 'store/services/Settings/model';
+import {
+  useCreateAccessMutation,
+  useLazyGetAccessQuery,
+  useLazyGetRolesQuery,
+  useUpdateAccessMutation,
+} from 'store/services/Settings/settings';
+import { IMember } from 'store/services/projects/model';
+import store from 'store/store';
+import { useTypedSelector } from 'hooks/useStore';
+import AccessManagmentItem from 'components/@pages/settings/AccessManagmentItem';
+import SelectMembers from 'components/@pages/settings/SelectMembers';
+import SelectRole from 'components/@pages/settings/SelectRole';
+import Loader from 'components/Loader/Loader';
+import Button from 'ui/@buttons/Button/Button';
+import { RequestType } from 'utils/activity/sendActivityUpdate';
+import { updateActivity } from 'utils/activity/updateActivity';
+import sendNotification from 'utils/notification/sendNotification';
+import { toast } from 'utils/toast';
+import { getMemberId } from 'utils/utils';
+import styles from 'styles/pages/access-managment.module.scss';
+
+interface AccessManagmentProps {}
+export interface FormDataType {
+  dao: {
+    roles: string[];
+    members: IMember[];
+  };
+  project: {
+    roles: string[];
+    members: IMember[];
+  };
+  task: {
+    roles: string[];
+    members: IMember[];
+  };
+  view: {
+    roles: string[];
+    members: IMember[];
+  };
+}
+
+const AccessManagment: React.FC<AccessManagmentProps> = () => {
+  const [getRoles, { isSuccess: rolesSuccess }] = useLazyGetRolesQuery();
+  const [getAccess, { isSuccess: accessSuccess }] = useLazyGetAccessQuery();
+  const [createAccess] = useCreateAccessMutation();
+  const [updateAccess] = useUpdateAccessMutation();
+  const { daoid } = useParams();
+  const activeDao = useTypedSelector(selectActiveDao);
+  const [roles, setRoles] = useState<roles[]>([]);
+  const [load, setLoad] = useState(false);
+  const [formData, setFormData] = useState<FormDataType>({
+    dao: {
+      roles: [],
+      members: [],
+    },
+    project: {
+      roles: [],
+      members: [],
+    },
+    task: {
+      roles: [],
+      members: [],
+    },
+    view: {
+      roles: [],
+      members: [],
+    },
+  });
+
+  useEffect(() => {
+    const fun = async () => {
+      const roles = await getRoles(daoid!);
+      setRoles(roles?.data?.data?.roles || []);
+      const access = await getAccess(daoid!);
+      setLoad(true);
+      setFormData((prev) => ({
+        ...prev,
+        dao: {
+          roles:
+            access?.data?.data?.find(
+              (res) => res.access === AccessEnums.AccessType.MANAGE_DAO
+            )?.roles || [],
+          members:
+            access?.data?.data?.find(
+              (res) => res.access === AccessEnums.AccessType.MANAGE_DAO
+            )?.members || [],
+        },
+        project: {
+          roles:
+            access?.data?.data?.find(
+              (res) => res.access === AccessEnums.AccessType.MANAGE_PROJECT
+            )?.roles || [],
+          members:
+            access?.data?.data?.find(
+              (res) => res.access === AccessEnums.AccessType.MANAGE_PROJECT
+            )?.members || [],
+        },
+        task: {
+          roles:
+            access?.data?.data?.find(
+              (res) => res.access === AccessEnums.AccessType.CREATE_TASK
+            )?.roles || [],
+          members:
+            access?.data?.data?.find(
+              (res) => res.access === AccessEnums.AccessType.CREATE_TASK
+            )?.members || [],
+        },
+        view: {
+          roles:
+            access?.data?.data?.find((res) => res.access === AccessEnums.AccessType.VIEW)
+              ?.roles || [],
+          members:
+            access?.data?.data?.find((res) => res.access === AccessEnums.AccessType.VIEW)
+              ?.members || [],
+        },
+      }));
+    };
+    fun();
+  }, [daoid, activeDao]);
+
+  console.log(formData);
+
+  const handleSaveDao = () => {
+    updateAccess({
+      access: {
+        dao_id: daoid!,
+        roles: formData.dao.roles,
+        members: formData.dao.members.map((member) => member.member_id),
+        access: AccessEnums.AccessType.MANAGE_DAO,
+      },
+    })
+      .unwrap()
+      .then((res) => {
+        toast('Success', 5000, 'Updated Access', 'Successfully updated Dao Access');
+        sendNotification({
+          to: [daoid!],
+          for: NotificationsEnums.NotificationFor.ADMIN,
+          from: getMemberId(),
+          origin: '/access/updateDao',
+          by: NotificationsEnums.NotificationCreatedby.MEMBER,
+          metadata: {
+            id: daoid!,
+            // id: paymentMock.payment_id,
+          },
+          type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
+        });
+        updateActivity({
+          dao_id: daoid!,
+          member_id: getMemberId(),
+          project_id: '',
+          task_id: '',
+          discussion_id: '',
+          job_id: '',
+          payment_id: '',
+          bounty_id: '',
+          action_type: ActivityEnums.ActionType.DAO_ACCESS_UPDATED,
+          visibility: ActivityEnums.Visibility.PUBLIC,
+          member: {
+            username: store.getState().commonReducer?.member?.data.username || '',
+            profile_picture:
+              store.getState().commonReducer?.member?.data.profile_picture || '',
+          },
+          dao: {
+            dao_name: store.getState().commonReducer?.activeDaoName || '',
+            profile_picture: store.getState().commonReducer?.profilePicture || '',
+          },
+          project: {
+            project_name: '',
+          },
+          task: {
+            task_name: '',
+          },
+          action: {
+            message: '',
+          },
+          metadata: {},
+        });
+        console.log(res);
+      })
+      .catch((err) => {
+        toast(
+          'Failure',
+          5000,
+          'Unable to update access',
+          'There was an error while updating access. Please refresh the page and try again'
+        );
+        console.log(err);
+      });
+  };
+
+  const handleSaveProject = () => {
+    updateAccess({
+      access: {
+        dao_id: daoid!,
+        roles: formData.project.roles,
+        members: formData.project.members.map((member) => member.member_id),
+        access: AccessEnums.AccessType.MANAGE_PROJECT,
+      },
+    })
+      .unwrap()
+      .then((res) => {
+        toast('Success', 5000, 'Updated Access', 'Successfully updated Project Access');
+        sendNotification({
+          to: [daoid!],
+          for: NotificationsEnums.NotificationFor.ADMIN,
+          from: getMemberId(),
+          origin: '/access/updateProject',
+          by: NotificationsEnums.NotificationCreatedby.MEMBER,
+          metadata: {
+            id: daoid!,
+            // id: paymentMock.payment_id,
+          },
+          type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
+        });
+        updateActivity({
+          dao_id: daoid!,
+          member_id: getMemberId(),
+          project_id: '',
+          task_id: '',
+          discussion_id: '',
+          job_id: '',
+          payment_id: '',
+          bounty_id: '',
+          action_type: ActivityEnums.ActionType.PROJECT_COMMON_ACCESS_UPDATED,
+          visibility: ActivityEnums.Visibility.PUBLIC,
+          member: {
+            username: store.getState().commonReducer?.member?.data.username || '',
+            profile_picture:
+              store.getState().commonReducer?.member?.data.profile_picture || '',
+          },
+          dao: {
+            dao_name: store.getState().commonReducer?.activeDaoName || '',
+            profile_picture: store.getState().commonReducer?.profilePicture || '',
+          },
+          project: {
+            project_name: '',
+          },
+          task: {
+            task_name: '',
+          },
+          action: {
+            message: '',
+          },
+          metadata: {},
+        });
+        console.log(res);
+      })
+      .catch((err) => {
+        toast(
+          'Failure',
+          5000,
+          'Unable to update access',
+          'There was an error while updating access. Please refresh the page and try again'
+        );
+        console.log(err);
+      });
+  };
+
+  const handleSaveTask = () => {
+    updateAccess({
+      access: {
+        dao_id: daoid!,
+        roles: formData.task.roles,
+        members: formData.task.members.map((res) => res.member_id),
+        access: AccessEnums.AccessType.CREATE_TASK,
+      },
+    })
+      .unwrap()
+      .then((res) => {
+        toast('Success', 5000, 'Updated Access', 'Successfully updated Task Access');
+        sendNotification({
+          to: [daoid!],
+          for: NotificationsEnums.NotificationFor.ADMIN,
+          from: getMemberId(),
+          origin: '/access/updateTask',
+          by: NotificationsEnums.NotificationCreatedby.MEMBER,
+          metadata: {
+            id: daoid!,
+            // id: paymentMock.payment_id,
+          },
+          type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
+        });
+        updateActivity({
+          dao_id: daoid!,
+          member_id: getMemberId(),
+          project_id: '',
+          task_id: '',
+          discussion_id: '',
+          job_id: '',
+          payment_id: '',
+          bounty_id: '',
+          action_type: ActivityEnums.ActionType.TASK_COMMON_ACCESS_UPDATED,
+          visibility: ActivityEnums.Visibility.PUBLIC,
+          member: {
+            username: store.getState().commonReducer?.member?.data.username || '',
+            profile_picture:
+              store.getState().commonReducer?.member?.data.profile_picture || '',
+          },
+          dao: {
+            dao_name: store.getState().commonReducer?.activeDaoName || '',
+            profile_picture: store.getState().commonReducer?.profilePicture || '',
+          },
+          project: {
+            project_name: '',
+          },
+          task: {
+            task_name: '',
+          },
+          action: {
+            message: '',
+          },
+          metadata: {},
+        });
+        console.log(res);
+      })
+      .catch((err) => {
+        toast(
+          'Failure',
+          5000,
+          'Unable to update access',
+          'There was an error while updating access. Please refresh the page and try again'
+        );
+        console.log(err);
+      });
+  };
+
+  const handleSaveView = () => {
+    updateAccess({
+      access: {
+        dao_id: daoid!,
+        roles: formData.view.roles,
+        members: formData.view.members.map((member) => member.member_id),
+        access: AccessEnums.AccessType.VIEW,
+      },
+    })
+      .unwrap()
+      .then((res) => {
+        toast('Success', 5000, 'Updated Access', 'Successfully updated View Access');
+        sendNotification({
+          to: [daoid!],
+          for: NotificationsEnums.NotificationFor.ADMIN,
+          from: getMemberId(),
+          origin: '/access/updateView',
+          by: NotificationsEnums.NotificationCreatedby.MEMBER,
+          metadata: {
+            id: daoid!,
+            extra: {
+              header: 'View Access Updated',
+              body: `${
+                store.getState().commonReducer.userName
+              } updated view access for DAO`,
+            },
+            // id: paymentMock.payment_id,
+          },
+          type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
+        });
+        updateActivity({
+          dao_id: daoid!,
+          member_id: getMemberId(),
+          project_id: '',
+          task_id: '',
+          discussion_id: '',
+          job_id: '',
+          payment_id: '',
+          bounty_id: '',
+          action_type: ActivityEnums.ActionType.VIEW_COMMON_ACCESS_UPDATED,
+          visibility: ActivityEnums.Visibility.PUBLIC,
+          member: {
+            username: store.getState().commonReducer?.member?.data.username || '',
+            profile_picture:
+              store.getState().commonReducer?.member?.data.profile_picture || '',
+          },
+          dao: {
+            dao_name: store.getState().commonReducer?.activeDaoName || '',
+            profile_picture: store.getState().commonReducer?.profilePicture || '',
+          },
+          project: {
+            project_name: '',
+          },
+          task: {
+            task_name: '',
+          },
+          action: {
+            message: '',
+          },
+          metadata: {},
+        });
+        console.log(res);
+      })
+      .catch((err) => {
+        toast(
+          'Failure',
+          5000,
+          'Unable to update access',
+          'There was an error while updating access. Please refresh the page and try again'
+        );
+        console.log(err);
+      });
+  };
+
+  return (
+    <React.Fragment>
+      {load ? (
+        <ul className={styles.root}>
+          <AccessManagmentItem title="Manage DAO">
+            <SelectRole
+              roles={roles || []}
+              setFormData={setFormData}
+              id="dao"
+              formData={formData}
+            />
+            <SelectMembers
+              roles={roles || []}
+              setFormData={setFormData}
+              id="dao"
+              formData={formData}
+            />
+          </AccessManagmentItem>
+          <li className={styles.controls}>
+            <Button
+              color="green"
+              className={styles.saveBtn}
+              onClick={handleSaveDao}
+              disabled={formData.dao.roles.length === 0}
+            >
+              <span>Save</span>
+            </Button>
+          </li>
+          <AccessManagmentItem title="Manage project">
+            <SelectRole
+              roles={roles || []}
+              setFormData={setFormData}
+              id="project"
+              formData={formData}
+            />
+            <SelectMembers
+              roles={roles || []}
+              setFormData={setFormData}
+              id="project"
+              formData={formData}
+            />
+          </AccessManagmentItem>
+          <li className={styles.controls}>
+            <Button
+              color="green"
+              className={styles.saveBtn}
+              onClick={handleSaveProject}
+              disabled={formData.project.roles.length === 0}
+            >
+              <span>Save</span>
+            </Button>
+          </li>
+          <AccessManagmentItem title="Create Task">
+            <SelectRole
+              roles={roles || []}
+              setFormData={setFormData}
+              id="task"
+              formData={formData}
+            />
+            <SelectMembers
+              roles={roles || []}
+              setFormData={setFormData}
+              id="task"
+              formData={formData}
+            />
+          </AccessManagmentItem>
+          <li className={styles.controls}>
+            <Button
+              color="green"
+              className={styles.saveBtn}
+              onClick={handleSaveTask}
+              disabled={formData.task.roles.length === 0}
+            >
+              <span>Save</span>
+            </Button>
+          </li>
+          <AccessManagmentItem title="View">
+            <SelectRole
+              roles={roles || []}
+              setFormData={setFormData}
+              id="view"
+              formData={formData}
+            />
+            <SelectMembers
+              roles={roles || []}
+              setFormData={setFormData}
+              id="view"
+              formData={formData}
+            />
+          </AccessManagmentItem>
+          <li className={styles.controls}>
+            <Button
+              color="green"
+              className={styles.saveBtn}
+              onClick={handleSaveView}
+              disabled={formData.view.roles.length === 0}
+            >
+              <span>Save</span>
+            </Button>
+          </li>
+        </ul>
+      ) : (
+        <Loader />
+      )}
+    </React.Fragment>
+  );
+};
+
+export default AccessManagment;

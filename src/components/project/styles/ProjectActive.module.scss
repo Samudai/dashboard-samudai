@@ -1,0 +1,48 @@
+.root {
+  width: 100%;
+}
+.wrapper {
+  display: flex;
+}
+.card {
+  max-width: 252px;
+  width: 100%;
+
+  [data-role='wrapper'] {
+    background: $clr-black;
+    padding: 21px 19px !important;
+  }
+  [data-role='info'] {
+    margin-top: 26px;
+    h5 {
+      color: $clr-gray-dark;
+    }
+  }
+  [data-role="info-progress"] {
+    display: none;
+  }
+}
+.info {
+  flex-grow: 1;
+  padding-left: 22px;
+  display: flex;
+  justify-content: center;
+}
+.infoWrapper {
+}
+.suptitle {
+  font: $fontSmall;
+  color: $clr-gray-dark;
+}
+.members {
+  margin-top: 17.5px;
+  + .suptitle {
+    margin-top: 10.5px;
+  }
+}
+.progress {
+  margin-top: 12px;
+  [data-role="progress-line"] {
+    background-color: $clr-green;
+  }
+}

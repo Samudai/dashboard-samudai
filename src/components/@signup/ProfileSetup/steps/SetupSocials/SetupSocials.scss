@@ -1,6 +1,3 @@
-@import 'styles/mixins.scss';
-@import 'styles/vars.scss';
-
 .setup-socials {
   margin-top: 40px;
 }
@@ -38,15 +35,15 @@
 // Modifiers
 .setup-socials__field {
   &.--twitter .setup-socials__icon {
-    background: #55ACEE;
+    background: #55acee;
   }
   &.--behance .setup-socials__icon {
-    background: #1769FF;
+    background: #1769ff;
   }
   &.--dribbble .setup-socials__icon {
-    background: #F26798;
+    background: #f26798;
   }
   &.--mirror .setup-socials__icon {
-    background: #007AFF;
+    background: #007aff;
   }
 }

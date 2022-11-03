@@ -1,0 +1,190 @@
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import {
+  Activity,
+  FormResponse,
+  MemberReviewResponse,
+} from '@samudai_xyz/gateway-consumer-types';
+import store from 'store/store';
+import {
+  DiscordEventsRes,
+  activityResponse,
+  addReviewRequest,
+  addUserReviewReq,
+  createFormReq,
+  dashboardIdResponse,
+  getBlogResponse,
+  getDefaultProviderRequest,
+  getFormRes,
+  updateDaosocialsReq,
+  updateDashBoardRequest,
+  updateFormReq,
+} from './model';
+
+require('dotenv').config();
+
+const jwt = localStorage.getItem('jwt');
+
+export const dashboardApi = createApi({
+  reducerPath: 'dashboardApi',
+  baseQuery: fetchBaseQuery({
+    baseUrl: process.env.REACT_APP_GATEWAY,
+    prepareHeaders: (headers, { getState }) => {
+      if (true) {
+        headers.set('authorization', `Bearer ${localStorage.getItem('jwt')}`);
+        headers.set('daoId', store.getState().commonReducer.activeDao);
+      }
+      return headers;
+    },
+  }),
+  tagTypes: ['tweets', 'blog', 'review', 'userReview', 'projectActivity', 'daoSocials'],
+  endpoints: (builder) => ({
+    getTweet: builder.query<any, string>({
+      query: (daoId) => `/api/twitter/get/featured/${daoId}`,
+      providesTags: ['tweets'],
+    }),
+    getDashboardId: builder.query<dashboardIdResponse, string>({
+      query: (daoId) => `/api/dashboard/list/${daoId}`,
+    }),
+    getActivity: builder.query<activityResponse, string>({
+      query: (daoId) => `/api/activity/dao/${daoId}`,
+    }),
+    getProjectActivity: builder.query<activityResponse, string>({
+      query: (projectId) => `/api/activity/project/${projectId}`,
+      providesTags: ['projectActivity'],
+    }),
+    updateDashboard: builder.mutation<any, updateDashBoardRequest>({
+      query: (body) => ({
+        url: `/api/dashboard/widget/update`,
+        method: 'POST',
+        body,
+      }),
+    }),
+    updateDaoSocials: builder.mutation<any, updateDaosocialsReq>({
+      query: (body) => ({
+        url: `/api/dao/social/update`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['daoSocials'],
+    }),
+    getDefaultProvider: builder.query<getDefaultProviderRequest, string>({
+      query: (daoId) => `/api/provider/get/default/${daoId}`,
+    }),
+    getBlog: builder.query<getBlogResponse, string>({
+      query: (daoId) => `/api/dao/blog/get/${daoId}`,
+      providesTags: ['blog'],
+    }),
+    addBlog: builder.mutation<any, { blog: { dao_id: string; link: string } }>({
+      query: (body) => ({
+        url: `/api/dao/blog/create`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['blog'],
+    }),
+    addTweet: builder.mutation<any, { linkId: string; tweetId: string }>({
+      query: (body) => ({
+        url: `/api/twitter/add/featured`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['tweets'],
+    }),
+    getUserReview: builder.query<{ data?: { reviews: MemberReviewResponse[] } }, string>({
+      query: (memberId) => `/api/member/review/get/${memberId}`,
+      providesTags: ['userReview'],
+    }),
+    addUserReviews: builder.mutation<any, addUserReviewReq>({
+      query: (body) => ({
+        url: `/api/member/review/create`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['userReview'],
+    }),
+    getReview: builder.query<any, string>({
+      query: (daoId) => `/api/dao/review/get/${daoId}`,
+      providesTags: ['review'],
+    }),
+    getGuildEvents: builder.query<DiscordEventsRes, string>({
+      query: (guildId) => `/api/discord/get/events/byguild/${guildId}`,
+    }),
+    getMemberEvents: builder.query<DiscordEventsRes, string>({
+      query: (daoId) => `/api/discord/get/events/bymember/${daoId}`,
+    }),
+    addReviews: builder.mutation<any, addReviewRequest>({
+      query: (body) => ({
+        url: `/api/dao/review/create`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['review'],
+    }),
+    getForm: builder.query<getFormRes, string>({
+      query: (daoId) => `/api/form/deal/get/dao/${daoId}`,
+    }),
+    getDaoSocials: builder.query<any, string>({
+      query: (daoId) => `/api/dao/social/get/${daoId}`,
+      providesTags: ['daoSocials'],
+    }),
+    responsesByFormID: builder.query<any, string>({
+      query: (formId) => `/api/form/deal/response/get/${formId}`,
+    }),
+    getFormbyFormId: builder.query<getFormRes, string>({
+      query: (formId) => `/api/form/deal/get/${formId}`,
+    }),
+
+    responsesByDaoID: builder.query<any, string>({
+      query: (daoid) => `/api/form/deal/response/getbydao/${daoid}`,
+    }),
+    createForm: builder.mutation<any, createFormReq>({
+      query: (body) => ({
+        url: `/api/form/deal/create`,
+        method: 'POST',
+        body,
+      }),
+    }),
+    createResponse: builder.mutation<any, { response: FormResponse; daoId: string }>({
+      query: (body) => ({
+        url: `/api/form/deal/response/create`,
+        method: 'POST',
+        body,
+      }),
+    }),
+    updateForm: builder.mutation<any, updateFormReq>({
+      query: (body) => ({
+        url: `/api/form/deal/update`,
+        method: 'POST',
+        body,
+      }),
+    }),
+  }),
+});
+
+export const {
+  useGetTweetQuery,
+  useLazyGetTweetQuery,
+  useLazyGetActivityQuery,
+  useLazyGetProjectActivityQuery,
+  useAddTweetMutation,
+  useLazyGetDefaultProviderQuery,
+  useAddBlogMutation,
+  useLazyGetBlogQuery,
+  useAddReviewsMutation,
+  useLazyGetReviewQuery,
+  useLazyGetDashboardIdQuery,
+  useUpdateDashboardMutation,
+  useCreateFormMutation,
+  useLazyGetFormQuery,
+  useUpdateFormMutation,
+  useLazyGetUserReviewQuery,
+  useAddUserReviewsMutation,
+  useLazyGetGuildEventsQuery,
+  useLazyGetMemberEventsQuery,
+  useLazyGetFormbyFormIdQuery,
+  useCreateResponseMutation,
+  useLazyResponsesByFormIDQuery,
+  useLazyResponsesByDaoIDQuery,
+  useLazyGetDaoSocialsQuery,
+  useUpdateDaoSocialsMutation,
+} = dashboardApi;

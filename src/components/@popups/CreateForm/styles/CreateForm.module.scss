@@ -1,0 +1,19 @@
+.root {
+  padding: 45px 30px 40px;
+}
+.controls {
+  margin-top: 36px;
+  display: flex;
+  justify-content: flex-end;
+}
+.body {
+  margin-top: 36px;
+}
+.controlsBtn {
+  padding: 14px;
+  min-width: 129px;
+
+  + .controlsBtn {
+    margin-left: 24px;
+  }
+}

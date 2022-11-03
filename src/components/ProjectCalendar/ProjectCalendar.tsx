@@ -1,68 +1,70 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import Head from './elements/Head';
+import Days from './views/Days';
+import Months from './views/Months';
+import Weeks from './views/Weeks';
+import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
-import Block from 'components/Block/Block';
-import NavButton from 'ui/NavButton/NavButton';
-import { getCells } from 'utils/calendar';
-import ProjectCalendarCell from './ProjectCalendarCell';
-import { ProjectCalendarProps } from './types';
-import './ProjectCalendar.scss';
+import { IProject } from 'utils/types/Project';
+import { Tabs } from './utils';
+import styles from './styles/ProjectCalendar.module.scss';
 
-const ProjectCalendar: React.FC<ProjectCalendarProps> = ({
-  className,
-  renderBlock,
-  projects,
-}) => {
-  const [month, setMonth] = useState<dayjs.Dayjs>(dayjs());
+interface ProjectCalendarProps {
+  projects: ProjectResponse[];
+}
 
-  const onPrevMonth = () => {
-    const prev = month.subtract(1, 'month');
-    setMonth(prev);
+export type CalendarHandlerScroll = (pos: number) => void;
+
+const TabsWithComponents = {
+  [Tabs.Day]: {
+    Component: Days,
+  },
+  [Tabs.Week]: {
+    Component: Weeks,
+  },
+  [Tabs.Month]: {
+    Component: Months,
+  },
+};
+
+const ProjectCalendar: React.FC<ProjectCalendarProps> = ({ projects }) => {
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [month, setMonth] = useState(dayjs());
+  const [activeTab, setActiveTab] = useState(Tabs.Day);
+
+  const { Component } = TabsWithComponents[activeTab];
+
+  const handleScroll = (pos: number) => {
+    const content = contentRef.current;
+    if (!content) return;
+    content.scrollLeft = pos - content.offsetWidth / 2;
   };
 
-  const onNextMonth = () => {
-    const next = month.add(1, 'month');
-    setMonth(next);
-  };
-
-  const currentMonthProjects = projects.filter(
-    ({ startDate, endDate }) =>
-      month.isSame(dayjs(startDate), 'month') && month.isSame(dayjs(endDate), 'month')
-  );
+  useEffect(() => {
+    setMonth(dayjs());
+  }, [activeTab]);
 
   return (
-    <Block className={clsx('project-calendar', className)}>
-      <div className="project-calendar__header">
-        <NavButton className="project-calendar__header-btn" onClick={onPrevMonth} />
-        <h3 className="project-calendar__header-label">
-          <strong>{month.format('MMM')}</strong> <span>{month.format('Y')}</span>
-        </h3>
-        <NavButton
-          className="project-calendar__header-btn"
-          variant="next"
-          onClick={onNextMonth}
-        />
-      </div>
-      <div className="project-calendar__body">
-        <div className="project-calendar__cells">
-          <ProjectCalendarCell
-            key="placeholder"
-            data={currentMonthProjects}
-            placeholder
-          />
-          {getCells({ month, onlyMonth: true })
-            .flat()
-            .map((cell) => (
-              <ProjectCalendarCell
-                cell={cell}
-                key={cell.date.format()}
-                data={currentMonthProjects}
-                renderBlock={renderBlock}
-              />
-            ))}
+    <div className={styles.root}>
+      <Head
+        month={month}
+        activeTab={activeTab}
+        onChangeMonth={setMonth}
+        onChangeTab={setActiveTab}
+      />
+      <div className={styles.body}>
+        <div ref={contentRef} className={clsx('orange-scrollbar', styles.scrollable)}>
+          <ul className={styles.grid}>
+            <Component
+              month={month}
+              projects={projects.filter((val) => val.access !== 'hidden')}
+              handleScroll={handleScroll}
+            />
+          </ul>
         </div>
       </div>
-    </Block>
+    </div>
   );
 };
 

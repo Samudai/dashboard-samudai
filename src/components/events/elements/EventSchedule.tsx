@@ -1,0 +1,108 @@
+import clsx from 'clsx';
+import dayjs, { Dayjs } from 'dayjs';
+import { DiscordEvent } from 'store/services/Dashboard/model';
+import { getCells, getWeekNames } from 'utils/calendar';
+import { groupByDay } from 'utils/sortByDate';
+import { IEvent } from 'utils/types/Event';
+import styles from '../styles/EventSchedule.module.scss';
+
+interface EventScheduleProps {
+  events: any[];
+  month: Dayjs;
+}
+
+function getActiveDays<T extends { date: string }>(month: Dayjs, items: T[]) {
+  const days = new Set<number>();
+
+  for (let { date } of items) {
+    if (!month.isSame(dayjs(), 'M')) continue;
+    days.add(dayjs(date).weekday());
+  }
+
+  return Array.from(days);
+}
+
+const EventSchedule: React.FC<EventScheduleProps> = ({ events, month }) => {
+  const groupEvents = groupByDay(events, 'scheduled_start_timestamp', 'DESC');
+  const activeDays = getActiveDays(month, groupEvents);
+  const currentWeekDay = dayjs().weekday();
+
+  const httpRegex =
+    /^https?:\/\/(?:www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b(?:[-a-zA-Z0-9()@:%_\+.~#?&\/=]*)$/;
+
+  return (
+    <div className={styles.root}>
+      <ul className={styles.schedule}>
+        <li className={clsx(styles.row, styles.rowTitle)}>
+          {getWeekNames().map((week) => (
+            <div
+              className={clsx(
+                styles.week,
+                currentWeekDay === week.day && styles.weekToday,
+                activeDays.includes(week.day) && styles.weekActive
+              )}
+              key={week.day}
+            >
+              <span>{week.name}</span>
+            </div>
+          ))}
+        </li>
+        {getCells({ month }).map((week, week_id) => (
+          <li className={styles.row} key={week_id}>
+            {week.map((cell, cell_id) => {
+              const evs = groupEvents.find(({ date }) =>
+                dayjs(cell.date).isSame(date, 'D')
+              );
+
+              return (
+                <div
+                  className={clsx(
+                    styles.cell,
+                    cell.detail.other_month && styles.cellOther
+                  )}
+                  key={cell_id}
+                >
+                  <p
+                    className={clsx(styles.day, cell.detail.is_today && styles.dateToday)}
+                  >
+                    {cell.date.format('D')}
+                  </p>
+                  <div className={styles.events}>
+                    {evs && (
+                      <ul className={styles.eventsList}>
+                        {evs.items.slice(0, 2).map((item) => (
+                          <li
+                            className={clsx(
+                              styles.eventsListItem,
+                              cell.detail.is_today && styles.eventsListItemToday
+                            )}
+                            key={item.id}
+                          >
+                            <span>{item.name}</span>
+                          </li>
+                        ))}
+                        {evs.items.length > 2 && (
+                          <li
+                            className={clsx(
+                              styles.eventsListItem,
+                              cell.detail.is_today && styles.eventsListItemToday
+                            )}
+                            key={1}
+                          >
+                            <span>+{evs.items.length - 2}</span>
+                          </li>
+                        )}
+                      </ul>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};
+
+export default EventSchedule;

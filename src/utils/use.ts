@@ -1,5 +1,5 @@
-export function css(
-  element: HTMLElement,
+export function css<T extends HTMLElement>(
+  element: T,
   styles: Partial<CSSStyleDeclaration>
 ) {
   Object.assign(element.style, styles);
@@ -20,4 +20,12 @@ export const toggleScroll = (bool: boolean) => {
 
 export const includeValue = (str1: string, str2: string) => {
   return str1.toLowerCase().includes(str2.toLocaleLowerCase());
+}
+
+export function toggleArrayItem<T extends any[]>(arr: T, value: any) {
+  if( arr.includes(value) ) {
+    return arr.filter(v => v !== value);
+  } 
+
+  return [...arr, value];
 }

@@ -1,10 +1,18 @@
+import { PayloadAction, createSlice } from '@reduxjs/toolkit';
+import { ProjectResponse, Task } from '@samudai_xyz/gateway-consumer-types';
 import { RootState } from 'store/store';
-import { Project } from './types';
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { IProject, ITask } from 'utils/types/Project';
 import { fetchProjects } from './async';
 
+// Temp slice
+
+type UpdateItemType = {
+  project_id: string;
+  task: Task;
+};
+
 export interface ProjectsSliceState {
-  data: Project[];
+  data: ProjectResponse[];
   isLoading: boolean;
 }
 
@@ -17,13 +25,34 @@ export const projectsSlice = createSlice({
   name: 'projects',
   initialState,
   reducers: {
-    setProjects(state: ProjectsSliceState, { payload }: PayloadAction<Project[]>) {
-      state.data = payload;
-    },
-    changeProject(state: ProjectsSliceState, { payload }: PayloadAction<Project>) {
+    updateItem: (
+      state: ProjectsSliceState,
+      { payload }: PayloadAction<UpdateItemType>
+    ) => {
       state.data = state.data.map((project) => {
-        if (project.id === payload.id) {
-          return payload;
+        if (project.project_id === payload.project_id) {
+          project.tasks = project?.tasks?.map((task) => {
+            if (task.task_id === payload.task.task_id) {
+              return payload.task;
+            }
+            return task;
+          });
+        }
+        return project;
+      });
+    },
+    updateInvestmentItem: (
+      state: ProjectsSliceState,
+      { payload }: PayloadAction<UpdateItemType>
+    ) => {
+      state.data = state.data.map((project) => {
+        if (project.project_id === payload.project_id) {
+          project.tasks = project?.tasks?.map((task) => {
+            if (task.response_id === payload.task.response_id) {
+              return payload.task;
+            }
+            return task;
+          });
         }
         return project;
       });
@@ -34,10 +63,10 @@ export const projectsSlice = createSlice({
       state.isLoading = true;
       state.data = [];
     });
-    builder.addCase(fetchProjects.fulfilled, (state, action) => {
-      state.isLoading = false;
-      state.data = action.payload;
-    });
+    // builder.addCase(fetchProjects.fulfilled, (state, action) => {
+    //   state.isLoading = false;
+    //   state.data = action.payload;
+    // });
     builder.addCase(fetchProjects.rejected, (state) => {
       state.isLoading = false;
       state.data = [];
@@ -45,8 +74,8 @@ export const projectsSlice = createSlice({
   },
 });
 
-export const selectProjectById = (id: number) => (state: RootState) =>
-  state.projects.data.find((project) => project.id === id);
+export const selectProjectById = (id: string) => (state: RootState) =>
+  state.projects.data.find((project) => project.project_id === id);
 export const selectProjects = (state: RootState) => state.projects;
-export const { setProjects, changeProject } = projectsSlice.actions;
+export const { updateItem, updateInvestmentItem } = projectsSlice.actions;
 export default projectsSlice.reducer;

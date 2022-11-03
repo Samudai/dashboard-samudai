@@ -1,0 +1,23 @@
+
+
+
+.root {
+  width: 100%;
+  max-width: calc(100% - 445px);
+}
+.inner {
+  background: #111212;
+  min-height: 500px;
+  min-width: fullwidth();
+  background: #111212;
+  border-radius: 10px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 1397px) {
+  .inner {
+    min-width: calc(100% + 40px);
+  }
+}

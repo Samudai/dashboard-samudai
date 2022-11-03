@@ -1,11 +1,9 @@
-import axios from 'axios';
+import { mockup_projects } from 'root/mockup/projects';
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { Project } from './types';
 
 export const fetchProjects = createAsyncThunk(
   'projects/fetchProjects',
   async (id?: number) => {
-    const { data } = await axios.get<Project[]>('/mockup/projects-board.json');
-    return data;
-  },
+    return mockup_projects;
+  }
 );

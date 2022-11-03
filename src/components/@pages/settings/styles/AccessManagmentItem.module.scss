@@ -1,0 +1,19 @@
+.root {
+  display: flex;
+  + .root {
+    margin-top: 36px;
+  }
+}
+.title {
+  font: 600 18px/1.22 $lato;
+  color: $clr-white;
+  min-width: 125px;
+}
+.content {
+  padding-left: 80px;
+  flex-grow: 1;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}

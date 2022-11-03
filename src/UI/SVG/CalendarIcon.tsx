@@ -9,6 +9,7 @@ const CalendarIcon = (props: React.SVGProps<SVGSVGElement>) => {
         strokeWidth="1.5"
         strokeMiterlimit="10"
         strokeLinecap="round"
+        data-stroke
         strokeLinejoin="round"
       />
       <path
@@ -17,6 +18,7 @@ const CalendarIcon = (props: React.SVGProps<SVGSVGElement>) => {
         strokeWidth="1.5"
         strokeMiterlimit="10"
         strokeLinecap="round"
+        data-stroke
         strokeLinejoin="round"
       />
       <path
@@ -25,6 +27,7 @@ const CalendarIcon = (props: React.SVGProps<SVGSVGElement>) => {
         strokeWidth="1.5"
         strokeMiterlimit="10"
         strokeLinecap="round"
+        data-stroke
         strokeLinejoin="round"
       />
       <path
@@ -33,6 +36,7 @@ const CalendarIcon = (props: React.SVGProps<SVGSVGElement>) => {
         strokeWidth="1.5"
         strokeMiterlimit="10"
         strokeLinecap="round"
+        data-stroke
         strokeLinejoin="round"
       />
       <path
@@ -41,6 +45,7 @@ const CalendarIcon = (props: React.SVGProps<SVGSVGElement>) => {
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
+        data-stroke
       />
       <path
         d="M13.579 13.9167H13.5864"
@@ -48,6 +53,7 @@ const CalendarIcon = (props: React.SVGProps<SVGSVGElement>) => {
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
+        data-stroke
       />
       <path
         d="M10.4962 11.4167H10.5037"
@@ -55,6 +61,7 @@ const CalendarIcon = (props: React.SVGProps<SVGSVGElement>) => {
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
+        data-stroke
       />
       <path
         d="M10.4962 13.9167H10.5037"
@@ -62,6 +69,7 @@ const CalendarIcon = (props: React.SVGProps<SVGSVGElement>) => {
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
+        data-stroke
       />
       <path
         d="M7.41197 11.4167H7.41945"
@@ -69,6 +77,7 @@ const CalendarIcon = (props: React.SVGProps<SVGSVGElement>) => {
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
+        data-stroke
       />
       <path
         d="M7.41197 13.9167H7.41945"
@@ -76,6 +85,7 @@ const CalendarIcon = (props: React.SVGProps<SVGSVGElement>) => {
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
+        data-stroke
       />
     </svg>
   );

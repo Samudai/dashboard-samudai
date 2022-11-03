@@ -1,0 +1,237 @@
+.root[data-role='popup'] {
+  max-width: 634px !important;
+  padding: 68px 58.5px 43px;
+
+  @media (max-height: 828px) {
+    padding-top: 45px;
+  }
+}
+.head {
+  display: flex;
+  align-items: center;
+}
+.title {
+  font: $font16;
+  color: $clr-white;
+}
+.tabs {
+  margin-top: 46px;
+  max-width: 497px;
+
+  [data-role='button'] {
+    min-width: auto;
+    flex-grow: 1;
+  }
+}
+.form {
+  margin-top: 57px;
+}
+.item {
+  + .item {
+    margin-top: 36px;
+  }
+}
+.title {
+  font: $font16;
+  color: $clr-white;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+
+  [data-icon-info] {
+    width: 24px;
+    flex-shrink: 0;
+    margin-left: 8px;
+    [data-fill] {
+      fill: $clr-green;
+    }
+  }
+}
+.input {
+  [data-role='title'] {
+    color: $clr-white;
+  }
+  [data-role='field'] {
+    background-color: $clr-black;
+  }
+}
+/* Description */
+.descriptionArea {
+  padding: 18px 20px;
+  border-radius: 15px;
+  background: $clr-black;
+  max-height: 131px;
+  min-height: 131px;
+}
+/* Captain */
+.captain {
+}
+.captainList {
+  margin-top: 12px;
+}
+.captainItem {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+
+  + .captainItem {
+    margin-top: 16px;
+  }
+
+  &[data-active='true'] {
+    &,
+    > button {
+      cursor: default;
+    }
+  }
+}
+.captainItemRadio {
+}
+.captainItemValue {
+  margin-left: 16px;
+  font: $fontMedium;
+  color: $clr-white;
+}
+/* Min People */
+.peopleInput {
+  max-width: 241px;
+}
+/* Deadlines */
+.deadlines {
+  display: flex;
+  justify-content: space-between;
+}
+.deadlinesCol {
+  flex: 0 0 calc(50% - 15.5px);
+
+  &:last-child [data-role='calendar'] {
+    transform: translateX(0);
+    right: 0;
+    left: auto;
+  }
+}
+.deadlinesDatePicker {
+  [data-role='calendar-button'] {
+    [data-stroke] {
+      stroke: $clr-orange;
+    }
+  }
+  [data-role='field'] {
+    background-color: $clr-black;
+  }
+  [data-role='input'] {
+    color: $clr-white;
+  }
+}
+/* Github */
+.githubIcon {
+  margin-block: auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: $clr-gray;
+
+  svg {
+    margin-top: -1px;
+    width: 100%;
+    height: calc(100% + 1px);
+  }
+
+  [data-fill] {
+    fill: $clr-black-main;
+  }
+}
+.githubInput {
+  [data-role='field'] {
+    background-color: $clr-black;
+  }
+  [data-role='input'] {
+    padding-left: 15px;
+    color: $clr-lavender;
+  }
+}
+/* Attachments */
+
+/* Add Task */
+.addTask {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  .title {
+    margin-bottom: 0;
+  }
+}
+.addTaskBtn {
+  display: flex;
+  align-items: center;
+}
+.addTaskBtnIcon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid $clr-orange;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    max-width: 39%;
+    max-height: 39%;
+    width: 100%;
+
+    [data-stroke] {
+      stroke: $clr-orange;
+    }
+  }
+}
+.addTaskBtnText {
+  margin-left: 16px;
+  font: $font16;
+  color: $clr-orange;
+}
+/* Associated */
+
+/* Open to */
+.openToList {
+  margin-top: 24px;
+}
+.openToItem {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+
+  + .openToItem {
+    margin-top: 12px;
+  }
+}
+.openToCheckbox {
+  width: 20px;
+  height: 20px;
+  border: none;
+  background: $clr-black;
+}
+.openToName {
+  margin-left: 8px;
+  font: $fontMedium;
+  color: $clr-white;
+}
+/* Foot */
+.foot {
+  margin-top: 68px;
+  display: flex;
+  justify-content: flex-end;
+}
+.footCancelBtn,
+.footSaveBtn {
+  padding: 14px 63px;
+}
+.footCancelBtn {
+  color: $clr-orange;
+}
+.footSaveBtn {
+  margin-left: 16px;
+}

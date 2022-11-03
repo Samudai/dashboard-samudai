@@ -1,0 +1,258 @@
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import store from 'store/store';
+import {
+  IGetNotionProperties,
+  addColumnRequest,
+  addCommentRequest,
+  bulkTaskPositionUpdateRequest,
+  createTaskRequest,
+  createTaskResponse,
+  getAccessResponse,
+  getDepartmentByDaoIdResponse,
+  getNotionDatabaseResponse,
+  getProjectByIdResponse,
+  getProjectByLinkResponse,
+  getTaskByTaskIdResponse,
+  getTasksByProjectIdResponse,
+  gitHubReposRes,
+  importNotionRequest,
+  personalTaskResponse,
+  taskUpdateReq,
+  updateColumnHeadsRequest,
+  updateColumnsRequest,
+  updateInvestmentColumnsRequest,
+  updateInvestmentPositionRequest,
+  updatePinnedRequest,
+  updatePositionRequest,
+  updateProjectAccessRequest,
+  updateProjectReq,
+} from './model';
+
+require('dotenv').config();
+
+const jwt = localStorage.getItem('jwt');
+export const projectApi = createApi({
+  reducerPath: 'projectApi',
+  tagTypes: ['Task', 'Project'],
+  baseQuery: fetchBaseQuery({
+    baseUrl: process.env.REACT_APP_GATEWAY,
+    prepareHeaders: (headers, { getState }) => {
+      if (true) {
+        headers.set('authorization', `Bearer ${localStorage.getItem('jwt')}`);
+        headers.set('daoId', store.getState().commonReducer.activeDao);
+        headers.set('projectid', store.getState().commonReducer.projectid);
+        // headers.set('taskid', store.getState().commonReducer.taskid);
+      }
+      return headers;
+    },
+  }),
+  endpoints: (builder) => ({
+    getProjectAccess: builder.query<getAccessResponse, string>({
+      query: (id) => `/api/projectaccess/get/${id}`,
+    }),
+    getProjectById: builder.query<getProjectByIdResponse, string>({
+      query: (id) => `/api/project/${id}`,
+      providesTags: ['Task'],
+    }),
+    getProjectByLinkId: builder.query<getProjectByLinkResponse, string>({
+      query: (id) => `/api/project/getall/${id}`,
+      providesTags: ['Task'],
+    }),
+    getMonthlyProgressByDaoId: builder.query<any, string>({
+      query: (id) => `/api/project/getall/${id}`,
+      providesTags: ['Task'],
+    }),
+    getTasksByProjectId: builder.query<getTasksByProjectIdResponse, string>({
+      query: (id) => `/api/task/alltask/${id}`,
+      providesTags: ['Task'],
+    }),
+    getPersonalTasks: builder.query<personalTaskResponse, string>({
+      query: (id) => `/api/task/get/personaltask/${id}`,
+      providesTags: ['Task'],
+    }),
+    getAssignedTask: builder.query<personalTaskResponse, string>({
+      query: (id) => `/api/task/get/assignedtask/${id}`,
+      providesTags: ['Task'],
+    }),
+    getRepos: builder.query<gitHubReposRes, string>({
+      query: (id) => `/api/plugin/githubapp/getrepos/${id}`,
+    }),
+    checkGithubRepos: builder.query<any, string>({
+      query: (id) => `/api/plugin/githubapp/exists/${id}`,
+    }),
+    getDepartmentByDaoId: builder.query<getDepartmentByDaoIdResponse, string>({
+      query: (id) => `/api/dao/department/get/${id}`,
+    }),
+    taskUpdate: builder.mutation<any, taskUpdateReq>({
+      query: (body) => ({
+        url: `/api/task/update`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Task'],
+    }),
+    bulkTaskPositionUpdate: builder.mutation<any, bulkTaskPositionUpdateRequest>({
+      query: (body) => ({
+        url: `/api/task/update/column/bulk`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Task'],
+    }),
+    getPRs: builder.mutation<
+      { message: string; data?: any },
+      { dao_id: string; github_repos: string[] }
+    >({
+      query: (body) => ({
+        url: `/api/plugin/githubapp/fetchpullrequests`,
+        method: 'POST',
+        body,
+      }),
+    }),
+    updateProject: builder.mutation<{ message: string; data?: any }, updateProjectReq>({
+      query: (body) => ({
+        url: `/api/project/update`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Project', 'Task'],
+    }),
+    createTask: builder.mutation<createTaskResponse, createTaskRequest>({
+      query: (body) => ({
+        url: `/api/task/create`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Task'],
+    }),
+    updateProjectAccess: builder.mutation<any, updateProjectAccessRequest>({
+      query: (body) => ({
+        url: `/api/projectaccess/update/access`,
+        method: 'POST',
+        body,
+      }),
+    }),
+    updateColumns: builder.mutation<any, updateColumnsRequest>({
+      query: (body) => ({
+        url: `/api/task/update/column`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Task'],
+    }),
+    updateInvestmentColumns: builder.mutation<any, updateInvestmentColumnsRequest>({
+      query: (body) => ({
+        url: `/api/taskformresponse/update/column`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Task'],
+    }),
+    updateColumnHeads: builder.mutation<any, updateColumnHeadsRequest>({
+      query: (body) => ({
+        url: `/api/task/update/columns`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Task', 'Project'],
+    }),
+    updatePinned: builder.mutation<any, updatePinnedRequest>({
+      query: (body) => ({
+        url: `/api/project/update/pinned`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Project'],
+    }),
+    updateRow: builder.mutation<any, updatePositionRequest>({
+      query: (body) => ({
+        url: `/api/task/update/position`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Task'],
+    }),
+    updateInvestmentRow: builder.mutation<any, updateInvestmentPositionRequest>({
+      query: (body) => ({
+        url: `/api/taskformresponse/update/position`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Task'],
+    }),
+    importNotion: builder.mutation<any, importNotionRequest>({
+      query: (body) => ({
+        url: `/api/plugin/notion/importdatabase`,
+        method: 'POST',
+        body,
+      }),
+    }),
+    addComments: builder.mutation<void, addCommentRequest>({
+      query: (body) => ({
+        url: `/api/comment/create`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Task', 'Project'],
+    }),
+    addColumn: builder.mutation<void, addColumnRequest>({
+      query: (body) => ({
+        url: `/api/project/update/columns`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Task', 'Project'],
+    }),
+    getNotionDatabase: builder.mutation<getNotionDatabaseResponse, { member_id: string }>(
+      {
+        query: (body) => ({
+          url: `/api/plugin/notion/getalldatabase`,
+          method: 'POST',
+          body,
+        }),
+      }
+    ),
+    getNotionProperties: builder.mutation<
+      IGetNotionProperties,
+      { member_id: string; database_id: string }
+    >({
+      query: (body) => ({
+        url: `/api/plugin/notion/getdatabaseproperties`,
+        method: 'POST',
+        body,
+      }),
+    }),
+  }),
+});
+
+export const {
+  useGetProjectByIdQuery,
+  useLazyGetMonthlyProgressByDaoIdQuery,
+  useCreateTaskMutation,
+  useGetTasksByProjectIdQuery,
+  useLazyGetTasksByProjectIdQuery,
+  useAddCommentsMutation,
+  useGetNotionDatabaseMutation,
+  useGetNotionPropertiesMutation,
+  useLazyGetDepartmentByDaoIdQuery,
+  useImportNotionMutation,
+  useGetProjectByLinkIdQuery,
+  useAddColumnMutation,
+  useUpdateColumnsMutation,
+  useUpdateInvestmentColumnsMutation,
+  useUpdateColumnHeadsMutation,
+  useUpdateRowMutation,
+  useUpdateInvestmentRowMutation,
+  useLazyGetPersonalTasksQuery,
+  useGetPersonalTasksQuery,
+  useGetAssignedTaskQuery,
+  useLazyGetReposQuery,
+  useLazyCheckGithubReposQuery,
+  useLazyGetProjectAccessQuery,
+  useUpdateProjectAccessMutation,
+  useUpdateProjectMutation,
+  useGetPRsMutation,
+  useTaskUpdateMutation,
+  useBulkTaskPositionUpdateMutation,
+  useUpdatePinnedMutation,
+} = projectApi;

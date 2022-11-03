@@ -1,0 +1,19 @@
+
+
+
+.container {
+  // padding-bottom: 71px;
+}
+.header {
+  margin-top: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.withSidebar {
+  .container,
+  [data-role="header-container"] {
+    padding-left: 85px;
+    padding-right: 85px;
+  }
+}
