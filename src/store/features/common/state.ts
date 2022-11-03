@@ -45,6 +45,7 @@ export interface CommonSliceState {
   web3ModalProvider: any;
   daoid: string;
   eventPopUp: boolean;
+  createEvent: boolean;
   reviewsData: WebNotification[];
   paymentsData: WebNotification[];
   twitterdata: {
@@ -97,6 +98,7 @@ export const initialState: CommonSliceState = {
   web3ModalProvider: null,
   daoid: '',
   eventPopUp: false,
+  createEvent: false,
   reviewsData: [] as WebNotification[],
   paymentsData: [] as WebNotification[],
   twitterdata: {

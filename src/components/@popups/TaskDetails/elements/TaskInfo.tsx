@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import clsx from 'clsx';
-import dayjs from 'dayjs';
+import dayjs, { Dayjs } from 'dayjs';
 import DatePicker from 'ui/@form/date-picker/date-picker';
 import AwardIcon from 'ui/SVG/AwardIcon';
 import ClockIcon from 'ui/SVG/ClockIcon';
@@ -22,7 +22,7 @@ const TaskInfo: React.FC<TaskInfoProps> = ({
   edit,
   setDeadlineDate,
 }) => {
-  const [date, setDate] = useState(dayjs());
+  const [date, setDate] = useState<Dayjs | null>(null);
   return (
     <ul className={styles.info}>
       <li className={styles.infoRow}>

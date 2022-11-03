@@ -56,6 +56,7 @@ export const selectTwitterData = (state: RootState) => state.commonReducer.twitt
 export const selectPinnedProjects = (state: RootState) =>
   state.commonReducer.pinnedProjects;
 export const selectAccessList = (state: RootState) => state.commonReducer.accessList;
+export const selectCreateEvent = (state: RootState) => state.commonReducer.createEvent;
 export const {
   changeActiveDao,
   changeActiveDaoName,
@@ -92,6 +93,7 @@ export const {
   addPinnedProject,
   removePinnedProject,
   changeAccessList,
+  createEventPopUp,
 } = commonSlice.actions;
 
 export default commonSlice.reducer;

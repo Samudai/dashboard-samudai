@@ -185,6 +185,12 @@ const reducers = {
   ) => {
     state.eventPopUp = payload.eventPopUp;
   },
+  createEventPopUp: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ createEvent: boolean }>
+  ) => {
+    state.createEvent = payload.createEvent;
+  },
   changeReviewsData: (
     state: CommonSliceState,
     { payload }: PayloadAction<{ reviewsData: WebNotification[] }>

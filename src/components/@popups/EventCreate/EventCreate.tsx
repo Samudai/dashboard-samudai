@@ -39,7 +39,7 @@ const EventCreate: React.FC<PopupShowProps> = ({
   const [link, setLink] = useInput('');
   const [emails, setEmails] = useInput('');
   const [time, setTime] = useInput('02:00 - 03:00 PM');
-  const [date, setDate] = useState<Dayjs | null>(dayjs());
+  const [date, setDate] = useState<Dayjs | null>(null);
   const [description, setDescription] = useInput<HTMLTextAreaElement>('');
   const [member, setMember] = useState('');
   const [memberList, setMemberList] = useState<IUser[]>([]);
@@ -75,7 +75,7 @@ const EventCreate: React.FC<PopupShowProps> = ({
     try {
       const val = await gcalCreateEvent(
         contributor ? getMemberId() : daoid,
-        emails.split(','),
+        emailsArr,
         !!link,
         title,
         dayjs().toISOString(),

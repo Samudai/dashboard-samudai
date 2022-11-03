@@ -90,8 +90,8 @@ interface IMember {
 
 const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
   const [title, setTitle] = useInput('');
-  const [startDate, setStartDate] = useState<Dayjs | null>(dayjs());
-  const [deadline, setDeadline] = useState<Dayjs | null>(dayjs());
+  const [startDate, setStartDate] = useState<Dayjs | null>(null);
+  const [deadline, setDeadline] = useState<Dayjs | null>(null);
   const [bounty, setBounty] = useInput('');
   const [department, setDepartment] = useState<dep>({} as dep);
   const [departmentList, setDepartmentList] = useState<dep[]>([] as dep[]);

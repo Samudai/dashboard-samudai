@@ -102,7 +102,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
   const [getParcelBalance] = useGetParcelBalanceMutation();
 
   const [name, setName] = useInput('');
-  const [deadline, setDeadline] = useState<Dayjs | null>(dayjs());
+  const [deadline, setDeadline] = useState<Dayjs | null>(null);
   const [contributors, setContributors] = useState<IMember[]>([]);
   const [description, setDescription] = useInput<HTMLTextAreaElement>('');
   const [bounty, setBounty, _, clearBounty] = useInput('');
