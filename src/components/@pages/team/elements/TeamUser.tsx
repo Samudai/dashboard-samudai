@@ -5,7 +5,9 @@ import Rating from 'ui/Rating/Rating';
 import LocationIcon from 'ui/SVG/LocationIcon';
 import MedalIcon from 'ui/SVG/MedalIcon';
 import ChartIcons from 'ui/SVG/chart';
+import SkillList from 'ui/SkillList/SkillList';
 import { IUser } from 'utils/types/User';
+import styles1 from '../styles/TeamInfo.module.scss';
 import styles from '../styles/TeamUser.module.scss';
 
 interface TeamUserProps {
@@ -16,10 +18,10 @@ const TeamUser: React.FC<TeamUserProps> = ({ user }) => {
   console.log(user);
   return (
     <div className={styles.root}>
-      <p className={styles.date}>
-        {/* Member since {dayjs(user.created_at).format('DD, MMM YYYY')} */}
+      {/* <p className={styles.date}>
+        Member since {dayjs(user.created_at).format('DD, MMM YYYY')}
         Member since {dayjs().format('DD, MMM YYYY')}
-      </p>
+      </p> */}
       <div className={styles.user}>
         <div className={styles.userImg}>
           <img
@@ -59,8 +61,48 @@ const TeamUser: React.FC<TeamUserProps> = ({ user }) => {
           <p className={styles.infoValue}>Сredibility score in community : 200</p>
         </li> */}
         <li className={clsx(styles.infoItem, styles.infoItemRole)}>
-          <ChartIcons.User className={styles.infoIcon} data-lavender />
-          <p className={styles.infoValue}>{`user.role`} Role</p>
+          <>
+            {/* <ChartIcons.User className={styles.infoIcon} data-lavender /> */}
+            {/* <div style={{ display: 'flex', flexDirection: 'column' }}>
+              <p
+                className={styles.infoValue}
+                style={{
+                  textAlign: 'center',
+                  font: '500 16px/1.25 "Lato", sans-serif',
+                  color: '#ddc3f5',
+                }}
+              >
+                Roles
+              </p>
+              {user?.role?.map((val) => (
+                <div style={{ marginTop: '5px', marginLeft: '5px' }}>
+                  <p className={styles.infoValue}>{val.name}</p>
+                </div>
+              ))}
+            </div> */}
+
+            <li className={styles1.skills}>
+              <h3
+                className={styles1.title}
+                style={{ textAlign: 'center', color: '#ddc3f5' }}
+              >
+                Roles
+              </h3>
+              <div style={{ marginLeft: '22px' }}>
+                {user?.role && user?.role.length > 0 ? (
+                  <SkillList
+                    className={styles1.skillsList}
+                    skills={user?.role.map((val) => val.name)}
+                    hideCross
+                  />
+                ) : (
+                  <p className={styles1.noInfo}>No Roles.</p>
+                )}
+              </div>
+              {/* <SkillList className={styles.skillsList} skills={[] || user.skills} /> */}
+            </li>
+          </>
+          {/* <p className={styles.infoValue}>{`user.role`} Role {user?.role?.}</p> */}
         </li>
       </ul>
     </div>

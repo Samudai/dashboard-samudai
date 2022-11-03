@@ -10,7 +10,9 @@ import { useLazyGetDaoMemberInfoQuery } from 'store/services/Dao/dao';
 import { useGetProjectByMemberIdMutation } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { returnData } from 'components/@pages/dashboard/popups/Activity/logs/LogMerge';
+import styles2 from 'components/@pages/profile/styles/Projects.module.scss';
 import styles1 from 'components/UserProfile/styles/UserStat.module.scss';
+import { ProjectCard } from 'components/project';
 import ProjectActive from 'components/project/elements/ProjectActive';
 import NavButton from 'ui/@buttons/NavButton/NavButton';
 import ChartIcons from 'ui/SVG/chart';
@@ -165,7 +167,7 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
       {/* Projects */}
       <li className={styles.projects}>
         <h3 className={styles.title}>Active projects</h3>
-        <div className={styles.projectsSlider}>
+        {/* <div className={styles.projectsSlider}>
           <Swiper className={styles.projectsSwiper} {...sliderSettings}>
             {data?.data
               ?.filter((project) => project.completed === false)
@@ -181,6 +183,23 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
             <div className={styles.projectPag}></div>
             <NavButton className={clsx(styles.projectNext)} variant="next" />
           </div>
+        </div> */}
+        <div className={styles2.body}>
+          <ul className={clsx(styles2.list, true && styles2.listRow)}>
+            {data?.data
+              ?.filter((project) => project.completed === false)
+              .slice(0, 3)
+              .map((project, id) => (
+                <ProjectCard
+                  className={styles2.card}
+                  variant={'row'}
+                  project={project}
+                  key={id}
+                  pinned={project?.pinned}
+                  board
+                />
+              ))}
+          </ul>
         </div>
       </li>
       {/* Skills */}
@@ -205,7 +224,7 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
       </li> */}
       {/* Updates */}
       <li className={styles.updates}>
-        <h3 className={styles.title}>Latest Update</h3>
+        <h3 className={styles.title}>Recent Activity</h3>
         {selectedMember &&
         selectedMember.last_activity &&
         selectedMember.last_activity.length > 0 ? (

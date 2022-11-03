@@ -33,6 +33,8 @@ type OrderType = {
   icon: JSX.Element;
   id: number;
   value: string;
+  placeholder: string;
+  username: string;
 };
 
 const order: OrderType[] = [
@@ -41,24 +43,32 @@ const order: OrderType[] = [
     value: '',
     name: 'discord',
     icon: <Socials.DiscordDAOSocials />,
+    placeholder: 'https://discord.gg/',
+    username: 'invite',
   },
   {
     id: 1,
     value: '',
     name: 'twitter',
     icon: <Socials.Twitter />,
+    placeholder: 'https://twitter.com/',
+    username: 'username',
   },
   {
     id: 4,
     value: '',
     name: 'mirror',
     icon: <Socials.Mirror />,
+    placeholder: 'https://mirror.xyz/',
+    username: 'username',
   },
   {
     id: 3,
     value: '',
     name: 'website',
     icon: <Socials.Dribbble />,
+    placeholder: 'https://website.xyz',
+    username: '',
   },
 ];
 
@@ -104,6 +114,14 @@ const DaoSocialsPopup: React.FC<PorfolioLinksProps> = ({
           };
         }),
       };
+      // const obj: any = {};
+      // order.forEach((item) => (obj[item.name] = item.placeholder));
+      // socials.forEach((item) => {
+      //   if (item.value === '' || item.value.startsWith(obj[item.name])) {
+      //   } else {
+      //     return toast('Failure', 50000, 'Check the socials links', '')();
+      //   }
+      // });
       const res = await updateSocial(payload).unwrap();
       setSocials(socials?.map((item) => ({ ...item, value: links[item.name] })));
       toast('Success', 5000, 'Socials updated', '')();
@@ -111,7 +129,7 @@ const DaoSocialsPopup: React.FC<PorfolioLinksProps> = ({
       setTemp(!temp);
       onClose?.();
     } catch (err: any) {
-      toast('Failure', 5000, 'Save Failed', '');
+      toast('Failure', 5000, 'Save Failed', '')();
     }
   };
 
@@ -125,7 +143,14 @@ const DaoSocialsPopup: React.FC<PorfolioLinksProps> = ({
             onClick={() =>
               setSocials([
                 ...socials,
-                { name: 'Link', value: '', icon: <></>, id: socials.length + 1 },
+                {
+                  name: 'Link',
+                  value: '',
+                  icon: <></>,
+                  id: socials.length + 1,
+                  placeholder: '',
+                  username: '',
+                },
               ])
             }
           >
@@ -140,7 +165,7 @@ const DaoSocialsPopup: React.FC<PorfolioLinksProps> = ({
             <Input
               value={item.value}
               onChange={(e) => handleChange(e, item.id)}
-              placeholder={item.name}
+              placeholder={item.placeholder.toLowerCase() + item.username.toLowerCase()}
               className={styles.input}
             />
           </li>

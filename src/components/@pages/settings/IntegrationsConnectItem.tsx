@@ -11,6 +11,7 @@ import Popup from 'components/@popups/components/Popup/Popup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import ConnectIcon from 'ui/SVG/ConnectIcon';
 import DisconnectIcon from 'ui/SVG/DisconnectIcon';
+import { cutText } from 'utils/format';
 import { gitHubContributor, notionAuth } from 'utils/urls';
 import { getMemberId } from 'utils/utils';
 import styles from './styles/IntegrationsConnectItem.module.scss';
@@ -96,7 +97,7 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
         </div>
         <p className={styles.name}>{name}</p>
         <div className={styles.right}>
-          {isConnectedState && <p className={styles.username}>{value}</p>}
+          {isConnectedState && <p className={styles.username}>{cutText(value, 30)}</p>}
           <button className={styles.connectBtn} onClick={handleConnect}>
             {isConnectedState ? <DisconnectIcon /> : <ConnectIcon />}
             <span>{isConnectedState ? 'Disconnect' : 'Connect'}</span>

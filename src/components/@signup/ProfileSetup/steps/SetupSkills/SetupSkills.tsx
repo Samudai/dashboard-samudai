@@ -6,14 +6,35 @@ import useInput from 'hooks/useInput';
 import { ModalTitle } from 'components/@signup/elements';
 import { BasicStepProps } from 'components/@signup/types';
 import TextArea from 'ui/@form/TextArea/TextArea';
+import { toast } from 'utils/toast';
 import './SetupSkills.scss';
 
 const SetupSkills: React.FC<BasicStepProps> = ({ state, setState, setEnableNext }) => {
   useEffect(() => {
     setEnableNext?.(true);
   }, []);
+
+  const containsSpecialChars = (str: string) => {
+    const specialChars = /[`!#$%^&*()+\=\[\]{};':"\\|,<>\/?~]/;
+    return specialChars.test(str);
+  };
+
   const onAddDepartment = (name: string) => {
-    if (!name) return;
+    if (!name) return toast('Failure', 7000, 'Department name cannot be empty', '')();
+    if (name.length < 4 || name.length > 21)
+      return toast(
+        'Failure',
+        7000,
+        'Department name length should be between 4-20 characters',
+        ''
+      )();
+    if (containsSpecialChars(name))
+      return toast(
+        'Failure',
+        7000,
+        'Department name cannot contain special characters',
+        ''
+      )();
     setState((prev) => ({ ...prev, department: [...state.department, name] }));
     cleartext();
   };
@@ -31,7 +52,11 @@ const SetupSkills: React.FC<BasicStepProps> = ({ state, setState, setEnableNext 
         Added Departments
       </h3>
 
-      <SetupSkillsSelected skills={state.department} onRemoveSkill={onRemoveDepartment} />
+      <SetupSkillsSelected
+        skills={state.department}
+        onRemoveSkill={onRemoveDepartment}
+        hideCross={true}
+      />
 
       <h3 className="profile-setup__title setup-skills__title-input">
         Add new Department
@@ -66,7 +91,6 @@ const SetupSkills: React.FC<BasicStepProps> = ({ state, setState, setEnableNext 
             onKeyDown={(event) => {
               if (event.key === 'Enter') {
                 event.preventDefault();
-                if (text.trim() === '') return;
                 onAddDepartment(text.trim());
               }
             }}
