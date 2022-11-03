@@ -37,6 +37,7 @@ const Sidebar: React.FC<SidebarProps> = ({ mini, className, onFocus }) => {
 
   const handleLogout = () => {
     localStorage.clear();
+    sessionStorage.clear();
     navigate('/signup');
   };
 

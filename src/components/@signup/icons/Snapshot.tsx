@@ -8,6 +8,7 @@ const Snapshot = () => {
       xmlns="http://www.w3.org/2000/svg"
       xmlnsXlink="http://www.w3.org/1999/xlink"
     >
+      <ellipse cx="17.9999" cy="18.2231" rx="7.55556" ry="7.77778" className="svg-fill" />
       <path
         d="M254.01 508.02C394.296 508.02 508.02 394.296 508.02 254.01C508.02 113.724 394.296 0 254.01 0C113.724 0 0 113.724 0 254.01C0 394.296 113.724 508.02 254.01 508.02Z"
         fill="white"
