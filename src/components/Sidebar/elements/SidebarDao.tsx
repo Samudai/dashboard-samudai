@@ -189,6 +189,7 @@ const SidebarDao: React.FC = () => {
   };
 
   const getInitial = (name: string) => {
+    // .replaceAll(/\.|\w|\-|\_/g, ',')
     const output = name
       .split('.')
       .join(',')
@@ -248,6 +249,7 @@ const SidebarDao: React.FC = () => {
           </Select.Item>
         ))}
         <Select.After className="sidebar-dao__select-after">
+          <button className=""></button>
           <div className="sidebar-dao__select-arrow-mobile" onClick={handleToggleSelect}>
             <ArrowLeftIcon />
           </div>

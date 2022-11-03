@@ -59,6 +59,7 @@ const DatePicker: React.FC<DatePickerProps> = ({ placeholder, value, className, 
             className={styles.inputBtn}
             onClick={handleToggleCalendar}
             data-role="calendar-button"
+            type="button"
           >
             <CalendarIcon />
           </button>
