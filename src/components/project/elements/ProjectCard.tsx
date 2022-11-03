@@ -85,7 +85,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
     } else {
       dispatch(removePinnedProject({ pinned: project.project_id! }));
     }
-  }, [bookmark]);
+  }, [bookmark, pinned]);
 
   return (
     <Component

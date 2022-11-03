@@ -215,6 +215,18 @@ const reducers = {
   ) => {
     state.pinnedProjects = state.pinnedProjects.filter((id) => id !== payload.pinned);
   },
+  changeAccessList: (
+    state: CommonSliceState,
+    {
+      payload,
+    }: PayloadAction<{
+      accessList: {
+        [key: string]: AccessEnums.AccessType;
+      };
+    }>
+  ) => {
+    state.accessList = payload.accessList;
+  },
 };
 
 export default reducers;

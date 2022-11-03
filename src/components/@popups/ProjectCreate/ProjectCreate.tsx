@@ -127,13 +127,13 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
     if (!title || title === '')
       return toast('Failure', 5000, 'Invalid Title', 'Title cannot be empty')();
 
-    if (!deadline || deadline.isBefore(startDate))
-      return toast(
-        'Failure',
-        5000,
-        'Invalid Deadline',
-        'Deadline cannot be before start date'
-      )();
+    // if (!deadline || deadline.isBefore(startDate))
+    //   return toast(
+    //     'Failure',
+    //     5000,
+    //     'Invalid Deadline',
+    //     'Deadline cannot be before start date'
+    //   )();
 
     addProjectApi({
       project: {

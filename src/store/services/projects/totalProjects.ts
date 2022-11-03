@@ -91,6 +91,13 @@ export const projectApi = createApi({
       }),
       invalidatesTags: ['Task'],
     }),
+    deleteProject: builder.mutation<any, string>({
+      query: (id) => ({
+        url: `/api/project/delete/${id}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['Project'],
+    }),
     bulkTaskPositionUpdate: builder.mutation<any, bulkTaskPositionUpdateRequest>({
       query: (body) => ({
         url: `/api/task/update/column/bulk`,
@@ -255,4 +262,5 @@ export const {
   useTaskUpdateMutation,
   useBulkTaskPositionUpdateMutation,
   useUpdatePinnedMutation,
+  useDeleteProjectMutation,
 } = projectApi;

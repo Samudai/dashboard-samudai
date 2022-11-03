@@ -55,6 +55,7 @@ export const selectPaymentsData = (state: RootState) => state.commonReducer.paym
 export const selectTwitterData = (state: RootState) => state.commonReducer.twitterdata;
 export const selectPinnedProjects = (state: RootState) =>
   state.commonReducer.pinnedProjects;
+export const selectAccessList = (state: RootState) => state.commonReducer.accessList;
 export const {
   changeActiveDao,
   changeActiveDaoName,
@@ -90,6 +91,7 @@ export const {
   changeTwitterData,
   addPinnedProject,
   removePinnedProject,
+  changeAccessList,
 } = commonSlice.actions;
 
 export default commonSlice.reducer;

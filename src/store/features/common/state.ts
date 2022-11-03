@@ -52,6 +52,9 @@ export interface CommonSliceState {
     value: string;
   };
   pinnedProjects: string[];
+  accessList: {
+    [key: string]: AccessEnums.AccessType;
+  };
 }
 
 export const initialState: CommonSliceState = {
@@ -101,4 +104,5 @@ export const initialState: CommonSliceState = {
     value: '',
   },
   pinnedProjects: [],
+  accessList: {},
 };
