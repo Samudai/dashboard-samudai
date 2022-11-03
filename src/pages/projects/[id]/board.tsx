@@ -68,13 +68,23 @@ const ProjectsBoard = () => {
     isSuccess: taskSuccess,
     isError: taskError,
     isFetching: loader2,
-  } = useGetTasksByProjectIdQuery(id!, { skip: !activeDAO || !projectId });
+  } = useGetTasksByProjectIdQuery(id!, {
+    skip:
+      project?.project_type === ProjectEnums.ProjectType.INVESTMENT ||
+      !activeDAO ||
+      !projectId,
+  });
   const {
     data: taskForFormData,
     isSuccess: taskForFormSuccess,
     isError: taskForFormError,
     isFetching: loader3,
-  } = useGetTaskForFormQuery(id!, { skip: !activeDAO || !projectId });
+  } = useGetTaskForFormQuery(id!, {
+    skip:
+      !activeDAO ||
+      !projectId ||
+      project?.project_type !== ProjectEnums.ProjectType.INVESTMENT,
+  });
   const showSettings = useTypedSelector(selectShowSettings);
   const { taskAdd } = useTypedSelector(selectPopups);
   const dispatch = useTypedDispatch();
@@ -84,14 +94,16 @@ const ProjectsBoard = () => {
   useEffect(() => {
     dispatch(changeProjectid({ projectid: id! }));
     dispatch(changeActiveDao({ activeDao: daoid! }));
-    if (!!activeDAO && projectSuccess && (taskSuccess || taskForFormSuccess)) {
+    if (
+      !!activeDAO &&
+      projectSuccess &&
+      project?.project_type !== ProjectEnums.ProjectType.INVESTMENT
+    ) {
       console.log(projectData, taskData);
       dispatch(changeProjectid({ projectid: projectData.data?.project?.project_id! }));
       const val = { ...projectData?.data?.project };
-      val.tasks =
-        projectData?.data.project.project_type !== ProjectEnums.ProjectType.INVESTMENT
-          ? taskData?.data || []
-          : taskForFormData?.data || [];
+      val.tasks = taskData?.data || [];
+
       setProject(val);
       setUsers(taskData?.contributors || []);
       if (showSettings) {
@@ -101,10 +113,7 @@ const ProjectsBoard = () => {
     } else if (!!activeDAO && projectSuccess) {
       dispatch(changeProjectid({ projectid: projectData.data?.project?.project_id! }));
       const val = { ...projectData?.data?.project };
-      val.tasks =
-        projectData?.data.project.project_type !== ProjectEnums.ProjectType.INVESTMENT
-          ? taskData?.data || []
-          : taskForFormData?.data || [];
+      val.tasks = taskForFormData?.data || [];
       setProject(val);
       if (showSettings) {
         settingsPopup.open();

@@ -16,8 +16,9 @@ interface IProps {
   onClose: () => void;
   project?: boolean;
   id: string;
+  pid?: string;
 }
-const DeleteTask: React.FC<IProps> = ({ onClose, project, id }) => {
+const DeleteTask: React.FC<IProps> = ({ onClose, project, id, pid }) => {
   const [load, setLoad] = useState<boolean>(false);
   const navigate = useNavigate();
   const { daoid } = useParams();
@@ -28,8 +29,12 @@ const DeleteTask: React.FC<IProps> = ({ onClose, project, id }) => {
     try {
       if (project) {
         await deleteProject(id).unwrap();
+        navigate(`/${daoid}/projects`);
+        onClose();
       } else {
         await deleteTask(id).unwrap();
+        navigate(`/${daoid}/projects`);
+        onClose();
       }
     } catch (err) {
       toast('Failure', 5000, 'Unable to delete', '')();

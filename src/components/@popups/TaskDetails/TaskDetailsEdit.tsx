@@ -189,7 +189,11 @@ const TaskDetailsEdit: React.FC<TaskDetailsProps> = ({
         <UserProfileDetails profile={profile} />
       </TaskContainer>
       <PopupBox active={deletePopUp.active} onClose={deletePopUp.close}>
-        <DeletePopUp onClose={deletePopUp.close} id={task?.task_id} />
+        <DeletePopUp
+          onClose={deletePopUp.close}
+          id={task?.task_id}
+          pid={project?.project_id}
+        />
       </PopupBox>
     </React.Fragment>
   );

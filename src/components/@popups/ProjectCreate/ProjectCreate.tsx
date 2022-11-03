@@ -17,6 +17,7 @@ import { useLazySearchMemberByDaoQuery } from 'store/services/Search/Search';
 import { getProjectByMemberIdQRequest } from 'store/services/projects/model';
 import {
   useLazyCheckGithubReposQuery,
+  useLazyGetCurrencyForAddressQuery,
   useLazyGetDepartmentByDaoIdQuery,
   useLazyGetReposQuery,
 } from 'store/services/projects/totalProjects';
@@ -53,6 +54,33 @@ interface dep {
   name: string;
 }
 
+const mock = [
+  {
+    id: 'ETH',
+    name: 'ETH',
+  },
+  {
+    id: 'd7679fb2-c73f-4c76-b3cd-7b33e7f8c48b',
+    name: 'tech',
+  },
+  {
+    id: 'd7679fb2-c73f-4c76-b3cd-7b33e7f8c48b',
+    name: 'tech',
+  },
+  {
+    id: 'd7679fb2-c73f-4c76-b3cd-7b33e7f8c48b',
+    name: 'tech',
+  },
+  {
+    id: 'd7679fb2-c73f-4c76-b3cd-7b33e7f8c48b',
+    name: 'tech',
+  },
+  {
+    id: 'other',
+    name: 'Other',
+  },
+];
+
 interface IMember {
   member_id: string;
   profile_picture: string | null;
@@ -67,8 +95,11 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
   const [bounty, setBounty] = useInput('');
   const [department, setDepartment] = useState<dep>({} as dep);
   const [departmentList, setDepartmentList] = useState<dep[]>([] as dep[]);
+  const [currency, setCurrency] = useState<dep>({} as dep);
+  const [currencyList, setCurrencyList] = useState<dep[]>(mock as dep[]);
   const [text, setText] = useInput<HTMLTextAreaElement>('');
   const [link, setLink] = useInput('');
+  const [other, setOther] = useInput('');
   const [isOpen, setOpen] = useState(false);
   const [contributors, setContributors] = useState<IUser[]>([]);
   const [leads, setLeads] = useState<IMember[]>([]);
@@ -82,6 +113,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
   const [getRepos] = useLazyGetReposQuery();
   const [list, setList] = useState<string[]>([] as string[]);
   const [checkGithubRepos] = useLazyCheckGithubReposQuery();
+  const [getCurrency] = useLazyGetCurrencyForAddressQuery();
 
   const [getProjects, { data: getProjectsData, isSuccess }] =
     useGetProjectByMemberIdMutation();
@@ -286,6 +318,21 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
         </li>
       </ul>
 
+      <PopupSubtitle className={styles.subtitle} text="Select Currency" />
+      <ProjectSelect
+        value={currency}
+        options={currencyList}
+        onChange={(item) => setCurrency(item)}
+      />
+      {currency.id === 'other' && (
+        <div style={{ marginTop: '20px' }}>
+          <Input
+            value={other}
+            placeholder="Enter Address to fetch token"
+            onChange={setOther}
+          />
+        </div>
+      )}
       <PopupSubtitle className={styles.subtitle} text="Department" />
       <ProjectSelect
         value={department}

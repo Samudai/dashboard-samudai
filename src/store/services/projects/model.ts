@@ -8,6 +8,14 @@ import {
   TaskResponse,
 } from '@samudai_xyz/gateway-consumer-types';
 
+export interface getCurrencyResp {
+  message: string;
+  data?: {
+    name: string;
+    symbol: string;
+  };
+  error?: any;
+}
 export interface IMember {
   member_id: string;
   username: string;

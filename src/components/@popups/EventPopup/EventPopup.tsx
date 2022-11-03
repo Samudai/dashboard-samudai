@@ -6,7 +6,7 @@ import PopupBox from '../components/PopupBox/PopupBox';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import dayjs from 'dayjs';
-import { selectAccess } from 'store/features/common/slice';
+import { selectAccess, selectAccessList } from 'store/features/common/slice';
 import usePopup from 'hooks/usePopup';
 import useRequest from 'hooks/useRequest';
 import { useTypedSelector } from 'hooks/useStore';
