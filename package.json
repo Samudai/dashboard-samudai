@@ -74,7 +74,7 @@
     "eject": "react-scripts eject",
     "build:development": "GENERATE_SOURCEMAP=false && env-cmd -f ./.development.env npm run-script build",
     "build:staging": "GENERATE_SOURCEMAP=false && env-cmd -f ./.staging.env npm run-script build",
-    "build:production": "GENERATE_SOURCEMAP=false && env-cmd -f ./.production.env npm run-script build"
+    "build:prod": "GENERATE_SOURCEMAP=false && env-cmd -f ./.production.env npm run-script build"
   },
   "eslintConfig": {
     "extends": [
