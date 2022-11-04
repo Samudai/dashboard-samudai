@@ -220,7 +220,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
                   color: colors.white,
                 }),
               }}
-              placeholder="select roles"
+              placeholder="select repos"
               formatOptionLabel={(data: { value: string }) => (
                 <div className={styles1.label}>
                   <Highlighter search={search} text={data?.value} />

@@ -3,6 +3,7 @@ import { RequestType } from '../../../utils/activity/sendActivityUpdate';
 import ProjectSelect from '../ProjectImport/elements/ProjectSelect';
 import ReposSelect from '../ProjectImport/elements/ReposSelect';
 import Popup from '../components/Popup/Popup';
+import PopupBox from '../components/PopupBox/PopupBox';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
 import {
@@ -20,6 +21,7 @@ import {
   useLazyGetCurrencyForAddressQuery,
   useLazyGetDepartmentByDaoIdQuery,
   useLazyGetReposQuery,
+  useLazyGetTokensQuery,
 } from 'store/services/projects/totalProjects';
 import {
   useAddProjectsByMemberMutation,
@@ -27,8 +29,10 @@ import {
 } from 'store/services/userProfile/userProfile';
 import store from 'store/store';
 import useInput from 'hooks/useInput';
+import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import AddPeople from 'components/@popups/components/elements/AddPeopleDao';
+import AddTokenPopup from 'components/UserProfile/AddTokenPopup';
 import Button from 'ui/@buttons/Button/Button';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Input from 'ui/@form/Input/Input';
@@ -60,24 +64,20 @@ const mock = [
     name: 'ETH',
   },
   {
-    id: 'd7679fb2-c73f-4c76-b3cd-7b33e7f8c48b',
-    name: 'tech',
+    id: 'MATIC',
+    name: 'MATIC',
   },
   {
-    id: 'd7679fb2-c73f-4c76-b3cd-7b33e7f8c48b',
-    name: 'tech',
+    id: 'USDC',
+    name: 'USDC',
   },
   {
-    id: 'd7679fb2-c73f-4c76-b3cd-7b33e7f8c48b',
-    name: 'tech',
+    id: 'USDT',
+    name: 'USDT',
   },
   {
-    id: 'd7679fb2-c73f-4c76-b3cd-7b33e7f8c48b',
-    name: 'tech',
-  },
-  {
-    id: 'other',
-    name: 'Other',
+    id: 'DAI',
+    name: 'DAI',
   },
 ];
 
@@ -95,8 +95,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
   const [bounty, setBounty] = useInput('');
   const [department, setDepartment] = useState<dep>({} as dep);
   const [departmentList, setDepartmentList] = useState<dep[]>([] as dep[]);
-  const [currency, setCurrency] = useState<dep>({} as dep);
-  const [currencyList, setCurrencyList] = useState<dep[]>(mock as dep[]);
+  const [token, setToken] = useState<dep>({} as dep);
   const [text, setText] = useInput<HTMLTextAreaElement>('');
   const [link, setLink] = useInput('');
   const [other, setOther] = useInput('');
@@ -106,6 +105,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
   const dispatch = useTypedDispatch();
   const activeDAO = useTypedSelector(selectActiveDao);
   const roles = useTypedSelector(selectRoles);
+  const [tokenDropDown, setTokenDropDown] = useState<dep[]>(mock);
   const [addProjectApi] = useAddProjectsByMemberMutation();
   const [repos, setRepos] = useState<string[]>([] as string[]);
   const [selected, setSelected] = useState<string[]>([] as string[]);
@@ -118,6 +118,30 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
   const [getProjects, { data: getProjectsData, isSuccess }] =
     useGetProjectByMemberIdMutation();
   const [departmentByDao] = useLazyGetDepartmentByDaoIdQuery();
+  const [getTokens] = useLazyGetTokensQuery();
+
+  useEffect(() => {
+    const fun = async () => {
+      try {
+        const res = await getTokens(activeDAO).unwrap();
+        res?.data?.tokens?.length > 0 &&
+          setTokenDropDown((prev) => {
+            return [
+              ...prev,
+              ...res?.data?.tokens?.map((val) => {
+                return {
+                  id: val.ticker,
+                  name: val.ticker,
+                };
+              }),
+            ];
+          });
+      } catch (err) {
+        console.log(err);
+      }
+    };
+    fun();
+  }, []);
 
   useEffect(() => {
     const fun = async () => {
@@ -158,6 +182,8 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
 
     if (!title || title === '')
       return toast('Failure', 5000, 'Invalid Title', 'Title cannot be empty')();
+    if (!!bounty && isNaN(Number(bounty)))
+      return toast('Failure', 5000, 'Invalid Bounty', 'Bounty must be a number')();
 
     // if (!deadline || deadline.isBefore(startDate))
     //   return toast(
@@ -172,6 +198,8 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
         start_date: startDate?.toISOString(), //TODO: timestamp without timeZone
         end_date: deadline?.toISOString(), //TODO: timestamp without timeZone
         title,
+        budget_amount: Number(bounty),
+        budget_currency: token.id,
         total_col: 5,
         department: departmentList.find((dep) => dep.name === department?.name)?.id,
         github_repos: selected,
@@ -264,6 +292,8 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
     setLeads([user]);
   };
 
+  const tokenPopup = usePopup();
+
   return (
     <Popup className={styles.root}>
       <PopupTitle
@@ -304,10 +334,18 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
         </li>
       </ul>
 
-      <PopupSubtitle className={styles.subtitle} text="Bounty/Payout" />
+      <PopupSubtitle className={styles.subtitle} text="Department" />
       <ul className={styles.row}>
-        <li className={styles.colLeft}>
+        {/* <li className={styles.colLeft}>
           <Input value={bounty} placeholder="$amount" onChange={setBounty} />
+        </li> */}
+        <li className={styles.colLeft}>
+          {/* <PopupSubtitle className={styles.subtitle} text="Department" /> */}
+          <ProjectSelect
+            value={department}
+            options={departmentList}
+            onChange={(item) => setDepartment(item)}
+          />
         </li>
         <li className={styles.colRight}>
           <AddPeople
@@ -318,29 +356,36 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
         </li>
       </ul>
 
-      <PopupSubtitle className={styles.subtitle} text="Select Currency" />
-      <ProjectSelect
-        value={currency}
-        options={currencyList}
-        onChange={(item) => setCurrency(item)}
-      />
-      {currency.id === 'other' && (
-        <div style={{ marginTop: '20px' }}>
-          <Input
-            value={other}
-            placeholder="Enter Address to fetch token"
-            onChange={setOther}
+      <ul className={`${styles.row} ${styles.rowDates}`}>
+        <li className={styles.colLeft}>
+          <div style={{ marginBottom: '13px' }}>
+            <PopupSubtitle className={styles.subtitle} text="Bounty/Payout" />
+          </div>
+          <Input value={bounty} placeholder="$amount" onChange={setBounty} />
+        </li>
+        <li className={styles.colRight}>
+          <PopupSubtitle className={styles.subtitle} text="Select Currency" />
+          <ProjectSelect
+            value={token}
+            options={tokenDropDown}
+            onChange={(item) => setToken(item)}
           />
-        </div>
-      )}
-      <PopupSubtitle className={styles.subtitle} text="Department" />
-      <ProjectSelect
-        value={department}
-        options={departmentList}
-        onChange={(item) => setDepartment(item)}
-      />
+        </li>
+      </ul>
+      <div
+        style={{
+          width: '100%',
+          marginTop: '10px',
+          display: 'flex',
+          justifyContent: 'flex-end',
+        }}
+      >
+        <Button color="green" onClick={tokenPopup.open}>
+          Add Token
+        </Button>
+      </div>
 
-      <PopupSubtitle className={styles.subtitle} text="Scope" />
+      <PopupSubtitle className={styles.subtitle} text="Description" />
       <TextArea
         placeholder="Type text..."
         className={styles.textarea}
@@ -374,6 +419,9 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
       <Button color="orange" className={styles.submit} onClick={handleAddProject}>
         <span>Create Project</span>
       </Button>
+      <PopupBox active={tokenPopup.active} onClose={tokenPopup.close}>
+        <AddTokenPopup onClose={tokenPopup.close} setDropValues={setTokenDropDown} />
+      </PopupBox>
     </Popup>
   );
 };

@@ -140,14 +140,14 @@ const ProjectsBoard = () => {
               <div className={styles.headerIcon}>
                 <img src={'/img/icons/moon.png'} alt="icon" />
               </div>
-              <NavLink to={`/${daoid}/projects`} className={styles.back}>
+              <NavLink to={`/${activeDAO}/projects`} className={styles.back}>
                 <div className={styles.backIcon}>
                   <ArrowLeftIcon />
                 </div>
                 <span className={styles.backTitle}>Back to Project</span>
               </NavLink>
               <div className={styles.panel}>
-                <p className={styles.panelTitle}>Team Members</p>
+                <p className={styles.panelTitle}>Assigned Members</p>
                 {/* <ProjectMembers members={members} /> */}
                 <Members
                   users={users.map((u) => ({
@@ -161,9 +161,9 @@ const ProjectsBoard = () => {
                 {/* <button className={styles.panelAddMember} onClick={membersPopup.open}>
                   <PlusIcon />
                 </button> */}
-                {/* <button className={styles.panelBtn} onClick={attachmentsPopup.open}>
+                <button className={styles.panelBtn} onClick={attachmentsPopup.open}>
                   <AttachmentIcon />
-                </button> */}
+                </button>
                 <button className={styles.panelBtn} onClick={settingsPopup.open}>
                   <SettingsIcon />
                 </button>

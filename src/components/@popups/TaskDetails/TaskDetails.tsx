@@ -31,6 +31,7 @@ import { useLazyGetTaskDetailsQuery } from 'store/services/projects/tasks';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Loader from 'components/Loader/Loader';
+import ProjectPay from 'components/UserProfile/ProjectPay';
 import Button from 'ui/@buttons/Button/Button';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Members from 'ui/Members/Members';
@@ -67,6 +68,7 @@ interface TaskDetailsProps {
 const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status }) => {
   const contributorPopup = usePopup();
   const profilePopup = usePopup();
+  const payPopUp = usePopup();
   const [addPaymentTrigger, { isLoading }] = useAddPaymentsMutation();
   const providerEth = useTypedSelector(selectProvider);
   const address = useTypedSelector(selectAccount);
@@ -232,7 +234,8 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
                   <Button
                     color="green"
                     onClick={() => {
-                      handlePayment();
+                      payPopUp.open();
+                      // handlePayment();
                     }}
                   >
                     Pay
@@ -388,6 +391,9 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
           task={task}
           status={status}
         />
+      </PopupBox>
+      <PopupBox active={payPopUp.active} onClose={payPopUp.close}>
+        <ProjectPay onClose={payPopUp.close} task={task1} />
       </PopupBox>
     </React.Fragment>
   );

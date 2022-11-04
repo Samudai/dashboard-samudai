@@ -10,7 +10,7 @@ interface ProjectSelectProps<T> {
   onChange: (project: T) => void;
 }
 
-function ProjectSelect<T extends { id: string; name: string }>({
+function ProjectSelect<T extends { id: string; name: string; value?: string }>({
   value,
   options,
   onChange,

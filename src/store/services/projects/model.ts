@@ -1,13 +1,27 @@
 import {
   AccessEnums,
+  Payout,
   Project,
   ProjectColumn,
   ProjectEnums,
   ProjectResponse,
   Task,
   TaskResponse,
+  Token,
 } from '@samudai_xyz/gateway-consumer-types';
 
+export interface getTokenRes {
+  message: string;
+  data: {
+    tokens: Token[];
+  };
+  error?: any;
+}
+export interface updatePayout {
+  task_id: string;
+  payout: Payout[];
+  updated_by: string;
+}
 export interface getCurrencyResp {
   message: string;
   data?: {
@@ -271,6 +285,15 @@ export interface updateProjectReq {
   };
 }
 
+export interface tokenCreate {
+  token: {
+    dao_id: string;
+    ticker: string;
+    contract_address: string;
+    average_time_held: string;
+    holders: number;
+  };
+}
 export interface taskUpdateReq {
   task: {
     task_id: string;
@@ -298,6 +321,7 @@ export interface createSubTaskReq {
     task_id: string;
   };
 }
+
 export interface updateSubTaskReq {
   subtaskId: string;
   completed: boolean;

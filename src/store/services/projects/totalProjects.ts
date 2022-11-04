@@ -15,10 +15,12 @@ import {
   getProjectByLinkResponse,
   getTaskByTaskIdResponse,
   getTasksByProjectIdResponse,
+  getTokenRes,
   gitHubReposRes,
   importNotionRequest,
   personalTaskResponse,
   taskUpdateReq,
+  tokenCreate,
   updateColumnHeadsRequest,
   updateColumnsRequest,
   updateInvestmentColumnsRequest,
@@ -86,6 +88,16 @@ export const projectApi = createApi({
     }),
     getDepartmentByDaoId: builder.query<getDepartmentByDaoIdResponse, string>({
       query: (id) => `/api/dao/department/get/${id}`,
+    }),
+    getTokens: builder.query<getTokenRes, string>({
+      query: (id) => `/api/dao/token/get/${id}`,
+    }),
+    addToken: builder.mutation<any, tokenCreate>({
+      query: (body) => ({
+        url: `/api/dao/token/create`,
+        method: 'POST',
+        body,
+      }),
     }),
     taskUpdate: builder.mutation<any, taskUpdateReq>({
       query: (body) => ({
@@ -268,4 +280,6 @@ export const {
   useUpdatePinnedMutation,
   useDeleteProjectMutation,
   useLazyGetCurrencyForAddressQuery,
+  useAddTokenMutation,
+  useLazyGetTokensQuery,
 } = projectApi;

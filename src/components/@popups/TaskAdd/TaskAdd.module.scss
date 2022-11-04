@@ -179,6 +179,16 @@
     width: 140px;
   }
 }
+.bountyCol1 {
+  &:first-child {
+    flex-grow: 1;
+    padding-right: 16px;
+    width: 50%;
+  }
+  &:last-child {
+    width: 50%;
+  }
+}
 .addProviderBtn {
   margin-top: 30px;
   margin-left: auto;
