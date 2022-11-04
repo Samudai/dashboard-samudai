@@ -1,9 +1,14 @@
-import React, { useEffect, useState } from 'react';
+import React, { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import Confetti from 'react-confetti';
 import { Payout, TaskResponse } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import { Subdomain } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
-import { selectProvider, selectUserName } from 'store/features/common/slice';
+import {
+  selectActiveDao,
+  selectProvider,
+  selectUserName,
+} from 'store/features/common/slice';
+import { useAddTokenMutation } from 'store/services/projects/totalProjects';
 import { useUpdateSubDomainMutation } from 'store/services/userProfile/userProfile';
 import useInput from 'hooks/useInput';
 import { useTypedSelector } from 'hooks/useStore';
@@ -20,16 +25,18 @@ import { cutText } from 'utils/format';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
-import PaySmallComponent from './PaySmallComponent';
+import { getTokenDetails } from 'utils/web3/getTokenDetails';
 import './styles/ClaimSubdomain.scss';
 
 interface IProps {
   onClose: () => void;
+  setDropValues: Dispatch<SetStateAction<dep[]>>;
 }
 
 interface dep {
   id: string;
   name: string;
+  value?: string;
 }
 
 const chains: IChainList[] = [
@@ -72,13 +79,17 @@ interface IChainList {
   value: string;
 }
 
-const AddToken: React.FC<IProps> = ({ onClose }) => {
+const AddToken: React.FC<IProps> = ({ onClose, setDropValues }) => {
+  const activeDAO = useTypedSelector(selectActiveDao);
   const [load, setLoad] = useState<boolean>(false);
 
   const [token, setToken] = useState<dep>({} as dep);
+  const [lookup, setLookUp] = useState<any>({});
   const [tokenDropDown, setTokenDropDown] = useState<dep[]>([] as dep[]);
   const [title, setTitle] = useInput('');
-  const [value, setValue] = useInput('');
+  const [value, setValue] = useState('');
+
+  const [addToken] = useAddTokenMutation();
 
   useEffect(() => {
     setTokenDropDown(
@@ -93,6 +104,44 @@ const AddToken: React.FC<IProps> = ({ onClose }) => {
     );
   }, []);
 
+  const handleLookup = async () => {
+    if (!title) return toast('Failure', 5000, 'Please enter a valid address', '')();
+    try {
+      const res = await getTokenDetails(title, token.value!);
+      const val = {
+        name: res.symbol!,
+        id: res.symbol!,
+        add: title,
+      };
+      setValue(val.name);
+      setLookUp(val);
+
+      console.log(res);
+    } catch (e: any) {
+      toast('Failure', 5000, 'error', e?.message)();
+    }
+  };
+  const handleAdd = async () => {
+    if (!lookup.id)
+      return toast('Failure', 5000, 'Please lookup the address before adding', '')();
+    try {
+      await addToken({
+        token: {
+          dao_id: activeDAO,
+          average_time_held: 'null',
+          holders: 0,
+          ticker: lookup.name,
+          contract_address: lookup.add,
+        },
+      }).unwrap();
+      setDropValues((prev) => {
+        return [...prev, { name: lookup.name, id: lookup.id }];
+      });
+      onClose();
+    } catch (err: any) {
+      toast('Failure', 5000, 'Unable to add', err?.message)();
+    }
+  };
   return (
     <>
       {
@@ -115,21 +164,29 @@ const AddToken: React.FC<IProps> = ({ onClose }) => {
             placeholder="Address..."
             onChange={setTitle}
           />
-          <PopupSubtitle className={styles.subtitle} text="Token" />
+          {!!lookup.id && (
+            <>
+              <PopupSubtitle className={styles.subtitle} text="Token" />
 
-          <Input
-            value={value}
-            className={styles.inputTitle}
-            placeholder=""
-            onChange={setValue}
-            disabled
-          />
+              <Input
+                value={value}
+                className={styles.inputTitle}
+                placeholder=""
+                onChange={() => setValue}
+                disabled
+              />
+            </>
+          )}
 
           <div
             style={{ display: 'flex', justifyContent: 'space-around', marginTop: '30px' }}
           >
-            <Button>LookUp</Button>
-            <Button>Add Token</Button>
+            <Button onClick={handleLookup}>LookUp</Button>
+            {!!value && (
+              <Button onClick={handleAdd} color="green">
+                Add Token
+              </Button>
+            )}
           </div>
         </Popup>
       }

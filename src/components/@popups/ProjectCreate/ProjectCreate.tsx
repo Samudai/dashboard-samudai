@@ -21,6 +21,7 @@ import {
   useLazyGetCurrencyForAddressQuery,
   useLazyGetDepartmentByDaoIdQuery,
   useLazyGetReposQuery,
+  useLazyGetTokensQuery,
 } from 'store/services/projects/totalProjects';
 import {
   useAddProjectsByMemberMutation,
@@ -117,6 +118,29 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
   const [getProjects, { data: getProjectsData, isSuccess }] =
     useGetProjectByMemberIdMutation();
   const [departmentByDao] = useLazyGetDepartmentByDaoIdQuery();
+  const [getTokens] = useLazyGetTokensQuery();
+
+  useEffect(() => {
+    const fun = async () => {
+      try {
+        const res = await getTokens(activeDAO).unwrap();
+        setTokenDropDown((prev) => {
+          return [
+            ...prev,
+            ...res.data?.tokens?.map((val) => {
+              return {
+                id: val.ticker,
+                name: val.ticker,
+              };
+            }),
+          ];
+        });
+      } catch (err) {
+        console.log(err);
+      }
+    };
+    fun();
+  }, []);
 
   useEffect(() => {
     const fun = async () => {
@@ -157,6 +181,8 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
 
     if (!title || title === '')
       return toast('Failure', 5000, 'Invalid Title', 'Title cannot be empty')();
+    if (!!bounty && isNaN(Number(bounty)))
+      return toast('Failure', 5000, 'Invalid Bounty', 'Bounty must be a number')();
 
     // if (!deadline || deadline.isBefore(startDate))
     //   return toast(
@@ -171,6 +197,8 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
         start_date: startDate?.toISOString(), //TODO: timestamp without timeZone
         end_date: deadline?.toISOString(), //TODO: timestamp without timeZone
         title,
+        budget_amount: Number(bounty),
+        budget_currency: token.id,
         total_col: 5,
         department: departmentList.find((dep) => dep.name === department?.name)?.id,
         github_repos: selected,
@@ -391,7 +419,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
         <span>Create Project</span>
       </Button>
       <PopupBox active={tokenPopup.active} onClose={tokenPopup.close}>
-        <AddTokenPopup onClose={tokenPopup.close} />
+        <AddTokenPopup onClose={tokenPopup.close} setDropValues={setTokenDropDown} />
       </PopupBox>
     </Popup>
   );

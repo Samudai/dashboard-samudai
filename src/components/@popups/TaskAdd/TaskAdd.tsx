@@ -285,12 +285,15 @@ const TaskAdd: React.FC<TaskAddProps> = ({
     const member_id = parsedData.member_id;
     const payout = providerList.map((item) => {
       return {
+        id: item.id,
+        name: item?.user.name,
         provider: item.provider,
         payout_amount: Number(item.payout_amount),
         receiver_address: item.receiver_address,
         payout_currency: item.payout_currency || 'ETH',
         safe_address: item.provider.address,
         token_address: item.token_address ? item.token_address : undefined,
+        completed: false,
       };
     });
     // console.log(payout);

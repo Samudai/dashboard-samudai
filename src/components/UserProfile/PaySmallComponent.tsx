@@ -5,22 +5,27 @@ import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import axios from 'axios';
 import { ethers } from 'ethers';
 import { selectProvider } from 'store/features/common/slice';
+import { useUpdatePayoutMutation } from 'store/services/projects/tasks';
 import { useTypedSelector } from 'hooks/useStore';
 import Button from 'ui/@buttons/Button/Button';
 import { cutText } from 'utils/format';
 import { parcelSign } from 'utils/parcelUtils';
 import { toast } from 'utils/toast';
+import { getMemberId } from 'utils/utils';
 
 interface props {
   payout: Payout;
   setState: React.Dispatch<React.SetStateAction<Payout[]>>;
   state: Payout[];
+  taskId: string;
 }
-const PaySmallComponent: React.FC<props> = ({ payout, state, setState }) => {
+const PaySmallComponent: React.FC<props> = ({ payout, state, setState, taskId }) => {
   const providerEth = useTypedSelector(selectProvider);
   const [safeOwners, setSafeOwners] = useState<string[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const { daoid } = useParams();
+  const [paid, setPaid] = useState<boolean>(payout.completed);
+  const [update] = useUpdatePayoutMutation();
 
   useEffect(() => {
     getSafeOwners();
@@ -46,6 +51,25 @@ const PaySmallComponent: React.FC<props> = ({ payout, state, setState }) => {
     }
   };
 
+  const pay = async () => {
+    try {
+      setLoading(true);
+      const currentPay = state.find((p) => p.id === payout.id);
+      const filter = state.filter((p) => p.id !== payout.id);
+      const val = [...filter, { ...currentPay, completed: true } as Payout];
+      setState([...filter, { ...currentPay, completed: true } as Payout]);
+      update({
+        updated_by: getMemberId(),
+        payout: val,
+        task_id: taskId,
+      }).unwrap();
+      setLoading(false);
+    } catch (err) {
+      setLoading(false);
+      console.error(err);
+    }
+  };
+
   const handlePay = async () => {
     setLoading(true);
     try {
@@ -56,17 +80,17 @@ const PaySmallComponent: React.FC<props> = ({ payout, state, setState }) => {
         | GnosisTypes.SafeTransactionResponse
         | GnosisTypes.ErrorResponse = {} as GnosisTypes.SafeTransactionResponse;
       let proposalId = '';
-      let hash = '';
 
       if (payout.provider.provider_type === 'gnosis') {
         if (chainId === payout.provider.chain_id) {
           const sdkVale = new Gnosis(providerEth!, chainId);
           transaction_hash = (await (sdkVale as Gnosis).createSingleGnosisTx(
-            payout.receiver_address,
+            payout.receiver_address!,
             ethers.utils.parseEther(payout.payout_amount.toString()).toString(),
             payout.safe_address,
             payout?.token_address!
           )) as GnosisTypes.SafeTransactionResponse;
+
           setLoading(false);
         } else {
           setLoading(false);
@@ -120,6 +144,8 @@ const PaySmallComponent: React.FC<props> = ({ payout, state, setState }) => {
           setLoading(false);
         }
       }
+      setPaid(true);
+      pay();
     } catch (err: any) {
       //toast
       setLoading(false);
@@ -139,26 +165,42 @@ const PaySmallComponent: React.FC<props> = ({ payout, state, setState }) => {
       }}
     >
       <div style={{ marginTop: '7px', marginRight: '40px', color: 'white' }}>
-        {cutText(payout.receiver_address || '', 20)} {payout?.payout_currency}{' '}
-        {payout?.payout_amount}
+        {cutText(payout.name || '', 20)}({cutText(payout?.receiver_address || '', 10)}) -{' '}
+        {payout?.payout_currency} {payout?.payout_amount}
       </div>
 
-      <Button
-        // className={clsx(styles.add - payments__complete - btn, styles.marginTop)}
-        color="green"
-        style={{
-          width: '70px',
-          marginRight: '0',
-          marginLeft: '10px',
-        }}
-        disabled={loading}
-        onClick={() => {
-          // onClose();
-          handlePay();
-        }}
-      >
-        <span>{loading ? 'Paying' : 'Pay'}</span>
-      </Button>
+      {!paid && (
+        <Button
+          // className={clsx(styles.add - payments__complete - btn, styles.marginTop)}
+          color="orange"
+          style={{
+            width: '70px',
+            marginRight: '0',
+            marginLeft: '10px',
+          }}
+          disabled={loading}
+          onClick={() => {
+            // onClose();
+            handlePay();
+          }}
+        >
+          <span>{loading ? 'Paying' : 'Pay'}</span>
+        </Button>
+      )}
+      {!!paid && (
+        <Button
+          // className={clsx(styles.add - payments__complete - btn, styles.marginTop)}
+          color="green"
+          style={{
+            width: '70px',
+            marginRight: '0',
+            marginLeft: '10px',
+          }}
+          onClick={() => {}}
+        >
+          <span>Paid</span>
+        </Button>
+      )}
     </div>
   );
 };

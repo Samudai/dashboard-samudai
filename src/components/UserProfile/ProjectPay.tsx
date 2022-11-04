@@ -47,7 +47,14 @@ const ProjectPay: React.FC<IProps> = ({ onClose, task }) => {
             Your DAO has not onboardedon Samudai, ask them to anboard touse dahsboard.
           </span> */}
           {payout?.map((val) => {
-            return <PaySmallComponent payout={val} setState={setPayout} state={payout} />;
+            return (
+              <PaySmallComponent
+                payout={val}
+                setState={setPayout}
+                state={payout}
+                taskId={task?.task_id!}
+              />
+            );
           })}
           {/* <div
             style={{
