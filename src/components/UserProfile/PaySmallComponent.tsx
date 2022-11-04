@@ -80,7 +80,8 @@ const PaySmallComponent: React.FC<props> = ({ payout, state, setState, taskId })
         | GnosisTypes.SafeTransactionResponse
         | GnosisTypes.ErrorResponse = {} as GnosisTypes.SafeTransactionResponse;
       let proposalId = '';
-
+      const signer = providerEth!.getSigner();
+      const address = await signer.getAddress();
       if (payout.provider.provider_type === 'gnosis') {
         if (chainId === payout.provider.chain_id) {
           const sdkVale = new Gnosis(providerEth!, chainId);
@@ -88,6 +89,7 @@ const PaySmallComponent: React.FC<props> = ({ payout, state, setState, taskId })
             payout.receiver_address!,
             ethers.utils.parseEther(payout.payout_amount.toString()).toString(),
             payout.safe_address,
+            address,
             payout?.token_address!
           )) as GnosisTypes.SafeTransactionResponse;
 
@@ -180,7 +182,6 @@ const PaySmallComponent: React.FC<props> = ({ payout, state, setState, taskId })
           }}
           disabled={loading}
           onClick={() => {
-            // onClose();
             handlePay();
           }}
         >

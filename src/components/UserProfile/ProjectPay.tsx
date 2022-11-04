@@ -49,6 +49,7 @@ const ProjectPay: React.FC<IProps> = ({ onClose, task }) => {
           {payout?.map((val) => {
             return (
               <PaySmallComponent
+                key={val.id}
                 payout={val}
                 setState={setPayout}
                 state={payout}
