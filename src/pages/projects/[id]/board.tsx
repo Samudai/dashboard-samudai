@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import ScrollContainer from 'react-indiana-drag-scroll';
 import { NavLink, useNavigate, useParams } from 'react-router-dom';
 import { IMember, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import { ProjectEnums } from '@samudai_xyz/gateway-consumer-types/';
@@ -19,6 +20,7 @@ import {
   useGetProjectByIdQuery,
   useGetTasksByProjectIdQuery,
 } from 'store/services/projects/totalProjects';
+import { useHorizontalScroll } from 'hooks/useHorizontalScroll';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import MembersInvite from 'components/@pages/project/elements/MembersInvite';
@@ -38,8 +40,6 @@ import PlusIcon from 'ui/SVG/PlusIcon';
 import SettingsIcon from 'ui/SVG/Settings';
 import { KanbanHelper } from 'utils/helpers/KanbanHelper';
 import styles from 'styles/pages/projects-board.module.scss';
-import ScrollContainer from 'react-indiana-drag-scroll';
-import { useHorizontalScroll } from 'hooks/useHorizontalScroll';
 
 export interface IMember {
   member_id: string;
@@ -50,7 +50,7 @@ export interface IMember {
 
 const ProjectsBoard = () => {
   const { targetRef } = useHorizontalScroll<HTMLDivElement>({
-    ignoreElements: '[data-role="board-card"]'
+    ignoreElements: '[data-role="board-card"]',
   });
   const { id, daoid } = useParams();
   const newColumn = usePopup();
@@ -200,7 +200,12 @@ const ProjectsBoard = () => {
             </div>
             <div className={clsx(styles.body, 'orange-scrollbar')} ref={targetRef}>
               {project && (
-                <Board project={project} newTask={newTask} setNewTask={setNewTask} />
+                <Board
+                  project={project}
+                  newTask={newTask}
+                  setNewTask={setNewTask}
+                  onUpdate={setProject}
+                />
               )}
             </div>
           </div>
