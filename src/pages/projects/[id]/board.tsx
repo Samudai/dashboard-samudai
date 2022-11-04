@@ -38,6 +38,8 @@ import PlusIcon from 'ui/SVG/PlusIcon';
 import SettingsIcon from 'ui/SVG/Settings';
 import { KanbanHelper } from 'utils/helpers/KanbanHelper';
 import styles from 'styles/pages/projects-board.module.scss';
+import ScrollContainer from 'react-indiana-drag-scroll';
+import { useHorizontalScroll } from 'hooks/useHorizontalScroll';
 
 export interface IMember {
   member_id: string;
@@ -47,6 +49,9 @@ export interface IMember {
 }
 
 const ProjectsBoard = () => {
+  const { targetRef } = useHorizontalScroll<HTMLDivElement>({
+    ignoreElements: '[data-role="board-card"]'
+  });
   const { id, daoid } = useParams();
   const newColumn = usePopup();
   const navigate = useNavigate();
@@ -193,7 +198,7 @@ const ProjectsBoard = () => {
                 </>
               )}
             </div>
-            <div className={clsx(styles.body, 'orange-scrollbar')}>
+            <div className={clsx(styles.body, 'orange-scrollbar')} ref={targetRef}>
               {project && (
                 <Board project={project} newTask={newTask} setNewTask={setNewTask} />
               )}
