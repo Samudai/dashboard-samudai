@@ -1,5 +1,5 @@
 import store from '../../store';
-import { departmentRequest } from '../Login/model';
+import { departmentRequest, departmentRequestBulk } from '../Login/model';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import {
   createAccessRequest,
@@ -25,10 +25,11 @@ export const settingsApi = createApi({
       return headers;
     },
   }),
-  tagTypes: ['roles', 'access', 'connection'],
+  tagTypes: ['roles', 'access', 'connection', 'departments'],
   endpoints: (builder) => ({
     getDepartments: builder.query<getDepartmentsRes, string>({
       query: (id) => `api/dao/department/get/${id}`,
+      providesTags: ['departments'],
     }),
     createDepartment: builder.mutation<any, departmentRequest>({
       query: (body) => ({
@@ -36,6 +37,22 @@ export const settingsApi = createApi({
         method: 'POST',
         body,
       }),
+      invalidatesTags: ['departments'],
+    }),
+    createDepartmentBulk: builder.mutation<any, departmentRequestBulk>({
+      query: (body) => ({
+        url: `/api/dao/department/onboarding/createbulk`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['departments'],
+    }),
+    deleteDepartments: builder.mutation<any, string>({
+      query: (id) => ({
+        url: `/api/dao/department/delete/${id}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['departments'],
     }),
     getRoles: builder.query<getRolesResponse, string>({
       query: (id) => `api/dao/role/get/${id}`,
@@ -47,7 +64,11 @@ export const settingsApi = createApi({
       query: (id) => `api/web3/tokengating/get/${id}`,
     }),
     getConnected: builder.query<getConnectionResponse, string>({
-      query: (id) => `/api/plugin/list/${id}`,
+      query: (id) => `/api/plugin/list/dao/${id}`,
+      providesTags: ['connection'],
+    }),
+    getConnectedContributor: builder.query<getConnectionResponse, string>({
+      query: (id) => `/api/plugin/list/member/${id}`,
       providesTags: ['connection'],
     }),
     deleteNotion: builder.mutation<any, string>({
@@ -60,6 +81,13 @@ export const settingsApi = createApi({
     deleteGcal: builder.mutation<any, string>({
       query: (id) => ({
         url: `/api/plugin/gcal/delete/${id}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['connection'],
+    }),
+    deleteGitHub: builder.mutation<any, string>({
+      query: (id) => ({
+        url: `/api/plugin/github/delete/${id}`,
         method: 'DELETE',
       }),
       invalidatesTags: ['connection'],
@@ -106,6 +134,7 @@ export const {
   useUpdateAccessMutation,
   useLazyGetAccessQuery,
   useLazyGetConnectedQuery,
+  useLazyGetConnectedContributorQuery,
   useVerifyTwitterMutation,
   useDeleteNotionMutation,
   useDeleteGcalMutation,
@@ -113,4 +142,7 @@ export const {
   useDeleteTokenMutation,
   useLazyGetDepartmentsQuery,
   useCreateDepartmentMutation,
+  useDeleteDepartmentsMutation,
+  useDeleteGitHubMutation,
+  useCreateDepartmentBulkMutation,
 } = settingsApi;

@@ -33,7 +33,6 @@ const Projects: React.FC<ProjectsProps> = ({ projects, fetch1 }) => {
     projects.filter((val) => val.access !== 'hidden').length / MAX_ELEMENTS_PER_PAGE;
   const [cardLayout, setCardLayout] = useState<LayoutType>(LayoutType.BLOCKS);
   const [maxView, setMaxView] = useState<number>(3);
-
   const handleNavPage = (next: number) => {
     let nextPage = page + next;
     if (nextPage <= 0 || nextPage >= COUNT_SHOW_PAGES) return;
@@ -121,7 +120,9 @@ const Projects: React.FC<ProjectsProps> = ({ projects, fetch1 }) => {
                 variant={variant}
                 project={project}
                 key={id}
+                pinned={project?.pinned}
                 isPin
+                board
               />
             ))}
         </ul>

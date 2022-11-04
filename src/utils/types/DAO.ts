@@ -31,6 +31,7 @@ export interface IWidget {
   order: number;
   popup_id: number;
   dashboard_widget_id?: number;
+  dashboard_id?: number;
 }
 
 export interface IView {

@@ -185,6 +185,12 @@ const reducers = {
   ) => {
     state.eventPopUp = payload.eventPopUp;
   },
+  createEventPopUp: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ createEvent: boolean }>
+  ) => {
+    state.createEvent = payload.createEvent;
+  },
   changeReviewsData: (
     state: CommonSliceState,
     { payload }: PayloadAction<{ reviewsData: WebNotification[] }>
@@ -196,6 +202,36 @@ const reducers = {
     { payload }: PayloadAction<{ paymentsData: WebNotification[] }>
   ) => {
     state.paymentsData = payload.paymentsData;
+  },
+  changeTwitterData: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ twitterData: { connected: boolean; value: string } }>
+  ) => {
+    state.twitterdata = payload.twitterData;
+  },
+  addPinnedProject: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ pinned: string }>
+  ) => {
+    state.pinnedProjects = [...state.pinnedProjects, payload.pinned];
+  },
+  removePinnedProject: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ pinned: string }>
+  ) => {
+    state.pinnedProjects = state.pinnedProjects.filter((id) => id !== payload.pinned);
+  },
+  changeAccessList: (
+    state: CommonSliceState,
+    {
+      payload,
+    }: PayloadAction<{
+      accessList: {
+        [key: string]: AccessEnums.AccessType;
+      };
+    }>
+  ) => {
+    state.accessList = payload.accessList;
   },
 };
 

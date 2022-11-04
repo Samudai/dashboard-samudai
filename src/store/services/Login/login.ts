@@ -39,7 +39,7 @@ export const loginApi = createApi({
     }),
     typeOfMember: builder.mutation<any, typeOfMemberReq>({
       query: (body) => ({
-        url: `/api/onboarding/member/add`,
+        url: `/api/onboarding/add`,
         method: 'POST',
         body,
       }),
@@ -60,14 +60,34 @@ export const loginApi = createApi({
     }),
     snapshotAuth: builder.mutation<any, { daoId: string; snapshot: string }>({
       query: (body) => ({
-        url: `/api/dao/add/snapshot`,
+        url: `/api/dao/add/onboarding/snapshot`,
+        method: 'POST',
+        body,
+      }),
+    }),
+    gnosisAuth: builder.mutation<
+      any,
+      {
+        provider: {
+          dao_id: string;
+          name: string;
+          provider_type: string;
+          address: string;
+          chain_id: number;
+          is_default: boolean;
+          created_by: string;
+        };
+      }
+    >({
+      query: (body) => ({
+        url: `/api/provider/create/`,
         method: 'POST',
         body,
       }),
     }),
     connectAppsSend: builder.mutation<any, AppsSendReq>({
       query: (body) => ({
-        url: `/api/onboarding/member/add`,
+        url: `/api/onboarding/add`,
         method: 'POST',
         body,
       }),
@@ -86,6 +106,13 @@ export const loginApi = createApi({
         body,
       }),
     }),
+    createDepartmentBulk: builder.mutation<any, departmentRequest>({
+      query: (body) => ({
+        url: `/api/dao/department/onboarding/createbulk`,
+        method: 'POST',
+        body,
+      }),
+    }),
     createDepartment: builder.mutation<any, departmentRequest>({
       query: (body) => ({
         url: `/api/dao/department/onboarding/create`,
@@ -96,6 +123,14 @@ export const loginApi = createApi({
     uploadProfilePic: builder.mutation<{ message: string; data: string }, FormData>({
       query: (body) => ({
         url: `/api/member/uploadProfilePicture`,
+        // mode: 'no-cors',
+        method: 'POST',
+        body,
+      }),
+    }),
+    updateProfilePic: builder.mutation<{ message: string; data: string }, FormData>({
+      query: (body) => ({
+        url: `/api/member/update/pfp`,
         // mode: 'no-cors',
         method: 'POST',
         body,
@@ -121,7 +156,7 @@ export const loginApi = createApi({
       }),
     }),
     getLatestDaoForMember: builder.query<getLatestDaoForMemberResponse, string>({
-      query: (memberId) => `/api/dao/getlastestdao/${memberId}`,
+      query: (guildId) => `/api/dao/getbyguildid/${guildId}`,
     }),
     checkUserName: builder.query<
       {
@@ -153,4 +188,6 @@ export const {
   useCreateDepartmentMutation,
   useTypeOfMemberMutation,
   useConnectAppsSendMutation,
+  useUpdateProfilePicMutation,
+  useGnosisAuthMutation,
 } = loginApi;

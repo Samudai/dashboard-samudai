@@ -1,13 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { NavLink, useNavigate, useParams } from 'react-router-dom';
-import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
+import { IMember, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import { ProjectEnums } from '@samudai_xyz/gateway-consumer-types/';
 import clsx from 'clsx';
 import { members } from 'root/members';
 import {
+  changeActiveDao,
+  changeDaoId,
   changeProjectid,
   changeShowSettings,
   selectActiveDao,
+  selectProjectid,
   selectShowSettings,
 } from 'store/features/common/slice';
 import { selectPopups, taskAddToggle } from 'store/features/popup/slice';
@@ -38,6 +41,13 @@ import styles from 'styles/pages/projects-board.module.scss';
 import ScrollContainer from 'react-indiana-drag-scroll';
 import { useHorizontalScroll } from 'hooks/useHorizontalScroll';
 
+export interface IMember {
+  member_id: string;
+  username: string;
+  profile_picture: string | null;
+  name?: string;
+}
+
 const ProjectsBoard = () => {
   const { targetRef } = useHorizontalScroll<HTMLDivElement>({
     ignoreElements: '[data-role="board-card"]'
@@ -48,6 +58,8 @@ const ProjectsBoard = () => {
   const membersPopup = usePopup();
   const settingsPopup = usePopup();
   const attachmentsPopup = usePopup();
+  const activeDAO = useTypedSelector(selectActiveDao);
+  const projectId = useTypedSelector(selectProjectid);
   const [newTask, setNewTask] = useState(false);
   const [project, setProject] = useState<ProjectResponse | null>(null);
   const {
@@ -55,42 +67,66 @@ const ProjectsBoard = () => {
     isSuccess: projectSuccess,
     isFetching: loader1,
     isLoading,
-  } = useGetProjectByIdQuery(id!);
+  } = useGetProjectByIdQuery(id!, { skip: !activeDAO || !projectId });
   const {
     data: taskData,
     isSuccess: taskSuccess,
     isError: taskError,
     isFetching: loader2,
-  } = useGetTasksByProjectIdQuery(id!);
+  } = useGetTasksByProjectIdQuery(id!, {
+    skip:
+      project?.project_type === ProjectEnums.ProjectType.INVESTMENT ||
+      !activeDAO ||
+      !projectId,
+  });
   const {
     data: taskForFormData,
     isSuccess: taskForFormSuccess,
     isError: taskForFormError,
     isFetching: loader3,
-  } = useGetTaskForFormQuery(id!);
-  const activeDAO = useTypedSelector(selectActiveDao);
+  } = useGetTaskForFormQuery(id!, {
+    skip:
+      !activeDAO ||
+      !projectId ||
+      project?.project_type !== ProjectEnums.ProjectType.INVESTMENT,
+  });
   const showSettings = useTypedSelector(selectShowSettings);
   const { taskAdd } = useTypedSelector(selectPopups);
   const dispatch = useTypedDispatch();
 
+  const [users, setUsers] = useState<IMember[]>([]);
+
   useEffect(() => {
-    if (!!activeDAO && projectSuccess && (taskSuccess || taskForFormSuccess)) {
+    dispatch(changeProjectid({ projectid: id! }));
+    dispatch(changeActiveDao({ activeDao: daoid! }));
+    if (
+      !!activeDAO &&
+      projectSuccess &&
+      project?.project_type !== ProjectEnums.ProjectType.INVESTMENT
+    ) {
       console.log(projectData, taskData);
       dispatch(changeProjectid({ projectid: projectData.data?.project?.project_id! }));
       const val = { ...projectData?.data?.project };
-      val.tasks =
-        projectData.data.project.project_type !== ProjectEnums.ProjectType.INVESTMENT
-          ? taskData?.data || []
-          : taskForFormData?.data || [];
+      val.tasks = taskData?.data || [];
+
+      setProject(val);
+      setUsers(taskData?.contributors || []);
+      if (showSettings) {
+        settingsPopup.open();
+      }
+      dispatch(changeShowSettings({ showSettings: false }));
+    } else if (!!activeDAO && projectSuccess) {
+      dispatch(changeProjectid({ projectid: projectData.data?.project?.project_id! }));
+      const val = { ...projectData?.data?.project };
+      val.tasks = taskForFormData?.data || [];
       setProject(val);
       if (showSettings) {
         settingsPopup.open();
       }
       dispatch(changeShowSettings({ showSettings: false }));
     }
-
     console.log('Dao Changed to', daoid);
-  }, [daoid, projectData, taskData, showSettings, activeDAO]);
+  }, [daoid, projectData, taskData, showSettings, activeDAO, id]);
 
   return isLoading && loader1 ? (
     <Loader />
@@ -114,7 +150,7 @@ const ProjectsBoard = () => {
                 <p className={styles.panelTitle}>Team Members</p>
                 {/* <ProjectMembers members={members} /> */}
                 <Members
-                  users={members.map((u) => ({
+                  users={users.map((u) => ({
                     member_id: u.member_id,
                     username: u.username,
                     profile_picture: u.profile_picture || '',
@@ -122,12 +158,12 @@ const ProjectsBoard = () => {
                   className={styles.panelMembers}
                   hideMore
                 />
-                <button className={styles.panelAddMember} onClick={membersPopup.open}>
+                {/* <button className={styles.panelAddMember} onClick={membersPopup.open}>
                   <PlusIcon />
-                </button>
-                <button className={styles.panelBtn} onClick={attachmentsPopup.open}>
+                </button> */}
+                {/* <button className={styles.panelBtn} onClick={attachmentsPopup.open}>
                   <AttachmentIcon />
-                </button>
+                </button> */}
                 <button className={styles.panelBtn} onClick={settingsPopup.open}>
                   <SettingsIcon />
                 </button>
@@ -180,7 +216,11 @@ const ProjectsBoard = () => {
             <TaskAdd close={handleTaskAddClose}/>
           </PopupBox> */}
           <PopupBox active={settingsPopup.active} onClose={settingsPopup.close}>
-            <ProjectSettings onClose={settingsPopup.close} project={project!} />
+            <ProjectSettings
+              onClose={settingsPopup.close}
+              project={project!}
+              members={users}
+            />
           </PopupBox>
           <PopupBox active={attachmentsPopup.active} onClose={attachmentsPopup.close}>
             <ProjectAttachments onClose={attachmentsPopup.close} />

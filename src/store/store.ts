@@ -1,3 +1,4 @@
+import onboardingReducer from './features/Onboarding/slice';
 import appReducer from './features/app/slice';
 import commonReducer from './features/common/slice';
 import daoReducer from './features/dao/slice';
@@ -20,6 +21,7 @@ import { discoveryApi } from 'store/services/Discovery/Discovery';
 import { discussionApi } from 'store/services/Discussion/discussion';
 import { loginApi } from 'store/services/Login/login';
 import { notificationsApi } from 'store/services/Notifications/Notifications';
+import { searchApi } from 'store/services/Search/Search';
 import { settingsApi } from 'store/services/Settings/settings';
 import { projectApi } from 'store/services/projects/totalProjects';
 
@@ -34,6 +36,7 @@ const store = configureStore({
     projectsSlice: projectSlice,
     dao: daoReducer,
     commonReducer: commonReducer,
+    onboardingReducer: onboardingReducer,
     payments: paymentsSlice,
     notifications: notificationReducer,
     [projectApi.reducerPath]: projectApi.reducer,
@@ -49,6 +52,7 @@ const store = configureStore({
     [tasksApi.reducerPath]: tasksApi.reducer,
     [notificationsApi.reducerPath]: notificationsApi.reducer,
     [discoveryApi.reducerPath]: discoveryApi.reducer,
+    [searchApi.reducerPath]: searchApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
@@ -68,6 +72,7 @@ const store = configureStore({
       tasksApi.middleware,
       notificationsApi.middleware,
       discoveryApi.middleware,
+      searchApi.middleware,
     ]),
   devTools: process.env.NODE_ENV !== 'production',
 });

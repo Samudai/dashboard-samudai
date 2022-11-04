@@ -1,26 +1,27 @@
-export const getSettingsRoutes = (daoid?: string): SettingsRoute[] => ([
+export const getSettingsRoutes = (daoid?: string): SettingsRoute[] => [
   {
-    name: 'Dao',
+    name: 'DAO',
     baseUrl: '/' + daoid + '/settings/dao',
     initial: '/access-managment',
     paths: {
-      Profile: '/',
+      // Profile: '/',
       'Access Managment': '/access-managment',
       'Token Gating': '/token-gating',
-      Payments: () => '/payments',
+      // Payments: () => '/payments',
       Integrations: '/integrations',
       Departments: '/departments',
     },
-  }, {
+  },
+  {
     name: 'Contributor',
     baseUrl: '/' + daoid + '/settings/contributor',
     initial: '',
     paths: {
       Profile: '',
-      'Connected Apps': '/apps'
-    }
-  }
-]);
+      'Connected Apps': '/apps',
+    },
+  },
+];
 
 export type PathType = string | (() => string);
 
@@ -29,4 +30,4 @@ export type SettingsRoute = {
   baseUrl: string;
   initial: string;
   paths: Record<string, string | PathType>;
-}
+};

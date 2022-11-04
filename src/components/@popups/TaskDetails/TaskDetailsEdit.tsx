@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import Linkify from 'react-linkify';
 import { useParams } from 'react-router-dom';
 import Popup from '../components/Popup/Popup';
+import PopupBox from '../components/PopupBox/PopupBox';
+import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
 import TaskAttachments from './elements/TaskAttachments';
 import TaskComments from './elements/TaskComments';
@@ -21,8 +23,10 @@ import { useTaskUpdateMutation } from 'store/services/projects/totalProjects';
 import store from 'store/store';
 import useInput from 'hooks/useInput';
 import usePopup from 'hooks/usePopup';
+import DeletePopUp from 'components/UserProfile/DeleteTaskPopUp';
 import Button from 'ui/@buttons/Button/Button';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
+import Input from 'ui/@form/Input/Input';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import Members from 'ui/Members/Members';
 import AttachmentIcon from 'ui/SVG/AttachmentIcon';
@@ -37,8 +41,6 @@ import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import managerStyles from './styles/TaskDetails.module.scss';
 import styles from './styles/TaskDetailsEdit.module.scss';
-import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
-import Input from 'ui/@form/Input/Input';
 
 interface IMember {
   member_id: string;
@@ -65,6 +67,7 @@ const TaskDetailsEdit: React.FC<TaskDetailsProps> = ({
   const [description, setDescription] = useInput<HTMLTextAreaElement>(
     task?.description || ''
   );
+  const deletePopUp = usePopup();
   const { daoid } = useParams();
   const [title, setTitle] = useInput<HTMLInputElement>(task?.title || '');
   const [profile, setProfile] = useState<IMember | null>(null);
@@ -141,19 +144,33 @@ const TaskDetailsEdit: React.FC<TaskDetailsProps> = ({
           onChange={setDescription}
           className={styles.textArea}
         />
-        <div className={clsx(managerStyles.manager, styles.manager)}>
-          <UserInfo className={managerStyles.managerInfo} data={project.poc_member} />
+        {/* <div className={clsx(managerStyles.manager, styles.manager)}>
+          {project?.poc_member && (
+            <UserInfo className={managerStyles.managerInfo} data={project.poc_member} />
+          )}
           <button className={managerStyles.managerBtn}>
             <img src="/img/icons/user-edit.svg" alt="user-edit" />
             <span>Point of contact</span>
           </button>
-        </div>
+        </div> */}
         <div className={styles.controls}>
           <Button color="transparent" className={styles.controlsBtn} onClick={onClose}>
             Cancel
           </Button>
           <Button color="orange" className={styles.controlsBtn} onClick={handleSave}>
             Save
+          </Button>
+        </div>
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'flex-end',
+            alignItems: 'center',
+            marginTop: '30px',
+          }}
+        >
+          <Button color="orange" onClick={deletePopUp.open}>
+            Delete Task
           </Button>
         </div>
       </Popup>
@@ -171,6 +188,13 @@ const TaskDetailsEdit: React.FC<TaskDetailsProps> = ({
       >
         <UserProfileDetails profile={profile} />
       </TaskContainer>
+      <PopupBox active={deletePopUp.active} onClose={deletePopUp.close}>
+        <DeletePopUp
+          onClose={deletePopUp.close}
+          id={task?.task_id}
+          pid={project?.project_id}
+        />
+      </PopupBox>
     </React.Fragment>
   );
 };

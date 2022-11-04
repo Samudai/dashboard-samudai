@@ -11,6 +11,7 @@ import {
 import { selectActiveDao } from 'store/features/common/slice';
 import { roles } from 'store/services/Settings/model';
 import { useLazyGetRolesQuery } from 'store/services/Settings/settings';
+import { IMember } from 'store/services/projects/model';
 import { useLazyGetProjectAccessQuery } from 'store/services/projects/totalProjects';
 import { useUpdateProjectAccessMutation } from 'store/services/projects/totalProjects';
 import store from 'store/store';
@@ -33,13 +34,14 @@ interface ManagmentProps {
 }
 
 enum Visibility {
-  PUBLIC = 'Public',
-  PRIVATE = 'Private',
+  PUBLIC = 'public',
+  PRIVATE = 'private',
 }
 
 const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
-  const [visibility, setVisibility] = useState(Visibility.PUBLIC);
+  const [visibility, setVisibility] = useState(project?.visibility);
   const [roles, setRoles] = useState<roles[]>([]);
+  const [members, setMembers] = useState<IMember[]>([]);
   const { daoid } = useParams();
   const activeDao = useTypedSelector(selectActiveDao);
   const [load, setLoad] = useState(false);
@@ -85,19 +87,19 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
       projectAccess: [
         {
           access: AccessEnums.AccessType.MANAGE_PROJECT,
-          members: formData.project.members,
+          members: formData.project.members.map((member) => member.member_id),
           roles: formData.project.roles,
           project_id: project.project_id!,
         },
         {
           access: AccessEnums.AccessType.CREATE_TASK,
-          members: formData.task.members,
+          members: formData.task.members.map((member) => member.member_id),
           roles: formData.task.roles,
           project_id: project.project_id!,
         },
         {
           access: AccessEnums.AccessType.VIEW,
-          members: formData.view.members,
+          members: formData.view.members.map((member) => member.member_id),
           roles: formData.view.roles,
           project_id: project.project_id!,
         },
@@ -229,7 +231,12 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
           id="project"
           formData={formData}
         />
-        <SelectMembers />
+        <SelectMembers
+          roles={roles}
+          setFormData={setFormData}
+          id="project"
+          formData={formData}
+        />
       </AccessManagmentItem>
       <AccessManagmentItem title="Create Task">
         <SelectRole
@@ -238,7 +245,12 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
           id="task"
           formData={formData}
         />
-        <SelectMembers />
+        <SelectMembers
+          roles={roles}
+          setFormData={setFormData}
+          id="task"
+          formData={formData}
+        />
       </AccessManagmentItem>
       <AccessManagmentItem title="View Task">
         <SelectRole
@@ -247,7 +259,12 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
           id="view"
           formData={formData}
         />
-        <SelectMembers />
+        <SelectMembers
+          roles={roles}
+          setFormData={setFormData}
+          id="view"
+          formData={formData}
+        />
       </AccessManagmentItem>
       <AccessManagmentItem title="Visibility">
         <ul className={styles.visibility}>

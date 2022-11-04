@@ -1,4 +1,5 @@
 import React from 'react';
+
 // import styles from './EditProfile.module.scss';
 
 interface EditProfileProps {
@@ -6,10 +7,8 @@ interface EditProfileProps {
 }
 
 const EditProfile: React.FC<EditProfileProps> = (props) => {
-  return (
-    <div>EditProfile Component</div>
-  );
-}
+  return <div>EditProfile Component</div>;
+};
 
 export default EditProfile;
 

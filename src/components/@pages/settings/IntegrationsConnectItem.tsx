@@ -1,11 +1,19 @@
 import React, { useEffect, useState } from 'react';
-import { useDeleteNotionMutation } from 'store/services/Settings/settings';
+import { useNavigate } from 'react-router-dom';
+import { selectActiveDao } from 'store/features/common/slice';
+import {
+  useDeleteGitHubMutation,
+  useDeleteNotionMutation,
+} from 'store/services/Settings/settings';
 import usePopup from 'hooks/usePopup';
+import { useTypedSelector } from 'hooks/useStore';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import ConnectIcon from 'ui/SVG/ConnectIcon';
 import DisconnectIcon from 'ui/SVG/DisconnectIcon';
-import { notionAuth } from 'utils/urls';
+import { cutText } from 'utils/format';
+import { gitHubContributor, notionAuth } from 'utils/urls';
+import { getMemberId } from 'utils/utils';
 import styles from './styles/IntegrationsConnectItem.module.scss';
 
 interface IntegrationsConnectItemProps {
@@ -21,31 +29,58 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
   name,
   contentModal,
   isConnected,
-  value,
+  value: value1,
 }) => {
   const [deleteNotion] = useDeleteNotionMutation();
+  const [deleteGitHub] = useDeleteGitHubMutation();
   const { active, open, close: handleClose } = usePopup();
   const [isConnectedState, setIsConnectedState] = useState(false);
-  const localData = localStorage.getItem('signUp');
-  const localDataParse = JSON.parse(localData!);
-  const memberId = localDataParse?.member_id;
+  const [value, setValue] = useState<string>('');
+  const navigate = useNavigate();
+  const activeDao = useTypedSelector(selectActiveDao);
   require('dotenv').config();
 
   useEffect(() => {
     setIsConnectedState(isConnected || false);
-  }, [isConnected]);
+    setValue(value1);
+  }, [isConnected, value1]);
 
-  const handleConnect = () => {
+  useEffect(() => {
+    function checkUserData() {
+      if (localStorage.getItem('git-user') === 'true') {
+        setIsConnectedState(true);
+      } else if (localStorage.getItem('git-user') === 'false') {
+        setIsConnectedState(false);
+      }
+    }
+    window.addEventListener('storage', checkUserData);
+    return () => {
+      window.removeEventListener('storage', checkUserData);
+    };
+  }, []);
+
+  const handleConnect = async () => {
     if (!isConnected) {
-      if (name === 'Notion') {
-        const host = encodeURIComponent(window.location.origin + '/notion');
-        window.open(notionAuth(host));
+      if (name === 'Notion' || name === 'Github' || name === 'Gnosis') {
+        if (name === 'Notion') {
+          const host = encodeURIComponent(window.location.origin + '/notion');
+          window.open(notionAuth(host));
+        } else if (name === 'Github') {
+          const host = encodeURIComponent(window.location.origin + '/githubuser');
+          window.open(gitHubContributor(host));
+        } else if (name === 'Gnosis') {
+          navigate(`/${activeDao}/payments`);
+        }
       } else {
         open();
       }
     } else {
       if (name === 'Notion') {
-        deleteNotion(memberId);
+        await deleteNotion(getMemberId()).unwrap();
+        setIsConnectedState(false);
+      } else if (name === 'Github') {
+        await deleteGitHub(getMemberId()).unwrap();
+        localStorage.removeItem('git user');
         setIsConnectedState(false);
       }
     }
@@ -62,7 +97,7 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
         </div>
         <p className={styles.name}>{name}</p>
         <div className={styles.right}>
-          {isConnectedState && <p className={styles.username}>{value}</p>}
+          {!!value && <p className={styles.username}>{cutText(value, 30)}</p>}
           <button className={styles.connectBtn} onClick={handleConnect}>
             {isConnectedState ? <DisconnectIcon /> : <ConnectIcon />}
             <span>{isConnectedState ? 'Disconnect' : 'Connect'}</span>
@@ -74,7 +109,6 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
           {React.isValidElement(contentModal) &&
             React.cloneElement(contentModal as React.ReactElement<any>, {
               onCloseModal: handleClose,
-              handleConnect: handleVerify,
               setConnected: setIsConnectedState,
             })}
         </Popup>

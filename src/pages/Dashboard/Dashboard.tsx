@@ -39,6 +39,7 @@ import './Dashboard.scss';
 const Dao = () => {
   const activeDao = useTypedSelector(selectActiveDao);
   const [getDashboard, { isFetching }] = useLazyGetDashboardIdQuery();
+  const [dashboardId, setDashboardId] = useState<string>('');
   const activeDaoName = useTypedSelector(selectActiveDaoName);
   const [updateDashboard] = useUpdateDashboardMutation();
   const token_gating = useTypedSelector(selectTokenGating);
@@ -48,16 +49,17 @@ const Dao = () => {
   const [fetchDashboard, setFetchDashboard] = useState<boolean>(false);
   const navigate = useNavigate();
   const { daoid } = useParams();
-
+  const [tokenGating, setTokenGating] = useState<boolean>(false);
   useEffect(() => {
     daoid &&
       getDashboard(daoid)
         .unwrap()
         .then((res) => {
+          setDashboardId(res?.data?.dashboards[0]?.dashboard_id || '1');
           dispatch(
             updateLayoutView({
               viewId: 1,
-              widgets: widgets || res.data?.dashboards?.[0]?.widgets || widgets,
+              widgets: res.data?.dashboards?.[0]?.widgets || widgets,
             })
           );
           setFetchDashboard(true);
@@ -77,7 +79,7 @@ const Dao = () => {
 
   useEffect(() => {
     fetchDashboard &&
-      updateDashboard({ widgets: widgets })
+      updateDashboard({ widgets: widgets, dashboardId: dashboardId })
         .unwrap()
         .then((res) => {
           console.log(res);
@@ -86,6 +88,10 @@ const Dao = () => {
           console.log(err);
         });
   }, [widgets]);
+
+  useEffect(() => {
+    setTokenGating(token_gating);
+  }, [token_gating]);
 
   const [isDraggable, setDraggable] = useState<boolean>(false);
   const dispatch = useTypedDispatch();
@@ -107,6 +113,7 @@ const Dao = () => {
       if (!!res) {
         dispatch(changeTokenGating({ token_gating: true }));
         dispatch(changeTokenVal({ token_val: 'true' }));
+        setTokenGating(true);
       } else {
         toast('Failure', 3000, 'No Access', '')();
       }
@@ -151,12 +158,15 @@ const Dao = () => {
                 icon={<ProjectsNoteIcon />}
                 link={'/' + daoid + routes.projectsTotal}
               />
+
               <DaoTabButton
                 className="page-dao__tabs-btn page-dao__tabs-btn_contributors"
                 title="Jobs"
                 icon={<SidebarIcons.JobsBoard />}
-                link={'/' + daoid + routes.jobs}
+
+                // link={'/' + daoid + routes.jobs}
               />
+
               <DaoTabButton
                 className="page-dao__tabs-btn page-dao__tabs-btn_find"
                 title="Team"

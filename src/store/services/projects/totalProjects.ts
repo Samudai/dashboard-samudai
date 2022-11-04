@@ -8,6 +8,7 @@ import {
   createTaskRequest,
   createTaskResponse,
   getAccessResponse,
+  getCurrencyResp,
   getDepartmentByDaoIdResponse,
   getNotionDatabaseResponse,
   getProjectByIdResponse,
@@ -20,6 +21,8 @@ import {
   taskUpdateReq,
   updateColumnHeadsRequest,
   updateColumnsRequest,
+  updateInvestmentColumnsRequest,
+  updateInvestmentPositionRequest,
   updatePinnedRequest,
   updatePositionRequest,
   updateProjectAccessRequest,
@@ -47,6 +50,9 @@ export const projectApi = createApi({
   endpoints: (builder) => ({
     getProjectAccess: builder.query<getAccessResponse, string>({
       query: (id) => `/api/projectaccess/get/${id}`,
+    }),
+    getCurrencyForAddress: builder.query<getCurrencyResp, string>({
+      query: (id) => `/api/web3/token/get/${id}`,
     }),
     getProjectById: builder.query<getProjectByIdResponse, string>({
       query: (id) => `/api/project/${id}`,
@@ -88,6 +94,13 @@ export const projectApi = createApi({
         body,
       }),
       invalidatesTags: ['Task'],
+    }),
+    deleteProject: builder.mutation<any, string>({
+      query: (id) => ({
+        url: `/api/project/delete/${id}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['Project'],
     }),
     bulkTaskPositionUpdate: builder.mutation<any, bulkTaskPositionUpdateRequest>({
       query: (body) => ({
@@ -132,7 +145,15 @@ export const projectApi = createApi({
     }),
     updateColumns: builder.mutation<any, updateColumnsRequest>({
       query: (body) => ({
-        url: `/api/update/column`,
+        url: `/api/task/update/column`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Task'],
+    }),
+    updateInvestmentColumns: builder.mutation<any, updateInvestmentColumnsRequest>({
+      query: (body) => ({
+        url: `/api/taskformresponse/update/column`,
         method: 'POST',
         body,
       }),
@@ -157,6 +178,14 @@ export const projectApi = createApi({
     updateRow: builder.mutation<any, updatePositionRequest>({
       query: (body) => ({
         url: `/api/task/update/position`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Task'],
+    }),
+    updateInvestmentRow: builder.mutation<any, updateInvestmentPositionRequest>({
+      query: (body) => ({
+        url: `/api/taskformresponse/update/position`,
         method: 'POST',
         body,
       }),
@@ -221,8 +250,10 @@ export const {
   useGetProjectByLinkIdQuery,
   useAddColumnMutation,
   useUpdateColumnsMutation,
+  useUpdateInvestmentColumnsMutation,
   useUpdateColumnHeadsMutation,
   useUpdateRowMutation,
+  useUpdateInvestmentRowMutation,
   useLazyGetPersonalTasksQuery,
   useGetPersonalTasksQuery,
   useGetAssignedTaskQuery,
@@ -235,4 +266,6 @@ export const {
   useTaskUpdateMutation,
   useBulkTaskPositionUpdateMutation,
   useUpdatePinnedMutation,
+  useDeleteProjectMutation,
+  useLazyGetCurrencyForAddressQuery,
 } = projectApi;

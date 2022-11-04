@@ -1,16 +1,21 @@
 import { useEffect, useState } from 'react';
+import React from 'react';
 import { useParams } from 'react-router-dom';
 import SettingsLayout from 'root/layouts/settings/settings.layout';
-import { selectActiveDao, selectGcal, selectNotion } from 'store/features/common/slice';
+import {
+  selectActiveDao,
+  selectGcal,
+  selectNotion,
+  selectTwitterData,
+} from 'store/features/common/slice';
 import { useLazyGetConnectedQuery } from 'store/services/Settings/settings';
 import { useTypedSelector } from 'hooks/useStore';
 import GcalIntegration from 'components/@pages/settings/GcalIntegration';
 import IntegrationsConnectItem from 'components/@pages/settings/IntegrationsConnectItem';
 import ConnectSnapshot from 'components/@pages/settings/connects/ConnectSnapshot';
 import ConnectTwitter from 'components/@pages/settings/connects/ConnectTwitter';
-import styles from 'styles/pages/integrations.module.scss';
 import Loader from 'components/Loader/Loader';
-import React from 'react';
+import styles from 'styles/pages/integrations.module.scss';
 
 interface IntegrationsProps {}
 
@@ -28,10 +33,6 @@ interface connectedList {
     value: string;
   };
   gcal: {
-    connected: boolean;
-    value: string;
-  };
-  notion: {
     connected: boolean;
     value: string;
   };
@@ -59,10 +60,6 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
       connected: false,
       value: '',
     },
-    notion: {
-      connected: false,
-      value: '',
-    },
     gnosis: {
       connected: false,
       value: '',
@@ -74,6 +71,7 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
   const [notionConnected, setNotionConnected] = useState(false);
   const [getConnections, { isLoading }] = useLazyGetConnectedQuery();
   const gcalConnected = useTypedSelector(selectGcal);
+  const twitterData = useTypedSelector(selectTwitterData);
 
   useEffect(() => {
     getConnections(daoid!)
@@ -126,15 +124,6 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
                 },
               }));
               break;
-            case 'notion':
-              setList((prev) => ({
-                ...prev,
-                notion: {
-                  connected: item.connected,
-                  value: item.connected ? item.value! : '',
-                },
-              }));
-              break;
           }
         });
         console.log(list);
@@ -142,7 +131,7 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
       .catch(() => {
         console.log('error');
       });
-  }, [daoid]);
+  }, [daoid, activeDao]);
 
   useEffect(() => {
     function checkUserData() {
@@ -160,53 +149,44 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
 
   return (
     <React.Fragment>
-      {
-        isLoading ? (
-          <Loader />
-        )
-          : (
-            <ul className={styles.list}>
-              <IntegrationsConnectItem
-                name="Discord"
-                icon="/img/socials/discord.svg"
-                isConnected
-                value={list.discord.value}
-              />
-              <IntegrationsConnectItem
-                name="Gnosis"
-                icon="/img/providers/gnosis.svg"
-                isConnected={list.gnosis.connected}
-                value={list.discord.value}
-              />
-              <IntegrationsConnectItem
-                name="Snapshot"
-                icon={require('components/@signup/icons/Snapshot.jpeg')}
-                contentModal={<ConnectSnapshot />}
-                isConnected={list.snapshot.connected}
-                value={list.snapshot.value}
-              />
-              <GcalIntegration
-                name="Google Calendar"
-                icon="/img/socials/google-calendar.svg"
-                isConnected={list.gcal.connected || gcalConnected}
-                value={list.gcal.value}
-              />
-              <IntegrationsConnectItem
-                name="Notion"
-                icon="/img/socials/notion.svg"
-                isConnected={list.notion.connected || notionConnected}
-                value={list.notion.value}
-              />
-              <IntegrationsConnectItem
-                name="Twitter"
-                icon="/img/socials/twitter.svg"
-                contentModal={<ConnectTwitter />}
-                isConnected={list.twitter.connected}
-                value={list.twitter.value}
-              />
-            </ul>
-          )
-      }
+      {isLoading ? (
+        <Loader />
+      ) : (
+        <ul className={styles.list}>
+          <IntegrationsConnectItem
+            name="Discord"
+            icon="/img/socials/discord.svg"
+            isConnected
+            value={list.discord.value}
+          />
+          <IntegrationsConnectItem
+            name="Gnosis"
+            icon="/img/providers/gnosis.svg"
+            isConnected={list.gnosis.connected}
+            value={list.gnosis.value}
+          />
+          <IntegrationsConnectItem
+            name="Snapshot"
+            icon={require('components/@signup/icons/Snapshot.jpeg')}
+            contentModal={<ConnectSnapshot />}
+            isConnected={list.snapshot.connected}
+            value={list.snapshot.value}
+          />
+          <GcalIntegration
+            name="Google Calendar"
+            icon="/img/socials/google-calendar.svg"
+            isConnected={list.gcal.connected || gcalConnected}
+            value={list.gcal.value}
+          />
+          <IntegrationsConnectItem
+            name="Twitter"
+            icon="/img/socials/twitter.svg"
+            contentModal={<ConnectTwitter />}
+            isConnected={list.twitter.connected || twitterData.connected}
+            value={list.twitter.value || twitterData.value}
+          />
+        </ul>
+      )}
     </React.Fragment>
   );
 };

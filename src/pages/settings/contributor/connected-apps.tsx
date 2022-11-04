@@ -1,8 +1,10 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useLazyGetConnectedContributorQuery } from 'store/services/Settings/settings';
 import GcalIntegration from 'components/@pages/settings/GcalIntegration';
-import IntegrationsConnectItem from 'components/@pages/settings/IntegrationsConnectItem';
-import styles from 'styles/pages/settings-connected-apps.module.scss';
 import IntegrationsCeramic from 'components/@pages/settings/IntegrationsCeramic';
+import IntegrationsConnectItem from 'components/@pages/settings/IntegrationsConnectItem';
+import { getMemberId } from 'utils/utils';
+import styles from 'styles/pages/settings-connected-apps.module.scss';
 
 interface ConnectedAppsProps {}
 
@@ -27,7 +29,8 @@ interface connectedList {
 
 const ConnectedApps: React.FC<ConnectedAppsProps> = (props) => {
   const [ceramic, setCeramic] = useState('');
-
+  const [getConnectedApps] = useLazyGetConnectedContributorQuery();
+  const [notionConnected, setNotionConnected] = useState(false);
   const [list, setList] = useState<connectedList>({
     discord: {
       connected: false,
@@ -47,6 +50,70 @@ const ConnectedApps: React.FC<ConnectedAppsProps> = (props) => {
     },
   });
 
+  useEffect(() => {
+    getConnectedApps(getMemberId())
+      .unwrap()
+      .then((res) => {
+        res?.data?.forEach((item) => {
+          switch (item.pluginType) {
+            case 'discord':
+              setList((prev) => ({
+                ...prev,
+                discord: {
+                  connected: item.connected,
+                  value: item.connected ? item.value! : '',
+                },
+              }));
+              break;
+            case 'gcal':
+              setList((prev) => ({
+                ...prev,
+                gcal: {
+                  connected: item.connected,
+                  value: item.connected ? item.value! : '',
+                },
+              }));
+              break;
+            case 'notion':
+              setList((prev) => ({
+                ...prev,
+                notion: {
+                  connected: item.connected,
+                  value: item.connected ? item.value! : '',
+                },
+              }));
+              break;
+            case 'github':
+              setList((prev) => ({
+                ...prev,
+                github: {
+                  connected: item.connected,
+                  value: item.connected ? item.value! : '',
+                },
+              }));
+              break;
+          }
+        });
+      })
+      .catch(() => {
+        console.log('error');
+      });
+  }, []);
+
+  useEffect(() => {
+    function checkUserData() {
+      const connectedApp = 'notion';
+      const localData = localStorage.getItem(connectedApp);
+      if (!!localData) {
+        setNotionConnected(localData === 'true');
+      }
+    }
+    window.addEventListener('storage', checkUserData);
+    return () => {
+      window.removeEventListener('storage', checkUserData);
+    };
+  }, []);
+
   return (
     <div className={styles.root}>
       <ul className={styles.links}>
@@ -59,28 +126,29 @@ const ConnectedApps: React.FC<ConnectedAppsProps> = (props) => {
         <GcalIntegration
           name="Google Calendar"
           icon="/img/socials/google-calendar.svg"
-          isConnected={list.gcal.connected || false}
+          isConnected={list.gcal.connected}
           value={list.gcal.value}
+          contributor
         />
         <IntegrationsConnectItem
           name="Github"
           icon="/img/socials/github-2.svg"
-          isConnected={false}
-          value={list.notion.value}
+          isConnected={list.github.connected}
+          value={list.github.value}
         />
         <IntegrationsConnectItem
           name="Notion"
           icon="/img/socials/notion.svg"
-          isConnected={list.notion.connected || false}
+          isConnected={list.notion.connected || notionConnected}
           value={list.notion.value}
         />
-        <IntegrationsCeramic 
+        {/* <IntegrationsCeramic
           name="Ceramic"
           icon="/img/socials/ceramic.png"
           isConnected={false}
           value={ceramic}
           onChange={setCeramic}
-        />
+        /> */}
       </ul>
     </div>
   );

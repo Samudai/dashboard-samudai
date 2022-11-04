@@ -32,11 +32,11 @@ export const tasksApi = createApi({
 
     getTaskDetails: builder.query<getTaskByTaskIdResponse, string>({
       query: (id) => `/api/task/${id}`,
-      providesTags: ['Task'],
+      // providesTags: ['Task'],
     }),
     getTaskForForm: builder.query<getTasksByProjectIdResponse, string>({
       query: (id) => `/api/taskformresponse/get/project/${id}`,
-      providesTags: ['Task'],
+      // providesTags: ['Task'],
     }),
     createSubTask: builder.mutation<any, createSubTaskReq>({
       query: (body) => ({
@@ -69,6 +69,13 @@ export const tasksApi = createApi({
       }),
       invalidatesTags: ['Task', 'Subtask'],
     }),
+    deleteTask: builder.mutation<any, string>({
+      query: (id) => ({
+        url: `/api/task/delete/${id}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['Task', 'Subtask'],
+    }),
   }),
 });
 
@@ -80,4 +87,5 @@ export const {
   useDeleteSubTaskMutation,
   useAssignTaskMutation,
   useGetTaskForFormQuery,
+  useDeleteTaskMutation,
 } = tasksApi;

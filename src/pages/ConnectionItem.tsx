@@ -1,7 +1,14 @@
-import { Key } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Key, useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { MembersEnums } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
-import { useUpdateConnectionMutation } from 'store/services/userProfile/userProfile';
+import { setMemberData } from 'store/features/common/slice';
+import {
+  useGetMemberByIdMutation,
+  useLazyGetConnectionsByMemberIdQuery,
+  useUpdateConnectionMutation,
+} from 'store/services/userProfile/userProfile';
+import { useTypedDispatch } from 'hooks/useStore';
 import styles from 'components/@pages/discovery/styles/DiscoveryCard.module.scss';
 import Button from 'ui/@buttons/Button/Button';
 import Select from 'ui/@form/Select/Select';
@@ -11,29 +18,72 @@ import UserInfo from 'ui/UserInfo/ConnectionUserInfo';
 import UserSkill from 'ui/UserSkill/UserSkill';
 import { toast } from 'utils/toast';
 import { IConnection } from 'utils/types/Connections';
+import { getMemberId } from 'utils/utils';
 import styles1 from 'styles/pages/connections.module.scss';
 
 interface DiscoverySelectProps {
   data: any;
   handleChange?: (item: any) => void;
   connected?: boolean;
+  fetchRequests?: (payload: void) => Promise<any>;
+  fetchConnections?: (payload: void) => Promise<any>;
 }
 
 const ConnectionItem: React.FC<DiscoverySelectProps> = ({
   data,
   handleChange,
   connected,
+  fetchRequests,
+  fetchConnections,
 }) => {
   const navigate = useNavigate();
   const [updateConnection] = useUpdateConnectionMutation();
+  const [fetchUserProfile] = useGetMemberByIdMutation();
+  const [getConnections] = useLazyGetConnectionsByMemberIdQuery();
+  const dispatch = useTypedDispatch();
+  const { memberid } = useParams();
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const fn = async () => {
+      const member = await fetchUserProfile({
+        member: {
+          type: 'member_id',
+          value: getMemberId(),
+        },
+      }).unwrap();
+      const connData = await getConnections(getMemberId()).unwrap();
+      // const connectionsData = [...rData?.data.connections, ...sData?.data.connections];
+      dispatch(
+        setMemberData({ member: member.data!.member, connections: connData.data })
+      );
+    };
+    fn();
+  }, [loading]);
+
   const handleRequest = async (status: boolean) => {
     console.log(data);
-    const res = await updateConnection({
-      id: data.id,
-      sender_id: data.sender_id,
-      receiver_id: data.receiver_id,
-      status: status ? 'accept' : 'reject',
-    }).unwrap();
+    setLoading(true);
+    try {
+      const res = await updateConnection({
+        connection: {
+          id: data.id,
+          sender_id: data.member_id,
+          receiver_id: getMemberId(),
+          status: status
+            ? MembersEnums.InviteStatus.ACCEPTED
+            : MembersEnums.InviteStatus.DECLINED,
+        },
+      }).unwrap();
+      setTimeout(async () => {
+        fetchConnections?.();
+        fetchRequests?.();
+      }, 2000);
+      setLoading(false);
+    } catch (err) {
+      setLoading(false);
+      toast('Failure', 5000, 'Something went wrong', '');
+    }
   };
   const handleMessage = (e: any) => {
     e.stopPropagation();

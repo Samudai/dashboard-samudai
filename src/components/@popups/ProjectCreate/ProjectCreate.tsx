@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { RequestType } from '../../../utils/activity/sendActivityUpdate';
 import ProjectSelect from '../ProjectImport/elements/ProjectSelect';
+import ReposSelect from '../ProjectImport/elements/ReposSelect';
 import Popup from '../components/Popup/Popup';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
@@ -12,8 +13,14 @@ import {
 import dayjs, { Dayjs } from 'dayjs';
 import { selectActiveDao, selectRoles } from 'store/features/common/slice';
 import { addSingleProject } from 'store/features/projects/projectSlice';
+import { useLazySearchMemberByDaoQuery } from 'store/services/Search/Search';
 import { getProjectByMemberIdQRequest } from 'store/services/projects/model';
-import { useLazyGetDepartmentByDaoIdQuery } from 'store/services/projects/totalProjects';
+import {
+  useLazyCheckGithubReposQuery,
+  useLazyGetCurrencyForAddressQuery,
+  useLazyGetDepartmentByDaoIdQuery,
+  useLazyGetReposQuery,
+} from 'store/services/projects/totalProjects';
 import {
   useAddProjectsByMemberMutation,
   useGetProjectByMemberIdMutation,
@@ -21,7 +28,7 @@ import {
 import store from 'store/store';
 import useInput from 'hooks/useInput';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import AddPeople from 'components/@popups/components/elements/AddPeople';
+import AddPeople from 'components/@popups/components/elements/AddPeopleDao';
 import Button from 'ui/@buttons/Button/Button';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Input from 'ui/@form/Input/Input';
@@ -47,29 +54,66 @@ interface dep {
   name: string;
 }
 
+const mock = [
+  {
+    id: 'ETH',
+    name: 'ETH',
+  },
+  {
+    id: 'd7679fb2-c73f-4c76-b3cd-7b33e7f8c48b',
+    name: 'tech',
+  },
+  {
+    id: 'd7679fb2-c73f-4c76-b3cd-7b33e7f8c48b',
+    name: 'tech',
+  },
+  {
+    id: 'd7679fb2-c73f-4c76-b3cd-7b33e7f8c48b',
+    name: 'tech',
+  },
+  {
+    id: 'd7679fb2-c73f-4c76-b3cd-7b33e7f8c48b',
+    name: 'tech',
+  },
+  {
+    id: 'other',
+    name: 'Other',
+  },
+];
+
 interface IMember {
   member_id: string;
   profile_picture: string | null;
   username: string;
+  name: string;
 }
 
 const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
   const [title, setTitle] = useInput('');
-  const [startDate, setStartDate] = useState<Dayjs | null>(dayjs());
-  const [deadline, setDeadline] = useState<Dayjs | null>(dayjs());
+  const [startDate, setStartDate] = useState<Dayjs | null>(null);
+  const [deadline, setDeadline] = useState<Dayjs | null>(null);
   const [bounty, setBounty] = useInput('');
   const [department, setDepartment] = useState<dep>({} as dep);
   const [departmentList, setDepartmentList] = useState<dep[]>([] as dep[]);
+  const [currency, setCurrency] = useState<dep>({} as dep);
+  const [currencyList, setCurrencyList] = useState<dep[]>(mock as dep[]);
   const [text, setText] = useInput<HTMLTextAreaElement>('');
   const [link, setLink] = useInput('');
+  const [other, setOther] = useInput('');
   const [isOpen, setOpen] = useState(false);
   const [contributors, setContributors] = useState<IUser[]>([]);
   const [leads, setLeads] = useState<IMember[]>([]);
   const dispatch = useTypedDispatch();
   const activeDAO = useTypedSelector(selectActiveDao);
   const roles = useTypedSelector(selectRoles);
-
   const [addProjectApi] = useAddProjectsByMemberMutation();
+  const [repos, setRepos] = useState<string[]>([] as string[]);
+  const [selected, setSelected] = useState<string[]>([] as string[]);
+  const [repo, setRepo] = useState<string>('');
+  const [getRepos] = useLazyGetReposQuery();
+  const [list, setList] = useState<string[]>([] as string[]);
+  const [checkGithubRepos] = useLazyCheckGithubReposQuery();
+  const [getCurrency] = useLazyGetCurrencyForAddressQuery();
 
   const [getProjects, { data: getProjectsData, isSuccess }] =
     useGetProjectByMemberIdMutation();
@@ -90,6 +134,23 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
     fun();
   }, [activeDAO]);
 
+  useEffect(() => {
+    const fun = async () => {
+      try {
+        const res = await checkGithubRepos(activeDAO);
+        const val = res?.data?.data?.exists;
+        if (val) {
+          const repos = await getRepos(activeDAO);
+          setRepos(repos?.data?.data?.repos || ([] as string[]));
+          setList(repos?.data?.data?.repos || ([] as string[]));
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    };
+    fun();
+  }, [activeDAO]);
+
   const handleAddProject = () => {
     const localData = localStorage.getItem('signUp');
     const parsedData = !!localData && JSON.parse(localData);
@@ -98,13 +159,13 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
     if (!title || title === '')
       return toast('Failure', 5000, 'Invalid Title', 'Title cannot be empty')();
 
-    if (!deadline || deadline.isBefore(startDate))
-      return toast(
-        'Failure',
-        5000,
-        'Invalid Deadline',
-        'Deadline cannot be before start date'
-      )();
+    // if (!deadline || deadline.isBefore(startDate))
+    //   return toast(
+    //     'Failure',
+    //     5000,
+    //     'Invalid Deadline',
+    //     'Deadline cannot be before start date'
+    //   )();
 
     addProjectApi({
       project: {
@@ -113,8 +174,8 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
         title,
         total_col: 5,
         department: departmentList.find((dep) => dep.name === department?.name)?.id,
-        // github_repos: [link],
-        poc_member_id: member_id,
+        github_repos: selected,
+        poc_member_id: leads[0]?.member_id,
         visibility: isOpen
           ? ProjectEnums.Visibility.PUBLIC
           : ProjectEnums.Visibility.PRIVATE,
@@ -257,6 +318,21 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
         </li>
       </ul>
 
+      <PopupSubtitle className={styles.subtitle} text="Select Currency" />
+      <ProjectSelect
+        value={currency}
+        options={currencyList}
+        onChange={(item) => setCurrency(item)}
+      />
+      {currency.id === 'other' && (
+        <div style={{ marginTop: '20px' }}>
+          <Input
+            value={other}
+            placeholder="Enter Address to fetch token"
+            onChange={setOther}
+          />
+        </div>
+      )}
       <PopupSubtitle className={styles.subtitle} text="Department" />
       <ProjectSelect
         value={department}
@@ -272,16 +348,21 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
         onChange={setText}
       />
 
-      <div className={styles.github}>
-        <div className={styles.githubIcon}>
-          <img src="/img/socials/github.svg" alt="github" />
-        </div>
-        <p className={styles.githubText}>Github Link</p>
-      </div>
+      {repos.length > 0 && (
+        <>
+          <div className={styles.github}>
+            <div className={styles.githubIcon}>
+              <img src="/img/socials/github.svg" alt="github" />
+            </div>
+            <p className={styles.githubText}>Github Repos</p>
+          </div>
+          <ReposSelect options={repos} setRepos={setSelected} />
+        </>
+      )}
       <ul className={styles.row}>
-        <li className={styles.colLeft}>
+        {/* <li className={styles.colLeft}>
           <Input value={link} placeholder="Type link" onChange={setLink} />
-        </li>
+        </li> */}
         <li className={styles.colOpen}>
           <div className={styles.checkbox} onClick={() => setOpen(!isOpen)}>
             <Checkbox value={isOpen} active={isOpen} className={styles.checkboxBlock} />

@@ -59,13 +59,13 @@ const TotalProjects = () => {
     getProjects(payload)
       .unwrap()
       .then((res) => {
-        setProjects1(res?.data);
-        dispatch(addProjects(res?.data));
+        setProjects1(res?.data.filter((val) => val.access !== 'hidden'));
+        dispatch(addProjects(res?.data.filter((val) => val.access !== 'hidden')));
       })
       .catch((err) => {
         console.error(err);
       });
-  }, [daoid]);
+  }, [daoid, roles]);
 
   // useEffect(() => {
   //   fetchProjects();

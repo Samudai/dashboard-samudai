@@ -1,10 +1,17 @@
 import React, { useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import { getMemberId } from '../../../../utils/utils';
 import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types/';
-import { selectActiveDao, selectActiveDaoName, selectProvider } from 'store/features/common/slice';
+import {
+  changeTwitterData,
+  selectActiveDao,
+  selectActiveDaoName,
+  selectProvider,
+} from 'store/features/common/slice';
 import { useVerifyTwitterMutation } from 'store/services/Settings/settings';
+import store from 'store/store';
 import useInput from 'hooks/useInput';
-import { useTypedSelector } from 'hooks/useStore';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
@@ -15,9 +22,6 @@ import { generateTweetSignature } from 'utils/Twittter/verify';
 import { RequestType } from 'utils/activity/sendActivityUpdate';
 import { updateActivity } from 'utils/activity/updateActivity';
 import styles from './styles/ConnectTwitter.module.scss';
-import { getMemberId } from '../../../../utils/utils';
-import store from 'store/store';
-
 
 interface ConnectTwitterProps {
   onCloseModal?: () => void;
@@ -38,7 +42,7 @@ const ConnectTwitter: React.FC<ConnectTwitterProps> = ({
   const activeDaoName = useTypedSelector(selectActiveDaoName);
   const [value, setValue] = useState<string>('');
   const [verifyTwitter] = useVerifyTwitterMutation();
-
+  const dispatch = useTypedDispatch();
   const [userName, setUserName] = useInput('');
 
   const handleCopyToClipboard = () => {
@@ -69,8 +73,15 @@ const ConnectTwitter: React.FC<ConnectTwitterProps> = ({
       username: userName[0] !== '@' ? userName : userName.slice(1),
     };
     verifyTwitter(payload)
-      .then(() => {
-        changeConnected?.();
+      .then((res) => {
+        dispatch(
+          changeTwitterData({
+            twitterData: {
+              connected: true,
+              value: userName[0] !== '@' ? userName : userName.slice(1),
+            },
+          })
+        );
         updateActivity({
           dao_id: daoid!,
           member_id: getMemberId(),

@@ -44,26 +44,29 @@ const ConnectWalletComp: React.FC = () => {
         dispatch(changeActiveDao({ activeDao: path[1] }));
         let newPath: string;
         if (path[2] === 'dashboard') newPath = path.slice(0, 4).join('/');
-        else if (path[2] === 'settings') newPath = path.slice(0, 4).join('/');
+        else if (path[2] === 'settings') newPath = path.slice(0, 6).join('/');
+        else if (path[2] === 'projects') newPath = path.slice(0, 8).join('/');
         else newPath = path.slice(0, 3).join('/');
         navigate(`${newPath}`);
       }
-    } else if (path[1] === 'invite' && !!getMemberId()) {
-      //http://localhost:3000/invite/project/b066a76ee
+    }
+    // else if (path[1] === 'invite' && !!getMemberId()) {
+    //   //http://localhost:3000/invite/project/b066a76ee
 
-      const { data } = await axios.get(
-        `${process.env.REACT_APP_API_URL}/app/project/invite/${
-          path[path.length - 1] || path[path.length - 2]
-        }/${getMemberId()}`,
-        {
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem('jwt')}`,
-          },
-        }
-      );
-      if (data)
-        navigate(`/${data?.data?.link_id}/projects/${data?.data?.project_id}/board`);
-    } else {
+    //   const { data } = await axios.get(
+    //     `${process.env.REACT_APP_API_URL}/app/project/invite/${
+    //       path[path.length - 1] || path[path.length - 2]
+    //     }/${getMemberId()}`,
+    //     {
+    //       headers: {
+    //         Authorization: `Bearer ${localStorage.getItem('jwt')}`,
+    //       },
+    //     }
+    //   );
+    //   if (data)
+    //     navigate(`/${data?.data?.link_id}/projects/${data?.data?.project_id}/board`);
+    // }
+    else {
       navigate('/dashboard/1');
     }
   };
@@ -176,8 +179,8 @@ const ConnectWalletComp: React.FC = () => {
       navigate(window.location.pathname);
     } else {
       connectWallet();
-      const { member_id } = JSON.parse(localStorage.getItem('signUp')!);
-      if (member_id) connectSocket(member_id);
+      const member_id = getMemberId();
+      if (!!member_id) connectSocket(member_id);
     }
 
     // if (member_id) store.dispatch({ type: 'socket/connect' });

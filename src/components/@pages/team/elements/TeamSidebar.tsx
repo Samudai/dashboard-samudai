@@ -1,5 +1,7 @@
+import { useEffect, useState } from 'react';
 import { TeamMember as TeamMemberData } from '@samudai_xyz/gateway-consumer-types';
 import { Member } from '@samudai_xyz/gateway-consumer-types/';
+import { useLazySearchMemberByDaoQuery } from 'store/services/Search/Search';
 import useInput from 'hooks/useInput';
 import Input from 'ui/@form/Input/Input';
 import Magnifier from 'ui/SVG/Magnifier';
@@ -16,14 +18,29 @@ interface TeamSidebarProps {
 
 const TeamSidebar: React.FC<TeamSidebarProps> = ({ active, changeActiveUser, users }) => {
   const [search, setSearch] = useInput('');
-  console.log('TeamSidebar', users);
+  const [data, setdata] = useState<TeamMemberData[]>(users);
+
+  useEffect(() => {
+    if (search === '') setdata(users);
+    else {
+      const result = users.filter((u) =>
+        u?.name?.toLowerCase().includes(search.toLowerCase())
+      );
+      setdata(result);
+    }
+  }, [search, users]);
+
+  useEffect(() => {
+    setdata(users);
+  }, []);
+
   return (
     <div className={styles.root} data-role="sidebar">
       <header className={styles.head}>
         <h3 className={styles.headTitle}>Team Members</h3>
-        <button className={styles.headFilter}>
+        {/* <button className={styles.headFilter}>
           <SettingsIcon />
-        </button>
+        </button> */}
       </header>
       <Input
         placeholder="Search Job"
@@ -33,7 +50,7 @@ const TeamSidebar: React.FC<TeamSidebarProps> = ({ active, changeActiveUser, use
         icon={<Magnifier className={styles.inputMagnifier} />}
       />
       <ul className={styles.userList}>
-        {users.map((u) => (
+        {data.map((u) => (
           <TeamMember
             active={u.member_id === active.member_id}
             onClick={() => changeActiveUser(u)}

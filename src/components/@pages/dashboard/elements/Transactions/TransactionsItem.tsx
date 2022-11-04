@@ -43,7 +43,8 @@ const TransactionsItem: React.FC<any> = ({
       </div>
       <div className="transactions-item__col transactions-item__col_status">
         <div className="transactions-item__status">
-          {isExecuted ? 'Successful' : 'Pending'}
+          {isExecuted && <span style={{ color: '#b2ffc3' }}>Successful</span>}
+          {!isExecuted && <span style={{ color: '#fdc087' }}>Pending</span>}
         </div>
       </div>
     </li>

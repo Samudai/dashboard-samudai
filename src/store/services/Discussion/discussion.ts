@@ -4,6 +4,7 @@ import {
   addParticipantReq,
   creatDiscussionRequest,
   createMessageReq,
+  discussionByProposalRes,
   getDiscussionByMemberIdResponse,
   getDiscussionResponse,
   getMessageResponse,
@@ -31,6 +32,9 @@ export const discussionApi = createApi({
     }),
     getDiscussionsByMemberId: builder.query<getDiscussionByMemberIdResponse, string>({
       query: (id) => `/api/discussion/getfor/${id}`,
+    }),
+    getDiscussionsByProposal: builder.query<discussionByProposalRes, string>({
+      query: (id) => `/api/discussion/byproposal/${id}`,
     }),
     createMessage: builder.mutation<any, createMessageReq>({
       query: (body) => ({
@@ -81,4 +85,5 @@ export const {
   useAddParticipantMutation,
   useLazyCheckIsParticipantQuery,
   useLazyGetDiscussionsByMemberIdQuery,
+  useLazyGetDiscussionsByProposalQuery,
 } = discussionApi;

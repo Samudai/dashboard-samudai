@@ -3,6 +3,7 @@ import clsx from 'clsx';
 import { changeProfilePicture } from 'store/features/common/slice';
 import {
   useLazyCheckUserNameQuery,
+  useUpdateProfilePicMutation,
   useUploadProfilePicMutation,
 } from 'store/services/Login/login';
 import { member } from 'store/services/userProfile/model';
@@ -53,10 +54,11 @@ const Profile: React.FC<ProfileProps> = (props) => {
   const [defaultUserName, setDefaultUserName] = useState<string>('');
   const [picUrl, setPicUrl] = useState<string>('');
   const [data, setData] = useState<member>();
-  const [uploadProfilePic] = useUploadProfilePicMutation();
+  const [uploadProfilePic] = useUpdateProfilePicMutation();
   const dispatch = useTypedDispatch();
 
   const [userLinks, setUserLinks] = useState(getDefaultLinks());
+  const [subDomain, setSubDomain] = useState<string>('');
 
   interface IData {
     id: number;
@@ -84,6 +86,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
         res.data?.socials?.forEach(
           (val) => (socials[val.type as keyof FormDataLinksType] = val.url)
         );
+        setSubDomain(res.data?.member?.subdomain || '');
         const data: FormDataType = {
           name: res.data?.member?.name || '',
           username: res.data?.member?.username || '',
@@ -103,8 +106,10 @@ const Profile: React.FC<ProfileProps> = (props) => {
 
   const handleChange = (name: keyof Omit<FormDataType, 'links'>) => {
     return (e: React.ChangeEvent<HTMLInputElement>) => {
-      setFormData({ ...formData, [name]: e.target.value });
       if (name === 'username') {
+        const regex = new RegExp('^(?=[a-z0-9._]{3,18}$)(?!.*[_.]{2})[^_.].*[^_.]$');
+        if (!regex.test(e.target.value.trim().toLowerCase()))
+          return toast('Failure', 5000, 'Please Enter a Valid Username', '')();
         checkUserName(e.target.value.trim().toLowerCase())
           .unwrap()
           .then((res) => {
@@ -114,6 +119,12 @@ const Profile: React.FC<ProfileProps> = (props) => {
             else setIsValid(false);
           });
       }
+      if (name === 'name') {
+        const regex = new RegExp('^(?=.{2,20}$)[a-zA-Z]+(?: [a-zA-Z]+)?$');
+        if (!regex.test(e.target.value.trim().toLowerCase()))
+          return toast('Failure', 5000, 'Please Enter a Valid Name', '')();
+      }
+      setFormData({ ...formData, [name]: e.target.value });
     };
   };
 
@@ -178,13 +189,27 @@ const Profile: React.FC<ProfileProps> = (props) => {
             type: 'mirror',
             url: formData.links.mirror,
           },
+          {
+            member_id: getMemberId(),
+            type: 'linkedIn',
+            url: formData.links.linkedIn!,
+          },
+          {
+            member_id: getMemberId(),
+            type: 'fiverr',
+            url: formData.links.fiverr!,
+          },
+          {
+            member_id: getMemberId(),
+            type: 'github',
+            url: formData.links.github!,
+          },
         ],
       };
 
       const res = await memberUpdate(payload).unwrap();
       setLoad(true);
-
-      toast('Success', 5000, 'Reload the page to get the updated profile', '')();
+      toast('Success', 5000, 'Updated Successfuly', '')();
     } catch (err: any) {
       setLoad(true);
       toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
@@ -247,10 +272,14 @@ const Profile: React.FC<ProfileProps> = (props) => {
           error={!isValid && 'Please enter a different username'}
         />
       </div>
-      <div className={styles.inputWrapper}>
-        <h3 className={styles.inputTitle}>Subdomain</h3>
-        <p className={styles.subdomain}> ivan.domain.eth</p>
-      </div>
+      {subDomain && (
+        <div className={styles.inputWrapper}>
+          <h3 className={styles.inputTitle}>Subdomain</h3>
+          <p className={styles.subdomain} style={{ color: '#b2ffc3' }}>
+            {subDomain}
+          </p>
+        </div>
+      )}
       <h3 className={clsx(styles.inputTitle, styles.inputTitleLinks)}>Portfolio links</h3>
       <PorfolioLinks
         className={styles.portfolioLinks}

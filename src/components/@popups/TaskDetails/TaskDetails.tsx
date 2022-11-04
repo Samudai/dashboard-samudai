@@ -10,21 +10,23 @@ import TaskInfo from './elements/TaskInfo';
 import TaskSubtasks from './elements/TaskSubtasks';
 import AddContributor from './views/AddContributor';
 import UserProfileDetails from './views/UserProfileDetails';
-import {
-  ProjectResponse,
-  TaskResponse,
-} from '@samudai_xyz/gateway-consumer-types/dist/types';
+import { ProjectResponse, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
+import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import { clsx } from 'clsx';
+import { ethers } from 'ethers';
 import { members } from 'root/members';
 import {
   changeProjectid,
   changeTaskid,
+  selectAccount,
+  selectActiveDao,
   selectActiveDaoName,
   selectProvider,
   selectStreamId,
   selectUserName,
   selectWeb3ModalProvider,
 } from 'store/features/common/slice';
+import { useAddPaymentsMutation } from 'store/services/payments/payments';
 import { useLazyGetTaskDetailsQuery } from 'store/services/projects/tasks';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
@@ -65,10 +67,13 @@ interface TaskDetailsProps {
 const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status }) => {
   const contributorPopup = usePopup();
   const profilePopup = usePopup();
+  const [addPaymentTrigger, { isLoading }] = useAddPaymentsMutation();
   const providerEth = useTypedSelector(selectProvider);
+  const address = useTypedSelector(selectAccount);
   const web3Modal = useTypedSelector(selectWeb3ModalProvider);
   const streamId = useTypedSelector(selectStreamId);
   const activeDaoName = useTypedSelector(selectActiveDaoName);
+  const activeDao = useTypedSelector(selectActiveDao);
   const [profile, setProfile] = useState<IMember | null>(null);
   const [task, setTask] = useState<TaskResponse>(task1!);
   const [getDetails] = useLazyGetTaskDetailsQuery();
@@ -80,7 +85,11 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
     getDetails(task?.task_id!)
       .unwrap()
       .then((res) => {
-        setTask({ ...task, assignees: res?.data?.assignees || [] });
+        setTask({
+          ...task,
+          assignees: res?.data?.assignees || [],
+          payout: res?.data?.payout || [],
+        });
       });
   };
   useEffect(() => {
@@ -171,6 +180,43 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
     }
   };
 
+  const handlePayment = async () => {
+    try {
+      const sdk = new Gnosis(providerEth!, task?.payout?.[0]?.provider?.chain_id!);
+      const res = (await sdk.createSingleGnosisTx(
+        task?.payout?.[0]?.receiver_address!,
+        ethers.utils.parseEther(task?.payout?.[0]?.payout_amount?.toString()!).toString(),
+        task?.payout?.[0]?.provider?.address!,
+        address!,
+        task?.payout?.[0]?.token_address!!
+          ? task?.payout?.[0]?.token_address!!
+          : undefined
+      )) as unknown as GnosisTypes.SafeTransactionResponse;
+
+      const payload = {
+        payment: {
+          sender: task?.payout?.[0]?.provider?.address!,
+          receiver: task?.payout?.[0]?.receiver_address?.[0]!, //TODO fetch UUID of receive from backend
+          value: {
+            currency: task?.payout?.[0]?.payout_currency!,
+            amount: task?.payout?.[0]?.payout_amount!.toString()!,
+            contract_address: task?.payout?.[0]?.token_address! || '',
+          },
+          dao_id: activeDao!,
+          transaction_hash: res?.safeTxHash,
+          payment_type: 'gnosis',
+          initiated_at: new Date().toISOString(),
+          created_by: getMemberId(),
+          status: 'pending',
+          chain_id: task?.payout?.[0]?.provider?.chain_id!,
+        },
+      };
+      await addPaymentTrigger(payload).unwrap();
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
   const statusName = status.find((val) => val.id === task?.col);
 
   return (
@@ -180,17 +226,31 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
           <div className={clsx(styles.main, styles[toCamelCase('review')])}>
             <header className={styles.head}>
               <h3 className={styles.headTitle}>Task Details</h3>
-              {statusName?.name === 'done' && (
-                <Button
-                  color="green"
-                  onClick={() => {
-                    setLoad(true);
-                    claimCredentials();
-                  }}
-                >
-                  Claim verifiable credentials
-                </Button>
-              )}
+              {!!task1 &&
+                task1?.payout?.length > 0 &&
+                task1?.payout?.[0]?.provider.provider_type === 'gnosis' && (
+                  <Button
+                    color="green"
+                    onClick={() => {
+                      handlePayment();
+                    }}
+                  >
+                    Pay
+                  </Button>
+                )}
+              {statusName?.name === 'done' &&
+                task1?.assignee_member?.includes(getMemberId()) && (
+                  <Button
+                    color="green"
+                    onClick={() => {
+                      setLoad(true);
+                      claimCredentials();
+                    }}
+                  >
+                    Claim verifiable credentials
+                  </Button>
+                )}
+
               {statusName?.name !== 'done' && (
                 <button className={styles.headBtn} onClick={editPopup.open}>
                   <PenIcon />
@@ -269,13 +329,15 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
               </Button>
             </div>
             {/* Manager */}
-            <div className={styles.manager}>
-              <UserInfo className={styles.managerInfo} data={project.poc_member} />
-              <button className={styles.managerBtn}>
-                <img src="/img/icons/user-edit.svg" alt="user-edit" />
-                <span>Point of contact</span>
-              </button>
-            </div>
+            {project?.poc_member && (
+              <div className={styles.manager}>
+                <UserInfo className={styles.managerInfo} data={project.poc_member} />
+                <button className={styles.managerBtn}>
+                  <img src="/img/icons/user-edit.svg" alt="user-edit" />
+                  <span>Point of contact</span>
+                </button>
+              </div>
+            )}
             {/* Sub Tasks */}
             <div className={styles.task}>
               <h4 className={styles.subtitle}>Sub Tasks</h4>
@@ -306,7 +368,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
       >
         <AddContributor
           onShowProfile={handleClickShowProfile}
-          user={members || task.assignees}
+          user={task.assignees}
           task={task}
           getTaskDetails={getTaskDeatils}
           onClose={contributorPopup.close}

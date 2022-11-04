@@ -34,14 +34,14 @@ const ClaimSubdomain: React.FC<IProps> = ({ onClose, setNewDomain }) => {
   const handleClaim = async () => {
     try {
       setLoad(true);
-      const sdk = new Subdomain(provider!);
-      const res = await sdk.claimSubdomain(userName);
-      const update = await updateSubDomain({
-        memberId: getMemberId(),
-        subdomain: `${userName}.samudai.xyz`,
-      }).unwrap();
-      setLoad(false);
+      const sdk = new Subdomain();
+      const res = await sdk.claimSubdomain(userName, provider!);
       if (res === true) {
+        const update = await updateSubDomain({
+          memberId: getMemberId(),
+          subdomain: `${userName}.samudai.xyz`,
+        }).unwrap();
+        setLoad(false);
         mixpanel.track('subdomain_claimed', {
           member_id: getMemberId(),
           timestamp: new Date().toUTCString(),

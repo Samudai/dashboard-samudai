@@ -1,17 +1,23 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { TeamMemberResponse } from '@samudai_xyz/gateway-consumer-types';
+import { ProjectResponse, TeamMemberResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { Navigation, Pagination } from 'swiper';
 import { Swiper, SwiperProps, SwiperSlide } from 'swiper/react';
 import { mockup_projects } from 'root/mockup/projects';
+import { selectActiveDao, selectRoles } from 'store/features/common/slice';
 import { useLazyGetDaoMemberInfoQuery } from 'store/services/Dao/dao';
+import { useGetProjectByMemberIdMutation } from 'store/services/userProfile/userProfile';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { returnData } from 'components/@pages/dashboard/popups/Activity/logs/LogMerge';
+import styles2 from 'components/@pages/profile/styles/Projects.module.scss';
 import styles1 from 'components/UserProfile/styles/UserStat.module.scss';
+import { ProjectCard } from 'components/project';
 import ProjectActive from 'components/project/elements/ProjectActive';
 import NavButton from 'ui/@buttons/NavButton/NavButton';
 import ChartIcons from 'ui/SVG/chart';
 import SkillList from 'ui/SkillList/SkillList';
+import { getMemberId } from 'utils/utils';
 import TeamChart from './TeamChart';
 import TeamFiles from './TeamFiles';
 import TeamUpdate from './TeamUpdate';
@@ -40,6 +46,36 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
   const { daoid } = useParams();
   const [fetchMember, loading1] = useLazyGetDaoMemberInfoQuery();
   const [selectedMember, setSelectedMember] = useState({} as TeamMemberResponse);
+  const roles = useTypedSelector(selectRoles);
+  const activeDAO = useTypedSelector(selectActiveDao);
+  const dispatch = useTypedDispatch();
+
+  const payload = {
+    member_id: getMemberId(),
+    daos: [
+      {
+        dao_id: activeDAO,
+        roles,
+      },
+    ],
+  };
+
+  const [getProjects, { data, isSuccess }] = useGetProjectByMemberIdMutation();
+
+  const fetchProjects = async () => {
+    getProjects(payload)
+      .unwrap()
+      .then((res) => {})
+      .catch((err) => {
+        console.error(err);
+      });
+  };
+
+  useEffect(() => {
+    // fetchProjects();
+    fetchProjects();
+    console.log('Dao Changed to', activeDAO);
+  }, [activeDAO, roles]);
 
   useEffect(() => {
     const fn = async () => {
@@ -131,26 +167,50 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
       {/* Projects */}
       <li className={styles.projects}>
         <h3 className={styles.title}>Active projects</h3>
-        <div className={styles.projectsSlider}>
+        {/* <div className={styles.projectsSlider}>
           <Swiper className={styles.projectsSwiper} {...sliderSettings}>
-            {mockup_projects.slice(0, 3).map((project) => (
-              <SwiperSlide className={styles.projectsSlide} key={project.id}>
-                {/* <ProjectActive project={project} /> */}
-              </SwiperSlide>
-            ))}
+            {data?.data
+              ?.filter((project) => project.completed === false)
+              .slice(0, 3)
+              .map((project) => (
+                <SwiperSlide className={styles.projectsSlide} key={project.project_id}>
+                  <ProjectActive project={project} />
+                </SwiperSlide>
+              ))}
           </Swiper>
           <div className={styles.projectControls}>
             <NavButton className={clsx(styles.projectPrev)} />
             <div className={styles.projectPag}></div>
             <NavButton className={clsx(styles.projectNext)} variant="next" />
           </div>
+        </div> */}
+        <div className={styles2.body}>
+          <ul className={clsx(styles2.list, true && styles2.listRow)}>
+            {data?.data
+              ?.filter((project) => project.completed === false)
+              .slice(0, 3)
+              .map((project, id) => (
+                <ProjectCard
+                  className={styles2.card}
+                  variant={'row'}
+                  project={project}
+                  key={id}
+                  pinned={project?.pinned}
+                  board
+                />
+              ))}
+          </ul>
         </div>
       </li>
       {/* Skills */}
       <li className={styles.skills}>
         <h3 className={styles.title}>Skills</h3>
         {selectedMember.skills && selectedMember.skills.length > 0 ? (
-          <SkillList className={styles.skillsList} skills={selectedMember?.skills} />
+          <SkillList
+            className={styles.skillsList}
+            skills={selectedMember?.skills}
+            hideCross
+          />
         ) : (
           <p className={styles.noInfo}>No skills.</p>
         )}
@@ -164,7 +224,7 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
       </li> */}
       {/* Updates */}
       <li className={styles.updates}>
-        <h3 className={styles.title}>Latest Update</h3>
+        <h3 className={styles.title}>Recent Activity</h3>
         {selectedMember &&
         selectedMember.last_activity &&
         selectedMember.last_activity.length > 0 ? (

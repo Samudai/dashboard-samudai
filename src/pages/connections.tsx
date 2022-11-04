@@ -31,18 +31,26 @@ const Connections: React.FC = () => {
   const [getRequests] = useLazyGetConnectionsByReceiverIdQuery();
   const [getConnections] = useLazyGetConnectionsByMemberIdQuery();
 
-  const [fetchConnections, loading1] = useRequest(async () => {
-    const res = await getRequests(memberid!).unwrap();
-    setRequests(res?.data?.connections);
-  });
-  const [fetRequests, loading2] = useRequest(async () => {
-    const res = await getConnections(memberid!).unwrap();
-    setConnections(res?.data?.connections);
-  });
+  const fetchConnections = async () => {
+    try {
+      const res = await getRequests(memberid!).unwrap();
+      setRequests(res?.data?.connections);
+    } catch (err) {
+      console.log(err);
+    }
+  };
+  const fetchRequests = async () => {
+    try {
+      const res = await getConnections(memberid!).unwrap();
+      setConnections(res?.data?.connections);
+    } catch (err) {
+      console.log(err);
+    }
+  };
 
   useEffect(() => {
     fetchConnections();
-    fetRequests();
+    fetchRequests();
   }, []);
 
   return (
@@ -103,7 +111,12 @@ const Connections: React.FC = () => {
               ))}
             {activeTab === TabType.Requests &&
               requests?.map((user) => (
-                <ConnectionItem key={user.id} data={user} />
+                <ConnectionItem
+                  key={user.id}
+                  data={user}
+                  fetchConnections={fetchConnections}
+                  fetchRequests={fetchRequests}
+                />
                 // <UserCard
                 //   className={styles.card}
                 //   key={user.id}

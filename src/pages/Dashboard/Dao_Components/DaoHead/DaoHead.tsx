@@ -3,7 +3,11 @@ import { NavLink, useParams } from 'react-router-dom';
 import DaoView from '../DaoViewBtn/DaoViewBtn';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types/';
 import routes from 'root/router/routes';
-import { selectAccess, selectActiveDaoName } from 'store/features/common/slice';
+import {
+  selectAccess,
+  selectAccessList,
+  selectActiveDaoName,
+} from 'store/features/common/slice';
 import { selectDaoViewActive, togglePrivateView } from 'store/features/dao/slice';
 import { useLazyGetDaoByDaoIdQuery } from 'store/services/Dao/dao';
 import usePopup from 'hooks/usePopup';
@@ -46,7 +50,8 @@ const DaoHead: React.FC = () => {
     fn();
   }, [daoid]);
 
-  const access = useTypedSelector(selectAccess);
+  const access =
+    useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
 
   return (
     <RouteHeader className="page-dao__header" title={`${daoName} Activity Dashboard`}>
@@ -66,7 +71,7 @@ const DaoHead: React.FC = () => {
           <WalletIcon />
         </NavLink> */}
         <div className="page-dao__widget">
-          {access === AccessEnums.AccessType.MANAGE_DAO && (
+          {access && (
             <>
               <Button
                 id="addwidget-btn"

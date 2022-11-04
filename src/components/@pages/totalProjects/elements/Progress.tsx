@@ -1,7 +1,15 @@
 import React from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
-import { ProjectEnums, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
-import { changeProjectid, selectActiveDao } from 'store/features/common/slice';
+import {
+  AccessEnums,
+  ProjectEnums,
+  ProjectResponse,
+} from '@samudai_xyz/gateway-consumer-types';
+import {
+  changeProjectid,
+  selectActiveDao,
+  selectPinnedProjects,
+} from 'store/features/common/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import ChartIcons from 'ui/SVG/chart';
 import { ProjectHelper } from 'utils/helpers/ProjectHelper';
@@ -25,18 +33,21 @@ const replaceName = (status: string) => {
 
 const Progress: React.FC<ProgressProps> = ({ statistic, projects }) => {
   const items = Object.entries(statistic);
-  const activeDAO = useTypedSelector(selectActiveDao);
-  const navigate = useNavigate();
-  const investment = projects.filter(
-    (project) => project?.project_type === ProjectEnums.ProjectType.INVESTMENT
-  );
-  const defaultProject = projects
-    .filter((project) => project?.project_type === ProjectEnums.ProjectType.DEFAULT)
-    .filter((project) => project?.visibility === ProjectEnums.Visibility.PUBLIC);
-  const favorite = projects
-    .filter((project) => project?.pinned === true)
-    .filter((project) => project?.visibility === ProjectEnums.Visibility.PUBLIC);
   const dispatch = useTypedDispatch();
+  const activeDAO = useTypedSelector(selectActiveDao);
+  const pinnedProjects = useTypedSelector(selectPinnedProjects);
+  const navigate = useNavigate();
+  const investment = projects
+    .filter((project) => project?.project_type === ProjectEnums.ProjectType.INVESTMENT)
+    .filter((project) => project?.access !== AccessEnums.AccessType.HIDDEN);
+  const defaultProject = projects
+    .filter((project) => project?.access !== AccessEnums.AccessType.HIDDEN)
+    .filter((project) => pinnedProjects.includes(project.project_id!))
+    .filter((project) => project?.project_type === ProjectEnums.ProjectType.INTERNAL);
+  const favorite = projects
+    .filter((project) => project?.access !== AccessEnums.AccessType.HIDDEN)
+    .filter((project) => pinnedProjects.includes(project.project_id!))
+    .filter((project) => project?.project_type === ProjectEnums.ProjectType.DEFAULT);
   return (
     <div className={styles.root}>
       <ul className={styles.list}>
@@ -61,26 +72,35 @@ const Progress: React.FC<ProgressProps> = ({ statistic, projects }) => {
             </div>
           </li>
         )}
-        <li
-          className={styles.item}
-          key={2}
-          onClick={() => {
-            dispatch(changeProjectid({ projectid: defaultProject[0].project_id! }));
-            navigate(`/${activeDAO}/projects/${defaultProject?.[0]?.project_id}/board`);
-          }}
-        >
-          <div className={styles.itemWrapper}>
-            <div className={styles.itemContent}>
-              <ChartIcons.FavoriteChart className={styles.itemIcon} />
-              <p className={styles.itemInfo}>
-                <strong>{defaultProject?.[0]?.task_count}</strong>
-                <span>{'Other Tasks/Bounties'}</span>
-              </p>
+        {defaultProject.length > 0 && (
+          <li
+            className={styles.item}
+            key={2}
+            onClick={() => {
+              dispatch(changeProjectid({ projectid: defaultProject[0].project_id! }));
+              navigate(`/${activeDAO}/projects/${defaultProject?.[0]?.project_id}/board`);
+            }}
+          >
+            <div className={styles.itemWrapper}>
+              <div className={styles.itemContent}>
+                <ChartIcons.FavoriteChart className={styles.itemIcon} />
+                <p className={styles.itemInfo}>
+                  <strong>{defaultProject?.[0]?.task_count}</strong>
+                  <span>{'Other Tasks/Bounties'}</span>
+                </p>
+              </div>
             </div>
-          </div>
-        </li>
+          </li>
+        )}
         {favorite.slice(0, investment.length > 0 ? 2 : 3).map((project, idx) => (
-          <li className={styles.item} key={idx + 4}>
+          <li
+            className={styles.item}
+            key={idx + 4}
+            onClick={() => {
+              dispatch(changeProjectid({ projectid: project?.project_id! }));
+              navigate(`/${activeDAO}/projects/${project?.project_id}/board`);
+            }}
+          >
             <div className={styles.itemWrapper}>
               <div className={styles.itemContent}>
                 <ChartIcons.FavoriteChart className={styles.itemIcon} />

@@ -3,11 +3,12 @@ import { useParams } from 'react-router-dom';
 import { selectActiveDao } from 'store/features/common/slice';
 import {
   useCreateDepartmentMutation,
+  useDeleteDepartmentsMutation,
   useLazyGetDepartmentsQuery,
 } from 'store/services/Settings/settings';
 import useInput from 'hooks/useInput';
 import { useTypedSelector } from 'hooks/useStore';
-import SetupSkillsSelected from 'components/@signup/ProfileSetup/steps/SetupSkills/elements/SetupSkillsSelected';
+import SetUpDepartments from 'components/@signup/ProfileSetup/steps/SetupSkills/elements/setupDepartments';
 import Loader from 'components/Loader/Loader';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
@@ -20,44 +21,55 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
   const [text, setText, trimText, cleartext] = useInput<HTMLInputElement>('');
   const [getDepartments] = useLazyGetDepartmentsQuery();
   const [createDepartment] = useCreateDepartmentMutation();
+  const [deleteDepartment] = useDeleteDepartmentsMutation();
   const { daoid } = useParams();
   const activeDao = useTypedSelector(selectActiveDao);
   const [load, setLoad] = useState(false);
-  const [formData, setFormData] = useState<string[]>([]);
+  const [formData, setFormData] = useState<{ name: string; department_id: string }[]>([]);
 
+  const fun = async () => {
+    try {
+      setLoad(false);
+      const res = await getDepartments(activeDao).unwrap();
+      const val: { name: string; department_id: string }[] = [];
+      res?.data?.forEach((item) =>
+        val.push({ name: item.name, department_id: item.department_id })
+      );
+      setFormData(val);
+      setLoad(true);
+    } catch (err: any) {
+      toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+    }
+  };
   useEffect(() => {
-    const fun = async () => {
-      try {
-        setLoad(false);
-        const res = await getDepartments(activeDao).unwrap();
-        const val: string[] = [];
-        res?.data?.forEach((item) => val.push(item.name));
-        setFormData(val);
-        setLoad(true);
-      } catch (err: any) {
-        toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
-      }
-    };
     fun();
-  }, [daoid]);
+  }, [daoid, activeDao, getDepartments]);
 
   const handleSave = async () => {
     try {
-      await createDepartment({
-        departments: [text],
+      const res = await createDepartment({
+        department: text,
         daoId: activeDao,
       }).unwrap();
-      setFormData([...formData, text]);
+      setFormData([...formData, { name: text, department_id: res?.data?.department_id }]);
       cleartext();
-      toast('Success', 5000, 'Departments created', '')();
+      // await fun();
+      // await fun();
     } catch (err: any) {
       toast('Failure', 5000, 'Something went wrong', 'Please Try Again')();
     }
   };
 
-  const onRemoveDepartment = (name: string) => {
-    const department = formData.filter((skillName) => skillName !== name);
-    setFormData(department);
+  const onRemoveDepartment = async (id: string) => {
+    const deps = [...formData];
+    try {
+      await deleteDepartment(id).unwrap();
+      const department = formData.filter((skillName) => skillName.department_id !== id);
+      setFormData(department);
+    } catch (err) {
+      setFormData(deps);
+      toast('Failure', 5000, 'Something went wrong', 'Please Try Again')();
+    }
   };
 
   const handleAddDepartment = (ev: React.FocusEvent<HTMLFormElement>) => {
@@ -74,7 +86,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
         <div className={styles.root}>
           <h2 className={styles.title}>Added Departments</h2>
           {formData.length > 0 ? (
-            <SetupSkillsSelected skills={formData} onRemoveSkill={() => {}} />
+            <SetUpDepartments skills={formData} onRemoveSkill={onRemoveDepartment} />
           ) : (
             <p className={styles.noDepartments}>No departments.</p>
           )}

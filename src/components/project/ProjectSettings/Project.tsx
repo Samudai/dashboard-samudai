@@ -6,9 +6,10 @@ import clsx from 'clsx';
 import dayjs, { Dayjs } from 'dayjs';
 import { entropyToMnemonic } from 'ethers/lib/utils';
 import colors from 'root/constants/colors';
-import { selectStyles } from 'root/constants/selectStyles';
+import { selectStyles } from 'root/constants/selectStyles1';
 import { mockup_users } from 'root/mockup/users';
 import { selectActiveDao } from 'store/features/common/slice';
+import { IMember } from 'store/services/projects/model';
 import {
   useLazyCheckGithubReposQuery,
   useLazyGetReposQuery,
@@ -22,6 +23,7 @@ import AccessManagmentItem from 'components/@pages/settings/AccessManagmentItem'
 import styles1 from 'components/@pages/settings/styles/SelectRole.module.scss';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
+import DeletePopUp from 'components/UserProfile/DeleteTaskPopUp';
 import ShareProject from 'components/UserProfile/ShareProjectPopUp';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
@@ -36,9 +38,10 @@ import styles from '../styles/Project.module.scss';
 interface ProjectProps {
   project: ProjectResponse;
   onClose?: () => void;
+  users?: IMember[];
 }
 
-const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose }) => {
+const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, users }) => {
   const dispatch = useTypedDispatch();
   const { daoid } = useParams();
   const activeDao = useTypedSelector(selectActiveDao);
@@ -76,13 +79,13 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose }) =>
         'Please fill Title and Description'
       )();
 
-    if (!deadline || deadline.isBefore(startDate))
-      return toast(
-        'Failure',
-        5000,
-        'Invalid Deadline',
-        'End date must be after start date'
-      )();
+    // if (!deadline || deadline.isBefore(startDate))
+    //   return toast(
+    //     'Failure',
+    //     5000,
+    //     'Invalid Deadline',
+    //     'End date must be after start date'
+    //   )();
 
     const localData = localStorage.getItem('signUp');
     let storedData = JSON.parse(localData!);
@@ -156,6 +159,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose }) =>
     };
   }, []);
   const sharePopUp = usePopup();
+  const deletePopUp = usePopup();
 
   return (
     <div className={styles.root}>
@@ -242,14 +246,15 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose }) =>
       </AccessManagmentItem>
       <AccessManagmentItem className={styles.membersItem} title="Members">
         <ul className={clsx(styles.users, 'orange-scrollbar')}>
-          {mockup_users.map((user) => (
-            <li className={styles.usersItem} key={user.id}>
+          {users?.map((user) => (
+            <li className={styles.usersItem} key={user.member_id}>
               <div className={styles.usersLeft}>
                 <UserInfo
                   data={{
-                    member_id: user.link,
-                    username: user.fullname,
-                    profile_picture: user.avatar,
+                    member_id: user.member_id,
+                    username: user.username,
+                    name: user.name,
+                    profile_picture: user.profile_picture,
                   }}
                 />
               </div>
@@ -262,7 +267,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose }) =>
         </ul>
       </AccessManagmentItem>
       <AccessManagmentItem className={styles.centerItem} title="Save">
-        <Button color="orange" className={styles.shareBtn} onClick={handleSave}>
+        <Button color="green" className={styles.shareBtn} onClick={handleSave}>
           <span>Save</span>
         </Button>
       </AccessManagmentItem>
@@ -272,8 +277,16 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose }) =>
           <span>Share</span>
         </Button>
       </AccessManagmentItem>
+      <AccessManagmentItem className={styles.centerItem} title="Delete Project">
+        <Button color="orange" className={styles.shareBtn} onClick={deletePopUp.open}>
+          <span>Delete</span>
+        </Button>
+      </AccessManagmentItem>
       <PopupBox active={sharePopUp.active} onClose={sharePopUp.close}>
         <ShareProject onClose={sharePopUp.close} projectId={project.project_id!} />
+      </PopupBox>
+      <PopupBox active={deletePopUp.active} onClose={deletePopUp.close}>
+        <DeletePopUp onClose={deletePopUp.close} id={project.project_id!} project />
       </PopupBox>
     </div>
   );

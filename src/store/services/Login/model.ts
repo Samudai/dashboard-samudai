@@ -1,4 +1,5 @@
 import { MemberResponse } from '@samudai_xyz/gateway-consumer-types';
+import { GuildInfo, MemberGuilds } from 'store/features/Onboarding/state';
 
 export interface LoginRequest {
   walletAddress: string;
@@ -10,6 +11,8 @@ export interface LoginRequest {
 
 export interface LoginResponse {
   data?: {
+    guildInfo: GuildInfo[];
+    memberGuilds: MemberGuilds;
     isOnboarded: boolean;
     onboardingIntegration: any[];
     member_type: 'admin' | 'contributor' | null;
@@ -19,6 +22,7 @@ export interface LoginResponse {
     };
     member: MemberResponse;
     jwt: string;
+    discord_bot?: string;
   };
   message: string;
   error?: string;
@@ -39,22 +43,9 @@ export interface githubOrgRequest {
 }
 
 export interface discordRequest {
-  discord: {
-    discord_user_id: string;
-    username: string;
-    avatar: string;
-    discriminator: string;
-    public_flags: number;
-    flags: number;
-    banner: null | string;
-    banner_color: null | string;
-    accent_color: null | number;
-    locale: string;
-    mfa_enabled: boolean;
-    email: string;
-    verified: boolean;
-  };
+  code: string;
   memberId: string;
+  redirectUri: string;
 }
 
 export interface uploadProfilePicRequest {
@@ -103,17 +94,25 @@ interface onboarding {
 }
 
 export interface getLatestDaoForMemberResponse {
-  data: null | string;
+  data: {
+    dao: {
+      dao_id: string;
+    };
+  };
   message: string;
 }
 
-export interface departmentRequest {
+export interface departmentRequestBulk {
   daoId: string;
   departments: string[];
 }
+export interface departmentRequest {
+  daoId: string;
+  department: string;
+}
 
 export interface typeOfMemberReq {
-  memberId: string;
+  linkId: string;
   stepId: 'type_of_member';
   value: {
     user: 'admin' | 'contributor';
@@ -121,7 +120,7 @@ export interface typeOfMemberReq {
 }
 
 export interface AppsSendReq {
-  memberId: string;
+  linkId: string;
   stepId: 'INTEGRATIONS';
   value: any;
 }

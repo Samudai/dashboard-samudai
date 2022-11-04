@@ -20,6 +20,7 @@ import ProjectSelect from 'components/@popups/ProjectImport/elements/ProjectSele
 import TaskAdd from 'components/@popups/TaskAdd/TaskAdd';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Board from 'components/Board/Board';
+import Loader from 'components/Loader/Loader';
 import TaskCalendar from 'components/TaskCalendar/TaskCalendar';
 import { ProjectCard } from 'components/project';
 import Button from 'ui/@buttons/Button/Button';
@@ -30,7 +31,6 @@ import GridCalendarIcon from 'ui/SVG/GridCalendarIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import { KanbanHelper, dynamicColumnType } from 'utils/helpers/KanbanHelper';
 import styles from '../styles/Projects.module.scss';
-import Loader from 'components/Loader/Loader';
 
 type viewType = {
   type: 'kanban' | 'calendar';
@@ -155,7 +155,7 @@ const Projects: React.FC = () => {
   const handleDropDownChange = (value: dropdownItem) => {
     setActiveDropDown(value);
   };
-  const project = data[0];
+  const project = data.find((item) => item.visibility !== 'private');
 
   if (!project) {
     return <Loader />;

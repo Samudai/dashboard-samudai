@@ -45,8 +45,17 @@ export interface CommonSliceState {
   web3ModalProvider: any;
   daoid: string;
   eventPopUp: boolean;
+  createEvent: boolean;
   reviewsData: WebNotification[];
   paymentsData: WebNotification[];
+  twitterdata: {
+    connected: boolean;
+    value: string;
+  };
+  pinnedProjects: string[];
+  accessList: {
+    [key: string]: AccessEnums.AccessType;
+  };
 }
 
 export const initialState: CommonSliceState = {
@@ -78,7 +87,7 @@ export const initialState: CommonSliceState = {
       total: 0,
     },
   },
-  token_gating: true,
+  token_gating: false,
   token_val: '',
   userName: '',
   showSettings: false,
@@ -89,6 +98,13 @@ export const initialState: CommonSliceState = {
   web3ModalProvider: null,
   daoid: '',
   eventPopUp: false,
+  createEvent: false,
   reviewsData: [] as WebNotification[],
   paymentsData: [] as WebNotification[],
+  twitterdata: {
+    connected: false,
+    value: '',
+  },
+  pinnedProjects: [],
+  accessList: {},
 };

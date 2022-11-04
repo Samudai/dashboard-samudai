@@ -1,9 +1,13 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ProjectEnums, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { members as contributors } from 'root/members';
-import { changeProjectid } from 'store/features/common/slice';
+import {
+  addPinnedProject,
+  changeProjectid,
+  removePinnedProject,
+} from 'store/features/common/slice';
 import { changeShowSettings } from 'store/features/common/slice';
 import { useUpdatePinnedMutation } from 'store/services/projects/totalProjects';
 import { useTypedDispatch } from 'hooks/useStore';
@@ -29,6 +33,8 @@ interface ProjectCardProps {
   project: ProjectResponse;
   visibility?: ProjectEnums.Visibility;
   isPin?: boolean;
+  pinned?: boolean;
+  board?: boolean;
 }
 
 const ProjectCard: React.FC<ProjectCardProps> = ({
@@ -39,11 +45,13 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   department,
   visibility = ProjectVisibilty.PUBLIC,
   isPin,
+  pinned,
+  board = false,
 }) => {
   // const contributors = ProjectHelper.getContributorsAll(project);
   // const comments = ProjectHelper.getCommentsAll(project);
   // const { progress, hours } = ProjectHelper.getStatistics(project);
-  const [bookmark, setBookmark] = React.useState(project?.pinned);
+  const [bookmark, setBookmark] = useState<boolean>(pinned || false);
   const [updatePinned] = useUpdatePinnedMutation();
   const { daoid } = useParams();
   const progress =
@@ -51,12 +59,11 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
       ? 0
       : ((project?.completed_task_count || 0) * 100) / (project?.task_count || 0);
 
-  const isPrivate = visibility === ProjectVisibilty.MEMBER;
+  const isPrivate = project?.visibility === 'private' && !board;
   const navigate = useNavigate();
   const dispatch = useTypedDispatch();
 
   const handlePinned = async (e: any) => {
-    debugger;
     e.stopPropagation();
     setBookmark(!bookmark);
     try {
@@ -68,9 +75,18 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
       }).unwrap();
     } catch (err: any) {
       setBookmark(bookmark);
-      toast('Failure', 5000, 'error', err?.data?.message);
+      toast('Failure', 5000, 'error', err?.data?.message)();
     }
   };
+
+  useEffect(() => {
+    if (bookmark) {
+      dispatch(addPinnedProject({ pinned: project.project_id! }));
+    } else {
+      dispatch(removePinnedProject({ pinned: project.project_id! }));
+    }
+  }, [bookmark, pinned]);
+
   return (
     <Component
       className={clsx(
@@ -79,10 +95,13 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
         className
       )}
       onClick={() => {
-        dispatch(changeProjectid({ projectid: project.project_id! }));
-        setTimeout(() => {
-          navigate(`/${daoid}/projects/${project.project_id}/board`);
-        }, 100);
+        if (!!isPrivate) return;
+        else {
+          dispatch(changeProjectid({ projectid: project.project_id! }));
+          setTimeout(() => {
+            navigate(`/${daoid}/projects/${project.project_id}/board`);
+          }, 100);
+        }
       }}
     >
       <div className={styles.wrapper} data-role="wrapper">
@@ -107,11 +126,12 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                 {/* <div>Department: {project.department}</div> */}
                 <button className={clsx(!!bookmark ? styles.btn1 : styles.btn)}>
                   {!isPin ? (
-                    <PenIcon
-                      onClick={() => {
-                        dispatch(changeShowSettings({ showSettings: true }));
-                      }}
-                    />
+                    // <PenIcon
+                    //   onClick={() => {
+                    //     dispatch(changeShowSettings({ showSettings: true }));
+                    //   }}
+                    // />
+                    <></>
                   ) : (
                     <ArchiveIcon onClick={(e) => handlePinned(e)} />
                   )}
@@ -166,11 +186,12 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
               </p> */}
               <button className={clsx(!!bookmark ? styles.btn1 : styles.btn)}>
                 {!isPin ? (
-                  <PenIcon
-                    onClick={() => {
-                      dispatch(changeShowSettings({ showSettings: true }));
-                    }}
-                  />
+                  // <PenIcon
+                  //   onClick={() => {
+                  //     dispatch(changeShowSettings({ showSettings: true }));
+                  //   }}
+                  // />
+                  <></>
                 ) : (
                   <ArchiveIcon onClick={(e) => handlePinned(e)} />
                 )}
@@ -216,7 +237,9 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
               <ul className={styles.rowStats}>
                 <li className={styles.rowStatsItem}>
                   <PeopleIcon className={styles.rowStatsIcon} />
-                  <p className={styles.rowStatsValue}>{contributors.length}</p>
+                  <p className={styles.rowStatsValue}>
+                    {project?.contributor_list?.length}
+                  </p>
                 </li>
                 {/* <li className={styles.rowStatsItem}>
                   <CommentsIcon className={styles.rowStatsIcon} />

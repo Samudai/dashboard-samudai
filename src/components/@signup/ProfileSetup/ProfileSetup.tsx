@@ -5,21 +5,21 @@ import BackButton from '../elements/BackButton/BackButton';
 import SetupOpensea from './steps/SetupOpensea/SetupOpensea';
 import { changeProfilePicture, selectProfilePicture } from 'store/features/common/slice';
 import {
-  useCreateDepartmentMutation,
   useLazyCheckUserNameQuery,
   useOnboardingUpdateAdminMutation,
   useOnboardingUpdateMutation,
 } from 'store/services/Login/login';
 import { onboardingUpdateRequest } from 'store/services/Login/model';
+import { useCreateDepartmentBulkMutation } from 'store/services/Settings/settings';
 import { useTypedDispatch } from 'hooks/useStore';
 import { useTypedSelector } from 'hooks/useStore';
+import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import { ControlButton, ModalTitle } from '../elements';
 import { ProfileSetupProps } from '../types';
 import { SetupBiography, SetupImgName, SetupSkills, SetupSocials } from './steps';
 import './ProfileSetup.scss';
-import mixpanel from 'utils/mixpanel/mixpanelInit';
 
 const step_titles1 = ['Profile Set-up', 'Add Portfolio Links'];
 const step_titles2 = ['Your Departments', 'Your Departments'];
@@ -33,13 +33,14 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
   const [onboardingUpdate] = useOnboardingUpdateMutation();
   const [adminOboarded] = useOnboardingUpdateAdminMutation();
   const [checkUserName] = useLazyCheckUserNameQuery();
-  const [createDepartment] = useCreateDepartmentMutation();
+  const [createDepartment] = useCreateDepartmentBulkMutation();
 
   const profile_picture = useTypedSelector(selectProfilePicture);
   console.log('ProfileSetup -> profile_picture', profile_picture);
   const localData = localStorage.getItem('signUp');
   const parsedData = JSON.parse(localData!);
   const account_type = parsedData.account_type;
+  const [loading, setLoading] = useState(false);
 
   const onPrevStep = () => {
     setStep(Math.max(1, step - 1));
@@ -122,6 +123,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
         },
       } as unknown as onboardingUpdateRequest;
       if (account_type === 'admin' && !!state.department) {
+        setLoading(true);
         createDepartment({
           daoId: localStorage.getItem('daoId')!,
           departments: state.department,
@@ -135,9 +137,9 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
                 mixpanel.track('create_departments_onboarding', {
                   daoId: localStorage.getItem('daoId')!,
                   departments: JSON.stringify(state.department),
-                })
+                });
                 try {
-                  if (account_type === 'admin') { 
+                  if (account_type === 'admin') {
                     adminOboarded({
                       daoId: localStorage.getItem('daoId') || '',
                       onboarding: true,
@@ -153,29 +155,33 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
                         member_id: member_id,
                         dao_id: localStorage.getItem('daoId') || '',
                         account_type: account_type,
-                      })
+                      });
                       sessionStorage.removeItem('new');
                       sessionStorage.removeItem('apps');
                       navigate('/dashboard/1');
                     });
                   }
                 } catch (err) {
+                  setLoading(false);
                   toast('Failure', 5000, 'Please Try Again', '')();
                   console.log(err);
                 }
               })
               .catch((err) => {
+                setLoading(false);
                 toast('Failure', 5000, 'Please Try Again', '')();
                 console.log(err);
                 return;
               });
           })
           .catch((err) => {
+            setLoading(false);
             console.log(err);
             toast('Failure', 5000, 'Please Try Again', '')();
             return;
           });
       } else {
+        setLoading(true);
         onboardingUpdate(payload)
           .unwrap()
           .then((res) => {
@@ -187,24 +193,23 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
               behanceSocial: !!behanceSocial ? behanceSocial : null,
               mirrorSocial: !!mirrorSocial ? mirrorSocial : null,
               fiverrSocial: !!fiverrSocial ? fiverrSocial : null,
-            })
+            });
             mixpanel.track('connected_apps_contributor', {
               member_id: member_id,
               apps: sessionStorage.getItem('apps'),
-            })
+            });
             mixpanel.track('signup', {
               member_id: member_id,
               account_type: account_type,
               timestamp: new Date().toUTCString(),
-            })
+            });
 
             sessionStorage.removeItem('new');
             sessionStorage.removeItem('apps');
             navigate(`/${getMemberId()}/profile`);
-
-         
           })
           .catch((err) => {
+            setLoading(false);
             toast('Failure', 5000, 'Please Try Again', '')();
             console.log(err);
             return;
@@ -228,10 +233,8 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
     }
   };
   useEffect(() => {
-    const localData = localStorage.getItem('signUp');
-    const parsedData = JSON.parse(localData!);
-    const account_type = parsedData.account_type;
-    if (account_type === 'admin') onChangeStep();
+    const localData = localStorage.getItem('account_type');
+    if (localData === 'admin') onChangeStep();
   }, []);
 
   return (
@@ -244,7 +247,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
         suptitle={`step ${step}/2`}
         title={account_type === 'admin' ? step_titles2[step - 1] : step_titles1[step - 1]}
       />
-      {step === 1 && (
+      {step === 1 && account_type !== 'admin' && (
         <SetupImgName
           onOpenOpensea={() => setOpenOpensea(true)}
           state={state}
@@ -261,7 +264,11 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
       )}
       <div className="modal-controls profile-setup__controls">
         {/* <ControlButton title="Skip" onClick={onChangeStep} variant="outline" /> */}
-        <ControlButton title="Next" onClick={onChangeStep} disabled={!enableNext} />
+        <ControlButton
+          title={loading ? 'Loading' : 'Next'}
+          onClick={onChangeStep}
+          disabled={!enableNext || loading}
+        />
       </div>
       <SetupOpensea
         active={openOpensea}

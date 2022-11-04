@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import * as Socials from 'UI/SVG/socials';
@@ -17,6 +17,9 @@ interface PorfolioLinksProps {
   onChange: (
     name: keyof FormDataLinksType
   ) => (e: React.ChangeEvent<HTMLInputElement>) => void;
+  temp: boolean;
+  setTemp: Dispatch<SetStateAction<boolean>>;
+  fun: () => Promise<void>;
 }
 interface FormDataLinksType {
   twitter: string;
@@ -30,49 +33,65 @@ type OrderType = {
   icon: JSX.Element;
   id: number;
   value: string;
+  placeholder: string;
+  username: string;
 };
 
 const order: OrderType[] = [
+  {
+    id: 5,
+    value: '',
+    name: 'discord',
+    icon: <Socials.DiscordDAOSocials />,
+    placeholder: 'https://discord.gg/',
+    username: 'invite',
+  },
   {
     id: 1,
     value: '',
     name: 'twitter',
     icon: <Socials.Twitter />,
-  },
-  {
-    id: 2,
-    value: '',
-    name: 'behance',
-    icon: <Socials.Behance />,
-  },
-  {
-    id: 3,
-    value: '',
-    name: 'dribble',
-    icon: <Socials.Dribbble />,
+    placeholder: 'https://twitter.com/',
+    username: 'username',
   },
   {
     id: 4,
     value: '',
     name: 'mirror',
     icon: <Socials.Mirror />,
+    placeholder: 'https://mirror.xyz/',
+    username: 'username',
   },
   {
-    id: 5,
+    id: 3,
     value: '',
-    name: 'discord',
-    icon: <Socials.DiscordDAOSocials />,
+    name: 'website',
+    icon: <Socials.Dribbble />,
+    placeholder: 'https://website.xyz',
+    username: '',
   },
 ];
 
-const DaoSocialsPopup: React.FC<PorfolioLinksProps> = ({ links, onChange }) => {
+const DaoSocialsPopup: React.FC<PorfolioLinksProps> = ({
+  links,
+  onChange,
+  onClose,
+  temp,
+  setTemp,
+  fun,
+}) => {
   const [socials, setSocials] = useState(order);
   const { daoid } = useParams();
+
   const access: boolean =
     useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
 
+  useEffect(() => {
+    setSocials(order.map((item) => ({ ...item, value: links[item.name] })));
+  }, []);
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>, id: number) => {
-    const newSocials = socials.map((item) => {
+    const newSocials = socials?.map((item: any) => {
       if (item.id === id) {
         return {
           ...item,
@@ -87,7 +106,7 @@ const DaoSocialsPopup: React.FC<PorfolioLinksProps> = ({ links, onChange }) => {
   const handleSave = async () => {
     try {
       const payload = {
-        daoSocial: socials.map((item) => {
+        daoSocial: socials?.map((item: any) => {
           return {
             type: item.name,
             url: item.value,
@@ -95,9 +114,22 @@ const DaoSocialsPopup: React.FC<PorfolioLinksProps> = ({ links, onChange }) => {
           };
         }),
       };
+      // const obj: any = {};
+      // order.forEach((item) => (obj[item.name] = item.placeholder));
+      // socials.forEach((item) => {
+      //   if (item.value === '' || item.value.startsWith(obj[item.name])) {
+      //   } else {
+      //     return toast('Failure', 50000, 'Check the socials links', '')();
+      //   }
+      // });
       const res = await updateSocial(payload).unwrap();
+      setSocials(socials?.map((item) => ({ ...item, value: links[item.name] })));
+      toast('Success', 5000, 'Socials updated', '')();
+      await fun();
+      setTemp(!temp);
+      onClose?.();
     } catch (err: any) {
-      toast('Failure', 5000, 'Save Failed', '');
+      toast('Failure', 5000, 'Save Failed', '')();
     }
   };
 
@@ -111,7 +143,14 @@ const DaoSocialsPopup: React.FC<PorfolioLinksProps> = ({ links, onChange }) => {
             onClick={() =>
               setSocials([
                 ...socials,
-                { name: 'Link', value: '', icon: <></>, id: socials.length + 1 },
+                {
+                  name: 'Link',
+                  value: '',
+                  icon: <></>,
+                  id: socials.length + 1,
+                  placeholder: '',
+                  username: '',
+                },
               ])
             }
           >
@@ -120,13 +159,13 @@ const DaoSocialsPopup: React.FC<PorfolioLinksProps> = ({ links, onChange }) => {
         )}
       </div>
       <ul className={styles.list}>
-        {socials.map((item: any) => (
+        {socials?.map((item: any) => (
           <li className={styles.listItem} key={item.name}>
             <div className={styles.icon}>{item?.icon || ''}</div>
             <Input
               value={item.value}
               onChange={(e) => handleChange(e, item.id)}
-              placeholder={item.name}
+              placeholder={item.placeholder.toLowerCase() + item.username.toLowerCase()}
               className={styles.input}
             />
           </li>

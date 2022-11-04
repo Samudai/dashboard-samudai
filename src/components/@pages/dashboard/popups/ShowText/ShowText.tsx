@@ -9,6 +9,7 @@ import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import TextArea from 'ui/@form/TextArea/TextArea';
+import PenIcon from 'ui/SVG/PenIcon';
 import { Snapchat } from 'ui/SVG/socials';
 import { RequestType } from 'utils/activity/sendActivityUpdate';
 import { updateActivity } from 'utils/activity/updateActivity';
@@ -37,6 +38,7 @@ const ShowText: React.FC<ShowTextProps> = ({ onCloseModal, text, title }) => {
         value={text}
         // onChange={setSpaceId}
         className={styles.input}
+        style={{ color: '#a0a0a0e0' }}
       />
       {/* <Button color="green" className={styles.doneBtn}>
         <span>Done</span>

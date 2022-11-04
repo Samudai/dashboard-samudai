@@ -4,7 +4,7 @@ import store from 'store/store';
 export const getMemberId = () => {
   const localData = localStorage.getItem('signUp');
   const localDataParse = JSON.parse(localData!);
-  return localDataParse?.member_id;
+  return localDataParse?.member_id || '';
 };
 
 export const getMemberfromAddress = async (walletAddress: string) => {

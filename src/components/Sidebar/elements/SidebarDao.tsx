@@ -5,6 +5,7 @@ import { DAOType, mockup_daos } from 'root/mockup/daos';
 import { replaceParam } from 'root/router/utils';
 import {
   changeAccess,
+  changeAccessList,
   changeActiveDao,
   changeActiveDaoName,
   changeGuildId,
@@ -58,7 +59,8 @@ const SidebarDao: React.FC<{ mini?: boolean }> = ({ mini }) => {
         path[1] = bool ? activeDAO.id : daoid!;
         let newPath: string;
         if (path[2] === 'dashboard') newPath = path.slice(0, 4).join('/');
-        else if (path[2] === 'settings') newPath = path.slice(0, 4).join('/');
+        else if (path[2] === 'settings') newPath = path.slice(0, 6).join('/');
+        else if (path[2] === 'projects') newPath = path.slice(0, 8).join('/');
         else newPath = path.slice(0, 3).join('/');
         // const newPath = path.join('/');
         navigate(`${newPath}`);
@@ -80,6 +82,11 @@ const SidebarDao: React.FC<{ mini?: boolean }> = ({ mini }) => {
       try {
         const response = await getDao(member_id).unwrap();
         console.log('response:', response);
+        const obj: any = {};
+        response?.data?.forEach((val) => {
+          obj[val.dao_id] = val.access;
+        });
+        dispatch(changeAccessList({ accessList: obj }));
         const dao = response?.data?.map((val) => {
           return {
             id: val.dao_id,

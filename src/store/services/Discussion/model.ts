@@ -15,6 +15,7 @@ export interface creatDiscussionRequest {
     category_id?: string;
     closed: boolean;
   };
+  participants: string[];
 }
 
 export interface getDiscussionResponse {
@@ -45,6 +46,15 @@ export interface getMessageResponse {
 export interface getDiscussionByMemberIdResponse {
   message: string;
   data: DiscussionResponse[];
+  error?: string;
+}
+
+export interface discussionByProposalRes {
+  message: string;
+  data: {
+    discussion_id: string;
+    dao_id: string;
+  };
   error?: string;
 }
 

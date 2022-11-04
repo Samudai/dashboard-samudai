@@ -4,9 +4,8 @@ import axios from 'axios';
 import { changeGcal, changeJwt } from 'store/features/common/slice';
 import store from 'store/store';
 import Loader from 'components/Loader/Loader';
+import { toast } from 'utils/toast';
 import styles from 'styles/pages/pipeline-form.module.scss';
-import { toast } from "utils/toast";
-
 
 function GCal() {
   const [searchParams] = useSearchParams();
@@ -30,6 +29,7 @@ function GCal() {
         linkId: localStorage.getItem('daoId')!,
         code: code,
         redirectUri: window.location.origin + '/gcaldao',
+        member_type: 'admin',
       })
       .then((res) => {
         console.log(res);

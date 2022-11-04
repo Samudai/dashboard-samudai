@@ -12,24 +12,17 @@ import './DAOSocials.scss';
 
 interface SocialsProps {
   className?: string;
-  social?: {
-    type: string;
-    url: string;
-  }[];
+  social?: any;
 }
 
 const Socials: React.FC<SocialsProps> = ({ className, social }) => {
   // const user = useTypedSelector(selectUserData);
   const [updateSocial] = useUpdateDaoSocialsMutation();
-  const [socials, setSocials] = useState<any>({});
+  const [socials, setSocials] = useState<any>(social);
 
   useEffect(() => {
-    const user: any = {};
-    social?.forEach((val) => {
-      user[val.type] = val.url;
-    });
-    setSocials(user);
-  }, []);
+    setSocials(social);
+  }, [social]);
 
   return (
     <div className={clsx('socials', className)}>
@@ -45,7 +38,7 @@ const Socials: React.FC<SocialsProps> = ({ className, social }) => {
           icon={<SocialIcons.Twitter />}
         />
         <SocialsItem
-          className="icon-discord"
+          className={clsx(social?.mirror ? 'icon-mirror1' : 'icon-mirror')}
           href={socials?.mirror}
           icon={<SocialIcons.Mirror />}
         />

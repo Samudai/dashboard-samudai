@@ -22,8 +22,8 @@ const TeamMember: React.FC<TeamMemberProps> = ({ active, data, onClick }) => {
           />
         </div>
         <div className={styles.content}>
-          <h4 className={styles.name}>{data.username}</h4>
-          <p className={styles.prof}>{data.member_id}</p>
+          <h4 className={styles.name}>{data.name}</h4>
+          <p className={styles.prof}>{data.username}</p>
         </div>
       </div>
       <div className={styles.right}>

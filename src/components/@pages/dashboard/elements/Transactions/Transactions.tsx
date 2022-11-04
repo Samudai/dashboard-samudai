@@ -4,6 +4,7 @@ import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import { GnosisFetch } from '@samudai_xyz/web3-sdk';
 import {
   selectAccess,
+  selectAccessList,
   selectActiveDao,
   selectProvider,
 } from 'store/features/common/slice';
@@ -28,7 +29,8 @@ const Transactions: React.FC = () => {
   const activeDAO = useTypedSelector(selectActiveDao);
   const [defaultProvider] = useLazyGetDefaultProviderQuery();
   const navigate = useNavigate();
-  const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
+  const access =
+    useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
 
   useEffect(() => {
     const fun = async () => {
@@ -67,7 +69,7 @@ const Transactions: React.FC = () => {
       ) : (
         <div
           className="transactions__header"
-          style={{ marginTop: '20px', color: 'white' }}
+          style={{ marginTop: '20px', color: '#fdc087' }}
         >
           No recent transactions
         </div>

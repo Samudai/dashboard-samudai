@@ -13,6 +13,7 @@ import GCalDao from 'pages/Gcal/GcalDao';
 import GCalUser from 'pages/Gcal/GcalUser';
 import GithubOrg from 'pages/GitHub/GithubOrg';
 import GithubUser from 'pages/GitHub/GithubUser';
+import Invite from 'pages/Invite/Invite';
 import Login from 'pages/Login/Login';
 import Notion from 'pages/Notion/Notion';
 import PipelineFormPage from 'pages/pipeline-form';
@@ -52,7 +53,6 @@ const Routing = () => {
           dispatch(changeUrl({ url: url }));
           setUrl(url);
         }
-
         navigate('/check');
       } else {
         navigate(url);
@@ -104,7 +104,7 @@ const Routing = () => {
       <Route path="/gcaldao" element={<GCalDao />} />
       <Route path="/:formid/form" element={<PipelineFormPage />} />
       <Route path="/check" element={<CheckFile />} />
-      <Route path="/invite/project/:inviteid" element={<CheckFile />} />
+      <Route path="/invite/project/:inviteid" element={<Invite />} />
       <Route element={<ProtectedRoutes />}>
         {filteredRoutes.map((route) => (
           <Route

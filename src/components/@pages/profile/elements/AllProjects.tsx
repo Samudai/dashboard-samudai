@@ -1,10 +1,12 @@
 import { useEffect } from 'react';
+import { useParams } from 'react-router-dom';
 import { selectActiveDao, selectRoles } from 'store/features/common/slice';
 import { selectProjects } from 'store/features/projects/slice';
 import { useGetProjectByMemberIdMutation } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Block from 'components/Block/Block';
 import { ProjectList } from 'components/project';
+import { getMemberId } from 'utils/utils';
 import styles from '../styles/AllProjects.module.scss';
 
 interface AllProjectsProps {
@@ -14,12 +16,14 @@ interface AllProjectsProps {
 
 const AllProjects: React.FC<AllProjectsProps> = ({ setShowProjects, showProjects }) => {
   // const { data } = useTypedSelector(selectProjects);
+  const { memberid } = useParams();
   const activeDAO = useTypedSelector(selectActiveDao);
   const roles = useTypedSelector(selectRoles);
   const dispatch = useTypedDispatch();
   const localData = localStorage.getItem('signUp');
   const parsedData = !!localData && JSON.parse(localData);
   const member_id = !!parsedData && parsedData.member_id;
+  const sameMember = getMemberId() === memberid;
   const payload = {
     member_id: member_id,
     daos: [
@@ -54,7 +58,12 @@ const AllProjects: React.FC<AllProjectsProps> = ({ setShowProjects, showProjects
         </button>
       </Block.Header>
       <Block.Scrollable className={styles.content}>
-        <ProjectList className={styles.list} projects={data?.data} />
+        <ProjectList
+          className={styles.list}
+          projects={data?.data}
+          sameMember
+          contributor
+        />
       </Block.Scrollable>
     </Block>
   );

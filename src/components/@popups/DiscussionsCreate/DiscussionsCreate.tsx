@@ -1,20 +1,24 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Select from 'react-select';
 import { updateActivity } from '../../../utils/activity/updateActivity';
 import Popup from '../components/Popup/Popup';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
-import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
+import { ActivityEnums, Member } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { selectActiveDao } from 'store/features/common/slice';
 import { useCreateDiscussionMutation } from 'store/services/Discussion/discussion';
+import { useLazySearchMemberQuery } from 'store/services/Search/Search';
 import store from 'store/store';
+import useDebounce from 'hooks/useDebounce';
 import useInput from 'hooks/useInput';
 import { useTypedSelector } from 'hooks/useStore';
+import { selectRoleStyles } from 'components/@pages/settings/utils/select-role.styles';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import Radio from 'ui/@form/Radio/Radio';
 import TextArea from 'ui/@form/TextArea/TextArea';
+import Highlighter from 'ui/Highlighter/Highlighter';
 import Members from 'ui/Members/Members';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import { RequestType } from 'utils/activity/sendActivityUpdate';
@@ -23,9 +27,15 @@ import { toast } from 'utils/toast';
 import { DiscussionType } from 'utils/types/Discussions';
 import { IUser } from 'utils/types/User';
 import { getMemberId } from 'utils/utils';
+import styles1 from 'styles/pages/discovery.module.scss';
 import ParticipantsAdd from './ParticipantsAdd';
 import styles from './styles/DiscussionsCreate.module.scss';
 
+interface IMember {
+  member_id: string;
+  username: string;
+  profile_picture?: string | null;
+}
 
 interface DiscussionsCreateProps {
   onClose: () => void;
@@ -37,6 +47,9 @@ const DiscussionsCreate: React.FC<DiscussionsCreateProps> = ({
   fetchDiscussions,
 }) => {
   const [createDiscussion] = useCreateDiscussionMutation();
+  const [search, setSearch] = useState('');
+  const [searchMember] = useLazySearchMemberQuery();
+  const [asigneeUsers, setAsigneeUsers] = useState<string[]>([]);
   const activeDao = useTypedSelector(selectActiveDao);
   const localData = localStorage.getItem('signUp');
   const member_id =
@@ -46,6 +59,30 @@ const DiscussionsCreate: React.FC<DiscussionsCreateProps> = ({
   const [showParticipants, setShowParticipants] = useState(false);
   const [participants, setParticipants] = useState<IUser[]>([]);
   const [associated, setAssociated] = useState<DiscussionType>(DiscussionType.Project);
+  const [memberData, setMemberData] = useState<any[]>([]);
+
+  const handleSearch = (value: string) => {
+    setSearch(value);
+  };
+
+  const fun2 = async () => {
+    if (search.length > 1 && search.length < 3) return;
+    try {
+      const res2 = await searchMember(!!search ? `${search}` : '').unwrap();
+      setMemberData(res2?.data || ([] as Member[]));
+    } catch (err) {
+      toast('Failure', 5000, 'Error in fetching discovery data', '');
+    }
+  };
+  const funMember = useDebounce(fun2, 500);
+
+  const handleChange = (e: any) => {
+    setAsigneeUsers(Array.isArray(e) ? e.map((x) => x.member_id) : []);
+  };
+
+  useEffect(() => {
+    funMember(undefined);
+  }, [search]);
 
   const handleToggleParticipants = (user: IUser) => {
     if (participants.some((p) => p.id === user.id)) {
@@ -71,6 +108,7 @@ const DiscussionsCreate: React.FC<DiscussionsCreateProps> = ({
           category: associated,
           closed: false,
         },
+        participants: asigneeUsers,
       })
         .unwrap()
         .then((res) => {
@@ -153,7 +191,37 @@ const DiscussionsCreate: React.FC<DiscussionsCreateProps> = ({
         onChange={setDescription}
         className={styles.description}
       />
-      <div className={styles.row}>
+      <PopupSubtitle text="Participants" />
+      <div style={{ marginTop: '20px' }}>
+        <Select
+          classNamePrefix="rs"
+          inputValue={search}
+          isSearchable
+          isClearable
+          isMulti
+          onChange={handleChange}
+          onInputChange={handleSearch}
+          options={memberData.map((item) => ({
+            ...item,
+            value: item.member_id,
+            label: item.username,
+          }))}
+          placeholder="Type to search"
+          styles={selectRoleStyles}
+          formatOptionLabel={(user: IMember) => (
+            <div className={styles1.content}>
+              <p
+                className={styles1.contentName}
+                data-select-name
+                style={{ color: 'white' }}
+              >
+                <Highlighter search={search} text={user.username} />
+              </p>
+            </div>
+          )}
+        />
+      </div>
+      {/* <div className={styles.row}>
         <PopupSubtitle text="Participants" />
         <Button
           color="orange"
@@ -165,14 +233,20 @@ const DiscussionsCreate: React.FC<DiscussionsCreateProps> = ({
         </Button>
       </div>
       {showParticipants && (
-        <div className={styles.participants}>
-          {/* <Members className={styles.members} users={participants.map((p) => p.avatar)} /> */}
-          <ParticipantsAdd
-            participants={participants}
-            toggleParticipants={handleToggleParticipants}
+         <div className={styles.participants}>
+           <Members className={styles.members} users={asigneeUsers} /> 
+          <Input
+            title="Seacrh Contributors"
+            value={search}
+            onChange={setSearch}
+            placeholder="Search Contributors"
           />
+          // {/* <ParticipantsAdd
+          //   participants={participants}
+          //   toggleParticipants={handleToggleParticipants}
+          // /> 
         </div>
-      )}
+      )} */}
       <PopupSubtitle className={styles.subtitle} text="Associated with" />
       <ul className={styles.type}>
         {Object.values(DiscussionType).map((type) => (

@@ -1,9 +1,10 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import routes from 'root/router/routes';
 import { replaceParam } from 'root/router/utils';
 import { toggleExtendedSidebar } from 'store/features/app/slice';
-import { selectActiveDao } from 'store/features/common/slice';
+import { selectAccessList, selectActiveDao } from 'store/features/common/slice';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
@@ -18,22 +19,25 @@ const SidebarOverview = () => {
   const dispatch = useTypedDispatch();
   const activeDao = useTypedSelector(selectActiveDao);
   const { daoid } = useParams();
+  const accessActiveDao =
+    useTypedSelector(selectAccessList)?.[activeDao!] ===
+    AccessEnums.AccessType.MANAGE_DAO;
+
   const onClick = () => dispatch(toggleExtendedSidebar(false));
   const alertPopup = usePopup();
 
   return (
     <div className="sidebar-overview">
       <nav className="sidebar-overview__nav">
-        <div
-          onClick={(e) => {
-            alertPopup.open();
-            e.stopPropagation();
-          }}
-        >
+        <div onClick={(e) => {}}>
           <RouteLink
-            onClick={onClick}
+            onClick={(e) => {
+              e.stopPropagation();
+              activeDao === '' && alertPopup.open();
+              activeDao !== '' && onClick();
+            }}
             icon={<SidebarIcons.Dashboard />}
-            to={`/${activeDao}/dashboard/1`}
+            to={activeDao !== '' ? `/${activeDao}/dashboard/1` : '#'}
             title="Dashboard"
           />
         </div>
@@ -43,13 +47,15 @@ const SidebarOverview = () => {
           icon={<SearchStatusIcon />}
           title="Discovery"
         />
-        <RouteLink
-          onClick={onClick}
-          to={'/' + activeDao + routes.payments}
-          icon={<PaymentsIcon />}
-          title="Payments"
-        />
-        <RouteLink
+        {accessActiveDao && (
+          <RouteLink
+            onClick={onClick}
+            to={'/' + activeDao + routes.payments}
+            icon={<PaymentsIcon />}
+            title="Payments"
+          />
+        )}
+        {/* <RouteLink
           onClick={onClick}
           to={routes.messages + '/' + activeDao}
           icon={<SidebarIcons.Sms />}
@@ -60,7 +66,7 @@ const SidebarOverview = () => {
           to={routes.rewards}
           icon={<SidebarIcons.Rewards />}
           title="Rewards"
-        />
+        /> */}
       </nav>
       <PopupBox active={alertPopup.active} onClose={alertPopup.close}>
         <DashboardAlert onClose={alertPopup.close} />

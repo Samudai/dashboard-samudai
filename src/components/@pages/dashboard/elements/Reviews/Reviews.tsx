@@ -6,7 +6,11 @@ import ReviewPopup from './popups/ReviewPopUp';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import clsx from 'clsx';
-import { selectAccess, selectActiveDao } from 'store/features/common/slice';
+import {
+  selectAccess,
+  selectAccessList,
+  selectActiveDao,
+} from 'store/features/common/slice';
 import { useLazyGetReviewQuery } from 'store/services/Dashboard/dashboard';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
@@ -37,7 +41,8 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
   const [loading, setLoading] = useState(false);
   const [getReview] = useLazyGetReviewQuery();
   const [totalRatings, setTotalRatings] = useState(0);
-  const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
+  const access =
+    useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
 
   const fetchData = () => {
     setLoading(true);
@@ -102,7 +107,9 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
                     textAlign: 'right',
                     marginRight: '20px',
                     font: '400 14px/1.25 "Lato", sans-serif',
+                    cursor: 'pointer',
                   }}
+                  onClick={reviewPopupState.open}
                 >
                   +{data.length - 2} more
                 </p>

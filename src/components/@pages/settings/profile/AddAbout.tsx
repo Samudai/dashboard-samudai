@@ -1,6 +1,7 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
 import { ActivityEnums, DAO } from '@samudai_xyz/gateway-consumer-types';
+import clsx from 'clsx';
 import { setConstantValue } from 'typescript';
 import { selectActiveDao } from 'store/features/common/slice';
 import { useUpdateDaoMutation } from 'store/services/Dao/dao';
@@ -20,21 +21,36 @@ import styles from './styles/AddAbout.module.scss';
 interface AddAboutProps {
   onCloseModal?: () => void;
   daoData: DAO;
+  value: string;
   setValue: (value: string) => void;
   setConnected?: (state: boolean) => React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-const AddAbout: React.FC<AddAboutProps> = ({ onCloseModal, daoData, setValue }) => {
+const AddAbout: React.FC<AddAboutProps> = ({
+  onCloseModal,
+  daoData,
+  setValue,
+  value,
+}) => {
   const [updateDao] = useUpdateDaoMutation();
   const { daoid } = useParams();
   const activeDao = useTypedSelector(selectActiveDao);
-  const [text, setText, _, clearText] = useInput<HTMLTextAreaElement>('');
+  const [text, setText, _, clearText] = useInput<HTMLTextAreaElement>(
+    !!value ? value : ''
+  );
 
   const handleSubmit = () => {
     if (!text) {
       toast('Failure', 5000, 'Input Field cannot be empty', '')();
       return;
     }
+    if (text.length > 1500)
+      return toast(
+        'Failure',
+        5000,
+        'Input Field cannot be more than 1500 characters',
+        ''
+      )();
     const dao = daoData;
     dao.about = text;
 
@@ -79,17 +95,17 @@ const AddAbout: React.FC<AddAboutProps> = ({ onCloseModal, daoData, setValue }) 
   };
   return (
     <React.Fragment>
-      <PopupTitle
-        icon={require('components/@signup/icons/Snapshot.jpeg')}
-        title="Adding About"
-      />
-      <TextArea
-        placeholder="Enter your about"
-        title="Enter About"
-        value={text}
-        onChange={setText}
-        className={styles.textArea}
-      />
+      <PopupTitle icon={require('./laptop.png')} title="Adding About" />
+      <div>
+        <TextArea
+          placeholder="Enter your about"
+          title="Enter About"
+          value={text}
+          onChange={setText}
+          className={clsx(styles.textArea, 'orange-scrollbar')}
+          style={{ minHeight: '300px', overflowY: 'scroll' }}
+        />
+      </div>
       <Button color="green" className={styles.doneBtn} onClick={handleSubmit}>
         <span>Done</span>
       </Button>

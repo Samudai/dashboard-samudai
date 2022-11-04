@@ -9,18 +9,18 @@ const ChartLine: React.FC<ChartLineProps> = (props) => {
 
   const data: ChartData<'line'> = {
     labels: values
-      .slice(0, period.value)
-      .reverse()
-      .slice(-period.value)
-      .map(({ date }) => chartDateFormatter(date)),
+      ?.slice(0, period.value)
+      ?.reverse()
+      ?.slice(-period.value)
+      ?.map(({ date }) => chartDateFormatter(date)),
     datasets: [
       {
         cubicInterpolationMode: 'monotone',
         data: values
-          .slice(0, period.value)
-          .reverse()
-          .slice(-period.value)
-          .map(({ value }) => value),
+          ?.slice(0, period.value)
+          ?.reverse()
+          ?.slice(-period.value)
+          ?.map(({ value }) => value),
         borderColor: tab.color,
         borderWidth: 2,
         fill: true,
@@ -32,11 +32,7 @@ const ChartLine: React.FC<ChartLineProps> = (props) => {
   };
 
   return (
-    <Line
-      data={data}
-      options={getLineOptions(tab)}
-      plugins={[tooltipVerticalLine]}
-    />
+    <Line data={data} options={getLineOptions(tab)} plugins={[tooltipVerticalLine]} />
   );
 };
 

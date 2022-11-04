@@ -55,6 +55,8 @@ const SetupImgName: React.FC<SetupImgNameProps> = ({
 
   const onChangeName: ChangeNameType = ({ target: { value } }) => {
     setState((prev) => ({ ...prev, nickname: value }));
+    const regex = new RegExp('^(?=[a-z0-9._]{3,18}$)(?!.*[_.]{2})[^_.].*[^_.]$');
+    if (!regex.test(value)) return setIsValid(false);
     checkUserName(value.trim().toLowerCase())
       .unwrap()
       .then((res) => {
@@ -118,7 +120,7 @@ const SetupImgName: React.FC<SetupImgNameProps> = ({
         onChange={onChangeName}
       />
       {!isValid && (
-        <h6 className="setup-img__title profile-setup__title">
+        <h6 className="setup-img__title profile-setup__title" style={{ color: 'red' }}>
           Please enter a different nickname
         </h6>
       )}

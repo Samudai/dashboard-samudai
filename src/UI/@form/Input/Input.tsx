@@ -25,7 +25,21 @@ interface InputProps {
 }
 
 const Input = React.forwardRef<HTMLDivElement, InputProps>(
-  ({ title, value, className, icon, controls, inputRef, inputHeight, error, ...props }, ref) => {
+  (
+    {
+      title,
+      value,
+      className,
+      icon,
+      controls,
+      inputRef,
+      inputHeight,
+      error,
+      placeholder,
+      ...props
+    },
+    ref
+  ) => {
     return (
       <div ref={ref} className={clsx('ui-input', className)}>
         {title && (
@@ -40,6 +54,7 @@ const Input = React.forwardRef<HTMLDivElement, InputProps>(
             type="text"
             value={value}
             className="ui-input__input"
+            placeholder={placeholder}
             data-role="input"
             style={{ minHeight: !!inputHeight ? inputHeight : '' }}
             {...props}
@@ -47,7 +62,9 @@ const Input = React.forwardRef<HTMLDivElement, InputProps>(
           {controls}
         </div>
         {error && (
-          <p className="ui-input__error" data-role="error">{error}</p>
+          <p className="ui-input__error" data-role="error">
+            {error}
+          </p>
         )}
       </div>
     );

@@ -15,15 +15,6 @@ import '../styles/AddWallet.scss';
 
 const ChainValues: IChainList[] = [
   {
-    id: 9,
-    network: 'EVM',
-    name: 'Rinkeby',
-    chain_id: 4,
-    type: 'testnet',
-    currency: 'RIN',
-    value: 'Rinkeby',
-  },
-  {
     id: 10,
     network: 'EVM',
     name: 'Ethereum',

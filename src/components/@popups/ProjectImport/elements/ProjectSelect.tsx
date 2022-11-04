@@ -1,6 +1,6 @@
 import Select from 'react-select';
 import colors from 'root/constants/colors';
-import { selectStyles } from 'root/constants/selectStyles';
+import { selectStyles } from 'root/constants/selectStyles1';
 import styles from '../styles/ProjectSelect.module.scss';
 
 interface ProjectSelectProps<T> {

@@ -3,6 +3,12 @@ import { CalendarProjects } from '../utils/types';
 import { formatDateToDay, getCurrentDateProject } from '../utils/utils';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
+import {
+  createEventPopUp,
+  selectCreateEvent,
+  setEventPopUp,
+} from 'store/features/common/slice';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import { CalendarCell } from 'utils/calendar';
 import Tooltip from './Tooltip';
@@ -25,7 +31,9 @@ const CellItem: FC<CellItemProps> = ({
   const [tooltipShow, setTooltipShow] = useState(false);
   const [data, setData] = useState([]);
   const currentProject: any = getCurrentDateProject(date, currentProjects);
+  const dispatch = useTypedDispatch();
   console.log('calendar project', currentProject, !!currentProject?.meetings.length);
+  const eventCreate = useTypedSelector(selectCreateEvent);
 
   useEffect(() => {
     const dataObj =
@@ -102,7 +110,12 @@ const CellItem: FC<CellItemProps> = ({
               {`${currentProject?.meetings.length} meeting`}
             </span>
           )}
-          <PlusIcon className="meeting-calendar__plus-icon" />
+          {/* <PlusIcon
+            className="meeting-calendar__plus-icon"
+            onClick={() => {
+              dispatch(createEventPopUp({ createEvent: true }));
+            }}
+          /> */}
         </div>
       </button>
     </li>

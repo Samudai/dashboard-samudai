@@ -1,3 +1,4 @@
+import { IMember } from '../projects/model';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 
 export interface getRolesResponse {
@@ -29,7 +30,7 @@ export interface getAccessResponse {
     id: string;
     dao_id: string;
     access: AccessEnums.AccessType;
-    members: string[];
+    members: IMember[];
     roles: string[];
     created_at: string;
     updated_at: string;

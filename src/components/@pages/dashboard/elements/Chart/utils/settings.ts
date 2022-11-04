@@ -19,7 +19,7 @@ export const chartTabs: ChartTabType[] = [
       { offset: 0, color: 'rgba(174, 212, 255, .5)' },
       { offset: 0.8625, color: 'rgba(31, 33, 35, 0)' },
     ],
-    value: 122,
+    value: 'Coming Soon',
     icon: ChartIcons.User,
   },
   {
@@ -30,7 +30,7 @@ export const chartTabs: ChartTabType[] = [
       { offset: 0, color: 'rgba(253, 192, 135, .5)' },
       { offset: 0.8625, color: 'rgba(31, 33, 35, 0)' },
     ],
-    value: 57,
+    value: 'Coming Soon',
     icon: ChartIcons.Contributors,
   },
   {
@@ -41,7 +41,7 @@ export const chartTabs: ChartTabType[] = [
       { offset: 0, color: 'rgba(221, 195, 245, .5)' },
       { offset: 0.8625, color: 'rgba(31, 33, 35, 0)' },
     ],
-    value: 90,
+    value: 'Coming Soon',
     icon: ChartIcons.Tokens,
   },
   {
@@ -52,7 +52,7 @@ export const chartTabs: ChartTabType[] = [
       { offset: 0, color: 'rgba(255, 231, 140, .5)' },
       { offset: 0.8625, color: 'rgba(31, 33, 35, 0)' },
     ],
-    value: '$500,236.00',
+    value: 'Coming Soon',
     icon: ChartIcons.TotalAmount,
   },
   {
@@ -63,7 +63,7 @@ export const chartTabs: ChartTabType[] = [
       { offset: 0, color: 'rgba(178, 255, 195, .5)' },
       { offset: 0.8625, color: 'rgba(31, 33, 35, 0)' },
     ],
-    value: '$122,236.00',
+    value: 'Coming Soon',
     icon: ChartIcons.ExpectedIncome,
   },
 ];

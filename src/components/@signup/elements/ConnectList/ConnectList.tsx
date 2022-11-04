@@ -1,5 +1,8 @@
 import clsx from 'clsx';
+import Bot from './ConnectDiscordBot';
+import Children from './ConnectListDropDown';
 import Item from './ConnectListItem';
+import Wallet from './ConnectListWallet';
 import './ConnectList.scss';
 
 interface ConnectListProps {
@@ -17,4 +20,7 @@ const ConnectList: React.FC<ConnectListProps> = ({ className, children }) => {
 
 export default Object.assign(ConnectList, {
   Item,
+  Wallet,
+  Children,
+  Bot,
 });

@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
-import { selectAccess, selectActiveDao } from 'store/features/common/slice';
+import {
+  selectAccess,
+  selectAccessList,
+  selectActiveDao,
+} from 'store/features/common/slice';
 import {
   useLazyGetFormQuery,
   useLazyResponsesByDaoIDQuery,
@@ -28,13 +32,15 @@ const DealPipeline: React.FC<DealPipelineProps> = (props) => {
   const createFormPopup = usePopup();
   const updateFormPopup = usePopup();
   const { daoid } = useParams();
+  const navigate = useNavigate();
   const activeDao = useTypedSelector(selectActiveDao);
   const [getForm] = useLazyGetFormQuery();
   const [getResponses] = useLazyResponsesByDaoIDQuery();
   const [data, setData] = useState<GetFormDataItemType[]>([]);
   const [tempData, setTempData] = useState<any[]>([]);
   const [formId, setFormId] = useState<string>('');
-  const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
+  const access =
+    useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
   const editFormClick = async () => {
     try {
       const res = await getForm(activeDao);
@@ -63,6 +69,17 @@ const DealPipeline: React.FC<DealPipelineProps> = (props) => {
       toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
     }
   };
+  const applyFormClick = async () => {
+    try {
+      const res = await getForm(activeDao);
+      window.open(
+        `${window.location.origin}/${res?.data?.data?.form?.form_id!}/form`,
+        '_blank'
+      );
+    } catch (err: any) {
+      toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+    }
+  };
 
   useEffect(() => {
     const fun = async () => {
@@ -71,12 +88,7 @@ const DealPipeline: React.FC<DealPipelineProps> = (props) => {
           const res = await getResponses(daoid).unwrap();
           setTempData(res?.data?.response || []);
         } catch (err: any) {
-          toast(
-            'Failure',
-            5000,
-            'Something went wrong while fetching form responses',
-            err?.data?.message
-          )();
+          console.error(err);
         }
       }
     };
@@ -86,14 +98,26 @@ const DealPipeline: React.FC<DealPipelineProps> = (props) => {
     <Block className={styles.root}>
       <Block.Header className={styles.marginRight20}>
         <Block.Title>Deal Pipeline</Block.Title>
-        {access && (
-          <Button color="orange" className={styles.applyBtn} onClick={editFormClick}>
-            <div className={styles.markIcon}>
-              <MarkIcon />
-            </div>
-            <span>Edit Form</span>
-          </Button>
-        )}
+
+        <div style={{ display: 'flex' }}>
+          <div style={{ marginRight: '10px' }}>
+            <Button color="green" className={styles.applyBtn} onClick={applyFormClick}>
+              <div className={styles.markIcon}>
+                <MarkIcon />
+              </div>
+              <span>Apply</span>
+            </Button>
+          </div>
+
+          {access && (
+            <Button color="orange" className={styles.applyBtn} onClick={editFormClick}>
+              <div className={styles.markIcon}>
+                <MarkIcon />
+              </div>
+              <span>Edit Form</span>
+            </Button>
+          )}
+        </div>
       </Block.Header>
       <Block.Scrollable>
         <ul className={styles.list}>

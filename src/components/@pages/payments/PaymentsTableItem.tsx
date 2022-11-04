@@ -96,7 +96,7 @@ const PaymentsTableItem: React.FC<ownProps> = ({ data, upcoming, updateStat }) =
             id: payIds[data?.safeTxHash] || '',
             // id: paymentMock.payment_id,
           },
-          type: NotificationsEnums.SocketEventsToService.PAYMENT_CREATED_NOTIFICATION // Uncomment
+          type: NotificationsEnums.SocketEventsToService.PAYMENT_CREATED_NOTIFICATION, // Uncomment
           // type: NotificationsEnums.SocketEventsToService.PAYMENT_COMPLETED_NOTIFICATION,
         });
         // updateActivity({
@@ -159,7 +159,7 @@ const PaymentsTableItem: React.FC<ownProps> = ({ data, upcoming, updateStat }) =
     };
 
     console.log();
-  }, [payIds]);
+  }, [payIds, daoid]);
 
   useEffect(() => {
     // setAmount(!!value && value?.reduce((acc, curr) => acc + Number(curr.amount), 0));
@@ -265,15 +265,19 @@ const PaymentsTableItem: React.FC<ownProps> = ({ data, upcoming, updateStat }) =
               style={{ cursor: pay === 'pay' || 'confirm' ? 'pointer' : '' }}
               onClick={data.status === 'pending' ? handlePayOnClick : () => {}}
             >
-              {data.status === 'paid'
-                ? data.received
-                  ? 'Received'
-                  : 'Paid'
-                : pay === 'pay'
-                ? ' Execute'
-                : pay === 'confirm'
-                ? 'Confirm'
-                : 'Pending'}
+              {data.status === 'paid' ? (
+                data.received ? (
+                  <span style={{ color: '#b2ffc3' }}>Received</span>
+                ) : (
+                  <span style={{ color: '#b2ffc3' }}>Paid</span>
+                )
+              ) : pay === 'pay' ? (
+                ' Execute'
+              ) : pay === 'confirm' ? (
+                'Confirm'
+              ) : (
+                'Pending'
+              )}
               {/* {upcoming && data.paymentType !== 'parcel' && pay}
               {!upcoming && data.paymentType && 'paid'}
               {upcoming && data.paymentType === 'parcel' && 'pending'}

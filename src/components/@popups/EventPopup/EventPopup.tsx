@@ -6,10 +6,15 @@ import PopupBox from '../components/PopupBox/PopupBox';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import dayjs from 'dayjs';
-import { selectAccess } from 'store/features/common/slice';
+import {
+  createEventPopUp,
+  selectAccess,
+  selectAccessList,
+  selectCreateEvent,
+} from 'store/features/common/slice';
 import usePopup from 'hooks/usePopup';
 import useRequest from 'hooks/useRequest';
-import { useTypedSelector } from 'hooks/useStore';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { EventList, EventSchedule } from 'components/events';
 import Button from 'ui/@buttons/Button/Button';
 import NavButton from 'ui/@buttons/NavButton/NavButton';
@@ -30,6 +35,8 @@ const EventPopup: React.FC<PopupShowProps> = ({ onClose, dData, gData, contribut
   const eventCreate = usePopup();
   const [month, setMonth] = useState<dayjs.Dayjs>(dayjs);
   const [events, setEvents] = useState<any[]>([]);
+  const createEvent = useTypedSelector(selectCreateEvent);
+  const dispatch = useTypedDispatch();
   const [googleData, setGoogleData] = useState<any[]>([]);
   const [finalEvents, setFinalEvents] = useState<any>([]);
   const [temp, setTemp] = useState<boolean>(true);
@@ -92,7 +99,12 @@ const EventPopup: React.FC<PopupShowProps> = ({ onClose, dData, gData, contribut
           <NavButton onClick={handleNextMonth} variant="next" disabled={isTwoMonth} />
         </div>
         {access && (
-          <Button className="events-popup__header-btn" onClick={eventCreate.open}>
+          <Button
+            className="events-popup__header-btn"
+            onClick={() => {
+              dispatch(createEventPopUp({ createEvent: true }));
+            }}
+          >
             <PlusIcon />
             <span>Add Event</span>
           </Button>
@@ -105,7 +117,7 @@ const EventPopup: React.FC<PopupShowProps> = ({ onClose, dData, gData, contribut
         </div>
         <div className="events-popup__body-right">
           <h3 className="events-popup__body-title">Upcoming Events</h3>
-          {events.length > 0 && (
+          {finalEvents?.length > 0 && (
             <EventList
               className="events-popup__events"
               events={finalEvents.filter(
@@ -126,8 +138,10 @@ const EventPopup: React.FC<PopupShowProps> = ({ onClose, dData, gData, contribut
         </div>
       </div>
       <EventCreate
-        active={eventCreate.active}
-        onClose={eventCreate.close}
+        active={createEvent}
+        onClose={() => {
+          dispatch(createEventPopUp({ createEvent: false }));
+        }}
         setGdata={setGdata}
         googleData={googleData}
         setGoogleData={setGoogleData}

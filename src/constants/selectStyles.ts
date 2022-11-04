@@ -17,6 +17,7 @@ export const selectStyles: StylesConfig<any> = {
     outline: 'none',
     border: 'none',
     boxShadow: 'none',
+    minWidth: '430px',
     ':hover': {
       boxShadow: 'none',
       outline: 'none',
@@ -32,17 +33,18 @@ export const selectStyles: StylesConfig<any> = {
     display: 'flex',
     flexWrap: 'wrap',
     alignItems: 'center',
+    // overflow: 'hidden auto',
   }),
   singleValue: (base) => ({
-    display: "flex",
-    alignItems: "center",
+    display: 'flex',
+    alignItems: 'center',
     width: '0',
     whiteSpace: 'nowrap',
   }),
   indicatorsContainer: () => ({
     padding: 0,
-    display: "flex",
-    alignItems: "center"
+    display: 'flex',
+    alignItems: 'center',
   }),
   indicatorSeparator: () => ({}),
   dropdownIndicator: () => ({
@@ -64,10 +66,14 @@ export const selectStyles: StylesConfig<any> = {
   }),
   menuList: () => ({
     borderRadius: 'inherit',
+    maxHeight: '300px',
+    overflow: 'hidden auto',
   }),
   option: (_, state) => ({
     background: 'transparent',
-    minHeight: 48,
+    minHeight: '50px',
+    maxHeight: '50px',
+    height: '50px',
     padding: '8px 20px',
     display: 'flex',
     alignItems: 'center',
