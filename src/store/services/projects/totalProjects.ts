@@ -8,6 +8,7 @@ import {
   createTaskRequest,
   createTaskResponse,
   getAccessResponse,
+  getCurrencyResp,
   getDepartmentByDaoIdResponse,
   getNotionDatabaseResponse,
   getProjectByIdResponse,
@@ -50,6 +51,9 @@ export const projectApi = createApi({
     getProjectAccess: builder.query<getAccessResponse, string>({
       query: (id) => `/api/projectaccess/get/${id}`,
     }),
+    getCurrencyForAddress: builder.query<getCurrencyResp, string>({
+      query: (id) => `/api/web3/token/get/${id}`,
+    }),
     getProjectById: builder.query<getProjectByIdResponse, string>({
       query: (id) => `/api/project/${id}`,
       providesTags: ['Task'],
@@ -90,6 +94,13 @@ export const projectApi = createApi({
         body,
       }),
       invalidatesTags: ['Task'],
+    }),
+    deleteProject: builder.mutation<any, string>({
+      query: (id) => ({
+        url: `/api/project/delete/${id}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['Project'],
     }),
     bulkTaskPositionUpdate: builder.mutation<any, bulkTaskPositionUpdateRequest>({
       query: (body) => ({
@@ -255,4 +266,6 @@ export const {
   useTaskUpdateMutation,
   useBulkTaskPositionUpdateMutation,
   useUpdatePinnedMutation,
+  useDeleteProjectMutation,
+  useLazyGetCurrencyForAddressQuery,
 } = projectApi;

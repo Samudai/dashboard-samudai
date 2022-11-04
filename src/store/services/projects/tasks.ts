@@ -69,6 +69,13 @@ export const tasksApi = createApi({
       }),
       invalidatesTags: ['Task', 'Subtask'],
     }),
+    deleteTask: builder.mutation<any, string>({
+      query: (id) => ({
+        url: `/api/task/delete/${id}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['Task', 'Subtask'],
+    }),
   }),
 });
 
@@ -80,4 +87,5 @@ export const {
   useDeleteSubTaskMutation,
   useAssignTaskMutation,
   useGetTaskForFormQuery,
+  useDeleteTaskMutation,
 } = tasksApi;

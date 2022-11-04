@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import Linkify from 'react-linkify';
 import { useParams } from 'react-router-dom';
 import Popup from '../components/Popup/Popup';
+import PopupBox from '../components/PopupBox/PopupBox';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
 import TaskAttachments from './elements/TaskAttachments';
@@ -22,6 +23,7 @@ import { useTaskUpdateMutation } from 'store/services/projects/totalProjects';
 import store from 'store/store';
 import useInput from 'hooks/useInput';
 import usePopup from 'hooks/usePopup';
+import DeletePopUp from 'components/UserProfile/DeleteTaskPopUp';
 import Button from 'ui/@buttons/Button/Button';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Input from 'ui/@form/Input/Input';
@@ -65,6 +67,7 @@ const TaskDetailsEdit: React.FC<TaskDetailsProps> = ({
   const [description, setDescription] = useInput<HTMLTextAreaElement>(
     task?.description || ''
   );
+  const deletePopUp = usePopup();
   const { daoid } = useParams();
   const [title, setTitle] = useInput<HTMLInputElement>(task?.title || '');
   const [profile, setProfile] = useState<IMember | null>(null);
@@ -158,6 +161,18 @@ const TaskDetailsEdit: React.FC<TaskDetailsProps> = ({
             Save
           </Button>
         </div>
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'flex-end',
+            alignItems: 'center',
+            marginTop: '30px',
+          }}
+        >
+          <Button color="orange" onClick={deletePopUp.open}>
+            Delete Task
+          </Button>
+        </div>
       </Popup>
       <TaskContainer
         active={contributorPopup.active}
@@ -173,6 +188,13 @@ const TaskDetailsEdit: React.FC<TaskDetailsProps> = ({
       >
         <UserProfileDetails profile={profile} />
       </TaskContainer>
+      <PopupBox active={deletePopUp.active} onClose={deletePopUp.close}>
+        <DeletePopUp
+          onClose={deletePopUp.close}
+          id={task?.task_id}
+          pid={project?.project_id}
+        />
+      </PopupBox>
     </React.Fragment>
   );
 };

@@ -185,6 +185,12 @@ const reducers = {
   ) => {
     state.eventPopUp = payload.eventPopUp;
   },
+  createEventPopUp: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ createEvent: boolean }>
+  ) => {
+    state.createEvent = payload.createEvent;
+  },
   changeReviewsData: (
     state: CommonSliceState,
     { payload }: PayloadAction<{ reviewsData: WebNotification[] }>
@@ -214,6 +220,18 @@ const reducers = {
     { payload }: PayloadAction<{ pinned: string }>
   ) => {
     state.pinnedProjects = state.pinnedProjects.filter((id) => id !== payload.pinned);
+  },
+  changeAccessList: (
+    state: CommonSliceState,
+    {
+      payload,
+    }: PayloadAction<{
+      accessList: {
+        [key: string]: AccessEnums.AccessType;
+      };
+    }>
+  ) => {
+    state.accessList = payload.accessList;
   },
 };
 

@@ -4,7 +4,11 @@ import { textLengthFormatter } from '../../../../../utils/utils';
 import { AccessEnums, DAO } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { DAOType } from 'root/mockup/daos';
-import { selectAccess, selectActiveDao } from 'store/features/common/slice';
+import {
+  selectAccess,
+  selectAccessList,
+  selectActiveDao,
+} from 'store/features/common/slice';
 import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
@@ -33,7 +37,8 @@ const About: React.FC = () => {
   const aboutPopup = usePopup();
   const showText = usePopup();
   const [daoData, setDaoData] = useState<any>();
-  const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
+  const access =
+    useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
 
   const onChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setValue(e.target.value);
@@ -136,17 +141,18 @@ const About: React.FC = () => {
             <span>Add About</span>
           </button>
         ) : (
-          <button
-            className={styles.reviewsPreviewBtn}
-            onClick={toast(
-              'Attention',
-              5000,
-              'Access Error',
-              `You don't have access to edit this page. Please contact the Admin to edit or give you access`
-            )}
-          >
-            <span>Add About</span>
-          </button>
+          // <button
+          //   className={styles.reviewsPreviewBtn}
+          //   onClick={toast(
+          //     'Attention',
+          //     5000,
+          //     'Access Error',
+          //     `You don't have access to edit this page. Please contact the Admin to edit or give you access`
+          //   )}
+          // >
+          //   <span>Add About</span>
+          // </button>
+          <div></div>
         )}
       </Block>
       <PopupBox active={aboutPopup.active} onClose={aboutPopup.close}>

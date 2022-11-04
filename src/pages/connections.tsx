@@ -31,14 +31,22 @@ const Connections: React.FC = () => {
   const [getRequests] = useLazyGetConnectionsByReceiverIdQuery();
   const [getConnections] = useLazyGetConnectionsByMemberIdQuery();
 
-  const [fetchConnections, loading1] = useRequest(async () => {
-    const res = await getRequests(memberid!).unwrap();
-    setRequests(res?.data?.connections);
-  });
-  const [fetchRequests, loading2] = useRequest(async () => {
-    const res = await getConnections(memberid!).unwrap();
-    setConnections(res?.data?.connections);
-  });
+  const fetchConnections = async () => {
+    try {
+      const res = await getRequests(memberid!).unwrap();
+      setRequests(res?.data?.connections);
+    } catch (err) {
+      console.log(err);
+    }
+  };
+  const fetchRequests = async () => {
+    try {
+      const res = await getConnections(memberid!).unwrap();
+      setConnections(res?.data?.connections);
+    } catch (err) {
+      console.log(err);
+    }
+  };
 
   useEffect(() => {
     fetchConnections();

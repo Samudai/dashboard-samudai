@@ -75,9 +75,10 @@ const ConnectionItem: React.FC<DiscoverySelectProps> = ({
             : MembersEnums.InviteStatus.DECLINED,
         },
       }).unwrap();
-      await fetchConnections?.().then(async () => {
-        await fetchRequests?.();
-      });
+      setTimeout(async () => {
+        fetchConnections?.();
+        fetchRequests?.();
+      }, 2000);
       setLoading(false);
     } catch (err) {
       setLoading(false);

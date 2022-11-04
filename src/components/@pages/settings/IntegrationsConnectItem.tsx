@@ -43,7 +43,7 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
   useEffect(() => {
     setIsConnectedState(isConnected || false);
     setValue(value1);
-  }, [isConnected]);
+  }, [isConnected, value1]);
 
   useEffect(() => {
     function checkUserData() {
@@ -97,7 +97,7 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
         </div>
         <p className={styles.name}>{name}</p>
         <div className={styles.right}>
-          {isConnectedState && <p className={styles.username}>{cutText(value, 30)}</p>}
+          {!!value && <p className={styles.username}>{cutText(value, 30)}</p>}
           <button className={styles.connectBtn} onClick={handleConnect}>
             {isConnectedState ? <DisconnectIcon /> : <ConnectIcon />}
             <span>{isConnectedState ? 'Disconnect' : 'Connect'}</span>

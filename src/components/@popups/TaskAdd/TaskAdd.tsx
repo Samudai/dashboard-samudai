@@ -102,7 +102,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
   const [getParcelBalance] = useGetParcelBalanceMutation();
 
   const [name, setName] = useInput('');
-  const [deadline, setDeadline] = useState<Dayjs | null>(dayjs());
+  const [deadline, setDeadline] = useState<Dayjs | null>(null);
   const [contributors, setContributors] = useState<IMember[]>([]);
   const [description, setDescription] = useInput<HTMLTextAreaElement>('');
   const [bounty, setBounty, _, clearBounty] = useInput('');
@@ -278,13 +278,13 @@ const TaskAdd: React.FC<TaskAddProps> = ({
   const handleSubmit = async () => {
     if (!name) return toast('Failure', 5000, 'Invalid Title', 'Title cannot be empty')();
 
-    if (deadline && deadline.isBefore(new Date()))
-      return toast(
-        'Failure',
-        5000,
-        'Invalid Deadline',
-        'Deadline cannot be in the past'
-      )();
+    // if (deadline && deadline.isBefore(new Date()))
+    //   return toast(
+    //     'Failure',
+    //     5000,
+    //     'Invalid Deadline',
+    //     'Deadline cannot be in the past'
+    //   )();
 
     const localData = localStorage.getItem('signUp');
     const parsedData = JSON.parse(localData!);

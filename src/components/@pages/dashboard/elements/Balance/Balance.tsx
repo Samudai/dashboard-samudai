@@ -6,6 +6,7 @@ import { GnosisTypes } from '@samudai_xyz/web3-sdk';
 import { ethers } from 'ethers';
 import {
   selectAccess,
+  selectAccessList,
   selectActiveDao,
   selectProvider,
 } from 'store/features/common/slice';
@@ -32,7 +33,8 @@ const Balance: React.FC = (props = {}) => {
   const [data, setData] = useState<string>('');
   const [token, setToken] = useState<string>('');
   const [fiatBalance, setFiatBalance] = useState<number>(0);
-  const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
+  const access =
+    useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
 
   useEffect(() => {
     const fun = async () => {
