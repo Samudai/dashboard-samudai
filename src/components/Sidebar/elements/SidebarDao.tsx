@@ -20,9 +20,10 @@ import Select from 'ui/@form/Select/Select';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import { getArrayFromObject, getRoles } from 'utils/arrayHelperFunctions';
 import checkIfValidUUID from 'utils/checkIfValidUUID';
-import '../styles/SidebarDao.scss';
+import styles from '../styles/SidebarDao.module.scss';
+import PlusIcon from 'ui/SVG/PlusIcon';
 
-const SidebarDao: React.FC = () => {
+const SidebarDao: React.FC<{ mini?: boolean }> = ({ mini }) => {
   const dispatch = useTypedDispatch();
   const loadUrl = useTypedSelector(selectUrl);
 
@@ -208,9 +209,9 @@ const SidebarDao: React.FC = () => {
   };
 
   return (
-    <div className={clsx('sidebar-dao', { active: activeSelect })}>
-      <button className="sidebar-dao__btn" ref={buttonRef} onClick={handleToggleSelect}>
-        <div className="sidebar-dao__btn-icon">
+    <div className={clsx(styles.root, { [styles.active]: activeSelect, [styles.mini]: mini })}>
+      <button className={styles.button} ref={buttonRef} onClick={handleToggleSelect}>
+        <div className={styles.buttonIcon}>
           {!!activeDAO.profilePicture ? (
             <img src={activeDAO.profilePicture} alt="" />
           ) : (
@@ -219,25 +220,25 @@ const SidebarDao: React.FC = () => {
           )}
         </div>
 
-        <p className="sidebar-dao__btn-name">{activeDaoName}</p>
-        <div className="sidebar-dao__btn-arrow">
+        <p className={styles.buttonName}>{activeDaoName}</p>
+        <div className={styles.buttonArrow}>
           <ArrowLeftIcon />
         </div>
       </button>
       <Select.List
-        className="sidebar-dao__select"
+        className={styles.select}
         active={activeSelect}
         onClickOutside={handleClickOut}
       >
         {DAOList.filter((val) => val.id !== activeDAO.id).map((dao) => (
           <Select.Item
-            className={clsx('sidebar-dao__select-item', {
+            className={clsx(styles.selectItem, {
               active: dao.id === activeDAO.id,
             })}
             key={dao.id}
             onClick={() => handleChangeDao(dao)}
           >
-            <div className="sidebar-dao__btn-icon">
+            <div className={styles.buttonIcon}>
               {!!dao.profilePicture ? (
                 <img src={dao.profilePicture} alt="" />
               ) : (
@@ -245,12 +246,19 @@ const SidebarDao: React.FC = () => {
                 getInitial(dao.name)
               )}
             </div>
-            <p className="sidebar-dao__btn-name">{dao.name}</p>
+            <p className={styles.buttonName}>{dao.name}</p>
           </Select.Item>
         ))}
-        <Select.After className="sidebar-dao__select-after">
-          <button className=""></button>
-          <div className="sidebar-dao__select-arrow-mobile" onClick={handleToggleSelect}>
+        <Select.After className={styles.selectAfter}>
+          <button className={styles.addDaoBtn}>
+            <span className={styles.addDaoBtnIcon}>
+              <PlusIcon />
+            </span>
+            <span className={styles.addDaoBtnText}>
+              Add New DAO
+            </span>
+          </button>
+          <div className={styles.arrowMobile} onClick={handleToggleSelect}>
             <ArrowLeftIcon />
           </div>
         </Select.After>
