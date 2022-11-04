@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import Confetti from 'react-confetti';
-import { TaskResponse } from '@samudai_xyz/gateway-consumer-types/dist/types';
+import { Payout, TaskResponse } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import { Subdomain } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
 import { selectProvider, selectUserName } from 'store/features/common/slice';
@@ -27,13 +27,7 @@ interface IProps {
 }
 const ProjectPay: React.FC<IProps> = ({ onClose, task }) => {
   const [load, setLoad] = useState<boolean>(false);
-  const [confetti, setConfetti] = useState<boolean>(false);
-  const [link, setLink, _, clearLink] = useInput('');
-  const [sure, setSure] = useState<boolean>(false);
-  const [show, setShow] = useState<boolean>(true);
-  const [updateSubDomain] = useUpdateSubDomainMutation();
-  const userName = useTypedSelector(selectUserName);
-  const provider = useTypedSelector(selectProvider);
+  const [payout, setPayout] = useState<Payout[]>(task?.payout || ([] as Payout[]));
 
   return (
     <>
@@ -52,8 +46,8 @@ const ProjectPay: React.FC<IProps> = ({ onClose, task }) => {
           {/* <span style={{ color: '#e3625a', marginTop: '20px' }}>
             Your DAO has not onboardedon Samudai, ask them to anboard touse dahsboard.
           </span> */}
-          {task?.payout?.map((val) => {
-            return <PaySmallComponent payout={val} />;
+          {payout?.map((val) => {
+            return <PaySmallComponent payout={val} setState={setPayout} state={payout} />;
           })}
           {/* <div
             style={{

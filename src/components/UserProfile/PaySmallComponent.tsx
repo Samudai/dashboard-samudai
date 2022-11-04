@@ -13,10 +13,13 @@ import { toast } from 'utils/toast';
 
 interface props {
   payout: Payout;
+  setState: React.Dispatch<React.SetStateAction<Payout[]>>;
+  state: Payout[];
 }
-const PaySmallComponent: React.FC<props> = ({ payout }) => {
+const PaySmallComponent: React.FC<props> = ({ payout, state, setState }) => {
   const providerEth = useTypedSelector(selectProvider);
   const [safeOwners, setSafeOwners] = useState<string[]>([]);
+  const [loading, setLoading] = useState<boolean>(false);
   const { daoid } = useParams();
 
   useEffect(() => {
@@ -44,6 +47,7 @@ const PaySmallComponent: React.FC<props> = ({ payout }) => {
   };
 
   const handlePay = async () => {
+    setLoading(true);
     try {
       let chainId: number = await providerEth!
         .getNetwork()
@@ -63,8 +67,9 @@ const PaySmallComponent: React.FC<props> = ({ payout }) => {
             payout.safe_address,
             payout?.token_address!
           )) as GnosisTypes.SafeTransactionResponse;
-          alert('done');
+          setLoading(false);
         } else {
+          setLoading(false);
           await window.ethereum!.request({
             method: 'wallet_switchEthereumChain',
             params: [{ chainId: ethers.utils.hexValue(payout?.provider.chain_id!) }],
@@ -72,6 +77,7 @@ const PaySmallComponent: React.FC<props> = ({ payout }) => {
           return;
         }
       } else if (payout.provider.provider_type === 'parcel') {
+        setLoading(false);
         if (chainId !== payout.provider.chain_id) {
           await window.ethereum!.request({
             method: 'wallet_switchEthereumChain',
@@ -111,11 +117,13 @@ const PaySmallComponent: React.FC<props> = ({ payout }) => {
             { headers }
           );
           proposalId = res.data.data.result.proposalId;
+          setLoading(false);
         }
       }
-    } catch (err) {
+    } catch (err: any) {
       //toast
-      toast('Failure', 5000, 'You are not a safe owner', '')();
+      setLoading(false);
+      toast('Failure', 5000, 'Something went wrong', err?.message)();
     }
   };
 
@@ -143,12 +151,13 @@ const PaySmallComponent: React.FC<props> = ({ payout }) => {
           marginRight: '0',
           marginLeft: '10px',
         }}
+        disabled={loading}
         onClick={() => {
           // onClose();
           handlePay();
         }}
       >
-        <span>Pay</span>
+        <span>{loading ? 'Paying' : 'Pay'}</span>
       </Button>
     </div>
   );
