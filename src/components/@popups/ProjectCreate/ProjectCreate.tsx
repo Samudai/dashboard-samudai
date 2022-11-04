@@ -124,17 +124,18 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
     const fun = async () => {
       try {
         const res = await getTokens(activeDAO).unwrap();
-        setTokenDropDown((prev) => {
-          return [
-            ...prev,
-            ...res.data?.tokens?.map((val) => {
-              return {
-                id: val.ticker,
-                name: val.ticker,
-              };
-            }),
-          ];
-        });
+        res?.data?.tokens?.length > 0 &&
+          setTokenDropDown((prev) => {
+            return [
+              ...prev,
+              ...res?.data?.tokens?.map((val) => {
+                return {
+                  id: val.ticker,
+                  name: val.ticker,
+                };
+              }),
+            ];
+          });
       } catch (err) {
         console.log(err);
       }
