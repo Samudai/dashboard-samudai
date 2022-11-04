@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { Auth, Payout } from '@samudai_xyz/gateway-consumer-types';
 import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
@@ -18,6 +18,10 @@ const PaySmallComponent: React.FC<props> = ({ payout }) => {
   const providerEth = useTypedSelector(selectProvider);
   const [safeOwners, setSafeOwners] = useState<string[]>([]);
   const { daoid } = useParams();
+
+  useEffect(() => {
+    getSafeOwners();
+  }, []);
 
   const getSafeOwners = async () => {
     try {
@@ -40,21 +44,6 @@ const PaySmallComponent: React.FC<props> = ({ payout }) => {
   };
 
   const handlePay = async () => {
-    if (payout.provider.provider_type === 'gnosis') {
-      await getSafeOwners();
-      if (!!providerEth) {
-        const connectedWallet = await providerEth.getSigner().getAddress();
-        if (!safeOwners.includes(connectedWallet)) {
-          toast(
-            'Failure',
-            5000,
-            'Unable to create transaction',
-            'You are not an owner of this safe'
-          )();
-          return;
-        }
-      }
-    }
     try {
       let chainId: number = await providerEth!
         .getNetwork()
