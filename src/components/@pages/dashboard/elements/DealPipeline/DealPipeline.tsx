@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
-import { selectAccess, selectActiveDao } from 'store/features/common/slice';
+import {
+  selectAccess,
+  selectAccessList,
+  selectActiveDao,
+} from 'store/features/common/slice';
 import {
   useLazyGetFormQuery,
   useLazyResponsesByDaoIDQuery,
@@ -35,7 +39,8 @@ const DealPipeline: React.FC<DealPipelineProps> = (props) => {
   const [data, setData] = useState<GetFormDataItemType[]>([]);
   const [tempData, setTempData] = useState<any[]>([]);
   const [formId, setFormId] = useState<string>('');
-  const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
+  const access =
+    useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
   const editFormClick = async () => {
     try {
       const res = await getForm(activeDao);

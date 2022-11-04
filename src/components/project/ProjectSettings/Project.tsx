@@ -23,6 +23,7 @@ import AccessManagmentItem from 'components/@pages/settings/AccessManagmentItem'
 import styles1 from 'components/@pages/settings/styles/SelectRole.module.scss';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
+import DeletePopUp from 'components/UserProfile/DeleteTaskPopUp';
 import ShareProject from 'components/UserProfile/ShareProjectPopUp';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
@@ -78,13 +79,13 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
         'Please fill Title and Description'
       )();
 
-    if (!deadline || deadline.isBefore(startDate))
-      return toast(
-        'Failure',
-        5000,
-        'Invalid Deadline',
-        'End date must be after start date'
-      )();
+    // if (!deadline || deadline.isBefore(startDate))
+    //   return toast(
+    //     'Failure',
+    //     5000,
+    //     'Invalid Deadline',
+    //     'End date must be after start date'
+    //   )();
 
     const localData = localStorage.getItem('signUp');
     let storedData = JSON.parse(localData!);
@@ -158,6 +159,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
     };
   }, []);
   const sharePopUp = usePopup();
+  const deletePopUp = usePopup();
 
   return (
     <div className={styles.root}>
@@ -265,7 +267,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
         </ul>
       </AccessManagmentItem>
       <AccessManagmentItem className={styles.centerItem} title="Save">
-        <Button color="orange" className={styles.shareBtn} onClick={handleSave}>
+        <Button color="green" className={styles.shareBtn} onClick={handleSave}>
           <span>Save</span>
         </Button>
       </AccessManagmentItem>
@@ -275,8 +277,16 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
           <span>Share</span>
         </Button>
       </AccessManagmentItem>
+      <AccessManagmentItem className={styles.centerItem} title="Delete Project">
+        <Button color="orange" className={styles.shareBtn} onClick={deletePopUp.open}>
+          <span>Delete</span>
+        </Button>
+      </AccessManagmentItem>
       <PopupBox active={sharePopUp.active} onClose={sharePopUp.close}>
         <ShareProject onClose={sharePopUp.close} projectId={project.project_id!} />
+      </PopupBox>
+      <PopupBox active={deletePopUp.active} onClose={deletePopUp.close}>
+        <DeletePopUp onClose={deletePopUp.close} id={project.project_id!} project />
       </PopupBox>
     </div>
   );

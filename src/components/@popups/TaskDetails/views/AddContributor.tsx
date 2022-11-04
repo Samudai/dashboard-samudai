@@ -104,7 +104,9 @@ const AddContributor: React.FC<AddContributorProps> = ({
         setAsigneeUsers(asigneeUsers.filter((item) => item.member_id !== id));
         clearSearch();
       }
-      await getTaskDetails?.();
+      setTimeout(() => {
+        getTaskDetails?.();
+      }, 2000);
       // onClose?.();
     } catch (err: any) {
       toast('Failure', 5000, 'Someting went wrong', err?.data?.message)();

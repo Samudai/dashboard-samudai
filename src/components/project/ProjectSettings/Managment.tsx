@@ -34,12 +34,12 @@ interface ManagmentProps {
 }
 
 enum Visibility {
-  PUBLIC = 'Public',
-  PRIVATE = 'Private',
+  PUBLIC = 'public',
+  PRIVATE = 'private',
 }
 
 const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
-  const [visibility, setVisibility] = useState(Visibility.PUBLIC);
+  const [visibility, setVisibility] = useState(project?.visibility);
   const [roles, setRoles] = useState<roles[]>([]);
   const [members, setMembers] = useState<IMember[]>([]);
   const { daoid } = useParams();

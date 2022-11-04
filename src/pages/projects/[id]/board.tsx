@@ -38,6 +38,8 @@ import PlusIcon from 'ui/SVG/PlusIcon';
 import SettingsIcon from 'ui/SVG/Settings';
 import { KanbanHelper } from 'utils/helpers/KanbanHelper';
 import styles from 'styles/pages/projects-board.module.scss';
+import ScrollContainer from 'react-indiana-drag-scroll';
+import { useHorizontalScroll } from 'hooks/useHorizontalScroll';
 
 export interface IMember {
   member_id: string;
@@ -47,6 +49,9 @@ export interface IMember {
 }
 
 const ProjectsBoard = () => {
+  const { targetRef } = useHorizontalScroll<HTMLDivElement>({
+    ignoreElements: '[data-role="board-card"]'
+  });
   const { id, daoid } = useParams();
   const newColumn = usePopup();
   const navigate = useNavigate();
@@ -68,13 +73,23 @@ const ProjectsBoard = () => {
     isSuccess: taskSuccess,
     isError: taskError,
     isFetching: loader2,
-  } = useGetTasksByProjectIdQuery(id!, { skip: !activeDAO || !projectId });
+  } = useGetTasksByProjectIdQuery(id!, {
+    skip:
+      project?.project_type === ProjectEnums.ProjectType.INVESTMENT ||
+      !activeDAO ||
+      !projectId,
+  });
   const {
     data: taskForFormData,
     isSuccess: taskForFormSuccess,
     isError: taskForFormError,
     isFetching: loader3,
-  } = useGetTaskForFormQuery(id!, { skip: !activeDAO || !projectId });
+  } = useGetTaskForFormQuery(id!, {
+    skip:
+      !activeDAO ||
+      !projectId ||
+      project?.project_type !== ProjectEnums.ProjectType.INVESTMENT,
+  });
   const showSettings = useTypedSelector(selectShowSettings);
   const { taskAdd } = useTypedSelector(selectPopups);
   const dispatch = useTypedDispatch();
@@ -84,14 +99,16 @@ const ProjectsBoard = () => {
   useEffect(() => {
     dispatch(changeProjectid({ projectid: id! }));
     dispatch(changeActiveDao({ activeDao: daoid! }));
-    if (!!activeDAO && projectSuccess && (taskSuccess || taskForFormSuccess)) {
+    if (
+      !!activeDAO &&
+      projectSuccess &&
+      project?.project_type !== ProjectEnums.ProjectType.INVESTMENT
+    ) {
       console.log(projectData, taskData);
       dispatch(changeProjectid({ projectid: projectData.data?.project?.project_id! }));
       const val = { ...projectData?.data?.project };
-      val.tasks =
-        projectData?.data.project.project_type !== ProjectEnums.ProjectType.INVESTMENT
-          ? taskData?.data || []
-          : taskForFormData?.data || [];
+      val.tasks = taskData?.data || [];
+
       setProject(val);
       setUsers(taskData?.contributors || []);
       if (showSettings) {
@@ -101,10 +118,7 @@ const ProjectsBoard = () => {
     } else if (!!activeDAO && projectSuccess) {
       dispatch(changeProjectid({ projectid: projectData.data?.project?.project_id! }));
       const val = { ...projectData?.data?.project };
-      val.tasks =
-        projectData?.data.project.project_type !== ProjectEnums.ProjectType.INVESTMENT
-          ? taskData?.data || []
-          : taskForFormData?.data || [];
+      val.tasks = taskForFormData?.data || [];
       setProject(val);
       if (showSettings) {
         settingsPopup.open();
@@ -184,7 +198,7 @@ const ProjectsBoard = () => {
                 </>
               )}
             </div>
-            <div className={clsx(styles.body, 'orange-scrollbar')}>
+            <div className={clsx(styles.body, 'orange-scrollbar')} ref={targetRef}>
               {project && (
                 <Board project={project} newTask={newTask} setNewTask={setNewTask} />
               )}

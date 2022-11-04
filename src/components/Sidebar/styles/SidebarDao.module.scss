@@ -1,21 +1,22 @@
 
 
 
-.sidebar-dao {
+.root {
   position: relative;
   z-index: 10;
 }
-.sidebar-dao__btn {
+.button {
   padding: 6px 12px;
   padding-right: 20px;
   border-radius: 12px;
   background: $clr-black;
   position: relative;
+  z-index: 3;
   display: flex;
   align-items: center;
   width: 100%;
 }
-.sidebar-dao__btn-icon {
+.buttonIcon {
   flex-shrink: 0;
   width: 36px;
   height: 36px;
@@ -28,12 +29,12 @@
   font: 500 16px/1 $lato;
   color: $clr-black;
 }
-.sidebar-dao__btn-name {
+.buttonName {
   margin-left: 16px;
   font: 500 16px/1.5 $lato;
   color: $clr-white;
 }
-.sidebar-dao__btn-arrow {
+.buttonArrow {
   margin-left: auto;
   flex-shrink: 0;
   width: 16px;
@@ -45,18 +46,19 @@
     transform: rotate(-90deg);
     max-width: 8px;
     width: 100%;
-    .svg-stroke {
+    [data-stroke] {
       stroke: $clr-gray-dark;
     }
   }
 }
-.sidebar-dao__select.ui-select-list {
-  padding-top: 15px;
+.select {
+  padding-top: 20px;
   border-radius: 0 0 12px 12px;
   background: $clr-black;
   position: absolute;
   left: 0;
-  top: 100%;
+  z-index: 2;
+  top: calc(100% - 10px);
 
   &::before {
     content: '';
@@ -66,17 +68,17 @@
     background: $clr-gray-dark;
     position: absolute;
     left: 50%;
-    top: 8px;
+    top: 15px;
     transform: translateX(-50%);
   }
 }
-.sidebar-dao__select-item {
+.selectItem {
   padding: 12px;
   display: flex;
   align-items: center;
 
   &.active {
-    .sidebar-dao__btn-name {
+    .buttonName {
       color: $clr-orange;
     }
   }
@@ -84,62 +86,98 @@
     cursor: pointer;
   }
   &:nth-child(even) {
-    .sidebar-dao__btn-icon {
+    .buttonIcon {
       background-color: $clr-green;
     }
   }
 }
-.sidebar-dao__select-arrow-mobile {
+.arrowMobile {
   display: none;
+}
+.addDaoBtn {
+  display: flex;
+  align-items: center;
+  padding-inline: 20px 12px;
+  padding-block: 14px;
+
+  &Icon {
+    border-radius: 50%;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    svg {
+      max-width: 14px;
+      width: 100%;
+      [data-stroke] {
+        stroke: $clr-orange;
+      }
+    }
+  }
+
+  &Text {
+    margin-left: 8px;
+    font: 600 14px/1 $lato;
+    color: $clr-orange;
+  }
 }
 
 // Active
-.sidebar-dao.active {
-  .sidebar-dao__btn-arrow {
+.root.active {
+  .buttonArrow {
     transform: scaleY(-1);
   }
-  .sidebar-dao__btn {
+  .button {
     border-radius: 12px 12px 0 0;
+    position: relative;
+    z-index: 100;
+  }
+  .select {
+    z-index: 99;
   }
 }
 
 // Mini
-.sidebar.mini {
-  .sidebar-dao:not(.active) {
-    .sidebar-dao__btn {
-      &-icon {
+.root.mini {
+  &:not(.active) {
+    .button {
+      &Icon {
         background-color: $clr-black-main;
         color: $clr-orange;
       }
     }
   }
-  .sidebar-dao__btn {
+  .button {
     padding: 6px;
     flex-direction: column;
     align-items: center;
+    z-index: 2;
   }
-  .sidebar-dao__btn-name {
+  .buttonName {
     display: none;
   }
-  .sidebar-dao__btn-arrow {
+  .buttonArrow {
     margin: 0;
     margin-top: 11px;
   }
-  .sidebar-dao__select {
+  .select {
     padding-left: 0;
     padding-right: 0;
-    .ui-select-body__list {
+    z-index: 3;
+    [data-role="list"] {
       padding-right: 0;
     }
   }
-  .sidebar-dao__select {
+  .select {
     top: calc(100% - 30px);
   }
-  .sidebar-dao__select-item {
+  .selectItem {
     padding: 12px 6px ;
     justify-content: center;
   }
-  .sidebar-dao__select-arrow-mobile {
+  .arrowMobile {
     margin: 0 auto;
     display: block;
     width: 16px;
@@ -154,13 +192,26 @@
       max-width: 8px;
       width: 100%;
       transform: rotate(90deg);
-      .svg-stroke {
+      [data-stroke] {
         stroke: $clr-gray-dark;
       }
     }
   }
-  .sidebar-dao.active {
-    .sidebar-dao__btn-arrow { opacity: 0; }
-    .sidebar-dao__select-arrow-mobile { display: flex; }
+  .addDaoBtn {
+    padding-inline: 10px;
+    &Icon {
+      width: 36px;
+      height: 36px;
+      border: 2px dashed $clr-orange;
+    }
+    &Text {
+      display: none;
+    }
+  }
+  &.active {
+    .buttonArrow { opacity: 0; }
+    .arrowMobile { display: flex; }
+    .button { z-index: 99; }
+    .select { z-index: 100; }
   }
 }

@@ -158,12 +158,15 @@ const Dao = () => {
                 icon={<ProjectsNoteIcon />}
                 link={'/' + daoid + routes.projectsTotal}
               />
+
               <DaoTabButton
                 className="page-dao__tabs-btn page-dao__tabs-btn_contributors"
                 title="Jobs"
                 icon={<SidebarIcons.JobsBoard />}
-                link={'/' + daoid + routes.jobs}
+
+                // link={'/' + daoid + routes.jobs}
               />
+
               <DaoTabButton
                 className="page-dao__tabs-btn page-dao__tabs-btn_find"
                 title="Team"

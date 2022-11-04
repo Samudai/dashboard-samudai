@@ -84,7 +84,7 @@ const Sidebar: React.FC<SidebarProps> = ({ mini, className, onFocus }) => {
         </div>
       </div>
       <div className="sidebar__dao">
-        <SidebarDao />
+        <SidebarDao mini={mini} />
       </div>
       <div className="sidebar__overview">
         <SidebarOverview />

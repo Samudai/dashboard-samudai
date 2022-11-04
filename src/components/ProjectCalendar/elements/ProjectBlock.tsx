@@ -55,7 +55,12 @@ const ProjectBlock: React.FC<ProjectBlockProps> = ({
     <div onClick={handleClick} className={clsx(styles.root, className)} style={{ width }}>
       <div className={styles.wrapper} data-role="wrapper">
         {members && (
-          <Members max={4} users={contributors} className={styles.members} hideMore />
+          <Members
+            max={4}
+            users={project?.contributor_list}
+            className={styles.members}
+            hideMore
+          />
         )}
         <BookIcon className={styles.bookIcon} />
         <div className={styles.content}>

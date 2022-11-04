@@ -8,6 +8,7 @@ import axios from 'axios';
 import clsx from 'clsx';
 import {
   selectAccess,
+  selectAccessList,
   selectActiveDao,
   selectProvider,
 } from 'store/features/common/slice';
@@ -40,7 +41,8 @@ const Proposals: React.FC = () => {
   const activeDAO = useTypedSelector(selectActiveDao);
   const providerEth = useTypedSelector(selectProvider);
   const [selectedProposal, setSelectedProposal] = useState<any>(null);
-  const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
+  const access =
+    useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
 
   const [data, setData] = useState<any[]>([]);
   const [loading1, setLoading1] = useState(true);
