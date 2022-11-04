@@ -1,8 +1,4 @@
-
-
-
 .root {
-
 }
 .container {
   padding-top: 21px;
@@ -13,13 +9,14 @@
   justify-content: space-between;
 }
 .headerTabs {
-  [data-role="button"] {
+  [data-role='button'] {
     width: 167px;
   }
 }
-.headerBtn {}
+.headerBtn {
+}
 
 .chat {
-  margin-top: 70px;
+  margin-top: 10px;
   display: flex;
 }

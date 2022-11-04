@@ -30,6 +30,7 @@ import LinkIcon from 'ui/SVG/LinkIcon';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import Switch from 'ui/Switch/Switch';
 import Hint from 'ui/hint/hint';
+import { cutText } from 'utils/format';
 import { toast } from 'utils/toast';
 import { IPaymentProvider } from 'utils/types/Payments';
 import { getMemberId } from 'utils/utils';
@@ -118,7 +119,7 @@ const PaymentsProviders: React.FC = () => {
                       {/* <div className="payments-desk__icon">
                       <img src={'/img/providers/gnosis.svg'} alt="provider" />
                     </div> */}
-                      <p className="payments-desk__name">{item.name}</p>
+                      <p className="payments-desk__name">{cutText(item.name, 15)}</p>
                     </div>
                     <button
                       className={styles.claimBtn}

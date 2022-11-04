@@ -47,7 +47,7 @@
   width: 100%;
 }
 .msg {
-  padding: 24px 20px;
+  padding: 12px 14px;
   border-radius: 15px 15px 15px 0;
   background: #3b3d43;
 }
@@ -90,6 +90,7 @@
 .msgText {
   font: $fontMedium;
   color: $clr-white;
+  white-space: pre-line;
 
   + .attachments {
     margin-top: 15px;

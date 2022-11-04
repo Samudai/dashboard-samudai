@@ -52,8 +52,8 @@ const MessageComp: React.FC<MessageProps> = ({
           <p className={styles.msgText}>{data.content}</p>
           {/* Attachments */}
 
-          <ul className={styles.attachments}>
-            {!!data.attachment_link && (
+          {!!data.attachment_link && (
+            <ul className={styles.attachments}>
               <li className={styles.attachmentsItem} key={data.attachment_link}>
                 {/* <div className={styles.attachmentsItemContent}>
                 <Attachment
@@ -80,8 +80,8 @@ const MessageComp: React.FC<MessageProps> = ({
                   </p>
                 </div>
               </li>
-            )}
-          </ul>
+            </ul>
+          )}
         </div>
         <div className={styles.foot}>
           {/* {me && (data.readed || true) && (
