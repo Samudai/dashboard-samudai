@@ -70,7 +70,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
       const res = await updatePinned({
         projectId: project.project_id!,
         pinned: !bookmark,
-        linkId: daoid!,
+        linkId: project?.link_id!,
         updatedBy: getMemberId(),
       }).unwrap();
     } catch (err: any) {
@@ -99,7 +99,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
         else {
           dispatch(changeProjectid({ projectid: project.project_id! }));
           setTimeout(() => {
-            navigate(`/${daoid}/projects/${project.project_id}/board`);
+            navigate(`/${project?.link_id}/projects/${project.project_id}/board`);
           }, 100);
         }
       }}
