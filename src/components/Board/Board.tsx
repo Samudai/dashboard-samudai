@@ -50,9 +50,10 @@ interface BoardProps {
   project: ProjectResponse;
   newTask?: boolean;
   setNewTask?: React.Dispatch<React.SetStateAction<boolean>>;
+  onUpdate?: (project: ProjectResponse) => void;
 }
 
-const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
+const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask, onUpdate }) => {
   // const [project, setProject] = useState<ProjectResponse>(project1);
   const { daoid, id } = useParams();
   const tasks = KanbanHelper.getListItems(project);
@@ -74,6 +75,7 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
   const navigate = useNavigate();
   const [addPaymentTrigger, { isLoading }] = useAddPaymentsMutation();
   const editPopup = usePopup();
+
   useEffect(() => {
     if (newTask) {
       taskAddPopUp.open();
@@ -248,6 +250,21 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
       newItem?.status !== oldIndex
         ? tasks.find((item) => (item.name === newItem?.status ? item.id : null))
         : null;
+
+    if (onUpdate && newItem) {
+      onUpdate({
+        ...project,
+        tasks: project.tasks?.map((task) => {
+          return task.task_id === newItem.task_id
+            ? {
+                ...newItem,
+                col: colNew && colNew.id !== null ? colNew.id : newItem.col,
+              }
+            : task;
+        }),
+      });
+    }
+
     if (project.project_type === 'investment') {
       if (newItem && colNew) {
         updateInvestmentColumn({
@@ -606,18 +623,22 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask }) => {
                         </button>
                       </header>
                       <div className={styles.cards}>
-                        {col.items.map((item, idx) => (
-                          <BoardCard
-                            className={styles.item}
-                            item={item}
-                            index={idx}
-                            key={item.task_id}
-                            onClick={() =>
-                              handleClickDetails(item.task_id || item.mongo_object || '')
-                            }
-                            editPopup={editPopup.open}
-                          />
-                        ))}
+                        {col.items
+                          .sort((t1, t2) => t1.position - t2.position)
+                          .map((item, idx) => (
+                            <BoardCard
+                              className={styles.item}
+                              item={item}
+                              index={idx}
+                              key={item.task_id}
+                              onClick={() =>
+                                handleClickDetails(
+                                  item.task_id || item.mongo_object || ''
+                                )
+                              }
+                              editPopup={editPopup.open}
+                            />
+                          ))}
                         {provided.placeholder}
                       </div>
                     </div>
