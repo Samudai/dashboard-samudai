@@ -5,11 +5,16 @@ import {
   addColumnRequest,
   addCommentRequest,
   bulkTaskPositionUpdateRequest,
+  createFileRq,
+  createFolderReq,
+  createFolderRes,
   createTaskRequest,
   createTaskResponse,
   getAccessResponse,
   getCurrencyResp,
   getDepartmentByDaoIdResponse,
+  getFolderByFIdRes,
+  getFolderByPIdRes,
   getNotionDatabaseResponse,
   getProjectByIdResponse,
   getProjectByLinkResponse,
@@ -36,7 +41,7 @@ require('dotenv').config();
 const jwt = localStorage.getItem('jwt');
 export const projectApi = createApi({
   reducerPath: 'projectApi',
-  tagTypes: ['Task', 'Project'],
+  tagTypes: ['Task', 'Project', 'Folder'],
   baseQuery: fetchBaseQuery({
     baseUrl: process.env.REACT_APP_GATEWAY,
     prepareHeaders: (headers, { getState }) => {
@@ -91,6 +96,41 @@ export const projectApi = createApi({
     }),
     getTokens: builder.query<getTokenRes, string>({
       query: (id) => `/api/dao/token/get/${id}`,
+    }),
+    getFolderByFId: builder.query<getFolderByFIdRes, string>({
+      query: (id) => `/api/folder/${id}`,
+      providesTags: ['Folder'],
+    }),
+    getFoldersByPID: builder.query<getFolderByPIdRes, string>({
+      query: (id) => `/api/folder/byproject/${id}`,
+      providesTags: ['Folder'],
+    }),
+    deleteFolder: builder.mutation<any, string>({
+      query: (id) => ({
+        url: `/api/folder/delete/${id}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['Folder'],
+    }),
+    deleteFileinFolder: builder.mutation<any, string>({
+      query: (id) => ({
+        url: `/api/file/delete/project/${id}`,
+        method: 'DELETE',
+      }),
+    }),
+    createFolder: builder.mutation<createFolderRes, createFolderReq>({
+      query: (body) => ({
+        url: `/api/folder/create`,
+        method: 'POST',
+        body,
+      }),
+    }),
+    createFileInFolder: builder.mutation<any, createFileRq>({
+      query: (body) => ({
+        url: `/api/file/upload/project`,
+        method: 'POST',
+        body,
+      }),
     }),
     addToken: builder.mutation<any, tokenCreate>({
       query: (body) => ({
@@ -282,4 +322,10 @@ export const {
   useLazyGetCurrencyForAddressQuery,
   useAddTokenMutation,
   useLazyGetTokensQuery,
+  useLazyGetFolderByFIdQuery,
+  useLazyGetFoldersByPIDQuery,
+  useDeleteFolderMutation,
+  useCreateFolderMutation,
+  useCreateFileInFolderMutation,
+  useDeleteFileinFolderMutation,
 } = projectApi;

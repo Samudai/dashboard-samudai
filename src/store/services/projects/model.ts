@@ -1,9 +1,11 @@
 import {
   AccessEnums,
+  FileFolder,
   Payout,
   Project,
   ProjectColumn,
   ProjectEnums,
+  ProjectFile,
   ProjectResponse,
   Task,
   TaskResponse,
@@ -285,6 +287,53 @@ export interface updateProjectReq {
   };
 }
 
+export interface createFolderReq {
+  fileFolder: {
+    project_id: string;
+    name: string;
+    created_by: string;
+    description: string;
+    folder_id: string;
+  };
+}
+
+export interface createFileRq {
+  projectFile: {
+    folder_id: string;
+    name: string;
+    url: string;
+  };
+}
+
+export interface createFolderRes {
+  message: string;
+  data?: {
+    folder_id: string;
+  };
+  error?: any;
+}
+
+export interface folderRes {
+  folder_id: string;
+  project_id: string;
+  name: string;
+  description?: string;
+  created_by?: string;
+  updated_by?: string;
+  created_at?: string;
+  updated_at?: string;
+  files?: ProjectFile[];
+}
+export interface getFolderByFIdRes {
+  message: string;
+  data?: folderRes;
+  error?: any;
+}
+export interface getFolderByPIdRes {
+  message: string;
+  data?: folderRes[];
+  error?: any;
+}
 export interface tokenCreate {
   token: {
     dao_id: string;

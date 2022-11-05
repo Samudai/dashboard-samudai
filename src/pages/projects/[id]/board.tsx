@@ -228,7 +228,7 @@ const ProjectsBoard = () => {
             />
           </PopupBox>
           <PopupBox active={attachmentsPopup.active} onClose={attachmentsPopup.close}>
-            <ProjectAttachments onClose={attachmentsPopup.close} />
+            <ProjectAttachments onClose={attachmentsPopup.close} project={project!} />
           </PopupBox>
           <PopupBox active={membersPopup.active} onClose={membersPopup.close}>
             <MembersInvite onClose={membersPopup.close} members={members} />

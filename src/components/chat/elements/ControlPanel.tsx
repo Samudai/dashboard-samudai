@@ -62,12 +62,12 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
     try {
       const ext = file?.name.split('.').pop();
       if (ext && !validExtensions.includes(ext)) {
-        toast('Attention', 5000, 'Something went wrong', 'Upload a different file');
+        toast('Attention', 5000, 'Something went wrong', 'Upload a different file')();
         return;
       }
       setLoad(true);
-      if (!file) return;
-      if (file?.size > 1e7) return;
+      if (!file) return toast('Failure', 5000, 'Upload a file', '')();
+      if (file?.size > 1e7) return toast('Failure', 5000, 'Upload a smaller file', '')();
       const res = await uploadFile(file, FileUploadType.DISCUSSIONS, id!);
       fetch && (await fetch());
       fetch && fetch();

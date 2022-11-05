@@ -42,6 +42,7 @@ const FileInput: React.FC<FileInputProps> = ({
         ref={inputRef}
         name={name || 'file'}
         type="file"
+        id="file-input-id"
         className={styles.input}
         multiple={multiple}
         onChange={handleChange}
