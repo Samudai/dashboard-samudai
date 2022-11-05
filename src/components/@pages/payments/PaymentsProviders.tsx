@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import ReactPaginate from 'react-paginate';
 import { useParams } from 'react-router-dom';
 import { ProviderDetails } from './model/model';
 import AddProvider from './popups/AddProvider';
@@ -20,11 +21,13 @@ import {
 } from 'store/services/payments/payments';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import styles1 from 'components/@pages/dashboard/elements/Reviews/styles/ReviewPopup.module.scss';
 import ChangeAddress from 'components/@pages/payments/popups/ChangeAddress';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Loader from 'components/Loader/Loader';
 import styles from 'components/UserProfile/styles/UserControls.module.scss';
 import Button from 'ui/@buttons/Button/Button';
+import NavButton from 'ui/@buttons/NavButton/NavButton';
 import CopyIcon from 'ui/SVG/CopyIcon';
 import LinkIcon from 'ui/SVG/LinkIcon';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
@@ -41,6 +44,7 @@ const PaymentsProviders: React.FC = () => {
   const { daoid } = useParams();
   const addProvider = usePopup();
   const changeAddress = usePopup();
+
   const [changeDefault, { isLoading: providerLoader2 }] = useChangeDefaultMutation();
   const [selectedProvider, setSelectedProvider] = useState<ProviderDetails>(
     {} as ProviderDetails
@@ -57,6 +61,26 @@ const PaymentsProviders: React.FC = () => {
   const [data, setData] = useState<Provider[]>([]);
   const [is_default, setIs_default] = useState<boolean>(false);
   const [isDataLoaded, setIsDataLoaded] = useState<boolean>(false);
+
+  const [page, setPage] = useState(0);
+  const MAX_ELEMENTS_PER_PAGE = 4;
+  const [COUNT_SHOW_PAGES, SET_COUNT_SHOW_PAGES] = useState(
+    Math.ceil(data?.length / MAX_ELEMENTS_PER_PAGE)
+  );
+  const handleNavPage = (next: number) => {
+    let nextPage = page + next;
+    if (nextPage <= 0 || nextPage >= COUNT_SHOW_PAGES) return;
+
+    if (nextPage !== 0) {
+      setPage(nextPage);
+    }
+  };
+
+  const handleChangePage = (page?: number) => {
+    if (page !== undefined) {
+      setPage(page);
+    }
+  };
 
   const handleAddProvider = (provider: {
     provider_type: string;
@@ -106,98 +130,120 @@ const PaymentsProviders: React.FC = () => {
           {providerLoader1 || providerLoader2 || providerLoader3 || !isDataLoaded ? (
             <Loader />
           ) : (
-            data.map((item) => (
-              <li className="payments-desk__item" key={item.id}>
-                <Hint text={item.address} maxWidth={600} margin={2}>
-                  <div
-                    style={{
-                      display: 'flex',
-                      flexDirection: 'column',
-                    }}
-                  >
-                    <div className="payments-desk__label">
-                      {/* <div className="payments-desk__icon">
+            data
+              .slice(
+                page * MAX_ELEMENTS_PER_PAGE,
+                page * MAX_ELEMENTS_PER_PAGE + MAX_ELEMENTS_PER_PAGE
+              )
+              .map((item) => (
+                <li className="payments-desk__item" key={item.id}>
+                  <Hint text={item.address} maxWidth={600} margin={2}>
+                    <div
+                      style={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                      }}
+                    >
+                      <div className="payments-desk__label">
+                        {/* <div className="payments-desk__icon">
                       <img src={'/img/providers/gnosis.svg'} alt="provider" />
                     </div> */}
-                      <p className="payments-desk__name">{cutText(item.name, 15)}</p>
-                    </div>
-                    <button
-                      className={styles.claimBtn}
-                      style={{
-                        background: '#52585E',
-                        justifyContent: 'center',
-                        padding: '7px',
-                        font: '600 12px/1.43 "Lato", sans-serif',
-                        maxWidth: '100px',
-                        minWidth: '100px',
-                        marginLeft: '12px',
-                        boxShadow: '0px 3px 8px rgb(19 19 20 / 20%)',
-                      }}
-                      onClick={() => handleCopyToClipboard(item.address)}
-                    >
-                      <CopyIcon />
-                      <span>
-                        {item.address.slice(0, 5) + '...' + item.address.slice(63)}
-                      </span>
-                    </button>
-                  </div>
-                </Hint>
-
-                <div className="payments-desk__settings">
-                  <SettingsDropdown className="payments-desk__settings-dropdown">
-                    <SettingsDropdown.Item className="payments-desk__settings-item">
-                      <span>Default</span>
-                      <div
-                        onClick={() => {
-                          changeDefault({
-                            providerId: item.id!,
-                            daoId: daoid!,
-                          });
-                        }}
-                      >
-                        <Switch
-                          className="payments-desk__settings-switch"
-                          active={main?.id === item.id}
-                        />
+                        <p className="payments-desk__name">{cutText(item.name, 15)}</p>
                       </div>
-                    </SettingsDropdown.Item>
-                    <SettingsDropdown.Item className="payments-desk__settings-item">
-                      <span
-                        onClick={() =>
-                          deleteProvider(item.id!.toString())
-                            .unwrap()
-                            .then((res) => console.log(res))
-                            .catch((err) => console.error(err))
-                        }
-                        style={{ cursor: 'pointer' }}
-                      >
-                        Delete Provider
-                      </span>
-                    </SettingsDropdown.Item>
-                    <SettingsDropdown.Item className="payments-desk__settings-item">
-                      <span
-                        style={{ cursor: 'pointer' }}
-                        onClick={() => {
-                          setIs_default(main?.id === item.id);
-                          setSelectedProvider({
-                            name: item.name,
-                            address: item.address,
-                            id: item.id!,
-                            chain_id: item.chain_id,
-                            provider_type: item.provider_type,
-                          });
-                          changeAddress.open();
+                      <button
+                        className={styles.claimBtn}
+                        style={{
+                          background: '#52585E',
+                          justifyContent: 'center',
+                          padding: '7px',
+                          font: '600 12px/1.43 "Lato", sans-serif',
+                          maxWidth: '100px',
+                          minWidth: '100px',
+                          marginLeft: '12px',
+                          boxShadow: '0px 3px 8px rgb(19 19 20 / 20%)',
                         }}
+                        onClick={() => handleCopyToClipboard(item.address)}
                       >
-                        Change address
-                      </span>
-                    </SettingsDropdown.Item>
-                  </SettingsDropdown>
-                </div>
-              </li>
-            ))
+                        <CopyIcon />
+                        <span>
+                          {item.address.slice(0, 5) + '...' + item.address.slice(63)}
+                        </span>
+                      </button>
+                    </div>
+                  </Hint>
+
+                  <div className="payments-desk__settings">
+                    <SettingsDropdown className="payments-desk__settings-dropdown">
+                      <SettingsDropdown.Item className="payments-desk__settings-item">
+                        <span>Default</span>
+                        <div
+                          onClick={() => {
+                            changeDefault({
+                              providerId: item.id!,
+                              daoId: daoid!,
+                            });
+                          }}
+                        >
+                          <Switch
+                            className="payments-desk__settings-switch"
+                            active={main?.id === item.id}
+                          />
+                        </div>
+                      </SettingsDropdown.Item>
+                      <SettingsDropdown.Item className="payments-desk__settings-item">
+                        <span
+                          onClick={() =>
+                            deleteProvider(item.id!.toString())
+                              .unwrap()
+                              .then((res) => console.log(res))
+                              .catch((err) => console.error(err))
+                          }
+                          style={{ cursor: 'pointer' }}
+                        >
+                          Delete Provider
+                        </span>
+                      </SettingsDropdown.Item>
+                      <SettingsDropdown.Item className="payments-desk__settings-item">
+                        <span
+                          style={{ cursor: 'pointer' }}
+                          onClick={() => {
+                            setIs_default(main?.id === item.id);
+                            setSelectedProvider({
+                              name: item.name,
+                              address: item.address,
+                              id: item.id!,
+                              chain_id: item.chain_id,
+                              provider_type: item.provider_type,
+                            });
+                            changeAddress.open();
+                          }}
+                        >
+                          Change address
+                        </span>
+                      </SettingsDropdown.Item>
+                    </SettingsDropdown>
+                  </div>
+                </li>
+              ))
           )}
         </ul>
+        {data.length > MAX_ELEMENTS_PER_PAGE && (
+          <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+            <ReactPaginate
+              className={styles1.paginate}
+              pageClassName={styles1.paginatePage}
+              activeClassName={styles1.paginatePageActive}
+              pageCount={Math.ceil(data?.length / MAX_ELEMENTS_PER_PAGE)}
+              forcePage={page}
+              marginPagesDisplayed={0}
+              pageRangeDisplayed={Math.ceil(data?.length / MAX_ELEMENTS_PER_PAGE)}
+              breakLabel={false}
+              onClick={({ nextSelectedPage }) => handleChangePage(nextSelectedPage)}
+              previousLabel={<NavButton onClick={() => handleNavPage(-1)} />}
+              nextLabel={<NavButton variant="next" onClick={() => handleNavPage(1)} />}
+            />
+          </div>
+        )}
       </div>
       <PopupBox active={addProvider.active} onClose={addProvider.close}>
         <AddProvider onSubmit={handleAddProvider} onClose={addProvider.close} />

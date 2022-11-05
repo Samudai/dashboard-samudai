@@ -65,9 +65,10 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
         toast('Attention', 5000, 'Something went wrong', 'Upload a different file')();
         return;
       }
-      setLoad(true);
       if (!file) return toast('Failure', 5000, 'Upload a file', '')();
       if (file?.size > 1e7) return toast('Failure', 5000, 'Upload a smaller file', '')();
+      setLoad(true);
+      toast('Attention', 5000, 'Uploading file', '')();
       const res = await uploadFile(file, FileUploadType.DISCUSSIONS, id!);
       fetch && (await fetch());
       fetch && fetch();

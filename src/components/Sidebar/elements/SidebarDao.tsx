@@ -22,6 +22,7 @@ import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import { getArrayFromObject, getRoles } from 'utils/arrayHelperFunctions';
 import checkIfValidUUID from 'utils/checkIfValidUUID';
+import { getMemberId } from 'utils/utils';
 import styles from '../styles/SidebarDao.module.scss';
 
 const SidebarDao: React.FC<{ mini?: boolean }> = ({ mini }) => {
@@ -142,6 +143,7 @@ const SidebarDao: React.FC<{ mini?: boolean }> = ({ mini }) => {
     getDao(member_id)
       .unwrap()
       .then((res) => {
+        if (res?.data?.length === 0) navigate(`/${getMemberId()}/profile/`);
         const roles = getArrayFromObject(res?.data, activeDAO.id, 'role_id');
         const access = res?.data?.find((val) => val.dao_id === activeDAO.id)?.access;
         dispatch(changeAccess({ access: access! }));

@@ -49,7 +49,7 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
     if (list) {
       list.scrollTop = list.scrollHeight;
     }
-  }, [message]);
+  }, [message, id]);
 
   const fetch = useCallback(async () => {
     fetchMessages(id!)
@@ -80,8 +80,10 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
 
   const checkOptIn = async () => {
     const res = await check({ discussionId: id!, memberId: getMemberId() }).unwrap();
-    if (!res?.data?.isParticipant) {
-      setShowControl(true);
+    if (res?.data?.is_participant) {
+      setShowControl(res?.data?.is_participant);
+    } else {
+      setShowControl(false);
     }
   };
 
@@ -89,7 +91,7 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
     console.log('check');
     fetch();
     checkOptIn();
-  }, [id, fetch]);
+  }, [id, fetch, id!]);
 
   const title = items?.find((val) => val.discussion_id === id)?.topic;
 
@@ -176,7 +178,7 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
                   onClick={handleOptIn}
                   color="green"
                 >
-                  Opt-In
+                  Join
                 </Button>
               </div>
             )}
