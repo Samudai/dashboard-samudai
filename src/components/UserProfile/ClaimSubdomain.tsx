@@ -96,7 +96,7 @@ const ClaimSubdomain: React.FC<IProps> = ({ onClose, setNewDomain, count }) => {
               lineHeight: '2rem',
             }}
           >
-            You have invited {count} members to join your Samudai. <br />
+            You have invited {count} members to join Samudai <br />
             {count < 5 && (
               <span>Invite {5 - count} more members to claim your subdomain</span>
             )}
