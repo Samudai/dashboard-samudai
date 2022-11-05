@@ -12,7 +12,10 @@ import {
   useGetProjectByLinkIdQuery,
   useGetTasksByProjectIdQuery,
 } from 'store/services/projects/totalProjects';
-import { useGetProjectByMemberIdMutation } from 'store/services/userProfile/userProfile';
+import {
+  useGetAllProjectByMemberIdMutation,
+  useGetProjectByMemberIdMutation,
+} from 'store/services/userProfile/userProfile';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import LastActiveProject from 'components/@pages/profile/elements/LastActiveProject';
@@ -83,8 +86,8 @@ const Projects: React.FC = () => {
       },
     ],
   };
-  const [getProjects, { data: getProjectsData, isSuccess }] =
-    useGetProjectByMemberIdMutation();
+  const [getProjects, { data: getProjectsData, isSuccess, isError }] =
+    useGetAllProjectByMemberIdMutation();
   const { data: projectData, isSuccess: projectSuccess } =
     useGetProjectByIdQuery(member_id);
   const { data: taskData, isSuccess: taskSuccess } =

@@ -29,7 +29,7 @@ const SidebarOverview = () => {
   return (
     <div className="sidebar-overview">
       <nav className="sidebar-overview__nav">
-        <div onClick={(e) => {}}>
+        <div>
           <RouteLink
             onClick={(e) => {
               e.stopPropagation();

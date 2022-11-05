@@ -59,6 +59,17 @@ export const userProfileApi = createApi({
       getProjectByMemberIdQRequest
     >({
       query: (body) => ({
+        url: `/api/project/get/bymemberdao`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Project'],
+    }),
+    getAllProjectByMemberId: builder.mutation<
+      getProjectByMemberIdResponse,
+      getProjectByMemberIdQRequest
+    >({
+      query: (body) => ({
         url: `/api/project/get/bymember`,
         method: 'POST',
         body,
@@ -128,6 +139,7 @@ export const {
   useGetMemberByIdMutation,
   useAddProjectsByMemberMutation,
   useGetProjectByMemberIdMutation,
+  useGetAllProjectByMemberIdMutation,
   useCreateConnectionMutation,
   useUpdateMemberMutation,
   useLazySearchMemberQuery,

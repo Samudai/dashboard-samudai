@@ -19,10 +19,10 @@ import { daoApi, useLazyGetDaoQuery } from 'store/services/Dao/dao';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Select from 'ui/@form/Select/Select';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
+import PlusIcon from 'ui/SVG/PlusIcon';
 import { getArrayFromObject, getRoles } from 'utils/arrayHelperFunctions';
 import checkIfValidUUID from 'utils/checkIfValidUUID';
 import styles from '../styles/SidebarDao.module.scss';
-import PlusIcon from 'ui/SVG/PlusIcon';
 
 const SidebarDao: React.FC<{ mini?: boolean }> = ({ mini }) => {
   const dispatch = useTypedDispatch();
@@ -216,7 +216,12 @@ const SidebarDao: React.FC<{ mini?: boolean }> = ({ mini }) => {
   };
 
   return (
-    <div className={clsx(styles.root, { [styles.active]: activeSelect, [styles.mini]: mini })}>
+    <div
+      className={clsx(styles.root, {
+        [styles.active]: activeSelect,
+        [styles.mini]: mini,
+      })}
+    >
       <button className={styles.button} ref={buttonRef} onClick={handleToggleSelect}>
         <div className={styles.buttonIcon}>
           {!!activeDAO.profilePicture ? (
@@ -261,9 +266,7 @@ const SidebarDao: React.FC<{ mini?: boolean }> = ({ mini }) => {
             <span className={styles.addDaoBtnIcon}>
               <PlusIcon />
             </span>
-            <span className={styles.addDaoBtnText}>
-              Add New DAO
-            </span>
+            <span className={styles.addDaoBtnText}>Add New DAO</span>
           </button>
           <div className={styles.arrowMobile} onClick={handleToggleSelect}>
             <ArrowLeftIcon />

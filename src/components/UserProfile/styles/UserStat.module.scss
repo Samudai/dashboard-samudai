@@ -7,6 +7,21 @@
   display: flex;
   justify-content: space-between;
 }
+
+.buttonIcon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $clr-lavender;
+
+  font: 500 16px/1 $lato;
+  color: $clr-black;
+}
+
 .blocksItem {
   max-width: calc(50% - 4px);
   width: 100%;

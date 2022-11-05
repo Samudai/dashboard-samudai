@@ -106,7 +106,7 @@ const Profile = () => {
                   if (!streamId) {
                     return toast(
                       'Failure',
-                      5000,
+                      50000,
                       'Error',
                       'Please add Ceramic stream ID'
                     )();

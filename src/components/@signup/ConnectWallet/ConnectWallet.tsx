@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 // import { useCookies } from 'react-cookie';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import Modal from '../Modal/Modal';
 import { Siwe } from '@samudai_xyz/web3-sdk';
 import axios from 'axios';
@@ -35,6 +35,8 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({
   const [login] = useLoginMutation();
   const web3modal = new Web3Modal({ cacheProvider: true });
   const navigate = useNavigate();
+  const search = useLocation().search;
+  const inviteId = new URLSearchParams(search).get('invite');
 
   const ConnectWalletHandler = async () => {
     localStorage.removeItem('discord bot');
