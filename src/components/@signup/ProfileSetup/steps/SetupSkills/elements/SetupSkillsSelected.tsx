@@ -9,6 +9,7 @@ interface SetupSkillsSelectedType {
 const SetupSkillsSelected: React.FC<SetupSkillsSelectedType> = ({
   skills,
   onRemoveSkill,
+  hideCross,
 }) => {
   return (
     <div className="setup-skills__skills-selected">
@@ -19,7 +20,7 @@ const SetupSkillsSelected: React.FC<SetupSkillsSelectedType> = ({
             className="setup-skills__skills-item"
             onClick={() => onRemoveSkill(skill)}
             key={skill}
-            hideCross
+            hideCross={hideCross}
           />
         ))}
       </ul>

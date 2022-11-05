@@ -36,7 +36,7 @@ const Profiles: React.FC = () => {
   return (
     <Block className="cb-profiles">
       <Block.Header>
-        <Block.Title>Profiles of Top Contributors</Block.Title>
+        <Block.Title>Contributor Profiles</Block.Title>
         <div className="cb-profiles__controls">
           <NavButton className="cb-profiles__controls_prev" disabled={loading} />
           <NavButton

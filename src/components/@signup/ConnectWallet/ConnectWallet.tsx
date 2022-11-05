@@ -36,7 +36,7 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({
   const web3modal = new Web3Modal({ cacheProvider: true });
   const navigate = useNavigate();
   const search = useLocation().search;
-  const inviteId = new URLSearchParams(search).get('invite');
+  const inviteCode = new URLSearchParams(search).get('invite');
 
   const ConnectWalletHandler = async () => {
     localStorage.removeItem('discord bot');
@@ -75,6 +75,7 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({
             member: {
               did: did!,
             },
+            inviteCode: !!inviteCode ? inviteCode : undefined,
           })
             .unwrap()
             .then((res) => {

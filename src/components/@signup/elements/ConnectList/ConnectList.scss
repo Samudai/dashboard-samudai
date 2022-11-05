@@ -40,6 +40,21 @@
     margin-left: 8px;
   }
 }
+.connect-list-item__icon1 {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  position: relative;
+
+  > svg,
+  img {
+    width: 100%;
+  }
+
+  img {
+    width: 100%;
+  }
+}
 .connect-list-item__title {
   padding-left: 16px;
   font: 500 16px/1.25 $lato;

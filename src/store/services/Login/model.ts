@@ -7,6 +7,7 @@ export interface LoginRequest {
   member: {
     did: string;
   };
+  inviteCode?: string;
 }
 
 export interface LoginResponse {

@@ -50,18 +50,9 @@ const DeleteTask: React.FC<IProps> = ({ onClose, project, id, pid }) => {
             icon="/img/icons/complete.png"
             title={`Do you want to delete this ${project ? 'project' : 'Task'}?`}
           />
-          {/* <div className="add-payments__mark">
-            <MarkIcon />
-          </div> */}
-          {/* <div style={{ display: 'flex' }}></div>
-
-          <span style={{ color: 'white', marginTop: '20px' }}>
-            This proposal has no linked discussion, do you want to create a new one?
-          </span> */}
 
           <div style={{ marginTop: '50px', minWidth: '30px' }}>
             <Button
-              // className={clsx(styles.add - payments__complete - btn, styles.marginTop)}
               color="orange"
               style={{ width: '100px' }}
               onClick={handleCreateDiscussion}

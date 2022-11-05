@@ -21,8 +21,9 @@ import './styles/ClaimSubdomain.scss';
 interface IProps {
   onClose: () => void;
   setNewDomain: React.Dispatch<React.SetStateAction<string>>;
+  count: number;
 }
-const ClaimSubdomain: React.FC<IProps> = ({ onClose, setNewDomain }) => {
+const ClaimSubdomain: React.FC<IProps> = ({ onClose, setNewDomain, count }) => {
   const [load, setLoad] = useState<boolean>(false);
   const [confetti, setConfetti] = useState<boolean>(false);
   const [link, setLink, _, clearLink] = useInput('');
@@ -81,6 +82,17 @@ const ClaimSubdomain: React.FC<IProps> = ({ onClose, setNewDomain }) => {
             icon="/img/icons/complete.png"
             title={'Claim a Samudai Subdomain'}
           />
+          <span
+            style={{
+              color: 'white',
+              marginTop: '40px',
+              textAlign: 'center',
+              lineHeight: '2rem',
+            }}
+          >
+            You have invited {count} members to join your Samudai. <br />
+            Invite {5 - count} more members to claim your subdomain
+          </span>
           {/* <div className="add-payments__mark">
             <MarkIcon />
           </div> */}
