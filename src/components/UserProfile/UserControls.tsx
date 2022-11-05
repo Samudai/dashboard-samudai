@@ -112,7 +112,7 @@ const UserControls: React.FC<UserInfoProps> = memo(
             <span>Request Sent</span>
           </Button>
         )}
-        {feed && showClaim && !subdomain && (
+        {feed && showClaim && !subdomain && count >= 5 && (
           <button className={styles.claimBtn} onClick={subDomain.open}>
             {!newDomain && <LinkIcon />}
             {/* <LockIcon /> */}

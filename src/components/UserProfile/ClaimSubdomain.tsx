@@ -32,11 +32,12 @@ const ClaimSubdomain: React.FC<IProps> = ({ onClose, setNewDomain, count }) => {
   const [updateSubDomain] = useUpdateSubDomainMutation();
   const userName = useTypedSelector(selectUserName);
   const provider = useTypedSelector(selectProvider);
+  require('dotenv').config();
   const handleClaim = async () => {
     try {
       setLoad(true);
-      const sdk = new Subdomain();
-      const res = await sdk.claimSubdomain(userName, provider!);
+      const sdk = new Subdomain(process.env.REACT_APP_ENV!);
+      const res = await sdk.claimSubdomain(userName, provider!, getMemberId());
       if (res === true) {
         const update = await updateSubDomain({
           memberId: getMemberId(),
