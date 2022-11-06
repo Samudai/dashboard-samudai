@@ -1,11 +1,14 @@
 import { useState } from 'react';
 import dayjs, { Dayjs } from 'dayjs';
+import Button from 'ui/@buttons/Button/Button';
 import NavButton from 'ui/@buttons/NavButton/NavButton';
 import { getCells } from 'utils/calendar';
 import styles from './styles/date-picker-calendar.module.scss';
 
 interface DatePickerCalendarProps {
   selected: Dayjs | null;
+  onDone: () => void;
+  onRemove: () => void;
   onChange: (date: Dayjs) => void;
 }
 
@@ -14,6 +17,8 @@ const weekDays = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
 const DatePickerCalendar: React.FC<DatePickerCalendarProps> = ({
   selected,
   onChange,
+  onDone,
+  onRemove,
 }) => {
   const [month, setMonth] = useState(selected || dayjs());
   const isCurrentMonth = dayjs().isSame(month, 'M');
@@ -31,11 +36,11 @@ const DatePickerCalendar: React.FC<DatePickerCalendarProps> = ({
   return (
     <div className={styles.calendar} data-role="calendar">
       <header className={styles.calendarHead}>
-        <NavButton type='button' onClick={handlePrevMonth} disabled={isCurrentMonth} />
+        <NavButton type="button" onClick={handlePrevMonth} disabled={isCurrentMonth} />
         <p className={styles.calendarDate}>
           <strong>{month.format('MMM')}</strong> {month.format('YYYY')}
         </p>
-        <NavButton type='button' onClick={handleNextMonth} variant="next" />
+        <NavButton type="button" onClick={handleNextMonth} variant="next" />
       </header>
       <ul className={styles.calendarBody}>
         <li className={styles.calendarRow} data-role="title">
@@ -61,6 +66,19 @@ const DatePickerCalendar: React.FC<DatePickerCalendarProps> = ({
           </li>
         ))}
       </ul>
+      <footer className={styles.controls}>
+        <Button
+          color="orange-outlined"
+          className={styles.removeBtn}
+          onClick={onRemove}
+          type="button"
+        >
+          <span>Remove</span>
+        </Button>
+        <Button color="green" className={styles.doneBtn} onClick={onDone} type="button">
+          <span>Done</span>
+        </Button>
+      </footer>
     </div>
   );
 };

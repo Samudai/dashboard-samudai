@@ -380,6 +380,7 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask, onUpdate })
           })
           .catch((err) => {
             console.log(err);
+            onUpdate?.(project);
           });
       } else if (newItem) {
         updateInvestmentRow({
@@ -410,6 +411,7 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask, onUpdate })
           })
           .catch((err) => {
             console.log(err);
+            onUpdate?.(project);
           });
       }
     } else {
@@ -538,6 +540,7 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask, onUpdate })
           })
           .catch((err) => {
             console.log(err);
+            onUpdate?.(project);
           });
       } else if (newItem) {
         updateRow({
@@ -566,6 +569,7 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask, onUpdate })
           })
           .catch((err) => {
             console.log(err);
+            onUpdate?.(project);
           });
       }
     }
