@@ -62,12 +62,13 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
     try {
       const ext = file?.name.split('.').pop();
       if (ext && !validExtensions.includes(ext)) {
-        toast('Attention', 5000, 'Something went wrong', 'Upload a different file');
+        toast('Attention', 5000, 'Something went wrong', 'Upload a different file')();
         return;
       }
+      if (!file) return toast('Failure', 5000, 'Upload a file', '')();
+      if (file?.size > 1e7) return toast('Failure', 5000, 'Upload a smaller file', '')();
       setLoad(true);
-      if (!file) return;
-      if (file?.size > 1e7) return;
+      toast('Attention', 5000, 'Uploading file', '')();
       const res = await uploadFile(file, FileUploadType.DISCUSSIONS, id!);
       fetch && (await fetch());
       fetch && fetch();
@@ -78,12 +79,14 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
   };
   return (
     <div className={clsx(styles.root, className)}>
-      <TextArea
-        className={styles.input}
-        value={value}
-        onChange={onChange}
-        placeholder="Type message..."
-      />
+      <div>
+        <TextArea
+          className={styles.input}
+          value={value}
+          onChange={onChange}
+          placeholder="Type message..."
+        />
+      </div>
       <div className={styles.control} style={{ paddingLeft: '60%' }}>
         {/* <button className={styles.controlItem}>
           <img src="/img/icons/chat-smile.svg" alt="icon" />

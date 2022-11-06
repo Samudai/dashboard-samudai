@@ -16,7 +16,7 @@ const SettingsDropdown: React.FC<SettingsDropdownProps> = ({
   button,
   className,
   children,
-  onToggle
+  onToggle,
 }) => {
   const [active, setActive] = useState<boolean>(false);
   const selectRef = useRef<HTMLDivElement>(null);
@@ -49,7 +49,10 @@ const SettingsDropdown: React.FC<SettingsDropdownProps> = ({
   });
 
   return (
-    <div className={clsx('settings-dropdown', { '--dots': !button }, className)}>
+    <div
+      className={clsx('settings-dropdown', { '--dots': !button }, className)}
+      style={{ cursor: 'pointer' }}
+    >
       <button
         className="settings-dropdown__button"
         data-role="button"
@@ -66,7 +69,9 @@ const SettingsDropdown: React.FC<SettingsDropdownProps> = ({
         mountOnEnter
       >
         <div className="settings-dropdown__select" ref={selectRef} data-role="select">
-          <div className="settings-dropdown__select-container"  data-role="select-box">{children}</div>
+          <div className="settings-dropdown__select-container" data-role="select-box">
+            {children}
+          </div>
         </div>
       </CSSTransition>
     </div>

@@ -45,34 +45,18 @@ import { ConnectAppsProps } from '../types';
 import './ConnectApps.scss';
 
 require('dotenv').config();
-const githubMock = [
-  {
-    value: 'branch-1',
-    label: 'branch-1',
-  },
-  {
-    value: 'branch-2',
-    label: 'branch-2',
-  },
-  {
-    value: 'branch-3',
-    label: 'branch-3',
-  },
-];
 
 interface dropdown {
   value: string;
   label: string;
 }
-const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
+const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
   const dispatch = useTypedDispatch();
-  const [id, setId] = useState<string>('');
+  const [id, setId] = useState<string>(localStorage.getItem('account_type')!);
   const providerEth = useTypedSelector(selectProvider);
   const discordData = useTypedSelector(selectDiscord);
   const selectedDiscordInfo = useTypedSelector(selectSelectedDiscord);
-  const [memberId, setMemberId] = useState<string>('');
   const [discordId, setDiscordId] = useState<string>('');
-  const [submitBtn, setSubmitBtn] = useState<boolean>(false);
   const [text, setText, trimText, cleartext] = useInput<HTMLTextAreaElement>('');
   const [gtext, setGText, trimGText, cleargtext] = useInput<HTMLTextAreaElement>('');
   const [skip, setSkip] = useState<boolean>(true);
@@ -80,7 +64,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
   const [content, setContent] = useState<string>('');
   let timer: ReturnType<typeof setTimeout>;
   const [daoData] = useLazyGetLatestDaoForMemberQuery();
-  const [connected, setConnected] = useState<boolean>(false);
+  const [connected, setConnected] = useState<boolean>(!!dbot ? true : false);
   const [botsConnected, setBotsConnected] = useState<boolean>(false);
   const [snapshot, setSnapshot] = useState<boolean>(false);
   const [gnosis, setGnosis] = useState<boolean>(false);
@@ -88,7 +72,6 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
   const [snapshotAuth] = useSnapshotAuthMutation();
   const [gnosisAuth] = useGnosisAuthMutation();
   const [connectApps] = useConnectAppsSendMutation();
-  const snapshotBool = useTypedSelector(selectSnapshot);
   const [onboardingUpdate] = useOnboardingUpdateMutation();
   const [discordSelected, setDiscordSelected] = useState<dropdown>({} as dropdown);
 
@@ -269,11 +252,8 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
   }, []);
 
   useEffect(() => {
-    let localData = localStorage.getItem('signUp');
-    let parsedData = JSON.parse(localData!);
     setId(localStorage.getItem('account_type')!);
     setDiscordId(localStorage.getItem('discordId') || '');
-    setMemberId(parsedData.member_id || '');
   }, []);
 
   const disabled = connected && ((botsConnected && id === 'admin') || id !== 'admin');
@@ -282,21 +262,23 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
     <Modal>
       <ModalTitle icon="/img/icons/apps.png" title="Connect to different Apps" />
       <ConnectList className="connect-apps__list">
-        <ConnectList.Item
-          title="Discord"
-          icon={<Discord />}
-          onClick={() => {
-            mixpanel.track('connect_discord', {
-              step: 'connect_apps',
-              member_id: getMemberId(),
-              type_of_member: localStorage.account_type,
-              timestamp: new Date().toUTCString(),
-            });
-            const host = encodeURIComponent(window.location.origin + '/discord');
-            window.open(discordOAuth(host));
-          }}
-          disabled={connected}
-        />
+        {!dbot && (
+          <ConnectList.Item
+            title="Discord"
+            icon={<Discord />}
+            onClick={() => {
+              mixpanel.track('connect_discord', {
+                step: 'connect_apps',
+                member_id: getMemberId(),
+                type_of_member: localStorage.account_type,
+                timestamp: new Date().toUTCString(),
+              });
+              const host = encodeURIComponent(window.location.origin + '/discord');
+              window.open(discordOAuth(host));
+            }}
+            disabled={connected}
+          />
+        )}
         {connected && !content && id === 'admin' && (
           <ConnectList.Children>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
@@ -557,6 +539,9 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
           <ControlButton
             title="Next"
             onClick={() => {
+              if (dbot) {
+                navigate(`/${selectedDiscordInfo.dao_id}/dashboard/1`);
+              }
               const storageVal = sessionStorage.getItem('memberInfo');
               const member = JSON.parse(storageVal!);
               const payload = {
@@ -605,22 +590,6 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal }) => {
           />
         </div>
       )}
-      {/* {id === 'admin' && !!discordId && !daoId && (
-        <div className="modal-controls connect-apps__controls">
-          <ControlButton
-            title="Connect Discord Bots"
-            disabled={!skip}
-            onClick={() => {
-              const host = encodeURIComponent(window.location.origin + '/bot');
-              window.open(discordBot(host), '_blank');
-              setSkip(false);
-              setTimeout(() => {
-                handleBot();
-              }, 20000);
-            }}
-          />
-        </div>
-      )} */}
     </Modal>
   );
 };

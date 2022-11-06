@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import Linkify from 'react-linkify';
+import { useParams } from 'react-router-dom';
 import Popup from '../components/Popup/Popup';
 import PopupBox from '../components/PopupBox/PopupBox';
 import AddSubTaskPopUp from './elements/AddSubTaskPopUp';
@@ -10,7 +11,11 @@ import TaskInfo from './elements/TaskInfo';
 import TaskSubtasks from './elements/TaskSubtasks';
 import AddContributor from './views/AddContributor';
 import UserProfileDetails from './views/UserProfileDetails';
-import { ProjectResponse, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
+import {
+  AccessEnums,
+  ProjectResponse,
+  TaskResponse,
+} from '@samudai_xyz/gateway-consumer-types';
 import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import { clsx } from 'clsx';
 import { ethers } from 'ethers';
@@ -18,6 +23,8 @@ import { members } from 'root/members';
 import {
   changeProjectid,
   changeTaskid,
+  selectAccess,
+  selectAccessList,
   selectAccount,
   selectActiveDao,
   selectActiveDaoName,
@@ -69,6 +76,10 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
   const contributorPopup = usePopup();
   const profilePopup = usePopup();
   const payPopUp = usePopup();
+  const { daoid } = useParams();
+  const access =
+    useTypedSelector(selectAccessList)?.[daoid!] ===
+    AccessEnums.AccessType.MANAGE_PROJECT;
   const [addPaymentTrigger, { isLoading }] = useAddPaymentsMutation();
   const providerEth = useTypedSelector(selectProvider);
   const address = useTypedSelector(selectAccount);
@@ -230,7 +241,8 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
               <h3 className={styles.headTitle}>Task Details</h3>
               {!!task1 &&
                 task1?.payout?.length > 0 &&
-                task1?.payout?.[0]?.provider.provider_type === 'gnosis' && (
+                statusName?.name === 'done' &&
+                access && (
                   <Button
                     color="green"
                     onClick={() => {

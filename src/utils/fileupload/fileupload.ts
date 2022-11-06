@@ -7,6 +7,7 @@ import {
 } from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import store from 'store/store';
+import { toast } from 'utils/toast';
 import { FileUploadType } from 'utils/types/FileUpload';
 import { makeStorage } from './web3storage';
 
@@ -31,12 +32,14 @@ export const uploadFile = async (
     const fileData = new File([encryptedFile as any], file.name, { type: file.type });
     const cid = await storage.put([fileData]);
     const url = cid.toString();
+    console.log('url', url);
     if (fileUploadType === FileUploadType.PROJECT) {
       const projectFile: ProjectFile = {
         project_file_id: '',
-        project_id: id!,
+        folder_id: id!,
         name: file.name,
         url: url,
+        metadata: {},
       };
       const fileUploadResult = await axios.post(
         `${process.env.REACT_APP_GATEWAY}api/file/upload/project`,
@@ -104,7 +107,7 @@ export const uploadFile = async (
       }
     }
   } catch (error) {
-    console.log(error);
+    throw error;
   }
 };
 
@@ -120,6 +123,7 @@ export const downloadFile = async (url: string) => {
       const dec = decrypt(file);
     });
   } catch (err) {
+    toast('Failure', 5000, 'Failed to download file', 'error')();
     console.log(err);
   }
 };

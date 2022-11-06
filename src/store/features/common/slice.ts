@@ -57,6 +57,7 @@ export const selectPinnedProjects = (state: RootState) =>
   state.commonReducer.pinnedProjects;
 export const selectAccessList = (state: RootState) => state.commonReducer.accessList;
 export const selectCreateEvent = (state: RootState) => state.commonReducer.createEvent;
+export const selectProjectDao = (state: RootState) => state.commonReducer.projectDao;
 export const {
   changeActiveDao,
   changeActiveDaoName,
@@ -94,6 +95,7 @@ export const {
   removePinnedProject,
   changeAccessList,
   createEventPopUp,
+  changeProjectDao,
 } = commonSlice.actions;
 
 export default commonSlice.reducer;

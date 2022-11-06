@@ -4,6 +4,7 @@ import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import { File } from 'ui/Attachment';
 import DownloadIcon from 'ui/SVG/DownloadIcon';
 import TrashIcon from 'ui/SVG/TrashIcon';
+import { downloadFile } from 'utils/fileupload/fileupload';
 import styles from './styles/ProjectAttachmentsItem.module.scss';
 
 interface ProjectAttachmentsItemProps {
@@ -11,6 +12,8 @@ interface ProjectAttachmentsItemProps {
   size?: string;
   url?: string;
   createdAt?: string;
+  handleFileDelete: (id: string) => Promise<void>;
+  id: string;
 }
 
 const ProjectAttachmentsItem: React.FC<ProjectAttachmentsItemProps> = ({
@@ -18,12 +21,14 @@ const ProjectAttachmentsItem: React.FC<ProjectAttachmentsItemProps> = ({
   size = '0KB',
   url = '/unknown',
   createdAt,
+  handleFileDelete,
+  id,
 }) => {
   return (
     <li className={styles.attch}>
-      <div className={styles.checkboxCol}>
+      {/* <div className={styles.checkboxCol}>
         <Checkbox active={false} className={styles.checkbox} />
-      </div>
+      </div> */}
       <div className={styles.fileCol}>
         <File name={name} url={url} size={size} className={styles.file} />
       </div>
@@ -37,10 +42,15 @@ const ProjectAttachmentsItem: React.FC<ProjectAttachmentsItemProps> = ({
       </div>
       <div className={styles.controlsCol}>
         <div className={styles.controls}>
-          <button className={styles.downloadBtn}>
+          <button
+            className={styles.downloadBtn}
+            onClick={() => {
+              downloadFile(url);
+            }}
+          >
             <DownloadIcon />
           </button>
-          <button className={styles.removeBtn}>
+          <button className={styles.removeBtn} onClick={() => handleFileDelete(id)}>
             <TrashIcon />
           </button>
         </div>

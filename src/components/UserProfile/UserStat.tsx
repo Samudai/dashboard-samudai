@@ -143,12 +143,14 @@ const UserStat: React.FC<UserStatProps> = (props) => {
                           navigate(`/${dao?.dao_id}/dashboard/1`);
                         }}
                       >
+                        {/* <div className={styles.buttonIcon}> */}
                         {!!dao.profilePicture ? (
                           <img src={dao.profilePicture} alt="" />
                         ) : (
                           // initial
                           getInitial(dao.name)
                         )}
+                        {/* </div> */}
                       </div>
                     </Hint>
                   )}

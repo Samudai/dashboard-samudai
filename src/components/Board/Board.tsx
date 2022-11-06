@@ -432,7 +432,7 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask, onUpdate })
               return { name: item.name, id: item.id };
             });
             const newColumnId = columns.find(
-              (item) => item.id.toString() === newColumn
+              (item) => item.name.toString() === newColumn
             )?.id;
             if (newColumnId === columns.length - 1) {
               console.log('in review');

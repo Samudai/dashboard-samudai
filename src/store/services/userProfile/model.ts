@@ -1,9 +1,13 @@
-import { Member, ProjectEnums } from '@samudai_xyz/gateway-consumer-types';
+import {
+  Member,
+  MemberResponse,
+  ProjectEnums,
+} from '@samudai_xyz/gateway-consumer-types';
 
 export interface getMemberByIdResponse {
   message: string;
   data?: {
-    member: member;
+    member: MemberResponse;
     socials: {
       type: string;
       url: string;

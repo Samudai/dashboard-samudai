@@ -11,10 +11,12 @@ const ProfilesItem: React.FC<any> = ({ member_id, profile_picture, name, rating 
           alt="avatar"
         />
       </div>
-      <h4 className="cb-profiles-slide__name">{name}</h4>
-      <p className="cb-profiles-slide__rate">
+      <h4 className="cb-profiles-slide__name" style={{ marginBottom: '10px' }}>
+        {name}
+      </h4>
+      {/* <p className="cb-profiles-slide__rate">
         Rating <strong>{!!rating ? rating : ''}</strong>
-      </p>
+      </p> */}
       <NavLink to={`/${member_id}/profile`} className="cb-profiles-slide__profile-link">
         View Profile
       </NavLink>

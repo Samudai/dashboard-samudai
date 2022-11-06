@@ -110,7 +110,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
             {isPrivate && (
               <div className={styles.header} data-role="header">
                 <h4 className={clsx(styles.headerName, styles.headerNameNoMg)}>
-                  DAO name
+                  {project?.title}
                 </h4>
                 <LockIcon className={styles.lock} />
               </div>

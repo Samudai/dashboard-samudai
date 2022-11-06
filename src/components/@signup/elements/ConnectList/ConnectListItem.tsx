@@ -51,11 +51,11 @@ const ConnectListItem: React.FC<ConnectListItemProps> = ({
     }
   }, [gcal, snapshot]);
 
-useEffect(() => {
+  useEffect(() => {
     if (title.toLowerCase() === 'google calendar' && apps?.['google calendar']) {
       setConnected(true);
-    } 
-},[selectedDiscordInfo.id])
+    }
+  }, [selectedDiscordInfo.id]);
 
   useEffect(() => {
     if (title.toLowerCase() === 'google calendar' && apps?.['google calendar']) {

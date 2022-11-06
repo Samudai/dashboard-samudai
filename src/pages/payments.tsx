@@ -72,7 +72,7 @@ const Payments: React.FC = (props) => {
       <div className="container page-payments__container">
         <div className="page-payments__hr">
           <PaymentsProviders />
-          <PaymentsWallets />
+          {/* <PaymentsWallets /> */}
         </div>
         <PaymentsHistory />
       </div>

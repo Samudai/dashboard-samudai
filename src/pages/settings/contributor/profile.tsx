@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { MemberResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { changeProfilePicture } from 'store/features/common/slice';
 import {
@@ -53,7 +54,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
   const [load, setLoad] = useState<boolean>(true);
   const [defaultUserName, setDefaultUserName] = useState<string>('');
   const [picUrl, setPicUrl] = useState<string>('');
-  const [data, setData] = useState<member>();
+  const [data, setData] = useState<MemberResponse>();
   const [uploadProfilePic] = useUpdateProfilePicMutation();
   const dispatch = useTypedDispatch();
 

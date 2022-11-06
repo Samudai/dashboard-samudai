@@ -91,6 +91,7 @@ const Connections: React.FC = () => {
           <ul className={styles.cards}>
             {/* <ConnectionItem items={connections.connected} /> */}
             {activeTab === TabType.Connected &&
+              connections?.length > 0 &&
               connections?.map((user) => (
                 <ConnectionItem key={user.id} data={user} connected />
                 // <UserCard
@@ -109,6 +110,21 @@ const Connections: React.FC = () => {
                 //   }
                 // />
               ))}
+            {activeTab === TabType.Connected &&
+              (connections?.length === 0 || !connections) && (
+                <div
+                  style={{
+                    color: 'white',
+                    display: 'flex',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    height: '50vh',
+                    width: '100%',
+                  }}
+                >
+                  <h1>No Connections</h1>
+                </div>
+              )}
             {activeTab === TabType.Requests &&
               requests?.map((user) => (
                 <ConnectionItem
@@ -133,6 +149,20 @@ const Connections: React.FC = () => {
                 //   }
                 // />
               ))}
+            {activeTab === TabType.Requests && (requests?.length === 0 || !requests) && (
+              <div
+                style={{
+                  color: 'white',
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  height: '50vh',
+                  width: '100%',
+                }}
+              >
+                <h1>No Pending Requests </h1>
+              </div>
+            )}
           </ul>
         </div>
       </div>

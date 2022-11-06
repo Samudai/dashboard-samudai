@@ -49,7 +49,7 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
     if (list) {
       list.scrollTop = list.scrollHeight;
     }
-  }, [message]);
+  }, [message, id]);
 
   const fetch = useCallback(async () => {
     fetchMessages(id!)
@@ -80,8 +80,10 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
 
   const checkOptIn = async () => {
     const res = await check({ discussionId: id!, memberId: getMemberId() }).unwrap();
-    if (!res?.data?.isParticipant) {
-      setShowControl(true);
+    if (res?.data?.is_participant) {
+      setShowControl(res?.data?.is_participant);
+    } else {
+      setShowControl(false);
     }
   };
 
@@ -89,7 +91,7 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
     console.log('check');
     fetch();
     checkOptIn();
-  }, [id, fetch]);
+  }, [id, fetch, id!]);
 
   const title = items?.find((val) => val.discussion_id === id)?.topic;
 
@@ -122,7 +124,7 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
               <BookIcon className={styles.hatIcon} />
               <p className={styles.hatName}>{title}</p>
             </div>
-            <Settings>
+            {/* <Settings>
               <Settings.Item
                 icon="/img/icons/off-notifications.svg"
                 title="Turn off notifications"
@@ -136,29 +138,30 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
                 icon="/img/icons/delete-history.svg"
                 title="Delete history"
               />
-            </Settings>
+            </Settings> */}
           </Hat>
           <Workspace className={styles.workspace}>
             {showControl && (
-              <ul className={clsx(styles.messages, 'orange-scrollbar')} ref={listRef}>
-                {(message || [])?.map((message, id, arr) => (
-                  <MessageComp
-                    showAvatar
-                    key={id}
-                    me={message.message_id === '1'}
-                    data={message}
-                  />
-                ))}
-                {showControl && (
-                  <ControlPanel
-                    className={styles.panel}
-                    value={text}
-                    onChange={setText}
-                    clear={clearText}
-                    fetch={fetch}
-                  />
-                )}
-              </ul>
+              <>
+                <ul className={clsx(styles.messages, 'orange-scrollbar')} ref={listRef}>
+                  {(message || [])?.map((message, id, arr) => (
+                    <MessageComp
+                      showAvatar
+                      key={id}
+                      me={message.message_id === '1'}
+                      data={message}
+                    />
+                  ))}
+                </ul>
+
+                <ControlPanel
+                  className={styles.panel}
+                  value={text}
+                  onChange={setText}
+                  clear={clearText}
+                  fetch={fetch}
+                />
+              </>
             )}
             {!showControl && (
               <div
@@ -175,7 +178,7 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
                   onClick={handleOptIn}
                   color="green"
                 >
-                  Opt-In
+                  Join
                 </Button>
               </div>
             )}

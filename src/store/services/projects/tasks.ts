@@ -36,7 +36,13 @@ export const tasksApi = createApi({
       // providesTags: ['Task'],
     }),
     getTaskForForm: builder.query<getTasksByProjectIdResponse, string>({
-      query: (id) => `/api/taskformresponse/get/project/${id}`,
+      query: (id) => ({
+        url: `/api/taskformresponse/get/project/${id}`,
+        method: 'GET',
+        // headers: {
+        //   daoId: localStorage.getItem('projectDao')!,
+        // },
+      }),
       // providesTags: ['Task'],
     }),
     updatePayout: builder.mutation<any, updatePayout>({

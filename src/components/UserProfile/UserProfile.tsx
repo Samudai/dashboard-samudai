@@ -27,6 +27,8 @@ const UserProfile: React.FC = () => {
   );
   const [totalDaos, setTotalDaos] = useState<number>(0);
   const [subdomain, setSubdomain] = useState<string | null>(null);
+  const [code, setCode] = useState<string | null>(null);
+  const [count, setCount] = useState<number>(0);
   useEffect(() => {
     const fn = async () => {};
     fn();
@@ -44,6 +46,8 @@ const UserProfile: React.FC = () => {
       .then((res) => {
         console.log({ res });
         setSubdomain(res?.data?.member?.subdomain || null);
+        setCode(res?.data?.member?.invite_code || null);
+        setCount(res?.data?.member?.invite_count || 0);
         dispatch(
           changeProfilePicture({
             profilePicture: res.data?.member?.profile_picture || '',
@@ -83,7 +87,7 @@ const UserProfile: React.FC = () => {
           <UserInfo userData={userData} />
         </div>
         <div className={styles.controls}>
-          <UserControls call feed subdomain={subdomain}/>
+          <UserControls call feed subdomain={subdomain} code={code} count={count} />
         </div>
         <div className={styles.stat}>
           <UserStat />

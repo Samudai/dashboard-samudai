@@ -231,7 +231,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
           ],
         });
         sendNotification({
-          to: [activeDAO],
+          to: [leads[0]?.member_id],
           for: NotificationsEnums.NotificationFor.ADMIN,
           from: getMemberId(),
           origin: '/projects/create',
