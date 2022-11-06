@@ -39,9 +39,9 @@ export const tasksApi = createApi({
       query: (id) => ({
         url: `/api/taskformresponse/get/project/${id}`,
         method: 'GET',
-        headers: {
-          daoid: localStorage.getItem('projectDao')!,
-        },
+        // headers: {
+        //   daoId: localStorage.getItem('projectDao')!,
+        // },
       }),
       // providesTags: ['Task'],
     }),

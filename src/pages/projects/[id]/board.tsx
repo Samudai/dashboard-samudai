@@ -22,6 +22,7 @@ import {
   useGetProjectByIdQuery,
   useGetTasksByProjectIdQuery,
 } from 'store/services/projects/totalProjects';
+import store from 'store/store';
 import { useHorizontalScroll } from 'hooks/useHorizontalScroll';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
@@ -70,7 +71,9 @@ const ProjectsBoard = () => {
     isSuccess: projectSuccess,
     isFetching: loader1,
     isLoading,
-  } = useGetProjectByIdQuery(id!, { skip: !projectDao || !projectId });
+  } = useGetProjectByIdQuery(id!, {
+    skip: !daoid || !projectId || !store.getState().commonReducer.activeDao,
+  });
   const {
     data: taskData,
     isSuccess: taskSuccess,
@@ -79,8 +82,9 @@ const ProjectsBoard = () => {
   } = useGetTasksByProjectIdQuery(id!, {
     skip:
       project?.project_type === ProjectEnums.ProjectType.INVESTMENT ||
-      !projectDao ||
-      !projectId,
+      !daoid ||
+      !projectId ||
+      !store.getState().commonReducer.activeDao,
   });
   const {
     data: taskForFormData,
@@ -89,7 +93,8 @@ const ProjectsBoard = () => {
     isFetching: loader3,
   } = useGetTaskForFormQuery(id!, {
     skip:
-      !projectDao ||
+      !daoid ||
+      !store.getState().commonReducer.activeDao ||
       !projectId ||
       project?.project_type !== ProjectEnums.ProjectType.INVESTMENT,
   });

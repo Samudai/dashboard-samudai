@@ -65,9 +65,9 @@ export const projectApi = createApi({
       query: (id) => ({
         url: `/api/project/${id}`,
         method: 'GET',
-        headers: {
-          daoid: localStorage.getItem('projectDao')!,
-        },
+        // headers: {
+        //   daoId: localStorage.getItem('projectDao')!,
+        // },
         providesTags: ['Task', 'Project'],
       }),
     }),
@@ -83,9 +83,9 @@ export const projectApi = createApi({
       query: (id) => ({
         url: `/api/task/alltask/${id}`,
         method: 'GET',
-        headers: {
-          daoid: localStorage.getItem('projectDao')!,
-        },
+        // headers: {
+        //   daoId: localStorage.getItem('projectDao')!,
+        // },
         providesTags: ['Task'],
       }),
     }),
