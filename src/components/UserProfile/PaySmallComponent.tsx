@@ -53,7 +53,7 @@ const PaySmallComponent: React.FC<props> = ({ payout, state, setState, taskId })
     }
   };
 
-  const pay = async () => {
+  const pay = async (transaction_hash: string) => {
     try {
       setLoading(true);
       const currentPay = state.find((p) => p.id === payout.id);
@@ -67,7 +67,7 @@ const PaySmallComponent: React.FC<props> = ({ payout, state, setState, taskId })
       }).unwrap();
       addPaymentTrigger({
         payment: {
-          sender: payout?.provider?.provider_type,
+          sender: payout?.safe_address,
           receiver: payout?.receiver_address!,
           value: {
             currency: payout?.payout_currency,
@@ -75,12 +75,21 @@ const PaySmallComponent: React.FC<props> = ({ payout, state, setState, taskId })
             contract_address: payout?.token_address || '',
           },
           dao_id: daoid!,
-          transaction_hash: payout?.safe_address,
+          transaction_hash: transaction_hash,
           payment_type: payout?.provider?.provider_type,
           initiated_at: new Date().toISOString(),
           created_by: getMemberId(),
           status: 'pending',
           chain_id: payout?.provider?.chain_id,
+          task_id: taskId,
+        },
+        reward: {
+          member_id: payout?.receiver_address!,
+          dao_id: daoid!,
+          link_id: taskId,
+          type: 'task',
+          amount: payout?.payout_amount!,
+          currency: payout?.payout_currency,
         },
       }).unwrap();
       setLoading(false);
@@ -167,7 +176,7 @@ const PaySmallComponent: React.FC<props> = ({ payout, state, setState, taskId })
         }
       }
       setPaid(true);
-      pay();
+      pay(transaction_hash.safeTxHash);
     } catch (err: any) {
       //toast
       setLoading(false);

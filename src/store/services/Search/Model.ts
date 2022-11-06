@@ -12,6 +12,20 @@ export interface searchDAOReq {
   error?: string;
 }
 
+export interface searchRes {
+  message: string;
+  error?: any;
+  data?: searchVal[];
+}
+
+export interface searchVal {
+  type: string;
+  name: string;
+  id: string;
+  profile_picture: string;
+  username: string;
+}
+
 export interface searchMemberforDao {
   message: string;
   data?: IMember[];

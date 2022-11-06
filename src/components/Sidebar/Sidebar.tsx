@@ -9,14 +9,18 @@ import { selectStyles } from 'root/constants/selectStyles';
 import { members } from 'root/members';
 import { selectApp } from 'store/features/app/slice';
 import { setMemberData } from 'store/features/common/slice';
+import { searchRes, searchVal } from 'store/services/Search/Model';
+import { useLazyUniversalSearchQuery } from 'store/services/Search/Search';
 import {
   useGetMemberByIdMutation,
   useLazyGetConnectionsByMemberIdQuery,
 } from 'store/services/userProfile/userProfile';
+import useDebounce from 'hooks/useDebounce';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Highlighter from 'ui/Highlighter/Highlighter';
 import Magnifier from 'ui/SVG/Magnifier';
 import LogoutIcon from 'ui/SVG/logout.icon';
+import { cutText } from 'utils/format';
 import { getMemberId } from 'utils/utils';
 import './styles/Sidebar.scss';
 
@@ -36,6 +40,8 @@ const Sidebar: React.FC<SidebarProps> = ({ mini, className, onFocus }) => {
   const [connections, setConnections] = useState<any[]>([]);
   const [searchValue, setSearchValue] = useState('');
   const { sidebarActive } = useTypedSelector(selectApp);
+  const [searchAll] = useLazyUniversalSearchQuery();
+  const [searchResults, setSearchResults] = useState<searchVal[]>([]);
 
   const handleLogout = () => {
     localStorage.clear();
@@ -60,6 +66,23 @@ const Sidebar: React.FC<SidebarProps> = ({ mini, className, onFocus }) => {
     fn();
   }, []);
 
+  const fun = async () => {
+    try {
+      const res = await searchAll(searchValue).unwrap();
+      setSearchResults(res?.data || ([] as searchVal[]));
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const searchFun = useDebounce(fun, 500);
+  useEffect(() => {
+    if (!!searchValue) {
+      fun();
+      // searchFun(undefined);
+    }
+  }, [searchValue]);
+
   return sidebarActive ? (
     <aside className={clsx('sidebar', className, { mini })}>
       <header className="sidebar__header">
@@ -71,13 +94,13 @@ const Sidebar: React.FC<SidebarProps> = ({ mini, className, onFocus }) => {
         />
       </header>
       <div className="sidebar__search">
-        <Magnifier className='sidebar__searchMagnifier' />
+        <Magnifier className="sidebar__searchMagnifier" />
         <Select
           value={null}
           inputValue={searchValue}
           onInputChange={setSearchValue}
           classNamePrefix="rs"
-          placeholder="Keyword"
+          placeholder="Search Contributors/DAOs"
           styles={{
             ...selectStyles,
             control: (base, state) => ({
@@ -110,16 +133,47 @@ const Sidebar: React.FC<SidebarProps> = ({ mini, className, onFocus }) => {
             dropdownIndicator: () => ({ display: 'none' }),
           }}
           className="sidebar__select"
-          options={members}
-          formatOptionLabel={(candidat) => (
-            <React.Fragment>
+          options={searchResults.map((res) => ({
+            value: res.id,
+            label: res.name,
+            ...res,
+          }))}
+          onChange={(e: searchVal) => {
+            if (e?.type === 'dao') {
+              navigate(`/${e.id}/dashboard/1`);
+            } else {
+              navigate(`/${e.id}/profile`);
+            }
+          }}
+          formatOptionLabel={(candidate) => (
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                flexDirection: 'row',
+                width: '100%',
+              }}
+            >
               <div className="sidebar__selectItemImg">
-                <img src={candidat.profile_picture} alt="avatar" className="img-cover" />
+                <img
+                  src={candidate?.profile_picture || '/mockup/img/user-1.png'}
+                  alt="avatar"
+                  className="img-cover"
+                />
               </div>
               <p className="sidebar__selectItemName">
-                <Highlighter search={searchValue} text={candidat.username} />
+                <Highlighter search={searchValue} text={cutText(candidate.name, 30)} />
               </p>
-            </React.Fragment>
+              <div
+                style={{
+                  position: 'absolute',
+                  right: '20px',
+                  color: candidate.type === 'member' ? '#b2ffc3' : '#fdc087',
+                }}
+              >
+                {candidate?.type === 'dao' ? 'DAO' : 'Contributor'}
+              </div>
+            </div>
           )}
         />
       </div>
