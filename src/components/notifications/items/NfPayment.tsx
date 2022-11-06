@@ -27,7 +27,9 @@ const NfPayment: React.FC<NfPaymentProps> = ({ controls, data, time }) => {
         </li>
         <li className={clsx(styles.col, styles.colDate)}>
           <p className={clsx('nf-title')}>{dayjs(time).format('MMM D, YYYY')}</p>
-          <p className={clsx('nf-title', styles.time)}>{dayjs(time).format('hh:mm A')}</p>
+          <p className={clsx('nf-title', styles.time)}>
+            {dayjs(time).format('hh:mm A')} ago
+          </p>
         </li>
         <li className={clsx(styles.col, styles.colAmount)}>
           <p className="nf-title">{data?.metaData?.amount}</p>

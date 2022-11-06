@@ -29,7 +29,7 @@ const NfRequest: React.FC<NfRequestProps> = ({ type, data }) => {
             data?.notificationContent?.metaData?.member?.profile_picture ||
             '/img/icons/user-3.png'
           }
-          name={'Ramanathan' || data?.notificationContent.metaData?.member?.name}
+          name={data?.notificationContent.metaData?.member?.name || 'Unknown'}
         />
       </li>
       <li className={clsx(styles.col, styles.colPd, styles.colAction)}>
