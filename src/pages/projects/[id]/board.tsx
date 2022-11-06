@@ -1,7 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import ScrollContainer from 'react-indiana-drag-scroll';
 import { NavLink, useNavigate, useParams } from 'react-router-dom';
-import { IMember, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
+import {
+  AccessEnums,
+  IMember,
+  ProjectResponse,
+} from '@samudai_xyz/gateway-consumer-types';
 import { ProjectEnums } from '@samudai_xyz/gateway-consumer-types/';
 import clsx from 'clsx';
 import { members } from 'root/members';
@@ -11,6 +15,7 @@ import {
   changeProjectDao,
   changeProjectid,
   changeShowSettings,
+  selectAccessList,
   selectActiveDao,
   selectProjectDao,
   selectProjectid,
@@ -72,7 +77,7 @@ const ProjectsBoard = () => {
     isFetching: loader1,
     isLoading,
   } = useGetProjectByIdQuery(id!, {
-    skip: !daoid || !projectId || !store.getState().commonReducer.activeDao,
+    skip: !daoid || !projectId || !activeDAO,
   });
   const {
     data: taskData,
@@ -84,7 +89,7 @@ const ProjectsBoard = () => {
       project?.project_type === ProjectEnums.ProjectType.INVESTMENT ||
       !daoid ||
       !projectId ||
-      !store.getState().commonReducer.activeDao,
+      !activeDAO,
   });
   const {
     data: taskForFormData,
@@ -94,7 +99,7 @@ const ProjectsBoard = () => {
   } = useGetTaskForFormQuery(id!, {
     skip:
       !daoid ||
-      !store.getState().commonReducer.activeDao ||
+      !activeDAO ||
       !projectId ||
       project?.project_type !== ProjectEnums.ProjectType.INVESTMENT,
   });
@@ -109,7 +114,7 @@ const ProjectsBoard = () => {
     dispatch(changeProjectDao({ projectDao: daoid! }));
     localStorage.setItem('projectDao', daoid!);
     if (
-      !!projectDao &&
+      !!activeDAO &&
       projectSuccess &&
       project?.project_type !== ProjectEnums.ProjectType.INVESTMENT
     ) {
@@ -117,14 +122,13 @@ const ProjectsBoard = () => {
       dispatch(changeProjectid({ projectid: projectData.data?.project?.project_id! }));
       const val = { ...projectData?.data?.project };
       val.tasks = taskData?.data || [];
-
       setProject(val);
       setUsers(taskData?.contributors || []);
       if (showSettings) {
         settingsPopup.open();
       }
       dispatch(changeShowSettings({ showSettings: false }));
-    } else if (!!projectDao && projectSuccess) {
+    } else if (!!activeDAO && projectSuccess) {
       dispatch(changeProjectid({ projectid: projectData.data?.project?.project_id! }));
       const val = { ...projectData?.data?.project };
       val.tasks = taskForFormData?.data || [];
@@ -135,7 +139,19 @@ const ProjectsBoard = () => {
       dispatch(changeShowSettings({ showSettings: false }));
     }
     console.log('Dao Changed to', daoid);
-  }, [daoid, projectData, taskData, showSettings, projectDao, activeDAO, id]);
+  }, [
+    daoid,
+    projectData,
+    taskData,
+    showSettings,
+    projectDao,
+    activeDAO,
+    id,
+    taskForFormData,
+  ]);
+
+  const access = project?.access === ('manage_project' || 'create_task');
+  // useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
 
   return isLoading && loader1 ? (
     <Loader />
@@ -173,17 +189,21 @@ const ProjectsBoard = () => {
                 <button className={styles.panelBtn} onClick={attachmentsPopup.open}>
                   <AttachmentIcon />
                 </button>
-                <button className={styles.panelBtn} onClick={settingsPopup.open}>
-                  <SettingsIcon />
-                </button>
-                <Button
-                  className={styles.panelNewTask}
-                  color="orange"
-                  onClick={() => setNewTask(true)}
-                >
-                  <PlusIcon />
-                  <span>New Task</span>
-                </Button>
+                {access && (
+                  <>
+                    <button className={styles.panelBtn} onClick={settingsPopup.open}>
+                      <SettingsIcon />
+                    </button>
+                    <Button
+                      className={styles.panelNewTask}
+                      color="orange"
+                      onClick={() => setNewTask(true)}
+                    >
+                      <PlusIcon />
+                      <span>New Task</span>
+                    </Button>
+                  </>
+                )}
               </div>
             </RouteHeader>
             <div className={styles.underHeader}>

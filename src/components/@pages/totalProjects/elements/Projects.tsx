@@ -1,8 +1,11 @@
 import React, { useState } from 'react';
-import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
+import { useParams } from 'react-router-dom';
+import { AccessEnums, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
+import { selectAccessList } from 'store/features/common/slice';
 import { getProjectByMemberIdQRequest } from 'store/services/projects/model';
 import usePopup from 'hooks/usePopup';
+import { useTypedSelector } from 'hooks/useStore';
 import ProjectCreate from 'components/@popups/ProjectCreate/ProjectCreate';
 import ProjectImport from 'components/@popups/ProjectImport/ProjectImport';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
@@ -61,6 +64,11 @@ const Projects: React.FC<ProjectsProps> = ({ projects, fetch1 }) => {
     projects.filter((val) => val.access !== 'hidden').length / MAX_ELEMENTS_PER_PAGE
   );
 
+  const { daoid } = useParams();
+  const access =
+    useTypedSelector(selectAccessList)?.[daoid!] ===
+    (AccessEnums.AccessType.MANAGE_DAO || AccessEnums.AccessType.MANAGE_PROJECT);
+
   return (
     <div className={styles.root}>
       <header className={styles.head}>
@@ -84,27 +92,29 @@ const Projects: React.FC<ProjectsProps> = ({ projects, fetch1 }) => {
             <LayoutGridIcon />
           </button>
         </div>
-        <div className={styles.headNav}>
-          {/* <NavLink to="#" className={styles.btnView} onClick={handleShowMore}>
+        {access && (
+          <div className={styles.headNav}>
+            {/* <NavLink to="#" className={styles.btnView} onClick={handleShowMore}>
             <span>{maxView === 3 ? 'View All' : 'Show Less'}</span>
           </NavLink> */}
-          <Button
-            className={styles.btnNew}
-            color="green"
-            onClick={projectCreate.open.bind(null)}
-          >
-            <PlusIcon />
-            <span>New Project</span>
-          </Button>
-          <Button
-            className={styles.btnImport}
-            color="orange"
-            onClick={projectImport.open.bind(null)}
-          >
-            <PlusIcon />
-            <span>Import project</span>
-          </Button>
-        </div>
+            <Button
+              className={styles.btnNew}
+              color="green"
+              onClick={projectCreate.open.bind(null)}
+            >
+              <PlusIcon />
+              <span>New Project</span>
+            </Button>
+            <Button
+              className={styles.btnImport}
+              color="orange"
+              onClick={projectImport.open.bind(null)}
+            >
+              <PlusIcon />
+              <span>Import project</span>
+            </Button>
+          </div>
+        )}
       </header>
       <div className={styles.body}>
         <ul className={clsx(styles.list, variant === 'row' && styles.listRow)}>

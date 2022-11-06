@@ -7,7 +7,7 @@ import {
 } from '@samudai_xyz/gateway-consumer-types';
 import { DAO } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import SettingsLayout from 'root/layouts/settings/settings.layout';
-import { selectActiveDao } from 'store/features/common/slice';
+import { selectAccess, selectActiveDao } from 'store/features/common/slice';
 import { roles } from 'store/services/Settings/model';
 import {
   useCreateAccessMutation,
@@ -59,6 +59,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
   const activeDao = useTypedSelector(selectActiveDao);
   const [roles, setRoles] = useState<roles[]>([]);
   const [load, setLoad] = useState(false);
+  const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
   const [formData, setFormData] = useState<FormDataType>({
     dao: {
       roles: [],
@@ -432,7 +433,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
               color="green"
               className={styles.saveBtn}
               onClick={handleSaveDao}
-              disabled={formData.dao.roles.length === 0}
+              disabled={formData.dao.roles.length === 0 || !access}
             >
               <span>Save</span>
             </Button>
@@ -456,7 +457,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
               color="green"
               className={styles.saveBtn}
               onClick={handleSaveProject}
-              disabled={formData.project.roles.length === 0}
+              disabled={formData.project.roles.length === 0 || !access}
             >
               <span>Save</span>
             </Button>
@@ -480,7 +481,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
               color="green"
               className={styles.saveBtn}
               onClick={handleSaveTask}
-              disabled={formData.task.roles.length === 0}
+              disabled={formData.task.roles.length === 0 || !access}
             >
               <span>Save</span>
             </Button>
@@ -504,7 +505,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
               color="green"
               className={styles.saveBtn}
               onClick={handleSaveView}
-              disabled={formData.view.roles.length === 0}
+              disabled={formData.view.roles.length === 0 || !access}
             >
               <span>Save</span>
             </Button>

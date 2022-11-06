@@ -86,15 +86,15 @@ const Projects: React.FC = () => {
       },
     ],
   };
-  const [getProjects, { data: getProjectsData, isSuccess, isError }] =
-    useGetAllProjectByMemberIdMutation();
-  const { data: projectData, isSuccess: projectSuccess } =
-    useGetProjectByIdQuery(member_id);
-  const { data: taskData, isSuccess: taskSuccess } =
-    useGetTasksByProjectIdQuery(member_id);
-
   const { data: projectData1, isSuccess: projectSuccess1 } =
     useGetProjectByLinkIdQuery(member_id);
+  const [getProjects, { data: getProjectsData, isSuccess, isError }] =
+    useGetAllProjectByMemberIdMutation();
+  // const { data: projectData, isSuccess: projectSuccess } =
+  //   useGetProjectByIdQuery(member_id);
+  // const { data: taskData, isSuccess: taskSuccess } =
+  //   useGetTasksByProjectIdQuery(member_id);
+
   const { data: taskData1, isSuccess: taskSuccess1 } = useGetPersonalTasksQuery(
     member_id!
   );
@@ -116,7 +116,7 @@ const Projects: React.FC = () => {
     if (projectSuccess1 && taskSuccess1 && activeDropDown.id === 'personal') {
       const val = { ...projectData1?.data?.projects?.[0] };
       val['tasks'] = taskData1?.data?.tasks || [];
-      console.log(projectData, taskData2);
+
       setProject1(val as ProjectResponse);
       setTask(KanbanHelper.getListItems(val as ProjectResponse));
       // console.log(KanbanHelper.getListItems(res?.data[0]));
@@ -131,8 +131,6 @@ const Projects: React.FC = () => {
     console.log('Dao Changed to', activeDAO);
   }, [
     activeDAO,
-    projectData,
-    taskData,
     activeDropDown.id,
     projectSuccess1,
     taskSuccess1,
