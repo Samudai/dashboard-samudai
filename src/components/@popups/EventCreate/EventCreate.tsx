@@ -47,8 +47,8 @@ const EventCreate: React.FC<PopupShowProps> = ({
   const [description, setDescription] = useInput<HTMLTextAreaElement>('');
   const [member, setMember] = useState('');
   const [memberList, setMemberList] = useState<IUser[]>([]);
-  const [timeFrom, setTimeFrom] = useState<TimeRangeType>(null);
-  const [timeTo, setTimeTo] = useState<TimeRangeType>(null);
+  const [timeFrom, setTimeFrom] = useState<Dayjs>(dayjs().set('h', 9).set('m', 0));
+  const [timeTo, setTimeTo] = useState<Dayjs>(dayjs().set('h', 9).set('m', 0));
   // const [interval, setInterval] = useState<'AM' | 'PM'>('AM');
 
   const handleInterval = (interval: 'AM' | 'PM') => setInterval(interval);
@@ -184,7 +184,7 @@ const EventCreate: React.FC<PopupShowProps> = ({
                 title="End with"
                 time={timeTo}
                 step={30}
-                from={timeFrom}
+                from={timeFrom?.get('h')}
                 to={12}
                 onTimeChange={setTimeTo}
               />

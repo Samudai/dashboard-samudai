@@ -8,6 +8,9 @@
   [data-role='field'] {
     align-items: center;
   }
+  [data-role='input'] {
+    color: $clr-white;
+  }
 }
 .clockBtn {
   width: 24px;

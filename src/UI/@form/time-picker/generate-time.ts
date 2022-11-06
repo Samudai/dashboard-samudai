@@ -1,8 +1,9 @@
+import dayjs, { Dayjs } from 'dayjs';
 export type TimeRangeType = number | string | null | undefined; 
 
 export interface TimeRangeProps {
-  from?: TimeRangeType;
-  to?: TimeRangeType;
+  from?: number;
+  to?: number;
   step?: number;
 }
 
@@ -35,27 +36,27 @@ export const createTime = (hour: number, min?: number) => {
 }
 
 export const generateTimeRange = (props: TimeRangeProps = {}) => {
-  let startTime = parseRangeTime(props.from);
-  let endTime = parseRangeTime(props.to) || 12;
+  let startTime = props.from || 0;
+  let endTime = props.to || 12;
   let step = props.step === undefined || props.step === 0 ? 10 : props.step; 
 
   if(startTime >= endTime) {
     startTime = endTime - 1;
   }
 
-  let times: string[] = [];
+  let times: Dayjs[] = [];
 
   let min = 0;
 
   for(; startTime < endTime; startTime++) {
     while(min < 60) {
-      times.push(createTime(startTime, min));
+      times.push(dayjs().set('h', startTime).set('m', min));
       min += step;
     }
     min = 0;
   }
   
-  times.push(createTime(endTime));
+  times.push(dayjs().set('h', startTime).set('m', 0));
 
   return times;
 }
