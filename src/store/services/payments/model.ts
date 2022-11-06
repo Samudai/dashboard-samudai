@@ -119,6 +119,7 @@ export interface addPaymentsRequest {
     status: string;
     chain_id: number;
   };
+  reward?: any;
 }
 
 export interface addPaymentsResponse {

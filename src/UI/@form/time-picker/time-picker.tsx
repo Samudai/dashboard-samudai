@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import Input from '../Input/Input';
+import Input from '../Input/Input1';
 import {
   TimeRangeProps,
   TimeRangeType,
@@ -36,7 +36,7 @@ const TimePicker: React.FC<TimePickerProps> = ({
 
   useEffect(() => {
     if (timeValue && intervalValue && onTimeChange) {
-      console.log('sdsd', timeValue + ' ' + intervalValue)
+      console.log('sdsd', timeValue + ' ' + intervalValue);
       onTimeChange(timeValue + ' ' + intervalValue);
     }
   }, [intervalValue, timeValue]);
@@ -69,14 +69,15 @@ const TimePicker: React.FC<TimePickerProps> = ({
             <ClockIcon />
           </button>
         }
+        style={{ color: 'white' }}
       />
       {activeTimePicker && (
         <div className={styles.timePicker}>
           <div className={styles.timePickerRow}>
             <ul className={styles.timePickerList}>
-              {generateTimeRange({ from, to, step }).map(t => (
-                <li 
-                  className={styles.timePickerItem} 
+              {generateTimeRange({ from, to, step }).map((t) => (
+                <li
+                  className={styles.timePickerItem}
                   key={t}
                   data-active={t === timeValue}
                   onClick={() => setTimeValue(t)}
@@ -86,7 +87,7 @@ const TimePicker: React.FC<TimePickerProps> = ({
               ))}
             </ul>
             <ul className={styles.timePickerInterval}>
-              {(['AM', 'PM'] as IntervalType[]).map(i => (
+              {(['AM', 'PM'] as IntervalType[]).map((i) => (
                 <li
                   className={styles.timePickerIntervalItem}
                   key={i}

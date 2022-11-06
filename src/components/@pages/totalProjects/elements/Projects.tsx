@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { AccessEnums, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
@@ -36,6 +36,7 @@ const Projects: React.FC<ProjectsProps> = ({ projects, fetch1 }) => {
     projects.filter((val) => val.access !== 'hidden').length / MAX_ELEMENTS_PER_PAGE;
   const [cardLayout, setCardLayout] = useState<LayoutType>(LayoutType.BLOCKS);
   const [maxView, setMaxView] = useState<number>(3);
+  const [access, setAccess] = useState<boolean>(false);
   const handleNavPage = (next: number) => {
     let nextPage = page + next;
     if (nextPage <= 0 || nextPage >= COUNT_SHOW_PAGES) return;
@@ -65,9 +66,14 @@ const Projects: React.FC<ProjectsProps> = ({ projects, fetch1 }) => {
   );
 
   const { daoid } = useParams();
-  const access =
-    useTypedSelector(selectAccessList)?.[daoid!] ===
-    (AccessEnums.AccessType.MANAGE_DAO || AccessEnums.AccessType.MANAGE_PROJECT);
+  const daoAccess = useTypedSelector(selectAccessList)?.[daoid!];
+
+  useEffect(() => {
+    setAccess(
+      daoAccess === AccessEnums.AccessType.MANAGE_DAO ||
+        daoAccess === AccessEnums.AccessType.MANAGE_PROJECT
+    );
+  }, [daoid, access]);
 
   return (
     <div className={styles.root}>
