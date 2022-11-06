@@ -15,6 +15,7 @@ import Button from 'ui/@buttons/Button/Button';
 import RouteHeader from 'ui/RouteHeader/RouteHeader';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
 import { IConnectList } from 'utils/types/Connections';
+import { getMemberId } from 'utils/utils';
 import styles from 'styles/pages/connections.module.scss';
 import ConnectionItem from './ConnectionItem';
 
@@ -58,7 +59,11 @@ const Connections: React.FC = () => {
       <Header hello className={styles.header} />
       <div className={styles.container}>
         <RouteHeader className={styles.routeHeader} title="Connections">
-          <BackButton className={styles.back} to={routes.profile} title="Back" />
+          <BackButton
+            className={styles.back}
+            to={`/${getMemberId()}/profile`}
+            title="Back"
+          />
         </RouteHeader>
         <TabNavigation className={styles.nav}>
           <TabNavigation.Button

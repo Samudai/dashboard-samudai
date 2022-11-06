@@ -33,7 +33,7 @@ export const claimVC = async (
 
       const streamIdResult: string = result.id.toString();
       const addVC = await axios.post(
-        `${process.env.REACT_APP_GATEWAY}/api/web3/verifiablecred/add`,
+        `${process.env.REACT_APP_GATEWAY}api/web3/verifiablecred/add`,
         {
           memberId: memberId,
           did: ceramic.did!.id,
@@ -47,7 +47,7 @@ export const claimVC = async (
         }
       );
       const addCeramicStream = await axios.post(
-        `${process.env.REACT_APP_GATEWAY}/api/member/update/ceramic`,
+        `${process.env.REACT_APP_GATEWAY}api/member/update/ceramic`,
         {
           memberId,
           streamId: streamIdResult,
@@ -83,7 +83,7 @@ export const claimVC = async (
       );
 
       const addVC = await axios.post(
-        `${process.env.REACT_APP_GATEWAY}/api/web3/verifiablecred/add`,
+        `${process.env.REACT_APP_GATEWAY}api/web3/verifiablecred/add`,
         {
           memberId: memberId,
           did: ceramic.did!.id,
@@ -132,7 +132,7 @@ export const getVerifiableCredentials = async (memberId: string) => {
         },
       }
     );
-    return result.data.data.verifiableCredentials;
+    return result.data.data;
   } catch (err) {
     console.log(err);
   }

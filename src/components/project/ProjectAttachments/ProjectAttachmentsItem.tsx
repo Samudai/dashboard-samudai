@@ -14,6 +14,7 @@ interface ProjectAttachmentsItemProps {
   createdAt?: string;
   handleFileDelete: (id: string) => Promise<void>;
   id: string;
+  access: boolean;
 }
 
 const ProjectAttachmentsItem: React.FC<ProjectAttachmentsItemProps> = ({
@@ -23,6 +24,7 @@ const ProjectAttachmentsItem: React.FC<ProjectAttachmentsItemProps> = ({
   createdAt,
   handleFileDelete,
   id,
+  access,
 }) => {
   return (
     <li className={styles.attch}>
@@ -50,9 +52,11 @@ const ProjectAttachmentsItem: React.FC<ProjectAttachmentsItemProps> = ({
           >
             <DownloadIcon />
           </button>
-          <button className={styles.removeBtn} onClick={() => handleFileDelete(id)}>
-            <TrashIcon />
-          </button>
+          {access && (
+            <button className={styles.removeBtn} onClick={() => handleFileDelete(id)}>
+              <TrashIcon />
+            </button>
+          )}
         </div>
       </div>
     </li>

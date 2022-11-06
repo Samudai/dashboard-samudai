@@ -5,6 +5,7 @@ import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import axios from 'axios';
 import { ethers } from 'ethers';
 import { selectProvider } from 'store/features/common/slice';
+import { useAddPaymentsMutation } from 'store/services/payments/payments';
 import { useUpdatePayoutMutation } from 'store/services/projects/tasks';
 import { useTypedSelector } from 'hooks/useStore';
 import Button from 'ui/@buttons/Button/Button';
@@ -26,6 +27,7 @@ const PaySmallComponent: React.FC<props> = ({ payout, state, setState, taskId })
   const { daoid } = useParams();
   const [paid, setPaid] = useState<boolean>(payout.completed);
   const [update] = useUpdatePayoutMutation();
+  const [addPaymentTrigger, { isLoading }] = useAddPaymentsMutation();
 
   useEffect(() => {
     getSafeOwners();
@@ -62,6 +64,24 @@ const PaySmallComponent: React.FC<props> = ({ payout, state, setState, taskId })
         updated_by: getMemberId(),
         payout: val,
         task_id: taskId,
+      }).unwrap();
+      addPaymentTrigger({
+        payment: {
+          sender: payout?.provider?.provider_type,
+          receiver: payout?.receiver_address!,
+          value: {
+            currency: payout?.payout_currency,
+            amount: payout?.payout_amount.toString()!,
+            contract_address: payout?.token_address || '',
+          },
+          dao_id: daoid!,
+          transaction_hash: payout?.safe_address,
+          payment_type: payout?.provider?.provider_type,
+          initiated_at: new Date().toISOString(),
+          created_by: getMemberId(),
+          status: 'pending',
+          chain_id: payout?.provider?.chain_id,
+        },
       }).unwrap();
       setLoading(false);
     } catch (err) {

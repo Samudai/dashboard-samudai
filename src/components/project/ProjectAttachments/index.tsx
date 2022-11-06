@@ -75,6 +75,7 @@ const ProjectAttachments: React.FC<ProjectAttachmentsProps> = ({ onClose, projec
 
   const [deleteFile] = useDeleteFileinFolderMutation();
   const [getFolders] = useLazyGetFoldersByPIDQuery();
+  const access = project?.access === 'manage_project';
 
   const validExtensions = ['pdf', 'doc', 'csv', 'xlsx', 'docx', 'jpg', 'jpeg', 'png'];
 
@@ -218,10 +219,12 @@ const ProjectAttachments: React.FC<ProjectAttachmentsProps> = ({ onClose, projec
       <div className={styles.folders}>
         <div className={styles.row}>
           <h3 className={styles.smallTitle}>Folders</h3>
-          <button className={styles.addBtn} onClick={addFolderPopup.open}>
-            <PlusIcon />
-            <span>Add Folder</span>
-          </button>
+          {access && (
+            <button className={styles.addBtn} onClick={addFolderPopup.open}>
+              <PlusIcon />
+              <span>Add Folder</span>
+            </button>
+          )}
         </div>
         <div
           className={clsx(styles.foldersList, {
@@ -244,6 +247,7 @@ const ProjectAttachments: React.FC<ProjectAttachmentsProps> = ({ onClose, projec
                   key={item?.folder_id}
                   id={item?.folder_id}
                   setFolders={setFolders}
+                  access={access}
                 />
               </SwiperSlide>
             ))}
@@ -284,12 +288,14 @@ const ProjectAttachments: React.FC<ProjectAttachmentsProps> = ({ onClose, projec
               />
             )}
           </div> */}
-            <button>
-              <FileInput className={styles.addBtn} onChange={handleFileLoad}>
-                <UploadIcon />
-                <span>Upload Files</span>
-              </FileInput>
-            </button>
+            {access && (
+              <button>
+                <FileInput className={styles.addBtn} onChange={handleFileLoad}>
+                  <UploadIcon />
+                  <span>Upload Files</span>
+                </FileInput>
+              </button>
+            )}
           </div>
           {/* Files > List */}
           <div className={styles.filesTable}>
@@ -328,6 +334,7 @@ const ProjectAttachments: React.FC<ProjectAttachmentsProps> = ({ onClose, projec
                     key={file.project_file_id}
                     handleFileDelete={handleFileDelete}
                     id={file.project_file_id}
+                    access={access}
                   />
                 ))}
             </ul>
