@@ -27,12 +27,6 @@ const DatePicker: React.FC<DatePickerProps> = ({
     setActiveCalendar(!activeCalendar);
   };
 
-  const handleClickDate = (date: Dayjs) => {
-    if (!date.isSame(value, 'D')) {
-      onChange(date);
-    }
-  };
-
   const handleClickOutside = (e: MouseEvent) => {
     if (rootRef.current && !e.composedPath().includes(rootRef.current)) {
       setActiveCalendar(false);
@@ -41,6 +35,14 @@ const DatePicker: React.FC<DatePickerProps> = ({
 
   const handleChangeDate = (date: Dayjs) => {
     onChange(date);
+  };
+
+  const handleRemoveDate = () => {
+    onChange(null);
+    setActiveCalendar(false);
+  };
+
+  const handleDone = () => {
     setActiveCalendar(false);
   };
 
@@ -60,32 +62,24 @@ const DatePicker: React.FC<DatePickerProps> = ({
         placeholder={placeholder}
         className={styles.input}
         controls={
-          <>
-            {!!value && (
-              <button
-                className={styles.inputBtn}
-                style={{ color: '#52585e' }}
-                onClick={() => onChange(null)}
-                data-role="calendar-button"
-                type="button"
-              >
-                X
-              </button>
-            )}
-            <button
-              className={styles.inputBtn}
-              onClick={handleToggleCalendar}
-              data-role="calendar-button"
-              type="button"
-            >
-              <CalendarIcon />
-            </button>
-          </>
+          <button
+            className={styles.inputBtn}
+            onClick={handleToggleCalendar}
+            data-role="calendar-button"
+            type="button"
+          >
+            <CalendarIcon />
+          </button>
         }
         disabled
       />
       {activeCalendar && (
-        <DatePickerCalendar selected={value} onChange={handleChangeDate} />
+        <DatePickerCalendar
+          selected={value}
+          onChange={handleChangeDate}
+          onRemove={handleRemoveDate}
+          onDone={handleDone}
+        />
       )}
     </div>
   );

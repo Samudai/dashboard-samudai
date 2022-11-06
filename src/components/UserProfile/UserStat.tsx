@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { NavLink, useNavigate, useParams } from 'react-router-dom';
+import clsx from 'clsx';
 import {
   changeActiveDaoName,
   selectMemberConnections,
@@ -11,6 +12,7 @@ import InformationIcon from 'ui/SVG/InformationIcon';
 import PeopleIcon from 'ui/SVG/PeopleIcon';
 import PersonAddIcon from 'ui/SVG/PersonAddIcon';
 import Hint from 'ui/hint/hint';
+import { getDynamicClassColors } from 'utils/dynamic-colors';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import styles from './styles/UserStat.module.scss';
@@ -137,7 +139,6 @@ const UserStat: React.FC<UserStatProps> = (props) => {
                     <Hint text={dao?.name}>
                       <div
                         className="sidebar-dao__btn-icon"
-                        style={{ cursor: 'pointer' }}
                         onClick={() => {
                           dispatch(changeActiveDaoName({ activeDaoName: dao?.name }));
                           navigate(`/${dao?.dao_id}/dashboard/1`);
@@ -147,7 +148,9 @@ const UserStat: React.FC<UserStatProps> = (props) => {
                           <img src={dao.profilePicture} alt="" />
                         ) : (
                           // initial
-                          getInitial(dao.name)
+                          <span className={styles.daoBtnName}>
+                            {getInitial(dao.name)}
+                          </span>
                         )}
                       </div>
                     </Hint>

@@ -44,14 +44,11 @@
 
 .sidebar__search {
   margin-top: 57px;
+  position: relative;
+  z-index: 11;
 }
 
 .sidebar-search {
-  display: flex;
-  align-items: center;
-  background: #2b2e31;
-  border-radius: 12px;
-  padding: 0 16px;
 }
 
 .sidebar-search__magnifier {
@@ -74,6 +71,35 @@
 
   &::placeholder {
     color: #52585e;
+  }
+}
+
+.sidebar__searchMagnifier {
+  width: 24px;
+  flex-shrink: 0;
+  position: absolute;
+  left: 17px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+.sidebar__select {
+  z-index: 1;
+}
+.sidebar__selectItemImg {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.sidebar__selectItemName {
+  padding-left: 16px;
+  white-space: nowrap;
+  font: 500 16px/1.25 $lato;
+  color: $clr-gray-dark;
+
+  span {
+    color: $clr-white;
   }
 }
 

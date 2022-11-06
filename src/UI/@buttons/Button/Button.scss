@@ -11,9 +11,9 @@
   justify-content: center;
 
   font: 600 14px/1 $lato;
-  color: #1F2123;
+  color: #1f2123;
 
-  >svg {
+  > svg {
     max-width: 14px;
     width: 100%;
     margin-right: 8px;
@@ -29,30 +29,33 @@
 
   &:disabled {
     opacity: 0.5;
-    filter: grayscale(.1);
+    filter: grayscale(0.1);
     pointer-events: none;
   }
 
   $colors: (
-    "orange": $clr-orange,
-    "yellow": $clr-yellow,
-    "blue": $clr-blue,
-    "green": $clr-green,
-    "gray": $clr-gray,
-    "white": $clr-white,
-    "lavender": $clr-lavender,
-    "black": $clr-black
+    'orange': $clr-orange,
+    'yellow': $clr-yellow,
+    'blue': $clr-blue,
+    'green': $clr-green,
+    'gray': $clr-gray,
+    'white': $clr-white,
+    'lavender': $clr-lavender,
+    'black': $clr-black,
   );
 
+  @each $name, $color in $colors {
+    &.#{$name} {
+      background-color: $color;
+    }
+  }
 
-@each $name,
-$color in $colors {
-  &.#{$name} {
-    background-color: $color;
+  &.orange-outlined {
+    background: transparent;
+    border: 1px solid $clr-orange;
+    color: $clr-orange;
   }
 }
-}
-
 
 .btn-loading {
   animation: button-loading-spinner 1s ease infinite;

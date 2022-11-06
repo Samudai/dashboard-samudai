@@ -17,7 +17,7 @@ export const selectStyles: StylesConfig<any> = {
     outline: 'none',
     border: 'none',
     boxShadow: 'none',
-    minWidth: '430px',
+    // minWidth: '430px',
     ':hover': {
       boxShadow: 'none',
       outline: 'none',

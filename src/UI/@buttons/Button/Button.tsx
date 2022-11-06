@@ -12,7 +12,8 @@ type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
     | 'gray'
     | 'white'
     | 'black'
-    | 'transparent';
+    | 'transparent'
+    | 'orange-outlined';
   type?: 'submit' | 'reset' | 'button';
   isLoading?: boolean;
   isError?: boolean;

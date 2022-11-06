@@ -15,6 +15,8 @@ import CloseButton from 'ui/@buttons/Close/Close';
 import Input from 'ui/@form/Input/Input';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import DatePicker from 'ui/@form/date-picker/date-picker';
+import { TimeRangeType } from 'ui/@form/time-picker/generate-time';
+import TimePicker from 'ui/@form/time-picker/time-picker';
 import Highlighter from 'ui/Highlighter/Highlighter';
 import ClockIcon from 'ui/SVG/ClockIcon';
 import Magnifier from 'ui/SVG/Magnifier';
@@ -43,6 +45,11 @@ const EventCreate: React.FC<PopupShowProps> = ({
   const [description, setDescription] = useInput<HTMLTextAreaElement>('');
   const [member, setMember] = useState('');
   const [memberList, setMemberList] = useState<IUser[]>([]);
+  const [timeFrom, setTimeFrom] = useState<TimeRangeType>(null);
+  const [timeTo, setTimeTo] = useState<TimeRangeType>(null);
+  // const [interval, setInterval] = useState<'AM' | 'PM'>('AM');
+
+  const handleInterval = (interval: 'AM' | 'PM') => setInterval(interval);
 
   const handleAddItem = (user: IUser) => {
     setMemberList([...memberList, user]);
@@ -160,24 +167,30 @@ const EventCreate: React.FC<PopupShowProps> = ({
 
           <div className={clsx(styles.formField, styles.formFieldRow)}>
             <div className={styles.col}>
-              <PopupSubtitle text="Time" className={styles.formTitle} />
-              <Input
-                className={styles.input}
-                value={time}
-                controls={
-                  <button type="button" className={styles.inputControl}>
-                    <ClockIcon />
-                  </button>
-                }
-                placeholder="Time"
-                onChange={setTime}
-                disabled
+              <TimePicker
+                title="Start with"
+                time={timeFrom}
+                step={30}
+                from={9}
+                to={12}
+                onTimeChange={setTimeFrom}
               />
             </div>
             <div className={styles.col}>
-              <PopupSubtitle text="Date" className={styles.formTitle} />
-              <DatePicker className={styles.input} value={date} onChange={setDate} />
+              <TimePicker
+                title="End with"
+                time={timeTo}
+                step={30}
+                from={timeFrom}
+                to={12}
+                onTimeChange={setTimeTo}
+              />
             </div>
+          </div>
+
+          <div className={styles.formField}>
+            <PopupSubtitle text="Select Day" className={styles.formTitle} />
+            <DatePicker className={styles.input} value={date} onChange={setDate} />
           </div>
 
           <div className={styles.formField}>
