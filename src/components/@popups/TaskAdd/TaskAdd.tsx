@@ -330,7 +330,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
               id: res?.data!.task_id!,
               // id: paymentMock.payment_id,
             },
-            type: NotificationsEnums.SocketEventsToService.TASK_REVIEW,
+            type: NotificationsEnums.SocketEventsToService.ADDED_TO_TASK,
           });
           updateActivity({
             dao_id: daoid!,

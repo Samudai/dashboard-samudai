@@ -40,7 +40,7 @@ const NfRequest: React.FC<NfRequestProps> = ({ type, data }) => {
         </p>
       </li>
       <li className={clsx(styles.col, styles.colPd, styles.coltime)}>
-        <p className="nf-title">{dayjs(data?.timestamp).fromNow(true)}</p>
+        <p className="nf-title">{dayjs(data?.timestamp).fromNow(true)} ago</p>
       </li>
       <li className={clsx(styles.col, styles.colControls)}>
         {/* <Button

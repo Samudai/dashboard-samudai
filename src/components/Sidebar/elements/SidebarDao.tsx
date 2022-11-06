@@ -170,7 +170,7 @@ const SidebarDao: React.FC<{ mini?: boolean }> = ({ mini }) => {
   }, []);
 
   useEffect(() => {
-    !!daoid && fetchDao1();
+    !!daoid && !DAOList.find((val) => val.id === daoid!) && fetchDao1();
   }, [daoid]);
 
   useEffect(() => {
