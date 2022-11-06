@@ -8,9 +8,11 @@ import { members } from 'root/members';
 import {
   changeActiveDao,
   changeDaoId,
+  changeProjectDao,
   changeProjectid,
   changeShowSettings,
   selectActiveDao,
+  selectProjectDao,
   selectProjectid,
   selectShowSettings,
 } from 'store/features/common/slice';
@@ -59,6 +61,7 @@ const ProjectsBoard = () => {
   const settingsPopup = usePopup();
   const attachmentsPopup = usePopup();
   const activeDAO = useTypedSelector(selectActiveDao);
+  const projectDao = useTypedSelector(selectProjectDao);
   const projectId = useTypedSelector(selectProjectid);
   const [newTask, setNewTask] = useState(false);
   const [project, setProject] = useState<ProjectResponse | null>(null);
@@ -67,7 +70,7 @@ const ProjectsBoard = () => {
     isSuccess: projectSuccess,
     isFetching: loader1,
     isLoading,
-  } = useGetProjectByIdQuery(id!, { skip: !activeDAO || !projectId });
+  } = useGetProjectByIdQuery(id!, { skip: !projectDao || !projectId });
   const {
     data: taskData,
     isSuccess: taskSuccess,
@@ -76,7 +79,7 @@ const ProjectsBoard = () => {
   } = useGetTasksByProjectIdQuery(id!, {
     skip:
       project?.project_type === ProjectEnums.ProjectType.INVESTMENT ||
-      !activeDAO ||
+      !projectDao ||
       !projectId,
   });
   const {
@@ -86,7 +89,7 @@ const ProjectsBoard = () => {
     isFetching: loader3,
   } = useGetTaskForFormQuery(id!, {
     skip:
-      !activeDAO ||
+      !projectDao ||
       !projectId ||
       project?.project_type !== ProjectEnums.ProjectType.INVESTMENT,
   });
@@ -98,9 +101,10 @@ const ProjectsBoard = () => {
 
   useEffect(() => {
     dispatch(changeProjectid({ projectid: id! }));
-    dispatch(changeActiveDao({ activeDao: daoid! }));
+    dispatch(changeProjectDao({ projectDao: daoid! }));
+    localStorage.setItem('projectDao', daoid!);
     if (
-      !!activeDAO &&
+      !!projectDao &&
       projectSuccess &&
       project?.project_type !== ProjectEnums.ProjectType.INVESTMENT
     ) {
@@ -115,7 +119,7 @@ const ProjectsBoard = () => {
         settingsPopup.open();
       }
       dispatch(changeShowSettings({ showSettings: false }));
-    } else if (!!activeDAO && projectSuccess) {
+    } else if (!!projectDao && projectSuccess) {
       dispatch(changeProjectid({ projectid: projectData.data?.project?.project_id! }));
       const val = { ...projectData?.data?.project };
       val.tasks = taskForFormData?.data || [];
@@ -126,7 +130,7 @@ const ProjectsBoard = () => {
       dispatch(changeShowSettings({ showSettings: false }));
     }
     console.log('Dao Changed to', daoid);
-  }, [daoid, projectData, taskData, showSettings, activeDAO, id]);
+  }, [daoid, projectData, taskData, showSettings, projectDao, activeDAO, id]);
 
   return isLoading && loader1 ? (
     <Loader />

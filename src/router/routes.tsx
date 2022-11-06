@@ -62,6 +62,12 @@ const router: IRoute[] = [
     access: [],
   },
   {
+    path: '/adddao',
+    component: React.lazy(() => import('pages/AddDao/AddDao')),
+    sidebar: true,
+    access: [],
+  },
+  {
     path: '/:daoid/discussions',
     component: React.lazy(() => import('pages/discussions')),
     sidebar: true,
@@ -187,6 +193,7 @@ enum routes {
   rewards = '/rewards',
   team = '/team',
   signUp = '/signup',
+  addDao = '/adddao',
   payments = '/payments',
   dicussions = '/discussions',
   connections = '/connections',

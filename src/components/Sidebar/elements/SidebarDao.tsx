@@ -8,8 +8,10 @@ import {
   changeAccessList,
   changeActiveDao,
   changeActiveDaoName,
+  changeGcal,
   changeGuildId,
   changeRoles,
+  changeSnapshot,
   changeTokenGating,
   selectActiveDao,
   selectActiveDaoName,
@@ -131,10 +133,45 @@ const SidebarDao: React.FC<{ mini?: boolean }> = ({ mini }) => {
       }
     }
   };
+  const fetchDao1 = async () => {
+    const localData = localStorage.getItem('signUp');
+    const parsedData = !!localData && JSON.parse(localData);
+    const member_id = !!parsedData && parsedData.member_id;
+    if (!!member_id) {
+      try {
+        const response = await getDao(member_id).unwrap();
+        console.log('response:', response);
+        const obj: any = {};
+        response?.data?.forEach((val) => {
+          obj[val.dao_id] = val.access;
+        });
+        dispatch(changeAccessList({ accessList: obj }));
+        const dao = response?.data?.map((val) => {
+          return {
+            id: val.dao_id,
+            name: val.name,
+            profilePicture: val.profile_picture,
+            token_gating: val.token_gating,
+            guildId: val.guild_id,
+          } as DAOType;
+        });
+
+        setDAOList(dao! || []);
+        setActiveDAO(dao?.find((val) => val.id === daoid) || dao![0] || ({} as DAOType));
+        // else navigate(`/dashboard/1`);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+  };
 
   useEffect(() => {
     fetchDao();
   }, []);
+
+  useEffect(() => {
+    !!daoid && fetchDao1();
+  }, [daoid]);
 
   useEffect(() => {
     const localData = localStorage.getItem('signUp');
@@ -264,7 +301,18 @@ const SidebarDao: React.FC<{ mini?: boolean }> = ({ mini }) => {
           </Select.Item>
         ))}
         <Select.After className={styles.selectAfter}>
-          <button className={styles.addDaoBtn}>
+          <button
+            className={styles.addDaoBtn}
+            onClick={() => {
+              dispatch(changeGcal({ gcal: false }));
+              dispatch(changeSnapshot({ snapshot: false }));
+              localStorage.removeItem('daoId');
+              localStorage.removeItem('google calendar');
+              localStorage.removeItem('gcal');
+              localStorage.setItem('account_type', 'admin');
+              navigate('/adddao');
+            }}
+          >
             <span className={styles.addDaoBtnIcon}>
               <PlusIcon />
             </span>

@@ -62,8 +62,14 @@ export const projectApi = createApi({
       query: (id) => `/api/web3/token/get/${id}`,
     }),
     getProjectById: builder.query<getProjectByIdResponse, string>({
-      query: (id) => `/api/project/${id}`,
-      providesTags: ['Task'],
+      query: (id) => ({
+        url: `/api/project/${id}`,
+        method: 'GET',
+        headers: {
+          daoid: localStorage.getItem('projectDao')!,
+        },
+        providesTags: ['Task', 'Project'],
+      }),
     }),
     getProjectByLinkId: builder.query<getProjectByLinkResponse, string>({
       query: (id) => `/api/project/getall/${id}`,
@@ -74,8 +80,14 @@ export const projectApi = createApi({
       providesTags: ['Task'],
     }),
     getTasksByProjectId: builder.query<getTasksByProjectIdResponse, string>({
-      query: (id) => `/api/task/alltask/${id}`,
-      providesTags: ['Task'],
+      query: (id) => ({
+        url: `/api/task/alltask/${id}`,
+        method: 'GET',
+        headers: {
+          daoid: localStorage.getItem('projectDao')!,
+        },
+        providesTags: ['Task'],
+      }),
     }),
     getPersonalTasks: builder.query<personalTaskResponse, string>({
       query: (id) => `/api/task/get/personaltask/${id}`,
