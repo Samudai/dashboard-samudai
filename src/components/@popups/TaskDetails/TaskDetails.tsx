@@ -77,14 +77,12 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
   const profilePopup = usePopup();
   const payPopUp = usePopup();
   const { daoid } = useParams();
-  const access =
-    useTypedSelector(selectAccessList)?.[daoid!] ===
-    (AccessEnums.AccessType.MANAGE_PROJECT || AccessEnums.AccessType.MANAGE_DAO);
   const [addPaymentTrigger, { isLoading }] = useAddPaymentsMutation();
   const providerEth = useTypedSelector(selectProvider);
   const address = useTypedSelector(selectAccount);
   const web3Modal = useTypedSelector(selectWeb3ModalProvider);
   const streamId = useTypedSelector(selectStreamId);
+  const [access, setAccess] = useState(false);
   const activeDaoName = useTypedSelector(selectActiveDaoName);
   const activeDao = useTypedSelector(selectActiveDao);
   const [profile, setProfile] = useState<IMember | null>(null);
@@ -94,6 +92,15 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
   const [load, setLoad] = useState(false);
   const editPopup = usePopup();
   const dispatch = useTypedDispatch();
+  const daoAccess = useTypedSelector(selectAccessList)?.[daoid!];
+
+  useEffect(() => {
+    setAccess(
+      daoAccess === AccessEnums.AccessType.MANAGE_DAO ||
+        daoAccess === AccessEnums.AccessType.MANAGE_PROJECT
+    );
+  }, [daoid, access]);
+
   const getTaskDeatils = async () => {
     getDetails(task?.task_id!)
       .unwrap()
