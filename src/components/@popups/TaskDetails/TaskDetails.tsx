@@ -79,7 +79,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
   const { daoid } = useParams();
   const access =
     useTypedSelector(selectAccessList)?.[daoid!] ===
-    AccessEnums.AccessType.MANAGE_PROJECT;
+    (AccessEnums.AccessType.MANAGE_PROJECT || AccessEnums.AccessType.MANAGE_DAO);
   const [addPaymentTrigger, { isLoading }] = useAddPaymentsMutation();
   const providerEth = useTypedSelector(selectProvider);
   const address = useTypedSelector(selectAccount);
