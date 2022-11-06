@@ -157,7 +157,7 @@ const SidebarDao: React.FC<{ mini?: boolean }> = ({ mini }) => {
         });
 
         setDAOList(dao! || []);
-        setActiveDAO(dao?.find((val) => val.id === daoid) || dao![0] || ({} as DAOType));
+        // setActiveDAO(dao?.find((val) => val.id === daoid) || dao![0] || ({} as DAOType));
         // else navigate(`/dashboard/1`);
       } catch (err) {
         console.error(err);
