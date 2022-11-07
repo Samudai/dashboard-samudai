@@ -95,7 +95,7 @@ const AddAbout: React.FC<AddAboutProps> = ({
   };
   return (
     <React.Fragment>
-      <PopupTitle icon={require('./laptop.png')} title="Adding About" />
+      <PopupTitle icon={'/img/icons/about.png'} title="Adding About" />
       <div>
         <TextArea
           placeholder="Add Acout DAO"

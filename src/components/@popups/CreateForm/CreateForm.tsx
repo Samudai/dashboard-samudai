@@ -15,11 +15,12 @@ import styles from './styles/CreateForm.module.scss';
 
 interface CreateFormProps {
   onClose?: () => void;
+  editFormClick: () => Promise<void>;
 }
 
 const MAX_QUESTIONS_LENGTH = 10;
 
-const CreateForm: React.FC<CreateFormProps> = ({ onClose }) => {
+const CreateForm: React.FC<CreateFormProps> = ({ onClose, editFormClick }) => {
   const [createForm] = useCreateFormMutation();
   const activeDAO = useTypedSelector(selectActiveDao);
 
@@ -84,6 +85,8 @@ const CreateForm: React.FC<CreateFormProps> = ({ onClose }) => {
       },
     };
     const res = createForm(payload).unwrap();
+    await editFormClick();
+    await editFormClick();
     onClose?.();
     console.log(res);
     try {

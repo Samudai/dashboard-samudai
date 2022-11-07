@@ -23,6 +23,7 @@ interface CreateFormProps {
   isResponse?: boolean;
   account?: string;
   daoid?: string;
+  editFormClick?: () => Promise<void>;
 }
 
 const MAX_QUESTIONS_LENGTH = 10;
@@ -34,6 +35,7 @@ const UpdateForm: React.FC<CreateFormProps> = ({
   isResponse,
   account,
   daoid,
+  editFormClick,
 }) => {
   const navigate = useNavigate();
   const [data, setData] = useState<GetFormDataItemType[]>([
@@ -105,6 +107,8 @@ const UpdateForm: React.FC<CreateFormProps> = ({
       },
     };
     const res = await updateForm(payload).unwrap();
+    await editFormClick?.();
+    await editFormClick?.();
     onClose?.();
     console.log(res);
     try {

@@ -90,7 +90,7 @@ const Sidebar: React.FC<SidebarProps> = ({ mini, className, onFocus }) => {
           src={require('images/logo.png')}
           alt="logo"
           style={{ cursor: 'pointer' }}
-          onClick={() => navigate(`/${daoid}/dashboard/1`)}
+          onClick={() => window.open('https://www.samudai.xyz', '_blank')}
         />
       </header>
       <div className="sidebar__search">

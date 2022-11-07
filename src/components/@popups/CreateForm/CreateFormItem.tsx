@@ -96,12 +96,12 @@ const CreateFormItem: React.FC<CreateFormItemProps> = ({
             <CloseButton className={styles.headRemoveBtn} onClick={onDataRemove} />
           )}
         </h3>
-        {/* {isFirst && (
+        {isFirst && (
           <button className={styles.headAddItem} onClick={onItemAdd}>
             <PlusIcon />
             <span>Add Question</span>
           </button>
-        )} */}
+        )}
       </div>
       <Input
         value={data.question}

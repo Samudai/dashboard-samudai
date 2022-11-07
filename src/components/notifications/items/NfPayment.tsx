@@ -19,7 +19,14 @@ const NfPayment: React.FC<NfPaymentProps> = ({ controls, data, time }) => {
       <ul className={styles.list}>
         <li className={clsx(styles.col, styles.colProvider)}>
           <div className={styles.provider}>
-            {/* <img src="/img/providers/gnosis.svg" alt="provider" /> */}
+            <img
+              src={
+                data?.metaData?.onApprove?.provider === 'gnosis'
+                  ? '/img/icons/gnosis.png'
+                  : ''
+              }
+              alt="provider"
+            />
           </div>
           <p className={clsx('nf-title', styles.providerTitle)}>
             {data?.metaData?.onApprove?.provider}
