@@ -180,7 +180,7 @@ const SidebarDao: React.FC<{ mini?: boolean }> = ({ mini }) => {
     getDao(member_id)
       .unwrap()
       .then((res) => {
-        if (res?.data?.length === 0) navigate(`/${getMemberId()}/profile/`);
+        if (res?.data?.length === 0 || !res?.data) navigate(`/${getMemberId()}/profile/`);
         const roles = getArrayFromObject(res?.data, activeDAO.id, 'role_id');
         const access = res?.data?.find((val) => val.dao_id === activeDAO.id)?.access;
         dispatch(changeAccess({ access: access! }));
