@@ -55,7 +55,7 @@ const SetupSkills: React.FC<BasicStepProps> = ({ state, setState, setEnableNext 
       <SetupSkillsSelected
         skills={state.department}
         onRemoveSkill={onRemoveDepartment}
-        hideCross={true}
+        hideCross={false}
       />
 
       <h3 className="profile-setup__title setup-skills__title-input">

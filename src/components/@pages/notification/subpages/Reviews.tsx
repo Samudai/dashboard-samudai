@@ -63,6 +63,16 @@ const Reviews: React.FC<ReviewsProps> = (props) => {
               </NfItem>
             );
 
+          case NotificationsEnums.NotificationType.Alert:
+            return (
+              <NfItem type="information">
+                <NfTitle>
+                  {item?.notificationContent.notificationBody}
+                  {/* <span className="--clr-green">Product Designer</span>" */}
+                </NfTitle>
+                <NfRequest type="connection" data={item} />
+              </NfItem>
+            );
           case NotificationsEnums.NotificationType.Information:
             return (
               <NfItem type="information">

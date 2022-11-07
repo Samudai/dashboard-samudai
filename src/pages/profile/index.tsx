@@ -23,16 +23,18 @@ import PenIcon from 'ui/SVG/PenIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
 import { toast } from 'utils/toast';
+import { getMemberId } from 'utils/utils';
 import styles from 'styles/pages/profile.module.scss';
 
 // import styles from './Profile.module.scss';
 
-const Tabs = {
+const Tabs: {
+  [key: string]: string;
+} = {
   Profile: 'profile',
   Projects: 'projects',
   // Clans: 'clans',
 };
-
 const Profile = () => {
   const [fetchUserProfile, { isLoading }] = useGetMemberByIdMutation();
   const { isEditProfile } = useTypedSelector(selectPopups);
@@ -43,9 +45,11 @@ const Profile = () => {
   const dispatch = useTypedDispatch();
   const clanPopup = usePopup();
   const { memberid } = useParams();
+  const sameMember = memberid === getMemberId();
   const streamId = useTypedSelector(selectStreamId);
 
   useEffect(() => {
+    if (!sameMember) delete Tabs?.Projects;
     console.log('memberid', memberid);
     fetchUserProfile({
       member: {
@@ -106,7 +110,7 @@ const Profile = () => {
                   if (!streamId) {
                     return toast(
                       'Failure',
-                      5000,
+                      50000,
                       'Error',
                       'Please add Ceramic stream ID'
                     )();

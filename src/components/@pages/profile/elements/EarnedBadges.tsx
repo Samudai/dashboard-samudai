@@ -25,14 +25,16 @@ const EarnedBadges: React.FC = () => {
     const fun = async () => {
       try {
         const res = await getVerifiableCredentials(memberid!);
-        setData(
-          (res || []).map((val: { issuanceDate: any; badges: { badgePhoto: any } }) => {
+        const val = (res || []).map(
+          (val: { issuanceDate: any; badges: { badgePhoto: any } }) => {
             return {
               id: val.issuanceDate,
               icon: val.badges?.badgePhoto || '/img/icons/badge-1.svg',
             };
-          })
+          }
         );
+        console.log('VC:', res);
+        setData(val);
         // setData([]);
       } catch (err: any) {
         toast(
@@ -44,7 +46,7 @@ const EarnedBadges: React.FC = () => {
       }
     };
     fun();
-  }, []);
+  }, [memberid]);
 
   return (
     <Block className="earned-badges">

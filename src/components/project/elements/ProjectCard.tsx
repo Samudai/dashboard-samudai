@@ -70,7 +70,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
       const res = await updatePinned({
         projectId: project.project_id!,
         pinned: !bookmark,
-        linkId: daoid!,
+        linkId: project?.link_id!,
         updatedBy: getMemberId(),
       }).unwrap();
     } catch (err: any) {
@@ -85,7 +85,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
     } else {
       dispatch(removePinnedProject({ pinned: project.project_id! }));
     }
-  }, [bookmark, pinned]);
+  }, [bookmark, pinned, project.project_id, dispatch]);
 
   return (
     <Component
@@ -99,7 +99,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
         else {
           dispatch(changeProjectid({ projectid: project.project_id! }));
           setTimeout(() => {
-            navigate(`/${daoid}/projects/${project.project_id}/board`);
+            navigate(`/${project?.link_id}/projects/${project.project_id}/board`);
           }, 100);
         }
       }}
@@ -110,7 +110,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
             {isPrivate && (
               <div className={styles.header} data-role="header">
                 <h4 className={clsx(styles.headerName, styles.headerNameNoMg)}>
-                  DAO name
+                  {project?.title}
                 </h4>
                 <LockIcon className={styles.lock} />
               </div>

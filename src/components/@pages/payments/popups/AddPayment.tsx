@@ -162,7 +162,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
       const res2 = await searchMember(!!search ? `${search}` : '').unwrap();
       setMemberData(res2?.data || ([] as Member[]));
     } catch (err) {
-      toast('Failure', 5000, 'Error in fetching discovery data', '');
+      toast('Failure', 5000, 'Error in fetching discovery data', '')();
     }
   };
   const funMember = useDebounce(fun2, 500);
@@ -277,7 +277,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
       }
     } catch (err) {
       //toast
-      toast('Failure', 5000, 'Something went wrong', '');
+      toast('Failure', 5000, 'Something went wrong', '')();
     }
   };
 
@@ -287,6 +287,9 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
         if (!!providerEth && !!safeGnosisData.chain_id) {
           const value = new Gnosis(providerEth, safeGnosisData.chain_id);
           const res = (await value.getSafeOwners(safeGnosisData.name)) as string[];
+          // if (!res) {
+          //   toast('Failure', 5000, 'You are not a safe owner', '')();
+          // }
           if (res.length > 0) {
             setSafeOwners(res);
           }
@@ -294,7 +297,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
       }
     } catch (err) {
       //toast
-      toast('Failure', 5000, 'Something went wrong', '');
+      toast('Failure', 5000, 'Something went wrong', '')();
     }
   };
 
@@ -473,7 +476,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
       }
     } catch (err) {
       //toast
-      toast('Failure', 5000, 'Something went wrong', '');
+      toast('Failure', 5000, 'Something went wrong', '')();
     }
   };
 

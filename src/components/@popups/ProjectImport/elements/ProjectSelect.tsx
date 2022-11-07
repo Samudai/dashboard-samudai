@@ -8,13 +8,15 @@ interface ProjectSelectProps<T> {
   value: T;
   options: T[];
   onChange: (project: T) => void;
+  isClearable?: boolean;
 }
 
-function ProjectSelect<T extends { id: string; name: string }>({
+function ProjectSelect<T extends { id: string; name: string; value?: string }>({
   value,
   options,
   onChange,
   className,
+  isClearable = false,
 }: ProjectSelectProps<T>) {
   return (
     <Select
@@ -22,6 +24,7 @@ function ProjectSelect<T extends { id: string; name: string }>({
       value={value}
       options={options.map((v) => ({ ...v, value: v.id }))}
       classNamePrefix="rs"
+      isClearable={isClearable}
       isSearchable={false}
       onChange={(val) => onChange(val as T)}
       styles={{

@@ -29,6 +29,8 @@ const ConnectWalletComp: React.FC = () => {
   const loadUrl = useTypedSelector(selectUrl);
   const navigate = useNavigate();
   const dispatch = useTypedDispatch();
+  const search = useLocation().search;
+  const inviteCode = new URLSearchParams(search).get('invite');
   // const url = window.location.href.replace(window.location.origin, '');
   const [url, setUrl] = useState(
     window.location.href.replace(window.location.origin, '')
@@ -111,6 +113,7 @@ const ConnectWalletComp: React.FC = () => {
             member: {
               did: localStorage.getItem('did'),
             },
+            inviteCode: !!inviteCode ? inviteCode : undefined,
           })
           .then(({ data: res }) => {
             store.dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));

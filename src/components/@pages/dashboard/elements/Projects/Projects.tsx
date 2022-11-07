@@ -115,7 +115,7 @@ const Projects: React.FC = () => {
                 <ProjectsItem key={project.project_id} project={project} />
               ))
           ) : (
-            <div style={{ textAlign: 'center', color: '#dedede', marginTop: '10px' }}>
+            <div style={{ textAlign: 'center', color: '#dedede', margin: '20px 0px' }}>
               No Projects to display
             </div>
           )}

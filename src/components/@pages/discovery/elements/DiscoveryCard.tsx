@@ -140,7 +140,7 @@ const DiscoveryCard: React.FC<DiscoveryCardProps> = ({ type, data, favDaoId: fav
                 <p className={styles.infoTitle}>Team Size</p>
                 <div className={styles.infoRow}>
                   <ProfileUsersIcon className={styles.infoIcon} data-clr-lavender />
-                  <p className={styles.infoValue}>{0}</p>
+                  <p className={styles.infoValue}>{}</p>
                 </div>
               </li>
             )}

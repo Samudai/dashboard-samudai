@@ -73,13 +73,15 @@ const SocialPortfolio: React.FC<IProps> = () => {
 
   useEffect(() => {
     fun();
-  }, [daoid, activeDao, temp]);
+  }, [daoid, activeDao]);
 
   const handleLinks = (name: keyof FormDataLinksType) => {
     return (e: React.ChangeEvent<HTMLInputElement>) => {
       setFormData({ links: { ...formData.links, [name]: e.target.value } });
     };
   };
+
+  console.log('formData', formData.links);
 
   return (
     <Block className="social-portfolio">
@@ -98,17 +100,14 @@ const SocialPortfolio: React.FC<IProps> = () => {
               {/* <PenIcon /> */}
             </button>
           </div>
-          <Socials social={social} />
+          <Socials social={formData?.links} />
         </Block.Scrollable>
       </div>
       <PopupBox active={popup.active} onClose={popup.close}>
         <DaoSocialsPopup
-          links={social || []}
-          onChange={handleLinks}
+          links={formData.links || []}
           onClose={popup.close}
-          setTemp={setTemp}
-          temp={temp}
-          fun={fun}
+          setFormData={setFormData}
         />
       </PopupBox>
     </Block>

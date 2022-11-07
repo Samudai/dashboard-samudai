@@ -60,22 +60,15 @@ const DealPipeline: React.FC<DealPipelineProps> = (props) => {
           selected: false,
         })),
       }));
-      setFormId(res?.data?.data?.form?.form_id!);
+      setFormId(res?.data?.data?.form?.form_id! || '');
       setData(modifiedData as GetFormDataItemType[]);
-      !!modifiedData && modifiedData.length > 0
-        ? updateFormPopup.open()
-        : createFormPopup.open();
     } catch (err: any) {
       toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
     }
   };
   const applyFormClick = async () => {
     try {
-      const res = await getForm(activeDao);
-      window.open(
-        `${window.location.origin}/${res?.data?.data?.form?.form_id!}/form`,
-        '_blank'
-      );
+      window.open(`${window.location.origin}/${formId}/form`, '_blank');
     } catch (err: any) {
       toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
     }
@@ -94,47 +87,73 @@ const DealPipeline: React.FC<DealPipelineProps> = (props) => {
     };
     fun();
   }, []);
+
+  useEffect(() => {
+    editFormClick();
+  }, [tempData]);
+
   return (
     <Block className={styles.root}>
       <Block.Header className={styles.marginRight20}>
         <Block.Title>Deal Pipeline</Block.Title>
 
         <div style={{ display: 'flex' }}>
-          <div style={{ marginRight: '10px' }}>
-            <Button color="green" className={styles.applyBtn} onClick={applyFormClick}>
-              <div className={styles.markIcon}>
-                <MarkIcon />
-              </div>
-              <span>Apply</span>
-            </Button>
-          </div>
+          {!!formId && (
+            <div style={{ marginRight: '10px' }}>
+              <Button color="green" className={styles.applyBtn} onClick={applyFormClick}>
+                <div className={styles.markIcon}>
+                  <MarkIcon />
+                </div>
+                <span>Apply</span>
+              </Button>
+            </div>
+          )}
 
           {access && (
-            <Button color="orange" className={styles.applyBtn} onClick={editFormClick}>
+            <Button
+              color="orange"
+              className={styles.applyBtn}
+              onClick={!!formId ? updateFormPopup.open : createFormPopup.open}
+            >
               <div className={styles.markIcon}>
                 <MarkIcon />
               </div>
-              <span>Edit Form</span>
+              <span>{!!formId ? 'Edit' : 'Create'} Form</span>
             </Button>
           )}
         </div>
       </Block.Header>
       <Block.Scrollable>
         <ul className={styles.list}>
-          {tempData.slice(0, 3).map((item, id) => (
-            <DealPipelineItem
-              name={walletFormatter(item?.wallet)}
-              date={item.created_at}
-              key={item.response_id}
-              item={item.responses}
-              form_id={item.form_id}
-            />
-          ))}
+          {tempData?.length > 0 &&
+            tempData
+              .slice(0, 3)
+              .map((item, id) => (
+                <DealPipelineItem
+                  name={walletFormatter(item?.wallet)}
+                  date={item.created_at}
+                  key={item.response_id}
+                  item={item.responses}
+                  form_id={item.form_id}
+                />
+              ))}
+          {tempData.length === 0 && (
+            <div
+              style={{
+                color: '#fdc087',
+                margin: '20px 0',
+                padding: '90px 0',
+                textAlign: 'center',
+              }}
+            >
+              <p className="dao-discussions__empty">No discussions yet</p>
+            </div>
+          )}
         </ul>
       </Block.Scrollable>
       <PopupBox active={createFormPopup.active} onClose={createFormPopup.close}>
         <Popup className={styles.createForm}>
-          <CreateForm onClose={createFormPopup.close} />
+          <CreateForm onClose={createFormPopup.close} editFormClick={editFormClick} />
         </Popup>
       </PopupBox>
       <PopupBox active={updateFormPopup.active} onClose={updateFormPopup.close}>
@@ -143,6 +162,7 @@ const DealPipeline: React.FC<DealPipelineProps> = (props) => {
           retreivedData={data}
           form_id={formId}
           isResponse={false}
+          editFormClick={editFormClick}
         />
       </PopupBox>
     </Block>

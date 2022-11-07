@@ -15,6 +15,7 @@ import Button from 'ui/@buttons/Button/Button';
 import RouteHeader from 'ui/RouteHeader/RouteHeader';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
 import { IConnectList } from 'utils/types/Connections';
+import { getMemberId } from 'utils/utils';
 import styles from 'styles/pages/connections.module.scss';
 import ConnectionItem from './ConnectionItem';
 
@@ -58,7 +59,11 @@ const Connections: React.FC = () => {
       <Header hello className={styles.header} />
       <div className={styles.container}>
         <RouteHeader className={styles.routeHeader} title="Connections">
-          <BackButton className={styles.back} to={routes.profile} title="Back" />
+          <BackButton
+            className={styles.back}
+            to={`/${getMemberId()}/profile`}
+            title="Back"
+          />
         </RouteHeader>
         <TabNavigation className={styles.nav}>
           <TabNavigation.Button
@@ -91,6 +96,7 @@ const Connections: React.FC = () => {
           <ul className={styles.cards}>
             {/* <ConnectionItem items={connections.connected} /> */}
             {activeTab === TabType.Connected &&
+              connections?.length > 0 &&
               connections?.map((user) => (
                 <ConnectionItem key={user.id} data={user} connected />
                 // <UserCard
@@ -109,6 +115,21 @@ const Connections: React.FC = () => {
                 //   }
                 // />
               ))}
+            {activeTab === TabType.Connected &&
+              (connections?.length === 0 || !connections) && (
+                <div
+                  style={{
+                    color: 'white',
+                    display: 'flex',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    height: '50vh',
+                    width: '100%',
+                  }}
+                >
+                  <h1>No Connections</h1>
+                </div>
+              )}
             {activeTab === TabType.Requests &&
               requests?.map((user) => (
                 <ConnectionItem
@@ -133,6 +154,20 @@ const Connections: React.FC = () => {
                 //   }
                 // />
               ))}
+            {activeTab === TabType.Requests && (requests?.length === 0 || !requests) && (
+              <div
+                style={{
+                  color: 'white',
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  height: '50vh',
+                  width: '100%',
+                }}
+              >
+                <h1>No Pending Requests </h1>
+              </div>
+            )}
           </ul>
         </div>
       </div>

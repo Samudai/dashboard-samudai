@@ -116,6 +116,7 @@ const ExpectedEvents: React.FC = () => {
             onClose={() => dispatch(setEventPopUp({ eventPopUp: false }))}
             dData={data}
             gData={gData}
+            contributor={false}
           />
         </PopupBox>
       </Block.Scrollable>

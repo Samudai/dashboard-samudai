@@ -12,9 +12,12 @@ import { mockup_users } from 'root/mockup/users';
 import useInput from 'hooks/useInput';
 import Button from 'ui/@buttons/Button/Button';
 import CloseButton from 'ui/@buttons/Close/Close';
+import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Input from 'ui/@form/Input/Input';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import DatePicker from 'ui/@form/date-picker/date-picker';
+import { TimeRangeType } from 'ui/@form/time-picker/generate-time';
+import TimePicker from 'ui/@form/time-picker/time-picker';
 import Highlighter from 'ui/Highlighter/Highlighter';
 import ClockIcon from 'ui/SVG/ClockIcon';
 import Magnifier from 'ui/SVG/Magnifier';
@@ -38,11 +41,17 @@ const EventCreate: React.FC<PopupShowProps> = ({
   const [location, setLocation] = useInput('');
   const [link, setLink] = useInput('');
   const [emails, setEmails] = useInput('');
+  const [isOpen, setOpen] = useState(true);
   const [time, setTime] = useInput('02:00 - 03:00 PM');
   const [date, setDate] = useState<Dayjs | null>(null);
   const [description, setDescription] = useInput<HTMLTextAreaElement>('');
   const [member, setMember] = useState('');
   const [memberList, setMemberList] = useState<IUser[]>([]);
+  const [timeFrom, setTimeFrom] = useState<Dayjs>(dayjs().set('h', 9).set('m', 0));
+  const [timeTo, setTimeTo] = useState<Dayjs>(dayjs().set('h', 9).set('m', 0));
+  // const [interval, setInterval] = useState<'AM' | 'PM'>('AM');
+
+  const handleInterval = (interval: 'AM' | 'PM') => setInterval(interval);
 
   const handleAddItem = (user: IUser) => {
     setMemberList([...memberList, user]);
@@ -62,24 +71,65 @@ const EventCreate: React.FC<PopupShowProps> = ({
   }
 
   const handleSubmit = async () => {
-    const emailsArr = emails.split(',');
+    const dateString = dayjs(date).toString();
+    const date1 = new Date(dateString);
+
+    const timeFromString = dayjs(timeFrom).toString();
+    const from = new Date(timeFromString);
+
+    const timeToString = dayjs(timeTo).toString();
+    const to = new Date(timeToString);
+    const dateFrom = new Date(
+      date1.getFullYear(),
+      date1.getMonth(),
+      date1.getDate(),
+      from.getHours(),
+      from.getMinutes(),
+      from.getSeconds()
+    );
+    var dateTo = new Date(
+      date1.getFullYear(),
+      date1.getMonth(),
+      date1.getDate(),
+      to.getHours(),
+      to.getMinutes(),
+      to.getSeconds()
+    );
+
+    console.log(dayjs().diff(timeFrom) + dayjs(date).valueOf());
+    const emails1 = emails.split(',');
+    const emailsArr = emails1.filter((email) => !!email);
+    alert(JSON.stringify(emailsArr));
     const emailsValid =
       (emailsArr.length > 0 && emailsArr.every((email) => validateEmail(email))) ||
       emails === '';
     if (!title) {
       return toast('Failure', 5000, 'Please enter a title for the event', '')();
     }
+
+    if (!date) {
+      return toast('Failure', 5000, 'Please enter a date for the event', '')();
+    }
+
+    if (!timeFrom || !timeTo) {
+      return toast('Failure', 5000, 'Please enter a time for the event', '')();
+    }
+
+    if (from > to) {
+      return toast('Failure', 5000, 'Please enter a valid time for the event', '')();
+    }
+
     if (!emailsValid) {
       return toast('Failure', 5000, 'Please enter valid email addresses', '')();
     }
     try {
       const val = await gcalCreateEvent(
-        contributor ? getMemberId() : daoid,
+        !!contributor ? getMemberId() : daoid,
         emailsArr,
-        !!link,
+        isOpen,
         title,
-        dayjs().toISOString(),
-        dayjs().toISOString(),
+        dateFrom.toISOString(),
+        dateTo.toISOString(),
         location,
         description
       );
@@ -113,7 +163,7 @@ const EventCreate: React.FC<PopupShowProps> = ({
       setGoogleData?.([res.popup, ...googleData]);
       onClose?.();
     } catch (err: any) {
-      toast('Failure', 5000, 'Create event failed', 'err?.data?.message');
+      toast('Failure', 5000, 'Create event failed', err?.data?.message)();
     }
   };
 
@@ -160,24 +210,30 @@ const EventCreate: React.FC<PopupShowProps> = ({
 
           <div className={clsx(styles.formField, styles.formFieldRow)}>
             <div className={styles.col}>
-              <PopupSubtitle text="Time" className={styles.formTitle} />
-              <Input
-                className={styles.input}
-                value={time}
-                controls={
-                  <button type="button" className={styles.inputControl}>
-                    <ClockIcon />
-                  </button>
-                }
-                placeholder="Time"
-                onChange={setTime}
-                disabled
+              <TimePicker
+                title="Start with"
+                time={timeFrom}
+                step={30}
+                from={0}
+                to={12}
+                onTimeChange={setTimeFrom}
               />
             </div>
             <div className={styles.col}>
-              <PopupSubtitle text="Date" className={styles.formTitle} />
-              <DatePicker className={styles.input} value={date} onChange={setDate} />
+              <TimePicker
+                title="End with"
+                time={timeTo}
+                step={30}
+                from={timeFrom?.get('h')}
+                to={12}
+                onTimeChange={setTimeTo}
+              />
             </div>
+          </div>
+
+          <div className={styles.formField}>
+            <PopupSubtitle text="Select Day" className={styles.formTitle} />
+            <DatePicker className={styles.input} value={date} onChange={setDate} />
           </div>
 
           <div className={styles.formField}>
@@ -191,26 +247,30 @@ const EventCreate: React.FC<PopupShowProps> = ({
           </div>
 
           <div className={styles.formField}>
-            <PopupSubtitle text="Link" className={styles.formTitle} />
+            <PopupSubtitle text="To Invite" className={styles.formTitle} />
+
             <Input
               className={styles.input}
-              value={link}
-              placeholder="Insert Link"
-              onChange={setLink}
+              value={emails}
+              placeholder="Enter Comma separated emails"
+              onChange={setEmails}
             />
-          </div>
 
-          <div className={styles.formField}>
-            <PopupSubtitle text="To Invite" className={styles.formTitle} />
-            <div className={styles.invite}>
-              <Input
-                className={styles.input}
-                value={emails}
-                placeholder="Enter Comma separated emails"
-                onChange={setEmails}
-              />
+            <div
+              className={styles.formField}
+              style={{ display: 'flex', gap: '2rem', marginTop: '20px' }}
+            >
+              <PopupSubtitle text="Link" className={styles.formTitle} />
+              <div className={styles.checkbox} onClick={() => setOpen(!isOpen)}>
+                <Checkbox
+                  value={isOpen}
+                  active={isOpen}
+                  className={styles.checkboxBlock}
+                />
+              </div>
             </div>
-            <div className={styles.members}>
+
+            {/* <div className={styles.members}>
               <ul className={styles.membersList}>
                 {memberList.map((member) => (
                   <li className={styles.membersItem}>
@@ -225,7 +285,7 @@ const EventCreate: React.FC<PopupShowProps> = ({
                   </li>
                 ))}
               </ul>
-            </div>
+            </div> */}
           </div>
 
           <Button className={styles.submit} onClick={handleSubmit}>

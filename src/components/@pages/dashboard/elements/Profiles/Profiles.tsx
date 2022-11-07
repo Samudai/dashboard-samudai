@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import axios from 'axios';
 import { Navigation } from 'swiper';
 import { Swiper, SwiperProps, SwiperSlide } from 'swiper/react';
-import { useLazyDiscoveryMemberQuery } from 'store/services/Discovery/Discovery';
+import { useLazySearchMemberByDaoQuery } from 'store/services/Search/Search';
 import useRequest from 'hooks/useRequest';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
@@ -13,7 +14,8 @@ import '../../styles/Profiles.scss';
 
 const Profiles: React.FC = () => {
   const [data, setData] = useState<any[]>([]);
-  const [getDiscoveryMember] = useLazyDiscoveryMemberQuery();
+  const { daoid } = useParams();
+  const [getDiscoveryMember] = useLazySearchMemberByDaoQuery();
   const settings: SwiperProps = {
     loop: true,
     slidesPerView: 4,
@@ -25,18 +27,18 @@ const Profiles: React.FC = () => {
     },
   };
   const [fetchData, loading] = useRequest(async function () {
-    const res = await getDiscoveryMember('').unwrap();
+    const res = await getDiscoveryMember({ daoId: daoid!, value: '' }).unwrap();
     setData(res.data || []);
   });
 
   useEffect(() => {
     fetchData();
-  }, []);
+  }, [daoid]);
 
   return (
     <Block className="cb-profiles">
       <Block.Header>
-        <Block.Title>Profiles of Top Contributors</Block.Title>
+        <Block.Title>Contributor Profiles</Block.Title>
         <div className="cb-profiles__controls">
           <NavButton className="cb-profiles__controls_prev" disabled={loading} />
           <NavButton
@@ -53,7 +55,7 @@ const Profiles: React.FC = () => {
           skeleton={<ContributorProfilesSkeleton />}
         >
           <Swiper className="cb-profiles__swiper" {...settings}>
-            {data.map((item) => (
+            {data?.slice(0, 7)?.map((item) => (
               <SwiperSlide className="cb-profiles__swiper-slide" key={item.idx}>
                 <ProfilesItem {...item} />
               </SwiperSlide>

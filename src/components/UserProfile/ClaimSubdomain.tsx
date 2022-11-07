@@ -21,8 +21,9 @@ import './styles/ClaimSubdomain.scss';
 interface IProps {
   onClose: () => void;
   setNewDomain: React.Dispatch<React.SetStateAction<string>>;
+  count: number;
 }
-const ClaimSubdomain: React.FC<IProps> = ({ onClose, setNewDomain }) => {
+const ClaimSubdomain: React.FC<IProps> = ({ onClose, setNewDomain, count }) => {
   const [load, setLoad] = useState<boolean>(false);
   const [confetti, setConfetti] = useState<boolean>(false);
   const [link, setLink, _, clearLink] = useInput('');
@@ -31,11 +32,17 @@ const ClaimSubdomain: React.FC<IProps> = ({ onClose, setNewDomain }) => {
   const [updateSubDomain] = useUpdateSubDomainMutation();
   const userName = useTypedSelector(selectUserName);
   const provider = useTypedSelector(selectProvider);
+  require('dotenv').config();
   const handleClaim = async () => {
     try {
       setLoad(true);
-      const sdk = new Subdomain();
-      const res = await sdk.claimSubdomain(userName, provider!);
+      const sdk = new Subdomain(process.env.REACT_APP_ENV!);
+      const res = await sdk.claimSubdomain(
+        userName,
+        provider!,
+        getMemberId(),
+        localStorage.getItem('jwt')!
+      );
       if (res === true) {
         const update = await updateSubDomain({
           memberId: getMemberId(),
@@ -81,6 +88,19 @@ const ClaimSubdomain: React.FC<IProps> = ({ onClose, setNewDomain }) => {
             icon="/img/icons/complete.png"
             title={'Claim a Samudai Subdomain'}
           />
+          <span
+            style={{
+              color: 'white',
+              marginTop: '40px',
+              textAlign: 'center',
+              lineHeight: '2rem',
+            }}
+          >
+            You have invited {count} members to join Samudai <br />
+            {count < 5 && (
+              <span>Invite {5 - count} more members to claim your subdomain</span>
+            )}
+          </span>
           {/* <div className="add-payments__mark">
             <MarkIcon />
           </div> */}
@@ -92,6 +112,7 @@ const ClaimSubdomain: React.FC<IProps> = ({ onClose, setNewDomain }) => {
                 placeholder="Enter a name"
                 value={link}
                 onChange={setLink}
+                disabled={count < 5}
               ></Input>
             )}
             <p
@@ -108,7 +129,7 @@ const ClaimSubdomain: React.FC<IProps> = ({ onClose, setNewDomain }) => {
             </p>
           </div>
           {sure && show && (
-            <span style={{ color: '#e3625a', marginTop: '20px' }}>
+            <span style={{ color: '#fdc087', marginTop: '20px' }}>
               You can only claim this ONCE. Do you want to continue?
             </span>
           )}
@@ -116,11 +137,15 @@ const ClaimSubdomain: React.FC<IProps> = ({ onClose, setNewDomain }) => {
             <div style={{ marginTop: '50px', minWidth: '30px' }}>
               <Button
                 // className={clsx(styles.add - payments__complete - btn, styles.marginTop)}
-                color="orange"
-                style={{ width: '100px' }}
+                color={count < 5 ? 'gray' : 'orange'}
+                style={{
+                  width: '100px',
+                  cursor: count > 5 ? 'pointer' : 'not-allowed',
+                }}
                 onClick={() => {
                   !!link && setSure(true);
                 }}
+                disabled={count < 5}
               >
                 <span>Claim</span>
               </Button>

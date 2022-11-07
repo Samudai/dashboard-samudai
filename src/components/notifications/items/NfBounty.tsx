@@ -18,7 +18,9 @@ const NfBounty: React.FC<NfBountyProps> = ({ data, time }) => {
       </li>
       <li className={clsx(styles.col, styles.colPd, styles.colDate)}>
         <p className="nf-title">{dayjs(time).format('MMM D, YYYY')}</p>
-        <p className={clsx('nf-title', styles.time)}>{dayjs(time).format('hh:mm A')}</p>
+        <p className={clsx('nf-title', styles.time)}>
+          {dayjs(time).format('hh:mm A')} ago
+        </p>
       </li>
       <li className={clsx(styles.col, styles.colPd, styles.colSender)}>
         <p className={clsx('nf-title', styles.person)}>Sender</p>

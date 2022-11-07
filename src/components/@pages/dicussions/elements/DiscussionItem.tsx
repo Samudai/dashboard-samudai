@@ -20,51 +20,6 @@ interface DiscussionItemProps {
   active?: boolean;
 }
 
-const members = [
-  {
-    member_id: '123',
-    username: 'ram',
-    profile_picture: '',
-    name: 'Ramanathan',
-  },
-  {
-    member_id: '123',
-    username: 'ram',
-    profile_picture: '',
-    name: 'Ramanathan',
-  },
-  {
-    member_id: '123',
-    username: 'ram',
-    profile_picture: '',
-    name: 'Ramanathan',
-  },
-  {
-    member_id: '123',
-    username: 'ram',
-    profile_picture: '',
-    name: 'Ramanathan',
-  },
-  {
-    member_id: '123',
-    username: 'ram',
-    profile_picture: '',
-    name: 'Ramanathan',
-  },
-  {
-    member_id: '123',
-    username: 'ram',
-    profile_picture: '',
-    name: 'Ramanathan',
-  },
-  {
-    member_id: '123',
-    username: 'ram',
-    profile_picture: '',
-    name: 'Ramanathan',
-  },
-];
-
 const DiscussionItem: React.FC<DiscussionItemProps> = ({
   data,
   className,
@@ -84,6 +39,7 @@ const DiscussionItem: React.FC<DiscussionItemProps> = ({
         participant: { discussion_id: data?.discussion_id!, member_id: getMemberId() },
       }).unwrap();
     } catch (err: any) {
+      setOptedIn(false);
       toast('Failure', 5000, 'Cannot Opt-In', err?.data?.message)();
     }
   };
@@ -129,7 +85,7 @@ const DiscussionItem: React.FC<DiscussionItemProps> = ({
         <li className={styles.colParticipants}>
           <p className={styles.name}>Participants</p>
           <Members className={styles.members} users={data.participants} />
-          {!optedIn && (
+          {!optedIn && !minimum && (
             <Button color="green" style={{ padding: '10px 22px' }} onClick={handleOptIn}>
               Join
             </Button>

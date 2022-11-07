@@ -22,6 +22,7 @@ interface IMember {
   profile_picture: string | null;
   username: string;
   name: string;
+  default_wallet_address?: string;
 }
 
 interface AddPeopleProps {

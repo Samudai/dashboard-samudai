@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import Linkify from 'react-linkify';
+import { useParams } from 'react-router-dom';
 import Popup from '../components/Popup/Popup';
 import PopupBox from '../components/PopupBox/PopupBox';
 import AddSubTaskPopUp from './elements/AddSubTaskPopUp';
@@ -10,7 +11,11 @@ import TaskInfo from './elements/TaskInfo';
 import TaskSubtasks from './elements/TaskSubtasks';
 import AddContributor from './views/AddContributor';
 import UserProfileDetails from './views/UserProfileDetails';
-import { ProjectResponse, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
+import {
+  AccessEnums,
+  ProjectResponse,
+  TaskResponse,
+} from '@samudai_xyz/gateway-consumer-types';
 import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import { clsx } from 'clsx';
 import { ethers } from 'ethers';
@@ -18,6 +23,8 @@ import { members } from 'root/members';
 import {
   changeProjectid,
   changeTaskid,
+  selectAccess,
+  selectAccessList,
   selectAccount,
   selectActiveDao,
   selectActiveDaoName,
@@ -31,6 +38,7 @@ import { useLazyGetTaskDetailsQuery } from 'store/services/projects/tasks';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Loader from 'components/Loader/Loader';
+import ProjectPay from 'components/UserProfile/ProjectPay';
 import Button from 'ui/@buttons/Button/Button';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Members from 'ui/Members/Members';
@@ -67,11 +75,14 @@ interface TaskDetailsProps {
 const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status }) => {
   const contributorPopup = usePopup();
   const profilePopup = usePopup();
+  const payPopUp = usePopup();
+  const { daoid } = useParams();
   const [addPaymentTrigger, { isLoading }] = useAddPaymentsMutation();
   const providerEth = useTypedSelector(selectProvider);
   const address = useTypedSelector(selectAccount);
   const web3Modal = useTypedSelector(selectWeb3ModalProvider);
   const streamId = useTypedSelector(selectStreamId);
+  const [access, setAccess] = useState(false);
   const activeDaoName = useTypedSelector(selectActiveDaoName);
   const activeDao = useTypedSelector(selectActiveDao);
   const [profile, setProfile] = useState<IMember | null>(null);
@@ -81,6 +92,15 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
   const [load, setLoad] = useState(false);
   const editPopup = usePopup();
   const dispatch = useTypedDispatch();
+  const daoAccess = useTypedSelector(selectAccessList)?.[daoid!];
+
+  useEffect(() => {
+    setAccess(
+      daoAccess === AccessEnums.AccessType.MANAGE_DAO ||
+        daoAccess === AccessEnums.AccessType.MANAGE_PROJECT
+    );
+  }, [daoid, access]);
+
   const getTaskDeatils = async () => {
     getDetails(task?.task_id!)
       .unwrap()
@@ -228,11 +248,13 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
               <h3 className={styles.headTitle}>Task Details</h3>
               {!!task1 &&
                 task1?.payout?.length > 0 &&
-                task1?.payout?.[0]?.provider.provider_type === 'gnosis' && (
+                statusName?.name === 'done' &&
+                access && (
                   <Button
                     color="green"
                     onClick={() => {
-                      handlePayment();
+                      payPopUp.open();
+                      // handlePayment();
                     }}
                   >
                     Pay
@@ -388,6 +410,9 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
           task={task}
           status={status}
         />
+      </PopupBox>
+      <PopupBox active={payPopUp.active} onClose={payPopUp.close}>
+        <ProjectPay onClose={payPopUp.close} task={task1} />
       </PopupBox>
     </React.Fragment>
   );

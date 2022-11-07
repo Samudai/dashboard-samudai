@@ -11,6 +11,7 @@ import LocationIcon from 'ui/SVG/LocationIcon';
 import NoteIcon from 'ui/SVG/NoteIcon';
 import ProfileUsersIcon from 'ui/SVG/ProfileUsersIcon';
 import { cutText } from 'utils/format';
+import { openUrl } from 'utils/linkOpen';
 import { IEvent } from 'utils/types/Event';
 import { PopupShowProps } from '../types';
 import './EventInfo.scss';
@@ -53,9 +54,9 @@ const EventInfo: React.FC<EventInfoProps> = ({ active, onClose, event }) => {
                     href={
                       !!event?.entity_metadata?.location &&
                       httpRegex.test(event?.entity_metadata?.location)
-                        ? event?.entity_metadata?.location
-                        : event?.link
-                        ? event?.link
+                        ? openUrl(event?.entity_metadata?.location)
+                        : !!event?.link
+                        ? openUrl(event?.link)
                         : '#'
                     }
                     target="_blank"

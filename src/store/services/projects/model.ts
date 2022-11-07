@@ -1,13 +1,29 @@
 import {
   AccessEnums,
+  FileFolder,
+  Payout,
   Project,
   ProjectColumn,
   ProjectEnums,
+  ProjectFile,
   ProjectResponse,
   Task,
   TaskResponse,
+  Token,
 } from '@samudai_xyz/gateway-consumer-types';
 
+export interface getTokenRes {
+  message: string;
+  data: {
+    tokens: Token[];
+  };
+  error?: any;
+}
+export interface updatePayout {
+  task_id: string;
+  payout: Payout[];
+  updated_by: string;
+}
 export interface getCurrencyResp {
   message: string;
   data?: {
@@ -271,6 +287,62 @@ export interface updateProjectReq {
   };
 }
 
+export interface createFolderReq {
+  fileFolder: {
+    project_id: string;
+    name: string;
+    created_by: string;
+    description: string;
+    folder_id: string;
+  };
+}
+
+export interface createFileRq {
+  projectFile: {
+    folder_id: string;
+    name: string;
+    url: string;
+  };
+}
+
+export interface createFolderRes {
+  message: string;
+  data?: {
+    folder_id: string;
+  };
+  error?: any;
+}
+
+export interface folderRes {
+  folder_id: string;
+  project_id: string;
+  name: string;
+  description?: string;
+  created_by?: string;
+  updated_by?: string;
+  created_at?: string;
+  updated_at?: string;
+  files?: ProjectFile[];
+}
+export interface getFolderByFIdRes {
+  message: string;
+  data?: folderRes;
+  error?: any;
+}
+export interface getFolderByPIdRes {
+  message: string;
+  data?: folderRes[];
+  error?: any;
+}
+export interface tokenCreate {
+  token: {
+    dao_id: string;
+    ticker: string;
+    contract_address: string;
+    average_time_held: string;
+    holders: number;
+  };
+}
 export interface taskUpdateReq {
   task: {
     task_id: string;
@@ -298,6 +370,7 @@ export interface createSubTaskReq {
     task_id: string;
   };
 }
+
 export interface updateSubTaskReq {
   subtaskId: string;
   completed: boolean;

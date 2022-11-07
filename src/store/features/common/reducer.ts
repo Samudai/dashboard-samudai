@@ -233,6 +233,12 @@ const reducers = {
   ) => {
     state.accessList = payload.accessList;
   },
+  changeProjectDao: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ projectDao: string }>
+  ) => {
+    state.projectDao = payload.projectDao;
+  },
 };
 
 export default reducers;

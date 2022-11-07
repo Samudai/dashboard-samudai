@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { selectActiveDao } from 'store/features/common/slice';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import { selectAccess, selectActiveDao } from 'store/features/common/slice';
 import {
   useCreateDepartmentMutation,
   useDeleteDepartmentsMutation,
@@ -26,6 +27,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
   const activeDao = useTypedSelector(selectActiveDao);
   const [load, setLoad] = useState(false);
   const [formData, setFormData] = useState<{ name: string; department_id: string }[]>([]);
+  const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
 
   const fun = async () => {
     try {
@@ -100,7 +102,12 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
               onChange={setText}
             />
 
-            <Button color="orange" className={styles.addBtn} type="submit">
+            <Button
+              color="orange"
+              className={styles.addBtn}
+              type="submit"
+              disabled={!access}
+            >
               <span>Add</span>
             </Button>
           </form>

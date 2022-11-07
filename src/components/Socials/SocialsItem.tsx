@@ -1,3 +1,5 @@
+import { openUrl } from 'utils/linkOpen';
+
 interface SocialsItemProps {
   className?: string;
   href?: string | null;
@@ -8,7 +10,7 @@ const SocialsItem: React.FC<SocialsItemProps> = ({ icon, className, href }) => {
   return (
     <li className="socials__item">
       {!!href && (
-        <a href={href} className={className} target="_blank" rel="noreferrer">
+        <a href={openUrl(href)} className={className} target="_blank" rel="noreferrer">
           {icon}
         </a>
       )}

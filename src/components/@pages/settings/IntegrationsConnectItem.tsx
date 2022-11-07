@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { selectActiveDao } from 'store/features/common/slice';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import { selectAccess, selectActiveDao } from 'store/features/common/slice';
 import {
   useDeleteGitHubMutation,
   useDeleteNotionMutation,
@@ -12,6 +13,7 @@ import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import ConnectIcon from 'ui/SVG/ConnectIcon';
 import DisconnectIcon from 'ui/SVG/DisconnectIcon';
 import { cutText } from 'utils/format';
+import { toast } from 'utils/toast';
 import { gitHubContributor, notionAuth } from 'utils/urls';
 import { getMemberId } from 'utils/utils';
 import styles from './styles/IntegrationsConnectItem.module.scss';
@@ -38,6 +40,7 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
   const [value, setValue] = useState<string>('');
   const navigate = useNavigate();
   const activeDao = useTypedSelector(selectActiveDao);
+  const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
   require('dotenv').config();
 
   useEffect(() => {
@@ -69,9 +72,18 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
           const host = encodeURIComponent(window.location.origin + '/githubuser');
           window.open(gitHubContributor(host));
         } else if (name === 'Gnosis') {
+          if (!access)
+            return toast(
+              'Failure',
+              5000,
+              'error',
+              'You do not have access to this DAO'
+            )();
           navigate(`/${activeDao}/payments`);
         }
       } else {
+        if (!access)
+          return toast('Failure', 5000, 'error', 'You do not have access to this DAO')();
         open();
       }
     } else {

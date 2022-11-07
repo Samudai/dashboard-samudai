@@ -38,15 +38,15 @@
   }
 
   &:nth-child(1) .icon {
-    background: #55acee;
+    background: #161819;
   }
 
   &:nth-child(2) .icon {
-    background: #1769ff;
+    background: #55acee;
   }
 
   &:nth-child(3) .icon {
-    background: #f26798;
+    background: #007aff;
   }
 
   &:nth-child(4) .icon {
@@ -56,6 +56,26 @@
     background: #4752c4;
   }
 }
+
+.icon1 {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: $clr-black;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: 52.6%;
+    height: 52.6%;
+    object-fit: contain;
+    object-position: center;
+  }
+}
+
 .icon {
   width: 36px;
   height: 36px;

@@ -2,6 +2,7 @@ import { blogData } from 'store/services/Dashboard/model';
 // import styles from 'components/@pages/dashboard/styles/Reviews.module.scss';
 import Popup from 'components/@popups/components/Popup/Popup';
 import { cutText } from 'utils/format';
+import { openUrl } from 'utils/linkOpen';
 import { IBlog } from 'utils/types/Blogs';
 
 const BlogsItem: React.FC<{ item: blogData }> = ({ item }) => {
@@ -9,7 +10,7 @@ const BlogsItem: React.FC<{ item: blogData }> = ({ item }) => {
     <li
       className="blogs-item"
       onClick={() => {
-        window.open(item.link, '_blank');
+        window.open(openUrl(item.link), '_blank');
       }}
       style={{ background: '#2B2E31', borderRadius: '15px', marginRight: '20px' }}
     >

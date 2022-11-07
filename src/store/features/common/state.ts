@@ -7,6 +7,7 @@ import { member } from 'store/services/userProfile/model';
 
 export interface CommonSliceState {
   activeDao: string;
+  projectDao: string;
   activeDaoName: string;
   provider: ethers.providers.Web3Provider | null;
   socket: any | null;
@@ -61,6 +62,7 @@ export interface CommonSliceState {
 export const initialState: CommonSliceState = {
   activeDao: '',
   activeDaoName: '',
+  projectDao: '',
   provider: null,
   socket: null,
   account: null,

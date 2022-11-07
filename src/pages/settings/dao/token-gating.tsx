@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import Select from 'react-select';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import { ethers } from 'ethers';
 import SettingsLayout from 'root/layouts/settings/settings.layout';
-import { selectActiveDao } from 'store/features/common/slice';
+import { selectAccess, selectActiveDao } from 'store/features/common/slice';
 import { useLazyGetTokenGatingQuery } from 'store/services/Settings/settings';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
@@ -57,6 +58,7 @@ const TokenGating: React.FC<TokenGatingProps> = () => {
   const [contractAddress, setContractAddress] = useState<string>('');
   const [value, setValue] = useState<string>('');
   const [type, setType] = useState<string>('');
+  const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
 
   useEffect(() => {
     const fun = async () => {
@@ -166,7 +168,12 @@ const TokenGating: React.FC<TokenGatingProps> = () => {
         {formData.tokenType &&
           (!!formData.contractAddress || formData.tokenType.name === 'ETH') && (
             <div className={styles.controls}>
-              <Button color="green" className={styles.submitBtn} onClick={handleSubmit}>
+              <Button
+                color="green"
+                className={styles.submitBtn}
+                onClick={handleSubmit}
+                disabled={!access}
+              >
                 <span>Submit</span>
               </Button>
             </div>
@@ -197,7 +204,12 @@ const TokenGating: React.FC<TokenGatingProps> = () => {
         <Input title="Type" value={type} onChange={() => {}} className={styles.input} />
         <Input title="Value" value={value} onChange={() => {}} className={styles.input} />
         <div className={styles.controls}>
-          <Button color="orange" className={styles.submitBtn} onClick={deletePopup.open}>
+          <Button
+            color="orange"
+            className={styles.submitBtn}
+            onClick={deletePopup.open}
+            disabled={!access}
+          >
             <span>Delete</span>
           </Button>
         </div>

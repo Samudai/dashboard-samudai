@@ -1,14 +1,22 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import ReactPaginate from 'react-paginate';
+import { ProjectFile, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
 import SwiperCore, { Navigation } from 'swiper';
 import { Swiper, SwiperProps, SwiperSlide } from 'swiper/react';
 import { mockup_projectFiles } from 'root/mockup/files';
+import { folderRes } from 'store/services/projects/model';
+import {
+  useCreateFileInFolderMutation,
+  useDeleteFileinFolderMutation,
+  useLazyGetFoldersByPIDQuery,
+} from 'store/services/projects/totalProjects';
 import useInput from 'hooks/useInput';
 import usePopup from 'hooks/usePopup';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import Loader from 'components/Loader/Loader';
 import AddNewFolder from 'components/project/ProjectAttachments/AddNewFolder';
 import NavButton from 'ui/@buttons/NavButton/NavButton';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
@@ -22,6 +30,9 @@ import Magnifier from 'ui/SVG/Magnifier';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import TrashIcon from 'ui/SVG/TrashIcon';
 import UploadIcon from 'ui/SVG/UploadIcon';
+import { downloadFile, uploadFile } from 'utils/fileupload/fileupload';
+import { toast } from 'utils/toast';
+import { FileUploadType } from 'utils/types/FileUpload';
 import ProjectAttachmentsItem from './ProjectAttachmentsItem';
 import ProjectFolder from './ProjectFolder';
 import styles from './styles/ProjectAttachments.module.scss';
@@ -29,23 +40,14 @@ import itemStyles from './styles/ProjectAttachmentsItem.module.scss';
 
 interface ProjectAttachmentsProps {
   onClose?: () => void;
+  project?: ProjectResponse;
 }
-
-const foldersMockup = [
-  { name: 'Very long file name', files: 123 },
-  { name: 'Design', files: 249 },
-  { name: 'Strategy', files: 133 },
-  { name: 'Development', files: 25 },
-  { name: 'Advertising', files: 11 },
-  { name: 'Presentation', files: 152 },
-  { name: 'Business', files: 523 },
-];
 
 // Config
 const MAX_ELEMENTS_PER_PAGE = 4;
 const COUNT_SHOW_PAGES = 4;
 
-const ProjectAttachments: React.FC<ProjectAttachmentsProps> = ({ onClose }) => {
+const ProjectAttachments: React.FC<ProjectAttachmentsProps> = ({ onClose, project }) => {
   const [search, setSearch] = useInput('');
   const [swiper, setSwiper] = useState<SwiperCore | null>(null);
   const [, setActiveSlide] = useState(0);
@@ -56,6 +58,31 @@ const ProjectAttachments: React.FC<ProjectAttachmentsProps> = ({ onClose }) => {
   });
   const [showCalendar, setShowCalendar] = useState(false);
   const addFolderPopup = usePopup();
+  const [folders, setFolders] = useState<folderRes[]>([] as folderRes[]);
+  const [foldersFilter, setFoldersFilter] = useState<ProjectFile[]>([] as ProjectFile[]);
+  const [selectedFolder, setSelectedFolder] = useState<string>('');
+  const [load, setLoad] = useState<boolean>(false);
+
+  const [deleteFile] = useDeleteFileinFolderMutation();
+  const [getFolders] = useLazyGetFoldersByPIDQuery();
+  const access = project?.access === 'manage_project';
+
+  const validExtensions = ['pdf', 'doc', 'csv', 'xlsx', 'docx', 'jpg', 'jpeg', 'png'];
+
+  const fun = async () => {
+    try {
+      setLoad(true);
+      const res = await getFolders(project?.project_id!).unwrap();
+      setFolders(!!res?.data ? res.data : ([] as folderRes[]));
+      setLoad(false);
+    } catch (err) {
+      setLoad(false);
+      console.log(err);
+    }
+  };
+  useEffect(() => {
+    fun();
+  }, [project?.project_id]);
 
   const swiperProps: SwiperProps = {
     slidesPerView: 6,
@@ -84,24 +111,110 @@ const ProjectAttachments: React.FC<ProjectAttachmentsProps> = ({ onClose }) => {
   };
 
   const formattedPeriod = (() => {
-    if(period.start && period.end) {
-      return  dayjs(period.start).format('DD') + ' - ' + dayjs(period.end).format('DD MMM');
+    if (period.start && period.end) {
+      return (
+        dayjs(period.start).format('DD') + ' - ' + dayjs(period.end).format('DD MMM')
+      );
     }
 
     return 'All time';
   })();
 
-  return (
+  const handleFileLoad = async (file: File | null) => {
+    try {
+      const ext = file?.name.split('.').pop();
+      if (ext && !validExtensions.includes(ext)) {
+        toast(
+          'Attention',
+          5000,
+          'File format not supported',
+          'Upload a different file'
+        )();
+        return;
+      }
+      setLoad(true);
+      if (!file) return toast('Failure', 5000, 'Upload a file', '')();
+      if (file?.size > 1e7) return toast('Failure', 5000, 'Upload a smaller file', '')();
+      toast('Attention', 3000, 'Uploading File', '')();
+      const res = await uploadFile(file, FileUploadType.PROJECT, selectedFolder);
+      setFolders([
+        ...folders.filter((folder) => folder.folder_id !== selectedFolder),
+        {
+          ...folders.find((f) => f.folder_id === selectedFolder),
+          files: [
+            ...(folders.find((f) => f.folder_id === selectedFolder)?.files || []),
+            res,
+          ] as ProjectFile[],
+        },
+      ] as folderRes[]);
+      // console.log([
+      //   ...folders,
+      //   {
+      //     ...folders.find((f) => f.folder_id === selectedFolder),
+      //     files: [
+      //       ...(folders.find((f) => f.folder_id === selectedFolder)?.files || []),
+      //       res,
+      //     ] as ProjectFile[],
+      //   },
+      // ]);
+      setLoad(false);
+      toast('Success', 5000, 'File uploaded', '')();
+    } catch (err: any) {
+      toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+    }
+  };
+
+  const handleFileDelete = async (id: string) => {
+    try {
+      const res = await deleteFile(id).unwrap();
+      if (res?.data) {
+        setFolders([
+          ...folders.filter((folder) => folder.folder_id !== selectedFolder),
+          {
+            ...folders.find((f) => f.folder_id === selectedFolder),
+            files: [
+              ...(
+                folders.find((f) => f.folder_id === selectedFolder)?.files || []
+              ).filter((file) => file.project_file_id !== id),
+            ] as ProjectFile[],
+          },
+        ] as folderRes[]);
+        toast('Success', 5000, 'File deleted', '')();
+      }
+    } catch (err: any) {
+      toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+    }
+  };
+
+  useEffect(() => {
+    if (!search)
+      setFoldersFilter(
+        folders?.find((item) => item.folder_id === selectedFolder)?.files ||
+          ([] as ProjectFile[])
+      );
+    else {
+      const select = folders?.find((item) => item?.folder_id === selectedFolder);
+      setFoldersFilter(
+        (select || ({} as folderRes))?.files?.filter((f) =>
+          f.name.toLowerCase().includes(search.toLowerCase())
+        ) || ([] as ProjectFile[])
+      );
+    }
+  }, [search, selectedFolder, folders]);
+
+  return !load ? (
     <Popup className={styles.root} onClose={onClose}>
       <h2 className={styles.title}>Project Attachments</h2>
       {/* Folders */}
       <div className={styles.folders}>
         <div className={styles.row}>
           <h3 className={styles.smallTitle}>Folders</h3>
-          <button className={styles.addBtn} onClick={addFolderPopup.open}>
-            <PlusIcon />
-            <span>Add Folder</span>
-          </button>
+          {access && (
+            <button className={styles.addBtn} onClick={addFolderPopup.open}>
+              <PlusIcon />
+              <span>Add Folder</span>
+            </button>
+          )}
         </div>
         <div
           className={clsx(styles.foldersList, {
@@ -110,9 +223,22 @@ const ProjectAttachments: React.FC<ProjectAttachmentsProps> = ({ onClose }) => {
           })}
         >
           <Swiper className={styles.foldersSwiper} {...swiperProps}>
-            {foldersMockup.map((item) => (
-              <SwiperSlide className={styles.foldersItem} key={item.name}>
-                <ProjectFolder name={item.name} files={item.files} />
+            {folders.map((item) => (
+              <SwiperSlide
+                className={styles.foldersItem}
+                key={item.name}
+                onClick={() => {
+                  setSelectedFolder(item?.folder_id);
+                }}
+              >
+                <ProjectFolder
+                  name={item?.name}
+                  files={item?.files?.length || 0}
+                  key={item?.folder_id}
+                  id={item?.folder_id}
+                  setFolders={setFolders}
+                  access={access}
+                />
               </SwiperSlide>
             ))}
           </Swiper>
@@ -125,17 +251,18 @@ const ProjectAttachments: React.FC<ProjectAttachmentsProps> = ({ onClose }) => {
         </div>
       </div>
       {/* Files */}
-      <div className={styles.files}>
-        <h3 className={styles.smallTitle}>All Files</h3>
-        <div className={clsx(styles.row, styles.rowFiles)}>
-          <Input
-            placeholder="Search File"
-            value={search}
-            onChange={setSearch}
-            className={styles.search}
-            icon={<Magnifier className={styles.searchIcon} />}
-          />
-          <div className={styles.calendarPeriod}>
+      {!!selectedFolder && (
+        <div className={styles.files}>
+          <h3 className={styles.smallTitle}>Files</h3>
+          <div className={clsx(styles.row, styles.rowFiles)}>
+            <Input
+              placeholder="Search File"
+              value={search}
+              onChange={setSearch}
+              className={styles.search}
+              icon={<Magnifier className={styles.searchIcon} />}
+            />
+            {/* <div className={styles.calendarPeriod}>
             <button
               className={styles.calendarPeriodBtn}
               onClick={setShowCalendar.bind(null, !showCalendar)}
@@ -150,63 +277,89 @@ const ProjectAttachments: React.FC<ProjectAttachmentsProps> = ({ onClose }) => {
                 onClose={setShowCalendar.bind(null, false)}
               />
             )}
+          </div> */}
+            {access && (
+              <button>
+                <FileInput className={styles.addBtn} onChange={handleFileLoad}>
+                  <UploadIcon />
+                  <span>Upload Files</span>
+                </FileInput>
+              </button>
+            )}
           </div>
-          <FileInput className={styles.addBtn}>
-            <UploadIcon />
-            <span>Upload Files</span>
-          </FileInput>
-        </div>
-        {/* Files > List */}
-        <div className={styles.filesTable}>
-          <div className={clsx(styles.filesTitle, itemStyles.attch)}>
-            <div className={itemStyles.checkboxCol}>
+          {/* Files > List */}
+          <div className={styles.filesTable}>
+            <div className={clsx(styles.filesTitle, itemStyles.attch)}>
+              {/* <div className={itemStyles.checkboxCol}>
               <Checkbox active={false} className={itemStyles.checkbox} />
+            </div> */}
+              <div className={itemStyles.fileCol}>
+                <p className={styles.filesTitleName}>Name</p>
+              </div>
+              <div className={itemStyles.sizeCol}>
+                <p className={styles.filesTitleName}>Size</p>
+              </div>
+              <div className={itemStyles.dateCol}>
+                <p className={styles.filesTitleName}>Date</p>
+              </div>
+              <div className={itemStyles.controlsCol}>
+                <p className={styles.filesTitleLength}>
+                  {foldersFilter?.length}
+                  items
+                </p>
+              </div>
             </div>
-            <div className={itemStyles.fileCol}>
-              <p className={styles.filesTitleName}>Name</p>
-            </div>
-            <div className={itemStyles.sizeCol}>
-              <p className={styles.filesTitleName}>Size</p>
-            </div>
-            <div className={itemStyles.dateCol}>
-              <p className={styles.filesTitleName}>Date</p>
-            </div>
-            <div className={itemStyles.controlsCol}>
-              <p className={styles.filesTitleLength}>
-                {mockup_projectFiles.length} items
-              </p>
-            </div>
-          </div>
-          <ul className={clsx(styles.filesList, 'orange-scrollbar')}>
-            {mockup_projectFiles.slice(page, MAX_ELEMENTS_PER_PAGE).map((file) => (
-              <ProjectAttachmentsItem
-                name={file.name}
-                size={file.metadata?.size}
-                createdAt={file.created_at}
-                url={file.url}
-                key={file.project_file_id}
+            <ul className={clsx(styles.filesList, 'orange-scrollbar')}>
+              {foldersFilter
+                ?.slice(
+                  page * MAX_ELEMENTS_PER_PAGE,
+                  page * MAX_ELEMENTS_PER_PAGE + MAX_ELEMENTS_PER_PAGE
+                )
+                .map((file) => (
+                  <ProjectAttachmentsItem
+                    name={file.name}
+                    size={file.metadata?.size}
+                    createdAt={file.created_at}
+                    url={file.url}
+                    key={file.project_file_id}
+                    handleFileDelete={handleFileDelete}
+                    id={file.project_file_id}
+                    access={access}
+                  />
+                ))}
+            </ul>
+            {(foldersFilter || []).length > 0 && (
+              <ReactPaginate
+                className={styles.paginate}
+                pageClassName={styles.paginatePage}
+                activeClassName={styles.paginatePageActive}
+                pageCount={Math.ceil(
+                  (foldersFilter || [])?.length / MAX_ELEMENTS_PER_PAGE
+                )}
+                forcePage={page}
+                marginPagesDisplayed={0}
+                pageRangeDisplayed={Math.ceil(
+                  (foldersFilter || [])?.length / MAX_ELEMENTS_PER_PAGE
+                )}
+                breakLabel={false}
+                onClick={({ nextSelectedPage }) => handleChangePage(nextSelectedPage)}
+                previousLabel={<NavButton onClick={() => handleNavPage(-1)} />}
+                nextLabel={<NavButton variant="next" onClick={() => handleNavPage(1)} />}
               />
-            ))}
-          </ul>
-          <ReactPaginate
-            className={styles.paginate}
-            pageClassName={styles.paginatePage}
-            activeClassName={styles.paginatePageActive}
-            pageCount={Math.ceil(mockup_projectFiles.length / MAX_ELEMENTS_PER_PAGE)}
-            forcePage={page}
-            marginPagesDisplayed={0}
-            pageRangeDisplayed={COUNT_SHOW_PAGES}
-            breakLabel={false}
-            onClick={({ nextSelectedPage }) => handleChangePage(nextSelectedPage)}
-            previousLabel={<NavButton onClick={() => handleNavPage(-1)} />}
-            nextLabel={<NavButton variant="next" onClick={() => handleNavPage(1)} />}
-          />
+            )}
+          </div>
         </div>
-      </div>
+      )}
       <PopupBox active={addFolderPopup.active} onClose={addFolderPopup.close}>
-        <AddNewFolder onClose={addFolderPopup.close} />
+        <AddNewFolder
+          onClose={addFolderPopup.close}
+          setFolders={setFolders}
+          project={project!}
+        />
       </PopupBox>
     </Popup>
+  ) : (
+    <Loader />
   );
 };
 
