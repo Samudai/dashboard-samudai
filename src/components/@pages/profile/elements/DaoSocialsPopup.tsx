@@ -14,12 +14,7 @@ import styles from './DaoSocialsPopup.module.scss';
 interface PorfolioLinksProps {
   links: any;
   onClose?: () => void;
-  onChange: (
-    name: keyof FormDataLinksType
-  ) => (e: React.ChangeEvent<HTMLInputElement>) => void;
-  temp: boolean;
-  setTemp: Dispatch<SetStateAction<boolean>>;
-  fun: () => Promise<void>;
+  setFormData: Dispatch<any>;
 }
 interface FormDataLinksType {
   twitter: string;
@@ -74,11 +69,8 @@ const order: OrderType[] = [
 
 const DaoSocialsPopup: React.FC<PorfolioLinksProps> = ({
   links,
-  onChange,
   onClose,
-  temp,
-  setTemp,
-  fun,
+  setFormData,
 }) => {
   const [socials, setSocials] = useState(order);
   const { daoid } = useParams();
@@ -114,6 +106,14 @@ const DaoSocialsPopup: React.FC<PorfolioLinksProps> = ({
           };
         }),
       };
+      const obj = socials.reduce((acc: any, item: any) => {
+        acc[item.name] = item.value;
+        return acc;
+      }, {});
+      setFormData((prev: any) => ({
+        ...prev,
+        links: obj,
+      }));
       // const obj: any = {};
       // order.forEach((item) => (obj[item.name] = item.placeholder));
       // socials.forEach((item) => {
@@ -122,11 +122,8 @@ const DaoSocialsPopup: React.FC<PorfolioLinksProps> = ({
       //     return toast('Failure', 50000, 'Check the socials links', '')();
       //   }
       // });
-      const res = await updateSocial(payload).unwrap();
-      setSocials(socials?.map((item) => ({ ...item, value: links[item.name] })));
+
       toast('Success', 5000, 'Socials updated', '')();
-      await fun();
-      setTemp(!temp);
       onClose?.();
     } catch (err: any) {
       toast('Failure', 5000, 'Save Failed', '')();
@@ -165,6 +162,7 @@ const DaoSocialsPopup: React.FC<PorfolioLinksProps> = ({
             <Input
               value={item.value}
               onChange={(e) => handleChange(e, item.id)}
+              name={item.name}
               placeholder={item.placeholder.toLowerCase() + item.username.toLowerCase()}
               className={styles.input}
             />
@@ -172,7 +170,9 @@ const DaoSocialsPopup: React.FC<PorfolioLinksProps> = ({
         ))}
       </ul>
       <div style={{ marginTop: '35px', display: 'flex', flexDirection: 'row-reverse' }}>
-        <Button onClick={handleSave}>Save</Button>
+        <Button onClick={handleSave} disabled={!access}>
+          Save
+        </Button>
       </div>
     </Popup>
   );

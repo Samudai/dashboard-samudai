@@ -350,7 +350,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
           <>
             <ConnectList.Item
               title="Google Calendar"
-              icon="/img/socials/google-calendar.svg"
+              icon="/img/icons/gcal.png"
               onClick={() => {
                 mixpanel.track('connect_google_calendar', {
                   step: 'connect_apps',
@@ -398,7 +398,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
                 {!gnosis ? (
                   <ConnectList.Item
                     title="Gnosis"
-                    icon={'/img/providers/gnosis.svg'}
+                    icon={'/img/icons/gnosis.png'}
                     onClick={() => {
                       mixpanel.track('connect_gnosis', {
                         step: 'connect_apps',
@@ -451,7 +451,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
                 {!snapshot ? (
                   <ConnectList.Item
                     title="SnapShot"
-                    icon={<Snapshot />}
+                    icon={'/img/icons/snapshot.png'}
                     onClick={() => {
                       mixpanel.track('connect_snapshot', {
                         step: 'connect_apps',

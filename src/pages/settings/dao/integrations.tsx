@@ -161,13 +161,13 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
           />
           <IntegrationsConnectItem
             name="Gnosis"
-            icon="/img/providers/gnosis.svg"
+            icon="/img/icons/gnosis.png"
             isConnected={list.gnosis.connected}
             value={list.gnosis.value}
           />
           <IntegrationsConnectItem
             name="Snapshot"
-            icon={require('components/@signup/icons/Snapshot.jpeg')}
+            icon={'/img/icons/snapshot.png'}
             contentModal={<ConnectSnapshot />}
             isConnected={list.snapshot.connected}
             value={list.snapshot.value}
