@@ -32,10 +32,24 @@ const AddNewFolder: React.FC<AddNewFolderProps> = ({ onClose, setFolders, projec
     setAttachments([...attachments, file]);
   };
 
+  const regex = /^[\w\-\s]+$/;
+
   const handleFolderAdd = async () => {
-    if (!folderName) return toast('Failure', 5000, ' Folder name is required', '');
+    if (!folderName) return toast('Failure', 5000, ' Folder name is required', '')();
+    if (!regex.test(folderName))
+      return toast(
+        'Failure',
+        5000,
+        ' Folder name cannot contain special characters',
+        ''
+      )();
     if (folderName.length > 30)
-      return toast('Failure', 5000, ' Folder name is too long', '');
+      return toast(
+        'Failure',
+        5000,
+        ' Folder name is too long',
+        'Keep its less than 30 characters long'
+      )();
     try {
       const res = await createFolder({
         fileFolder: {
@@ -59,10 +73,10 @@ const AddNewFolder: React.FC<AddNewFolderProps> = ({ onClose, setFolders, projec
           },
         ];
       });
-      toast('Success', 5000, ' Folder created', '');
+      toast('Success', 5000, ' Folder created', '')();
       onClose?.();
     } catch (err) {
-      toast('Failure', 5000, 'Failed to create folder', '');
+      toast('Failure', 5000, 'Failed to create folder', '')();
     }
   };
 

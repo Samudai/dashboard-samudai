@@ -145,7 +145,7 @@ const EventPopup: React.FC<PopupShowProps> = ({ onClose, dData, gData, contribut
         setGdata={setGdata}
         googleData={googleData}
         setGoogleData={setGoogleData}
-        contributor
+        contributor={contributor}
       />
     </Popup>
     // </PopupBox>

@@ -71,25 +71,65 @@ const EventCreate: React.FC<PopupShowProps> = ({
   }
 
   const handleSubmit = async () => {
-    console.log('timer', timeFrom, timeTo, date);
-    const emailsArr = emails.split(',');
+    const dateString = dayjs(date).toString();
+    const date1 = new Date(dateString);
+
+    const timeFromString = dayjs(timeFrom).toString();
+    const from = new Date(timeFromString);
+
+    const timeToString = dayjs(timeTo).toString();
+    const to = new Date(timeToString);
+    const dateFrom = new Date(
+      date1.getFullYear(),
+      date1.getMonth(),
+      date1.getDate(),
+      from.getHours(),
+      from.getMinutes(),
+      from.getSeconds()
+    );
+    var dateTo = new Date(
+      date1.getFullYear(),
+      date1.getMonth(),
+      date1.getDate(),
+      to.getHours(),
+      to.getMinutes(),
+      to.getSeconds()
+    );
+
+    console.log(dayjs().diff(timeFrom) + dayjs(date).valueOf());
+    const emails1 = emails.split(',');
+    const emailsArr = emails1.filter((email) => !!email);
+    alert(JSON.stringify(emailsArr));
     const emailsValid =
       (emailsArr.length > 0 && emailsArr.every((email) => validateEmail(email))) ||
       emails === '';
     if (!title) {
       return toast('Failure', 5000, 'Please enter a title for the event', '')();
     }
+
+    if (!date) {
+      return toast('Failure', 5000, 'Please enter a date for the event', '')();
+    }
+
+    if (!timeFrom || !timeTo) {
+      return toast('Failure', 5000, 'Please enter a time for the event', '')();
+    }
+
+    if (from > to) {
+      return toast('Failure', 5000, 'Please enter a valid time for the event', '')();
+    }
+
     if (!emailsValid) {
       return toast('Failure', 5000, 'Please enter valid email addresses', '')();
     }
     try {
       const val = await gcalCreateEvent(
-        contributor ? getMemberId() : daoid,
+        !!contributor ? getMemberId() : daoid,
         emailsArr,
         isOpen,
         title,
-        dayjs().toISOString(),
-        dayjs().toISOString(),
+        dateFrom.toISOString(),
+        dateTo.toISOString(),
         location,
         description
       );
@@ -123,7 +163,7 @@ const EventCreate: React.FC<PopupShowProps> = ({
       setGoogleData?.([res.popup, ...googleData]);
       onClose?.();
     } catch (err: any) {
-      toast('Failure', 5000, 'Create event failed', 'err?.data?.message');
+      toast('Failure', 5000, 'Create event failed', err?.data?.message)();
     }
   };
 

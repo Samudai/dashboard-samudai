@@ -42,7 +42,11 @@ const Socials: React.FC<SocialsProps> = ({ className, social }) => {
           href={socials?.mirror}
           icon={<SocialIcons.Mirror />}
         />
-        <SocialsItem className="icon-dribbble" href={socials?.website} icon={<></>} />
+        <SocialsItem
+          className="icon-dribbble"
+          href={socials?.website}
+          icon={<SocialIcons.Dribbble />}
+        />
       </ul>
     </div>
   );

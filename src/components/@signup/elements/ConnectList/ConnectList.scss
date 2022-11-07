@@ -52,6 +52,19 @@
   }
 
   img {
+    margin-top: 10px;
+    width: 80%;
+    height: 90%;
+  }
+}
+.connect-list-item__icon2 {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  position: relative;
+
+  > svg,
+  img {
     width: 100%;
   }
 }

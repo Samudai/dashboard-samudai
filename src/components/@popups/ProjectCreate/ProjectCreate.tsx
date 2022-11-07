@@ -185,18 +185,18 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
     if (!!bounty && isNaN(Number(bounty)))
       return toast('Failure', 5000, 'Invalid Bounty', 'Bounty must be a number')();
 
-    // if (!deadline || deadline.isBefore(startDate))
-    //   return toast(
-    //     'Failure',
-    //     5000,
-    //     'Invalid Deadline',
-    //     'Deadline cannot be before start date'
-    //   )();
+    if (!!startDate && !!deadline && deadline.isBefore(startDate))
+      return toast(
+        'Failure',
+        5000,
+        'Invalid Deadline',
+        'Deadline cannot be before start date'
+      )();
 
     addProjectApi({
       project: {
-        start_date: startDate?.toISOString(), //TODO: timestamp without timeZone
-        end_date: deadline?.toISOString(), //TODO: timestamp without timeZone
+        start_date: !!startDate ? startDate?.toISOString() : new Date().toISOString(),
+        end_date: deadline?.toISOString(),
         title,
         budget_amount: Number(bounty),
         budget_currency: token.id,

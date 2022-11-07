@@ -169,6 +169,7 @@ const CreateFormItem: React.FC<CreateFormItemProps> = ({
           </li>
         </ul>
       )}
+
       {/* {answerType === AnswerType.ATTACHMENT && (
         <FileInput className={styles.attachment}>
           <p className={styles.attachmentBtn}>

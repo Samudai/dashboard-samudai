@@ -5,6 +5,7 @@ import Popup from 'components/@popups/components/Popup/Popup';
 import ClockIcon from 'ui/SVG/ClockIcon';
 import EyeIcon from 'ui/SVG/EyeIcon';
 import { cutText } from 'utils/format';
+import { openUrl } from 'utils/linkOpen';
 import { IBlog } from 'utils/types/Blogs';
 import styles from '../../styles/popups/BlogsPopupItem.module.scss';
 
@@ -20,7 +21,7 @@ const BlogsPopupItem: React.FC<BlogsPopupItemProps> = ({ blog: item }) => {
           <div
             className={styles.blogImage}
             onClick={() => {
-              window.open(item.link, '_blank');
+              window.open(openUrl(item.link), '_blank');
             }}
           >
             <div className="blogs-item__img">

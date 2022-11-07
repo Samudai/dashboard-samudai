@@ -6,6 +6,7 @@ import HeartIcon from 'ui/SVG/HeartIcon';
 import SharedIcon from 'ui/SVG/SharedIcon';
 import VerifyIcon from 'ui/SVG/VerifyIcon';
 import Twitter from 'ui/SVG/socials/Twitter';
+import { openUrl } from 'utils/linkOpen';
 import styles from './styles/Twitter.module.scss';
 
 const BlockTwitterItem: React.FC<tweet> = ({
@@ -48,7 +49,7 @@ const BlockTwitterItem: React.FC<tweet> = ({
         <div className={styles.itemContent}>
           <p className={styles.itemText}>{text}</p>
           {(links || []).map((link, i) => (
-            <a className={styles.itemLink} href={link} key={link}>
+            <a className={styles.itemLink} href={openUrl(link)} key={link}>
               {link}
             </a>
           ))}

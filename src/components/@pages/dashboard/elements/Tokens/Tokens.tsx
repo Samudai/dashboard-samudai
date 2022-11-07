@@ -68,7 +68,14 @@ const Tokens: React.FC = () => {
           </Skeleton>
         </Block.Scrollable>
       ) : (
-        <div style={{ color: '#fdc087', margin: '20px 0' }}>
+        <div
+          style={{
+            color: '#fdc087',
+            margin: '20px 0',
+            padding: '90px 0',
+            textAlign: 'center',
+          }}
+        >
           <span>No tokens to show</span>
         </div>
       )}

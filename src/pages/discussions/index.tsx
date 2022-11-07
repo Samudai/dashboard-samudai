@@ -34,8 +34,8 @@ const Discussions: React.FC = () => {
   const { daoid } = useParams();
   const [items, setItems] = useState<DiscussionResponse[]>([]);
   const [items1, setItems1] = useState<DiscussionResponse[]>([]);
-  const [filter, setFilter] = useState<DiscussionEnums.DiscussionCategory[]>(
-    Object.values(DiscussionEnums.DiscussionCategory)
+  const [filter, setFilter] = useState<string[]>(
+    Object.values(DiscussionEnums.DiscussionCategory).map((val) => val.toLowerCase())
   );
   const [change, setChange] = useState(false);
   const createPopup = usePopup();
@@ -49,23 +49,23 @@ const Discussions: React.FC = () => {
   const [daoName, setDaoName] = useState('Dao');
 
   const toggleFilter = (type: DiscussionEnums.DiscussionCategory) => {
-    setChange(!change);
     if (filter.includes(type)) {
       setFilter(filter.filter((t) => t !== type));
     } else {
       setFilter([...filter, type]);
     }
+    setChange(!change);
   };
 
   useEffect(() => {
     // if (!isActiveDropdown) {
     const filteredItems = items1.filter((item) => {
       const val = item.category.toLowerCase();
-      return filter.includes(val as DiscussionEnums.DiscussionCategory);
+      return filter.includes(val);
     });
     setItems(filteredItems);
     // }
-  }, [isActiveDropdown, filter.length, filter, change]);
+  }, [isActiveDropdown, filter.length, filter, change, items1]);
 
   const fetchDiscussions = async () => {
     try {
@@ -107,7 +107,7 @@ const Discussions: React.FC = () => {
         <>
           <Header title={`${daoName}`} />
           <div className={clsx('container', styles.container)}>
-            <RouteHeader className={styles.head} title="Dicussions">
+            <RouteHeader className={styles.head} title="Discussions">
               <div className={styles.headPosts}>
                 <ChartIcons.Increase />
                 <span>{items?.length} Posts</span>

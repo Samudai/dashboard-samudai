@@ -9,6 +9,7 @@ import {
   ActivityEnums,
   Auth,
   NotificationsEnums,
+  ProjectResponse,
   Provider,
   TaskResponse,
 } from '@samudai_xyz/gateway-consumer-types';
@@ -72,6 +73,7 @@ interface TaskAddProps {
   projectId?: string;
   repos: string[];
   selectedColumn?: dynamicColumnType;
+  project?: ProjectResponse;
 }
 
 interface gitHubDropDown {
@@ -93,6 +95,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
   projectId,
   repos,
   selectedColumn,
+  project,
 }) => {
   const { id } = useParams();
   const [createTask] = useCreateTaskMutation();
@@ -279,6 +282,21 @@ const TaskAdd: React.FC<TaskAddProps> = ({
     //     'Invalid Deadline',
     //     'Deadline cannot be in the past'
     //   )();
+    if (!!deadline && project?.end_date && deadline.isAfter(dayjs(project?.end_date)))
+      return toast(
+        'Failure',
+        5000,
+        'Invalid Deadline',
+        'Deadline cannot be after the project end date'
+      )();
+
+    if (!!deadline && project?.end_date && deadline.isBefore(dayjs(project?.start_date)))
+      return toast(
+        'Failure',
+        5000,
+        'Invalid Deadline',
+        'Deadline cannot be before the project start date'
+      )();
 
     const localData = localStorage.getItem('signUp');
     const parsedData = JSON.parse(localData!);

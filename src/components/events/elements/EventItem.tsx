@@ -4,6 +4,7 @@ import dayjs from 'dayjs';
 import { DiscordEvent } from 'store/services/Dashboard/model';
 import CameraIcon from 'ui/SVG/CameraIcon';
 import ClockIcon from 'ui/SVG/ClockIcon';
+import { openUrl } from 'utils/linkOpen';
 import { IEvent } from 'utils/types/Event';
 import styles from '../styles/EventItem.module.scss';
 
@@ -33,10 +34,10 @@ const EventItem: React.FC<EventItemProps> = ({ item, showDetailEvent }) => {
                 <a
                   href={
                     !!item.link
-                      ? item.link
+                      ? openUrl(item.link)
                       : !!item?.entity_metadata?.location &&
                         httpRegex.test(item?.entity_metadata?.location)
-                      ? item?.entity_metadata?.location
+                      ? openUrl(item?.entity_metadata?.location)
                       : '#'
                   }
                   target="_blank"

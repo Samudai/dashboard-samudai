@@ -9,16 +9,18 @@ import { useCreateFormMutation } from 'store/services/Dashboard/dashboard';
 import { useTypedSelector } from 'hooks/useStore';
 import Button from 'ui/@buttons/Button/Button';
 import { toast } from 'utils/toast';
+import { getMemberId } from 'utils/utils';
 import CreateFormItem from './CreateFormItem';
 import styles from './styles/CreateForm.module.scss';
 
 interface CreateFormProps {
   onClose?: () => void;
+  editFormClick: () => Promise<void>;
 }
 
 const MAX_QUESTIONS_LENGTH = 10;
 
-const CreateForm: React.FC<CreateFormProps> = ({ onClose }) => {
+const CreateForm: React.FC<CreateFormProps> = ({ onClose, editFormClick }) => {
   const [createForm] = useCreateFormMutation();
   const activeDAO = useTypedSelector(selectActiveDao);
 
@@ -79,9 +81,12 @@ const CreateForm: React.FC<CreateFormProps> = ({ onClose }) => {
               : FormEnums.QuestionType.MULTISELECT,
           select: item.options.map((item) => item.value),
         })),
+        created_by: getMemberId(),
       },
     };
     const res = createForm(payload).unwrap();
+    await editFormClick();
+    await editFormClick();
     onClose?.();
     console.log(res);
     try {

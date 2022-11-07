@@ -9,6 +9,7 @@ import Loader from 'components/Loader/Loader';
 import FileInput from 'ui/@form/FileInput/FileInput';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import { downloadFile, uploadFile } from 'utils/fileupload/fileupload';
+import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
 import { FileUploadType } from 'utils/types/FileUpload';
 import styles from '../styles/ControlPanel.module.scss';
@@ -50,6 +51,12 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
     };
     try {
       const res = await createMessage(payload).unwrap();
+      mixpanel.track('create_discussion_message', {
+        discussion_id: id!,
+        created_by: member_id,
+        type_of_message: payload.message.type,
+        timestamp: new Date().toUTCString(),
+      });
       fetch && (await fetch());
       fetch && fetch();
 
@@ -79,7 +86,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
   };
   return (
     <div className={clsx(styles.root, className)}>
-      <div>
+      <div style={{ minWidth: '500px' }}>
         <TextArea
           className={styles.input}
           value={value}
@@ -87,7 +94,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
           placeholder="Type message..."
         />
       </div>
-      <div className={styles.control} style={{ paddingLeft: '60%' }}>
+      <div className={styles.control}>
         {/* <button className={styles.controlItem}>
           <img src="/img/icons/chat-smile.svg" alt="icon" />
         </button>

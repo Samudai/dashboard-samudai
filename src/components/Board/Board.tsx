@@ -681,6 +681,7 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask, onUpdate })
           columns={tasks}
           repos={project.github_repos || []}
           selectedColumn={selectedColumn!}
+          project={project}
         />
       </PopupBox>
       <PopupBox active={editPopup.active} onClose={editPopup.close}>

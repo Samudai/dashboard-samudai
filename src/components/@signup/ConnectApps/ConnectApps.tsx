@@ -95,6 +95,12 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
           }).unwrap();
           setContent('Connected');
           localStorage.setItem('daoId', res.data?.dao?.dao_id);
+           mixpanel.track('connect_discord_bot', {
+                step: 'connect_apps',
+                dao_id: res.data?.dao?.dao_id ,
+                type_of_member: localStorage.account_type,
+                timestamp: new Date().toUTCString(),
+              });
           setBotsConnected(true);
           // onNextModal?.();
         } else {
@@ -306,6 +312,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
                       ...selectStyles.valueContainer?.(base, state),
                       marginRight: 'auto',
                       paddingLeft: 8,
+                      minWidth: '350px',
                     }),
                   }}
                   className={styles.githubSelect}
@@ -349,7 +356,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
           <>
             <ConnectList.Item
               title="Google Calendar"
-              icon="/img/socials/google-calendar.svg"
+              icon="/img/icons/gcal.png"
               onClick={() => {
                 mixpanel.track('connect_google_calendar', {
                   step: 'connect_apps',
@@ -397,7 +404,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
                 {!gnosis ? (
                   <ConnectList.Item
                     title="Gnosis"
-                    icon={'/img/providers/gnosis.svg'}
+                    icon={'/img/icons/gnosis.png'}
                     onClick={() => {
                       mixpanel.track('connect_gnosis', {
                         step: 'connect_apps',
@@ -450,7 +457,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
                 {!snapshot ? (
                   <ConnectList.Item
                     title="SnapShot"
-                    icon={<Snapshot />}
+                    icon={'/img/icons/snapshot.png'}
                     onClick={() => {
                       mixpanel.track('connect_snapshot', {
                         step: 'connect_apps',
@@ -543,17 +550,22 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
                 navigate(`/${selectedDiscordInfo.dao_id}/dashboard/1`);
               }
               const storageVal = sessionStorage.getItem('memberInfo');
+              const localData = localStorage.getItem('signUp');
+              const parsedData = JSON.parse(localData!);
+              const member_id = parsedData.member_id;
+              const account_type = localStorage.getItem('account_type');
+              const discord = parsedData.discord;
               const member = JSON.parse(storageVal!);
               const payload = {
                 member: {
                   member_id: getMemberId(),
-                  username: member.discord.username || '',
+                  username: member?.discord?.username || discord?.username || '',
                   did: member.did!,
                   open_for_opportunity: true,
                   captain: false,
                   profile_picture: member?.profile_picture,
-                  name: member?.discord?.username || '',
-                  email: member?.discord?.email || '',
+                  name: member?.discord?.username || discord?.username || '',
+                  email: member?.discord?.email || discord?.email || '',
                   about: '',
                   skills: [],
                 },

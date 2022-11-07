@@ -25,7 +25,7 @@ interface IProps {
 }
 const Invite: React.FC<IProps> = ({ onClose, code, count }) => {
   const [load, setLoad] = useState<boolean>(false);
-  const url = `https://app.samudai.xyz?invite=${code}`;
+  const url = `https://app.samudai.xyz/signup?invite=${code}`;
   const handleCopyToClipboard = () => {
     navigator.clipboard.writeText(url);
     toast('Success', 5000, 'Copied to clipboard', '')();
@@ -85,7 +85,6 @@ const Invite: React.FC<IProps> = ({ onClose, code, count }) => {
               style={{ width: '100px' }}
               onClick={() => {
                 handleCopyToClipboard();
-                onClose();
               }}
             >
               <span>Copy</span>

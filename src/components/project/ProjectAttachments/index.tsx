@@ -43,16 +43,6 @@ interface ProjectAttachmentsProps {
   project?: ProjectResponse;
 }
 
-const foldersMockup = [
-  { name: 'Very long file name', files: 123 },
-  { name: 'Design', files: 249 },
-  { name: 'Strategy', files: 133 },
-  { name: 'Development', files: 25 },
-  { name: 'Advertising', files: 11 },
-  { name: 'Presentation', files: 152 },
-  { name: 'Business', files: 523 },
-];
-
 // Config
 const MAX_ELEMENTS_PER_PAGE = 4;
 const COUNT_SHOW_PAGES = 4;
