@@ -306,6 +306,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
                       ...selectStyles.valueContainer?.(base, state),
                       marginRight: 'auto',
                       paddingLeft: 8,
+                      minWidth: '350px',
                     }),
                   }}
                   className={styles.githubSelect}
@@ -543,17 +544,22 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
                 navigate(`/${selectedDiscordInfo.dao_id}/dashboard/1`);
               }
               const storageVal = sessionStorage.getItem('memberInfo');
+              const localData = localStorage.getItem('signUp');
+              const parsedData = JSON.parse(localData!);
+              const member_id = parsedData.member_id;
+              const account_type = localStorage.getItem('account_type');
+              const discord = parsedData.discord;
               const member = JSON.parse(storageVal!);
               const payload = {
                 member: {
                   member_id: getMemberId(),
-                  username: member.discord.username || '',
+                  username: member?.discord?.username || discord?.username || '',
                   did: member.did!,
                   open_for_opportunity: true,
                   captain: false,
                   profile_picture: member?.profile_picture,
-                  name: member?.discord?.username || '',
-                  email: member?.discord?.email || '',
+                  name: member?.discord?.username || discord?.username || '',
+                  email: member?.discord?.email || discord?.email || '',
                   about: '',
                   skills: [],
                 },
