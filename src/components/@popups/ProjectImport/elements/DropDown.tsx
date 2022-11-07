@@ -94,24 +94,28 @@ const DropDown: React.FC<DoneProps> = ({ setStep, onClose, fetch1 }) => {
         value={activeBacklog}
         options={optionFilter || []}
         onChange={handleBacklog}
+        isClearable
       />
       <PopupSubtitle text="Todo" className={styles.subtitle} />
       <ProjectSelect
         value={activeTodo}
         options={optionFilter || []}
         onChange={handleTodo}
+        isClearable
       />
       <PopupSubtitle text="In-Progress" className={styles.subtitle} />
       <ProjectSelect
         value={activeInprogress}
         options={optionFilter || []}
         onChange={handleInProgress}
+        isClearable
       />
       <PopupSubtitle text="In-Review" className={styles.subtitle} />
       <ProjectSelect
         value={activeReview}
         options={optionFilter || []}
         onChange={handleReview}
+        isClearable
       />
       <PopupSubtitle text="Done" className={styles.subtitle} />
       <ProjectSelect

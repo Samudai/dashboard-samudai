@@ -121,15 +121,30 @@ const DealPipeline: React.FC<DealPipelineProps> = (props) => {
       </Block.Header>
       <Block.Scrollable>
         <ul className={styles.list}>
-          {tempData.slice(0, 3).map((item, id) => (
-            <DealPipelineItem
-              name={walletFormatter(item?.wallet)}
-              date={item.created_at}
-              key={item.response_id}
-              item={item.responses}
-              form_id={item.form_id}
-            />
-          ))}
+          {tempData?.length > 0 &&
+            tempData
+              .slice(0, 3)
+              .map((item, id) => (
+                <DealPipelineItem
+                  name={walletFormatter(item?.wallet)}
+                  date={item.created_at}
+                  key={item.response_id}
+                  item={item.responses}
+                  form_id={item.form_id}
+                />
+              ))}
+          {tempData.length === 0 && (
+            <div
+              style={{
+                color: '#fdc087',
+                margin: '20px 0',
+                padding: '90px 0',
+                textAlign: 'center',
+              }}
+            >
+              <p className="dao-discussions__empty">No discussions yet</p>
+            </div>
+          )}
         </ul>
       </Block.Scrollable>
       <PopupBox active={createFormPopup.active} onClose={createFormPopup.close}>

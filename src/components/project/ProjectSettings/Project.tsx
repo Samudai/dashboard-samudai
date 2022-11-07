@@ -52,8 +52,12 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
   const [connected, setConnected] = useState<boolean>(false);
   const [title, setTitle] = useInput(project?.title || '');
   const [text, setText] = useInput(project.description);
-  const [startDate, setStartDate] = useState<Dayjs | null>(dayjs(project.start_date));
-  const [deadline, setDeadline] = useState<Dayjs | null>(dayjs(project.end_date));
+  const [startDate, setStartDate] = useState<Dayjs | null>(
+    project.start_date ? dayjs(project.start_date) : null
+  );
+  const [deadline, setDeadline] = useState<Dayjs | null>(
+    project.end_date ? dayjs(project.end_date) : null
+  );
   const [repos, setRepos] = useState<string[]>([] as string[]);
   const [search, setSearch] = useState('');
   const [searchedRepos, setSearchedRepos] = useState<string[]>([] as string[]);
@@ -79,6 +83,13 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
         'Please fill Title and Description'
       )();
 
+    if (!!startDate && !!deadline && deadline.isBefore(startDate))
+      return toast(
+        'Failure',
+        5000,
+        'Invalid Deadline',
+        'Deadline cannot be before start date'
+      )();
     // if (!deadline || deadline.isBefore(startDate))
     //   return toast(
     //     'Failure',
@@ -198,11 +209,12 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
         </AccessManagmentItem>
       ) : (
         <div style={{ margin: '15px 0' }}>
-          <AccessManagmentItem className={styles.centerItem} title="Select Github Repos">
+          <AccessManagmentItem className={styles.centerItem} title="Select Git Repos">
             <Select
               // classNamePrefix="basic-multi-select"
               classNamePrefix="rs"
               inputValue={search}
+              defaultValue={project?.github_repos?.map((x) => ({ label: x, value: x }))}
               isClearable={true}
               isMulti={true}
               onInputChange={handleSearch}
@@ -233,7 +245,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
       <AccessManagmentItem className={styles.centerItem} title="Start Date">
         <ul className={styles.row}>
           <li className={styles.colLeft}>
-            <DatePicker value={startDate} onChange={setStartDate} />
+            <DatePicker value={startDate || null} onChange={setStartDate || null} />
           </li>
         </ul>
       </AccessManagmentItem>

@@ -9,6 +9,7 @@ import { useCreateFormMutation } from 'store/services/Dashboard/dashboard';
 import { useTypedSelector } from 'hooks/useStore';
 import Button from 'ui/@buttons/Button/Button';
 import { toast } from 'utils/toast';
+import { getMemberId } from 'utils/utils';
 import CreateFormItem from './CreateFormItem';
 import styles from './styles/CreateForm.module.scss';
 
@@ -79,6 +80,7 @@ const CreateForm: React.FC<CreateFormProps> = ({ onClose }) => {
               : FormEnums.QuestionType.MULTISELECT,
           select: item.options.map((item) => item.value),
         })),
+        created_by: getMemberId(),
       },
     };
     const res = createForm(payload).unwrap();

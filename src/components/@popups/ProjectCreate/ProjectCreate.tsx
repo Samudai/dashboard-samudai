@@ -195,8 +195,8 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
 
     addProjectApi({
       project: {
-        start_date: startDate?.toISOString(), //TODO: timestamp without timeZone
-        end_date: deadline?.toISOString(), //TODO: timestamp without timeZone
+        start_date: !!startDate ? startDate?.toISOString() : new Date().toISOString(),
+        end_date: deadline?.toISOString(),
         title,
         budget_amount: Number(bounty),
         budget_currency: token.id,

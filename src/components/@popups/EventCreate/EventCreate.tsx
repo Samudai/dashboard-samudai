@@ -97,7 +97,9 @@ const EventCreate: React.FC<PopupShowProps> = ({
     );
 
     console.log(dayjs().diff(timeFrom) + dayjs(date).valueOf());
-    const emailsArr = emails.split(',');
+    const emails1 = emails.split(',');
+    const emailsArr = emails1.filter((email) => !!email);
+    alert(JSON.stringify(emailsArr));
     const emailsValid =
       (emailsArr.length > 0 && emailsArr.every((email) => validateEmail(email))) ||
       emails === '';
@@ -122,7 +124,7 @@ const EventCreate: React.FC<PopupShowProps> = ({
     }
     try {
       const val = await gcalCreateEvent(
-        contributor ? getMemberId() : daoid,
+        !!contributor ? getMemberId() : daoid,
         emailsArr,
         isOpen,
         title,
@@ -161,7 +163,7 @@ const EventCreate: React.FC<PopupShowProps> = ({
       setGoogleData?.([res.popup, ...googleData]);
       onClose?.();
     } catch (err: any) {
-      toast('Failure', 5000, 'Create event failed', 'err?.data?.message')();
+      toast('Failure', 5000, 'Create event failed', err?.data?.message)();
     }
   };
 

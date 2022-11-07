@@ -113,10 +113,17 @@ const Proposals: React.FC = () => {
               );
             })}
           </ul>
-        ) : access && data.length === 0 ? (
-          <button className={styles.reviewsPreviewBtn} disabled>
+        ) : !access && data.length === 0 ? (
+          <div
+            style={{
+              marginTop: '20px',
+              color: '#fdc087',
+              padding: '90px 0',
+              textAlign: 'center',
+            }}
+          >
             <span>No Proposals to fetch</span>
-          </button>
+          </div>
         ) : access ? (
           <button className={styles.reviewsPreviewBtn} onClick={connectSnapshot.open}>
             <span>Connect Snapshot</span>
@@ -124,12 +131,14 @@ const Proposals: React.FC = () => {
         ) : (
           <button
             className={styles.reviewsPreviewBtn}
-            onClick={toast(
-              'Attention',
-              5000,
-              'Access Error',
-              `You don't have access to edit this page. Please contact the Admin to edit or give you access`
-            )}
+            onClick={() =>
+              toast(
+                'Attention',
+                5000,
+                'Access Error',
+                `You don't have access to edit this page. Please contact the Admin to edit or give you access`
+              )()
+            }
           >
             <span>Contact Admin to connect Snapshot</span>
           </button>
