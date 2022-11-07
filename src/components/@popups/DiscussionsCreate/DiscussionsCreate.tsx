@@ -112,14 +112,14 @@ const DiscussionsCreate: React.FC<DiscussionsCreateProps> = ({
       })
         .unwrap()
         .then((res) => {
-          console.log(res);
           mixpanel.track('create_discussion', {
-            discussion_id: res.data.id,
+            discussion_id: res.data.discussion_id,
             dao_id: activeDao,
             topic: topic,
             created_by: member_id,
             category: associated,
             closedStatus: false,
+            origin: "discussion",
             timestamp: new Date().toUTCString(),
           });
           fetchDiscussions();

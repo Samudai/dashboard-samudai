@@ -28,6 +28,8 @@ import Magnifier from 'ui/SVG/Magnifier';
 import { toast } from 'utils/toast';
 import { IDiscussion } from 'utils/types/Discussions';
 import { getMemberId } from 'utils/utils';
+import mixpanel from 'utils/mixpanel/mixpanelInit';
+
 import styles from '../styles/DiscussionsChat.module.scss';
 
 interface DiscussionsChatProps {}
@@ -72,6 +74,11 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
       const res = await addParticipant({
         participant: { discussion_id: id!, member_id: getMemberId() },
       }).unwrap();
+       mixpanel.track('discussion_opt_in', {
+            discussion_id: id!,
+            member_id: getMemberId(),
+            timestamp: new Date().toUTCString(),
+          });
     } catch (err: any) {
       setShowControl(false);
       toast('Failure', 5000, 'Cannot Opt-In', err?.data?.message)();

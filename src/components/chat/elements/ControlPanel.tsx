@@ -12,6 +12,7 @@ import { downloadFile, uploadFile } from 'utils/fileupload/fileupload';
 import { toast } from 'utils/toast';
 import { FileUploadType } from 'utils/types/FileUpload';
 import styles from '../styles/ControlPanel.module.scss';
+import mixpanel from 'utils/mixpanel/mixpanelInit';
 
 interface ControlPanelProps {
   className?: string;
@@ -50,6 +51,12 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
     };
     try {
       const res = await createMessage(payload).unwrap();
+      mixpanel.track('create_discussion_message', {
+              discussion_id: id!,
+              created_by: member_id,
+              type_of_message: payload.message.type,
+              timestamp: new Date().toUTCString(),
+        });
       fetch && (await fetch());
       fetch && fetch();
 

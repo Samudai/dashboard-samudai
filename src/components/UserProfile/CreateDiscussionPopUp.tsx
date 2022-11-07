@@ -8,6 +8,7 @@ import Button from 'ui/@buttons/Button/Button';
 import { cutText } from 'utils/format';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
+import mixpanel from 'utils/mixpanel/mixpanelInit';
 import './styles/ClaimSubdomain.scss';
 
 interface IProps {
@@ -34,6 +35,18 @@ const CreateDiscussion: React.FC<IProps> = ({ onClose, data }) => {
         },
         participants: [],
       }).unwrap();
+      console.log(data)
+       mixpanel.track('create_discussion', {
+            discussion_id: res.data.discussion_id,
+            dao_id: daoid,
+            topic: data?.title,
+            created_by: getMemberId(),
+            category: 'proposal',
+            id: data?.id,
+            origin: 'dashboard',
+            closedStatus: false,
+            timestamp: new Date().toUTCString(),
+          });
       res?.data && navigate(`/${daoid}/discussions/${res?.data?.discussion_id}`);
     } catch (err) {
       toast('Failure', 5000, 'Creating discussion failed', '')();
