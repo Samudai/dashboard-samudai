@@ -2,18 +2,17 @@ import React, { useEffect, useRef, useState } from 'react';
 import Input from '../Input/Input1';
 import {
   TimeRangeProps,
-  TimeRangeType,
   generateTimeRange,
-  parseInputTime,
 } from './generate-time';
 import ClockIcon from 'ui/SVG/ClockIcon';
 import styles from './time-picker.module.scss';
+import { Dayjs } from 'dayjs';
 
 interface TimePickerProps extends TimeRangeProps {
-  time: TimeRangeType;
+  time: Dayjs;
   title?: string;
   placeholder?: string;
-  onTimeChange?: (time: TimeRangeType) => void;
+  onTimeChange?: (time: Dayjs) => void;
 }
 
 type IntervalType = 'AM' | 'PM';
@@ -28,18 +27,32 @@ const TimePicker: React.FC<TimePickerProps> = ({
   title,
 }) => {
   const rootRef = useRef<HTMLDivElement>(null);
-  const [intervalValue, setIntervalValue] = useState<IntervalType>('AM');
-  const [timeValue, setTimeValue] = useState<TimeRangeType>(parseInputTime(time));
   const [activeTimePicker, setActiveTimePicker] = useState(false);
+  const [intervalVal, setIntervalVal] = useState<'AM' | 'PM'>('AM');
 
-  console.log('PARSE TIME', time);
+  const handleTime = (t: Dayjs) => {
+    let hour = t.get('h');
 
-  useEffect(() => {
-    if (timeValue && intervalValue && onTimeChange) {
-      console.log('sdsd', timeValue + ' ' + intervalValue);
-      onTimeChange(timeValue + ' ' + intervalValue);
+    if(intervalVal === 'AM' && hour > 12) {
+      return t.set('h', hour % 12);
     }
-  }, [intervalValue, timeValue]);
+    if(intervalVal === 'PM' && hour < 12) {
+      return t.set('h', hour + 12);
+    }
+
+    return t;
+  };
+
+  const handleChange = (t: Dayjs) => {
+    let hour = t.get('h');
+    if(hour > 12 && intervalVal === 'AM') {
+      setIntervalVal('PM')
+    }
+    if(hour < 12 && intervalVal === 'PM') {
+      setIntervalVal('AM');
+    }
+    onTimeChange?.(t);
+  }
 
   const handleClickOutside = (e: MouseEvent) => {
     if (rootRef.current && !e.composedPath().includes(rootRef.current)) {
@@ -56,7 +69,7 @@ const TimePicker: React.FC<TimePickerProps> = ({
     <div className={styles.root} ref={rootRef}>
       <Input
         title={title}
-        value={time !== null && time !== undefined ? time : undefined}
+        value={time.format('HH:mm A')}
         placeholder={placeholder}
         className={styles.input}
         disabled
@@ -69,20 +82,19 @@ const TimePicker: React.FC<TimePickerProps> = ({
             <ClockIcon />
           </button>
         }
-        style={{ color: 'white' }}
       />
       {activeTimePicker && (
         <div className={styles.timePicker}>
           <div className={styles.timePickerRow}>
             <ul className={styles.timePickerList}>
-              {generateTimeRange({ from, to, step }).map((t) => (
+              {generateTimeRange({ from, to, step }).map((t, id) => (
                 <li
                   className={styles.timePickerItem}
-                  key={t}
-                  data-active={t === timeValue}
-                  onClick={() => setTimeValue(t)}
+                  key={id}
+                  onClick={handleChange?.bind(null, t)}
+                  data-active={t.isSame(time, 'h') && t.isSame(time, 'm')}
                 >
-                  {t}
+                  {handleTime(t).format('hh:mm')}
                 </li>
               ))}
             </ul>
@@ -91,8 +103,8 @@ const TimePicker: React.FC<TimePickerProps> = ({
                 <li
                   className={styles.timePickerIntervalItem}
                   key={i}
-                  data-active={i === intervalValue}
-                  onClick={() => setIntervalValue(i)}
+                  onClick={setIntervalVal.bind(null, i)}
+                  data-active={i === intervalVal}
                 >
                   {i}
                 </li>
