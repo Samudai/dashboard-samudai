@@ -95,6 +95,12 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
           }).unwrap();
           setContent('Connected');
           localStorage.setItem('daoId', res.data?.dao?.dao_id);
+           mixpanel.track('connect_discord_bot', {
+                step: 'connect_apps',
+                dao_id: res.data?.dao?.dao_id ,
+                type_of_member: localStorage.account_type,
+                timestamp: new Date().toUTCString(),
+              });
           setBotsConnected(true);
           // onNextModal?.();
         } else {
