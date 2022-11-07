@@ -242,7 +242,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({
 
             sessionStorage.removeItem('new');
             sessionStorage.removeItem('apps');
-            navigate(`/${getMemberId()}/profile`);
+            navigate(`/${member_id}/profile`);
           })
           .catch((err) => {
             setLoading(false);
