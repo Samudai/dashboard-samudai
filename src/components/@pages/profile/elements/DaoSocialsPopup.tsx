@@ -25,7 +25,7 @@ interface FormDataLinksType {
 
 type OrderType = {
   name: string;
-  icon: JSX.Element;
+  icon: JSX.Element | string;
   id: number;
   value: string;
   placeholder: string;
@@ -37,7 +37,7 @@ const order: OrderType[] = [
     id: 5,
     value: '',
     name: 'discord',
-    icon: <Socials.DiscordDAOSocials />,
+    icon: '/img/socials/discord.svg',
     placeholder: 'https://discord.gg/',
     username: 'invite',
   },
@@ -158,7 +158,13 @@ const DaoSocialsPopup: React.FC<PorfolioLinksProps> = ({
       <ul className={styles.list}>
         {socials?.map((item: any) => (
           <li className={styles.listItem} key={item.name}>
-            <div className={styles.icon}>{item?.icon || ''}</div>
+            {typeof item.icon === 'string' ? (
+              <div className={styles.icon1}>
+                <img src={item.icon} alt="icon" />
+              </div>
+            ) : (
+              <div className={styles.icon}>{item.icon}</div>
+            )}
             <Input
               value={item.value}
               onChange={(e) => handleChange(e, item.id)}
