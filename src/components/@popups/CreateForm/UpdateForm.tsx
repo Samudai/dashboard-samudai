@@ -27,6 +27,7 @@ interface CreateFormProps {
   account?: string;
   daoid?: string;
   editFormClick?: () => Promise<void>;
+  type?: FormEnums.FormType;
 }
 
 const MAX_QUESTIONS_LENGTH = 10;
@@ -39,6 +40,7 @@ const UpdateForm: React.FC<CreateFormProps> = ({
   account,
   daoid,
   editFormClick,
+  type,
 }) => {
   const navigate = useNavigate();
   const [data, setData] = useState<GetFormDataItemType[]>([
@@ -97,7 +99,7 @@ const UpdateForm: React.FC<CreateFormProps> = ({
       form: {
         dao_id: activeDAO,
         form_id: form_id,
-        type: FormEnums.FormType.DEAL,
+        type: type || FormEnums.FormType.DEAL,
         questions: data.map((item) => ({
           question: item.question,
           type:

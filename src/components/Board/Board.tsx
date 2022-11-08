@@ -666,7 +666,11 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask, onUpdate })
             status={KanbanHelper.getListItems(project)}
           />
         ) : (
-          <ViewForm onClose={taskDetails.close} form_id={detailsId!} />
+          <ViewForm
+            onClose={taskDetails.close}
+            form_id={detailsId!}
+            response_id={detailsId!}
+          />
         )}
       </PopupBox>
       <PopupBox
