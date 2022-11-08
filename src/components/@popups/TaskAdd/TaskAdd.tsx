@@ -17,6 +17,7 @@ import { Gnosis, GnosisFetch, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
 import dayjs, { Dayjs } from 'dayjs';
 import { ethers } from 'ethers';
+import colors from 'root/constants/colors';
 import { selectStyles } from 'root/constants/selectStyles1';
 import { selectActiveDao, selectProvider } from 'store/features/common/slice';
 import {
@@ -118,7 +119,10 @@ const TaskAdd: React.FC<TaskAddProps> = ({
   const [getPrs] = useGetPRsMutation();
   const [currency, setCurrency] = useState<IPaymentCurrency>({} as IPaymentCurrency);
   const [prs, setPrs] = useState<string[]>([]);
-  const [selectedPr, setSelectedPr] = useState<string[]>([]);
+  const [selectedPr, setSelectedPr] = useState<{
+    label: string;
+    value: string;
+  }>({} as { label: string; value: string });
   const [currencyList, setCurrencyList] = useState<IPaymentCurrency[]>(
     [] as IPaymentCurrency[]
   );
@@ -138,7 +142,6 @@ const TaskAdd: React.FC<TaskAddProps> = ({
   >([]);
   console.log(selectedColumn);
   const [col, setCol] = useState(selectedColumn || columns[0]);
-
   const handleAddUser = (user: IMember) => {
     console.log(user);
     setContributors([...contributors, user]);
@@ -176,7 +179,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
         console.log(repos);
         const res = await getPrs({
           dao_id: daoid!,
-          github_repos: repos,
+          github_repos: !!repos ? repos : [],
         }).unwrap();
         setPrs(res?.data?.pull_requests || []);
       } catch (err) {
@@ -328,7 +331,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
         position: 65536,
         payout: payout,
         assignee_member: contributors?.map((val) => val.member_id),
-        github_issue: selectedPr[0],
+        github_issue: selectedPr.label,
       },
     };
     console.log(payload);
@@ -452,32 +455,35 @@ const TaskAdd: React.FC<TaskAddProps> = ({
         onChange={(column) => onClickCol(column)}
         formatOptionLabel={({ name }) => <p className={styles.selectValue}>{name}</p>}
       />
-      {/* <ReactSelect
-        value={githubMock[0]}
-        classNamePrefix="rs"
-        isSearchable={false}
-        options={githubMock}
-        styles={{
-          ...selectStyles,
-          valueContainer: (base, state) => ({
-            ...base,
-            ...selectStyles.valueContainer?.(base, state),
-            marginRight: 'auto',
-            paddingLeft: 8,
-          }),
-        }}
-        className={styles.githubSelect}
-        formatOptionLabel={({ value, label }) => (
-          <p className={styles.selectValue}>{label}</p>
-        )}
-        components={{
-          Control: ({ children, ...props }) => (
-            <components.Control {...props}>
-              <Socials.Github2 className={styles.githubSelectIcon} /> {children}
-            </components.Control>
-          ),
-        }}
-      /> */}
+      {!!prs && prs?.length > 0 && (
+        <ReactSelect
+          value={selectedPr}
+          classNamePrefix="rs"
+          isSearchable={false}
+          options={(prs || [])?.map((pr) => ({ value: pr, label: pr }))}
+          onChange={(pr) => setSelectedPr(pr as { value: string; label: string })}
+          styles={{
+            ...selectStyles,
+            valueContainer: (base, state) => ({
+              ...base,
+              ...selectStyles.valueContainer?.(base, state),
+              marginRight: 'auto',
+              paddingLeft: 8,
+            }),
+          }}
+          className={styles.githubSelect}
+          formatOptionLabel={({ value, label }) => (
+            <p className={styles.selectValue}>{label}</p>
+          )}
+          components={{
+            Control: ({ children, ...props }) => (
+              <components.Control {...props}>
+                <Socials.Github2 className={styles.githubSelectIcon} /> {children}
+              </components.Control>
+            ),
+          }}
+        />
+      )}
       {/* {contributors?.map((val) => {
         return (
           <div>

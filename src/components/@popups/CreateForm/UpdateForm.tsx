@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import Popup from '../components/Popup/Popup';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
 import { AnswerType, GetFormDataItemType, getFormDataItem } from './utils/createFormData';
-import { FormEnums } from '@samudai_xyz/gateway-consumer-types';
+import { FormEnums, NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 import { selectActiveDao } from 'store/features/common/slice';
 import {
   useCreateResponseMutation,
@@ -12,6 +12,7 @@ import {
 import { useTypedSelector } from 'hooks/useStore';
 import Button from 'ui/@buttons/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';
+import sendNotification from 'utils/notification/sendNotification';
 import { toast } from 'utils/toast';
 import CreateFormItem from './CreateFormItem';
 import UpdateFormItem from './UpdateFormItem';
@@ -170,6 +171,18 @@ const UpdateForm: React.FC<CreateFormProps> = ({
 
     try {
       const res = await createResponse({ response: payload, daoId: daoid! }).unwrap();
+      sendNotification({
+        to: [daoid!],
+        for: NotificationsEnums.NotificationFor.ADMIN,
+        from: account!,
+        origin: 'deal-pipeline',
+        by: NotificationsEnums.NotificationCreatedby.MEMBER,
+        metadata: {
+          id: form_id!,
+          // id: paymentMock.payment_id,
+        },
+        type: NotificationsEnums.SocketEventsToService.DEAL_FORM_RESPONSE,
+      });
       navigate('/dashboard/1');
       console.log(res);
     } catch (err: any) {
