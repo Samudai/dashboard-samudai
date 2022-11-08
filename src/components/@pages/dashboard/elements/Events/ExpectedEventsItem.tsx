@@ -27,7 +27,7 @@ const ExpectedEventsItem: React.FC<any> = ({
             <CalendarIcon />
             <p className="expected-events-item__date">
               {!!scheduled_start_timestamp &&
-                dayjs(scheduled_start_timestamp).format('MMM YYYY')}
+                dayjs(scheduled_start_timestamp).format('DD MMM YYYY')}
             </p>
           </div>
           <div className="expected-events-item__dates-item">

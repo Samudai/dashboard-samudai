@@ -142,7 +142,7 @@ const router: IRoute[] = [
         ),
       },
       {
-        path: 'reviews',
+        path: 'general',
         component: React.lazy(
           () => import('components/@pages/notification/subpages/Reviews')
         ),

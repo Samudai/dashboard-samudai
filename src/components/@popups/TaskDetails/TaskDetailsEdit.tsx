@@ -71,7 +71,7 @@ const TaskDetailsEdit: React.FC<TaskDetailsProps> = ({
   const { daoid } = useParams();
   const [title, setTitle] = useInput<HTMLInputElement>(task?.title || '');
   const [profile, setProfile] = useState<IMember | null>(null);
-  const [deadlineDate, setDeadlineDate] = useState();
+  const [deadlineDate, setDeadlineDate] = useState(task?.deadline || null);
   const [showComments, setShowComments] = useState(false);
   const handleSave = async () => {
     try {

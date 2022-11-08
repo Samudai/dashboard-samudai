@@ -9,12 +9,20 @@ import { toast } from 'utils/toast';
 import TaskCommentItem from './TaskCommentItem';
 import styles from '../styles/TaskComments.module.scss';
 
+export interface IMember {
+  member_id: string;
+  username: string;
+  profile_picture?: string;
+  name?: string;
+}
+
 export type Comment = {
   id: string;
   link_id: string;
   body: string;
   author: string;
   type: CommentType;
+  author_member?: IMember;
 
   tagged_members?: string[];
 
@@ -31,12 +39,14 @@ interface TaskCommentsProps {
   showComments: boolean;
   comments?: Comment[];
   taskId: string;
+  getTaskDeatils: () => Promise<void>;
 }
 
 const TaskComments: React.FC<TaskCommentsProps> = ({
   showComments,
   comments,
   taskId,
+  getTaskDeatils,
 }) => {
   const [text, setText, trimText, emptyText] = useInput<HTMLTextAreaElement>('');
   const [addComment] = useAddCommentsMutation();
@@ -57,6 +67,10 @@ const TaskComments: React.FC<TaskCommentsProps> = ({
       .unwrap()
       .then((res) => {
         emptyText();
+        setTimeout(() => {
+          getTaskDeatils();
+          getTaskDeatils();
+        }, 1000);
         console.log(res);
       });
   };
@@ -70,14 +84,14 @@ const TaskComments: React.FC<TaskCommentsProps> = ({
           onChange={setText}
         />
         <div className={styles.controls}>
-          <button className={styles.emojiBtn}>
+          {/* <button className={styles.emojiBtn}>
             <img src="/img/icons/chat-emoji.svg" alt="emoji" />
           </button>
           <FileInput>
             <button className={styles.fileBtn}>
               <AttachmentIcon />
             </button>
-          </FileInput>
+          </FileInput> */}
           <button className={styles.sendBtn} onClick={handleAddComment}>
             <SendIcon />
             <span>Send</span>

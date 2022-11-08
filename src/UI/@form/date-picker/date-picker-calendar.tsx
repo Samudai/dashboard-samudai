@@ -32,7 +32,6 @@ const DatePickerCalendar: React.FC<DatePickerCalendarProps> = ({
   const handleNextMonth = () => {
     setMonth(month.add(1, 'M'));
   };
-
   return (
     <div className={styles.calendar} data-role="calendar">
       <header className={styles.calendarHead}>
@@ -57,6 +56,9 @@ const DatePickerCalendar: React.FC<DatePickerCalendarProps> = ({
                 data-role="cell"
                 className={styles.calendarCell}
                 data-active={cell.detail.current_date}
+                style={{
+                  background: cell.detail.is_today ? '#fdc087' : '',
+                }}
                 key={cellId}
                 onClick={onChange.bind(null, cell.date)}
               >

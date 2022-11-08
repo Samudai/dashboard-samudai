@@ -39,7 +39,7 @@ const TaskInfo: React.FC<TaskInfoProps> = ({
       <li className={styles.infoRow}>
         <div className={styles.infoCol}>
           <ClockIcon className={styles.infoIcon} />
-          <p className={styles.infoName}>Timeline</p>
+          <p className={styles.infoName}>Deadline</p>
         </div>
         <div className={styles.infoCol}>
           <p className={styles.infoValue} data-role="date-picker">
@@ -47,7 +47,7 @@ const TaskInfo: React.FC<TaskInfoProps> = ({
               dayjs(deadline).format('MMM DD, YYYY')
             ) : (
               <DatePicker
-                value={date}
+                value={dayjs(deadline)}
                 onChange={(val) => {
                   setDate(val);
                   setDeadlineDate?.(val);

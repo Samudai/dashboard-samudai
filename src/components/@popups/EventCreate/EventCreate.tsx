@@ -188,7 +188,7 @@ const EventCreate: React.FC<PopupShowProps> = ({
             <Input
               className={styles.input}
               value={title}
-              placeholder="Event Title"
+              placeholder="Enter Title"
               onChange={setTitle}
             />
           </div>
@@ -199,7 +199,7 @@ const EventCreate: React.FC<PopupShowProps> = ({
               className={styles.textarea}
               value={description}
               onChange={setDescription}
-              placeholder="Event Description"
+              placeholder="Enter Event Description"
               cancelAutoHeight
             />
           </div>
@@ -237,7 +237,7 @@ const EventCreate: React.FC<PopupShowProps> = ({
             <Input
               className={styles.input}
               value={location}
-              placeholder="Location..."
+              placeholder="Enter Location..."
               onChange={setLocation}
             />
           </div>
