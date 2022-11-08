@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import { selectAccess, selectActiveDao } from 'store/features/common/slice';
 import {
@@ -28,6 +28,13 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
   const [load, setLoad] = useState(false);
   const [formData, setFormData] = useState<{ name: string; department_id: string }[]>([]);
   const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
+
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (!access) {
+      navigate(`/${activeDao}/settings/contributor`);
+    }
+  }, [activeDao]);
 
   const fun = async () => {
     try {

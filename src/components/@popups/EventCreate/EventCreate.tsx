@@ -99,7 +99,6 @@ const EventCreate: React.FC<PopupShowProps> = ({
     console.log(dayjs().diff(timeFrom) + dayjs(date).valueOf());
     const emails1 = emails.split(',');
     const emailsArr = emails1.filter((email) => !!email);
-    alert(JSON.stringify(emailsArr));
     const emailsValid =
       (emailsArr.length > 0 && emailsArr.every((email) => validateEmail(email))) ||
       emails === '';
@@ -150,11 +149,8 @@ const EventCreate: React.FC<PopupShowProps> = ({
               : val.location || val.hangoutLink || '#',
           location: {
             entity_metadata: {
-              location:
-                val.conferenceData?.conferenceSolution?.name === 'Zoom Meeting'
-                  ? val.conferenceData?.entryPoints[0].uri
-                  : val.location || '',
-              platform: val.conferenceData ? 'zoom' : 'google',
+              location: location,
+              platform: 'google',
             },
           },
         },
@@ -192,7 +188,7 @@ const EventCreate: React.FC<PopupShowProps> = ({
             <Input
               className={styles.input}
               value={title}
-              placeholder="Event Title"
+              placeholder="Enter Title"
               onChange={setTitle}
             />
           </div>
@@ -203,7 +199,7 @@ const EventCreate: React.FC<PopupShowProps> = ({
               className={styles.textarea}
               value={description}
               onChange={setDescription}
-              placeholder="Event Description"
+              placeholder="Enter Event Description"
               cancelAutoHeight
             />
           </div>
@@ -241,7 +237,7 @@ const EventCreate: React.FC<PopupShowProps> = ({
             <Input
               className={styles.input}
               value={location}
-              placeholder="Location..."
+              placeholder="Enter Location..."
               onChange={setLocation}
             />
           </div>
@@ -260,7 +256,7 @@ const EventCreate: React.FC<PopupShowProps> = ({
               className={styles.formField}
               style={{ display: 'flex', gap: '2rem', marginTop: '20px' }}
             >
-              <PopupSubtitle text="Link" className={styles.formTitle} />
+              <PopupSubtitle text="Create Meet Link" className={styles.formTitle} />
               <div className={styles.checkbox} onClick={() => setOpen(!isOpen)}>
                 <Checkbox
                   value={isOpen}

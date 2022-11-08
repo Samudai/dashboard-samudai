@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Select from 'react-select';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import {
@@ -8,6 +8,7 @@ import {
   genFormDataOption,
   getFormDataDefault,
 } from './utils/createFormData';
+import { FormEnums } from '@samudai_xyz/gateway-consumer-types';
 import { selectStyles } from 'root/constants/selectStyles';
 import { options } from 'components/@pages/team/extensions/teamChart';
 import CloseButton from 'ui/@buttons/Close/Close';
@@ -19,6 +20,11 @@ import TextInput from 'ui/@form/TextInput/TextInput';
 import { File } from 'ui/Attachment';
 import AttachmentIcon from 'ui/SVG/AttachmentIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
+import UploadIcon from 'ui/SVG/UploadIcon';
+import { uploadFile } from 'utils/fileupload/fileupload';
+import { cutText } from 'utils/format';
+import { toast } from 'utils/toast';
+import { FileUploadType, StorageType } from 'utils/types/FileUpload';
 import styles from './styles/CreateFormItem.module.scss';
 
 interface CreateFormItemProps {
@@ -28,6 +34,7 @@ interface CreateFormItemProps {
   onDataRemove: () => void;
   onDataChange: (data: GetFormDataItemType) => void;
   isResponse?: boolean;
+  type: FormEnums.FormType;
 }
 
 const UpdateFormItem: React.FC<CreateFormItemProps> = ({
@@ -37,8 +44,48 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
   onDataChange,
   onDataRemove,
   isResponse,
+  type,
 }) => {
   const [answerType, setAnswerType] = useState(data.type || AnswerType.TEXT);
+  const [fileName, setFileName] = useState<string>('');
+  const [load, setLoad] = useState<boolean>(false);
+
+  useEffect(() => {
+    console.log(data.type);
+    setAnswerType(data.type || AnswerType.TEXT);
+  }, [data]);
+
+  const validExtensions = ['pdf', 'doc', 'csv', 'xlsx', 'docx', 'jpg', 'jpeg', 'png'];
+  const handleFileLoad = async (file: File | null) => {
+    try {
+      const ext = file?.name.split('.').pop();
+      if (ext && !validExtensions.includes(ext)) {
+        toast(
+          'Attention',
+          5000,
+          'File format not supported',
+          'Upload a different file'
+        )();
+        return;
+      }
+      setLoad(true);
+      if (!file) return toast('Failure', 5000, 'Upload a file', '')();
+      if (file?.size > 1e7) return toast('Failure', 5000, 'Upload a smaller file', '')();
+      toast('Attention', 3000, 'Uploading File', '')();
+      const res = await uploadFile(
+        file,
+        FileUploadType.RESPONSE,
+        type !== FormEnums.FormType.SUPPORT ? StorageType.IPFS : StorageType.SPACES,
+        data?.id.toString()
+      );
+      onDataChange({ ...data, attachment: res });
+      setFileName(file?.name);
+      setLoad(false);
+      toast('Success', 5000, 'File uploaded', '')();
+    } catch (err: any) {
+      toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+    }
+  };
 
   const handleQuestion = (e: React.ChangeEvent<HTMLInputElement>) => {
     onDataChange({ ...data, question: e.target.value });
@@ -95,17 +142,17 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
         {!isResponse && (
           <h3 className={styles.headTitle}>
             <span>Question</span>
-            {!isFirst && (
+            {!isFirst && !isResponse && (
               <CloseButton className={styles.headRemoveBtn} onClick={onDataRemove} />
             )}
           </h3>
         )}
-        {isFirst && !isResponse && (
+        {/* {isFirst && !isResponse && (
           <button className={styles.headAddItem} onClick={onItemAdd}>
             <PlusIcon />
             <span>Add Question</span>
           </button>
-        )}
+        )} */}
       </div>
       <Input
         value={data.question}
@@ -187,14 +234,38 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
           )}
         </ul>
       )}
-      {/* {answerType === AnswerType.ATTACHMENT && (
-        <FileInput className={styles.attachment}>
+      {answerType === AnswerType.ATTACHMENT && isResponse && (
+        <FileInput className={styles.attachment} onChange={handleFileLoad}>
           <p className={styles.attachmentBtn}>
             <AttachmentIcon />
-            <span>Download</span>
+            <span style={{ display: 'block' }}>Upload</span>
+            {!!fileName && (
+              <>
+                <span className={styles.attachmentName} style={{ color: 'white' }}>
+                  {cutText(fileName, 20)}
+                </span>
+                <div
+                  onClick={(e: any) => {
+                    e.stopPropagation();
+                    onDataChange({ ...data, attachment: '' });
+                    setFileName('');
+                  }}
+                >
+                  <CloseButton className={styles.headRemoveBtn} />
+                </div>
+              </>
+            )}
           </p>
         </FileInput>
-      )} */}
+      )}
+      {answerType === AnswerType.ATTACHMENT && !isResponse && (
+        <div className={styles.attachment}>
+          <p className={styles.attachmentBtn}>
+            <AttachmentIcon />
+            <span>Upload</span>
+          </p>
+        </div>
+      )}
     </li>
   );
 };

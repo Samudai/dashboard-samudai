@@ -1,5 +1,12 @@
 import styles from '../styles/TaskCommentItem.module.scss';
 
+export interface IMember {
+  member_id: string;
+  username: string;
+  profile_picture?: string;
+  name?: string;
+}
+
 interface TaskCommentItemProps {
   comment: Comment;
 }
@@ -10,7 +17,7 @@ export type Comment = {
   body: string;
   author: string;
   type: CommentType;
-
+  author_member?: IMember;
   tagged_members?: string[];
 
   created_at?: string;
@@ -23,15 +30,20 @@ export enum CommentType {
 }
 
 const TaskCommentItem: React.FC<TaskCommentItemProps> = ({ comment }) => {
+  console.log('comment', comment);
   return (
     <div className={styles.root}>
       <div className={styles.left}>
         <div className={styles.img}>
-          <img src="/img/icons/user-1.png" alt="user" className="img-cover" />
+          <img
+            src={comment?.author_member?.profile_picture || '/img/icons/user-1.png'}
+            alt="user"
+            className="img-cover"
+          />
         </div>
       </div>
       <div className={styles.right}>
-        <h4 className={styles.name}>{comment.author}</h4>
+        <h4 className={styles.name}>{comment?.author_member?.name}</h4>
         <p className={styles.message}>{comment.body}</p>
       </div>
     </div>

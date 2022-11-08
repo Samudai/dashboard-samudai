@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import Popup from '../components/Popup/Popup';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
 import { AnswerType, GetFormDataItemType, getFormDataItem } from './utils/createFormData';
-import { FormEnums } from '@samudai_xyz/gateway-consumer-types';
+import { FormEnums, NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 import { selectActiveDao } from 'store/features/common/slice';
 import {
   useCreateResponseMutation,
@@ -11,7 +11,10 @@ import {
 } from 'store/services/Dashboard/dashboard';
 import { useTypedSelector } from 'hooks/useStore';
 import Button from 'ui/@buttons/Button/Button';
+import PlusIcon from 'ui/SVG/PlusIcon';
+import sendNotification from 'utils/notification/sendNotification';
 import { toast } from 'utils/toast';
+import { getMemberId } from 'utils/utils';
 import CreateFormItem from './CreateFormItem';
 import UpdateFormItem from './UpdateFormItem';
 import styles from './styles/CreateForm.module.scss';
@@ -24,6 +27,7 @@ interface CreateFormProps {
   account?: string;
   daoid?: string;
   editFormClick?: () => Promise<void>;
+  type?: FormEnums.FormType;
 }
 
 const MAX_QUESTIONS_LENGTH = 10;
@@ -36,6 +40,7 @@ const UpdateForm: React.FC<CreateFormProps> = ({
   account,
   daoid,
   editFormClick,
+  type,
 }) => {
   const navigate = useNavigate();
   const [data, setData] = useState<GetFormDataItemType[]>([
@@ -81,7 +86,8 @@ const UpdateForm: React.FC<CreateFormProps> = ({
       return;
     }
     const optionsValid = data.every((item) => {
-      if (item.type !== 'Text') return item.options.length > 0;
+      if (item.type !== 'Text' && item.type !== AnswerType.ATTACHMENT)
+        return item.options.length > 0;
       return true;
     });
 
@@ -93,7 +99,7 @@ const UpdateForm: React.FC<CreateFormProps> = ({
       form: {
         dao_id: activeDAO,
         form_id: form_id,
-        type: FormEnums.FormType.DEAL,
+        type: type || FormEnums.FormType.DEAL,
         questions: data.map((item) => ({
           question: item.question,
           type:
@@ -101,9 +107,12 @@ const UpdateForm: React.FC<CreateFormProps> = ({
               ? FormEnums.QuestionType.TEXT
               : item.type === AnswerType.SINGLE_SELECT
               ? FormEnums.QuestionType.SELECT
-              : FormEnums.QuestionType.MULTISELECT,
+              : item.type === AnswerType.MULTI_SELECT
+              ? FormEnums.QuestionType.MULTISELECT
+              : FormEnums.QuestionType.ATTACHMENT,
           select: item.options.map((item) => item.value),
         })),
+        updated_by: getMemberId(),
       },
     };
     const res = await updateForm(payload).unwrap();
@@ -130,7 +139,9 @@ const UpdateForm: React.FC<CreateFormProps> = ({
       return;
     }
 
-    const filteredData = data.filter((item) => item.type !== AnswerType.TEXT);
+    const filteredData = data.filter(
+      (item) => item.type !== AnswerType.TEXT && item.type !== AnswerType.ATTACHMENT
+    );
     const optionsValid = filteredData.every((item) => {
       return item.options.some((option) => option.selected === true);
     });
@@ -141,7 +152,7 @@ const UpdateForm: React.FC<CreateFormProps> = ({
 
     const payload = {
       response_id: '',
-      wallet: account!,
+      wallet: type !== FormEnums.FormType.SUPPORT ? account! : getMemberId(),
       form_id: form_id,
       responses: data.map((item) => ({
         question: item.question,
@@ -150,7 +161,9 @@ const UpdateForm: React.FC<CreateFormProps> = ({
             ? FormEnums.QuestionType.TEXT
             : item.type === AnswerType.SINGLE_SELECT
             ? FormEnums.QuestionType.SELECT
-            : FormEnums.QuestionType.MULTISELECT,
+            : item.type === AnswerType.MULTI_SELECT
+            ? FormEnums.QuestionType.MULTISELECT
+            : FormEnums.QuestionType.ATTACHMENT,
         select: (item.options || [])?.map((item) => item.value),
         answer:
           item.type === AnswerType.TEXT
@@ -158,12 +171,28 @@ const UpdateForm: React.FC<CreateFormProps> = ({
             : (item.options || [])
                 ?.filter((item) => item.selected)
                 .map((item) => item.value),
-        attachment: '',
+        attachment: !!item.attachment ? item.attachment : '',
       })),
+      metadata: {
+        user_agent: window.navigator.userAgent,
+        member_id: getMemberId() || '',
+      },
     };
 
     try {
       const res = await createResponse({ response: payload, daoId: daoid! }).unwrap();
+      sendNotification({
+        to: [daoid!],
+        for: NotificationsEnums.NotificationFor.ADMIN,
+        from: account!,
+        origin: 'deal-pipeline',
+        by: NotificationsEnums.NotificationCreatedby.MEMBER,
+        metadata: {
+          id: res?.data?.project_id,
+          // id: paymentMock.payment_id,
+        },
+        type: NotificationsEnums.SocketEventsToService.DEAL_FORM_RESPONSE,
+      });
       navigate('/dashboard/1');
       console.log(res);
     } catch (err: any) {
@@ -189,9 +218,24 @@ const UpdateForm: React.FC<CreateFormProps> = ({
             isFirst={index === 0}
             key={index}
             isResponse={isResponse}
+            type={type!}
           />
         ))}
+        {!isResponse && (
+          <button
+            className={styles.headAddItem}
+            onClick={() => {
+              handleAddItem(AnswerType.TEXT);
+            }}
+            style={{ marginTop: '20px' }}
+          >
+            <span style={{ color: '#b2ffc3', font: '600 17px/1 "Lato", sans-serif' }}>
+              Add Question
+            </span>
+          </button>
+        )}
       </ul>
+
       <footer className={styles.controls}>
         {/* <Button color="green" className={styles.controlsBtn}>
           <span>Save</span>

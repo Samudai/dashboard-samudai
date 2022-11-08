@@ -90,6 +90,19 @@ const EarnedBadges: React.FC = () => {
           )}
         </Block.Scrollable>
       )}
+      {data.length === 0 && (
+        <div
+          className="transactions__header"
+          style={{
+            marginTop: '20px',
+            color: '#fdc087',
+            padding: '50px 0',
+            textAlign: 'center',
+          }}
+        >
+          No recent transactions
+        </div>
+      )}
     </Block>
   );
 };

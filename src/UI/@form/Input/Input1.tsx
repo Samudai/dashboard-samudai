@@ -43,7 +43,7 @@ const Input = React.forwardRef<HTMLDivElement, InputProps>(
     return (
       <div ref={ref} className={clsx('ui-input', className)}>
         {title && (
-          <h5 className="ui-input__title" data-role="title">
+          <h5 className="ui-input__title" data-role="title" style={{ color: '#52585e' }}>
             {title}
           </h5>
         )}

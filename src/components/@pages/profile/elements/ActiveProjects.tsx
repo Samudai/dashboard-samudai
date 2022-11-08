@@ -68,12 +68,27 @@ const ActiveProjects: React.FC = () => {
         <Block.Title>Active Projects</Block.Title>
       </Block.Header>
       <Block.Scrollable className="active-projects__scrollable">
-        <ProjectList
-          className="active-projects__projects"
-          projects={
-            data ? data?.data?.filter((project) => project.completed === false) : []
-          }
-        />
+        {!!data && data?.data?.length > 0 && (
+          <ProjectList
+            className="active-projects__projects"
+            projects={
+              !!data ? data?.data?.filter((project) => project.completed === false) : []
+            }
+          />
+        )}
+        {!!data && data?.data?.length === 0 && (
+          <div
+            className="transactions__header"
+            style={{
+              marginTop: '20px',
+              color: '#fdc087',
+              padding: '90px 0',
+              textAlign: 'center',
+            }}
+          >
+            No recent transactions
+          </div>
+        )}
       </Block.Scrollable>
     </Block>
   );

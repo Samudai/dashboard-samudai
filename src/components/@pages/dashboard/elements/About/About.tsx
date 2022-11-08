@@ -20,6 +20,7 @@ import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
 import TextArea from 'ui/@form/TextArea/TextArea';
+import PenIcon from 'ui/SVG/PenIcon';
 import { toast } from 'utils/toast';
 import AboutSkeleton from './AboutSkeleton';
 import '../../styles/About.scss';
@@ -106,7 +107,16 @@ const About: React.FC = () => {
       <Block className="about-dao">
         <Block.Header>
           <Block.Title>About DAO</Block.Title>
-          {access && <Block.Link onClick={aboutPopup.open} />}
+          {access && (
+            <button
+              className="dashboard-skills__edit"
+              onClick={aboutPopup.open}
+              style={{ marginLeft: '20px' }}
+            >
+              <PenIcon />
+            </button>
+          )}
+          {/* {access && <Block.Link onClick={aboutPopup.open} />} */}
         </Block.Header>
         {value ? (
           <Block.Scrollable>

@@ -109,6 +109,8 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
           ...task,
           assignees: res?.data?.assignees || [],
           payout: res?.data?.payout || [],
+          comments: res?.data?.comments || [],
+          subtasks: res?.data?.subtasks || [],
         });
       });
   };
@@ -314,6 +316,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
                 showComments={showComments}
                 comments={task.comments}
                 taskId={task?.task_id}
+                getTaskDeatils={getTaskDeatils}
               />
             </div>
             {/* Tags */}
@@ -370,6 +373,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
               subtasks={task.subtasks}
               id={task?.task_id!}
               projectId={project.project_id!}
+              getTaskDeatils={getTaskDeatils}
             />
             {/* Attachments */}
             <h4 className={styles.attachmentsTitle}>

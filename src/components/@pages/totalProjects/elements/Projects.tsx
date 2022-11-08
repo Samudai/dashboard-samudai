@@ -3,23 +3,33 @@ import { useParams } from 'react-router-dom';
 import { AccessEnums, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { selectAccessList } from 'store/features/common/slice';
+import { useLazyGetConnectedContributorQuery } from 'store/services/Settings/settings';
 import { getProjectByMemberIdQRequest } from 'store/services/projects/model';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
 import ProjectCreate from 'components/@popups/ProjectCreate/ProjectCreate';
 import ProjectImport from 'components/@popups/ProjectImport/ProjectImport';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import NotionPopUp from 'components/UserProfile/ImportNotionIntegrate';
 import Pagination from 'components/pagination/pagination';
 import { ProjectCard } from 'components/project';
 import Button from 'ui/@buttons/Button/Button';
 import LayoutGridIcon from 'ui/SVG/LayoutGridIcon';
 import LayoutRowIcon from 'ui/SVG/LayoutRowIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
+import { getMemberId } from 'utils/utils';
 import styles from '../styles/Projects.module.scss';
 
 enum LayoutType {
   BLOCKS,
   ROWS,
+}
+
+interface connectedList {
+  notion: {
+    connected: boolean;
+    value: string;
+  };
 }
 
 interface ProjectsProps {
@@ -30,6 +40,7 @@ interface ProjectsProps {
 const Projects: React.FC<ProjectsProps> = ({ projects, fetch1 }) => {
   const projectImport = usePopup();
   const projectCreate = usePopup();
+  const notionPopUp = usePopup();
   const [page, setPage] = useState(0);
   const MAX_ELEMENTS_PER_PAGE = 3;
   const COUNT_SHOW_PAGES =
@@ -75,6 +86,36 @@ const Projects: React.FC<ProjectsProps> = ({ projects, fetch1 }) => {
     );
   }, [daoid, access]);
 
+  const [list, setList] = useState<connectedList>({
+    notion: {
+      connected: false,
+      value: '',
+    },
+  });
+  const [getConnectedApps] = useLazyGetConnectedContributorQuery();
+  useEffect(() => {
+    getConnectedApps(getMemberId())
+      .unwrap()
+      .then((res) => {
+        res?.data?.forEach((item) => {
+          switch (item.pluginType) {
+            case 'notion':
+              setList((prev) => ({
+                ...prev,
+                notion: {
+                  connected: item.connected,
+                  value: item.connected ? item.value! : '',
+                },
+              }));
+              break;
+          }
+        });
+      })
+      .catch(() => {
+        console.log('error');
+      });
+  }, []);
+
   return (
     <div className={styles.root}>
       <header className={styles.head}>
@@ -114,7 +155,13 @@ const Projects: React.FC<ProjectsProps> = ({ projects, fetch1 }) => {
             <Button
               className={styles.btnImport}
               color="orange"
-              onClick={projectImport.open.bind(null)}
+              onClick={() => {
+                if (!list.notion.connected) {
+                  projectImport.open();
+                } else {
+                  notionPopUp.open();
+                }
+              }}
             >
               <PlusIcon />
               <span>Import project</span>
@@ -152,6 +199,9 @@ const Projects: React.FC<ProjectsProps> = ({ projects, fetch1 }) => {
       </PopupBox>
       <PopupBox active={projectCreate.active} onClose={projectCreate.close}>
         <ProjectCreate fetch1={fetch1} onClose={projectCreate.close} />
+      </PopupBox>
+      <PopupBox active={notionPopUp.active} onClose={notionPopUp.close}>
+        <NotionPopUp onClose={notionPopUp.close} />
       </PopupBox>
     </div>
   );

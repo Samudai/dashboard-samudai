@@ -82,6 +82,13 @@ export const dashboardApi = createApi({
       }),
       invalidatesTags: ['blog'],
     }),
+    deleteBlog: builder.mutation<any, string>({
+      query: (id) => ({
+        url: `/api/dao/blog/delete/${id}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['blog'],
+    }),
     addTweet: builder.mutation<any, { linkId: string; tweetId: string }>({
       query: (body) => ({
         url: `/api/twitter/add/featured`,
@@ -137,6 +144,9 @@ export const dashboardApi = createApi({
     responsesByDaoID: builder.query<any, string>({
       query: (daoid) => `/api/form/deal/response/getbydao/${daoid}`,
     }),
+    taskResponseByForm: builder.query<any, string>({
+      query: (formId) => `/api/taskformresponse/byformresponse/${formId}`,
+    }),
     createForm: builder.mutation<any, createFormReq>({
       query: (body) => ({
         url: `/api/form/deal/create`,
@@ -187,4 +197,6 @@ export const {
   useLazyResponsesByDaoIDQuery,
   useLazyGetDaoSocialsQuery,
   useUpdateDaoSocialsMutation,
+  useLazyTaskResponseByFormQuery,
+  useDeleteBlogMutation,
 } = dashboardApi;

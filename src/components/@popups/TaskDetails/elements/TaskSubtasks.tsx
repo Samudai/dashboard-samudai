@@ -24,6 +24,7 @@ interface TaskSubtasksProps {
   subtasks?: SubTask[];
   id: string;
   projectId: string;
+  getTaskDeatils: () => Promise<void>;
 }
 
 const temp = [
@@ -38,7 +39,12 @@ const temp = [
   },
 ];
 
-const TaskSubtasks: React.FC<TaskSubtasksProps> = ({ subtasks, id, projectId }) => {
+const TaskSubtasks: React.FC<TaskSubtasksProps> = ({
+  subtasks,
+  id,
+  projectId,
+  getTaskDeatils,
+}) => {
   const subtaskPopUp = usePopup();
   const [updateSubTask] = useUpdateSubTaskMutation();
   const [deleteSubTask] = useDeleteSubTaskMutation();
@@ -50,6 +56,8 @@ const TaskSubtasks: React.FC<TaskSubtasksProps> = ({ subtasks, id, projectId }) 
         completed: !completed,
       }).unwrap();
       const fetch = await fetchTasks(projectId).unwrap();
+      await getTaskDeatils();
+      await getTaskDeatils();
     } catch (err: any) {
       toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
     }
@@ -58,6 +66,8 @@ const TaskSubtasks: React.FC<TaskSubtasksProps> = ({ subtasks, id, projectId }) 
     try {
       const res = await deleteSubTask(id);
       const fetch = await fetchTasks(projectId);
+      await getTaskDeatils();
+      await getTaskDeatils();
     } catch (err: any) {
       toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
     }
@@ -87,7 +97,12 @@ const TaskSubtasks: React.FC<TaskSubtasksProps> = ({ subtasks, id, projectId }) 
         <span>Add Sub Task</span>
       </button>
       <PopupBox active={subtaskPopUp.active} onClose={subtaskPopUp.close}>
-        <AddSubTaskPopUp onClose={subtaskPopUp.close} id={id} projectId={projectId} />
+        <AddSubTaskPopUp
+          onClose={subtaskPopUp.close}
+          id={id}
+          projectId={projectId}
+          getTaskDeatils={getTaskDeatils}
+        />
       </PopupBox>
     </div>
   );

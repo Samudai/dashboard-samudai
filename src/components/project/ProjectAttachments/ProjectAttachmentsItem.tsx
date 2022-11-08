@@ -6,6 +6,7 @@ import DownloadIcon from 'ui/SVG/DownloadIcon';
 import TrashIcon from 'ui/SVG/TrashIcon';
 import { downloadFile } from 'utils/fileupload/fileupload';
 import styles from './styles/ProjectAttachmentsItem.module.scss';
+import { StorageType } from 'utils/types/FileUpload';
 
 interface ProjectAttachmentsItemProps {
   name: string;
@@ -47,7 +48,7 @@ const ProjectAttachmentsItem: React.FC<ProjectAttachmentsItemProps> = ({
           <button
             className={styles.downloadBtn}
             onClick={() => {
-              downloadFile(url);
+              downloadFile(url, StorageType.IPFS);
             }}
           >
             <DownloadIcon />
