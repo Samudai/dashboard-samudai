@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import React from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import SettingsLayout from 'root/layouts/settings/settings.layout';
 import {
+  selectAccessList,
   selectActiveDao,
   selectGcal,
   selectNotion,
@@ -72,6 +74,16 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
   const [getConnections, { isLoading }] = useLazyGetConnectedQuery();
   const gcalConnected = useTypedSelector(selectGcal);
   const twitterData = useTypedSelector(selectTwitterData);
+  const access =
+    useTypedSelector(selectAccessList)?.[activeDao!] ===
+    AccessEnums.AccessType.MANAGE_DAO;
+
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (!access) {
+      navigate(`/${activeDao}/settings/contributor`);
+    }
+  }, [activeDao]);
 
   useEffect(() => {
     getConnections(daoid!)

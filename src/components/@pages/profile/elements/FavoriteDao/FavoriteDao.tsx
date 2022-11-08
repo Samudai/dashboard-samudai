@@ -31,9 +31,22 @@ const FavoriteDao: React.FC = () => {
         {/* <Block.Link /> */}
       </Block.Header>
       <Block.Scrollable className="favorite-dao__list" component="ul">
-        {data.map((dao) => (
-          <FavoriteDaoItem {...dao} key={dao.id} />
-        ))}
+        {!!data &&
+          data.length > 0 &&
+          data.map((dao) => <FavoriteDaoItem {...dao} key={dao.id} />)}
+        {!!data && data.length === 0 && (
+          <div
+            className="transactions__header"
+            style={{
+              marginTop: '20px',
+              color: '#fdc087',
+              padding: '50px 0',
+              textAlign: 'center',
+            }}
+          >
+            No recent transactions
+          </div>
+        )}
       </Block.Scrollable>
     </Block>
   );

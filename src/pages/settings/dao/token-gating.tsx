@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Select from 'react-select';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import { ethers } from 'ethers';
@@ -59,6 +60,13 @@ const TokenGating: React.FC<TokenGatingProps> = () => {
   const [value, setValue] = useState<string>('');
   const [type, setType] = useState<string>('');
   const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
+  const activeDao = useTypedSelector(selectActiveDao);
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (!access) {
+      navigate(`/${activeDao}/settings/contributor`);
+    }
+  }, [activeDao]);
 
   useEffect(() => {
     const fun = async () => {
@@ -93,7 +101,6 @@ const TokenGating: React.FC<TokenGatingProps> = () => {
       setFormData({ ...formData, [name]: e.target.value });
     };
   };
-  const activeDao = useTypedSelector(selectActiveDao);
   const handleSubmit = async () => {
     const res = await initLit(
       formData.chain?.name.toLocaleLowerCase(),

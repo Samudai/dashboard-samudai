@@ -1,11 +1,15 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { FormEnums } from '@samudai_xyz/gateway-consumer-types';
+import { selectAccount } from 'store/features/common/slice';
 import { useLazyGetFormbyFormIdQuery } from 'store/services/Dashboard/dashboard';
+import { useTypedSelector } from 'hooks/useStore';
 import CreateForm from 'components/@popups/CreateForm/CreateForm';
 import UpdateForm from 'components/@popups/CreateForm/UpdateForm';
 import { GetFormDataItemType } from 'components/@popups/CreateForm/utils/createFormData';
 import Button from 'ui/@buttons/Button/Button';
 import { toast } from 'utils/toast';
+import { getMemberId } from 'utils/utils';
 import styles from 'styles/pages/pipeline-form.module.scss';
 
 interface PipelineFormProps {}
@@ -17,7 +21,9 @@ const PipelineFormPage: React.FC<PipelineFormProps> = (props) => {
   const [data, setData] = useState<GetFormDataItemType[]>([]);
   const [show, setShow] = useState(false);
   const [account, setAccount] = useState('');
+  const [type, setType] = useState<FormEnums.FormType>();
   const [daoid, setDaoid] = useState('');
+  const acccount1 = useTypedSelector(selectAccount);
 
   const connectWallet = async () => {
     const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
@@ -37,7 +43,9 @@ const PipelineFormPage: React.FC<PipelineFormProps> = (props) => {
               ? 'Text'
               : item.type === 'select'
               ? 'Single-Select'
-              : 'Multi-Select',
+              : item.type === 'multi_select'
+              ? 'Multi-Select'
+              : 'Attachment',
           text: '',
           options: item.select.map((item, index) => ({
             id: index + 1,
@@ -47,14 +55,16 @@ const PipelineFormPage: React.FC<PipelineFormProps> = (props) => {
         }));
         setData(modifiedData as GetFormDataItemType[]);
         setDaoid(res?.data?.data?.form?.dao_id!);
-        setShow(true);
+        setType(res?.data?.data?.form?.type!);
+        setShow(!!account || res?.data?.data?.form?.type === FormEnums.FormType.SUPPORT);
+        if (res?.data?.data?.form?.type === FormEnums.FormType.SUPPORT) {
+          setAccount(getMemberId());
+        }
       } catch (err: any) {
         toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
       }
     };
-    if (!!account) {
-      fun();
-    }
+    fun();
   }, [formid, account]);
 
   return (
@@ -77,6 +87,7 @@ const PipelineFormPage: React.FC<PipelineFormProps> = (props) => {
                 account={account}
                 isResponse
                 daoid={daoid}
+                type={type}
               />
             )}
           </div>

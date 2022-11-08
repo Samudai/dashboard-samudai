@@ -95,10 +95,10 @@ const AddAbout: React.FC<AddAboutProps> = ({
   };
   return (
     <React.Fragment>
-      <PopupTitle icon={'/img/icons/about.png'} title="Adding About" />
+      <PopupTitle icon={'/img/icons/about.png'} title="Add About DAO" />
       <div>
         <TextArea
-          placeholder="Add Acout DAO"
+          placeholder="Add your About DAO here"
           title="Add your about DAO here..."
           value={text}
           onChange={setText}

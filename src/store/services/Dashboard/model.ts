@@ -117,6 +117,7 @@ export interface updateFormReq {
       type: FormEnums.QuestionType;
       select: string[];
     }[];
+    updated_by: string;
   };
 }
 

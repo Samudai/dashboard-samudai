@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import { AccessEnums, FormEnums } from '@samudai_xyz/gateway-consumer-types';
 import {
   selectAccess,
   selectAccessList,
@@ -39,6 +39,8 @@ const DealPipeline: React.FC<DealPipelineProps> = (props) => {
   const [data, setData] = useState<GetFormDataItemType[]>([]);
   const [tempData, setTempData] = useState<any[]>([]);
   const [formId, setFormId] = useState<string>('');
+  const [type, setType] = useState<FormEnums.FormType>();
+  const [responseId, setResponseId] = useState<string>('');
   const access =
     useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
   const editFormClick = async () => {
@@ -52,7 +54,9 @@ const DealPipeline: React.FC<DealPipelineProps> = (props) => {
             ? 'Text'
             : item.type === 'select'
             ? 'Single-Select'
-            : 'Multi-Select',
+            : item.type === 'multi_select'
+            ? 'Multi-Select'
+            : 'Attachment',
         text: '',
         options: item.select.map((item, index) => ({
           id: index + 1,
@@ -62,6 +66,7 @@ const DealPipeline: React.FC<DealPipelineProps> = (props) => {
       }));
       setFormId(res?.data?.data?.form?.form_id! || '');
       setData(modifiedData as GetFormDataItemType[]);
+      setType(res?.data?.data?.form?.type!);
     } catch (err: any) {
       toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
     }
@@ -135,6 +140,7 @@ const DealPipeline: React.FC<DealPipelineProps> = (props) => {
                   key={item.response_id}
                   item={item.responses}
                   form_id={item.form_id}
+                  response_id={item.response_id}
                 />
               ))}
           {tempData.length === 0 && (
@@ -163,6 +169,7 @@ const DealPipeline: React.FC<DealPipelineProps> = (props) => {
           form_id={formId}
           isResponse={false}
           editFormClick={editFormClick}
+          type={type}
         />
       </PopupBox>
     </Block>

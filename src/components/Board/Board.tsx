@@ -84,11 +84,11 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask, onUpdate })
     }
   }, [newTask, daoid, id]);
 
-  useEffect(() => {
-    if (daoid && project.link_id !== daoid) {
-      navigate(`/${daoid}/projects`);
-    }
-  }, [daoid, activeDao]);
+  // useEffect(() => {
+  //   if (daoid && project.link_id !== daoid) {
+  //     navigate(`/${daoid}/projects`);
+  //   }
+  // }, [daoid, activeDao]);
 
   const handleAddPayment = (payment: any) => {
     addPaymentTrigger(payment)
@@ -666,7 +666,11 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask, onUpdate })
             status={KanbanHelper.getListItems(project)}
           />
         ) : (
-          <ViewForm onClose={taskDetails.close} form_id={detailsId!} />
+          <ViewForm
+            onClose={taskDetails.close}
+            form_id={detailsId!}
+            response_id={detailsId!}
+          />
         )}
       </PopupBox>
       <PopupBox

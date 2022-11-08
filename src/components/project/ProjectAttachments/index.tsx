@@ -32,7 +32,7 @@ import TrashIcon from 'ui/SVG/TrashIcon';
 import UploadIcon from 'ui/SVG/UploadIcon';
 import { downloadFile, uploadFile } from 'utils/fileupload/fileupload';
 import { toast } from 'utils/toast';
-import { FileUploadType } from 'utils/types/FileUpload';
+import { FileUploadType, StorageType } from 'utils/types/FileUpload';
 import ProjectAttachmentsItem from './ProjectAttachmentsItem';
 import ProjectFolder from './ProjectFolder';
 import styles from './styles/ProjectAttachments.module.scss';
@@ -66,8 +66,6 @@ const ProjectAttachments: React.FC<ProjectAttachmentsProps> = ({ onClose, projec
   const [deleteFile] = useDeleteFileinFolderMutation();
   const [getFolders] = useLazyGetFoldersByPIDQuery();
   const access = project?.access === 'manage_project';
-
-  const validExtensions = ['pdf', 'doc', 'csv', 'xlsx', 'docx', 'jpg', 'jpeg', 'png'];
 
   const fun = async () => {
     try {
@@ -119,6 +117,7 @@ const ProjectAttachments: React.FC<ProjectAttachmentsProps> = ({ onClose, projec
 
     return 'All time';
   })();
+  const validExtensions = ['pdf', 'doc', 'csv', 'xlsx', 'docx', 'jpg', 'jpeg', 'png'];
 
   const handleFileLoad = async (file: File | null) => {
     try {
@@ -136,7 +135,7 @@ const ProjectAttachments: React.FC<ProjectAttachmentsProps> = ({ onClose, projec
       if (!file) return toast('Failure', 5000, 'Upload a file', '')();
       if (file?.size > 1e7) return toast('Failure', 5000, 'Upload a smaller file', '')();
       toast('Attention', 3000, 'Uploading File', '')();
-      const res = await uploadFile(file, FileUploadType.PROJECT, selectedFolder);
+      const res = await uploadFile(file, FileUploadType.PROJECT, StorageType.IPFS, selectedFolder);
       setFolders([
         ...folders.filter((folder) => folder.folder_id !== selectedFolder),
         {

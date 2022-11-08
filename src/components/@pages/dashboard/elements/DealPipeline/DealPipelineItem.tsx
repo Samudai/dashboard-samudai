@@ -13,6 +13,7 @@ interface DealPipelineItemProps {
   date: string;
   item: any;
   form_id: string;
+  response_id: string;
 }
 
 const DealPipelineItem: React.FC<DealPipelineItemProps> = ({
@@ -20,6 +21,7 @@ const DealPipelineItem: React.FC<DealPipelineItemProps> = ({
   date,
   item,
   form_id,
+  response_id,
 }) => {
   const viewPopUp = usePopup();
   return (
@@ -48,7 +50,12 @@ const DealPipelineItem: React.FC<DealPipelineItemProps> = ({
         </Button>
       </div>
       <PopupBox active={viewPopUp.active} onClose={viewPopUp.close}>
-        <ViewForm onClose={viewPopUp.close} retreivedData={item} form_id={form_id} />
+        <ViewForm
+          onClose={viewPopUp.close}
+          retreivedData={item}
+          form_id={form_id}
+          response_id={response_id}
+        />
       </PopupBox>
     </li>
   );

@@ -15,7 +15,7 @@ import styles from 'styles/pages/notifications.module.scss';
 
 const Tabs = {
   Payments: '',
-  Reviews: 'reviews',
+  General: 'general',
   // Messages: 'messages',
 };
 
@@ -80,14 +80,14 @@ const Notifications = () => {
         <div className={styles.info}>
           <NfInfo />
         </div>
-        {paymentData.length > 0 && activeTab !== 'reviews' && (
+        {paymentData.length > 0 && activeTab !== 'general' && (
           <NfList className={styles.body}>
             <Outlet />
           </NfList>
         )}
         {
           // reviewsData.length > 0 &&
-          activeTab === 'reviews' && (
+          activeTab === 'general' && (
             <NfList className={styles.body}>
               <Outlet />
             </NfList>

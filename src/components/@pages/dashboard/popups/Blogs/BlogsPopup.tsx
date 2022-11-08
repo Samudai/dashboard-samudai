@@ -44,7 +44,12 @@ const BlogsPopup: React.FC<BlogsPopupProps> = ({ blogs, fetchData, onClose1 }) =
       </div>
       <ul className={clsx(styles.blogs, 'orange-scrollbar')}>
         {blogs.map((blog) => (
-          <BlogsPopupItem blog={blog} key={blog.id} />
+          <BlogsPopupItem
+            blog={blog}
+            key={blog.id}
+            access={access}
+            fetchData={fetchData}
+          />
         ))}
       </ul>
       <PopupBox active={blogsAdd.active} onClose={blogsAdd.close}>

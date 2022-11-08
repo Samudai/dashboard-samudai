@@ -48,7 +48,7 @@ const Blogs: React.FC = (props = {}) => {
   };
 
   useEffect(() => {
-    fetchData();
+    (!!daoid || !!activeDAO) && fetchData();
   }, [daoid, activeDAO]);
 
   return (

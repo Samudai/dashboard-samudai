@@ -1,12 +1,23 @@
-import { NavLink, useLocation, useNavigate, useNavigation, useParams } from 'react-router-dom';
+import {
+  NavLink,
+  useLocation,
+  useNavigate,
+  useNavigation,
+  useParams,
+} from 'react-router-dom';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
+import { selectAccessList, selectActiveDao } from 'store/features/common/slice';
+import { useTypedSelector } from 'hooks/useStore';
 import { SettingsRoute } from 'pages/settings/utils/settings-routes';
 import Header from 'components/Header/Header';
-import styles from './settings.layout.module.scss';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
+import { toast } from 'utils/toast';
+import { getMemberId } from 'utils/utils';
+import styles from './settings.layout.module.scss';
 
 interface SettingsLayoutProps {
-  routes: (daoid?: string) => SettingsRoute[];
+  routes: (daoid?: string, memberId?: string) => SettingsRoute[];
   className?: string;
   children?: React.ReactNode;
 }
@@ -19,24 +30,40 @@ const SettingsLayout: React.FC<SettingsLayoutProps> = ({
   const { daoid } = useParams();
   const location = useLocation();
   const navigate = useNavigate();
-  const router = routes(daoid);
-
+  const router = routes(daoid, getMemberId());
+  const activeDao = useTypedSelector(selectActiveDao);
+  const access =
+    useTypedSelector(selectAccessList)?.[activeDao!] ===
+    AccessEnums.AccessType.MANAGE_DAO;
   const currentRoute = router.find((route) =>
     new RegExp(route.baseUrl, 'i').test(location.pathname)
   );
-
   return !currentRoute ? null : (
     <div className={clsx(styles.root, className)}>
       <Header title="DAO" />
       <div className={clsx('container', styles.container)}>
-        <TabNavigation
-          className={styles.pages}
-        >
-          {router.map(route => (
+        <TabNavigation className={styles.pages}>
+          {router.map((route) => (
             <TabNavigation.Button
               className={styles.pagesItem}
               active={new RegExp(route.baseUrl, 'i').test(location.pathname)}
-              onClick={() => navigate(route.baseUrl + route.initial)}
+              onClick={() => {
+                if (route.name === 'DAO') {
+                  if (!access || activeDao === '') {
+                    toast(
+                      'Failure',
+                      5000,
+                      'You do not have appropriate access for this action',
+                      ''
+                    )();
+                    navigate(`/${activeDao}/settings/contributor`);
+                  } else {
+                    navigate(route.baseUrl + route.initial);
+                  }
+                } else {
+                  navigate(route.baseUrl + route.initial);
+                }
+              }}
             >
               {route.name}
             </TabNavigation.Button>

@@ -17,3 +17,31 @@
     margin-left: 24px;
   }
 }
+
+.headBtn {
+  display: flex;
+  align-items: center;
+
+  span {
+    font: 600 14px/1 $lato;
+    color: $clr-orange;
+  }
+
+  svg {
+    width: 20px;
+    max-height: 14px;
+    flex-shrink: 0;
+    [data-stroke] {
+      stroke: $clr-orange;
+    }
+  }
+
+  span + svg,
+  svg + span {
+    margin-left: 8px;
+  }
+
+  &[data-discuss] svg {
+    transform: scaleX(-1);
+  }
+}

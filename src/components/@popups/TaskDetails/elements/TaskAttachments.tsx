@@ -9,7 +9,7 @@ import NavButton from 'ui/@buttons/NavButton/NavButton';
 import FileInput from 'ui/@form/FileInput/FileInput';
 import Attachment from 'ui/Attachment/Attachment';
 import { downloadFile, uploadFile } from 'utils/fileupload/fileupload';
-import { FileUploadType } from 'utils/types/FileUpload';
+import { FileUploadType, StorageType } from 'utils/types/FileUpload';
 import styles from '../styles/TaskAttachments.module.scss';
 
 interface TaskAttachmentsProps {
@@ -39,7 +39,7 @@ const TaskAttachments: React.FC<TaskAttachmentsProps> = ({ task }) => {
     if (ext && !validExtensions.includes(ext)) return;
     if (!file) return;
     if (file?.size > 1e7) return;
-    const res = await uploadFile(file, FileUploadType.TASK, task.task_id);
+    const res = await uploadFile(file, FileUploadType.TASK, StorageType.IPFS, task.task_id);
     setAttachments((prev) => [...prev, res as TaskFile]);
     refetch();
   };
@@ -69,7 +69,7 @@ const TaskAttachments: React.FC<TaskAttachmentsProps> = ({ task }) => {
                 <SwiperSlide className={styles.item}>
                   <div
                     onClick={() => {
-                      downloadFile(file.url);
+                      downloadFile(file.url, StorageType.IPFS);
                     }}
                     style={{ cursor: 'pointer' }}
                   >
