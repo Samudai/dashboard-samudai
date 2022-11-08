@@ -62,7 +62,7 @@ const UseOpensea: React.FC<UseOpenseaProps> = ({ handleNFT, onClose }) => {
             <li
               className={styles.nftsItem}
               key={nft.id}
-              data-active={nft.id === 8}
+              data-active={nft.id === selected?.id}
               onClick={() => onToggleSelected(nft)}
             >
               <div className={styles.nftsWrapper}>
