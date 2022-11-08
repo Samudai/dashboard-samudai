@@ -19,6 +19,7 @@ import useDebounce from 'hooks/useDebounce';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Highlighter from 'ui/Highlighter/Highlighter';
 import Magnifier from 'ui/SVG/Magnifier';
+import SupportIcon from 'ui/SVG/SupportIcon';
 import LogoutIcon from 'ui/SVG/logout.icon';
 import { cutText } from 'utils/format';
 import { getMemberId } from 'utils/utils';
@@ -42,6 +43,8 @@ const Sidebar: React.FC<SidebarProps> = ({ mini, className, onFocus }) => {
   const { sidebarActive } = useTypedSelector(selectApp);
   const [searchAll] = useLazyUniversalSearchQuery();
   const [searchResults, setSearchResults] = useState<searchVal[]>([]);
+
+  require('dotenv').config();
 
   const handleLogout = () => {
     localStorage.clear();
@@ -183,7 +186,23 @@ const Sidebar: React.FC<SidebarProps> = ({ mini, className, onFocus }) => {
       <div className="sidebar__overview">
         <SidebarOverview />
       </div>
-      <button className="sidebar__logout" onClick={handleLogout}>
+      <button
+        className="sidebar__logout"
+        onClick={() =>
+          window.open(
+            `${window.location.origin}/${process.env.REACT_APP_FORM_ID}/form`,
+            '_blank'
+          )
+        }
+      >
+        <SupportIcon />
+        <span>Support</span>
+      </button>
+      <button
+        className="sidebar__logout"
+        onClick={handleLogout}
+        style={{ marginTop: '40px' }}
+      >
         <LogoutIcon />
         <span>Logout</span>
       </button>

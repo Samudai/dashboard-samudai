@@ -8,6 +8,7 @@ import {
   genFormDataOption,
   getFormDataDefault,
 } from './utils/createFormData';
+import { FormEnums } from '@samudai_xyz/gateway-consumer-types';
 import { selectStyles } from 'root/constants/selectStyles';
 import { options } from 'components/@pages/team/extensions/teamChart';
 import CloseButton from 'ui/@buttons/Close/Close';
@@ -33,6 +34,7 @@ interface CreateFormItemProps {
   onDataRemove: () => void;
   onDataChange: (data: GetFormDataItemType) => void;
   isResponse?: boolean;
+  type: FormEnums.FormType;
 }
 
 const UpdateFormItem: React.FC<CreateFormItemProps> = ({
@@ -42,6 +44,7 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
   onDataChange,
   onDataRemove,
   isResponse,
+  type,
 }) => {
   const [answerType, setAnswerType] = useState(data.type || AnswerType.TEXT);
   const [fileName, setFileName] = useState<string>('');
@@ -72,7 +75,7 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
       const res = await uploadFile(
         file,
         FileUploadType.RESPONSE,
-        StorageType.IPFS,
+        type !== FormEnums.FormType.SUPPORT ? StorageType.IPFS : StorageType.SPACES,
         data?.id.toString()
       );
       onDataChange({ ...data, attachment: res });

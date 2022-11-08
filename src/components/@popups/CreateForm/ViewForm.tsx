@@ -90,15 +90,17 @@ const ViewForm: React.FC<ViewFormProps> = ({
         title={<><strong>View</strong> Response</>}
       />
       <ul className={styles.body}>
-        <button
-          style={{ marginLeft: '5px' }}
-          className={styles.headBtn}
-          data-discuss
-          onClick={() => navigate(`/${activeDAO}/discussions/${discussionId}`)}
-        >
-          <span>Go to Discussion</span>
-          <ArrowLeftIcon />
-        </button>
+        {!!discussionId && (
+          <button
+            style={{ marginLeft: '5px' }}
+            className={styles.headBtn}
+            data-discuss
+            onClick={() => navigate(`/${activeDAO}/discussions/${discussionId}`)}
+          >
+            <span>Go to Discussion</span>
+            <ArrowLeftIcon />
+          </button>
+        )}
         {load &&
           data?.map((val: any, index: any) => (
             <ViewFormItem data={val} isFirst={index === 0} key={index} id={index} />

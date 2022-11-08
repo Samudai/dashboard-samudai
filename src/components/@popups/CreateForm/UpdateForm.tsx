@@ -152,7 +152,7 @@ const UpdateForm: React.FC<CreateFormProps> = ({
 
     const payload = {
       response_id: '',
-      wallet: account!,
+      wallet: type !== FormEnums.FormType.SUPPORT ? account! : getMemberId(),
       form_id: form_id,
       responses: data.map((item) => ({
         question: item.question,
@@ -173,6 +173,10 @@ const UpdateForm: React.FC<CreateFormProps> = ({
                 .map((item) => item.value),
         attachment: !!item.attachment ? item.attachment : '',
       })),
+      metadata: {
+        user_agent: window.navigator.userAgent,
+        member_id: getMemberId() || '',
+      },
     };
 
     try {
@@ -214,6 +218,7 @@ const UpdateForm: React.FC<CreateFormProps> = ({
             isFirst={index === 0}
             key={index}
             isResponse={isResponse}
+            type={type!}
           />
         ))}
         {!isResponse && (
