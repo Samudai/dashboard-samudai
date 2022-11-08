@@ -107,6 +107,8 @@ export const uploadFile = async (
         } else {
           return null;
         }
+      } else if (fileUploadType === FileUploadType.RESPONSE) {
+        return url;
       }
     } else if (storageType === StorageType.SPACES) {
       const fileUploadResult = await axios.post(

@@ -19,6 +19,7 @@ export interface FormDataOption {
 
 export interface FormDataData {
   text: string;
+  attachment?: string;
   options: FormDataOption[];
 }
 

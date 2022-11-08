@@ -14,6 +14,7 @@ import Button from 'ui/@buttons/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import sendNotification from 'utils/notification/sendNotification';
 import { toast } from 'utils/toast';
+import { getMemberId } from 'utils/utils';
 import CreateFormItem from './CreateFormItem';
 import UpdateFormItem from './UpdateFormItem';
 import styles from './styles/CreateForm.module.scss';
@@ -109,6 +110,7 @@ const UpdateForm: React.FC<CreateFormProps> = ({
               : FormEnums.QuestionType.ATTACHMENT,
           select: item.options.map((item) => item.value),
         })),
+        updated_by: getMemberId(),
       },
     };
     const res = await updateForm(payload).unwrap();
@@ -157,7 +159,9 @@ const UpdateForm: React.FC<CreateFormProps> = ({
             ? FormEnums.QuestionType.TEXT
             : item.type === AnswerType.SINGLE_SELECT
             ? FormEnums.QuestionType.SELECT
-            : FormEnums.QuestionType.MULTISELECT,
+            : item.type === AnswerType.MULTI_SELECT
+            ? FormEnums.QuestionType.MULTISELECT
+            : FormEnums.QuestionType.ATTACHMENT,
         select: (item.options || [])?.map((item) => item.value),
         answer:
           item.type === AnswerType.TEXT
@@ -165,7 +169,7 @@ const UpdateForm: React.FC<CreateFormProps> = ({
             : (item.options || [])
                 ?.filter((item) => item.selected)
                 .map((item) => item.value),
-        attachment: '',
+        attachment: !!item.attachment ? item.attachment : '',
       })),
     };
 
@@ -178,7 +182,7 @@ const UpdateForm: React.FC<CreateFormProps> = ({
         origin: 'deal-pipeline',
         by: NotificationsEnums.NotificationCreatedby.MEMBER,
         metadata: {
-          id: form_id!,
+          id: res?.data?.project_id,
           // id: paymentMock.payment_id,
         },
         type: NotificationsEnums.SocketEventsToService.DEAL_FORM_RESPONSE,
@@ -210,7 +214,21 @@ const UpdateForm: React.FC<CreateFormProps> = ({
             isResponse={isResponse}
           />
         ))}
+        {!isResponse && (
+          <button
+            className={styles.headAddItem}
+            onClick={() => {
+              handleAddItem(AnswerType.TEXT);
+            }}
+            style={{ marginTop: '20px' }}
+          >
+            <span style={{ color: '#b2ffc3', font: '600 17px/1 "Lato", sans-serif' }}>
+              Add Question
+            </span>
+          </button>
+        )}
       </ul>
+
       <footer className={styles.controls}>
         {/* <Button color="green" className={styles.controlsBtn}>
           <span>Save</span>

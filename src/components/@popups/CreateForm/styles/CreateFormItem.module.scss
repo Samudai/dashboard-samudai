@@ -31,7 +31,7 @@
   margin-left: 15px;
   display: flex;
   align-items: center;
-
+  margin-top: 20px;
   svg {
     width: 14px;
     flex-shrink: 0;
@@ -41,7 +41,7 @@
   }
   span {
     margin-left: 8px;
-    font: 600 14px/1 $lato;
+    font: 600 14px/1 'Lato', sans-serif;
     color: $clr-orange;
   }
 }

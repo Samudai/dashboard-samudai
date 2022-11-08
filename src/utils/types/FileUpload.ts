@@ -3,6 +3,7 @@ export enum FileUploadType {
   PROJECT = 'project',
   DISCUSSIONS = 'discussions',
   SUPPORT = 'support',
+  RESPONSE = 'response',
 }
 
 export enum StorageType {

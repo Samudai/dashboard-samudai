@@ -79,18 +79,21 @@ const CreateForm: React.FC<CreateFormProps> = ({ onClose, editFormClick }) => {
               ? FormEnums.QuestionType.TEXT
               : item.type === AnswerType.SINGLE_SELECT
               ? FormEnums.QuestionType.SELECT
-              : FormEnums.QuestionType.MULTISELECT,
+              : item.type === AnswerType.MULTI_SELECT
+              ? FormEnums.QuestionType.MULTISELECT
+              : FormEnums.QuestionType.ATTACHMENT,
           select: item.options.map((item) => item.value),
         })),
         created_by: getMemberId(),
       },
     };
-    const res = createForm(payload).unwrap();
-    await editFormClick();
-    await editFormClick();
-    onClose?.();
-    console.log(res);
+
     try {
+      const res = createForm(payload).unwrap();
+      await editFormClick();
+      await editFormClick();
+      onClose?.();
+      console.log(res);
     } catch (err: any) {
       toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
     }
@@ -113,6 +116,18 @@ const CreateForm: React.FC<CreateFormProps> = ({ onClose, editFormClick }) => {
             key={index}
           />
         ))}
+
+        <button
+          className={styles.headAddItem}
+          onClick={() => {
+            handleAddItem(AnswerType.TEXT);
+          }}
+          style={{ marginTop: '20px' }}
+        >
+          <span style={{ color: '#b2ffc3', font: '600 17px/1 "Lato", sans-serif' }}>
+            Add Question
+          </span>
+        </button>
       </ul>
       <footer className={styles.controls}>
         {/* <Button color="green" className={styles.controlsBtn}>

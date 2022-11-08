@@ -178,3 +178,18 @@
   width: 100%;
   box-shadow: 10px 36px 36px #161616;
 }
+
+.dashboard-skills__edit {
+  svg {
+    max-width: 24px;
+    width: 100%;
+    transition: filter $app-transition;
+
+    .svg-stroke {
+      stroke: #66657a;
+    }
+  }
+  &:hover svg {
+    filter: brightness(1.1);
+  }
+}

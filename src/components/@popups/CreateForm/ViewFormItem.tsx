@@ -20,6 +20,8 @@ import TextInput from 'ui/@form/TextInput/TextInput';
 import { File } from 'ui/Attachment';
 import AttachmentIcon from 'ui/SVG/AttachmentIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
+import { downloadFile } from 'utils/fileupload/fileupload';
+import { StorageType } from 'utils/types/FileUpload';
 import styles from './styles/CreateFormItem.module.scss';
 
 interface CreateFormItemProps {
@@ -65,7 +67,7 @@ const ViewFormItem: React.FC<CreateFormItemProps> = ({ data, isFirst, id }) => {
                 <Checkbox
                   onClick={() => {}}
                   className={styles.selectCheckbox}
-                  active={data.answer.includes(option.select)}
+                  active={data.answer.includes(option)}
                 />
               )}
               <TextInput
@@ -79,11 +81,18 @@ const ViewFormItem: React.FC<CreateFormItemProps> = ({ data, isFirst, id }) => {
           ))}
         </ul>
       )}
-      {answerType === AnswerType.ATTACHMENT && (
+      {answerType === FormEnums.QuestionType.ATTACHMENT && (
         <div className={styles.attachment}>
           <p className={styles.attachmentBtn}>
             <AttachmentIcon />
-            <span>Download</span>
+            <span
+              onClick={() => {
+                downloadFile(data.attachment, StorageType.IPFS);
+              }}
+              style={{ cursor: 'pointer' }}
+            >
+              Download
+            </span>
           </p>
         </div>
       )}

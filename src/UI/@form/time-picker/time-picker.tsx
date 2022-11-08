@@ -1,12 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Input from '../Input/Input1';
-import {
-  TimeRangeProps,
-  generateTimeRange,
-} from './generate-time';
+import { TimeRangeProps, generateTimeRange } from './generate-time';
+import { Dayjs } from 'dayjs';
 import ClockIcon from 'ui/SVG/ClockIcon';
 import styles from './time-picker.module.scss';
-import { Dayjs } from 'dayjs';
 
 interface TimePickerProps extends TimeRangeProps {
   time: Dayjs;
@@ -33,10 +30,10 @@ const TimePicker: React.FC<TimePickerProps> = ({
   const handleTime = (t: Dayjs) => {
     let hour = t.get('h');
 
-    if(intervalVal === 'AM' && hour > 12) {
+    if (intervalVal === 'AM' && hour > 12) {
       return t.set('h', hour % 12);
     }
-    if(intervalVal === 'PM' && hour < 12) {
+    if (intervalVal === 'PM' && hour < 12) {
       return t.set('h', hour + 12);
     }
 
@@ -45,14 +42,14 @@ const TimePicker: React.FC<TimePickerProps> = ({
 
   const handleChange = (t: Dayjs) => {
     let hour = t.get('h');
-    if(hour > 12 && intervalVal === 'AM') {
-      setIntervalVal('PM')
+    if (hour > 12 && intervalVal === 'AM') {
+      setIntervalVal('PM');
     }
-    if(hour < 12 && intervalVal === 'PM') {
+    if (hour < 12 && intervalVal === 'PM') {
       setIntervalVal('AM');
     }
     onTimeChange?.(t);
-  }
+  };
 
   const handleClickOutside = (e: MouseEvent) => {
     if (rootRef.current && !e.composedPath().includes(rootRef.current)) {
@@ -69,7 +66,7 @@ const TimePicker: React.FC<TimePickerProps> = ({
     <div className={styles.root} ref={rootRef}>
       <Input
         title={title}
-        value={time.format('HH:mm A')}
+        value={handleTime(time).format('hh:mm A')}
         placeholder={placeholder}
         className={styles.input}
         disabled
