@@ -11,7 +11,7 @@ import TextArea from 'ui/@form/TextArea/TextArea';
 import { downloadFile, uploadFile } from 'utils/fileupload/fileupload';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
-import { FileUploadType } from 'utils/types/FileUpload';
+import { FileUploadType, StorageType } from 'utils/types/FileUpload';
 import styles from '../styles/ControlPanel.module.scss';
 
 interface ControlPanelProps {
@@ -76,7 +76,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
       if (file?.size > 1e7) return toast('Failure', 5000, 'Upload a smaller file', '')();
       setLoad(true);
       toast('Attention', 5000, 'Uploading file', '')();
-      const res = await uploadFile(file, FileUploadType.DISCUSSIONS, id!);
+      const res = await uploadFile(file, FileUploadType.DISCUSSIONS, StorageType.IPFS, id!);
       fetch && (await fetch());
       fetch && fetch();
       setLoad(false);

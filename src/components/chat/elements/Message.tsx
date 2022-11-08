@@ -5,6 +5,7 @@ import { Attachment } from 'ui/Attachment';
 import { downloadFile } from 'utils/fileupload/fileupload';
 import { FileHelper } from 'utils/helpers/FileHelper';
 import { IMessage } from 'utils/types/Chat';
+import { StorageType } from 'utils/types/FileUpload';
 import styles from '../styles/Message.module.scss';
 
 interface MessageProps {
@@ -66,7 +67,7 @@ const MessageComp: React.FC<MessageProps> = ({
                   <p
                     className={styles.attachmentsItemName}
                     style={{ cursor: 'pointer' }}
-                    onClick={() => downloadFile(data.attachment_link!)}
+                    onClick={() => downloadFile(data.attachment_link!, StorageType.IPFS)}
                   >
                     <div className={styles.imageContainer} data-role="container">
                       <p className={styles.imageText} data-role="text">
