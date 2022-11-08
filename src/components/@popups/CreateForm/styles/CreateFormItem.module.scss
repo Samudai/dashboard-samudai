@@ -21,6 +21,11 @@
 .headRemoveBtn {
   margin-left: 4px;
   width: 10px;
+  svg {
+    [data-fill] {
+      fill: $clr-orange;
+    }
+  }
 }
 .headAddItem {
   margin-left: 15px;
@@ -47,7 +52,7 @@
 
 .questionIndex {
   font: $font16;
-  color: $clr-green;
+  color: $clr-light-gray;
 
   display: flex;
   align-items: center;
@@ -90,7 +95,7 @@
 .selectName {
   margin-left: 8px;
 
-  [data-role="input"] {
+  [data-role='input'] {
     border-bottom: 1px solid $clr-green;
     caret-color: $clr-green;
   }

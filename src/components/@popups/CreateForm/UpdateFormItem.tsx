@@ -19,6 +19,7 @@ import TextInput from 'ui/@form/TextInput/TextInput';
 import { File } from 'ui/Attachment';
 import AttachmentIcon from 'ui/SVG/AttachmentIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
+import UploadIcon from 'ui/SVG/UploadIcon';
 import styles from './styles/CreateFormItem.module.scss';
 
 interface CreateFormItemProps {
@@ -39,7 +40,7 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
   isResponse,
 }) => {
   const [answerType, setAnswerType] = useState(data.type || AnswerType.TEXT);
-
+  const [fileName, setFileName] = useState<string>('');
   const handleQuestion = (e: React.ChangeEvent<HTMLInputElement>) => {
     onDataChange({ ...data, question: e.target.value });
   };
@@ -95,7 +96,7 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
         {!isResponse && (
           <h3 className={styles.headTitle}>
             <span>Question</span>
-            {!isFirst && (
+            {!isFirst && !isResponse && (
               <CloseButton className={styles.headRemoveBtn} onClick={onDataRemove} />
             )}
           </h3>
@@ -187,14 +188,27 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
           )}
         </ul>
       )}
-      {/* {answerType === AnswerType.ATTACHMENT && (
+      {answerType === AnswerType.ATTACHMENT && isResponse && (
         <FileInput className={styles.attachment}>
           <p className={styles.attachmentBtn}>
             <AttachmentIcon />
-            <span>Download</span>
+            <span style={{ display: 'block' }}>Upload</span>
+            {!!fileName && (
+              <span className={styles.attachmentName} style={{ color: 'white' }}>
+                {fileName}
+              </span>
+            )}
           </p>
         </FileInput>
-      )} */}
+      )}
+      {answerType === AnswerType.ATTACHMENT && !isResponse && (
+        <div className={styles.attachment}>
+          <p className={styles.attachmentBtn}>
+            <AttachmentIcon />
+            <span>Upload</span>
+          </p>
+        </div>
+      )}
     </li>
   );
 };

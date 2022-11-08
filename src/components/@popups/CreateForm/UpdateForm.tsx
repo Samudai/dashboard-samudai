@@ -11,6 +11,7 @@ import {
 } from 'store/services/Dashboard/dashboard';
 import { useTypedSelector } from 'hooks/useStore';
 import Button from 'ui/@buttons/Button/Button';
+import PlusIcon from 'ui/SVG/PlusIcon';
 import { toast } from 'utils/toast';
 import CreateFormItem from './CreateFormItem';
 import UpdateFormItem from './UpdateFormItem';
@@ -81,7 +82,8 @@ const UpdateForm: React.FC<CreateFormProps> = ({
       return;
     }
     const optionsValid = data.every((item) => {
-      if (item.type !== 'Text') return item.options.length > 0;
+      if (item.type !== 'Text' && item.type !== AnswerType.ATTACHMENT)
+        return item.options.length > 0;
       return true;
     });
 
@@ -101,7 +103,9 @@ const UpdateForm: React.FC<CreateFormProps> = ({
               ? FormEnums.QuestionType.TEXT
               : item.type === AnswerType.SINGLE_SELECT
               ? FormEnums.QuestionType.SELECT
-              : FormEnums.QuestionType.MULTISELECT,
+              : item.type === AnswerType.MULTI_SELECT
+              ? FormEnums.QuestionType.MULTISELECT
+              : FormEnums.QuestionType.ATTACHMENT,
           select: item.options.map((item) => item.value),
         })),
       },
@@ -130,7 +134,9 @@ const UpdateForm: React.FC<CreateFormProps> = ({
       return;
     }
 
-    const filteredData = data.filter((item) => item.type !== AnswerType.TEXT);
+    const filteredData = data.filter(
+      (item) => item.type !== AnswerType.TEXT && item.type !== AnswerType.ATTACHMENT
+    );
     const optionsValid = filteredData.every((item) => {
       return item.options.some((option) => option.selected === true);
     });

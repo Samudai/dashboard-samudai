@@ -58,7 +58,8 @@ const CreateForm: React.FC<CreateFormProps> = ({ onClose, editFormClick }) => {
       return;
     }
     const optionsValid = data.every((item) => {
-      if (item.type !== 'Text') return item.options.length > 0;
+      if (item.type !== 'Text' && item.type !== 'Attachment')
+        return item.options.length > 0;
       return true;
     });
 

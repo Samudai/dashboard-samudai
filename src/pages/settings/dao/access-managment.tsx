@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   AccessEnums,
   ActivityEnums,
@@ -78,6 +78,13 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
       members: [],
     },
   });
+
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (!access) {
+      navigate(`/${activeDao}/settings/contributor`);
+    }
+  }, [activeDao]);
 
   useEffect(() => {
     const fun = async () => {

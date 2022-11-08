@@ -2,7 +2,7 @@ export enum AnswerType {
   TEXT = 'Text',
   SINGLE_SELECT = 'Single-Select',
   MULTI_SELECT = 'Multi-Select',
-  // ATTACHMENT = 'Attachment',
+  ATTACHMENT = 'Attachment',
 }
 
 export interface FormDataType {

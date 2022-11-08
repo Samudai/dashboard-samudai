@@ -79,14 +79,14 @@ const ViewFormItem: React.FC<CreateFormItemProps> = ({ data, isFirst, id }) => {
           ))}
         </ul>
       )}
-      {/* {answerType === AnswerType.ATTACHMENT && (
-        <FileInput className={styles.attachment}>
+      {answerType === AnswerType.ATTACHMENT && (
+        <div className={styles.attachment}>
           <p className={styles.attachmentBtn}>
             <AttachmentIcon />
             <span>Download</span>
           </p>
-        </FileInput>
-      )} */}
+        </div>
+      )}
     </li>
   );
 };

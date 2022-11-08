@@ -67,8 +67,6 @@ const ProjectAttachments: React.FC<ProjectAttachmentsProps> = ({ onClose, projec
   const [getFolders] = useLazyGetFoldersByPIDQuery();
   const access = project?.access === 'manage_project';
 
-  const validExtensions = ['pdf', 'doc', 'csv', 'xlsx', 'docx', 'jpg', 'jpeg', 'png'];
-
   const fun = async () => {
     try {
       setLoad(true);
@@ -119,6 +117,7 @@ const ProjectAttachments: React.FC<ProjectAttachmentsProps> = ({ onClose, projec
 
     return 'All time';
   })();
+  const validExtensions = ['pdf', 'doc', 'csv', 'xlsx', 'docx', 'jpg', 'jpeg', 'png'];
 
   const handleFileLoad = async (file: File | null) => {
     try {
