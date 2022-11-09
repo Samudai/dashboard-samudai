@@ -36,7 +36,7 @@ const TaskCommentItem: React.FC<TaskCommentItemProps> = ({ comment }) => {
       <div className={styles.left}>
         <div className={styles.img}>
           <img
-            src={comment?.author_member?.profile_picture || '/img/icons/user-1.png'}
+            src={comment?.author_member?.profile_picture || '/img/icons/user-4.png'}
             alt="user"
             className="img-cover"
           />

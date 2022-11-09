@@ -57,6 +57,7 @@ export interface CommonSliceState {
   accessList: {
     [key: string]: AccessEnums.AccessType;
   };
+  tokenCurrency: string;
 }
 
 export const initialState: CommonSliceState = {
@@ -109,4 +110,5 @@ export const initialState: CommonSliceState = {
   },
   pinnedProjects: [],
   accessList: {},
+  tokenCurrency: '',
 };

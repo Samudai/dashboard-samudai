@@ -64,7 +64,8 @@ const TokenGating: React.FC<TokenGatingProps> = () => {
   const navigate = useNavigate();
   useEffect(() => {
     if (!access) {
-      navigate(`/${activeDao}/settings/contributor`);
+      !!activeDao && navigate(`/${activeDao}/settings/contributor`);
+      !activeDao && navigate(`/dashboard/1`);
     }
   }, [activeDao]);
 

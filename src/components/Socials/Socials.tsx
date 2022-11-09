@@ -31,11 +31,11 @@ const Socials: React.FC<SocialsProps> = ({ className, social }) => {
   return (
     <div className={clsx('socials', className)}>
       <ul className="socials__list">
-        <SocialsItem
+        {/* <SocialsItem
           className="icon-discord"
           href={socials?.discord}
           icon={<SocialIcons.Discord />}
-        />
+        /> */}
         <SocialsItem
           className="icon-linkedin"
           href={socials?.linkedIn}

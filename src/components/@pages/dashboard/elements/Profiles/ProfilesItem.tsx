@@ -7,7 +7,7 @@ const ProfilesItem: React.FC<any> = ({ member_id, profile_picture, name, rating 
       <div className="cb-profiles-slide__img">
         <img
           className="img-cover"
-          src={profile_picture || '/mockup/img/user-1.png'}
+          src={profile_picture || '/img/icons/user-4.png'}
           alt="avatar"
         />
       </div>

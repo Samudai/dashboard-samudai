@@ -11,7 +11,7 @@ const mockMembers = [
   '/mockup/img/user-1.png',
   '/mockup/img/user-2.png',
   '/mockup/img/user-3.png',
-  '/mockup/img/user-4.png',
+  '/img/icons/user-4.png',
 ];
 
 const NfTask: React.FC<NfTaskProps> = (props) => {

@@ -65,7 +65,7 @@ const DiscussionItem: React.FC<DiscussionItemProps> = ({
               <p className={styles.name}>By</p>
               <div className={styles.authorImg}>
                 <img
-                  src={data?.created_by?.profile_picture || '/mockup/img/user-1.png'}
+                  src={data?.created_by?.profile_picture || '/img/icons/user-4.png'}
                   alt="img"
                   className="img-cover"
                 />

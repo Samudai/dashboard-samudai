@@ -14,6 +14,7 @@ import Loader from 'components/Loader/Loader';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import { toast } from 'utils/toast';
+import { getMemberId } from 'utils/utils';
 import styles from 'styles/pages/settings-departments.module.scss';
 
 interface AccessManagmentProps {}
@@ -32,7 +33,8 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
   const navigate = useNavigate();
   useEffect(() => {
     if (!access) {
-      navigate(`/${activeDao}/settings/contributor`);
+      !!activeDao && navigate(`/${activeDao}/settings/contributor`);
+      !activeDao && navigate(`/${getMemberId()}/profile`);
     }
   }, [activeDao]);
 

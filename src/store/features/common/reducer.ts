@@ -213,7 +213,15 @@ const reducers = {
     state: CommonSliceState,
     { payload }: PayloadAction<{ pinned: string }>
   ) => {
-    state.pinnedProjects = [...state.pinnedProjects, payload.pinned];
+    if (state.pinnedProjects.indexOf(payload.pinned) === -1) {
+      state.pinnedProjects = [...state.pinnedProjects, payload.pinned];
+    }
+  },
+  addPinnedProjectBulk: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ pinned: string[] }>
+  ) => {
+    state.pinnedProjects = payload.pinned;
   },
   removePinnedProject: (
     state: CommonSliceState,
@@ -238,6 +246,12 @@ const reducers = {
     { payload }: PayloadAction<{ projectDao: string }>
   ) => {
     state.projectDao = payload.projectDao;
+  },
+  changeTokenCurrency: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ tokenCurrency: string }>
+  ) => {
+    state.tokenCurrency = payload.tokenCurrency;
   },
 };
 

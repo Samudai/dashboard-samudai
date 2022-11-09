@@ -9,6 +9,7 @@ import NavButton from 'ui/@buttons/NavButton/NavButton';
 import FileInput from 'ui/@form/FileInput/FileInput';
 import Attachment from 'ui/Attachment/Attachment';
 import { downloadFile, uploadFile } from 'utils/fileupload/fileupload';
+import { toast } from 'utils/toast';
 import { FileUploadType, StorageType } from 'utils/types/FileUpload';
 import styles from '../styles/TaskAttachments.module.scss';
 
@@ -36,11 +37,19 @@ const TaskAttachments: React.FC<TaskAttachmentsProps> = ({ task }) => {
   const validExtensions = ['pdf', 'doc', 'csv', 'xlsx', 'docx'];
   const handleFileLoad = async (file: File | null) => {
     const ext = file?.name.split('.').pop();
-    if (ext && !validExtensions.includes(ext)) return;
-    if (!file) return;
-    if (file?.size > 1e7) return;
-    const res = await uploadFile(file, FileUploadType.TASK, StorageType.IPFS, task.task_id);
+    if (ext && !validExtensions.includes(ext))
+      return toast('Failure', 5000, 'Invalid file type', '')();
+    if (!file) return toast('Failure', 5000, 'Invalid file type', '')();
+    if (file?.size > 1e7) return toast('Failure', 5000, 'File size too large', '')();
+    toast('Attention', 5000, 'Uploading file...', '')();
+    const res = await uploadFile(
+      file,
+      FileUploadType.TASK,
+      StorageType.IPFS,
+      task.task_id
+    );
     setAttachments((prev) => [...prev, res as TaskFile]);
+    toast('Success', 5000, 'File uploaded successfully', '')();
     refetch();
   };
 

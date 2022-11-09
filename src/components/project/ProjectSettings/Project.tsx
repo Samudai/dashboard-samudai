@@ -258,41 +258,73 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
       </AccessManagmentItem>
       <AccessManagmentItem className={styles.membersItem} title="Members">
         <ul className={clsx(styles.users, 'orange-scrollbar')}>
-          {users?.map((user) => (
-            <li className={styles.usersItem} key={user.member_id}>
+          {!!users &&
+            users?.length > 0 &&
+            users?.map((user) => (
+              <li className={styles.usersItem} key={user.member_id}>
+                <div className={styles.usersLeft}>
+                  <UserInfo
+                    data={{
+                      member_id: user.member_id,
+                      username: user.username,
+                      name: user.name,
+                      profile_picture: user.profile_picture,
+                    }}
+                  />
+                </div>
+                {/* <div className={styles.usersRight}>
+                  <p className={styles.usersTaskCount}>12</p>
+                  <p className={styles.usersTaskTitle}>Tasks</p>
+                </div> */}
+              </li>
+            ))}
+          {!!users && users?.length === 0 && (
+            <li className={styles.usersItem} style={{ padding: '0' }}>
               <div className={styles.usersLeft}>
-                <UserInfo
-                  data={{
-                    member_id: user.member_id,
-                    username: user.username,
-                    name: user.name,
-                    profile_picture: user.profile_picture,
-                  }}
-                />
-              </div>
-              <div className={styles.usersRight}>
-                <p className={styles.usersTaskCount}>12</p>
-                <p className={styles.usersTaskTitle}>Tasks</p>
+                <p
+                  className={styles.usersTaskCount}
+                  style={{ color: '#fdc087', font: '400 14px/1.25 "Lato", sans-serif' }}
+                >
+                  No members assigned yet
+                </p>
               </div>
             </li>
-          ))}
+          )}
         </ul>
       </AccessManagmentItem>
-      <AccessManagmentItem className={styles.centerItem} title="Save">
-        <Button color="green" className={styles.shareBtn} onClick={handleSave}>
-          <span>Save</span>
-        </Button>
+
+      <AccessManagmentItem className={styles.centerItem} title="">
+        <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+          <Button
+            color="lavender"
+            className={styles.shareBtn}
+            onClick={sharePopUp.open}
+            style={{ margin: '0' }}
+          >
+            <span>Share</span>
+          </Button>
+          <Button
+            color="green"
+            className={styles.shareBtn}
+            onClick={handleSave}
+            style={{ margin: '0' }}
+          >
+            <span>Save</span>
+          </Button>
+        </div>
       </AccessManagmentItem>
 
-      <AccessManagmentItem className={styles.centerItem} title="Share Project">
-        <Button color="lavender" className={styles.shareBtn} onClick={sharePopUp.open}>
-          <span>Share</span>
-        </Button>
-      </AccessManagmentItem>
-      <AccessManagmentItem className={styles.centerItem} title="Delete Project">
-        <Button color="orange" className={styles.shareBtn} onClick={deletePopUp.open}>
-          <span>Delete</span>
-        </Button>
+      <AccessManagmentItem className={styles.centerItem} title="">
+        <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '50px' }}>
+          <Button
+            color="orange"
+            className={styles.shareBtn}
+            onClick={deletePopUp.open}
+            style={{ margin: '0' }}
+          >
+            <span>Delete</span>
+          </Button>
+        </div>
       </AccessManagmentItem>
       <PopupBox active={sharePopUp.active} onClose={sharePopUp.close}>
         <ShareProject onClose={sharePopUp.close} projectId={project.project_id!} />

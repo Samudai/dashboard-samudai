@@ -31,7 +31,7 @@ const MessageComp: React.FC<MessageProps> = ({
       {showAvatar && !me && (
         <div className={styles.avatar}>
           <img
-            src={data?.sender?.profile_picture || '/mockup/img/header-avatar.png'}
+            src={data?.sender?.profile_picture || '/img/icons/user-4.png'}
             alt="avatar"
             className="img-cover"
           />

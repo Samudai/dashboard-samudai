@@ -2,11 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { AccessEnums, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
-import { selectAccessList } from 'store/features/common/slice';
+import { addPinnedProjectBulk, selectAccessList } from 'store/features/common/slice';
 import { useLazyGetConnectedContributorQuery } from 'store/services/Settings/settings';
 import { getProjectByMemberIdQRequest } from 'store/services/projects/model';
 import usePopup from 'hooks/usePopup';
-import { useTypedSelector } from 'hooks/useStore';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import ProjectCreate from 'components/@popups/ProjectCreate/ProjectCreate';
 import ProjectImport from 'components/@popups/ProjectImport/ProjectImport';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
@@ -48,6 +48,9 @@ const Projects: React.FC<ProjectsProps> = ({ projects, fetch1 }) => {
   const [cardLayout, setCardLayout] = useState<LayoutType>(LayoutType.BLOCKS);
   const [maxView, setMaxView] = useState<number>(3);
   const [access, setAccess] = useState<boolean>(false);
+
+  const dispatch = useTypedDispatch();
+
   const handleNavPage = (next: number) => {
     let nextPage = page + next;
     if (nextPage <= 0 || nextPage >= COUNT_SHOW_PAGES) return;
@@ -115,6 +118,18 @@ const Projects: React.FC<ProjectsProps> = ({ projects, fetch1 }) => {
         console.log('error');
       });
   }, []);
+
+  useEffect(() => {
+    dispatch(
+      addPinnedProjectBulk({
+        pinned: (
+          projects
+            ?.filter((val) => val.access !== 'hidden')
+            .filter((val) => val.pinned) || []
+        ).map((val) => val.project_id) as string[],
+      })
+    );
+  }, [projects]);
 
   return (
     <div className={styles.root}>

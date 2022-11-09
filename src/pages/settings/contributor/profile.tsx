@@ -117,17 +117,18 @@ const Profile: React.FC<ProfileProps> = (props) => {
             else setIsValid(false);
           });
       }
-      if (name === 'name') {
-        const regex = new RegExp('^(?=.{2,20}$)[a-zA-Z]+(?: [a-zA-Z]+)?$');
-        if (!regex.test(e.target.value.trim().toLowerCase()))
-          return toast('Failure', 5000, 'Please Enter a Valid Name', '')();
-      }
+
       setFormData({ ...formData, [name]: e.target.value });
     };
   };
 
   const handleSave = async () => {
     if (!formData.name.trim()) return toast('Failure', 5000, 'Name is required', '')();
+    if (!!formData.name.trim()) {
+      const regex = new RegExp('^(?=.{2,20}$)[a-zA-Z]+(?: [a-zA-Z]+)?$');
+      if (!regex.test(formData.name.trim().toLowerCase()))
+        return toast('Failure', 5000, 'Please Enter a Valid Name', '')();
+    }
     if (!formData.username.trim())
       return toast('Failure', 5000, 'Username is required', '')();
     const regex = new RegExp('^(?=[a-z0-9._]{3,18}$)(?!.*[_.]{2})[^_.].*[^_.]$');

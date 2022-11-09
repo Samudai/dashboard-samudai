@@ -87,7 +87,11 @@ const ShareProject: React.FC<IProps> = ({ onClose, projectId }) => {
                 styles={selectRoleStyles1}
                 placeholder="Select Access"
                 formatOptionLabel={(data: { label: string }) => (
-                  <div className={styles.label} data-select-label>
+                  <div
+                    className={styles.label}
+                    data-select-label
+                    style={{ color: 'white' }}
+                  >
                     {data.label}
                   </div>
                 )}
@@ -110,14 +114,25 @@ const ShareProject: React.FC<IProps> = ({ onClose, projectId }) => {
           )}
           {!!link && (
             <>
-              <div style={{ width: '90%', marginLeft: '30px', marginTop: '20px' }}>
-                <Input
+              <div
+                style={{
+                  width: '90%',
+                  marginTop: '20px',
+                  textAlign: 'center',
+                  background: '#1f2123',
+                  height: '40px',
+                  lineHeight: 2.4,
+                  borderRadius: '15px',
+                }}
+              >
+                {/* <Input
                   placeholder="Type text..."
                   className={styles.textarea}
                   value={link}
                   onChange={() => {}}
                   disabled
-                />
+                /> */}
+                <span style={{ color: 'white', padding: '15px' }}>{link}</span>
               </div>
               <div style={{ marginTop: '30px', minWidth: '30px' }}>
                 <Button

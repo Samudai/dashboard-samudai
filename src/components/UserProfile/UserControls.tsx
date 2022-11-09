@@ -75,7 +75,7 @@ const UserControls: React.FC<UserInfoProps> = memo(
             color={'green'}
           >
             {/* <PersonAddIcon /> */}
-            <span>Invite</span>
+            <span>Invite Friends</span>
           </Button>
         )}
         {call && showConnect && !connect && (

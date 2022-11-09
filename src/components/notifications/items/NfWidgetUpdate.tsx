@@ -1,8 +1,8 @@
 import { NfPerson } from '../elements/Components';
 import clsx from 'clsx';
+import Button from 'ui/@buttons/Button/Button';
 import { NfCard } from '../elements';
 import styles from '../styles/items/NfWidgetUpdate.module.scss';
-import Button from 'ui/@buttons/Button/Button';
 
 interface NfWidgetUpdateProps {}
 
@@ -10,7 +10,7 @@ const NfWidgetUpdate: React.FC<NfWidgetUpdateProps> = (props) => {
   return (
     <NfCard component="ul" className={styles.root}>
       <li className={clsx(styles.col, styles.colPerson)}>
-        <NfPerson img="/img/icons/user-3.png" name="Phyllis Hall" />
+        <NfPerson img="/img/icons/user-4.png" name="Phyllis Hall" />
       </li>
       <li className={clsx(styles.col, styles.colAction)}>
         <p className="nf-title">Updated a widget Calendar info</p>

@@ -86,7 +86,7 @@ const ActiveProjects: React.FC = () => {
               textAlign: 'center',
             }}
           >
-            No recent transactions
+            No Active Projects
           </div>
         )}
       </Block.Scrollable>

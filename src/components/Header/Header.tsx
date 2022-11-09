@@ -103,7 +103,7 @@ const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
               className={styles.userImg}
             >
               <img
-                src={!!profilePicture ? profilePicture : '/mockup/img/user-4.png'}
+                src={!!profilePicture ? profilePicture : '/img/icons/user-4.png'}
                 alt="avatar"
               />
             </NavLink>
