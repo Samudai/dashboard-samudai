@@ -3,7 +3,7 @@ const ActivityItem = ({ idx, img, name, action, time }: any) => {
     <li className="recent-activity-item" key={idx}>
       <div className="recent-activity-item__point"></div>
       <div className="recent-activity-item__user">
-        <img className="img-cover" src={img || '/mockup/img/user-4.png'} alt="user" />
+        <img className="img-cover" src={img || '/img/icons/user-4.png'} alt="user" />
       </div>
       <div className="recent-activity-item__content">
         <p className="recent-activity-item__action">

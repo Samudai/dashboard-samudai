@@ -4,10 +4,14 @@ import { GnosisFetch } from '@samudai_xyz/web3-sdk';
 import { GnosisTypes } from '@samudai_xyz/web3-sdk';
 import axios from 'axios';
 import { ethers } from 'ethers';
-import { selectActiveDao, selectProvider } from 'store/features/common/slice';
+import {
+  changeTokenCurrency,
+  selectActiveDao,
+  selectProvider,
+} from 'store/features/common/slice';
 import { useLazyGetDefaultProviderQuery } from 'store/services/Dashboard/dashboard';
 import useRequest from 'hooks/useRequest';
-import { useTypedSelector } from 'hooks/useStore';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
 import TokensItem from './TokensItem';
@@ -18,6 +22,8 @@ const Tokens: React.FC = () => {
   const [defaultProvider] = useLazyGetDefaultProviderQuery();
   // const user = useTypedSelector(selectUserData);
   // const [fetchData, loading] = useRequest(async function () {});
+
+  const dispatch = useTypedDispatch();
   const [loading, setLoading] = useState<boolean>(false);
   const providerEth = useTypedSelector(selectProvider);
   const activeDAO = useTypedSelector(selectActiveDao);
@@ -34,6 +40,7 @@ const Tokens: React.FC = () => {
         const bal = await gnosis.getSafeBalance();
         console.log(bal);
         const balance = bal as GnosisTypes.SafeBalanceUsdResponse[];
+        console.log('token', balance);
         if (!!bal) {
           console.log('balance', balance);
           balance.sort(

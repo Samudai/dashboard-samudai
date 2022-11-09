@@ -1,5 +1,7 @@
 import clsx from 'clsx';
 import { ethers } from 'ethers';
+import { selectTokenCurrency } from 'store/features/common/slice';
+import { useTypedSelector } from 'hooks/useStore';
 import { cutText } from 'utils/format';
 import { numFormatter } from 'utils/utils';
 

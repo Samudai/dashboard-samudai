@@ -19,7 +19,7 @@ const ReviewsItem: React.FC<any> = ({
         {/* <NavLink to={'#' + id}> */}
         <img
           className="img-cover"
-          src={member?.profile_picture || `/mockup/img/user-1.png`}
+          src={member?.profile_picture || `/img/icons/user-4.png`}
           alt="user"
         />
         {/* </NavLink> */}

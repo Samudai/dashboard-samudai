@@ -76,6 +76,7 @@ const SelectRole: React.FC<SelectRoleProps> = ({ roles, setFormData, id, formDat
       <h3 className={styles.suptitle}>Roles</h3>
       <Select
         value={defaultOptions}
+        defaultValue={defaultOptions}
         classNamePrefix="rs"
         isClearable={true}
         inputValue={search}

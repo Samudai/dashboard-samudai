@@ -3,6 +3,7 @@ import { useLazyGetConnectedContributorQuery } from 'store/services/Settings/set
 import GcalIntegration from 'components/@pages/settings/GcalIntegration';
 import IntegrationsCeramic from 'components/@pages/settings/IntegrationsCeramic';
 import IntegrationsConnectItem from 'components/@pages/settings/IntegrationsConnectItem';
+import Loader from 'components/Loader/Loader';
 import { getMemberId } from 'utils/utils';
 import styles from 'styles/pages/settings-connected-apps.module.scss';
 
@@ -31,6 +32,7 @@ const ConnectedApps: React.FC<ConnectedAppsProps> = (props) => {
   const [ceramic, setCeramic] = useState('');
   const [getConnectedApps] = useLazyGetConnectedContributorQuery();
   const [notionConnected, setNotionConnected] = useState(false);
+  const [load, setLoad] = useState(true);
   const [list, setList] = useState<connectedList>({
     discord: {
       connected: false,
@@ -51,6 +53,7 @@ const ConnectedApps: React.FC<ConnectedAppsProps> = (props) => {
   });
 
   useEffect(() => {
+    setLoad(true);
     getConnectedApps(getMemberId())
       .unwrap()
       .then((res) => {
@@ -94,8 +97,10 @@ const ConnectedApps: React.FC<ConnectedAppsProps> = (props) => {
               break;
           }
         });
+        setLoad(false);
       })
       .catch(() => {
+        setLoad(false);
         console.log('error');
       });
   }, []);
@@ -106,6 +111,7 @@ const ConnectedApps: React.FC<ConnectedAppsProps> = (props) => {
       const localData = localStorage.getItem(connectedApp);
       if (!!localData) {
         setNotionConnected(localData === 'true');
+        localStorage.removeItem(connectedApp);
       }
     }
     window.addEventListener('storage', checkUserData);
@@ -114,7 +120,7 @@ const ConnectedApps: React.FC<ConnectedAppsProps> = (props) => {
     };
   }, []);
 
-  return (
+  return !load ? (
     <div className={styles.root}>
       <ul className={styles.links}>
         <IntegrationsConnectItem
@@ -139,7 +145,7 @@ const ConnectedApps: React.FC<ConnectedAppsProps> = (props) => {
         <IntegrationsConnectItem
           name="Notion"
           icon="/img/socials/notion.svg"
-          isConnected={list.notion.connected || notionConnected}
+          isConnected={notionConnected || list.notion.connected}
           value={list.notion.value}
         />
         {/* <IntegrationsCeramic
@@ -151,6 +157,8 @@ const ConnectedApps: React.FC<ConnectedAppsProps> = (props) => {
         /> */}
       </ul>
     </div>
+  ) : (
+    <Loader />
   );
 };
 

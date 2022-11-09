@@ -27,7 +27,7 @@ const NfRequest: React.FC<NfRequestProps> = ({ type, data }) => {
         <NfPerson
           img={
             data?.notificationContent?.metaData?.member?.profile_picture ||
-            '/img/icons/user-3.png'
+            '/img/icons/user-4.png'
           }
           name={data?.notificationContent.metaData?.member?.name || 'Unknown'}
         />

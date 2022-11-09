@@ -159,7 +159,7 @@ const Sidebar: React.FC<SidebarProps> = ({ mini, className, onFocus }) => {
             >
               <div className="sidebar__selectItemImg">
                 <img
-                  src={candidate?.profile_picture || '/mockup/img/user-1.png'}
+                  src={candidate?.profile_picture || '/img/icons/user-4.png'}
                   alt="avatar"
                   className="img-cover"
                 />

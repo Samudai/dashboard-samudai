@@ -20,7 +20,7 @@ const UserInfo: React.FC<UserInfoProps> = ({ data, rating, className, removeRati
     <div className={clsx(styles.root, className)}>
       <div className={styles.img1} data-role="ui-img">
         <img
-          src={data?.profile_picture || '/mockup/img/user-2.png'}
+          src={data?.profile_picture || '/img/icons/user-4.png'}
           alt="avatar"
           className="img-cover"
         />

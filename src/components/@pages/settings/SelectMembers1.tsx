@@ -53,7 +53,7 @@ const SelectMembers1: React.FC<SelectMembersProps> = () => {
           <div className={styles.content}>
             <div className={styles.contentImg} data-select-avatar>
               <img
-                src={user.profile_picture || '/mockup/img/header-avatar.png'}
+                src={user.profile_picture || '/img/icons/user-4.png'}
                 alt="avatar"
                 className="img-cover"
               />

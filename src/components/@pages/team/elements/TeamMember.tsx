@@ -16,7 +16,7 @@ const TeamMember: React.FC<TeamMemberProps> = ({ active, data, onClick }) => {
       <div className={styles.left}>
         <div className={styles.img}>
           <img
-            src={data.profile_picture || '/mockup/img/header-avatar.png'}
+            src={data.profile_picture || '/img/icons/user-4.png'}
             alt="avatar"
             className="img-cover"
           />

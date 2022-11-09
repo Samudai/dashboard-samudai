@@ -87,6 +87,7 @@ const SelectMembers: React.FC<SelectMembersProps> = ({
       <h3 className={styles.suptitle}>Members</h3>
       <Select
         value={defaultOptions}
+        defaultValue={defaultOptions}
         classNamePrefix="rs"
         inputValue={search}
         isMulti={true}
@@ -105,7 +106,7 @@ const SelectMembers: React.FC<SelectMembersProps> = ({
           <div className={styles.content}>
             <div className={styles.contentImg} data-select-avatar>
               <img
-                src={user.profile_picture || '/mockup/img/header-avatar.png'}
+                src={user.profile_picture || '/img/icons/user-4.png'}
                 alt="avatar"
                 className="img-cover"
               />

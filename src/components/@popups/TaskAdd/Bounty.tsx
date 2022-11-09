@@ -267,7 +267,7 @@ const Bounty: React.FC<props> = ({
         <ul className={styles.row} data-row-second>
           <li className="members__item" data-role="item" style={{ marginTop: '8px' }}>
             <img
-              src={item?.user?.profile_picture || '/mockup/img/header-avatar.png'}
+              src={item?.user?.profile_picture || '/img/icons/user-4.png'}
               alt="user"
             />
           </li>

@@ -138,7 +138,7 @@ const ProposalsDetails: React.FC<ProposalsDetailsProps> = ({
           <p className={styles.infoValue}>
             {/* TODO: Update Icon to Image */}
             <div className={styles.infoUser}>
-              <img src="/mockup/img/user-1.png" alt="img-cover" />
+              <img src="/img/icons/user-4.png" alt="img-cover" />
             </div>
             <span
               className={styles.infoLink}

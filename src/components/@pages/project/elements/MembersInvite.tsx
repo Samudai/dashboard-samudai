@@ -9,9 +9,9 @@ import Popup from 'components/@popups/components/Popup/Popup';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Button from 'ui/@buttons/Button/Button';
+import CloseButton from 'ui/@buttons/Close/Close';
 import Highlighter from 'ui/Highlighter/Highlighter';
 import styles from '../styles/MembersInvite.module.scss';
-import CloseButton from 'ui/@buttons/Close/Close';
 
 type User = {
   member_id: string;
@@ -69,7 +69,7 @@ const MembersInvite: React.FC<MembersInviteProps> = ({ members, onClose }) => {
           <React.Fragment>
             <div className={styles.selectIcon}>
               <img
-                src={user.profile_picture || '/mockup/img/header-avatar.png'}
+                src={user.profile_picture || '/img/icons/user-4.png'}
                 alt="user"
                 className="img-cover"
               />
@@ -86,7 +86,7 @@ const MembersInvite: React.FC<MembersInviteProps> = ({ members, onClose }) => {
           <li className={styles.membersItem}>
             <div className={styles.membersImg}>
               <img
-                src={member.profile_picture || '/mockup/img/header-avatar.png'}
+                src={member.profile_picture || '/img/icons/user-4.png'}
                 alt="user"
                 className="img-cover"
               />

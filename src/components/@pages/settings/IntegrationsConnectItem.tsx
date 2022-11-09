@@ -63,7 +63,7 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
   }, []);
 
   const handleConnect = async () => {
-    if (!isConnected) {
+    if (!isConnectedState) {
       if (name === 'Notion' || name === 'Github' || name === 'Gnosis') {
         if (name === 'Notion') {
           const host = encodeURIComponent(window.location.origin + '/notion');

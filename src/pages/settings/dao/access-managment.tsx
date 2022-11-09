@@ -82,7 +82,8 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
   const navigate = useNavigate();
   useEffect(() => {
     if (!access) {
-      navigate(`/${activeDao}/settings/contributor`);
+      !!activeDao && navigate(`/${activeDao}/settings/contributor`);
+      !activeDao && navigate(`/${getMemberId()}/profile`);
     }
   }, [activeDao]);
 
