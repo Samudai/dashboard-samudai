@@ -55,7 +55,7 @@ const AddContributor: React.FC<AddContributorProps> = ({
           task_id: task?.task_id!,
           assignee_member:
             type === 'add'
-              ? [...task?.assignee_member!, id]
+              ? [...(task?.assignee_member || [])!, id]
               : (task?.assignee_member || []).filter((item) => item !== id),
           assignee_clan: [],
           updated_by: getMemberId(),
@@ -125,11 +125,15 @@ const AddContributor: React.FC<AddContributorProps> = ({
       }, 1000);
       // onClose?.();
     } catch (err: any) {
-      toast('Failure', 5000, 'Someting went wrong', err?.data?.message)();
+      toast('Failure', 5000, 'Someting went wrong', err?.message)();
     }
   };
   const fun = async () => {
-    if (search.length < 3) setAsigneeUsers(finalUsers || user || ([] as IMember[]));
+    if (search.length < 3) {
+      console.log(finalUsers);
+      setAsigneeUsers(finalUsers);
+      return;
+    }
     try {
       const res = await searchMember(search).unwrap();
       setAsigneeUsers(res?.data || ([] as IMember[]));
@@ -141,7 +145,7 @@ const AddContributor: React.FC<AddContributorProps> = ({
   const searchFun = useDebounce(fun, 500);
   useEffect(() => {
     searchFun(undefined);
-  }, [search]);
+  }, [search, finalUsers]);
 
   useEffect(() => {
     setFinalUsers(user || ([] as IMember[]));
@@ -190,7 +194,7 @@ const AddContributor: React.FC<AddContributorProps> = ({
                     className={styles.addBtn}
                     onClick={() => handleAddDelete(user?.member_id, 'delete', user)}
                   >
-                    <PlusIcon />
+                    {/* <PlusIcon /> */}
                     <span>Remove</span>
                   </Button>
                 )}

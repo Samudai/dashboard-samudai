@@ -123,7 +123,7 @@ const Dao = () => {
   };
 
   if (!widgets.length) return null;
-
+  if (!fetchDashboard) return null;
   return !!token_gating && !token_val ? (
     <div
       style={{

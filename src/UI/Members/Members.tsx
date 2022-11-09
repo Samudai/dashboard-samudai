@@ -28,10 +28,7 @@ const Members: React.FC<MembersProps> = ({
       <ul className="members__list" data-role="list">
         {users.slice(0, max).map((user, id) => (
           <li className="members__item" key={id} data-role="item">
-            <img
-              src={user?.profile_picture || '/mockup/img/header-avatar.png'}
-              alt="user"
-            />
+            <img src={user?.profile_picture || '/img/icons/user-4.png'} alt="user" />
           </li>
         ))}
       </ul>

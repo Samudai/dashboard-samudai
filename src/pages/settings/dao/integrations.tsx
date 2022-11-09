@@ -17,6 +17,7 @@ import IntegrationsConnectItem from 'components/@pages/settings/IntegrationsConn
 import ConnectSnapshot from 'components/@pages/settings/connects/ConnectSnapshot';
 import ConnectTwitter from 'components/@pages/settings/connects/ConnectTwitter';
 import Loader from 'components/Loader/Loader';
+import { getMemberId } from 'utils/utils';
 import styles from 'styles/pages/integrations.module.scss';
 
 interface IntegrationsProps {}
@@ -81,7 +82,8 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
   const navigate = useNavigate();
   useEffect(() => {
     if (!access) {
-      navigate(`/${activeDao}/settings/contributor`);
+      !!activeDao && navigate(`/${activeDao}/settings/contributor`);
+      !activeDao && navigate(`/${getMemberId()}/profile`);
     }
   }, [activeDao]);
 

@@ -1,6 +1,6 @@
 import React from 'react';
-import SettingsPage from 'pages/settings';
 import { Navigate } from 'react-router-dom';
+import SettingsPage from 'pages/settings';
 import { IRoute } from '../types';
 
 export const settingRoutes: IRoute[] = [
@@ -28,11 +28,11 @@ export const settingRoutes: IRoute[] = [
       },
       {
         path: 'contributor',
-        component: React.lazy(() => import('pages/settings/contributor/profile'))
+        component: React.lazy(() => import('pages/settings/contributor/profile')),
       },
       {
         path: 'contributor/apps',
-        component: React.lazy(() => import('pages/settings/contributor/connected-apps'))
+        component: React.lazy(() => import('pages/settings/contributor/connected-apps')),
       },
       {
         path: '*',

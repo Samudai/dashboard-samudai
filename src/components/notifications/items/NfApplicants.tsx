@@ -1,8 +1,8 @@
+import { NfPerson } from '../elements/Components';
 import clsx from 'clsx';
 import Button from 'ui/@buttons/Button/Button';
 import { cutText } from 'utils/format';
 import { NfCard } from '../elements';
-import { NfPerson } from '../elements/Components';
 import styles from '../styles/items/NfApplicants.module.scss';
 
 interface NfApplicantsProps {}
@@ -11,10 +11,10 @@ const NfApplicants: React.FC<NfApplicantsProps> = (props) => {
   return (
     <NfCard component="ul" className={styles.root}>
       <li className={clsx(styles.col, styles.colPerson)}>
-        <NfPerson 
-          img='/img/icons/user-2.png'
-          name='Phyllis Hall'
-          subtext='San Francisco, California'
+        <NfPerson
+          img="/img/icons/user-4.png"
+          name="Phyllis Hall"
+          subtext="San Francisco, California"
         />
       </li>
       <li className={clsx(styles.col, styles.colRating)}>
@@ -35,7 +35,7 @@ const NfApplicants: React.FC<NfApplicantsProps> = (props) => {
         <p className="nf-title">@alenawilliams01</p>
       </li>
       <li className={clsx(styles.col, styles.colControl)}>
-        <Button color='black' className={styles.viewBtn}>
+        <Button color="black" className={styles.viewBtn}>
           <span>View</span>
         </Button>
       </li>

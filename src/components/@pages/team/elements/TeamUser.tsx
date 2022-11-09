@@ -25,7 +25,7 @@ const TeamUser: React.FC<TeamUserProps> = ({ user }) => {
       <div className={styles.user}>
         <div className={styles.userImg}>
           <img
-            src={user?.member?.profile_picture || '/mockup/img/header-avatar.png'}
+            src={user?.member?.profile_picture || '/img/icons/user-4.png'}
             alt="avatar"
             className="img-cover"
           />

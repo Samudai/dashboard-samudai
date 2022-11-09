@@ -38,7 +38,7 @@
 }
 .usersTaskCount {
   font: 600 18px/1.22 $lato;
-  color: #F0F0F0;
+  color: #f0f0f0;
 }
 .usersTaskTitle {
   margin-top: 4px;
@@ -62,4 +62,13 @@
     font: $fontMedium;
     color: $clr-white;
   }
+}
+
+.shareSave {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  justify-content: space-between;
+  margin-top: 40px;
+  margin-left: 210px;
 }
