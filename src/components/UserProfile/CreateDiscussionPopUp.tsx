@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useCreateDiscussionMutation } from 'store/services/Discussion/discussion';
+import { projectSearch } from 'store/services/Search/Model';
+import { useLazyProjectSearchQuery } from 'store/services/Search/Search';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Loader from 'components/Loader/Loader';
@@ -18,6 +20,12 @@ interface IProps {
 const CreateDiscussion: React.FC<IProps> = ({ onClose, data }) => {
   const [load, setLoad] = useState<boolean>(false);
   const [CreateDiscussion] = useCreateDiscussionMutation();
+  const [search, setSearch] = useState<string>('');
+  const [searchResult, setSearchResult] = useState<projectSearch[]>(
+    [] as projectSearch[]
+  );
+  const [selected, setSelected] = useState<projectSearch>({} as projectSearch);
+  const [searchProject] = useLazyProjectSearchQuery();
   const navigate = useNavigate();
   const { daoid } = useParams();
 

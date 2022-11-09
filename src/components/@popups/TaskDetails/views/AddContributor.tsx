@@ -46,6 +46,7 @@ const AddContributor: React.FC<AddContributorProps> = ({
   const [searchMember] = useLazySearchMemberQuery();
   const [asigneeUsers, setAsigneeUsers] = useState<IMember[]>([]);
   const [ids, setIds] = useState<string[]>([]);
+  const [finalUsers, setFinalUsers] = useState<IMember[]>([]);
   const handleAddDelete = async (id: string, type: 'add' | 'delete', user: IMember) => {
     try {
       const res = await assignTask({
@@ -96,25 +97,39 @@ const AddContributor: React.FC<AddContributorProps> = ({
         },
       });
       if (type === 'add') {
-        setIds([...ids, id]);
-        setAsigneeUsers([...asigneeUsers, user]);
+        // let addBool = true;
+        // console.log(asigneeUsers);
+        // asigneeUsers.forEach((item) => {
+        //   console.log(item.member_id, id);
+        //   if (item.member_id === user?.member_id) {
+        //     addBool = false;
+        //     return;
+        //   }
+        // });
+        setAsigneeUsers([...finalUsers, user]);
+        if (!ids.includes(id)) {
+          setIds([...ids, id]);
+        }
+        setFinalUsers([...finalUsers, user]);
+
         clearSearch();
       } else {
         setIds(ids.filter((item) => item !== id));
-        setAsigneeUsers(asigneeUsers.filter((item) => item.member_id !== id));
+        setAsigneeUsers(finalUsers.filter((item) => item.member_id !== id));
+        setFinalUsers(finalUsers.filter((item) => item.member_id !== id));
         clearSearch();
       }
       setTimeout(() => {
         getTaskDetails?.();
-      }, 2000);
+        getTaskDetails?.();
+      }, 1000);
       // onClose?.();
     } catch (err: any) {
       toast('Failure', 5000, 'Someting went wrong', err?.data?.message)();
     }
   };
   const fun = async () => {
-    if (search.length === 0) setAsigneeUsers(user || ([] as IMember[]));
-    if (search.length < 3) return;
+    if (search.length < 3) setAsigneeUsers(finalUsers || user || ([] as IMember[]));
     try {
       const res = await searchMember(search).unwrap();
       setAsigneeUsers(res?.data || ([] as IMember[]));
@@ -125,9 +140,14 @@ const AddContributor: React.FC<AddContributorProps> = ({
 
   const searchFun = useDebounce(fun, 500);
   useEffect(() => {
-    setIds(task?.assignee_member || []);
     searchFun(undefined);
   }, [search]);
+
+  useEffect(() => {
+    setFinalUsers(user || ([] as IMember[]));
+    setAsigneeUsers(user || ([] as IMember[]));
+    setIds(user?.map((val) => val.member_id) || []);
+  }, []);
 
   return (
     <React.Fragment>

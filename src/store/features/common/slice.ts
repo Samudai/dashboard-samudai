@@ -96,6 +96,7 @@ export const {
   changeAccessList,
   createEventPopUp,
   changeProjectDao,
+  addPinnedProjectBulk,
 } = commonSlice.actions;
 
 export default commonSlice.reducer;

@@ -87,7 +87,11 @@ const ShareProject: React.FC<IProps> = ({ onClose, projectId }) => {
                 styles={selectRoleStyles1}
                 placeholder="Select Access"
                 formatOptionLabel={(data: { label: string }) => (
-                  <div className={styles.label} data-select-label>
+                  <div
+                    className={styles.label}
+                    data-select-label
+                    style={{ color: 'white' }}
+                  >
                     {data.label}
                   </div>
                 )}

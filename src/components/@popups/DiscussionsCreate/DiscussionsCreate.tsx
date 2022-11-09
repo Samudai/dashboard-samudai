@@ -8,7 +8,11 @@ import { ActivityEnums, Member } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { selectActiveDao } from 'store/features/common/slice';
 import { useCreateDiscussionMutation } from 'store/services/Discussion/discussion';
-import { useLazySearchMemberQuery } from 'store/services/Search/Search';
+import { projectSearch } from 'store/services/Search/Model';
+import {
+  useLazyProjectSearchQuery,
+  useLazySearchMemberQuery,
+} from 'store/services/Search/Search';
 import store from 'store/store';
 import useDebounce from 'hooks/useDebounce';
 import useInput from 'hooks/useInput';
@@ -60,9 +64,31 @@ const DiscussionsCreate: React.FC<DiscussionsCreateProps> = ({
   const [participants, setParticipants] = useState<IUser[]>([]);
   const [associated, setAssociated] = useState<DiscussionType>(DiscussionType.Project);
   const [memberData, setMemberData] = useState<any[]>([]);
+  const [searchProject, setSearchProject] = useState<string>('');
+  const [searchResult, setSearchResult] = useState<projectSearch[]>(
+    [] as projectSearch[]
+  );
+  const [selected, setSelected] = useState<projectSearch>({} as projectSearch);
+  const [searchProjectAPI] = useLazyProjectSearchQuery();
 
   const handleSearch = (value: string) => {
     setSearch(value);
+  };
+  const handleSearchProject = (value: string) => {
+    setSearchProject(value);
+  };
+
+  const fun1 = async () => {
+    if (searchProject.trim().length < 2) return;
+    if (searchProject.length > 0) {
+      const searchVal = searchProject.trim() + '?daoId=' + activeDao;
+      try {
+        const res = await searchProjectAPI(searchVal).unwrap();
+        setSearchResult(res.data || ([] as projectSearch[]));
+      } catch (e) {
+        console.log(e);
+      }
+    }
   };
 
   const fun2 = async () => {
@@ -71,18 +97,27 @@ const DiscussionsCreate: React.FC<DiscussionsCreateProps> = ({
       const res2 = await searchMember(!!search ? `${search}` : '').unwrap();
       setMemberData(res2?.data || ([] as Member[]));
     } catch (err) {
-      toast('Failure', 5000, 'Error in fetching discovery data', '');
+      console.log(err);
     }
   };
   const funMember = useDebounce(fun2, 500);
+  const funProject = useDebounce(fun1, 500);
 
   const handleChange = (e: any) => {
     setAsigneeUsers(Array.isArray(e) ? e.map((x) => x.member_id) : []);
   };
 
+  const handleProject = (e: any) => {
+    setSelected(e.value);
+  };
+
   useEffect(() => {
     funMember(undefined);
   }, [search]);
+
+  useEffect(() => {
+    funProject(undefined);
+  }, [searchProject]);
 
   const handleToggleParticipants = (user: IUser) => {
     if (participants.some((p) => p.id === user.id)) {
@@ -97,7 +132,16 @@ const DiscussionsCreate: React.FC<DiscussionsCreateProps> = ({
       toast('Failure', 5000, 'Input Field cannot be empty', '')();
       return;
     }
-
+    if (associated === DiscussionType.Project) {
+      if (!selected.project_id) {
+        return toast(
+          'Failure',
+          5000,
+          'Select a project to link with this discussion',
+          ''
+        )();
+      }
+    }
     try {
       createDiscussion({
         discussion: {
@@ -106,6 +150,7 @@ const DiscussionsCreate: React.FC<DiscussionsCreateProps> = ({
           description,
           created_by: member_id,
           category: associated,
+          category_id: !!selected ? selected?.project_id : undefined,
           closed: false,
         },
         participants: asigneeUsers,
@@ -119,7 +164,7 @@ const DiscussionsCreate: React.FC<DiscussionsCreateProps> = ({
             created_by: member_id,
             category: associated,
             closedStatus: false,
-            origin: "discussion",
+            origin: 'discussion',
             timestamp: new Date().toUTCString(),
           });
           fetchDiscussions();
@@ -263,6 +308,41 @@ const DiscussionsCreate: React.FC<DiscussionsCreateProps> = ({
           </li>
         ))}
       </ul>
+
+      {associated === DiscussionType.Project && (
+        <>
+          <PopupSubtitle text="Project" />
+          <div style={{ marginTop: '20px' }}>
+            <Select
+              classNamePrefix="rs"
+              inputValue={searchProject}
+              isSearchable
+              isClearable
+              isMulti={false}
+              onChange={handleProject}
+              onInputChange={handleSearchProject}
+              options={searchResult.map((item) => ({
+                ...item,
+                value: item.project_id,
+                label: item.title,
+              }))}
+              placeholder="Type to search"
+              styles={selectRoleStyles}
+              formatOptionLabel={(proj: projectSearch) => (
+                <div className={styles1.content}>
+                  <p
+                    className={styles1.contentName}
+                    data-select-name
+                    style={{ color: 'white' }}
+                  >
+                    <Highlighter search={''} text={proj.title} />
+                  </p>
+                </div>
+              )}
+            />
+          </div>
+        </>
+      )}
       <Button color="green" className={styles.submit} onClick={handleSubmit}>
         <span>Post</span>
       </Button>
