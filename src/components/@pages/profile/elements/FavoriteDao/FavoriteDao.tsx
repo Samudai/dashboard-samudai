@@ -44,7 +44,7 @@ const FavoriteDao: React.FC = () => {
               textAlign: 'center',
             }}
           >
-            No recent transactions
+            No Favourite DAOs
           </div>
         )}
       </Block.Scrollable>

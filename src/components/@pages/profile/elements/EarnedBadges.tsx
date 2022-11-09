@@ -100,7 +100,7 @@ const EarnedBadges: React.FC = () => {
             textAlign: 'center',
           }}
         >
-          No recent transactions
+          No Earned Badges
         </div>
       )}
     </Block>
