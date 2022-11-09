@@ -9,6 +9,7 @@ import {
   selectAccessList,
   selectActiveDao,
   selectProvider,
+  selectTokenCurrency,
 } from 'store/features/common/slice';
 import { selectUserData } from 'store/features/user/slice';
 import { useLazyGetDefaultProviderQuery } from 'store/services/Dashboard/dashboard';
@@ -55,7 +56,7 @@ const Balance: React.FC = (props = {}) => {
     };
     fun();
   }, [daoid]);
-
+  const tokenCurrency = useTypedSelector(selectTokenCurrency);
   return (
     <Block className="total-balance">
       <Block.Header>
@@ -88,6 +89,18 @@ const Balance: React.FC = (props = {}) => {
             >
               <span>Add a wallet</span>
             </button>
+          )}
+          {!access && (
+            <div
+              style={{
+                color: '#fdc087',
+                margin: '20px 0',
+                padding: '10px 0',
+                textAlign: 'center',
+              }}
+            >
+              <span>No Balance to show</span>
+            </div>
           )}
           <div></div>
         </>

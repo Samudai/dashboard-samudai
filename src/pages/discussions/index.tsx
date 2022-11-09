@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Outlet, useParams } from 'react-router-dom';
+import { Outlet, useNavigate, useParams } from 'react-router-dom';
 import {
   AccessEnums,
   Discussion,
@@ -24,6 +24,7 @@ import PlusIcon from 'ui/SVG/PlusIcon';
 import SettingsIcon from 'ui/SVG/SettingsIcon';
 import ChartIcons from 'ui/SVG/chart';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
+import checkIfValidUUID from 'utils/checkIfValidUUID';
 import { getMemberId } from 'utils/utils';
 import styles from 'styles/pages/discussions.module.scss';
 
@@ -48,6 +49,8 @@ const Discussions: React.FC = () => {
   const [loaded2, setLoaded2] = useState(false);
   const [daoName, setDaoName] = useState('Dao');
 
+  const navigate = useNavigate();
+
   const toggleFilter = (type: DiscussionEnums.DiscussionCategory) => {
     if (filter.includes(type)) {
       setFilter(filter.filter((t) => t !== type));
@@ -59,11 +62,19 @@ const Discussions: React.FC = () => {
 
   useEffect(() => {
     // if (!isActiveDropdown) {
+
     const filteredItems = items1.filter((item) => {
       const val = item.category.toLowerCase();
       return filter.includes(val);
     });
     setItems(filteredItems);
+    if (filter.length === 0 || filteredItems.length === 0) {
+      const path = window.location.pathname;
+      const pathArray = path.split('/');
+      if (checkIfValidUUID(pathArray[pathArray.length - 1])) {
+        navigate(pathArray.slice(0, pathArray.length - 1).join('/'));
+      }
+    }
     // }
   }, [isActiveDropdown, filter.length, filter, change, items1]);
 

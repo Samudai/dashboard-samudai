@@ -247,6 +247,12 @@ const reducers = {
   ) => {
     state.projectDao = payload.projectDao;
   },
+  changeTokenCurrency: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ tokenCurrency: string }>
+  ) => {
+    state.tokenCurrency = payload.tokenCurrency;
+  },
 };
 
 export default reducers;
