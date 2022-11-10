@@ -53,6 +53,11 @@ const NfRequest: React.FC<NfRequestProps> = ({ type, data }) => {
           color="green"
           className={clsx(styles.controlBtn, styles.controlBtnAccept)}
           onClick={() => {
+            if (!!data?.notificationContent?.metaData?.onView?.discussion_id) {
+              navigate(
+                `/${data?.notificationContent?.metaData?.onView?.dao_id}/discussions/${data?.notificationContent?.metaData?.onView?.discussion_id}`
+              );
+            }
             if (data?.notificationContent?.metaData?.task?.project_id) {
               navigate(
                 `/${activeDao}/projects/${data?.notificationContent?.metaData?.task?.project_id}/board`
