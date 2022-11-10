@@ -137,28 +137,15 @@ export const downloadFile = async (url: string, storageType: StorageType) => {
     if (storageType === StorageType.IPFS) {
       const storage = makeStorage();
       const result = await storage.get(url);
-      console.log(result);
-      console.log(result.files);
-      const files: any = await result?.files();
-      console.log('Files', files);
-      console.log(await files[0]?.arrayBuffer());
+
+      const files: any = result?.files();
+      result?.files().then((files: any) => {
+        console.log(files);
+      });
+
       files![0].arrayBuffer().then((buffer: any) => {
         const file = new File([buffer], files![0].name);
         const dec = decrypt(file);
-      });
-
-      fetch(
-        'https://samudaicdn.ams3.digitaloceanspaces.com/0172bd6c-198d-4794-9d8c-926fe39ee7fe.jpg'
-      ).then((response) => {
-        response.blob().then((blob) => {
-          let downloadUrl = window.URL.createObjectURL(blob);
-          let pathUrl = new URL(url);
-          let a = document.createElement('a');
-          a.href = downloadUrl;
-          a.download = pathUrl.pathname;
-          a.click();
-        });
-        //window.location.href = response.url;
       });
     } else {
       fetch(url).then((response) => {
