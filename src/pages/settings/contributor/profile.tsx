@@ -168,7 +168,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
 
     try {
       setLoad(false);
-      if (formData.avatar || formData.NFT) {
+      if (formData.avatar) {
         const member_id = getMemberId();
         let imageData = new FormData();
         imageData.append('file', formData.avatar!);

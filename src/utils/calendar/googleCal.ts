@@ -225,8 +225,8 @@ export const gcalCreateEvent = async (
       } else {
         let event = {
           summary: summary,
-          location: 'some text',
-          description: 'some text',
+          location,
+          description,
           start: {
             dateTime: start,
           },
