@@ -30,6 +30,7 @@ interface AddPeopleProps {
   className?: string;
   users: IMember[];
   onAddUser: (user: IMember) => void;
+  buttonText?: string;
 }
 
 const AddPeopleSearch: React.FC<AddPeopleProps> = ({
@@ -37,6 +38,7 @@ const AddPeopleSearch: React.FC<AddPeopleProps> = ({
   className,
   onAddUser,
   users,
+  buttonText = 'Add',
 }) => {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const activeDAO = useTypedSelector(selectActiveDao);
@@ -95,7 +97,7 @@ const AddPeopleSearch: React.FC<AddPeopleProps> = ({
           data-role="ap-button"
         >
           <PlusIcon />
-          <span>Add</span>
+          <span>{buttonText}</span>
         </Button>
         {/* Select */}
         {activeSelect && (

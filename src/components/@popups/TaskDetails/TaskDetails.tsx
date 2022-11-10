@@ -5,6 +5,7 @@ import Popup from '../components/Popup/Popup';
 import PopupBox from '../components/PopupBox/PopupBox';
 import AddSubTaskPopUp from './elements/AddSubTaskPopUp';
 import TaskAttachments from './elements/TaskAttachments';
+import TaskCommentItem from './elements/TaskCommentItem';
 import TaskComments from './elements/TaskComments';
 import TaskContainer from './elements/TaskContainer';
 import TaskInfo from './elements/TaskInfo';
@@ -17,6 +18,7 @@ import {
   TaskResponse,
 } from '@samudai_xyz/gateway-consumer-types';
 import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
+import { isDisabled } from '@testing-library/user-event/dist/utils';
 import { clsx } from 'clsx';
 import { ethers } from 'ethers';
 import { members } from 'root/members';
@@ -93,6 +95,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
   const editPopup = usePopup();
   const dispatch = useTypedDispatch();
   const daoAccess = useTypedSelector(selectAccessList)?.[daoid!];
+  const [showClaim, setShowClaim] = useState(false);
 
   useEffect(() => {
     setAccess(
@@ -105,12 +108,14 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
     getDetails(task?.task_id!)
       .unwrap()
       .then((res) => {
+        if (res?.data?.vc_claim?.includes(getMemberId())) setShowClaim(true);
         setTask({
           ...task,
           assignees: res?.data?.assignees || [],
           payout: res?.data?.payout || [],
           comments: res?.data?.comments || [],
           subtasks: res?.data?.subtasks || [],
+          files: res?.data?.files || [],
         });
       });
   };
@@ -184,15 +189,29 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
         });
         const signer = providerEth?.getSigner();
         const ceramic = await ceramicInit(signer!);
-        const res = await claimVC(ceramic!, streamId, payload, getMemberId());
+        const res = await claimVC(
+          ceramic!,
+          streamId,
+          payload,
+          getMemberId(),
+          task?.task_id!
+        );
         console.log(res);
+        setShowClaim(false);
         setLoad(false);
         toast('Success', 5000, 'Successfull', '')();
       } else {
         const signer = providerEth?.getSigner();
         const ceramic = await ceramicInit(signer!);
-        const res = await claimVC(ceramic!, streamId, payload, getMemberId());
+        const res = await claimVC(
+          ceramic!,
+          streamId,
+          payload,
+          getMemberId(),
+          task?.task_id!
+        );
         console.log(res);
+        setShowClaim(false);
         setLoad(false);
         toast('Success', 5000, 'Successfull', '')();
       }
@@ -244,148 +263,146 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
   return (
     <React.Fragment>
       <Popup className={styles.root}>
-        {!load ? (
-          <div className={clsx(styles.main, styles[toCamelCase('review')])}>
-            <header className={styles.head}>
-              <h3 className={styles.headTitle}>Task Details</h3>
-              {!!task1 &&
-                task1?.payout?.length > 0 &&
-                statusName?.name === 'done' &&
-                access && (
-                  <Button
-                    color="green"
-                    onClick={() => {
-                      payPopUp.open();
-                      // handlePayment();
-                    }}
-                  >
-                    Pay
-                  </Button>
-                )}
-              {statusName?.name === 'done' &&
-                task1?.assignee_member?.includes(getMemberId()) && (
-                  <Button
-                    color="green"
-                    onClick={() => {
-                      setLoad(true);
-                      claimCredentials();
-                    }}
-                  >
-                    Claim verifiable credentials
-                  </Button>
-                )}
-
-              {statusName?.name !== 'done' && (
-                <button className={styles.headBtn} onClick={editPopup.open}>
-                  <PenIcon />
-                </button>
-              )}
-            </header>
-            <p className={styles.name}>{task.title}</p>
-            {/* Task Info */}
-            <TaskInfo
-              // category={task?.}
-              deadline={task?.deadline || ''}
-              status={statusName?.name || ''}
-            />
-            <h4 className={styles.subtitle}>Description</h4>
-            <p className={styles.description}>
-              <Linkify
-                componentDecorator={(decoratedHref, decoratedText, key) => (
-                  <a target="blank" href={decoratedHref} key={key}>
-                    {decoratedText}
-                  </a>
-                )}
-              >
-                {task.description}
-              </Linkify>
-              {/* <Linkify properties={{ target: '_blank' }}>{task.description}</Linkify> */}
-            </p>
-            {/* Comments */}
-            <div className={styles.comments}>
-              <div className={styles.commentsHead}>
-                <h4 className={styles.subtitle}>Comments</h4>
-                <button
-                  className={styles.commentsAllBtn}
-                  onClick={setShowComments.bind(null, !showComments)}
+        <div className={clsx(styles.main, styles[toCamelCase('review')])}>
+          <header className={styles.head}>
+            <h3 className={styles.headTitle}>Task Details</h3>
+            {!!task1 &&
+              task1?.payout?.length > 0 &&
+              statusName?.name === 'done' &&
+              access && (
+                <Button
+                  color="green"
+                  onClick={() => {
+                    payPopUp.open();
+                    // handlePayment();
+                  }}
                 >
-                  {showComments ? 'Hide All' : 'See All'}
-                </button>
-              </div>
-              <TaskComments
-                showComments={showComments}
-                comments={task.comments}
-                taskId={task?.task_id}
-                getTaskDeatils={getTaskDeatils}
-              />
-            </div>
-            {/* Tags */}
-            {!!task.tags && task.tags?.length > 0 && (
-              <>
-                <h4 className={styles.subtitle}>Tags</h4>
-                <div className={styles.labels}>
-                  <ul className={styles.labelsList}>
-                    {task.tags?.map((label) => (
-                      <UserSkill className={styles.labelsItem} skill={label} />
-                    ))}
-                    <li className={styles.labelsAdd}>
-                      <PlusIcon />
-                      <span>Add tech stack</span>
-                    </li>
-                  </ul>
-                </div>
-              </>
+                  Pay
+                </Button>
+              )}
+            {statusName?.name === 'done' &&
+              showClaim &&
+              task1?.assignee_member?.includes(getMemberId()) && (
+                <Button
+                  color="green"
+                  disabled={load}
+                  onClick={() => {
+                    setLoad(true);
+                    claimCredentials();
+                  }}
+                >
+                  Claim verifiable credentials
+                </Button>
+              )}
+
+            {statusName?.name !== 'done' && (
+              <button className={styles.headBtn} onClick={editPopup.open}>
+                <PenIcon />
+              </button>
             )}
-            {/* Contributors */}
-            <h4 className={clsx(styles.subtitle, styles.gray)}>Contributors</h4>
-            <div className={styles.contributors}>
-              <Members
-                className={styles.contributorsList}
-                users={task?.assignees}
-                max={5}
-              />
-              <Button
-                color="orange"
-                className={styles.contributorsBtn}
-                onClick={contributorPopup.open}
+          </header>
+          <p className={styles.name}>{task.title}</p>
+          {/* Task Info */}
+          <TaskInfo
+            // category={task?.}
+            deadline={task?.deadline || ''}
+            status={statusName?.name || ''}
+          />
+          <h4 className={styles.subtitle}>Description</h4>
+          <p className={styles.description}>
+            <Linkify
+              componentDecorator={(decoratedHref, decoratedText, key) => (
+                <a target="blank" href={decoratedHref} key={key}>
+                  {decoratedText}
+                </a>
+              )}
+            >
+              {task.description}
+            </Linkify>
+            {/* <Linkify properties={{ target: '_blank' }}>{task.description}</Linkify> */}
+          </p>
+          {/* Comments */}
+          <div className={styles.comments}>
+            <div className={styles.commentsHead}>
+              <h4 className={styles.subtitle}>Comments</h4>
+              <button
+                className={styles.commentsAllBtn}
+                onClick={setShowComments.bind(null, !showComments)}
               >
-                <PlusIcon />
-                <span>Edit</span>
-              </Button>
+                {showComments ? 'Hide All' : 'See All'}
+              </button>
             </div>
-            {/* Manager */}
-            {project?.poc_member && (
-              <div className={styles.manager}>
-                <UserInfo className={styles.managerInfo} data={project.poc_member} />
-                <button className={styles.managerBtn}>
-                  <img src="/img/icons/user-edit.svg" alt="user-edit" />
-                  <span>Point of contact</span>
-                </button>
-              </div>
-            )}
-            {/* Sub Tasks */}
-            <div className={styles.task}>
-              <h4 className={styles.subtitle}>Sub Tasks</h4>
-              <p className={styles.taskCount}>{task?.subtasks?.length || 0}</p>
-              {/* <Checkbox className={styles.taskCheckbox} active /> */}
-            </div>
-            <TaskSubtasks
-              subtasks={task.subtasks}
-              id={task?.task_id!}
-              projectId={project.project_id!}
+            <TaskComments
+              showComments={showComments}
+              comments={task.comments}
+              taskId={task?.task_id}
               getTaskDeatils={getTaskDeatils}
             />
-            {/* Attachments */}
-            <h4 className={styles.attachmentsTitle}>
-              <AttachmentIcon />
-              <p className={styles.subtitle}>Attachments</p>
-              <strong>{task?.files?.length}</strong>
-            </h4>
-            <TaskAttachments task={task} />
           </div>
-        ) : (
-          <Loader />
-        )}
+          {/* Tags */}
+          {!!task.tags && task.tags?.length > 0 && (
+            <>
+              <h4 className={styles.subtitle}>Tags</h4>
+              <div className={styles.labels}>
+                <ul className={styles.labelsList}>
+                  {task.tags?.map((label) => (
+                    <UserSkill className={styles.labelsItem} skill={label} />
+                  ))}
+                  <li className={styles.labelsAdd}>
+                    <PlusIcon />
+                    <span>Add tech stack</span>
+                  </li>
+                </ul>
+              </div>
+            </>
+          )}
+          {/* Contributors */}
+          <h4 className={clsx(styles.subtitle, styles.gray)}>Contributors</h4>
+          <div className={styles.contributors}>
+            <Members
+              className={styles.contributorsList}
+              users={task?.assignees}
+              max={5}
+            />
+            <Button
+              color="orange"
+              className={styles.contributorsBtn}
+              onClick={contributorPopup.open}
+            >
+              <PlusIcon />
+              <span>Edit</span>
+            </Button>
+          </div>
+          {/* Manager */}
+          {project?.poc_member && (
+            <div className={styles.manager}>
+              <UserInfo className={styles.managerInfo} data={project.poc_member} />
+              <button className={styles.managerBtn}>
+                <img src="/img/icons/user-edit.svg" alt="user-edit" />
+                <span>Point of contact</span>
+              </button>
+            </div>
+          )}
+          {/* Sub Tasks */}
+          <div className={styles.task}>
+            <h4 className={styles.subtitle}>Sub Tasks</h4>
+            <p className={styles.taskCount}>{task?.subtasks?.length || 0}</p>
+            {/* <Checkbox className={styles.taskCheckbox} active /> */}
+          </div>
+          <TaskSubtasks
+            subtasks={task.subtasks}
+            id={task?.task_id!}
+            projectId={project.project_id!}
+            getTaskDeatils={getTaskDeatils}
+          />
+          {/* Attachments */}
+          <h4 className={styles.attachmentsTitle}>
+            <AttachmentIcon />
+            <p className={styles.subtitle}>Attachments</p>
+            <strong>{task?.files?.length}</strong>
+          </h4>
+          <TaskAttachments task={task} getTaskDeatils={getTaskDeatils} />
+        </div>
       </Popup>
       <TaskContainer
         active={contributorPopup.active}

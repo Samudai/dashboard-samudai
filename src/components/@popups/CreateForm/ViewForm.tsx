@@ -61,9 +61,12 @@ const ViewForm: React.FC<ViewFormProps> = ({
     };
     const fun2 = async () => {
       try {
+        setLoad(false);
         const res = await taskResponse(response_id || form_id).unwrap();
         setDiscussionId(res?.data?.discussion_id);
+        setLoad(true);
       } catch (err) {
+        setLoad(true);
         console.error(err);
       }
     };
@@ -95,7 +98,9 @@ const ViewForm: React.FC<ViewFormProps> = ({
             style={{ marginLeft: '5px' }}
             className={styles.headBtn}
             data-discuss
-            onClick={() => navigate(`/${activeDAO}/discussions/${discussionId}`)}
+            onClick={() => {
+              navigate(`/${activeDAO}/discussions/${discussionId}`);
+            }}
           >
             <span>Go to Discussion</span>
             <ArrowLeftIcon />

@@ -249,7 +249,7 @@ const reducers = {
   },
   changeTokenCurrency: (
     state: CommonSliceState,
-    { payload }: PayloadAction<{ tokenCurrency: string }>
+    { payload }: PayloadAction<{ tokenCurrency: number }>
   ) => {
     state.tokenCurrency = payload.tokenCurrency;
   },

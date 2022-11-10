@@ -15,9 +15,10 @@ import styles from '../styles/TaskAttachments.module.scss';
 
 interface TaskAttachmentsProps {
   task: TaskResponse;
+  getTaskDeatils: () => Promise<void>;
 }
 
-const TaskAttachments: React.FC<TaskAttachmentsProps> = ({ task }) => {
+const TaskAttachments: React.FC<TaskAttachmentsProps> = ({ task, getTaskDeatils }) => {
   const params = useParams();
   const [attachments, setAttachments] = useState<TaskFile[]>([]);
   const {
@@ -49,6 +50,10 @@ const TaskAttachments: React.FC<TaskAttachmentsProps> = ({ task }) => {
       task.task_id
     );
     setAttachments((prev) => [...prev, res as TaskFile]);
+    setTimeout(() => {
+      getTaskDeatils();
+      getTaskDeatils();
+    }, 1000);
     toast('Success', 5000, 'File uploaded successfully', '')();
     refetch();
   };

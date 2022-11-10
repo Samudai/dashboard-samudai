@@ -9,11 +9,8 @@ import axios from 'axios';
 import store from 'store/store';
 import { toast } from 'utils/toast';
 import { FileUploadType, StorageType } from 'utils/types/FileUpload';
+import { getMemberId } from 'utils/utils';
 import { makeStorage } from './web3storage';
-
-const localData = localStorage.getItem('signUp');
-const parsedData = JSON.parse(localData!);
-const memberId = parsedData.member_id;
 
 const headers = {
   authorization: 'Bearer ' + store.getState().commonReducer.jwt,
@@ -88,7 +85,7 @@ export const uploadFile = async (
           type: DiscussionEnums.MessageType.FILE,
           content: file.name,
           attachment_link: url,
-          sender_id: memberId!,
+          sender_id: getMemberId()!,
         };
         const fileUploadResult = await axios.post(
           `${process.env.REACT_APP_GATEWAY}api/discussion/message/create`,

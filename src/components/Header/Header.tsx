@@ -82,7 +82,7 @@ const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
           <div className={styles.control}>
             <NavLink
               className={clsx(styles.controlBtn, styles.controlBtnActive)}
-              to={'/' + daoid + routes.notifications}
+              to={'/' + daoid + routes.notifications + '/general'}
             >
               <div className={styles.controlBtnWrap}>
                 <Notification />
