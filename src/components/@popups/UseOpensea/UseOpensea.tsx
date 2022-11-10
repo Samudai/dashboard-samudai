@@ -67,7 +67,7 @@ const UseOpensea: React.FC<UseOpenseaProps> = ({ handleNFT, onClose }) => {
             >
               <div className={styles.nftsWrapper}>
                 <div className={styles.nftsImg}>
-                  <img src={nft.img} alt="nft" />
+                  <img src={nft.img} alt="nft" style={{ borderRadius: '50%' }} />
                 </div>
               </div>
             </li>
@@ -79,6 +79,7 @@ const UseOpensea: React.FC<UseOpenseaProps> = ({ handleNFT, onClose }) => {
         className={styles.useBtn}
         onClick={async () => {
           selected && handleNFT(selected.img.toString());
+
           onClose();
         }}
       >

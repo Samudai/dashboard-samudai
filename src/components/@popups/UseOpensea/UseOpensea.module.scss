@@ -30,7 +30,7 @@
 }
 .nftsItem {
   flex: 0 0 (100% / 6);
-  padding: 14px 7px 0;
+  padding: 14px 7px 10px;
 
   &[data-active='true'] {
     .nftsImg {
@@ -38,7 +38,7 @@
     }
   }
 
-  &:not([data-active="true"]) {
+  &:not([data-active='true']) {
     cursor: pointer;
   }
 }
@@ -52,7 +52,7 @@
   width: 100%;
   position: relative;
   outline: 4px solid transparent;
-  transition: outline .1s ease-out;
+  transition: outline 0.1s ease-out;
 
   img {
     position: absolute;

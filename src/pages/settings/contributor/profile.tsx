@@ -147,7 +147,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
           .unwrap()
           .then((res) => {
             console.log(res);
-            setPicUrl(res.data);
+            setPicUrl(!!res?.data ? res?.data : picUrl);
             dispatch(changeProfilePicture({ profilePicture: res.data }));
           })
           .catch((err) => {
@@ -244,6 +244,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
   };
 
   const handleNFT = (file: string) => {
+    setPicUrl(file);
     setFormData({ ...formData, NFT: file, avatar: null });
   };
 
