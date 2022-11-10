@@ -50,6 +50,7 @@ const Dao = () => {
   const navigate = useNavigate();
   const { daoid } = useParams();
   const [tokenGating, setTokenGating] = useState<boolean>(false);
+  const [load, setLoad] = useState<boolean>(false);
   useEffect(() => {
     daoid &&
       getDashboard(daoid)
@@ -73,6 +74,7 @@ const Dao = () => {
           });
         })
         .catch((err) => {
+          setFetchDashboard(true);
           console.log(err);
         });
   }, [daoid, activeDao]);
@@ -124,6 +126,7 @@ const Dao = () => {
 
   if (!widgets.length) return null;
   if (!fetchDashboard) return <Loader />;
+
   return !!token_gating && !token_val ? (
     <div
       style={{

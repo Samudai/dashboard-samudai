@@ -95,6 +95,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
   const editPopup = usePopup();
   const dispatch = useTypedDispatch();
   const daoAccess = useTypedSelector(selectAccessList)?.[daoid!];
+  const [showClaim, setShowClaim] = useState(false);
 
   useEffect(() => {
     setAccess(
@@ -107,6 +108,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
     getDetails(task?.task_id!)
       .unwrap()
       .then((res) => {
+        if (res?.data?.vc_claim?.includes(getMemberId())) setShowClaim(true);
         setTask({
           ...task,
           assignees: res?.data?.assignees || [],
@@ -187,15 +189,29 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
         });
         const signer = providerEth?.getSigner();
         const ceramic = await ceramicInit(signer!);
-        const res = await claimVC(ceramic!, streamId, payload, getMemberId());
+        const res = await claimVC(
+          ceramic!,
+          streamId,
+          payload,
+          getMemberId(),
+          task?.task_id!
+        );
         console.log(res);
+        setShowClaim(false);
         setLoad(false);
         toast('Success', 5000, 'Successfull', '')();
       } else {
         const signer = providerEth?.getSigner();
         const ceramic = await ceramicInit(signer!);
-        const res = await claimVC(ceramic!, streamId, payload, getMemberId());
+        const res = await claimVC(
+          ceramic!,
+          streamId,
+          payload,
+          getMemberId(),
+          task?.task_id!
+        );
         console.log(res);
+        setShowClaim(false);
         setLoad(false);
         toast('Success', 5000, 'Successfull', '')();
       }
@@ -265,6 +281,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
                 </Button>
               )}
             {statusName?.name === 'done' &&
+              showClaim &&
               task1?.assignee_member?.includes(getMemberId()) && (
                 <Button
                   color="green"

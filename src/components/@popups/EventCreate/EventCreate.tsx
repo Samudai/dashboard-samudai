@@ -41,7 +41,7 @@ const EventCreate: React.FC<PopupShowProps> = ({
   const [location, setLocation] = useInput('');
   const [link, setLink] = useInput('');
   const [emails, setEmails] = useInput('');
-  const [isOpen, setOpen] = useState(true);
+  const [isOpen, setOpen] = useState(false);
   const [time, setTime] = useInput('02:00 - 03:00 PM');
   const [date, setDate] = useState<Dayjs | null>(null);
   const [description, setDescription] = useInput<HTMLTextAreaElement>('');
@@ -129,8 +129,7 @@ const EventCreate: React.FC<PopupShowProps> = ({
         title,
         dateFrom.toISOString(),
         dateTo.toISOString(),
-        location,
-        description
+        description + ' ' + location
       );
       console.log('new event', val);
       // setGdata?.();
@@ -149,7 +148,7 @@ const EventCreate: React.FC<PopupShowProps> = ({
               : val.location || val.hangoutLink || '#',
           location: {
             entity_metadata: {
-              location: location,
+              location: '',
               platform: 'google',
             },
           },
@@ -233,16 +232,6 @@ const EventCreate: React.FC<PopupShowProps> = ({
           </div>
 
           <div className={styles.formField}>
-            <PopupSubtitle text="Location" className={styles.formTitle} />
-            <Input
-              className={styles.input}
-              value={location}
-              placeholder="Enter Location..."
-              onChange={setLocation}
-            />
-          </div>
-
-          <div className={styles.formField}>
             <PopupSubtitle text="To Invite" className={styles.formTitle} />
 
             <Input
@@ -265,6 +254,21 @@ const EventCreate: React.FC<PopupShowProps> = ({
                 />
               </div>
             </div>
+
+            {!isOpen && (
+              <div className={styles.formField}>
+                <PopupSubtitle
+                  text="Add your own meeting link"
+                  className={styles.formTitle}
+                />
+                <Input
+                  className={styles.input}
+                  value={location}
+                  placeholder="Enter your conference link..."
+                  onChange={setLocation}
+                />
+              </div>
+            )}
 
             {/* <div className={styles.members}>
               <ul className={styles.membersList}>

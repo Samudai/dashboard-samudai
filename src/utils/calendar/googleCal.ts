@@ -166,7 +166,6 @@ export const gcalCreateEvent = async (
   summary: string,
   start: string,
   end: string,
-  location: string,
   description: string
 ) => {
   try {
@@ -189,7 +188,7 @@ export const gcalCreateEvent = async (
       if (isMeet) {
         let event = {
           summary: summary,
-          location,
+          location: '',
           description,
           start: {
             dateTime: start,
@@ -225,7 +224,7 @@ export const gcalCreateEvent = async (
       } else {
         let event = {
           summary: summary,
-          location,
+          location: '',
           description,
           start: {
             dateTime: start,
