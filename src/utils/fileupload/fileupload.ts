@@ -137,9 +137,12 @@ export const downloadFile = async (url: string, storageType: StorageType) => {
     if (storageType === StorageType.IPFS) {
       const storage = makeStorage();
       const result = await storage.get(url);
-      console.log(result);
-      const files: any = await result?.files();
-      console.log(await files[0]?.arrayBuffer());
+
+      const files: any = result?.files();
+      result?.files().then((files: any) => {
+        console.log(files);
+      });
+
       files![0].arrayBuffer().then((buffer: any) => {
         const file = new File([buffer], files![0].name);
         const dec = decrypt(file);
