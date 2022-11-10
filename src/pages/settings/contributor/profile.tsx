@@ -66,6 +66,37 @@ const Profile: React.FC<ProfileProps> = (props) => {
     img: string;
   }
 
+  const order = {
+    behance: {
+      placeholder: 'https://www.behance.net/username',
+      checkValue: 'https://www.behance.net/',
+    },
+    twitter: {
+      placeholder: 'https://twitter.com/username',
+      checkValue: 'https://twitter.com/',
+    },
+    dribbble: {
+      placeholder: 'https://dribbble.com/username',
+      checkValue: 'https://dribbble.com/',
+    },
+    fiverr: {
+      placeholder: 'https://fiverr.com/username',
+      checkValue: 'https://fiverr.com/',
+    },
+    github: {
+      placeholder: 'https://github.com/username',
+      checkValue: 'https://github.com/',
+    },
+    linkedIn: {
+      placeholder: 'https://linkedin.com/username',
+      checkValue: 'https://linkedin.com/',
+    },
+    mirror: {
+      placeholder: 'https://mirror.xyz/username',
+      checkValue: 'https://mirror.xyz/',
+    },
+  };
+
   const [formData, setFormData] = useState<FormDataType>({
     NFT: null,
     name: '',
@@ -134,6 +165,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
     const regex = new RegExp('^(?=[a-z0-9._]{3,18}$)(?!.*[_.]{2})[^_.].*[^_.]$');
     if (!regex.test(formData.username.trim().toLowerCase()))
       return toast('Failure', 5000, 'Please Enter a Valid Username', '')();
+
     try {
       setLoad(false);
       if (formData.avatar || formData.NFT) {
@@ -148,7 +180,9 @@ const Profile: React.FC<ProfileProps> = (props) => {
           .then((res) => {
             console.log(res);
             setPicUrl(!!res?.data ? res?.data : picUrl);
-            dispatch(changeProfilePicture({ profilePicture: res.data }));
+            dispatch(
+              changeProfilePicture({ profilePicture: !!res?.data ? res?.data : picUrl })
+            );
           })
           .catch((err) => {
             setLoad(true);

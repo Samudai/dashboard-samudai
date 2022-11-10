@@ -96,6 +96,21 @@ const DaoSocialsPopup: React.FC<PorfolioLinksProps> = ({
   };
   const [updateSocial] = useUpdateDaoSocialsMutation();
   const handleSave = async () => {
+    let value = true;
+    socials.forEach((item) => {
+      if (item.value) {
+        if (
+          item.value.trim().indexOf(item.placeholder) !== 0 &&
+          item.value !== '' &&
+          item.name !== 'website'
+        ) {
+          toast('Failure', 5000, `Please enter a valid ${item.name} link`, '')();
+          value = false;
+          return;
+        }
+      }
+    });
+    if (!value) return;
     try {
       const payload = {
         daoSocial: socials?.map((item: any) => {
