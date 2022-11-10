@@ -20,6 +20,7 @@ import '../../styles/Transactions.scss';
 
 const Transactions: React.FC = () => {
   const [data, setData] = useState<any[]>([]);
+  const [chainId, setChainId] = useState<number>(0);
   // const [fetchData, loading] = useRequest(async () => {
   //   const { data } = await axios.get('/mockup/transactions.json');
   //   setData(data);
@@ -40,6 +41,7 @@ const Transactions: React.FC = () => {
     const fun = async () => {
       try {
         const res = await defaultProvider(daoid!).unwrap();
+        setChainId(res?.data?.chain_id || 0);
         setLoading(true);
         const gnosis = new GnosisFetch(res?.data?.address!, res?.data?.chain_id!);
         const bal = await gnosis.getRecentTransactions();
@@ -67,7 +69,16 @@ const Transactions: React.FC = () => {
             loading={loading}
             skeleton={<TransactionsSkeleton />}
           >
-            {data?.map(TransactionsItem)}
+            {data?.map((val) => (
+              <TransactionsItem
+                key={val.id}
+                transactionHash={val?.transactionHash}
+                submissionDate={val?.submissionDate}
+                value={val?.value}
+                isExecuted={val?.isExecuted}
+                chainId={chainId}
+              />
+            ))}
           </Skeleton>
         </Block.Scrollable>
       ) : (
