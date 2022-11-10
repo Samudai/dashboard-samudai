@@ -118,11 +118,8 @@ const TaskAdd: React.FC<TaskAddProps> = ({
   const [tokenAddress, setTokenAddress] = useState<string>('');
   const [getPrs] = useGetPRsMutation();
   const [currency, setCurrency] = useState<IPaymentCurrency>({} as IPaymentCurrency);
-  const [prs, setPrs] = useState<string[]>([]);
-  const [selectedPr, setSelectedPr] = useState<{
-    label: string;
-    value: string;
-  }>({} as { label: string; value: string });
+  const [prs, setPrs] = useState<any[]>([]);
+  const [selectedPr, setSelectedPr] = useState<any>({});
   const [currencyList, setCurrencyList] = useState<IPaymentCurrency[]>(
     [] as IPaymentCurrency[]
   );
@@ -331,7 +328,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
         position: 65536,
         payout: payout,
         assignee_member: contributors?.map((val) => val.member_id),
-        github_issue: selectedPr.label,
+        github_issue: selectedPr.id,
       },
     };
     console.log(payload);
@@ -460,8 +457,11 @@ const TaskAdd: React.FC<TaskAddProps> = ({
           value={selectedPr}
           classNamePrefix="rs"
           isSearchable={false}
-          options={(prs || [])?.map((pr) => ({ value: pr, label: pr }))}
-          onChange={(pr) => setSelectedPr(pr as { value: string; label: string })}
+          options={(prs || [])?.map((pr) => ({
+            value: pr.id,
+            label: pr.title + ' - ' + pr.state,
+          }))}
+          onChange={(pr) => setSelectedPr(pr)}
           styles={{
             ...selectStyles,
             valueContainer: (base, state) => ({

@@ -31,6 +31,7 @@ interface AddPeopleProps {
   users: IMember[];
   onAddUser: (user: IMember) => void;
   buttonText?: string;
+  right?: boolean;
 }
 
 const AddPeopleSearch: React.FC<AddPeopleProps> = ({
@@ -39,6 +40,7 @@ const AddPeopleSearch: React.FC<AddPeopleProps> = ({
   onAddUser,
   users,
   buttonText = 'Add',
+  right = false,
 }) => {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const activeDAO = useTypedSelector(selectActiveDao);
@@ -85,7 +87,10 @@ const AddPeopleSearch: React.FC<AddPeopleProps> = ({
   };
 
   return (
-    <div className={clsx(styles.root, className)}>
+    <div
+      className={clsx(styles.root, className)}
+      style={{ marginRight: !!right ? '15px' : '' }}
+    >
       <PopupSubtitle text={title} className={styles.subtitle} />
       <div className={styles.body} data-role="ap-body">
         {users.length > 0 && <Members users={users} className={styles.members} max={3} />}

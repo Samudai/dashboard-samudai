@@ -108,7 +108,7 @@ const DiscussionsCreate: React.FC<DiscussionsCreateProps> = ({
   };
 
   const handleProject = (e: any) => {
-    setSelected(e.value);
+    setSelected(e);
   };
 
   useEffect(() => {
@@ -128,8 +128,12 @@ const DiscussionsCreate: React.FC<DiscussionsCreateProps> = ({
   };
 
   const handleSubmit = () => {
-    if (!topic || !description) {
-      toast('Failure', 5000, 'Input Field cannot be empty', '')();
+    if (!topic) {
+      toast('Failure', 5000, 'Topic Field cannot be empty', '')();
+      return;
+    }
+    if (!description) {
+      toast('Failure', 5000, 'Description Field cannot be empty', '')();
       return;
     }
     if (associated === DiscussionType.Project) {

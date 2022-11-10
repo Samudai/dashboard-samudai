@@ -113,6 +113,7 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
   const title = items?.find((val) => val.discussion_id === id)?.topic;
 
   const handleAddLead = (user: IMember) => {
+    toast('Success', 3000, 'Invitation Sent', '')();
     sendNotification({
       to: [user?.member_id],
       for: NotificationsEnums.NotificationFor.MEMBER,
@@ -164,6 +165,7 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
                 onAddUser={handleAddLead}
                 buttonText="Invite"
                 className={styles.invite}
+                right
               />
             </li>
             {/* <Settings>
