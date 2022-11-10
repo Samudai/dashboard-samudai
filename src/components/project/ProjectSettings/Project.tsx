@@ -138,22 +138,22 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
     setSearchedRepos(e.map((x: { label: any }) => x.label));
   };
   console.log(searchedRepos);
+  const fun = async () => {
+    try {
+      const res = await checkGithubRepos(daoid!);
+      const val = res?.data?.data?.exists;
+      if (val) {
+        setConnected(true);
+        const repos = await getRepos(daoid!);
+        setRepos(repos?.data?.data?.repos || ([] as string[]));
+        setList(repos?.data?.data?.repos || ([] as string[]));
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
 
   useEffect(() => {
-    const fun = async () => {
-      try {
-        const res = await checkGithubRepos(daoid!);
-        const val = res?.data?.data?.exists;
-        if (val) {
-          setConnected(true);
-          const repos = await getRepos(daoid!);
-          setRepos(repos?.data?.data?.repos || ([] as string[]));
-          setList(repos?.data?.data?.repos || ([] as string[]));
-        }
-      } catch (err) {
-        console.error(err);
-      }
-    };
     fun();
   }, [daoid]);
 
@@ -162,6 +162,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
       const localData = localStorage.getItem('githuborg');
       if (!!localData) {
         setConnected(localData === 'true');
+        fun();
       }
     }
     window.addEventListener('storage', checkUserData);

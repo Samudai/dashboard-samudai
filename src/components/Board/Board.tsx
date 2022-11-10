@@ -614,17 +614,20 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask, onUpdate })
                     >
                       <header className={styles.head}>
                         <h4 className={styles.headTitle}>{col.name}</h4>
-                        <button
-                          className={styles.headBtn}
-                          onClick={() => {
-                            console.log(col);
-                            setSelectedColumn(col);
-                            taskAddPopUp.open();
-                          }}
-                        >
-                          {/* <span style={{ color: 'white' }}>{col.items?.length}</span> */}
-                          <PlusIcon />
-                        </button>
+                        {(project?.access === 'manage_project' ||
+                          project?.access === 'manage_dao') && (
+                          <button
+                            className={styles.headBtn}
+                            onClick={() => {
+                              console.log(col);
+                              setSelectedColumn(col);
+                              taskAddPopUp.open();
+                            }}
+                          >
+                            {/* <span style={{ color: 'white' }}>{col.items?.length}</span> */}
+                            <PlusIcon />
+                          </button>
+                        )}
                       </header>
                       <div className={styles.cards}>
                         {col.items

@@ -10,6 +10,14 @@ import 'styles/style.scss';
 import App from './App';
 import 'swiper/css';
 
+require('dotenv').config();
+
+if (process.env.REACT_APP_ENV === 'local') {
+  console.log = () => {};
+  console.error = () => {};
+  console.debug = () => {};
+}
+
 deviceApple();
 supportWebp();
 
