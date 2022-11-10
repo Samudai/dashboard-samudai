@@ -328,7 +328,12 @@ const TaskAdd: React.FC<TaskAddProps> = ({
         position: 65536,
         payout: payout,
         assignee_member: contributors?.map((val) => val.member_id),
-        github_issue: selectedPr.id,
+        github_issue: {
+          id: selectedPr.id,
+          html_url: selectedPr.html_url,
+          state: selectedPr.state,
+          title: selectedPr.title,
+        },
       },
     };
     console.log(payload);

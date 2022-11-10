@@ -105,7 +105,7 @@ export interface createTaskRequest {
     poc_member_id: string;
     deadline?: string;
     assignee_member: string[];
-    github_issue?: string;
+    github_issue?: any;
     payout?: {
       payout_amount: number;
       payout_currency: string;
