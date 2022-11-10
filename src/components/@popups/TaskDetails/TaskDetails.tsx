@@ -5,6 +5,7 @@ import Popup from '../components/Popup/Popup';
 import PopupBox from '../components/PopupBox/PopupBox';
 import AddSubTaskPopUp from './elements/AddSubTaskPopUp';
 import TaskAttachments from './elements/TaskAttachments';
+import TaskCommentItem from './elements/TaskCommentItem';
 import TaskComments from './elements/TaskComments';
 import TaskContainer from './elements/TaskContainer';
 import TaskInfo from './elements/TaskInfo';
@@ -111,6 +112,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
           payout: res?.data?.payout || [],
           comments: res?.data?.comments || [],
           subtasks: res?.data?.subtasks || [],
+          files: res?.data?.files || [],
         });
       });
   };
@@ -381,7 +383,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
               <p className={styles.subtitle}>Attachments</p>
               <strong>{task?.files?.length}</strong>
             </h4>
-            <TaskAttachments task={task} />
+            <TaskAttachments task={task} getTaskDeatils={getTaskDeatils} />
           </div>
         ) : (
           <Loader />

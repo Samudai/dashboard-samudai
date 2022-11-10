@@ -29,13 +29,14 @@ const MessageComp: React.FC<MessageProps> = ({
   return (
     <li className={clsx(styles.root, me && styles.rootMe, className)}>
       {showAvatar && !me && (
-        <div className={styles.avatar}>
+        <div className={styles.avatar} style={{ width: '80px' }}>
           <img
             src={data?.sender?.profile_picture || '/img/icons/user-4.png'}
             alt="avatar"
             className="img-cover"
+            style={{ maxHeight: '44px', maxWidth: '44px' }}
           />
-          <span style={{ color: 'white' }}>{data.sender?.name?.slice(0, 5)}</span>
+          <span style={{ color: 'white' }}>{data.sender?.name?.slice(0, 10)}</span>
         </div>
       )}
       <div className={styles.body}>

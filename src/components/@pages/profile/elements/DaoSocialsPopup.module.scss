@@ -74,6 +74,15 @@
     object-fit: contain;
     object-position: center;
   }
+  svg {
+    max-width: 50%;
+    width: 100%;
+    max-height: 80%;
+
+    [data-fill] {
+      fill: $clr-white;
+    }
+  }
 }
 
 .icon {

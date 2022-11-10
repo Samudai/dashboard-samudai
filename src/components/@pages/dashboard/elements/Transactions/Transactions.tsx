@@ -7,6 +7,7 @@ import {
   selectAccessList,
   selectActiveDao,
   selectProvider,
+  selectTokenCurrency,
 } from 'store/features/common/slice';
 import { useLazyGetDefaultProviderQuery } from 'store/services/Dashboard/dashboard';
 import useRequest from 'hooks/useRequest';
@@ -31,7 +32,10 @@ const Transactions: React.FC = () => {
   const navigate = useNavigate();
   const access =
     useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
+  // const token = useTypedSelector(selectTokenCurrency);
+  // const [val, setVal] = useState<string>('');
 
+  // setVal(!!token ? (token === 1 || token === 5 ? 'ETH' : 'MATIC') : 'ETH');
   useEffect(() => {
     const fun = async () => {
       try {

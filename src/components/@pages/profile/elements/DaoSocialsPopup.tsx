@@ -37,7 +37,7 @@ const order: OrderType[] = [
     id: 5,
     value: '',
     name: 'discord',
-    icon: '/img/socials/discord.svg',
+    icon: <Socials.Discord />,
     placeholder: 'https://discord.gg/',
     username: 'invite',
   },
@@ -45,7 +45,7 @@ const order: OrderType[] = [
     id: 1,
     value: '',
     name: 'twitter',
-    icon: <Socials.Twitter />,
+    icon: <Socials.TwitterDAOSocials />,
     placeholder: 'https://twitter.com/',
     username: 'username',
   },
@@ -61,7 +61,7 @@ const order: OrderType[] = [
     id: 3,
     value: '',
     name: 'website',
-    icon: <Socials.Dribbble />,
+    icon: <Socials.Website />,
     placeholder: 'https://website.xyz',
     username: '',
   },
@@ -163,7 +163,7 @@ const DaoSocialsPopup: React.FC<PorfolioLinksProps> = ({
                 <img src={item.icon} alt="icon" />
               </div>
             ) : (
-              <div className={styles.icon}>{item.icon}</div>
+              <div className={styles.icon1}>{item.icon}</div>
             )}
             <Input
               value={item.value}

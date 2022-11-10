@@ -1,4 +1,9 @@
+import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import { ethers } from 'ethers';
+import { selectTokenCurrency } from 'store/features/common/slice';
+import { useLazyGetDefaultProviderQuery } from 'store/services/Dashboard/dashboard';
+import { useTypedSelector } from 'hooks/useStore';
 import LinkIcon from 'ui/SVG/LinkIcon';
 
 const TransactionsItem: React.FC<any> = ({

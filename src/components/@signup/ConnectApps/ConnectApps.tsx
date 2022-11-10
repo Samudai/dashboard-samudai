@@ -35,6 +35,7 @@ import useInput from 'hooks/useInput';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Loader from 'components/Loader/Loader';
 import TextArea from 'ui/@form/TextArea/TextArea';
+import * as SocialIcons from 'ui/SVG/socials';
 import { gcaldao, gcaluser } from 'utils/gcalUrl';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
@@ -95,12 +96,12 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
           }).unwrap();
           setContent('Connected');
           localStorage.setItem('daoId', res.data?.dao?.dao_id);
-           mixpanel.track('connect_discord_bot', {
-                step: 'connect_apps',
-                dao_id: res.data?.dao?.dao_id ,
-                type_of_member: localStorage.account_type,
-                timestamp: new Date().toUTCString(),
-              });
+          mixpanel.track('connect_discord_bot', {
+            step: 'connect_apps',
+            dao_id: res.data?.dao?.dao_id,
+            type_of_member: localStorage.account_type,
+            timestamp: new Date().toUTCString(),
+          });
           setBotsConnected(true);
           // onNextModal?.();
         } else {
@@ -269,7 +270,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
       <ModalTitle icon="/img/icons/apps.png" title="Connect to different Apps" />
       <ConnectList className="connect-apps__list">
         {!dbot && (
-          <ConnectList.Item
+          <ConnectList.Discord
             title="Discord"
             icon={<Discord />}
             onClick={() => {
@@ -334,7 +335,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
         {id === 'admin' && !!discordSelected.value && (
           <ConnectList.Bot
             title="Discord Bot"
-            icon={<Discord />}
+            icon={<SocialIcons.Discord />}
             content={content}
             onClick={() => {
               setContent('Fetching data...');
@@ -354,7 +355,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
           (id !== 'admin' && !!discordId) ||
           (id !== 'admin' && connected)) && (
           <>
-            <ConnectList.Item
+            <ConnectList.Gcal
               title="Google Calendar"
               icon="/img/icons/gcal.png"
               onClick={() => {
@@ -402,7 +403,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
             {id === 'admin' && (
               <>
                 {!gnosis ? (
-                  <ConnectList.Item
+                  <ConnectList.Gcal
                     title="Gnosis"
                     icon={'/img/icons/gnosis.png'}
                     onClick={() => {

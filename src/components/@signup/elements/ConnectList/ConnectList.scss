@@ -40,11 +40,12 @@
     margin-left: 8px;
   }
 }
-.connect-list-item__icon1 {
-  width: 36px;
-  height: 36px;
+.connect-list-item__icon_dis {
+  width: 24px;
+  height: 24px;
   flex-shrink: 0;
   position: relative;
+  margin-left: 9px;
 
   > svg,
   img {
@@ -52,7 +53,24 @@
   }
 
   img {
-    margin-top: 10px;
+    width: 60%;
+    margin-left: 8px;
+  }
+}
+.connect-list-item__icon1 {
+  width: 20px;
+  height: 25px;
+  flex-shrink: 0;
+  position: relative;
+  margin-top: 3px;
+  margin-left: 12px;
+
+  > svg,
+  img {
+    width: 100%;
+  }
+
+  img {
     width: 80%;
     height: 90%;
   }
@@ -66,6 +84,23 @@
   > svg,
   img {
     width: 100%;
+  }
+}
+.connect-list-item__icon3 {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  position: relative;
+  margin-top: 12px;
+
+  > svg,
+  img {
+    width: 100%;
+  }
+
+  img {
+    width: 60%;
+    margin-left: 8px;
   }
 }
 .connect-list-item__title {
