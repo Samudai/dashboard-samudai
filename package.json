@@ -74,7 +74,7 @@
     "analyze": "source-map-explorer 'build/static/js/*.js'",
     "build:development": "GENERATE_SOURCEMAP=false env-cmd -f ./.development.env react-app-rewired build",
     "build:staging": "GENERATE_SOURCEMAP=false env-cmd -f ./.staging.env react-app-rewired build",
-    "build:production": "GENERATE_SOURCEMAP=false env-cmd -f ./.production.env react-app-rewired build"
+    "build:prod": "GENERATE_SOURCEMAP=false env-cmd -f ./.production.env react-app-rewired build"
   },
   "eslintConfig": {
     "extends": [
