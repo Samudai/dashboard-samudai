@@ -138,6 +138,7 @@ export const downloadFile = async (url: string, storageType: StorageType) => {
       const storage = makeStorage();
       const result = await storage.get(url);
       console.log(result);
+      console.log(result.files);
       const files: any = await result?.files();
       console.log('Files', files);
       console.log(await files[0]?.arrayBuffer());
