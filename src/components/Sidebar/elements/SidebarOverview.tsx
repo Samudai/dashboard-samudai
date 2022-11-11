@@ -16,6 +16,7 @@ import SearchStatusIcon from 'ui/SVG/SearchStatusIcon';
 import SidebarIcons from 'ui/SVG/sidebar';
 import JobsBoardIcon from 'ui/SVG/sidebar/JobsBoardIcon';
 import { toast } from 'utils/toast';
+import { getMemberId } from 'utils/utils';
 import '../styles/SidebarOverview.scss';
 
 const SidebarOverview = () => {
@@ -53,7 +54,7 @@ const SidebarOverview = () => {
 
         <RouteLink
           onClick={onClick}
-          to={'/' + activeDao + `/discovery`}
+          to={'/' + getMemberId() + `/discovery`}
           icon={<SearchStatusIcon />}
           title="Discovery"
         />

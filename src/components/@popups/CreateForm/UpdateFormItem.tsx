@@ -16,6 +16,7 @@ import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import FileInput from 'ui/@form/FileInput/FileInput';
 import Input from 'ui/@form/Input/Input';
 import Radio from 'ui/@form/Radio/Radio';
+import TextArea from 'ui/@form/TextArea/TextArea';
 import TextInput from 'ui/@form/TextInput/TextInput';
 import { File } from 'ui/Attachment';
 import AttachmentIcon from 'ui/SVG/AttachmentIcon';
@@ -91,7 +92,7 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
     onDataChange({ ...data, question: e.target.value });
   };
 
-  const handleText = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleText = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     onDataChange({ ...data, text: e.target.value });
   };
 
@@ -182,9 +183,9 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
         </>
       )}
       {isResponse && answerType === AnswerType.TEXT && (
-        <Input
+        <TextArea
           placeholder="Write the answer"
-          className={styles.inputText}
+          className={styles.description}
           value={data.text}
           onChange={handleText}
         />

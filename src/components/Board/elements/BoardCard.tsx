@@ -17,6 +17,7 @@ interface BoardCardProps {
   className?: string;
   onClick: (id: string) => void;
   editPopup: () => void;
+  investment?: boolean;
 }
 
 const BoardCard: React.FC<BoardCardProps> = ({
@@ -25,6 +26,7 @@ const BoardCard: React.FC<BoardCardProps> = ({
   className,
   onClick,
   editPopup,
+  investment = false,
 }) => {
   const { title, assignees: contributors, files: attachments, comments } = item;
 
@@ -66,24 +68,29 @@ const BoardCard: React.FC<BoardCardProps> = ({
           <div className={styles.members}>
             {/* <Members users={contributors?.map((c) => c?.profile_picture)} /> */}
           </div>
-          <div className={styles.info}>
-            <button className={clsx(styles.infoItem, styles.infoItemFiles)}>
-              <AttachmentIcon className={styles.infoIcon} />
-              <p className={styles.infoValue}>
-                {!!attachments?.length && attachments?.length > 1 && attachments?.length}
-                {attachments?.length === 1 && (
-                  <>
-                    1 files.<span>{FileHelper.getFileExt(attachments?.[0].name)}</span>
-                  </>
-                )}
-                {attachments?.length === 0 && <span>0</span>}
-              </p>
-            </button>
-            <button className={clsx(styles.infoItem, styles.infoItemComments)}>
-              <CommentsIcon className={styles.infoIcon} />
-              <p className={styles.infoValue}>{comments?.length} comments</p>
-            </button>
-          </div>
+          {!investment && (
+            <div className={styles.info}>
+              <button className={clsx(styles.infoItem, styles.infoItemFiles)}>
+                <AttachmentIcon className={styles.infoIcon} />
+                <p className={styles.infoValue}>
+                  {!!attachments?.length &&
+                    attachments?.length > 1 &&
+                    attachments?.length}
+                  {attachments?.length === 1 && (
+                    <>
+                      1
+                      {/* .<span>{FileHelper.getFileExt(attachments?.[0].name)}</span> */}
+                    </>
+                  )}
+                  {attachments?.length === 0 && <span>0</span>}
+                </p>
+              </button>
+              <button className={clsx(styles.infoItem, styles.infoItemComments)}>
+                <CommentsIcon className={styles.infoIcon} />
+                <p className={styles.infoValue}>{comments?.length} comments</p>
+              </button>
+            </div>
+          )}
         </div>
       )}
     </Draggable>

@@ -47,6 +47,11 @@ function Notion() {
           'Failed to connect notion, please close this tab and retry again',
           ''
         )();
+        setTimeout(() => {
+          window.opener = null;
+          window.open('', '_self');
+          window.close();
+        }, 10000);
       }
     };
     fun();

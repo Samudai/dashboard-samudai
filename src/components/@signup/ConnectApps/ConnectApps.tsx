@@ -272,7 +272,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
         {!dbot && (
           <ConnectList.Discord
             title="Discord"
-            icon={<Discord />}
+            icon={<SocialIcons.Discord />}
             onClick={() => {
               mixpanel.track('connect_discord', {
                 step: 'connect_apps',

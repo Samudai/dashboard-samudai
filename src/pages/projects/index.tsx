@@ -91,14 +91,14 @@ const TotalProjects = () => {
                 ' Total Projects'
               }
             >
-              <div className={styles.rate}>
+              {/* <div className={styles.rate}>
                 <p className={styles.rateName}>On time completed rate</p>
                 <p className={styles.rateValue}>90%</p>
                 <div className={styles.rateStats}>
                   <ChartIcons.Increase />
                   <span>3.1%</span>
                 </div>
-              </div>
+              </div> */}
             </RouteHeader>
             <Progress
               statistic={ProjectHelper.countStatusAll(projects)}
