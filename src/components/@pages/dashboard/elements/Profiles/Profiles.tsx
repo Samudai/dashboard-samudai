@@ -49,19 +49,21 @@ const Profiles: React.FC = () => {
         </div>
       </Block.Header>
       <Block.Scrollable>
-        <Skeleton
+        {/* <Skeleton
           className="cb-profiles__slider"
           loading={loading}
           skeleton={<ContributorProfilesSkeleton />}
-        >
+        > */}
+        <div style={{ marginTop: '20px' }}>
           <Swiper className="cb-profiles__swiper" {...settings}>
             {data?.slice(0, 7)?.map((item) => (
-              <SwiperSlide className="cb-profiles__swiper-slide" key={item.idx}>
+              <SwiperSlide className="cb-profiles__swiper-slide" key={item?.member_id}>
                 <ProfilesItem {...item} />
               </SwiperSlide>
             ))}
           </Swiper>
-        </Skeleton>
+        </div>
+        {/* </Skeleton> */}
       </Block.Scrollable>
     </Block>
   );

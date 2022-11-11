@@ -206,12 +206,18 @@ const UpdateForm: React.FC<CreateFormProps> = ({
     console.log(payload);
   };
 
+  //firct character capitalise
+  const capitalize = (s: string) => {
+    if (typeof s !== 'string') return '';
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  };
+
   return !load ? (
     <Popup className={styles.root}>
       {/* prettier-ignore */}
       <PopupTitle
         icon="/img/icons/create-form.png"
-        title={<><strong>Update</strong> Form</>}
+        title={<><strong>{isResponse ? capitalize(type as string) : 'Update'}</strong> Form</>}
       />
       <ul className={styles.body}>
         {data.map((item, index) => (

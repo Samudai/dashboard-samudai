@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import AddTweetPopup from './popups/AddTweetPopup';
 import ConnectTwitterPopup from './popups/ConnectTwitterPopup';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
@@ -40,7 +40,7 @@ const Twitter: React.FC = () => {
   const media = { '< 400': 'small' };
   const access =
     useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
-
+  const navigate = useNavigate();
   useEffect(() => {
     fetchData();
   }, [daoid]);
@@ -74,8 +74,11 @@ const Twitter: React.FC = () => {
             <div className={styles.preview}>
               <h2 className={styles.previewTitle}>Twitter</h2>
               {access && (
-                <button className={styles.previewConnectBtn} onClick={addTweetPopup.open}>
-                  <span>Add Tweet</span>
+                <button
+                  className={styles.previewConnectBtn}
+                  onClick={() => navigate(`/${activeDAO}/settings/dao/integrations`)}
+                >
+                  <span>Add Twitter</span>
                 </button>
               )}
               <TwitterPreview className={styles.previewPreview} />
