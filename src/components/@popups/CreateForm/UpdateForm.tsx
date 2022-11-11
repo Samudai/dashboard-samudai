@@ -168,7 +168,7 @@ const UpdateForm: React.FC<CreateFormProps> = ({
             : FormEnums.QuestionType.ATTACHMENT,
         select: (item.options || [])?.map((item) => item.value),
         answer:
-          item.type === AnswerType.TEXT
+          item.type === AnswerType.TEXT || item.type === AnswerType.ATTACHMENT
             ? [item.text]
             : (item.options || [])
                 ?.filter((item) => item.selected)

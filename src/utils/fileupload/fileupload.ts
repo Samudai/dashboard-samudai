@@ -45,7 +45,11 @@ export const uploadFile = async (
           {
             projectFile,
           },
-          { headers }
+          {
+            headers: {
+              authorization: 'Bearer ' + localStorage.getItem('jwt'),
+            },
+          }
         );
         if (fileUploadResult.status === 200) {
           projectFile.project_file_id = fileUploadResult.data.data.project_file_id;

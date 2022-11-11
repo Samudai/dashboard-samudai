@@ -7,7 +7,11 @@ import {
 } from 'react-router-dom';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
-import { selectAccessList, selectActiveDao } from 'store/features/common/slice';
+import {
+  selectAccessList,
+  selectActiveDao,
+  selectActiveDaoName,
+} from 'store/features/common/slice';
 import { useTypedSelector } from 'hooks/useStore';
 import { SettingsRoute } from 'pages/settings/utils/settings-routes';
 import Header from 'components/Header/Header';
@@ -32,6 +36,7 @@ const SettingsLayout: React.FC<SettingsLayoutProps> = ({
   const navigate = useNavigate();
   const router = routes(daoid, getMemberId());
   const activeDao = useTypedSelector(selectActiveDao);
+  const activeName = useTypedSelector(selectActiveDaoName);
   const access =
     useTypedSelector(selectAccessList)?.[activeDao!] ===
     AccessEnums.AccessType.MANAGE_DAO;
@@ -65,7 +70,11 @@ const SettingsLayout: React.FC<SettingsLayoutProps> = ({
                 }
               }}
             >
-              {route.name}
+              {route.name !== 'DAO'
+                ? route.name
+                : !access || activeDao === ''
+                ? 'Admin Settings'
+                : activeName}
             </TabNavigation.Button>
           ))}
         </TabNavigation>

@@ -1,6 +1,7 @@
 import {
   AccessEnums,
   FileFolder,
+  GithubPR,
   Payout,
   Project,
   ProjectColumn,
@@ -106,6 +107,7 @@ export interface createTaskRequest {
     deadline?: string;
     assignee_member: string[];
     github_issue?: any;
+    github_pr?: GithubPR;
     payout?: {
       payout_amount: number;
       payout_currency: string;
@@ -360,6 +362,7 @@ export interface taskUpdateReq {
     feedback: string;
     notion_page: string;
     notion_property: string;
+    github_pr: GithubPR;
   };
 }
 

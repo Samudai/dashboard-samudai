@@ -33,7 +33,13 @@ const ProjectAttachmentsItem: React.FC<ProjectAttachmentsItemProps> = ({
         <Checkbox active={false} className={styles.checkbox} />
       </div> */}
       <div className={styles.fileCol}>
-        <File name={name} url={url} size={size} className={styles.file} />
+        <File
+          name={name}
+          url={'#'}
+          size={size}
+          className={styles.file}
+          download={false}
+        />
       </div>
       <div className={styles.sizeCol}>
         <div className={styles.text}>{size}</div>

@@ -131,11 +131,16 @@ const ProjectAttachments: React.FC<ProjectAttachmentsProps> = ({ onClose, projec
         )();
         return;
       }
-      setLoad(true);
+
       if (!file) return toast('Failure', 5000, 'Upload a file', '')();
       if (file?.size > 1e7) return toast('Failure', 5000, 'Upload a smaller file', '')();
       toast('Attention', 3000, 'Uploading File', '')();
-      const res = await uploadFile(file, FileUploadType.PROJECT, StorageType.IPFS, selectedFolder);
+      const res = await uploadFile(
+        file,
+        FileUploadType.PROJECT,
+        StorageType.IPFS,
+        selectedFolder
+      );
       setFolders([
         ...folders.filter((folder) => folder.folder_id !== selectedFolder),
         {
@@ -156,7 +161,7 @@ const ProjectAttachments: React.FC<ProjectAttachmentsProps> = ({ onClose, projec
       //     ] as ProjectFile[],
       //   },
       // ]);
-      setLoad(false);
+
       toast('Success', 5000, 'File uploaded', '')();
     } catch (err: any) {
       toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
