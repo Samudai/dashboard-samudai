@@ -82,7 +82,7 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
   const navigate = useNavigate();
   useEffect(() => {
     if (!access) {
-      !!activeDao && navigate(`/${activeDao}/settings/contributor`);
+      !!activeDao && navigate(`/${getMemberId()}/settings/contributor`);
       !activeDao && navigate(`/${getMemberId()}/profile`);
     }
   }, [activeDao]);

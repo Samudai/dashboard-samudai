@@ -61,7 +61,7 @@ const SettingsLayout: React.FC<SettingsLayoutProps> = ({
                       'You do not have appropriate access for this action',
                       ''
                     )();
-                    navigate(`/${activeDao}/settings/contributor`);
+                    navigate(`/${getMemberId()}/settings/contributor`);
                   } else {
                     navigate(route.baseUrl + route.initial);
                   }
