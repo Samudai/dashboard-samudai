@@ -46,7 +46,8 @@ const DashboardAlert: React.FC<IProps> = ({ onClose }) => {
           <div style={{ display: 'flex' }}></div>
 
           <span style={{ color: '#e3625a', marginTop: '20px', alignContent: 'center' }}>
-            Your DAO has not onboarded on Samudai, please ask them to complete onboarding
+            Your DAO has not onboarded on Samudai, please ask your admin to complete
+            onboarding
           </span>
 
           <div style={{ marginTop: '50px', minWidth: '30px' }}>

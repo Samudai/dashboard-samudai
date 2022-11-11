@@ -7,21 +7,24 @@ import { changeUrl, selectUrl } from 'store/features/common/slice';
 import { selectUserData } from 'store/features/user/slice';
 import useLogin from 'hooks/useLogin';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import SignUp from 'pages/sign-up/SignUp';
 import CheckFile from 'utils/CheckFile';
 import ProtectedRoutes from './ProtectedRoutes';
 import { router } from './routes';
 
-const BotsTemp =  React.lazy(() => import('pages/DiscordTemp/BotsTemp'));
-const DiscordTemp =  React.lazy(() => import('pages/DiscordTemp/DiscordTemp'));
-const GCalDao =  React.lazy(() => import('pages/Gcal/GcalDao'));
-const GCalUser =  React.lazy(() => import('pages/Gcal/GcalUser'));
-const GithubOrg =  React.lazy(() => import('pages/GitHub/GithubOrg'));
-const GithubUser =  React.lazy(() => import('pages/GitHub/GithubUser'));
-const Invite =  React.lazy(() => import('pages/Invite/Invite'));
-const Login =  React.lazy(() => import('pages/Login/Login'));
-const Notion =  React.lazy(() => import('pages/Notion/Notion'));
-const PipelineFormPage =  React.lazy(() => import('pages/pipeline-form'));
-const SignUp =  React.lazy(() => import('pages/sign-up/SignUp'));
+const BotsTemp = React.lazy(() => import('pages/DiscordTemp/BotsTemp'));
+const DiscordTemp = React.lazy(() => import('pages/DiscordTemp/DiscordTemp'));
+const GCalDao = React.lazy(() => import('pages/Gcal/GcalDao'));
+const GCalUser = React.lazy(() => import('pages/Gcal/GcalUser'));
+const GithubOrg = React.lazy(() => import('pages/GitHub/GithubOrg'));
+const GithubUser = React.lazy(() => import('pages/GitHub/GithubUser'));
+const Invite = React.lazy(() => import('pages/Invite/Invite'));
+const InviteMember = React.lazy(() => import('pages/Invite/InviteMember'));
+const MemberDao = React.lazy(() => import('pages/Invite/MemberDao'));
+const Login = React.lazy(() => import('pages/Login/Login'));
+const Notion = React.lazy(() => import('pages/Notion/Notion'));
+const PipelineFormPage = React.lazy(() => import('pages/pipeline-form'));
+// const SignUp = React.lazy(() => import('pages/sign-up/SignUp'));
 
 const Routing = () => {
   const user = useTypedSelector(selectUserData);
@@ -106,6 +109,8 @@ const Routing = () => {
       <Route path="/:formid/form" element={<PipelineFormPage />} />
       <Route path="/check" element={<CheckFile />} />
       <Route path="/invite/project/:inviteid" element={<Invite />} />
+      <Route path="/invite/member/:inviteid" element={<InviteMember />} />
+      <Route path="/invite/daomember/:inviteid" element={<MemberDao />} />
       <Route element={<ProtectedRoutes />}>
         {filteredRoutes.map((route) => (
           <Route

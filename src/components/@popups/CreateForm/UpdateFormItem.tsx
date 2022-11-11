@@ -92,7 +92,7 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
     onDataChange({ ...data, question: e.target.value });
   };
 
-  const handleText = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleText = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     onDataChange({ ...data, text: e.target.value });
   };
 
@@ -183,9 +183,9 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
         </>
       )}
       {isResponse && answerType === AnswerType.TEXT && (
-        <Input
+        <TextArea
           placeholder="Write the answer"
-          className={styles.inputText}
+          className={styles.description}
           value={data.text}
           onChange={handleText}
         />

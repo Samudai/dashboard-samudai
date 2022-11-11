@@ -4,6 +4,7 @@ import axios from 'axios';
 import { changeUrl, selectUrl } from 'store/features/common/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Loader from 'components/Loader/Loader';
+import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import styles from 'styles/pages/pipeline-form.module.scss';
 
@@ -15,24 +16,34 @@ const Invite = () => {
     const path = window.location.pathname.split('/');
 
     const fun = async () => {
-      const { data } = await axios.get(
-        `${process.env.REACT_APP_GATEWAY}api/project/invite/access/${
-          path[path.length - 1] || path[path.length - 2]
-        }/${getMemberId()}`,
-        {
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem('jwt')}`,
-          },
-        }
-      );
-
-      if (data) {
-        dispatch(
-          changeUrl({
-            url: `/${data?.data?.link_id}/projects/${data?.data?.project_id}/board`,
-          })
+      try {
+        const { data } = await axios.get(
+          `${process.env.REACT_APP_GATEWAY}api/project/invite/access/${
+            path[path.length - 1] || path[path.length - 2]
+          }/${getMemberId()}`,
+          {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem('jwt')}`,
+            },
+          }
         );
-        navigate(`/${data?.data?.link_id}/projects/${data?.data?.project_id}/board`);
+
+        if (data) {
+          dispatch(
+            changeUrl({
+              url: `/${data?.data?.link_id}/projects/${data?.data?.project_id}/board`,
+            })
+          );
+          navigate(`/${data?.data?.link_id}/projects/${data?.data?.project_id}/board`);
+        }
+      } catch (err) {
+        toast(
+          'Failure',
+          5000,
+          'Please Login and Retry, This page will redirect to login in 5 seconds',
+          ''
+        )();
+        navigate('/signup');
       }
     };
     fun();
