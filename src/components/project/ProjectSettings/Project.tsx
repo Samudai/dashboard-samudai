@@ -23,6 +23,7 @@ import AccessManagmentItem from 'components/@pages/settings/AccessManagmentItem'
 import styles1 from 'components/@pages/settings/styles/SelectRole.module.scss';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
+import DeletePopUp from 'components/UserProfile/DeleteTaskPopUp';
 import ShareProject from 'components/UserProfile/ShareProjectPopUp';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
@@ -51,8 +52,12 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
   const [connected, setConnected] = useState<boolean>(false);
   const [title, setTitle] = useInput(project?.title || '');
   const [text, setText] = useInput(project.description);
-  const [startDate, setStartDate] = useState<Dayjs | null>(dayjs(project.start_date));
-  const [deadline, setDeadline] = useState<Dayjs | null>(dayjs(project.end_date));
+  const [startDate, setStartDate] = useState<Dayjs | null>(
+    project.start_date ? dayjs(project.start_date) : null
+  );
+  const [deadline, setDeadline] = useState<Dayjs | null>(
+    project.end_date ? dayjs(project.end_date) : null
+  );
   const [repos, setRepos] = useState<string[]>([] as string[]);
   const [search, setSearch] = useState('');
   const [searchedRepos, setSearchedRepos] = useState<string[]>([] as string[]);
@@ -78,13 +83,20 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
         'Please fill Title and Description'
       )();
 
-    if (!deadline || deadline.isBefore(startDate))
+    if (!!startDate && !!deadline && deadline.isBefore(startDate))
       return toast(
         'Failure',
         5000,
         'Invalid Deadline',
-        'End date must be after start date'
+        'Deadline cannot be before start date'
       )();
+    // if (!deadline || deadline.isBefore(startDate))
+    //   return toast(
+    //     'Failure',
+    //     5000,
+    //     'Invalid Deadline',
+    //     'End date must be after start date'
+    //   )();
 
     const localData = localStorage.getItem('signUp');
     let storedData = JSON.parse(localData!);
@@ -126,22 +138,22 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
     setSearchedRepos(e.map((x: { label: any }) => x.label));
   };
   console.log(searchedRepos);
+  const fun = async () => {
+    try {
+      const res = await checkGithubRepos(daoid!);
+      const val = res?.data?.data?.exists;
+      if (val) {
+        setConnected(true);
+        const repos = await getRepos(daoid!);
+        setRepos(repos?.data?.data?.repos || ([] as string[]));
+        setList(repos?.data?.data?.repos || ([] as string[]));
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
 
   useEffect(() => {
-    const fun = async () => {
-      try {
-        const res = await checkGithubRepos(daoid!);
-        const val = res?.data?.data?.exists;
-        if (val) {
-          setConnected(true);
-          const repos = await getRepos(daoid!);
-          setRepos(repos?.data?.data?.repos || ([] as string[]));
-          setList(repos?.data?.data?.repos || ([] as string[]));
-        }
-      } catch (err) {
-        console.error(err);
-      }
-    };
     fun();
   }, [daoid]);
 
@@ -150,6 +162,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
       const localData = localStorage.getItem('githuborg');
       if (!!localData) {
         setConnected(localData === 'true');
+        fun();
       }
     }
     window.addEventListener('storage', checkUserData);
@@ -158,6 +171,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
     };
   }, []);
   const sharePopUp = usePopup();
+  const deletePopUp = usePopup();
 
   return (
     <div className={styles.root}>
@@ -196,11 +210,12 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
         </AccessManagmentItem>
       ) : (
         <div style={{ margin: '15px 0' }}>
-          <AccessManagmentItem className={styles.centerItem} title="Select Github Repos">
+          <AccessManagmentItem className={styles.centerItem} title="Select Git Repos">
             <Select
               // classNamePrefix="basic-multi-select"
               classNamePrefix="rs"
               inputValue={search}
+              defaultValue={project?.github_repos?.map((x) => ({ label: x, value: x }))}
               isClearable={true}
               isMulti={true}
               onInputChange={handleSearch}
@@ -218,7 +233,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
                   color: colors.white,
                 }),
               }}
-              placeholder="select roles"
+              placeholder="select repos"
               formatOptionLabel={(data: { value: string }) => (
                 <div className={styles1.label}>
                   <Highlighter search={search} text={data?.value} />
@@ -231,7 +246,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
       <AccessManagmentItem className={styles.centerItem} title="Start Date">
         <ul className={styles.row}>
           <li className={styles.colLeft}>
-            <DatePicker value={startDate} onChange={setStartDate} />
+            <DatePicker value={startDate || null} onChange={setStartDate || null} />
           </li>
         </ul>
       </AccessManagmentItem>
@@ -244,39 +259,79 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
       </AccessManagmentItem>
       <AccessManagmentItem className={styles.membersItem} title="Members">
         <ul className={clsx(styles.users, 'orange-scrollbar')}>
-          {users?.map((user) => (
-            <li className={styles.usersItem} key={user.member_id}>
+          {!!users &&
+            users?.length > 0 &&
+            users?.map((user) => (
+              <li className={styles.usersItem} key={user.member_id}>
+                <div className={styles.usersLeft}>
+                  <UserInfo
+                    data={{
+                      member_id: user.member_id,
+                      username: user.username,
+                      name: user.name,
+                      profile_picture: user.profile_picture,
+                    }}
+                  />
+                </div>
+                {/* <div className={styles.usersRight}>
+                  <p className={styles.usersTaskCount}>12</p>
+                  <p className={styles.usersTaskTitle}>Tasks</p>
+                </div> */}
+              </li>
+            ))}
+          {!!users && users?.length === 0 && (
+            <li className={styles.usersItem} style={{ padding: '0' }}>
               <div className={styles.usersLeft}>
-                <UserInfo
-                  data={{
-                    member_id: user.member_id,
-                    username: user.username,
-                    name: user.name,
-                    profile_picture: user.profile_picture,
-                  }}
-                />
-              </div>
-              <div className={styles.usersRight}>
-                <p className={styles.usersTaskCount}>12</p>
-                <p className={styles.usersTaskTitle}>Tasks</p>
+                <p
+                  className={styles.usersTaskCount}
+                  style={{ color: '#fdc087', font: '400 14px/1.25 "Lato", sans-serif' }}
+                >
+                  No members assigned yet
+                </p>
               </div>
             </li>
-          ))}
+          )}
         </ul>
       </AccessManagmentItem>
-      <AccessManagmentItem className={styles.centerItem} title="Save">
-        <Button color="orange" className={styles.shareBtn} onClick={handleSave}>
-          <span>Save</span>
-        </Button>
+
+      <AccessManagmentItem className={styles.centerItem} title="">
+        <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+          <Button
+            color="lavender"
+            className={styles.shareBtn}
+            onClick={sharePopUp.open}
+            style={{ margin: '0' }}
+          >
+            <span>Share</span>
+          </Button>
+          <Button
+            color="green"
+            className={styles.shareBtn}
+            onClick={handleSave}
+            style={{ margin: '0' }}
+          >
+            <span>Save</span>
+          </Button>
+        </div>
       </AccessManagmentItem>
 
-      <AccessManagmentItem className={styles.centerItem} title="Share Project">
-        <Button color="lavender" className={styles.shareBtn} onClick={sharePopUp.open}>
-          <span>Share</span>
-        </Button>
+      <AccessManagmentItem className={styles.centerItem} title="">
+        <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '50px' }}>
+          <Button
+            color="orange"
+            className={styles.shareBtn}
+            onClick={deletePopUp.open}
+            style={{ margin: '0' }}
+          >
+            <span>Delete</span>
+          </Button>
+        </div>
       </AccessManagmentItem>
       <PopupBox active={sharePopUp.active} onClose={sharePopUp.close}>
         <ShareProject onClose={sharePopUp.close} projectId={project.project_id!} />
+      </PopupBox>
+      <PopupBox active={deletePopUp.active} onClose={deletePopUp.close}>
+        <DeletePopUp onClose={deletePopUp.close} id={project.project_id!} project />
       </PopupBox>
     </div>
   );

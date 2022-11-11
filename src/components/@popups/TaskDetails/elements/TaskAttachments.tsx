@@ -1,24 +1,28 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { TaskFile, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
+import clsx from 'clsx';
 import { Navigation } from 'swiper';
+import SwiperCore from 'swiper';
 import { Swiper, SwiperProps, SwiperSlide } from 'swiper/react';
 import { useGetTasksByProjectIdQuery } from 'store/services/projects/totalProjects';
-import { attachments } from 'components/@pages/messages/temp_data';
 import NavButton from 'ui/@buttons/NavButton/NavButton';
 import FileInput from 'ui/@form/FileInput/FileInput';
 import Attachment from 'ui/Attachment/Attachment';
 import { downloadFile, uploadFile } from 'utils/fileupload/fileupload';
-import { FileUploadType } from 'utils/types/FileUpload';
+import { toast } from 'utils/toast';
+import { FileUploadType, StorageType } from 'utils/types/FileUpload';
 import styles from '../styles/TaskAttachments.module.scss';
 
 interface TaskAttachmentsProps {
   task: TaskResponse;
+  getTaskDeatils: () => Promise<void>;
 }
 
-const TaskAttachments: React.FC<TaskAttachmentsProps> = ({ task }) => {
+const TaskAttachments: React.FC<TaskAttachmentsProps> = ({ task, getTaskDeatils }) => {
   const params = useParams();
   const [attachments, setAttachments] = useState<TaskFile[]>([]);
+  const [swiper, setSwiper] = useState<SwiperCore | null>(null);
   const {
     data: taskData,
     isSuccess: taskSuccess,
@@ -28,19 +32,33 @@ const TaskAttachments: React.FC<TaskAttachmentsProps> = ({ task }) => {
     slidesPerView: 1,
     modules: [Navigation],
     loop: true,
-    allowTouchMove: true,
+    allowTouchMove: false,
+    loopedSlides: 4,
     navigation: {
       nextEl: `.${styles.next}`,
     },
+    onInit: setSwiper,
   };
   const validExtensions = ['pdf', 'doc', 'csv', 'xlsx', 'docx'];
   const handleFileLoad = async (file: File | null) => {
     const ext = file?.name.split('.').pop();
-    if (ext && !validExtensions.includes(ext)) return;
-    if (!file) return;
-    if (file?.size > 1e7) return;
-    const res = await uploadFile(file, FileUploadType.TASK, task.task_id);
+    if (ext && !validExtensions.includes(ext))
+      return toast('Failure', 5000, 'Invalid file type', '')();
+    if (!file) return toast('Failure', 5000, 'Invalid file type', '')();
+    if (file?.size > 1e7) return toast('Failure', 5000, 'File size too large', '')();
+    toast('Attention', 5000, 'Uploading file...', '')();
+    const res = await uploadFile(
+      file,
+      FileUploadType.TASK,
+      StorageType.IPFS,
+      task.task_id
+    );
     setAttachments((prev) => [...prev, res as TaskFile]);
+    setTimeout(() => {
+      getTaskDeatils();
+      getTaskDeatils();
+    }, 1000);
+    toast('Success', 5000, 'File uploaded successfully', '')();
     refetch();
   };
 
@@ -50,6 +68,13 @@ const TaskAttachments: React.FC<TaskAttachmentsProps> = ({ task }) => {
     console.log(attachments);
     setAttachments(attachments?.files || []);
   }, []);
+
+  useEffect(() => {
+    swiper?.update();
+
+  }, [attachments, swiper]);
+
+  const attachmentsList = attachments || [];
 
   return (
     <div className={styles.root}>
@@ -64,12 +89,16 @@ const TaskAttachments: React.FC<TaskAttachmentsProps> = ({ task }) => {
         </li>
         <li className={styles.item}>
           <div className={styles.slider}>
-            <Swiper {...settings} className={styles.swiper}>
-              {(attachments || [])?.map((file) => (
-                <SwiperSlide className={styles.item}>
+            <Swiper
+              {...settings}
+              loop={attachmentsList.length > 1}
+              className={styles.swiper}
+            >
+              {attachmentsList.map((file, id) => (
+                <SwiperSlide className={styles.item} key={id}>
                   <div
                     onClick={() => {
-                      downloadFile(file.url);
+                      downloadFile(file.url, StorageType.IPFS, file.name);
                     }}
                     style={{ cursor: 'pointer' }}
                   >
@@ -79,7 +108,11 @@ const TaskAttachments: React.FC<TaskAttachmentsProps> = ({ task }) => {
               ))}
             </Swiper>
           </div>
-          <NavButton variant="next" className={styles.next} />
+          <NavButton
+            variant="next"
+            className={clsx(styles.next, attachmentsList.length < 2 && styles.nextHide)}
+            disabled={attachmentsList.length < 2}
+          />
         </li>
       </ul>
     </div>

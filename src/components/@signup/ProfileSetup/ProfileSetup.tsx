@@ -24,7 +24,12 @@ import './ProfileSetup.scss';
 const step_titles1 = ['Profile Set-up', 'Add Portfolio Links'];
 const step_titles2 = ['Your Departments', 'Your Departments'];
 
-const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModal }) => {
+const ProfileSetup: React.FC<ProfileSetupProps> = ({
+  state,
+  setState,
+  onNextModal,
+  dbot,
+}) => {
   const dispatch = useTypedDispatch();
   const navigate = useNavigate();
   const [step, setStep] = useState<number>(1);
@@ -39,7 +44,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
   console.log('ProfileSetup -> profile_picture', profile_picture);
   const localData = localStorage.getItem('signUp');
   const parsedData = JSON.parse(localData!);
-  const account_type = parsedData.account_type;
+  const account_type = localStorage.getItem('account_type');
   const [loading, setLoading] = useState(false);
 
   const onPrevStep = () => {
@@ -130,49 +135,80 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
         })
           .unwrap()
           .then((res) => {
-            console.log(res);
-            onboardingUpdate(payload)
-              .unwrap()
-              .then((res) => {
-                mixpanel.track('create_departments_onboarding', {
-                  daoId: localStorage.getItem('daoId')!,
-                  departments: JSON.stringify(state.department),
-                });
-                try {
-                  if (account_type === 'admin') {
+            if (!dbot) {
+              console.log(res);
+              onboardingUpdate(payload)
+                .unwrap()
+                .then((res) => {
+                  mixpanel.track('create_departments_onboarding', {
+                    daoId: localStorage.getItem('daoId')!,
+                    departments: JSON.stringify(state.department),
+                  });
+                  try {
                     adminOboarded({
                       daoId: localStorage.getItem('daoId') || '',
                       onboarding: true,
                       member_id: member_id,
                       updated_by: member_id,
-                    }).then(() => {
-                      mixpanel.track('connected_apps_admin', {
-                        member_id: member_id,
-                        dao_id: localStorage.getItem('daoId') || '',
-                        apps: sessionStorage.getItem('apps') || '',
+                    })
+                      .unwrap()
+                      .then(() => {
+                        mixpanel.track('connected_apps_admin', {
+                          member_id: member_id,
+                          dao_id: localStorage.getItem('daoId') || '',
+                          apps: sessionStorage.getItem('apps') || '',
+                        });
+                        mixpanel.track('signup', {
+                          member_id: member_id,
+                          dao_id: localStorage.getItem('daoId') || '',
+                          account_type: account_type,
+                        });
+                        sessionStorage.removeItem('new');
+                        sessionStorage.removeItem('apps');
+                        navigate('/dashboard/1');
                       });
-                      mixpanel.track('signup', {
-                        member_id: member_id,
-                        dao_id: localStorage.getItem('daoId') || '',
-                        account_type: account_type,
-                      });
-                      sessionStorage.removeItem('new');
-                      sessionStorage.removeItem('apps');
-                      navigate('/dashboard/1');
-                    });
+                  } catch (err) {
+                    setLoading(false);
+                    toast('Failure', 5000, 'Please Try Again', '')();
+                    console.log(err);
                   }
-                } catch (err) {
+                })
+                .catch((err) => {
                   setLoading(false);
                   toast('Failure', 5000, 'Please Try Again', '')();
                   console.log(err);
-                }
-              })
-              .catch((err) => {
+                  return;
+                });
+            } else {
+              try {
+                adminOboarded({
+                  daoId: localStorage.getItem('daoId') || '',
+                  onboarding: true,
+                  member_id: member_id,
+                  updated_by: member_id,
+                })
+                  .unwrap()
+                  .then(() => {
+                    mixpanel.track('connected_apps_admin', {
+                      member_id: member_id,
+                      dao_id: localStorage.getItem('daoId') || '',
+                      apps: sessionStorage.getItem('apps') || '',
+                    });
+                    mixpanel.track('signup', {
+                      member_id: member_id,
+                      dao_id: localStorage.getItem('daoId') || '',
+                      account_type: account_type,
+                    });
+                    sessionStorage.removeItem('new');
+                    sessionStorage.removeItem('apps');
+                    navigate('/' + localStorage.getItem('daoId') + '/dashboard/1');
+                  });
+              } catch (err) {
                 setLoading(false);
                 toast('Failure', 5000, 'Please Try Again', '')();
                 console.log(err);
-                return;
-              });
+              }
+            }
           })
           .catch((err) => {
             setLoading(false);
@@ -180,7 +216,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
             toast('Failure', 5000, 'Please Try Again', '')();
             return;
           });
-      } else {
+      } else if (account_type !== 'admin') {
         setLoading(true);
         onboardingUpdate(payload)
           .unwrap()
@@ -206,7 +242,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
 
             sessionStorage.removeItem('new');
             sessionStorage.removeItem('apps');
-            navigate(`/${getMemberId()}/profile`);
+            navigate(`/${member_id}/profile`);
           })
           .catch((err) => {
             setLoading(false);

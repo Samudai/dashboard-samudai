@@ -9,7 +9,8 @@ export const claimVC = async (
   ceramic: CeramicClient,
   streamId: string | null,
   verifiableCredential: IVerifiableCredential,
-  memberId: string
+  memberId: string,
+  taskId: string
 ) => {
   try {
     const jws = await ceramic.did!.createJWS(verifiableCredential);
@@ -33,7 +34,7 @@ export const claimVC = async (
 
       const streamIdResult: string = result.id.toString();
       const addVC = await axios.post(
-        `${process.env.REACT_APP_GATEWAY}/api/web3/verifiablecred/add`,
+        `${process.env.REACT_APP_GATEWAY}api/web3/verifiablecred/add`,
         {
           memberId: memberId,
           did: ceramic.did!.id,
@@ -47,7 +48,7 @@ export const claimVC = async (
         }
       );
       const addCeramicStream = await axios.post(
-        `${process.env.REACT_APP_GATEWAY}/api/member/update/ceramic`,
+        `${process.env.REACT_APP_GATEWAY}api/member/update/ceramic`,
         {
           memberId,
           streamId: streamIdResult,
@@ -60,6 +61,18 @@ export const claimVC = async (
       );
 
       if (addCeramicStream.status === 200) {
+        await axios.post(
+          `${process.env.REACT_APP_GATEWAY}api/member/update/vcstatus`,
+          {
+            member_id: memberId,
+            task_id: taskId,
+          },
+          {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem('jwt')}`,
+            },
+          }
+        );
         return result.id.toString();
       } else {
         return null;
@@ -83,7 +96,7 @@ export const claimVC = async (
       );
 
       const addVC = await axios.post(
-        `${process.env.REACT_APP_GATEWAY}/api/web3/verifiablecred/add`,
+        `${process.env.REACT_APP_GATEWAY}api/web3/verifiablecred/add`,
         {
           memberId: memberId,
           did: ceramic.did!.id,
@@ -99,6 +112,19 @@ export const claimVC = async (
 
       const verifiable = await ceramic.loadStream(streamId);
       console.log(verifiable.content.verifiableCredentials);
+
+      await axios.post(
+        `${process.env.REACT_APP_GATEWAY}api/member/update/vcstatus`,
+        {
+          member_id: memberId,
+          task_id: taskId,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem('jwt')}`,
+          },
+        }
+      );
 
       return streamId;
     }
@@ -132,7 +158,7 @@ export const getVerifiableCredentials = async (memberId: string) => {
         },
       }
     );
-    return result.data.data.verifiableCredentials;
+    return result.data.data;
   } catch (err) {
     console.log(err);
   }

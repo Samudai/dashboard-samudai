@@ -82,14 +82,14 @@ const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
           <div className={styles.control}>
             <NavLink
               className={clsx(styles.controlBtn, styles.controlBtnActive)}
-              to={'/' + daoid + routes.notifications}
+              to={'/' + daoid + routes.notifications + '/general'}
             >
               <div className={styles.controlBtnWrap}>
                 <Notification />
               </div>
             </NavLink>
             <NavLink
-              to={'/' + activeDao + '/settings/dao/access-managment'}
+              to={'/' + activeDao + '/settings/contributor'}
               className={styles.controlBtn}
             >
               <div className={styles.controlBtnWrap}>
@@ -103,7 +103,7 @@ const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
               className={styles.userImg}
             >
               <img
-                src={!!profilePicture ? profilePicture : '/mockup/img/user-4.png'}
+                src={!!profilePicture ? profilePicture : '/img/icons/user-4.png'}
                 alt="avatar"
               />
             </NavLink>

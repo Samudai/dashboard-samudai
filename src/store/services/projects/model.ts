@@ -1,13 +1,38 @@
 import {
   AccessEnums,
+  FileFolder,
+  GithubPR,
+  Payout,
   Project,
   ProjectColumn,
   ProjectEnums,
+  ProjectFile,
   ProjectResponse,
   Task,
   TaskResponse,
+  Token,
 } from '@samudai_xyz/gateway-consumer-types';
 
+export interface getTokenRes {
+  message: string;
+  data: {
+    tokens: Token[];
+  };
+  error?: any;
+}
+export interface updatePayout {
+  task_id: string;
+  payout: Payout[];
+  updated_by: string;
+}
+export interface getCurrencyResp {
+  message: string;
+  data?: {
+    name: string;
+    symbol: string;
+  };
+  error?: any;
+}
 export interface IMember {
   member_id: string;
   username: string;
@@ -81,7 +106,8 @@ export interface createTaskRequest {
     poc_member_id: string;
     deadline?: string;
     assignee_member: string[];
-    github_issue?: string;
+    github_issue?: any;
+    github_pr?: GithubPR;
     payout?: {
       payout_amount: number;
       payout_currency: string;
@@ -263,6 +289,62 @@ export interface updateProjectReq {
   };
 }
 
+export interface createFolderReq {
+  fileFolder: {
+    project_id: string;
+    name: string;
+    created_by: string;
+    description: string;
+    folder_id: string;
+  };
+}
+
+export interface createFileRq {
+  projectFile: {
+    folder_id: string;
+    name: string;
+    url: string;
+  };
+}
+
+export interface createFolderRes {
+  message: string;
+  data?: {
+    folder_id: string;
+  };
+  error?: any;
+}
+
+export interface folderRes {
+  folder_id: string;
+  project_id: string;
+  name: string;
+  description?: string;
+  created_by?: string;
+  updated_by?: string;
+  created_at?: string;
+  updated_at?: string;
+  files?: ProjectFile[];
+}
+export interface getFolderByFIdRes {
+  message: string;
+  data?: folderRes;
+  error?: any;
+}
+export interface getFolderByPIdRes {
+  message: string;
+  data?: folderRes[];
+  error?: any;
+}
+export interface tokenCreate {
+  token: {
+    dao_id: string;
+    ticker: string;
+    contract_address: string;
+    average_time_held: string;
+    holders: number;
+  };
+}
 export interface taskUpdateReq {
   task: {
     task_id: string;
@@ -272,7 +354,7 @@ export interface taskUpdateReq {
     position: number;
     updated_by: string;
     poc_member_id: string;
-    github_issue: string;
+    github_issue: number;
     tags: string[];
     deadline: string;
     assignee_member: string[];
@@ -280,6 +362,7 @@ export interface taskUpdateReq {
     feedback: string;
     notion_page: string;
     notion_property: string;
+    github_pr: GithubPR;
   };
 }
 
@@ -290,6 +373,7 @@ export interface createSubTaskReq {
     task_id: string;
   };
 }
+
 export interface updateSubTaskReq {
   subtaskId: string;
   completed: boolean;

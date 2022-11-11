@@ -4,7 +4,11 @@ import { textLengthFormatter } from '../../../../../utils/utils';
 import { AccessEnums, DAO } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { DAOType } from 'root/mockup/daos';
-import { selectAccess, selectActiveDao } from 'store/features/common/slice';
+import {
+  selectAccess,
+  selectAccessList,
+  selectActiveDao,
+} from 'store/features/common/slice';
 import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
@@ -16,6 +20,7 @@ import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
 import TextArea from 'ui/@form/TextArea/TextArea';
+import PenIcon from 'ui/SVG/PenIcon';
 import { toast } from 'utils/toast';
 import AboutSkeleton from './AboutSkeleton';
 import '../../styles/About.scss';
@@ -33,7 +38,8 @@ const About: React.FC = () => {
   const aboutPopup = usePopup();
   const showText = usePopup();
   const [daoData, setDaoData] = useState<any>();
-  const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
+  const access =
+    useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
 
   const onChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setValue(e.target.value);
@@ -101,7 +107,16 @@ const About: React.FC = () => {
       <Block className="about-dao">
         <Block.Header>
           <Block.Title>About DAO</Block.Title>
-          {access && <Block.Link onClick={aboutPopup.open} />}
+          {access && (
+            <button
+              className="dashboard-skills__edit"
+              onClick={aboutPopup.open}
+              style={{ marginLeft: '20px' }}
+            >
+              <PenIcon />
+            </button>
+          )}
+          {/* {access && <Block.Link onClick={aboutPopup.open} />} */}
         </Block.Header>
         {value ? (
           <Block.Scrollable>
@@ -136,17 +151,18 @@ const About: React.FC = () => {
             <span>Add About</span>
           </button>
         ) : (
-          <button
-            className={styles.reviewsPreviewBtn}
-            onClick={toast(
-              'Attention',
-              5000,
-              'Access Error',
-              `You don't have access to edit this page. Please contact the Admin to edit or give you access`
-            )}
-          >
-            <span>Add About</span>
-          </button>
+          // <button
+          //   className={styles.reviewsPreviewBtn}
+          //   onClick={toast(
+          //     'Attention',
+          //     5000,
+          //     'Access Error',
+          //     `You don't have access to edit this page. Please contact the Admin to edit or give you access`
+          //   )}
+          // >
+          //   <span>Add About</span>
+          // </button>
+          <div></div>
         )}
       </Block>
       <PopupBox active={aboutPopup.active} onClose={aboutPopup.close}>

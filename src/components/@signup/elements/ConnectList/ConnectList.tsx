@@ -1,6 +1,8 @@
 import clsx from 'clsx';
 import Bot from './ConnectDiscordBot';
+import Discord from './ConnectListDiscord';
 import Children from './ConnectListDropDown';
+import Gcal from './ConnectListGcal';
 import Item from './ConnectListItem';
 import Wallet from './ConnectListWallet';
 import './ConnectList.scss';
@@ -23,4 +25,6 @@ export default Object.assign(ConnectList, {
   Wallet,
   Children,
   Bot,
+  Gcal,
+  Discord,
 });

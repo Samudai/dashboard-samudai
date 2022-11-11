@@ -5,7 +5,7 @@ export const getScrollPosition = () => {
   };
 };
 
-export const getElementCoords = (el: HTMLElement | Element) => {
+export function getElementCoords<E extends HTMLElement>(el: E) {
   let coords = el.getBoundingClientRect();
   let { pageX, pageY } = getScrollPosition();
 

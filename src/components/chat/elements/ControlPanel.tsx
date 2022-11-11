@@ -9,8 +9,9 @@ import Loader from 'components/Loader/Loader';
 import FileInput from 'ui/@form/FileInput/FileInput';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import { downloadFile, uploadFile } from 'utils/fileupload/fileupload';
+import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
-import { FileUploadType } from 'utils/types/FileUpload';
+import { FileUploadType, StorageType } from 'utils/types/FileUpload';
 import styles from '../styles/ControlPanel.module.scss';
 
 interface ControlPanelProps {
@@ -50,6 +51,12 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
     };
     try {
       const res = await createMessage(payload).unwrap();
+      mixpanel.track('create_discussion_message', {
+        discussion_id: id!,
+        created_by: member_id,
+        type_of_message: payload.message.type,
+        timestamp: new Date().toUTCString(),
+      });
       fetch && (await fetch());
       fetch && fetch();
 
@@ -62,13 +69,19 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
     try {
       const ext = file?.name.split('.').pop();
       if (ext && !validExtensions.includes(ext)) {
-        toast('Attention', 5000, 'Something went wrong', 'Upload a different file');
+        toast('Attention', 5000, 'Something went wrong', 'Upload a different file')();
         return;
       }
+      if (!file) return toast('Failure', 5000, 'Upload a file', '')();
+      if (file?.size > 1e7) return toast('Failure', 5000, 'Upload a smaller file', '')();
       setLoad(true);
-      if (!file) return;
-      if (file?.size > 1e7) return;
-      const res = await uploadFile(file, FileUploadType.DISCUSSIONS, id!);
+      toast('Attention', 5000, 'Uploading file', '')();
+      const res = await uploadFile(
+        file,
+        FileUploadType.DISCUSSIONS,
+        StorageType.IPFS,
+        id!
+      );
       fetch && (await fetch());
       fetch && fetch();
       setLoad(false);
@@ -76,15 +89,28 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
       toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
     }
   };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleSend();
+    } else if (e.key === 'Enter' && e.shiftKey) {
+      //give a new line on shift enter
+      return 13;
+    }
+  };
   return (
     <div className={clsx(styles.root, className)}>
-      <TextArea
-        className={styles.input}
-        value={value}
-        onChange={onChange}
-        placeholder="Type message..."
-      />
-      <div className={styles.control} style={{ paddingLeft: '60%' }}>
+      <div style={{ minWidth: '500px' }}>
+        <TextArea
+          className={styles.input}
+          value={value}
+          onChange={onChange}
+          placeholder="Type message..."
+          onKeyDown={handleKeyDown}
+        />
+      </div>
+      <div className={styles.control}>
         {/* <button className={styles.controlItem}>
           <img src="/img/icons/chat-smile.svg" alt="icon" />
         </button>

@@ -38,15 +38,15 @@ const DashboardAlert: React.FC<IProps> = ({ onClose }) => {
           <PopupTitle
             className="add-payments__title"
             icon="/img/icons/complete.png"
-            title={'Claim a Samudai Subdomain'}
+            title={'No DAOs found for you'}
           />
           {/* <div className="add-payments__mark">
             <MarkIcon />
           </div> */}
           <div style={{ display: 'flex' }}></div>
 
-          <span style={{ color: '#e3625a', marginTop: '20px' }}>
-            Your DAO has not onboardedon Samudai, ask them to anboard touse dahsboard.
+          <span style={{ color: '#e3625a', marginTop: '20px', alignContent: 'center' }}>
+            Your DAO has not onboarded on Samudai, please ask them to complete onboarding
           </span>
 
           <div style={{ marginTop: '50px', minWidth: '30px' }}>

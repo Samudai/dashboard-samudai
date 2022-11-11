@@ -41,14 +41,16 @@ const Progress: React.FC<ProgressProps> = ({ statistic, projects }) => {
     .filter((project) => project?.project_type === ProjectEnums.ProjectType.INVESTMENT)
     .filter((project) => project?.access !== AccessEnums.AccessType.HIDDEN);
   const defaultProject = projects
-    .filter((project) => project?.project_type === ProjectEnums.ProjectType.DEFAULT)
-    .filter((project) => project?.access !== AccessEnums.AccessType.HIDDEN);
+    .filter((project) => project?.access !== AccessEnums.AccessType.HIDDEN)
+    .filter((project) => pinnedProjects.includes(project.project_id!))
+    .filter((project) => project?.project_type === ProjectEnums.ProjectType.INTERNAL);
   const favorite = projects
     .filter((project) => project?.access !== AccessEnums.AccessType.HIDDEN)
-    .filter((project) => pinnedProjects.includes(project.project_id!));
+    .filter((project) => pinnedProjects.includes(project.project_id!))
+    .filter((project) => project?.project_type === ProjectEnums.ProjectType.DEFAULT);
   return (
     <div className={styles.root}>
-      <ul className={styles.list}>
+      <ul className={styles.list} style={{ justifyContent: 'flex-start' }}>
         {investment.length > 0 && (
           <li
             className={styles.item}

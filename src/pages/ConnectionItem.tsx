@@ -75,9 +75,10 @@ const ConnectionItem: React.FC<DiscoverySelectProps> = ({
             : MembersEnums.InviteStatus.DECLINED,
         },
       }).unwrap();
-      await fetchConnections?.().then(async () => {
-        await fetchRequests?.();
-      });
+      setTimeout(async () => {
+        fetchConnections?.();
+        fetchRequests?.();
+      }, 2000);
       setLoading(false);
     } catch (err) {
       setLoading(false);
@@ -176,7 +177,8 @@ const ConnectionItem: React.FC<DiscoverySelectProps> = ({
                 <p className={styles.infoTitle}>Bounty Earned</p>
                 <div className={styles.infoRow}>
                   <RoundedDollarIcon className={styles.infoIcon} data-clr-orange />
-                  <p className={styles.infoValue}>${(data.bounty / 1000).toFixed(0)}K</p>
+                  {/* <p className={styles.infoValue}>${(data?.bounty / 1000).toFixed(0)}K</p> */}
+                  <p className={styles.infoValue}>${'0K'}K</p>
                 </div>
               </li>
             }

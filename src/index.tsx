@@ -1,5 +1,4 @@
 import React from 'react';
-import { CookiesProvider } from 'react-cookie';
 import ReactDOM from 'react-dom/client';
 import { Provider } from 'react-redux';
 import { BrowserRouter as Router } from 'react-router-dom';
@@ -10,6 +9,15 @@ import supportWebp from 'utils/device/supportWebp';
 import 'styles/style.scss';
 import App from './App';
 import 'swiper/css';
+
+require('dotenv').config();
+
+
+if (process.env.REACT_APP_ENV !== 'local' && process.env.REACT_APP_ENV !== 'development') {
+  console.log = () => {};
+  console.error = () => {};
+  console.debug = () => {};
+}
 
 deviceApple();
 supportWebp();
@@ -22,11 +30,9 @@ if (!rootElement) {
 
 const root = ReactDOM.createRoot(rootElement);
 root.render(
-  <CookiesProvider>
-    <Provider store={store}>
-      <Router>
-        <App />
-      </Router>
-    </Provider>
-  </CookiesProvider>
+  <Provider store={store}>
+    <Router>
+      <App />
+    </Router>
+  </Provider>
 );

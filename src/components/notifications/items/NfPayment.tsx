@@ -19,7 +19,14 @@ const NfPayment: React.FC<NfPaymentProps> = ({ controls, data, time }) => {
       <ul className={styles.list}>
         <li className={clsx(styles.col, styles.colProvider)}>
           <div className={styles.provider}>
-            {/* <img src="/img/providers/gnosis.svg" alt="provider" /> */}
+            <img
+              src={
+                data?.metaData?.onApprove?.provider === 'gnosis'
+                  ? '/img/icons/gnosis.png'
+                  : ''
+              }
+              alt="provider"
+            />
           </div>
           <p className={clsx('nf-title', styles.providerTitle)}>
             {data?.metaData?.onApprove?.provider}
@@ -27,7 +34,9 @@ const NfPayment: React.FC<NfPaymentProps> = ({ controls, data, time }) => {
         </li>
         <li className={clsx(styles.col, styles.colDate)}>
           <p className={clsx('nf-title')}>{dayjs(time).format('MMM D, YYYY')}</p>
-          <p className={clsx('nf-title', styles.time)}>{dayjs(time).format('hh:mm A')}</p>
+          <p className={clsx('nf-title', styles.time)}>
+            {dayjs(time).format('hh:mm A')} ago
+          </p>
         </li>
         <li className={clsx(styles.col, styles.colAmount)}>
           <p className="nf-title">{data?.metaData?.amount}</p>

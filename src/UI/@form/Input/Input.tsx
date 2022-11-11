@@ -54,7 +54,7 @@ const Input = React.forwardRef<HTMLDivElement, InputProps>(
             type="text"
             value={value}
             className="ui-input__input"
-            placeholder={placeholder?.toLowerCase()}
+            placeholder={placeholder}
             data-role="input"
             style={{ minHeight: !!inputHeight ? inputHeight : '' }}
             {...props}

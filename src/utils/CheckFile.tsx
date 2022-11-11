@@ -29,6 +29,8 @@ const ConnectWalletComp: React.FC = () => {
   const loadUrl = useTypedSelector(selectUrl);
   const navigate = useNavigate();
   const dispatch = useTypedDispatch();
+  const search = useLocation().search;
+  const inviteCode = new URLSearchParams(search).get('invite');
   // const url = window.location.href.replace(window.location.origin, '');
   const [url, setUrl] = useState(
     window.location.href.replace(window.location.origin, '')
@@ -44,8 +46,9 @@ const ConnectWalletComp: React.FC = () => {
         dispatch(changeActiveDao({ activeDao: path[1] }));
         let newPath: string;
         if (path[2] === 'dashboard') newPath = path.slice(0, 4).join('/');
-        else if (path[2] === 'settings') newPath = path.slice(0, 6).join('/');
+        else if (path[2] === 'settings') newPath = path.slice(0, 4).join('/');
         else if (path[2] === 'projects') newPath = path.slice(0, 8).join('/');
+        else if (path[2] === 'payments') newPath = path.slice(0, 8).join('/');
         else newPath = path.slice(0, 3).join('/');
         navigate(`${newPath}`);
       }
@@ -111,6 +114,7 @@ const ConnectWalletComp: React.FC = () => {
             member: {
               did: localStorage.getItem('did'),
             },
+            inviteCode: !!inviteCode ? inviteCode : undefined,
           })
           .then(({ data: res }) => {
             store.dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));

@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useCreateDiscussionMutation } from 'store/services/Discussion/discussion';
+import { projectSearch } from 'store/services/Search/Model';
+import { useLazyProjectSearchQuery } from 'store/services/Search/Search';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Loader from 'components/Loader/Loader';
 import Button from 'ui/@buttons/Button/Button';
 import { cutText } from 'utils/format';
+import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import './styles/ClaimSubdomain.scss';
@@ -17,10 +20,17 @@ interface IProps {
 const CreateDiscussion: React.FC<IProps> = ({ onClose, data }) => {
   const [load, setLoad] = useState<boolean>(false);
   const [CreateDiscussion] = useCreateDiscussionMutation();
+  const [search, setSearch] = useState<string>('');
+  const [searchResult, setSearchResult] = useState<projectSearch[]>(
+    [] as projectSearch[]
+  );
+  const [selected, setSelected] = useState<projectSearch>({} as projectSearch);
+  const [searchProject] = useLazyProjectSearchQuery();
   const navigate = useNavigate();
   const { daoid } = useParams();
 
   const handleCreateDiscussion = async () => {
+    setLoad(true);
     try {
       const res = await CreateDiscussion({
         discussion: {
@@ -31,11 +41,26 @@ const CreateDiscussion: React.FC<IProps> = ({ onClose, data }) => {
           category: 'proposal',
           category_id: undefined,
           closed: false,
+          proposal_id: data?.id,
         },
         participants: [],
       }).unwrap();
+      console.log(data);
+      setLoad(false);
+      mixpanel.track('create_discussion', {
+        discussion_id: res.data.discussion_id,
+        dao_id: daoid,
+        topic: data?.title,
+        created_by: getMemberId(),
+        category: 'proposal',
+        id: data?.id,
+        origin: 'dashboard',
+        closedStatus: false,
+        timestamp: new Date().toUTCString(),
+      });
       res?.data && navigate(`/${daoid}/discussions/${res?.data?.discussion_id}`);
     } catch (err) {
+      setLoad(false);
       toast('Failure', 5000, 'Creating discussion failed', '')();
     }
   };
@@ -64,6 +89,7 @@ const CreateDiscussion: React.FC<IProps> = ({ onClose, data }) => {
               color="orange"
               style={{ width: '100px' }}
               onClick={handleCreateDiscussion}
+              disabled={load}
             >
               <span>Create</span>
             </Button>

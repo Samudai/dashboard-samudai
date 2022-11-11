@@ -185,6 +185,12 @@ const reducers = {
   ) => {
     state.eventPopUp = payload.eventPopUp;
   },
+  createEventPopUp: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ createEvent: boolean }>
+  ) => {
+    state.createEvent = payload.createEvent;
+  },
   changeReviewsData: (
     state: CommonSliceState,
     { payload }: PayloadAction<{ reviewsData: WebNotification[] }>
@@ -207,13 +213,45 @@ const reducers = {
     state: CommonSliceState,
     { payload }: PayloadAction<{ pinned: string }>
   ) => {
-    state.pinnedProjects = [...state.pinnedProjects, payload.pinned];
+    if (state.pinnedProjects.indexOf(payload.pinned) === -1) {
+      state.pinnedProjects = [...state.pinnedProjects, payload.pinned];
+    }
+  },
+  addPinnedProjectBulk: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ pinned: string[] }>
+  ) => {
+    state.pinnedProjects = payload.pinned;
   },
   removePinnedProject: (
     state: CommonSliceState,
     { payload }: PayloadAction<{ pinned: string }>
   ) => {
     state.pinnedProjects = state.pinnedProjects.filter((id) => id !== payload.pinned);
+  },
+  changeAccessList: (
+    state: CommonSliceState,
+    {
+      payload,
+    }: PayloadAction<{
+      accessList: {
+        [key: string]: AccessEnums.AccessType;
+      };
+    }>
+  ) => {
+    state.accessList = payload.accessList;
+  },
+  changeProjectDao: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ projectDao: string }>
+  ) => {
+    state.projectDao = payload.projectDao;
+  },
+  changeTokenCurrency: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ tokenCurrency: number }>
+  ) => {
+    state.tokenCurrency = payload.tokenCurrency;
   },
 };
 

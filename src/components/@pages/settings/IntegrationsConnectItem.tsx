@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { selectActiveDao } from 'store/features/common/slice';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import { selectAccess, selectActiveDao } from 'store/features/common/slice';
 import {
   useDeleteGitHubMutation,
   useDeleteNotionMutation,
@@ -12,6 +13,7 @@ import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import ConnectIcon from 'ui/SVG/ConnectIcon';
 import DisconnectIcon from 'ui/SVG/DisconnectIcon';
 import { cutText } from 'utils/format';
+import { toast } from 'utils/toast';
 import { gitHubContributor, notionAuth } from 'utils/urls';
 import { getMemberId } from 'utils/utils';
 import styles from './styles/IntegrationsConnectItem.module.scss';
@@ -38,12 +40,13 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
   const [value, setValue] = useState<string>('');
   const navigate = useNavigate();
   const activeDao = useTypedSelector(selectActiveDao);
+  const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
   require('dotenv').config();
 
   useEffect(() => {
     setIsConnectedState(isConnected || false);
     setValue(value1);
-  }, [isConnected]);
+  }, [isConnected, value1]);
 
   useEffect(() => {
     function checkUserData() {
@@ -60,7 +63,7 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
   }, []);
 
   const handleConnect = async () => {
-    if (!isConnected) {
+    if (!isConnectedState) {
       if (name === 'Notion' || name === 'Github' || name === 'Gnosis') {
         if (name === 'Notion') {
           const host = encodeURIComponent(window.location.origin + '/notion');
@@ -69,9 +72,18 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
           const host = encodeURIComponent(window.location.origin + '/githubuser');
           window.open(gitHubContributor(host));
         } else if (name === 'Gnosis') {
+          if (!access)
+            return toast(
+              'Failure',
+              5000,
+              'error',
+              'You do not have access to this DAO'
+            )();
           navigate(`/${activeDao}/payments`);
         }
       } else {
+        if (!access)
+          return toast('Failure', 5000, 'error', 'You do not have access to this DAO')();
         open();
       }
     } else {
@@ -97,7 +109,7 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
         </div>
         <p className={styles.name}>{name}</p>
         <div className={styles.right}>
-          {isConnectedState && <p className={styles.username}>{cutText(value, 30)}</p>}
+          {!!value && <p className={styles.username}>{cutText(value, 30)}</p>}
           <button className={styles.connectBtn} onClick={handleConnect}>
             {isConnectedState ? <DisconnectIcon /> : <ConnectIcon />}
             <span>{isConnectedState ? 'Disconnect' : 'Connect'}</span>

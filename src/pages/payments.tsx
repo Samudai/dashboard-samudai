@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types/payment/types';
+import { Provider } from '@samudai_xyz/gateway-consumer-types';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import {
   changeDaoId,
+  selectAccessList,
   selectAccount,
   selectActiveDao,
   selectProvider,
@@ -30,6 +32,9 @@ const Payments: React.FC = (props) => {
   const { daoid } = useParams();
   const dispatch = useTypedDispatch();
   const { data, isSuccess, refetch } = useGetProviderQuery(daoid!);
+  const navigate = useNavigate();
+  const accessActiveDao =
+    useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
   const { data: chainList, isSuccess: isChainListSuccess } = useGetChainListQuery();
   const fetchProviderAndWallets = useCallback(() => {
     const wallets: Provider[] = [];
@@ -53,6 +58,10 @@ const Payments: React.FC = (props) => {
   }, [data, dispatch, isSuccess, chainList, daoid]);
 
   useEffect(() => {
+    if (!accessActiveDao || !activeDao) navigate(`/${daoid}/dashboard/1`);
+  }, [daoid, activeDao]);
+
+  useEffect(() => {
     refetch();
     fetchProviderAndWallets();
   }, [daoid, fetchProviderAndWallets]);
@@ -63,7 +72,7 @@ const Payments: React.FC = (props) => {
       <div className="container page-payments__container">
         <div className="page-payments__hr">
           <PaymentsProviders />
-          <PaymentsWallets />
+          {/* <PaymentsWallets /> */}
         </div>
         <PaymentsHistory />
       </div>

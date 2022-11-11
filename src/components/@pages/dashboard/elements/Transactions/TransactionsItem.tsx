@@ -1,4 +1,9 @@
+import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import { ethers } from 'ethers';
+import { selectTokenCurrency } from 'store/features/common/slice';
+import { useLazyGetDefaultProviderQuery } from 'store/services/Dashboard/dashboard';
+import { useTypedSelector } from 'hooks/useStore';
 import LinkIcon from 'ui/SVG/LinkIcon';
 
 const TransactionsItem: React.FC<any> = ({
@@ -6,11 +11,7 @@ const TransactionsItem: React.FC<any> = ({
   submissionDate,
   value,
   isExecuted,
-  idx,
-  name,
-  datestamp,
-  amount,
-  status,
+  chainId,
 }) => {
   return (
     <li className="transactions-item" key={transactionHash}>
@@ -38,7 +39,7 @@ const TransactionsItem: React.FC<any> = ({
             .formatEther(value || 0)
             .toString()
             .slice(0, 4) || ''}{' '}
-          <strong>ETH</strong>
+          <strong>{chainId === 1 || chainId === 5 ? 'ETH' : 'MATIC'}</strong>
         </p>
       </div>
       <div className="transactions-item__col transactions-item__col_status">

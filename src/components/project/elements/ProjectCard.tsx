@@ -51,7 +51,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   // const contributors = ProjectHelper.getContributorsAll(project);
   // const comments = ProjectHelper.getCommentsAll(project);
   // const { progress, hours } = ProjectHelper.getStatistics(project);
-  const [bookmark, setBookmark] = useState<boolean>(pinned || false);
+  const [bookmark, setBookmark] = useState<boolean>(project?.pinned || false);
   const [updatePinned] = useUpdatePinnedMutation();
   const { daoid } = useParams();
   const progress =
@@ -66,13 +66,19 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   const handlePinned = async (e: any) => {
     e.stopPropagation();
     setBookmark(!bookmark);
+    const newB = !bookmark;
     try {
       const res = await updatePinned({
         projectId: project.project_id!,
         pinned: !bookmark,
-        linkId: daoid!,
+        linkId: project?.link_id!,
         updatedBy: getMemberId(),
       }).unwrap();
+      if (newB) {
+        dispatch(addPinnedProject({ pinned: project.project_id! }));
+      } else {
+        dispatch(removePinnedProject({ pinned: project.project_id! }));
+      }
     } catch (err: any) {
       setBookmark(bookmark);
       toast('Failure', 5000, 'error', err?.data?.message)();
@@ -80,12 +86,8 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   };
 
   useEffect(() => {
-    if (bookmark) {
-      dispatch(addPinnedProject({ pinned: project.project_id! }));
-    } else {
-      dispatch(removePinnedProject({ pinned: project.project_id! }));
-    }
-  }, [bookmark]);
+    setBookmark(project?.pinned || false);
+  }, [project]);
 
   return (
     <Component
@@ -99,7 +101,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
         else {
           dispatch(changeProjectid({ projectid: project.project_id! }));
           setTimeout(() => {
-            navigate(`/${daoid}/projects/${project.project_id}/board`);
+            navigate(`/${project?.link_id}/projects/${project.project_id}/board`);
           }, 100);
         }
       }}
@@ -110,7 +112,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
             {isPrivate && (
               <div className={styles.header} data-role="header">
                 <h4 className={clsx(styles.headerName, styles.headerNameNoMg)}>
-                  DAO name
+                  {project?.title}
                 </h4>
                 <LockIcon className={styles.lock} />
               </div>
@@ -167,7 +169,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                   className={clsx(styles.infoItem, styles.infoItemProgress)}
                   data-role="info-progress"
                 >
-                  <h5 className={styles.infoName}>Progect Progress</h5>
+                  <h5 className={styles.infoName}>Project Progress</h5>
                   <ProgressLine
                     className={styles.progressLine}
                     percent={+progress.toFixed(0)}

@@ -28,21 +28,25 @@ const Socials: React.FC<SocialsProps> = ({ className, social }) => {
     <div className={clsx('socials', className)}>
       <ul className="socials__list">
         <SocialsItem
-          className="icon-discord"
+          className={clsx(social?.discord ? 'icon-mirror1' : 'icon-mirror')}
           href={socials?.discord}
           icon={<SocialIcons.Discord />}
         />
         <SocialsItem
-          className="icon-dribbble"
+          className={clsx(social?.twitter ? 'icon-mirror1' : 'icon-mirror')}
           href={socials?.twitter}
-          icon={<SocialIcons.Twitter />}
+          icon={<SocialIcons.TwitterDAOSocials />}
         />
         <SocialsItem
           className={clsx(social?.mirror ? 'icon-mirror1' : 'icon-mirror')}
           href={socials?.mirror}
           icon={<SocialIcons.Mirror />}
         />
-        <SocialsItem className="icon-dribbble" href={socials?.website} icon={<></>} />
+        <SocialsItem
+          className={clsx(social?.website ? 'icon-mirror1' : 'icon-mirror2')}
+          href={socials?.website}
+          icon={<SocialIcons.Website />}
+        />
       </ul>
     </div>
   );

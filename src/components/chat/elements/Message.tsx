@@ -5,6 +5,7 @@ import { Attachment } from 'ui/Attachment';
 import { downloadFile } from 'utils/fileupload/fileupload';
 import { FileHelper } from 'utils/helpers/FileHelper';
 import { IMessage } from 'utils/types/Chat';
+import { StorageType } from 'utils/types/FileUpload';
 import styles from '../styles/Message.module.scss';
 
 interface MessageProps {
@@ -28,13 +29,14 @@ const MessageComp: React.FC<MessageProps> = ({
   return (
     <li className={clsx(styles.root, me && styles.rootMe, className)}>
       {showAvatar && !me && (
-        <div className={styles.avatar}>
+        <div className={styles.avatar} style={{ width: '80px' }}>
           <img
-            src={data?.sender?.profile_picture || '/mockup/img/header-avatar.png'}
+            src={data?.sender?.profile_picture || '/img/icons/user-4.png'}
             alt="avatar"
             className="img-cover"
+            style={{ maxHeight: '44px', maxWidth: '44px' }}
           />
-          <span style={{ color: 'white' }}>{data.sender?.name?.slice(0, 5)}</span>
+          <span style={{ color: 'white' }}>{data.sender?.name?.slice(0, 10)}</span>
         </div>
       )}
       <div className={styles.body}>
@@ -52,8 +54,8 @@ const MessageComp: React.FC<MessageProps> = ({
           <p className={styles.msgText}>{data.content}</p>
           {/* Attachments */}
 
-          <ul className={styles.attachments}>
-            {!!data.attachment_link && (
+          {!!data.attachment_link && (
+            <ul className={styles.attachments}>
               <li className={styles.attachmentsItem} key={data.attachment_link}>
                 {/* <div className={styles.attachmentsItemContent}>
                 <Attachment
@@ -66,7 +68,9 @@ const MessageComp: React.FC<MessageProps> = ({
                   <p
                     className={styles.attachmentsItemName}
                     style={{ cursor: 'pointer' }}
-                    onClick={() => downloadFile(data.attachment_link!)}
+                    onClick={() =>
+                      downloadFile(data.attachment_link!, StorageType.IPFS, data.content!)
+                    }
                   >
                     <div className={styles.imageContainer} data-role="container">
                       <p className={styles.imageText} data-role="text">
@@ -80,8 +84,8 @@ const MessageComp: React.FC<MessageProps> = ({
                   </p>
                 </div>
               </li>
-            )}
-          </ul>
+            </ul>
+          )}
         </div>
         <div className={styles.foot}>
           {/* {me && (data.readed || true) && (

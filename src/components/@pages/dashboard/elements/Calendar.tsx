@@ -76,6 +76,7 @@ const Calendar: React.FC = () => {
           onClose={() => dispatch(setEventPopUp({ eventPopUp: false }))}
           dData={dData}
           gData={data}
+          contributor={false}
         />
       </PopupBox>
       {/* <PopupBox active={eventPopup.active} onClose={eventPopup.close}>

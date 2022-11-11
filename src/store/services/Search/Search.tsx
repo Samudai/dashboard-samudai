@@ -5,7 +5,13 @@ import {
   MemberReviewResponse,
 } from '@samudai_xyz/gateway-consumer-types';
 import store from 'store/store';
-import { searchDAOReq, searchMemberRes, searchMemberforDao } from './Model';
+import {
+  projectReasrchRes,
+  searchDAOReq,
+  searchMemberRes,
+  searchMemberforDao,
+  searchRes,
+} from './Model';
 
 require('dotenv').config();
 
@@ -25,6 +31,12 @@ export const searchApi = createApi({
   }),
   tagTypes: ['DAO', 'Member', 'DAOMember'],
   endpoints: (builder) => ({
+    universalSearch: builder.query<searchRes, string>({
+      query: (value) => `/api/search/universal/${value}`,
+    }),
+    projectSearch: builder.query<projectReasrchRes, string>({
+      query: (value) => `/api/search/project/${value}`,
+    }),
     searchDAO: builder.query<searchDAOReq, string>({
       query: (value) => `/api/search/dao/${value}`,
       // query: (value) => `/api/search/dao/${encodeURIComponent(value)}`,
@@ -47,7 +59,9 @@ export const searchApi = createApi({
 });
 
 export const {
+  useLazyUniversalSearchQuery,
   useLazySearchDAOQuery,
   useLazySearchMemberQuery,
   useLazySearchMemberByDaoQuery,
+  useLazyProjectSearchQuery,
 } = searchApi;

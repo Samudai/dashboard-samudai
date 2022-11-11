@@ -7,11 +7,11 @@
   padding-right: 60px;
 }
 .search {
-  [data-role="field"] {
+  [data-role='field'] {
     padding-left: 22px;
     border-radius: 25px;
   }
-  [data-role="input"] {
+  [data-role='input'] {
     padding-left: 16px;
     min-height: 43px;
   }
@@ -30,11 +30,11 @@
   max-width: 100%;
   [data-role='content-inner'] {
     min-width: auto;
-    min-height: 815px;
+    min-height: 750px;
   }
 }
 .hat {
-  [data-role="inner"] {
+  [data-role='inner'] {
     padding: 29px;
   }
 }
@@ -63,5 +63,5 @@
   max-height: 600px;
 }
 .panel {
-  margin-top: auto; 
+  margin-top: auto;
 }

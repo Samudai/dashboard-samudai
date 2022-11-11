@@ -19,6 +19,7 @@ import TextInput from 'ui/@form/TextInput/TextInput';
 import { File } from 'ui/Attachment';
 import AttachmentIcon from 'ui/SVG/AttachmentIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
+import UploadIcon from 'ui/SVG/UploadIcon';
 import styles from './styles/CreateFormItem.module.scss';
 
 interface CreateFormItemProps {
@@ -96,12 +97,12 @@ const CreateFormItem: React.FC<CreateFormItemProps> = ({
             <CloseButton className={styles.headRemoveBtn} onClick={onDataRemove} />
           )}
         </h3>
-        {isFirst && (
+        {/* {isFirst && (
           <button className={styles.headAddItem} onClick={onItemAdd}>
             <PlusIcon />
             <span>Add Question</span>
           </button>
-        )}
+        )} */}
       </div>
       <Input
         value={data.question}
@@ -169,14 +170,16 @@ const CreateFormItem: React.FC<CreateFormItemProps> = ({
           </li>
         </ul>
       )}
-      {/* {answerType === AnswerType.ATTACHMENT && (
-        <FileInput className={styles.attachment}>
+
+      {answerType === AnswerType.ATTACHMENT && (
+        <div className={styles.attachment}>
           <p className={styles.attachmentBtn}>
             <AttachmentIcon />
-            <span>Download</span>
+            <span>Upload</span>
+            <UploadIcon />
           </p>
-        </FileInput>
-      )} */}
+        </div>
+      )}
     </li>
   );
 };

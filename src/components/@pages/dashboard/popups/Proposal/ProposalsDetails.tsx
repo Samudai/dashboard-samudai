@@ -15,7 +15,6 @@ import CalendarIcon from 'ui/SVG/CalendarIcon';
 import LinkIcon from 'ui/SVG/LinkIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import WorldIcon from 'ui/SVG/WorldIcon';
-import { castVote } from 'utils/snapshot/snapshot';
 import { numFormatter, walletFormatter } from 'utils/utils';
 import styles from '../../styles/ProposalsDetails.module.scss';
 
@@ -138,7 +137,7 @@ const ProposalsDetails: React.FC<ProposalsDetailsProps> = ({
           <p className={styles.infoValue}>
             {/* TODO: Update Icon to Image */}
             <div className={styles.infoUser}>
-              <img src="/mockup/img/user-1.png" alt="img-cover" />
+              <img src="/img/icons/user-4.png" alt="img-cover" />
             </div>
             <span
               className={styles.infoLink}

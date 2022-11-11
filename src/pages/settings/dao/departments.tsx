@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
-import { selectActiveDao } from 'store/features/common/slice';
+import { useNavigate, useParams } from 'react-router-dom';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import { selectAccess, selectActiveDao } from 'store/features/common/slice';
 import {
   useCreateDepartmentMutation,
   useDeleteDepartmentsMutation,
@@ -13,6 +14,7 @@ import Loader from 'components/Loader/Loader';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import { toast } from 'utils/toast';
+import { getMemberId } from 'utils/utils';
 import styles from 'styles/pages/settings-departments.module.scss';
 
 interface AccessManagmentProps {}
@@ -26,6 +28,15 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
   const activeDao = useTypedSelector(selectActiveDao);
   const [load, setLoad] = useState(false);
   const [formData, setFormData] = useState<{ name: string; department_id: string }[]>([]);
+  const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
+
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (!access) {
+      !!activeDao && navigate(`/${activeDao}/settings/contributor`);
+      !activeDao && navigate(`/${getMemberId()}/profile`);
+    }
+  }, [activeDao]);
 
   const fun = async () => {
     try {
@@ -100,7 +111,12 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
               onChange={setText}
             />
 
-            <Button color="orange" className={styles.addBtn} type="submit">
+            <Button
+              color="orange"
+              className={styles.addBtn}
+              type="submit"
+              disabled={!access}
+            >
               <span>Add</span>
             </Button>
           </form>

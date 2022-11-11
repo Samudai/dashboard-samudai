@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { MemberResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { changeProfilePicture } from 'store/features/common/slice';
 import {
@@ -53,7 +54,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
   const [load, setLoad] = useState<boolean>(true);
   const [defaultUserName, setDefaultUserName] = useState<string>('');
   const [picUrl, setPicUrl] = useState<string>('');
-  const [data, setData] = useState<member>();
+  const [data, setData] = useState<MemberResponse>();
   const [uploadProfilePic] = useUpdateProfilePicMutation();
   const dispatch = useTypedDispatch();
 
@@ -64,6 +65,37 @@ const Profile: React.FC<ProfileProps> = (props) => {
     id: number;
     img: string;
   }
+
+  const order = {
+    behance: {
+      placeholder: 'https://www.behance.net/username',
+      checkValue: 'https://www.behance.net/',
+    },
+    twitter: {
+      placeholder: 'https://twitter.com/username',
+      checkValue: 'https://twitter.com/',
+    },
+    dribbble: {
+      placeholder: 'https://dribbble.com/username',
+      checkValue: 'https://dribbble.com/',
+    },
+    fiverr: {
+      placeholder: 'https://fiverr.com/username',
+      checkValue: 'https://fiverr.com/',
+    },
+    github: {
+      placeholder: 'https://github.com/username',
+      checkValue: 'https://github.com/',
+    },
+    linkedIn: {
+      placeholder: 'https://linkedin.com/username',
+      checkValue: 'https://linkedin.com/',
+    },
+    mirror: {
+      placeholder: 'https://mirror.xyz/username',
+      checkValue: 'https://mirror.xyz/',
+    },
+  };
 
   const [formData, setFormData] = useState<FormDataType>({
     NFT: null,
@@ -107,9 +139,6 @@ const Profile: React.FC<ProfileProps> = (props) => {
   const handleChange = (name: keyof Omit<FormDataType, 'links'>) => {
     return (e: React.ChangeEvent<HTMLInputElement>) => {
       if (name === 'username') {
-        const regex = new RegExp('^(?=[a-z0-9._]{3,18}$)(?!.*[_.]{2})[^_.].*[^_.]$');
-        if (!regex.test(e.target.value.trim().toLowerCase()))
-          return toast('Failure', 5000, 'Please Enter a Valid Username', '')();
         checkUserName(e.target.value.trim().toLowerCase())
           .unwrap()
           .then((res) => {
@@ -119,22 +148,27 @@ const Profile: React.FC<ProfileProps> = (props) => {
             else setIsValid(false);
           });
       }
-      if (name === 'name') {
-        const regex = new RegExp('^(?=.{2,20}$)[a-zA-Z]+(?: [a-zA-Z]+)?$');
-        if (!regex.test(e.target.value.trim().toLowerCase()))
-          return toast('Failure', 5000, 'Please Enter a Valid Name', '')();
-      }
+
       setFormData({ ...formData, [name]: e.target.value });
     };
   };
 
   const handleSave = async () => {
     if (!formData.name.trim()) return toast('Failure', 5000, 'Name is required', '')();
+    if (!!formData.name.trim()) {
+      const regex = new RegExp('^(?=.{2,20}$)[a-zA-Z]+(?: [a-zA-Z]+)?$');
+      if (!regex.test(formData.name.trim().toLowerCase()))
+        return toast('Failure', 5000, 'Please Enter a Valid Name', '')();
+    }
     if (!formData.username.trim())
       return toast('Failure', 5000, 'Username is required', '')();
+    const regex = new RegExp('^(?=[a-z0-9._]{3,18}$)(?!.*[_.]{2})[^_.].*[^_.]$');
+    if (!regex.test(formData.username.trim().toLowerCase()))
+      return toast('Failure', 5000, 'Please Enter a Valid Username', '')();
+
     try {
       setLoad(false);
-      if (formData.avatar || formData.NFT) {
+      if (formData.avatar) {
         const member_id = getMemberId();
         let imageData = new FormData();
         imageData.append('file', formData.avatar!);
@@ -145,8 +179,10 @@ const Profile: React.FC<ProfileProps> = (props) => {
           .unwrap()
           .then((res) => {
             console.log(res);
-            setPicUrl(res.data);
-            dispatch(changeProfilePicture({ profilePicture: res.data }));
+            setPicUrl(!!res?.data ? res?.data : picUrl);
+            dispatch(
+              changeProfilePicture({ profilePicture: !!res?.data ? res?.data : picUrl })
+            );
           })
           .catch((err) => {
             setLoad(true);
@@ -242,6 +278,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
   };
 
   const handleNFT = (file: string) => {
+    setPicUrl(file);
     setFormData({ ...formData, NFT: file, avatar: null });
   };
 

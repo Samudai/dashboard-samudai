@@ -44,7 +44,7 @@ const listenNotification = () => {
       NotificationsEnums.SocketEventsFromService.REVIEW_NOTIFICATION,
       (payment: any) => {
         console.log(payment);
-        toast('Attention', 5000, 'success', 'You have new notifications')();
+        toast('Attention', 5000, 'You have new notifications', '')();
         // store.dispatch(setNotificationSocket({ socket }));
       }
     );

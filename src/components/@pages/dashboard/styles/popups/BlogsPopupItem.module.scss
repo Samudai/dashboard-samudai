@@ -166,3 +166,10 @@
   font: $fontMedium;
   color: $clr-orange;
 }
+
+.settings {
+  display: flex;
+  justify-content: flex-end;
+  margin-right: 5px;
+  padding-bottom: 10px;
+}

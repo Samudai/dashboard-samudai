@@ -51,11 +51,11 @@ const ConnectListItem: React.FC<ConnectListItemProps> = ({
     }
   }, [gcal, snapshot]);
 
-useEffect(() => {
+  useEffect(() => {
     if (title.toLowerCase() === 'google calendar' && apps?.['google calendar']) {
       setConnected(true);
-    } 
-},[selectedDiscordInfo.id])
+    }
+  }, [selectedDiscordInfo.id]);
 
   useEffect(() => {
     if (title.toLowerCase() === 'google calendar' && apps?.['google calendar']) {
@@ -83,7 +83,13 @@ useEffect(() => {
     <li className={clsx('connect-list-item', className)}>
       {!apps?.[lcaseTitle] || title.toLowerCase() === 'ethereum' ? (
         <div className="connect-list-item__content">
-          <div className="connect-list-item__icon">
+          <div
+            className={
+              title.toLowerCase() !== 'snapshot'
+                ? 'connect-list-item__icon'
+                : 'connect-list-item__icon1'
+            }
+          >
             {typeof icon === 'string' ? <img src={icon} alt="icon" /> : icon}
           </div>
           <p className="connect-list-item__title">{title}</p>

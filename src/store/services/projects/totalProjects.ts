@@ -5,19 +5,27 @@ import {
   addColumnRequest,
   addCommentRequest,
   bulkTaskPositionUpdateRequest,
+  createFileRq,
+  createFolderReq,
+  createFolderRes,
   createTaskRequest,
   createTaskResponse,
   getAccessResponse,
+  getCurrencyResp,
   getDepartmentByDaoIdResponse,
+  getFolderByFIdRes,
+  getFolderByPIdRes,
   getNotionDatabaseResponse,
   getProjectByIdResponse,
   getProjectByLinkResponse,
   getTaskByTaskIdResponse,
   getTasksByProjectIdResponse,
+  getTokenRes,
   gitHubReposRes,
   importNotionRequest,
   personalTaskResponse,
   taskUpdateReq,
+  tokenCreate,
   updateColumnHeadsRequest,
   updateColumnsRequest,
   updateInvestmentColumnsRequest,
@@ -33,7 +41,7 @@ require('dotenv').config();
 const jwt = localStorage.getItem('jwt');
 export const projectApi = createApi({
   reducerPath: 'projectApi',
-  tagTypes: ['Task', 'Project'],
+  tagTypes: ['Task', 'Project', 'Folder'],
   baseQuery: fetchBaseQuery({
     baseUrl: process.env.REACT_APP_GATEWAY,
     prepareHeaders: (headers, { getState }) => {
@@ -50,9 +58,15 @@ export const projectApi = createApi({
     getProjectAccess: builder.query<getAccessResponse, string>({
       query: (id) => `/api/projectaccess/get/${id}`,
     }),
+    getCurrencyForAddress: builder.query<getCurrencyResp, string>({
+      query: (id) => `/api/web3/token/get/${id}`,
+    }),
     getProjectById: builder.query<getProjectByIdResponse, string>({
       query: (id) => `/api/project/${id}`,
-      providesTags: ['Task'],
+      // headers: {
+      //   daoId: localStorage.getItem('projectDao')!,
+      // },
+      providesTags: ['Task', 'Project'],
     }),
     getProjectByLinkId: builder.query<getProjectByLinkResponse, string>({
       query: (id) => `/api/project/getall/${id}`,
@@ -83,6 +97,51 @@ export const projectApi = createApi({
     getDepartmentByDaoId: builder.query<getDepartmentByDaoIdResponse, string>({
       query: (id) => `/api/dao/department/get/${id}`,
     }),
+    getTokens: builder.query<getTokenRes, string>({
+      query: (id) => `/api/dao/token/get/${id}`,
+    }),
+    getFolderByFId: builder.query<getFolderByFIdRes, string>({
+      query: (id) => `/api/folder/${id}`,
+      providesTags: ['Folder'],
+    }),
+    getFoldersByPID: builder.query<getFolderByPIdRes, string>({
+      query: (id) => `/api/folder/byproject/${id}`,
+      providesTags: ['Folder'],
+    }),
+    deleteFolder: builder.mutation<any, string>({
+      query: (id) => ({
+        url: `/api/folder/delete/${id}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['Folder'],
+    }),
+    deleteFileinFolder: builder.mutation<any, string>({
+      query: (id) => ({
+        url: `/api/file/delete/project/${id}`,
+        method: 'DELETE',
+      }),
+    }),
+    createFolder: builder.mutation<createFolderRes, createFolderReq>({
+      query: (body) => ({
+        url: `/api/folder/create`,
+        method: 'POST',
+        body,
+      }),
+    }),
+    createFileInFolder: builder.mutation<any, createFileRq>({
+      query: (body) => ({
+        url: `/api/file/upload/project`,
+        method: 'POST',
+        body,
+      }),
+    }),
+    addToken: builder.mutation<any, tokenCreate>({
+      query: (body) => ({
+        url: `/api/dao/token/create`,
+        method: 'POST',
+        body,
+      }),
+    }),
     taskUpdate: builder.mutation<any, taskUpdateReq>({
       query: (body) => ({
         url: `/api/task/update`,
@@ -90,6 +149,13 @@ export const projectApi = createApi({
         body,
       }),
       invalidatesTags: ['Task'],
+    }),
+    deleteProject: builder.mutation<any, string>({
+      query: (id) => ({
+        url: `/api/project/delete/${id}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['Project'],
     }),
     bulkTaskPositionUpdate: builder.mutation<any, bulkTaskPositionUpdateRequest>({
       query: (body) => ({
@@ -123,7 +189,7 @@ export const projectApi = createApi({
         method: 'POST',
         body,
       }),
-      invalidatesTags: ['Task'],
+      invalidatesTags: ['Task', 'Project'],
     }),
     updateProjectAccess: builder.mutation<any, updateProjectAccessRequest>({
       query: (body) => ({
@@ -255,4 +321,14 @@ export const {
   useTaskUpdateMutation,
   useBulkTaskPositionUpdateMutation,
   useUpdatePinnedMutation,
+  useDeleteProjectMutation,
+  useLazyGetCurrencyForAddressQuery,
+  useAddTokenMutation,
+  useLazyGetTokensQuery,
+  useLazyGetFolderByFIdQuery,
+  useLazyGetFoldersByPIDQuery,
+  useDeleteFolderMutation,
+  useCreateFolderMutation,
+  useCreateFileInFolderMutation,
+  useDeleteFileinFolderMutation,
 } = projectApi;

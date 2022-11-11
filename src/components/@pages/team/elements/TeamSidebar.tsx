@@ -43,7 +43,7 @@ const TeamSidebar: React.FC<TeamSidebarProps> = ({ active, changeActiveUser, use
         </button> */}
       </header>
       <Input
-        placeholder="Search Job"
+        placeholder="Search Members"
         value={search}
         onChange={setSearch}
         className={styles.input}

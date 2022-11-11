@@ -64,7 +64,7 @@ const ConnectListWallet: React.FC<ConnectListItemProps> = ({
   return (
     <li className={clsx('connect-list-item', className)}>
       <div className="connect-list-item__content">
-        <div className="connect-list-item__icon">
+        <div className="connect-list-item__icon_dis">
           {typeof icon === 'string' ? <img src={icon} alt="icon" /> : icon}
         </div>
         <p className="connect-list-item__title">{discordSelected?.name}</p>

@@ -49,6 +49,7 @@ const BoardCard: React.FC<BoardCardProps> = ({
           style={getDraggableStyle(snapshot.isDragging, provided.draggableProps.style)}
           className={clsx(styles.root, className)}
           onClick={() => onClick(item.task_id)}
+          data-role="board-card"
         >
           <div className={styles.head}>
             <h5 className={styles.headName}>{cutText(title, 20)}</h5>

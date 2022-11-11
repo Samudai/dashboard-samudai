@@ -9,6 +9,7 @@ import {
   ActivityEnums,
   Auth,
   NotificationsEnums,
+  ProjectResponse,
   Provider,
   TaskResponse,
 } from '@samudai_xyz/gateway-consumer-types';
@@ -16,6 +17,7 @@ import { Gnosis, GnosisFetch, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
 import dayjs, { Dayjs } from 'dayjs';
 import { ethers } from 'ethers';
+import colors from 'root/constants/colors';
 import { selectStyles } from 'root/constants/selectStyles1';
 import { selectActiveDao, selectProvider } from 'store/features/common/slice';
 import {
@@ -41,6 +43,7 @@ import { parcelSign } from 'utils/parcelUtils';
 import { toast } from 'utils/toast';
 import { IPaymentCurrency } from 'utils/types/Payments';
 import { getMemberId } from 'utils/utils';
+import Bounty from './Bounty';
 import styles from './TaskAdd.module.scss';
 
 const githubMock = [
@@ -71,6 +74,7 @@ interface TaskAddProps {
   projectId?: string;
   repos: string[];
   selectedColumn?: dynamicColumnType;
+  project?: ProjectResponse;
 }
 
 interface gitHubDropDown {
@@ -92,6 +96,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
   projectId,
   repos,
   selectedColumn,
+  project,
 }) => {
   const { id } = useParams();
   const [createTask] = useCreateTaskMutation();
@@ -100,9 +105,8 @@ const TaskAdd: React.FC<TaskAddProps> = ({
   const providerEth = useTypedSelector(selectProvider);
   const { data: providerData, isSuccess } = useGetProviderQuery(daoid!);
   const [getParcelBalance] = useGetParcelBalanceMutation();
-
   const [name, setName] = useInput('');
-  const [deadline, setDeadline] = useState<Dayjs | null>(dayjs());
+  const [deadline, setDeadline] = useState<Dayjs | null>(null);
   const [contributors, setContributors] = useState<IMember[]>([]);
   const [description, setDescription] = useInput<HTMLTextAreaElement>('');
   const [bounty, setBounty, _, clearBounty] = useInput('');
@@ -114,8 +118,8 @@ const TaskAdd: React.FC<TaskAddProps> = ({
   const [tokenAddress, setTokenAddress] = useState<string>('');
   const [getPrs] = useGetPRsMutation();
   const [currency, setCurrency] = useState<IPaymentCurrency>({} as IPaymentCurrency);
-  const [prs, setPrs] = useState<string[]>([]);
-  const [selectedPr, setSelectedPr] = useState<string[]>([]);
+  const [prs, setPrs] = useState<any[]>([]);
+  const [selectedPr, setSelectedPr] = useState<any>({});
   const [currencyList, setCurrencyList] = useState<IPaymentCurrency[]>(
     [] as IPaymentCurrency[]
   );
@@ -123,55 +127,48 @@ const TaskAdd: React.FC<TaskAddProps> = ({
 
   const [providerList, setProviderList] = useState<
     {
+      id: string;
       provider: Provider;
-      value: string;
-      symbol: string;
-      name: string;
-      token: string;
-      tokenAddress: string;
+      receiver_address: string;
+      payout_amount: number;
+      payout_currency: string;
+      safe_address: string;
+      token_address: string;
+      user: IMember;
     }[]
   >([]);
   console.log(selectedColumn);
   const [col, setCol] = useState(selectedColumn || columns[0]);
-
   const handleAddUser = (user: IMember) => {
+    console.log(user);
     setContributors([...contributors, user]);
   };
 
   const onClickProvider = (provider: Provider) => {
     setActiveProvider(provider);
   };
-  const handleAddProvider = () => {
-    if (!activeProvider.name) return;
-    // if (Number(bounty) > Number(balance)) {
-    //   toast('Failure', 5000, 'Insufficient Balance', 'Bounty amount is more than the safe balance')()
-    //   return;}
-    setProviderList([
-      ...providerList,
-      {
-        provider: activeProvider,
-        value: bounty,
-        symbol: currency?.symbol || '',
-        name: currency?.currency || '',
-        token: tokenType,
-        tokenAddress: currency.token_address,
-      },
-
-      //   provider: Provider;
-      // value: string;
-      // receiverAddress: string;
-      // payout_amount: number;
-      // payout_currency: string;
-      // safe_address: string;
-      // token_address?: string;
-    ]);
-    console.log(activeProvider);
-    // setActiveProvider({} as Provider);
-    clearBounty();
-    setBalance('');
-    setTokenType('');
-    setTokenAddress('');
-  };
+  // const handleAddProvider = () => {
+  //   if (!activeProvider.name) return;
+  //   // if (Number(bounty) > Number(balance)) {
+  //   //   toast('Failure', 5000, 'Insufficient Balance', 'Bounty amount is more than the safe balance')()
+  //   //   return;}
+  //   setProviderList([
+  //     ...providerList,
+  //     {
+  //       provider: activeProvider,
+  //       value: bounty,
+  //       symbol: currency?.symbol || '',
+  //       name: currency?.currency || '',
+  //       token: tokenType,
+  //       tokenAddress: currency.token_address,
+  //     },
+  //   ]);
+  //   console.log(activeProvider);
+  //   clearBounty();
+  //   setBalance('');
+  //   setTokenType('');
+  //   setTokenAddress('');
+  // };
 
   useEffect(() => {
     const fun = async () => {
@@ -179,7 +176,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
         console.log(repos);
         const res = await getPrs({
           dao_id: daoid!,
-          github_repos: repos,
+          github_repos: !!repos ? repos : [],
         }).unwrap();
         setPrs(res?.data?.pull_requests || []);
       } catch (err) {
@@ -278,12 +275,27 @@ const TaskAdd: React.FC<TaskAddProps> = ({
   const handleSubmit = async () => {
     if (!name) return toast('Failure', 5000, 'Invalid Title', 'Title cannot be empty')();
 
-    if (deadline && deadline.isBefore(new Date()))
+    // if (deadline && deadline.isBefore(new Date()))
+    //   return toast(
+    //     'Failure',
+    //     5000,
+    //     'Invalid Deadline',
+    //     'Deadline cannot be in the past'
+    //   )();
+    if (!!deadline && project?.end_date && deadline.isAfter(dayjs(project?.end_date)))
       return toast(
         'Failure',
         5000,
         'Invalid Deadline',
-        'Deadline cannot be in the past'
+        'Deadline cannot be after the project end date'
+      )();
+
+    if (!!deadline && project?.end_date && deadline.isBefore(dayjs(project?.start_date)))
+      return toast(
+        'Failure',
+        5000,
+        'Invalid Deadline',
+        'Deadline cannot be before the project start date'
       )();
 
     const localData = localStorage.getItem('signUp');
@@ -291,16 +303,20 @@ const TaskAdd: React.FC<TaskAddProps> = ({
     const member_id = parsedData.member_id;
     const payout = providerList.map((item) => {
       return {
+        id: item.id,
+        name: item?.user.name,
         provider: item.provider,
-        payout_amount: Number(item.value),
-        payout_currency: item.name || 'ETH',
-        payout_symbol: item.symbol || 'ETH',
+        payout_amount: Number(item.payout_amount),
+        receiver_address: item.receiver_address,
+        payout_currency: item.payout_currency || 'ETH',
         safe_address: item.provider.address,
-        token_address: item.tokenAddress ? item.tokenAddress : undefined,
+        token_address: item.token_address ? item.token_address : undefined,
+        completed: false,
       };
     });
     // console.log(payout);
     const date = deadline?.isBefore(dayjs()) ? undefined : deadline?.toISOString();
+
     const payload = {
       task: {
         project_id: id === 'me' ? projectId! : id!,
@@ -313,7 +329,12 @@ const TaskAdd: React.FC<TaskAddProps> = ({
         position: 65536,
         payout: payout,
         assignee_member: contributors?.map((val) => val.member_id),
-        github_issue: selectedPr[0],
+        github_pr: {
+          id: selectedPr.id,
+          html_url: selectedPr.html_url,
+          state: selectedPr.state,
+          title: selectedPr.title,
+        },
       },
     };
     console.log(payload);
@@ -327,13 +348,13 @@ const TaskAdd: React.FC<TaskAddProps> = ({
             to: payload.task.assignee_member,
             for: NotificationsEnums.NotificationFor.MEMBER,
             from: member_id,
-            origin: '/projects/createtask',
+            origin: name,
             by: NotificationsEnums.NotificationCreatedby.MEMBER,
             metadata: {
               id: res?.data!.task_id!,
               // id: paymentMock.payment_id,
             },
-            type: NotificationsEnums.SocketEventsToService.TASK_REVIEW,
+            type: NotificationsEnums.SocketEventsToService.ADDED_TO_TASK,
           });
           updateActivity({
             dao_id: daoid!,
@@ -381,61 +402,6 @@ const TaskAdd: React.FC<TaskAddProps> = ({
     console.log(item);
     setCol(item);
     console.log(col);
-  };
-
-  useEffect(() => {
-    console.log(currency);
-  }, [currency]);
-
-  const filteredOptions = () => {
-    if (providerList.length === 0) return providerData?.data?.data;
-    const option1 = providerData?.data?.data.filter(
-      (item) => item.provider_type === providerList[0].provider.provider_type
-    );
-    const selected = providerList.map((item) => item.provider.provider_type);
-    return option1?.filter((item) => !selected.includes(item.provider_type));
-  };
-
-  useEffect(() => {
-    const opt = filteredOptions();
-    setOptions(opt!);
-  }, [activeProvider.id, providerList.length, providerData]);
-
-  const renderList = () => {
-    return providerList.map((item) => {
-      const displayName = `${item.provider.provider_type} - ${item.provider.name}`;
-      return (
-        <ul className={styles.row} data-row-second>
-          <li className={styles.col} style={{ width: '120px' }}>
-            <Input title="" value={displayName} disabled />
-          </li>
-          <li className={styles.col} style={{ maxWidth: '100px' }}>
-            <Input title="" value={item.value} disabled />
-          </li>
-          <li>
-            <p className={styles.githubTitle} style={{ marginBottom: '15px' }}>
-              <span></span>
-            </p>
-            <img
-              src="/img/icons/delete.png"
-              alt="delete"
-              onClick={handleDelete(item.provider.id!)}
-              style={{
-                cursor: 'pointer',
-                maxWidth: '30px',
-                maxHeight: '30px',
-                width: 'auto',
-                height: 'auto',
-              }}
-            />
-          </li>
-        </ul>
-      );
-    });
-  };
-
-  const handleDelete = (id: number) => () => {
-    setProviderList(providerList.filter((item) => item.provider.id !== id));
   };
 
   return (
@@ -492,88 +458,65 @@ const TaskAdd: React.FC<TaskAddProps> = ({
         onChange={(column) => onClickCol(column)}
         formatOptionLabel={({ name }) => <p className={styles.selectValue}>{name}</p>}
       />
-      {/* <ReactSelect
-        value={githubMock[0]}
-        classNamePrefix="rs"
-        isSearchable={false}
-        options={githubMock}
-        styles={{
-          ...selectStyles,
-          valueContainer: (base, state) => ({
-            ...base,
-            ...selectStyles.valueContainer?.(base, state),
-            marginRight: 'auto',
-            paddingLeft: 8,
-          }),
-        }}
-        className={styles.githubSelect}
-        formatOptionLabel={({ value, label }) => (
-          <p className={styles.selectValue}>{label}</p>
-        )}
-        components={{
-          Control: ({ children, ...props }) => (
-            <components.Control {...props}>
-              <Socials.Github2 className={styles.githubSelectIcon} /> {children}
-            </components.Control>
-          ),
-        }}
-      /> */}
-      {providerList.length > 0 && (
+
+      {!!prs && prs?.length > 0 && (
         <>
-          <PopupSubtitle className={styles.subtitle} text="Selected Providers" />
-          {renderList()}
-        </>
-      )}
-      {!personal && (
-        <React.Fragment>
-          <PopupSubtitle className={styles.providerSubtitle} text="Select Provider" />
+          <PopupSubtitle className={styles.subtitle} text="Select Github PR" />
           <ReactSelect
-            className={styles.selectProvider}
-            value={activeProvider}
+            value={selectedPr}
             classNamePrefix="rs"
             isSearchable={false}
-            styles={selectStyles}
-            options={(options || []).map((pr) => ({ ...pr, value: pr.name }))}
-            onChange={(pr) => onClickProvider(pr)}
-            formatOptionLabel={({ provider_type, name }) => (
-              <p className={styles.selectValue}>
-                {provider_type} - {name}
-              </p>
+            options={(prs || [])?.map((pr) => ({
+              ...pr,
+              value: pr.id,
+              label: pr.title,
+            }))}
+            onChange={(pr) => setSelectedPr(pr)}
+            styles={{
+              ...selectStyles,
+              valueContainer: (base, state) => ({
+                ...base,
+                ...selectStyles.valueContainer?.(base, state),
+                marginRight: 'auto',
+                paddingLeft: 8,
+              }),
+            }}
+            className={styles.githubSelect}
+            formatOptionLabel={({ value, label }) => (
+              <p className={styles.selectValue}>{label}</p>
             )}
+            components={{
+              Control: ({ children, ...props }) => (
+                <components.Control {...props}>
+                  <Socials.Github2 className={styles.githubSelectIcon} /> {children}
+                </components.Control>
+              ),
+            }}
           />
-          <PopupSubtitle className={styles.bountySubtitle} text="Bounty/Payout" />
-          <ul className={styles.bountyRow}>
-            <li className={styles.bountyCol}>
-              <Input
-                value={bounty}
-                placeholder={balance || 'Amount'}
-                onChange={setBounty}
-              />
-            </li>
-            <li className={styles.bountyCol}>
-              <ReactSelect
-                value={currency}
-                classNamePrefix="rs"
-                isSearchable={false}
-                styles={selectStyles}
-                options={(currencyList || [])
-                  .filter((val) => val.token_address !== currency.token_address)
-                  .map((cur) => ({ ...cur, value: cur.symbol }))}
-                onChange={(cur) => setCurrency(cur)}
-                formatOptionLabel={({ symbol }) => (
-                  <p className={styles.selectValue}>{symbol}</p>
-                )}
-              />
-            </li>
-          </ul>
-          <Button
-            className={styles.addProviderBtn}
-            color="orange"
-            onClick={handleAddProvider}
-          >
-            <span>Confirm Bounty</span>
-          </Button>
-        </React.Fragment>
+        </>
+      )}
+      {/* {contributors?.map((val) => {
+        return (
+          <div>
+            <Bounty
+              personal={personal}
+              contributor={val}
+              providerList={providerList}
+              setProviderList={setProviderList}
+            />
+          </div>
+        );
+      })} */}
+
+      {contributors?.length > 0 && (
+        <div>
+          <Bounty
+            personal={personal}
+            contributors={contributors}
+            providerList={providerList}
+            setProviderList={setProviderList}
+          />
+        </div>
       )}
 
       <Button color="orange" className={styles.submit} onClick={handleSubmit}>

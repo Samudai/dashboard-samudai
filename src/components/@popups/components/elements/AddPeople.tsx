@@ -94,7 +94,7 @@ const AddPeople: React.FC<AddPeopleProps> = ({ title, className, onAddUser, user
                 <React.Fragment>
                   <div className={styles.selectIcon}>
                     <img
-                      src={user.profile_picture || '/mockup/img/header-avatar.png'}
+                      src={user.profile_picture || '/img/icons/user-4.png'}
                       alt="user"
                       className="img-cover"
                     />

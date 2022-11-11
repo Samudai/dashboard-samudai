@@ -1,9 +1,11 @@
-import React from 'react';
+import React, { useRef } from 'react';
+import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import routes from 'root/router/routes';
 import { replaceParam } from 'root/router/utils';
 import { toggleExtendedSidebar } from 'store/features/app/slice';
-import { selectActiveDao } from 'store/features/common/slice';
+import { selectAccessList, selectActiveDao } from 'store/features/common/slice';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
@@ -12,43 +14,68 @@ import RouteLink from 'ui/RouteLink';
 import PaymentsIcon from 'ui/SVG/PaymentsIcon';
 import SearchStatusIcon from 'ui/SVG/SearchStatusIcon';
 import SidebarIcons from 'ui/SVG/sidebar';
+import JobsBoardIcon from 'ui/SVG/sidebar/JobsBoardIcon';
+import { toast } from 'utils/toast';
 import '../styles/SidebarOverview.scss';
 
 const SidebarOverview = () => {
   const dispatch = useTypedDispatch();
   const activeDao = useTypedSelector(selectActiveDao);
   const { daoid } = useParams();
+  const jobRef = useRef<HTMLAnchorElement>(null);
+  const accessActiveDao =
+    useTypedSelector(selectAccessList)?.[activeDao!] ===
+    AccessEnums.AccessType.MANAGE_DAO;
+
   const onClick = () => dispatch(toggleExtendedSidebar(false));
   const alertPopup = usePopup();
+
+  useEffect(() => {
+    if (jobRef.current !== null) {
+      const ref = jobRef.current;
+      ref.classList.remove('active');
+    }
+  }, []);
 
   return (
     <div className="sidebar-overview">
       <nav className="sidebar-overview__nav">
-        <div onClick={(e) => {}}>
-          <RouteLink
-            onClick={(e) => {
-              e.stopPropagation();
-              activeDao === '' && alertPopup.open();
-              activeDao !== '' && onClick();
-            }}
-            icon={<SidebarIcons.Dashboard />}
-            to={activeDao !== '' ? `/${activeDao}/dashboard/1` : '#'}
-            title="Dashboard"
-          />
-        </div>
+        <RouteLink
+          onClick={(e) => {
+            e.stopPropagation();
+            activeDao === '' && alertPopup.open();
+            activeDao !== '' && onClick();
+          }}
+          icon={<SidebarIcons.Dashboard />}
+          to={activeDao !== '' ? `/${activeDao}/dashboard/1` : '#'}
+          title="Dashboard"
+        />
+
         <RouteLink
           onClick={onClick}
           to={'/' + activeDao + `/discovery`}
           icon={<SearchStatusIcon />}
           title="Discovery"
         />
+        {accessActiveDao && (
+          <RouteLink
+            onClick={onClick}
+            to={'/' + activeDao + routes.payments}
+            icon={<PaymentsIcon />}
+            title="Payments"
+          />
+        )}
         <RouteLink
-          onClick={onClick}
-          to={'/' + activeDao + routes.payments}
-          icon={<PaymentsIcon />}
-          title="Payments"
+          refValue={jobRef}
+          onClick={(e) => {
+            e.stopPropagation();
+            toast('Success', 5000, 'This feature is coming soon!', '')();
+          }}
+          to={'#'}
+          icon={<JobsBoardIcon />}
+          title="Jobs Boards"
         />
-        <RouteLink
+        {/* <RouteLink
           onClick={onClick}
           to={routes.messages + '/' + activeDao}
           icon={<SidebarIcons.Sms />}
@@ -59,7 +86,7 @@ const SidebarOverview = () => {
           to={routes.rewards}
           icon={<SidebarIcons.Rewards />}
           title="Rewards"
-        />
+        /> */}
       </nav>
       <PopupBox active={alertPopup.active} onClose={alertPopup.close}>
         <DashboardAlert onClose={alertPopup.close} />

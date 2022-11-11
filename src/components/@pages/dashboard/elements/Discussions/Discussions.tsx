@@ -56,7 +56,14 @@ const Discussions: React.FC = () => {
               <DiscussionsItem {...item} key={item.discussion_id} />
             ))}
           {data.length === 0 && (
-            <div>
+            <div
+              style={{
+                color: '#fdc087',
+                margin: '20px 0',
+                padding: '90px 0',
+                textAlign: 'center',
+              }}
+            >
               <p className="dao-discussions__empty">No discussions yet</p>
             </div>
           )}

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { selectActiveDao } from 'store/features/common/slice';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import { selectAccess, selectActiveDao } from 'store/features/common/slice';
 import { useDeleteGcalMutation } from 'store/services/Settings/settings';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
@@ -9,6 +10,7 @@ import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import ConnectIcon from 'ui/SVG/ConnectIcon';
 import DisconnectIcon from 'ui/SVG/DisconnectIcon';
 import { gcaldao, gcaluser } from 'utils/gcalUrl';
+import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import styles from './styles/IntegrationsConnectItem.module.scss';
 
@@ -34,6 +36,7 @@ const GcalIntegration: React.FC<IntegrationsConnectItemProps> = ({
   const activeDAO = useTypedSelector(selectActiveDao);
   const [deleteGcal] = useDeleteGcalMutation();
   const { daoid } = useParams();
+  const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
 
   useEffect(() => {
     setIsConnectedState(!!isConnected);
@@ -55,8 +58,11 @@ const GcalIntegration: React.FC<IntegrationsConnectItemProps> = ({
 
   const handleConnect = () => {
     if (!isConnectedState) {
+      if (!contributor && !access) {
+        return toast('Failure', 5000, 'You do not have permission', '')();
+      }
       localStorage.setItem('daoId', daoid!);
-      !contributor && window.open(gcaldao(), '_blank');
+      !contributor && access && window.open(gcaldao(), '_blank');
       contributor && window.open(gcaluser(), '_blank');
     } else {
       deleteGcal(!contributor ? daoid! : getMemberId())

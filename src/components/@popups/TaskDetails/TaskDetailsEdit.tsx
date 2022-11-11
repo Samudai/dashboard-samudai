@@ -1,7 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Linkify from 'react-linkify';
 import { useParams } from 'react-router-dom';
+import ReactSelect, { components } from 'react-select';
 import Popup from '../components/Popup/Popup';
+import PopupBox from '../components/PopupBox/PopupBox';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
 import TaskAttachments from './elements/TaskAttachments';
@@ -18,10 +20,16 @@ import {
 } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import { clsx } from 'clsx';
 import dayjs from 'dayjs';
-import { useTaskUpdateMutation } from 'store/services/projects/totalProjects';
+import { selectStyles } from 'root/constants/selectStyles1';
+import {
+  useGetPRsMutation,
+  useTaskUpdateMutation,
+} from 'store/services/projects/totalProjects';
 import store from 'store/store';
 import useInput from 'hooks/useInput';
 import usePopup from 'hooks/usePopup';
+import styles1 from 'components/@popups/TaskAdd/TaskAdd.module.scss';
+import DeletePopUp from 'components/UserProfile/DeleteTaskPopUp';
 import Button from 'ui/@buttons/Button/Button';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Input from 'ui/@form/Input/Input';
@@ -30,6 +38,7 @@ import Members from 'ui/Members/Members';
 import AttachmentIcon from 'ui/SVG/AttachmentIcon';
 import PenIcon from 'ui/SVG/PenIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
+import * as Socials from 'ui/SVG/socials';
 import UserInfo from 'ui/UserInfo/UserInfo';
 import UserSkill from 'ui/UserSkill/UserSkill';
 import { updateActivity } from 'utils/activity/updateActivity';
@@ -65,11 +74,38 @@ const TaskDetailsEdit: React.FC<TaskDetailsProps> = ({
   const [description, setDescription] = useInput<HTMLTextAreaElement>(
     task?.description || ''
   );
+  const deletePopUp = usePopup();
   const { daoid } = useParams();
   const [title, setTitle] = useInput<HTMLInputElement>(task?.title || '');
   const [profile, setProfile] = useState<IMember | null>(null);
-  const [deadlineDate, setDeadlineDate] = useState();
+  const [deadlineDate, setDeadlineDate] = useState(task?.deadline || null);
+  const [getPrs] = useGetPRsMutation();
   const [showComments, setShowComments] = useState(false);
+  const [selectedPr, setSelectedPr] = useState<any>({});
+  const [prs, setPrs] = useState<any[]>([]);
+
+  useEffect(() => {
+    const fun = async () => {
+      try {
+        const res = await getPrs({
+          dao_id: daoid!,
+          github_repos: !!project?.github_repos ? project?.github_repos : [],
+        }).unwrap();
+        setPrs(res?.data?.pull_requests || []);
+
+        setSelectedPr(
+          res?.data.pull_requests.filter((pr: any) => pr.id === task?.github_pr?.id)[0]
+        );
+        console.log(
+          res?.data.pull_requests.filter((pr: any) => pr.id === task?.github_pr?.id)[0]
+        );
+      } catch (err) {
+        console.log(err);
+      }
+    };
+    fun();
+  }, []);
+
   const handleSave = async () => {
     try {
       const payload = {
@@ -89,6 +125,12 @@ const TaskDetailsEdit: React.FC<TaskDetailsProps> = ({
           feedback: task?.feedback!,
           notion_page: task?.notion_page!,
           notion_property: '',
+          github_pr: {
+            id: selectedPr.id,
+            html_url: selectedPr.html_url,
+            state: selectedPr.state,
+            title: selectedPr.title,
+          },
         },
       };
       const res = await updateTask(payload);
@@ -133,6 +175,47 @@ const TaskDetailsEdit: React.FC<TaskDetailsProps> = ({
           deadline={task?.deadline || ''}
           status={statusName?.name || ''}
         />
+        {!!prs && prs?.length > 0 && (
+          <>
+            <PopupSubtitle
+              className={styles.descriptionSubtite}
+              text="Select Github PR"
+            />
+            <ReactSelect
+              defaultValue={selectedPr}
+              value={selectedPr}
+              classNamePrefix="rs"
+              isSearchable={false}
+              options={(prs || [])?.map((pr) => ({
+                ...pr,
+                value: pr.id,
+                label: pr.title,
+              }))}
+              onChange={(pr) => setSelectedPr(pr)}
+              styles={{
+                ...selectStyles,
+                valueContainer: (base, state) => ({
+                  ...base,
+                  ...selectStyles.valueContainer?.(base, state),
+                  marginRight: 'auto',
+                  paddingLeft: 8,
+                }),
+              }}
+              className={styles1.githubSelect}
+              formatOptionLabel={({ value, label }) => (
+                <p className={styles1.selectValue}>{label}</p>
+              )}
+              components={{
+                Control: ({ children, ...props }) => (
+                  <components.Control {...props}>
+                    <Socials.Github2 className={styles1.githubSelectIcon} /> {children}
+                  </components.Control>
+                ),
+              }}
+            />
+          </>
+        )}
+
         <PopupSubtitle text="Description" className={styles.descriptionSubtite} />
 
         <TextArea
@@ -158,6 +241,18 @@ const TaskDetailsEdit: React.FC<TaskDetailsProps> = ({
             Save
           </Button>
         </div>
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'flex-end',
+            alignItems: 'center',
+            marginTop: '30px',
+          }}
+        >
+          <Button color="orange" onClick={deletePopUp.open}>
+            Delete Task
+          </Button>
+        </div>
       </Popup>
       <TaskContainer
         active={contributorPopup.active}
@@ -173,6 +268,13 @@ const TaskDetailsEdit: React.FC<TaskDetailsProps> = ({
       >
         <UserProfileDetails profile={profile} />
       </TaskContainer>
+      <PopupBox active={deletePopUp.active} onClose={deletePopUp.close}>
+        <DeletePopUp
+          onClose={deletePopUp.close}
+          id={task?.task_id}
+          pid={project?.project_id}
+        />
+      </PopupBox>
     </React.Fragment>
   );
 };

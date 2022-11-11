@@ -50,6 +50,7 @@ const Dao = () => {
   const navigate = useNavigate();
   const { daoid } = useParams();
   const [tokenGating, setTokenGating] = useState<boolean>(false);
+  const [load, setLoad] = useState<boolean>(false);
   useEffect(() => {
     daoid &&
       getDashboard(daoid)
@@ -73,6 +74,7 @@ const Dao = () => {
           });
         })
         .catch((err) => {
+          setFetchDashboard(true);
           console.log(err);
         });
   }, [daoid, activeDao]);
@@ -123,6 +125,7 @@ const Dao = () => {
   };
 
   if (!widgets.length) return null;
+  if (!fetchDashboard) return <Loader />;
 
   return !!token_gating && !token_val ? (
     <div
@@ -151,26 +154,30 @@ const Dao = () => {
         <div className="page-dao">
           <div className="container page-dao__container">
             <DaoHead />
-            <div className="page-dao__tabs">
-              <DaoTabButton
-                className="page-dao__tabs-btn page-dao__tabs-btn_explore"
-                title="Projects"
-                icon={<ProjectsNoteIcon />}
-                link={'/' + daoid + routes.projectsTotal}
-              />
-              <DaoTabButton
-                className="page-dao__tabs-btn page-dao__tabs-btn_contributors"
-                title="Jobs"
-                icon={<SidebarIcons.JobsBoard />}
-                link={'/' + daoid + routes.jobs}
-              />
-              <DaoTabButton
-                className="page-dao__tabs-btn page-dao__tabs-btn_find"
-                title="Team"
-                icon={<TeamIcon />}
-                link={'/' + daoid + routes.team}
-              />
-            </div>
+            {daoid === activeDao && (
+              <div className="page-dao__tabs">
+                <DaoTabButton
+                  className="page-dao__tabs-btn page-dao__tabs-btn_explore"
+                  title="Projects"
+                  icon={<ProjectsNoteIcon />}
+                  link={'/' + activeDao + routes.projectsTotal}
+                />
+
+                <DaoTabButton
+                  className="page-dao__tabs-btn page-dao__tabs-btn_contributors"
+                  title="Discussions"
+                  icon={<SidebarIcons.Discussions />}
+                  link={'/' + activeDao + routes.dicussions}
+                />
+
+                <DaoTabButton
+                  className="page-dao__tabs-btn page-dao__tabs-btn_find"
+                  title="Team"
+                  icon={<TeamIcon />}
+                  link={'/' + activeDao + routes.team}
+                />
+              </div>
+            )}
             <div className="page-dao__dashboard">
               {createLayout(widgets).map((row, rowId) => (
                 <div className={`page-dao__row page-dao__row_${rowId}`} key={rowId}>

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { id } from 'ethers/lib/utils';
 import { selectActiveDao } from 'store/features/common/slice';
@@ -16,18 +17,33 @@ interface BlogsAddProps {
   onClose: () => void;
   id: string;
   projectId: string;
+  getTaskDeatils: () => Promise<void>;
 }
 
-const AddSubTaskPopUp: React.FC<BlogsAddProps> = ({ onClose, id, projectId }) => {
+const AddSubTaskPopUp: React.FC<BlogsAddProps> = ({
+  onClose,
+  id,
+  projectId,
+  getTaskDeatils,
+}) => {
   const [link, setLink, _, clearlink] = useInput('');
   const [createTask] = useCreateSubTaskMutation();
   const [fetchTasks] = useLazyGetTasksByProjectIdQuery();
+  const [load, setLoad] = useState(false);
   const { daoid } = useParams();
   const activeDAO = useTypedSelector(selectActiveDao);
   const addSubTask = async () => {
     if (link.trim().length === 0)
-      toast('Failure', 5000, 'Input Field cannot be empty', '')();
+      return toast('Failure', 5000, 'Input Field cannot be empty', '')();
+    if (link.length > 300)
+      return toast(
+        'Failure',
+        5000,
+        'Input Field cannot be more than 300 characters',
+        ''
+      )();
     try {
+      setLoad(true);
       const res = await createTask({
         subtask: {
           title: link.trim(),
@@ -35,27 +51,37 @@ const AddSubTaskPopUp: React.FC<BlogsAddProps> = ({ onClose, id, projectId }) =>
           task_id: id,
         },
       }).unwrap();
-      const fetch = await fetchTasks(projectId).unwrap();
+      await fetchTasks(projectId).unwrap();
+      await fetchTasks(projectId).unwrap();
+      await getTaskDeatils();
+      await getTaskDeatils();
+      setLoad(false);
       console.log(res);
       clearlink();
       onClose();
     } catch (err: any) {
+      setLoad(false);
       toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
     }
   };
 
   return (
     <Popup className={styles.root}>
-      <PopupTitle icon="/img/icons/file.png" title="Add Task" />
+      <PopupTitle icon="/img/icons/file.png" title="Add Sub Task" />
       <Input
-        placeholder="Task Detail"
+        placeholder="Add Sub Task"
         title=""
         className={styles.input}
         value={link}
         onChange={setLink}
       />
-      <Button color="orange" className={styles.addBtn} onClick={addSubTask}>
-        <span>Add</span>
+      <Button
+        color="orange"
+        className={styles.addBtn}
+        onClick={addSubTask}
+        disabled={load}
+      >
+        <span>{load ? 'Adding' : 'Add'}</span>
       </Button>
     </Popup>
   );

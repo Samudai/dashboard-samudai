@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import React from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import SettingsLayout from 'root/layouts/settings/settings.layout';
 import {
+  selectAccessList,
   selectActiveDao,
   selectGcal,
   selectNotion,
@@ -15,6 +17,7 @@ import IntegrationsConnectItem from 'components/@pages/settings/IntegrationsConn
 import ConnectSnapshot from 'components/@pages/settings/connects/ConnectSnapshot';
 import ConnectTwitter from 'components/@pages/settings/connects/ConnectTwitter';
 import Loader from 'components/Loader/Loader';
+import { getMemberId } from 'utils/utils';
 import styles from 'styles/pages/integrations.module.scss';
 
 interface IntegrationsProps {}
@@ -72,6 +75,17 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
   const [getConnections, { isLoading }] = useLazyGetConnectedQuery();
   const gcalConnected = useTypedSelector(selectGcal);
   const twitterData = useTypedSelector(selectTwitterData);
+  const access =
+    useTypedSelector(selectAccessList)?.[activeDao!] ===
+    AccessEnums.AccessType.MANAGE_DAO;
+
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (!access) {
+      !!activeDao && navigate(`/${activeDao}/settings/contributor`);
+      !activeDao && navigate(`/${getMemberId()}/profile`);
+    }
+  }, [activeDao]);
 
   useEffect(() => {
     getConnections(daoid!)
@@ -161,13 +175,13 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
           />
           <IntegrationsConnectItem
             name="Gnosis"
-            icon="/img/providers/gnosis.svg"
+            icon="/img/icons/gnosis.png"
             isConnected={list.gnosis.connected}
             value={list.gnosis.value}
           />
           <IntegrationsConnectItem
             name="Snapshot"
-            icon={require('components/@signup/icons/Snapshot.jpeg')}
+            icon={'/img/icons/snapshot.png'}
             contentModal={<ConnectSnapshot />}
             isConnected={list.snapshot.connected}
             value={list.snapshot.value}

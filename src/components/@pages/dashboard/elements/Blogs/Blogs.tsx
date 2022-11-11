@@ -3,7 +3,11 @@ import { useParams } from 'react-router-dom';
 import BlogsPopup from '../../popups/Blogs/BlogsPopup';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import { mockup_blogs } from 'root/mockup/blogs';
-import { selectAccess, selectActiveDao } from 'store/features/common/slice';
+import {
+  selectAccess,
+  selectAccessList,
+  selectActiveDao,
+} from 'store/features/common/slice';
 import { useLazyGetBlogQuery } from 'store/services/Dashboard/dashboard';
 import { blogData } from 'store/services/Dashboard/model';
 import usePopup from 'hooks/usePopup';
@@ -27,7 +31,8 @@ const Blogs: React.FC = (props = {}) => {
   const [getBlogs] = useLazyGetBlogQuery();
   const [data, setData] = useState<blogData[]>([]);
   const [loading, setLoading] = useState(false);
-  const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
+  const access =
+    useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
 
   const fetchData = () => {
     setLoading(true);
@@ -43,7 +48,7 @@ const Blogs: React.FC = (props = {}) => {
   };
 
   useEffect(() => {
-    fetchData();
+    (!!daoid || !!activeDAO) && fetchData();
   }, [daoid, activeDAO]);
 
   return (

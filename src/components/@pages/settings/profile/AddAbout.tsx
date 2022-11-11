@@ -95,11 +95,11 @@ const AddAbout: React.FC<AddAboutProps> = ({
   };
   return (
     <React.Fragment>
-      <PopupTitle icon={require('./laptop.png')} title="Adding About" />
+      <PopupTitle icon={'/img/icons/about.png'} title="Add About DAO" />
       <div>
         <TextArea
-          placeholder="Enter your about"
-          title="Enter About"
+          placeholder="Add your About DAO here"
+          title="Add your about DAO here..."
           value={text}
           onChange={setText}
           className={clsx(styles.textArea, 'orange-scrollbar')}

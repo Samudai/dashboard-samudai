@@ -9,16 +9,18 @@ import { useCreateFormMutation } from 'store/services/Dashboard/dashboard';
 import { useTypedSelector } from 'hooks/useStore';
 import Button from 'ui/@buttons/Button/Button';
 import { toast } from 'utils/toast';
+import { getMemberId } from 'utils/utils';
 import CreateFormItem from './CreateFormItem';
 import styles from './styles/CreateForm.module.scss';
 
 interface CreateFormProps {
   onClose?: () => void;
+  editFormClick: () => Promise<void>;
 }
 
 const MAX_QUESTIONS_LENGTH = 10;
 
-const CreateForm: React.FC<CreateFormProps> = ({ onClose }) => {
+const CreateForm: React.FC<CreateFormProps> = ({ onClose, editFormClick }) => {
   const [createForm] = useCreateFormMutation();
   const activeDAO = useTypedSelector(selectActiveDao);
 
@@ -56,7 +58,8 @@ const CreateForm: React.FC<CreateFormProps> = ({ onClose }) => {
       return;
     }
     const optionsValid = data.every((item) => {
-      if (item.type !== 'Text') return item.options.length > 0;
+      if (item.type !== 'Text' && item.type !== 'Attachment')
+        return item.options.length > 0;
       return true;
     });
 
@@ -76,15 +79,21 @@ const CreateForm: React.FC<CreateFormProps> = ({ onClose }) => {
               ? FormEnums.QuestionType.TEXT
               : item.type === AnswerType.SINGLE_SELECT
               ? FormEnums.QuestionType.SELECT
-              : FormEnums.QuestionType.MULTISELECT,
+              : item.type === AnswerType.MULTI_SELECT
+              ? FormEnums.QuestionType.MULTISELECT
+              : FormEnums.QuestionType.ATTACHMENT,
           select: item.options.map((item) => item.value),
         })),
+        created_by: getMemberId(),
       },
     };
-    const res = createForm(payload).unwrap();
-    onClose?.();
-    console.log(res);
+
     try {
+      const res = createForm(payload).unwrap();
+      await editFormClick();
+      await editFormClick();
+      onClose?.();
+      console.log(res);
     } catch (err: any) {
       toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
     }
@@ -107,6 +116,18 @@ const CreateForm: React.FC<CreateFormProps> = ({ onClose }) => {
             key={index}
           />
         ))}
+
+        <button
+          className={styles.headAddItem}
+          onClick={() => {
+            handleAddItem(AnswerType.TEXT);
+          }}
+          style={{ marginTop: '20px' }}
+        >
+          <span style={{ color: '#b2ffc3', font: '600 17px/1 "Lato", sans-serif' }}>
+            Add Question
+          </span>
+        </button>
       </ul>
       <footer className={styles.controls}>
         {/* <Button color="green" className={styles.controlsBtn}>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useRef } from 'react';
-import Input from '../Input/Input';
+import Input from '../Input/InputDatePicker';
 import DatePickerCalendar from './date-picker-calendar';
 import clsx from 'clsx';
 import { Dayjs } from 'dayjs';
@@ -10,22 +10,21 @@ import styles from './styles/date-picker.module.scss';
 interface DatePickerProps {
   className?: string;
   value: Dayjs | null;
-  placeholder?: string
-  onChange: (date: Dayjs) => void;
+  placeholder?: string;
+  onChange: (date: Dayjs | null) => void;
 }
 
-const DatePicker: React.FC<DatePickerProps> = ({ placeholder, value, className, onChange }) => {
+const DatePicker: React.FC<DatePickerProps> = ({
+  placeholder,
+  value,
+  className,
+  onChange,
+}) => {
   const [activeCalendar, setActiveCalendar] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
 
   const handleToggleCalendar = () => {
     setActiveCalendar(!activeCalendar);
-  };
-
-  const handleClickDate = (date: Dayjs) => {
-    if (!date.isSame(value, 'D')) {
-      onChange(date);
-    } 
   };
 
   const handleClickOutside = (e: MouseEvent) => {
@@ -36,6 +35,14 @@ const DatePicker: React.FC<DatePickerProps> = ({ placeholder, value, className, 
 
   const handleChangeDate = (date: Dayjs) => {
     onChange(date);
+  };
+
+  const handleRemoveDate = () => {
+    onChange(null);
+    setActiveCalendar(false);
+  };
+
+  const handleDone = () => {
     setActiveCalendar(false);
   };
 
@@ -59,6 +66,7 @@ const DatePicker: React.FC<DatePickerProps> = ({ placeholder, value, className, 
             className={styles.inputBtn}
             onClick={handleToggleCalendar}
             data-role="calendar-button"
+            type="button"
           >
             <CalendarIcon />
           </button>
@@ -66,9 +74,11 @@ const DatePicker: React.FC<DatePickerProps> = ({ placeholder, value, className, 
         disabled
       />
       {activeCalendar && (
-        <DatePickerCalendar 
-          selected={value} 
-          onChange={handleChangeDate} 
+        <DatePickerCalendar
+          selected={value}
+          onChange={handleChangeDate}
+          onRemove={handleRemoveDate}
+          onDone={handleDone}
         />
       )}
     </div>

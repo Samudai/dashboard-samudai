@@ -31,7 +31,7 @@ const ShowText: React.FC<ShowTextProps> = ({ onCloseModal, text, title }) => {
 
   return (
     <React.Fragment>
-      <PopupTitle icon={require('./laptop.png')} title={title || ''} />
+      <PopupTitle icon={'/img/icons/about.png'} title={title || ''} />
       <TextArea
         title=""
         disabled

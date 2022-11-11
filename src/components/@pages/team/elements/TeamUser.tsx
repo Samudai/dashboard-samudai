@@ -25,7 +25,7 @@ const TeamUser: React.FC<TeamUserProps> = ({ user }) => {
       <div className={styles.user}>
         <div className={styles.userImg}>
           <img
-            src={user?.member?.profile_picture || '/mockup/img/header-avatar.png'}
+            src={user?.member?.profile_picture || '/img/icons/user-4.png'}
             alt="avatar"
             className="img-cover"
           />
@@ -47,8 +47,10 @@ const TeamUser: React.FC<TeamUserProps> = ({ user }) => {
           </div>
         </div> */}
         <div className={styles.dataRight}>
-          <p className={styles.dataTask}>26</p>
-          <p className={styles.dataSubtitle}>Tasks</p>
+          <p className={styles.dataTask}>
+            {user?.projects?.filter((val) => val.access !== 'hidden')?.length}
+          </p>
+          <p className={styles.dataSubtitle}>Projects</p>
         </div>
       </div>
       <ul className={styles.info}>

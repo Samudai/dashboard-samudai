@@ -20,15 +20,18 @@ import TextInput from 'ui/@form/TextInput/TextInput';
 import { File } from 'ui/Attachment';
 import AttachmentIcon from 'ui/SVG/AttachmentIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
+import { downloadFile } from 'utils/fileupload/fileupload';
+import { StorageType } from 'utils/types/FileUpload';
 import styles from './styles/CreateFormItem.module.scss';
 
 interface CreateFormItemProps {
   data: any; //GetFormDataItemType;
   isFirst: boolean;
   id: number;
+  formType: string;
 }
 
-const ViewFormItem: React.FC<CreateFormItemProps> = ({ data, isFirst, id }) => {
+const ViewFormItem: React.FC<CreateFormItemProps> = ({ data, isFirst, id, formType }) => {
   const [answerType, setAnswerType] = useState();
   useEffect(() => {
     setAnswerType(data?.type || AnswerType.TEXT);
@@ -65,7 +68,7 @@ const ViewFormItem: React.FC<CreateFormItemProps> = ({ data, isFirst, id }) => {
                 <Checkbox
                   onClick={() => {}}
                   className={styles.selectCheckbox}
-                  active={data.answer.includes(option.select)}
+                  active={data.answer.includes(option)}
                 />
               )}
               <TextInput
@@ -79,14 +82,25 @@ const ViewFormItem: React.FC<CreateFormItemProps> = ({ data, isFirst, id }) => {
           ))}
         </ul>
       )}
-      {/* {answerType === AnswerType.ATTACHMENT && (
-        <FileInput className={styles.attachment}>
+      {answerType === FormEnums.QuestionType.ATTACHMENT && (
+        <div className={styles.attachment}>
           <p className={styles.attachmentBtn}>
             <AttachmentIcon />
-            <span>Download</span>
+            <span
+              onClick={() => {
+                downloadFile(
+                  data.attachment,
+                  formType !== 'support' ? StorageType.IPFS : StorageType.SPACES,
+                  data?.answer[0]
+                );
+              }}
+              style={{ cursor: 'pointer' }}
+            >
+              {data?.answer[0]}
+            </span>
           </p>
-        </FileInput>
-      )} */}
+        </div>
+      )}
     </li>
   );
 };

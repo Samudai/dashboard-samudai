@@ -5,10 +5,13 @@ import { DAOType, mockup_daos } from 'root/mockup/daos';
 import { replaceParam } from 'root/router/utils';
 import {
   changeAccess,
+  changeAccessList,
   changeActiveDao,
   changeActiveDaoName,
+  changeGcal,
   changeGuildId,
   changeRoles,
+  changeSnapshot,
   changeTokenGating,
   selectActiveDao,
   selectActiveDaoName,
@@ -18,11 +21,13 @@ import { daoApi, useLazyGetDaoQuery } from 'store/services/Dao/dao';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Select from 'ui/@form/Select/Select';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
+import PlusIcon from 'ui/SVG/PlusIcon';
 import { getArrayFromObject, getRoles } from 'utils/arrayHelperFunctions';
 import checkIfValidUUID from 'utils/checkIfValidUUID';
-import '../styles/SidebarDao.scss';
+import { getMemberId } from 'utils/utils';
+import styles from '../styles/SidebarDao.module.scss';
 
-const SidebarDao: React.FC = () => {
+const SidebarDao: React.FC<{ mini?: boolean }> = ({ mini }) => {
   const dispatch = useTypedDispatch();
   const loadUrl = useTypedSelector(selectUrl);
 
@@ -80,6 +85,11 @@ const SidebarDao: React.FC = () => {
       try {
         const response = await getDao(member_id).unwrap();
         console.log('response:', response);
+        const obj: any = {};
+        response?.data?.forEach((val) => {
+          obj[val.dao_id] = val.access;
+        });
+        dispatch(changeAccessList({ accessList: obj }));
         const dao = response?.data?.map((val) => {
           return {
             id: val.dao_id,
@@ -123,10 +133,45 @@ const SidebarDao: React.FC = () => {
       }
     }
   };
+  const fetchDao1 = async () => {
+    const localData = localStorage.getItem('signUp');
+    const parsedData = !!localData && JSON.parse(localData);
+    const member_id = !!parsedData && parsedData.member_id;
+    if (!!member_id) {
+      try {
+        const response = await getDao(member_id).unwrap();
+        console.log('response:', response);
+        const obj: any = {};
+        response?.data?.forEach((val) => {
+          obj[val.dao_id] = val.access;
+        });
+        dispatch(changeAccessList({ accessList: obj }));
+        const dao = response?.data?.map((val) => {
+          return {
+            id: val.dao_id,
+            name: val.name,
+            profilePicture: val.profile_picture,
+            token_gating: val.token_gating,
+            guildId: val.guild_id,
+          } as DAOType;
+        });
+
+        setDAOList(dao! || []);
+        // setActiveDAO(dao?.find((val) => val.id === daoid) || dao![0] || ({} as DAOType));
+        // else navigate(`/dashboard/1`);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+  };
 
   useEffect(() => {
     fetchDao();
   }, []);
+
+  useEffect(() => {
+    !!daoid && !DAOList.find((val) => val.id === daoid!) && fetchDao1();
+  }, [daoid]);
 
   useEffect(() => {
     const localData = localStorage.getItem('signUp');
@@ -135,6 +180,7 @@ const SidebarDao: React.FC = () => {
     getDao(member_id)
       .unwrap()
       .then((res) => {
+        if (res?.data?.length === 0 || !res?.data) navigate(`/${getMemberId()}/profile/`);
         const roles = getArrayFromObject(res?.data, activeDAO.id, 'role_id');
         const access = res?.data?.find((val) => val.dao_id === activeDAO.id)?.access;
         dispatch(changeAccess({ access: access! }));
@@ -190,6 +236,7 @@ const SidebarDao: React.FC = () => {
   };
 
   const getInitial = (name: string) => {
+    // .replaceAll(/\.|\w|\-|\_/g, ',')
     const output = name
       .split('.')
       .join(',')
@@ -208,9 +255,14 @@ const SidebarDao: React.FC = () => {
   };
 
   return (
-    <div className={clsx('sidebar-dao', { active: activeSelect })}>
-      <button className="sidebar-dao__btn" ref={buttonRef} onClick={handleToggleSelect}>
-        <div className="sidebar-dao__btn-icon">
+    <div
+      className={clsx(styles.root, {
+        [styles.active]: activeSelect,
+        [styles.mini]: mini,
+      })}
+    >
+      <button className={styles.button} ref={buttonRef} onClick={handleToggleSelect}>
+        <div className={styles.buttonIcon}>
           {!!activeDAO.profilePicture ? (
             <img src={activeDAO.profilePicture} alt="" />
           ) : (
@@ -219,25 +271,25 @@ const SidebarDao: React.FC = () => {
           )}
         </div>
 
-        <p className="sidebar-dao__btn-name">{activeDaoName}</p>
-        <div className="sidebar-dao__btn-arrow">
+        <p className={styles.buttonName}>{activeDaoName}</p>
+        <div className={styles.buttonArrow}>
           <ArrowLeftIcon />
         </div>
       </button>
       <Select.List
-        className="sidebar-dao__select"
+        className={styles.select}
         active={activeSelect}
         onClickOutside={handleClickOut}
       >
         {DAOList.filter((val) => val.id !== activeDAO.id).map((dao) => (
           <Select.Item
-            className={clsx('sidebar-dao__select-item', {
+            className={clsx(styles.selectItem, {
               active: dao.id === activeDAO.id,
             })}
             key={dao.id}
             onClick={() => handleChangeDao(dao)}
           >
-            <div className="sidebar-dao__btn-icon">
+            <div className={styles.buttonIcon}>
               {!!dao.profilePicture ? (
                 <img src={dao.profilePicture} alt="" />
               ) : (
@@ -245,11 +297,28 @@ const SidebarDao: React.FC = () => {
                 getInitial(dao.name)
               )}
             </div>
-            <p className="sidebar-dao__btn-name">{dao.name}</p>
+            <p className={styles.buttonName}>{dao.name}</p>
           </Select.Item>
         ))}
-        <Select.After className="sidebar-dao__select-after">
-          <div className="sidebar-dao__select-arrow-mobile" onClick={handleToggleSelect}>
+        <Select.After className={styles.selectAfter}>
+          <button
+            className={styles.addDaoBtn}
+            onClick={() => {
+              dispatch(changeGcal({ gcal: false }));
+              dispatch(changeSnapshot({ snapshot: false }));
+              localStorage.removeItem('daoId');
+              localStorage.removeItem('google calendar');
+              localStorage.removeItem('gcal');
+              localStorage.setItem('account_type', 'admin');
+              navigate('/adddao');
+            }}
+          >
+            <span className={styles.addDaoBtnIcon}>
+              <PlusIcon />
+            </span>
+            <span className={styles.addDaoBtnText}>Add New DAO</span>
+          </button>
+          <div className={styles.arrowMobile} onClick={handleToggleSelect}>
             <ArrowLeftIcon />
           </div>
         </Select.After>

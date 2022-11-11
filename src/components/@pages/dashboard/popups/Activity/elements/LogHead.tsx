@@ -14,7 +14,7 @@ const LogHead: React.FC<LogHeadProps> = ({ user, data, addedAt, children }) => {
     <div className={styles.root}>
       <div className={styles.avatar}>
         <img
-          src={data.member.profile_picture || user.avatar}
+          src={data.member.profile_picture || user.avatar || '/img/icons/user-4.png'}
           alt="avatar"
           className="img-cover"
         />

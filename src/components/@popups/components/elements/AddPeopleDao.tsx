@@ -22,6 +22,7 @@ interface IMember {
   profile_picture: string | null;
   username: string;
   name: string;
+  default_wallet_address?: string;
 }
 
 interface AddPeopleProps {
@@ -29,6 +30,8 @@ interface AddPeopleProps {
   className?: string;
   users: IMember[];
   onAddUser: (user: IMember) => void;
+  buttonText?: string;
+  right?: boolean;
 }
 
 const AddPeopleSearch: React.FC<AddPeopleProps> = ({
@@ -36,6 +39,8 @@ const AddPeopleSearch: React.FC<AddPeopleProps> = ({
   className,
   onAddUser,
   users,
+  buttonText = 'Add',
+  right = false,
 }) => {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const activeDAO = useTypedSelector(selectActiveDao);
@@ -82,7 +87,10 @@ const AddPeopleSearch: React.FC<AddPeopleProps> = ({
   };
 
   return (
-    <div className={clsx(styles.root, className)}>
+    <div
+      className={clsx(styles.root, className)}
+      style={{ marginRight: !!right ? '15px' : '' }}
+    >
       <PopupSubtitle text={title} className={styles.subtitle} />
       <div className={styles.body} data-role="ap-body">
         {users.length > 0 && <Members users={users} className={styles.members} max={3} />}
@@ -94,7 +102,7 @@ const AddPeopleSearch: React.FC<AddPeopleProps> = ({
           data-role="ap-button"
         >
           <PlusIcon />
-          <span>Add</span>
+          <span>{buttonText}</span>
         </Button>
         {/* Select */}
         {activeSelect && (
@@ -115,7 +123,7 @@ const AddPeopleSearch: React.FC<AddPeopleProps> = ({
                 <React.Fragment>
                   <div className={styles.selectIcon}>
                     <img
-                      src={user.profile_picture || '/mockup/img/header-avatar.png'}
+                      src={user.profile_picture || '/img/icons/user-4.png'}
                       alt="user"
                       className="img-cover"
                     />

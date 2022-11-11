@@ -16,6 +16,5 @@
   "prettier.jsxSingleQuote": true,
   "prettier.singleQuote": true,
   "editor.formatOnSave": true,
-  "files.autoSave": "afterDelay",
   "editor.formatOnPaste": true
 }

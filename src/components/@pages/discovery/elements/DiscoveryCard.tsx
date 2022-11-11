@@ -140,7 +140,7 @@ const DiscoveryCard: React.FC<DiscoveryCardProps> = ({ type, data, favDaoId: fav
                 <p className={styles.infoTitle}>Team Size</p>
                 <div className={styles.infoRow}>
                   <ProfileUsersIcon className={styles.infoIcon} data-clr-lavender />
-                  <p className={styles.infoValue}>{0}</p>
+                  <p className={styles.infoValue}>{'...'}</p>
                 </div>
               </li>
             )}
@@ -162,7 +162,7 @@ const DiscoveryCard: React.FC<DiscoveryCardProps> = ({ type, data, favDaoId: fav
               <p className={styles.infoTitle}>Ongoing Projects</p>
               <div className={styles.infoRow}>
                 <BookIcon className={styles.infoIcon} data-clr-green />
-                <p className={styles.infoValue}>{data?.projects_ongoing || ''}</p>
+                <p className={styles.infoValue}>{data?.projects_ongoing || '0'}</p>
               </div>
             </li>
             {type === 'profile' && (
@@ -171,7 +171,7 @@ const DiscoveryCard: React.FC<DiscoveryCardProps> = ({ type, data, favDaoId: fav
                 <div className={styles.infoRow}>
                   <RoundedDollarIcon className={styles.infoIcon} data-clr-orange />
                   <p className={styles.infoValue}>
-                    0{/* ${(data.bounty_earned / 1000).toFixed(0)}K */}
+                    ...{/* ${(data.bounty_earned / 1000).toFixed(0)}K */}
                   </p>
                 </div>
               </li>

@@ -4,7 +4,11 @@ import AddTweetPopup from './popups/AddTweetPopup';
 import ConnectTwitterPopup from './popups/ConnectTwitterPopup';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
-import { selectAccess, selectActiveDao } from 'store/features/common/slice';
+import {
+  selectAccess,
+  selectAccessList,
+  selectActiveDao,
+} from 'store/features/common/slice';
 import {
   useGetTweetQuery,
   useLazyGetTweetQuery,
@@ -34,7 +38,8 @@ const Twitter: React.FC = () => {
   });
 
   const media = { '< 400': 'small' };
-  const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
+  const access =
+    useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
 
   useEffect(() => {
     fetchData();

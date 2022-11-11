@@ -104,6 +104,7 @@ export interface createFormReq {
       type: FormEnums.QuestionType;
       select: string[];
     }[];
+    created_by: string;
   };
 }
 export interface updateFormReq {
@@ -116,6 +117,7 @@ export interface updateFormReq {
       type: FormEnums.QuestionType;
       select: string[];
     }[];
+    updated_by: string;
   };
 }
 

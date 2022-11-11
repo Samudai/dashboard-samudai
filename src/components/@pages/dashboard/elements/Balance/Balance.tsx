@@ -5,14 +5,17 @@ import { GnosisFetch } from '@samudai_xyz/web3-sdk';
 import { GnosisTypes } from '@samudai_xyz/web3-sdk';
 import { ethers } from 'ethers';
 import {
+  changeTokenCurrency,
   selectAccess,
+  selectAccessList,
   selectActiveDao,
   selectProvider,
+  selectTokenCurrency,
 } from 'store/features/common/slice';
 import { selectUserData } from 'store/features/user/slice';
 import { useLazyGetDefaultProviderQuery } from 'store/services/Dashboard/dashboard';
 import useRequest from 'hooks/useRequest';
-import { useTypedSelector } from 'hooks/useStore';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import styles from 'components/@pages/dashboard/styles/Reviews.module.scss';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
@@ -32,28 +35,36 @@ const Balance: React.FC = (props = {}) => {
   const [data, setData] = useState<string>('');
   const [token, setToken] = useState<string>('');
   const [fiatBalance, setFiatBalance] = useState<number>(0);
-  const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
-
+  const access =
+    useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
+  const dispatch = useTypedDispatch();
   useEffect(() => {
     const fun = async () => {
-      const res = await defaultProvider(daoid!).unwrap();
-      const gnosis = new GnosisFetch(res.data?.address!, res.data?.chain_id!);
-      const bal = await gnosis.getSafeBalance();
-      const balance = bal as GnosisTypes.SafeBalanceUsdResponse[];
-      console.log('gnosis', balance);
-      if (balance[0] && balance[0].balance && balance[0].fiatBalance) {
-        let totalBal = 0;
-        balance.map((item) => (totalBal += parseFloat(item.fiatBalance)));
-        setData(ethers.utils.formatEther(balance[0].balance).toString().slice(0, 6));
-        setToken(balance[0]?.token?.symbol || 'ETH');
-        // setFiatBalance(balance[0].fiatBalance);
-        setFiatBalance(Math.round(totalBal * 100) / 100);
+      try {
+        const res = await defaultProvider(daoid!).unwrap();
+        const gnosis = new GnosisFetch(res.data?.address!, res.data?.chain_id!);
+        const bal = await gnosis.getSafeBalance();
+        const balance = bal as GnosisTypes.SafeBalanceUsdResponse[];
+        dispatch(changeTokenCurrency({ tokenCurrency: res?.data?.chain_id || 0 }));
+        console.log('gnosis', balance);
+        if (balance[0] && balance[0].balance && balance[0].fiatBalance) {
+          let totalBal = 0;
+          balance.map((item) => (totalBal += parseFloat(item.fiatBalance)));
+          setData(ethers.utils.formatEther(balance[0].balance).toString().slice(0, 6));
+          setToken(
+            res?.data?.chain_id === 1 || res?.data?.chain_id === 5 ? 'ETH' : 'MATIC'
+          );
+          // setFiatBalance(balance[0].fiatBalance);
+          setFiatBalance(Math.round(totalBal * 100) / 100);
+        }
+        console.log('bal:', bal);
+      } catch (err) {
+        console.error(err);
       }
-      console.log('bal:', bal);
     };
     fun();
   }, [daoid]);
-
+  const tokenCurrency = useTypedSelector(selectTokenCurrency);
   return (
     <Block className="total-balance">
       <Block.Header>
@@ -86,6 +97,18 @@ const Balance: React.FC = (props = {}) => {
             >
               <span>Add a wallet</span>
             </button>
+          )}
+          {!access && (
+            <div
+              style={{
+                color: '#fdc087',
+                margin: '20px 0',
+                padding: '10px 0',
+                textAlign: 'center',
+              }}
+            >
+              <span>No Balance to show</span>
+            </div>
           )}
           <div></div>
         </>

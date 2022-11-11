@@ -8,11 +8,13 @@ import { selectActiveDao } from 'store/features/common/slice';
 import {
   useCreateResponseMutation,
   useLazyResponsesByFormIDQuery,
+  useLazyTaskResponseByFormQuery,
   useUpdateFormMutation,
 } from 'store/services/Dashboard/dashboard';
 import { useTypedSelector } from 'hooks/useStore';
 import Loader from 'components/Loader/Loader';
 import Button from 'ui/@buttons/Button/Button';
+import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import { toast } from 'utils/toast';
 import CreateFormItem from './CreateFormItem';
 import UpdateFormItem from './UpdateFormItem';
@@ -26,6 +28,7 @@ interface ViewFormProps {
   isResponse?: boolean;
   account?: string;
   daoid?: string;
+  response_id: string;
 }
 
 const ViewForm: React.FC<ViewFormProps> = ({
@@ -35,10 +38,14 @@ const ViewForm: React.FC<ViewFormProps> = ({
   isResponse,
   account,
   daoid,
+  response_id,
 }) => {
   const navigate = useNavigate();
   const [data, setData] = useState<any[]>([]);
   const [load, setLoad] = useState<boolean>(false);
+  const [discussionId, setDiscussionId] = useState<string>('');
+  const [formType, setFormType] = useState<string>('');
+  const [taskResponse] = useLazyTaskResponseByFormQuery();
   const [getResponse] = useLazyResponsesByFormIDQuery();
   useEffect(() => {
     const fun = async () => {
@@ -53,12 +60,26 @@ const ViewForm: React.FC<ViewFormProps> = ({
         console.error(err);
       }
     };
+    const fun2 = async () => {
+      try {
+        setLoad(false);
+        const res = await taskResponse(response_id || form_id).unwrap();
+        setDiscussionId(res?.data?.discussion_id);
+        setFormType(res?.data?.response_type);
+        setLoad(true);
+      } catch (err) {
+        setLoad(true);
+        console.error(err);
+      }
+    };
     if ((retreivedData || []).length) {
       console.log(retreivedData);
       setData(retreivedData);
       setLoad(true);
+      fun2();
     } else {
       fun();
+      fun2();
     }
   }, [form_id]);
 
@@ -74,9 +95,28 @@ const ViewForm: React.FC<ViewFormProps> = ({
         title={<><strong>View</strong> Response</>}
       />
       <ul className={styles.body}>
+        {!!discussionId && (
+          <button
+            style={{ marginLeft: '5px' }}
+            className={styles.headBtn}
+            data-discuss
+            onClick={() => {
+              navigate(`/${activeDAO}/discussions/${discussionId}`);
+            }}
+          >
+            <span>Go to Discussion</span>
+            <ArrowLeftIcon />
+          </button>
+        )}
         {load &&
           data?.map((val: any, index: any) => (
-            <ViewFormItem data={val} isFirst={index === 0} key={index} id={index} />
+            <ViewFormItem
+              data={val}
+              isFirst={index === 0}
+              key={index}
+              id={index}
+              formType={formType}
+            />
           ))}
       </ul>
       <footer className={styles.controls}>
