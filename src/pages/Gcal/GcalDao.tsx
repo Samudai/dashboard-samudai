@@ -54,9 +54,14 @@ function GCal() {
         toast(
           'Failure',
           10000,
-          'Failed to connect notion, please close this tab and retry again',
+          'Failed to connect Google Calendar, please close this tab and retry again',
           ''
         )();
+        setTimeout(() => {
+          window.opener = null;
+          window.open('', '_self');
+          window.close();
+        }, 10000);
       });
   }, [code]);
   return (
