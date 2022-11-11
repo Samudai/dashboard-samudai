@@ -82,7 +82,7 @@ const TaskSubtasks: React.FC<TaskSubtasksProps> = ({
               active={subtask.completed}
               onClick={() => updateHandler(subtask.subtask_id, subtask.completed)}
             />
-            <p className={styles.title}>
+            <p className={styles.title} style={{ color: 'white' }}>
               {subtask.title}
               <CloseButton
                 className={styles.removeBtn}

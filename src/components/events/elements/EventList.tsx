@@ -66,11 +66,7 @@ const EventList: React.FC<EventListProps> = ({ events, className }) => {
                 </p>
                 <ul className={styles.listItemList}>
                   {group.items.map((item) => (
-                    <EventItem
-                      key={item.id}
-                      item={item}
-                      showDetailEvent={() => handleShowEvent(item)}
-                    />
+                    <EventItem key={item.id} item={item} showDetailEvent={() => {}} />
                   ))}
                 </ul>
               </li>

@@ -361,7 +361,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
           <div style={{ marginBottom: '13px' }}>
             <PopupSubtitle className={styles.subtitle} text="Bounty/Payout" />
           </div>
-          <Input value={bounty} placeholder="$amount" onChange={setBounty} />
+          <Input value={bounty} placeholder="Bounty" onChange={setBounty} />
         </li>
         <li className={styles.colRight}>
           <PopupSubtitle className={styles.subtitle} text="Select Currency" />

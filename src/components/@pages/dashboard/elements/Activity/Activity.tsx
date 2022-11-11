@@ -74,7 +74,7 @@ const Activity: React.FC = (props = {}) => {
     <Block className="activity">
       <Block.Header>
         <Block.Title>Recent Activity</Block.Title>
-        <Block.Link onClick={open} />
+        {data.length > 0 && <Block.Link onClick={open} />}
       </Block.Header>
       <Block.Scrollable>
         {data.length > 0 ? (

@@ -110,9 +110,9 @@ const Profile = () => {
                   if (!streamId) {
                     return toast(
                       'Failure',
-                      50000,
-                      'Error',
-                      'Please add Ceramic stream ID'
+                      5000,
+                      'No verifiable credentials claimed on this platform',
+                      ''
                     )();
                   }
                   window.open('https://cerscan.com/mainnet/stream/' + streamId, '_blank');

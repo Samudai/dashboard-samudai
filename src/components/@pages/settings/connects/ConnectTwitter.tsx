@@ -135,7 +135,7 @@ const ConnectTwitter: React.FC<ConnectTwitterProps> = ({
       >
         <div style={{ maxWidth: '40%', marginRight: '20px' }}>
           <Input
-            placeholder="twitter_user_name"
+            placeholder="username"
             title=""
             className={styles.input}
             value={userName}

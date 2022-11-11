@@ -35,7 +35,8 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({
   const web3modal = new Web3Modal({ cacheProvider: true });
   const navigate = useNavigate();
   const search = useLocation().search;
-  const inviteCode = new URLSearchParams(search).get('invite');
+  const inviteCode = localStorage.getItem('inviteCode');
+  const daomember = localStorage.getItem('daomember');
 
   const ConnectWalletHandler = async () => {
     localStorage.removeItem('discord bot');
@@ -85,6 +86,8 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({
                 localStorage.removeItem('discordId');
                 localStorage.removeItem('discord');
                 localStorage.removeItem('github');
+                localStorage.removeItem('invitecode');
+                localStorage.removeItem('daomember');
                 sessionStorage.setItem(
                   'apps',
                   JSON.stringify(res?.data?.onboardingIntegration || [])

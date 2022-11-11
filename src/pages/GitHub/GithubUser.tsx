@@ -50,6 +50,11 @@ const GithubUser = () => {
           'Failed to connect Github, please close this tab and retry again',
           ''
         )();
+        setTimeout(() => {
+          window.opener = null;
+          window.open('', '_self');
+          window.close();
+        }, 10000);
       }
     };
     fun();

@@ -76,6 +76,19 @@ const Blogs: React.FC = (props = {}) => {
           <span>Create a Blog</span>
         </button>
       )}
+      {data.length === 0 && !access && (
+        <div
+          className="transactions__header"
+          style={{
+            marginTop: '20px',
+            color: '#fdc087',
+            padding: '70px 0',
+            textAlign: 'center',
+          }}
+        >
+          No Blogs Added
+        </div>
+      )}
       <PopupBox active={blogsPopup.active} onClose={blogsPopup.close}>
         <BlogsPopup blogs={data} fetchData={fetchData} onClose1={blogsPopup.close} />
       </PopupBox>
