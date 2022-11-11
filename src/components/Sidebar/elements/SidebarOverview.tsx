@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useRef } from 'react';
+import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import routes from 'root/router/routes';
@@ -21,6 +22,7 @@ const SidebarOverview = () => {
   const dispatch = useTypedDispatch();
   const activeDao = useTypedSelector(selectActiveDao);
   const { daoid } = useParams();
+  const jobRef = useRef<HTMLAnchorElement>(null);
   const accessActiveDao =
     useTypedSelector(selectAccessList)?.[activeDao!] ===
     AccessEnums.AccessType.MANAGE_DAO;
@@ -28,21 +30,27 @@ const SidebarOverview = () => {
   const onClick = () => dispatch(toggleExtendedSidebar(false));
   const alertPopup = usePopup();
 
+  useEffect(() => {
+    if (jobRef.current !== null) {
+      const ref = jobRef.current;
+      ref.classList.remove('active');
+    }
+  }, []);
+
   return (
     <div className="sidebar-overview">
       <nav className="sidebar-overview__nav">
-        <div>
-          <RouteLink
-            onClick={(e) => {
-              e.stopPropagation();
-              activeDao === '' && alertPopup.open();
-              activeDao !== '' && onClick();
-            }}
-            icon={<SidebarIcons.Dashboard />}
-            to={activeDao !== '' ? `/${activeDao}/dashboard/1` : '#'}
-            title="Dashboard"
-          />
-        </div>
+        <RouteLink
+          onClick={(e) => {
+            e.stopPropagation();
+            activeDao === '' && alertPopup.open();
+            activeDao !== '' && onClick();
+          }}
+          icon={<SidebarIcons.Dashboard />}
+          to={activeDao !== '' ? `/${activeDao}/dashboard/1` : '#'}
+          title="Dashboard"
+        />
+
         <RouteLink
           onClick={onClick}
           to={'/' + activeDao + `/discovery`}
@@ -58,6 +66,7 @@ const SidebarOverview = () => {
           />
         )}
         <RouteLink
+          refValue={jobRef}
           onClick={(e) => {
             e.stopPropagation();
             toast('Success', 5000, 'This feature is coming soon!', '')();

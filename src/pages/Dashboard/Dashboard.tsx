@@ -154,29 +154,30 @@ const Dao = () => {
         <div className="page-dao">
           <div className="container page-dao__container">
             <DaoHead />
-            <div className="page-dao__tabs">
-              <DaoTabButton
-                className="page-dao__tabs-btn page-dao__tabs-btn_explore"
-                title="Projects"
-                icon={<ProjectsNoteIcon />}
-                link={'/' + daoid + routes.projectsTotal}
-              />
+            {daoid === activeDao && (
+              <div className="page-dao__tabs">
+                <DaoTabButton
+                  className="page-dao__tabs-btn page-dao__tabs-btn_explore"
+                  title="Projects"
+                  icon={<ProjectsNoteIcon />}
+                  link={'/' + activeDao + routes.projectsTotal}
+                />
 
-              <DaoTabButton
-                className="page-dao__tabs-btn page-dao__tabs-btn_contributors"
-                title="Jobs"
-                icon={<SidebarIcons.JobsBoard />}
+                <DaoTabButton
+                  className="page-dao__tabs-btn page-dao__tabs-btn_contributors"
+                  title="Discussions"
+                  icon={<SidebarIcons.JobsBoard />}
+                  link={'/' + activeDao + routes.dicussions}
+                />
 
-                // link={'/' + daoid + routes.jobs}
-              />
-
-              <DaoTabButton
-                className="page-dao__tabs-btn page-dao__tabs-btn_find"
-                title="Team"
-                icon={<TeamIcon />}
-                link={'/' + daoid + routes.team}
-              />
-            </div>
+                <DaoTabButton
+                  className="page-dao__tabs-btn page-dao__tabs-btn_find"
+                  title="Team"
+                  icon={<TeamIcon />}
+                  link={'/' + activeDao + routes.team}
+                />
+              </div>
+            )}
             <div className="page-dao__dashboard">
               {createLayout(widgets).map((row, rowId) => (
                 <div className={`page-dao__row page-dao__row_${rowId}`} key={rowId}>
