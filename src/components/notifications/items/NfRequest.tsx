@@ -58,9 +58,9 @@ const NfRequest: React.FC<NfRequestProps> = ({ type, data }) => {
                 `/${data?.notificationContent?.metaData?.onView?.dao_id}/discussions/${data?.notificationContent?.metaData?.onView?.discussion_id}`
               );
             }
-            if (data?.notificationContent?.metaData?.task?.project_id) {
+            if (data?.notificationContent?.metaData?.onView?.project_id) {
               navigate(
-                `/${data?.notificationContent?.metaData?.onView?.dao_id}/projects/${data?.notificationContent?.metaData?.task?.project_id}/board`
+                `/${data?.notificationContent?.metaData?.onView?.dao_id}/projects/${data?.notificationContent?.metaData?.onView?.project_id}/board`
               );
             } else if (data?.notificationContent?.metaData?.project?.project_id) {
               navigate(
