@@ -13,6 +13,8 @@ import RouteLink from 'ui/RouteLink';
 import PaymentsIcon from 'ui/SVG/PaymentsIcon';
 import SearchStatusIcon from 'ui/SVG/SearchStatusIcon';
 import SidebarIcons from 'ui/SVG/sidebar';
+import JobsBoardIcon from 'ui/SVG/sidebar/JobsBoardIcon';
+import { toast } from 'utils/toast';
 import '../styles/SidebarOverview.scss';
 
 const SidebarOverview = () => {
@@ -55,6 +57,15 @@ const SidebarOverview = () => {
             title="Payments"
           />
         )}
+        <RouteLink
+          onClick={(e) => {
+            e.stopPropagation();
+            toast('Success', 5000, 'This feature is coming soon!', '')();
+          }}
+          to={'#'}
+          icon={<JobsBoardIcon />}
+          title="Jobs Boards"
+        />
         {/* <RouteLink
           onClick={onClick}
           to={routes.messages + '/' + activeDao}

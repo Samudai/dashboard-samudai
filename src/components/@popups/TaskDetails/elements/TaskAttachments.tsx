@@ -83,7 +83,7 @@ const TaskAttachments: React.FC<TaskAttachmentsProps> = ({ task, getTaskDeatils 
                 <SwiperSlide className={styles.item}>
                   <div
                     onClick={() => {
-                      downloadFile(file.url, StorageType.IPFS);
+                      downloadFile(file.url, StorageType.IPFS, file.name);
                     }}
                     style={{ cursor: 'pointer' }}
                   >

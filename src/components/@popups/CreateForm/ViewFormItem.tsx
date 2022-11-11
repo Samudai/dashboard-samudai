@@ -28,9 +28,10 @@ interface CreateFormItemProps {
   data: any; //GetFormDataItemType;
   isFirst: boolean;
   id: number;
+  formType: string;
 }
 
-const ViewFormItem: React.FC<CreateFormItemProps> = ({ data, isFirst, id }) => {
+const ViewFormItem: React.FC<CreateFormItemProps> = ({ data, isFirst, id, formType }) => {
   const [answerType, setAnswerType] = useState();
   useEffect(() => {
     setAnswerType(data?.type || AnswerType.TEXT);
@@ -87,11 +88,15 @@ const ViewFormItem: React.FC<CreateFormItemProps> = ({ data, isFirst, id }) => {
             <AttachmentIcon />
             <span
               onClick={() => {
-                downloadFile(data.attachment, StorageType.IPFS);
+                downloadFile(
+                  data.attachment,
+                  formType !== 'support' ? StorageType.IPFS : StorageType.SPACES,
+                  data?.answer[0]
+                );
               }}
               style={{ cursor: 'pointer' }}
             >
-              Download
+              {data?.answer[0]}
             </span>
           </p>
         </div>

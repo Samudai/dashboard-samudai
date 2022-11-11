@@ -78,7 +78,7 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
         type !== FormEnums.FormType.SUPPORT ? StorageType.IPFS : StorageType.SPACES,
         data?.id.toString()
       );
-      onDataChange({ ...data, attachment: res });
+      onDataChange({ ...data, attachment: res, text: file.name });
       setFileName(file?.name);
       setLoad(false);
       toast('Success', 5000, 'File uploaded', '')();

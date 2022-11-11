@@ -464,7 +464,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
           isSearchable={false}
           options={(prs || [])?.map((pr) => ({
             value: pr.id,
-            label: pr.title + ' - ' + pr.state,
+            label: pr.title,
           }))}
           onChange={(pr) => setSelectedPr(pr)}
           styles={{

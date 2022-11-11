@@ -352,7 +352,7 @@ export interface taskUpdateReq {
     position: number;
     updated_by: string;
     poc_member_id: string;
-    github_issue: string;
+    github_issue: number;
     tags: string[];
     deadline: string;
     assignee_member: string[];
