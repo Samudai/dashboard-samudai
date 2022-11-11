@@ -61,15 +61,20 @@ const AddReview: React.FC<AddReviewProps> = ({ onClose, data, changeSkills }) =>
 
   const handleSkills = async () => {
     try {
+      changeSkills(skills);
+      onClose();
       const res = await updateSkills({
         memberId: getMemberId(),
         skills: skills,
       }).unwrap();
-      changeSkills(skills);
-      onClose();
     } catch (err) {
-      toast('Failure', 5000, 'Add skills failed', '');
+      toast('Failure', 5000, 'Add skills failed', '')();
     }
+  };
+
+  const validate = (text: string) => {
+    let reg = /^[A-Za-z- ]+$/; // valid alphabet with space
+    return reg.test(text);
   };
 
   return (
@@ -101,7 +106,16 @@ const AddReview: React.FC<AddReviewProps> = ({ onClose, data, changeSkills }) =>
           if (event.key === 'Enter') {
             event.preventDefault();
             if (link.trim() === '') return;
-            setSkills([...skills, link]);
+            if (validate(link.trim())) {
+              setSkills([...skills, link]);
+            } else {
+              toast(
+                'Failure',
+                5000,
+                'Skill name cannot contain special characters',
+                ''
+              )();
+            }
             clearlink();
           }
         }}

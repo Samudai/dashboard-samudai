@@ -53,6 +53,10 @@
   margin-left: 10px;
   flex-shrink: 0;
   transform: translateY(-50%);
+  
+  &Hide {
+    display: none;
+  }
 }
 .item {
   padding: 0 4px;

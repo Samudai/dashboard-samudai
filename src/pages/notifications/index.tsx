@@ -14,8 +14,8 @@ import { getMemberId } from 'utils/utils';
 import styles from 'styles/pages/notifications.module.scss';
 
 const Tabs = {
-  Payments: '',
   General: 'general',
+  Payments: '',
   // Messages: 'messages',
 };
 

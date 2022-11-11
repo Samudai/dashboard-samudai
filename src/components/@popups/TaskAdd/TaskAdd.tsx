@@ -118,11 +118,8 @@ const TaskAdd: React.FC<TaskAddProps> = ({
   const [tokenAddress, setTokenAddress] = useState<string>('');
   const [getPrs] = useGetPRsMutation();
   const [currency, setCurrency] = useState<IPaymentCurrency>({} as IPaymentCurrency);
-  const [prs, setPrs] = useState<string[]>([]);
-  const [selectedPr, setSelectedPr] = useState<{
-    label: string;
-    value: string;
-  }>({} as { label: string; value: string });
+  const [prs, setPrs] = useState<any[]>([]);
+  const [selectedPr, setSelectedPr] = useState<any>({});
   const [currencyList, setCurrencyList] = useState<IPaymentCurrency[]>(
     [] as IPaymentCurrency[]
   );
@@ -319,6 +316,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
     });
     // console.log(payout);
     const date = deadline?.isBefore(dayjs()) ? undefined : deadline?.toISOString();
+
     const payload = {
       task: {
         project_id: id === 'me' ? projectId! : id!,
@@ -331,7 +329,12 @@ const TaskAdd: React.FC<TaskAddProps> = ({
         position: 65536,
         payout: payout,
         assignee_member: contributors?.map((val) => val.member_id),
-        github_issue: selectedPr.label,
+        github_pr: {
+          id: selectedPr.id,
+          html_url: selectedPr.html_url,
+          state: selectedPr.state,
+          title: selectedPr.title,
+        },
       },
     };
     console.log(payload);
@@ -345,7 +348,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
             to: payload.task.assignee_member,
             for: NotificationsEnums.NotificationFor.MEMBER,
             from: member_id,
-            origin: '/projects/createtask',
+            origin: name,
             by: NotificationsEnums.NotificationCreatedby.MEMBER,
             metadata: {
               id: res?.data!.task_id!,
@@ -455,34 +458,42 @@ const TaskAdd: React.FC<TaskAddProps> = ({
         onChange={(column) => onClickCol(column)}
         formatOptionLabel={({ name }) => <p className={styles.selectValue}>{name}</p>}
       />
+
       {!!prs && prs?.length > 0 && (
-        <ReactSelect
-          value={selectedPr}
-          classNamePrefix="rs"
-          isSearchable={false}
-          options={(prs || [])?.map((pr) => ({ value: pr, label: pr }))}
-          onChange={(pr) => setSelectedPr(pr as { value: string; label: string })}
-          styles={{
-            ...selectStyles,
-            valueContainer: (base, state) => ({
-              ...base,
-              ...selectStyles.valueContainer?.(base, state),
-              marginRight: 'auto',
-              paddingLeft: 8,
-            }),
-          }}
-          className={styles.githubSelect}
-          formatOptionLabel={({ value, label }) => (
-            <p className={styles.selectValue}>{label}</p>
-          )}
-          components={{
-            Control: ({ children, ...props }) => (
-              <components.Control {...props}>
-                <Socials.Github2 className={styles.githubSelectIcon} /> {children}
-              </components.Control>
-            ),
-          }}
-        />
+        <>
+          <PopupSubtitle className={styles.subtitle} text="Select Github PR" />
+          <ReactSelect
+            value={selectedPr}
+            classNamePrefix="rs"
+            isSearchable={false}
+            options={(prs || [])?.map((pr) => ({
+              ...pr,
+              value: pr.id,
+              label: pr.title,
+            }))}
+            onChange={(pr) => setSelectedPr(pr)}
+            styles={{
+              ...selectStyles,
+              valueContainer: (base, state) => ({
+                ...base,
+                ...selectStyles.valueContainer?.(base, state),
+                marginRight: 'auto',
+                paddingLeft: 8,
+              }),
+            }}
+            className={styles.githubSelect}
+            formatOptionLabel={({ value, label }) => (
+              <p className={styles.selectValue}>{label}</p>
+            )}
+            components={{
+              Control: ({ children, ...props }) => (
+                <components.Control {...props}>
+                  <Socials.Github2 className={styles.githubSelectIcon} /> {children}
+                </components.Control>
+              ),
+            }}
+          />
+        </>
       )}
       {/* {contributors?.map((val) => {
         return (

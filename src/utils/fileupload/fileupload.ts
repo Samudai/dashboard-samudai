@@ -9,11 +9,8 @@ import axios from 'axios';
 import store from 'store/store';
 import { toast } from 'utils/toast';
 import { FileUploadType, StorageType } from 'utils/types/FileUpload';
+import { getMemberId } from 'utils/utils';
 import { makeStorage } from './web3storage';
-
-const localData = localStorage.getItem('signUp');
-const parsedData = JSON.parse(localData!);
-const memberId = parsedData.member_id;
 
 const headers = {
   authorization: 'Bearer ' + store.getState().commonReducer.jwt,
@@ -48,7 +45,11 @@ export const uploadFile = async (
           {
             projectFile,
           },
-          { headers }
+          {
+            headers: {
+              authorization: 'Bearer ' + localStorage.getItem('jwt'),
+            },
+          }
         );
         if (fileUploadResult.status === 200) {
           projectFile.project_file_id = fileUploadResult.data.data.project_file_id;
@@ -88,7 +89,7 @@ export const uploadFile = async (
           type: DiscussionEnums.MessageType.FILE,
           content: file.name,
           attachment_link: url,
-          sender_id: memberId!,
+          sender_id: getMemberId()!,
         };
         const fileUploadResult = await axios.post(
           `${process.env.REACT_APP_GATEWAY}api/discussion/message/create`,
@@ -135,18 +136,37 @@ export const uploadFile = async (
   }
 };
 
-export const downloadFile = async (url: string, storageType: StorageType) => {
+export const downloadFile = async (
+  url: string,
+  storageType: StorageType,
+  name: string
+) => {
   try {
     if (storageType === StorageType.IPFS) {
-      const storage = makeStorage();
-      const result = await storage.get(url);
-      console.log(result);
-      const files: any = await result?.files();
-      console.log(await files[0]?.arrayBuffer());
-      files![0].arrayBuffer().then((buffer: any) => {
-        const file = new File([buffer], files![0].name);
-        const dec = decrypt(file);
-      });
+      fetch(`https://${url}.ipfs.w3s.link/${encodeURIComponent(name)}`)
+        .then((data) => data.blob())
+        .then((blob) => {
+          const file = new File([blob], name, {
+            type: blob.type,
+          });
+          const dec = decrypt(file);
+        })
+        .catch((err) => {
+          toast('Failure', 5000, 'Failed to download file', 'error')();
+          console.log(err);
+        });
+      // const storage = makeStorage();
+      // const result = await storage.get(url);
+
+      // const files: any = result?.files();
+      // result?.files().then((files: any) => {
+      //   console.log(files);
+      // });
+
+      // files![0].arrayBuffer().then((buffer: any) => {
+      //   const file = new File([buffer], files![0].name);
+      //   const dec = decrypt(file);
+      // });
     } else {
       fetch(url).then((response) => {
         response.blob().then((blob) => {

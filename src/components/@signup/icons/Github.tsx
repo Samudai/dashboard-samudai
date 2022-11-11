@@ -1,9 +1,5 @@
 const Github = () => (
-  <svg
-    viewBox="0 0 36 36"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-  >
+  <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
     <circle cx="18" cy="18" r="18" fill="#2B2E31" />
     <circle cx="18" cy="18" r="11" className="svg-fill" />
     <ellipse cx="17.9999" cy="18.2231" rx="7.55556" ry="7.77778" className="svg-fill" />

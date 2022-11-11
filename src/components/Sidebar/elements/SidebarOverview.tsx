@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useRef } from 'react';
+import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import routes from 'root/router/routes';
@@ -13,12 +14,15 @@ import RouteLink from 'ui/RouteLink';
 import PaymentsIcon from 'ui/SVG/PaymentsIcon';
 import SearchStatusIcon from 'ui/SVG/SearchStatusIcon';
 import SidebarIcons from 'ui/SVG/sidebar';
+import JobsBoardIcon from 'ui/SVG/sidebar/JobsBoardIcon';
+import { toast } from 'utils/toast';
 import '../styles/SidebarOverview.scss';
 
 const SidebarOverview = () => {
   const dispatch = useTypedDispatch();
   const activeDao = useTypedSelector(selectActiveDao);
   const { daoid } = useParams();
+  const jobRef = useRef<HTMLAnchorElement>(null);
   const accessActiveDao =
     useTypedSelector(selectAccessList)?.[activeDao!] ===
     AccessEnums.AccessType.MANAGE_DAO;
@@ -26,21 +30,27 @@ const SidebarOverview = () => {
   const onClick = () => dispatch(toggleExtendedSidebar(false));
   const alertPopup = usePopup();
 
+  useEffect(() => {
+    if (jobRef.current !== null) {
+      const ref = jobRef.current;
+      ref.classList.remove('active');
+    }
+  }, []);
+
   return (
     <div className="sidebar-overview">
       <nav className="sidebar-overview__nav">
-        <div>
-          <RouteLink
-            onClick={(e) => {
-              e.stopPropagation();
-              activeDao === '' && alertPopup.open();
-              activeDao !== '' && onClick();
-            }}
-            icon={<SidebarIcons.Dashboard />}
-            to={activeDao !== '' ? `/${activeDao}/dashboard/1` : '#'}
-            title="Dashboard"
-          />
-        </div>
+        <RouteLink
+          onClick={(e) => {
+            e.stopPropagation();
+            activeDao === '' && alertPopup.open();
+            activeDao !== '' && onClick();
+          }}
+          icon={<SidebarIcons.Dashboard />}
+          to={activeDao !== '' ? `/${activeDao}/dashboard/1` : '#'}
+          title="Dashboard"
+        />
+
         <RouteLink
           onClick={onClick}
           to={'/' + activeDao + `/discovery`}
@@ -55,6 +65,16 @@ const SidebarOverview = () => {
             title="Payments"
           />
         )}
+        <RouteLink
+          refValue={jobRef}
+          onClick={(e) => {
+            e.stopPropagation();
+            toast('Success', 5000, 'This feature is coming soon!', '')();
+          }}
+          to={'#'}
+          icon={<JobsBoardIcon />}
+          title="Jobs Boards"
+        />
         {/* <RouteLink
           onClick={onClick}
           to={routes.messages + '/' + activeDao}

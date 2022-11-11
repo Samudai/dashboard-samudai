@@ -68,13 +68,13 @@ const Discussions: React.FC = () => {
       return filter.includes(val);
     });
     setItems(filteredItems);
-    if (filter.length === 0 || filteredItems.length === 0) {
-      const path = window.location.pathname;
-      const pathArray = path.split('/');
-      if (checkIfValidUUID(pathArray[pathArray.length - 1])) {
-        navigate(pathArray.slice(0, pathArray.length - 1).join('/'));
-      }
-    }
+    // if (filter.length === 0 || filteredItems.length === 0) {
+    //   const path = window.location.pathname;
+    //   const pathArray = path.split('/');
+    //   if (checkIfValidUUID(pathArray[pathArray.length - 1])) {
+    //     navigate(pathArray.slice(0, pathArray.length - 1).join('/'));
+    //   }
+    // }
     // }
   }, [isActiveDropdown, filter.length, filter, change, items1]);
 

@@ -98,13 +98,14 @@ const TaskComments: React.FC<TaskCommentsProps> = ({
           </button>
         </div>
       </div>
-      {showComments && (
-        <ul className={styles.comments}>
-          {comments?.map((comment) => (
-            <TaskCommentItem comment={comment} />
-          ))}
-        </ul>
-      )}
+
+      <ul className={styles.comments}>
+        {comments?.slice(0, 2).map((comment) => (
+          <TaskCommentItem comment={comment} />
+        ))}
+        {showComments &&
+          comments?.slice(2).map((comment) => <TaskCommentItem comment={comment} />)}
+      </ul>
     </div>
   );
 };

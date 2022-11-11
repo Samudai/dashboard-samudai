@@ -5,8 +5,8 @@ import { File } from 'ui/Attachment';
 import DownloadIcon from 'ui/SVG/DownloadIcon';
 import TrashIcon from 'ui/SVG/TrashIcon';
 import { downloadFile } from 'utils/fileupload/fileupload';
-import styles from './styles/ProjectAttachmentsItem.module.scss';
 import { StorageType } from 'utils/types/FileUpload';
+import styles from './styles/ProjectAttachmentsItem.module.scss';
 
 interface ProjectAttachmentsItemProps {
   name: string;
@@ -33,7 +33,13 @@ const ProjectAttachmentsItem: React.FC<ProjectAttachmentsItemProps> = ({
         <Checkbox active={false} className={styles.checkbox} />
       </div> */}
       <div className={styles.fileCol}>
-        <File name={name} url={url} size={size} className={styles.file} />
+        <File
+          name={name}
+          url={'#'}
+          size={size}
+          className={styles.file}
+          download={false}
+        />
       </div>
       <div className={styles.sizeCol}>
         <div className={styles.text}>{size}</div>
@@ -48,7 +54,7 @@ const ProjectAttachmentsItem: React.FC<ProjectAttachmentsItemProps> = ({
           <button
             className={styles.downloadBtn}
             onClick={() => {
-              downloadFile(url, StorageType.IPFS);
+              downloadFile(url, StorageType.IPFS, name);
             }}
           >
             <DownloadIcon />

@@ -115,10 +115,9 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
                 className={styles1.blocksValue}
                 style={{ font: '900 24px/1 "Lato", sans-serif', marginTop: '5px' }}
               >
-                {selectedMember?.projects?.reduce(
-                  (a, b) => a + (b?.completed_task_count || 0),
-                  0
-                )}
+                {selectedMember?.projects
+                  ?.filter((val) => val.access !== 'hidden')
+                  ?.reduce((a, b) => a + (b?.completed_task_count || 0), 0)}
               </p>
               {/* <p className={styles.blocksPercentage} data-lavender>
               +12%
@@ -140,7 +139,9 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
                 className={styles1.blocksValue}
                 style={{ font: '900 24px/1 "Lato", sans-serif', marginTop: '5px' }}
               >
-                {selectedMember?.projects?.reduce((a, b) => a + (b?.task_count || 0), 0)}
+                {selectedMember?.projects
+                  ?.filter((val) => val.access !== 'hidden')
+                  ?.reduce((a, b) => a + (b?.task_count || 0), 0)}
               </p>
               {/* <p className={styles.blocksPercentage} data-lavender>
               +12%
@@ -167,7 +168,7 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
       {/* Projects */}
       <li className={styles.projects}>
         <h3 className={styles.title}>Active projects</h3>
-        {/* <div className={styles.projectsSlider}>
+        <div className={styles.projectsSlider}>
           <Swiper className={styles.projectsSwiper} {...sliderSettings}>
             {data?.data
               ?.filter((project) => project.completed === false)
@@ -183,8 +184,8 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
             <div className={styles.projectPag}></div>
             <NavButton className={clsx(styles.projectNext)} variant="next" />
           </div>
-        </div> */}
-        <div className={styles2.body}>
+        </div>
+        {/* <div className={styles2.body}>
           <ul className={clsx(styles2.list, true && styles2.listRow)}>
             {data?.data
               ?.filter((project) => project.completed === false)
@@ -200,7 +201,7 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
                 />
               ))}
           </ul>
-        </div>
+        </div> */}
       </li>
       {/* Skills */}
       <li className={styles.skills}>

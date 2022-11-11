@@ -226,7 +226,11 @@ const Projects: React.FC = () => {
                 />
               </div>
               {activeDropDown.name === 'Personal' && (
-                <Button className={styles.newTask} onClick={newTask.open}>
+                <Button
+                  className={styles.newTask}
+                  onClick={newTask.open}
+                  style={{ height: '40px', alignSelf: 'center', marginTop: '15px' }}
+                >
                   <PlusIcon />
                   <span>New Task</span>
                 </Button>

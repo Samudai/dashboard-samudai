@@ -76,12 +76,27 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
       if (file?.size > 1e7) return toast('Failure', 5000, 'Upload a smaller file', '')();
       setLoad(true);
       toast('Attention', 5000, 'Uploading file', '')();
-      const res = await uploadFile(file, FileUploadType.DISCUSSIONS, StorageType.IPFS, id!);
+      const res = await uploadFile(
+        file,
+        FileUploadType.DISCUSSIONS,
+        StorageType.IPFS,
+        id!
+      );
       fetch && (await fetch());
       fetch && fetch();
       setLoad(false);
     } catch (err: any) {
       toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+    }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleSend();
+    } else if (e.key === 'Enter' && e.shiftKey) {
+      //give a new line on shift enter
+      return 13;
     }
   };
   return (
@@ -92,6 +107,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
           value={value}
           onChange={onChange}
           placeholder="Type message..."
+          onKeyDown={handleKeyDown}
         />
       </div>
       <div className={styles.control}>

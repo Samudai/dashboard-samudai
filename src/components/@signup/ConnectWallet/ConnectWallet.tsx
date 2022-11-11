@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-// import { useCookies } from 'react-cookie';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import Modal from '../Modal/Modal';
 import { Siwe } from '@samudai_xyz/web3-sdk';

@@ -58,7 +58,7 @@ const Payments: React.FC = (props) => {
   }, [data, dispatch, isSuccess, chainList, daoid]);
 
   useEffect(() => {
-    if (!accessActiveDao) navigate(`/${activeDao}/dashboard/1`);
+    if (!accessActiveDao || !activeDao) navigate(`/${daoid}/dashboard/1`);
   }, [daoid, activeDao]);
 
   useEffect(() => {

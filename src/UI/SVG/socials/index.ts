@@ -9,3 +9,5 @@ export { default as Mirror } from './Mirror';
 export { default as Snapchat } from './Snapchat';
 export { default as Fiverr } from './Fiverr';
 export { default as DiscordDAOSocials } from './DiscordDAOSocials';
+export { default as TwitterDAOSocials } from './Twitter1';
+export { default as Website } from './Website';

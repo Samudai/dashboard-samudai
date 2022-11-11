@@ -3,7 +3,6 @@ const { alias, configPaths } = require('react-app-rewire-alias');
 const aliasMap = configPaths('./tsconfig.paths.json');
 const path = require('path');
 const resourceLoader = require('./resource-loader');
-const addRewireScssLoader = require('react-app-rewire-scss-loaders');
 
 module.exports = function override(config, env) {
   const fallback = config.resolve.fallback || {};

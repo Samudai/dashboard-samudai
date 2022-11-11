@@ -33,6 +33,7 @@ type OrderType2 = Record<
   {
     icon: JSX.Element;
     placeholder: string;
+    checkValue?: string;
   }
 >;
 
@@ -71,30 +72,37 @@ const order2: OrderType2 = {
   behance: {
     icon: <Socials.Behance />,
     placeholder: 'https://www.behance.net/username',
+    checkValue: 'https://www.behance.net/',
   },
   twitter: {
     icon: <Socials.Twitter />,
     placeholder: 'https://twitter.com/username',
+    checkValue: 'https://twitter.com/',
   },
   dribbble: {
     icon: <Socials.Dribbble />,
     placeholder: 'https://dribbble.com/username',
+    checkValue: 'https://dribbble.com/',
   },
   fiverr: {
     icon: <Socials.Fiverr />,
     placeholder: 'https://fiverr.com/username',
+    checkValue: 'https://fiverr.com/',
   },
   github: {
     icon: <Socials.Github2 />,
     placeholder: 'https://github.com/username',
+    checkValue: 'https://github.com/',
   },
   linkedIn: {
     icon: <Socials.LinkedIn />,
     placeholder: 'https://linkedin.com/username',
+    checkValue: 'https://linkedin.com/',
   },
   mirror: {
     icon: <Socials.Mirror />,
     placeholder: 'https://mirror.xyz/username',
+    checkValue: 'https://mirror.xyz/',
   },
 };
 

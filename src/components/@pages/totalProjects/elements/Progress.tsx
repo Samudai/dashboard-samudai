@@ -50,7 +50,7 @@ const Progress: React.FC<ProgressProps> = ({ statistic, projects }) => {
     .filter((project) => project?.project_type === ProjectEnums.ProjectType.DEFAULT);
   return (
     <div className={styles.root}>
-      <ul className={styles.list}>
+      <ul className={styles.list} style={{ justifyContent: 'flex-start' }}>
         {investment.length > 0 && (
           <li
             className={styles.item}

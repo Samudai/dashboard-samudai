@@ -6,6 +6,8 @@ metadata:
     app: webapp
   annotations:
     prometheus.io/probe: 'true'
+    externalTrafficPolicy: Local
+    nginx.ingress.kubernetes.io/enable-cors: "true"
 spec:
   type: ClusterIP
   ports:
@@ -56,3 +58,7 @@ spec:
                 fieldPath: status.podIP
           - name: NODE_ENV
             value: development
+      volumes:
+        - name: dashboard
+          emptyDir: {}
+        

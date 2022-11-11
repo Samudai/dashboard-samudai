@@ -131,6 +131,7 @@ const TokenGating: React.FC<TokenGatingProps> = () => {
           </TokenGatingList.Item>
           <TokenGatingList.Item active={formData.tokenGating}>
             <Select
+              placeholder="Select chain"
               value={formData.chain}
               options={GnosisChainValues}
               onChange={(chain) => handleChain(chain as ChainType)}
@@ -143,6 +144,7 @@ const TokenGating: React.FC<TokenGatingProps> = () => {
           </TokenGatingList.Item>
           <TokenGatingList.Item active={!!(formData.chain && chainTypes)}>
             <Select
+              placeholder="Select Token "
               value={formData.tokenType}
               options={token_type.map((tokenType) => ({
                 ...tokenType,

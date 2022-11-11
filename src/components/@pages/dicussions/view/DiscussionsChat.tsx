@@ -6,6 +6,7 @@ import {
   DiscussionResponse,
   Message,
   MessageResponse,
+  NotificationsEnums,
 } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { mockup_messages } from 'root/mockup/messages';
@@ -15,6 +16,7 @@ import {
   useLazyGetMessagesQuery,
 } from 'store/services/Discussion/discussion';
 import useInput from 'hooks/useInput';
+import AddPeople from 'components/@popups/components/elements/AddPeopleDao';
 import Content from 'components/chat/elements/Content';
 import ControlPanel from 'components/chat/elements/ControlPanel';
 import Hat from 'components/chat/elements/Hat';
@@ -25,12 +27,19 @@ import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import BookIcon from 'ui/SVG/BookIcon';
 import Magnifier from 'ui/SVG/Magnifier';
+import mixpanel from 'utils/mixpanel/mixpanelInit';
+import sendNotification from 'utils/notification/sendNotification';
 import { toast } from 'utils/toast';
 import { IDiscussion } from 'utils/types/Discussions';
 import { getMemberId } from 'utils/utils';
-import mixpanel from 'utils/mixpanel/mixpanelInit';
-
 import styles from '../styles/DiscussionsChat.module.scss';
+
+interface IMember {
+  member_id: string;
+  profile_picture: string | null;
+  username: string;
+  name: string;
+}
 
 interface DiscussionsChatProps {}
 
@@ -41,6 +50,7 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
   const items = useOutletContext<DiscussionResponse[]>();
   const { id } = useParams();
   const [message, setMessage] = useState<MessageResponse[]>([]);
+  const [leads, setLeads] = useState<IMember[]>([]);
   const [showControl, setShowControl] = useState<boolean>(false);
   const [fetchMessages, { isSuccess }] = useLazyGetMessagesQuery();
   const [addParticipant] = useAddParticipantMutation();
@@ -74,11 +84,11 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
       const res = await addParticipant({
         participant: { discussion_id: id!, member_id: getMemberId() },
       }).unwrap();
-       mixpanel.track('discussion_opt_in', {
-            discussion_id: id!,
-            member_id: getMemberId(),
-            timestamp: new Date().toUTCString(),
-          });
+      mixpanel.track('discussion_opt_in', {
+        discussion_id: id!,
+        member_id: getMemberId(),
+        timestamp: new Date().toUTCString(),
+      });
     } catch (err: any) {
       setShowControl(false);
       toast('Failure', 5000, 'Cannot Opt-In', err?.data?.message)();
@@ -101,6 +111,23 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
   }, [id, fetch, id!]);
 
   const title = items?.find((val) => val.discussion_id === id)?.topic;
+
+  const handleAddLead = (user: IMember) => {
+    toast('Success', 3000, 'Invitation Sent', '')();
+    sendNotification({
+      to: [user?.member_id],
+      for: NotificationsEnums.NotificationFor.MEMBER,
+      from: getMemberId(),
+      origin: '/discussions',
+      by: NotificationsEnums.NotificationCreatedby.MEMBER,
+      metadata: {
+        id: id!,
+        // id: paymentMock.payment_id,
+      },
+      type: NotificationsEnums.SocketEventsToService.INVITED_TO_DISCUSSION,
+    });
+    setLeads([]);
+  };
 
   return (
     <div className={styles.root}>
@@ -131,6 +158,16 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
               <BookIcon className={styles.hatIcon} />
               <p className={styles.hatName}>{title}</p>
             </div>
+            <li className={styles.colRight} style={{ listStyle: 'none' }}>
+              <AddPeople
+                title=""
+                users={leads}
+                onAddUser={handleAddLead}
+                buttonText="Invite"
+                className={styles.invite}
+                right
+              />
+            </li>
             {/* <Settings>
               <Settings.Item
                 icon="/img/icons/off-notifications.svg"

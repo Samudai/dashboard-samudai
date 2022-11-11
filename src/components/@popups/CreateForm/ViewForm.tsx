@@ -44,6 +44,7 @@ const ViewForm: React.FC<ViewFormProps> = ({
   const [data, setData] = useState<any[]>([]);
   const [load, setLoad] = useState<boolean>(false);
   const [discussionId, setDiscussionId] = useState<string>('');
+  const [formType, setFormType] = useState<string>('');
   const [taskResponse] = useLazyTaskResponseByFormQuery();
   const [getResponse] = useLazyResponsesByFormIDQuery();
   useEffect(() => {
@@ -61,9 +62,13 @@ const ViewForm: React.FC<ViewFormProps> = ({
     };
     const fun2 = async () => {
       try {
+        setLoad(false);
         const res = await taskResponse(response_id || form_id).unwrap();
         setDiscussionId(res?.data?.discussion_id);
+        setFormType(res?.data?.response_type);
+        setLoad(true);
       } catch (err) {
+        setLoad(true);
         console.error(err);
       }
     };
@@ -95,7 +100,9 @@ const ViewForm: React.FC<ViewFormProps> = ({
             style={{ marginLeft: '5px' }}
             className={styles.headBtn}
             data-discuss
-            onClick={() => navigate(`/${activeDAO}/discussions/${discussionId}`)}
+            onClick={() => {
+              navigate(`/${activeDAO}/discussions/${discussionId}`);
+            }}
           >
             <span>Go to Discussion</span>
             <ArrowLeftIcon />
@@ -103,7 +110,13 @@ const ViewForm: React.FC<ViewFormProps> = ({
         )}
         {load &&
           data?.map((val: any, index: any) => (
-            <ViewFormItem data={val} isFirst={index === 0} key={index} id={index} />
+            <ViewFormItem
+              data={val}
+              isFirst={index === 0}
+              key={index}
+              id={index}
+              formType={formType}
+            />
           ))}
       </ul>
       <footer className={styles.controls}>

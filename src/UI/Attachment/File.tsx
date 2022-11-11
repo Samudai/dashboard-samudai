@@ -8,11 +8,12 @@ interface FileProps {
   name: string;
   url: string;
   size: string;
+  download?: boolean;
 }
 
-const File: React.FC<FileProps> = ({ name, size, url, className }) => {
+const File: React.FC<FileProps> = ({ name, size, url, className, download = true }) => {
   return (
-    <a href={openUrl(url)} className={clsx(styles.root, className)} download>
+    <a href={openUrl(url)} className={clsx(styles.root, className)} download={download}>
       <div className={styles.icon}>
         <img src={FileHelper.getIcon(name)} alt="file" />
       </div>

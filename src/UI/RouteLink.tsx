@@ -1,16 +1,18 @@
 import React from 'react';
-import clsx from 'clsx';
 import { NavLink, NavLinkProps } from 'react-router-dom';
+import clsx from 'clsx';
 
-type RouteLinkProps = NavLinkProps & React.RefAttributes<HTMLAnchorElement> & {
-  to: string;
-  icon: React.ReactNode;
-  title: string;
-  children?: React.ReactNode;
-  amount?: string | number;
-  className?: string;
-  amountSmall?: boolean;
-};
+type RouteLinkProps = NavLinkProps &
+  React.RefAttributes<HTMLAnchorElement> & {
+    to: string;
+    icon: React.ReactNode;
+    title: string;
+    children?: React.ReactNode;
+    amount?: string | number;
+    className?: string;
+    amountSmall?: boolean;
+    refValue?: React.RefObject<HTMLAnchorElement>;
+  };
 
 const RouteLink: React.FC<RouteLinkProps> = ({
   to,
@@ -20,6 +22,7 @@ const RouteLink: React.FC<RouteLinkProps> = ({
   children,
   className,
   amountSmall,
+  refValue,
   ...props
 }) => {
   const rootClasses = clsx('sidebar-overview__link', className);
@@ -28,11 +31,13 @@ const RouteLink: React.FC<RouteLinkProps> = ({
   });
 
   return (
-    <NavLink {...props} to={to} className={rootClasses}>
+    <NavLink {...props} to={to} className={rootClasses} ref={refValue}>
       {icon}
       <span className="sidebar-overview__link-text">{title}</span>
       {typeof amount === 'string' ||
-        (typeof amount === 'number' && <strong className={amountClasses}>{amount}</strong>)}
+        (typeof amount === 'number' && (
+          <strong className={amountClasses}>{amount}</strong>
+        ))}
       {children}
     </NavLink>
   );

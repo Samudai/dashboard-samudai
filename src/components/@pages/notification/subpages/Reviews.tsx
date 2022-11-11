@@ -65,7 +65,7 @@ const Reviews: React.FC<ReviewsProps> = (props) => {
 
           case NotificationsEnums.NotificationType.Alert:
             return (
-              <NfItem type="information">
+              <NfItem type="alert">
                 <NfTitle>
                   {item?.notificationContent.notificationBody}
                   {/* <span className="--clr-green">Product Designer</span>" */}

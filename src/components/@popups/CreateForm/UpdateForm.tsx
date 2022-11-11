@@ -10,6 +10,7 @@ import {
   useUpdateFormMutation,
 } from 'store/services/Dashboard/dashboard';
 import { useTypedSelector } from 'hooks/useStore';
+import Loader from 'components/Loader/Loader';
 import Button from 'ui/@buttons/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import sendNotification from 'utils/notification/sendNotification';
@@ -43,6 +44,7 @@ const UpdateForm: React.FC<CreateFormProps> = ({
   type,
 }) => {
   const navigate = useNavigate();
+  const [load, setLoad] = useState(false);
   const [data, setData] = useState<GetFormDataItemType[]>([
     getFormDataItem(1, AnswerType.TEXT),
   ]);
@@ -166,7 +168,7 @@ const UpdateForm: React.FC<CreateFormProps> = ({
             : FormEnums.QuestionType.ATTACHMENT,
         select: (item.options || [])?.map((item) => item.value),
         answer:
-          item.type === AnswerType.TEXT
+          item.type === AnswerType.TEXT || item.type === AnswerType.ATTACHMENT
             ? [item.text]
             : (item.options || [])
                 ?.filter((item) => item.selected)
@@ -180,6 +182,7 @@ const UpdateForm: React.FC<CreateFormProps> = ({
     };
 
     try {
+      setLoad(true);
       const res = await createResponse({ response: payload, daoId: daoid! }).unwrap();
       sendNotification({
         to: [daoid!],
@@ -193,15 +196,17 @@ const UpdateForm: React.FC<CreateFormProps> = ({
         },
         type: NotificationsEnums.SocketEventsToService.DEAL_FORM_RESPONSE,
       });
+      setLoad(false);
       navigate('/dashboard/1');
       console.log(res);
     } catch (err: any) {
+      setLoad(false);
       toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
     }
     console.log(payload);
   };
 
-  return (
+  return !load ? (
     <Popup className={styles.root}>
       {/* prettier-ignore */}
       <PopupTitle
@@ -249,6 +254,8 @@ const UpdateForm: React.FC<CreateFormProps> = ({
         </Button>
       </footer>
     </Popup>
+  ) : (
+    <Loader />
   );
 };
 
