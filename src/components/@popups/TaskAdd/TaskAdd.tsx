@@ -348,7 +348,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
             to: payload.task.assignee_member,
             for: NotificationsEnums.NotificationFor.MEMBER,
             from: member_id,
-            origin: '/projects/createtask',
+            origin: name,
             by: NotificationsEnums.NotificationCreatedby.MEMBER,
             metadata: {
               id: res?.data!.task_id!,
