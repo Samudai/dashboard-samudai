@@ -68,7 +68,9 @@ const MessageComp: React.FC<MessageProps> = ({
                   <p
                     className={styles.attachmentsItemName}
                     style={{ cursor: 'pointer' }}
-                    onClick={() => downloadFile(data.attachment_link!, StorageType.IPFS)}
+                    onClick={() =>
+                      downloadFile(data.attachment_link!, StorageType.IPFS, data.content!)
+                    }
                   >
                     <div className={styles.imageContainer} data-role="container">
                       <p className={styles.imageText} data-role="text">

@@ -234,7 +234,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
           to: [leads[0]?.member_id],
           for: NotificationsEnums.NotificationFor.ADMIN,
           from: getMemberId(),
-          origin: '/projects/create',
+          origin: title,
           by: NotificationsEnums.NotificationCreatedby.MEMBER,
           metadata: {
             id: res.data.project_id!,

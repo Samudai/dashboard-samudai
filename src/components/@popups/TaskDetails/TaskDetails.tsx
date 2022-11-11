@@ -14,6 +14,7 @@ import AddContributor from './views/AddContributor';
 import UserProfileDetails from './views/UserProfileDetails';
 import {
   AccessEnums,
+  GithubPR,
   ProjectResponse,
   TaskResponse,
 } from '@samudai_xyz/gateway-consumer-types';
@@ -116,6 +117,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
           comments: res?.data?.comments || [],
           subtasks: res?.data?.subtasks || [],
           files: res?.data?.files || [],
+          github_pr: res?.data?.github_pr || ({} as GithubPR),
         });
       });
   };
@@ -308,6 +310,21 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
             deadline={task?.deadline || ''}
             status={statusName?.name || ''}
           />
+          {!!task.github_pr?.html_url && (
+            <>
+              <h4 className={styles.subtitle}>Github PR</h4>
+              <p className={styles.description}>
+                <span
+                  style={{ color: '#aed4ff', cursor: 'pointer' }}
+                  onClick={() => window.open(task?.github_pr?.html_url, '_blank')}
+                >
+                  {task.github_pr?.title}
+                </span>
+
+                {/* <Linkify properties={{ target: '_blank' }}>{task.description}</Linkify> */}
+              </p>
+            </>
+          )}
           <h4 className={styles.subtitle}>Description</h4>
           <p className={styles.description}>
             <Linkify

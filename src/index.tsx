@@ -12,6 +12,7 @@ import 'swiper/css';
 
 require('dotenv').config();
 
+
 if (process.env.REACT_APP_ENV !== 'local' && process.env.REACT_APP_ENV !== 'development') {
   console.log = () => {};
   console.error = () => {};

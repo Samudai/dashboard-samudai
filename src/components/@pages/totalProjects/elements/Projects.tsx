@@ -96,10 +96,12 @@ const Projects: React.FC<ProjectsProps> = ({ projects, fetch1 }) => {
     },
   });
   const [getConnectedApps] = useLazyGetConnectedContributorQuery();
+
   useEffect(() => {
     getConnectedApps(getMemberId())
       .unwrap()
       .then((res) => {
+        console.log('plugin', res?.data);
         res?.data?.forEach((item) => {
           switch (item.pluginType) {
             case 'notion':
@@ -171,7 +173,7 @@ const Projects: React.FC<ProjectsProps> = ({ projects, fetch1 }) => {
               className={styles.btnImport}
               color="orange"
               onClick={() => {
-                if (!list.notion.connected) {
+                if (list.notion.connected) {
                   projectImport.open();
                 } else {
                   notionPopUp.open();

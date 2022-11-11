@@ -45,7 +45,11 @@ export const uploadFile = async (
           {
             projectFile,
           },
-          { headers }
+          {
+            headers: {
+              authorization: 'Bearer ' + localStorage.getItem('jwt'),
+            },
+          }
         );
         if (fileUploadResult.status === 200) {
           projectFile.project_file_id = fileUploadResult.data.data.project_file_id;
@@ -132,21 +136,37 @@ export const uploadFile = async (
   }
 };
 
-export const downloadFile = async (url: string, storageType: StorageType) => {
+export const downloadFile = async (
+  url: string,
+  storageType: StorageType,
+  name: string
+) => {
   try {
     if (storageType === StorageType.IPFS) {
-      const storage = makeStorage();
-      const result = await storage.get(url);
+      fetch(`https://${url}.ipfs.w3s.link/${encodeURIComponent(name)}`)
+        .then((data) => data.blob())
+        .then((blob) => {
+          const file = new File([blob], name, {
+            type: blob.type,
+          });
+          const dec = decrypt(file);
+        })
+        .catch((err) => {
+          toast('Failure', 5000, 'Failed to download file', 'error')();
+          console.log(err);
+        });
+      // const storage = makeStorage();
+      // const result = await storage.get(url);
 
-      const files: any = result?.files();
-      result?.files().then((files: any) => {
-        console.log(files);
-      });
+      // const files: any = result?.files();
+      // result?.files().then((files: any) => {
+      //   console.log(files);
+      // });
 
-      files![0].arrayBuffer().then((buffer: any) => {
-        const file = new File([buffer], files![0].name);
-        const dec = decrypt(file);
-      });
+      // files![0].arrayBuffer().then((buffer: any) => {
+      //   const file = new File([buffer], files![0].name);
+      //   const dec = decrypt(file);
+      // });
     } else {
       fetch(url).then((response) => {
         response.blob().then((blob) => {

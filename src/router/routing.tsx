@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
 import Web3Modal from 'web3modal';
@@ -7,20 +7,21 @@ import { changeUrl, selectUrl } from 'store/features/common/slice';
 import { selectUserData } from 'store/features/user/slice';
 import useLogin from 'hooks/useLogin';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import BotsTemp from 'pages/DiscordTemp/BotsTemp';
-import DiscordTemp from 'pages/DiscordTemp/DiscordTemp';
-import GCalDao from 'pages/Gcal/GcalDao';
-import GCalUser from 'pages/Gcal/GcalUser';
-import GithubOrg from 'pages/GitHub/GithubOrg';
-import GithubUser from 'pages/GitHub/GithubUser';
-import Invite from 'pages/Invite/Invite';
-import Login from 'pages/Login/Login';
-import Notion from 'pages/Notion/Notion';
-import PipelineFormPage from 'pages/pipeline-form';
-import SignUp from 'pages/sign-up/SignUp';
 import CheckFile from 'utils/CheckFile';
 import ProtectedRoutes from './ProtectedRoutes';
 import { router } from './routes';
+
+const BotsTemp =  React.lazy(() => import('pages/DiscordTemp/BotsTemp'));
+const DiscordTemp =  React.lazy(() => import('pages/DiscordTemp/DiscordTemp'));
+const GCalDao =  React.lazy(() => import('pages/Gcal/GcalDao'));
+const GCalUser =  React.lazy(() => import('pages/Gcal/GcalUser'));
+const GithubOrg =  React.lazy(() => import('pages/GitHub/GithubOrg'));
+const GithubUser =  React.lazy(() => import('pages/GitHub/GithubUser'));
+const Invite =  React.lazy(() => import('pages/Invite/Invite'));
+const Login =  React.lazy(() => import('pages/Login/Login'));
+const Notion =  React.lazy(() => import('pages/Notion/Notion'));
+const PipelineFormPage =  React.lazy(() => import('pages/pipeline-form'));
+const SignUp =  React.lazy(() => import('pages/sign-up/SignUp'));
 
 const Routing = () => {
   const user = useTypedSelector(selectUserData);
