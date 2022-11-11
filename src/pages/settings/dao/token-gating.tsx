@@ -25,6 +25,7 @@ import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import Switch from 'ui/Switch/Switch';
 import { initLit } from 'utils/lit-protocol/litProtocol';
+import { getMemberId } from 'utils/utils';
 import styles from 'styles/pages/token-gating.module.scss';
 
 interface TokenGatingProps {}
@@ -64,8 +65,8 @@ const TokenGating: React.FC<TokenGatingProps> = () => {
   const navigate = useNavigate();
   useEffect(() => {
     if (!access) {
-      !!activeDao && navigate(`/${activeDao}/settings/contributor`);
-      !activeDao && navigate(`/dashboard/1`);
+      !!activeDao && navigate(`/${getMemberId()}/settings/contributor`);
+      !activeDao && navigate(`/${getMemberId()}/profile`);
     }
   }, [activeDao]);
 
