@@ -73,7 +73,7 @@ const BoardCard: React.FC<BoardCardProps> = ({
                 {!!attachments?.length && attachments?.length > 1 && attachments?.length}
                 {attachments?.length === 1 && (
                   <>
-                    1 files.<span>{FileHelper.getFileExt(attachments?.[0].name)}</span>
+                    1{/* .<span>{FileHelper.getFileExt(attachments?.[0].name)}</span> */}
                   </>
                 )}
                 {attachments?.length === 0 && <span>0</span>}

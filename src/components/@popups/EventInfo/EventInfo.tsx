@@ -38,7 +38,10 @@ const EventInfo: React.FC<EventInfoProps> = ({ active, onClose, event }) => {
             </div>
             <div className="event-info__value">
               <p className="event-info__text">
-                {cutText(event?.entity_metadata?.location || event?.link || '', 50)}
+                {cutText(
+                  event?.entity_metadata?.location || event?.link || 'No Location Found',
+                  50
+                )}
               </p>
             </div>
           </li>
@@ -66,7 +69,9 @@ const EventInfo: React.FC<EventInfoProps> = ({ active, onClose, event }) => {
                     <p>
                       <span>
                         {cutText(
-                          event?.link || event?.entity_metadata?.location || '',
+                          event?.link ||
+                            event?.entity_metadata?.location ||
+                            'No Link found',
                           45
                         )}
                       </span>

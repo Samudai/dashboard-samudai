@@ -70,7 +70,17 @@ function DiscordTemp() {
         })
         .catch((err) => {
           console.error(err);
-          toast('Failure', 10000, 'Failed to link discord', 'error')();
+          toast(
+            'Failure',
+            10000,
+            'Failed to link discord, please close this tab and retry again',
+            ''
+          )();
+          setTimeout(() => {
+            window.opener = null;
+            window.open('', '_self');
+            window.close();
+          }, 10000);
         });
     }
   }, []);

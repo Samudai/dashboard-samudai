@@ -66,7 +66,7 @@ const Progress: React.FC<ProgressProps> = ({ statistic, projects }) => {
                 <ChartIcons.FavoriteChart className={styles.itemIcon} />
                 <p className={styles.itemInfo}>
                   <strong>{investment?.[0]?.task_count}</strong>
-                  <span>{'Investment'}</span>
+                  <span>{investment[0].title}</span>
                 </p>
               </div>
             </div>
@@ -86,7 +86,7 @@ const Progress: React.FC<ProgressProps> = ({ statistic, projects }) => {
                 <ChartIcons.FavoriteChart className={styles.itemIcon} />
                 <p className={styles.itemInfo}>
                   <strong>{defaultProject?.[0]?.task_count}</strong>
-                  <span>{'Other Tasks/Bounties'}</span>
+                  <span>{defaultProject[0].title}</span>
                 </p>
               </div>
             </div>

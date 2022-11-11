@@ -143,11 +143,11 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
 
             <ul className={styles.info} data-role="info">
               <li
-                className={clsx(
-                  styles.infoItem,
-                  styles.infoItemTasks,
-                  styles.infoItemActive
-                )}
+                className={clsx()
+                // styles.infoItem,
+                // styles.infoItemTasks,
+                // styles.infoItemActive
+                }
                 data-role="info-task"
               >
                 <h5 className={styles.infoName}>Task</h5>

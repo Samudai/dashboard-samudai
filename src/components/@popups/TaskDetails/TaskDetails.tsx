@@ -109,7 +109,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
     getDetails(task?.task_id!)
       .unwrap()
       .then((res) => {
-        if (res?.data?.vc_claim?.includes(getMemberId())) setShowClaim(true);
+        if (res?.data?.vc_claim?.includes(getMemberId())) setShowClaim(false);
         setTask({
           ...task,
           assignees: res?.data?.assignees || [],
@@ -282,20 +282,18 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
                   Pay
                 </Button>
               )}
-            {statusName?.name === 'done' &&
-              showClaim &&
-              task1?.assignee_member?.includes(getMemberId()) && (
-                <Button
-                  color="green"
-                  disabled={load}
-                  onClick={() => {
-                    setLoad(true);
-                    claimCredentials();
-                  }}
-                >
-                  Claim verifiable credentials
-                </Button>
-              )}
+            {statusName?.name === 'done' && showClaim && (
+              <Button
+                color="green"
+                disabled={load}
+                onClick={() => {
+                  setLoad(true);
+                  claimCredentials();
+                }}
+              >
+                Claim verifiable credentials
+              </Button>
+            )}
 
             {statusName?.name !== 'done' && (
               <button className={styles.headBtn} onClick={editPopup.open}>
