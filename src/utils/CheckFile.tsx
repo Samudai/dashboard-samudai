@@ -31,7 +31,7 @@ const ConnectWalletComp: React.FC = () => {
   const dispatch = useTypedDispatch();
   const search = useLocation().search;
   const inviteCode = new URLSearchParams(search).get('invite');
-  // const url = window.location.href.replace(window.location.origin, '');
+  localStorage.setItem('inviteCode', inviteCode || '');
   const [url, setUrl] = useState(
     window.location.href.replace(window.location.origin, '')
   );
@@ -78,16 +78,6 @@ const ConnectWalletComp: React.FC = () => {
     try {
       const web3Provider = await web3modal.connect();
       dispatch(changeWeb3ModalProvider({ web3ModalProvider: web3Provider }));
-
-      // web3Provider.on('accountsChanged', async (accounts: string[]) => {
-      //   localStorage.clear();
-      //   navigate('/signup');
-      //   toast('Attention', 5000, 'Wallet changed, please login again', '');
-      // });
-      // web3Provider.on('disconnect', (error: { code: number; message: string }) => {
-      //   localStorage.clear();
-      //   navigate('/signup');
-      // });
       const provider = new ethers.providers.Web3Provider(web3Provider);
       const signer = provider.getSigner();
       const account = await signer.getAddress();
@@ -114,7 +104,6 @@ const ConnectWalletComp: React.FC = () => {
             member: {
               did: localStorage.getItem('did'),
             },
-            inviteCode: !!inviteCode ? inviteCode : undefined,
           })
           .then(({ data: res }) => {
             store.dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));

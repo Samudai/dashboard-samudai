@@ -192,11 +192,11 @@ const Discovery: React.FC = () => {
           }
           className={styles.header}
         >
-          <Back
+          {/* <Back
             to={'/' + daoid + '/dashboard/1'}
             className={styles.back}
             title="Back To Dashboard"
-          />
+          /> */}
         </RouteHeader>
         <div className={styles.panel}>
           <div className={styles.panelLeft}>

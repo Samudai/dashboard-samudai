@@ -61,12 +61,12 @@ const AddReview: React.FC<AddReviewProps> = ({ onClose, data, changeSkills }) =>
 
   const handleSkills = async () => {
     try {
-      changeSkills(skills);
-      onClose();
       const res = await updateSkills({
         memberId: getMemberId(),
         skills: skills,
       }).unwrap();
+      changeSkills(skills);
+      onClose();
     } catch (err) {
       toast('Failure', 5000, 'Add skills failed', '')();
     }
@@ -94,9 +94,9 @@ const AddReview: React.FC<AddReviewProps> = ({ onClose, data, changeSkills }) =>
         onChange={setLink}
         className={styles.textArea}
       /> */}
-      <PopupSubtitle text="Rate the Project" className={styles.rateSubtitle} />
+      <PopupSubtitle text="Your Skills" className={styles.rateSubtitle} />
       <SetupSkillsSelected skills={skills} onRemoveSkill={onRemoveSkills} />
-      <PopupSubtitle text="Your Rewiew" className={styles.reviewSubtitle} />
+      <PopupSubtitle text="Add more Skills" className={styles.reviewSubtitle} />
       <TextArea
         placeholder="Type text..."
         className={styles.textarea}

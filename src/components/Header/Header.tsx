@@ -89,7 +89,7 @@ const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
               </div>
             </NavLink>
             <NavLink
-              to={'/' + activeDao + '/settings/contributor'}
+              to={'/' + getMemberId() + '/settings/contributor'}
               className={styles.controlBtn}
             >
               <div className={styles.controlBtnWrap}>

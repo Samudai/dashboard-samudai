@@ -1,0 +1,66 @@
+import React, { useEffect, useState } from 'react';
+import Select from 'react-select';
+import clsx from 'clsx';
+import { useLazyGetProjectAccessQuery } from 'store/services/projects/totalProjects';
+import useInput from 'hooks/useInput';
+import AccessManagmentItem from 'components/@pages/settings/AccessManagmentItem';
+import styles from 'components/@pages/settings/styles/SelectRole.module.scss';
+import { selectRoleStyles1 } from 'components/@pages/settings/utils/select-role.styles';
+import Popup from 'components/@popups/components/Popup/Popup';
+import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
+import Button from 'ui/@buttons/Button/Button';
+import Input from 'ui/@form/Input/Input';
+import { toast } from 'utils/toast';
+import './styles/ClaimSubdomain.scss';
+
+interface IProps {
+  onClose: () => void;
+}
+const InviteMembersPopUp: React.FC<IProps> = ({ onClose }) => {
+  const [list, setList] = useState<any[]>([]);
+  const [invite, setInvite] = useState<string>('');
+  const [link, setLink] = useState<string>('');
+
+  const handleCopyToClipboard = () => {
+    navigator.clipboard.writeText(link);
+    toast('Success', 2000, 'Invite Link Copied', '')();
+    onClose?.();
+  };
+  return (
+    <>
+      {
+        <Popup className="add-payments add-payments_complete">
+          <PopupTitle
+            className="add-payments__title"
+            icon="/img/icons/complete.png"
+            title={'Invite Members to DAO'}
+          />
+          <div
+            style={{
+              width: '90%',
+              marginTop: '20px',
+              textAlign: 'center',
+              background: '#1f2123',
+              height: '40px',
+              lineHeight: 2.4,
+              borderRadius: '15px',
+            }}
+          >
+            <span style={{ color: 'white', padding: '15px' }}>{link}</span>
+          </div>
+          <div style={{ marginTop: '30px', minWidth: '30px' }}>
+            <Button
+              color="green"
+              style={{ width: '100px' }}
+              onClick={handleCopyToClipboard}
+            >
+              <span>Copy</span>
+            </Button>
+          </div>
+        </Popup>
+      }
+    </>
+  );
+};
+
+export default InviteMembersPopUp;

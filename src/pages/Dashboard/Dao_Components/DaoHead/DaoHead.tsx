@@ -15,9 +15,11 @@ import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import AddWidget from 'components/@popups/AddWidget/AddWidget';
 import CollaborateRequest from 'components/@popups/CollaborateRequest/CollaborateRequest';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import SharePopUp from 'components/UserProfile/InviteMembersPopUp';
 import Button from 'ui/@buttons/Button/Button';
 import RouteHeader from 'ui/RouteHeader/RouteHeader';
 import CollaborateIcon from 'ui/SVG/CollaborateIcon';
+import PeopleIcon from 'ui/SVG/PeopleIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import WalletIcon from 'ui/SVG/WalletIcon';
 import Switch from 'ui/Switch/Switch';
@@ -36,7 +38,7 @@ const DaoHead: React.FC = () => {
   const onTogglePrivate = () => {
     dispatch(togglePrivateView(id));
   };
-
+  const share = usePopup();
   useEffect(() => {
     const fn = async () => {
       try {
@@ -67,6 +69,10 @@ const DaoHead: React.FC = () => {
           <CollaborateIcon />
           <span>Request to Collaborate</span>
         </button> */}
+        <button className="page-dao-header-collaborate" onClick={share.open}>
+          {/* <PeopleIcon /> */}
+          <span> Invite Members</span>
+        </button>
         {/* <NavLink to={'/' + daoid + routes.payments} className="page-dao__header-payments">
           <WalletIcon />
         </NavLink> */}
@@ -92,6 +98,9 @@ const DaoHead: React.FC = () => {
       </div>
       <PopupBox active={disscussion.active} onClose={disscussion.toggle}>
         <CollaborateRequest />
+      </PopupBox>
+      <PopupBox active={share.active} onClose={share.toggle}>
+        <SharePopUp onClose={share.close} />
       </PopupBox>
     </RouteHeader>
   );
