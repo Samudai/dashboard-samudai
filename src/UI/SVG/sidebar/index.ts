@@ -1,9 +1,10 @@
 import Dashboard from './DashboardIcon';
+import Discussions from './DiscussionsIcon';
 import JobsBoard from './JobsBoardIcon';
 import ProjectBoard from './ProjectBoardIcon';
-import Team from './TeamIcon';
 import Rewards from './RewardsIcon';
 import Sms from './SmsIcon';
+import Team from './TeamIcon';
 
 const SidebarIcons = Object.assign(() => null, {
   Dashboard,
@@ -11,7 +12,8 @@ const SidebarIcons = Object.assign(() => null, {
   ProjectBoard,
   Team,
   Rewards,
-  Sms
+  Sms,
+  Discussions,
 });
 
 export default SidebarIcons;

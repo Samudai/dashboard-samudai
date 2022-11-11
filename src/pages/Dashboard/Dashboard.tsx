@@ -166,7 +166,7 @@ const Dao = () => {
                 <DaoTabButton
                   className="page-dao__tabs-btn page-dao__tabs-btn_contributors"
                   title="Discussions"
-                  icon={<SidebarIcons.JobsBoard />}
+                  icon={<SidebarIcons.Discussions />}
                   link={'/' + activeDao + routes.dicussions}
                 />
 
