@@ -11,7 +11,11 @@ import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import { toast } from 'utils/toast';
+import mixpanel from 'utils/mixpanel/mixpanelInit';
 import './styles/ClaimSubdomain.scss';
+import { getMemberId } from 'utils/utils';
+import { useTypedSelector } from 'hooks/useStore';
+import { selectActiveDao } from 'store/features/common/slice';
 
 interface IProps {
   projectId: string;
@@ -22,6 +26,7 @@ const ShareProject: React.FC<IProps> = ({ onClose, projectId }) => {
   const [invite, setInvite] = useState<string>('');
   const [link, setLink] = useState<string>('');
   const [getAccess] = useLazyGetProjectAccessQuery();
+  const activeDAO = useTypedSelector(selectActiveDao)
 
   useEffect(() => {
     const fun = async () => {
@@ -50,6 +55,13 @@ const ShareProject: React.FC<IProps> = ({ onClose, projectId }) => {
   const handleCopyToClipboard = () => {
     navigator.clipboard.writeText(link);
     toast('Success', 2000, 'Invite Link Copied', '')();
+    mixpanel.track('project_invite', {
+      member_id: getMemberId(),
+      timestamp: new Date().toUTCString(),
+      invite_link: link,
+      project_id: projectId,
+      dao_id: activeDAO
+    })
     onClose?.();
   };
   return (

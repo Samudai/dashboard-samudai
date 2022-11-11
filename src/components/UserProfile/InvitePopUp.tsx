@@ -29,6 +29,11 @@ const Invite: React.FC<IProps> = ({ onClose, code, count }) => {
   const handleCopyToClipboard = () => {
     navigator.clipboard.writeText(url);
     toast('Success', 5000, 'Copied to clipboard', '')();
+    mixpanel.track('member_invite', {
+      member_id: getMemberId(),
+      timestamp: new Date().toUTCString(),
+      invite_link: url,
+    })
   };
   return (
     <>
