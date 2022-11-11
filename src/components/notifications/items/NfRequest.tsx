@@ -60,11 +60,15 @@ const NfRequest: React.FC<NfRequestProps> = ({ type, data }) => {
             }
             if (data?.notificationContent?.metaData?.task?.project_id) {
               navigate(
-                `/${activeDao}/projects/${data?.notificationContent?.metaData?.task?.project_id}/board`
+                `/${data?.notificationContent?.metaData?.onView?.dao_id}/projects/${data?.notificationContent?.metaData?.task?.project_id}/board`
               );
             } else if (data?.notificationContent?.metaData?.project?.project_id) {
               navigate(
-                `/${activeDao}/projects/${data?.notificationContent?.metaData?.project?.project_id}/board`
+                `/${data?.notificationContent?.metaData?.onView?.dao_id}/projects/${data?.notificationContent?.metaData?.project?.project_id}/board`
+              );
+            } else if (data?.notificationContent?.metaData?.response?.project_id) {
+              navigate(
+                `/${data?.notificationContent?.metaData?.onView?.dao_id}/projects/${data?.notificationContent?.metaData?.response?.project_id}/board`
               );
             }
             return;
