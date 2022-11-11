@@ -15,6 +15,7 @@ import {
   ProfileSetup,
   StartAs,
 } from 'components/@signup';
+import Header from 'components/Header/Header';
 import Loader from 'components/Loader/Loader';
 import { getMemberId } from 'utils/utils';
 import 'styles/pages/sign-up.scss';
@@ -100,34 +101,37 @@ const AddDao: React.FC = () => {
   }, []);
 
   return !load ? (
-    <div className="sign-up">
-      <SwitchTransition mode="out-in">
-        <CSSTransition key={modal} classNames="modal" timeout={500}>
-          <div className="sign-up__modal">
-            {getActiveModal(
-              SignUpModals.ConnectApps,
-              <ConnectApps
-                dbot
-                onNextModal={() => onNextModal(SignUpModals.ProfileSetup)}
-              />
-            )}
-            {getActiveModal(
-              SignUpModals.ProfileSetup,
-              <ProfileSetup
-                state={state}
-                setState={setState}
-                onNextModal={() => onNextModal(SignUpModals.Complete)}
-                dbot
-              />
-            )}
-            {getActiveModal(
-              SignUpModals.Complete,
-              <Complete state={state} setState={setState} />
-            )}
-          </div>
-        </CSSTransition>
-      </SwitchTransition>
-    </div>
+    <>
+      <Header hello />
+      <div className="sign-up" style={{ minHeight: '80vh' }}>
+        <SwitchTransition mode="out-in">
+          <CSSTransition key={modal} classNames="modal" timeout={500}>
+            <div className="sign-up__modal">
+              {getActiveModal(
+                SignUpModals.ConnectApps,
+                <ConnectApps
+                  dbot
+                  onNextModal={() => onNextModal(SignUpModals.ProfileSetup)}
+                />
+              )}
+              {getActiveModal(
+                SignUpModals.ProfileSetup,
+                <ProfileSetup
+                  state={state}
+                  setState={setState}
+                  onNextModal={() => onNextModal(SignUpModals.Complete)}
+                  dbot
+                />
+              )}
+              {getActiveModal(
+                SignUpModals.Complete,
+                <Complete state={state} setState={setState} />
+              )}
+            </div>
+          </CSSTransition>
+        </SwitchTransition>
+      </div>
+    </>
   ) : (
     <Loader />
   );

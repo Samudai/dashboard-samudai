@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import axios from 'axios';
-import { Navigation } from 'swiper';
+import SwiperCore, { Navigation } from 'swiper';
 import { Swiper, SwiperProps, SwiperSlide } from 'swiper/react';
 import { useLazySearchMemberByDaoQuery } from 'store/services/Search/Search';
 import useRequest from 'hooks/useRequest';
@@ -13,11 +13,12 @@ import ContributorProfilesSkeleton from './ProfilesSkeleton';
 import '../../styles/Profiles.scss';
 
 const Profiles: React.FC = () => {
+  const [swiper, setSwiper] = useState<SwiperCore | null>(null);
   const [data, setData] = useState<any[]>([]);
   const { daoid } = useParams();
   const [getDiscoveryMember] = useLazySearchMemberByDaoQuery();
   const settings: SwiperProps = {
-    loop: true,
+    // loop: true,
     slidesPerView: 4,
     allowTouchMove: false,
     modules: [Navigation],
@@ -25,7 +26,9 @@ const Profiles: React.FC = () => {
       prevEl: '.cb-profiles__controls_prev',
       nextEl: '.cb-profiles__controls_next',
     },
+    onInit: setSwiper
   };
+
   const [fetchData, loading] = useRequest(async function () {
     const res = await getDiscoveryMember({ daoId: daoid!, value: '' }).unwrap();
     setData(res.data || []);
@@ -34,6 +37,10 @@ const Profiles: React.FC = () => {
   useEffect(() => {
     fetchData();
   }, [daoid]);
+
+  useEffect(() => {
+    swiper?.update();
+  }, [data]);
 
   return (
     <Block className="cb-profiles">
@@ -55,7 +62,7 @@ const Profiles: React.FC = () => {
           skeleton={<ContributorProfilesSkeleton />}
         > */}
         <div style={{ marginTop: '20px' }}>
-          <Swiper className="cb-profiles__swiper" {...settings}>
+          <Swiper className="cb-profiles__swiper" {...settings} loop={data?.length > 4}>
             {data?.slice(0, 7)?.map((item) => (
               <SwiperSlide className="cb-profiles__swiper-slide" key={item?.member_id}>
                 <ProfilesItem {...item} />

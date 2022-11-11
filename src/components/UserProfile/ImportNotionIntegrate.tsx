@@ -44,7 +44,7 @@ const NotionIntegrate: React.FC<IProps> = ({ onClose }) => {
               color="orange"
               style={{ width: '120px' }}
               onClick={() => {
-                navigate(`/${daoid}/settings/contributor/apps`);
+                navigate(`/${getMemberId()}/settings/contributor/apps`);
               }}
               disabled={load}
             >

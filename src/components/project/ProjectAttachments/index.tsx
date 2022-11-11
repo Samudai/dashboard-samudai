@@ -220,39 +220,57 @@ const ProjectAttachments: React.FC<ProjectAttachmentsProps> = ({ onClose, projec
             </button>
           )}
         </div>
-        <div
-          className={clsx(styles.foldersList, {
-            [styles['--start']]: swiper?.isBeginning,
-            [styles['--end']]: swiper?.isEnd,
-          })}
-        >
-          <Swiper className={styles.foldersSwiper} {...swiperProps}>
-            {folders.map((item) => (
-              <SwiperSlide
-                className={styles.foldersItem}
-                key={item.name}
-                onClick={() => {
-                  setSelectedFolder(item?.folder_id);
-                }}
-              >
-                <ProjectFolder
-                  name={item?.name}
-                  files={item?.files?.length || 0}
-                  key={item?.folder_id}
-                  id={item?.folder_id}
-                  setFolders={setFolders}
-                  access={access}
-                />
-              </SwiperSlide>
-            ))}
-          </Swiper>
-          <NavButton className={styles.prevButton} data-visible={!swiper?.isBeginning} />
-          <NavButton
-            className={styles.nextButton}
-            variant="next"
-            data-visible={!swiper?.isEnd}
-          />
-        </div>
+        {folders.length > 0 && (
+          <div
+            className={clsx(styles.foldersList, {
+              [styles['--start']]: swiper?.isBeginning,
+              [styles['--end']]: swiper?.isEnd,
+            })}
+          >
+            <Swiper className={styles.foldersSwiper} {...swiperProps}>
+              {folders.map((item) => (
+                <SwiperSlide
+                  className={styles.foldersItem}
+                  key={item.name}
+                  onClick={() => {
+                    setSelectedFolder(item?.folder_id);
+                  }}
+                >
+                  <ProjectFolder
+                    name={item?.name}
+                    files={item?.files?.length || 0}
+                    key={item?.folder_id}
+                    id={item?.folder_id}
+                    setFolders={setFolders}
+                    access={access}
+                  />
+                </SwiperSlide>
+              ))}
+            </Swiper>
+            <NavButton
+              className={styles.prevButton}
+              data-visible={!swiper?.isBeginning}
+            />
+            <NavButton
+              className={styles.nextButton}
+              variant="next"
+              data-visible={!swiper?.isEnd}
+            />
+          </div>
+        )}
+        {folders.length === 0 && (
+          <div
+            className="transactions__header"
+            style={{
+              marginTop: '20px',
+              color: '#fdc087',
+              padding: '90px 0',
+              textAlign: 'center',
+            }}
+          >
+            No folders found
+          </div>
+        )}
       </div>
       {/* Files */}
       {!!selectedFolder && (
@@ -292,66 +310,82 @@ const ProjectAttachments: React.FC<ProjectAttachmentsProps> = ({ onClose, projec
             )}
           </div>
           {/* Files > List */}
-          <div className={styles.filesTable}>
-            <div className={clsx(styles.filesTitle, itemStyles.attch)}>
-              {/* <div className={itemStyles.checkboxCol}>
+          {foldersFilter.length > 0 ? (
+            <div className={styles.filesTable}>
+              <div className={clsx(styles.filesTitle, itemStyles.attch)}>
+                {/* <div className={itemStyles.checkboxCol}>
               <Checkbox active={false} className={itemStyles.checkbox} />
             </div> */}
-              <div className={itemStyles.fileCol}>
-                <p className={styles.filesTitleName}>Name</p>
+                <div className={itemStyles.fileCol}>
+                  <p className={styles.filesTitleName}>Name</p>
+                </div>
+                <div className={itemStyles.sizeCol}>
+                  <p className={styles.filesTitleName}>Size</p>
+                </div>
+                <div className={itemStyles.dateCol}>
+                  <p className={styles.filesTitleName}>Date</p>
+                </div>
+                <div className={itemStyles.controlsCol}>
+                  <p className={styles.filesTitleLength}>
+                    {foldersFilter?.length}
+                    items
+                  </p>
+                </div>
               </div>
-              <div className={itemStyles.sizeCol}>
-                <p className={styles.filesTitleName}>Size</p>
-              </div>
-              <div className={itemStyles.dateCol}>
-                <p className={styles.filesTitleName}>Date</p>
-              </div>
-              <div className={itemStyles.controlsCol}>
-                <p className={styles.filesTitleLength}>
-                  {foldersFilter?.length}
-                  items
-                </p>
-              </div>
+              <ul className={clsx(styles.filesList, 'orange-scrollbar')}>
+                {foldersFilter
+                  ?.slice(
+                    page * MAX_ELEMENTS_PER_PAGE,
+                    page * MAX_ELEMENTS_PER_PAGE + MAX_ELEMENTS_PER_PAGE
+                  )
+                  .map((file) => (
+                    <ProjectAttachmentsItem
+                      name={file.name}
+                      size={file.metadata?.size}
+                      createdAt={file.created_at}
+                      url={file.url}
+                      key={file.project_file_id}
+                      handleFileDelete={handleFileDelete}
+                      id={file.project_file_id}
+                      access={access}
+                    />
+                  ))}
+              </ul>
+              {(foldersFilter || []).length > 0 && (
+                <ReactPaginate
+                  className={styles.paginate}
+                  pageClassName={styles.paginatePage}
+                  activeClassName={styles.paginatePageActive}
+                  pageCount={Math.ceil(
+                    (foldersFilter || [])?.length / MAX_ELEMENTS_PER_PAGE
+                  )}
+                  forcePage={page}
+                  marginPagesDisplayed={0}
+                  pageRangeDisplayed={Math.ceil(
+                    (foldersFilter || [])?.length / MAX_ELEMENTS_PER_PAGE
+                  )}
+                  breakLabel={false}
+                  onClick={({ nextSelectedPage }) => handleChangePage(nextSelectedPage)}
+                  previousLabel={<NavButton onClick={() => handleNavPage(-1)} />}
+                  nextLabel={
+                    <NavButton variant="next" onClick={() => handleNavPage(1)} />
+                  }
+                />
+              )}
             </div>
-            <ul className={clsx(styles.filesList, 'orange-scrollbar')}>
-              {foldersFilter
-                ?.slice(
-                  page * MAX_ELEMENTS_PER_PAGE,
-                  page * MAX_ELEMENTS_PER_PAGE + MAX_ELEMENTS_PER_PAGE
-                )
-                .map((file) => (
-                  <ProjectAttachmentsItem
-                    name={file.name}
-                    size={file.metadata?.size}
-                    createdAt={file.created_at}
-                    url={file.url}
-                    key={file.project_file_id}
-                    handleFileDelete={handleFileDelete}
-                    id={file.project_file_id}
-                    access={access}
-                  />
-                ))}
-            </ul>
-            {(foldersFilter || []).length > 0 && (
-              <ReactPaginate
-                className={styles.paginate}
-                pageClassName={styles.paginatePage}
-                activeClassName={styles.paginatePageActive}
-                pageCount={Math.ceil(
-                  (foldersFilter || [])?.length / MAX_ELEMENTS_PER_PAGE
-                )}
-                forcePage={page}
-                marginPagesDisplayed={0}
-                pageRangeDisplayed={Math.ceil(
-                  (foldersFilter || [])?.length / MAX_ELEMENTS_PER_PAGE
-                )}
-                breakLabel={false}
-                onClick={({ nextSelectedPage }) => handleChangePage(nextSelectedPage)}
-                previousLabel={<NavButton onClick={() => handleNavPage(-1)} />}
-                nextLabel={<NavButton variant="next" onClick={() => handleNavPage(1)} />}
-              />
-            )}
-          </div>
+          ) : (
+            <div
+              className="transactions__header"
+              style={{
+                marginTop: '20px',
+                color: '#fdc087',
+                padding: '70px 0',
+                textAlign: 'center',
+              }}
+            >
+              No files found
+            </div>
+          )}
         </div>
       )}
       <PopupBox active={addFolderPopup.active} onClose={addFolderPopup.close}>

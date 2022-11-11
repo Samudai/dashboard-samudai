@@ -11,7 +11,11 @@ import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import { toast } from 'utils/toast';
+import mixpanel from 'utils/mixpanel/mixpanelInit';
 import './styles/ClaimSubdomain.scss';
+import { getMemberId } from 'utils/utils';
+import { useTypedSelector } from 'hooks/useStore';
+import { selectActiveDao } from 'store/features/common/slice';
 
 interface IProps {
   onClose: () => void;
@@ -20,10 +24,18 @@ const InviteMembersPopUp: React.FC<IProps> = ({ onClose }) => {
   const [list, setList] = useState<any[]>([]);
   const [invite, setInvite] = useState<string>('');
   const [link, setLink] = useState<string>('');
+  const activeDAO = useTypedSelector(selectActiveDao)
 
   const handleCopyToClipboard = () => {
     navigator.clipboard.writeText(link);
     toast('Success', 2000, 'Invite Link Copied', '')();
+    mixpanel.track('dao_invite', {
+      member_id: getMemberId(),
+      timestamp: new Date().toUTCString(),
+      dao_id: activeDAO,
+      invite_link: link,
+
+    })
     onClose?.();
   };
   return (
