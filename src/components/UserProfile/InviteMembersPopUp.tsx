@@ -1,8 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import Select from 'react-select';
 import clsx from 'clsx';
+import { selectActiveDao } from 'store/features/common/slice';
+import { useCreateInviteMutation } from 'store/services/Dao/dao';
 import { useLazyGetProjectAccessQuery } from 'store/services/projects/totalProjects';
 import useInput from 'hooks/useInput';
+import { useTypedSelector } from 'hooks/useStore';
 import AccessManagmentItem from 'components/@pages/settings/AccessManagmentItem';
 import styles from 'components/@pages/settings/styles/SelectRole.module.scss';
 import { selectRoleStyles1 } from 'components/@pages/settings/utils/select-role.styles';
@@ -10,12 +13,10 @@ import Popup from 'components/@popups/components/Popup/Popup';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
-import { toast } from 'utils/toast';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
-import './styles/ClaimSubdomain.scss';
+import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
-import { useTypedSelector } from 'hooks/useStore';
-import { selectActiveDao } from 'store/features/common/slice';
+import './styles/ClaimSubdomain.scss';
 
 interface IProps {
   onClose: () => void;
@@ -24,7 +25,22 @@ const InviteMembersPopUp: React.FC<IProps> = ({ onClose }) => {
   const [list, setList] = useState<any[]>([]);
   const [invite, setInvite] = useState<string>('');
   const [link, setLink] = useState<string>('');
-  const activeDAO = useTypedSelector(selectActiveDao)
+  const [createInvite] = useCreateInviteMutation();
+  const activeDAO = useTypedSelector(selectActiveDao);
+
+  useEffect(() => {
+    createInvite({
+      dao_id: activeDAO!,
+      created_by: getMemberId(),
+    })
+      .unwrap()
+      .then((res) => {
+        setLink(window.location.origin + '/invite/daomember/' + res.data?.dao_invite);
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  }, [activeDAO]);
 
   const handleCopyToClipboard = () => {
     navigator.clipboard.writeText(link);
@@ -34,8 +50,7 @@ const InviteMembersPopUp: React.FC<IProps> = ({ onClose }) => {
       timestamp: new Date().toUTCString(),
       dao_id: activeDAO,
       invite_link: link,
-
-    })
+    });
     onClose?.();
   };
   return (
@@ -47,28 +62,32 @@ const InviteMembersPopUp: React.FC<IProps> = ({ onClose }) => {
             icon="/img/icons/complete.png"
             title={'Invite Members to DAO'}
           />
-          <div
-            style={{
-              width: '90%',
-              marginTop: '20px',
-              textAlign: 'center',
-              background: '#1f2123',
-              height: '40px',
-              lineHeight: 2.4,
-              borderRadius: '15px',
-            }}
-          >
-            <span style={{ color: 'white', padding: '15px' }}>{link}</span>
-          </div>
-          <div style={{ marginTop: '30px', minWidth: '30px' }}>
-            <Button
-              color="green"
-              style={{ width: '100px' }}
-              onClick={handleCopyToClipboard}
-            >
-              <span>Copy</span>
-            </Button>
-          </div>
+          {!!link && (
+            <>
+              <div
+                style={{
+                  width: '98%',
+                  marginTop: '20px',
+                  textAlign: 'center',
+                  background: '#1f2123',
+                  height: '40px',
+                  lineHeight: 2.4,
+                  borderRadius: '15px',
+                }}
+              >
+                <span style={{ color: 'white', padding: '15px' }}>{link}</span>
+              </div>
+              <div style={{ marginTop: '30px', minWidth: '30px' }}>
+                <Button
+                  color="green"
+                  style={{ width: '100px' }}
+                  onClick={handleCopyToClipboard}
+                >
+                  <span>Copy</span>
+                </Button>
+              </div>
+            </>
+          )}
         </Popup>
       }
     </>

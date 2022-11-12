@@ -8,6 +8,7 @@ interface ProjectListProps {
   className?: string;
   sameMember?: boolean;
   contributor?: boolean;
+  borad?: boolean;
 }
 
 const ProjectList: React.FC<ProjectListProps> = ({
@@ -15,6 +16,7 @@ const ProjectList: React.FC<ProjectListProps> = ({
   className,
   sameMember,
   contributor,
+  borad,
 }) => {
   return (
     <div className={clsx(styles.root, className)}>
@@ -26,6 +28,7 @@ const ProjectList: React.FC<ProjectListProps> = ({
               key={project.project_id}
               project={project}
               visibility={project.visibility}
+              board={borad}
             />
           </li>
         ))}

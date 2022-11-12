@@ -62,7 +62,7 @@ export const claimVC = async (
 
       if (addCeramicStream.status === 200) {
         await axios.post(
-          `${process.env.REACT_APP_GATEWAY}api/member/update/vcstatus`,
+          `${process.env.REACT_APP_GATEWAY}api/task/update/vcstatus`,
           {
             member_id: memberId,
             task_id: taskId,
@@ -114,7 +114,7 @@ export const claimVC = async (
       console.log(verifiable.content.verifiableCredentials);
 
       await axios.post(
-        `${process.env.REACT_APP_GATEWAY}api/member/update/vcstatus`,
+        `${process.env.REACT_APP_GATEWAY}api/task/update/vcstatus`,
         {
           member_id: memberId,
           task_id: taskId,

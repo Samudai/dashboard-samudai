@@ -63,6 +63,7 @@ const AllProjects: React.FC<AllProjectsProps> = ({ setShowProjects, showProjects
           projects={data?.data}
           sameMember
           contributor
+          borad={true}
         />
       </Block.Scrollable>
     </Block>

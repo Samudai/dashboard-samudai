@@ -158,43 +158,46 @@ const Projects: React.FC = () => {
   };
   const project = data.find((item) => item.visibility !== 'private');
 
-  if (!project) {
-    return <Loader />;
-  }
+  // if (!project) {
+  //   return <Loader />;
+  // }
 
   return (
     <React.Fragment>
       {/* Projecs */}
-      <div className={styles.projects}>
-        <div className={styles.projectsInfo}>
-          <div className={styles.projectsInfoLeft}>
-            <LastActiveProject project={project} />
+      {!!project?.title && (
+        <div className={styles.projects}>
+          <div className={styles.projectsInfo}>
+            <div className={styles.projectsInfoLeft}>
+              <LastActiveProject project={project || ({} as ProjectResponse)} />
+            </div>
+            <div className={styles.projectsInfoRight}>
+              <AllProjects
+                showProjects={showProjects}
+                setShowProjects={handleShowProjects}
+              />
+            </div>
           </div>
-          <div className={styles.projectsInfoRight}>
-            <AllProjects
-              showProjects={showProjects}
-              setShowProjects={handleShowProjects}
-            />
-          </div>
+          {showProjects && (
+            <div className={styles.projectsContent}>
+              <ul className={styles.projectsList}>
+                {data.map((project) => (
+                  <ProjectCard
+                    component="li"
+                    key={project.project_id}
+                    project={project}
+                    className={styles.projectsListItem}
+                    variant="row"
+                    department
+                    visibility={project.visibility}
+                    board={true}
+                  />
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
-        {showProjects && (
-          <div className={styles.projectsContent}>
-            <ul className={styles.projectsList}>
-              {data.map((project) => (
-                <ProjectCard
-                  component="li"
-                  key={project.project_id}
-                  project={project}
-                  className={styles.projectsListItem}
-                  variant="row"
-                  department
-                  visibility={project.visibility}
-                />
-              ))}
-            </ul>
-          </div>
-        )}
-      </div>
+      )}
       {/* Calendar / Board */}
       <div
         className={clsx(styles.view, defaultViews.Calendar === view && styles.calendar)}
