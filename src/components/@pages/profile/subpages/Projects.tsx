@@ -190,6 +190,7 @@ const Projects: React.FC = () => {
                     variant="row"
                     department
                     visibility={project.visibility}
+                    board={true}
                   />
                 ))}
               </ul>
