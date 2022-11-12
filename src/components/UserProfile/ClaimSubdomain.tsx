@@ -46,16 +46,16 @@ const ClaimSubdomain: React.FC<IProps> = ({ onClose, setNewDomain, count }) => {
       if (res === true) {
         const update = await updateSubDomain({
           memberId: getMemberId(),
-          subdomain: `${userName}.samudai.xyz`,
+          subdomain: `${link}.samudai.eth`,
         }).unwrap();
         setLoad(false);
         mixpanel.track('subdomain_claimed', {
           member_id: getMemberId(),
           timestamp: new Date().toUTCString(),
-          subdomain: `${userName}.samudai.xyz`,
+          subdomain: `${link}.samudai.eth`,
         });
         toast('Success', 50000, 'Successfully Claimed', '')();
-        setNewDomain(`${userName}.samudai.xyz`);
+        setNewDomain(`${link}.samudai.eth`);
         setShow(false);
         setConfetti(true);
         setTimeout(() => {
