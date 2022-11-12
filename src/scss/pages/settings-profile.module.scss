@@ -6,11 +6,15 @@
   flex-direction: column;
 }
 .avatar {
-  [data-role="title"] { display: none; }
-  [data-role="row"] { margin-top: 0; }
+  [data-role='title'] {
+    display: none;
+  }
+  [data-role='row'] {
+    margin-top: 0;
+  }
 }
 .inputWrapper {
-  margin-top: 60px;
+  margin-top: 22px;
   display: flex;
   align-items: center;
 }
@@ -22,7 +26,7 @@
 .input {
   margin-left: 24px;
 
-  [data-role="error"] {
+  [data-role='error'] {
     margin-top: 0;
     position: absolute;
     left: 0;
@@ -35,7 +39,7 @@
   color: $clr-white;
 }
 .inputTitleLinks {
-  margin-top: 60px;
+  margin-top: 30px;
 }
 .portfolioLinks {
   margin-top: 24px;
