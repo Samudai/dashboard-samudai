@@ -8,7 +8,7 @@ import Loader from 'components/Loader/Loader';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import styles from 'styles/pages/pipeline-form.module.scss';
-
+import mixpanel from 'utils/mixpanel/mixpanelInit';
 const MemberDao = () => {
   const loadUrl = useTypedSelector(selectUrl);
   const navigate = useNavigate();
@@ -24,6 +24,11 @@ const MemberDao = () => {
           member_id: getMemberId(),
         }).unwrap();
         if (res?.data?.dao_id) {
+          mixpanel.track("member_dao_invite_joined", {
+            dao_id: res?.data?.dao_id,
+            member_id: getMemberId(),
+            invite_code: path[path.length - 1] || path[path.length - 2],
+          })
           dispatch(
             changeUrl({
               url: `/${res?.data?.dao_id}/dashboard/1`,
