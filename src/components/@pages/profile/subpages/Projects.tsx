@@ -177,7 +177,7 @@ const Projects: React.FC = () => {
       changeProjectid({ projectid: projectData1?.data?.projects?.[0]?.project_id! })
     );
     console.log('Dao Changed to', activeDAO);
-  }, [activeDAO, userData]);
+  }, [activeDAO, userData, projectData1]);
 
   const handleClickType = (view: viewType) => {
     setView(view);
@@ -286,7 +286,7 @@ const Projects: React.FC = () => {
           close={newTask.close}
           columns={task}
           personal={true}
-          projectId={project1?.project_id! as string}
+          projectId={projectData1?.data?.projects?.[0]?.project_id! as string}
           repos={project1?.github_repos || []}
         />
       </PopupBox>
