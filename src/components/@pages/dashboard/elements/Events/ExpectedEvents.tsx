@@ -117,6 +117,7 @@ const ExpectedEvents: React.FC = () => {
             dData={data}
             gData={gData}
             contributor={false}
+            fetchDData={fetchGData}
           />
         </PopupBox>
       </Block.Scrollable>
