@@ -12,7 +12,6 @@ import {
 import { selectUserData } from 'store/features/user/slice';
 import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import Logout from 'ui/SVG/Logout';
 import Notification from 'ui/SVG/Notification';
 import Settings from 'ui/SVG/Settings';
 import { getMemberId } from 'utils/utils';
@@ -28,7 +27,10 @@ const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
   const [fetchUserProfile] = useGetMemberByIdMutation();
   const [userName, setUserName] = useState<string>('');
   const dispatch = useTypedDispatch();
-  const navigate = useNavigate();
+  const user = useTypedSelector(selectUserData);
+  const { daoid } = useParams();
+  const activeDao = useTypedSelector(selectActiveDao);
+  const profilePicture = useTypedSelector(selectProfilePicture);
 
   useEffect(() => {
     const localData = localStorage.getItem('signUp');
@@ -63,10 +65,6 @@ const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
         console.error(err);
       });
   }, []);
-  const user = useTypedSelector(selectUserData);
-  const { daoid } = useParams();
-  const activeDao = useTypedSelector(selectActiveDao);
-  const profilePicture = useTypedSelector(selectProfilePicture);
 
   return (
     <header className={clsx(styles.root, className)}>

@@ -9,7 +9,10 @@ import {
   selectActiveDaoName,
 } from 'store/features/common/slice';
 import { selectDaoViewActive, togglePrivateView } from 'store/features/dao/slice';
-import { useLazyGetDaoByDaoIdQuery } from 'store/services/Dao/dao';
+import {
+  useCreateInviteMutation,
+  useLazyGetDaoByDaoIdQuery,
+} from 'store/services/Dao/dao';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import AddWidget from 'components/@popups/AddWidget/AddWidget';
@@ -23,6 +26,7 @@ import PeopleIcon from 'ui/SVG/PeopleIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import WalletIcon from 'ui/SVG/WalletIcon';
 import Switch from 'ui/Switch/Switch';
+import { getMemberId } from 'utils/utils';
 import './DaoHead.scss';
 
 const DaoHead: React.FC = () => {
@@ -54,6 +58,24 @@ const DaoHead: React.FC = () => {
 
   const access =
     useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
+
+  const [createInvite] = useCreateInviteMutation();
+  const [inviteCode, setInviteCode] = useState<string>('');
+
+  useEffect(() => {
+    access &&
+      createInvite({
+        dao_id: daoid!,
+        created_by: getMemberId(),
+      })
+        .unwrap()
+        .then((res) => {
+          setInviteCode(res.data?.dao_invite || '');
+        })
+        .catch((err) => {
+          console.error(err);
+        });
+  }, [daoid]);
 
   return (
     <RouteHeader className="page-dao__header" title={`${daoName} Activity Dashboard`}>
@@ -100,7 +122,7 @@ const DaoHead: React.FC = () => {
         <CollaborateRequest />
       </PopupBox>
       <PopupBox active={share.active} onClose={share.toggle}>
-        <SharePopUp onClose={share.close} />
+        <SharePopUp onClose={share.close} code={inviteCode} />
       </PopupBox>
     </RouteHeader>
   );

@@ -109,7 +109,11 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
     getDetails(task?.task_id!)
       .unwrap()
       .then((res) => {
-        if (res?.data?.vc_claim?.includes(getMemberId())) setShowClaim(false);
+        if (!res?.data?.vc_claim?.includes(getMemberId())) {
+          if (res?.data?.assignee_member?.includes(getMemberId())) {
+            setShowClaim(true);
+          }
+        }
         setTask({
           ...task,
           assignees: res?.data?.assignees || [],

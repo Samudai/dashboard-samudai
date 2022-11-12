@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import Select from 'react-select';
 import clsx from 'clsx';
+import { selectActiveDao } from 'store/features/common/slice';
 import { useLazyGetProjectAccessQuery } from 'store/services/projects/totalProjects';
 import useInput from 'hooks/useInput';
+import { useTypedSelector } from 'hooks/useStore';
 import AccessManagmentItem from 'components/@pages/settings/AccessManagmentItem';
 import styles from 'components/@pages/settings/styles/SelectRole.module.scss';
 import { selectRoleStyles1 } from 'components/@pages/settings/utils/select-role.styles';
@@ -10,21 +12,22 @@ import Popup from 'components/@popups/components/Popup/Popup';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
-import { toast } from 'utils/toast';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
-import './styles/ClaimSubdomain.scss';
+import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
-import { useTypedSelector } from 'hooks/useStore';
-import { selectActiveDao } from 'store/features/common/slice';
+import './styles/ClaimSubdomain.scss';
 
 interface IProps {
   onClose: () => void;
+  code: string;
 }
-const InviteMembersPopUp: React.FC<IProps> = ({ onClose }) => {
+const InviteMembersPopUp: React.FC<IProps> = ({ onClose, code }) => {
   const [list, setList] = useState<any[]>([]);
   const [invite, setInvite] = useState<string>('');
-  const [link, setLink] = useState<string>('');
-  const activeDAO = useTypedSelector(selectActiveDao)
+  const [link, setLink] = useState<string>(
+    window.location.origin + '/invite/daomember/' + code
+  );
+  const activeDAO = useTypedSelector(selectActiveDao);
 
   const handleCopyToClipboard = () => {
     navigator.clipboard.writeText(link);
@@ -34,8 +37,7 @@ const InviteMembersPopUp: React.FC<IProps> = ({ onClose }) => {
       timestamp: new Date().toUTCString(),
       dao_id: activeDAO,
       invite_link: link,
-
-    })
+    });
     onClose?.();
   };
   return (
@@ -49,7 +51,7 @@ const InviteMembersPopUp: React.FC<IProps> = ({ onClose }) => {
           />
           <div
             style={{
-              width: '90%',
+              width: '98%',
               marginTop: '20px',
               textAlign: 'center',
               background: '#1f2123',

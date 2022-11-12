@@ -158,9 +158,9 @@ const Projects: React.FC = () => {
   };
   const project = data.find((item) => item.visibility !== 'private');
 
-  if (!project) {
-    return <Loader />;
-  }
+  // if (!project) {
+  //   return <Loader />;
+  // }
 
   return (
     <React.Fragment>
@@ -168,7 +168,7 @@ const Projects: React.FC = () => {
       <div className={styles.projects}>
         <div className={styles.projectsInfo}>
           <div className={styles.projectsInfoLeft}>
-            <LastActiveProject project={project} />
+            <LastActiveProject project={project || ({} as ProjectResponse)} />
           </div>
           <div className={styles.projectsInfoRight}>
             <AllProjects

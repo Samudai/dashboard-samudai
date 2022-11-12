@@ -1,5 +1,6 @@
 import { DAOEnums } from '@samudai_xyz/gateway-consumer-types';
 import { AccessEnums, TeamMember } from '@samudai_xyz/gateway-consumer-types/';
+import { string } from 'yup';
 
 export interface getDaoResponse {
   message: string;
@@ -40,4 +41,11 @@ export interface daoData {
   created_at: string;
   updated_at?: string;
   snapshot: string;
+}
+
+export interface inviteDaoResponse {
+  message: string;
+  data?: {
+    dao_invite: string;
+  };
 }
