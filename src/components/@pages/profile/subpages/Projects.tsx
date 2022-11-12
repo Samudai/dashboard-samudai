@@ -156,7 +156,6 @@ const Projects: React.FC = () => {
   const handleDropDownChange = (value: dropdownItem) => {
     setActiveDropDown(value);
   };
-  const project = data.find((item) => item.visibility !== 'private');
 
   // if (!project) {
   //   return <Loader />;
@@ -165,11 +164,11 @@ const Projects: React.FC = () => {
   return (
     <React.Fragment>
       {/* Projecs */}
-      {!!project?.title && (
+      {data?.length > 0 && (
         <div className={styles.projects}>
           <div className={styles.projectsInfo}>
             <div className={styles.projectsInfoLeft}>
-              <LastActiveProject project={project || ({} as ProjectResponse)} />
+              <LastActiveProject project={data[0] || ({} as ProjectResponse)} />
             </div>
             <div className={styles.projectsInfoRight}>
               <AllProjects

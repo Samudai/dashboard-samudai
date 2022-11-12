@@ -4,10 +4,12 @@ import clsx from 'clsx';
 import { selectActiveDao, selectRoles } from 'store/features/common/slice';
 import { addProjects } from 'store/features/projects/projectSlice';
 import { selectProjects } from 'store/features/projects/slice';
+import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
 import { useGetProjectByMemberIdMutation } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
+import { getMemberId } from 'utils/utils';
 import ProjectsItem from './ProjectsItem';
 import ProjectsSkeleton from './ProjectsSkeleton';
 import '../../styles/Projects.scss';
@@ -33,15 +35,33 @@ const Projects: React.FC = () => {
   const member_id = !!parsedData && parsedData.member_id;
   const [getProjects, { data, isSuccess, isLoading }] = useGetProjectByMemberIdMutation();
   const items = data?.data?.filter((p) => p.completed === isCompleted);
+  const [getDao] = useLazyGetDaoQuery();
+  const { memberid } = useParams();
+  const [userData, setUserData] = useState<any[]>([]);
+
+  useEffect(() => {
+    const obj: any = [];
+    getDao(getMemberId())
+      .unwrap()
+      .then((res) => {
+        console.log('res', { res });
+        res?.data?.forEach((val) => {
+          obj.push({
+            roles: val.roles.map((role: any) => role.role_id),
+            dao_id: val.dao_id,
+          });
+        });
+        setUserData(obj);
+        console.log({ obj });
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  }, [getDao, memberid]);
 
   const payload = {
     member_id: member_id,
-    daos: [
-      {
-        dao_id: daoid!,
-        roles,
-      },
-    ],
+    daos: userData,
   };
   const fetchProjects = async () => {
     getProjects(payload)
