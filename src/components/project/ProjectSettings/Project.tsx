@@ -183,7 +183,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
           onChange={setTitle}
         />
       </AccessManagmentItem>
-      <AccessManagmentItem className={styles.centerItem} title="Scope">
+      <AccessManagmentItem className={styles.centerItem} title="Description">
         <Input
           placeholder="Type text..."
           className={styles.textarea}
@@ -209,7 +209,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
           </ul>
         </AccessManagmentItem>
       ) : (
-        <div style={{ margin: '15px 0' }}>
+        <div style={{ margin: '30px 0' }}>
           <AccessManagmentItem className={styles.centerItem} title="Select Git Repos">
             <Select
               // classNamePrefix="basic-multi-select"
@@ -286,7 +286,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
                   className={styles.usersTaskCount}
                   style={{ color: '#fdc087', font: '400 14px/1.25 "Lato", sans-serif' }}
                 >
-                  No members assigned yet
+                  No members assigned to tasks yet
                 </p>
               </div>
             </li>

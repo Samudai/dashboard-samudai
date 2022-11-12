@@ -37,7 +37,7 @@ const Sidebar: React.FC<SidebarProps> = ({ mini, className, onFocus }) => {
   const dispatch = useTypedDispatch();
   const memberId = getMemberId();
   const navigate = useNavigate();
-  const { daoid } = useParams();
+  const { daoid, memberid } = useParams();
   const [connections, setConnections] = useState<any[]>([]);
   const [searchValue, setSearchValue] = useState('');
   const { sidebarActive } = useTypedSelector(selectApp);
@@ -67,7 +67,7 @@ const Sidebar: React.FC<SidebarProps> = ({ mini, className, onFocus }) => {
       );
     };
     fn();
-  }, []);
+  }, [memberid]);
 
   const fun = async () => {
     try {

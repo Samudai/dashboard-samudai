@@ -4,6 +4,7 @@ import { useTypedSelector } from '../../hooks/useStore';
 import { selectMemberConnections } from '../../store/features/common/slice';
 import {
   useCreateConnectionMutation,
+  useLazyGetConnectionStatusQuery,
   useLazyGetConnectionsByReceiverIdQuery,
   useLazyGetConnectionsBySenderIdQuery,
 } from 'store/services/userProfile/userProfile';
@@ -35,14 +36,16 @@ const UserControls: React.FC<UserInfoProps> = memo(
     const memberId = getMemberId();
     const subDomain = usePopup();
     const [createConnection] = useCreateConnectionMutation();
+    const [connectionStatus] = useLazyGetConnectionStatusQuery();
     const [connect, setConnect] = useState<boolean>(false);
     const [newDomain, setNewDomain] = useState<string>('');
     const showConnect = memberIdOnProfile !== memberId;
     const showClaim = memberIdOnProfile === memberId;
     const connections = useTypedSelector(selectMemberConnections);
-    const connectionStatus = connections!.connections?.find(
-      (connection: any) => connection.member_id === memberIdOnProfile
-    );
+    const [status, setStatus] = useState<string>('');
+    // const connectionStatus = connections!.connections?.find(
+    //   (connection: any) => connection.member_id === memberIdOnProfile
+    // );
     const invite = usePopup();
 
     const handleConnect = async () => {
@@ -66,6 +69,24 @@ const UserControls: React.FC<UserInfoProps> = memo(
       }
     };
 
+    useEffect(() => {
+      const fun = async () => {
+        if (memberid !== getMemberId()) {
+          const res = await connectionStatus(`${getMemberId()}/${memberid}`).unwrap();
+          if (res?.data === null) {
+            setStatus('Connect');
+          } else {
+            setStatus(res?.data?.status!);
+          }
+        }
+      };
+      try {
+        fun();
+      } catch (err) {
+        console.error(err);
+      }
+    }, [memberId]);
+
     return (
       <div className={styles.root}>
         {showClaim && (
@@ -82,20 +103,21 @@ const UserControls: React.FC<UserInfoProps> = memo(
           <button
             className={`${styles.btn} ${styles.btnCall}`}
             onClick={
-              connectionStatus?.status === 'pending' ||
-              connectionStatus?.status === 'accepted'
-                ? () => {}
-                : handleConnect
+              status === 'pending' || status === 'accepted' ? () => {} : handleConnect
             }
+            style={{
+              cursor:
+                status === 'pending' || status === 'accepted' ? 'default' : 'pointer',
+            }}
           >
             <PersonAddIcon />
             <span>
               {
-                connectionStatus?.status === 'pending'
+                status === 'pending'
                   ? 'Pending'
-                  : connectionStatus?.status === 'accepted'
+                  : status === 'accepted'
                   ? 'Connected'
-                  : connectionStatus?.status === 'declined'
+                  : status === 'declined'
                   ? 'Connect'
                   : 'Connect' //conenction status === 'revoked'
               }

@@ -13,17 +13,28 @@ interface UserInfoProps {
   data?: IMember;
   rating?: number;
   removeRating?: boolean;
+  initial?: string;
 }
 
-const UserInfo: React.FC<UserInfoProps> = ({ data, rating, className, removeRating }) => {
+const UserInfo: React.FC<UserInfoProps> = ({
+  data,
+  rating,
+  className,
+  removeRating,
+  initial,
+}) => {
   return (
     <div className={clsx(styles.root, className)}>
       <div className={styles.img} data-role="ui-img">
-        <img
-          src={data?.profile_picture || '/img/icons/user-4.png'}
-          alt="avatar"
-          className="img-cover"
-        />
+        {!!data?.profile_picture && (
+          <img src={data?.profile_picture} alt="avatar" className="img-cover" />
+        )}
+        {!data?.profile_picture && !!initial && (
+          <div className={styles.buttonIcon}>{initial}</div>
+        )}
+        {!data?.profile_picture && !initial && (
+          <img src="/img/icons/user-4.png" alt="avatar" className="img-cover" />
+        )}
       </div>
       ¯
       <div className={styles.content}>

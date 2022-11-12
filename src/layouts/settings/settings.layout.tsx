@@ -45,7 +45,7 @@ const SettingsLayout: React.FC<SettingsLayoutProps> = ({
   );
   return !currentRoute ? null : (
     <div className={clsx(styles.root, className)}>
-      <Header title="DAO" />
+      <Header title="Settings" />
       <div className={clsx('container', styles.container)}>
         <TabNavigation className={styles.pages}>
           {router.map((route) => (

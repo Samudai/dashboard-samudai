@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import Confetti from 'react-confetti';
 import { Subdomain } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
-import { selectProvider, selectUserName } from 'store/features/common/slice';
+import { selectProvider } from 'store/features/common/slice';
 import { useUpdateSubDomainMutation } from 'store/services/userProfile/userProfile';
 import useInput from 'hooks/useInput';
 import { useTypedSelector } from 'hooks/useStore';
@@ -30,7 +30,6 @@ const ClaimSubdomain: React.FC<IProps> = ({ onClose, setNewDomain, count }) => {
   const [sure, setSure] = useState<boolean>(false);
   const [show, setShow] = useState<boolean>(true);
   const [updateSubDomain] = useUpdateSubDomainMutation();
-  const userName = useTypedSelector(selectUserName);
   const provider = useTypedSelector(selectProvider);
   require('dotenv').config();
   const handleClaim = async () => {
@@ -38,7 +37,7 @@ const ClaimSubdomain: React.FC<IProps> = ({ onClose, setNewDomain, count }) => {
       setLoad(true);
       const sdk = new Subdomain(process.env.REACT_APP_ENV!);
       const res = await sdk.claimSubdomain(
-        userName,
+        link,
         provider!,
         getMemberId(),
         localStorage.getItem('jwt')!
@@ -140,7 +139,7 @@ const ClaimSubdomain: React.FC<IProps> = ({ onClose, setNewDomain, count }) => {
                 color={count < 5 ? 'gray' : 'orange'}
                 style={{
                   width: '100px',
-                  cursor: count > 5 ? 'pointer' : 'not-allowed',
+                  cursor: count > 4 ? 'pointer' : 'not-allowed',
                 }}
                 onClick={() => {
                   !!link && setSure(true);
