@@ -643,7 +643,7 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask, onUpdate })
                                   item.task_id || item.mongo_object || ''
                                 )
                               }
-                              editPopup={editPopup.open}
+                              editPopup={() => editPopup.open()}
                               investment={
                                 project.project_type ===
                                 ProjectEnums.ProjectType.INVESTMENT
