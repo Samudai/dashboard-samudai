@@ -45,6 +45,10 @@ export const userProfileApi = createApi({
       query: (id) => `/api/member/connection/sender/${id}`,
       providesTags: ['Connections'],
     }),
+    getConnectionStatus: builder.query<{ data: null | { status: string } }, string>({
+      query: (id) => `/api/member/connection/status/${id}`,
+      providesTags: ['Connections'],
+    }),
 
     updateConnection: builder.mutation<any, updateConnectionReq>({
       query: (body) => ({
@@ -136,6 +140,7 @@ export const {
   useLazyGetConnectionsByMemberIdQuery,
   useLazyGetConnectionsByReceiverIdQuery,
   useLazyGetConnectionsBySenderIdQuery,
+  useLazyGetConnectionStatusQuery,
   useGetMemberByIdMutation,
   useAddProjectsByMemberMutation,
   useGetProjectByMemberIdMutation,

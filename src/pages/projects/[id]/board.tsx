@@ -212,7 +212,7 @@ const ProjectsBoard = () => {
                 <span className={styles.urlsCurrent}>{project?.title}</span>
                 <span className={styles.urlsCurrent}>Tasks</span>
               </div>
-              {project?.project_type === ProjectEnums.ProjectType.INVESTMENT && (
+              {project?.project_type === ProjectEnums.ProjectType.INVESTMENT && access && (
                 <>
                   <div className="page-pb__controls">
                     <Button

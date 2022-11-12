@@ -55,7 +55,7 @@ const BoardCard: React.FC<BoardCardProps> = ({
         >
           <div className={styles.head}>
             <h5 className={styles.headName}>{cutText(title, 20)}</h5>
-            <button
+            {/* <button
               className={styles.headSettings}
               onClick={(e) => {
                 e.stopPropagation();
@@ -63,7 +63,7 @@ const BoardCard: React.FC<BoardCardProps> = ({
               }}
             >
               <PenIcon />
-            </button>
+            </button> */}
           </div>
           <div className={styles.members}>
             {/* <Members users={contributors?.map((c) => c?.profile_picture)} /> */}

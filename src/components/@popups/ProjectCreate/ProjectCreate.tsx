@@ -345,6 +345,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
             value={department}
             options={departmentList}
             onChange={(item) => setDepartment(item)}
+            isClearable
           />
         </li>
         <li className={styles.colRight}>
@@ -369,6 +370,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
             value={token}
             options={tokenDropDown}
             onChange={(item) => setToken(item)}
+            isClearable
           />
         </li>
       </ul>

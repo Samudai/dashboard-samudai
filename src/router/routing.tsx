@@ -110,7 +110,7 @@ const Routing = () => {
       <Route path="/check" element={<CheckFile />} />
       <Route path="/invite/project/:inviteid" element={<Invite />} />
       <Route path="/invite/member/:inviteid" element={<InviteMember />} />
-      <Route path="/invite/daomember/:inviteid" element={<MemberDao />} />
+      <Route path="/i/dm/:inviteid" element={<MemberDao />} />
       <Route element={<ProtectedRoutes />}>
         {filteredRoutes.map((route) => (
           <Route

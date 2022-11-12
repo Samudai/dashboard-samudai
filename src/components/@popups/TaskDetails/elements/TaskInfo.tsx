@@ -10,7 +10,7 @@ import styles from '../styles/TaskInfo.module.scss';
 
 interface TaskInfoProps {
   status: string;
-  deadline: string;
+  deadline: string | null;
   edit?: boolean;
   setDeadlineDate?: any;
   // category: string;
@@ -22,7 +22,7 @@ const TaskInfo: React.FC<TaskInfoProps> = ({
   edit,
   setDeadlineDate,
 }) => {
-  const [date, setDate] = useState<Dayjs | null>(null);
+  const [date, setDate] = useState<Dayjs | null>(!!deadline ? dayjs(deadline) : null);
   return (
     <ul className={styles.info}>
       <li className={styles.infoRow}>
@@ -47,7 +47,7 @@ const TaskInfo: React.FC<TaskInfoProps> = ({
               dayjs(deadline).format('MMM DD, YYYY')
             ) : (
               <DatePicker
-                value={dayjs(deadline)}
+                value={date}
                 onChange={(val) => {
                   setDate(val);
                   setDeadlineDate?.(val);

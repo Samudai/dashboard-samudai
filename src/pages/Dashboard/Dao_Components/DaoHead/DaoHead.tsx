@@ -70,10 +70,12 @@ const DaoHead: React.FC = () => {
           <CollaborateIcon />
           <span>Request to Collaborate</span>
         </button> */}
-        <button className="page-dao-header-collaborate" onClick={share.open}>
-          {/* <PeopleIcon /> */}
-          <span> Invite Members</span>
-        </button>
+        {access && (
+          <button className="page-dao-header-collaborate" onClick={share.open}>
+            {/* <PeopleIcon /> */}
+            <span> Invite Members</span>
+          </button>
+        )}
         {/* <NavLink to={'/' + daoid + routes.payments} className="page-dao__header-payments">
           <WalletIcon />
         </NavLink> */}

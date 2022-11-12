@@ -70,6 +70,25 @@ const DiscoveryCard: React.FC<DiscoveryCardProps> = ({ type, data, favDaoId: fav
     }
   };
 
+  const getInitial = (name: string) => {
+    // .replaceAll(/\.|\w|\-|\_/g, ',')
+    const output = name
+      .split('.')
+      .join(',')
+      .split(' ')
+      .join(',')
+      .split('-')
+      .join(',')
+      .split('_')
+      .join(',');
+
+    const initials = output
+      .split(',')
+      .map((val) => val[0])
+      .join('');
+    return initials.slice(0, 2).toUpperCase();
+  };
+
   return (
     <div
       className={clsx(styles.root, styles[type])}
@@ -98,6 +117,7 @@ const DiscoveryCard: React.FC<DiscoveryCardProps> = ({ type, data, favDaoId: fav
                 profile_picture: data.profile_picture,
                 name: data.name,
               }}
+              initial={getInitial(data.name)}
               removeRating
               className={styles.user}
             />
@@ -131,7 +151,7 @@ const DiscoveryCard: React.FC<DiscoveryCardProps> = ({ type, data, favDaoId: fav
                 <p className={styles.infoTitle}>Open Bounties</p>
                 <div className={styles.infoRow}>
                   <RoundedDollarIcon className={styles.infoIcon} data-clr-orange />
-                  <p className={styles.infoValue}>{data?.bounties_open || 0}</p>
+                  <p className={styles.infoValue}>{data?.bounties_open || '...'}</p>
                 </div>
               </li>
             )}
