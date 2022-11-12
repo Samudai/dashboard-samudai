@@ -55,7 +55,6 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
   const [getAccess, { isSuccess: accessSuccess }] = useLazyGetAccessQuery();
   const [createAccess] = useCreateAccessMutation();
   const [updateAccess] = useUpdateAccessMutation();
-  const { daoid } = useParams();
   const activeDao = useTypedSelector(selectActiveDao);
   const [roles, setRoles] = useState<roles[]>([]);
   const [load, setLoad] = useState(false);
@@ -89,9 +88,9 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
 
   useEffect(() => {
     const fun = async () => {
-      const roles = await getRoles(daoid!);
+      const roles = await getRoles(activeDao!);
       setRoles(roles?.data?.data?.roles || []);
-      const access = await getAccess(daoid!);
+      const access = await getAccess(activeDao!);
       setLoad(true);
       setFormData((prev) => ({
         ...prev,
@@ -136,14 +135,14 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
       }));
     };
     fun();
-  }, [daoid, activeDao]);
+  }, [activeDao]);
 
   console.log(formData);
 
   const handleSaveDao = () => {
     updateAccess({
       access: {
-        dao_id: daoid!,
+        dao_id: activeDao!,
         roles: formData.dao.roles,
         members: formData.dao.members.map((member) => member.member_id),
         access: AccessEnums.AccessType.MANAGE_DAO,
@@ -153,19 +152,19 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
       .then((res) => {
         toast('Success', 5000, 'Updated Access', 'Successfully updated Dao Access');
         sendNotification({
-          to: [daoid!],
+          to: [activeDao!],
           for: NotificationsEnums.NotificationFor.ADMIN,
           from: getMemberId(),
           origin: '/access/updateDao',
           by: NotificationsEnums.NotificationCreatedby.MEMBER,
           metadata: {
-            id: daoid!,
+            id: activeDao!,
             // id: paymentMock.payment_id,
           },
           type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
         });
         updateActivity({
-          dao_id: daoid!,
+          dao_id: activeDao!,
           member_id: getMemberId(),
           project_id: '',
           task_id: '',
@@ -211,7 +210,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
   const handleSaveProject = () => {
     updateAccess({
       access: {
-        dao_id: daoid!,
+        dao_id: activeDao!,
         roles: formData.project.roles,
         members: formData.project.members.map((member) => member.member_id),
         access: AccessEnums.AccessType.MANAGE_PROJECT,
@@ -221,19 +220,19 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
       .then((res) => {
         toast('Success', 5000, 'Updated Access', 'Successfully updated Project Access');
         sendNotification({
-          to: [daoid!],
+          to: [activeDao!],
           for: NotificationsEnums.NotificationFor.ADMIN,
           from: getMemberId(),
           origin: '/access/updateProject',
           by: NotificationsEnums.NotificationCreatedby.MEMBER,
           metadata: {
-            id: daoid!,
+            id: activeDao!,
             // id: paymentMock.payment_id,
           },
           type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
         });
         updateActivity({
-          dao_id: daoid!,
+          dao_id: activeDao!,
           member_id: getMemberId(),
           project_id: '',
           task_id: '',
@@ -279,7 +278,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
   const handleSaveTask = () => {
     updateAccess({
       access: {
-        dao_id: daoid!,
+        dao_id: activeDao!,
         roles: formData.task.roles,
         members: formData.task.members.map((res) => res.member_id),
         access: AccessEnums.AccessType.CREATE_TASK,
@@ -289,19 +288,19 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
       .then((res) => {
         toast('Success', 5000, 'Updated Access', 'Successfully updated Task Access');
         sendNotification({
-          to: [daoid!],
+          to: [activeDao!],
           for: NotificationsEnums.NotificationFor.ADMIN,
           from: getMemberId(),
           origin: '/access/updateTask',
           by: NotificationsEnums.NotificationCreatedby.MEMBER,
           metadata: {
-            id: daoid!,
+            id: activeDao!,
             // id: paymentMock.payment_id,
           },
           type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
         });
         updateActivity({
-          dao_id: daoid!,
+          dao_id: activeDao!,
           member_id: getMemberId(),
           project_id: '',
           task_id: '',
@@ -347,7 +346,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
   const handleSaveView = () => {
     updateAccess({
       access: {
-        dao_id: daoid!,
+        dao_id: activeDao!,
         roles: formData.view.roles,
         members: formData.view.members.map((member) => member.member_id),
         access: AccessEnums.AccessType.VIEW,
@@ -357,13 +356,13 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
       .then((res) => {
         toast('Success', 5000, 'Updated Access', 'Successfully updated View Access');
         sendNotification({
-          to: [daoid!],
+          to: [activeDao!],
           for: NotificationsEnums.NotificationFor.ADMIN,
           from: getMemberId(),
           origin: '/access/updateView',
           by: NotificationsEnums.NotificationCreatedby.MEMBER,
           metadata: {
-            id: daoid!,
+            id: activeDao!,
             extra: {
               header: 'View Access Updated',
               body: `${
@@ -375,7 +374,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
           type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
         });
         updateActivity({
-          dao_id: daoid!,
+          dao_id: activeDao!,
           member_id: getMemberId(),
           project_id: '',
           task_id: '',

@@ -35,7 +35,7 @@ const InviteMembersPopUp: React.FC<IProps> = ({ onClose }) => {
     })
       .unwrap()
       .then((res) => {
-        setLink(window.location.origin + '/invite/daomember/' + res.data?.dao_invite);
+        setLink(window.location.origin + '/i/dm/' + res.data?.dao_invite);
       })
       .catch((err) => {
         console.error(err);

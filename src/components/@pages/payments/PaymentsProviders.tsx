@@ -30,6 +30,7 @@ import Button from 'ui/@buttons/Button/Button';
 import NavButton from 'ui/@buttons/NavButton/NavButton';
 import CopyIcon from 'ui/SVG/CopyIcon';
 import LinkIcon from 'ui/SVG/LinkIcon';
+import PlusIcon from 'ui/SVG/PlusIcon';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import Switch from 'ui/Switch/Switch';
 import Hint from 'ui/hint/hint';
@@ -123,6 +124,7 @@ const PaymentsProviders: React.FC = () => {
         <div className="payments-desk__header">
           <h3 className="payments-desk__header-title">Added Providers</h3>
           <Button className="payments-desk__header-btn" onClick={addProvider.open}>
+            <PlusIcon />
             <span>Add Provider</span>
           </Button>
         </div>

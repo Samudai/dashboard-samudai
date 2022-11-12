@@ -78,7 +78,7 @@ const TaskDetailsEdit: React.FC<TaskDetailsProps> = ({
   const { daoid } = useParams();
   const [title, setTitle] = useInput<HTMLInputElement>(task?.title || '');
   const [profile, setProfile] = useState<IMember | null>(null);
-  const [deadlineDate, setDeadlineDate] = useState(task?.deadline || null);
+  const [deadlineDate, setDeadlineDate] = useState(task?.deadline);
   const [getPrs] = useGetPRsMutation();
   const [showComments, setShowComments] = useState(false);
   const [selectedPr, setSelectedPr] = useState<any>({});
@@ -141,7 +141,7 @@ const TaskDetailsEdit: React.FC<TaskDetailsProps> = ({
   };
 
   if (!project || !task) {
-    return null;
+    onClose();
   }
 
   const handleClickShowProfile = (user: IMember) => {
@@ -172,7 +172,7 @@ const TaskDetailsEdit: React.FC<TaskDetailsProps> = ({
           // category={task?.}
           edit
           setDeadlineDate={setDeadlineDate}
-          deadline={task?.deadline || ''}
+          deadline={task?.deadline || null}
           status={statusName?.name || ''}
         />
         {!!prs && prs?.length > 0 && (
@@ -259,7 +259,7 @@ const TaskDetailsEdit: React.FC<TaskDetailsProps> = ({
         onClose={handleCloseContributor}
         className={styles.addContributor}
       >
-        <AddContributor onShowProfile={handleClickShowProfile} user={task.assignees} />
+        <AddContributor onShowProfile={handleClickShowProfile} user={task?.assignees} />
       </TaskContainer>
       <TaskContainer
         active={profilePopup.active}
@@ -271,7 +271,7 @@ const TaskDetailsEdit: React.FC<TaskDetailsProps> = ({
       <PopupBox active={deletePopUp.active} onClose={deletePopUp.close}>
         <DeletePopUp
           onClose={deletePopUp.close}
-          id={task?.task_id}
+          id={task?.task_id!}
           pid={project?.project_id}
         />
       </PopupBox>

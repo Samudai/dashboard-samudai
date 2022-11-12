@@ -16,6 +16,7 @@ import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import FileInput from 'ui/@form/FileInput/FileInput';
 import Input from 'ui/@form/Input/Input';
 import Radio from 'ui/@form/Radio/Radio';
+import TextArea from 'ui/@form/TextArea/TextArea';
 import TextInput from 'ui/@form/TextInput/TextInput';
 import { File } from 'ui/Attachment';
 import AttachmentIcon from 'ui/SVG/AttachmentIcon';
@@ -49,7 +50,7 @@ const ViewFormItem: React.FC<CreateFormItemProps> = ({ data, isFirst, id, formTy
       </div>
 
       {answerType === FormEnums.QuestionType.TEXT && (
-        <Input className={styles.inputText} value={data.answer[0]} />
+        <TextArea className={styles.description} value={data.answer[0]} />
       )}
       {[FormEnums.QuestionType.SELECT, FormEnums.QuestionType.MULTISELECT].includes(
         answerType!

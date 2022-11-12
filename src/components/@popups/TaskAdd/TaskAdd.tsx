@@ -319,7 +319,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
 
     const payload = {
       task: {
-        project_id: id === 'me' ? projectId! : id!,
+        project_id: !!projectId ? projectId! : id!,
         title: name,
         deadline: date,
         description,
@@ -394,6 +394,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
           close();
         });
     } catch (e) {
+      toast('Failure', 5000, 'Task Creation Failed', '')();
       console.error(e);
     }
   };

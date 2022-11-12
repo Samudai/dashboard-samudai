@@ -24,7 +24,6 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
   const [getDepartments] = useLazyGetDepartmentsQuery();
   const [createDepartment] = useCreateDepartmentMutation();
   const [deleteDepartment] = useDeleteDepartmentsMutation();
-  const { daoid } = useParams();
   const activeDao = useTypedSelector(selectActiveDao);
   const [load, setLoad] = useState(false);
   const [formData, setFormData] = useState<{ name: string; department_id: string }[]>([]);
@@ -54,7 +53,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
   };
   useEffect(() => {
     fun();
-  }, [daoid, activeDao, getDepartments]);
+  }, [activeDao, getDepartments]);
 
   const handleSave = async () => {
     try {
