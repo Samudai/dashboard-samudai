@@ -1,4 +1,5 @@
 import { Dispatch, SetStateAction } from 'react';
+import { useRequestPropsCallback } from 'hooks/useRequest';
 
 export interface PopupShowProps {
   active: boolean;
@@ -9,4 +10,5 @@ export interface PopupShowProps {
   contributor?: boolean;
   googleData?: any;
   setGoogleData?: Dispatch<SetStateAction<any[]>>;
+  fetchDData?: useRequestPropsCallback<void>;
 }

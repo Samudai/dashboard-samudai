@@ -77,6 +77,7 @@ const Calendar: React.FC = () => {
           dData={dData}
           gData={data}
           contributor={false}
+          fetchDData={fetchDData}
         />
       </PopupBox>
       {/* <PopupBox active={eventPopup.active} onClose={eventPopup.close}>
