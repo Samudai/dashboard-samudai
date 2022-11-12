@@ -394,6 +394,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
           close();
         });
     } catch (e) {
+      toast('Failure', 5000, 'Task Creation Failed', '')();
       console.error(e);
     }
   };
