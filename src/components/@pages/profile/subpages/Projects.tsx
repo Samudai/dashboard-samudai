@@ -165,36 +165,38 @@ const Projects: React.FC = () => {
   return (
     <React.Fragment>
       {/* Projecs */}
-      <div className={styles.projects}>
-        <div className={styles.projectsInfo}>
-          <div className={styles.projectsInfoLeft}>
-            <LastActiveProject project={project || ({} as ProjectResponse)} />
+      {!project?.title && (
+        <div className={styles.projects}>
+          <div className={styles.projectsInfo}>
+            <div className={styles.projectsInfoLeft}>
+              <LastActiveProject project={project || ({} as ProjectResponse)} />
+            </div>
+            <div className={styles.projectsInfoRight}>
+              <AllProjects
+                showProjects={showProjects}
+                setShowProjects={handleShowProjects}
+              />
+            </div>
           </div>
-          <div className={styles.projectsInfoRight}>
-            <AllProjects
-              showProjects={showProjects}
-              setShowProjects={handleShowProjects}
-            />
-          </div>
+          {showProjects && (
+            <div className={styles.projectsContent}>
+              <ul className={styles.projectsList}>
+                {data.map((project) => (
+                  <ProjectCard
+                    component="li"
+                    key={project.project_id}
+                    project={project}
+                    className={styles.projectsListItem}
+                    variant="row"
+                    department
+                    visibility={project.visibility}
+                  />
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
-        {showProjects && (
-          <div className={styles.projectsContent}>
-            <ul className={styles.projectsList}>
-              {data.map((project) => (
-                <ProjectCard
-                  component="li"
-                  key={project.project_id}
-                  project={project}
-                  className={styles.projectsListItem}
-                  variant="row"
-                  department
-                  visibility={project.visibility}
-                />
-              ))}
-            </ul>
-          </div>
-        )}
-      </div>
+      )}
       {/* Calendar / Board */}
       <div
         className={clsx(styles.view, defaultViews.Calendar === view && styles.calendar)}

@@ -3,6 +3,7 @@ import { DAO, TeamMember, TeamMemberResponse } from '@samudai_xyz/gateway-consum
 import { string } from 'yup';
 import store from 'store/store';
 import {
+  addDaoResponse,
   getDaoMembersResponse,
   getDaoResponse,
   getSingleDaoResponse,
@@ -58,6 +59,16 @@ export const daoApi = createApi({
         body,
       }),
     }),
+    addMemberToDao: builder.mutation<
+      addDaoResponse,
+      { invite_code: string; member_id: string }
+    >({
+      query: (body) => ({
+        url: `/api/dao/invite/add/member`,
+        method: 'POST',
+        body,
+      }),
+    }),
   }),
 });
 
@@ -70,4 +81,5 @@ export const {
   useLazyGetDaoByDaoIdQuery,
   useUpdateDaoMutation,
   useCreateInviteMutation,
+  useAddMemberToDaoMutation,
 } = daoApi;

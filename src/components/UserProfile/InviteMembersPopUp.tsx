@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import Select from 'react-select';
 import clsx from 'clsx';
 import { selectActiveDao } from 'store/features/common/slice';
+import { useCreateInviteMutation } from 'store/services/Dao/dao';
 import { useLazyGetProjectAccessQuery } from 'store/services/projects/totalProjects';
 import useInput from 'hooks/useInput';
 import { useTypedSelector } from 'hooks/useStore';
@@ -19,15 +20,27 @@ import './styles/ClaimSubdomain.scss';
 
 interface IProps {
   onClose: () => void;
-  code: string;
 }
-const InviteMembersPopUp: React.FC<IProps> = ({ onClose, code }) => {
+const InviteMembersPopUp: React.FC<IProps> = ({ onClose }) => {
   const [list, setList] = useState<any[]>([]);
   const [invite, setInvite] = useState<string>('');
-  const [link, setLink] = useState<string>(
-    window.location.origin + '/invite/daomember/' + code
-  );
+  const [link, setLink] = useState<string>('');
+  const [createInvite] = useCreateInviteMutation();
   const activeDAO = useTypedSelector(selectActiveDao);
+
+  useEffect(() => {
+    createInvite({
+      dao_id: activeDAO!,
+      created_by: getMemberId(),
+    })
+      .unwrap()
+      .then((res) => {
+        setLink(window.location.origin + '/invite/daomember/' + res.data?.dao_invite);
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  }, [activeDAO]);
 
   const handleCopyToClipboard = () => {
     navigator.clipboard.writeText(link);
@@ -49,28 +62,32 @@ const InviteMembersPopUp: React.FC<IProps> = ({ onClose, code }) => {
             icon="/img/icons/complete.png"
             title={'Invite Members to DAO'}
           />
-          <div
-            style={{
-              width: '98%',
-              marginTop: '20px',
-              textAlign: 'center',
-              background: '#1f2123',
-              height: '40px',
-              lineHeight: 2.4,
-              borderRadius: '15px',
-            }}
-          >
-            <span style={{ color: 'white', padding: '15px' }}>{link}</span>
-          </div>
-          <div style={{ marginTop: '30px', minWidth: '30px' }}>
-            <Button
-              color="green"
-              style={{ width: '100px' }}
-              onClick={handleCopyToClipboard}
-            >
-              <span>Copy</span>
-            </Button>
-          </div>
+          {!!link && (
+            <>
+              <div
+                style={{
+                  width: '98%',
+                  marginTop: '20px',
+                  textAlign: 'center',
+                  background: '#1f2123',
+                  height: '40px',
+                  lineHeight: 2.4,
+                  borderRadius: '15px',
+                }}
+              >
+                <span style={{ color: 'white', padding: '15px' }}>{link}</span>
+              </div>
+              <div style={{ marginTop: '30px', minWidth: '30px' }}>
+                <Button
+                  color="green"
+                  style={{ width: '100px' }}
+                  onClick={handleCopyToClipboard}
+                >
+                  <span>Copy</span>
+                </Button>
+              </div>
+            </>
+          )}
         </Popup>
       }
     </>

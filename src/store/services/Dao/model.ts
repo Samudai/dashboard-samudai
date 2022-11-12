@@ -48,4 +48,13 @@ export interface inviteDaoResponse {
   data?: {
     dao_invite: string;
   };
+  error?: string;
+}
+
+export interface addDaoResponse {
+  message: string;
+  data?: {
+    dao_id: string;
+  };
+  error?: string;
 }
