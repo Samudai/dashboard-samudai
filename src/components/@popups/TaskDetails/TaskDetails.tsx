@@ -314,7 +314,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
           />
           {!!task.github_pr?.html_url && (
             <>
-              <h4 className={styles.subtitle}>Github PR</h4>
+              <h4 className={styles.subtitle}>Github Pull Request</h4>
               <p className={styles.description}>
                 <span
                   style={{ color: '#aed4ff', cursor: 'pointer' }}

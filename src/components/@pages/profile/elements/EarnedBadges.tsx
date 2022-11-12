@@ -58,7 +58,7 @@ const EarnedBadges: React.FC = () => {
               className={'reviewsPreviewBtn'}
               style={{ marginTop: '0px', padding: '0px', minWidth: '0px' }}
               onClick={() => {
-                window.open('https://www.google.com/', '_blank');
+                // window.open('https://www.google.com/', '_blank');
               }}
             >
               <InformationIcon />
