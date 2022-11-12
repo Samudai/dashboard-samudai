@@ -50,6 +50,7 @@ const Profile = () => {
 
   useEffect(() => {
     if (!sameMember) delete Tabs?.Projects;
+    if (!!sameMember) Tabs.Projects = 'projects';
     console.log('memberid', memberid);
     fetchUserProfile({
       member: {

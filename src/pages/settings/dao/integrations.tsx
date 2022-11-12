@@ -70,7 +70,6 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
   });
 
   const activeDao = useTypedSelector(selectActiveDao);
-  const { daoid } = useParams();
   const [notionConnected, setNotionConnected] = useState(false);
   const [getConnections, { isLoading }] = useLazyGetConnectedQuery();
   const gcalConnected = useTypedSelector(selectGcal);
@@ -88,7 +87,7 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
   }, [activeDao]);
 
   useEffect(() => {
-    getConnections(daoid!)
+    getConnections(activeDao!)
       .unwrap()
       .then((res) => {
         res?.data?.forEach((item) => {
@@ -145,7 +144,7 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
       .catch(() => {
         console.log('error');
       });
-  }, [daoid, activeDao]);
+  }, [activeDao]);
 
   useEffect(() => {
     function checkUserData() {

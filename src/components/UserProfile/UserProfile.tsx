@@ -48,11 +48,14 @@ const UserProfile: React.FC = () => {
         setSubdomain(res?.data?.member?.subdomain || null);
         setCode(res?.data?.member?.invite_code || null);
         setCount(res?.data?.member?.invite_count || 0);
-        dispatch(
-          changeProfilePicture({
-            profilePicture: res.data?.member?.profile_picture || '',
-          })
-        );
+        if (memberid === getMemberId()) {
+          dispatch(
+            changeProfilePicture({
+              profilePicture: res.data?.member?.profile_picture || '',
+            })
+          );
+        }
+
         setUserData(res);
       })
       .catch((err) => {

@@ -1,10 +1,16 @@
 import React, { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import AllProjects from '../elements/AllProjects';
 import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
-import { selectActiveDao, selectRoles } from 'store/features/common/slice';
+import {
+  changeProjectid,
+  selectActiveDao,
+  selectRoles,
+} from 'store/features/common/slice';
 import { projectsList } from 'store/features/projects/projectSlice';
 import { selectProjects } from 'store/features/projects/slice';
+import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
 import {
   useGetAssignedTaskQuery,
   useGetPersonalTasksQuery,
@@ -33,6 +39,7 @@ import CalendarIcon from 'ui/SVG/CalendarIcon';
 import GridCalendarIcon from 'ui/SVG/GridCalendarIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import { KanbanHelper, dynamicColumnType } from 'utils/helpers/KanbanHelper';
+import { getMemberId } from 'utils/utils';
 import styles from '../styles/Projects.module.scss';
 
 type viewType = {
@@ -76,15 +83,33 @@ const Projects: React.FC = () => {
   const member_id = !!parsedData && parsedData.member_id;
   const [task, setTask] = useState<dynamicColumnType[]>([]);
   const [activeDropDown, setActiveDropDown] = useState<dropdownItem>(dropDownValues[0]);
+  const [getDao] = useLazyGetDaoQuery();
+  const { memberid } = useParams();
+  const [userData, setUserData] = useState<any[]>([]);
+
+  const fun = () => {
+    const obj: any = [];
+    getDao(getMemberId()!)
+      .unwrap()
+      .then((res) => {
+        console.log('res', { res });
+        res?.data?.forEach((val) => {
+          obj.push({
+            roles: val.roles.map((role: any) => role.role_id),
+            dao_id: val.dao_id,
+          });
+        });
+        setUserData(obj);
+        console.log({ obj });
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  };
 
   const payload = {
-    member_id: member_id,
-    daos: [
-      {
-        dao_id: activeDAO,
-        roles,
-      },
-    ],
+    member_id: getMemberId()!,
+    daos: userData,
   };
   const { data: projectData1, isSuccess: projectSuccess1 } =
     useGetProjectByLinkIdQuery(member_id);
@@ -101,6 +126,7 @@ const Projects: React.FC = () => {
   const { data: taskData2, isSuccess: taskSuccess2 } = useGetAssignedTaskQuery(member_id);
 
   const fetchProjects = async () => {
+    console.log('payload', payload);
     getProjects(payload)
       .unwrap()
       .then((res) => {
@@ -141,9 +167,17 @@ const Projects: React.FC = () => {
   ]);
 
   useEffect(() => {
+    fun();
+  }, [memberid]);
+
+  useEffect(() => {
+    console.log('payload', payload);
     fetchProjects();
+    dispatch(
+      changeProjectid({ projectid: projectData1?.data?.projects?.[0]?.project_id! })
+    );
     console.log('Dao Changed to', activeDAO);
-  }, [activeDAO]);
+  }, [activeDAO, userData, projectData1]);
 
   const handleClickType = (view: viewType) => {
     setView(view);
@@ -156,7 +190,6 @@ const Projects: React.FC = () => {
   const handleDropDownChange = (value: dropdownItem) => {
     setActiveDropDown(value);
   };
-  const project = data.find((item) => item.visibility !== 'private');
 
   // if (!project) {
   //   return <Loader />;
@@ -165,11 +198,11 @@ const Projects: React.FC = () => {
   return (
     <React.Fragment>
       {/* Projecs */}
-      {!!project?.title && (
+      {data?.length > 0 && (
         <div className={styles.projects}>
           <div className={styles.projectsInfo}>
             <div className={styles.projectsInfoLeft}>
-              <LastActiveProject project={project || ({} as ProjectResponse)} />
+              <LastActiveProject project={data[0] || ({} as ProjectResponse)} />
             </div>
             <div className={styles.projectsInfoRight}>
               <AllProjects
@@ -253,7 +286,7 @@ const Projects: React.FC = () => {
           close={newTask.close}
           columns={task}
           personal={true}
-          projectId={project1?.project_id! as string}
+          projectId={projectData1?.data?.projects?.[0]?.project_id! as string}
           repos={project1?.github_repos || []}
         />
       </PopupBox>
