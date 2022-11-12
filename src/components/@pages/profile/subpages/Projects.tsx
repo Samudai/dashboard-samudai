@@ -165,7 +165,7 @@ const Projects: React.FC = () => {
   return (
     <React.Fragment>
       {/* Projecs */}
-      {!project?.title && (
+      {!!project?.title && (
         <div className={styles.projects}>
           <div className={styles.projectsInfo}>
             <div className={styles.projectsInfoLeft}>
