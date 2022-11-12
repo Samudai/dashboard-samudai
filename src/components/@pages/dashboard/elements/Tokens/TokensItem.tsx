@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { ethers } from 'ethers';
+import { BigNumber, ethers } from 'ethers';
 import { selectTokenCurrency } from 'store/features/common/slice';
 import { useTypedSelector } from 'hooks/useStore';
 import { cutText } from 'utils/format';
@@ -38,7 +38,10 @@ const TokensItem: React.FC<any> = ({
       >
         <span style={{ marginLeft: '13px' }}>
           {!title
-            ? Number(ethers.utils.formatEther(balance || 0).toString()).toFixed(2) || ''
+            ? parseFloat(ethers.utils.formatUnits(
+            BigNumber.from(balance),
+            !!token ? token.decimals : 18
+          )).toFixed(2) || ''
             : 'Balance'}
         </span>
       </div>

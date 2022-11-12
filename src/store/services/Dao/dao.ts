@@ -1,7 +1,14 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { DAO, TeamMember, TeamMemberResponse } from '@samudai_xyz/gateway-consumer-types';
+import { string } from 'yup';
 import store from 'store/store';
-import { getDaoMembersResponse, getDaoResponse, getSingleDaoResponse } from './model';
+import {
+  addDaoResponse,
+  getDaoMembersResponse,
+  getDaoResponse,
+  getSingleDaoResponse,
+  inviteDaoResponse,
+} from './model';
 
 require('dotenv').config();
 
@@ -42,6 +49,26 @@ export const daoApi = createApi({
         body,
       }),
     }),
+    createInvite: builder.mutation<
+      inviteDaoResponse,
+      { dao_id: string; created_by: string }
+    >({
+      query: (body) => ({
+        url: `/api/dao/invite/create`,
+        method: 'POST',
+        body,
+      }),
+    }),
+    addMemberToDao: builder.mutation<
+      addDaoResponse,
+      { invite_code: string; member_id: string }
+    >({
+      query: (body) => ({
+        url: `/api/dao/invite/add/member`,
+        method: 'POST',
+        body,
+      }),
+    }),
   }),
 });
 
@@ -53,4 +80,6 @@ export const {
   useGetDaoByDaoIdQuery,
   useLazyGetDaoByDaoIdQuery,
   useUpdateDaoMutation,
+  useCreateInviteMutation,
+  useAddMemberToDaoMutation,
 } = daoApi;

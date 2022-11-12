@@ -68,15 +68,14 @@ const ActiveProjects: React.FC = () => {
         <Block.Title>Active Projects</Block.Title>
       </Block.Header>
       <Block.Scrollable className="active-projects__scrollable">
-        {!!data && data?.data?.length > 0 && (
+        {!!data && data?.data?.length > 0 ? (
           <ProjectList
             className="active-projects__projects"
             projects={
               !!data ? data?.data?.filter((project) => project.completed === false) : []
             }
           />
-        )}
-        {!!data && data?.data?.length === 0 && (
+        ) : (
           <div
             className="transactions__header"
             style={{

@@ -557,10 +557,14 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
               const account_type = localStorage.getItem('account_type');
               const discord = parsedData.discord;
               const member = JSON.parse(storageVal!);
+              const randInt = Math.floor(1000 + Math.random() * 9000);
               const payload = {
                 member: {
                   member_id: getMemberId(),
-                  username: member?.discord?.username || discord?.username || '',
+                  username:
+                    member?.discord?.username + '_' + randInt ||
+                    discord?.username + '_' + randInt ||
+                    randInt.toString(),
                   did: member.did!,
                   open_for_opportunity: true,
                   captain: false,

@@ -96,13 +96,14 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({
 
       const did = localStorage.getItem('did');
       const oldData: any = JSON.parse(sessionStorage.getItem('new')!);
+      const randInt = Math.floor(1000 + Math.random() * 9000);
       const payload = {
         member: {
           member_id: member_id,
           username:
             state.nickname.trim().toLowerCase() ||
-            discord?.username ||
-            oldData?.discord?.username ||
+            discord?.username + '_' + randInt ||
+            oldData?.discord?.username + '_' + randInt ||
             '',
           did: did!,
           open_for_opportunity: true,
