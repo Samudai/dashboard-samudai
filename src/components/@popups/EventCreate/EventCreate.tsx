@@ -160,7 +160,12 @@ const EventCreate: React.FC<PopupShowProps> = ({
       fetchDData?.();
       onClose?.();
     } catch (err: any) {
-      toast('Failure', 5000, 'Create event failed', err?.data?.message)();
+      toast(
+        'Failure',
+        5000,
+        'Event failed, Please check your Gcal integration in your DAO settings',
+        err?.data?.message
+      )();
     }
   };
 
