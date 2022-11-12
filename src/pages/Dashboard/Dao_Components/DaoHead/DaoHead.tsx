@@ -23,6 +23,7 @@ import PeopleIcon from 'ui/SVG/PeopleIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import WalletIcon from 'ui/SVG/WalletIcon';
 import Switch from 'ui/Switch/Switch';
+import { getMemberId } from 'utils/utils';
 import './DaoHead.scss';
 
 const DaoHead: React.FC = () => {

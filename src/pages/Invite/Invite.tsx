@@ -43,7 +43,9 @@ const Invite = () => {
           'Please Login and Retry, This page will redirect to login in 5 seconds',
           ''
         )();
-        navigate('/signup');
+        setTimeout(() => {
+          navigate('/signup');
+        }, 5000);
       }
     };
     fun();
