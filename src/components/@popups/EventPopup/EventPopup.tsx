@@ -13,7 +13,7 @@ import {
   selectCreateEvent,
 } from 'store/features/common/slice';
 import usePopup from 'hooks/usePopup';
-import useRequest from 'hooks/useRequest';
+import useRequest, { useRequestPropsCallback } from 'hooks/useRequest';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { EventList, EventSchedule } from 'components/events';
 import Button from 'ui/@buttons/Button/Button';
@@ -28,9 +28,16 @@ export interface PopupShowProps {
   dData?: any[];
   gData?: any[];
   contributor?: boolean;
+  fetchDData: useRequestPropsCallback<void>;
 }
 
-const EventPopup: React.FC<PopupShowProps> = ({ onClose, dData, gData, contributor }) => {
+const EventPopup: React.FC<PopupShowProps> = ({
+  onClose,
+  dData,
+  gData,
+  contributor,
+  fetchDData,
+}) => {
   const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
   const eventCreate = usePopup();
   const [month, setMonth] = useState<dayjs.Dayjs>(dayjs);
@@ -146,6 +153,7 @@ const EventPopup: React.FC<PopupShowProps> = ({ onClose, dData, gData, contribut
         googleData={googleData}
         setGoogleData={setGoogleData}
         contributor={contributor}
+        fetchDData={fetchDData}
       />
     </Popup>
     // </PopupBox>

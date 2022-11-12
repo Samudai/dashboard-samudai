@@ -122,6 +122,7 @@ const UpcomingEvents: React.FC = () => {
             dData={data}
             gData={gData}
             contributor
+            fetchDData={fetchData}
           />
         </PopupBox>
       </Block.Scrollable>

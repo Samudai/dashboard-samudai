@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 
-type useRequestPropsCallback<T = any> = (payload: T) => Promise<any>;
+export type useRequestPropsCallback<T = any> = (payload: T) => Promise<any>;
 type useRequestOutput<T> = [useRequestPropsCallback<T>, boolean];
 
 function useRequest<T = void>(callback: useRequestPropsCallback<T>): useRequestOutput<T> {
