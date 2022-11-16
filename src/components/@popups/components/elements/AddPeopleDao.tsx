@@ -117,7 +117,7 @@ const AddPeopleSearch: React.FC<AddPeopleProps> = ({
               }}
               options={list.map((u) => ({ ...u, value: u.username }))}
               classNamePrefix="rs"
-              placeholder="Name..."
+              placeholder="Search Users..."
               styles={addPeopleStyles}
               formatOptionLabel={(user: IMember) => (
                 <React.Fragment>
