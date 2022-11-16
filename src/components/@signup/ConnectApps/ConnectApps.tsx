@@ -166,7 +166,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
         dispatch(changeGnosis({ gnosis: true }));
         setGnosis(false);
       } else {
-        toast('Failure', 5000, 'Failed to add', '');
+        toast('Failure', 5000, 'Failed to add', '')();
       }
     }
   };
