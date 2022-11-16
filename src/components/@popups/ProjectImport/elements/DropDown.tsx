@@ -67,24 +67,24 @@ const DropDown: React.FC<DoneProps> = ({ setStep, onClose, fetch1 }) => {
     setActiveDone(item);
   };
   const filteredOptions = () => {
-    const output: dropdownItem[] = options.filter(
+    const output: dropdownItem[] = options?.filter(
       (item: any) =>
-        item.name !== activeBacklog.name &&
-        item.name !== activeTodo.name &&
-        item.name !== activeInprogress.name &&
-        item.name !== activeReview.name &&
-        item.name !== activeDone.name
+        item?.name !== activeBacklog?.name &&
+        item?.name !== activeTodo?.name &&
+        item?.name !== activeInprogress?.name &&
+        item?.name !== activeReview?.name &&
+        item?.name !== activeDone?.name
     );
     setOptionFilter(output);
   };
   useEffect(() => {
     filteredOptions();
   }, [
-    activeBacklog.name,
-    activeTodo.name,
-    activeInprogress.name,
-    activeReview.name,
-    activeDone.name,
+    activeBacklog?.name,
+    activeTodo?.name,
+    activeInprogress?.name,
+    activeReview?.name,
+    activeDone?.name,
   ]);
 
   return (

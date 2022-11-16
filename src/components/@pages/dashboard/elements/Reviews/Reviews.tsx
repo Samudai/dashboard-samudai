@@ -136,15 +136,14 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
           total={data.length}
         />
       </PopupBox>
-      {access && (
-        <PopupBox active={reviewAdd.active} onClose={reviewAdd.close}>
-          <AddReviewPopup
-            onClose={reviewPopupState.close}
-            fetchData={fetchData}
-            onClose1={reviewAdd.close}
-          />
-        </PopupBox>
-      )}
+
+      <PopupBox active={reviewAdd.active} onClose={reviewAdd.close}>
+        <AddReviewPopup
+          onClose={reviewPopupState.close}
+          fetchData={fetchData}
+          onClose1={reviewAdd.close}
+        />
+      </PopupBox>
     </Block>
   );
 };
