@@ -41,9 +41,9 @@ const ProjectAttachmentsItem: React.FC<ProjectAttachmentsItemProps> = ({
           download={false}
         />
       </div>
-      <div className={styles.sizeCol}>
+      {/* <div className={styles.sizeCol}>
         <div className={styles.text}>{size}</div>
-      </div>
+      </div> */}
       <div className={styles.dateCol}>
         <div className={styles.text}>
           {dayjs(createdAt).format('DD MMM YYYY, h:mm A')}

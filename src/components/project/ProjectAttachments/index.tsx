@@ -96,6 +96,8 @@ const ProjectAttachments: React.FC<ProjectAttachmentsProps> = ({ onClose, projec
 
   const handleNavPage = (next: number) => {
     let nextPage = page + next;
+    const check = Math.ceil((foldersFilter || [])?.length / MAX_ELEMENTS_PER_PAGE);
+    if (nextPage <= 0 || nextPage >= check) return;
 
     if (nextPage !== 0) {
       setPage(nextPage);
@@ -319,9 +321,9 @@ const ProjectAttachments: React.FC<ProjectAttachmentsProps> = ({ onClose, projec
                 <div className={itemStyles.fileCol}>
                   <p className={styles.filesTitleName}>Name</p>
                 </div>
-                <div className={itemStyles.sizeCol}>
+                {/* <div className={itemStyles.sizeCol}>
                   <p className={styles.filesTitleName}>Size</p>
-                </div>
+                </div> */}
                 <div className={itemStyles.dateCol}>
                   <p className={styles.filesTitleName}>Date</p>
                 </div>

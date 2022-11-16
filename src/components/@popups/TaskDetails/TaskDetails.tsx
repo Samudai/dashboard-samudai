@@ -309,7 +309,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
           {/* Task Info */}
           <TaskInfo
             // category={task?.}
-            deadline={task?.deadline || ''}
+            deadline={!!task?.deadline ? task.deadline : null}
             status={statusName?.name || ''}
           />
           {!!task.github_pr?.html_url && (

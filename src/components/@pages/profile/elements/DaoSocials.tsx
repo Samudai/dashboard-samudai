@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { selectActiveDao } from 'store/features/common/slice';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import { selectAccessList, selectActiveDao } from 'store/features/common/slice';
 import {
   useLazyGetDaoSocialsQuery,
   useUpdateDaoSocialsMutation,
@@ -46,6 +47,8 @@ const SocialPortfolio: React.FC<IProps> = () => {
   const [social, setSocial] = useState<any[]>([]);
   const [popupData, setPopUpdata] = useState<any[]>([]);
   const [temp, setTemp] = useState<boolean>(false);
+  const access =
+    useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
 
   const [formData, setFormData] = useState<any>({
     links: {
@@ -95,10 +98,12 @@ const SocialPortfolio: React.FC<IProps> = () => {
             }}
           >
             <Block.Title>Socials</Block.Title>
-            <button className="dashboard-skills__edit" onClick={popup.open}>
-              <Block.Link />
-              {/* <PenIcon /> */}
-            </button>
+            {access && (
+              <button className="dashboard-skills__edit" onClick={popup.open}>
+                <Block.Link />
+                {/* <PenIcon /> */}
+              </button>
+            )}
           </div>
           <Socials social={formData?.links} />
         </Block.Scrollable>

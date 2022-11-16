@@ -74,7 +74,7 @@ const SidebarOverview = () => {
           }}
           to={'#'}
           icon={<JobsBoardIcon />}
-          title="Jobs Boards"
+          title="Jobs Board"
         />
         {/* <RouteLink
           onClick={onClick}
