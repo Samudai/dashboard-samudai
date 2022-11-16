@@ -131,6 +131,7 @@ const DealPipeline: React.FC<DealPipelineProps> = (props) => {
       <Block.Scrollable>
         <ul className={styles.list}>
           {tempData?.length > 0 &&
+            access &&
             tempData
               .slice(0, 3)
               .map((item, id) => (
@@ -143,7 +144,7 @@ const DealPipeline: React.FC<DealPipelineProps> = (props) => {
                   response_id={item.response_id}
                 />
               ))}
-          {tempData.length === 0 && (
+          {tempData.length === 0 && access && (
             <div
               style={{
                 color: '#fdc087',
@@ -152,7 +153,7 @@ const DealPipeline: React.FC<DealPipelineProps> = (props) => {
                 textAlign: 'center',
               }}
             >
-              <p className="dao-discussions__empty">No discussions yet</p>
+              <p className="dao-discussions__empty">No Submissions yet</p>
             </div>
           )}
         </ul>

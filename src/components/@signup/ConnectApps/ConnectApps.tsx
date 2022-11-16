@@ -142,31 +142,39 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
         console.log(err);
       }
     } else if (gnosis && gtext.trim()) {
-      const gnosis = new Gnosis(providerEth!, 1);
-      const res = await gnosis.verifySafe(gtext.trim());
-      if (res) {
-        await gnosisAuth({
-          provider: {
-            dao_id: selectedDiscordInfo.dao_id! || daoId,
-            name: 'Default Mainnet Provider',
-            provider_type: 'gnosis',
-            address: gtext.trim(),
-            is_default: true,
-            created_by: getMemberId(),
-            chain_id: 1,
-          },
-        }).unwrap();
-        await connectApps({
-          linkId: selectedDiscordInfo.dao_id! || daoId,
-          stepId: 'INTEGRATIONS',
-          value: {
-            gnosis: gtext.trim(),
-          },
-        }).unwrap();
-        dispatch(changeGnosis({ gnosis: true }));
-        setGnosis(false);
-      } else {
-        toast('Failure', 5000, 'Failed to add', '')();
+      try {
+        const gnosis = new Gnosis(providerEth!, 1);
+        const res = await gnosis.verifySafe(gtext.trim());
+        if (!!res) {
+          debugger;
+          await gnosisAuth({
+            provider: {
+              dao_id: selectedDiscordInfo.dao_id! || daoId,
+              name: 'Default Mainnet Provider',
+              provider_type: 'gnosis',
+              address: gtext.trim(),
+              is_default: true,
+              created_by: getMemberId(),
+              chain_id: 1,
+            },
+          }).unwrap();
+          debugger;
+          await connectApps({
+            linkId: selectedDiscordInfo.dao_id! || daoId,
+            stepId: 'INTEGRATIONS',
+            value: {
+              gnosis: gtext.trim(),
+            },
+          }).unwrap();
+          debugger;
+          dispatch(changeGnosis({ gnosis: true }));
+          setGnosis(false);
+          debugger;
+        } else {
+          toast('Failure', 5000, 'Failed to add', '')();
+        }
+      } catch (err: any) {
+        toast('Failure', 5000, 'Failed to add', err?.message)();
       }
     }
   };
@@ -447,8 +455,8 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
                         onKeyDown={(event) => {
                           if (event.key === 'Enter') {
                             event.preventDefault();
-                            if (text.trim() === '') return;
-                            !!text && handleNextAdmin('gnosis');
+                            if (gtext.trim() === '') return;
+                            !!gtext && handleNextAdmin('gnosis');
                           }
                         }}
                       />
