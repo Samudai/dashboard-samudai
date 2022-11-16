@@ -150,7 +150,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
     })
       .unwrap()
       .then((res) => {
-        toast('Success', 5000, 'Updated Access', 'Successfully updated Dao Access');
+        toast('Success', 5000, 'Updated Access', 'Successfully updated Dao Access')();
         sendNotification({
           to: [activeDao!],
           for: NotificationsEnums.NotificationFor.ADMIN,
@@ -202,7 +202,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
           5000,
           'Unable to update access',
           'There was an error while updating access. Please refresh the page and try again'
-        );
+        )();
         console.log(err);
       });
   };
@@ -218,7 +218,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
     })
       .unwrap()
       .then((res) => {
-        toast('Success', 5000, 'Updated Access', 'Successfully updated Project Access');
+        toast('Success', 5000, 'Updated Access', 'Successfully updated Project Access')();
         sendNotification({
           to: [activeDao!],
           for: NotificationsEnums.NotificationFor.ADMIN,
@@ -270,7 +270,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
           5000,
           'Unable to update access',
           'There was an error while updating access. Please refresh the page and try again'
-        );
+        )();
         console.log(err);
       });
   };
@@ -286,7 +286,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
     })
       .unwrap()
       .then((res) => {
-        toast('Success', 5000, 'Updated Access', 'Successfully updated Task Access');
+        toast('Success', 5000, 'Updated Access', 'Successfully updated Task Access')();
         sendNotification({
           to: [activeDao!],
           for: NotificationsEnums.NotificationFor.ADMIN,
@@ -338,7 +338,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
           5000,
           'Unable to update access',
           'There was an error while updating access. Please refresh the page and try again'
-        );
+        )();
         console.log(err);
       });
   };
@@ -354,7 +354,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
     })
       .unwrap()
       .then((res) => {
-        toast('Success', 5000, 'Updated Access', 'Successfully updated View Access');
+        toast('Success', 5000, 'Updated Access', 'Successfully updated View Access')();
         sendNotification({
           to: [activeDao!],
           for: NotificationsEnums.NotificationFor.ADMIN,
@@ -412,7 +412,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
           5000,
           'Unable to update access',
           'There was an error while updating access. Please refresh the page and try again'
-        );
+        )();
         console.log(err);
       });
   };
