@@ -155,9 +155,11 @@ const AddContributor: React.FC<AddContributorProps> = ({
 
   return (
     <React.Fragment>
-      <h3 className={styles.head}>Add Contributors</h3>
+      <h3 className={styles.head} style={{ marginBottom: '20px' }}>
+        Add Contributors
+      </h3>
       <Input
-        title="Seacrh Contributors"
+        title=""
         value={search}
         onChange={setSearch}
         placeholder="Search Contributors"
