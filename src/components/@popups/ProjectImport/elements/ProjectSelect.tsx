@@ -5,7 +5,7 @@ import styles from '../styles/ProjectSelect.module.scss';
 
 interface ProjectSelectProps<T> {
   className?: string;
-  value: T;
+  value: T | null;
   options: T[];
   onChange: (project: T) => void;
   isClearable?: boolean;

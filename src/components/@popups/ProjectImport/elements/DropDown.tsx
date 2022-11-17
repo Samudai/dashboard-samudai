@@ -35,16 +35,13 @@ const DropDown: React.FC<DoneProps> = ({ setStep, onClose, fetch1 }) => {
   const roles = useTypedSelector(selectRoles);
 
   // const [backlog, setBacklog] = useState<dropdownItem[]>([]);
-  const [activeBacklog, setActiveBacklog] = useState<dropdownItem>({ id: '', name: '' });
+  const [activeBacklog, setActiveBacklog] = useState<dropdownItem | null>(null);
   // const [todo, setTodo] = useState<dropdownItem[]>([]);
-  const [activeTodo, setActiveTodo] = useState<dropdownItem>({ id: '', name: '' });
+  const [activeTodo, setActiveTodo] = useState<dropdownItem | null>(null);
   // const [inprogress, setInprogress] = useState<dropdownItem[]>([]);
-  const [activeInprogress, setActiveInprogress] = useState<dropdownItem>({
-    id: '',
-    name: '',
-  });
+  const [activeInprogress, setActiveInprogress] = useState<dropdownItem | null>(null);
   const [optionFilter, setOptionFilter] = useState<dropdownItem[]>([]);
-  const [activeReview, setActiveReview] = useState<dropdownItem>({ id: '', name: '' });
+  const [activeReview, setActiveReview] = useState<dropdownItem | null>(null);
   // const [done, setDone] = useState<dropdownItem[]>([]);
   const [activeDone, setActiveDone] = useState<dropdownItem>({ id: '', name: '' });
   const localData = localStorage.getItem('signUp');
@@ -145,11 +142,11 @@ const DropDown: React.FC<DoneProps> = ({ setStep, onClose, fetch1 }) => {
               department: notionProject.department,
               notion_property: notionProject.name,
               property: [
-                { field: 'backlog', value: activeBacklog.name },
-                { field: 'to-do', value: activeTodo.name },
-                { field: 'in-progress', value: activeInprogress.name },
-                { field: 'in-review', value: activeReview.name },
-                { field: 'done', value: activeDone.name },
+                { field: 'backlog', value: activeBacklog?.name || '' },
+                { field: 'to-do', value: activeTodo?.name || '' },
+                { field: 'in-progress', value: activeInprogress?.name || '' },
+                { field: 'in-review', value: activeReview?.name || '' },
+                { field: 'done', value: activeDone?.name },
               ],
             })
               .then((res) => {
