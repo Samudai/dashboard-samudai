@@ -16,7 +16,7 @@ const TransactionsItem: React.FC<any> = ({
   return (
     <li className="transactions-item" key={transactionHash}>
       <div className="transactions-item__col transactions-item__col_transaction">
-        <h4 className="transactions-item__name">Gnosis Safe Transaction</h4>
+        <h4 className="transactions-item__name">Safe Transaction</h4>
         <p className="transactions-item__id">
           TX{' '}
           <span
