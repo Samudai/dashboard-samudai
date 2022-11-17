@@ -69,7 +69,7 @@ const ReviewPopup: React.FC<ReviewPopupProps> = ({
             <p className={styles.controlsBased}>Based on {total} rewiews</p>
           </div>
         </div>
-        {access && (!contributor || !sameProfile) && (
+        {!access && (!contributor || !sameProfile) && (
           <button className={styles.controlsBtn} onClick={openAddPopup}>
             <FavoriteIcon />
             <span>Post a Review</span>

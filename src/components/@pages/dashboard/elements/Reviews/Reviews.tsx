@@ -73,7 +73,7 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
       {data.length > 0 && (
         <Block.Header className={styles.header}>
           <Block.Title>Reviews</Block.Title>
-          {data.length > 0 && (
+          {data.length > 0 && !access && (
             <div style={{ marginLeft: '38%' }}>
               <Button onClick={reviewAdd.open}>
                 <PlusIcon /> Post
@@ -118,10 +118,12 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
           ) : (
             <div className={styles.reviewsPreview}>
               <h2 className={styles.reviewsPreviewTitle}>Reviews</h2>
-              <button className={styles.reviewsPreviewBtn} onClick={reviewAdd.open}>
-                <FavoriteIcon />
-                <span>Post a Review</span>
-              </button>
+              {!access && (
+                <button className={styles.reviewsPreviewBtn} onClick={reviewAdd.open}>
+                  <FavoriteIcon />
+                  <span>Post a Review</span>
+                </button>
+              )}
               <ReviewPreview className={styles.reviewsPreviewPreview} />
             </div>
           )}
