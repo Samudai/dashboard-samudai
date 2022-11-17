@@ -146,7 +146,6 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
         const gnosis = new Gnosis(providerEth!, 1);
         const res = await gnosis.verifySafe(gtext.trim());
         if (!!res) {
-          debugger;
           await gnosisAuth({
             provider: {
               dao_id: selectedDiscordInfo.dao_id! || daoId,
@@ -158,7 +157,6 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
               chain_id: 1,
             },
           }).unwrap();
-          debugger;
           await connectApps({
             linkId: selectedDiscordInfo.dao_id! || daoId,
             stepId: 'INTEGRATIONS',
@@ -166,10 +164,8 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
               gnosis: gtext.trim(),
             },
           }).unwrap();
-          debugger;
           dispatch(changeGnosis({ gnosis: true }));
           setGnosis(false);
-          debugger;
         } else {
           toast('Failure', 5000, 'Failed to add', '')();
         }
@@ -412,7 +408,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
               <>
                 {!gnosis ? (
                   <ConnectList.Gcal
-                    title="Gnosis"
+                    title="Safe"
                     icon={'/img/icons/gnosis.png'}
                     onClick={() => {
                       mixpanel.track('connect_gnosis', {

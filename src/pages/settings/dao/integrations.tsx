@@ -173,7 +173,7 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
             value={list.discord.value}
           />
           <IntegrationsConnectItem
-            name="Gnosis"
+            name="Safe"
             icon="/img/icons/gnosis.png"
             isConnected={list.gnosis.connected}
             value={list.gnosis.value}

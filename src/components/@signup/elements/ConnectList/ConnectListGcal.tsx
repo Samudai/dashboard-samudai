@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import clsx from 'clsx';
 import { selectSelectedDiscord } from 'store/features/Onboarding/slice';
-import { selectGcal, selectSnapshot } from 'store/features/common/slice';
+import { selectGcal, selectGnosis, selectSnapshot } from 'store/features/common/slice';
 import { useTypedSelector } from 'hooks/useStore';
 
 interface ConnectListItemProps {
@@ -23,6 +23,7 @@ const ConnectListItem: React.FC<ConnectListItemProps> = ({
 }) => {
   const gcal = useTypedSelector(selectGcal);
   const snapshot = useTypedSelector(selectSnapshot);
+  const gnosis = useTypedSelector(selectGnosis);
   const [apps, setApps] = useState<any>({});
   const lcaseTitle = title.toLowerCase();
   const selectedDiscordInfo = useTypedSelector(selectSelectedDiscord);
@@ -48,8 +49,10 @@ const ConnectListItem: React.FC<ConnectListItemProps> = ({
       setConnected(true);
     } else if (title.toLowerCase() === 'snapshot' && snapshot) {
       setConnected(true);
+    } else if (title.toLowerCase() === 'safe' && gnosis) {
+      setConnected(true);
     }
-  }, [gcal, snapshot]);
+  }, [gcal, snapshot, gnosis]);
 
   useEffect(() => {
     if (title.toLowerCase() === 'google calendar' && apps?.['google calendar']) {

@@ -64,14 +64,14 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
 
   const handleConnect = async () => {
     if (!isConnectedState) {
-      if (name === 'Notion' || name === 'Github' || name === 'Gnosis') {
+      if (name === 'Notion' || name === 'Github' || name === 'Safe') {
         if (name === 'Notion') {
           const host = encodeURIComponent(window.location.origin + '/notion');
           window.open(notionAuth(host));
         } else if (name === 'Github') {
           const host = encodeURIComponent(window.location.origin + '/githubuser');
           window.open(gitHubContributor(host));
-        } else if (name === 'Gnosis') {
+        } else if (name === 'Safe') {
           if (!access)
             return toast(
               'Failure',
