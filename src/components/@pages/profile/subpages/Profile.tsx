@@ -16,7 +16,7 @@ interface IProps {
 
 const Profile: React.FC<IProps> = ({ userData }) => {
   return (
-    <div className={styles.table}>
+    <div className={styles.table} style={{ marginBottom: '70px' }}>
       <div className={styles.tableLeft}>
         <SocialPortfolio social={userData?.data?.socials} />
         <Skills skills={userData?.data?.member.skills} />
