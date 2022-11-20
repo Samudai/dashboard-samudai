@@ -54,6 +54,7 @@ const SidebarDao: React.FC<{ mini?: boolean }> = ({ mini }) => {
   const [getDao] = useLazyGetDaoQuery();
 
   const routesFun = (bool?: true) => {
+    return ; //uncomment
     const path = window.location.pathname.split('/');
     if (!!path[1] && checkIfValidUUID(path[1])) {
       if (!!path[2] && path[2] === 'profile') {

@@ -1,6 +1,7 @@
 .root[data-role='popup'] {
   max-width: 634px !important;
   padding: 68px 58.5px 43px;
+  background: $clr-black-main !important;
 
   @media (max-height: 828px) {
     padding-top: 45px;
@@ -42,7 +43,7 @@
     width: 24px;
     flex-shrink: 0;
     margin-left: 8px;
-    [data-fill] {
+    [data-stroke] {
       fill: $clr-green;
     }
   }
@@ -62,6 +63,67 @@
   background: $clr-black;
   max-height: 131px;
   min-height: 131px;
+}
+/* Department */
+.select_department_value {
+  font: $fontMedium;
+  color: $clr-white;
+}
+:global(.rs__option:hover) {
+  .select_department_value {
+    color: $clr-green;
+  }
+}
+/* Point of contact (contacts) */
+.contacts {
+  position: relative;
+}
+.contacts_icon {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  z-index: 6;
+}
+.contacts_select {
+  position: relative;
+  z-index: 5;
+}
+.contacts_u {
+  display: flex;
+  align-items: center;
+
+  &_photo {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    position: relative;
+  }
+  &_name {
+    margin-left: 16px;
+    font: $fontMedium;
+    color: $clr-gray-dark;
+
+    span {
+      color: $clr-white;
+    }
+  }
+}
+/* Payout */
+.payout {
+  display: flex;
+}
+.payout_input {
+  max-width: 241px;
+  [data-role='field'] {
+    background-color: $clr-black;
+  }
+}
+.payout_select {
+  width: 123px;
+  margin-left: 30px;
 }
 /* Captain */
 .captain {
@@ -152,7 +214,6 @@
   }
 }
 /* Attachments */
-
 /* Add Task */
 .addTask {
   display: flex;
@@ -188,6 +249,9 @@
     }
   }
 }
+.task_list {
+  margin-top: 36px;
+}
 .addTaskBtnText {
   margin-left: 16px;
   font: $font16;
@@ -218,6 +282,12 @@
   margin-left: 8px;
   font: $fontMedium;
   color: $clr-white;
+}
+.skills {
+  margin-top: 14px;
+}
+.tags {
+  margin-top: 14px;
 }
 /* Foot */
 .foot {

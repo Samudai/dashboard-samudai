@@ -182,6 +182,7 @@ const UpdateForm: React.FC<CreateFormProps> = ({
     };
 
     try {
+      return;
       setLoad(true);
       const res = await createResponse({ response: payload, daoId: daoid! }).unwrap();
       sendNotification({

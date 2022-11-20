@@ -36,6 +36,7 @@ const Routing = () => {
   const [url, setUrl] = useState<string>(urlLoad!);
 
   useEffect(() => {
+    return;
     const locationCheck = [
       '/gcaluser',
       '/gcaldao',
@@ -70,6 +71,7 @@ const Routing = () => {
   }, []);
 
   useEffect(() => {
+    return;
     process.env.REACT_APP_ENV !== 'production' && checkAuth();
   }, []);
 

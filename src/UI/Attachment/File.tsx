@@ -1,3 +1,4 @@
+import React from 'react';
 import clsx from 'clsx';
 import { FileHelper } from 'utils/helpers/FileHelper';
 import { openUrl } from 'utils/linkOpen';
@@ -9,11 +10,26 @@ interface FileProps {
   url: string;
   size: string;
   download?: boolean;
+  onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
 }
 
-const File: React.FC<FileProps> = ({ name, size, url, className, download = true }) => {
+const File: React.FC<FileProps> = ({
+  name,
+  size,
+  url,
+  className,
+  onClick,
+  download = true,
+}) => {
   return (
-    <a href={openUrl(url)} className={clsx(styles.root, className)} download={download}>
+    <a
+      href={download && openUrl(url)}
+      target="_blank"
+      className={clsx(styles.root, className)}
+      download={download}
+      onClick={onClick}
+      rel="noreferrer"
+    >
       <div className={styles.icon}>
         <img src={FileHelper.getIcon(name)} alt="file" />
       </div>
