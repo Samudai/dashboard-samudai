@@ -232,7 +232,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
       const sdk = new Gnosis(providerEth!, task?.payout?.[0]?.provider?.chain_id!);
       const res = (await sdk.createSingleGnosisTx(
         task?.payout?.[0]?.receiver_address!,
-        ethers.utils.parseEther(task?.payout?.[0]?.payout_amount?.toString()!).toString(),
+        task?.payout?.[0]?.payout_amount?.toString()!,
         task?.payout?.[0]?.provider?.address!,
         address!,
         task?.payout?.[0]?.token_address!!

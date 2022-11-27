@@ -375,7 +375,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
             const sdkVale = new Gnosis(providerEth!, chainId);
             transaction_hash = (await (sdkVale as Gnosis).createSingleGnosisTx(
               address,
-              ethers.utils.parseEther(bounty).toString(),
+              bounty,
               safeGnosisData.name,
               account!
             )) as GnosisTypes.SafeTransactionResponse;
