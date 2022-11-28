@@ -144,7 +144,7 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask, onUpdate })
             const sdkVale = new Gnosis(providerEth!, chainId);
             transaction_hash = (await (sdkVale as Gnosis).createSingleGnosisTx(
               receiverAddress,
-              ethers.utils.parseEther(payout.payout_amount.toString()).toString(),
+              payout.payout_amount.toString(),
               provider.address,
               account!
             )) as GnosisTypes.SafeTransactionResponse;
