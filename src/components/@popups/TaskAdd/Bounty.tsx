@@ -109,8 +109,8 @@ const Bounty: React.FC<props> = ({
     if (!bounty) return toast('Failure', 5000, 'Please enter a bounty amount', '')();
     if (isNaN(Number(bounty)))
       return toast('Failure', 5000, 'Please enter a valid bounty amount', '')();
-    if (!!balance && Number(bounty) > Number(balance))
-      return toast('Failure', 5000, 'Insufficient balance', '')();
+    // if (!!balance && Number(bounty) > Number(balance))
+    //   return toast('Failure', 5000, 'Insufficient balance', '')();
     // if (Number(bounty) > Number(balance)) {
     //   toast('Failure', 5000, 'Insufficient Balance', 'Bounty amount is more than the safe balance')()
     //   return;}

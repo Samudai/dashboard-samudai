@@ -116,7 +116,7 @@ const PaySmallComponent: React.FC<props> = ({ payout, state, setState, taskId })
           const sdkVale = new Gnosis(providerEth!, chainId);
           transaction_hash = (await (sdkVale as Gnosis).createSingleGnosisTx(
             payout.receiver_address!,
-            ethers.utils.parseEther(payout.payout_amount.toString()).toString(),
+            payout.payout_amount.toString(),
             payout.safe_address,
             address,
             payout?.token_address!
