@@ -70,7 +70,8 @@ const Routing = () => {
   }, []);
 
   useEffect(() => {
-    process.env.REACT_APP_ENV !== 'production' && checkAuth();
+    checkAuth();
+    // process.env.REACT_APP_ENV !== 'production' && checkAuth();
   }, []);
 
   const filteredRoutes = router.filter((route) => {
@@ -94,9 +95,9 @@ const Routing = () => {
 
   return (
     <Routes>
-      {process.env.REACT_APP_ENV !== 'production' && (
+      {/* {process.env.REACT_APP_ENV !== 'production' && ( */}
         <Route path="/login" element={<Login />} />
-      )}
+      {/* )} */}
       <Route path="" element={<SignUp />} />
       <Route path="/signup" element={<SignUp />} />
       <Route path="/discord" element={<DiscordTemp />} />
