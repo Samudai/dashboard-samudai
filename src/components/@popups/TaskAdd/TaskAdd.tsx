@@ -377,7 +377,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
               profile_picture: store.getState().commonReducer?.profilePicture || '',
             },
             project: {
-              project_name: '',
+              project_name: project?.title ? project.title : '', 
             },
             task: {
               task_name: name,
