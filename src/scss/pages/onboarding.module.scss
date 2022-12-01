@@ -1,0 +1,30 @@
+.onboarding {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden auto;
+}
+
+.enter {
+  opacity: 0;
+  transform: translateX(100%);
+}
+
+.enterActive {
+  opacity: 1;
+  transform: translate(0);
+  transition: ease-in-out 500ms;
+  transition-property: opacity, transform;
+}
+
+.exit {
+  transform: translate(0);
+  opacity: 1;
+}
+
+.exitActive {
+  opacity: 0;
+  transform: translateX(-100%);
+  transition: ease-in-out 500ms;
+  transition-property: opacity, transform;
+}

@@ -41,6 +41,7 @@ const Twitter: React.FC = () => {
   const access =
     useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
   const navigate = useNavigate();
+  
   useEffect(() => {
     fetchData();
   }, [daoid]);
