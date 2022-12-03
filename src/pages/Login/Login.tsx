@@ -6,8 +6,8 @@ import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import './Login.scss';
 
-const log = 'USER1_LOG';
-const pass = 'USER1_PASS';
+const log = 'SamudaiFren';
+const pass = 'JAISAMUDAI';
 require('dotenv').config();
 const Login: React.FC = () => {
   const [login, setLogin] = useState<string>('');
@@ -41,7 +41,7 @@ const Login: React.FC = () => {
   return (
     <div className="temp-login">
       <form className="temp-login__block" onSubmit={onSubmit}>
-        <h2 className="team-login__title">Temp Login</h2>
+        <h2 className="team-login__title">Samudai Beta</h2>
         <Input
           className="temp-login__input"
           value={login}
