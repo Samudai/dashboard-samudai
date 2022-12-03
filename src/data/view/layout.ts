@@ -193,7 +193,7 @@ const layout: IWidget[] = [
   },
   {
     id: WidgetList.DealPipeline,
-    name: 'Dead Pipeline',
+    name: 'Deal Pipeline',
     active: true,
     draggable: false,
     col_id: 0,

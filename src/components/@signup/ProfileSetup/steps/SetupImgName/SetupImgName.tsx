@@ -119,7 +119,7 @@ const SetupImgName: React.FC<SetupImgNameProps> = ({
         placeholder="Enter your nickname"
         onChange={onChangeName}
       />
-      {!isValid && state.nickname.length > 3 && (
+      {!isValid && state.nickname.length >= 3 && (
         <h6 className="setup-img__title profile-setup__title" style={{ color: 'red' }}>
           Please enter a different nickname
         </h6>
