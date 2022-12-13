@@ -10,7 +10,7 @@ import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import ClanSetup from 'components/@pages/profile/popups/ClanSetup';
 import EditProfile from 'components/@pages/profile/popups/EditProfile';
-import ProfileClans from 'components/@pages/profile/subpages/Clans';
+import ProfileClans from 'components/@pages/profile/subpages/ClansNew';
 import ProfileIndex from 'components/@pages/profile/subpages/Profile';
 import ProfileProjects from 'components/@pages/profile/subpages/Projects';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
@@ -33,7 +33,7 @@ const Tabs: {
 } = {
   Profile: 'profile',
   Projects: 'projects',
-  // Clans: 'clans',
+  Clans: 'clans',
 };
 const Profile = () => {
   const [fetchUserProfile, { isLoading }] = useGetMemberByIdMutation();
@@ -134,7 +134,7 @@ const Profile = () => {
         </header>
         {tabActive === Tabs.Profile && <ProfileIndex userData={userData} />}
         {tabActive === Tabs.Projects && <ProfileProjects />}
-        {/* {tabActive === Tabs.Clans && <ProfileClans />} */}
+        {tabActive === Tabs.Clans && <ProfileClans />}
       </div>
       <PopupBox active={clanPopup.active} onClose={clanPopup.close}>
         <ClanSetup onClose={clanPopup.close} />

@@ -4,9 +4,11 @@ import Capabilities from 'components/@pages/onboarding/capabilities/capabilities
 import ConnectApps from 'components/@pages/onboarding/connect-apps/connect-apps';
 import ConnectWallet from 'components/@pages/onboarding/connect-wallet/connect-wallet';
 import CreateDepartment from 'components/@pages/onboarding/create-department/create-department';
+import DashbaordTutorial from 'components/@pages/onboarding/dashboard-tutorial/dashboard-tutorial';
 import StartAs from 'components/@pages/onboarding/start-as/start-as';
 import { OnboardingFormData, OnboardingScreens } from 'utils/types/onboarding';
 import styles from 'styles/pages/onboarding.module.scss';
+import Complete from 'components/@pages/onboarding/complete/complete';
 
 const getFormData = () =>
   ({
@@ -58,6 +60,15 @@ const Onboarding: React.FC = (props) => {
                 onBack={setScreen.bind(null, OnboardingScreens.CREATE_DEPARTMENT)}
                 onNext={setScreen.bind(null, OnboardingScreens.DASHBOARD_TUTORIAL)}
               />
+            )}
+            {screen === OnboardingScreens.DASHBOARD_TUTORIAL && (
+              <DashbaordTutorial
+                onBack={setScreen.bind(null, OnboardingScreens.CAPABILITIES)}
+                onNext={setScreen.bind(null, OnboardingScreens.COMPLETED)}
+              />
+            )}
+            {screen === OnboardingScreens.COMPLETED && (
+              <Complete />
             )}
           </React.Fragment>
         </CSSTransition>

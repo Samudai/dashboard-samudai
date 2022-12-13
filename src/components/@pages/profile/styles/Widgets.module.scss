@@ -1,12 +1,13 @@
-
-
-
 $colors: $clr-green, $clr-orange, $clr-lavender;
 $length: length($colors);
 
 // General
 .widget {
   width: 100%;
+
+  + .widget {
+    margin-top: 60px;
+  }
 }
 .header {
   display: flex;
@@ -88,7 +89,7 @@ $length: length($colors);
   flex-shrink: 0;
   margin-left: auto;
 
-  :global(.svg-fill){
+  :global(.svg-fill) {
     fill: $clr-green;
   }
 }
@@ -97,10 +98,10 @@ $length: length($colors);
 .badgesList {
   display: flex;
   flex-wrap: wrap;
-  margin: -16px -8px 0;
+  margin: -8px -8px 0;
 }
 .badgesItem {
-  margin: 16px 4px 0;
+  margin: 8px 4px 0;
   max-width: 60px;
   width: 60px;
   padding: 5px;
@@ -112,8 +113,8 @@ $length: length($colors);
   border-radius: 6px;
 }
 .badgesImg {
-  max-width: 44px;
-  max-height: 44px;
+  max-width: 34px;
+  max-height: 34px;
   width: 100%;
 }
 .badgesCount {
@@ -163,15 +164,6 @@ $length: length($colors);
 // Applications
 .aplList {
 }
-.aplItem {
-  padding: 23px;
-  border-radius: 15px;
-  background: $clr-black-main;
-
-  + .aplItem {
-    margin-top: 24px;
-  }
-}
 .aplhead {
   display: flex;
   align-items: center;
@@ -181,61 +173,82 @@ $length: length($colors);
   font: 500 16px/1.25 $lato;
   color: $clr-white;
 }
-.aplLink {
-  margin-left: 10px;
-  font: 600 14px/1 $lato;
-  color: $clr-orange;
-}
-.aplSkills {
-  margin-top: 16px;
-}
-.aplSkillsList {
+.ap_item {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  margin: -16px -8px 0;
-}
-.aplSkillsItem {
-  margin: 16px 4px 0;
-  white-space: nowrap;
-}
-.aplSkillsMore {
-  margin-left: 12px;
-  margin-top: 16px;
-  width: 30px;
-  height: 30px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  border: 1px dashed $clr-orange;
+  padding: 13.5px 20px;
+  background: $clr-black-main;
+  border-radius: 15px;
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  + .ap_item {
+    margin-top: 16px;
+  }
 
-  font: 600 14px/1.43 $lato;
-  color: $clr-orange;
-}
-.aplRow {
-  margin-top: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.aplCol {
-  display: flex;
-  align-items: center;
+  &_title {
+    font: $font16;
+    color: $clr-white;
+  }
 
-  font: $fontMedium;
-  color: $clr-gray-dark;
+  &_skills {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-inline: -4px;
 
-  + .aplCol {
-    margin-left: 10px;
+    &_item {
+      margin: 8px 4px 0;
+    }
+    &_more {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      margin: 8px 0 0 4px;
+      border: 1px dashed #ffca98;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font: $fontMedium;
+      color: $clr-orange;
+    }
+  }
+  &_ttl {
+    font: $fontMedium;
+    color: $clr-gray-dark;
+
+    + .ap_item_val {
+      margin-top: 8px;
+    }
+  }
+  &_val {
+    font: $fontMedium;
+    color: $clr-white;
+  }
+  &_view {
+    font: 600 14px/1 $lato;
+    color: $clr-orange;
   }
 }
-.aplProp {}
-.aplValue {
-  margin-left: 5px;
-  color: $clr-white;
+.ap_item_col {
+  flex: 0 0;
+  &_title {
+    flex-grow: 1;
+  }
+  &_people {
+    flex-basis: 16%;
+  }
+  &_payout {
+    flex-basis: 13%;
+  }
+  &_roles {
+    flex-basis: 16%;
+  }
+  &_btn {
+    flex-basis: 120px;
+  }
+  &:not(.ap_item_col_title) {
+    padding-left: 14px;
+  }
 }
 
 // Reviews
@@ -294,7 +307,8 @@ $length: length($colors);
   margin-top: 6px;
   :global(.rating__star.filled .svg-fill) {
     fill: $clr-orange;
-  }}
+  }
+}
 .reviewsItemText {
   margin-top: 16px;
   border-radius: 0 15px 15px 15px;
@@ -311,7 +325,8 @@ $length: length($colors);
   background: $clr-black;
   display: flex;
 }
-.bountyLeft {}
+.bountyLeft {
+}
 .bountyRight {
   flex-grow: 1;
   padding-left: 10px;
@@ -324,7 +339,7 @@ $length: length($colors);
   color: $clr-gray;
 }
 .bountyData {
-  margin-top: 25px;
+  margin-top: 51px;
 }
 .bountyName {
   font: $fontMedium;
@@ -332,7 +347,7 @@ $length: length($colors);
 }
 .bountyValue {
   margin-top: 10px;
-  font: 500 36px/.75 $lato;
+  font: 500 36px/0.75 $lato;
   color: $clr-white;
 }
 .bountyChart {

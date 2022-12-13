@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom';
-import { IClanInfoApplication } from 'utils/types/Clan';
+import clsx from 'clsx';
 import UserSkill from 'ui/UserSkill/UserSkill';
+import { IClanInfoApplication } from 'utils/types/Clan';
 import styles from '../../styles/Widgets.module.scss';
 
 interface ClanApplicationsProps {
@@ -14,49 +15,43 @@ const ClanApplications: React.FC<ClanApplicationsProps> = ({ applications }) => 
         <h3 className={styles.title}>Recent Applications</h3>
       </header>
       <div className={styles.content}>
-        <ul className={styles.aplList}>
-          {applications.map((apl) => (
-            <li className={styles.aplItem} key={apl.id}>
-              {/* Head */}
-              <div className={styles.aplhead}>
-                <h4 className={styles.aplTitle}>{apl.title}</h4>
-                <NavLink to="#" className={styles.aplLink}>
-                  View Application
-                </NavLink>
-              </div>
-              {/* Skills */}
-              <div className={styles.aplSkills}>
-                <ul className={styles.aplSkillsList}>
-                  {/* {apl.skills.slice(0, 3).map((skill) => (
+        <ul className={styles.apList}>
+          {applications.map((ap) => (
+            <li className={styles.ap_item} key={ap.id}>
+              <div className={clsx(styles.ap_item_col, styles.ap_item_col_title)}>
+                <h3 className={styles.ap_item_title}>{ap.title}</h3>
+                <div className={styles.ap_item_skills}>
+                  {ap.skills.slice(0, 2).map((skill) => (
                     <UserSkill
-                      skill={skill}
+                      hideCross
+                      className={styles.ap_item_skills_item}
                       key={skill.id}
-                      className={styles.aplSkillsItem}
+                      skill={skill.name}
                     />
-                  ))} */}
-                  {apl.skills.length > 3 && (
-                    <div className={styles.aplSkillsMore}>+{apl.skills.length - 3}</div>
+                  ))}
+                  {ap.skills.length > 2 && (
+                    <div className={styles.ap_item_skills_more}>
+                      +{ap.skills.length - 2}
+                    </div>
                   )}
-                </ul>
+                </div>
               </div>
-              {/* Rows */}
-              <ul className={styles.aplRow}>
-                <li className={styles.aplCol}>
-                  <p className={styles.aplProp}>Min of people</p>
-                  <p className={styles.aplValue}>{apl.min_people}</p>
-                </li>
-                <li className={styles.aplCol}>
-                  <p className={styles.aplProp}>Payout</p>
-                  <p className={styles.aplValue}>{apl.payout}</p>
-                </li>
-              </ul>
-
-              <ul className={styles.aplRow}>
-                <li className={styles.aplCol}>
-                  <p className={styles.aplProp}>Open to</p>
-                  <p className={styles.aplValue}>{apl.open_roles.join(', ')}</p>
-                </li>
-              </ul>
+              <div className={clsx(styles.ap_item_col, styles.ap_item_col_people)}>
+                <h3 className={styles.ap_item_ttl}>Min People</h3>
+                <p className={styles.ap_item_val}>{ap.min_people}</p>
+              </div>
+              <div className={clsx(styles.ap_item_col, styles.ap_item_col_payout)}>
+                <h3 className={styles.ap_item_ttl}>Payout</h3>
+                <p className={styles.ap_item_val}>{ap.payout}</p>
+              </div>
+              <div className={clsx(styles.ap_item_col, styles.ap_item_col_roles)}>
+                <p className={styles.ap_item_val}>
+                  {ap.open_roles.join(', ')}
+                </p>
+              </div>
+              <div className={clsx(styles.ap_item_col, styles.ap_item_col_btn)}>
+                <NavLink className={styles.ap_item_view} to="#">View Application</NavLink>
+              </div>
             </li>
           ))}
         </ul>
