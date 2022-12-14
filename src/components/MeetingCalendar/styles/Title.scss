@@ -61,31 +61,37 @@ $colors: $clr-green, $clr-yellow, $clr-blue, $clr-orange, $clr-green, $clr-laven
   }
 }
 
-// Small
-.meeting-calendar.small {
-  .meeting-calendar__row_title {
-    justify-content: space-between;
-  }
-  .meeting-calendar__title {
-    &,
-    &.today {
-      .meeting-calendar__title-day {
-        padding: 0;
+@media (min-width: 992px) {
+  // Small
+  .meeting-calendar.small {
+    .meeting-calendar__row_title {
+      justify-content: space-between;
+    }
+
+    .meeting-calendar__title {
+      &,
+      &.today {
+        .meeting-calendar__title-day {
+          padding: 0;
+        }
       }
     }
-  }
-  .meeting-calendar__cell:nth-child(1n) {
-    .meeting-calendar__title.today {
-      .meeting-calendar__title-day {
-        background: none;
+
+    .meeting-calendar__cell:nth-child(1n) {
+      .meeting-calendar__title.today {
+        .meeting-calendar__title-day {
+          background: none;
+        }
       }
     }
-  }
-  .meeting-calendar__cell {
-    padding: 0 8px;
-    border-bottom: none;
-  }
-  .meeting-calendar__title-circle {
-    display: none;
+
+    .meeting-calendar__cell {
+      padding: 0 8px;
+      border-bottom: none;
+    }
+
+    .meeting-calendar__title-circle {
+      display: none;
+    }
   }
 }

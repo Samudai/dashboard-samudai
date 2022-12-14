@@ -76,6 +76,9 @@ const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
             ? title()
             : title}
         </h2>
+        <a href="https://samudai.xyz" className={styles.logo}>
+          <img src={require('images/logo.png')} alt="logo" />
+        </a>
         <div className={styles.bar}>
           <div className={styles.control}>
             <NavLink
@@ -107,6 +110,11 @@ const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
             </NavLink>
           </div>
         </div>
+        <button className={styles.burgermenu}>
+          <span />
+          <span />
+          <span />
+        </button>
       </div>
     </header>
   );

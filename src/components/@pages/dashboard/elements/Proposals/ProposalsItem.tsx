@@ -1,13 +1,13 @@
 import clsx from 'clsx';
 import Button from 'ui/@buttons/Button/Button';
 import Progress from 'ui/Progress/Progress';
+import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 
 const ProposalsItem = ({ id, title, choices, scores, state }: any) => {
   const totalVotes = scores.reduce((acc: number, val: number) => acc + val, 0);
   return (
     <li className="proposals-item" key={id}>
       <div
-        style={{ maxWidth: '59%' }}
         className="proposals-item__col proposals-item__col-info"
         onClick={() => {
           window.open(
@@ -46,9 +46,12 @@ const ProposalsItem = ({ id, title, choices, scores, state }: any) => {
           {state}
         </div>
       </div>
-      <Button color="green" onClick={() => {}} style={{ padding: '8px 22px' }}>
-        <span>View</span>
-      </Button>
+      <div className="proposals-item__col proposals-item__col-controls">
+        <Button color="green" className="proposals-item__view" onClick={() => {}}>
+          <ArrowLeftIcon />
+          <span>View</span>
+        </Button>
+      </div>
       {/* <div className="proposals-item__col proposals-item__col-controls">
         <button className="proposals-item__btn">
           <ArrowDownIcon />

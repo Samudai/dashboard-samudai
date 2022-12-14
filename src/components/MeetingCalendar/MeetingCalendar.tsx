@@ -86,10 +86,6 @@ const MeetingCalendar: React.FC<MeetingCalendarProps> = ({
               )}
               <NavButton onClick={onClickNext} disabled={loading} variant="next" />
             </header>
-            <Block.Link
-              onClick={() => dispatch(setEventPopUp({ eventPopUp: true }))}
-              style={{ position: 'relative', top: '-27px', right: '10px' }}
-            />
           </>
         }
       >

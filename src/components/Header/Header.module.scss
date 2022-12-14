@@ -24,8 +24,7 @@
   display: flex;
   align-items: center;
   max-width: 1284px;
-  padding-top: 27px;
-  padding-bottom: 27px;
+  padding-block: 27px;
   position: relative;
 
   &::after {
@@ -36,6 +35,10 @@
   margin-left: -10.5px;
   font: 700 36px/0.99 $lato;
   color: #f9f9f9;
+}
+.logo {
+  display: none;
+  width: 40px;
 }
 .bar,
 .control {
@@ -121,6 +124,77 @@
     height: 100%;
     object-fit: cover;
     object-position: center;
+  }
+}
+.burgermenu {
+  display: none;
+  width: 30px;
+  height: 20px;
+  position: relative;
+
+  span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: $clr-gray-dark;
+    position: absolute;
+    left: 0;
+
+    &:nth-child(1) {
+      top: 0;
+    }
+    &:nth-child(2) {
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    &:nth-child(3) {
+      top: 100%;
+      transform: translateY(-100%);
+    }
+  }
+}
+
+@media (max-width: $laptop) {
+  .root {
+    min-height: auto;
+  }
+  .container {
+    padding-block: 18px;
+  }
+  .hello {
+    font-size: 30px;
+  }
+  .userImg {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (max-width: $tablet_big) {
+  .logo {
+    display: block;
+  }
+  .hello {
+    display: none;
+  }
+  .root,
+  .container {
+    &::after {
+      width: 100%;
+    }
+  }
+  .root {
+    padding-inline: 0;
+  }
+  .container {
+    justify-content: space-between;
+  }
+  .bar {
+    display: none;
+  }
+  .burgermenu {
+    display: block;
   }
 }
 

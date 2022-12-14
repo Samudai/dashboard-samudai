@@ -1,6 +1,3 @@
-
-
-
 .projects {
   padding: 23px 21px 12.5px 35px;
 }
@@ -29,6 +26,10 @@
 }
 .projects__list {
   margin-top: 23px;
+  overflow: auto;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 // Item
@@ -36,6 +37,8 @@
   display: flex;
   justify-content: space-between;
   padding: 13.25px 0 22.75px;
+  min-width: 680px;
+
   &:not(:last-child, &_title) {
     border-bottom: 1px solid $clr-black;
   }
@@ -57,16 +60,18 @@
   padding-right: 10px;
 
   &_name {
-    width: 43.6%;
+    // width: 43.6%;
+    flex-grow: 1;
   }
   &_start-date {
-    width: 14.8%;
+    width: 19%;
   }
   &_end-date {
-    width: 18.2%;
+    width: 19%;
   }
   &_progress {
-    flex-grow: 1;
+    // flex-grow: 1;
+    width: 150px;
     padding-right: 0;
   }
 }
@@ -102,7 +107,7 @@
 .projects-item__progress {
   max-width: 138px;
   width: 100%;
-  [data-role="progress-line"] {
+  [data-role='progress-line'] {
     background: $clr-green;
   }
 }
@@ -128,32 +133,45 @@
   }
 }
 
-// Small
-.projects.small {
-  padding: 28px 24px 0 28px;
-  border-radius: 25px;
-  .projects__list {
-    max-height: 245px;
-    margin-top: 15px;
-    padding-bottom: 15px;
-  }
-  .projects-item {
-    padding: 9px 0 8px;
-  }
-  .projects-item_title,
-  .projects-item__col_start-date,
-  .projects-item__col_end-date,
-  .projects-item__progress {
-    display: none;
-  }
-  .projects-item__col {
-    &_name {
-      width: auto;
-      flex-grow: 1;
+@media (min-width: 992px) {
+  // Small
+  .projects.small {
+    padding: 28px 24px 0 28px;
+    border-radius: 25px;
+
+    .projects__list {
+      max-height: 245px;
+      margin-top: 15px;
+      padding-bottom: 15px;
     }
-    &_progress {
-      width: auto;
-      flex-grow: 0;
+
+    .projects-item {
+      padding: 9px 0 8px;
     }
+
+    .projects-item_title,
+    .projects-item__col_start-date,
+    .projects-item__col_end-date,
+    .projects-item__progress {
+      display: none;
+    }
+
+    .projects-item__col {
+      &_name {
+        width: auto;
+        flex-grow: 1;
+      }
+
+      &_progress {
+        width: auto;
+        flex-grow: 0;
+      }
+    }
+  }
+}
+@media (max-width: $tablet_small) {
+  .projects {
+    border-radius: 20px;
+    padding: 15px;
   }
 }

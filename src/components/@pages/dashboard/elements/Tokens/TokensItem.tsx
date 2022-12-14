@@ -18,7 +18,7 @@ const TokensItem: React.FC<any> = ({
   className,
 }) => {
   return (
-    <li className={clsx('tokens-item', className, { active })} key={tokenAddress}>
+    <li className={clsx('tokens-item', title && 'tokens-item_title', className, { active })} key={tokenAddress}>
       <div className="tokens-item__col tokens-item__col_price">
         <span>
           {!title ? (token?.symbol && cutText(token?.symbol, 5)) || 'ETH' : 'Token'}
@@ -38,10 +38,12 @@ const TokensItem: React.FC<any> = ({
       >
         <span style={{ marginLeft: '13px' }}>
           {!title
-            ? parseFloat(ethers.utils.formatUnits(
-            BigNumber.from(balance),
-            !!token ? token.decimals : 18
-          )).toFixed(2) || ''
+            ? parseFloat(
+                ethers.utils.formatUnits(
+                  BigNumber.from(balance),
+                  !!token ? token.decimals : 18
+                )
+              ).toFixed(2) || ''
             : 'Balance'}
         </span>
       </div>
