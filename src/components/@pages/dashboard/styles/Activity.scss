@@ -95,6 +95,15 @@
     }
   }
 }
+
+@media (max-width: $tablet_big){
+  .reviewsActivity {
+    .popup-box__scrollable {
+      padding: 0;
+    }
+  }
+}
+
 @media (max-width: $tablet_small){
   .activity {
     border-radius: 20px;

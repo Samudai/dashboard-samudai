@@ -25,6 +25,7 @@ import styles from './styles/ActivityPopup.module.scss';
 
 interface ActivityPopupProps {
   projectsData: any;
+  onClose?: () => void;
 }
 
 // {
@@ -43,7 +44,7 @@ interface ActivityPopupProps {
 //   updated_at: string;
 // }
 
-const ActivityPopup: React.FC<ActivityPopupProps> = ({ projectsData }) => {
+const ActivityPopup: React.FC<ActivityPopupProps> = ({ projectsData, onClose }) => {
   const [projects, setProjects] = useState<any[]>([]);
   const [active, setActive] = useState<any | null>(null);
   const [load, setLoad] = useState(false);
@@ -112,7 +113,7 @@ const ActivityPopup: React.FC<ActivityPopupProps> = ({ projectsData }) => {
   }, [active]);
 
   return (
-    <Popup className={styles.root}>
+    <Popup className={styles.root} onClose={onClose}>
       <header className={styles.head}>
         <h2 className={styles.headTitle}>Recent Activity</h2>
       </header>

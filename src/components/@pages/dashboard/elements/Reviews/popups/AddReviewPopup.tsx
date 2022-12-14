@@ -160,7 +160,7 @@ const AddReview: React.FC<AddReviewProps> = ({ onClose, onClose1, fetchData, use
   };
 
   return (
-    <Popup className={styles.root}>
+    <Popup className={styles.root} onClose={onClose1}>
       <PopupTitle
         icon="/img/icons/write.png"
         title={

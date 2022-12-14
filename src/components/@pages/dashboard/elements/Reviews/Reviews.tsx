@@ -132,6 +132,7 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
           openAddPopup={reviewAdd.open}
           average={totalRatings / data.length}
           total={data.length}
+          onClose={reviewPopupState.close}
         />
       </PopupBox>
 

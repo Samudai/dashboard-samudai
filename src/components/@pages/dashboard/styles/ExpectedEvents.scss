@@ -16,6 +16,19 @@
   }
 }
 
+@media (max-width: $tablet_big) {
+  .eventCreate {
+    .popup-box__scrollable {
+      padding: 0;
+    }
+    .popup {
+      border-radius: 0;
+      border: none;
+      min-height: 100vh;
+    }
+  }
+}
+
 @media (max-width: $tablet){
   .block.expected-events {
     border-radius: 20px;

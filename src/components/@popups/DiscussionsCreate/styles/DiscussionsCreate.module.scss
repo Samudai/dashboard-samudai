@@ -75,3 +75,11 @@
 }
 .members {
 }
+@media (max-width: $tablet_small) {
+  .root {
+    padding: 30px 20px;
+  }
+  .submit {
+    width: 100%;
+  }
+}

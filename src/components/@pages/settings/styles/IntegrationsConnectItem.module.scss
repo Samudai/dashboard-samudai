@@ -68,3 +68,9 @@
 .popup {
   padding: 45px 30px 30px;
 }
+
+@media (max-width: $tablet_small){
+  .popup {
+    padding-inline: 20px;
+  }
+}

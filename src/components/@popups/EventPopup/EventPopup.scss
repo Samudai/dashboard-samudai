@@ -61,3 +61,38 @@
     }
   }
 }
+
+@media (max-width: $tablet_big) {
+  .events-popup__popup {
+    padding: 20px 40px 30px;
+  }
+}
+@media (max-width: 900px) {
+  .events-popup__popup {
+    padding-inline: 20px;
+  }
+  .events-popup__body-left {
+    padding-right: 20px;
+  }
+  .events-popup__body-right {
+    max-width: 250px;
+    width: 100%;
+  }
+}
+@media (max-width: $tablet){
+  .events-popup__body {
+    flex-direction: column;
+  }
+  .events-popup__body-left {
+    padding-right: 0;
+  }
+  .events-popup__body-right {
+    max-width: 100%;
+    margin-top: 40px;
+  }
+}
+@media (max-width: $mobile_big) {
+  .events-popup__header-controls {
+    display: none;
+  }
+}

@@ -86,7 +86,7 @@ const BlogsAdd: React.FC<BlogsAddProps> = ({ onClose, onClose1, fetchData }) => 
   };
 
   return (
-    <Popup className={styles.root}>
+    <Popup className={styles.root} onClose={onClose1}>
       <PopupTitle icon="/img/icons/file.png" title="Add Post" />
       <Input
         placeholder="Post link"

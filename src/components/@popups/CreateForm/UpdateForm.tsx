@@ -214,7 +214,7 @@ const UpdateForm: React.FC<CreateFormProps> = ({
   };
 
   return !load ? (
-    <Popup className={styles.root}>
+    <Popup className={styles.root} onClose={onClose}>
       {/* prettier-ignore */}
       <PopupTitle
         icon="/img/icons/create-form.png"

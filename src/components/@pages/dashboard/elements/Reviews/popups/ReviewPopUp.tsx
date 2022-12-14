@@ -17,6 +17,7 @@ interface ReviewPopupProps {
   reviews: blogData[];
   openAddPopup: () => void;
   fetchData: () => void;
+  onClose?: () => void;
   average: number;
   total: number;
   sameProfile?: boolean;
@@ -31,6 +32,7 @@ const ReviewPopup: React.FC<ReviewPopupProps> = ({
   total,
   sameProfile,
   contributor,
+  onClose
 }) => {
   const [page, setPage] = useState(0);
   const MAX_ELEMENTS_PER_PAGE = 10;
@@ -56,9 +58,13 @@ const ReviewPopup: React.FC<ReviewPopupProps> = ({
   };
 
   return (
-    <Popup className={styles.root}>
+    <Popup className={styles.root} onClose={onClose}>
       <div className={styles.head}>
         <h2 className={styles.headTitle}> Reviews</h2>
+        <button className={clsx(styles.controlsBtn, styles.controlsBtnMobile)} onClick={openAddPopup}>
+            <FavoriteIcon />
+            <span>Post a Review</span>
+          </button>
       </div>
       <div className={styles.controls}>
         <div className={styles.controlsLeft}>

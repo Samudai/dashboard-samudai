@@ -116,8 +116,8 @@ const Activity: React.FC = (props = {}) => {
           </Block>
         )}
       </Block.Scrollable>
-      <PopupBox active={active} onClose={close}>
-        <ActivityPopup projectsData={projects} />
+      <PopupBox className="reviewsActivity"  active={active} onClose={close}>
+        <ActivityPopup onClose={close} projectsData={projects} />
       </PopupBox>
     </Block>
   );

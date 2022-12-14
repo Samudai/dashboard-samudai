@@ -36,7 +36,7 @@
   padding: 45px 30px 40px;
 }
 
-@media (max-width: $tablet){
+@media (max-width: $tablet) {
   .root {
     padding: 15px 19px;
     border-radius: 20px;
@@ -53,5 +53,11 @@
     span {
       margin-left: 0;
     }
+  }
+}
+
+@media (max-width: $mobile_big) {
+  .createForm[data-role='popup'] {
+    padding: 30px 20px 40px;
   }
 }
