@@ -62,17 +62,54 @@ const ActiveProjects: React.FC = () => {
     fetchProjects();
   }, [activeDAO, memberid, userData]);
 
+  const pr: any = [
+    {
+      completed: true,
+      created_by: 'qweqwe',
+      description: 'sdasda',
+      link_id: 'dasdas',
+      pinned: true,
+      project_type: 'default',
+      title: 'title',
+      type: 'member',
+      visibility: 'public',
+    },
+    {
+      completed: true,
+      created_by: 'qweqwe',
+      description: 'sdasda',
+      link_id: 'dasdas',
+      pinned: true,
+      project_type: 'default',
+      title: 'title',
+      type: 'member',
+      visibility: 'public',
+    },
+    {
+      completed: true,
+      created_by: 'qweqwe',
+      description: 'sdasda',
+      link_id: 'dasdas',
+      pinned: true,
+      project_type: 'default',
+      title: 'title',
+      type: 'member',
+      visibility: 'public',
+    },
+  ];
+
   return (
     <Block className="active-projects">
       <Block.Header>
         <Block.Title>Active Projects</Block.Title>
       </Block.Header>
       <Block.Scrollable className="active-projects__scrollable">
-        {!!data && data?.data?.length > 0 ? (
+        {(!!data && data?.data?.length) || pr.length > 0 ? (
           <ProjectList
             className="active-projects__projects"
             projects={
-              !!data ? data?.data?.filter((project) => project.completed === false) : []
+              pr
+              // !!data ? data?.data?.filter((project) => project.completed === false) : []
             }
           />
         ) : (

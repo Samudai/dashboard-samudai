@@ -13,7 +13,26 @@
 .withSidebar {
   .container,
   [data-role="header-container"] {
-    padding-left: 85px;
-    padding-right: 85px;
+    padding-inline: 85px;
+    @media (max-width: $laptop){
+      padding-inline: 30px;
+    }
+    @media (max-width: $tablet_small){
+      padding-inline: 20px;
+    }
+  }
+}
+@media (max-width: $laptop_small){
+  .header_main {
+    display: none;
+  }
+}
+@media (max-width: $tablet_small){
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .credentialsBtn {
+    margin-top: 32px;
   }
 }

@@ -20,6 +20,7 @@ import { getMemberId } from 'utils/utils';
 import ClaimSubdomain from './ClaimSubdomain';
 import InvitePopUp from './InvitePopUp';
 import styles from './styles/UserControls.module.scss';
+import clsx from 'clsx';
 
 interface UserInfoProps {
   call?: boolean;
@@ -135,14 +136,14 @@ const UserControls: React.FC<UserInfoProps> = memo(
           </Button>
         )}
         {feed && showClaim && !subdomain && (
-          <button className={styles.claimBtn} onClick={subDomain.open}>
+          <button className={clsx(styles.claimBtn, styles.btn)} onClick={subDomain.open}>
             {!newDomain && <LinkIcon />}
             {/* <LockIcon /> */}
             <span>{newDomain ? newDomain : 'Claim Subdomain'}</span>
           </button>
         )}
         {feed && showClaim && !!subdomain && (
-          <button className={styles.claimBtn}>
+          <button className={clsx(styles.claimBtn, styles.btn)}>
             <span>{subdomain}</span>
           </button>
         )}

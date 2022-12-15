@@ -85,7 +85,7 @@ const Profile = () => {
       className={isProfile && styles.withSidebar}
       hideSidebar={isProfile}
     >
-      <Header hello />
+      <Header className={styles.header_main} hello />
       <div className={clsx('container', styles.container)}>
         <header className={styles.header}>
           <TabNavigation>
@@ -107,6 +107,7 @@ const Profile = () => {
               </Button> */}
               <Button
                 color="green"
+                className={styles.credentialsBtn}
                 onClick={() => {
                   if (!streamId) {
                     return toast(

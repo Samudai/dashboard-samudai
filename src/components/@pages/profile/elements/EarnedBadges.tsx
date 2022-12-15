@@ -16,6 +16,7 @@ const EarnedBadges: React.FC = () => {
   const streamId = useTypedSelector(selectStreamId);
   const { memberid } = useParams();
   const providerEth = useTypedSelector(selectProvider);
+  
   const fetchBadges = async () => {
     const { data } = await axios.get<any[]>('/mockup/earned-badges.json');
     setData(data);
