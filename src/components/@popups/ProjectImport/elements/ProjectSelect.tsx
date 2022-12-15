@@ -1,3 +1,4 @@
+import clsx from 'clsx';
 import Select from 'react-select';
 import colors from 'root/constants/colors';
 import { selectStyles } from 'root/constants/selectStyles1';
@@ -20,7 +21,7 @@ function ProjectSelect<T extends { id: string; name: string; value?: string }>({
 }: ProjectSelectProps<T>) {
   return (
     <Select
-      className={styles.select}
+      className={clsx(styles.select, className)}
       value={value}
       options={options.map((v) => ({ ...v, value: v.id }))}
       classNamePrefix="rs"

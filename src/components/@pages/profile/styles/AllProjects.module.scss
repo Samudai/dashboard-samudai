@@ -1,6 +1,3 @@
-
-
-
 .root {
   background: none;
   border: none;
@@ -25,5 +22,13 @@
 }
 .showMore {
   font: 600 14px/1 $lato;
-  color: $clr-orange
+  color: $clr-orange;
+}
+@media (max-width: $laptop) {
+  .list {
+    [data-role='list'] {
+      padding-right: 16px;
+      max-height: 400px;
+    }
+  }
 }

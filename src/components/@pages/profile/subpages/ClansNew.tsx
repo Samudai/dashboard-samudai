@@ -13,7 +13,7 @@ import useInput from 'hooks/useInput';
 import { HatButton, HatInfo } from 'components/chat/elements/Components';
 import Hat from 'components/chat/elements/Hat';
 import Settings from 'components/chat/elements/Settings';
-import { ProjectCard, ProjectList } from 'components/project';
+import { ProjectList } from 'components/project';
 import Input from 'ui/@form/Input/Input';
 import ChatIcon from 'ui/SVG/ChatIcon';
 import LinkArrowIcon from 'ui/SVG/LinkArrowIcon';

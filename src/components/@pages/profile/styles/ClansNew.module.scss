@@ -161,3 +161,122 @@
 .clans_applications {
   margin-top: 60px;
 }
+
+@media (max-width: $laptop) {
+  .clans_list_item {
+    flex-basis: calc(25% - 16px);
+  }
+}
+@media (max-width: $tablet_big) {
+  .clans_list_item {
+    flex-basis: calc(100% / 3 - 16px);
+  }
+}
+@media (max-width: $tablet) {
+  .clans {
+    padding-top: 48px;
+  }
+  .clans_head {
+    flex-direction: column;
+    align-items: flex-start;
+
+    &_input {
+      margin-left: 0;
+      margin-top: 24px;
+      padding-inline: 0;
+    }
+  }
+  .clans_list {
+    margin-top: 28px;
+    flex-wrap: nowrap;
+    overflow: auto;
+    &_item {
+      flex-basis: 235px;
+    }
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+  .clans_hat {
+    margin-top: 24px;
+  }
+  .clans_hat {
+    &_info {
+      [data-class='info-content'] {
+        align-items: flex-start;
+        flex-direction: column;
+
+        h3 {
+          font-size: 16px;
+        }
+
+        p {
+          margin-top: 4px;
+          margin-left: 0;
+        }
+      }
+    }
+  }
+}
+@media (max-width: $tablet_big) {
+  .clans_info {
+    &_left {
+      padding-right: 30px;
+    }
+  }
+  .clans_row {
+    display: flex;
+    flex-direction: column;
+
+    &_bounty {
+      max-width: 100%;
+      padding-right: 0;
+    }
+
+    &_badges {
+      margin-top: 36px;
+      flex: 0 0 auto;
+      max-width: 100%;
+    }
+  }
+}
+@media (max-width: $tablet) {
+  .clans_info {
+    margin-top: 48px;
+    flex-direction: column;
+
+    &_left {
+      max-width: 100%;
+      margin-top: 36px;
+      padding-right: 0;
+    }
+
+    &_right {
+      order: -1;
+      flex-grow: 0 0 auto;
+    }
+  }
+}
+@media (max-width: $mobile) {
+  .clans_hat {
+    &_chat {
+      margin-right: 8px;
+      flex-direction: column;
+
+      > div {
+        margin-right: 0;
+      }
+      span {
+        margin-top: 8px;
+      }
+    }
+  }
+}
+@media (max-width: $mobile_small) {
+  .clans_hat_chat {
+    span {
+      display: none;
+    }
+  }
+}

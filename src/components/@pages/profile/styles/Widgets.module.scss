@@ -95,6 +95,10 @@ $length: length($colors);
 }
 
 // Earned Badget
+.badgesContent {
+  margin-top: 20px;
+  overflow: hidden;
+}
 .badgesList {
   display: flex;
   flex-wrap: wrap;
@@ -122,6 +126,22 @@ $length: length($colors);
   font: 900 10.5px/1.25 $lato;
   color: $clr-green;
   text-align: center;
+}
+
+@media (max-width: $tablet) {
+  .badgesContent {
+    overflow: auto;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+  .badgesList {
+    flex-wrap: nowrap;
+  }
+  .badgesItem {
+    min-width: 60px;
+    flex-shrink: 0;
+  }
 }
 
 // Members
@@ -172,6 +192,9 @@ $length: length($colors);
 .aplTitle {
   font: 500 16px/1.25 $lato;
   color: $clr-white;
+}
+.apContent {
+  margin-top: 20px;
 }
 .ap_item {
   display: flex;
@@ -248,6 +271,64 @@ $length: length($colors);
   }
   &:not(.ap_item_col_title) {
     padding-left: 14px;
+  }
+}
+
+@media (max-width: $laptop) {
+  .ap_item {
+    flex-wrap: wrap;
+
+    &_col {
+      &_title {
+        flex-basis: 100%;
+        order: 1;
+      }
+      &_roles {
+        margin-top: 24px;
+        flex-basis: 100%;
+        order: 2;
+      }
+      &_payout {
+        flex-basis: 50%;
+        order: 4;
+        margin-top: 16px;
+      }
+      &_people {
+        flex-basis: 50%;
+        order: 3;
+        margin-top: 16px;
+      }
+      &_btn {
+        order: 5;
+        margin-top: 24px;
+      }
+      &:not(.ap_item_col_title) {
+        padding-left: 0;
+      }
+    }
+  }
+}
+@media (max-width: $mobile) {
+  .apContent {
+    overflow: auto;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+    margin-inline: -20px;
+    padding-inline: 20px;
+  }
+  .apList {
+    display: flex;
+    margin-inline: -11px;
+  }
+  .ap_item {
+    flex-shrink: 0;
+    width: 85%; 
+    margin-inline: 11px;;
+
+    + .ap_item {
+      margin-top: 0;
+    }
   }
 }
 

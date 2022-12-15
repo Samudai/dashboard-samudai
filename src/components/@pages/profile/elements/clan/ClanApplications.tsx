@@ -14,7 +14,7 @@ const ClanApplications: React.FC<ClanApplicationsProps> = ({ applications }) => 
       <header className={styles.header}>
         <h3 className={styles.title}>Recent Applications</h3>
       </header>
-      <div className={styles.content}>
+      <div className={styles.apContent}>
         <ul className={styles.apList}>
           {applications.map((ap) => (
             <li className={styles.ap_item} key={ap.id}>

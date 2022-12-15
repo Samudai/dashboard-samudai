@@ -125,6 +125,12 @@ const Profile = () => {
               </Button>
             </div>
           )}
+          {tabActive === Tabs.Clans && (
+            <Button color='green'>
+              <PlusIcon />
+              <span>Create Clan</span>
+            </Button>
+          )}
           {/* {tabActive === Tabs.Projects && <ProjectCreator />} */}
           {/* {tabActive === Tabs.Clans && (
             <Button color="green" onClick={clanPopup.open}>

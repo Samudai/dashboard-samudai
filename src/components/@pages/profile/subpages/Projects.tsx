@@ -253,19 +253,18 @@ const Projects: React.FC = () => {
             </Select.List>
           </Select>
           {view === defaultViews.Kanban && task.length > 0 && (
-            <div style={{ display: 'flex' }}>
-              <div style={{ width: '150px', marginRight: '10px' }}>
-                <ProjectSelect
-                  value={activeDropDown}
-                  options={dropDownValues}
-                  onChange={handleDropDownChange}
-                />
-              </div>
+            <div className={styles.rightPart}>
+              <ProjectSelect
+                className={styles.personal}
+                value={activeDropDown}
+                options={dropDownValues}
+                onChange={handleDropDownChange}
+              />
               {activeDropDown.name === 'Personal' && (
                 <Button
                   className={styles.newTask}
                   onClick={newTask.open}
-                  style={{ height: '40px', alignSelf: 'center', marginTop: '15px' }}
+                  style={{ height: '40px', alignSelf: 'center'}}
                 >
                   <PlusIcon />
                   <span>New Task</span>
