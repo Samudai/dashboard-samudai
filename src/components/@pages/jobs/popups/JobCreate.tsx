@@ -76,7 +76,7 @@ const JobCreate: React.FC<JobCreateProps> = () => {
   return (
     <Popup className={styles.root}>
       <header className={styles.head}>
-        <h2 className={styles.title}>What do you want to publish?</h2>
+        <h2 className={styles.titleMain} data-title>What do you want to publish?</h2>
       </header>
       <TabNavigation className={styles.tabs}>
         {Object.values(JobType).map((type) => (

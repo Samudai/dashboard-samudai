@@ -2,6 +2,7 @@
   background: $clr-black-main;
   border-radius: 13.5px;
   padding: 10px 7px 14px;
+  overflow: hidden;
 }
 .calendar_head {
   display: flex;
@@ -34,8 +35,13 @@
 .calendar_head_nbsp {
   flex: 1 1 50%;
 }
-.calendar_body {
+.calendar_scroller {
+  overflow: auto;
   margin-top: 18px;
+}
+.calendar_body {
+  min-width: calc(58px * 7);
+  overflow: hidden;
 }
 .calendar_weeks {
   display: flex;
@@ -45,6 +51,7 @@
 }
 .calendar_weeks_item {
   flex: 0 0 calc(100% / 7);
+  min-width: 55px;
   display: flex;
   align-items: center;
 
@@ -86,6 +93,8 @@
 .calendar_day {
   margin: 4px 1.5px 0;
   flex: 0 0 calc(100% / 7 - 3px);
+  min-width: 55px;
+  min-height: 42px;
   overflow: hidden;
   background: #2b2e31;
   border-radius: 6.5px;

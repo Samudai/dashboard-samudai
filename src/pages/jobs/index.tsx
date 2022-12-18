@@ -16,6 +16,9 @@ import { getFilterList } from 'components/@pages/jobs/utils/getFilterList';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Filter from 'components/@popups/components/elements/Filter';
 import Header from 'components/Header/Header';
+import Button from 'ui/@buttons/Button/Button';
+import ArchiveIcon from 'ui/SVG/ArchiveIcon';
+import PlusIcon from 'ui/SVG/PlusIcon';
 import { JobFilter as FilterType, JobType, Opportunity } from 'utils/types/Jobs';
 import { toggleArrayItem } from 'utils/use';
 import styles from 'styles/pages/jobs.module.scss';
@@ -74,7 +77,22 @@ const Jobs: React.FC = () => {
     <div className={styles.root}>
       <Header hello />
       <div className={clsx('container', styles.container)}>
-        <h1 className={styles.title}>Jobs</h1>
+        <div className={styles.head}>
+          <h1 className={styles.title}>Jobs</h1>
+          <div className={styles.headRight}>
+            <Button color="green" className={styles.headViewBtn}>
+              <span>View Applicants</span>
+            </Button>
+            <Button
+              color="orange"
+              className={styles.headPostBtn}
+              onClick={createPopup.open}
+            >
+              <PlusIcon />
+              <span>Post New</span>
+            </Button>
+          </div>
+        </div>
         <JobHead
           tabs={Object.values(JobType)}
           tabActive={currentTab}
@@ -88,6 +106,17 @@ const Jobs: React.FC = () => {
           onSaved={savedPopup.open}
           savedActive={savedJobs.length > 0}
         />
+
+        <button
+          className={styles.controlsBtn}
+          data-class="filter"
+          onClick={savedPopup.open}
+        >
+          <ArchiveIcon
+            className={savedJobs.length > 0 ? styles.controlsBtnSvgFill : null}
+          />
+          <span>Saved Jobs</span>
+        </button>
         <JobFilters
           bounty={data.bounty}
           filter={data.filter}

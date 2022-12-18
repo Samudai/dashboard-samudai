@@ -10,4 +10,32 @@
   border-radius: 25px;
   display: flex;
   flex-direction: column;
+  position: relative;
+}
+
+.board_wrapper {
+  width: 100%;
+}
+
+@media (max-width: $tablet) {
+  .board:not(.boardModal) {
+    max-width: 100%;
+    min-height: 100vh;
+    border: none;
+    border-radius: 0;
+  }
+  .board_wrapper {
+    margin: auto;
+    padding-bottom: 50px;
+  }
+  .board_backBtn {
+    position: absolute;
+    left: 20px;
+    top: 33px;
+  }
+}
+@media (max-width: $mobile){
+  .board {
+    padding-inline: 20px;
+  }
 }

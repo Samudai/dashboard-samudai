@@ -58,7 +58,7 @@ const JobInfo: React.FC<JobInfoProps> = ({ data, type }) => {
             />
           </li>
           <li className={styles.col}>
-            <h3 className={styles.name}>Department</h3>
+            <h3 className={styles.name} data-dark>Department</h3>
             <p className={clsx(styles.name, styles.department)}>{data.department}</p>
           </li>
         </ul>
@@ -74,7 +74,7 @@ const JobInfo: React.FC<JobInfoProps> = ({ data, type }) => {
             </p>
           </li>
           <li className={styles.col}>
-            <h3 className={styles.name}>Minimum of people</h3>
+            <h3 className={styles.name} data-dark>Minimum of people</h3>
             <p className={styles.minPeople}>{data.req_people_count}</p>
           </li>
           {type === JobType.BOUNTY && (

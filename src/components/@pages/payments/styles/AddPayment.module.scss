@@ -97,3 +97,13 @@
     color: $clr-orange;
   }
 }
+
+@media (max-width: $tablet_small){
+  .root {
+    padding-inline: 20px;
+  }
+  .submitBtn,
+  .sent {
+    width: 100%;
+  }
+}

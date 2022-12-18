@@ -4,7 +4,7 @@
 
   &_apps {
     &::before {
-      content: "";
+      content: '';
       display: block;
       width: 100%;
       height: 100%;
@@ -131,4 +131,35 @@
 .exitActive {
   transform: scale(0);
   transition: transform 0.4s ease-in-out;
+}
+
+@media (max-width: $tablet) {
+  .dashboard_workspace {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dashboard_col {
+    &:first-child,
+    &:last-child {
+      width: 100%;
+    }
+
+    + .dashboard_col {
+      margin-top: 20px;
+    }
+  }
+}
+@media (max-width: $mobile) {
+  .dashboard_controls {
+    justify-content: space-between;
+
+    &_btn {
+      max-width: calc(50% - 8px);
+
+      + .dashboard_controls_btn {
+        margin-left: 0;
+      }
+    }
+  }
 }

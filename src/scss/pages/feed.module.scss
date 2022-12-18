@@ -24,6 +24,7 @@
 }
 .col {
   flex: 0 0 calc(50% - 20px);
+  overflow: hidden;
 }
 /* Sidebar */
 .sidebar {
@@ -44,4 +45,54 @@
 }
 .sidebar_inner {
   padding: 65px 33px;
+}
+
+@media (max-width: $laptop_big){
+  .sidebar {
+    max-width: 435px;
+  }
+}
+@media (max-width: $laptop){
+  .wrapper {
+    padding-inline: 30px 20px;
+  }
+}
+@media (max-width: $laptop_small){
+  .row {
+    flex-direction: column;
+  }
+  .col {
+    flex-basis: 100%;
+
+    + .col {
+      margin-top: 48px;
+    }
+  }
+  .sidebar {
+    max-width: 390px;
+  }
+}
+@media (max-width: $tablet){
+  .container {
+    flex-direction: column;
+  }
+  .left {
+    display: none;
+  }
+  .sidebar {
+    max-height: unset;
+    height: auto;
+    position: relative;
+    order: -1;
+    max-width: 100%;
+    width: 100%;
+  }
+  .wrapper {
+    padding-inline: 20px;
+  }
+}
+@media (max-width: $tablet_small){
+  .sidebar_inner {
+    padding: 30px 20px 45px;
+  }
 }

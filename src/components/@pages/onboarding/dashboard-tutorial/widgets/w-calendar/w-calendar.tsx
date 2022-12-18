@@ -40,36 +40,38 @@ const WCalendar: React.FC<WCalendarProps> = ({ className }) => {
         </div>
         <div className={styles.calendar_head_nbsp} />
       </header>
-      <div className={styles.calendar_body}>
-        <ul className={styles.calendar_weeks}>
-          {weeks.map((week) => (
-            <li
-              className={styles.calendar_weeks_item}
-              data-active={week.active}
-              data-today={dayjs().weekday() === week.weekday}
-              key={week.name}
-            >
-              <span>{week.name.slice(0, className === 'col2' ? 2 : 3)}</span>
-            </li>
-          ))}
-        </ul>
-        <div className={styles.calendar_days}>
-          <ul className={styles.calendar_days_list}>
-            {data.map((day) => (
+      <div className={styles.calendar_scroller}>
+        <div className={styles.calendar_body}>
+          <ul className={styles.calendar_weeks}>
+            {weeks.map((week) => (
               <li
-                className={styles.calendar_day}
-                data-active={day.meetings > 0}
-                key={day.date}
+                className={styles.calendar_weeks_item}
+                data-active={week.active}
+                data-today={dayjs().weekday() === week.weekday}
+                key={week.name}
               >
-                <h4 className={styles.calendar_day_current}>{day.date}</h4>
-                {day.meetings > 0 && (
-                  <p className={styles.calendar_day_meet}>
-                    <span>{day.meetings}</span> <span>meeting</span>
-                  </p>
-                )}
+                <span>{week.name.slice(0, className === 'col2' ? 2 : 3)}</span>
               </li>
             ))}
           </ul>
+          <div className={styles.calendar_days}>
+            <ul className={styles.calendar_days_list}>
+              {data.map((day) => (
+                <li
+                  className={styles.calendar_day}
+                  data-active={day.meetings > 0}
+                  key={day.date}
+                >
+                  <h4 className={styles.calendar_day_current}>{day.date}</h4>
+                  {day.meetings > 0 && (
+                    <p className={styles.calendar_day_meet}>
+                      <span>{day.meetings}</span> <span>meeting</span>
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </div>

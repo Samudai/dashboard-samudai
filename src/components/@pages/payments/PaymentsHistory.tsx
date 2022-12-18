@@ -493,7 +493,34 @@ const PaymentsHistory: React.FC = () => {
       console.log('payment pending', transactionData);
 
       setPaymentsRes(transactionData || []);
-
+      setPaymentsRes([
+        { 
+          amount: '100',
+          chain_id: 1,
+          completed_at: '2022-12-17',
+          created_at: '2022-12-17',
+          created_by: 'Daymere',
+          currency: 'USDT',
+          dao: 'qwe',
+          id: '1',
+          initiated_at: 'initated',
+          payment_id: 'pid',
+          payment_type: 'paid',
+          receiver: 'receiver',
+          sender: 'sender', 
+          status: 'paid',
+          task_id: 'w',
+          transaction_hash: 'dqwdv12v',
+          updated_at: '2022-12-17',
+          value: {
+            amount: '242',
+            contract_address: 'd21d21',
+            currency: 'USDT',
+            logo: '/img/icons/eth.svg',
+            name: 'asdas'
+          }
+        }
+      ])
       // const alchemyObj = alchemy(transactionData?.txn?.[0].chain_id);
       // console.log('payment alchemy', alchemyObj);
     };

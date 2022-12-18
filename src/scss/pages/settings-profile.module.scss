@@ -53,3 +53,26 @@
   margin-top: 60px;
   margin-left: auto;
 }
+@media (max-width: $tablet_big) {
+  .root {
+    padding-left: 30px;
+  }
+}
+@media (max-width: $tablet){
+  .root,
+  .portfolioLinks {
+    padding-left: 0;
+    max-width: 100%;
+  }
+  .inputWrapper {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .input {
+    margin-left: 0;
+    margin-top: 12px;
+  }
+  .saveBtn {
+    width: 100%;
+  }
+}

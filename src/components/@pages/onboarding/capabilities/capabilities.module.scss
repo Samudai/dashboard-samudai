@@ -38,7 +38,7 @@
       [data-fill] {
         stroke-width: 2px;
         stroke: $clr-black-main;
-        fill: $clr-black-main
+        fill: $clr-black-main;
       }
     }
   }
@@ -48,14 +48,19 @@
     color: $clr-white;
   }
 
-  &[data-active="true"] {
+  &[data-active='true'] {
     .capabilities_item_checkbox {
       background-color: $clr-green;
       svg {
         opacity: 1;
       }
     }
-  } 
+  }
+}
+.capabilities_hint {
+  margin-top: 16px;
+  font: $fontMedium;
+  color: $clr-white;
 }
 .capabilities_next {
   margin-left: auto;
@@ -63,4 +68,27 @@
   padding: 14px;
   max-width: 129px;
   width: 100%;
+}
+
+@media (max-width: $tablet) {
+  .capabilities_next {
+    max-width: 100%;
+  }
+}
+@media (max-width: $mobile) {
+  .capabilities_next {
+    margin-top: 40px;
+  }
+  .capabilities_item {
+    flex-basis: calc(100% - 20px);
+
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+
+    &_name {
+      margin-top: 0;
+      margin-left: 16px;
+    }
+  }
 }

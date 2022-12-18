@@ -11,7 +11,7 @@
   display: flex;
   align-items: center;
 }
-.title {
+.titleMain {
   font: $font16;
   color: $clr-white;
 }
@@ -123,6 +123,7 @@
 }
 .payout_select {
   width: 123px;
+  flex-shrink: 0;
   margin-left: 30px;
 }
 /* Captain */
@@ -304,4 +305,41 @@
 }
 .footSaveBtn {
   margin-left: 16px;
+}
+@media (max-width: $mobile_big) {
+  .root[data-role='popup'] {
+    padding-inline: 20px;
+  }
+  .title {
+    font-size: 14px;
+  }
+  .tabs {
+    margin-top: 36px;
+  }
+  .item {
+    + .item {
+      margin-top: 24px;
+    }
+  }
+  .payout_select {
+    margin-left: 10px;
+  }
+  .deadlinesCol {
+    flex: 0 0 calc(50% - 5px);
+  }
+  .footCancelBtn,
+  .footSaveBtn {
+    padding: 14px;
+    flex-grow: 1;
+  }
+}
+@media (max-width: $mobile_small){
+  .addTaskBtn {
+    > div {
+      margin-right: 0;
+    }
+    > p {
+      display: none;
+    }
+  }
 }

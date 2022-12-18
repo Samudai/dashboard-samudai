@@ -1,8 +1,13 @@
 .onboarding {
   min-height: 100vh;
+  max-width: calc(100vw - 8px);
   display: flex;
   flex-direction: column;
   overflow: hidden auto;
+
+  @media (max-width: $tablet){
+    max-width: 100vw;
+  }
 }
 
 .enter {

@@ -44,6 +44,7 @@ const Capabilities: React.FC<CapabilitiesProps> = ({
             </li>
           ))}
         </ul>
+        <p className={styles.capabilities_hint}>Don't worry you can always add/remove widgets</p>
         <Button className={styles.capabilities_next} color="orange" onClick={onNext}>
           <span>Next</span>
         </Button>

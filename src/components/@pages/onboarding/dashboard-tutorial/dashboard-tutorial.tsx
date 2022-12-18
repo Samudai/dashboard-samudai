@@ -43,7 +43,7 @@ const DashboardTutorial: React.FC<DashboardTutorialProps> = ({ onBack, onNext })
       setStep(2);
     } else if (!showedApps) {
       setShowedApps(true);
-      setActiveApps(true);  
+      setActiveApps(true);
     } else {
       onNext();
     }
@@ -203,8 +203,8 @@ const DashboardTutorial: React.FC<DashboardTutorialProps> = ({ onBack, onNext })
             <span>Next</span>
           </Button>
         </div>
-        {activeApps && <ConnectApps onClose={setActiveApps.bind(null, false)} />}
       </div>
+      {activeApps && <ConnectApps onClose={setActiveApps.bind(null, false)} />}
     </Board>
   );
 };

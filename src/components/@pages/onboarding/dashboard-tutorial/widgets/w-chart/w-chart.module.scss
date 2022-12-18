@@ -102,7 +102,7 @@
     align-items: center;
     justify-content: center;
     user-select: none;
-    
+
     &:first-child {
       color: $clr-green;
     }
@@ -148,5 +148,36 @@
     width: 100%;
     user-select: none;
     pointer-events: none;
+  }
+}
+@media (max-width: $mobile) {
+  .chart {
+    flex-direction: column;
+  }
+  .chart_sidebar {
+    max-width: 100%;
+  }
+  .chart_body {
+    margin-top: 25px;
+  }
+  .chart_sidebar {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin: -10px -5px 0;
+    padding-right: 0;
+    max-width: unset;
+    width: unset;
+  }
+  .chart_btn {
+    flex: 0 0 calc(50% - 10px);
+    margin: 10px 5px 0;
+    border-radius: 12px;
+    border: 1px solid $clr-black;
+    padding: 11px;
+
+    &:first-child {
+      border-radius: 12px;
+    }
   }
 }

@@ -1,6 +1,3 @@
-
-
-
 .startas__sign {
   margin-top: 29px;
   display: flex;
@@ -26,9 +23,25 @@
   }
 
   &:not(.--active):hover {
-    filter: brightness(0.9)
+    filter: brightness(0.9);
   }
 }
 .startas__controls {
   margin-top: 67px;
+}
+
+@media (max-width: $laptop) {
+  .startas__sign {
+    flex-direction: column;
+  }
+  .startas__btn {
+    flex-basis: 100%;
+
+    + .startas__btn {
+      margin-top: 20px;
+    }
+  }
+  .startasbtn {
+    width: 100%;
+  }
 }

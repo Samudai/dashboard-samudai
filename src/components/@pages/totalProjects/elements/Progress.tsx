@@ -112,6 +112,7 @@ const Progress: React.FC<ProgressProps> = ({ statistic, projects }) => {
             </div>
           </li>
         ))}
+
         {/* {items.map(([projectName, count]) => (
           <li className={styles.item} key={projectName}>
             <div className={styles.itemWrapper}>

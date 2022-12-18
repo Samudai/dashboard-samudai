@@ -1,6 +1,6 @@
 import React from 'react';
-import Button from 'ui/@buttons/Button/Button';
 import Board from '../../board/board';
+import Button from 'ui/@buttons/Button/Button';
 import styles from './connect-apps.module.scss';
 
 interface ConnectAppsProps {
@@ -9,7 +9,12 @@ interface ConnectAppsProps {
 
 const ConnectApps: React.FC<ConnectAppsProps> = ({ onClose }) => {
   return (
-    <Board title="Connect Apps" icon="/img/icons/apps.png" className={styles.apps}>
+    <Board
+      isModal
+      title="Connect Apps"
+      icon="/img/icons/apps.png"
+      className={styles.apps}
+    >
       <div className={styles.apps_list}>
         <button className={styles.apps_btn}>
           <img

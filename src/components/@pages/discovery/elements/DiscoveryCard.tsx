@@ -95,6 +95,7 @@ const DiscoveryCard: React.FC<DiscoveryCardProps> = ({ type, data, favDaoId: fav
       className={clsx(styles.root, styles[type])}
       onClick={handleClickButton}
       style={{ cursor: 'pointer' }}
+      data-class="card"
     >
       <div className={styles.wrapper}>
         <header className={styles.head} style={{ marginBottom: '10px' }}>

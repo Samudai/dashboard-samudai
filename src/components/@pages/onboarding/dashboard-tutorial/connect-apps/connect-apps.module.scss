@@ -71,3 +71,16 @@
   max-width: 129px;
   width: 100%;
 }
+
+@media (max-width: $tablet) {
+  .apps {
+    position: fixed;
+    min-height: 100vh;
+    min-width: 100%;
+    border: none;
+    border-radius: 0;
+  }
+  .apps_next {
+    max-width: 100%;
+  }
+}

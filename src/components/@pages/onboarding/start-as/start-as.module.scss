@@ -27,3 +27,24 @@
   max-width: 129px;
   width: 100%;
 }
+@media (max-width: $tablet) {
+  .start_variant {
+    flex-direction: column;
+  }
+  .start_btn {
+    flex: 0 0 auto;
+    width: 100%;
+
+    + .start_btn {
+      margin-top: 20px;
+    }
+  }
+  .start_next {
+    max-width: 100%;
+  }
+}
+@media (max-width: $mobile){
+  .start_next {
+    margin-top: 40px;
+  }
+}

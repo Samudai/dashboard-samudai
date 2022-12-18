@@ -126,7 +126,7 @@ const Profile = () => {
             </div>
           )}
           {tabActive === Tabs.Clans && (
-            <Button color='green'>
+            <Button color='green' className={styles.createClanBtn}>
               <PlusIcon />
               <span>Create Clan</span>
             </Button>

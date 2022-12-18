@@ -49,3 +49,13 @@
   max-width: 129px;
   width: 100%;
 }
+@media (max-width: $tablet){
+  .dep_next {
+    max-width: 100%;
+  }
+}
+@media (max-width: $mobile){
+  .dep_next {
+    margin-top: 40px;
+  }
+}
