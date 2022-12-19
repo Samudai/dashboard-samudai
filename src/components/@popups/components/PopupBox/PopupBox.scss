@@ -38,7 +38,7 @@
 }
 @media (max-width: $tablet_small) {
   .popup-box__scrollable {
-    padding: 0;
+    padding: 0 !important;
   }
 }
 

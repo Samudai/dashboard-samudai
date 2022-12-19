@@ -2,6 +2,11 @@
   max-width: 1010px;
   padding: 27px 33px 30px;
 }
+.files_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
 .title {
   font: $font24;
   color: $clr-gray;
@@ -34,6 +39,17 @@
     margin-left: 8px;
     font: 600 14px/1 $lato;
     color: $clr-orange;
+  }
+
+  &_mobile {
+    display: none;
+  }
+
+  @media (max-width: $tablet) {
+    display: none;
+    &_mobile {
+      display: flex;
+    }
   }
 }
 .folders {
@@ -184,6 +200,15 @@
   padding-block: 0;
   background: none;
   margin-bottom: 16px;
+
+  @media (max-width: $tablet) {
+    [data-mobile-hide] {
+      display: none;
+    }
+    [data-mobile-pd] {
+      min-width: auto;
+    }
+  }
 }
 .filesTitleName {
   font: $fontMedium;
@@ -194,6 +219,10 @@
   font: $fontMedium;
   color: $clr-white;
   text-align: right;
+}
+.attch_wrapper {
+  display: flex;
+  align-items: center;
 }
 /*
   Paginate
@@ -217,4 +246,9 @@
 }
 .paginatePageActive {
   color: $clr-orange;
+}
+@media (max-width: $tablet) {
+  .root[data-role='popup'] {
+    padding-inline: 20px;
+  }
 }

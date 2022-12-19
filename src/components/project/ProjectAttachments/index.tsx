@@ -83,12 +83,26 @@ const ProjectAttachments: React.FC<ProjectAttachmentsProps> = ({ onClose, projec
   }, [project?.project_id]);
 
   const swiperProps: SwiperProps = {
-    slidesPerView: 6,
+    slidesPerView: 2,
     allowTouchMove: false,
     modules: [Navigation],
     navigation: {
       prevEl: `.${styles.prevButton}`,
       nextEl: `.${styles.nextButton}`,
+    },
+    breakpoints: {
+      505: {
+        slidesPerView: 3,
+      },
+      676: {
+        slidesPerView: 4,
+      },
+      851: {
+        slidesPerView: 5,
+      },
+      992: {
+        slidesPerView: 6,
+      },
     },
     onInit: setSwiper,
     onSlideChange: (swiper) => setActiveSlide(swiper.activeIndex),
@@ -215,12 +229,13 @@ const ProjectAttachments: React.FC<ProjectAttachmentsProps> = ({ onClose, projec
       <div className={styles.folders}>
         <div className={styles.row}>
           <h3 className={styles.smallTitle}>Folders</h3>
-          {access && (
-            <button className={styles.addBtn} onClick={addFolderPopup.open}>
-              <PlusIcon />
-              <span>Add Folder</span>
-            </button>
-          )}
+          {access ||
+            (true && (
+              <button className={styles.addBtn} onClick={addFolderPopup.open}>
+                <PlusIcon />
+                <span>Add Folder</span>
+              </button>
+            ))}
         </div>
         {folders.length > 0 && (
           <div
@@ -277,7 +292,14 @@ const ProjectAttachments: React.FC<ProjectAttachmentsProps> = ({ onClose, projec
       {/* Files */}
       {!!selectedFolder && (
         <div className={styles.files}>
-          <h3 className={styles.smallTitle}>Files</h3>
+          <div className={styles.files_head}>
+            <h3 className={styles.smallTitle}>Files</h3>
+
+            <FileInput className={clsx(styles.addBtn, styles.addBtn_mobile)} onChange={handleFileLoad}>
+              <UploadIcon />
+              <span>Upload Files</span>
+            </FileInput>
+          </div>
           <div className={clsx(styles.row, styles.rowFiles)}>
             <Input
               placeholder="Search File"
@@ -303,35 +325,32 @@ const ProjectAttachments: React.FC<ProjectAttachmentsProps> = ({ onClose, projec
             )}
           </div> */}
             {access && (
-              <button>
                 <FileInput className={styles.addBtn} onChange={handleFileLoad}>
                   <UploadIcon />
                   <span>Upload Files</span>
                 </FileInput>
-              </button>
-            )}
+              )}
           </div>
           {/* Files > List */}
           {foldersFilter.length > 0 ? (
             <div className={styles.filesTable}>
               <div className={clsx(styles.filesTitle, itemStyles.attch)}>
-                {/* <div className={itemStyles.checkboxCol}>
+                <div className={styles.attch_wrapper}>
+                  {/* <div className={itemStyles.checkboxCol}>
               <Checkbox active={false} className={itemStyles.checkbox} />
             </div> */}
-                <div className={itemStyles.fileCol}>
-                  <p className={styles.filesTitleName}>Name</p>
-                </div>
-                {/* <div className={itemStyles.sizeCol}>
+                  <div className={itemStyles.fileCol} data-mobile-hide>
+                    <p className={styles.filesTitleName}>Name</p>
+                  </div>
+                  {/* <div className={itemStyles.sizeCol}>
                   <p className={styles.filesTitleName}>Size</p>
                 </div> */}
-                <div className={itemStyles.dateCol}>
-                  <p className={styles.filesTitleName}>Date</p>
-                </div>
-                <div className={itemStyles.controlsCol}>
-                  <p className={styles.filesTitleLength}>
-                    {foldersFilter?.length}
-                    items
-                  </p>
+                  <div className={itemStyles.dateCol}>
+                    <p className={styles.filesTitleName}>Date</p>
+                  </div>
+                  <div className={itemStyles.controlsCol} data-mobile-pd>
+                    <p className={styles.filesTitleLength}>{folders?.length} items</p>
+                  </div>
                 </div>
               </div>
               <ul className={clsx(styles.filesList, 'orange-scrollbar')}>
@@ -339,19 +358,18 @@ const ProjectAttachments: React.FC<ProjectAttachmentsProps> = ({ onClose, projec
                   ?.slice(
                     page * MAX_ELEMENTS_PER_PAGE,
                     page * MAX_ELEMENTS_PER_PAGE + MAX_ELEMENTS_PER_PAGE
-                  )
-                  .map((file) => (
-                    <ProjectAttachmentsItem
-                      name={file.name}
-                      size={file.metadata?.size}
-                      createdAt={file.created_at}
-                      url={file.url}
-                      key={file.project_file_id}
-                      handleFileDelete={handleFileDelete}
-                      id={file.project_file_id}
-                      access={access}
-                    />
-                  ))}
+                  ).map((file) => (
+                  <ProjectAttachmentsItem
+                    name={file.name}
+                    size={file.metadata?.size}
+                    createdAt={file.created_at}
+                    url={file.url}
+                    key={file.project_file_id}
+                    handleFileDelete={handleFileDelete}
+                    id={file.project_file_id}
+                    access={access}
+                  />
+                ))}
               </ul>
               {(foldersFilter || []).length > 0 && (
                 <ReactPaginate

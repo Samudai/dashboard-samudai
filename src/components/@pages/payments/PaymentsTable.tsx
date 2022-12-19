@@ -23,7 +23,6 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
   temp,
   updateStatus,
 }) => {
-  console.log('payment data', data);
   return (
     <div className={clsx('payments-table', className)}>
       <div className="payments-table__row payments-table__row_title">
@@ -35,12 +34,7 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
           <div className="payments-table__col payments-table__col_request">Receiver</div>
           <div className="payments-table__col payments-table__col_approved">Approved</div>
           <div className="payments-table__col payments-table__col_status">Status</div>
-          <div
-            className="payments-table__col payments-table__col_status"
-            style={{ alignSelf: 'flex-end' }}
-          >
-            Link
-          </div>
+          <div className="payments-table__col payments-table__col_link">Link</div>
         </div>
       </div>
       <TransitionGroup className="payments-table__items" component="ul">

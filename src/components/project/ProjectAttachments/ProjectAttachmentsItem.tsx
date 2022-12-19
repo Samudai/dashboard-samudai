@@ -29,41 +29,44 @@ const ProjectAttachmentsItem: React.FC<ProjectAttachmentsItemProps> = ({
 }) => {
   return (
     <li className={styles.attch}>
-      {/* <div className={styles.checkboxCol}>
+      <p className={styles.attch_topdate}>{dayjs(createdAt).format('DD MMM YYYY, h:mm A')}</p>
+      <div className={styles.attch_wrapper}>
+        {/* <div className={styles.checkboxCol}>
         <Checkbox active={false} className={styles.checkbox} />
       </div> */}
-      <div className={styles.fileCol}>
-        <File
-          name={name}
-          url={'#'}
-          size={size}
-          className={styles.file}
-          download={false}
-        />
-      </div>
-      {/* <div className={styles.sizeCol}>
+        <div className={styles.fileCol}>
+          <File
+            name={name}
+            url={'#'}
+            size={size}
+            className={styles.file}
+            download={false}
+          />
+        </div>
+        {/* <div className={styles.sizeCol}>
         <div className={styles.text}>{size}</div>
       </div> */}
-      <div className={styles.dateCol}>
-        <div className={styles.text}>
-          {dayjs(createdAt).format('DD MMM YYYY, h:mm A')}
+        <div className={styles.dateCol}>
+          <div className={styles.text}>
+            {dayjs(createdAt).format('DD MMM YYYY, h:mm A')}
+          </div>
         </div>
-      </div>
-      <div className={styles.controlsCol}>
-        <div className={styles.controls}>
-          <button
-            className={styles.downloadBtn}
-            onClick={() => {
-              downloadFile(url, StorageType.IPFS, name);
-            }}
-          >
-            <DownloadIcon />
-          </button>
-          {access && (
-            <button className={styles.removeBtn} onClick={() => handleFileDelete(id)}>
-              <TrashIcon />
+        <div className={styles.controlsCol}>
+          <div className={styles.controls}>
+            <button
+              className={styles.downloadBtn}
+              onClick={() => {
+                downloadFile(url, StorageType.IPFS, name);
+              }}
+            >
+              <DownloadIcon />
             </button>
-          )}
+            {access && (
+              <button className={styles.removeBtn} onClick={() => handleFileDelete(id)}>
+                <TrashIcon />
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </li>

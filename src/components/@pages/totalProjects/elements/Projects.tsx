@@ -158,7 +158,7 @@ const Projects: React.FC<ProjectsProps> = ({ projects, fetch1 }) => {
             <LayoutGridIcon />
           </button>
         </div>
-        {access || true && (
+        {access && (
           <div className={styles.headNav}>
             {/* <NavLink to="#" className={styles.btnView} onClick={handleShowMore}>
             <span>{maxView === 3 ? 'View All' : 'Show Less'}</span>

@@ -55,3 +55,53 @@
     margin-top: 16px;
   }
 }
+
+@media (max-width: $tablet) {
+  .root[data-role='popup'] {
+    padding-inline: 20px;
+  }
+  .container {
+    flex-direction: column;
+  }
+  .left,
+  .right {
+    flex: 0 0 auto;
+  }
+  .left {
+    border: none;
+  }
+  .right {
+    margin-top: 50px;
+    padding: 0;
+  }
+  .tabs {
+    display: flex;
+    max-width: 100%;
+    text-align: center;
+    background: $clr-black-main;
+    border-radius: 17px;
+  }
+  .tabsItem {
+    flex: 0 0 50%;
+    background: none;
+    box-shadow: none;
+
+    + .tabsItem {
+      margin: 0;
+    }
+  }
+}
+@media (max-width: $mobile){
+  .tabs {
+    border-radius: 14px;
+  }
+  .tabsItem {
+    padding: 12px;
+    border-radius: 14px;
+    font-size: 14px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

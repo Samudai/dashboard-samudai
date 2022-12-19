@@ -494,7 +494,7 @@ const PaymentsHistory: React.FC = () => {
 
       setPaymentsRes(transactionData || []);
       setPaymentsRes([
-        { 
+        {
           amount: '100',
           chain_id: 1,
           completed_at: '2022-12-17',
@@ -507,7 +507,7 @@ const PaymentsHistory: React.FC = () => {
           payment_id: 'pid',
           payment_type: 'paid',
           receiver: 'receiver',
-          sender: 'sender', 
+          sender: 'sender',
           status: 'paid',
           task_id: 'w',
           transaction_hash: 'dqwdv12v',
@@ -517,10 +517,10 @@ const PaymentsHistory: React.FC = () => {
             contract_address: 'd21d21',
             currency: 'USDT',
             logo: '/img/icons/eth.svg',
-            name: 'asdas'
-          }
-        }
-      ])
+            name: 'asdas',
+          },
+        },
+      ]);
       // const alchemyObj = alchemy(transactionData?.txn?.[0].chain_id);
       // console.log('payment alchemy', alchemyObj);
     };
@@ -535,6 +535,35 @@ const PaymentsHistory: React.FC = () => {
     setPayments(payments || []);
     // console.log('payment pend', paymentsData?.data);
   }, [paymentsData, isSuccess, daoid, activeDao, temp, paymentsRes, paymentTab]);
+
+  const pr: daoPaymentObject[] = [
+    {
+      amount: '100',
+      chain_id: 1,
+      completed_at: '2022-12-19',
+      created_at: '2022-12-19',
+      created_by: 'vano',
+      currency: 'USDT',
+      dao: '1',
+      id: '1',
+      initiated_at: '2022-12-19',
+      payment_id: '1',
+      payment_type: 'type',
+      receiver: 'not vano',
+      sender: 'vano',
+      status: 'paid',
+      task_id: '1',
+      transaction_hash: 'saddsa',
+      updated_at: '2022-12-19',
+      value: {
+        amount: '100',
+        contract_address: 'sdq13d c21c',
+        currency: 'USDT',
+        logo: '/img/icons/user-1.png',
+        name: 'Transaction',
+      },
+    },
+  ];
 
   return (
     <>
@@ -571,6 +600,7 @@ const PaymentsHistory: React.FC = () => {
             temp={temp}
           />
         )}
+
         <PopupBox active={addPayment.active} onClose={addPayment.toggle}>
           <AddPayment onSubmit={handleAddPayment} onClose={addPayment.toggle} />
         </PopupBox>
