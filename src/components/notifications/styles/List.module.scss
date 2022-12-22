@@ -22,3 +22,9 @@
   z-index: 2;
   padding-bottom: 150px;
 }
+
+@media (max-width: $tablet){
+  .line {
+    display: none;
+  }
+}

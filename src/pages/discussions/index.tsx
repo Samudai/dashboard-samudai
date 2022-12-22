@@ -118,44 +118,49 @@ const Discussions: React.FC = () => {
         <>
           <Header title={`${daoName}`} />
           <div className={clsx('container', styles.container)}>
-            <RouteHeader className={styles.head} title="Discussions">
-              <div className={styles.headPosts}>
-                <ChartIcons.Increase />
-                <span>{items?.length} Posts</span>
+            <RouteHeader className={styles.head}>
+              <div className={styles.head_left}>
+                <h1 className={styles.head_title}>Discussions</h1>
+                <div className={styles.headPosts}>
+                  <ChartIcons.Increase />
+                  <span>{items?.length} Posts</span>
+                </div>
               </div>
-              <SettingsDropdown
-                className={styles.filter}
-                onToggle={setActiveDropdown}
-                button={
-                  <div className={styles.filterBtn}>
-                    <SettingsIcon />
-                    <span>Filter</span>
-                  </div>
-                }
-              >
-                {Object.values(DiscussionEnums.DiscussionCategory).map((type) => {
-                  const active = filter.includes(type);
-                  return (
-                    <SettingsDropdown.Item
-                      className={clsx(
-                        styles.filterItem,
-                        active && styles.filterItemActive
-                      )}
-                      onClick={toggleFilter.bind(null, type)}
-                      key={type}
-                    >
-                      <Checkbox active={active} className={styles.filterCheckbox} />
-                      <p className={styles.filterName}>{capitaliseFirstLetter(type)}</p>
-                    </SettingsDropdown.Item>
-                  );
-                })}
-              </SettingsDropdown>
-              {access && (
-                <Button className={styles.headBtn} onClick={createPopup.open}>
-                  <PlusIcon />
-                  <span>Create New</span>
-                </Button>
-              )}
+              <div className={styles.head_right}>
+                <SettingsDropdown
+                  className={styles.filter}
+                  onToggle={setActiveDropdown}
+                  button={
+                    <div className={styles.filterBtn}>
+                      <SettingsIcon />
+                      <span>Filter</span>
+                    </div>
+                  }
+                >
+                  {Object.values(DiscussionEnums.DiscussionCategory).map((type) => {
+                    const active = filter.includes(type);
+                    return (
+                      <SettingsDropdown.Item
+                        className={clsx(
+                          styles.filterItem,
+                          active && styles.filterItemActive
+                        )}
+                        onClick={toggleFilter.bind(null, type)}
+                        key={type}
+                      >
+                        <Checkbox active={active} className={styles.filterCheckbox} />
+                        <p className={styles.filterName}>{capitaliseFirstLetter(type)}</p>
+                      </SettingsDropdown.Item>
+                    );
+                  })}
+                </SettingsDropdown>
+                {access && (
+                  <Button className={styles.headBtn} onClick={createPopup.open}>
+                    <PlusIcon />
+                    <span>Create New</span>
+                  </Button>
+                )}
+              </div>
             </RouteHeader>
             <div className={styles.content}>
               <Outlet context={items} />

@@ -50,3 +50,36 @@
   max-width: 400px;
   margin: auto;
 }
+@media (max-width: $laptop) {
+  .content {
+    padding-left: 20px;
+  }
+}
+@media (max-width: $laptop_small) {
+  .sidebar {
+    margin-inline: -25px;
+  }
+  .container {
+    flex-direction: column;
+  }
+  .content {
+    padding-inline: 0;
+  }
+}
+@media (max-width: $tablet_big){
+  .sidebar {
+    margin-inline: -15px;
+  }
+}
+@media (max-width: $tablet){
+  .teamInfo {
+    flex-direction: column;
+    min-height: auto;
+    background: none;
+    border-radius: 0;
+  }
+  .content {
+    padding-inline: 0;
+    padding-bottom: 0;
+  }
+}

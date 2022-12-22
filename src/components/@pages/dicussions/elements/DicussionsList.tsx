@@ -28,7 +28,7 @@ const DiscussionsList: React.FC<DiscussionsListProps> = ({ className, children }
       )}
       ref={ref}
     >
-      <div className={styles.content}>
+      <div className={styles.content} data-class="content">
         {React.Children.map(children, (child) => {
           return child;
         })}

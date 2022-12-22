@@ -1,6 +1,3 @@
-
-
-
 .root,
 .list,
 .controls {
@@ -19,7 +16,7 @@
     width: 19%;
   }
   &.colDate {
-    width: 19%;
+    width: 24%;
   }
   &.colAmount {
     width: 13%;
@@ -82,5 +79,35 @@
   }
   &.controlBtnPay {
     margin-left: 16px;
+  }
+}
+
+@media (max-width: $laptop_big) {
+  .col {
+    &.colProvider {
+      width: 30%;
+    }
+
+    &.colDate {
+      padding-left: 8px;
+      width: 77%;
+    }
+
+    &.colAmount,
+    &.colCurrency,
+    &.colName {
+      width: 0;
+      display: none;
+    }
+
+    &.colStatus {
+      flex-grow: 1;
+      display: flex;
+    }
+  }
+}
+
+@media (max-width: $mobile_small){
+  .col.colDate {
   }
 }

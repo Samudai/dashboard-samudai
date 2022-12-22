@@ -10,6 +10,7 @@ interface SidebarProps {
   controls?: JSX.Element;
   children?: React.ReactNode;
   className?: string;
+  classNameHead?: string;
   searchProps?: {
     value: string;
     placeholder?: string;
@@ -24,6 +25,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   controls,
   searchProps,
   className,
+  classNameHead
 }) => {
   const [overflowList, setOverflowList] = useState<boolean>(false);
   const listRef = useRef<HTMLUListElement>(null);
@@ -37,7 +39,7 @@ const Sidebar: React.FC<SidebarProps> = ({
 
   return (
     <div className={clsx(styles.root, className)}>
-      <header className={styles.head}>
+      <header className={clsx(styles.head, classNameHead)}>
         <h3 className={styles.headTitle}>{title}</h3>
         {controls}
       </header>

@@ -101,15 +101,13 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
   };
   return (
     <div className={clsx(styles.root, className)}>
-      <div style={{ minWidth: '500px' }}>
-        <TextArea
-          className={styles.input}
-          value={value}
-          onChange={onChange}
-          placeholder="Type message..."
-          onKeyDown={handleKeyDown}
-        />
-      </div>
+      <TextArea
+        className={styles.input}
+        value={value}
+        onChange={onChange}
+        placeholder="Type message..."
+        onKeyDown={handleKeyDown}
+      />
       <div className={styles.control}>
         {/* <button className={styles.controlItem}>
           <img src="/img/icons/chat-smile.svg" alt="icon" />

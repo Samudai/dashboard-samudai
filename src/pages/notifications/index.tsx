@@ -80,7 +80,9 @@ const Notifications = () => {
         <div className={styles.info}>
           <NfInfo />
         </div>
-        {paymentData.length > 0 && activeTab !== 'general' && (
+        {
+        // paymentData.length > 0 && 
+        activeTab !== 'general' && (
           <NfList className={styles.body}>
             <Outlet />
           </NfList>

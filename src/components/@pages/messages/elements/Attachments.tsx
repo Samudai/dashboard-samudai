@@ -17,7 +17,7 @@ import Magnifier from 'ui/SVG/Magnifier';
 import TrashIcon from 'ui/SVG/TrashIcon';
 import TextOverflow from 'ui/TextOverflow/TextOverflow';
 import { FileHelper } from 'utils/helpers/FileHelper';
-import { attachments as data } from '../temp_data';
+import { attachments1 as data } from '../temp_data';
 import styles from '../styles/Attachments.module.scss';
 
 interface AttachmentsProps {
@@ -49,11 +49,22 @@ const Attachments: React.FC<AttachmentsProps> = ({ onClickBack }) => {
   };
 
   const sliderSettings: SwiperProps = {
-    slidesPerView: 4,
+    slidesPerView: 1,
     modules: [Navigation],
     navigation: {
       nextEl: `.${styles.imagesNext}`,
     },
+    breakpoints: {
+      385: {
+        slidesPerView: 2,
+      },
+      991: {
+        slidesPerView: 3
+      },
+      1366: {
+        slidesPerView: 4
+      }
+    }
   };
 
   const images = filterFiles(data, [FileHelper.extensions.image]);

@@ -65,9 +65,63 @@
   }
 }
 
+.headMore {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  transition: transform .2s ease-in-out;
 
-@media (max-height: 828px){
+  svg {
+    width: 90%;
+    max-height: 90%;
+    transform: scaleX(-1);
+    [data-stroke] {
+      stroke: $clr-white;
+    }
+  }
+}
+
+@media (max-height: 828px) {
   .sidebar {
     padding-top: 30px;
+  }
+}
+
+@media (max-width: $laptop) {
+  .root {
+    width: 350px;
+    padding: 40px 30px;
+
+    &_users {
+      .input,
+      .userList {
+        display: block;
+      }
+      .headMore {
+        transform: rotate(-90deg);
+      }
+    }
+  }
+  .input,
+  .userList {
+    display: none;
+  }
+  .headMore {
+    display: flex;
+  }
+}
+@media (max-width: $laptop_small) {
+  .root {
+    width: 100%;
+    height: auto;
+    background: transparent;
+    position: relative;
+  }
+  .userList {
+    flex: 0 0 auto;
+    height: auto;
   }
 }
