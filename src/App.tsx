@@ -13,6 +13,7 @@ import FastNotifications from 'components/FastNotifications';
 import listenNotification from 'utils/notification/listenNotification';
 import { toggleScroll } from 'utils/use';
 import { getMemberId } from 'utils/utils';
+import Menu from 'components/menu/menu';
 
 const socket = store.getState().commonReducer.socket;
 const provider = store.getState().commonReducer.provider;
@@ -35,6 +36,7 @@ const App = () => {
 
   return (
     <React.Fragment>
+      <Menu />
       <FastNotifications />
       <Routing />
     </React.Fragment>
