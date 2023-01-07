@@ -36,7 +36,7 @@ const UserInfo: React.FC<UserInfoProps> = ({
           <img src="/img/icons/user-4.png" alt="avatar" className="img-cover" />
         )}
       </div>
-      ¯
+
       <div className={styles.content}>
         <h4 className={styles.name} data-role="ui-name" style={{ marginBottom: '10px' }}>
           {data?.name || data?.username}

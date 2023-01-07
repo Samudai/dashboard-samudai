@@ -167,6 +167,12 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({
                         sessionStorage.removeItem('new');
                         sessionStorage.removeItem('apps');
                         navigate('/dashboard/1');
+                        toast(
+                          'Success',
+                          10000,
+                          'Initial onboarding successful. Please navigate to settings to complete your profile.',
+                          ''
+                        )();
                       });
                   } catch (err) {
                     setLoading(false);
@@ -203,6 +209,12 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({
                     sessionStorage.removeItem('new');
                     sessionStorage.removeItem('apps');
                     navigate('/' + localStorage.getItem('daoId') + '/dashboard/1');
+                    toast(
+                      'Success',
+                      10000,
+                      'Initial onboarding successful. Please navigate to settings to complete your profile.',
+                      ''
+                    )();
                   });
               } catch (err) {
                 setLoading(false);
@@ -244,6 +256,12 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({
             sessionStorage.removeItem('new');
             sessionStorage.removeItem('apps');
             navigate(`/${member_id}/profile`);
+            toast(
+              'Success',
+              10000,
+              'Initial onboarding successful. Please navigate to settings to complete your profile.',
+              ''
+            )();
           })
           .catch((err) => {
             setLoading(false);

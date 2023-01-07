@@ -26,9 +26,11 @@ import Loader from 'components/Loader/Loader';
 import Button from 'ui/@buttons/Button/Button';
 import CommandIcon from 'ui/SVG/CommandIcon';
 import NoteIcon from 'ui/SVG/NoteIcon';
+import PeopleIcon from 'ui/SVG/PeopleIcon';
 import ProjectsNoteIcon from 'ui/SVG/ProjectsNoteIcon';
 import ChartIcons from 'ui/SVG/chart';
 import SidebarIcons from 'ui/SVG/sidebar';
+import JobsBoardIcon from 'ui/SVG/sidebar/JobsBoardIcon';
 import TeamIcon from 'ui/SVG/sidebar/TeamIcon';
 import { verifyLitAccess } from 'utils/lit-protocol/litProtocol';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
@@ -158,23 +160,23 @@ const Dao = () => {
               <div className="page-dao__tabs">
                 <DaoTabButton
                   className="page-dao__tabs-btn page-dao__tabs-btn_explore"
-                  title="Projects"
-                  icon={<ProjectsNoteIcon />}
-                  link={'/' + activeDao + routes.projectsTotal}
+                  title="Explore DAOs"
+                  icon={<CommandIcon />}
+                  link={'/' + activeDao + routes.discovery}
                 />
 
                 <DaoTabButton
                   className="page-dao__tabs-btn page-dao__tabs-btn_contributors"
-                  title="Discussions"
-                  icon={<SidebarIcons.Discussions />}
-                  link={'/' + activeDao + routes.dicussions}
+                  title="Explore Contributors"
+                  icon={<PeopleIcon />}
+                  link={'/' + activeDao + routes.discovery}
                 />
 
                 <DaoTabButton
                   className="page-dao__tabs-btn page-dao__tabs-btn_find"
-                  title="Team"
-                  icon={<TeamIcon />}
-                  link={'/' + activeDao + routes.team}
+                  title="Opportunities"
+                  icon={<JobsBoardIcon />}
+                  // link={'/' + activeDao + routes.team}
                 />
               </div>
             )}

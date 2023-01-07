@@ -72,9 +72,18 @@ const StartAs: React.FC<StartAsProps> = ({ state, setState, onNextModal }) => {
           className={clsx('startas__btn', getActiveBtn('admin'))}
           onClick={onChangeAccountType.bind(null, 'admin')}
         >
-          <span>DAO Admin</span>
+          <span>DAO</span>
         </button>
       </div>
+      {state.account_type === 'admin' ? (
+        <h6 className="startas__helper setup-img__title">
+          Starting as a DAO will require you to add Samudai bot
+          to your DAO's discord server. Please proceed only if you have the required access in your
+          community.
+        </h6>
+      ) : (
+        <></>
+      )}
       <div className="modal-controls startas__controls">
         {!!state.account_type && <ControlButton title="Next" onClick={handleNext} />}
       </div>
