@@ -271,7 +271,17 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
 
   return (
     <Modal>
-      <ModalTitle icon="/img/icons/apps.png" title="Connect to different Apps" />
+      <ModalTitle
+        icon="/img/icons/apps.png"
+        title="Connect to different Apps"
+        subtitle={
+          connected && !content && id === 'admin'
+            ? 'Please add Samudai Bot and other tools you are using to pre-populate the dashbaord for incoming users'
+            : connected && !content && id === 'contributor'
+            ? 'Connecting Discord will help us in identifying the guilds you are a part of to make onboarding easier'
+            : ''
+        }
+      />
       <ConnectList className="connect-apps__list">
         {!dbot && (
           <ConnectList.Discord
@@ -602,6 +612,12 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
                   sessionStorage.removeItem('new');
                   sessionStorage.removeItem('apps');
                   navigate(`/${selectedDiscordInfo.dao_id}/dashboard/1`);
+                  toast(
+                    'Success',
+                    10000,
+                    'Initial onboarding successful. Please navigate to settings to complete your profile.',
+                    ''
+                  )();
                 })
                 .catch((err) => {
                   console.log(err);
