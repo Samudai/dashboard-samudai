@@ -25,6 +25,7 @@ import styles from './styles/ActivityPopup.module.scss';
 
 interface ActivityPopupProps {
   projectsData: any;
+  activityData: activityResponse;
 }
 
 // {
@@ -43,7 +44,7 @@ interface ActivityPopupProps {
 //   updated_at: string;
 // }
 
-const ActivityPopup: React.FC<ActivityPopupProps> = ({ projectsData }) => {
+const ActivityPopup: React.FC<ActivityPopupProps> = ({ projectsData, activityData }) => {
   const [projects, setProjects] = useState<any[]>([]);
   const [active, setActive] = useState<any | null>(null);
   const [load, setLoad] = useState(false);
@@ -75,17 +76,26 @@ const ActivityPopup: React.FC<ActivityPopupProps> = ({ projectsData }) => {
         // setProjects(data);
         // setActive(data[0]);
         console.log('activity projects', projectsData);
+        console.log('activity', activityData);
         // const projects = await getProjects(payload).unwrap();
         // console.log('projectsData', projects);
         // const data = projects.data.map((item) => {
         //   return item;
         // });
-        const projectActivity = await getPActivity(projectsData[0]?.project_id!).unwrap();
-        console.log('projectActivity', projectActivity);
         setProjects(projectsData);
-        setActive(projectsData![0]);
-        setActivity(projectActivity.data);
-        setLoad(true);
+        if (projectsData![0].project_name === 'All Activity') {
+          setActive(projectsData![0]);
+          setActivity(activityData.data);
+          setLoad(true);
+        } else {
+          const projectActivity = await getPActivity(
+            projectsData[0]?.project_id!
+          ).unwrap();
+          console.log('projectActivity', projectActivity);
+          setActive(projectsData![0]);
+          setActivity(projectActivity.data);
+          setLoad(true);
+        }
       } catch (e) {
         setLoad(true);
         console.log(e);
@@ -97,11 +107,15 @@ const ActivityPopup: React.FC<ActivityPopupProps> = ({ projectsData }) => {
     const fn = async () => {
       try {
         // setLoad(false);
-        const projectActivity: activityResponse = await getPActivity(
-          active!.project_id!
-        ).unwrap();
-        console.log('projectActivity', projectActivity);
-        setActivity(projectActivity.data);
+        if (active.project_name === 'All Activity') {
+          setActivity(activityData.data);
+        } else {
+          const projectActivity: activityResponse = await getPActivity(
+            active!.project_id!
+          ).unwrap();
+          console.log('projectActivity', projectActivity);
+          setActivity(projectActivity.data);
+        }
         // setLoad(true);
       } catch (e) {
         // setLoad(true);

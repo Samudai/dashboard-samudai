@@ -4,6 +4,7 @@ import ActivityPopup from '../../popups/Activity/ActivityPopup';
 import axios from 'axios';
 import clsx from 'clsx';
 import { useLazyGetActivityQuery } from 'store/services/Dashboard/dashboard';
+import { activityResponse } from 'store/services/Dashboard/model';
 import usePopup from 'hooks/usePopup';
 import useRequest from 'hooks/useRequest';
 import styles from 'components/@pages/dashboard/styles/Reviews.module.scss';
@@ -18,6 +19,9 @@ import '../../styles/Activity.scss';
 const Activity: React.FC = (props = {}) => {
   const { active, open, close } = usePopup();
   const [data, setData] = useState<any[]>([]);
+  const [activityResponse, setActivityResponse] = useState<activityResponse>(
+    {} as activityResponse
+  );
   const { daoid } = useParams();
   const [getActivity, { isLoading }] = useLazyGetActivityQuery();
   const [projects, setProject] = useState<any[]>([]);
@@ -42,6 +46,7 @@ const Activity: React.FC = (props = {}) => {
       .unwrap()
       .then((res) => {
         console.log('activity', res);
+        setActivityResponse(res);
         const data = res.data.map((item, id) => {
           return {
             idx: id,
@@ -117,7 +122,16 @@ const Activity: React.FC = (props = {}) => {
         )}
       </Block.Scrollable>
       <PopupBox active={active} onClose={close}>
-        <ActivityPopup projectsData={projects} />
+        <ActivityPopup
+          projectsData={[
+            ...projects,
+            {
+              project_id: '',
+              project_name: 'All Activity',
+            },
+          ]}
+          activityData={activityResponse}
+        />
       </PopupBox>
     </Block>
   );

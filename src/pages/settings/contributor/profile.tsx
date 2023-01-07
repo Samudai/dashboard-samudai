@@ -157,7 +157,9 @@ const Profile: React.FC<ProfileProps> = (props) => {
     if (!formData.name.trim()) return toast('Failure', 5000, 'Name is required', '')();
     if (!!formData.name.trim()) {
       const regex = new RegExp('^(?=.{2,20}$)[a-zA-Z]+(?: [a-zA-Z]+)?$');
-      if (!regex.test(formData.name.trim().toLowerCase()))
+      // if (!regex.test(formData.name.trim().toLowerCase()))
+      //Will allow all unicode values
+      if (!formData.name.trim().normalize)
         return toast('Failure', 5000, 'Please Enter a Valid Name', '')();
     }
     if (!formData.username.trim())
