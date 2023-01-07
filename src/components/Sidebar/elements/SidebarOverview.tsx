@@ -91,7 +91,7 @@ const SidebarOverview = () => {
             title="Payments"
           />
         )}
-        <RouteLink
+        {/* <RouteLink
           refValue={jobRef}
           onClick={(e) => {
             e.stopPropagation();
@@ -100,7 +100,7 @@ const SidebarOverview = () => {
           to={'#'}
           icon={<JobsBoardIcon />}
           title="Jobs Board"
-        />
+        /> */}
         {/* <RouteLink
           onClick={onClick}
           to={routes.messages + '/' + activeDao}
