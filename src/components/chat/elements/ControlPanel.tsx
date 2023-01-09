@@ -50,6 +50,10 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
       },
     };
     try {
+      if (payload.message.content === '' && payload.message.type === 'file') {
+        toast('Failure', 5000, "You can't send an empty message", '')();
+        return;
+      }
       const res = await createMessage(payload).unwrap();
       mixpanel.track('create_discussion_message', {
         discussion_id: id!,
@@ -65,6 +69,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
       toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
     }
   };
+
   const handleFileLoad = async (file: File | null) => {
     try {
       const ext = file?.name.split('.').pop();
