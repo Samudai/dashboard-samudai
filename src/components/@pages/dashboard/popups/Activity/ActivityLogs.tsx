@@ -33,19 +33,18 @@ const ActivityLogs: React.FC<ActivityLogsProps> = (activity) => {
   };
 
   useEffect(() => {
-
     getUniqueDays(activity.activity);
   }, [activity]);
 
   // dayjs(timestamp).format('YYYY-MM-DD')
   return (
     <div className={styles.root}>
-      {activity.activity.length > 0 ? (
+      {activity?.activity?.length > 0 ? (
         Object.keys(data)?.map((day) => {
           return (
             <PeriodList date={day}>
               {data[day].map((item: any) => {
-                return <LogMerge data={item}/>;
+                return <LogMerge data={item} />;
               })}
             </PeriodList>
           );

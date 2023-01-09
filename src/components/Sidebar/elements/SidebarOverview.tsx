@@ -12,9 +12,11 @@ import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import DashboardAlert from 'components/UserProfile/DashboardAlert';
 import RouteLink from 'ui/RouteLink';
 import PaymentsIcon from 'ui/SVG/PaymentsIcon';
+import ProjectsNoteIcon from 'ui/SVG/ProjectsNoteIcon';
 import SearchStatusIcon from 'ui/SVG/SearchStatusIcon';
 import SidebarIcons from 'ui/SVG/sidebar';
 import JobsBoardIcon from 'ui/SVG/sidebar/JobsBoardIcon';
+import TeamIcon from 'ui/SVG/sidebar/TeamIcon';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import '../styles/SidebarOverview.scss';
@@ -51,7 +53,6 @@ const SidebarOverview = () => {
           to={activeDao !== '' ? `/${activeDao}/dashboard/1` : '#'}
           title="Dashboard"
         />
-
         <RouteLink
           onClick={onClick}
           to={'/' + getMemberId() + `/discovery`}
@@ -61,12 +62,36 @@ const SidebarOverview = () => {
         {accessActiveDao && (
           <RouteLink
             onClick={onClick}
+            to={'/' + activeDao + routes.projectsTotal}
+            icon={<SidebarIcons.ProjectBoard />}
+            title="Projects"
+          />
+        )}
+        {accessActiveDao && (
+          <RouteLink
+            onClick={onClick}
+            to={'/' + activeDao + routes.team}
+            icon={<TeamIcon />}
+            title="Team"
+          />
+        )}
+        {accessActiveDao && (
+          <RouteLink
+            onClick={onClick}
+            to={'/' + activeDao + routes.dicussions}
+            icon={<SidebarIcons.Discussions />}
+            title="Discussions"
+          />
+        )}
+        {accessActiveDao && (
+          <RouteLink
+            onClick={onClick}
             to={'/' + activeDao + routes.payments}
             icon={<PaymentsIcon />}
             title="Payments"
           />
         )}
-        <RouteLink
+        {/* <RouteLink
           refValue={jobRef}
           onClick={(e) => {
             e.stopPropagation();
@@ -75,7 +100,7 @@ const SidebarOverview = () => {
           to={'#'}
           icon={<JobsBoardIcon />}
           title="Jobs Board"
-        />
+        /> */}
         {/* <RouteLink
           onClick={onClick}
           to={routes.messages + '/' + activeDao}
