@@ -112,11 +112,11 @@ const SetupImgName: React.FC<SetupImgNameProps> = ({
           </div>
         </button>
       </div>
-      <h4 className="setup-img__title profile-setup__title">Add Alias</h4>
+      <h4 className="setup-img__title profile-setup__title">Add Username</h4>
       <Input
         className="setup-img__input"
         value={state.nickname}
-        placeholder="Enter your nickname"
+        placeholder="Enter your username"
         onChange={onChangeName}
       />
       {!isValid && state.nickname.length >= 3 && (

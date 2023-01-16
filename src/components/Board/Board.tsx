@@ -244,6 +244,8 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask, onUpdate })
     }
   };
   const handleDragEnd = (dropResult: DropResult) => {
+    console.log('tasks old', tasks);
+    console.log('drop result tasks', dropResult);
     const oldIndex = dropResult.source.droppableId;
     const newItem = KanbanHelper.insertItem(tasks, dropResult);
     const colNew =
@@ -281,6 +283,8 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask, onUpdate })
               })
             );
             const newColumn = dropResult.destination?.droppableId;
+
+            console.log('tasks', tasks);
             const columns = tasks.map((item) => {
               return { name: item.name, id: item.id };
             });
@@ -637,7 +641,7 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask, onUpdate })
                               className={styles.item}
                               item={item}
                               index={idx}
-                              key={item.task_id}
+                              key={item.task_id ? item.task_id : item.response_id}
                               onClick={() =>
                                 handleClickDetails(
                                   item.task_id || item.mongo_object || ''
@@ -661,6 +665,7 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask, onUpdate })
         </div>
       </DragDropContext>
       {/* </ScrollContainer> */}
+      {/* This is the popup for task details */}
       <PopupBox
         active={taskDetails.active}
         onClose={taskDetails.close}
@@ -680,6 +685,7 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask, onUpdate })
           />
         )}
       </PopupBox>
+      {/* This is the popup for task add */}
       <PopupBox
         active={taskAddPopUp.active}
         onClose={() => {

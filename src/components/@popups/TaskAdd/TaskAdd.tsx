@@ -45,6 +45,7 @@ import { IPaymentCurrency } from 'utils/types/Payments';
 import { getMemberId } from 'utils/utils';
 import Bounty from './Bounty';
 import styles from './TaskAdd.module.scss';
+import { ProjectEnums } from '@samudai_xyz/gateway-consumer-types';
 
 const githubMock = [
   {
@@ -316,6 +317,7 @@ const TaskAdd: React.FC<TaskAddProps> = ({
     });
     // console.log(payout);
     const date = deadline?.isBefore(dayjs()) ? undefined : deadline?.toISOString();
+
 
     const payload = {
       task: {
