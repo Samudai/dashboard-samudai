@@ -1,17 +1,5 @@
-import {
-  AccessEnums,
-  FileFolder,
-  GithubPR,
-  Payout,
-  Project,
-  ProjectColumn,
-  ProjectEnums,
-  ProjectFile,
-  ProjectResponse,
-  Task,
-  TaskResponse,
-  Token,
-} from '@samudai_xyz/gateway-consumer-types';
+import { AccessEnums, FileFolder, GithubPR, Payout, Project, ProjectColumn, ProjectEnums, ProjectFile, ProjectResponse, Task, TaskResponse, Token } from '@samudai_xyz/gateway-consumer-types';
+
 
 export interface getTokenRes {
   message: string;
@@ -393,6 +381,14 @@ export interface bulkTaskPositionUpdateRequest {
   tasks: {
     updated_by: string;
     task_id: string;
+    col: number;
+  }[];
+}
+
+export interface bulkResponsePositionUpdateRequest {
+  taskFormResponses: {
+    updated_by: string;
+    response_id: string;
     col: number;
   }[];
 }

@@ -6,12 +6,14 @@ import {
   bulkTaskPositionUpdateRequest,
   updateColumnHeadsRequest,
 } from '../../../store/services/projects/model';
+import { bulkResponsePositionUpdateRequest } from '../../../store/services/projects/model';
 import Popup from '../components/Popup/Popup';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
 import { ProjectColumn, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
 import { selectActiveDao } from 'store/features/common/slice';
 import {
   useAddColumnMutation,
+  useBulkResponsePositionUpdateMutation,
   useBulkTaskPositionUpdateMutation,
 } from 'store/services/projects/totalProjects';
 import useInput from 'hooks/useInput';
@@ -30,6 +32,7 @@ interface ColumnAddProps {
   status: dynamicColumnType[];
   columns?: ProjectColumn[];
   id: string;
+  setNewColumn?: any;
 }
 
 interface SelectOption {
@@ -37,9 +40,14 @@ interface SelectOption {
   label: string;
 }
 
-const TaskAddColumn: React.FC<ColumnAddProps> = ({ close: onClose, status, id }) => {
+const TaskAddColumn: React.FC<ColumnAddProps> = ({
+  close: onClose,
+  status,
+  id,
+  setNewColumn,
+}) => {
   const [addColumn] = useAddColumnMutation();
-  const [bulkTaskPositionUpdate] = useBulkTaskPositionUpdateMutation();
+  const [bulkResponsePositionUpdate] = useBulkResponsePositionUpdateMutation();
   const [dropDown, setDropDown] = useState<SelectOption>({
     value: 0,
     label: 'Please Select',
@@ -177,13 +185,13 @@ const TaskAddColumn: React.FC<ColumnAddProps> = ({ close: onClose, status, id })
           if (i.col < newIndex) {
             return {
               col: i.col,
-              task_id: i.task_id,
+              response_id: i.response_id,
               updated_by: member_id,
             };
           } else {
             return {
               col: i.col + 1,
-              task_id: i.task_id,
+              response_id: i.response_id,
               updated_by: member_id,
             };
           }
@@ -210,13 +218,13 @@ const TaskAddColumn: React.FC<ColumnAddProps> = ({ close: onClose, status, id })
           if (i.col < dropDown.value) {
             return {
               col: i.col,
-              task_id: i.task_id,
+              response_id: i.response_id,
               updated_by: member_id,
             };
           } else {
             return {
               col: i.col - 1,
-              task_id: i.task_id,
+              response_id: i.response_id,
               updated_by: member_id,
             };
           }
@@ -230,8 +238,8 @@ const TaskAddColumn: React.FC<ColumnAddProps> = ({ close: onClose, status, id })
         updatedBy: member_id,
         totalCol: output.length,
       };
-      const payloadTasks: bulkTaskPositionUpdateRequest = {
-        tasks: updatedTasks,
+      const payloadTasks: bulkResponsePositionUpdateRequest = {
+        taskFormResponses: updatedTasks,
       };
 
       console.log(payloadColumns);
@@ -245,10 +253,11 @@ const TaskAddColumn: React.FC<ColumnAddProps> = ({ close: onClose, status, id })
           console.log(err);
         });
 
-      bulkTaskPositionUpdate(payloadTasks!)
+      bulkResponsePositionUpdate(payloadTasks!)
         .unwrap()
         .then((res: any) => {
           console.log(res);
+          if (setNewColumn) setNewColumn(true);
           onClose?.();
         })
         .catch((err: any) => {

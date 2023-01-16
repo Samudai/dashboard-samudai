@@ -56,6 +56,12 @@ const router: IRoute[] = [
     access: [],
   },
   {
+    path: '/:daoid/projects/:iid/investmentboard',
+    component: React.lazy(() => import('pages/projects/[iid]/investmentBoard')),
+    sidebar: true,
+    access: [],
+  },
+  {
     path: '/signup',
     component: React.lazy(() => import('pages/sign-up/SignUp')),
     sidebar: true,
@@ -187,6 +193,7 @@ enum routes {
   projectsTotal = '/projects',
   project = '/projects/:id',
   projectsBoard = '/projects/:id/board',
+  investmentBoard = '/projects/:iid/investmentboard',
   dashboard = '/dashboard/:id',
   profile = '/:memberid/profile',
   jobs = '/jobs',

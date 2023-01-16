@@ -17,6 +17,7 @@ import {
   changeShowSettings,
   selectAccessList,
   selectActiveDao,
+  selectActiveDaoName,
   selectProjectDao,
   selectProjectid,
   selectShowSettings,
@@ -67,6 +68,7 @@ const ProjectsBoard = () => {
   const settingsPopup = usePopup();
   const attachmentsPopup = usePopup();
   const activeDAO = useTypedSelector(selectActiveDao);
+  const activeDAOName = useTypedSelector(selectActiveDaoName);
   const projectDao = useTypedSelector(selectProjectDao);
   const projectId = useTypedSelector(selectProjectid);
   const [newTask, setNewTask] = useState(false);
@@ -208,6 +210,7 @@ const ProjectsBoard = () => {
             </RouteHeader>
             <div className={styles.underHeader}>
               <div className={styles.urls}>
+                <span className={styles.urlsCurrent}>{activeDAOName}</span>
                 <span className={styles.urlsCurrent}>Project</span>
                 <span className={styles.urlsCurrent}>{project?.title}</span>
                 <span className={styles.urlsCurrent}>Tasks</span>

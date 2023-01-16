@@ -55,10 +55,13 @@ const Progress: React.FC<ProgressProps> = ({ statistic, projects }) => {
           <li
             className={styles.item}
             key={1}
+            style={{ cursor: 'pointer' }}
             onClick={() => {
               dispatch(changeProjectid({ projectid: investment[0].project_id! }));
 
-              navigate(`/${activeDAO}/projects/${investment?.[0]?.project_id}/board`);
+              navigate(
+                `/${activeDAO}/projects/${investment?.[0]?.project_id}/investmentboard`
+              );
             }}
           >
             <div className={styles.itemWrapper}>
@@ -76,6 +79,7 @@ const Progress: React.FC<ProgressProps> = ({ statistic, projects }) => {
           <li
             className={styles.item}
             key={2}
+            style={{ cursor: 'pointer' }}
             onClick={() => {
               dispatch(changeProjectid({ projectid: defaultProject[0].project_id! }));
               navigate(`/${activeDAO}/projects/${defaultProject?.[0]?.project_id}/board`);
@@ -96,6 +100,7 @@ const Progress: React.FC<ProgressProps> = ({ statistic, projects }) => {
           <li
             className={styles.item}
             key={idx + 4}
+            style={{ cursor: 'pointer' }}
             onClick={() => {
               dispatch(changeProjectid({ projectid: project?.project_id! }));
               navigate(`/${activeDAO}/projects/${project?.project_id}/board`);
