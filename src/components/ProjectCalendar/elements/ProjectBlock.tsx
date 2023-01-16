@@ -1,5 +1,5 @@
 import { NavLink, useNavigate, useParams } from 'react-router-dom';
-import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
+import { ProjectEnums, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
 import { members as contributors } from 'root/members';
@@ -46,10 +46,21 @@ const ProjectBlock: React.FC<ProjectBlockProps> = ({
 
   let width = `calc(${100 * cols}% + ${2 * cols}px)`;
   const handleClick = () => {
-    dispatch(changeProjectid({ projectid: project.project_id! }));
-    setTimeout(() => {
-      navigate(`/${daoid}/projects/${project.project_id}/board`);
-    }, 100);
+    console.log('project', project);
+    if (project.project_type === ProjectEnums.ProjectType.INVESTMENT) {
+      dispatch(changeProjectid({ projectid: project.project_id! }));
+      setTimeout(() => {
+        navigate(`/${project?.link_id}/projects/${project.project_id}/investmentboard`);
+      }, 100);
+    } else if (
+      project.project_type === ProjectEnums.ProjectType.INTERNAL ||
+      ProjectEnums.ProjectType.DEFAULT
+    ) {
+      dispatch(changeProjectid({ projectid: project.project_id! }));
+      setTimeout(() => {
+        navigate(`/${project?.link_id}/projects/${project.project_id}/board`);
+      }, 100);
+    }
   };
   return (
     <div onClick={handleClick} className={clsx(styles.root, className)} style={{ width }}>

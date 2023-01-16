@@ -14,6 +14,7 @@ import { toast } from 'utils/toast';
 import { FileUploadType, StorageType } from 'utils/types/FileUpload';
 import styles from '../styles/TaskAttachments.module.scss';
 
+
 interface TaskAttachmentsProps {
   task: TaskResponse;
   getTaskDeatils: () => Promise<void>;
@@ -39,7 +40,7 @@ const TaskAttachments: React.FC<TaskAttachmentsProps> = ({ task, getTaskDeatils 
     },
     onInit: setSwiper,
   };
-  const validExtensions = ['pdf', 'doc', 'csv', 'xlsx', 'docx'];
+  const validExtensions = ['pdf', 'doc', 'csv', 'xlsx', 'docx', 'png', 'jpg', 'jpeg'];
   const handleFileLoad = async (file: File | null) => {
     const ext = file?.name.split('.').pop();
     if (ext && !validExtensions.includes(ext))
@@ -71,7 +72,6 @@ const TaskAttachments: React.FC<TaskAttachmentsProps> = ({ task, getTaskDeatils 
 
   useEffect(() => {
     swiper?.update();
-
   }, [attachments, swiper]);
 
   const attachmentsList = attachments || [];

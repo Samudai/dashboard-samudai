@@ -4,6 +4,7 @@ import {
   IGetNotionProperties,
   addColumnRequest,
   addCommentRequest,
+  bulkResponsePositionUpdateRequest,
   bulkTaskPositionUpdateRequest,
   createFileRq,
   createFolderReq,
@@ -165,6 +166,14 @@ export const projectApi = createApi({
       }),
       invalidatesTags: ['Task'],
     }),
+    bulkResponsePositionUpdate: builder.mutation<any, bulkResponsePositionUpdateRequest>({
+      query: (body) => ({
+        url: `/api/taskformresponse/update/column/bulk`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Task', 'Project'],
+    }),
     getPRs: builder.mutation<
       { message: string; data?: any },
       { dao_id: string; github_repos: string[] }
@@ -189,7 +198,7 @@ export const projectApi = createApi({
         method: 'POST',
         body,
       }),
-      invalidatesTags: ['Task', 'Project'],
+      invalidatesTags: ['Project', 'Task'],
     }),
     updateProjectAccess: builder.mutation<any, updateProjectAccessRequest>({
       query: (body) => ({
@@ -212,7 +221,7 @@ export const projectApi = createApi({
         method: 'POST',
         body,
       }),
-      invalidatesTags: ['Task'],
+      invalidatesTags: ['Task', 'Project'],
     }),
     updateColumnHeads: builder.mutation<any, updateColumnHeadsRequest>({
       query: (body) => ({
@@ -320,6 +329,7 @@ export const {
   useGetPRsMutation,
   useTaskUpdateMutation,
   useBulkTaskPositionUpdateMutation,
+  useBulkResponsePositionUpdateMutation,
   useUpdatePinnedMutation,
   useDeleteProjectMutation,
   useLazyGetCurrencyForAddressQuery,
