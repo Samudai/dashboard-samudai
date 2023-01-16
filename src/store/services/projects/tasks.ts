@@ -96,6 +96,7 @@ export const {
   useDeleteSubTaskMutation,
   useAssignTaskMutation,
   useGetTaskForFormQuery,
+  useLazyGetTaskForFormQuery,
   useDeleteTaskMutation,
   useUpdatePayoutMutation,
 } = tasksApi;

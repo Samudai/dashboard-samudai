@@ -77,6 +77,20 @@ export class KanbanHelper {
     return output;
   }
 
+  static getListItemsForInvestment(tasks: TaskResponse[],project: ProjectResponse) {
+    const columns = KanbanHelper.dynamicColumns(project);
+
+    (tasks || [])
+      ?.slice()
+      .sort((i1, i2) => i1.position - i2.position)
+      .forEach((task) => {
+        let column = columns.find((col) => col.id === task.col);
+        column?.items.push(task);
+      });
+
+    return columns;
+  }
+
   static getColumns(): ColumnType[] {
     return [
       { id: 1, name: TaskStatus.NOT_STARTED, items: [] },

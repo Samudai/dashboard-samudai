@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ProjectEnums, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
+import ConnectToStarzWallet from 'web3modal/dist/providers/connectors/starzwallet';
 import { members as contributors } from 'root/members';
 import {
   addPinnedProject,
@@ -97,11 +98,24 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
         className
       )}
       onClick={() => {
-        if (!!isPrivate) return;
-        else {
+        console.log('project', project);
+        if (!!isPrivate) {
+          toast('Attention', 5000, 'Unable to open project', 'This project is private');
+          return;
+        } else if (
+          project.project_type === ProjectEnums.ProjectType.INTERNAL ||
+          ProjectEnums.ProjectType.DEFAULT
+        ) {
           dispatch(changeProjectid({ projectid: project.project_id! }));
           setTimeout(() => {
             navigate(`/${project?.link_id}/projects/${project.project_id}/board`);
+          }, 100);
+        } else if (project.project_type === ProjectEnums.ProjectType.INVESTMENT) {
+          dispatch(changeProjectid({ projectid: project.project_id! }));
+          setTimeout(() => {
+            navigate(
+              `/${project?.link_id}/projects/${project.project_id}/investmentboard`
+            );
           }, 100);
         }
       }}
@@ -143,10 +157,11 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
 
             <ul className={styles.info} data-role="info">
               <li
-                className={clsx()
-                // styles.infoItem,
-                // styles.infoItemTasks,
-                // styles.infoItemActive
+                className={
+                  clsx()
+                  // styles.infoItem,
+                  // styles.infoItemTasks,
+                  // styles.infoItemActive
                 }
                 data-role="info-task"
               >

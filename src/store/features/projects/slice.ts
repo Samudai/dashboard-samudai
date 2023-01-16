@@ -1,5 +1,6 @@
 import { PayloadAction, createSlice } from '@reduxjs/toolkit';
 import { ProjectResponse, Task } from '@samudai_xyz/gateway-consumer-types';
+import update from 'immutability-helper';
 import { RootState } from 'store/store';
 import { IProject, ITask } from 'utils/types/Project';
 import { fetchProjects } from './async';
@@ -45,17 +46,35 @@ export const projectsSlice = createSlice({
       state: ProjectsSliceState,
       { payload }: PayloadAction<UpdateItemType>
     ) => {
-      state.data = state.data.map((project) => {
-        if (project.project_id === payload.project_id) {
-          project.tasks = project?.tasks?.map((task) => {
-            if (task.response_id === payload.task.response_id) {
-              return payload.task;
-            }
-            return task;
-          });
-        }
-        return project;
+      const { project_id, task } = payload;
+      const projectIndex = state.data.findIndex((p) => p.project_id === project_id);
+      if (projectIndex === -1) {
+        return state;
+      }
+      const taskIndex: any = state?.data?.[projectIndex]?.tasks?.findIndex(
+        (t) => t.response_id === task.response_id
+      );
+      if (taskIndex === -1) {
+        return state;
+      }
+      state.data = update(state.data, {
+        [projectIndex]: {
+          tasks: {
+            $splice: [[taskIndex, 1, task]],
+          },
+        },
       });
+      // state.data = state.data.map((project) => {
+      //   if (project.project_id === payload.project_id) {
+      //     project.tasks = project?.tasks?.map((task) => {
+      //       if (task.response_id === payload.task.response_id) {
+      //         return payload.task;
+      //       }
+      //       return task;
+      //     });
+      //   }
+      //   return project;
+      // });
     },
   },
   extraReducers: (builder) => {
