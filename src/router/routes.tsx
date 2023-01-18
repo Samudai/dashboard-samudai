@@ -166,6 +166,12 @@ const router: IRoute[] = [
     access: [],
   },
   {
+    path: '/applicants',
+    component: React.lazy(() => import('pages/applicants')),
+    sidebar: true,
+    access: [],
+  },
+  {
     path: '/:daoid/team',
     component: React.lazy(() => import('pages/team')),
     sidebar: true,
