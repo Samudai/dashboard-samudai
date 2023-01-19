@@ -81,7 +81,7 @@ const TaskComments: React.FC<TaskCommentsProps> = ({
         <TextArea
           placeholder="Comment"
           className={clsx(styles.textArea, 'orange-scrollbar')}
-          data-task="comment"
+          style={{ maxHeight: '100px', overflowY: 'scroll' }}
           value={text}
           onChange={setText}
         />
