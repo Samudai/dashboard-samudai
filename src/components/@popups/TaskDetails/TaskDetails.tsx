@@ -311,6 +311,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
             // category={task?.}
             deadline={!!task?.deadline ? task.deadline : null}
             status={statusName?.name || ''}
+            createdBy={task?.created_by_member}
           />
           {!!task.github_pr?.html_url && (
             <>
