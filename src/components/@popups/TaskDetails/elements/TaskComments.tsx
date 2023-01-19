@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import clsx from 'clsx';
 import { useAddCommentsMutation } from 'store/services/projects/totalProjects';
 import useInput from 'hooks/useInput';
 import FileInput from 'ui/@form/FileInput/FileInput';
@@ -79,7 +80,8 @@ const TaskComments: React.FC<TaskCommentsProps> = ({
       <div className={styles.panel}>
         <TextArea
           placeholder="Comment"
-          className={styles.textarea}
+          className={clsx(styles.textArea, 'orange-scrollbar')}
+          style={{ maxHeight: '100px', overflowY: 'scroll' }}
           value={text}
           onChange={setText}
         />

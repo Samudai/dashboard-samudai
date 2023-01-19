@@ -1,6 +1,3 @@
-
-
-
 .root {
   margin-top: 21px;
 }
@@ -13,6 +10,8 @@
   height: 1em;
   min-height: 2em;
   max-height: 100px;
+  overflow-y: 'scroll';
+  
 }
 .controls {
   display: flex;
@@ -41,7 +40,7 @@
     width: 100%;
 
     [data-stroke] {
-      stroke: $clr-gray-dark  ;
+      stroke: $clr-gray-dark;
     }
   }
 }

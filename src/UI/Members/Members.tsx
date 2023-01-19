@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import clsx from 'clsx';
 import './Members.scss';
 
@@ -21,13 +22,20 @@ const Members: React.FC<MembersProps> = ({
   max = 4,
   hideMore,
 }) => {
+  const navigate = useNavigate();
   let diff = Math.max(0, users.length - max);
-
   return (
     <div className={clsx('members', className)}>
       <ul className="members__list" data-role="list">
         {users.slice(0, max).map((user, id) => (
-          <li className="members__item" key={id} data-role="item">
+          <li
+            onClick={() => {
+              navigate(`/${user?.member_id}/profile`);
+            }}
+            className="members__item"
+            key={id}
+            data-role="item"
+          >
             <img src={user?.profile_picture || '/img/icons/user-4.png'} alt="user" />
           </li>
         ))}
