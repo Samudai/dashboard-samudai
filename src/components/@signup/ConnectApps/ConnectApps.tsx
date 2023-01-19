@@ -7,6 +7,7 @@ import Github from '../icons/Github';
 import Notion from '../icons/Notion';
 import Snapshot from '../icons/Snapshot';
 import { Gnosis } from '@samudai_xyz/web3-sdk';
+import clsx from 'clsx';
 import styles from 'root/components/@popups/ProjectCreate/ProjectCreate.module.scss';
 import { selectStyles } from 'root/constants/selectStyles';
 import {
@@ -328,6 +329,13 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
                       marginRight: 'auto',
                       paddingLeft: 8,
                       minWidth: '350px',
+                    }),
+                    menuList: (base, state) => ({
+                      ...base,
+                      className: clsx('orange-scrollbar', base.className),
+                      '&::-webkit-scrollbar-thumb': {
+                        backgroundColor: '#fdc087',
+                      },
                     }),
                   }}
                   className={styles.githubSelect}
