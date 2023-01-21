@@ -191,7 +191,7 @@ const router: IRoute[] = [
     children: [],
   },
   {
-    path: '/:daoid/jobs',
+    path: '/jobs',
     component: React.lazy(() => import('pages/jobs')),
     sidebar: true,
     access: [],

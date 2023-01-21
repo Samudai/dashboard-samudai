@@ -6,6 +6,7 @@ import Button from 'ui/@buttons/Button/Button';
 import Members from 'ui/Members/Members';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import styles from '../../styles/Widgets.module.scss';
+import { useState } from 'react';
 
 type Member = {
   member_id: string;
@@ -46,7 +47,7 @@ const ClanMembers: React.FC<ClanMembersProps> = ({ admin, members }) => {
         </Button>
       </div>
       <PopupBox active={addMember.active} onClose={addMember.close}>
-        <AddMembers />
+        <AddMembers/>
       </PopupBox>
     </div>
   );

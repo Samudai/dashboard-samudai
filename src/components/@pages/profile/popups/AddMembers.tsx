@@ -36,10 +36,10 @@ const AddMembers: React.FC = () => {
   };
 
   const handleToggleMember = (member: IUser) => {
-    if (members.find((m) => m.id === member.id)) {
+    if (members.findIndex((m) => m.id === member.id) !== -1) {
       setMembers(members.filter((m) => m.id !== member.id));
     } else {
-      setMembers([member]);
+      setMembers([...members, member]);
     }
   };
 

@@ -1,4 +1,22 @@
 .task {
+
+  + .task {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid $clr-gray-dark;
+  }
+}
+.task_head {
+  position: relative;
+}
+.task_remove {
+  position: absolute;
+  right: 0;
+  top: 2px;
+
+  svg [data-fill] {
+    fill: $clr-red;
+  }
 }
 .title {
   margin-top: 36px;

@@ -10,9 +10,10 @@ import JobItem from '../JobItem';
 interface JobSavedProps {
   jobs: Opportunity[];
   onClose?: () => void;
+  onDetail?: (job: Opportunity) => void;
 }
 
-const JobSaved: React.FC<JobSavedProps> = ({ jobs, onClose }) => {
+const JobSaved: React.FC<JobSavedProps> = ({ jobs, onClose, onDetail }) => {
   const { ref, isScrollbar } = useScrollbar<HTMLDivElement>();
   return (
     <Popup className={styles.root}>
@@ -37,6 +38,7 @@ const JobSaved: React.FC<JobSavedProps> = ({ jobs, onClose }) => {
               department={item.department}
               saved
               key={item.job_id}
+              onDetail={() => onDetail?.(item)}
             />
           ))}
         </ul>
