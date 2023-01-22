@@ -61,11 +61,11 @@ const GcalIntegration: React.FC<IntegrationsConnectItemProps> = ({
       if (!contributor && !access) {
         return toast('Failure', 5000, 'You do not have permission', '')();
       }
-      localStorage.setItem('daoId', daoid!);
+      localStorage.setItem('daoId', activeDAO!);
       !contributor && access && window.open(gcaldao(), '_blank');
       contributor && window.open(gcaluser(), '_blank');
     } else {
-      deleteGcal(!contributor ? daoid! : getMemberId())
+      deleteGcal(!contributor ? activeDAO! : getMemberId())
         .unwrap()
         .then((res) => {
           console.log(res);
