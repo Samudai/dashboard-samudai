@@ -72,15 +72,15 @@ const SidebarOverview = () => {
         )}
         <RouteLink
           refValue={jobRef}
-          onClick={(e) => {
-            e.stopPropagation();
-            toast('Success', 5000, 'This feature is coming soon!', '')();
-          }}
-          to={'#'}
+          // onClick={(e) => {
+          //   e.stopPropagation();
+          //   toast('Success', 5000, 'This feature is coming soon!', '')();
+          // }}
+          to={`/${activeDao}/jobs`}
           icon={<JobsBoardIcon />}
           title="Jobs Board"
         />
-        {/* <RouteLink
+        <RouteLink
           onClick={onClick}
           to={routes.messages + '/' + activeDao}
           icon={<SidebarIcons.Sms />}
@@ -91,7 +91,7 @@ const SidebarOverview = () => {
           to={routes.rewards}
           icon={<SidebarIcons.Rewards />}
           title="Rewards"
-        /> */}
+        />
       </nav>
       <PopupBox active={alertPopup.active} onClose={alertPopup.close}>
         <DashboardAlert onClose={alertPopup.close} />

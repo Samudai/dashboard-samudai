@@ -167,7 +167,7 @@ const router: IRoute[] = [
   },
   {
     path: '/applicants',
-    component: React.lazy(() => import('pages/applicants')),
+    component: React.lazy(() =>   import('pages/applicants')),
     sidebar: true,
     access: [],
   },
