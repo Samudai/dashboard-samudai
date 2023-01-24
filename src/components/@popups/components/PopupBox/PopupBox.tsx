@@ -3,8 +3,7 @@ import ReactDOM from 'react-dom';
 import { CSSTransition } from 'react-transition-group';
 import Popup from '../Popup/Popup';
 import clsx from 'clsx';
-import { decrementPopup, incrementPopup } from 'store/features/popup/slice';
-import { useTypedDispatch } from 'hooks/useStore';
+import { toggleScroll } from 'utils/use';
 import './PopupBox.scss';
 
 interface PopupBoxProps {
@@ -14,6 +13,8 @@ interface PopupBoxProps {
   children: React.ReactNode;
   containerId?: string;
   effect?: 'side' | 'filter' | 'default';
+  timeout?: number;
+  enableScrollOnActive?: boolean;
   onClose?: () => void;
 }
 
@@ -22,11 +23,12 @@ const PopupBox: React.FC<PopupBoxProps> = ({
   children,
   className,
   popupClassName,
+  enableScrollOnActive,
+  timeout = 350,
   containerId,
   effect = 'default',
   onClose,
 }) => {
-  const dispatch = useTypedDispatch();
   const rendered = useRef<boolean>(false);
   const transitionClassName = effect === 'default' ? 'popup-box' : `popup-${effect}`;
 
@@ -36,20 +38,33 @@ const PopupBox: React.FC<PopupBoxProps> = ({
     }
   };
 
+  const handleScroll = (active: boolean) => {
+    if (!enableScrollOnActive) {
+      toggleScroll(active);
+    }
+  };
+
   useEffect(() => {
-    if (rendered.current) {
-      dispatch(active ? incrementPopup() : decrementPopup());
+    if (rendered.current && active) {
+      handleScroll(false);
     }
     rendered.current = true;
   }, [active]);
 
+  useEffect(() => {
+    return () => {
+      handleScroll(true);
+    };
+  }, []);
+
   const Children = (
     <CSSTransition
       classNames={transitionClassName}
-      timeout={350}
+      timeout={timeout}
       in={active}
       mountOnEnter
       unmountOnExit
+      onExited={handleScroll.bind(null, true)}
     >
       <div
         className={clsx('popup-box custom-scrollbar', `popup-box-${effect}`, className)}
