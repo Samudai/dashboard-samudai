@@ -131,7 +131,7 @@ export const userProfileApi = createApi({
       }),
     }),
     searchMember: builder.query<searchMemberRes, string>({
-      query: (value) => `/api/search/member/?query=${value}`,
+      query: (value) => `/api/search/member/${value}`,
     }),
   }),
 });

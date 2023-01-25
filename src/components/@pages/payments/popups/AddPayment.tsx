@@ -157,7 +157,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
   };
 
   const fun2 = async () => {
-    if (search.length > 1 && search.length < 3) return;
+    if (search.length < 3) return;
     try {
       const res2 = await searchMember(!!search ? `${search}` : '').unwrap();
       setMemberData(res2?.data || ([] as Member[]));

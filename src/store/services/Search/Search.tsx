@@ -43,7 +43,7 @@ export const searchApi = createApi({
       providesTags: ['DAO'],
     }),
     searchMember: builder.query<searchMemberRes, string>({
-      query: (value) => `/api/search/member/?query=${value}`,
+      query: (value) => `/api/search/member/${value}`,
       // query: (value) => `/api/search/member/${encodeURIComponent(value)}`,
       providesTags: ['Member'],
     }),
@@ -51,7 +51,7 @@ export const searchApi = createApi({
       searchMemberforDao,
       { daoId: string; value: string }
     >({
-      query: ({ daoId, value }) => `/api/search/daomember/${daoId}?query=${value}`,
+      query: ({ daoId, value }) => `/api/search/daomember/${daoId}/${value}`,
       // query: ({ daoId, value }) => `/api/search/daomember/${daoId}?=query=${encodeURIComponent(value)}`,
       providesTags: ['DAOMember'],
     }),
