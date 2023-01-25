@@ -53,6 +53,7 @@ const Dao = () => {
   const { daoid } = useParams();
   const [tokenGating, setTokenGating] = useState<boolean>(false);
   const [load, setLoad] = useState<boolean>(false);
+
   useEffect(() => {
     daoid &&
       getDashboard(daoid)

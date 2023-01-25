@@ -1,11 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import { updateActivity } from '../../../utils/activity/updateActivity';
+import { AccessEnums, ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 import { selectAccess, selectActiveDao } from 'store/features/common/slice';
+import { useSnapshotAuthMutation } from 'store/services/Login/login';
 import {
   useDeleteGitHubMutation,
   useDeleteNotionMutation,
 } from 'store/services/Settings/settings';
+import store from 'store/store';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
 import Popup from 'components/@popups/components/Popup/Popup';
@@ -35,6 +38,9 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
 }) => {
   const [deleteNotion] = useDeleteNotionMutation();
   const [deleteGitHub] = useDeleteGitHubMutation();
+
+  // Only used for deleting the snapshot auth
+  const [snapshotAuth] = useSnapshotAuthMutation();
   const { active, open, close: handleClose } = usePopup();
   const [isConnectedState, setIsConnectedState] = useState(false);
   const [value, setValue] = useState<string>('');
@@ -94,6 +100,49 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
         await deleteGitHub(getMemberId()).unwrap();
         localStorage.removeItem('git user');
         setIsConnectedState(false);
+      } else if (name === 'Snapshot') {
+        await snapshotAuth({
+          daoId: activeDao!,
+          snapshot: '',
+        })
+          .unwrap()
+          .then(() => {
+            setIsConnectedState(false);
+            updateActivity({
+              dao_id: activeDao!,
+              member_id: getMemberId(),
+              action_type: ActivityEnums.ActionType.SNAPSHOT_UPDATED,
+              visibility: ActivityEnums.Visibility.PUBLIC,
+              member: {
+                username: store.getState().commonReducer?.member?.data.username || '',
+                profile_picture:
+                  store.getState().commonReducer?.member?.data.profile_picture || '',
+              },
+              dao: {
+                dao_name: store.getState().commonReducer?.activeDaoName || '',
+                profile_picture: store.getState().commonReducer?.profilePicture || '',
+              },
+              project: {
+                project_name: '',
+              },
+              task: {
+                task_name: '',
+              },
+              action: {
+                message: '',
+              },
+              metadata: {},
+            });
+            toast(
+              'Success',
+              5000,
+              'Snapshot Disconnected',
+              'Successfully removed Proposals.'
+            )();
+          })
+          .catch((err: any) => {
+            console.log('err:', err);
+          });
       }
     }
   };

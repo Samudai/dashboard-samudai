@@ -151,7 +151,7 @@ const Proposals: React.FC = () => {
       />
       <PopupBox active={connectSnapshot.active} onClose={connectSnapshot.close}>
         <Popup className={styles1.popup}>
-          <ConnectSnapshot fetch1={fetchData} />
+          <ConnectSnapshot fetch1={fetchData} onCloseModal={connectSnapshot.close} />
         </Popup>
       </PopupBox>
       <PopupBox active={detailsPopup.active} onClose={detailsPopup.close}>
