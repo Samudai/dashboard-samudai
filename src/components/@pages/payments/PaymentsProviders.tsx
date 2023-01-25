@@ -92,7 +92,7 @@ const PaymentsProviders: React.FC = () => {
     setIsDataLoaded(false);
     const payload = {
       ...provider,
-      dao_id: daoid!,
+      dao_id: activeDao!,
       created_by: getMemberId(),
       is_default: providers.length === 0,
     };
@@ -116,7 +116,7 @@ const PaymentsProviders: React.FC = () => {
     setData(providers);
     setMain(mainProvider(providers));
     setIsDataLoaded(true);
-  }, [providers, daoid]);
+  }, [providers, activeDao]);
 
   return (
     <React.Fragment>
@@ -182,7 +182,7 @@ const PaymentsProviders: React.FC = () => {
                           onClick={() => {
                             changeDefault({
                               providerId: item.id!,
-                              daoId: daoid!,
+                              daoId: activeDao!,
                             });
                           }}
                         >

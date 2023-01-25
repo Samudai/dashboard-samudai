@@ -1,24 +1,8 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import {
-  Activity,
-  FormResponse,
-  MemberReviewResponse,
-} from '@samudai_xyz/gateway-consumer-types';
+import { Activity, FormResponse, MemberReviewResponse } from '@samudai_xyz/gateway-consumer-types';
 import store from 'store/store';
-import {
-  DiscordEventsRes,
-  activityResponse,
-  addReviewRequest,
-  addUserReviewReq,
-  createFormReq,
-  dashboardIdResponse,
-  getBlogResponse,
-  getDefaultProviderRequest,
-  getFormRes,
-  updateDaosocialsReq,
-  updateDashBoardRequest,
-  updateFormReq,
-} from './model';
+import { DiscordEventsRes, activityResponse, addReviewRequest, addUserReviewReq, createFormReq, dashboardIdResponse, getBlogResponse, getDefaultProviderRequest, getFormRes, updateDaosocialsReq, updateDashBoardRequest, updateFormReq } from './model';
+
 
 require('dotenv').config();
 
@@ -55,6 +39,13 @@ export const dashboardApi = createApi({
     updateDashboard: builder.mutation<any, updateDashBoardRequest>({
       query: (body) => ({
         url: `/api/dashboard/widget/update`,
+        method: 'POST',
+        body,
+      }),
+    }),
+    createDashboard: builder.mutation<any, updateDashBoardRequest>({
+      query: (body) => ({
+        url: `/api/dashboard/widget/create`,
         method: 'POST',
         body,
       }),
