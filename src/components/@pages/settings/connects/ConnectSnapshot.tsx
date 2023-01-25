@@ -1,9 +1,11 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
+import { toast } from '../../../../utils/toast';
 import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 //import { Visibility } from '@samudai_xyz/gateway-consumer-types';
 import { selectActiveDao } from 'store/features/common/slice';
 import { useSnapshotAuthMutation } from 'store/services/Login/login';
+import store from 'store/store';
 import useInput from 'hooks/useInput';
 import { useTypedSelector } from 'hooks/useStore';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
@@ -14,7 +16,6 @@ import { RequestType } from 'utils/activity/sendActivityUpdate';
 import { updateActivity } from 'utils/activity/updateActivity';
 import { getMemberId } from 'utils/utils';
 import styles from './styles/ConnectSnapshot.module.scss';
-import store from 'store/store';
 
 interface ConnectSnapshotProps {
   onCloseModal?: () => void;
@@ -33,7 +34,7 @@ const ConnectSnapshot: React.FC<ConnectSnapshotProps> = ({
   const [spaceId, setSpaceId] = useInput('');
   const handleSubmit = () => {
     snapshotAuth({
-      daoId: daoid!,
+      daoId: activeDao!,
       snapshot: spaceId,
     })
       .unwrap()
@@ -64,6 +65,7 @@ const ConnectSnapshot: React.FC<ConnectSnapshotProps> = ({
           },
           metadata: {},
         });
+        toast('Success', 5000, 'Proposals Added', 'Successfully added Proposals.')();
         fetch1 && fetch1();
         onCloseModal && onCloseModal();
       })
@@ -79,6 +81,7 @@ const ConnectSnapshot: React.FC<ConnectSnapshotProps> = ({
       />
       <Input
         title="Snapshot Space ID"
+        placeholder="gitcoindao.eth"
         value={spaceId}
         onChange={setSpaceId}
         className={styles.input}
