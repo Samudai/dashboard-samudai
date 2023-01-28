@@ -1,31 +1,60 @@
 import { PayloadAction } from '@reduxjs/toolkit';
 import layout from 'data/view/layout';
+import { IView } from 'utils/types/DAO';
 import { DaoSliceState } from './state';
 import { ToggleActiveWidgetType, UpdateLayoutViewType } from './types';
 
+
 const reducers = {
-  addView: (state: DaoSliceState) => {
-    const maxViewId =
-      state.views.reduce((acc, view) => (acc > view.id ? acc : view.id), 0) || 0;
-    const newId = maxViewId + 1;
+  // To add a new view to an empty array of views
+  addView: (state: DaoSliceState, { payload }: PayloadAction<any>) => {
+    const maxViewId = 1;
+    state.views = [
+      {
+        id: payload.dashboard_id,
+        is_private: false,
+        name: `View ${maxViewId}`,
+        widgets: payload.widgets,
+        dashboard_uuid: payload.dashboard_id,
+      },
+    ];
+  },
+
+  // To add to an existing array of views
+  appendView: (state: DaoSliceState, { payload }: PayloadAction<any>) => {
+    const maxViewId = state.views.length;
     state.views.push({
-      id: newId,
+      id: payload.dashboard_id,
       is_private: false,
-      name: `View ${newId}`,
-      widgets: layout,
+      name: `View ${maxViewId + 1}`,
+      widgets: payload.widgets,
+      dashboard_uuid: payload.dashboard_id,
     });
   },
-  removeView: (state: DaoSliceState, { payload }: PayloadAction<number>) => {
+
+  // To add an array of views
+  addViews: (state: DaoSliceState, { payload }: PayloadAction<any[]>) => {
+    state.views = payload.map((view, idx): IView => {
+      return {
+        id: view.dashboard_id,
+        is_private: false,
+        name: `View ${idx + 1}`,
+        widgets: view.widgets,
+        dashboard_uuid: view.dashboard_id,
+      };
+    });
+  },
+  removeView: (state: DaoSliceState, { payload }: PayloadAction<string>) => {
     state.views = state.views.filter((view) => view.id !== payload);
   },
-  changeActiveView: (state: DaoSliceState, { payload }: PayloadAction<number>) => {
+  changeActiveView: (state: DaoSliceState, { payload }: PayloadAction<string>) => {
     state.activeViewId = payload;
   },
   // New
-  toggleActiveView: (state: DaoSliceState, { payload }: PayloadAction<number>) => {
+  toggleActiveView: (state: DaoSliceState, { payload }: PayloadAction<string>) => {
     state.activeViewId = payload;
   },
-  togglePrivateView: (state: DaoSliceState, { payload }: PayloadAction<number>) => {
+  togglePrivateView: (state: DaoSliceState, { payload }: PayloadAction<string>) => {
     state.views = state.views.map((view) => {
       if (view.id === payload) {
         view.is_private = !view.is_private;

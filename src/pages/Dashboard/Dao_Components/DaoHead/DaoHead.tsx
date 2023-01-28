@@ -59,7 +59,7 @@ const DaoHead: React.FC = () => {
   return (
     <RouteHeader className="page-dao__header" title={`${daoName} Activity Dashboard`}>
       <div className="page-dao__header-center">
-        {/* <DaoView /> */}
+        <DaoView />
         {/* <div className="page-dao-view__switch" onClick={onTogglePrivate}>
           <p>Private</p>
           <Switch active={is_private} />

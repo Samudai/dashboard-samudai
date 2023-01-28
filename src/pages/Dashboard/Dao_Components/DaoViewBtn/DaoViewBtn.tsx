@@ -1,11 +1,19 @@
 import { useRef, useState } from 'react';
+import { selectActiveDao } from '../../../../store/features/common/slice';
+import { createDashboardRequest } from '../../../../store/services/Dashboard/model';
+import { toast } from '../../../../utils/toast';
+import {
+  Dashboard,
+  DashboardResponse,
+} from '@samudai_xyz/gateway-consumer-types/dist/types';
 import clsx from 'clsx';
 import {
-  addView,
+  appendView,
   changeActiveView,
   selectDaoViewActive,
   selectDaoViews,
 } from 'store/features/dao/slice';
+import { useCreateDashboardMutation } from 'store/services/Dashboard/dashboard';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import DeleteView from 'components/@popups/DeleteView/DeleteView';
@@ -18,18 +26,46 @@ import './DaoViewBtn.scss';
 
 const DaoViewBtn: React.FC = () => {
   const deleteView = usePopup();
+  const [buttonDisabled, setButtonDisabled] = useState<boolean>(false);
   const [removeView, setRemoveView] = useState<IView | null>(null);
   const selectRef = useRef<HTMLDivElement>(null);
   const [activeSelect, setActiveSelect] = useState<boolean>(false);
   const { id, name } = useTypedSelector(selectDaoViewActive);
+  const [createDashboard] = useCreateDashboardMutation();
   const views = useTypedSelector(selectDaoViews);
   const dispatch = useTypedDispatch();
+  const activeDao = useTypedSelector(selectActiveDao);
 
-  const handleCreateView = () => {
-    dispatch(addView());
+  const handleCreateView = async () => {
+    try {
+      toast('Attention', 500, 'Please wait', 'Creating a New View for the dashboard')();
+      setButtonDisabled(true);
+      const payload: createDashboardRequest = {
+        dashboard: {
+          dao_id: activeDao,
+          dashboard_name: 'DAO Dashboard',
+          description: 'DAO Default Dashboard',
+          default: false,
+          visibility: 'public',
+        },
+      };
+      const newDashboard = await createDashboard(payload).unwrap();
+      console.log(newDashboard.data.dashboard);
+      dispatch(appendView(newDashboard.data.dashboard));
+      setButtonDisabled(false);
+    } catch (err) {
+      console.log(err);
+      toast(
+        'Failure',
+        500,
+        'Error creating dashboard',
+        'Failed to create a new dashboard'
+      )();
+      setButtonDisabled(false);
+    }
   };
 
-  const handleChangeView = (viewId: number) => {
+  const handleChangeView = (viewId: string) => {
     if (viewId !== id) {
       dispatch(changeActiveView(viewId));
     }
@@ -69,7 +105,7 @@ const DaoViewBtn: React.FC = () => {
         active={activeSelect}
         onClickOutside={handleCloseOutside}
       >
-        {views.map((view) => {
+        {views.map((view: IView) => {
           const active = view.id === id;
 
           return (
@@ -94,17 +130,21 @@ const DaoViewBtn: React.FC = () => {
           );
         })}
         <Select.After className="page-dao-view__after">
-          <button className="page-dao-view__create-view" onClick={handleCreateView}>
+          <button
+            className="page-dao-view__create-view"
+            disabled={buttonDisabled}
+            onClick={handleCreateView}
+          >
             <PlusIcon />
             <span>Create</span>
           </button>
         </Select.After>
       </Select.List>
-      {/* <DeleteView
+      <DeleteView
         view={removeView}
         active={deleteView.active}
         onClose={deleteView.close}
-      /> */}
+      />
     </div>
   );
 };
