@@ -1,7 +1,7 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { Activity, FormResponse, MemberReviewResponse } from '@samudai_xyz/gateway-consumer-types';
 import store from 'store/store';
-import { DiscordEventsRes, activityResponse, addReviewRequest, addUserReviewReq, createFormReq, dashboardIdResponse, getBlogResponse, getDefaultProviderRequest, getFormRes, updateDaosocialsReq, updateDashBoardRequest, updateFormReq } from './model';
+import { DiscordEventsRes, activityResponse, addReviewRequest, addUserReviewReq, createDashboardRequest, createFormReq, dashboardIdResponse, getBlogResponse, getDefaultProviderRequest, getFormRes, updateDaosocialsReq, updateDashBoardRequest, updateFormReq } from './model';
 
 
 require('dotenv').config();
@@ -43,10 +43,17 @@ export const dashboardApi = createApi({
         body,
       }),
     }),
-    createDashboard: builder.mutation<any, updateDashBoardRequest>({
+    createDashboard: builder.mutation<any, createDashboardRequest>({
       query: (body) => ({
-        url: `/api/dashboard/widget/create`,
+        url: `/api/dashboard/create`,
         method: 'POST',
+        body,
+      }),
+    }),
+    deleteDashboard: builder.mutation<any, string>({
+      query: (body) => ({
+        url: `/api/dashboard/delete/${body}`,
+        method: 'DELETE',
         body,
       }),
     }),
@@ -175,6 +182,8 @@ export const {
   useLazyGetReviewQuery,
   useLazyGetDashboardIdQuery,
   useUpdateDashboardMutation,
+  useCreateDashboardMutation,
+  useDeleteDashboardMutation,
   useCreateFormMutation,
   useLazyGetFormQuery,
   useUpdateFormMutation,

@@ -6,11 +6,11 @@ export type ChangeLayoutViewType = {
 }
 
 export type ToggleActiveWidgetType = {
-  viewId: number;
+  viewId: string;
   widgetId: number;
 }
 
 export type UpdateLayoutViewType = {
-  viewId: number;
+  viewId: string;
   widgets: IWidget[]
 }

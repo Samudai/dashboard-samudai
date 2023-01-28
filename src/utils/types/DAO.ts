@@ -35,8 +35,9 @@ export interface IWidget {
 }
 
 export interface IView {
-  id: number;
+  id: string;
   name: string;
   is_private: boolean;
   widgets: IWidget[];
+  dashboard_uuid?: string;
 }
