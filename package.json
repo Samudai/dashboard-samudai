@@ -10,7 +10,7 @@
     "@emoji-mart/react": "^1.0.1",
     "@lit-protocol/sdk-browser": "^1.1.228",
     "@reduxjs/toolkit": "^1.8.2",
-    "@samudai_xyz/gateway-consumer-types": "^0.7.5",
+    "@samudai_xyz/gateway-consumer-types": "^0.7.6",
     "@samudai_xyz/web3-sdk": "^0.0.48-alpha",
     "@testing-library/jest-dom": "^5.16.4",
     "@testing-library/react": "^13.3.0",
@@ -72,7 +72,7 @@
     "test": "react-app-rewired test",
     "eject": "react-scripts eject",
     "analyze": "source-map-explorer 'build/static/js/*.js'",
-    "build:development": "GENERATE_SOURCEMAP=false env-cmd -f ./.development.env react-app-rewired build",
+    "build:development": "GENERATE_SOURCEMAP=true env-cmd -f ./.development.env react-app-rewired build",
     "build:staging": "GENERATE_SOURCEMAP=false env-cmd -f ./.staging.env react-app-rewired build",
     "build:prod": "GENERATE_SOURCEMAP=false env-cmd -f ./.production.env react-app-rewired build"
   },

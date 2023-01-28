@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { selectActiveViewId } from '../../store/features/dao/slice';
 import { sendDaoAnalytics } from '../../utils/activity/sendDaoAnalytics';
 import { getMemberId } from '../../utils/utils';
 import DaoHead from './Dao_Components/DaoHead/DaoHead';
@@ -14,7 +15,13 @@ import {
   selectTokenGating,
   selectTokenVal,
 } from 'store/features/common/slice';
-import { selectDaoViewActive, updateLayoutView } from 'store/features/dao/slice';
+import {
+  addView,
+  addViews,
+  changeActiveView,
+  selectDaoViewActive,
+  updateLayoutView,
+} from 'store/features/dao/slice';
 import {
   useLazyGetDashboardIdQuery,
   useUpdateDashboardMutation,
@@ -47,7 +54,8 @@ const Dao = () => {
   const token_gating = useTypedSelector(selectTokenGating);
   const token_val = useTypedSelector(selectTokenVal);
   const [currentWidget, setCurrentWidget] = useState<IWidget | null>(null);
-  const { id, widgets } = useTypedSelector(selectDaoViewActive);
+  const { widgets, dashboard_uuid } = useTypedSelector(selectDaoViewActive);
+  const activeViewId = useTypedSelector(selectActiveViewId);
   const [fetchDashboard, setFetchDashboard] = useState<boolean>(false);
   const navigate = useNavigate();
   const { daoid } = useParams();
@@ -59,14 +67,24 @@ const Dao = () => {
       getDashboard(daoid)
         .unwrap()
         .then((res) => {
+          if (res.data?.dashboards && res.data?.dashboards?.length === 0) return;
+          if (res.data?.dashboards && res.data?.dashboards?.length > 1) {
+            dispatch(addViews(res?.data?.dashboards || []));
+          } else {
+            dispatch(addView(res?.data?.dashboards[0] || []));
+          }
           setDashboardId(res?.data?.dashboards[0]?.dashboard_id || '1');
+          setFetchDashboard(true);
+          // console.log('dbv', res.data?.dashboards);
+
+          // setDashboardId(res?.data?.dashboards[0]?.dashboard_id || '1');
+          dispatch(changeActiveView(res?.data?.dashboards?.[0]?.dashboard_id!));
           dispatch(
             updateLayoutView({
-              viewId: 1,
+              viewId: dashboardId,
               widgets: res.data?.dashboards?.[0]?.widgets || widgets,
             })
           );
-          setFetchDashboard(true);
           mixpanel.track('Page Visit', {
             daoId: daoid,
             daoName: activeDaoName,
@@ -83,8 +101,19 @@ const Dao = () => {
   }, [daoid, activeDao]);
 
   useEffect(() => {
+    console.log('active dao view changed');
+    setDashboardId(activeViewId);
+    // dispatch(
+    //   updateLayoutView({
+    //     viewId: dashboardId,
+    //     widgets: widgets,
+    //   })
+    // );
+  }, [activeViewId]);
+
+  useEffect(() => {
     fetchDashboard &&
-      updateDashboard({ widgets: widgets, dashboardId: dashboardId })
+      updateDashboard({ widgets: widgets, dashboardId: activeViewId })
         .unwrap()
         .then((res) => {
           console.log(res);
@@ -105,7 +134,7 @@ const Dao = () => {
     const layout = replaceWidgets(widgets, w1, w2);
     dispatch(
       updateLayoutView({
-        viewId: id,
+        viewId: dashboardId,
         widgets: layout,
       })
     );
