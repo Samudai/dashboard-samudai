@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { selectActiveDao } from '../../../../store/features/common/slice';
 import { createDashboardRequest } from '../../../../store/services/Dashboard/model';
 import { toast } from '../../../../utils/toast';
@@ -20,6 +20,8 @@ import DeleteView from 'components/@popups/DeleteView/DeleteView';
 import CloseButton from 'ui/@buttons/Close/Close';
 import Radio from 'ui/@form/Radio/Radio';
 import Select from 'ui/@form/Select/Select';
+import TextInput from 'ui/@form/TextInput/TextInput';
+import PenIcon from 'ui/SVG/PenIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import { IView } from 'utils/types/DAO';
 import './DaoViewBtn.scss';
@@ -33,6 +35,8 @@ const DaoViewBtn: React.FC = () => {
   const { id, name } = useTypedSelector(selectDaoViewActive);
   const [createDashboard] = useCreateDashboardMutation();
   const views = useTypedSelector(selectDaoViews);
+  const [viewsLocal, setViewsLocal] = useState(views);
+  const [editView, setEditView] = useState<(typeof views)[0] | null>(null);
   const dispatch = useTypedDispatch();
   const activeDao = useTypedSelector(selectActiveDao);
 
@@ -88,6 +92,32 @@ const DaoViewBtn: React.FC = () => {
     }
   };
 
+  const handleChangeViewValue = (viewId: string, value: string) => {
+    setViewsLocal(
+      viewsLocal.map((view) => (view.id === viewId ? { ...view, name: value } : view))
+    );
+  };
+
+  const handleClearViewValue = () => {
+    if (editView) {
+      let foundView = views.find((view) => view.id === editView.id);
+      if (foundView) {
+        setViewsLocal(
+          viewsLocal.map((view) =>
+            view.id === editView.id ? { ...view, name: foundView!.name } : view
+          )
+        );
+      }
+      setEditView(null);
+    }
+  };
+
+  console.log(editView);
+
+  useEffect(() => {
+    setViewsLocal(views);
+  }, [views]);
+
   return (
     <div
       className={clsx('page-dao-view__select', activeSelect && 'active')}
@@ -105,7 +135,7 @@ const DaoViewBtn: React.FC = () => {
         active={activeSelect}
         onClickOutside={handleCloseOutside}
       >
-        {views.map((view: IView) => {
+        {viewsLocal.map((view: IView) => {
           const active = view.id === id;
 
           return (
@@ -113,14 +143,24 @@ const DaoViewBtn: React.FC = () => {
               className={clsx('page-dao-view__select-item', { active })}
               key={view.id}
             >
-              <div
-                className="page-dao-view__select-item-content"
-                onClick={() => handleChangeView(view.id)}
-              >
-                <Radio value={view.id} checked={active} />
-                <span>{view.name}</span>
-              </div>
-              {!active && (
+              <Radio
+                value={view.id}
+                checked={active}
+                onChange={() => handleChangeView(view.id)}
+              />
+
+              <TextInput
+                className="page-dao-view_select-item-content-input"
+                classNameAll="page-dao-view_select-item-content-name"
+                value={view.name}
+                onInputChange={(data) => handleChangeViewValue(view.id, data)}
+                onFocus={() => setEditView(view)}
+                onBlur={() => setEditView(editView?.id === view.id ? null : editView)}
+                onSubmit={() => alert('submit')}
+                onClear={handleClearViewValue}
+                isActive={editView?.id === view.id}
+              />
+              {!active && editView?.id !== view.id && (
                 <CloseButton
                   className="page-dao-view__select-remove"
                   onClick={() => handleRemoveView(view)}
