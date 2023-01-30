@@ -159,6 +159,8 @@ const Dao = () => {
   if (!widgets.length) return null;
   if (!fetchDashboard) return <Loader />;
 
+  console.log('[Layout]', createLayout(widgets))
+
   return !!token_gating && !token_val ? (
     <div
       style={{

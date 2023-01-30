@@ -21,10 +21,10 @@ const App = () => {
   const dispatch = useTypedDispatch();
   const activePopups = useTypedSelector(selectPopupsActive);
 
-  useEffect(() => {
-    const isShowPopup = activePopups > 0;
-    toggleScroll(!isShowPopup);
-  }, [activePopups]);
+  // useEffect(() => {
+  //   const isShowPopup = activePopups > 0;
+  //   toggleScroll(!isShowPopup);
+  // }, [activePopups]);
 
   useEffect(() => {
     const member_id = getMemberId();

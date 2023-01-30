@@ -280,6 +280,7 @@ const SidebarDao: React.FC<{ mini?: boolean }> = ({ mini }) => {
         className={styles.select}
         active={activeSelect}
         onClickOutside={handleClickOut}
+        maxShow={4}
       >
         {DAOList.filter((val) => val.id !== activeDAO.id).map((dao) => (
           <Select.Item
