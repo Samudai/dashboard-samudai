@@ -4,7 +4,6 @@ import { IView } from 'utils/types/DAO';
 import { DaoSliceState } from './state';
 import { ToggleActiveWidgetType, UpdateLayoutViewType } from './types';
 
-
 const reducers = {
   // To add a new view to an empty array of views
   addView: (state: DaoSliceState, { payload }: PayloadAction<any>) => {
@@ -13,7 +12,7 @@ const reducers = {
       {
         id: payload.dashboard_id,
         is_private: false,
-        name: `View ${maxViewId}`,
+        name: payload.dashboard_name,
         widgets: payload.widgets,
         dashboard_uuid: payload.dashboard_id,
       },
@@ -26,7 +25,7 @@ const reducers = {
     state.views.push({
       id: payload.dashboard_id,
       is_private: false,
-      name: `View ${maxViewId + 1}`,
+      name: payload.dashboard_name,
       widgets: payload.widgets,
       dashboard_uuid: payload.dashboard_id,
     });
@@ -38,10 +37,19 @@ const reducers = {
       return {
         id: view.dashboard_id,
         is_private: false,
-        name: `View ${idx + 1}`,
+        name: view.dashboard_name,
         widgets: view.widgets,
         dashboard_uuid: view.dashboard_id,
       };
+    });
+  },
+
+  updateView: (state: DaoSliceState, { payload }: PayloadAction<any>) => {
+    state.views = state.views.map((view) => {
+      if (view.id === payload.id) {
+        view = payload;
+      }
+      return view;
     });
   },
   removeView: (state: DaoSliceState, { payload }: PayloadAction<string>) => {

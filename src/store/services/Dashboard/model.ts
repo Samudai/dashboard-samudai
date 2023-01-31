@@ -80,6 +80,10 @@ export interface createDashboardRequest {
   dashboard: Dashboard;
 }
 
+export interface updateDashboardNameRequest {
+  dashboard: { dashboard_id: string; dashboard_name: string };
+}
+
 export interface getTweetsRes {
   message: string;
   error: any;

@@ -1,8 +1,26 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { Activity, FormResponse, MemberReviewResponse } from '@samudai_xyz/gateway-consumer-types';
+import {
+  Activity,
+  FormResponse,
+  MemberReviewResponse,
+} from '@samudai_xyz/gateway-consumer-types';
 import store from 'store/store';
-import { DiscordEventsRes, activityResponse, addReviewRequest, addUserReviewReq, createDashboardRequest, createFormReq, dashboardIdResponse, getBlogResponse, getDefaultProviderRequest, getFormRes, updateDaosocialsReq, updateDashBoardRequest, updateFormReq } from './model';
-
+import {
+  DiscordEventsRes,
+  activityResponse,
+  addReviewRequest,
+  addUserReviewReq,
+  createDashboardRequest,
+  createFormReq,
+  dashboardIdResponse,
+  getBlogResponse,
+  getDefaultProviderRequest,
+  getFormRes,
+  updateDaosocialsReq,
+  updateDashBoardRequest,
+  updateDashboardNameRequest,
+  updateFormReq,
+} from './model';
 
 require('dotenv').config();
 
@@ -36,7 +54,7 @@ export const dashboardApi = createApi({
       query: (projectId) => `/api/activity/project/${projectId}`,
       providesTags: ['projectActivity'],
     }),
-    updateDashboard: builder.mutation<any, updateDashBoardRequest>({
+    updateDashboardWidget: builder.mutation<any, updateDashBoardRequest>({
       query: (body) => ({
         url: `/api/dashboard/widget/update`,
         method: 'POST',
@@ -46,6 +64,13 @@ export const dashboardApi = createApi({
     createDashboard: builder.mutation<any, createDashboardRequest>({
       query: (body) => ({
         url: `/api/dashboard/create`,
+        method: 'POST',
+        body,
+      }),
+    }),
+    updateDashboardName: builder.mutation<any, updateDashboardNameRequest>({
+      query: (body) => ({
+        url: `/api/dashboard/update/name`,
         method: 'POST',
         body,
       }),
@@ -181,8 +206,9 @@ export const {
   useAddReviewsMutation,
   useLazyGetReviewQuery,
   useLazyGetDashboardIdQuery,
-  useUpdateDashboardMutation,
+  useUpdateDashboardWidgetMutation,
   useCreateDashboardMutation,
+  useUpdateDashboardNameMutation,
   useDeleteDashboardMutation,
   useCreateFormMutation,
   useLazyGetFormQuery,

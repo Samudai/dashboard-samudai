@@ -1,26 +1,32 @@
-import { useRef, useState } from 'react';
-import { selectActiveDao } from '../../../../store/features/common/slice';
-import { createDashboardRequest } from '../../../../store/services/Dashboard/model';
-import { toast } from '../../../../utils/toast';
+import { useEffect, useRef, useState } from 'react';
 import {
   Dashboard,
   DashboardResponse,
 } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import clsx from 'clsx';
+import { selectActiveDao } from 'store/features/common/slice';
 import {
   appendView,
   changeActiveView,
   selectDaoViewActive,
   selectDaoViews,
+  updateView,
 } from 'store/features/dao/slice';
-import { useCreateDashboardMutation } from 'store/services/Dashboard/dashboard';
+import {
+  useCreateDashboardMutation,
+  useUpdateDashboardNameMutation,
+} from 'store/services/Dashboard/dashboard';
+import { createDashboardRequest } from 'store/services/Dashboard/model';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import DeleteView from 'components/@popups/DeleteView/DeleteView';
 import CloseButton from 'ui/@buttons/Close/Close';
 import Radio from 'ui/@form/Radio/Radio';
 import Select from 'ui/@form/Select/Select';
+import TextInput from 'ui/@form/TextInput/TextInput';
+import PenIcon from 'ui/SVG/PenIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
+import { toast } from 'utils/toast';
 import { IView } from 'utils/types/DAO';
 import './DaoViewBtn.scss';
 
@@ -32,19 +38,23 @@ const DaoViewBtn: React.FC = () => {
   const [activeSelect, setActiveSelect] = useState<boolean>(false);
   const { id, name } = useTypedSelector(selectDaoViewActive);
   const [createDashboard] = useCreateDashboardMutation();
+  const [updateDashboardName] = useUpdateDashboardNameMutation();
   const views = useTypedSelector(selectDaoViews);
+  const [viewsLocal, setViewsLocal] = useState(views);
+  const [editView, setEditView] = useState<typeof views[0] | null>(null);
   const dispatch = useTypedDispatch();
   const activeDao = useTypedSelector(selectActiveDao);
 
   const handleCreateView = async () => {
     try {
-      toast('Attention', 500, 'Please wait', 'Creating a New View for the dashboard')();
+      toast('Attention', 5000, 'Please wait', 'Creating a New View for the dashboard')();
       setButtonDisabled(true);
+      const viewLength = views.length;
       const payload: createDashboardRequest = {
         dashboard: {
           dao_id: activeDao,
-          dashboard_name: 'DAO Dashboard',
-          description: 'DAO Default Dashboard',
+          dashboard_name: `View ${viewLength + 1}`,
+          description: `DAO View ${viewLength + 1}`,
           default: false,
           visibility: 'public',
         },
@@ -57,7 +67,7 @@ const DaoViewBtn: React.FC = () => {
       console.log(err);
       toast(
         'Failure',
-        500,
+        5000,
         'Error creating dashboard',
         'Failed to create a new dashboard'
       )();
@@ -88,6 +98,61 @@ const DaoViewBtn: React.FC = () => {
     }
   };
 
+  const handleChangeViewValue = (viewId: string, value: string) => {
+    setViewsLocal(
+      viewsLocal.map((view) => (view.id === viewId ? { ...view, name: value } : view))
+    );
+  };
+
+  const handleClearViewValue = () => {
+    if (editView) {
+      let foundView = views.find((view) => view.id === editView.id);
+      if (foundView) {
+        setViewsLocal(
+          viewsLocal.map((view) =>
+            view.id === editView.id ? { ...view, name: foundView!.name } : view
+          )
+        );
+      }
+      setEditView(null);
+    }
+  };
+
+  const handleSubmitViewValue = async (viewId: string, value: string) => {
+    try {
+      if (editView) {
+        let foundView = views.find((view) => view.id === editView.id);
+        if (foundView) {
+          const newView = viewsLocal.filter((view) => view.id === editView.id);
+          console.log(newView, foundView);
+
+          if (newView[0].name === foundView.name) return;
+          const res = await updateDashboardName({
+            dashboard: { dashboard_id: editView.id, dashboard_name: value },
+          }).unwrap();
+          dispatch(updateView(newView[0]));
+          if (res)
+            toast('Success', 5000, 'View Updated', 'Successfully Updated View Name')();
+        }
+      }
+    } catch (err) {
+      console.log(err);
+      toast(
+        'Failure',
+        5000,
+        'View Name Update Failed',
+        'Something went wrong while updating view name.'
+      )();
+    }
+    console.log(viewId, value);
+  };
+
+  // console.log(editView);
+
+  useEffect(() => {
+    setViewsLocal(views);
+  }, [views]);
+
   return (
     <div
       className={clsx('page-dao-view__select', activeSelect && 'active')}
@@ -105,7 +170,7 @@ const DaoViewBtn: React.FC = () => {
         active={activeSelect}
         onClickOutside={handleCloseOutside}
       >
-        {views.map((view: IView) => {
+        {viewsLocal.map((view: IView) => {
           const active = view.id === id;
 
           return (
@@ -113,14 +178,24 @@ const DaoViewBtn: React.FC = () => {
               className={clsx('page-dao-view__select-item', { active })}
               key={view.id}
             >
-              <div
-                className="page-dao-view__select-item-content"
-                onClick={() => handleChangeView(view.id)}
-              >
-                <Radio value={view.id} checked={active} />
-                <span>{view.name}</span>
-              </div>
-              {!active && (
+              <Radio
+                value={view.id}
+                checked={active}
+                onChange={() => handleChangeView(view.id)}
+              />
+
+              <TextInput
+                className="page-dao-view_select-item-content-input"
+                classNameAll="page-dao-view_select-item-content-name"
+                value={view.name}
+                onInputChange={(data) => handleChangeViewValue(view.id, data)}
+                onFocus={() => setEditView(view)}
+                onBlur={() => setEditView(editView?.id === view.id ? null : editView)}
+                onSubmit={(data) => handleSubmitViewValue(view.id, data)}
+                onClear={handleClearViewValue}
+                isActive={editView?.id === view.id}
+              />
+              {!active && editView?.id !== view.id && (
                 <CloseButton
                   className="page-dao-view__select-remove"
                   onClick={() => handleRemoveView(view)}

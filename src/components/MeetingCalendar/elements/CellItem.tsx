@@ -32,7 +32,7 @@ const CellItem: FC<CellItemProps> = ({
   const [data, setData] = useState([]);
   const currentProject: any = getCurrentDateProject(date, currentProjects);
   const dispatch = useTypedDispatch();
-  console.log('calendar project', currentProject, !!currentProject?.meetings.length);
+  // console.log('calendar project', currentProject, !!currentProject?.meetings.length);
   const eventCreate = useTypedSelector(selectCreateEvent);
 
   useEffect(() => {
