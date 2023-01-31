@@ -24,7 +24,7 @@ import {
 } from 'store/features/dao/slice';
 import {
   useLazyGetDashboardIdQuery,
-  useUpdateDashboardMutation,
+  useUpdateDashboardWidgetMutation,
 } from 'store/services/Dashboard/dashboard';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import AdminWidget from 'components/@pages/dashboard/elements/AdminWidget';
@@ -50,7 +50,7 @@ const Dao = () => {
   const [getDashboard, { isFetching }] = useLazyGetDashboardIdQuery();
   const [dashboardId, setDashboardId] = useState<string>('');
   const activeDaoName = useTypedSelector(selectActiveDaoName);
-  const [updateDashboard] = useUpdateDashboardMutation();
+  const [updateDashboard] = useUpdateDashboardWidgetMutation();
   const token_gating = useTypedSelector(selectTokenGating);
   const token_val = useTypedSelector(selectTokenVal);
   const [currentWidget, setCurrentWidget] = useState<IWidget | null>(null);
@@ -159,7 +159,7 @@ const Dao = () => {
   if (!widgets.length) return null;
   if (!fetchDashboard) return <Loader />;
 
-  console.log('[Layout]', createLayout(widgets))
+  console.log('[Layout]', createLayout(widgets));
 
   return !!token_gating && !token_val ? (
     <div
