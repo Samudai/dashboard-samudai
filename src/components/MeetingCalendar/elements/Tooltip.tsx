@@ -38,7 +38,7 @@ const Tooltip: React.FC<TooltipProps> = ({ position, data, active }) => {
     const sortedData = data.sort((a: any, b: any) => {
       return convertDate(a.time) - convertDate(b.time);
     });
-    console.log('calendar sortedData', sortedData);
+    // console.log('calendar sortedData', sortedData);
     return sortedData;
   };
   useEffect(() => {

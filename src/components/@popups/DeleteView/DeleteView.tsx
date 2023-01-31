@@ -20,14 +20,14 @@ const DeleteView: React.FC<DeleteViewProps> = ({ active, onClose, view }) => {
   const onConfirm = async () => {
     if (view) {
       try{
-        toast('Attention', 500, 'Please wait', 'Deleting the View')();
+        toast('Attention', 5000, 'Please wait', 'Deleting the View')();
         const res = await deleteView(view.id).unwrap();
         if (res) dispatch(removeView(view.id));
-        toast('Success', 500, 'View Deleted', 'The View has been deleted')();
+        toast('Success', 5000, 'View Deleted', 'The View has been deleted')();
         onClose(); // To close popup
       } catch (err) {
         console.log(err);
-        toast('Failure', 500, 'Error Deleting View', 'Failed to delete the View')();
+        toast('Failure', 5000, 'Error Deleting View', 'Failed to delete the View')();
       }
     }
   };

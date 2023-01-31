@@ -21,6 +21,7 @@ export const {
   addView, // To add a new view to an empty array of views
   appendView, // To add to an existing array of views
   addViews, // To append an array of views
+  updateView,
   removeView,
   changeActiveView,
   toggleActiveView,
