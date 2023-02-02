@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import {
+  ActivityEnums,
   Dashboard,
   DashboardResponse,
-} from '@samudai_xyz/gateway-consumer-types/dist/types';
+} from '@samudai_xyz/gateway-consumer-types/';
 import clsx from 'clsx';
 import { selectActiveDao } from 'store/features/common/slice';
 import {
@@ -17,6 +18,7 @@ import {
   useUpdateDashboardNameMutation,
 } from 'store/services/Dashboard/dashboard';
 import { createDashboardRequest } from 'store/services/Dashboard/model';
+import store from 'store/store';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import DeleteView from 'components/@popups/DeleteView/DeleteView';
@@ -26,8 +28,10 @@ import Select from 'ui/@form/Select/Select';
 import TextInput from 'ui/@form/TextInput/TextInput';
 import PenIcon from 'ui/SVG/PenIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
+import { updateActivity } from 'utils/activity/updateActivity';
 import { toast } from 'utils/toast';
 import { IView } from 'utils/types/DAO';
+import { getMemberId } from 'utils/utils';
 import './DaoViewBtn.scss';
 
 const DaoViewBtn: React.FC = () => {
@@ -41,7 +45,7 @@ const DaoViewBtn: React.FC = () => {
   const [updateDashboardName] = useUpdateDashboardNameMutation();
   const views = useTypedSelector(selectDaoViews);
   const [viewsLocal, setViewsLocal] = useState(views);
-  const [editView, setEditView] = useState<typeof views[0] | null>(null);
+  const [editView, setEditView] = useState<(typeof views)[0] | null>(null);
   const dispatch = useTypedDispatch();
   const activeDao = useTypedSelector(selectActiveDao);
 
@@ -62,6 +66,33 @@ const DaoViewBtn: React.FC = () => {
       const newDashboard = await createDashboard(payload).unwrap();
       console.log(newDashboard.data.dashboard);
       dispatch(appendView(newDashboard.data.dashboard));
+      updateActivity({
+        dao_id: activeDao!,
+        member_id: getMemberId(),
+        action_type: ActivityEnums.ActionType.VIEW_CRETAED,
+        visibility: ActivityEnums.Visibility.PUBLIC,
+        member: {
+          username: store.getState().commonReducer?.member?.data.username || '',
+          profile_picture:
+            store.getState().commonReducer?.member?.data.profile_picture || '',
+        },
+        dao: {
+          dao_name: store.getState().commonReducer?.activeDaoName || '',
+          profile_picture: store.getState().commonReducer?.profilePicture || '',
+        },
+        project: {
+          project_name: '',
+        },
+        task: {
+          task_name: '',
+        },
+        action: {
+          message: '',
+        },
+        metadata: {
+          view_name: payload.dashboard.dashboard_name,
+        },
+      });
       setButtonDisabled(false);
     } catch (err) {
       console.log(err);
@@ -131,6 +162,34 @@ const DaoViewBtn: React.FC = () => {
             dashboard: { dashboard_id: editView.id, dashboard_name: value },
           }).unwrap();
           dispatch(updateView(newView[0]));
+          updateActivity({
+            dao_id: activeDao!,
+            member_id: getMemberId(),
+            action_type: ActivityEnums.ActionType.VIEW_RENAMED,
+            visibility: ActivityEnums.Visibility.PUBLIC,
+            member: {
+              username: store.getState().commonReducer?.member?.data.username || '',
+              profile_picture:
+                store.getState().commonReducer?.member?.data.profile_picture || '',
+            },
+            dao: {
+              dao_name: store.getState().commonReducer?.activeDaoName || '',
+              profile_picture: store.getState().commonReducer?.profilePicture || '',
+            },
+            project: {
+              project_name: '',
+            },
+            task: {
+              task_name: '',
+            },
+            action: {
+              message: '',
+            },
+            metadata: {
+              old_view: foundView.name,
+              new_view: value,
+            },
+          });
           if (res)
             toast('Success', 5000, 'View Updated', 'Successfully Updated View Name')();
         }

@@ -24,7 +24,7 @@ const LogHead: React.FC<LogHeadProps> = ({ user, data, addedAt, children }) => {
           <strong data-role="name">{data.member.name}</strong> {children}
         </p>
         <p className={styles.added}>
-          Added at {dayjs(data.timestamp_property).format('h:mm')}
+          Added at {dayjs(data.timestamp_property).format('h:mm A')}
         </p>
       </div>
     </div>
