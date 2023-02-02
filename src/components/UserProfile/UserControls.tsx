@@ -2,6 +2,7 @@ import React, { memo, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useTypedSelector } from '../../hooks/useStore';
 import { selectMemberConnections } from '../../store/features/common/slice';
+import { NotificationsEnums } from '@samudai_xyz/gateway-consumer-types/';
 import {
   useCreateConnectionMutation,
   useLazyGetConnectionStatusQuery,
@@ -15,6 +16,7 @@ import LinkIcon from 'ui/SVG/LinkIcon';
 import LockIcon from 'ui/SVG/LockIcon';
 import PersonAddIcon from 'ui/SVG/PersonAddIcon';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
+import sendNotification from 'utils/notification/sendNotification';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import ClaimSubdomain from './ClaimSubdomain';
@@ -56,6 +58,17 @@ const UserControls: React.FC<UserInfoProps> = memo(
           status: 'pending' as const,
         };
         const res = await createConnection({ connection: payload });
+        sendNotification({
+          to: [memberIdOnProfile!],
+          for: NotificationsEnums.NotificationFor.MEMBER,
+          from: memberId,
+          origin: '',
+          by: NotificationsEnums.NotificationCreatedby.MEMBER,
+          metadata: {
+            id: '',
+          },
+          type: NotificationsEnums.SocketEventsToService.CONNECTION,
+        });
         mixpanel.track('member_connection_request', {
           sender_id: memberId,
           receiver_id: memberIdOnProfile,

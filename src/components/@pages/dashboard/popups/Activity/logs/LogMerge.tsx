@@ -2,8 +2,8 @@ import LogHead from '../elements/LogHead';
 import LogItem from '../elements/LogItem';
 import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 import { mockup_users } from 'root/mockup/users';
-import Item from 'components/chat/elements/Item';
 import TeamUpdate from 'components/@pages/team/elements/TeamUpdate';
+import Item from 'components/chat/elements/Item';
 
 interface LogMergeProps {
   data: any;
@@ -248,8 +248,27 @@ export const returnData = (data: any, username: string) => {
   if (data.action_type === ActivityEnums.ActionType.CONTRIBUTOR_ADDED_TO_PROJECT) {
     return (
       <>
-        <span data-lavender>${username}</span> added new members to project:{' '}
-        <span data-orange>${data.metadata?.title || ''}</span>
+        <span data-lavender>{username}</span> added new members to project:{' '}
+        <span data-orange>{data.metadata?.title || ''}</span>
+      </>
+    );
+  }
+
+  if (data.action_type === ActivityEnums.ActionType.VIEW_CRETAED) {
+    return (
+      <>
+        <span data-lavender>{username}</span> created new View:{' '}
+        <span data-orange>{data.metadata?.view_name || ''}</span>
+      </>
+    );
+  }
+  if (data.action_type === ActivityEnums.ActionType.VIEW_RENAMED) {
+    return (
+      <>
+        <span data-lavender>{username}</span> renamed View:{' '}
+        <span data-orange>{data.metadata?.old_view || ''}</span>
+        <span> to </span>
+        <span data-orange>{data.metadata?.new_view || ''}</span>
       </>
     );
   }
