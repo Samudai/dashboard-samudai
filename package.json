@@ -10,7 +10,7 @@
     "@emoji-mart/react": "^1.0.1",
     "@lit-protocol/sdk-browser": "^1.1.228",
     "@reduxjs/toolkit": "^1.8.2",
-    "@samudai_xyz/gateway-consumer-types": "^0.7.6",
+    "@samudai_xyz/gateway-consumer-types": "^0.7.7",
     "@samudai_xyz/web3-sdk": "^0.0.48-alpha",
     "@testing-library/jest-dom": "^5.16.4",
     "@testing-library/react": "^13.3.0",
