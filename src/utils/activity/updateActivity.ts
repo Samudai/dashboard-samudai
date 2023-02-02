@@ -125,6 +125,18 @@ const getAction = (data: Activity) => {
   if (data.action_type === ActivityEnums.ActionType.CONTRIBUTOR_ADDED_TO_PROJECT) {
     return `${username} added new members to project: ${data.metadata?.title || ''} `;
   }
+
+  if (data.action_type === ActivityEnums.ActionType.VIEW_CRETAED) {
+    return `${username} created a new View: ${data.metadata?.view_name} `;
+  }
+  if (data.action_type === ActivityEnums.ActionType.VIEW_DELETED) {
+    return `${username} deleted View ${data.metadata?.view_name}`;
+  }
+  if (data.action_type === ActivityEnums.ActionType.VIEW_RENAMED) {
+    return `${username} renamed a View ${data.metadata?.old_view} to ${data.metadata?.new_view}`;
+  }
+
+  
 };
 
 // const getExtras = (type: RequestType, extras: any) => {
