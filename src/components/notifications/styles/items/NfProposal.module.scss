@@ -1,6 +1,3 @@
-
-
-
 .root {
   display: flex;
   align-items: center;
@@ -51,4 +48,49 @@
 
   font: 400 14px/1 $lato;
   color: $clr-green;
+}
+
+@media (max-width: $tablet) {
+  .root {
+    flex-wrap: wrap;
+  }
+
+  .col {
+    &:not(.colTitle) {
+      padding-left: 0;
+    }
+
+    &.colTitle {
+      flex-grow: 1;
+      max-width: 70%;
+      order: 1;
+    }
+
+    &.colVotesFor,
+    &.colVotesAgainst {
+      margin-top: 16px;
+      width: 50%;
+    }
+
+    &.colVotesFor {
+      order: 3;
+    }
+    &.colVotesAgainst {
+      order: 4;
+    }
+
+    &.colStatus {
+      width: 30%;
+      order: 2;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    &.colTime {
+      display: none;
+    }
+  }
+  .rating {
+    max-width: 90%;
+  }
 }

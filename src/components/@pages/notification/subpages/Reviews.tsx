@@ -17,6 +17,7 @@ import {
 } from 'components/notifications/items';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
+import styles from '../styles/Reviews.module.scss';
 
 interface ReviewsProps {}
 
@@ -98,12 +99,15 @@ const Reviews: React.FC<ReviewsProps> = (props) => {
     //       <NfApplicants key={id} />
     //     ))}
     //   </NfItem>
+
     //   <NfItem type="actions">
     //     <NfRequest type="connection" />
     //   </NfItem>
+
     //   <NfItem type="actions">
     //     <NfRequest type="cooperation" />
     //   </NfItem>
+
     //   <NfItem type="information">
     //     <NfTitle className="nf-img">
     //       <img src="/mockup/img/user-3.png" alt="user" />
@@ -111,12 +115,18 @@ const Reviews: React.FC<ReviewsProps> = (props) => {
     //     </NfTitle>
     //     <NfTask />
     //   </NfItem>
+
     //   <NfItem type="information">
     //     <NfViewProfile />
     //   </NfItem>
+
     //   <NfItem type="alert">
+    // <NfTitle className={styles.viewed_profile}>
+    //   Updated a widget Calendar info
+    // </NfTitle>
     //     <NfWidgetUpdate />
     //   </NfItem>
+
     //   <NfItem type="alert">
     //     <NfTitle className="nf-img">
     //       <img src="/mockup/img/user-1.png" alt="user" />
@@ -124,10 +134,12 @@ const Reviews: React.FC<ReviewsProps> = (props) => {
     //     </NfTitle>
     //     <NfEvent />
     //   </NfItem>
+
     //   <NfItem type="alert">
     //     <NfTitle>Proposal posted</NfTitle>
     //     <NfProposal />
     //   </NfItem>
+
     //   <NfItem type="information">
     //     <NfTitle className="nf-img">
     //       <img src="/mockup/img/user-3.png" alt="user" />
@@ -137,6 +149,7 @@ const Reviews: React.FC<ReviewsProps> = (props) => {
     //     </NfTitle>
     //     <NfProject />
     //   </NfItem>
+
     //   <NfItem type="information">
     //     <NfTitle className="nf-img">
     //       <img src="/mockup/img/clan-logo-1.png" alt="user" />

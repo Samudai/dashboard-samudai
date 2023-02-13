@@ -68,3 +68,28 @@
 .popup {
   padding: 45px 30px 30px;
 }
+
+@media (max-width: $tablet_small) {
+  .popup {
+    padding-inline: 20px;
+  }
+}
+@media (max-width: $mobile) {
+  .connectBtn {
+    min-width: 48px;
+    height: 34px;
+    border-radius: 10px;
+
+    span {
+      display: none;
+    }
+  }
+  .username {
+    margin-right: 14px;
+  }
+}
+@media (max-width: $mobile_small) {
+  .username {
+    display: none;
+  }
+}

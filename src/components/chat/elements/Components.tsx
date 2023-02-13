@@ -45,7 +45,7 @@ export const HatButton: React.FC<ButtonProps> = ({ icon, className, text, onClic
 export const HatInfo: React.FC<InfoProps> = ({ img, className, members, text }) => (
   <div className={clsx(styles.info, className)}>
     <HatAvatar img={img} />
-    <div className={styles.infoContent}>
+    <div className={styles.infoContent} data-class="info-content">
       <HatTitle text={text} />
       <p className={styles.infoMembers}>{members}</p>
     </div>

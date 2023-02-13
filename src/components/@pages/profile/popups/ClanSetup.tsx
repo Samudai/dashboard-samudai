@@ -31,7 +31,7 @@ const ClanSetup: React.FC<ClanSetupProps> = ({ onClose }) => {
   const [createClan] = useCreateClanMutation();
 
   const handleToggleMember = (member: IUser) => {
-    if (members.find((m) => m.id === member.id)) {
+    if (members.findIndex((m) => m.id === member.id) !== -1) {
       setMembers(members.filter((m) => m.id !== member.id));
     } else {
       setMembers([...members, member]);

@@ -3,8 +3,8 @@
   align-items: center;
 }
 .img {
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   flex-shrink: 0;
 }
@@ -27,6 +27,7 @@
   color: $clr-gray-dark;
 }
 .rating {
+  margin-top: 10px;
   :global(.filled .svg-fill) {
     fill: $clr-lavender;
   }

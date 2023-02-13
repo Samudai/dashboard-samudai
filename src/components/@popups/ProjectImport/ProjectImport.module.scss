@@ -34,3 +34,9 @@
 .body {
   padding-top: 25px;
 }
+
+@media (max-width: $tablet_small){
+  .root {
+    padding-inline: 20px;
+  }
+}

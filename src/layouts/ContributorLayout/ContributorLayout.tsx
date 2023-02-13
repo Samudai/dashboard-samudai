@@ -1,4 +1,5 @@
 import clsx from 'clsx';
+import Header from 'components/Header/Header';
 import UserProfile from 'components/UserProfile/UserProfile';
 import styles from './ContributorLayout.module.scss';
 
@@ -15,6 +16,7 @@ const ContributorLayout: React.FC<ContributorLayoutProps> = ({
 }) => {
   return (
     <div className={clsx(styles.root, hideSidebar && styles.withoutSidebar, className)}>
+      <Header className={styles.header} hello />
       {hideSidebar && (
         <div className={styles.sidebar}>
           <UserProfile />

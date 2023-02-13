@@ -26,7 +26,7 @@ const ProjectActive: React.FC<ProjectActiveProps> = ({ className, project }) => 
           <div className={styles.infoWrapper}>
             <h4 className={styles.suptitle}>Team Members</h4>
             <Members users={project?.contributor_list} className={styles.members} />
-            <h4 className={styles.suptitle}>Project Progress</h4>
+            <h4 className={styles.suptitle} data-progress-subtitle>Project Progress</h4>
             <Progress percent={100} className={styles.progress} />
           </div>
         </div>

@@ -94,7 +94,7 @@ const EventPopup: React.FC<PopupShowProps> = ({
 
   return (
     // <PopupBox className="events-popup" active={active}>
-    <Popup className="events-popup__popup">
+    <Popup className="events-popup__popup" onClose={onClose}>
       {/* Header */}
       <header className="events-popup__header">
         <h2 className="events-popup__header-title">Schedule</h2>
@@ -120,7 +120,14 @@ const EventPopup: React.FC<PopupShowProps> = ({
       {/* Body */}
       <div className="events-popup__body">
         <div className="events-popup__body-left">
-          <EventSchedule events={finalEvents} month={month} />
+          <EventSchedule
+            isCurrentMonth={isCurrentMonth}
+            isTwoMonth={isTwoMonth}
+            events={finalEvents}
+            month={month}
+            onPrevMonth={handlePrevMonth}
+            onNextMonth={handlePrevMonth}
+          />
         </div>
         <div className="events-popup__body-right">
           <h3 className="events-popup__body-title">Upcoming Events</h3>

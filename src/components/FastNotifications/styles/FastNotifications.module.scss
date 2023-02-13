@@ -1,6 +1,6 @@
 .root {
-  max-width: 354px;
-  width: 100%;
+  max-width: calc(100% - 20px);
+  width: 354px;
   max-height: 100vh;
   position: fixed;
   right: 0;
@@ -17,8 +17,8 @@
   }
 }
 .root1 {
-  max-width: 354px;
-  width: 100%;
+  max-width: calc(100% - 20px);
+  width: 354px;
   max-height: 100vh;
   position: fixed;
   right: 0;

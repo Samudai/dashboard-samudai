@@ -12,7 +12,6 @@ const BlogsItem: React.FC<{ item: blogData }> = ({ item }) => {
       onClick={() => {
         window.open(openUrl(item.link), '_blank');
       }}
-      style={{ background: '#2B2E31', borderRadius: '15px', marginRight: '20px' }}
     >
       <div className="blogs-item__img" style={{ marginTop: '10px' }}>
         <img src={item?.metadata?.ogImage?.url || ''} alt="img" className="img-cover" />

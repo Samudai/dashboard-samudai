@@ -56,3 +56,8 @@ button.connectBtn {
   padding: 14px;
   min-width: 129px;
 }
+@media (max-width: $tablet_small){
+  button.connectBtn {
+    width: 100%;
+  }
+}

@@ -1,5 +1,5 @@
-.transactions {
-  padding: 47px 31px 42px 13px;
+.block.transactions {
+  padding: 27px 31px 17px 13px;
   border-radius: 25px;
 }
 .transactions__header {
@@ -127,6 +127,58 @@
       svg .svg-stroke {
         stroke: $clr-lavender;
       }
+    }
+  }
+}
+
+@media (max-width: $laptop_small) {
+  .block.transactions {
+    padding: 20px 15px;
+    border-radius: 20px;
+  }
+  .transactions__header {
+    padding-left: 0;
+  }
+  .transactions__list {
+    margin-top: 16px;
+  }
+  .transactions-item {
+    padding: 16px 0;
+    flex-wrap: wrap;
+    align-items: stretch;
+    border-bottom: 1px solid $clr-black;
+  }
+  .transactions-item__col {
+    &_transaction {
+      flex: 0 0 calc(100% - 100px);
+      order: 1;
+      padding-left: 0;
+    }
+
+    &_date {
+      margin-top: 16px;
+      width: auto;
+      flex: 0 0 50%;
+      order: 4;
+      justify-content: flex-end;
+      padding: 0;
+    }
+
+    &_sum {
+      margin-top: 16px;
+      width: auto;
+      flex: 0 0 50%;
+      order: 3;
+      justify-content: flex-start;
+      padding: 0;
+    }
+
+    &_status {
+      // width: 20%;
+      width: auto;
+      flex: 0 0 100px;
+      order: 2;
+      align-items: flex-start;
     }
   }
 }

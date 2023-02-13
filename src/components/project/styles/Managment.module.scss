@@ -32,3 +32,9 @@
   padding: 14px;
   min-width: 129px;
 }
+
+@media (max-width: $tablet){
+  .saveBtn {
+    min-width: 100%;
+  }
+}

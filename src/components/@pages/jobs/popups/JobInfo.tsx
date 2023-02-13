@@ -13,17 +13,16 @@ import LinkIcon from 'ui/SVG/LinkIcon';
 import MarkIcon from 'ui/SVG/MarkIcon';
 import JobsBoardIcon from 'ui/SVG/sidebar/JobsBoardIcon';
 import SmsIcon from 'ui/SVG/sidebar/SmsIcon';
-import SkillList from 'ui/SkillList/SkillList';
-import { SkillHelper } from 'utils/helpers/SkillHelper';
 import { JobType, Opportunity } from 'utils/types/Jobs';
 import styles from '../styles/JobInfo.module.scss';
 
 interface JobInfoProps {
   type: JobType;
   data: Opportunity;
+  onApply: (job: Opportunity) => void;
 }
 
-const JobInfo: React.FC<JobInfoProps> = ({ data, type }) => {
+const JobInfo: React.FC<JobInfoProps> = ({ data, type, onApply }) => {
   return (
     <Popup className={styles.root}>
       {/* Head */}
@@ -58,7 +57,9 @@ const JobInfo: React.FC<JobInfoProps> = ({ data, type }) => {
             />
           </li>
           <li className={styles.col}>
-            <h3 className={styles.name}>Department</h3>
+            <h3 className={styles.name} data-dark>
+              Department
+            </h3>
             <p className={clsx(styles.name, styles.department)}>{data.department}</p>
           </li>
         </ul>
@@ -74,7 +75,9 @@ const JobInfo: React.FC<JobInfoProps> = ({ data, type }) => {
             </p>
           </li>
           <li className={styles.col}>
-            <h3 className={styles.name}>Minimum of people</h3>
+            <h3 className={styles.name} data-dark>
+              Minimum of people
+            </h3>
             <p className={styles.minPeople}>{data.req_people_count}</p>
           </li>
           {type === JobType.BOUNTY && (
@@ -177,7 +180,11 @@ const JobInfo: React.FC<JobInfoProps> = ({ data, type }) => {
       </div>
       {/* Footer */}
       <footer className={styles.foot}>
-        <Button color="green" className={styles.footApplyBtn}>
+        <Button
+          color="green"
+          className={styles.footApplyBtn}
+          onClick={() => onApply(data)}
+        >
           <JobsBoardIcon />
           <span>Apply</span>
         </Button>

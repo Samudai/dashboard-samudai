@@ -1,6 +1,18 @@
 import dayjs, { Dayjs } from "dayjs";
 import { JobRole } from "utils/types/Jobs";
-import { IUser } from "utils/types/User";
+import { ISkill, IUser } from "utils/types/User";
+
+export interface IQuestion {
+  id: string;
+  question: string;
+}
+
+export type IJobTask = {
+  id: string;
+  title: string;
+  description: string;
+  skills: ISkill[];
+}
 
 export interface CreateJobData {
   title: string;
@@ -9,15 +21,18 @@ export interface CreateJobData {
   captain: boolean;
   payoutAmount: number;
   payoutCurrency: string;
+  winners: number;
   minPeople: number;
   startDate: Dayjs;
   endDate: Dayjs;
-  github: '';
+  github: string;
   contacts: IUser[];
   attachments: File[];
   openTo: JobRole[];
   skills: string[];
   tags: string[];
+  tasks: IJobTask[];
+  questions: IQuestion[];
   associatedTo: string;
 }
 
@@ -38,6 +53,9 @@ export function getDefaultCreateData(): CreateJobData {
     openTo: [],
     skills: [],
     tags: [],
+    questions: [],
+    tasks: [],
+    winners: 0,
     associatedTo: ''
   }
 };

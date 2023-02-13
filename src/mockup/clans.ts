@@ -4,6 +4,19 @@ import { IClanInfo } from 'utils/types/Clan';
 
 type getMsgType = () => IMessage[];
 
+export const clansMockup = [
+  { id: '1', name: 'Best Designers', img: '/mockup/img/cl-1.png' },
+  { id: '2', name: 'Alena Williams', img: '/mockup/img/cl-2.png' },
+  { id: '3', name: 'Alena Williams', img: '/mockup/img/cl-3.png' },
+  { id: '4', name: 'Alena Williams', img: '/mockup/img/cl-1.png' },
+  { id: '5', name: 'Alena Williams', img: '/mockup/img/cl-2.png' },
+  { id: '6', name: 'Alena Williams NNNNNNNNNNsadasadsd', img: '/mockup/img/cl-3.png' },
+  { id: '7', name: 'Alena Williams', img: '/mockup/img/cl-1.png' },
+  { id: '8', name: 'Alena Williams', img: '/mockup/img/cl-2.png' },
+  { id: '9', name: 'Alena Williams', img: '/mockup/img/cl-3.png' },
+  { id: '10', name: 'Alena Williams', img: '/mockup/img/cl-1.png' },
+];
+
 const getMessages: getMsgType = () => {
   return [
     {
@@ -223,9 +236,9 @@ export const mockup_clans: IClanInfo[] = [
           id: '1',
           rating: 3.5,
           user: {
-            id: '1',
-            name: 'Alena Williams',
-            avatar: '/mockup/img/user-1.png',
+            member_id: '1',
+            username: 'Alena Williams',
+            profile_picture: '/mockup/img/user-1.png',
           },
           text: 'I live in any area that drives experience — whether it’s initial exploration, critically refining. Lorem ipsum',
         },
@@ -233,9 +246,9 @@ export const mockup_clans: IClanInfo[] = [
           id: '2',
           rating: 5,
           user: {
-            id: '2',
-            name: 'Phyllis Hall',
-            avatar: '/mockup/img/user-2.png',
+            member_id: '2',
+            username: 'Phyllis Hall',
+            profile_picture: '/mockup/img/user-2.png',
           },
           text: 'I live in any area that drives experience — whether it’s initial exploration, critically refining. Lorem ipsum',
         },
@@ -394,9 +407,9 @@ export const mockup_clans: IClanInfo[] = [
           id: '1',
           rating: 3.5,
           user: {
-            id: '1',
-            name: 'Alena Williams',
-            avatar: '/mockup/img/user-1.png',
+            member_id: '1',
+            username: 'Alena Williams',
+            profile_picture: '/mockup/img/user-1.png',
           },
           text: 'I live in any area that drives experience — whether it’s initial exploration, critically refining. Lorem ipsum',
         },
@@ -404,9 +417,9 @@ export const mockup_clans: IClanInfo[] = [
           id: '2',
           rating: 5,
           user: {
-            id: '2',
-            name: 'Phyllis Hall',
-            avatar: '/mockup/img/user-2.png',
+            member_id: '2',
+            username: 'Phyllis Hall',
+            profile_picture: '/mockup/img/user-2.png',
           },
           text: 'I live in any area that drives experience — whether it’s initial exploration, critically refining. Lorem ipsum',
         },
@@ -577,9 +590,9 @@ export const mockup_clans: IClanInfo[] = [
           id: '1',
           rating: 3.5,
           user: {
-            id: '1',
-            name: 'Alena Williams',
-            avatar: '/mockup/img/user-1.png',
+            member_id: '1',
+            username: 'Alena Williams',
+            profile_picture: '/mockup/img/user-1.png',
           },
           text: 'I live in any area that drives experience — whether it’s initial exploration, critically refining. Lorem ipsum',
         },
@@ -587,9 +600,9 @@ export const mockup_clans: IClanInfo[] = [
           id: '2',
           rating: 5,
           user: {
-            id: '2',
-            name: 'Phyllis Hall',
-            avatar: '/mockup/img/user-2.png',
+            member_id: '2',
+            username: 'Phyllis Hall',
+            profile_picture: '/mockup/img/user-2.png',
           },
           text: 'I live in any area that drives experience — whether it’s initial exploration, critically refining. Lorem ipsum',
         },
@@ -748,9 +761,9 @@ export const mockup_clans: IClanInfo[] = [
           id: '1',
           rating: 3.5,
           user: {
-            id: '1',
-            name: 'Alena Williams',
-            avatar: '/mockup/img/user-1.png',
+            member_id: '1',
+            username: 'Alena Williams',
+            profile_picture: '/mockup/img/user-1.png',
           },
           text: 'I live in any area that drives experience — whether it’s initial exploration, critically refining. Lorem ipsum',
         },
@@ -758,9 +771,9 @@ export const mockup_clans: IClanInfo[] = [
           id: '2',
           rating: 5,
           user: {
-            id: '2',
-            name: 'Phyllis Hall',
-            avatar: '/mockup/img/user-2.png',
+            member_id: '2',
+            username: 'Phyllis Hall',
+            profile_picture: '/mockup/img/user-2.png',
           },
           text: 'I live in any area that drives experience — whether it’s initial exploration, critically refining. Lorem ipsum',
         },

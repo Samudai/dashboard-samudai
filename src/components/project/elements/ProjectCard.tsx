@@ -125,7 +125,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
           <React.Fragment>
             {isPrivate && (
               <div className={styles.header} data-role="header">
-                <h4 className={clsx(styles.headerName, styles.headerNameNoMg)}>
+                <h4 className={clsx(styles.headerName, styles.headerNameNoMg)} data-role="title">
                   {project?.title}
                 </h4>
                 <LockIcon className={styles.lock} />

@@ -19,6 +19,7 @@ import { toast } from 'utils/toast';
 import { DiscoveryUser } from 'utils/types/Discovery';
 import { getMemberId } from 'utils/utils';
 import styles from '../styles/DiscoveryCard.module.scss';
+import HeartStrokedIcon from 'ui/SVG/HeartStrokedIcon';
 
 interface DiscoveryCardProps {
   type: 'dao' | 'profile';
@@ -94,6 +95,7 @@ const DiscoveryCard: React.FC<DiscoveryCardProps> = ({ type, data, favDaoId: fav
       className={clsx(styles.root, styles[type])}
       onClick={handleClickButton}
       style={{ cursor: 'pointer' }}
+      data-class="card"
     >
       <div className={styles.wrapper}>
         <header className={styles.head} style={{ marginBottom: '10px' }}>
@@ -126,10 +128,10 @@ const DiscoveryCard: React.FC<DiscoveryCardProps> = ({ type, data, favDaoId: fav
             <>
               {!show && (
                 <div
-                  className={clsx('favorite-dao-item__heart_white', styles.headBtn)}
+                  className={clsx('favorite-dao-item__heart_white', styles.headBtn, styles.headBtnHeart)}
                   onClick={favouriteDao}
                 >
-                  <HeartIconWhite />
+                  <HeartStrokedIcon />
                 </div>
               )}
               {show && (

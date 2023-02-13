@@ -74,17 +74,17 @@ const UpdateForm: React.FC<CreateFormProps> = ({
   const handleChangeItem = (id: number, newData: GetFormDataItemType) => {
     setData(data.map((item) => (item.id === id ? newData : item)));
   };
-  const taostCall = (message: string) => {
+  const toastCall = (message: string) => {
     toast('Failure', 5000, 'Something went wrong', message)();
   };
 
   const handlePublish = async () => {
     if (data.length === 0) {
-      taostCall('Please add at least one question');
+      toastCall('Please add at least one question');
       return;
     }
     if (data.some((item) => item.question === '')) {
-      taostCall('Please fill all questions');
+      toastCall('Please fill all questions');
       return;
     }
     const optionsValid = data.every((item) => {
@@ -94,7 +94,7 @@ const UpdateForm: React.FC<CreateFormProps> = ({
     });
 
     if (!optionsValid) {
-      taostCall('Please fill all options');
+      toastCall('Please fill all options');
       return;
     }
     const payload = {
@@ -137,7 +137,7 @@ const UpdateForm: React.FC<CreateFormProps> = ({
         }
       })
     ) {
-      taostCall('Please fill all the answers');
+      toastCall('Please fill all the answers');
       return;
     }
 
@@ -148,7 +148,7 @@ const UpdateForm: React.FC<CreateFormProps> = ({
       return item.options.some((option) => option.selected === true);
     });
     if (!optionsValid) {
-      taostCall('Please select option(s)');
+      toastCall('Please select option(s)');
       return;
     }
 
@@ -213,7 +213,7 @@ const UpdateForm: React.FC<CreateFormProps> = ({
   };
 
   return !load ? (
-    <Popup className={styles.root}>
+    <Popup className={styles.root} onClose={onClose}>
       {/* prettier-ignore */}
       <PopupTitle
         icon="/img/icons/create-form.png"

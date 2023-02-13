@@ -1,3 +1,4 @@
+import clsx from 'clsx';
 import dayjs from 'dayjs';
 import CalendarIcon from 'ui/SVG/CalendarIcon';
 import ClockIcon from 'ui/SVG/ClockIcon';
@@ -10,10 +11,12 @@ const ExpectedEventsItem: React.FC<any> = ({
   scheduled_start_timestamp,
   user_count,
   users,
+  type
 }) => {
   return (
-    <li className="expected-events-item">
+    <li className={clsx("expected-events-item", type === "blocks" && "expected-events-item_blocks")}>
       <div className="expected-events-item__content">
+        <div className="expected-events-item__time">{dayjs(scheduled_start_timestamp).format('DD MMM, YYYY')}</div>
         <div className="expected-events-item__name">
           <p className="expected-events-item__event">
             {!!name && name}{' '}

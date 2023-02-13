@@ -9,7 +9,9 @@ import Message from 'components/chat/elements/Message';
 import Settings from 'components/chat/elements/Settings';
 import Sidebar from 'components/chat/elements/Sidebar';
 import Workspace from 'components/chat/elements/Workspace';
+import Button from 'ui/@buttons/Button/Button';
 import InformationIcon from 'ui/SVG/InformationIcon';
+import PlusIcon from 'ui/SVG/PlusIcon';
 import { data as messagesData } from '../temp_data';
 import styles from '../styles/Clans.module.scss';
 
@@ -40,6 +42,7 @@ const data = [
 ];
 
 const Clans: React.FC<ClansProps> = (props) => {
+  const [activeChat, setActiveChat] = useState<string | null>(null);
   const [value, setValue] = useInput<HTMLTextAreaElement>('');
   const [search, setSearch] = useState<string>('');
   const listRef = useRef<HTMLUListElement>(null);
@@ -56,22 +59,35 @@ const Clans: React.FC<ClansProps> = (props) => {
   }, []);
 
   return (
-    <React.Fragment>
+    <div className={clsx(styles.chat, activeChat !== null && styles.chat_active)}>
       <Sidebar
         title="All Messages"
+        className={styles.sidebar}
+        classNameHead={styles.sidebarHead}
         searchProps={{
           placeholder: 'Search chat',
           value: search,
           onChange: handleSearchChange,
         }}
+        controls={
+          <Button color="green" className={styles.createNewBtn}>
+            <PlusIcon />
+            <span>Create New</span>
+          </Button>
+        }
       >
         {data
           .sort((i1, i2) => i2.time - i1.time)
           .map((item) => (
-            <Sidebar.Item type="clan" key={item.id} data={item} />
+            <Sidebar.Item
+              type="clan"
+              key={item.id}
+              data={item}
+              onClick={setActiveChat.bind(null, item.id)}
+            />
           ))}
       </Sidebar>
-      <Content>
+      <Content className={styles.content}>
         <Hat className={styles.hat}>
           <HatInfo
             img="/mockup/img/clan-logo-1.png"
@@ -116,7 +132,7 @@ const Clans: React.FC<ClansProps> = (props) => {
           <ControlPanel className={styles.panel} value={value} onChange={setValue} />
         </Workspace>
       </Content>
-    </React.Fragment>
+    </div>
   );
 };
 

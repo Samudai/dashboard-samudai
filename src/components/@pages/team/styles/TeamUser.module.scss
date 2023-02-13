@@ -48,7 +48,6 @@
   margin-top: 30px;
 }
 .dataLeft {
-
 }
 .dataRight {
   // margin-left: auto;
@@ -85,7 +84,7 @@
 .dataLabel {
   padding: 2px 10px;
   border-radius: 15px;
-  background: #3A3E42;
+  background: #3a3e42;
   font: $fontMedium;
   color: $clr-lavender;
 }
@@ -137,4 +136,93 @@
   margin-left: 8px;
   font: $fontSmall;
   color: $clr-white;
+}
+.role_title {
+  text-align: center;
+  color: $clr-lavender;
+}
+.role_list {
+  margin-top: 16px;
+}
+
+@media (max-width: $laptop_small) {
+  .root {
+    max-width: 240px;
+  }
+}
+@media (max-width: $tablet) {
+  .root {
+    max-width: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    border: none;
+    padding: 0;
+  }
+  .user {
+    flex-direction: row;
+    text-align: left;
+    padding-top: 0;
+  }
+  .user_content {
+    padding-left: 24px;
+  }
+  .userName {
+    margin-top: 0;
+  }
+  .userId {
+    margin-top: 8px;
+  }
+  .data {
+    padding-left: 20px;
+    margin-left: auto;
+    margin-top: 0;
+    align-items: center;
+  }
+  .info {
+    margin-top: 16px;
+    margin-right: 0;
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  .infoItem {
+    > li {
+      display: flex;
+      align-items: center;
+    }
+  }
+  .role_title {
+  }
+  .role_list {
+    margin-top: 0;
+    padding-left: 16px;
+  }
+}
+@media (max-width: $mobile_small){
+  .userImg {
+    width: 48px;
+    height: 48px;
+  }
+  .user_content {
+    padding-left: 8px;
+  }
+  .role_title {
+    font-size: 16px;
+  }
+  .role_list  {
+    [data-role="icon"] {
+      width: 12px;
+      height: 12px;
+    }
+    [data-role="name"] {
+      font-size: 12px;
+    }
+  }
+  .data {
+    margin-left: 12px;
+  }
+  .dataTask {
+    font-size: 20px;
+  }
 }

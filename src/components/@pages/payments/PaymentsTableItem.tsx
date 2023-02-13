@@ -287,12 +287,14 @@ const PaymentsTableItem: React.FC<ownProps> = ({ data, upcoming, updateStat }) =
         </div>
         {data.paymentType !== 'parcel' && (
           <div
-            className="claimBtn"
+            className="payments-table__col payments-table__col_link"
             onClick={() => {
               window.open(goToURL(data.chainId, data.transactionHash), '_blank');
             }}
           >
-            <LinkIcon />
+            <button className="claimBtn">
+              <LinkIcon />
+            </button>
           </div>
         )}
       </div>

@@ -36,6 +36,12 @@ export interface IClanInfoUser {
   avatar: string;
   name: string;
 }
+interface ClanMember {
+  member_id: string;
+  username: string;
+  name?: string;
+  profile_picture?: string | null;
+}
 export interface IClanInfoReview {
   rating: number;
   votes: number;
@@ -43,7 +49,7 @@ export interface IClanInfoReview {
 }
 export interface IClanInfoReviewItem {
   id: string;
-  user: IClanInfoUser;
+  user: ClanMember;
   rating: number;
   text: string;
 }

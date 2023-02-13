@@ -445,7 +445,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
               <span>Save</span>
             </Button>
           </li>
-          <AccessManagmentItem title="Manage project">
+          <AccessManagmentItem title="Manage project" className={styles.irow}>
             <SelectRole
               roles={roles || []}
               setFormData={setFormData}
@@ -469,7 +469,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
               <span>Save</span>
             </Button>
           </li>
-          <AccessManagmentItem title="Create Task">
+          <AccessManagmentItem title="Create Task" className={styles.irow}>
             <SelectRole
               roles={roles || []}
               setFormData={setFormData}
@@ -493,7 +493,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
               <span>Save</span>
             </Button>
           </li>
-          <AccessManagmentItem title="View">
+          <AccessManagmentItem title="View" className={styles.irow}>
             <SelectRole
               roles={roles || []}
               setFormData={setFormData}

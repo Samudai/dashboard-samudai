@@ -19,3 +19,9 @@
     border-color: rgb(55, 55, 55);
   }
 }
+@media (max-width: $laptop_small){
+  .about-dao {
+    border-radius: 20px;
+    padding: 20px 15px;
+  }
+}

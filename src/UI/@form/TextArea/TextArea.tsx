@@ -31,7 +31,7 @@ const TextArea = React.forwardRef<HTMLTextAreaElement, TextAreaType>(
     });
 
     return (
-      <span>
+      <React.Fragment>
         <textarea
           ref={elementRef}
           className={clsx('textarea', className)}
@@ -53,7 +53,7 @@ const TextArea = React.forwardRef<HTMLTextAreaElement, TextAreaType>(
             {extraText}
           </span>
         )}
-      </span>
+      </React.Fragment>
     );
   }
 );

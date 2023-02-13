@@ -62,3 +62,8 @@ $detailsListColors: (
     }
   }
 }
+@media (max-width: $tablet_small){
+  .root {
+    padding-inline: 20px;
+  }
+}

@@ -49,6 +49,8 @@ const ConnectWalletComp: React.FC = () => {
         else if (path[2] === 'settings') newPath = path.slice(0, 4).join('/');
         else if (path[2] === 'projects') newPath = path.slice(0, 8).join('/');
         else if (path[2] === 'payments') newPath = path.slice(0, 8).join('/');
+        else if (path[2] === 'jobs') newPath = path.slice(0, 8).join('/');
+        else if (path[2] === 'applicants') newPath = path.slice(0, 8).join('/');
         else newPath = path.slice(0, 3).join('/');
         navigate(`${newPath}`);
       }

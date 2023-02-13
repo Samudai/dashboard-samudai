@@ -8,5 +8,23 @@
 
   .payments-desk {
     max-width: calc(100% - 30px);
+
+    &:first-child:last-child {
+      max-width: 100%;
+    }
+  }
+}
+
+@media (max-width: $tablet){
+  .page-payments__hr {
+    flex-direction: column;
+
+    .payments-desk {
+      max-width: 100%;
+
+      + .payments-desk {
+        margin-top: 24px;
+      }
+    }
   }
 }

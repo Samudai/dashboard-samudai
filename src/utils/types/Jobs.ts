@@ -36,10 +36,8 @@ export interface Opportunity {
 }
 
 export interface JobQuestion {
-  question_id: string;
-  job_id: string;
+  id: string;
   title: string;
-  created_at: string;
 }  
 
 export enum JobFormat {

@@ -7,6 +7,7 @@ import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Switch from 'ui/Switch/Switch';
 import { PopupShowProps } from '../types';
 import './AddWidget.scss';
+import CloseButton from 'ui/@buttons/Close/Close';
 
 interface AddWidgetProps extends PopupShowProps {
   className?: string;
@@ -49,6 +50,8 @@ const AddWidget: React.FC<AddWidgetProps> = ({ className, active, onClose }) => 
       unmountOnExit
     >
       <div id="addwidget-popup" className={clsx('addwidget', className)}>
+        <CloseButton className="addwidget__close" onClick={onClose} />
+        <h3 className="addwidget__title">Add Widget</h3>
         <ul className="addwidget__list">
           {getPopupLayoutWidgets(widgets).map((widget) => (
             <li
