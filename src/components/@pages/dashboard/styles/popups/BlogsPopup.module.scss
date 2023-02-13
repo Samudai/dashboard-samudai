@@ -38,10 +38,11 @@
   width: 20px;
 }
 .blogs {
+  margin-inline: -10px;
   margin-top: 36px;
   display: grid;
   grid-template-columns: 50% 50%;
-  height: 70vh;
+  // height: 70vh;
   overflow: hidden auto;
 }
 @media (max-width: $mobile_big){

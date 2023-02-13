@@ -26,7 +26,7 @@
 }
 .meeting-calendar__cell {
   flex: 0 0 (100% / 7);
-  min-width: 115px;
+  // min-width: 115px;
 }
 @media (min-width: 992px) {
   .meeting-calendar.small {

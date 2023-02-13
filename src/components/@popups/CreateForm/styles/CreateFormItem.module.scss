@@ -91,9 +91,15 @@
 .selectCheckbox {
   width: 20px;
   height: 20px;
+  flex-shrink: 0;
 }
 .selectName {
   margin-left: 8px;
+  max-width: calc(100% - 46px);
+
+  [data-class="text-wrapper"] {
+    max-width: 100%;
+  }
 
   [data-role='input'] {
     border-bottom: 1px solid $clr-green;

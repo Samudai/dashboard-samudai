@@ -49,9 +49,9 @@
   :global(.blogs-item__img) {
     margin-inline: 0;
   }
-  + .blogItem {
-    margin-top: 46px;
-  }
+  // + .blogItem {
+  //   margin-top: 46px;
+  // }
   // &:nth-child(n + 1) {
   //   margin-right: 20px;
   // }
@@ -68,21 +68,21 @@
   //   padding-left: 23px;
   // }
 
-  &:nth-child(3n + 2),
-  &:nth-child(3n + 3) {
-    .blogImage {
-      width: 100%;
-      border-radius: 25px 25px 0 0;
-      height: 142px;
-    }
-    .blogWrapper {
-      flex-direction: column;
-      padding-bottom: 4px;
-    }
-    .blogReads span:last-child {
-      display: none;
-    }
-  }
+  // &:nth-child(3n + 2),
+  // &:nth-child(3n + 3) {
+  //   .blogImage {
+  //     width: 100%;
+  //     border-radius: 25px 25px 0 0;
+  //     height: 142px;
+  //   }
+  //   .blogWrapper {
+  //     flex-direction: column;
+  //     padding-bottom: 4px;
+  //   }
+  //   .blogReads span:last-child {
+  //     display: none;
+  //   }
+  // }
 }
 .blogWrapper {
   display: flex;

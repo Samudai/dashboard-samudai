@@ -1,35 +1,23 @@
-import React, { useEffect, useState } from 'react';
-import ScrollContainer from 'react-indiana-drag-scroll';
+import { useEffect, useState } from 'react';
 import { NavLink, useNavigate, useParams } from 'react-router-dom';
-import {
-  AccessEnums,
-  IMember,
-  ProjectResponse,
-} from '@samudai_xyz/gateway-consumer-types';
+import { IMember, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import { TaskResponse } from '@samudai_xyz/gateway-consumer-types';
 import { ProjectEnums } from '@samudai_xyz/gateway-consumer-types/';
 import clsx from 'clsx';
 import { members } from 'root/members';
 import {
-  changeActiveDao,
-  changeDaoId,
   changeProjectDao,
   changeProjectid,
   changeShowSettings,
-  selectAccessList,
   selectActiveDao,
   selectActiveDaoName,
   selectProjectDao,
   selectProjectid,
   selectShowSettings,
 } from 'store/features/common/slice';
-import { selectPopups, taskAddToggle } from 'store/features/popup/slice';
+import { selectPopups } from 'store/features/popup/slice';
 import { useGetTaskForFormQuery } from 'store/services/projects/tasks';
-import {
-  useGetProjectByIdQuery,
-  useGetTasksByProjectIdQuery,
-} from 'store/services/projects/totalProjects';
-import store from 'store/store';
+import { useGetProjectByIdQuery } from 'store/services/projects/totalProjects';
 import { useHorizontalScroll } from 'hooks/useHorizontalScroll';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
@@ -63,7 +51,7 @@ const InvestmentProjectsBoard = () => {
   const { targetRef } = useHorizontalScroll<HTMLDivElement>({
     ignoreElements: '[data-role="board-card"]',
   });
-  const { iid, daoid } = useParams();
+  const { id, daoid } = useParams();
   const [tasks, setTasks] = useState([] as TaskResponse[]);
   const newColumn = usePopup();
   const navigate = useNavigate();
@@ -82,7 +70,7 @@ const InvestmentProjectsBoard = () => {
     isSuccess: projectSuccess,
     isFetching: loader1,
     isLoading,
-  } = useGetProjectByIdQuery(iid!, {
+  } = useGetProjectByIdQuery(id!, {
     skip: !daoid || !projectId || !activeDAO,
   });
   const {
@@ -91,7 +79,7 @@ const InvestmentProjectsBoard = () => {
     isError: taskForFormError,
     isFetching: loader3,
     refetch,
-  } = useGetTaskForFormQuery(iid!, {
+  } = useGetTaskForFormQuery(id!, {
     skip:
       !daoid ||
       !activeDAO ||
@@ -105,7 +93,7 @@ const InvestmentProjectsBoard = () => {
   const [users, setUsers] = useState<IMember[]>([]);
 
   useEffect(() => {
-    dispatch(changeProjectid({ projectid: iid! }));
+    dispatch(changeProjectid({ projectid: id! }));
     dispatch(changeProjectDao({ projectDao: daoid! }));
     localStorage.setItem('projectDao', daoid!);
     if (!!activeDAO && projectSuccess) {
@@ -114,6 +102,7 @@ const InvestmentProjectsBoard = () => {
 
       // TODO: Optimize this
       if (newTaskColumn === true) refetch();
+      console.log('taskForFormData', taskForFormData)
       setTasks(taskForFormData?.data || []);
       val.tasks = taskForFormData?.data || [];
       setProject(val);
@@ -124,10 +113,12 @@ const InvestmentProjectsBoard = () => {
       dispatch(changeShowSettings({ showSettings: false }));
     }
     console.log('Dao Changed to', daoid);
-  }, [daoid, projectData, showSettings, projectDao, activeDAO, iid, taskForFormData]);
+  }, [daoid, projectData, showSettings, projectDao, activeDAO, id, taskForFormData]);
 
   const access = project?.access === ('manage_project' || 'create_task');
   // useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
+
+  console.log('project', project)
 
   return isLoading && loader1 && loader3 ? (
     <Loader />
