@@ -252,7 +252,7 @@ const Projects: React.FC = () => {
               ))}
             </Select.List>
           </Select>
-          {view === defaultViews.Kanban && task.length > 0 && (
+          {view === defaultViews.Kanban && (
             <div className={styles.rightPart}>
               <ProjectSelect
                 className={styles.personal}
@@ -264,7 +264,7 @@ const Projects: React.FC = () => {
                 <Button
                   className={styles.newTask}
                   onClick={newTask.open}
-                  style={{ height: '40px', alignSelf: 'center'}}
+                  style={{ height: '40px', alignSelf: 'center' }}
                 >
                   <PlusIcon />
                   <span>New Task</span>
