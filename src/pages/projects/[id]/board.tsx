@@ -34,6 +34,7 @@ import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import MembersInvite from 'components/@pages/project/elements/MembersInvite';
 import TaskAddColumn from 'components/@popups/TaskAdd/TaskAddColumn';
+import TaskDetails from 'components/@popups/TaskDetails/TaskDetails';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Board from 'components/Board/Board';
 import Header from 'components/Header/Header';
@@ -163,49 +164,56 @@ const ProjectsBoard = () => {
         <Header title={project?.title} />
         <div className={styles.content}>
           <div className={clsx('container', styles.container)}>
-            <RouteHeader className={styles.header} title={project?.title || ''}>
-              <div className={styles.headerIcon}>
-                <img src={'/img/icons/moon.png'} alt="icon" />
-              </div>
-              <NavLink to={`/${activeDAO}/projects`} className={styles.back}>
-                <div className={styles.backIcon}>
-                  <ArrowLeftIcon />
+            <RouteHeader className={styles.header}>
+              <div className={styles.headerLeft}>
+                <h2 className={styles.headertitle}>{project?.title || ''}</h2>
+                <div className={styles.headerIcon}>
+                  <img src={'/img/icons/moon.png'} alt="icon" />
                 </div>
-                <span className={styles.backTitle}>Back to Project</span>
-              </NavLink>
+                <NavLink to={`/${activeDAO}/projects`} className={styles.back}>
+                  <div className={styles.backIcon}>
+                    <ArrowLeftIcon />
+                  </div>
+                  <span className={styles.backTitle}>Back to Project</span>
+                </NavLink>
+              </div>
               <div className={styles.panel}>
-                <p className={styles.panelTitle}>Assigned Members</p>
-                {/* <ProjectMembers members={members} /> */}
-                <Members
-                  users={users.map((u) => ({
-                    member_id: u.member_id,
-                    username: u.username,
-                    profile_picture: u.profile_picture || '',
-                  }))}
-                  className={styles.panelMembers}
-                  hideMore
-                />
-                {/* <button className={styles.panelAddMember} onClick={membersPopup.open}>
+                <div className={styles.panelLeft}>
+                  <p className={styles.panelTitle}>Assigned Members</p>
+                  {/* <ProjectMembers members={members} /> */}
+                  <Members
+                    users={users.map((u) => ({
+                      member_id: u.member_id,
+                      username: u.username,
+                      profile_picture: u.profile_picture || '',
+                    }))}
+                    className={styles.panelMembers}
+                    hideMore
+                  />
+                  {/* <button className={styles.panelAddMember} onClick={membersPopup.open}>
                   <PlusIcon />
                 </button> */}
-                <button className={styles.panelBtn} onClick={attachmentsPopup.open}>
-                  <AttachmentIcon />
-                </button>
-                {access && (
-                  <>
-                    <button className={styles.panelBtn} onClick={settingsPopup.open}>
-                      <SettingsIcon />
-                    </button>
-                    <Button
-                      className={styles.panelNewTask}
-                      color="orange"
-                      onClick={() => setNewTask(true)}
-                    >
-                      <PlusIcon />
-                      <span>New Task</span>
-                    </Button>
-                  </>
-                )}
+                </div>
+                <div className={styles.panelRight}>
+                  <button className={styles.panelBtn} onClick={attachmentsPopup.open}>
+                    <AttachmentIcon />
+                  </button>
+                  {access && (
+                      <>
+                        <button className={styles.panelBtn} onClick={settingsPopup.open}>
+                          <SettingsIcon />
+                        </button>
+                        <Button
+                          className={styles.panelNewTask}
+                          color="orange"
+                          onClick={() => setNewTask(true)}
+                        >
+                          <PlusIcon />
+                          <span>New Task</span>
+                        </Button>
+                      </>
+                    )}
+                </div>
               </div>
             </RouteHeader>
             <div className={styles.underHeader}>
@@ -252,7 +260,11 @@ const ProjectsBoard = () => {
           {/* <PopupBox active={taskAdd !== null} onClose={handleTaskAddClose}>
             <TaskAdd close={handleTaskAddClose}/>
           </PopupBox> */}
-          <PopupBox active={settingsPopup.active} onClose={settingsPopup.close}>
+          <PopupBox
+            popupClassName={styles.settings_popup}
+            active={settingsPopup.active}
+            onClose={settingsPopup.close}
+          >
             <ProjectSettings
               onClose={settingsPopup.close}
               project={project!}

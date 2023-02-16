@@ -43,6 +43,7 @@ const Payments: React.FC<PaymentsProps> = (props) => {
     };
     fun();
   }, []);
+
   return (
     <React.Fragment>
       {(data || []).length > 0 &&

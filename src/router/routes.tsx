@@ -166,6 +166,18 @@ const router: IRoute[] = [
     ],
   },
   {
+    path: '/rewards',
+    component: React.lazy(() => import('pages/rewards')),
+    sidebar: true,
+    access: [],
+  },
+  {
+    path: '/applicants',
+    component: React.lazy(() => import('pages/applicants')),
+    sidebar: true,
+    access: [],
+  },
+  {
     path: '/:daoid/team',
     component: React.lazy(() => import('pages/team')),
     sidebar: true,
@@ -178,14 +190,26 @@ const router: IRoute[] = [
   //   access: [],
   // },
   {
-    path: '/:daoid/jobs',
+    path: '/onboarding',
+    component: React.lazy(() => import('pages/onboarding')),
+    sidebar: false,
+    access: [],
+    children: [],
+  },
+  {
+    path: '/jobs',
     component: React.lazy(() => import('pages/jobs')),
     sidebar: true,
     access: [],
     children: [],
   },
 ];
-
+router.push({
+  path: '/feed',
+  component: React.lazy(() => import('pages/feed')),
+  sidebar: true,
+  access: [],
+});
 router.push(...settingRoutes, ...redirectRoutes);
 
 enum routes {

@@ -51,12 +51,12 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
   const [updateProject] = useUpdateProjectMutation();
   const [connected, setConnected] = useState<boolean>(false);
   const [title, setTitle] = useInput(project?.title || '');
-  const [text, setText] = useInput(project.description);
+  const [text, setText] = useInput(project?.description || '');
   const [startDate, setStartDate] = useState<Dayjs | null>(
-    project.start_date ? dayjs(project.start_date) : null
+    project?.start_date ? dayjs(project.start_date) : null
   );
   const [deadline, setDeadline] = useState<Dayjs | null>(
-    project.end_date ? dayjs(project.end_date) : null
+    project?.end_date ? dayjs(project.end_date) : null
   );
   const [repos, setRepos] = useState<string[]>([] as string[]);
   const [search, setSearch] = useState('');
@@ -295,12 +295,11 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
       </AccessManagmentItem>
 
       <AccessManagmentItem className={styles.centerItem} title="">
-        <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+        <div className={styles.buttons}>
           <Button
             color="lavender"
             className={styles.shareBtn}
             onClick={sharePopUp.open}
-            style={{ margin: '0' }}
           >
             <span>Share</span>
           </Button>
@@ -308,7 +307,6 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
             color="green"
             className={styles.shareBtn}
             onClick={handleSave}
-            style={{ margin: '0' }}
           >
             <span>Save</span>
           </Button>
@@ -316,22 +314,21 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
       </AccessManagmentItem>
 
       <AccessManagmentItem className={styles.centerItem} title="">
-        <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '50px' }}>
+        <div className={styles.controls}>
           <Button
             color="orange"
             className={styles.shareBtn}
             onClick={deletePopUp.open}
-            style={{ margin: '0' }}
           >
             <span>Delete</span>
           </Button>
         </div>
       </AccessManagmentItem>
       <PopupBox active={sharePopUp.active} onClose={sharePopUp.close}>
-        <ShareProject onClose={sharePopUp.close} projectId={project.project_id!} />
+        <ShareProject onClose={sharePopUp.close} projectId={project?.project_id!} />
       </PopupBox>
       <PopupBox active={deletePopUp.active} onClose={deletePopUp.close}>
-        <DeletePopUp onClose={deletePopUp.close} id={project.project_id!} project />
+        <DeletePopUp onClose={deletePopUp.close} id={project?.project_id!} project />
       </PopupBox>
     </div>
   );

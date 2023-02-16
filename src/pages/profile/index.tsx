@@ -10,7 +10,7 @@ import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import ClanSetup from 'components/@pages/profile/popups/ClanSetup';
 import EditProfile from 'components/@pages/profile/popups/EditProfile';
-import ProfileClans from 'components/@pages/profile/subpages/Clans';
+import ProfileClans from 'components/@pages/profile/subpages/ClansNew';
 import ProfileIndex from 'components/@pages/profile/subpages/Profile';
 import ProfileProjects from 'components/@pages/profile/subpages/Projects';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
@@ -85,7 +85,7 @@ const Profile = () => {
       className={isProfile && styles.withSidebar}
       hideSidebar={isProfile}
     >
-      <Header hello />
+      <Header className={styles.header_main} hello />
       <div className={clsx('container', styles.container)}>
         <header className={styles.header}>
           <TabNavigation>
@@ -107,6 +107,7 @@ const Profile = () => {
               </Button> */}
               <Button
                 color="green"
+                className={styles.credentialsBtn}
                 onClick={() => {
                   if (!streamId) {
                     return toast(
@@ -124,6 +125,12 @@ const Profile = () => {
               </Button>
             </div>
           )}
+          {tabActive === Tabs.Clans && (
+            <Button color='green' className={styles.createClanBtn} onClick={clanPopup.open}>
+              <PlusIcon />
+              <span>Create Clan</span>
+            </Button>
+          )}
           {/* {tabActive === Tabs.Projects && <ProjectCreator />} */}
           {/* {tabActive === Tabs.Clans && (
             <Button color="green" onClick={clanPopup.open}>
@@ -134,7 +141,7 @@ const Profile = () => {
         </header>
         {tabActive === Tabs.Profile && <ProfileIndex userData={userData} />}
         {tabActive === Tabs.Projects && <ProfileProjects />}
-        {/* {tabActive === Tabs.Clans && <ProfileClans />} */}
+        {tabActive === Tabs.Clans && <ProfileClans />}
       </div>
       <PopupBox active={clanPopup.active} onClose={clanPopup.close}>
         <ClanSetup onClose={clanPopup.close} />

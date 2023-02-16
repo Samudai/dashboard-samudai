@@ -8,30 +8,43 @@ import useRequest from 'hooks/useRequest';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
 import NavButton from 'ui/@buttons/NavButton/NavButton';
+import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import ProfilesItem from './ProfilesItem';
 import ContributorProfilesSkeleton from './ProfilesSkeleton';
 import '../../styles/Profiles.scss';
 
 const Profiles: React.FC = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
   const [swiper, setSwiper] = useState<SwiperCore | null>(null);
   const [data, setData] = useState<any[]>([]);
   const { daoid } = useParams();
   const [getDiscoveryMember] = useLazySearchMemberByDaoQuery();
   const settings: SwiperProps = {
     // loop: true,
-    slidesPerView: 4,
+    slidesPerView: 2,
     allowTouchMove: false,
     modules: [Navigation],
     navigation: {
       prevEl: '.cb-profiles__controls_prev',
       nextEl: '.cb-profiles__controls_next',
     },
-    onInit: setSwiper
+    onInit: setSwiper,
+    breakpoints: {
+      566: {
+        slidesPerView: 3,
+      },
+      992: {
+        slidesPerView: 4,
+      },
+    },
+    onActiveIndexChange: (swiper) => setActiveIndex(swiper.activeIndex),
   };
+
+  console.log(swiper);
 
   const [fetchData, loading] = useRequest(async function () {
     const res = await getDiscoveryMember({ daoId: daoid!, value: '' }).unwrap();
-    setData(res.data || []);
+    setData([...res.data || [], ...res.data || []]);
   });
 
   useEffect(() => {
@@ -41,6 +54,15 @@ const Profiles: React.FC = () => {
   useEffect(() => {
     swiper?.update();
   }, [data]);
+
+  const windowWidth = window.innerWidth;
+
+  const slidesLength = Math.max(
+    1,
+    swiper
+      ? data.length + 1 - (windowWidth < 566 ? 2 : windowWidth < 992 ? 3 : 4)
+      : 1
+  );
 
   return (
     <Block className="cb-profiles">
@@ -62,13 +84,39 @@ const Profiles: React.FC = () => {
           skeleton={<ContributorProfilesSkeleton />}
         > */}
         <div style={{ marginTop: '20px' }}>
-          <Swiper className="cb-profiles__swiper" {...settings} loop={data?.length > 4}>
-            {data?.slice(0, 7)?.map((item) => (
+          <Swiper className="cb-profiles__swiper" {...settings}>
+            {data?.slice(0)?.map((item) => (
               <SwiperSlide className="cb-profiles__swiper-slide" key={item?.member_id}>
                 <ProfilesItem {...item} />
               </SwiperSlide>
             ))}
           </Swiper>
+        </div>
+        <div className="cb-profiles__nav">
+          <div className="cb-profiles__nav-left">
+            <button className="cb-profiles__nav-btn" onClick={() => swiper?.slideTo(0)} disabled={swiper?.isBeginning}>
+              <ArrowLeftIcon />
+              <ArrowLeftIcon />
+            </button>
+            <button className="cb-profiles__nav-btn" onClick={() => swiper?.slidePrev()} disabled={swiper?.isBeginning}>
+              <ArrowLeftIcon />
+            </button>
+          </div>
+          <p className="cb-profiles__nav-screen">
+            {activeIndex + 1} of {slidesLength}
+          </p>
+          <div className="cb-profiles__nav-right">
+            <button className="cb-profiles__nav-btn" onClick={() => swiper?.slideNext()} disabled={swiper?.isEnd}>
+              <ArrowLeftIcon />
+            </button>
+            <button
+              className="cb-profiles__nav-btn"
+              onClick={() => swiper?.slideTo(swiper.slides.length || data.length)} disabled={swiper?.isEnd}
+            >
+              <ArrowLeftIcon />
+              <ArrowLeftIcon />
+            </button>
+          </div>
         </div>
         {/* </Skeleton> */}
       </Block.Scrollable>

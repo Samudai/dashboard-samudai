@@ -5,6 +5,19 @@
   margin-top: 32px;
 }
 .head {
+  display: flex;
+  justify-content: space-between;
+
+  &_title {
+    font: $font24;
+    color: $clr-white;
+  }
+
+  &_left,
+  &_right {
+    display: flex;
+    align-items: center;
+  }
 }
 .headBtn {
 }
@@ -77,4 +90,29 @@
 }
 .content {
   padding-top: 50px;
+}
+
+@media (max-width: $tablet_small){
+  .head {
+    &_left,
+    &_right {
+      flex-direction: column;
+    }
+
+    &Posts {
+      margin-top: 24px;
+      margin-left: 0;
+    }
+
+    &_right {
+      align-items: flex-end;
+
+      :global(.button) {
+        margin-top: 12px;
+      }
+    }
+  }
+  .filter {
+    margin-right: 0;
+  }
 }

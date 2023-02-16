@@ -59,3 +59,20 @@ $btn-radius: 14px;
     min-width: 120px;
   }
 }
+
+@media (max-width: $tablet){
+  .tab-nav-btn {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: $mobile){
+  .tab-nav {
+    width: 100%;
+  }
+  .tab-nav-btn {
+    font-size: 14px;
+    min-width: auto;
+    flex: 0 0 calc(100% / 3);
+  }
+}

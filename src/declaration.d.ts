@@ -1,10 +1,25 @@
 import React from 'react';
 
-declare module "*.module.scss";
+declare module '*.module.scss';
 
 declare module 'react' {
   interface StyleHTMLAttributes<T> extends React.HTMLAttributes<T> {
     jsx?: boolean;
     global?: boolean;
+  }
+}
+
+declare global {
+  namespace JSX {
+    interface IntrinsicElements {
+      'em-emoji': {
+        shortcodes?: string;
+        native?: string;
+        set?: 'native' | 'apple' | 'facebook' | 'google' | 'twitter';
+        size?: string;
+        skin?: 1 | 2 | 3 | 4 | 5 | 6;
+        fallback?: string;
+      };
+    }
   }
 }

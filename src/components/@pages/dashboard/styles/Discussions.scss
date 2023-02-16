@@ -98,6 +98,7 @@
 .dao-discussions-message__timestamp {
   margin-top: 8px;
   color: $clr-gray-dark;
+  display: none;
 }
 
 .dao-discussions-item.active {
@@ -125,4 +126,24 @@
 
 .dao-discussions__empty {
   color: $clr-orange;
+}
+
+@media (max-width: $tablet_small) {
+  .block.dao-discussions {
+    padding: 20px 11px;
+    border-radius: 20px;
+  }
+  .dao-discussions__list {
+    margin-top: 11px;
+  }
+  .dao-discussions-item {
+    padding-block: 9px;
+  }
+  .dao-discussions-message__timestamp {
+    display: block;
+    font: $fontMedium;
+  }
+  .dao-discussions-message__user-name-time {
+    display: none;
+  }
 }

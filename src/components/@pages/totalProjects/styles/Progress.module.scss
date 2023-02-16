@@ -4,6 +4,8 @@
 .list {
   display: flex;
   justify-content: space-between;
+  flex-wrap: wrap;
+  margin: -30px -12px 0;
 }
 // Item
 .item {
@@ -11,7 +13,7 @@
   padding: 20px;
   padding-left: 26px;
   border-radius: 25px;
-  width: 25%;
+  width: calc(25% - 24px);
   min-height: 101px;
   height: auto;
   background: $clr-black-main;
@@ -23,6 +25,7 @@
   + .item {
     margin-left: 63px;
   }
+  margin: 30px 12px 0;
 }
 .itemWrapper {
   flex-grow: 1;
@@ -39,6 +42,7 @@
   max-width: 24px;
   width: 100%;
   transform: translateY(-2px);
+  flex-shrink: 0;
 }
 .itemInfo {
   margin-left: 16px;
@@ -69,5 +73,28 @@
         stroke: $color;
       }
     }
+  }
+}
+
+@media (max-width: $tablet_big) {
+  .item {
+    width: calc(50% - 24px);
+  }
+}
+
+@media (max-width: $mobile) {
+  .itemContent {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .itemInfo {
+    margin-left: 0;
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: $mobile_small){
+  .item {
+    width: calc(100% - 24px);;
   }
 }

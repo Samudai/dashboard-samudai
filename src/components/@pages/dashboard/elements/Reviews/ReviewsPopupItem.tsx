@@ -25,6 +25,7 @@ const ReviewsPopupItem: React.FC<ReviewsPopupItemProps> = ({
     <li className={styles.root}>
       <div className={styles.left}>
         <UserInfo
+          className={styles.leftUser}
           data={{
             member_id: review?.member_id || '',
             username: review?.member?.username || '',
@@ -37,7 +38,7 @@ const ReviewsPopupItem: React.FC<ReviewsPopupItemProps> = ({
       </div>
       <div className={styles.right}>
         <div className={styles.rightHead}>
-          <div></div>
+          <Rating rate={rating || 0} className={styles.rightHeadRating} />
           <p className={styles.date}>{dayjs(createdAt).format('DD MMM YYYY  h:mm A')}</p>
         </div>
         {/* <p className={styles.name}>{review?.member?.name || ''}</p> */}

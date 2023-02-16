@@ -37,8 +37,8 @@ const UserInfo: React.FC<UserInfoProps> = ({
         )}
       </div>
 
-      <div className={styles.content}>
-        <h4 className={styles.name} data-role="ui-name" style={{ marginBottom: '10px' }}>
+      <div className={styles.content} data-class="content">
+        <h4 className={styles.name} data-role="ui-name">
           {data?.name || data?.username}
         </h4>
         {!removeRating && <Rating rate={rating || 0} className={styles.rating} />}

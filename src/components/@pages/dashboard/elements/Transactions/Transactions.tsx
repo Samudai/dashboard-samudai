@@ -56,7 +56,7 @@ const Transactions: React.FC = () => {
   }, [daoid]);
 
   return (
-    <Block className="transactions" style={{ padding: '27px 31px 17px 13px' }}>
+    <Block className="transactions">
       <Block.Header className="transactions__header">
         <Block.Title>Recent Transactions</Block.Title>
         {access && <Block.Link onClick={() => navigate(`/${daoid}/payments`)} />}

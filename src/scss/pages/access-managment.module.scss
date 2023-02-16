@@ -12,3 +12,16 @@
   padding: 14px;
   min-width: 129px;
 }
+@media (max-width: $tablet) {
+  .root {
+    max-width: 100%;
+    padding-left: 0;
+  }
+  .saveBtn {
+    width: 100%;
+  }
+  .irow + .controls,
+  .controls + .irow {
+    margin-top: 36px;
+  }
+}

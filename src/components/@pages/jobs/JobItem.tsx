@@ -17,6 +17,7 @@ type JobItemProps =
       payoutCurrency: string;
       saved: boolean;
       openTo: JobRole[];
+      type?: "card";
       onSave?: () => void;
       onDetail?: () => void;
     };
@@ -26,8 +27,8 @@ const TAGS_MAX = 2;
 const JobItem: React.FC<JobItemProps> = (props) => {
   const handleClickItem = (ev: React.MouseEvent<HTMLLIElement>) => {
     let target = ev.target as HTMLLIElement;
-    if(!target.closest("button")) {
-      if(!props.placeholder && props.onDetail) {
+    if (!target.closest('button')) {
+      if (!props.placeholder && props.onDetail) {
         props.onDetail();
       }
     }
@@ -44,14 +45,16 @@ const JobItem: React.FC<JobItemProps> = (props) => {
       <div data-col className={styles.colСontrols} data-col-title=""></div>
     </li>
   ) : (
-    <li className={styles.root} onClick={handleClickItem}>
+    <li className={clsx(styles.root, props.type === 'card' && styles.root_card)} onClick={handleClickItem}>
       <div data-col className={styles.colTitle}>
         <p className={styles.title}>{props.title}</p>
       </div>
       <div data-col className={styles.colDepartment}>
+        <p className={styles.colPlaceholder}>Department</p>
         <p className={styles.text}>{props.department}</p>
       </div>
       <div data-col className={styles.colPeople}>
+        <p className={styles.colPlaceholder}>Min of people</p>
         <p className={styles.text}>{props.minPeople}</p>
       </div>
       <div data-col className={styles.colTags}>
@@ -71,9 +74,11 @@ const JobItem: React.FC<JobItemProps> = (props) => {
         </ul>
       </div>
       <div data-col className={styles.colPayout}>
+        <p className={styles.colPlaceholder}>Payout</p>
         <p className={styles.text}>{props.payoutAmount + '' + props.payoutCurrency}</p>
       </div>
       <div data-col className={styles.colOpen}>
+        <p className={styles.colPlaceholder}>Open to</p>
         <p className={styles.text}>
           {props.openTo.map((role) => (
             <span key={role}>{role}</span>

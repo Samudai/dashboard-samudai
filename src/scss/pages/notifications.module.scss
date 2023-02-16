@@ -23,3 +23,9 @@
   margin-top: 70px;
   flex-grow: 1;
 }
+
+@media (max-width: $mobile){
+  .navigationTab {
+    flex: 0 0 50%;
+  }
+}

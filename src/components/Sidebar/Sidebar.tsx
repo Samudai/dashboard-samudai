@@ -88,7 +88,7 @@ const Sidebar: React.FC<SidebarProps> = ({ mini, className, onFocus }) => {
 
   return sidebarActive ? (
     <aside className={clsx('sidebar', className, { mini })}>
-      <header className="sidebar__header">
+      <header className="sidebar__header" data-class="head">
         <img
           src={require('images/logo.png')}
           alt="logo"
@@ -96,7 +96,7 @@ const Sidebar: React.FC<SidebarProps> = ({ mini, className, onFocus }) => {
           onClick={() => window.open('https://www.samudai.xyz', '_blank')}
         />
       </header>
-      <div className="sidebar__search">
+      <div className="sidebar__search" data-class="search">
         <Magnifier className="sidebar__searchMagnifier" />
         <Select
           value={null}

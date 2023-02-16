@@ -30,11 +30,13 @@ const TeamUser: React.FC<TeamUserProps> = ({ user }) => {
             className="img-cover"
           />
         </div>
-        <h5 className={styles.userName}>
-          {user?.member?.name || user?.member?.username}
-        </h5>
-        {/* <p className={styles.userProf}>{user?.member?.member_id}</p> */}
-        <p className={styles.userId}>@{user?.member?.username}</p>
+        <div className={styles.user_content}>
+          <h5 className={styles.userName}>
+            {user?.member?.name || user?.member?.username}
+          </h5>
+          {/* <p className={styles.userProf}>{user?.member?.member_id}</p> */}
+          <p className={styles.userId}>@{user?.member?.username}</p>
+        </div>
       </div>
       <div className={styles.data}>
         {/* <div className={styles.dataLeft}>
@@ -83,17 +85,12 @@ const TeamUser: React.FC<TeamUserProps> = ({ user }) => {
               ))}
             </div> */}
 
-            <li className={styles1.skills}>
-              <h3
-                className={styles1.title}
-                style={{ textAlign: 'center', color: '#ddc3f5' }}
-              >
-                Roles
-              </h3>
-              <div style={{ marginLeft: '22px' }}>
+            <li className={styles.role}>
+              <h3 className={styles.role_title}>Roles</h3>
+              <div className={styles.role_block}>
                 {user?.role && user?.role.length > 0 ? (
                   <SkillList
-                    className={styles1.skillsList}
+                    className={styles.role_list}
                     skills={user?.role.map((val) => val.name)}
                     hideCross
                   />

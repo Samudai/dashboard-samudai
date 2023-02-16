@@ -1,11 +1,15 @@
-
-
-
+.chat {
+  display: flex;
+  width: 100%;
+}
 .sidebar {
 }
 .content {
 }
 .hat {
+}
+.createNewBtn {
+  display: none;
 }
 .hatLeft {
   display: flex;
@@ -22,7 +26,7 @@
   font: $fontSmall;
   color: $clr-gray-dark;
 
-  &[data-active="true"] {
+  &[data-active='true'] {
     color: $clr-white;
   }
 
@@ -40,4 +44,44 @@
 }
 .panel {
   margin-top: 37px;
+}
+.allMessagesBtn {
+  display: none;
+  align-items: center;
+}
+
+@media (max-width: $tablet) {
+  .chat {
+    .content {
+      display: none;
+    }
+
+    &.chat_active {
+      .sidebar {
+        display: none;
+      }
+      .content {
+        display: block;
+      }
+      .allMessagesBtn {
+        display: flex;
+      }
+    }
+  }
+  .sidebarHead {
+    flex-wrap: wrap;
+  }
+  .createNewBtn {
+    display: flex;
+  }
+  .sidebarControls {
+    width: 100%;
+    margin-top: 24px;
+    background: $clr-black-main;
+    border-radius: 14px;
+  }
+  .sidebarControlsBtn {
+    width: 50%;
+    padding: 12px;
+  }
 }

@@ -30,7 +30,7 @@ const Complete: React.FC<CompleteProps> = ({ state }) => {
         <div className="modal-complete__congratulations">Thank you, setup completed!</div>
       </div>
       <div className="modal-controls modal-complete__controls">
-        <ControlButton className="--green" title="Complete" onClick={onClickControl} />
+        <ControlButton className="cmplbtn --green" title="Complete" onClick={onClickControl} />
       </div>
     </Modal>
   );

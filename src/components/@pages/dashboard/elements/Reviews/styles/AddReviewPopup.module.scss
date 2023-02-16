@@ -31,3 +31,12 @@
     color: $clr-black-main;
   }
 }
+
+@media (max-width: $mobile){
+  .root {
+    padding-inline: 20px;
+  }
+  .postBtn {
+    width: 100%;
+  }
+}

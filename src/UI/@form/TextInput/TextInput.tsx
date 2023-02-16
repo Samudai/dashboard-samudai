@@ -85,7 +85,7 @@ function TextInput<T extends TType>({
 
   return (
     <div className={clsx(styles.root, className)} ref={refRoot}>
-      <div className={styles.wrapper} onClick={handleClick}>
+      <div className={styles.wrapper} onClick={handleClick} data-class="text-wrapper">
         {!activeTrigger && (
           <p data-role="placeholder" className={clsx(styles.placeholder, classNameAll)}>
             {value || <>&nbsp;</>}

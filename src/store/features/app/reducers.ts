@@ -19,6 +19,9 @@ const reducers = {
   toggleSidebar: (state: AppSliceState, { payload }: PayloadAction<boolean>) => {
     state.sidebarActive = payload;
   },
+  toggleMenu: (state: AppSliceState, { payload }: PayloadAction<boolean>) => {
+    state.menuActive = payload;
+  }
 };
 
 export default reducers;

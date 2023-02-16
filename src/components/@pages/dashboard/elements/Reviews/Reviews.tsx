@@ -74,13 +74,11 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
         <Block.Header className={styles.header}>
           <Block.Title>Reviews</Block.Title>
           {data.length > 0 && !access && (
-            <div style={{ marginLeft: '38%' }}>
-              <Button onClick={reviewAdd.open}>
-                <PlusIcon /> Post
-              </Button>
-            </div>
+            <Button onClick={reviewAdd.open} className={styles.root_open}>
+              <PlusIcon /> Post
+            </Button>
           )}
-          <Block.Link onClick={reviewPopupState.open} />
+          <Block.Link className={styles.root_link} onClick={reviewPopupState.open} />
         </Block.Header>
       )}
       <Block.Scrollable>
@@ -136,6 +134,7 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
           openAddPopup={reviewAdd.open}
           average={totalRatings / data.length}
           total={data.length}
+          onClose={reviewPopupState.close}
         />
       </PopupBox>
 

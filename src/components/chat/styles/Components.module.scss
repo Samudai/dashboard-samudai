@@ -55,3 +55,19 @@
   font: $fontSmall;
   color: #52585D;
 }
+
+@media (max-width: $tablet){
+  .title {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: $mobile){
+  .button {
+    flex-direction: column;
+  }
+  .buttonIcon {
+    margin-right: 0;
+    margin-bottom: 8px;
+  }
+}

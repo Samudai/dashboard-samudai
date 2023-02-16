@@ -14,7 +14,7 @@ import ReviewsSkeleton from 'components/@pages/dashboard/elements/Reviews/Review
 // import styles from 'components/@pages/profile/styles/ContributorEvents.module.scss';
 import styles from 'components/@pages/dashboard/styles/Reviews.module.scss';
 import Settings from 'components/@pages/profile/elements/SkillsIcon';
-// import '../styles/UpcomingEvents.scss';
+import '../styles/UpcomingEvents.scss';
 import 'components/@pages/profile/styles/Skills.scss';
 import EventPopup from 'components/@popups/EventPopup/EventPopup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
@@ -79,7 +79,7 @@ const UpcomingEvents: React.FC = () => {
   const eventPopupBool = useTypedSelector(selectEventPopUp);
 
   return finalEvents?.length > 0 ? (
-    <Block className="expected-events small">
+    <Block className="profile-expected-events expected-events small">
       <Block.Header className="expected-events__header">
         <Block.Title>Upcoming Events</Block.Title>
         <Block.Link onClick={() => dispatch(setEventPopUp({ eventPopUp: true }))} />
@@ -107,7 +107,7 @@ const UpcomingEvents: React.FC = () => {
             )
             ?.slice(0, 3)
             .map((item: any) => (
-              <ExpectedEventsItem {...item} key={item.id} />
+              <ExpectedEventsItem {...item} key={item.id} type="blocks" />
             ))}
         </Skeleton>
         {/* {!loading && data.length === 0 && (

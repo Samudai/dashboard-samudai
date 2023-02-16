@@ -109,6 +109,7 @@ const ExpectedEvents: React.FC = () => {
             ))}
         </Skeleton>
         <PopupBox
+          className={'eventCreate'}
           active={eventPopupBool}
           onClose={() => dispatch(setEventPopUp({ eventPopUp: false }))}
         >

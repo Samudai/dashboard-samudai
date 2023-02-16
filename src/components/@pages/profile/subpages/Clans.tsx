@@ -77,7 +77,7 @@ const Clans: React.FC = () => {
 
   return (
     <div className={styles.root}>
-      <div className={styles.table}>
+      {/* <div className={styles.table}>
         <Sidebar
           title="Clans"
           searchProps={{
@@ -148,7 +148,7 @@ const Clans: React.FC = () => {
             </div>
           </Workspace>
         </Content>
-      </div>
+      </div> */}
     </div>
   );
 };

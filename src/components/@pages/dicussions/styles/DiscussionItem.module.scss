@@ -17,21 +17,27 @@
   }
 }
 .colTopic {
-  width: 35%;
+  // width: 35%;
+  flex-grow: 1;
+}
+.colCenter {
+  width: 47%;
+  display: flex;
+  align-items: center;
 }
 .colAuthor {
-  width: 19%;
   display: flex;
   align-items: center;
 }
 .colCreated {
-  width: 11%;
+  margin-left: 15px;
 }
 .colType {
-  width: 10%;
+  margin-left: 15px;
 }
 .colParticipants {
-  flex-grow: 1;
+  // flex-grow: 1;
+  width: 27%;
   display: flex;
   align-items: center;
 }
@@ -112,5 +118,45 @@
       border-radius: 15px;
       background: $clr-black-main;
     }
+  }
+}
+@media (max-width: $laptop_big) {
+  .wrapper {
+    flex-wrap: wrap;
+    padding: 20px;
+  }
+  .colTopic {
+    width: 100%;
+  }
+  .colCenter {
+    margin-top: 16px;
+    width: 100%;
+    padding-left: 0 !important;
+    justify-content: space-between;
+  }
+  .colAuthor {
+    margin-left: 0;
+  }
+  .colParticipants {
+    padding-left: 0 !important;
+    width: 100%;
+    margin-top: 16px;
+  }
+}
+@media (max-width: $mobile){
+  .colCenter {
+    flex-wrap: wrap;
+  }
+  .colAuthor {
+    width: 100%;
+  }
+  .colCreated,
+  .colTopic {
+    margin-top: 16px;
+    width: 50%;
+    margin-left: 0;
+  }
+  .colTopic {
+    margin-top: 0;
   }
 }

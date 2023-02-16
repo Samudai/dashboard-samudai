@@ -11,7 +11,7 @@ const ClanBadges: React.FC<ClanBadgesProps> = ({ earnedBadges }) => {
       <header className={styles.header}>
         <h3 className={styles.title}>Earned Badges</h3>
       </header>
-      <div className={styles.content}>
+      <div className={styles.badgesContent}>
         <ul className={styles.badgesList}>
           {earnedBadges.map(item => (
             <li className={styles.badgesItem} key={item.id}>

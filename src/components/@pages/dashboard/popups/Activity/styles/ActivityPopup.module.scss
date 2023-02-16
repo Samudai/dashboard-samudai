@@ -112,3 +112,25 @@
     background-color: $clr-green;
   }
 }
+
+@media (max-width: $tablet_big){
+  .root[data-role="popup"] {
+    min-height: 100vh;
+    border: none;
+    border-radius: 0;
+    padding-inline: 40px;
+  }
+}
+
+@media (max-width: $tablet){
+  .wrapper {
+    flex-direction: column;
+  }
+  .sidebar {
+    order: -1;
+    max-width: 100%;
+  }
+  .content{
+    margin-top: 54px;
+  }
+}

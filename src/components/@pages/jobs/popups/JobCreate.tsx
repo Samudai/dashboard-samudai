@@ -1,56 +1,108 @@
 import { useState } from 'react';
-import { getDefaultCreateData } from '../utils/getDefaultCreateData';
+import Select from 'react-select';
+import { IJobTask, IQuestion, getDefaultCreateData } from '../utils/getDefaultCreateData';
+import { contactsSelectStyles, departmentSelectStyles } from '../utils/job-select.styles';
+import JobSubmitted from './job-submitted';
 import clsx from 'clsx';
-import { Dayjs } from 'dayjs';
+import { v4 as uuidv4 } from 'uuid';
+import { members } from 'root/members';
+import usePopup from 'hooks/usePopup';
 import Popup from 'components/@popups/components/Popup/Popup';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Button from 'ui/@buttons/Button/Button';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Input from 'ui/@form/Input/Input';
 import Radio from 'ui/@form/Radio/Radio';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import DatePicker from 'ui/@form/date-picker/date-picker';
+import Highlighter from 'ui/Highlighter/Highlighter';
 import InformationIcon from 'ui/SVG/InformationIcon';
+import Magnifier from 'ui/SVG/Magnifier';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import { Github2 } from 'ui/SVG/socials';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
 import { JobRole, JobType } from 'utils/types/Jobs';
+import { ISkill } from 'utils/types/User';
 import { toggleArrayItem } from 'utils/use';
+import JobAttachment from '../JobAttachment';
+import JobQuestion from '../JobQuestion';
+import JobSkills from '../JobSkills';
+import JobTags, { TagType } from '../JobTags';
+import JobTask from '../JobTask';
 import styles from '../styles/JobCreate.module.scss';
 
-interface JobCreateProps {}
+interface JobCreateProps {
+  onClose: () => void;
+}
 
-const JobCreate: React.FC<JobCreateProps> = () => {
+const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
   const [currentTab, setCurrentTab] = useState(JobType.PROJECT);
   const [formData, setFormData] = useState(getDefaultCreateData());
+  const [contactsInput, setContactsInput] = useState('');
+  const [attachments, setAttachments] = useState<File[]>([]);
+  const [skills, setSkills] = useState<ISkill[]>([]);
+  const [tags, setTags] = useState<TagType[]>([]);
+  const submittedModal = usePopup();
 
-  const handleInput = (name: keyof typeof formData) => {
-    return (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-      setFormData({ ...formData, [name]: e.target.value });
-    };
+  const handleSetField = function <T extends keyof typeof formData>(
+    key: T,
+    value: (typeof formData)[T]
+  ) {
+    setFormData({ ...formData, [key]: value });
   };
 
-  const handleCaptain = (value: boolean) => {
-    setFormData({ ...formData, captain: value });
+  const handleCreateTask = () => {
+    handleSetField('tasks', [
+      ...formData.tasks,
+      {
+        id: uuidv4(),
+        description: '',
+        skills: [],
+        title: '',
+      },
+    ]);
   };
 
-  const handleDeadlines = (name: 'startDate' | 'endDate') => {
-    return (date: Dayjs | null) => {
-      setFormData({ ...formData, [name]: date });
-    };
+  const handleTaskChange = (data: IJobTask) => {
+    handleSetField(
+      'tasks',
+      formData.tasks.map((task) => (task.id === data.id ? data : task))
+    );
   };
 
-  const handleRole = (role: JobRole) => {
-    setFormData({ ...formData, openTo: toggleArrayItem(formData.openTo, role) });
+  const handleQuestionCreate = () => {
+    handleSetField('questions', [
+      ...formData.questions,
+      {
+        id: uuidv4(),
+        question: '',
+      },
+    ]);
+  };
+
+  const handleQuestionChange = (data: IQuestion) => {
+    handleSetField(
+      'questions',
+      formData.questions.map((question) => (question.id === data.id ? data : question))
+    );
   };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    submittedModal.open();
+  };
+
+  const handleSubmittedEnd = () => {
+    submittedModal.close();
+    onClose();
   };
 
   return (
     <Popup className={styles.root}>
       <header className={styles.head}>
-        <h2 className={styles.title}>What do you want to publish?</h2>
+        <h2 className={styles.titleMain} data-title>
+          What do you want to publish?
+        </h2>
       </header>
       <TabNavigation className={styles.tabs}>
         {Object.values(JobType).map((type) => (
@@ -67,11 +119,13 @@ const JobCreate: React.FC<JobCreateProps> = () => {
       <form className={styles.form} onSubmit={handleSubmit}>
         {/* Title */}
         <div className={styles.item}>
-          <h3 className={styles.title}>Title of Job</h3>
+          <h3 className={styles.title}>
+            Title of <span>{currentTab}</span>
+          </h3>
           <Input
             className={styles.input}
             value={formData.title}
-            onChange={handleInput('title')}
+            onChange={(e) => handleSetField('title', e.target.value)}
           />
         </div>
         {/* Description */}
@@ -81,15 +135,24 @@ const JobCreate: React.FC<JobCreateProps> = () => {
             title="Description"
             className={styles.descriptionArea}
             value={formData.description}
-            onChange={handleInput('description')}
+            onChange={(e) => handleSetField('description', e.target.value)}
           />
         </div>
         {/* Department */}
         <div className={styles.item}>
           <h3 className={styles.title}>Department</h3>
+          <Select
+            value={formData.department}
+            classNamePrefix="rs"
+            styles={departmentSelectStyles}
+            options={['department1', 'department2'].map((d) => ({ value: d }))}
+            formatOptionLabel={(data) => (
+              <div className={styles.select_department_value}>{data.value}</div>
+            )}
+          />
         </div>
         {/* Captain */}
-        {currentTab !== JobType.BOUNTY && (
+        {currentTab === JobType.PROJECT && (
           <div className={styles.item}>
             <h3 className={styles.title}>
               Do you need Captain? <InformationIcon data-icon-info />
@@ -99,7 +162,7 @@ const JobCreate: React.FC<JobCreateProps> = () => {
                 <li
                   className={styles.captainItem}
                   data-active={formData.captain === value}
-                  onClick={handleCaptain.bind(null, value)}
+                  onClick={handleSetField.bind(null, 'captain', value)}
                   key={value ? 'Yes' : 'No'}
                 >
                   <Radio
@@ -115,6 +178,61 @@ const JobCreate: React.FC<JobCreateProps> = () => {
         {/* Contacts */}
         <div className={styles.item}>
           <h3 className={styles.title}>Point of Contact</h3>
+          <div className={styles.contacts}>
+            <Magnifier className={styles.contacts_icon} />
+            <Select
+              className={styles.contacts_select}
+              classNamePrefix="rs"
+              styles={contactsSelectStyles}
+              options={members.map((m) => ({ ...m, value: m.username }))}
+              inputValue={contactsInput}
+              onInputChange={setContactsInput}
+              formatOptionLabel={(data) => (
+                <div className={styles.contacts_u}>
+                  <div className={styles.contacts_u_photo}>
+                    <img
+                      src={data.profile_picture}
+                      className="img-cover"
+                      alt="user avatar"
+                    />
+                  </div>
+                  <p className={styles.contacts_u_name}>
+                    <Highlighter search={contactsInput} text={data.username} />
+                  </p>
+                </div>
+              )}
+            />
+          </div>
+        </div>
+        {/* Payout */}
+        <div className={styles.item}>
+          <h3 className={styles.title}>Payout</h3>
+          <div className={styles.payout}>
+            <Input
+              className={styles.payout_input}
+              value={formData.payoutAmount}
+              onChange={(e) => handleSetField('payoutAmount', +e.target.value || 0)}
+            />
+            <Select
+              className={styles.payout_select}
+              value={{ value: formData.payoutCurrency }}
+              classNamePrefix="rs"
+              styles={{
+                ...departmentSelectStyles,
+                menu: (base, state) => ({
+                  ...departmentSelectStyles.menu?.(base, state),
+                  padding: 0,
+                  borderRadius: 15,
+                }),
+              }}
+              isMulti={false}
+              onChange={(cur) => handleSetField('payoutCurrency', cur?.value || 'USDT')}
+              options={['USDT', 'BTC', 'ETH', 'BUSD'].map((d) => ({ value: d }))}
+              formatOptionLabel={(data) => (
+                <div className={styles.select_department_value}>{data.value}</div>
+              )}
+            />
+          </div>
         </div>
         {/* Min People */}
         <div className={styles.item}>
@@ -122,9 +240,19 @@ const JobCreate: React.FC<JobCreateProps> = () => {
           <Input
             value={formData.minPeople}
             className={clsx(styles.input, styles.peopleInput)}
-            onChange={handleInput('minPeople')}
+            onChange={(e) => handleSetField('minPeople', +e.target.value || 0)}
           />
         </div>
+        {currentTab === JobType.BOUNTY && (
+          <div className={styles.item}>
+            <h3 className={styles.title}>Number of winners</h3>
+            <Input
+              value={formData.winners}
+              className={clsx(styles.input, styles.peopleInput)}
+              onChange={(e) => handleSetField('winners', +e.target.value || 0)}
+            />
+          </div>
+        )}
         {/* Deadlines */}
         <div className={styles.item}>
           <ul className={styles.deadlines}>
@@ -133,7 +261,7 @@ const JobCreate: React.FC<JobCreateProps> = () => {
               <DatePicker
                 className={styles.deadlinesDatePicker}
                 value={formData.startDate}
-                onChange={handleDeadlines('startDate')}
+                onChange={(date) => date && handleSetField('startDate', date)}
               />
             </li>
             <li className={styles.deadlinesCol}>
@@ -141,7 +269,7 @@ const JobCreate: React.FC<JobCreateProps> = () => {
               <DatePicker
                 className={styles.deadlinesDatePicker}
                 value={formData.endDate}
-                onChange={handleDeadlines('endDate')}
+                onChange={(date) => date && handleSetField('endDate', date)}
               />
             </li>
           </ul>
@@ -153,7 +281,7 @@ const JobCreate: React.FC<JobCreateProps> = () => {
               placeholder="Link"
               className={styles.githubInput}
               value={formData.github}
-              onChange={handleInput('github')}
+              onChange={(e) => handleSetField('github', e.target.value)}
               icon={
                 <div className={styles.githubIcon}>
                   <Github2 />
@@ -165,23 +293,82 @@ const JobCreate: React.FC<JobCreateProps> = () => {
         {/* Attachments */}
         <div className={styles.item}>
           <h3 className={styles.title}>Attachments</h3>
+          <JobAttachment files={attachments} onChange={setAttachments} />
         </div>
         {/* Add Task */}
-        {currentTab !== JobType.BOUNTY && (
+        {currentTab === JobType.PROJECT && (
           <div className={styles.item}>
             <div className={styles.addTask}>
               <h3 className={styles.title}>Add a task to your project</h3>
-              <button className={styles.addTaskBtn}>
+              <button
+                className={styles.addTaskBtn}
+                onClick={handleCreateTask}
+                type="button"
+              >
                 <div className={styles.addTaskBtnIcon}>
                   <PlusIcon />
                 </div>
-                <p className={styles.addTaskBtnText}>Add Task</p>
+                <span className={styles.addTaskBtnText}>Add Task</span>
               </button>
             </div>
+            {formData.tasks.length > 0 && (
+              <div className={styles.task_list}>
+                {formData.tasks.map((task) => (
+                  <JobTask
+                    data={task}
+                    onChange={handleTaskChange}
+                    key={task.id}
+                    onRemove={() =>
+                      handleSetField(
+                        'tasks',
+                        formData.tasks.filter((fTask) => fTask.id !== task.id)
+                      )
+                    }
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+        {currentTab === JobType.PROJECT && (
+          <div className={styles.item}>
+            <div className={styles.addTask}>
+              <h3 className={styles.title}>Add questions</h3>
+              <button
+                className={styles.addTaskBtn}
+                onClick={handleQuestionCreate}
+                type="button"
+              >
+                <div className={styles.addTaskBtnIcon}>
+                  <PlusIcon />
+                </div>
+                <span className={styles.addTaskBtnText}>Add Question</span>
+              </button>
+            </div>
+            {formData.questions.length > 0 && (
+              <div className={styles.task_list}>
+                {formData.questions.map((question, idx) => (
+                  <JobQuestion
+                    data={question}
+                    onChange={handleQuestionChange}
+                    index={idx + 1}
+                    onRemove={() => {
+                      handleSetField(
+                        'questions',
+                        formData.questions.filter(
+                          (fQuestion) => fQuestion.id !== question.id
+                        )
+                      );
+                    }}
+                    key={question.id}
+                  />
+                ))}
+              </div>
+            )}
           </div>
         )}
         {/* Associated */}
-        {currentTab === JobType.BOUNTY && (
+        {currentTab === JobType.TASK && (
           <div className={styles.item}>
             <h3 className={styles.title}>Associated Project</h3>
           </div>
@@ -195,7 +382,9 @@ const JobCreate: React.FC<JobCreateProps> = () => {
               .map((role) => (
                 <li
                   className={styles.openToItem}
-                  onClick={handleRole.bind(null, role)}
+                  onClick={() =>
+                    handleSetField('openTo', toggleArrayItem(formData.openTo, role))
+                  }
                   key={role}
                 >
                   <Checkbox
@@ -207,16 +396,29 @@ const JobCreate: React.FC<JobCreateProps> = () => {
               ))}
           </ul>
         </div>
+        {/* Skills */}
+        <div className={styles.item}>
+          <h3 className={styles.title}>Skills</h3>
+          <JobSkills className={styles.skills} data={skills} onChange={setSkills} />
+        </div>
+        {/* Tags */}
+        <div className={styles.item}>
+          <h3 className={styles.title}>Tags</h3>
+          <JobTags className={styles.tags} data={tags} onChange={setTags} />
+        </div>
         {/* Footer */}
         <footer className={styles.foot}>
           <Button className={styles.footCancelBtn} color="black">
             <span>Cancel</span>
           </Button>
-          <Button className={styles.footSaveBtn} color="orange">
+          <Button className={styles.footSaveBtn} color="orange" type="submit">
             <span>Save</span>
           </Button>
         </footer>
       </form>
+      <PopupBox active={submittedModal.active} onClose={handleSubmittedEnd}>
+        <JobSubmitted onClose={handleSubmittedEnd} isOpenToCaptain={formData.captain} />
+      </PopupBox>
     </Popup>
   );
 };

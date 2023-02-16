@@ -28,7 +28,7 @@ const JobControls: React.FC<JobControlsProps> = ({ search, onSearch, onFilter, o
           <SettingsIcon />
           <span>Filter</span>
         </button>
-        <button className={styles.controlsBtn} onClick={onSaved}>
+        <button className={styles.controlsBtn} data-class="filter" onClick={onSaved}>
           <ArchiveIcon className={savedActive ? styles.controlsBtnSvgFill : null} />
           <span>Saved Jobs</span>
         </button>

@@ -3,6 +3,7 @@ import dayjs from 'dayjs';
 import { JobRole, JobStatus, JobType, JobVisibility, Opportunity } from 'utils/types/Jobs';
 import { mockup_users } from 'root/mockup/users';
 import { getRandomArrayElement, getRandomArrayLength, getRandomInt } from './utils';
+import { v4 as uuidv4 } from 'uuid';
 
 export const mockup_jobs: Opportunity[] = Array.from({ length: 30 }).map((_, id) => ({
   dao_id: '',
@@ -28,7 +29,18 @@ export const mockup_jobs: Opportunity[] = Array.from({ length: 30 }).map((_, id)
   github:
     'https://github.com/' + getRandomArrayElement(['marvin', 'williams', 'samudai']),
   experience: getRandomInt(6, 120),
-  questions: [],
+  questions: [
+    {
+      id: uuidv4(),
+      title: 'What you do? (skills)'
+    }, {
+      id: uuidv4(),
+      title: 'How much time do you work per day?'
+    }, {
+      id: uuidv4(),
+      title: 'Preferred work schedule?'
+    }
+  ],
   captain: Boolean(Math.round(Math.random())),
   skills: ['Design', 'Design Systems', 'User Research', 'User Flow'],
   tags: ['Design', 'Develop', 'Animation'],
@@ -42,4 +54,5 @@ export const mockup_jobs: Opportunity[] = Array.from({ length: 30 }).map((_, id)
   winners_amount: getRandomInt(1, 10),
   updated_at: '2022-09-2022',
   created_at: '2022-09-2022',
+
 }));

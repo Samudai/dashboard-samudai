@@ -92,3 +92,9 @@
   color: #52585d;
   margin-left: 8px;
 }
+
+@media (max-width: $tablet_small) {
+  .event-info__popup {
+    padding-inline: 20px;
+  }
+}

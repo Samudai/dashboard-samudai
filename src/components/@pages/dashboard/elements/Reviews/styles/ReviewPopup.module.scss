@@ -5,6 +5,9 @@
   height: 100%;
 }
 .head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 .headTitle {
   font: $font24;
@@ -62,6 +65,10 @@
     font: 600 14px/1 $lato;
     color: $clr-orange;
   }
+
+  &Mobile {
+    display: none;
+  }
 }
 .list {
   padding-right: 36px;
@@ -89,4 +96,21 @@
 }
 .paginatePageActive {
   color: $clr-orange;
+}
+@media (max-width: $mobile_big){
+  .root[data-role="popup"] {
+    padding-inline: 20px;
+    :global(.popup__body) {
+      margin-top: 20px;
+    }
+  }
+  .paginate {
+    margin-inline: auto;
+  }
+  .controlsBtn {
+    display: none;
+    &Mobile {
+      display: flex;
+    }
+  }
 }

@@ -6,6 +6,7 @@ import Hat from 'components/chat/elements/Hat';
 import Sidebar from 'components/chat/elements/Sidebar';
 import Workspace from 'components/chat/elements/Workspace';
 import Button from 'ui/@buttons/Button/Button';
+import PlusIcon from 'ui/SVG/PlusIcon';
 import styles from '../styles/Collaboration.module.scss';
 
 const data = [
@@ -41,6 +42,7 @@ const data = [
 interface CollaborationProps {}
 
 const Collaboration: React.FC<CollaborationProps> = () => {
+  const [activeChat, setActiveChat] = useState<string | null>(null);
   const [search, setSearch] = useState<string>('');
   const [isAccept, setAccept] = useState<boolean | null>(null);
 
@@ -49,23 +51,36 @@ const Collaboration: React.FC<CollaborationProps> = () => {
   };
 
   return (
-    <React.Fragment>
+    <div className={clsx(styles.chat, activeChat !== null && styles.chat_active)}>
       <Sidebar
         title="Requests"
         className={styles.sidebar}
+        classNameHead={styles.sidebarHead}
         searchProps={{
           placeholder: 'Search Requests',
           value: search,
           onChange: handleSearchChange,
         }}
+        controls={
+          <Button color="green" className={styles.createNewBtn}>
+            <PlusIcon />
+            <span>Create New</span>
+          </Button>
+        }
       >
         {data
           .sort((i1, i2) => i2.time - i1.time)
           .map((item) => (
-            <Sidebar.Item hideMessage type="person" key={item.id} data={item} />
+            <Sidebar.Item
+              hideMessage
+              type="person"
+              key={item.id}
+              data={item}
+              onClick={setActiveChat.bind(null, item.id)}
+            />
           ))}
       </Sidebar>
-      <Content>
+      <Content className={styles.main}>
         <Hat className={styles.hat}>
           <div className={styles.hatLeft}>
             <HatAvatar img="/img/icons/user-2.png" />
@@ -155,14 +170,16 @@ const Collaboration: React.FC<CollaborationProps> = () => {
               </React.Fragment>
             )}
             {isAccept !== null && (
-              <p className={clsx(styles.conditionItemText, styles.conditionItemTextReject)}>
+              <p
+                className={clsx(styles.conditionItemText, styles.conditionItemTextReject)}
+              >
                 Сollaboration request has been rejected.
               </p>
             )}
           </div>
         </Workspace>
       </Content>
-    </React.Fragment>
+    </div>
   );
 };
 

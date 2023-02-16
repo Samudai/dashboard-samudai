@@ -51,13 +51,6 @@ const FormMembers: React.FC<FormMembersProps> = ({ members, onToggleMember }) =>
           <span>Add</span>
         </Button>
       </div>
-      {/* {members.length > 0 && (
-        <Members
-          max={99}
-          users={members.map((c) => c.avatar)}
-          className={styles.members}
-        />
-      )} */}
       {activeInput && (
         <div className={styles.field}>
           <div className={styles.fieldInner}>
@@ -89,6 +82,15 @@ const FormMembers: React.FC<FormMembersProps> = ({ members, onToggleMember }) =>
             />
           </div>
         </div>
+      )}
+      {members.length > 0 && (
+        <ul className={styles.candidats}>
+          {members.map((candidat) => (
+            <li className={styles.candidats_item} key={candidat.id}>
+              <img src={candidat.avatar} className="img-cover" alt="avatar" />
+            </li>
+          ))}
+        </ul>
       )}
     </React.Fragment>
   );

@@ -1,6 +1,3 @@
-
-
-
 .sign-up {
   min-height: 100vh;
   width: 100%;
@@ -32,9 +29,19 @@
   transform: translate(0);
   opacity: 1;
 }
-.modal-exit-active .modal{
+.modal-exit-active .modal {
   opacity: 0;
   transform: translateX(-100%);
   transition: ease-in-out 500ms;
   transition-property: opacity, transform;
+}
+
+@media (max-width: $laptop) {
+  .sign-up {
+    background: #17191a;
+  }
+  .sign-up__modal {
+    padding: 0;
+    padding-bottom: 50px;
+  }
 }

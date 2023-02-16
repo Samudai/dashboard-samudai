@@ -7,6 +7,7 @@ import CalendarIcon from 'ui/SVG/CalendarIcon';
 import ClockIcon from 'ui/SVG/ClockIcon';
 import MarkIcon from 'ui/SVG/MarkIcon';
 import styles from './styles/DealPipelineItem.module.scss';
+import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 
 interface DealPipelineItemProps {
   name: string;
@@ -46,6 +47,7 @@ const DealPipelineItem: React.FC<DealPipelineItemProps> = ({
           {/* <div className={styles.markIcon}>
             <MarkIcon />
           </div> */}
+          <ArrowLeftIcon />
           <span>View</span>
         </Button>
       </div>

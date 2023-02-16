@@ -241,3 +241,22 @@
     background-color: transparent;
   }
 }
+
+@media (max-width: $tablet_small) {
+  .root {
+    border-radius: 20px;
+    padding-top: 20px;
+  }
+  .list {
+    flex-direction: column;
+  }
+  .item {
+    + .item {
+      margin-top: 24px;
+    }
+  }
+  .itemWrapper {
+    padding: 0;
+    background: transparent;
+  }
+}

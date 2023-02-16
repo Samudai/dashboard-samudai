@@ -214,3 +214,16 @@ $list: (
     }
   }
 }
+
+@media (max-width: $tablet_small){
+  .root {
+    max-width: 100%;
+    border: none;
+  }
+}
+
+@media (max-width: $mobile_big){
+  .main {
+    padding-inline: 20px;
+  }
+}
