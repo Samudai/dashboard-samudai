@@ -30,7 +30,7 @@ const DiscussionsItem: React.FC<any> = ({ topic, discussion_id, messages = [] })
     return () => window.removeEventListener('click', onClickOutside);
   }, [active]);
 
-  console.log('messages:', messages);
+  // console.log('messages:', messages);
 
   return (
     <li className={clsx('dao-discussions-item', { active })} ref={mainRef}>
