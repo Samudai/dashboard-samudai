@@ -51,7 +51,7 @@ const InvestmentProjectsBoard = () => {
   const { targetRef } = useHorizontalScroll<HTMLDivElement>({
     ignoreElements: '[data-role="board-card"]',
   });
-  const { id, daoid } = useParams();
+  const { iid, daoid } = useParams();
   const [tasks, setTasks] = useState([] as TaskResponse[]);
   const newColumn = usePopup();
   const navigate = useNavigate();
@@ -70,7 +70,7 @@ const InvestmentProjectsBoard = () => {
     isSuccess: projectSuccess,
     isFetching: loader1,
     isLoading,
-  } = useGetProjectByIdQuery(id!, {
+  } = useGetProjectByIdQuery(iid!, {
     skip: !daoid || !projectId || !activeDAO,
   });
   const {
@@ -79,7 +79,7 @@ const InvestmentProjectsBoard = () => {
     isError: taskForFormError,
     isFetching: loader3,
     refetch,
-  } = useGetTaskForFormQuery(id!, {
+  } = useGetTaskForFormQuery(iid!, {
     skip:
       !daoid ||
       !activeDAO ||
@@ -93,7 +93,7 @@ const InvestmentProjectsBoard = () => {
   const [users, setUsers] = useState<IMember[]>([]);
 
   useEffect(() => {
-    dispatch(changeProjectid({ projectid: id! }));
+    dispatch(changeProjectid({ projectid: iid! }));
     dispatch(changeProjectDao({ projectDao: daoid! }));
     localStorage.setItem('projectDao', daoid!);
     if (!!activeDAO && projectSuccess) {
@@ -113,7 +113,7 @@ const InvestmentProjectsBoard = () => {
       dispatch(changeShowSettings({ showSettings: false }));
     }
     console.log('Dao Changed to', daoid);
-  }, [daoid, projectData, showSettings, projectDao, activeDAO, id, taskForFormData]);
+  }, [daoid, projectData, showSettings, projectDao, activeDAO, iid, taskForFormData]);
 
   const access = project?.access === ('manage_project' || 'create_task');
   // useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;

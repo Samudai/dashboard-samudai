@@ -101,7 +101,7 @@ const SidebarOverview = () => {
           //   e.stopPropagation();
           //   toast('Success', 5000, 'This feature is coming soon!', '')();
           // }}
-          to={`/${activeDao}/jobs`}
+          to={`/jobs`}
           icon={<JobsBoardIcon />}
           title="Jobs Board"
         /> */}

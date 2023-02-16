@@ -106,7 +106,7 @@ const InvestmentBoard: React.FC<BoardProps> = ({
   // }, [project]);
 
   useEffect(() => {
-    if (initialTasks) {
+    if (initialTasks ) {
       const tasks = KanbanHelper.getListItemsForInvestment(initialTasks, project);
       console.log('Kanban tasks', tasks, project, columns);
       setTasks(tasks);

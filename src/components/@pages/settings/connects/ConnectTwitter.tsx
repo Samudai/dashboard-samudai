@@ -59,6 +59,7 @@ const ConnectTwitter: React.FC<ConnectTwitterProps> = ({
     try {
       const res = await generateTweetSignature(value, providerEth!, activeDaoName);
       setValue(res!);
+      console.log('twitter', res);
     } catch (err) {
       console.error(err);
     }
@@ -69,10 +70,10 @@ const ConnectTwitter: React.FC<ConnectTwitterProps> = ({
     const address = await signer?.getAddress();
     const payload = {
       address: address!,
-      linkId: daoid!,
+      linkId: activeDAO,
       username: userName[0] !== '@' ? userName : userName.slice(1),
     };
-    verifyTwitter(payload)
+    await verifyTwitter(payload)
       .then((res) => {
         dispatch(
           changeTwitterData({
@@ -160,6 +161,9 @@ const ConnectTwitter: React.FC<ConnectTwitterProps> = ({
           <button className={styles.copyBtn} onClick={handleCopyToClipboard}>
             <CopyIcon />
             <span>Copy Text</span>
+          </button>
+          <button className={styles.copyBtn} style={{ cursor: 'default' }}>
+            <span>Please wait atleast 5 seconds after sending the tweet.</span>
           </button>
           <Button className={styles.connectBtn} color="green" onClick={handleVerify}>
             <span>Verify</span>
