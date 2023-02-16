@@ -33,7 +33,7 @@ const Tabs: {
 } = {
   Profile: 'profile',
   Projects: 'projects',
-  Clans: 'clans',
+  // Clans: 'clans',
 };
 const Profile = () => {
   const [fetchUserProfile, { isLoading }] = useGetMemberByIdMutation();
