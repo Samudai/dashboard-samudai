@@ -54,7 +54,10 @@ const ConnectWalletComp: React.FC = () => {
         else newPath = path.slice(0, 3).join('/');
         navigate(`${newPath}`);
       }
-    }
+    } 
+    // else if (!!path[1] && path[1] === 'jobs') {
+    //   navigate(`/jobs`);
+    // }
     // else if (path[1] === 'invite' && !!getMemberId()) {
     //   //http://localhost:3000/invite/project/b066a76ee
 
