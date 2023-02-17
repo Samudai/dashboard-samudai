@@ -1,16 +1,12 @@
-import { decrypt, encrypt } from './enc-dec';
-import {
-  DiscussionEnums,
-  Message,
-  ProjectFile,
-  TaskFile,
-} from '@samudai_xyz/gateway-consumer-types';
+import { decrypt, decryptForView, encrypt } from './enc-dec';
+import { DiscussionEnums, Message, ProjectFile, TaskFile } from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import store from 'store/store';
 import { toast } from 'utils/toast';
 import { FileUploadType, StorageType } from 'utils/types/FileUpload';
 import { getMemberId } from 'utils/utils';
 import { makeStorage } from './web3storage';
+
 
 const headers = {
   authorization: 'Bearer ' + store.getState().commonReducer.jwt,
@@ -184,4 +180,28 @@ export const downloadFile = async (
     toast('Failure', 5000, 'Failed to download file', 'error')();
     console.log(err);
   }
+};
+
+export const previewFile = async (url: string, name: string): Promise<any> => {
+  return new Promise((resolve, reject) => {
+    fetch(`https://${url}.ipfs.w3s.link/${encodeURIComponent(name)}`)
+      .then((data) => data.blob())
+      .then(async (blob) => {
+        const file = new File([blob], name, {
+          type: blob.type,
+        });
+
+        const url = await decryptForView(file);
+        if (url) {
+          resolve(url);
+        }
+        else{
+          reject('Failed to Preview file , error');
+        }
+      })
+      .catch((err) => {
+        toast('Failure', 5000, 'Failed to Preview file', 'error')();
+        console.log(err);
+      });
+  });
 };
