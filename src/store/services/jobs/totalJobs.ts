@@ -1,11 +1,8 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { JobFile } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import store from 'store/store';
-import {
-  createOpportunityRequest,
-  getOpportunityByDaoIdResponse,
-  getOpportunityByIdResponse,
-  getSkillsForJob,
-} from './model';
+import { createOpportunityRequest, getOpportunityByDaoIdResponse, getOpportunityByIdResponse, getSkillsForJob } from './model';
+
 
 require('dotenv').config();
 
@@ -41,7 +38,14 @@ export const jobsApi = createApi({
       query: () => `/api/skill/list/job`,
       providesTags: ['JobsSkills'],
     }),
-    createOpportunity: builder.mutation<void, createOpportunityRequest>({
+    uploadJobFile: builder.mutation<any, JobFile>({
+      query: (body) => ({
+        url: `/api/jobsFile/create`,
+        method: 'POST',
+        body,
+      }),
+    }),
+    createOpportunity: builder.mutation<any, createOpportunityRequest>({
       query: (body) => ({
         url: `/api/jobs/create`,
         method: 'POST',

@@ -51,7 +51,7 @@ const JobInfo: React.FC<JobInfoProps> = ({ data, type, onApply }) => {
           <li className={styles.col}>
             <h3 className={styles.name}>Point of Contact</h3>
             <Members
-              // users={data?.contacts?.map((u) => u.avatar) || []}
+              users={ data.poc_member_id? [data.poc_member_id] : []}
               className={styles.contacts}
               hideMore
             />

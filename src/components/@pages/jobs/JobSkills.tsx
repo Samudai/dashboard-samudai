@@ -19,6 +19,7 @@ const JobSkills: React.FC<JobSkillsProps> = ({ data, onChange, className }) => {
   const [inputVal, setInputVal] = useState('');
   const [list, setList] = useState<ISkill[]>([]);
   const { data: skillList } = useGetSkillListForJobQuery();
+  
   const getSkills = useDelayedSearch((value: string) => {
     let search = value.trim().toLowerCase();
     setList(

@@ -49,6 +49,8 @@ import JobSkills from '../JobSkills';
 import JobTags, { TagType } from '../JobTags';
 import JobTask from '../JobTask';
 import styles from '../styles/JobCreate.module.scss';
+import { uploadFile } from 'utils/fileupload/fileupload';
+import { FileUploadType, StorageType } from 'utils/types/FileUpload';
 
 interface JobCreateProps {
   onClose: () => void;
@@ -66,7 +68,8 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
   const [poc, setPoc] = useState<IMember>({} as IMember);
   const [attachments, setAttachments] = useState<File[]>([]);
   const [skills, setSkills] = useState<ISkill[]>([]);
-  
+  const [pressed, setPressed] = useState<boolean>(false);
+
   const [tags, setTags] = useState<TagType[]>([]);
   const submittedModal = usePopup();
   const daoid = useTypedSelector(selectActiveDao);
@@ -151,27 +154,40 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
           payout_currency: data.payoutCurrency,
         },
       };
-      console.log(payload);
-      // await createJob(payload)
-      //   .unwrap()
-      //   .then((res) => {
-      //     console.log(res);
-      //     submittedModal.open();
-      //   })
-      //   .catch((err) => {
-      //     console.log(err);
-      //     toast(
-      //       'Failure',
-      //       5000,
-      //       'Error',
-      //       'Something went wrong. Please try again later'
-      //     )();
-      //   });
+      console.log(payload, attachments);
+      await createJob(payload)
+        .unwrap()
+        .then(async (res) => {
+          console.log(res);
+          if(attachments.length > 0) {
+            attachments.forEach(async (file) => {
+              await uploadFile(
+                file,
+                FileUploadType.JOB,
+                StorageType.IPFS,
+                res.data.job_id
+              );
+            })
+          }
+          setPressed(false);
+          submittedModal.open();
+        })
+        .catch((err) => {
+          console.log(err);
+          setPressed(false);
+          toast(
+            'Failure',
+            5000,
+            'Error',
+            'Something went wrong. Please try again later'
+          )();
+        });
     }
   };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setPressed(true);
     console.log(formData);
     createPayload(formData);
   };
@@ -544,7 +560,7 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
           <Button className={styles.footCancelBtn} color="black">
             <span>Cancel</span>
           </Button>
-          <Button className={styles.footSaveBtn} color="orange" type="submit">
+          <Button className={styles.footSaveBtn} disabled={pressed} color="orange" type="submit">
             <span>Save</span>
           </Button>
         </footer>

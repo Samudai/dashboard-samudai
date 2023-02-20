@@ -4,6 +4,9 @@ export enum FileUploadType {
   DISCUSSIONS = 'discussions',
   SUPPORT = 'support',
   RESPONSE = 'response',
+  JOB = 'job',
+  JOB_TASK = 'jobtask',
+  BOUNTY = 'bounty',
 }
 
 export enum StorageType {

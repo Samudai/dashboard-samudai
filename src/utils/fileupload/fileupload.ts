@@ -1,6 +1,7 @@
 import { decrypt, encrypt } from './enc-dec';
 import {
   DiscussionEnums,
+  JobFile,
   Message,
   ProjectFile,
   TaskFile,
@@ -108,9 +109,34 @@ export const uploadFile = async (
         } else {
           return null;
         }
+      } else if (fileUploadType === FileUploadType.JOB) {
+        const jobFile: JobFile = {
+          job_file_id: '',
+          job_id: id!,
+          name: file.name,
+          url: url,
+        };
+        const fileUploadResult = await axios.post(
+          `${process.env.REACT_APP_GATEWAY}api/jobsFile/create`,
+          {
+            jobFile,
+          },
+          {
+            headers: {
+              authorization: 'Bearer ' + localStorage.getItem('jwt'),
+              daoid: store.getState().commonReducer.activeDao,
+            },
+          }
+        );
+        if (fileUploadResult.status === 200) {
+          jobFile.job_file_id = fileUploadResult.data.data.task_file_id;
+          return jobFile;
+        } else {
+          return null;
+        }
       } else if (fileUploadType === FileUploadType.RESPONSE) {
         return url;
-      }
+      } 
     } else if (storageType === StorageType.SPACES) {
       const fileUploadResult = await axios.post(
         `${process.env.REACT_APP_GATEWAY}api/upload/spaces`,
