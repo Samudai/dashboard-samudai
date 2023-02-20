@@ -1,9 +1,9 @@
-import { JobFilter, Opportunity } from 'utils/types/Jobs';
+import { JobFilter, OpportunityResponse } from 'utils/types/Jobs';
 
-export function getFilterList(arr: Opportunity[], filter: JobFilter) {
+export function getFilterList(arr: OpportunityResponse[], filter: JobFilter) {
   if (filter.all) return arr;
 
-  let list: Opportunity[] = [];
+  let list: OpportunityResponse[] = [];
 
   for (let item of arr) {
     if (filter.role.length) {

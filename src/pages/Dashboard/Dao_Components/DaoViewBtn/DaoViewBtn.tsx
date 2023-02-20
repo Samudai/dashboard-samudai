@@ -69,7 +69,7 @@ const DaoViewBtn: React.FC = () => {
       updateActivity({
         dao_id: activeDao!,
         member_id: getMemberId(),
-        action_type: ActivityEnums.ActionType.VIEW_CRETAED,
+        action_type: ActivityEnums.ActionType.VIEW_CREATED,
         visibility: ActivityEnums.Visibility.PUBLIC,
         member: {
           username: store.getState().commonReducer?.member?.data.username || '',

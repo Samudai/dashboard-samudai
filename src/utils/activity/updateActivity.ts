@@ -126,7 +126,7 @@ const getAction = (data: Activity) => {
     return `${username} added new members to project: ${data.metadata?.title || ''} `;
   }
 
-  if (data.action_type === ActivityEnums.ActionType.VIEW_CRETAED) {
+  if (data.action_type === ActivityEnums.ActionType.VIEW_CREATED) {
     return `${username} created a new View: ${data.metadata?.view_name} `;
   }
   if (data.action_type === ActivityEnums.ActionType.VIEW_DELETED) {

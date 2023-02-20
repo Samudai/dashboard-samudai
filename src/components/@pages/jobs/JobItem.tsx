@@ -2,6 +2,7 @@ import clsx from 'clsx';
 import ArchiveIcon from 'ui/SVG/ArchiveIcon';
 import { JobRole } from 'utils/types/Jobs';
 import styles from './styles/JobItem.module.scss';
+import { OpportunityOpenTo } from '@samudai_xyz/gateway-consumer-types/dist/types/jobs/enums';
 
 type JobItemProps =
   | {
@@ -16,7 +17,7 @@ type JobItemProps =
       payoutAmount: number;
       payoutCurrency: string;
       saved: boolean;
-      openTo: JobRole[];
+      openTo: OpportunityOpenTo[];
       type?: "card";
       onSave?: () => void;
       onDetail?: () => void;
@@ -80,7 +81,7 @@ const JobItem: React.FC<JobItemProps> = (props) => {
       <div data-col className={styles.colOpen}>
         <p className={styles.colPlaceholder}>Open to</p>
         <p className={styles.text}>
-          {props.openTo.map((role) => (
+          {props?.openTo?.map((role) => (
             <span key={role}>{role}</span>
           ))}
         </p>

@@ -1,12 +1,25 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Select from 'react-select';
-import { IJobTask, IQuestion, getDefaultCreateData } from '../utils/getDefaultCreateData';
+import {
+  CreateJobData,
+  IJobTask,
+  IQuestion,
+  getDefaultCreateData,
+} from '../utils/getDefaultCreateData';
 import { contactsSelectStyles, departmentSelectStyles } from '../utils/job-select.styles';
 import JobSubmitted from './job-submitted';
+import { JobsEnums } from '@samudai_xyz/gateway-consumer-types';
+import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/notifications/types';
 import clsx from 'clsx';
 import { v4 as uuidv4 } from 'uuid';
-import { members } from 'root/members';
+// import { members } from 'root/members';
+import { selectActiveDao } from 'store/features/common/slice';
+import { useLazySearchMemberByDaoQuery } from 'store/services/Search/Search';
+import { createOpportunityRequest } from 'store/services/jobs/model';
+import { useCreateOpportunityMutation } from 'store/services/jobs/totalJobs';
+import { useLazyGetDepartmentByDaoIdQuery } from 'store/services/projects/totalProjects';
 import usePopup from 'hooks/usePopup';
+import { useTypedSelector } from 'hooks/useStore';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Button from 'ui/@buttons/Button/Button';
@@ -21,9 +34,11 @@ import Magnifier from 'ui/SVG/Magnifier';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import { Github2 } from 'ui/SVG/socials';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
-import { JobRole, JobType } from 'utils/types/Jobs';
+import { toast } from 'utils/toast';
+import { JobType as JT, JobRole, JobStatus } from 'utils/types/Jobs';
 import { ISkill } from 'utils/types/User';
 import { toggleArrayItem } from 'utils/use';
+import { getMemberId } from 'utils/utils';
 import JobAttachment from '../JobAttachment';
 import JobQuestion from '../JobQuestion';
 import JobSkills from '../JobSkills';
@@ -35,14 +50,25 @@ interface JobCreateProps {
   onClose: () => void;
 }
 
+interface dep {
+  id: string;
+  name: string;
+}
+
 const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
-  const [currentTab, setCurrentTab] = useState(JobType.PROJECT);
+  const [currentTab, setCurrentTab] = useState(JT.PROJECT);
   const [formData, setFormData] = useState(getDefaultCreateData());
   const [contactsInput, setContactsInput] = useState('');
   const [attachments, setAttachments] = useState<File[]>([]);
   const [skills, setSkills] = useState<ISkill[]>([]);
   const [tags, setTags] = useState<TagType[]>([]);
   const submittedModal = usePopup();
+  const daoid = useTypedSelector(selectActiveDao);
+  const [createJob] = useCreateOpportunityMutation();
+  const [searchDaoMember] = useLazySearchMemberByDaoQuery();
+  const [members, setMembers] = useState<IMember[]>([] as IMember[]);
+  const [departmentList, setDepartmentList] = useState<dep[]>([] as dep[]);
+  const [departmentByDao] = useLazyGetDepartmentByDaoIdQuery();
 
   const handleSetField = function <T extends keyof typeof formData>(
     key: T,
@@ -87,15 +113,105 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
     );
   };
 
+  const createPayload = async (data: CreateJobData) => {
+    if (currentTab !== JT.BOUNTY) {
+      const payload: createOpportunityRequest = {
+        opportunity: {
+          job_id: '',
+          dao_id: daoid,
+          type:
+            currentTab === JT.PROJECT
+              ? JobsEnums.JobType.PROJECT
+              : JobsEnums.JobType.TASK,
+          title: data.title,
+          description: data.description,
+          created_by: getMemberId(),
+          visibility: JobsEnums.Visibility.PUBLIC,
+          status: JobStatus.OPEN,
+          req_people_count: data.minPeople,
+          start_date: data.startDate.toISOString(),
+          end_date: data.endDate.toISOString(),
+          poc_member_id: data.contacts? data.contacts.member_id : undefined,
+          department: data.department? data.department.id : undefined,
+          github: data.github,
+          questions: data.questions.map((q) => q.question),
+          captain: data.captain,
+          skills: data.skills,
+          tags: data.tags,
+          experience: 0,
+          open_to: data.openTo,
+          job_format: JobsEnums.JobFormat.FREELANCE,
+          payout_amount: data.payoutAmount,
+          payout_currency: data.payoutCurrency,
+        },
+      };
+      await createJob(payload)
+        .unwrap()
+        .then((res) => {
+          console.log(res);
+          submittedModal.open();
+        })
+        .catch((err) => {
+          console.log(err);
+          toast(
+            'Failure',
+            5000,
+            'Error',
+            'Something went wrong. Please try again later'
+          )();
+        });
+    }
+  };
+
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    submittedModal.open();
+    createPayload(formData);
   };
 
   const handleSubmittedEnd = () => {
     submittedModal.close();
     onClose();
   };
+
+  useEffect(() => {
+    try {
+      const func = async () => {
+        const res = await searchDaoMember({
+          daoId: daoid,
+          value: contactsInput,
+        }).unwrap();
+        const memberList: IMember[] = res?.data
+          ? res?.data?.map((member) => {
+              return {
+                member_id: member.member_id,
+                name: member.name,
+                profile_picture: member.profile_picture || '',
+                username: member.username,
+              };
+            })
+          : ([] as IMember[]);
+        setMembers(memberList);
+      };
+      func();
+    } catch (err) {
+      console.log(err);
+    }
+  }, [contactsInput]);
+
+  useEffect(() => {
+    const func = async () => {
+      try {
+        const res = await departmentByDao(daoid, true);
+        const dep = res?.data?.data?.map((val) => {
+          return { id: val.department_id, name: val.name };
+        });
+        setDepartmentList(dep || ([] as dep[]));
+      } catch (err) {
+        console.log(err);
+      }
+    };
+    func();
+  }, [daoid]);
 
   return (
     <Popup className={styles.root}>
@@ -105,7 +221,7 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
         </h2>
       </header>
       <TabNavigation className={styles.tabs}>
-        {Object.values(JobType).map((type) => (
+        {Object.values(JT).map((type) => (
           <TabNavigation.Button
             className={styles.tabsItem}
             active={type === currentTab}
@@ -116,7 +232,13 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
           </TabNavigation.Button>
         ))}
       </TabNavigation>
-      <form className={styles.form} onSubmit={handleSubmit}>
+      <form
+        className={styles.form}
+        onSubmit={handleSubmit}
+        onKeyDown={(e) => {
+          e.key === 'Enter' && e.preventDefault();
+        }}
+      >
         {/* Title */}
         <div className={styles.item}>
           <h3 className={styles.title}>
@@ -145,14 +267,15 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
             value={formData.department}
             classNamePrefix="rs"
             styles={departmentSelectStyles}
-            options={['department1', 'department2'].map((d) => ({ value: d }))}
+            options={departmentList.map((d) => ({ value: d.id, name: d.name }))}
+            onChange={(e) => handleSetField('department', e)}
             formatOptionLabel={(data) => (
-              <div className={styles.select_department_value}>{data.value}</div>
+              <div className={styles.select_department_value}>{data.name}</div>
             )}
           />
         </div>
         {/* Captain */}
-        {currentTab === JobType.PROJECT && (
+        {currentTab === JT.PROJECT && (
           <div className={styles.item}>
             <h3 className={styles.title}>
               Do you need Captain? <InformationIcon data-icon-info />
@@ -191,7 +314,7 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
                 <div className={styles.contacts_u}>
                   <div className={styles.contacts_u_photo}>
                     <img
-                      src={data.profile_picture}
+                      src={data.profile_picture || '/img/icons/user-4.png'}
                       className="img-cover"
                       alt="user avatar"
                     />
@@ -243,7 +366,7 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
             onChange={(e) => handleSetField('minPeople', +e.target.value || 0)}
           />
         </div>
-        {currentTab === JobType.BOUNTY && (
+        {currentTab === JT.BOUNTY && (
           <div className={styles.item}>
             <h3 className={styles.title}>Number of winners</h3>
             <Input
@@ -275,7 +398,7 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
           </ul>
         </div>
         {/* Github */}
-        {currentTab !== JobType.BOUNTY && (
+        {currentTab !== JT.BOUNTY && (
           <div className={styles.item}>
             <Input
               placeholder="Link"
@@ -296,7 +419,7 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
           <JobAttachment files={attachments} onChange={setAttachments} />
         </div>
         {/* Add Task */}
-        {currentTab === JobType.PROJECT && (
+        {currentTab === JT.PROJECT && (
           <div className={styles.item}>
             <div className={styles.addTask}>
               <h3 className={styles.title}>Add a task to your project</h3>
@@ -330,10 +453,11 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
             )}
           </div>
         )}
-        {currentTab === JobType.PROJECT && (
+        {/* Add Question */}
+        {currentTab === JT.PROJECT && (
           <div className={styles.item}>
             <div className={styles.addTask}>
-              <h3 className={styles.title}>Add questions</h3>
+              <h3 className={styles.title}>Add questions for Applicants</h3>
               <button
                 className={styles.addTaskBtn}
                 onClick={handleQuestionCreate}
@@ -368,7 +492,7 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
           </div>
         )}
         {/* Associated */}
-        {currentTab === JobType.TASK && (
+        {currentTab === JT.TASK && (
           <div className={styles.item}>
             <h3 className={styles.title}>Associated Project</h3>
           </div>
@@ -377,8 +501,8 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
         <div className={styles.item}>
           <h3 className={styles.title}>Open to:</h3>
           <ul className={styles.openToList}>
-            {Object.values(JobRole)
-              .concat(['All' as JobRole])
+            {Object.values(JobsEnums.OpportunityOpenTo)
+              .concat(['All' as JobsEnums.OpportunityOpenTo])
               .map((role) => (
                 <li
                   className={styles.openToItem}
@@ -403,7 +527,9 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
         </div>
         {/* Tags */}
         <div className={styles.item}>
-          <h3 className={styles.title}>Tags</h3>
+          <h3 className={styles.title}>
+            Tags<span color="green">(Comma Separated)</span>
+          </h3>
           <JobTags className={styles.tags} data={tags} onChange={setTags} />
         </div>
         {/* Footer */}

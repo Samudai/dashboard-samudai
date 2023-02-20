@@ -13,13 +13,13 @@ import LinkIcon from 'ui/SVG/LinkIcon';
 import MarkIcon from 'ui/SVG/MarkIcon';
 import JobsBoardIcon from 'ui/SVG/sidebar/JobsBoardIcon';
 import SmsIcon from 'ui/SVG/sidebar/SmsIcon';
-import { JobType, Opportunity } from 'utils/types/Jobs';
+import { IOpportunity, JobType, OpportunityResponse } from 'utils/types/Jobs';
 import styles from '../styles/JobInfo.module.scss';
 
 interface JobInfoProps {
   type: JobType;
-  data: Opportunity;
-  onApply: (job: Opportunity) => void;
+  data: OpportunityResponse;
+  onApply: (job: OpportunityResponse) => void;
 }
 
 const JobInfo: React.FC<JobInfoProps> = ({ data, type, onApply }) => {
@@ -51,7 +51,7 @@ const JobInfo: React.FC<JobInfoProps> = ({ data, type, onApply }) => {
           <li className={styles.col}>
             <h3 className={styles.name}>Point of Contact</h3>
             <Members
-              // users={data.contacts.map((u) => u.avatar)}
+              // users={data?.contacts?.map((u) => u.avatar) || []}
               className={styles.contacts}
               hideMore
             />
@@ -83,7 +83,8 @@ const JobInfo: React.FC<JobInfoProps> = ({ data, type, onApply }) => {
           {type === JobType.BOUNTY && (
             <li className={styles.col}>
               <h3 className={styles.name}>Number of winners</h3>
-              <p className={styles.winners}>{data.winners_amount}</p>
+              {/* <p className={styles.winners}>{data.winners_amount || ''}</p> */}
+              <p className={styles.winners}>{''}</p>
             </li>
           )}
         </ul>
@@ -145,7 +146,7 @@ const JobInfo: React.FC<JobInfoProps> = ({ data, type, onApply }) => {
       <div className={styles.item}>
         <h3 className={styles.name}>Open to:</h3>
         <ul className={styles.openToList}>
-          {data.open_to.map((role) => (
+          {data?.open_to?.map((role) => (
             <li className={styles.openToItem} key={role}>
               <MarkIcon />
               <span>{role}</span>

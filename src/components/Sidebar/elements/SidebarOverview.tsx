@@ -95,7 +95,7 @@ const SidebarOverview = () => {
             title="Payments"
           />
         )}
-        {/* <RouteLink
+        <RouteLink
           refValue={jobRef}
           // onClick={(e) => {
           //   e.stopPropagation();
@@ -104,7 +104,17 @@ const SidebarOverview = () => {
           to={`/jobs`}
           icon={<JobsBoardIcon />}
           title="Jobs Board"
-        /> */}
+        />
+        <RouteLink
+          refValue={jobRef}
+          // onClick={(e) => {
+          //   e.stopPropagation();
+          //   toast('Success', 5000, 'This feature is coming soon!', '')();
+          // }}
+          to={`/feed`}
+          icon={<JobsBoardIcon />}
+          title="Feed Board"
+        />
         {/* <RouteLink
           onClick={onClick}
           to={routes.messages + '/' + activeDao}
