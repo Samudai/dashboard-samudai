@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import {
+  AccessEnums,
   ActivityEnums,
   Dashboard,
   DashboardResponse,
 } from '@samudai_xyz/gateway-consumer-types/';
 import clsx from 'clsx';
-import { selectActiveDao } from 'store/features/common/slice';
+import { selectAccessList, selectActiveDao } from 'store/features/common/slice';
 import {
   appendView,
   changeActiveView,
@@ -45,10 +47,12 @@ const DaoViewBtn: React.FC = () => {
   const [updateDashboardName] = useUpdateDashboardNameMutation();
   const views = useTypedSelector(selectDaoViews);
   const [viewsLocal, setViewsLocal] = useState(views);
-  const [editView, setEditView] = useState<(typeof views)[0] | null>(null);
+  const [editView, setEditView] = useState<typeof views[0] | null>(null);
   const dispatch = useTypedDispatch();
   const activeDao = useTypedSelector(selectActiveDao);
-
+  const { daoid } = useParams();
+  const access =
+    useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
   const handleCreateView = async () => {
     try {
       toast('Attention', 5000, 'Please wait', 'Creating a New View for the dashboard')();
@@ -254,7 +258,7 @@ const DaoViewBtn: React.FC = () => {
                 onClear={handleClearViewValue}
                 isActive={editView?.id === view.id}
               />
-              {!active && editView?.id !== view.id && (
+              {!active && editView?.id !== view.id && access && (
                 <CloseButton
                   className="page-dao-view__select-remove"
                   onClick={() => handleRemoveView(view)}
@@ -263,16 +267,18 @@ const DaoViewBtn: React.FC = () => {
             </Select.Item>
           );
         })}
-        <Select.After className="page-dao-view__after">
-          <button
-            className="page-dao-view__create-view"
-            disabled={buttonDisabled}
-            onClick={handleCreateView}
-          >
-            <PlusIcon />
-            <span>Create</span>
-          </button>
-        </Select.After>
+        {access && (
+          <Select.After className="page-dao-view__after">
+            <button
+              className="page-dao-view__create-view"
+              disabled={buttonDisabled}
+              onClick={handleCreateView}
+            >
+              <PlusIcon />
+              <span>Create</span>
+            </button>
+          </Select.After>
+        )}
       </Select.List>
       <DeleteView
         view={removeView}

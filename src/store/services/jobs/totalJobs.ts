@@ -4,6 +4,7 @@ import {
   createOpportunityRequest,
   getOpportunityByDaoIdResponse,
   getOpportunityByIdResponse,
+  getSkillsForJob,
 } from './model';
 
 require('dotenv').config();
@@ -11,7 +12,7 @@ require('dotenv').config();
 const jwt = localStorage.getItem('jwt');
 export const jobsApi = createApi({
   reducerPath: 'jobsApi',
-  tagTypes: ['Jobs', 'Bounty', 'Applicants', 'Project'],
+  tagTypes: ['Jobs', 'Bounty', 'Applicants', 'Project', 'JobsSkills'],
   baseQuery: fetchBaseQuery({
     baseUrl: process.env.REACT_APP_GATEWAY,
     prepareHeaders: (headers, { getState }) => {
@@ -36,6 +37,10 @@ export const jobsApi = createApi({
       query: () => `/api/jobs/publiclist`,
       providesTags: ['Jobs'],
     }),
+    getSkillListForJob: builder.query<getSkillsForJob, void>({
+      query: () => `/api/skill/list/job`,
+      providesTags: ['JobsSkills'],
+    }),
     createOpportunity: builder.mutation<void, createOpportunityRequest>({
       query: (body) => ({
         url: `/api/jobs/create`,
@@ -58,6 +63,8 @@ export const jobsApi = createApi({
 export const {
   useGetOpportunityByIdQuery,
   useGetOpportunityByDAOIdQuery,
+  useLazyGetSkillListForJobQuery,
+  useGetSkillListForJobQuery,
   useLazyGetOpportunityByDAOIdQuery,
   useLazyGetPublicOpportunitiesQuery,
   useCreateOpportunityMutation,

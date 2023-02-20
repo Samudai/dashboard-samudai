@@ -16,7 +16,11 @@ import { v4 as uuidv4 } from 'uuid';
 import { selectActiveDao } from 'store/features/common/slice';
 import { useLazySearchMemberByDaoQuery } from 'store/services/Search/Search';
 import { createOpportunityRequest } from 'store/services/jobs/model';
-import { useCreateOpportunityMutation } from 'store/services/jobs/totalJobs';
+import {
+  useCreateOpportunityMutation,
+  useGetSkillListForJobQuery,
+  useLazyGetSkillListForJobQuery,
+} from 'store/services/jobs/totalJobs';
 import { useLazyGetDepartmentByDaoIdQuery } from 'store/services/projects/totalProjects';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
@@ -59,8 +63,10 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
   const [currentTab, setCurrentTab] = useState(JT.PROJECT);
   const [formData, setFormData] = useState(getDefaultCreateData());
   const [contactsInput, setContactsInput] = useState('');
+  const [poc, setPoc] = useState<IMember>({} as IMember);
   const [attachments, setAttachments] = useState<File[]>([]);
   const [skills, setSkills] = useState<ISkill[]>([]);
+  
   const [tags, setTags] = useState<TagType[]>([]);
   const submittedModal = usePopup();
   const daoid = useTypedSelector(selectActiveDao);
@@ -72,7 +78,7 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
 
   const handleSetField = function <T extends keyof typeof formData>(
     key: T,
-    value: (typeof formData)[T]
+    value: typeof formData[T]
   ) {
     setFormData({ ...formData, [key]: value });
   };
@@ -131,13 +137,13 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
           req_people_count: data.minPeople,
           start_date: data.startDate.toISOString(),
           end_date: data.endDate.toISOString(),
-          poc_member_id: data.contacts? data.contacts.member_id : undefined,
-          department: data.department? data.department.id : undefined,
+          poc_member_id: poc.member_id ? poc.member_id : undefined,
+          department: data.department ? data.department.id : undefined,
           github: data.github,
           questions: data.questions.map((q) => q.question),
           captain: data.captain,
           skills: data.skills,
-          tags: data.tags,
+          tags: tags.map((t) => t.name),
           experience: 0,
           open_to: data.openTo,
           job_format: JobsEnums.JobFormat.FREELANCE,
@@ -145,26 +151,28 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
           payout_currency: data.payoutCurrency,
         },
       };
-      await createJob(payload)
-        .unwrap()
-        .then((res) => {
-          console.log(res);
-          submittedModal.open();
-        })
-        .catch((err) => {
-          console.log(err);
-          toast(
-            'Failure',
-            5000,
-            'Error',
-            'Something went wrong. Please try again later'
-          )();
-        });
+      console.log(payload);
+      // await createJob(payload)
+      //   .unwrap()
+      //   .then((res) => {
+      //     console.log(res);
+      //     submittedModal.open();
+      //   })
+      //   .catch((err) => {
+      //     console.log(err);
+      //     toast(
+      //       'Failure',
+      //       5000,
+      //       'Error',
+      //       'Something went wrong. Please try again later'
+      //     )();
+      //   });
     }
   };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    console.log(formData);
     createPayload(formData);
   };
 
@@ -267,7 +275,7 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
             value={formData.department}
             classNamePrefix="rs"
             styles={departmentSelectStyles}
-            options={departmentList.map((d) => ({ value: d.id, name: d.name }))}
+            options={departmentList.map((d) => ({ value: d.id, name: d.name, id: d.id }))}
             onChange={(e) => handleSetField('department', e)}
             formatOptionLabel={(data) => (
               <div className={styles.select_department_value}>{data.name}</div>
@@ -308,6 +316,7 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
               classNamePrefix="rs"
               styles={contactsSelectStyles}
               options={members.map((m) => ({ ...m, value: m.username }))}
+              onChange={(e) => setPoc(e)}
               inputValue={contactsInput}
               onInputChange={setContactsInput}
               formatOptionLabel={(data) => (
@@ -320,7 +329,7 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
                     />
                   </div>
                   <p className={styles.contacts_u_name}>
-                    <Highlighter search={contactsInput} text={data.username} />
+                    <Highlighter search={poc.username} text={data.username} />
                   </p>
                 </div>
               )}
@@ -501,23 +510,21 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
         <div className={styles.item}>
           <h3 className={styles.title}>Open to:</h3>
           <ul className={styles.openToList}>
-            {Object.values(JobsEnums.OpportunityOpenTo)
-              .concat(['All' as JobsEnums.OpportunityOpenTo])
-              .map((role) => (
-                <li
-                  className={styles.openToItem}
-                  onClick={() =>
-                    handleSetField('openTo', toggleArrayItem(formData.openTo, role))
-                  }
-                  key={role}
-                >
-                  <Checkbox
-                    active={formData.openTo.includes(role)}
-                    className={styles.openToCheckbox}
-                  />
-                  <p className={styles.openToName}>{role}</p>
-                </li>
-              ))}
+            {Object.values(JobsEnums.OpportunityOpenTo).map((role) => (
+              <li
+                className={styles.openToItem}
+                onClick={() =>
+                  handleSetField('openTo', toggleArrayItem(formData.openTo, role))
+                }
+                key={role}
+              >
+                <Checkbox
+                  active={formData.openTo.includes(role)}
+                  className={styles.openToCheckbox}
+                />
+                <p className={styles.openToName}>{role}</p>
+              </li>
+            ))}
           </ul>
         </div>
         {/* Skills */}

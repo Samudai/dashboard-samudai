@@ -69,7 +69,9 @@ const SidebarDao: React.FC<{ mini?: boolean }> = ({ mini }) => {
         navigate(`${newPath}`);
       }
     } else {
-      if (path[1] === 'dashboard' && DAOList.length > 0) {
+      if (!!path[1] && path[1] === 'jobs') {
+        navigate(`/jobs`);
+      } else if (path[1] === 'dashboard' && DAOList.length > 0) {
         navigate(`/${activeDAO.id}/dashboard/1`);
       } else {
         navigate('/dashboard/1');
