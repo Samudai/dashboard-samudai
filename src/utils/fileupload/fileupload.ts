@@ -1,5 +1,6 @@
 import { decrypt, encrypt } from './enc-dec';
 import {
+  BountyFile,
   DiscussionEnums,
   JobFile,
   Message,
@@ -129,8 +130,33 @@ export const uploadFile = async (
           }
         );
         if (fileUploadResult.status === 200) {
-          jobFile.job_file_id = fileUploadResult.data.data.task_file_id;
+          jobFile.job_file_id = fileUploadResult.data.data.job_file_id;
           return jobFile;
+        } else {
+          return null;
+        }
+      } else if (fileUploadType === FileUploadType.BOUNTY) {
+        const bountyFile: BountyFile = {
+          bounty_file_id: '',
+          bounty_id: id!,
+          name: file.name,
+          url: url,
+        };
+        const fileUploadResult = await axios.post(
+          `${process.env.REACT_APP_GATEWAY}api/bountyFile/create`,
+          {
+            bountyFile,
+          },
+          {
+            headers: {
+              authorization: 'Bearer ' + localStorage.getItem('jwt'),
+              daoid: store.getState().commonReducer.activeDao,
+            },
+          }
+        );
+        if (fileUploadResult.status === 200) {
+          bountyFile.bounty_file_id = fileUploadResult.data.data.bounty_file_id;
+          return bountyFile;
         } else {
           return null;
         }

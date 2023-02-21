@@ -1,4 +1,4 @@
-import { Opportunity } from '@samudai_xyz/gateway-consumer-types';
+import { Bounty, Opportunity } from '@samudai_xyz/gateway-consumer-types';
 import { OpportunityResponse } from 'utils/types/Jobs';
 
 
@@ -9,6 +9,10 @@ export interface getOpportunityByIdResponse {
 
 export interface createOpportunityRequest {
   opportunity: Opportunity;
+}
+
+export interface createBountyRequest {
+  bounty: Bounty;
 }
 
 export interface getOpportunityByDaoIdResponse {

@@ -1,7 +1,7 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { JobFile } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import store from 'store/store';
-import { createOpportunityRequest, getOpportunityByDaoIdResponse, getOpportunityByIdResponse, getSkillsForJob } from './model';
+import { createBountyRequest, createOpportunityRequest, getOpportunityByDaoIdResponse, getOpportunityByIdResponse, getSkillsForJob } from './model';
 
 
 require('dotenv').config();
@@ -53,6 +53,14 @@ export const jobsApi = createApi({
       }),
       invalidatesTags: ['Jobs'],
     }),
+    createBounty: builder.mutation<any, createBountyRequest>({
+      query: (body) => ({
+        url: `/api/bounty/create`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Bounty'],
+    }),
     updateOpportunity: builder.mutation<void, createOpportunityRequest>({
       query: (body) => ({
         url: `/api/jobs/update`,
@@ -72,5 +80,6 @@ export const {
   useLazyGetOpportunityByDAOIdQuery,
   useLazyGetPublicOpportunitiesQuery,
   useCreateOpportunityMutation,
+  useCreateBountyMutation,
   useUpdateOpportunityMutation,
 } = jobsApi;

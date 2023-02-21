@@ -1,11 +1,6 @@
 import { useEffect, useState } from 'react';
 import Select from 'react-select';
-import {
-  CreateJobData,
-  IJobTask,
-  IQuestion,
-  getDefaultCreateData,
-} from '../utils/getDefaultCreateData';
+import { CreateJobData, IJobTask, IQuestion, getDefaultCreateData } from '../utils/getDefaultCreateData';
 import { contactsSelectStyles, departmentSelectStyles } from '../utils/job-select.styles';
 import JobSubmitted from './job-submitted';
 import { JobsEnums } from '@samudai_xyz/gateway-consumer-types';
@@ -15,12 +10,8 @@ import { v4 as uuidv4 } from 'uuid';
 // import { members } from 'root/members';
 import { selectActiveDao } from 'store/features/common/slice';
 import { useLazySearchMemberByDaoQuery } from 'store/services/Search/Search';
-import { createOpportunityRequest } from 'store/services/jobs/model';
-import {
-  useCreateOpportunityMutation,
-  useGetSkillListForJobQuery,
-  useLazyGetSkillListForJobQuery,
-} from 'store/services/jobs/totalJobs';
+import { createBountyRequest, createOpportunityRequest } from 'store/services/jobs/model';
+import { useCreateBountyMutation, useCreateOpportunityMutation, useGetSkillListForJobQuery, useLazyGetSkillListForJobQuery } from 'store/services/jobs/totalJobs';
 import { useLazyGetDepartmentByDaoIdQuery } from 'store/services/projects/totalProjects';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
@@ -38,7 +29,9 @@ import Magnifier from 'ui/SVG/Magnifier';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import { Github2 } from 'ui/SVG/socials';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
+import { uploadFile } from 'utils/fileupload/fileupload';
 import { toast } from 'utils/toast';
+import { FileUploadType, StorageType } from 'utils/types/FileUpload';
 import { JobType as JT, JobRole, JobStatus } from 'utils/types/Jobs';
 import { ISkill } from 'utils/types/User';
 import { toggleArrayItem } from 'utils/use';
@@ -49,8 +42,7 @@ import JobSkills from '../JobSkills';
 import JobTags, { TagType } from '../JobTags';
 import JobTask from '../JobTask';
 import styles from '../styles/JobCreate.module.scss';
-import { uploadFile } from 'utils/fileupload/fileupload';
-import { FileUploadType, StorageType } from 'utils/types/FileUpload';
+
 
 interface JobCreateProps {
   onClose: () => void;
@@ -74,6 +66,7 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
   const submittedModal = usePopup();
   const daoid = useTypedSelector(selectActiveDao);
   const [createJob] = useCreateOpportunityMutation();
+  const [createBounty] = useCreateBountyMutation();
   const [searchDaoMember] = useLazySearchMemberByDaoQuery();
   const [members, setMembers] = useState<IMember[]>([] as IMember[]);
   const [departmentList, setDepartmentList] = useState<dep[]>([] as dep[]);
@@ -159,7 +152,7 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
         .unwrap()
         .then(async (res) => {
           console.log(res);
-          if(attachments.length > 0) {
+          if (attachments.length > 0) {
             attachments.forEach(async (file) => {
               await uploadFile(
                 file,
@@ -167,7 +160,55 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
                 StorageType.IPFS,
                 res.data.job_id
               );
-            })
+            });
+          }
+          setPressed(false);
+          submittedModal.open();
+        })
+        .catch((err) => {
+          console.log(err);
+          setPressed(false);
+          toast(
+            'Failure',
+            5000,
+            'Error',
+            'Something went wrong. Please try again later'
+          )();
+        });
+    } else if (currentTab === JT.BOUNTY) {
+      const payload: createBountyRequest = {
+        bounty: {
+          bounty_id: '',
+          dao_id: daoid,
+          title: data.title,
+          description: data.description,
+          created_by: getMemberId(),
+          visibility: JobsEnums.Visibility.PUBLIC,
+          status: JobStatus.OPEN,
+          winner_count: data.winners,
+          start_date: data.startDate.toISOString(),
+          end_date: data.endDate.toISOString(),
+          poc_member_id: poc.member_id ? poc.member_id : undefined,
+          department: data.department ? data.department.id : undefined,
+          skills: data.skills,
+          tags: tags.map((t) => t.name),
+          payout_amount: data.payoutAmount,
+          payout_currency: data.payoutCurrency,
+        },
+      };
+      await createBounty(payload)
+        .unwrap()
+        .then(async (res) => {
+          console.log(res);
+          if (attachments.length > 0) {
+            attachments.forEach(async (file) => {
+              await uploadFile(
+                file,
+                FileUploadType.BOUNTY,
+                StorageType.IPFS,
+                res.data.bounty_id
+              );
+            });
           }
           setPressed(false);
           submittedModal.open();
@@ -383,14 +424,16 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
           </div>
         </div>
         {/* Min People */}
-        <div className={styles.item}>
-          <h3 className={styles.title}>Minimum (Of people required)</h3>
-          <Input
-            value={formData.minPeople}
-            className={clsx(styles.input, styles.peopleInput)}
-            onChange={(e) => handleSetField('minPeople', +e.target.value || 0)}
-          />
-        </div>
+        {currentTab !== JT.BOUNTY && (
+          <div className={styles.item}>
+            <h3 className={styles.title}>Minimum (Of people required)</h3>
+            <Input
+              value={formData.minPeople}
+              className={clsx(styles.input, styles.peopleInput)}
+              onChange={(e) => handleSetField('minPeople', +e.target.value || 0)}
+            />
+          </div>
+        )}
         {currentTab === JT.BOUNTY && (
           <div className={styles.item}>
             <h3 className={styles.title}>Number of winners</h3>
@@ -560,7 +603,12 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
           <Button className={styles.footCancelBtn} color="black">
             <span>Cancel</span>
           </Button>
-          <Button className={styles.footSaveBtn} disabled={pressed} color="orange" type="submit">
+          <Button
+            className={styles.footSaveBtn}
+            disabled={pressed}
+            color="orange"
+            type="submit"
+          >
             <span>Save</span>
           </Button>
         </footer>
