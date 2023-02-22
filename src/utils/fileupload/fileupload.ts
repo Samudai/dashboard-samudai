@@ -141,6 +141,7 @@ export const uploadFile = async (
           bounty_id: id!,
           name: file.name,
           url: url,
+          metadata: {},
         };
         const fileUploadResult = await axios.post(
           `${process.env.REACT_APP_GATEWAY}api/bountyFile/create`,
@@ -162,7 +163,7 @@ export const uploadFile = async (
         }
       } else if (fileUploadType === FileUploadType.RESPONSE) {
         return url;
-      } 
+      }
     } else if (storageType === StorageType.SPACES) {
       const fileUploadResult = await axios.post(
         `${process.env.REACT_APP_GATEWAY}api/upload/spaces`,

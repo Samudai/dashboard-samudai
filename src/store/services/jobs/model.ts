@@ -1,4 +1,5 @@
-import { Bounty, Opportunity } from '@samudai_xyz/gateway-consumer-types';
+import { Applicant, Bounty, Opportunity } from '@samudai_xyz/gateway-consumer-types';
+import { ApplicantType } from '@samudai_xyz/gateway-consumer-types/dist/types/jobs/enums';
 import { OpportunityResponse } from 'utils/types/Jobs';
 
 
@@ -15,9 +16,21 @@ export interface createBountyRequest {
   bounty: Bounty;
 }
 
+export interface createApplicantRequest {
+  applicant: Applicant;
+  type: ApplicantType
+}
+
 export interface getOpportunityByDaoIdResponse {
   data: {
     opportunities: OpportunityResponse[];
+  };
+  message: string;
+}
+
+export interface getBountyByDaoIdResponse {
+  data: {
+    bounties: Bounty[];
   };
   message: string;
 }

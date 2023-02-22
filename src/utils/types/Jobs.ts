@@ -55,7 +55,7 @@ export interface OpportunityResponse {
   task_id?: string;
   github?: string;
   poc_member_id?: IMember;
-  questions?: Questions[];
+  questions?: string[];
   captain: boolean;
   department?: string;
   skills: string[];
