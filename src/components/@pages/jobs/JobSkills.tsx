@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Select from 'react-select';
 import clsx from 'clsx';
 import colors from 'root/constants/colors';
@@ -19,38 +19,41 @@ const JobSkills: React.FC<JobSkillsProps> = ({ data, onChange, className }) => {
   const [inputVal, setInputVal] = useState('');
   const [list, setList] = useState<ISkill[]>([]);
   const { data: skillList } = useGetSkillListForJobQuery();
-  
-  const getSkills = useDelayedSearch((value: string) => {
-    let search = value.trim().toLowerCase();
-    setList(
-      list?.filter((skill) => skill.name.toLowerCase().includes(search)) ||
-        ([] as ISkill[])
-    );
-  }, 250);
 
   useEffect(() => {
     const skillObj = skillList?.data.skills.map((skill, index) => {
-      return {
-        id: index,
-        name: skill,
-      };
+      return { id: index, name: skill };
     });
-    console.log(skillObj);
     setList(skillObj as ISkill[]);
   }, [skillList]);
 
-  const handleInputChange = (value: string) => {
-    setInputVal(value);
-    getSkills(value);
+  const filteredSkills = useMemo(() => {
+    if (inputVal === '') return list;
+    return list.filter((skill) => new RegExp(inputVal, 'i').test(skill.name));
+  }, [list, inputVal]);
+
+  const handleKeyDown = (ev: React.KeyboardEvent<HTMLDivElement>) => {
+    let value = inputVal.trim();
+    if (value.length >= 3 && ev.key === ',') {
+      ev.preventDefault();
+      onChange([...data, { name: value, id: Date.now() } as ISkill]);
+      setInputVal('');
+    }
   };
+
+  console.log(filteredSkills);
 
   return (
     <div className={clsx(styles.skills, className)}>
       <Select
         classNamePrefix="rs"
+        value={data.map((val) => ({ ...val, label: val.id }))}
+        onChange={(data) => onChange(data.map(({ label, ...item }) => item) as ISkill[])}
         inputValue={inputVal}
-        onInputChange={handleInputChange}
-        options={list}
+        onInputChange={setInputVal}
+        onKeyDown={handleKeyDown}
+        options={(filteredSkills || []).map((op) => ({ ...op, value: op.id, label: op.id }))}
+        isMulti
         styles={{
           ...selectStyles,
           control: (base, state) => ({
@@ -73,8 +76,7 @@ const JobSkills: React.FC<JobSkillsProps> = ({ data, onChange, className }) => {
             color: colors.green,
           }),
         }}
-        // formatOptionLabel={data => (>
-        // )}
+        formatOptionLabel={(data) => <div className={styles.skills_val}>{data.name}</div>}
       />
     </div>
   );
