@@ -24,12 +24,17 @@ const File: React.FC<FileProps> = ({
   onClick,
   download = true,
 }) => {
-  const [imageUrl, setImageUrl] = useState('');
+  const [imageUrl, setImageUrl] = useState('');  
 
   useEffect(() => {
     (async () => {
-      const imageurl = await previewFile(url, name);
-      setImageUrl(imageurl);
+      if(!url.startsWith('blob')){
+        const imageurl = await previewFile(url, name);
+        setImageUrl(imageurl);
+      }
+      else{
+        setImageUrl(url);
+      }
     })();
   }, []);
 
