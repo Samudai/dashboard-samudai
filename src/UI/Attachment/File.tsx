@@ -47,7 +47,7 @@ const File: React.FC<FileProps> = ({
       onClick={onClick}
       rel="noreferrer"
     >
-      <div className={styles.icon}>
+      <div className={styles.icon} data-class="icon">
         <img src={imageUrl} alt="file" />
       </div>
       <div className={styles.info} data-role="info">
