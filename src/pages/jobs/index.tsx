@@ -5,6 +5,7 @@ import clsx from 'clsx';
 import { mockup_jobs } from 'root/mockup/jobs';
 import { selectActiveDao } from 'store/features/common/slice';
 import {
+  useLazyGetOpenBountiesQuery,
   useLazyGetOpportunityByDAOIdQuery,
   useLazyGetPublicOpportunitiesQuery,
 } from 'store/services/jobs/totalJobs';
@@ -50,11 +51,15 @@ const Jobs: React.FC = () => {
   const [jobsList, setJobsList] = useState<OpportunityResponse[]>(
     [] as OpportunityResponse[]
   );
+  const [bountyList, setBountyList] = useState<OpportunityResponse[]>(
+    [] as OpportunityResponse[]
+  );
   const navigate = useNavigate();
 
   const member_id: string = getMemberId();
   const daoid: string = useTypedSelector(selectActiveDao);
   const [getPublicJobs] = useLazyGetPublicOpportunitiesQuery();
+  const [getOpenBounties] = useLazyGetOpenBountiesQuery();
   // Popups
   const filterPopup = usePopup();
   const createPopup = usePopup();
@@ -65,7 +70,12 @@ const Jobs: React.FC = () => {
   useEffect(() => {
     const fetchJobs = async () => {
       const res = await getPublicJobs(undefined, true).unwrap();
+      const res2 = await getOpenBounties(undefined, true).unwrap();
       setJobsList(res.data.opportunities);
+      const bounties = res2.data.bounty.map((b) => {
+        return { ...b, type: JobType.BOUNTY };
+      });
+      setBountyList(bounties);
       console.log(res);
     };
     fetchJobs();
@@ -89,8 +99,18 @@ const Jobs: React.FC = () => {
   };
 
   useEffect(() => {
-    const list = jobsList.filter((j) => j.type.includes(currentTab));
-    const bounty = getRangeBounty(list);
+    var list: OpportunityResponse[] = [];
+    var bounty = {
+      min: 1,
+      max: 100,
+    };
+    if (currentTab !== JobType.BOUNTY) {
+      list = jobsList.filter((j) => j.type.includes(currentTab));
+      bounty = getRangeBounty(list);
+    } else if (currentTab === JobType.BOUNTY) {
+      list = bountyList.filter((j) => j.type.includes(currentTab));
+      bounty = getRangeBounty(list);
+    }
 
     setList(list);
     setSearch('');

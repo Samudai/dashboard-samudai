@@ -30,7 +30,7 @@ export interface getOpportunityByDaoIdResponse {
 
 export interface getBountyByDaoIdResponse {
   data: {
-    bounties: Bounty[];
+    bounty: OpportunityResponse[];
   };
   message: string;
 }

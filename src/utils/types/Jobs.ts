@@ -4,6 +4,7 @@ import { OpportunityOpenTo } from '@samudai_xyz/gateway-consumer-types/dist/type
 import { Visibility } from '@samudai_xyz/gateway-consumer-types/dist/types/project/enums';
 import { IUser } from 'utils/types/User';
 import { IProject } from './Project';
+import { JobFile, BountyFile } from '@samudai_xyz/gateway-consumer-types';
 
 export interface IOpportunity {
   job_id: string;
@@ -64,6 +65,7 @@ export interface OpportunityResponse {
   updated_at?: string;
   payout_amount: number;
   payout_currency: string;
+  files?: JobFile[] | BountyFile[];
 
   experience: number;
   open_to: OpportunityOpenTo[];

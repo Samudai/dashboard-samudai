@@ -51,7 +51,7 @@ const JobInfo: React.FC<JobInfoProps> = ({ data, type, onApply }) => {
           <li className={styles.col}>
             <h3 className={styles.name}>Point of Contact</h3>
             <Members
-              users={ data.poc_member_id? [data.poc_member_id] : []}
+              users={data.poc_member_id ? [data.poc_member_id] : []}
               className={styles.contacts}
               hideMore
             />
@@ -132,12 +132,12 @@ const JobInfo: React.FC<JobInfoProps> = ({ data, type, onApply }) => {
         <h3 className={clsx(styles.name, styles.nameAttachments)}>
           <AttachmentIcon />
           <span>Attachment</span>
-          <strong>{mockup_projectFiles.length}</strong>
+          <strong>{data?.files?.length}</strong>
         </h3>
         <ul className={styles.attachmentsList}>
-          {mockup_projectFiles.slice(0, 4).map((file) => (
-            <li className={styles.attachmentsItem} key={file.project_file_id}>
-              {/* <File name={file.name} size={file.metadata.size} url={file.url} /> */}
+          {data?.files?.slice(0, 4).map((file, index) => (
+            <li className={styles.attachmentsItem} key={index}>
+              <File name={file.name} size={file?.metadata?.size} url={file.url} />
             </li>
           ))}
         </ul>
