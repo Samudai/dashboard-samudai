@@ -1,8 +1,11 @@
+import { useEffect, useState } from 'react';
 import React from 'react';
 import clsx from 'clsx';
+import { previewFile } from 'utils/fileupload/fileupload';
 import { FileHelper } from 'utils/helpers/FileHelper';
 import { openUrl } from 'utils/linkOpen';
 import styles from './styles/File.module.scss';
+
 
 interface FileProps {
   className?: string;
@@ -21,6 +24,15 @@ const File: React.FC<FileProps> = ({
   onClick,
   download = true,
 }) => {
+  const [imageUrl, setImageUrl] = useState('');
+
+  useEffect(() => {
+    (async () => {
+      const imageurl = await previewFile(url, name);
+      setImageUrl(imageurl);
+    })();
+  }, []);
+
   return (
     <a
       href={download && openUrl(url)}
@@ -31,7 +43,7 @@ const File: React.FC<FileProps> = ({
       rel="noreferrer"
     >
       <div className={styles.icon}>
-        <img src={FileHelper.getIcon(name)} alt="file" />
+        <img src={imageUrl} alt="file" />
       </div>
       <div className={styles.info} data-role="info">
         <h4 className={styles.name} data-role="name">
