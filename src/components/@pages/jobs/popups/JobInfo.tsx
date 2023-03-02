@@ -13,6 +13,8 @@ import LinkIcon from 'ui/SVG/LinkIcon';
 import MarkIcon from 'ui/SVG/MarkIcon';
 import JobsBoardIcon from 'ui/SVG/sidebar/JobsBoardIcon';
 import SmsIcon from 'ui/SVG/sidebar/SmsIcon';
+import SkillList from 'ui/SkillList/SkillList';
+import { SkillHelper } from 'utils/helpers/SkillHelper';
 import { IOpportunity, JobType, OpportunityResponse } from 'utils/types/Jobs';
 import styles from '../styles/JobInfo.module.scss';
 
@@ -167,10 +169,7 @@ const JobInfo: React.FC<JobInfoProps> = ({ data, type, onApply }) => {
       {/* Skills & Tags */}
       <div className={styles.item}>
         <h3 className={styles.name}>Skills</h3>
-        {/* <SkillList
-          skills={data.skills.map((s) => SkillHelper.create(s))}
-          className={styles.skills}
-        /> */}
+        <SkillList skills={data.skills} className={styles.skills} />
         <ul className={styles.tags}>
           {data.tags.map((tag) => (
             <li className={styles.tagsItem} key={tag}>

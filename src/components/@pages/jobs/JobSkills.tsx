@@ -52,7 +52,7 @@ const JobSkills: React.FC<JobSkillsProps> = ({ data, onChange, className }) => {
         inputValue={inputVal}
         onInputChange={setInputVal}
         onKeyDown={handleKeyDown}
-        options={(filteredSkills || []).map((op) => ({ ...op, value: op.id, label: op.id }))}
+        options={(filteredSkills || []).map((op) => ({ ...op, value: op.id, label: op.name }))}
         isMulti
         styles={{
           ...selectStyles,

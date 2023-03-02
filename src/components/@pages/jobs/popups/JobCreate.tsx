@@ -1,6 +1,11 @@
 import { useEffect, useState } from 'react';
 import Select from 'react-select';
-import { CreateJobData, IJobTask, IQuestion, getDefaultCreateData } from '../utils/getDefaultCreateData';
+import {
+  CreateJobData,
+  IJobTask,
+  IQuestion,
+  getDefaultCreateData,
+} from '../utils/getDefaultCreateData';
 import { contactsSelectStyles, departmentSelectStyles } from '../utils/job-select.styles';
 import JobSubmitted from './job-submitted';
 import { JobsEnums } from '@samudai_xyz/gateway-consumer-types';
@@ -11,7 +16,12 @@ import { v4 as uuidv4 } from 'uuid';
 import { selectActiveDao } from 'store/features/common/slice';
 import { useLazySearchMemberByDaoQuery } from 'store/services/Search/Search';
 import { createBountyRequest, createOpportunityRequest } from 'store/services/jobs/model';
-import { useCreateBountyMutation, useCreateOpportunityMutation, useGetSkillListForJobQuery, useLazyGetSkillListForJobQuery } from 'store/services/jobs/totalJobs';
+import {
+  useCreateBountyMutation,
+  useCreateOpportunityMutation,
+  useGetSkillListForJobQuery,
+  useLazyGetSkillListForJobQuery,
+} from 'store/services/jobs/totalJobs';
 import { useLazyGetDepartmentByDaoIdQuery } from 'store/services/projects/totalProjects';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
@@ -43,7 +53,6 @@ import JobTags, { TagType } from '../JobTags';
 import JobTask from '../JobTask';
 import styles from '../styles/JobCreate.module.scss';
 
-
 interface JobCreateProps {
   onClose: () => void;
 }
@@ -74,7 +83,7 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
 
   const handleSetField = function <T extends keyof typeof formData>(
     key: T,
-    value: typeof formData[T]
+    value: (typeof formData)[T]
   ) {
     setFormData({ ...formData, [key]: value });
   };
@@ -138,7 +147,7 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
           github: data.github,
           questions: data.questions.map((q) => q.question),
           captain: data.captain,
-          skills: data.skills,
+          skills: skills.map((s) => s.name),
           tags: tags.map((t) => t.name),
           experience: 0,
           open_to: data.openTo,
@@ -190,7 +199,7 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
           end_date: data.endDate.toISOString(),
           poc_member_id: poc.member_id ? poc.member_id : undefined,
           department: data.department ? data.department.id : undefined,
-          skills: data.skills,
+          skills: skills.map((s) => s.name),
           tags: tags.map((t) => t.name),
           payout_amount: data.payoutAmount,
           payout_currency: data.payoutCurrency,
