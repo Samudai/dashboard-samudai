@@ -1,6 +1,3 @@
-
-
-
 .popup {
   margin: auto;
   max-width: 500px;
@@ -25,4 +22,13 @@
   flex-grow: 1;
   display: flex;
   flex-direction: column;
+}
+
+@media (max-width: $tablet_small) {
+  .popup {
+    max-width: 100%;
+    min-height: 100vh;
+    border: none;
+    border-radius: 0;
+  }
 }

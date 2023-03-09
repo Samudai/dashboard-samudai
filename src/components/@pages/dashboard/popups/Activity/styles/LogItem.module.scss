@@ -29,3 +29,9 @@
   padding-left: 43px;
   flex-grow: 1;
 }
+
+@media (max-width: $tablet_big){
+  .content {
+    padding-left: 20px;
+  }
+}

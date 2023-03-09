@@ -133,6 +133,8 @@ const Projects: React.FC<ProjectsProps> = ({ projects, fetch1 }) => {
     );
   }, [projects]);
 
+  const isMobile = window.innerWidth < 768;
+
   return (
     <div className={styles.root}>
       <header className={styles.head}>
@@ -191,13 +193,13 @@ const Projects: React.FC<ProjectsProps> = ({ projects, fetch1 }) => {
           {projects
             .filter((val) => val.access !== 'hidden')
             .slice(
-              page * MAX_ELEMENTS_PER_PAGE,
-              page * MAX_ELEMENTS_PER_PAGE + MAX_ELEMENTS_PER_PAGE
+              isMobile ? 0 : page * MAX_ELEMENTS_PER_PAGE,
+              isMobile ? 50 : page * MAX_ELEMENTS_PER_PAGE + MAX_ELEMENTS_PER_PAGE
             )
             .map((project, id) => (
               <ProjectCard
                 className={styles.card}
-                variant={variant}
+                variant={isMobile ? 'block' : variant}
                 project={project}
                 key={id}
                 pinned={project?.pinned}
@@ -207,7 +209,7 @@ const Projects: React.FC<ProjectsProps> = ({ projects, fetch1 }) => {
             ))}
         </ul>
       </div>
-      {totalPages > 1 && (
+      {totalPages > 1 && !isMobile && (
         <Pagination page={page} totalPages={totalPages} onChange={handleChangePage} />
       )}
 

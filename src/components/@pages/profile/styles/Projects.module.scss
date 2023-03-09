@@ -1,6 +1,3 @@
-
-
-
 .projects {
   margin-top: 58px;
 }
@@ -91,4 +88,43 @@
 }
 .taskCalendar {
   margin-top: -55px;
+}
+.personal {
+  margin-top: 0 !important;
+  width: 150px;
+  margin-right: 10px;
+}
+.rightPart {
+  display: flex;
+  align-items: center;
+}
+@media (max-width: $tablet_big) {
+  .projectsInfoRight {
+    max-width: 35%;
+  }
+}
+@media (max-width: $tablet) {
+  .view {
+    margin-top: 0;
+    padding-top: 26px;
+  }
+  .projectsInfo {
+    flex-direction: column;
+  }
+  .projectsInfoRight {
+    margin-top: 48px;
+    max-width: 100%;
+  }
+}
+@media (max-width: $tablet_small){
+  .header {
+    flex-wrap: wrap;
+  }
+  .rightPart {
+    margin-top: 10px;
+    flex: 0 0 100%;
+  }
+  .calendars {
+    margin-top: 34px;
+  }
 }

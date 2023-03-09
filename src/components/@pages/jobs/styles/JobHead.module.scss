@@ -13,3 +13,9 @@
 .headPostBtn {
   margin-left: 22px;
 }
+
+@media (max-width: $tablet){
+  .headControls {
+    display: none;
+  }
+}

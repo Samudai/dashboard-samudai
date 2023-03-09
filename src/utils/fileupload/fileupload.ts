@@ -1,6 +1,8 @@
-import { decrypt, encrypt } from './enc-dec';
+import { decrypt, decryptForView, encrypt } from './enc-dec';
 import {
+  BountyFile,
   DiscussionEnums,
+  JobFile,
   Message,
   ProjectFile,
   TaskFile,
@@ -108,6 +110,57 @@ export const uploadFile = async (
         } else {
           return null;
         }
+      } else if (fileUploadType === FileUploadType.JOB) {
+        const jobFile: JobFile = {
+          job_file_id: '',
+          job_id: id!,
+          name: file.name,
+          url: url,
+        };
+        const fileUploadResult = await axios.post(
+          `${process.env.REACT_APP_GATEWAY}api/jobsFile/create`,
+          {
+            jobFile,
+          },
+          {
+            headers: {
+              authorization: 'Bearer ' + localStorage.getItem('jwt'),
+              daoid: store.getState().commonReducer.activeDao,
+            },
+          }
+        );
+        if (fileUploadResult.status === 200) {
+          jobFile.job_file_id = fileUploadResult.data.data.job_file_id;
+          return jobFile;
+        } else {
+          return null;
+        }
+      } else if (fileUploadType === FileUploadType.BOUNTY) {
+        const bountyFile: BountyFile = {
+          bounty_file_id: '',
+          bounty_id: id!,
+          name: file.name,
+          url: url,
+          metadata: {},
+        };
+        const fileUploadResult = await axios.post(
+          `${process.env.REACT_APP_GATEWAY}api/bountyFile/create`,
+          {
+            bountyFile,
+          },
+          {
+            headers: {
+              authorization: 'Bearer ' + localStorage.getItem('jwt'),
+              daoid: store.getState().commonReducer.activeDao,
+            },
+          }
+        );
+        if (fileUploadResult.status === 200) {
+          bountyFile.bounty_file_id = fileUploadResult.data.data.bounty_file_id;
+          return bountyFile;
+        } else {
+          return null;
+        }
       } else if (fileUploadType === FileUploadType.RESPONSE) {
         return url;
       }
@@ -184,4 +237,27 @@ export const downloadFile = async (
     toast('Failure', 5000, 'Failed to download file', 'error')();
     console.log(err);
   }
+};
+
+export const previewFile = async (url: string, name: string): Promise<any> => {
+  return new Promise((resolve, reject) => {
+    fetch(`https://${url}.ipfs.w3s.link/${encodeURIComponent(name)}`)
+      .then((data) => data.blob())
+      .then(async (blob) => {
+        const file = new File([blob], name, {
+          type: blob.type,
+        });
+
+        const url = await decryptForView(file);
+        if (url) {
+          resolve(url);
+        } else {
+          reject('Failed to Preview file , error');
+        }
+      })
+      .catch((err) => {
+        toast('Failure', 5000, 'Failed to Preview file', 'error')();
+        console.log(err);
+      });
+  });
 };

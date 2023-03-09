@@ -70,6 +70,18 @@
     }
   }
 }
+.noConnections {
+  font: $font16;
+  text-align: center;
+  color: $clr-white;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 50vh;
+}
 .controls {
   opacity: 0;
   transition: opacity $app-transition;
@@ -93,5 +105,33 @@
   transition: opacity $app-transition;
   &:hover {
     display: inline-block;
+  }
+}
+
+@media (max-width: $laptop_small) {
+  .header {
+    display: none;
+  }
+  .container {
+    padding-inline: 20px;
+  }
+  .cards {
+    margin-inline: -10px;
+    [data-class='card'] {
+      flex-basis: 50%;
+    }
+  }
+}
+@media (max-width: $tablet_small) {
+  .cards {
+    [data-class='card'] {
+      flex-basis: 100%;
+    }
+  }
+  .navButton {
+    flex-basis: 50%;
+  }
+  .hideButton {
+    display: none;
   }
 }

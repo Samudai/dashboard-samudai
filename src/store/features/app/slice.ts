@@ -10,5 +10,6 @@ export const appSlice = createSlice({
 });
 
 export const selectApp = (state: RootState) => state.app;
-export const { changeTheme, toggleSidebar, toggleExtendedSidebar } = appSlice.actions;
+export const selectMenu = (state: RootState) => state.app.menuActive;
+export const { changeTheme, toggleSidebar, toggleExtendedSidebar, toggleMenu } = appSlice.actions;
 export default appSlice.reducer;

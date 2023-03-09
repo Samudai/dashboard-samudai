@@ -17,21 +17,13 @@ const UserInfo: React.FC<IProps> = memo(({ userData }) => {
       </div>
       <h3
         className={styles.name}
-        style={{
-          textAlign: 'center',
-          lineHeight: '1',
-          font: '600 26px/1.125 "Lato", sans-serif',
-        }}
       >
         {user?.name || user?.username}
       </h3>
       <p className={styles.location}>
         {/* <img src="/mockup/img/us.png" alt="us" /> */}
         <h4
-          style={{
-            color: 'rgba(160, 160, 160, 0.88)',
-            font: '600 18px/1.125 "Lato", sans-serif',
-          }}
+          className={styles.username}
         >
           @{user.username || ''}
         </h4>

@@ -73,3 +73,21 @@
 .selectCheckbox {
   margin-left: auto;
 }
+
+// Candidats
+.candidats {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+
+  &_item {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 50%;
+  }
+
+  &_item + &_item {
+    margin-left: -10px;
+  }
+}

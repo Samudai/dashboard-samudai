@@ -66,3 +66,14 @@
   padding-top: 25px;
   margin-top: auto;
 }
+@media (max-width: $laptop){
+  .modal-complete {
+    min-height: auto;
+  }
+  .modal-complete__controls {
+    margin-top: 40px;
+  }
+  .cmplbtn {
+    width: 100%;
+  }
+}

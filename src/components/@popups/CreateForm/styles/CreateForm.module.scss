@@ -45,3 +45,12 @@
     transform: scaleX(-1);
   }
 }
+
+@media (max-width: $mobile_big){
+  .root {
+    padding-inline: 20px;
+  }
+  .controlsBtn {
+    width:  calc(50% - 14px);
+  }
+}

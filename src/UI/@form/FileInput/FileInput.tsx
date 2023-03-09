@@ -10,6 +10,9 @@ interface FileInputProps {
   multiple?: boolean;
   accept?: HTMLInputElement['accept'];
   onChange?: (file: File) => void;
+  onDragOver?: (event: React.DragEvent<HTMLDivElement>) => void;
+  onDragLeave?: (event: React.DragEvent<HTMLDivElement>) => void;
+  onDrop?: (event: React.DragEvent<HTMLDivElement>) => void;
 }
 
 const FileInput: React.FC<FileInputProps> = ({
@@ -19,6 +22,9 @@ const FileInput: React.FC<FileInputProps> = ({
   children,
   accept,
   onChange,
+  onDragLeave,
+  onDragOver,
+  onDrop,
 }) => {
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -37,7 +43,13 @@ const FileInput: React.FC<FileInputProps> = ({
   };
 
   return (
-    <div className={clsx(styles.root, className)} onClick={handleClick}>
+    <div
+      className={clsx(styles.root, className)}
+      onClick={handleClick}
+      onDrop={onDrop}
+      onDragOver={onDragOver}
+      onDragLeave={onDragLeave}
+    >
       <input
         ref={inputRef}
         name={name || 'file'}

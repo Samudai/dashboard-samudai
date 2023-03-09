@@ -24,8 +24,8 @@ const Head: React.FC<HeadProps> = ({ month, activeTab, onChangeMonth, onChangeTa
 
   return (
     <div className={styles.root}>
-      <div className={styles.left}></div>
-      <div className={styles.center}>
+      <div className={styles.left} data-class="left" />
+      <div className={styles.center} data-class="center">
         <Navigation
           onClickPrev={handlePrev}
           onClickNext={handleNext}
@@ -46,7 +46,7 @@ const Head: React.FC<HeadProps> = ({ month, activeTab, onChangeMonth, onChangeTa
           }
         />
       </div>
-      <div className={styles.right}>
+      <div className={styles.right} data-class="nav">
         <ul className={styles.tabList}>
           {Object.values(Tabs).map((tab) => (
             <li

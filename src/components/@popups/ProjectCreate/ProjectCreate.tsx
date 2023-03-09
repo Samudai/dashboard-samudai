@@ -298,6 +298,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
     <Popup className={styles.root}>
       <PopupTitle
         icon="/img/icons/line-star.png"
+        className={styles.mainTitle}
         title={
           <>
             Create <strong>New</strong> Project on Samudai
@@ -374,18 +375,9 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
           />
         </li>
       </ul>
-      <div
-        style={{
-          width: '100%',
-          marginTop: '10px',
-          display: 'flex',
-          justifyContent: 'flex-end',
-        }}
-      >
-        <Button color="green" onClick={tokenPopup.open}>
-          Add Token
-        </Button>
-      </div>
+      <Button color="green" onClick={tokenPopup.open} className={styles.addToken}>
+        Add Token
+      </Button>
 
       <PopupSubtitle className={styles.subtitle} text="Description" />
       <TextArea

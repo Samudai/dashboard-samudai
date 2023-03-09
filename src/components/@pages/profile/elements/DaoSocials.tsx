@@ -84,7 +84,7 @@ const SocialPortfolio: React.FC<IProps> = () => {
     };
   };
 
-  console.log('formData', formData.links);
+  // console.log('formData', formData.links);
 
   return (
     <Block className="social-portfolio">

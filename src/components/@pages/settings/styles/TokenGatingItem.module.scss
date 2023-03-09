@@ -31,3 +31,25 @@
   padding-left: 66px;
   flex-grow: 1;
 }
+
+@media (max-width: $tablet){
+  .root {
+    flex-direction: column;
+
+    + .root {
+      margin-top: 24px;
+    }
+  }
+  .content {
+    flex: 0 0 auto;
+    padding-left: 0;
+    margin-top: 16px;
+    width: 100%;
+  }
+  .step::before {
+    display: none;
+  }
+  .stepIndex {
+    margin-left: 0;
+  }
+}

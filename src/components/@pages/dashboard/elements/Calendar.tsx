@@ -60,6 +60,7 @@ const Calendar: React.FC = () => {
     <Block media={media} className="block-calendar">
       <Block.Header className="block-calendar__header">
         <Block.Title className="block-calendar__header-title">Calendar</Block.Title>
+        <Block.Link className="block-calendar__header-link" onClick={() => dispatch(setEventPopUp({ eventPopUp: true }))} />
       </Block.Header>
       <MeetingCalendar
         data={data}

@@ -6,6 +6,9 @@
 
   + .admin-draggable {
     margin-top: 35px;
+    @media (max-width: $laptop){
+      margin-top: 25px;
+    }
   }
 
   & > .block.over {

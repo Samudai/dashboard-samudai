@@ -59,16 +59,18 @@ const Blogs: React.FC = (props = {}) => {
       </Block.Header>
       {data.length > 0 && (
         <Block.Scrollable>
-          <Skeleton
-            className="blogs__list"
-            component="ul"
-            loading={loading}
-            skeleton={<BlogsSkeleton />}
-          >
-            {data?.slice(0, 3).map((item) => (
-              <BlogsItem key={item.id} item={item} />
-            ))}
-          </Skeleton>
+          <div className="blogs__wrapper">
+            <Skeleton
+              className="blogs__list"
+              component="ul"
+              loading={loading}
+              skeleton={<BlogsSkeleton />}
+            >
+              {data?.slice(0, 3).map((item) => (
+                <BlogsItem key={item.id} item={item} />
+              ))}
+            </Skeleton>
+          </div>
         </Block.Scrollable>
       )}
       {data.length === 0 && access && (

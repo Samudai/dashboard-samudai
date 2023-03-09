@@ -1,6 +1,6 @@
-import { Opportunity } from 'utils/types/Jobs';
+import { OpportunityResponse } from 'utils/types/Jobs';
 
-export function getRangeBounty(arr: Opportunity[]) {
+export function getRangeBounty(arr: OpportunityResponse[]) {
   let min = arr[0]?.payout_amount || 1;
   let max = min + 1;
 

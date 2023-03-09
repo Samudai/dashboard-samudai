@@ -6,10 +6,18 @@ import Button from 'ui/@buttons/Button/Button';
 import Members from 'ui/Members/Members';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import styles from '../../styles/Widgets.module.scss';
+import { useState } from 'react';
+
+type Member = {
+  member_id: string;
+  username: string;
+  name?: string;
+  profile_picture?: string | null;
+}
 
 interface ClanMembersProps {
-  admin: IClanInfoUser;
-  members: IClanInfoUser[];
+  admin: Member;
+  members: Member[];
 }
 
 const ClanMembers: React.FC<ClanMembersProps> = ({ admin, members }) => {
@@ -22,24 +30,24 @@ const ClanMembers: React.FC<ClanMembersProps> = ({ admin, members }) => {
       </header>
       <div className={styles.membersAdmin}>
         <div className={styles.membersAdminImg}>
-          <img src={admin.avatar} alt="logo" className="img-cover" />
+          <img src={admin.profile_picture || ''} alt="logo" className="img-cover" />
         </div>
         <div className={styles.membersAdminText}>Clan Admin</div>
       </div>
       <div className={styles.membersRow}>
-        {/* <Members
+        <Members
           className={styles.membersList}
-          users={members.map((m) => m.avatar)}
+          users={members}
           max={7}
           hideMore
-        /> */}
+        />
         <Button className={styles.membersAdd} onClick={addMember.open}>
           <PlusIcon />
           <span>Add</span>
         </Button>
       </div>
       <PopupBox active={addMember.active} onClose={addMember.close}>
-        <AddMembers />
+        <AddMembers/>
       </PopupBox>
     </div>
   );

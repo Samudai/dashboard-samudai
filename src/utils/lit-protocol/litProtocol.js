@@ -107,7 +107,9 @@ export const verifyLitAccess = async (daoId) => {
 
     console.log({ accessControlConditions, resourceId, chain });
 
-    const authSig = await LitJsSdk.checkAndSignAuthMessage({ chain: accessControlConditionsData.chain });
+    const authSig = await LitJsSdk.checkAndSignAuthMessage({
+      chain: accessControlConditionsData.chain,
+    });
     const jwt = await litNodeClient.getSignedToken({
       accessControlConditions: accessControlConditions,
       chain: chain,

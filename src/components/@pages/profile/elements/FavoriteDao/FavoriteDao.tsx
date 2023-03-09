@@ -12,6 +12,7 @@ const FavoriteDao: React.FC = () => {
   const [data, setData] = useState<any[]>([]);
   const [getFavoriteDaos] = useLazyGetFavDaosQuery();
   const { memberid } = useParams();
+
   useEffect(() => {
     const fun = async () => {
       try {

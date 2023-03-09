@@ -7,6 +7,12 @@ $border: 1px solid $clr-black;
 }
 .schedule {
 }
+.head {
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
 .row {
   display: flex;
 
@@ -134,5 +140,76 @@ $border: 1px solid $clr-black;
         background-color: nth($colors, $i);
       }
     }
+  }
+}
+
+@media (max-width: 900px) {
+  .cell {
+    height: 85px;
+  }
+  .events {
+    display: none;
+  }
+}
+
+@media (max-width: $mobile_big) {
+  .root {
+    background: $clr-black-main;
+    border-radius: 25px;
+    padding: 20px;
+  }
+  .week {
+    &.weekToday {
+      span {
+        padding: 0;
+        background: transparent;
+        color: $clr-orange;
+      }
+    }
+  }
+  .row {
+    &.rowTitle {
+      margin-bottom: 10px;
+    }
+
+    & {
+      border: none !important;
+    }
+  }
+  .cell {
+    height: auto;
+    padding-bottom: calc(100% / 7 - 14px);
+    position: relative;
+    border-radius: 14px;
+    background: $clr-black;
+    margin: 7px;
+
+    &,
+    &:last-child {
+      border: none;
+    }
+  }
+  .day {
+    padding: 0;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+    .head {
+      display: flex;
+    }
+}
+
+@media (max-width: $mobile) {
+  .cell {
+    border-radius: 8px;
+  }
+}
+
+@media (max-width: $mobile_small) {
+  .cell {
+    padding-bottom: calc(100% / 7 - 8px);
+    margin: 4px;
   }
 }

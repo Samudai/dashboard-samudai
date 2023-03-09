@@ -40,3 +40,9 @@
     margin-top: 40px;
   }
 }
+
+@media (max-width: $mobile){
+  .root[data-role="popup"] {
+    padding-inline: 20px;
+  }
+}

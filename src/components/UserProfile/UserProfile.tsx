@@ -4,21 +4,19 @@ import { useParams } from 'react-router-dom';
 import { changeProfilePicture } from 'store/features/common/slice';
 import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
 import { getMemberByIdResponse } from 'store/services/userProfile/model';
-import {
-  useGetMemberByIdMutation,
-  useLazyGetConnectionsByReceiverIdQuery,
-  useLazyGetConnectionsBySenderIdQuery,
-} from 'store/services/userProfile/userProfile';
+import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch } from 'hooks/useStore';
+import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import { getMemberId } from 'utils/utils';
 import UserControls from './UserControls';
 import UserInfo from './UserInfo';
-import UserSettings from './UserSettings';
 import UserStat from './UserStat';
 import styles from './styles/UserProfile.module.scss';
+import clsx from 'clsx';
 
 const UserProfile: React.FC = () => {
   const [fetchUserProfile] = useGetMemberByIdMutation();
+  const [showStat, setShowState] = useState(false);
   const dispatch = useTypedDispatch();
   const { memberid } = useParams();
   const memberId = getMemberId();
@@ -85,7 +83,7 @@ const UserProfile: React.FC = () => {
   }, []);
 
   return (
-    <div className={styles.root} data-role="user-profile">
+    <div className={clsx(styles.root, showStat && styles.rootStat)} data-role="user-profile">
       <div className={styles.wrapper}>
         <div className={styles.info}>
           <UserInfo userData={userData} />
@@ -107,6 +105,9 @@ const UserProfile: React.FC = () => {
         {/* <div className={styles.settings}>
           <UserSettings />
         </div> */}
+        <button className={styles.toggleStatBtn} onClick={setShowState.bind(null, true)}>
+          <ArrowLeftIcon />
+        </button>
       </div>
     </div>
   );

@@ -36,7 +36,7 @@ const BlogsPopupItem: React.FC<BlogsPopupItemProps> = ({
     }
   };
   return (
-    <Popup className={styles.root}>
+    <div className={styles.root}>
       <li className={styles.blogItem} key={item.id}>
         <div className={styles.blogWrapper}>
           <div className={styles.blogImage}>
@@ -64,7 +64,7 @@ const BlogsPopupItem: React.FC<BlogsPopupItemProps> = ({
           </div>
         </div>
       </li>
-    </Popup>
+    </div>
   );
 };
 

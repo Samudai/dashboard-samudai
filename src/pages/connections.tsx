@@ -118,14 +118,7 @@ const Connections: React.FC = () => {
             {activeTab === TabType.Connected &&
               (connections?.length === 0 || !connections) && (
                 <div
-                  style={{
-                    color: 'white',
-                    display: 'flex',
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                    height: '50vh',
-                    width: '100%',
-                  }}
+                  className={styles.noConnections}
                 >
                   <h1>No Connections</h1>
                 </div>

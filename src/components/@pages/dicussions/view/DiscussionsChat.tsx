@@ -142,6 +142,7 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
         <DiscussionsList className={styles.list}>
           {items.map((item) => (
             <DiscussionsItem
+              className={styles.list_item}
               data={item}
               key={item.discussion_id}
               active={item.discussion_id === id}

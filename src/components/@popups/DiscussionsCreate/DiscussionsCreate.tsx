@@ -230,7 +230,7 @@ const DiscussionsCreate: React.FC<DiscussionsCreateProps> = ({
   };
 
   return (
-    <Popup className={styles.root}>
+    <Popup className={styles.root} onClose={onClose}>
       <PopupTitle
         icon="/img/icons/write.png"
         title={

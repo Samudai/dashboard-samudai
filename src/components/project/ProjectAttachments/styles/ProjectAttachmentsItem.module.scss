@@ -1,14 +1,21 @@
 .attch {
+  + .attch {
+    margin-top: 16px;
+  }
+}
+.attch_wrapper {
   padding: 10px 30px;
   background: $clr-black-main;
   border-radius: 15px;
 
   display: flex;
   align-items: center;
-
-  + .attch {
-    margin-top: 16px;
-  }
+}
+.attch_topdate {
+  display: none;
+  font: $fontMedium;
+  color: $clr-gray-dark;
+  margin-bottom: 8px;
 }
 .checkboxCol {
 }
@@ -63,5 +70,20 @@
   margin-left: 24px;
   [data-fill] {
     fill: $clr-gray-dark;
+  }
+}
+
+@media (max-width: $tablet){
+  .dateCol {
+    display: none;
+  }
+  .attch_topdate {
+    display: block;
+  }
+  .attch_wrapper {
+    padding: 10px 20px
+  }
+  .fileCol {
+    padding-left: 0;
   }
 }

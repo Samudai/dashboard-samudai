@@ -15,15 +15,16 @@ import JobsBoardIcon from 'ui/SVG/sidebar/JobsBoardIcon';
 import SmsIcon from 'ui/SVG/sidebar/SmsIcon';
 import SkillList from 'ui/SkillList/SkillList';
 import { SkillHelper } from 'utils/helpers/SkillHelper';
-import { JobType, Opportunity } from 'utils/types/Jobs';
+import { IOpportunity, JobType, OpportunityResponse } from 'utils/types/Jobs';
 import styles from '../styles/JobInfo.module.scss';
 
 interface JobInfoProps {
   type: JobType;
-  data: Opportunity;
+  data: OpportunityResponse;
+  onApply: (job: OpportunityResponse) => void;
 }
 
-const JobInfo: React.FC<JobInfoProps> = ({ data, type }) => {
+const JobInfo: React.FC<JobInfoProps> = ({ data, type, onApply }) => {
   return (
     <Popup className={styles.root}>
       {/* Head */}
@@ -52,13 +53,15 @@ const JobInfo: React.FC<JobInfoProps> = ({ data, type }) => {
           <li className={styles.col}>
             <h3 className={styles.name}>Point of Contact</h3>
             <Members
-              // users={data.contacts.map((u) => u.avatar)}
+              users={data.poc_member_id ? [data.poc_member_id] : []}
               className={styles.contacts}
               hideMore
             />
           </li>
           <li className={styles.col}>
-            <h3 className={styles.name}>Department</h3>
+            <h3 className={styles.name} data-dark>
+              Department
+            </h3>
             <p className={clsx(styles.name, styles.department)}>{data.department}</p>
           </li>
         </ul>
@@ -74,13 +77,16 @@ const JobInfo: React.FC<JobInfoProps> = ({ data, type }) => {
             </p>
           </li>
           <li className={styles.col}>
-            <h3 className={styles.name}>Minimum of people</h3>
+            <h3 className={styles.name} data-dark>
+              Minimum of people
+            </h3>
             <p className={styles.minPeople}>{data.req_people_count}</p>
           </li>
           {type === JobType.BOUNTY && (
             <li className={styles.col}>
               <h3 className={styles.name}>Number of winners</h3>
-              <p className={styles.winners}>{data.winners_amount}</p>
+              {/* <p className={styles.winners}>{data.winners_amount || ''}</p> */}
+              <p className={styles.winners}>{''}</p>
             </li>
           )}
         </ul>
@@ -128,12 +134,12 @@ const JobInfo: React.FC<JobInfoProps> = ({ data, type }) => {
         <h3 className={clsx(styles.name, styles.nameAttachments)}>
           <AttachmentIcon />
           <span>Attachment</span>
-          <strong>{mockup_projectFiles.length}</strong>
+          <strong>{data?.files?.length}</strong>
         </h3>
         <ul className={styles.attachmentsList}>
-          {mockup_projectFiles.slice(0, 4).map((file) => (
-            <li className={styles.attachmentsItem} key={file.project_file_id}>
-              {/* <File name={file.name} size={file.metadata.size} url={file.url} /> */}
+          {data?.files?.slice(0, 4).map((file, index) => (
+            <li className={styles.attachmentsItem} key={index}>
+              <File name={file.name} size={file?.metadata?.size} url={file.url} />
             </li>
           ))}
         </ul>
@@ -142,7 +148,7 @@ const JobInfo: React.FC<JobInfoProps> = ({ data, type }) => {
       <div className={styles.item}>
         <h3 className={styles.name}>Open to:</h3>
         <ul className={styles.openToList}>
-          {data.open_to.map((role) => (
+          {data?.open_to?.map((role) => (
             <li className={styles.openToItem} key={role}>
               <MarkIcon />
               <span>{role}</span>
@@ -163,10 +169,7 @@ const JobInfo: React.FC<JobInfoProps> = ({ data, type }) => {
       {/* Skills & Tags */}
       <div className={styles.item}>
         <h3 className={styles.name}>Skills</h3>
-        {/* <SkillList
-          skills={data.skills.map((s) => SkillHelper.create(s))}
-          className={styles.skills}
-        /> */}
+        <SkillList skills={data.skills} className={styles.skills} />
         <ul className={styles.tags}>
           {data.tags.map((tag) => (
             <li className={styles.tagsItem} key={tag}>
@@ -177,7 +180,11 @@ const JobInfo: React.FC<JobInfoProps> = ({ data, type }) => {
       </div>
       {/* Footer */}
       <footer className={styles.foot}>
-        <Button color="green" className={styles.footApplyBtn}>
+        <Button
+          color="green"
+          className={styles.footApplyBtn}
+          onClick={() => onApply(data)}
+        >
           <JobsBoardIcon />
           <span>Apply</span>
         </Button>

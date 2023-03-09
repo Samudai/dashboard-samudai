@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 import dayjs, { Dayjs } from 'dayjs';
 import { DiscordEvent } from 'store/services/Dashboard/model';
+import NavButton from 'ui/@buttons/NavButton/NavButton';
 import { getCells, getWeekNames } from 'utils/calendar';
 import { groupByDay } from 'utils/sortByDate';
 import { IEvent } from 'utils/types/Event';
@@ -9,6 +10,10 @@ import styles from '../styles/EventSchedule.module.scss';
 interface EventScheduleProps {
   events: any[];
   month: Dayjs;
+  isCurrentMonth: boolean;
+  isTwoMonth: boolean;
+  onPrevMonth: () => void;
+  onNextMonth: () => void;
 }
 
 function getActiveDays<T extends { date: string }>(month: Dayjs, items: T[]) {
@@ -22,7 +27,14 @@ function getActiveDays<T extends { date: string }>(month: Dayjs, items: T[]) {
   return Array.from(days);
 }
 
-const EventSchedule: React.FC<EventScheduleProps> = ({ events, month }) => {
+const EventSchedule: React.FC<EventScheduleProps> = ({
+  events,
+  month,
+  isCurrentMonth,
+  isTwoMonth,
+  onNextMonth,
+  onPrevMonth,
+}) => {
   const groupEvents = groupByDay(events, 'scheduled_start_timestamp', 'DESC');
   const activeDays = getActiveDays(month, groupEvents);
   const currentWeekDay = dayjs().weekday();
@@ -32,6 +44,13 @@ const EventSchedule: React.FC<EventScheduleProps> = ({ events, month }) => {
 
   return (
     <div className={styles.root}>
+      <div className={styles.head}>
+        <NavButton onClick={onPrevMonth} disabled={isCurrentMonth} />
+        <p className="events-popup__header-date">
+          <span>{month.format('MMM')}</span> {month.format('YYYY')}
+        </p>
+        <NavButton onClick={onNextMonth} variant="next" disabled={isTwoMonth} />
+      </div>
       <ul className={styles.schedule}>
         <li className={clsx(styles.row, styles.rowTitle)}>
           {getWeekNames().map((week) => (

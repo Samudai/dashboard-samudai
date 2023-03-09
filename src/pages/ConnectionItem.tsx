@@ -91,9 +91,11 @@ const ConnectionItem: React.FC<DiscoverySelectProps> = ({
   };
   return (
     <div
-      className={clsx(styles.root, styles[''])}
+      className={styles.root}
       onClick={() => navigate(`/${data.member_id}/profile`)}
       style={{ cursor: 'pointer' }}
+      data-class="card"
+      data-role="item"
     >
       <div className={styles.wrapper}>
         <div className={styles.body}>
@@ -183,6 +185,26 @@ const ConnectionItem: React.FC<DiscoverySelectProps> = ({
               </li>
             }
           </ul>
+          <div className={styles.controls}>
+            <Button
+              className={styles.controlsButton}
+              onClick={(e) => {
+                e.stopPropagation();
+                handleRequest(true);
+              }}
+            >
+              <span>Accept</span>
+            </Button>
+            <Button
+              className={styles.controlsButton}
+              onClick={(e) => {
+                e.stopPropagation();
+                handleRequest(false);
+              }}
+            >
+              <span>Reject</span>
+            </Button>
+          </div>
         </div>
       </div>
     </div>

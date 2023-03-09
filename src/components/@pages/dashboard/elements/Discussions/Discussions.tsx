@@ -37,7 +37,7 @@ const Discussions: React.FC = () => {
     fetchData();
   }, [daoid]);
 
-  console.log('setData:', data);
+  // console.log('setData:', data);
   return (
     <Block className="dao-discussions">
       <Block.Header>

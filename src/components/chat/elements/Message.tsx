@@ -1,8 +1,9 @@
+import { useEffect, useState } from 'react';
 import { Message, MessageResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
 import { Attachment } from 'ui/Attachment';
-import { downloadFile } from 'utils/fileupload/fileupload';
+import { downloadFile, previewFile } from 'utils/fileupload/fileupload';
 import { FileHelper } from 'utils/helpers/FileHelper';
 import { IMessage } from 'utils/types/Chat';
 import { StorageType } from 'utils/types/FileUpload';
@@ -26,6 +27,18 @@ const MessageComp: React.FC<MessageProps> = ({
 }) => {
   const fileExt = FileHelper.getFileExt(data.content!);
   const isImage = fileExt && FileHelper.extensions.image.includes(fileExt);
+
+  const [imageUrl, setImageUrl] = useState('');
+
+  useEffect(() => {
+    (async () => {
+      if (!!data.attachment_link) {
+        const imageurl = await previewFile(data.attachment_link!, data.content!);
+        setImageUrl(imageurl);
+      }
+    })();
+  }, []);
+
   return (
     <li className={clsx(styles.root, me && styles.rootMe, className)}>
       {showAvatar && !me && (
@@ -73,9 +86,12 @@ const MessageComp: React.FC<MessageProps> = ({
                     }
                   >
                     <div className={styles.imageContainer} data-role="container">
-                      <p className={styles.imageText} data-role="text">
-                        <span>.{fileExt}</span>
-                      </p>
+                      {isImage && <img src={imageUrl} alt="img" className="img-cover" />}
+                      {(!isImage) && (
+                        <p className={styles.imageText} data-role="text">
+                          <span>.{fileExt}</span>
+                        </p>
+                      )}
                     </div>
 
                     {/* <a href={ipfs(data.attachment_link)} target="_blank" rel="noreferrer">

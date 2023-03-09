@@ -159,7 +159,7 @@ const DealPipeline: React.FC<DealPipelineProps> = (props) => {
         </ul>
       </Block.Scrollable>
       <PopupBox active={createFormPopup.active} onClose={createFormPopup.close}>
-        <Popup className={styles.createForm}>
+        <Popup className={styles.createForm} onClose={createFormPopup.close}>
           <CreateForm onClose={createFormPopup.close} editFormClick={editFormClick} />
         </Popup>
       </PopupBox>

@@ -6,6 +6,12 @@
 }
 .pages {
   display: inline-block;
+  max-width: 350px;
+  width: 100%;
+
+  &Item {
+    flex: 0 0 50%;
+  }
 }
 .title {
   margin-top: 40px;
@@ -48,4 +54,52 @@
 .content {
   max-width: calc(100% - 323px);
   flex-grow: 1;
+}
+
+@media (max-width: $tablet_big) {
+  .tabs {
+    max-width: 280px;
+  }
+  .content {
+    max-width: calc(100% - 280px);
+  }
+}
+
+@media (max-width: $tablet) {
+  .layout {
+    padding-top: 24px;
+    flex-direction: column;
+  }
+  .title {
+    margin-top: 32px;
+    font-size: 18px;
+  }
+  .tabs,
+  .tabsList,
+  .content {
+    max-width: 100%;
+  }
+  .tabs {
+    padding-bottom: 32px;
+    border-bottom: 1px solid $clr-black;
+    border-right: none;
+  }
+  .content {
+    margin-top: 32px;
+    [data-role="row"] {
+      max-width: 280px;
+      justify-content: space-between;
+    }
+  }
+  .tabsItem {
+    text-align: center;
+  }
+}
+
+@media (max-width: $mobile){
+  .tabsLink {
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 14px;
+  }
 }

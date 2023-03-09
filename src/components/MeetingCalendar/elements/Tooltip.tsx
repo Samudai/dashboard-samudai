@@ -73,29 +73,28 @@ const Tooltip: React.FC<TooltipProps> = ({ position, data, active }) => {
           <ul className={styles.info}>
             <li className={styles.infoItem}>
               {data.length > 0 &&
-                sortData(data).map((item: any) => (
-                  <>
-                    <div
-                      style={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        marginBottom: '5px',
-                      }}
-                    >
-                      <div style={{ display: 'flex' }}>
-                        <VideoIcon className={styles.infoIcon} />
-                        <p style={{ color: '#a0a0a0e0' }} className={styles.infoValue}>
-                          {cutText(item.title, 32)}
-                        </p>
-                      </div>
-                      <div style={{ display: 'flex' }}>
-                        <ClockIcon className={styles.infoIcon} />
-                        <p className={styles.infoValue}>
-                          <p style={{ color: '#fdc087' }}>{item.time}</p>
-                        </p>
-                      </div>
+                sortData(data).map((item: any, index: number) => (
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      marginBottom: '5px',
+                    }}
+                    key={index}
+                  >
+                    <div style={{ display: 'flex' }}>
+                      <VideoIcon className={styles.infoIcon} />
+                      <p style={{ color: '#a0a0a0e0' }} className={styles.infoValue}>
+                        {cutText(item.title, 32)}
+                      </p>
                     </div>
-                  </>
+                    <div style={{ display: 'flex' }}>
+                      <ClockIcon className={styles.infoIcon} />
+                      <p className={styles.infoValue}>
+                        <p style={{ color: '#fdc087' }}>{item.time}</p>
+                      </p>
+                    </div>
+                  </div>
                 ))}
             </li>
           </ul>

@@ -1,23 +1,43 @@
-import dayjs, { Dayjs } from "dayjs";
-import { JobRole } from "utils/types/Jobs";
-import { IUser } from "utils/types/User";
+import { OpportunityOpenTo } from '@samudai_xyz/gateway-consumer-types/dist/types/jobs/enums';
+import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/notifications/types';
+import dayjs, { Dayjs } from 'dayjs';
+import { JobRole } from 'utils/types/Jobs';
+import { ISkill, IUser } from 'utils/types/User';
+
+export interface IQuestion {
+  id: string;
+  question: string;
+}
+
+export type IJobTask = {
+  id: string;
+  title: string;
+  description: string;
+  skills: ISkill[];
+};
 
 export interface CreateJobData {
   title: string;
   description: string;
-  department: string;
+  department: {
+    id: string;
+    name: string;
+  };
   captain: boolean;
   payoutAmount: number;
   payoutCurrency: string;
+  winners: number;
   minPeople: number;
   startDate: Dayjs;
   endDate: Dayjs;
-  github: '';
-  contacts: IUser[];
+  github: string;
+  contacts: IMember;
   attachments: File[];
-  openTo: JobRole[];
+  openTo: OpportunityOpenTo[];
   skills: string[];
   tags: string[];
+  tasks: IJobTask[];
+  questions: IQuestion[];
   associatedTo: string;
 }
 
@@ -25,7 +45,10 @@ export function getDefaultCreateData(): CreateJobData {
   return {
     title: '',
     description: '',
-    department: '',
+    department: {
+      id: '',
+      name: '',
+    },
     captain: false,
     payoutAmount: 0,
     payoutCurrency: 'USDT',
@@ -33,11 +56,19 @@ export function getDefaultCreateData(): CreateJobData {
     startDate: dayjs(),
     endDate: dayjs().add(1, 'd'),
     github: '',
-    contacts: [],
+    contacts: {
+      member_id: '',
+      username: '',
+      profile_picture: '',
+      name: '',
+    },
     attachments: [],
     openTo: [],
     skills: [],
     tags: [],
-    associatedTo: ''
-  }
-};
+    questions: [],
+    tasks: [],
+    winners: 0,
+    associatedTo: '',
+  };
+}

@@ -24,7 +24,7 @@ const ClanReviews: React.FC<ClanReviewsProps> = ({ reviews }) => {
             <li className={styles.reviewsItem} key={item.id}>
               <div className={styles.reviewsItemLeft}>
                 <div className={styles.reviewsItemImg}>
-                  <img src={item.user.avatar} alt="avatar" className='img-cover' />
+                  <img src={item.user.profile_picture || ''} alt="avatar" className='img-cover' />
                 </div>
               </div>
               <div className={styles.reviewsItemRight}>
