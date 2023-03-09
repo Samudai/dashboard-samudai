@@ -143,7 +143,7 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
           start_date: data.startDate.toISOString(),
           end_date: data.endDate.toISOString(),
           poc_member_id: poc.member_id ? poc.member_id : undefined,
-          department: data.department ? data.department.id : undefined,
+          department: data.department.id ? data.department.id : undefined,
           github: data.github,
           questions: data.questions.map((q) => q.question),
           captain: data.captain,

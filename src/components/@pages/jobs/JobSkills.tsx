@@ -21,7 +21,7 @@ const JobSkills: React.FC<JobSkillsProps> = ({ data, onChange, className }) => {
   const { data: skillList } = useGetSkillListForJobQuery();
 
   useEffect(() => {
-    const skillObj = skillList?.data.skills.map((skill, index) => {
+    const skillObj = skillList?.data?.skills?.map((skill, index) => {
       return { id: index, name: skill };
     });
     setList(skillObj as ISkill[]);
@@ -29,7 +29,7 @@ const JobSkills: React.FC<JobSkillsProps> = ({ data, onChange, className }) => {
 
   const filteredSkills = useMemo(() => {
     if (inputVal === '') return list;
-    return list.filter((skill) => new RegExp(inputVal, 'i').test(skill.name));
+    return list?.filter((skill) => new RegExp(inputVal, 'i').test(skill.name)) || [];
   }, [list, inputVal]);
 
   const handleKeyDown = (ev: React.KeyboardEvent<HTMLDivElement>) => {
@@ -52,7 +52,11 @@ const JobSkills: React.FC<JobSkillsProps> = ({ data, onChange, className }) => {
         inputValue={inputVal}
         onInputChange={setInputVal}
         onKeyDown={handleKeyDown}
-        options={(filteredSkills || []).map((op) => ({ ...op, value: op.id, label: op.name }))}
+        options={(filteredSkills || []).map((op) => ({
+          ...op,
+          value: op.id,
+          label: op.name,
+        }))}
         isMulti
         styles={{
           ...selectStyles,
