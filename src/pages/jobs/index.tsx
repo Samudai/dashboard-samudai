@@ -71,8 +71,8 @@ const Jobs: React.FC = () => {
     const fetchJobs = async () => {
       const res = await getPublicJobs(undefined, true).unwrap();
       const res2 = await getOpenBounties(undefined, true).unwrap();
-      setJobsList(res.data.opportunities);
-      const bounties = res2.data.bounty.map((b) => {
+      setJobsList(res.data.opportunities || []);
+      const bounties = res2?.data?.bounty?.map((b) => {
         return { ...b, type: JobType.BOUNTY };
       });
       setBountyList(bounties);
@@ -105,14 +105,14 @@ const Jobs: React.FC = () => {
       max: 100,
     };
     if (currentTab !== JobType.BOUNTY) {
-      list = jobsList.filter((j) => j.type.includes(currentTab));
+      list = jobsList?.filter((j) => j.type.includes(currentTab)) || [];
       bounty = getRangeBounty(list);
     } else if (currentTab === JobType.BOUNTY) {
-      list = bountyList.filter((j) => j.type.includes(currentTab));
-      bounty = getRangeBounty(list);
+      list = bountyList?.filter((j) => j.type.includes(currentTab)) || [];
+      if (list.length) bounty = getRangeBounty(list);
     }
 
-    setList(list);
+    setList(list || []);
     setSearch('');
     setData({
       filter: { ...getJobDefaultFilter(), bounty },
