@@ -25,6 +25,10 @@ const JobTags: React.FC<JobTagsProps> = ({ data, onChange, className }) => {
       let [tag] = value.split(',');
       tag = tag.trim();
       if (tag !== '') {
+        if (data.find((e) => e.name === tag)) {
+          setInputVal('');
+          return;
+        }
         onChange([...data, { name: tag, id: Date.now().toString() }]);
         setInputVal('');
         return;

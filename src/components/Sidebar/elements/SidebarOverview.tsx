@@ -104,6 +104,16 @@ const SidebarOverview = () => {
           to={`/jobs`}
           icon={<JobsBoardIcon />}
           title="Jobs Board"
+        />
+        <RouteLink
+          refValue={jobRef}
+          // onClick={(e) => {
+          //   e.stopPropagation();
+          //   toast('Success', 5000, 'This feature is coming soon!', '')();
+          // }}
+          to={`/messages/${activeDao}`}
+          icon={<JobsBoardIcon />}
+          title="Feed Board"
         /> */}
         {/* <RouteLink
           onClick={onClick}

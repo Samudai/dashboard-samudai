@@ -4,6 +4,7 @@ import CloseButton from 'ui/@buttons/Close/Close';
 import FileInput from 'ui/@form/FileInput/FileInput';
 import { File } from 'ui/Attachment';
 import AttachmentIcon from 'ui/SVG/AttachmentIcon';
+import { toast } from 'utils/toast';
 import styles from './styles/JobAttachment.module.scss';
 
 interface JobAttachmentProps {
@@ -30,6 +31,27 @@ const JobAttachment: React.FC<JobAttachmentProps> = ({ files, onChange }) => {
     onChange(files.filter((_, idx) => idx !== id));
   };
 
+  const handleAddFile = (file: File) => {
+    const validExtensions = [
+      'pdf',
+      'doc',
+      'csv',
+      'xlsx',
+      'docx',
+      'png',
+      'jpg',
+      'jpeg',
+      'json',
+    ];
+    const ext = file?.name.split('.').pop();
+    if (ext && !validExtensions.includes(ext))
+      return toast('Failure', 5000, 'Invalid file type', '')();
+    if (!file) return toast('Failure', 5000, 'Invalid file type', '')();
+    if (file?.size > 1e7) return toast('Failure', 5000, 'File size too large', '')();
+
+    onChange([...files, file]);
+  };
+
   return (
     <FileInput
       className={clsx(
@@ -37,14 +59,14 @@ const JobAttachment: React.FC<JobAttachmentProps> = ({ files, onChange }) => {
         isDragOver && styles.attachmentsOver,
         files.length > 0 && styles.attachmentsHasFiles
       )}
-      onChange={(file) => onChange([...files, file])}
+      onChange={(file) => handleAddFile(file)}
       onDragLeave={handleDragLeave}
       onDragOver={handleDragOver}
       onDrop={handleDrop}
     >
       <p className={styles.attachments_placeholder}>
         <AttachmentIcon />
-        <span>Attach attachment</span>
+        <span>Add attachment</span>
       </p>
       {files.length > 0 && (
         <ul className={styles.attachments_list}>

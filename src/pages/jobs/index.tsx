@@ -1,8 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Opportunity } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import clsx from 'clsx';
 import { mockup_jobs } from 'root/mockup/jobs';
+import { selectActiveDao } from 'store/features/common/slice';
+import {
+  useLazyGetOpenBountiesQuery,
+  useLazyGetOpportunityByDAOIdQuery,
+  useLazyGetPublicOpportunitiesQuery,
+} from 'store/services/jobs/totalJobs';
 import usePopup from 'hooks/usePopup';
+import { useTypedSelector } from 'hooks/useStore';
 import JobControls from 'components/@pages/jobs/JobControls';
 import JobFilters from 'components/@pages/jobs/JobFilters';
 import JobHead from 'components/@pages/jobs/JobHead';
@@ -21,26 +29,57 @@ import Header from 'components/Header/Header';
 import Button from 'ui/@buttons/Button/Button';
 import ArchiveIcon from 'ui/SVG/ArchiveIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
-import { JobFilter as FilterType, JobType, Opportunity } from 'utils/types/Jobs';
+import {
+  JobFilter as FilterType,
+  IOpportunity,
+  JobType,
+  OpportunityResponse,
+} from 'utils/types/Jobs';
 import { toggleArrayItem } from 'utils/use';
+import { getMemberId } from 'utils/utils';
 import styles from 'styles/pages/jobs.module.scss';
 
 const Jobs: React.FC = () => {
   const [currentTab, setCurrentTab] = useState<JobType>(JobType.PROJECT);
-  const [list, setList] = useState<Opportunity[]>([]);
+  const [list, setList] = useState<OpportunityResponse[]>([]);
   const [search, setSearch] = useState('');
   const [data, setData] = useState({
     filter: getJobDefaultFilter(),
     bounty: { min: 1, max: 2 },
   });
-  const [savedJobs, setSavedJobs] = useState<Opportunity[]>([]);
+  const [savedJobs, setSavedJobs] = useState<OpportunityResponse[]>([]);
+  const [jobsList, setJobsList] = useState<OpportunityResponse[]>(
+    [] as OpportunityResponse[]
+  );
+  const [bountyList, setBountyList] = useState<OpportunityResponse[]>(
+    [] as OpportunityResponse[]
+  );
   const navigate = useNavigate();
+
+  const member_id: string = getMemberId();
+  const daoid: string = useTypedSelector(selectActiveDao);
+  const [getPublicJobs] = useLazyGetPublicOpportunitiesQuery();
+  const [getOpenBounties] = useLazyGetOpenBountiesQuery();
   // Popups
   const filterPopup = usePopup();
   const createPopup = usePopup();
   const savedPopup = usePopup();
-  const applyPopup = usePopup<Opportunity | null>();
-  const infoPopup = usePopup<Opportunity | null>();
+  const applyPopup = usePopup<OpportunityResponse | null>();
+  const infoPopup = usePopup<OpportunityResponse | null>();
+
+  useEffect(() => {
+    const fetchJobs = async () => {
+      const res = await getPublicJobs(undefined, true).unwrap();
+      const res2 = await getOpenBounties(undefined, true).unwrap();
+      setJobsList(res.data.opportunities);
+      const bounties = res2.data.bounty.map((b) => {
+        return { ...b, type: JobType.BOUNTY };
+      });
+      setBountyList(bounties);
+      console.log(res);
+    };
+    fetchJobs();
+  }, [daoid]);
 
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearch(e.target.value);
@@ -55,13 +94,23 @@ const Jobs: React.FC = () => {
     filterPopup.close();
   };
 
-  const handleSaveJob = (job: Opportunity) => {
+  const handleSaveJob = (job: OpportunityResponse) => {
     setSavedJobs(toggleArrayItem(savedJobs, job));
   };
 
   useEffect(() => {
-    const list = mockup_jobs.filter((j) => j.type.includes(currentTab));
-    const bounty = getRangeBounty(list);
+    var list: OpportunityResponse[] = [];
+    var bounty = {
+      min: 1,
+      max: 100,
+    };
+    if (currentTab !== JobType.BOUNTY) {
+      list = jobsList.filter((j) => j.type.includes(currentTab));
+      bounty = getRangeBounty(list);
+    } else if (currentTab === JobType.BOUNTY) {
+      list = bountyList.filter((j) => j.type.includes(currentTab));
+      bounty = getRangeBounty(list);
+    }
 
     setList(list);
     setSearch('');
@@ -69,7 +118,7 @@ const Jobs: React.FC = () => {
       filter: { ...getJobDefaultFilter(), bounty },
       bounty,
     });
-  }, [currentTab]);
+  }, [currentTab, jobsList]);
 
   return (
     <div className={styles.root}>
@@ -127,21 +176,22 @@ const Jobs: React.FC = () => {
         {/* List */}
         <ul className={styles.jobs}>
           <JobItem placeholder />
-          {getFilterList(list, data.filter).map((item) => (
-            <JobItem
-              title={item.title}
-              tags={item.tags}
-              payoutCurrency={item.payout_currency}
-              payoutAmount={item.payout_amount}
-              openTo={item.open_to}
-              minPeople={item.req_people_count}
-              department={item.department}
-              saved={!!savedJobs.find((j) => j.job_id === item.job_id)}
-              onSave={() => handleSaveJob(item)}
-              onDetail={() => infoPopup.open(item)}
-              key={item.job_id}
-            />
-          ))}
+          {list.length > 0 &&
+            getFilterList(list, data.filter).map((item) => (
+              <JobItem
+                title={item.title}
+                tags={item.tags}
+                payoutCurrency={item.payout_currency}
+                payoutAmount={item.payout_amount}
+                openTo={item.open_to}
+                minPeople={item.req_people_count}
+                department={item.department || ''}
+                saved={!!savedJobs.find((j) => j.job_id === item.job_id)}
+                onSave={() => handleSaveJob(item)}
+                onDetail={() => infoPopup.open(item)}
+                key={item.job_id}
+              />
+            ))}
         </ul>
       </div>
       {/* Popups */}

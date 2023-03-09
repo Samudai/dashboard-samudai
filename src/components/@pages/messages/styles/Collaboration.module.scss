@@ -18,9 +18,11 @@
 }
 .content {
   margin: auto;
-  max-width: 590px;
+  height: 0;
+  flex: 1 1 auto;
   width: 100%;
   padding-inline: 40px;
+  overflow: auto;
 }
 .main {
 }
@@ -129,12 +131,12 @@
     width: calc(50% - 10px);
   }
 }
-@media (max-width: $mobile){
+@media (max-width: $mobile) {
   .content {
     padding-inline: 20px;
   }
 }
-@media (max-width: $mobile_small){
+@media (max-width: $mobile_small) {
   .content {
     padding-inline: 5px;
   }

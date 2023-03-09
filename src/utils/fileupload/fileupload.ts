@@ -1,12 +1,18 @@
 import { decrypt, decryptForView, encrypt } from './enc-dec';
-import { DiscussionEnums, Message, ProjectFile, TaskFile } from '@samudai_xyz/gateway-consumer-types';
+import {
+  BountyFile,
+  DiscussionEnums,
+  JobFile,
+  Message,
+  ProjectFile,
+  TaskFile,
+} from '@samudai_xyz/gateway-consumer-types';
 import axios from 'axios';
 import store from 'store/store';
 import { toast } from 'utils/toast';
 import { FileUploadType, StorageType } from 'utils/types/FileUpload';
 import { getMemberId } from 'utils/utils';
 import { makeStorage } from './web3storage';
-
 
 const headers = {
   authorization: 'Bearer ' + store.getState().commonReducer.jwt,
@@ -104,6 +110,57 @@ export const uploadFile = async (
         } else {
           return null;
         }
+      } else if (fileUploadType === FileUploadType.JOB) {
+        const jobFile: JobFile = {
+          job_file_id: '',
+          job_id: id!,
+          name: file.name,
+          url: url,
+        };
+        const fileUploadResult = await axios.post(
+          `${process.env.REACT_APP_GATEWAY}api/jobsFile/create`,
+          {
+            jobFile,
+          },
+          {
+            headers: {
+              authorization: 'Bearer ' + localStorage.getItem('jwt'),
+              daoid: store.getState().commonReducer.activeDao,
+            },
+          }
+        );
+        if (fileUploadResult.status === 200) {
+          jobFile.job_file_id = fileUploadResult.data.data.job_file_id;
+          return jobFile;
+        } else {
+          return null;
+        }
+      } else if (fileUploadType === FileUploadType.BOUNTY) {
+        const bountyFile: BountyFile = {
+          bounty_file_id: '',
+          bounty_id: id!,
+          name: file.name,
+          url: url,
+          metadata: {},
+        };
+        const fileUploadResult = await axios.post(
+          `${process.env.REACT_APP_GATEWAY}api/bountyFile/create`,
+          {
+            bountyFile,
+          },
+          {
+            headers: {
+              authorization: 'Bearer ' + localStorage.getItem('jwt'),
+              daoid: store.getState().commonReducer.activeDao,
+            },
+          }
+        );
+        if (fileUploadResult.status === 200) {
+          bountyFile.bounty_file_id = fileUploadResult.data.data.bounty_file_id;
+          return bountyFile;
+        } else {
+          return null;
+        }
       } else if (fileUploadType === FileUploadType.RESPONSE) {
         return url;
       }
@@ -194,8 +251,7 @@ export const previewFile = async (url: string, name: string): Promise<any> => {
         const url = await decryptForView(file);
         if (url) {
           resolve(url);
-        }
-        else{
+        } else {
           reject('Failed to Preview file , error');
         }
       })

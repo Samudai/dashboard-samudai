@@ -2,6 +2,8 @@ import onboardingReducer from './features/Onboarding/slice';
 import appReducer from './features/app/slice';
 import commonReducer from './features/common/slice';
 import daoReducer from './features/dao/slice';
+import jobsSlice from './features/jobs/jobsSlice';
+import jobsReducer from './features/jobs/slice';
 import notificationReducer from './features/notifications/slice';
 import paymentsSlice from './features/payments/paymentsSlice';
 import popupReducer from './features/popup/slice';
@@ -23,7 +25,9 @@ import { loginApi } from 'store/services/Login/login';
 import { notificationsApi } from 'store/services/Notifications/Notifications';
 import { searchApi } from 'store/services/Search/Search';
 import { settingsApi } from 'store/services/Settings/settings';
+import { jobsApi } from 'store/services/jobs/totalJobs';
 import { projectApi } from 'store/services/projects/totalProjects';
+
 
 require('dotenv').config();
 
@@ -33,13 +37,16 @@ const store = configureStore({
     user: userReducer,
     popups: popupReducer,
     projects: projectsReducer,
+    jobs: jobsReducer,
     projectsSlice: projectSlice,
+    jobsSlice: jobsSlice,
     dao: daoReducer,
     commonReducer: commonReducer,
     onboardingReducer: onboardingReducer,
     payments: paymentsSlice,
     notifications: notificationReducer,
     [projectApi.reducerPath]: projectApi.reducer,
+    [jobsApi.reducerPath]: jobsApi.reducer,
     [paymentsApi.reducerPath]: paymentsApi.reducer,
     [loginApi.reducerPath]: loginApi.reducer,
     [userProfileApi.reducerPath]: userProfileApi.reducer,
@@ -60,6 +67,7 @@ const store = configureStore({
     }).concat([
       // logger,
       projectApi.middleware,
+      jobsApi.middleware,
       paymentsApi.middleware,
       loginApi.middleware,
       userProfileApi.middleware,

@@ -49,9 +49,9 @@ const ConnectWalletComp: React.FC = () => {
         navigate(`${newPath}`);
       }
     } 
-    // else if (!!path[1] && path[1] === 'jobs') {
-    //   navigate(`/jobs`);
-    // }
+    else if (!!path[1] && path[1] === 'jobs') {
+      navigate(`/jobs`);
+    }
     // else if (path[1] === 'invite' && !!getMemberId()) {
     //   //http://localhost:3000/invite/project/b066a76ee
 
@@ -138,14 +138,14 @@ const ConnectWalletComp: React.FC = () => {
               console.log(res);
               // localStorage.clear()
               navigate('/signup');
-            } else if (url === '' || url === '/' || '/check') {
+            } else if (url === '' || url === '/' || '/check' || '/jobs') {
               store.dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
               store.dispatch(changeProvider({ provider: provider }));
               store.dispatch(changeAccount({ account: account }));
               console.log(provider);
               // routesFun();
               if (!!loadUrl) {
-                loadUrl !== ('/check' || '/' || '/signup')
+                loadUrl !== ('/check' || '/' || '/signup' || '/jobs')
                   ? navigate(loadUrl)
                   : navigate('/dashboard/1');
               }

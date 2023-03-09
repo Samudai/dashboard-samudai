@@ -1,11 +1,11 @@
 import { JobFormat } from '../utils/types/Jobs';
 import dayjs from 'dayjs';
-import { JobRole, JobStatus, JobType, JobVisibility, Opportunity } from 'utils/types/Jobs';
+import { JobRole, JobStatus, JobType, JobVisibility, IOpportunity } from 'utils/types/Jobs';
 import { mockup_users } from 'root/mockup/users';
 import { getRandomArrayElement, getRandomArrayLength, getRandomInt } from './utils';
 import { v4 as uuidv4 } from 'uuid';
 
-export const mockup_jobs: Opportunity[] = Array.from({ length: 30 }).map((_, id) => ({
+export const mockup_jobs: IOpportunity[] = Array.from({ length: 30 }).map((_, id) => ({
   dao_id: '',
   job_id: (id + 1).toString(),
   type: getRandomArrayElement(Object.values(JobType)),

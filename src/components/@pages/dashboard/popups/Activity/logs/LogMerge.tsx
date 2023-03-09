@@ -254,7 +254,7 @@ export const returnData = (data: any, username: string) => {
     );
   }
 
-  if (data.action_type === ActivityEnums.ActionType.VIEW_CRETAED) {
+  if (data.action_type === ActivityEnums.ActionType.VIEW_CREATED) {
     return (
       <>
         <span data-lavender>{username}</span> created new View:{' '}

@@ -1,7 +1,13 @@
 .root {
+  display: flex;
+  flex-grow: 1;
+  flex-direction: column;
 }
 .container {
   padding-top: 21px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
 }
 .header {
   display: flex;
@@ -19,6 +25,7 @@
 .chat {
   margin-top: 60px;
   display: flex;
+  flex-grow: 1;
 }
 
 @media (max-width: $tablet) {
