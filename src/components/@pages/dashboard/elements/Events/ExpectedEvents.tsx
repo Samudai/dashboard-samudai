@@ -57,7 +57,7 @@ const ExpectedEvents: React.FC = () => {
         meetingsFlat.push(meeting.popup);
       });
     });
-    console.log('calendar popup', meetingsFlat);
+    // console.log('calendar popup', meetingsFlat);
     setGoogleData(meetingsFlat);
   });
 
@@ -65,8 +65,8 @@ const ExpectedEvents: React.FC = () => {
     // const collatedEvents = [...events];
     const collatedEvents = [...data, ...googleData];
     setFinalEvents(collatedEvents);
-    console.log('calendar final', finalEvents);
-    console.log('calendar collated', collatedEvents);
+    // console.log('calendar final', finalEvents);
+    // console.log('calendar collated', collatedEvents);
   }, [googleData, data]);
 
   const media = { '< 400': 'small' };
@@ -104,11 +104,12 @@ const ExpectedEvents: React.FC = () => {
                 dayjs(events.scheduled_start_timestamp).isAfter(dayjs())
             )
             ?.slice(0, 3)
-            .map((item: any) => (
-              <ExpectedEventsItem {...item} key={item.id} />
+            .map((item: any, index: number) => (
+              <ExpectedEventsItem {...item} key={index} />
             ))}
         </Skeleton>
         <PopupBox
+          className={'eventCreate'}
           active={eventPopupBool}
           onClose={() => dispatch(setEventPopUp({ eventPopUp: false }))}
         >

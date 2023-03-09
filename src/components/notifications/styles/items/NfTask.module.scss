@@ -1,12 +1,8 @@
-
-
-
 .root {
   display: flex;
   align-items: center;
 }
 .col {
-
   &:not(.colTask) {
     padding-left: 14px;
   }
@@ -30,7 +26,8 @@
   &.colMembers {
     width: 13.2%;
   }
-  &.colControls {}
+  &.colControls {
+  }
 }
 .title {
   font: $fontSmall;
@@ -53,11 +50,60 @@
   color: $clr-lavender;
 }
 .members {
-  [data-role="list"] {
+  [data-role='list'] {
     font-size: 13.4px;
   }
 }
 .controlBtn {
   padding: 11px;
   min-width: 95px;
+}
+
+@media (max-width: $tablet_small) {
+  .root {
+    flex-wrap: wrap;
+  }
+
+  .col {
+    &:not(.colTask) {
+      padding-left: 0;
+    }
+
+    &.colTask {
+      flex-grow: 0;
+      width: 65%;
+    }
+
+    &.colProject {
+      width: 35%;
+    }
+
+    &.colStatus  {
+      margin-top: 16px;
+      width: 65%;
+    }
+    &.colDepartment {
+      margin-top: 16px;
+      width: 35%;
+    }
+
+    &.colDate {
+      display: none;
+    }
+
+    &.colMembers {
+      margin-top: 16px;
+      width: 40%;
+    }
+
+    &.colControls {
+      width: 60%;
+      margin-top: 16px;
+      justify-content: flex-end;
+
+      button {
+        width: 100%;
+      }
+    }
+  }
 }

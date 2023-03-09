@@ -55,3 +55,22 @@ export const decrypt = (encryptedFile) => {
   };
   reader.readAsText(encryptedFile);
 };
+
+export const decryptForView = (encryptedFile) => {
+  const reader = new FileReader();
+  reader.readAsText(encryptedFile);
+
+  return new Promise((res, rej) => {
+    reader.onload = () => {
+      const key = process.env.REACT_APP_ENC_KEY;
+      const encryptedData = reader.result;
+      const decryptedData = CryptoJS.AES.decrypt(encryptedData, key);
+      const typedArray = convertWordArrayToUint8Array(decryptedData);
+
+      const fileDec = new Blob([typedArray]);
+      const url = window.URL.createObjectURL(fileDec);
+      console.log(fileDec, url);
+      res(url);
+    };
+  });
+};

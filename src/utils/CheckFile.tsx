@@ -7,20 +7,14 @@ import { Siwe } from '@samudai_xyz/web3-sdk';
 import axios from 'axios';
 import { ethers } from 'ethers';
 import Web3Modal from 'web3modal';
-import {
-  changeAccount,
-  changeActiveDao,
-  changeJwt,
-  changeProvider,
-  changeWeb3ModalProvider,
-  selectUrl,
-} from 'store/features/common/slice';
+import { changeAccount, changeActiveDao, changeJwt, changeProvider, changeWeb3ModalProvider, selectUrl } from 'store/features/common/slice';
 import store from 'store/store';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Loader from 'components/Loader/Loader';
 import checkIfValidUUID from './checkIfValidUUID';
 import { toast } from './toast';
 import { getMemberId } from './utils';
+
 
 require('dotenv').config();
 
@@ -49,9 +43,14 @@ const ConnectWalletComp: React.FC = () => {
         else if (path[2] === 'settings') newPath = path.slice(0, 4).join('/');
         else if (path[2] === 'projects') newPath = path.slice(0, 8).join('/');
         else if (path[2] === 'payments') newPath = path.slice(0, 8).join('/');
+        else if (path[2] === 'jobs') newPath = path.slice(0, 8).join('/');
+        else if (path[2] === 'applicants') newPath = path.slice(0, 8).join('/');
         else newPath = path.slice(0, 3).join('/');
         navigate(`${newPath}`);
       }
+    } 
+    else if (!!path[1] && path[1] === 'jobs') {
+      navigate(`/jobs`);
     }
     // else if (path[1] === 'invite' && !!getMemberId()) {
     //   //http://localhost:3000/invite/project/b066a76ee
@@ -139,14 +138,14 @@ const ConnectWalletComp: React.FC = () => {
               console.log(res);
               // localStorage.clear()
               navigate('/signup');
-            } else if (url === '' || url === '/' || '/check') {
+            } else if (url === '' || url === '/' || '/check' || '/jobs') {
               store.dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
               store.dispatch(changeProvider({ provider: provider }));
               store.dispatch(changeAccount({ account: account }));
               console.log(provider);
               // routesFun();
               if (!!loadUrl) {
-                loadUrl !== ('/check' || '/' || '/signup')
+                loadUrl !== ('/check' || '/' || '/signup' || '/jobs')
                   ? navigate(loadUrl)
                   : navigate('/dashboard/1');
               }

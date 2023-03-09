@@ -4,7 +4,9 @@ import { useNavigate } from 'react-router-dom';
 import { fetchUser } from 'store/features/user/async';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
+import { toast } from 'utils/toast';
 import './Login.scss';
+
 
 const log = 'SamudaiFren';
 const pass = 'JAISAMUDAI';
@@ -27,6 +29,12 @@ const Login: React.FC = () => {
     const passwordValue = password.trim();
 
     if (loginValue === '' || passwordValue === '') {
+      toast(
+        'Attention',
+        5000,
+        'Invalid Credentials',
+        `Please try again or Try the Product without credentials in "Try Now"`
+      )();
       return;
     }
 
@@ -35,6 +43,12 @@ const Login: React.FC = () => {
       localStorage.setItem('access_token', Date.now().toString());
       navigate('/signup');
     } else {
+      toast(
+        'Attention',
+        5000,
+        'Invalid Credentials',
+        `Please try again or Try the Product without credentials in "Try Now"`
+      )();
       setPassword('');
     }
   };
@@ -55,9 +69,31 @@ const Login: React.FC = () => {
           placeholder="Password"
           onChange={(e: ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)}
         />
-        <Button className="team-login__btn" type="submit">
+        <div style={{ display: 'flex' }}>
+          {
+            <Button color="green" className="team-login__btn" type="submit">
+              <span>LOGIN</span>
+            </Button>
+          }
+          <div className="team-login__or">
+            <span style={{ color: 'white', margin: '0 10px' }}>or</span>
+          </div>
+          {
+            <Button
+              color="orange"
+              className="team-login__btn"
+              onClick={(e) => {
+                e.preventDefault();
+                window.open(`https://try.samudai.xyz`, '_blank', 'noreferrer');
+              }}
+            >
+              <span>TRY NOW</span>
+            </Button>
+          }
+        </div>
+        {/* <Button className="team-login__btn" type="submit">
           <span>LOGIN</span>
-        </Button>
+        </Button> */}
       </form>
     </div>
   );

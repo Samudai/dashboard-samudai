@@ -13,11 +13,11 @@ const ClanSkills: React.FC<ClanSkillsProps> = ({ skills }) => {
         <h3 className={styles.title}>Skills / Tech Stack</h3>
       </header>
       <div className={styles.content}>
-        <ul className={styles.skillsList}>
-          {/* {skills.map((skill) => (
-            <UserSkill className={styles.skillsItem} key={skill.id} skill={skill} />
-          ))} */}
-        </ul>
+        <div className={styles.skillsList}>
+          {skills.map((skill) => (
+            <UserSkill hideCross className={styles.skillsItem} key={skill.id} skill={skill.name} />
+          ))}
+        </div>
       </div>
     </div>
   );

@@ -9,6 +9,8 @@ import SettingsIcon from 'ui/SVG/SettingsIcon';
 import { IUser } from 'utils/types/User';
 import TeamMember from './TeamMember';
 import styles from '../styles/TeamSidebar.module.scss';
+import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
+import clsx from 'clsx';
 
 interface TeamSidebarProps {
   active: TeamMemberData;
@@ -19,6 +21,7 @@ interface TeamSidebarProps {
 const TeamSidebar: React.FC<TeamSidebarProps> = ({ active, changeActiveUser, users }) => {
   const [search, setSearch] = useInput('');
   const [data, setdata] = useState<TeamMemberData[]>(users);
+  const [showUsers, setShowUsers] = useState(false);
 
   useEffect(() => {
     if (search === '') setdata(users);
@@ -35,9 +38,12 @@ const TeamSidebar: React.FC<TeamSidebarProps> = ({ active, changeActiveUser, use
   }, []);
 
   return (
-    <div className={styles.root} data-role="sidebar">
+    <div className={clsx(styles.root, showUsers && styles.root_users)} data-role="sidebar">
       <header className={styles.head}>
         <h3 className={styles.headTitle}>Team Members</h3>
+        <button className={styles.headMore} onClick={() => setShowUsers(!showUsers)}>
+          <ArrowLeftIcon />
+        </button>
         {/* <button className={styles.headFilter}>
           <SettingsIcon />
         </button> */}

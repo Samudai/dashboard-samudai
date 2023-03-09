@@ -1,0 +1,5 @@
+
+    "@emoji-mart/data": "^1.0.5",
+    "@emoji-mart/react": "^1.0.1",
+    "emoji-mart": "^3.0.1",
+    "@types/emoji-mart": "^3.0.9",

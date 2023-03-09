@@ -112,6 +112,7 @@ const Dao = () => {
   }, [activeViewId]);
 
   useEffect(() => {
+    // TODO: fix this (sends request every time a view is changed), needs to be only when widgets are changed
     fetchDashboard &&
       updateDashboard({ widgets: widgets, dashboardId: activeViewId })
         .unwrap()
@@ -159,7 +160,7 @@ const Dao = () => {
   if (!widgets.length) return null;
   if (!fetchDashboard) return <Loader />;
 
-  console.log('[Layout]', createLayout(widgets));
+  // console.log('[Layout]', createLayout(widgets));
 
   return !!token_gating && !token_val ? (
     <div

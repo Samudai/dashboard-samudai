@@ -76,3 +76,9 @@
 .box {
   padding-top: 24px;
 }
+
+@media (max-width: $mobile_big){
+  .content {
+    padding-left: 12px;
+  }
+}

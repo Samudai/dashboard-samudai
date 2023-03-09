@@ -46,6 +46,9 @@
   &_total {
     text-align: right;
   }
+  &[data-title='true'] {
+    color: $clr-gray-dark;
+  }
 }
 .tokens-item.active {
   .tokens-item__col span {

@@ -11,9 +11,12 @@ import Message from 'components/chat/elements/Message';
 import Settings from 'components/chat/elements/Settings';
 import Sidebar from 'components/chat/elements/Sidebar';
 import Workspace from 'components/chat/elements/Workspace';
+import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import { data as messagesData } from '../temp_data';
 import Attachments from './Attachments';
 import styles from '../styles/Personal.module.scss';
+import PlusIcon from 'ui/SVG/PlusIcon';
+import Button from 'ui/@buttons/Button/Button';
 
 const data = [
   {
@@ -51,6 +54,7 @@ const Tabs = {
 };
 
 const Personal: React.FC = (props) => {
+  const [activeChat, setActiveChat] = useState<string | null>(null);
   const [value, setValue] = useInput<HTMLTextAreaElement>('');
   const [search, setSearch] = useState<string>('');
   const [activeTab, setActiveTab] = useState<string>(Tabs.DaoMembers);
@@ -70,34 +74,52 @@ const Personal: React.FC = (props) => {
   }, []);
 
   return (
-    <React.Fragment>
+    <div className={clsx(styles.chat, activeChat !== null && styles.chat_active)}>
+      {/* {activeChat && (
+        <button className={styles.allMessagesBtn} onClick={setActiveChat.bind(null, null)}>
+          <ArrowLeftIcon />
+          <span>All Messages</span>
+        </button>
+      )} */}
       <Sidebar
         title="All Messages"
         className={styles.sidebar}
+        classNameHead={styles.sidebarHead}
         searchProps={{
           placeholder: 'Search chat',
           value: search,
           onChange: handleSearchChange,
         }}
         controls={
-          <div className={styles.sidebarControls}>
-            {Object.values(Tabs).map((tab) => (
-              <button
-                onClick={() => setActiveTab(tab)}
-                className={styles.sidebarControlsBtn}
-                data-active={tab === activeTab}
-                key={tab}
-              >
-                {tab}
-              </button>
-            ))}
-          </div>
+          <React.Fragment>
+            <Button color='green' className={styles.createNewBtn}>
+              <PlusIcon />
+              <span>Create New</span>
+            </Button>
+            <div className={styles.sidebarControls}>
+              {Object.values(Tabs).map((tab) => (
+                <button
+                  onClick={() => setActiveTab(tab)}
+                  className={styles.sidebarControlsBtn}
+                  data-active={tab === activeTab}
+                  key={tab}
+                >
+                  {tab}
+                </button>
+              ))}
+            </div>
+          </React.Fragment>
         }
       >
         {data
           .sort((i1, i2) => i2.time - i1.time)
           .map((item) => (
-            <Sidebar.Item type="person" key={item.id} data={item} />
+            <Sidebar.Item
+              type="person"
+              key={item.id}
+              data={item}
+              onClick={setActiveChat.bind(null, item.id)}
+            />
           ))}
       </Sidebar>
       <Content className={styles.content}>
@@ -147,7 +169,7 @@ const Personal: React.FC = (props) => {
           </React.Fragment>
         )}
       </Content>
-    </React.Fragment>
+    </div>
   );
 };
 

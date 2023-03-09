@@ -1,7 +1,11 @@
 .root[data-role='popup'] {
   max-width: 688px;
   width: 100%;
-  padding: 70px 53px 45px;
+  padding: 30px 53px 45px;
+
+  :global(.popup__body) {
+    margin-top: 30px;
+  }
 }
 
 .head {
@@ -34,9 +38,22 @@
   width: 20px;
 }
 .blogs {
+  margin-inline: -10px;
   margin-top: 36px;
   display: grid;
   grid-template-columns: 50% 50%;
-  height: 70vh;
+  // height: 70vh;
   overflow: hidden auto;
+}
+@media (max-width: $mobile_big){
+  .blogs {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+}
+@media (max-width: $mobile){
+  .root[data-role='popup'] {
+    padding: 30px 20px;
+  }
 }

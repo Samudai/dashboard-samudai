@@ -139,11 +139,12 @@ const PaymentsProviders: React.FC = () => {
               )
               .map((item) => (
                 <li className="payments-desk__item" key={item.id}>
-                  <Hint text={item.address} maxWidth={600} margin={2}>
                     <div
                       style={{
                         display: 'flex',
-                        flexDirection: 'column',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        width: '100%'
                       }}
                     >
                       <div className="payments-desk__label">
@@ -152,26 +153,68 @@ const PaymentsProviders: React.FC = () => {
                     </div> */}
                         <p className="payments-desk__name">{cutText(item.name, 15)}</p>
                       </div>
-                      <button
-                        className={styles.claimBtn}
-                        style={{
-                          background: '#52585E',
-                          justifyContent: 'center',
-                          padding: '7px',
-                          font: '600 12px/1.43 "Lato", sans-serif',
-                          maxWidth: '100px',
-                          minWidth: '100px',
-                          marginLeft: '12px',
-                          boxShadow: '0px 3px 8px rgb(19 19 20 / 20%)',
-                        }}
-                        onClick={() => handleCopyToClipboard(item.address)}
-                      >
-                        <CopyIcon />
-                        <span>
-                          {item.address.slice(0, 5) + '...' + item.address.slice(63)}
-                        </span>
-                      </button>
+                      <div className="payments-desk__settings">
+                        <SettingsDropdown className="payments-desk__settings-dropdown">
+                          <SettingsDropdown.Item className="payments-desk__settings-item">
+                            <span>Default</span>
+                            <div
+                              onClick={() => {
+                                changeDefault({
+                                  providerId: item.id!,
+                                  daoId: daoid!,
+                                });
+                              }}
+                            >
+                              <Switch
+                                className="payments-desk__settings-switch"
+                                active={main?.id === item.id}
+                              />
+                            </div>
+                          </SettingsDropdown.Item>
+                          <SettingsDropdown.Item className="payments-desk__settings-item">
+                            <span
+                              onClick={() =>
+                                deleteProvider(item.id!.toString())
+                                  .unwrap()
+                                  .then((res) => console.log(res))
+                                  .catch((err) => console.error(err))
+                              }
+                              style={{ cursor: 'pointer' }}
+                            >
+                              Delete Provider
+                            </span>
+                          </SettingsDropdown.Item>
+                          <SettingsDropdown.Item className="payments-desk__settings-item">
+                            <span
+                              style={{ cursor: 'pointer' }}
+                              onClick={() => {
+                                setIs_default(main?.id === item.id);
+                                setSelectedProvider({
+                                  name: item.name,
+                                  address: item.address,
+                                  id: item.id!,
+                                  chain_id: item.chain_id,
+                                  provider_type: item.provider_type,
+                                });
+                                changeAddress.open();
+                              }}
+                            >
+                              Change address
+                            </span>
+                          </SettingsDropdown.Item>
+                        </SettingsDropdown>
+                      </div>
                     </div>
+                  <Hint text={item.address} className="payments-desk__hint" maxWidth={600} margin={2}>
+                    <button
+                      className="payments-desk__address"
+                      onClick={() => handleCopyToClipboard(item.address)}
+                    >
+                      <CopyIcon />
+                      <span>
+                        {item.address.slice(0, 5) + '...' + item.address.slice(63)}
+                      </span>
+                    </button>
                   </Hint>
 
                   <div className="payments-desk__settings">

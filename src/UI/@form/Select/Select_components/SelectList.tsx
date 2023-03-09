@@ -98,7 +98,7 @@ const SelectList: React.FC<SelectListProps> = ({
       unmountOnExit
       mountOnEnter
     >
-      <div className={clsx('ui-select-list', className)} ref={listRef}>
+      <div className={clsx('ui-select-list', className)} data-class="list-main" ref={listRef}>
         {before}
         <ul className="ui-select-list__list" ref={elementRef} data-role="list">
           {items}

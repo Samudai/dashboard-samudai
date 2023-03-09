@@ -4,7 +4,7 @@ import { useParams } from 'react-router-dom';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import routes from 'root/router/routes';
 import { replaceParam } from 'root/router/utils';
-import { toggleExtendedSidebar } from 'store/features/app/slice';
+import { toggleExtendedSidebar, toggleMenu } from 'store/features/app/slice';
 import { selectAccessList, selectActiveDao } from 'store/features/common/slice';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
@@ -30,8 +30,12 @@ const SidebarOverview = () => {
     useTypedSelector(selectAccessList)?.[activeDao!] ===
     AccessEnums.AccessType.MANAGE_DAO;
 
-  const onClick = () => dispatch(toggleExtendedSidebar(false));
   const alertPopup = usePopup();
+
+  const onClick = () => {
+    dispatch(toggleExtendedSidebar(false));
+    dispatch(toggleMenu(false));
+  };
 
   useEffect(() => {
     if (jobRef.current !== null) {
@@ -93,13 +97,23 @@ const SidebarOverview = () => {
         )}
         {/* <RouteLink
           refValue={jobRef}
-          onClick={(e) => {
-            e.stopPropagation();
-            toast('Success', 5000, 'This feature is coming soon!', '')();
-          }}
-          to={'#'}
+          // onClick={(e) => {
+          //   e.stopPropagation();
+          //   toast('Success', 5000, 'This feature is coming soon!', '')();
+          // }}
+          to={`/jobs`}
           icon={<JobsBoardIcon />}
           title="Jobs Board"
+        />
+        <RouteLink
+          refValue={jobRef}
+          // onClick={(e) => {
+          //   e.stopPropagation();
+          //   toast('Success', 5000, 'This feature is coming soon!', '')();
+          // }}
+          to={`/messages/${activeDao}`}
+          icon={<JobsBoardIcon />}
+          title="Feed Board"
         /> */}
         {/* <RouteLink
           onClick={onClick}
@@ -112,7 +126,7 @@ const SidebarOverview = () => {
           to={routes.rewards}
           icon={<SidebarIcons.Rewards />}
           title="Rewards"
-        /> */}
+      />*/}
       </nav>
       <PopupBox active={alertPopup.active} onClose={alertPopup.close}>
         <DashboardAlert onClose={alertPopup.close} />

@@ -28,3 +28,31 @@
   min-width: 104px;
   padding: 11px;
 }
+
+@media (max-width: $tablet){
+  .col {
+    &.colAction,
+    &.colTime {
+      display: none;
+    }
+
+        &.colPerson {
+          flex-grow: 1;
+        }
+
+    &.colControl {
+      max-width: 145px;
+
+      button {
+        min-width: unset;
+        width: 100%;
+      }
+    }
+  }
+}
+
+@media (max-width: $mobile_small){
+  .col.colControl {
+    max-width: 40%;
+  }
+}

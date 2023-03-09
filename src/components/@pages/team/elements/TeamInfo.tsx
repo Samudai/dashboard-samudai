@@ -93,13 +93,9 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
     <ul className={styles.root}>
       {/* Tasks */}
       <li className={styles.tasks}>
-        <div className={styles.tasksCol}>
+        <div className={clsx(styles.tasksCol, styles.tasksColBlocks)}>
           <div
-            className={styles1.blocksItem}
-            style={{
-              marginRight: '100px',
-              minWidth: '150px',
-            }}
+            className={clsx(styles1.blocksItem, styles.blocksItem)}
           >
             <div className={styles1.blocksHead}>
               <h4
@@ -124,7 +120,7 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
             </p> */}
             </div>
           </div>
-          <div className={styles1.blocksItem} style={{ minWidth: '150px' }}>
+          <div className={clsx(styles1.blocksItem, styles.blocksItem)}>
             <div className={styles1.blocksHead}>
               <h4
                 className={styles1.blocksTitle}
@@ -206,7 +202,8 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
       {/* Skills */}
       <li className={styles.skills}>
         <h3 className={styles.title}>Skills</h3>
-        {selectedMember.skills && selectedMember.skills.length > 0 ? (
+        {/* Start */}
+        {/* {selectedMember.skills && selectedMember.skills.length > 0 ? (
           <SkillList
             className={styles.skillsList}
             skills={selectedMember?.skills}
@@ -214,7 +211,13 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
           />
         ) : (
           <p className={styles.noInfo}>No skills.</p>
-        )}
+        )} */}
+        {/* END */}
+        <SkillList
+          className={styles.skillsList}
+          skills={['User Research', 'Design Systems']}
+          hideCross
+        />
         {/* <SkillList className={styles.skillsList} skills={[] || user.skills} /> */}
       </li>
       {/* Bounty */}
@@ -226,7 +229,19 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
       {/* Updates */}
       <li className={styles.updates}>
         <h3 className={styles.title}>Recent Activity</h3>
-        {selectedMember &&
+        <ul className={styles.updatesList}>
+          {[
+            {
+              action_type: 'taskCreated',
+            }, {
+              action_type: 'reviewAdded'
+            }
+          ].map((item: any, id: number) => {
+            return <TeamUpdate key={id}>{returnData(item, 'Daymere')}</TeamUpdate>;
+          })}
+        </ul>
+
+        {/* {selectedMember &&
         selectedMember.last_activity &&
         selectedMember.last_activity.length > 0 ? (
           <ul className={styles.updatesList}>
@@ -240,7 +255,7 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
           </ul>
         ) : (
           <p className={styles.noInfo}>No actions yet.</p>
-        )}
+        )} */}
       </li>
     </ul>
   );

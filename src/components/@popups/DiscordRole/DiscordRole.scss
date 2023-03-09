@@ -1,6 +1,3 @@
-
-
-
 .discord-role__popup {
   .popup-box__scrollable {
     align-items: center;
@@ -9,6 +6,13 @@
 .discord-role {
   padding: 40px 30px 30px;
   max-width: 390px;
+
+  @media (max-width: $mobile_big) {
+    max-width: 100%;
+  }
+  @media (max-width: $mobile) {
+    padding: 20px;
+  }
 }
 .discord-role__title {
   text-transform: capitalize;

@@ -123,33 +123,41 @@
 }
 
 // Small
-.meeting-calendar.small {
-  .meetings-calendar-cells {
-    padding-top: 10px;
-  }
-  .meeting-calendar__cell {
-    padding: 4px;
-  }
-  .meeting-calendar__cell-content {
-    padding: 0;
-  }
-  .meeting-calendar__meeting,
-  .meeting-calendar__plus-icon {
-    display: none;
-  }
-  .meeting-calendar__cell-wrapper {
-    border-radius: 8px;
-    padding: 3px;
-  }
-  .meeting-calendar__cell-content {
-    min-width: 30px;
-    min-height: 30px;
+@media (min-width: 992px) {
+  .meeting-calendar.small {
+    .meetings-calendar-cells {
+      padding-top: 10px;
+    }
 
-    align-items: center;
-    justify-content: center;
-  }
-  .meeting-calendar__cell-day {
-    font-size: 17px;
-    text-align: center;
+    .meeting-calendar__cell {
+      padding: 4px;
+    }
+
+    .meeting-calendar__cell-content {
+      padding: 0;
+    }
+
+    .meeting-calendar__meeting,
+    .meeting-calendar__plus-icon {
+      display: none;
+    }
+
+    .meeting-calendar__cell-wrapper {
+      border-radius: 8px;
+      padding: 3px;
+    }
+
+    .meeting-calendar__cell-content {
+      min-width: 30px;
+      min-height: 30px;
+
+      align-items: center;
+      justify-content: center;
+    }
+
+    .meeting-calendar__cell-day {
+      font-size: 17px;
+      text-align: center;
+    }
   }
 }

@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import { getDaoMembersResponse } from '../store/services/Dao/model';
 import { TeamMember, TeamMemberResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
+import { members } from 'root/members';
 import { mockup_users } from 'root/mockup/users';
 import {
   useLazyGetDaoMemberInfoQuery,

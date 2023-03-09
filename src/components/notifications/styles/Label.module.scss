@@ -24,3 +24,12 @@
     background: $clr-lavender;
   }
 }
+
+
+@media (max-width: $mobile_big){
+  .root {
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+  }
+}

@@ -16,6 +16,7 @@ import Notification from 'ui/SVG/Notification';
 import Settings from 'ui/SVG/Settings';
 import { getMemberId } from 'utils/utils';
 import styles from './Header.module.scss';
+import { toggleMenu } from 'store/features/app/slice';
 
 interface HeaderProps {
   className?: string;
@@ -76,6 +77,9 @@ const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
             ? title()
             : title}
         </h2>
+        <a href="https://samudai.xyz" className={styles.logo}>
+          <img src={require('images/logo.png')} alt="logo" />
+        </a>
         <div className={styles.bar}>
           <div className={styles.control}>
             <NavLink
@@ -107,6 +111,11 @@ const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
             </NavLink>
           </div>
         </div>
+        <button className={styles.burgermenu} onClick={() => dispatch(toggleMenu(true))}>
+          <span />
+          <span />
+          <span />
+        </button>
       </div>
     </header>
   );

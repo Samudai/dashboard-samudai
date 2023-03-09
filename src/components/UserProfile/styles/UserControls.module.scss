@@ -80,3 +80,35 @@
     color: $clr-green;
   }
 }
+
+@media (max-width: $laptop_small) {
+  .root {
+    flex-direction: row;
+    justify-content: center;
+  }
+  .btn {
+    + .btn {
+      margin-top: 0;
+    }
+  }
+  .claimBtn {
+    margin: 0;
+    margin-left: 16px;
+  }
+}
+
+@media (max-width: $mobile){
+  .root {
+    flex-direction: column;
+  }
+  .btn {
+    width: 100%;
+
+    + .btn {
+      margin-top: 16px;
+    }
+  }
+  .claimBtn {
+    margin-left: 0;
+  }
+}

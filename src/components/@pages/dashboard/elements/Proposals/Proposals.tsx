@@ -95,21 +95,20 @@ const Proposals: React.FC = () => {
           <ul className="orange-scrollbar ul">
             {data.map((item, index) => {
               return (
-                <li>
-                  <ProposalView
-                    title={`${item.title}`}
-                    status={
-                      item.state === 'pending'
-                        ? 'Pending'
-                        : item.state === 'closed'
-                        ? 'Closed'
-                        : item.state === 'active'
-                        ? 'Active'
-                        : item.state
-                    }
-                    onDetails={() => handleView(item)}
-                  />
-                </li>
+                <ProposalView
+                  key={index}
+                  title={`${item.title}`}
+                  status={
+                    item.state === 'pending'
+                      ? 'Pending'
+                      : item.state === 'closed'
+                      ? 'Closed'
+                      : item.state === 'active'
+                      ? 'Active'
+                      : item.state
+                  }
+                  onDetails={() => handleView(item)}
+                />
               );
             })}
           </ul>

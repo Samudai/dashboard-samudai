@@ -50,7 +50,7 @@ const DiscussionItem: React.FC<DiscussionItemProps> = ({
       to={'/' + daoid + routes.dicussions + '/' + data.discussion_id}
       data-active={active}
     >
-      <ul className={styles.wrapper}>
+      <ul className={styles.wrapper} data-role="wrapper">
         <li className={styles.colTopic} style={{ marginBottom: '10px' }}>
           <p className={styles.title}>{cutText(data?.topic, 100)}</p>
           {minimum && (
@@ -60,8 +60,8 @@ const DiscussionItem: React.FC<DiscussionItemProps> = ({
           )}
         </li>
         {!minimum && (
-          <React.Fragment>
-            <li className={styles.colAuthor}>
+          <li className={styles.colCenter}>
+            <div className={styles.colAuthor}>
               <p className={styles.name}>By</p>
               <div className={styles.authorImg}>
                 <img
@@ -71,16 +71,16 @@ const DiscussionItem: React.FC<DiscussionItemProps> = ({
                 />
               </div>
               <p className={styles.authorName}>{data?.created_by?.name}</p>
-            </li>
-            <li className={styles.colCreated}>
+            </div>
+            <div className={styles.colCreated}>
               <p className={styles.name}>{dayjs(data?.created_at).fromNow()}</p>
-            </li>
-            <li className={styles.colType}>
+            </div>
+            <div className={styles.colType}>
               <p className={styles.type} data-type={data?.category?.toLowerCase()}>
                 {capitaliseFirstLetter(data?.category)}
               </p>
-            </li>
-          </React.Fragment>
+            </div>
+          </li>
         )}
         <li className={styles.colParticipants}>
           <p className={styles.name}>Participants</p>

@@ -1,7 +1,11 @@
+import { useEffect, useState } from 'react';
+import React from 'react';
 import clsx from 'clsx';
+import { previewFile } from 'utils/fileupload/fileupload';
 import { FileHelper } from 'utils/helpers/FileHelper';
 import { openUrl } from 'utils/linkOpen';
 import styles from './styles/File.module.scss';
+
 
 interface FileProps {
   className?: string;
@@ -9,13 +13,42 @@ interface FileProps {
   url: string;
   size: string;
   download?: boolean;
+  onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
 }
 
-const File: React.FC<FileProps> = ({ name, size, url, className, download = true }) => {
+const File: React.FC<FileProps> = ({
+  name,
+  size,
+  url,
+  className,
+  onClick,
+  download = true,
+}) => {
+  const [imageUrl, setImageUrl] = useState('');  
+
+  useEffect(() => {
+    (async () => {
+      if(!url.startsWith('blob')){
+        const imageurl = await previewFile(url, name);
+        setImageUrl(imageurl);
+      }
+      else{
+        setImageUrl(url);
+      }
+    })();
+  }, []);
+
   return (
-    <a href={openUrl(url)} className={clsx(styles.root, className)} download={download}>
-      <div className={styles.icon}>
-        <img src={FileHelper.getIcon(name)} alt="file" />
+    <a
+      href={download && openUrl(url)}
+      target="_blank"
+      className={clsx(styles.root, className)}
+      download={download}
+      onClick={onClick}
+      rel="noreferrer"
+    >
+      <div className={styles.icon} data-class="icon">
+        <img src={imageUrl} alt="file" />
       </div>
       <div className={styles.info} data-role="info">
         <h4 className={styles.name} data-role="name">

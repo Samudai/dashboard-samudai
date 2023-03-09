@@ -14,7 +14,8 @@ const VerifyIcon = (props: React.SVGProps<SVGSVGElement>) => {
       <path
         d="M6.00058 7.99935L7.33391 9.33268L10.0006 6.66602"
         // className="svg-stroke"
-        stroke="#52585E"
+        data-stroke
+        // stroke="#52585E"
         strokeWidth="1.5"
         stroke-linecap="round"
         strokeLinejoin="round"

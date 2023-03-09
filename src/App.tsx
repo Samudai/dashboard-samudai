@@ -13,6 +13,9 @@ import FastNotifications from 'components/FastNotifications';
 import listenNotification from 'utils/notification/listenNotification';
 import { toggleScroll } from 'utils/use';
 import { getMemberId } from 'utils/utils';
+import Menu from 'components/menu/menu';
+import { useNavigate } from 'react-router-dom';
+
 
 const socket = store.getState().commonReducer.socket;
 const provider = store.getState().commonReducer.provider;
@@ -20,6 +23,9 @@ const provider = store.getState().commonReducer.provider;
 const App = () => {
   const dispatch = useTypedDispatch();
   const activePopups = useTypedSelector(selectPopupsActive);
+  const navigate = useNavigate();
+
+  (window as any).navigate = navigate;
 
   // useEffect(() => {
   //   const isShowPopup = activePopups > 0;
@@ -35,6 +41,7 @@ const App = () => {
 
   return (
     <React.Fragment>
+      <Menu />
       <FastNotifications />
       <Routing />
     </React.Fragment>

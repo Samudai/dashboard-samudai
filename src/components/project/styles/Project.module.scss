@@ -72,3 +72,42 @@
   margin-top: 40px;
   margin-left: 210px;
 }
+
+.buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.controls {
+  margin-top: 50px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: $tablet_big) {
+  .centerItem {
+    align-items: flex-start;
+  }
+
+  .buttons,
+  .controls {
+    flex-direction: column;
+  }
+}
+@media (max-width: $tablet){
+  .integrationsBtn,
+  .shareBtn,
+  .shareSave {
+    max-width: 100%;
+    width: 100%;
+  }
+  .shareBtn {
+    + .shareBtn {
+      margin-top: 14px;
+    }
+  }
+  .controls {
+    margin-top: 25px;
+  }
+}

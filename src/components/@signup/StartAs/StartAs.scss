@@ -34,3 +34,19 @@
   color: $clr-orange;
   font: $fontMedium;
 }
+
+@media (max-width: $laptop) {
+  .startas__sign {
+    flex-direction: column;
+  }
+  .startas__btn {
+    flex-basis: 100%;
+
+    + .startas__btn {
+      margin-top: 20px;
+    }
+  }
+  .startasbtn {
+    width: 100%;
+  }
+}

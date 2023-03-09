@@ -3,14 +3,14 @@ import './RouteHeader.scss';
 
 interface RouteHeaderProps {
   className?: string;
-  title: string;
+  title?: string;
   children?: React.ReactNode;
 }
 
 const RouteHeader: React.FC<RouteHeaderProps> = ({ className, title, children }) => {
   return (
     <header className={clsx('route-header', className)}>
-      <h1 className="route-header__title" data-role="rh-title">{title}</h1>
+      {title && <h1 className="route-header__title" data-role="rh-title">{title}</h1>}
       {children}
     </header>
   );

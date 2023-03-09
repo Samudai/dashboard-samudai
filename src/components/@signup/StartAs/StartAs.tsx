@@ -85,7 +85,7 @@ const StartAs: React.FC<StartAsProps> = ({ state, setState, onNextModal }) => {
         <></>
       )}
       <div className="modal-controls startas__controls">
-        {!!state.account_type && <ControlButton title="Next" onClick={handleNext} />}
+        {!!state.account_type && <ControlButton className='startasbtn' title="Next" onClick={handleNext} />}
       </div>
     </Modal>
   );

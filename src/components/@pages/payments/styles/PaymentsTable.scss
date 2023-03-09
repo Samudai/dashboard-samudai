@@ -38,25 +38,28 @@
   //   width: 11.6%;
   // }
   &_type {
-    width: 15.6%;
+    flex-grow: 1;
   }
   &_date {
     width: 15%;
   }
   &_amount {
-    width: 15%;
+    width: 11%;
   }
   &_currency {
     width: 13.4%;
   }
   &_request {
-    width: 16.5%;
+    width: 14.5%;
   }
   &_approved {
     width: 12%;
   }
   &_status {
-    flex-grow: 1;
+    width: 100px;
+  }
+  &_link {
+    width: 36px;
   }
 }
 
@@ -205,5 +208,73 @@
     margin-left: 8px;
     font: 600 14px/1.43 $lato;
     color: $clr-green;
+  }
+}
+
+@media (max-width: $tablet) {
+  .payments-table__row_title {
+    display: none;
+  }
+  .payments-table__row-content {
+    background: $clr-black-main;
+    border-radius: 12px;
+    flex-wrap: wrap;
+  }
+  .payments-table__col {
+    &_type {
+      width: calc(100% - 144px);
+      order: 1;
+    }
+
+    &_date {
+      display: none;
+    }
+
+    &_amount {
+      width: 65px;
+      order: 2;
+      justify-content: flex-end;
+      padding-right: 4px;
+    }
+
+    &_currency {
+      width: 35px;
+      order: 3;
+    }
+
+    &_request {
+      width: auto;
+      flex-grow: 1;
+      margin-top: 16px;
+      order: 5;
+      width: 14.5%;
+    }
+
+    &_approved {
+      margin-top: 16px;
+      width: auto;
+      flex: 1 1 auto;
+      order: 6;
+      max-width: 100px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    &_status {
+      margin-top: 16px;
+      width: 100px;
+      order: 7;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    &_link {
+      padding-left: 8px;
+      width: 44px;
+      order: 4;
+    }
+  }
+  .payments-table__status {
+    width: auto;
   }
 }

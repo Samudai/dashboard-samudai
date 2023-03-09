@@ -46,6 +46,7 @@
   font: 600 16px/1.25 $nunito;
   color: $clr-white;
   text-align: center;
+  @include textOverflowVertical(1);
 }
 .cb-profiles-slide__rate {
   margin-top: 7px;
@@ -65,4 +66,66 @@
   margin-top: auto;
   font: 600 14px/1 $lato;
   color: $clr-orange;
+}
+.cb-profiles__nav {
+  display: none;
+  margin-top: 25px;
+  align-items: center;
+  justify-content: space-between;
+}
+.cb-profiles__nav-left,
+.cb-profiles__nav-right {
+  display: flex;
+  align-items: center;
+}
+.cb-profiles__nav-right {
+  .cb-profiles__nav-btn {
+    transform: scaleX(-1);
+  }
+}
+.cb-profiles__nav-btn {
+  width: 14px;
+  height: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  svg {
+    height: 100%;
+  }
+  [data-stroke] {
+    stroke: $clr-green;
+  }
+
+  &:disabled {
+    svg [data-stroke] {
+      stroke: $clr-gray-dark;
+    }
+  }
+
+  + .cb-profiles__nav-btn {
+    margin-left: 18px;
+  }
+}
+.cb-profiles__nav-screen {
+  padding-inline: 8px;
+  font: $fontMedium;
+  color: $clr-white;
+}
+@media (max-width: $laptop_small) {
+  .cb-profiles__controls {
+    display: none;
+  }
+  .block.cb-profiles {
+    border-radius: 20px;
+  }
+  .cb-profiles__swiper {
+    margin-inline: -5px;
+  }
+  .cb-profiles__swiper-slide {
+    padding-inline: 5px;
+  }
+  .cb-profiles__nav {
+    display: flex;
+  }
 }

@@ -69,7 +69,9 @@ const SidebarDao: React.FC<{ mini?: boolean }> = ({ mini }) => {
         navigate(`${newPath}`);
       }
     } else {
-      if (path[1] === 'dashboard' && DAOList.length > 0) {
+      if (!!path[1] && path[1] === 'jobs') {
+        navigate(`/jobs`);
+      } else if (path[1] === 'dashboard' && DAOList.length > 0) {
         navigate(`/${activeDAO.id}/dashboard/1`);
       } else {
         navigate('/dashboard/1');
@@ -101,7 +103,7 @@ const SidebarDao: React.FC<{ mini?: boolean }> = ({ mini }) => {
         });
         dispatch(
           changeActiveDao({
-            activeDao: '' + activeDAO.id,
+            activeDao: '' + activeDAO.id || dao![0]?.id,
           })
         );
         dispatch(
@@ -122,7 +124,7 @@ const SidebarDao: React.FC<{ mini?: boolean }> = ({ mini }) => {
           if (!!loadUrl) {
             if (loadUrl === '/' || '/signup' || '/check')
               navigate(`/${dao![0].id}/dashboard/1`);
-            loadUrl !== ('/check' || '/' || '/signup')
+            loadUrl !== ('/check' || '/' || '/signup' || '/jobs')
               ? navigate(loadUrl)
               : navigate(`/${dao![0].id}/dashboard/1`);
           }
@@ -191,7 +193,7 @@ const SidebarDao: React.FC<{ mini?: boolean }> = ({ mini }) => {
         );
         dispatch(
           changeActiveDao({
-            activeDao: '' + activeDAO.id,
+            activeDao: '' + activeDAO.id || res?.data?.[0]?.dao_id!,
           })
         );
         dispatch(

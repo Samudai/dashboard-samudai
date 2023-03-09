@@ -3,7 +3,7 @@
   height: 40px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: #FFE400;
+  background: #ffe400;
 
   display: flex;
   align-items: center;
@@ -19,7 +19,7 @@
 }
 .input {
   margin-top: 48px;
-  [data-role="title"] {
+  [data-role='title'] {
     padding-left: 4px;
     color: $clr-white;
   }
@@ -29,4 +29,9 @@ button.doneBtn {
   margin-left: auto;
   padding: 14px;
   min-width: 129px;
+}
+@media (max-width: $tablet_small) {
+  button.doneBtn {
+    width: 100%;
+  }
 }

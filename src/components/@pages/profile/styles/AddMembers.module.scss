@@ -55,4 +55,8 @@
   padding: 14px;
   min-width: 129px;
   justify-content: center;
+
+  @media (max-width: $tablet){
+    width: 100%;
+  }
 }

@@ -32,7 +32,7 @@ const BlogsPopup: React.FC<BlogsPopupProps> = ({ blogs, fetchData, onClose1 }) =
     useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
 
   return (
-    <Popup className={styles.root}>
+    <Popup className={styles.root} onClose={onClose1}>
       <div className={styles.head}>
         <h2 className={styles.headTitle}>Latest Blogs</h2>
         {access && (

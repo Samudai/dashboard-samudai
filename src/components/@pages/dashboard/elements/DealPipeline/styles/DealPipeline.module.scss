@@ -35,3 +35,29 @@
 .createForm[data-role='popup'] {
   padding: 45px 30px 40px;
 }
+
+@media (max-width: $tablet) {
+  .root {
+    padding: 15px 19px;
+    border-radius: 20px;
+  }
+  .marginRight20 {
+    margin-right: 0;
+  }
+  .markIcon {
+    display: none;
+  }
+  .applyBtn {
+    min-width: auto;
+    white-space: nowrap;
+    span {
+      margin-left: 0;
+    }
+  }
+}
+
+@media (max-width: $mobile_big) {
+  .createForm[data-role='popup'] {
+    padding: 30px 20px 40px;
+  }
+}

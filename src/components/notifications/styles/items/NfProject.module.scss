@@ -1,6 +1,3 @@
-
-
-
 .root {
   display: flex;
   align-items: center;
@@ -10,12 +7,10 @@
   align-items: center;
 
   &.colTitle {
-    width: 25.9%;
-    // flex-grow: 1;
+    flex-grow: 1;
   }
   &.colProgress {
-    // width: 29.5%;
-    flex-grow: 1;
+    width: 30%;
     padding-left: 24px;
   }
   &.colInfo {
@@ -103,4 +98,45 @@
   margin-left: 4px;
   font: $fontSmall;
   color: $clr-white;
+}
+
+@media (max-width: $laptop_small) {
+  .root {
+    flex-wrap: wrap;
+  }
+  .col {
+    &.colTitle {
+      width: 100%;
+    }
+
+    &.colProgress {
+      margin-top: 24px;
+      width: 100%;
+      padding-left: 0;
+    }
+
+    &.colInfo {
+      margin-top: 24px;
+      width: 100%;
+      padding-left: 0;
+    }
+
+    &.colControl {
+      width: 100%;
+      margin-top: 24px;
+      padding-left: 0;
+      width: 100%;
+    }
+  }
+  .list {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .progress [data-role='progress'] {
+    max-width: 100%;
+  }
+  .controlBtn {
+    max-width: calc(50% - 16px);
+    min-width: calc(50% - 16px);
+  }
 }

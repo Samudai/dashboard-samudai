@@ -205,6 +205,7 @@ export const {
   useLazyGetBlogQuery,
   useAddReviewsMutation,
   useLazyGetReviewQuery,
+  useGetDashboardIdQuery,
   useLazyGetDashboardIdQuery,
   useUpdateDashboardWidgetMutation,
   useCreateDashboardMutation,
