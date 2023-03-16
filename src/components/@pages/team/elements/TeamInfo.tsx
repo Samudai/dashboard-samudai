@@ -23,6 +23,7 @@ import TeamFiles from './TeamFiles';
 import TeamUpdate from './TeamUpdate';
 import styles from '../styles/TeamInfo.module.scss';
 
+
 interface TeamInfoProps {
   user: TeamMemberResponse;
 }
@@ -60,7 +61,9 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
     ],
   };
 
-  const [getProjects, { data, isSuccess }] = useGetProjectByMemberIdMutation();
+  const [getProjects, { data, isSuccess }] = useGetProjectByMemberIdMutation({
+    fixedCacheKey: activeDAO,
+  });
 
   const fetchProjects = async () => {
     getProjects(payload)
@@ -73,7 +76,9 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
 
   useEffect(() => {
     // fetchProjects();
-    fetchProjects();
+    if(!data){
+      fetchProjects();
+    }
     console.log('Dao Changed to', activeDAO);
   }, [activeDAO, roles]);
 

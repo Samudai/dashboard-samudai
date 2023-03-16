@@ -6,27 +6,14 @@ import Popup from '../components/Popup/Popup';
 import PopupBox from '../components/PopupBox/PopupBox';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
-import {
-  ActivityEnums,
-  NotificationsEnums,
-  ProjectEnums,
-} from '@samudai_xyz/gateway-consumer-types';
+import { ActivityEnums, NotificationsEnums, ProjectEnums } from '@samudai_xyz/gateway-consumer-types';
 import dayjs, { Dayjs } from 'dayjs';
 import { selectActiveDao, selectRoles } from 'store/features/common/slice';
 import { addSingleProject } from 'store/features/projects/projectSlice';
 import { useLazySearchMemberByDaoQuery } from 'store/services/Search/Search';
 import { getProjectByMemberIdQRequest } from 'store/services/projects/model';
-import {
-  useLazyCheckGithubReposQuery,
-  useLazyGetCurrencyForAddressQuery,
-  useLazyGetDepartmentByDaoIdQuery,
-  useLazyGetReposQuery,
-  useLazyGetTokensQuery,
-} from 'store/services/projects/totalProjects';
-import {
-  useAddProjectsByMemberMutation,
-  useGetProjectByMemberIdMutation,
-} from 'store/services/userProfile/userProfile';
+import { useLazyCheckGithubReposQuery, useLazyGetCurrencyForAddressQuery, useLazyGetDepartmentByDaoIdQuery, useLazyGetReposQuery, useLazyGetTokensQuery } from 'store/services/projects/totalProjects';
+import { useAddProjectsByMemberMutation, useGetProjectByMemberIdMutation } from 'store/services/userProfile/userProfile';
 import store from 'store/store';
 import useInput from 'hooks/useInput';
 import usePopup from 'hooks/usePopup';
@@ -44,6 +31,7 @@ import { toast } from 'utils/toast';
 import { IUser } from 'utils/types/User';
 import { getMemberId } from 'utils/utils';
 import styles from './ProjectCreate.module.scss';
+
 
 interface ProjectCreateProps {
   fetch1?: (arg0: getProjectByMemberIdQRequest) => void;
@@ -115,10 +103,12 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
   const [checkGithubRepos] = useLazyCheckGithubReposQuery();
   const [getCurrency] = useLazyGetCurrencyForAddressQuery();
 
-  const [getProjects, { data: getProjectsData, isSuccess }] =
-    useGetProjectByMemberIdMutation();
+  const [getProjects, { data: getProjectsData, isSuccess }] = useGetProjectByMemberIdMutation({ 
+    fixedCacheKey: activeDAO 
+  });
   const [departmentByDao] = useLazyGetDepartmentByDaoIdQuery();
   const [getTokens] = useLazyGetTokensQuery();
+  
 
   useEffect(() => {
     const fun = async () => {
@@ -193,6 +183,16 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
         'Deadline cannot be before start date'
       )();
 
+    const payload = {
+      member_id: member_id,
+      daos: [
+        {
+          dao_id: activeDAO,
+          roles,
+        },
+      ],
+    };
+      
     addProjectApi({
       project: {
         start_date: !!startDate ? startDate?.toISOString() : new Date().toISOString(),
@@ -277,6 +277,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
             id: res.data.project_id,
           },
         });
+        getProjects(payload)
         onClose?.();
       })
       .catch((err) => {

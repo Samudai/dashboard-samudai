@@ -12,7 +12,7 @@ import { setMemberData } from 'store/features/common/slice';
 import { searchRes, searchVal } from 'store/services/Search/Model';
 import { useLazyUniversalSearchQuery } from 'store/services/Search/Search';
 import {
-  useGetMemberByIdMutation,
+  useLazyGetMemberByIdQuery,
   useLazyGetConnectionsByMemberIdQuery,
 } from 'store/services/userProfile/userProfile';
 import useDebounce from 'hooks/useDebounce';
@@ -32,7 +32,7 @@ interface SidebarProps {
 }
 
 const Sidebar: React.FC<SidebarProps> = ({ mini, className, onFocus }) => {
-  const [fetchUserProfile] = useGetMemberByIdMutation();
+  const [fetchUserProfile] = useLazyGetMemberByIdQuery();
   const [getConnections] = useLazyGetConnectionsByMemberIdQuery();
   const dispatch = useTypedDispatch();
   const memberId = getMemberId();
@@ -55,11 +55,9 @@ const Sidebar: React.FC<SidebarProps> = ({ mini, className, onFocus }) => {
   useEffect(() => {
     const fn = async () => {
       const member = await fetchUserProfile({
-        member: {
           type: 'member_id',
           value: memberId,
-        },
-      }).unwrap();
+      },true).unwrap();
       const connData = await getConnections(memberId).unwrap();
       // const connectionsData = [...rData?.data.connections, ...sData?.data.connections];
       dispatch(

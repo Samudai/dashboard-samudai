@@ -4,8 +4,8 @@ import { MembersEnums } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { setMemberData } from 'store/features/common/slice';
 import {
-  useGetMemberByIdMutation,
   useLazyGetConnectionsByMemberIdQuery,
+  useLazyGetMemberByIdQuery,
   useUpdateConnectionMutation,
 } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch } from 'hooks/useStore';
@@ -38,7 +38,7 @@ const ConnectionItem: React.FC<DiscoverySelectProps> = ({
 }) => {
   const navigate = useNavigate();
   const [updateConnection] = useUpdateConnectionMutation();
-  const [fetchUserProfile] = useGetMemberByIdMutation();
+  const [fetchUserProfile] = useLazyGetMemberByIdQuery();
   const [getConnections] = useLazyGetConnectionsByMemberIdQuery();
   const dispatch = useTypedDispatch();
   const { memberid } = useParams();
@@ -46,12 +46,13 @@ const ConnectionItem: React.FC<DiscoverySelectProps> = ({
 
   useEffect(() => {
     const fn = async () => {
-      const member = await fetchUserProfile({
-        member: {
+      const member = await fetchUserProfile(
+        {
           type: 'member_id',
           value: getMemberId(),
         },
-      }).unwrap();
+        true
+      ).unwrap();
       const connData = await getConnections(getMemberId()).unwrap();
       // const connectionsData = [...rData?.data.connections, ...sData?.data.connections];
       dispatch(
