@@ -85,6 +85,7 @@ export const userProfileApi = createApi({
       query: ({ type, value }) => ({
         url: `/api/member/fetch/${type}/${value}`,
       }),
+      providesTags : ['Member'],
     }),
     updateMember: builder.mutation<any, updateMemberReq>({
       query: (body) => ({

@@ -62,7 +62,7 @@ const About: React.FC = () => {
 
     if (!!member_id) {
       try {
-        const response = await getDao(member_id).unwrap();
+        const response = await getDao(member_id, true).unwrap();
         console.log('response:', response);
         const data = response?.data?.find((val) => val.dao_id === activeDAO);
         setDaoData({

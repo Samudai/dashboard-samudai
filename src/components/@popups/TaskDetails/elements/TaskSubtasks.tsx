@@ -55,7 +55,7 @@ const TaskSubtasks: React.FC<TaskSubtasksProps> = ({
         subtaskId: id,
         completed: !completed,
       }).unwrap();
-      const fetch = await fetchTasks(projectId).unwrap();
+      const fetch = await fetchTasks(projectId, true).unwrap();
       await getTaskDeatils();
       await getTaskDeatils();
     } catch (err: any) {
@@ -65,7 +65,7 @@ const TaskSubtasks: React.FC<TaskSubtasksProps> = ({
   const deleteHandler = async (id: string) => {
     try {
       const res = await deleteSubTask(id);
-      const fetch = await fetchTasks(projectId);
+      const fetch = await fetchTasks(projectId,true);
       await getTaskDeatils();
       await getTaskDeatils();
     } catch (err: any) {

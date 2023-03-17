@@ -44,7 +44,7 @@ const Team: React.FC<TeamProps> = () => {
     const memberData: any = await fetchMember({
       daoId: daoid!,
       memberId: u.member_id,
-    }).unwrap();
+    },true).unwrap();
     setSelectedMember(memberData.data);
     setLoading(false);
   };
@@ -52,13 +52,13 @@ const Team: React.FC<TeamProps> = () => {
   useEffect(() => {
     const fn = async () => {
       setLoading(true);
-      const teamData: any = await fetchTeamData(daoid!).unwrap();
+      const teamData: any = await fetchTeamData(daoid!,true).unwrap();
       console.log('team', teamData.data);
       const member_id = teamData.data[0].member_id;
       const memberData: any = await fetchMember({
         daoId: daoid!,
         memberId: member_id,
-      }).unwrap();
+      },true).unwrap();
       // console.log('team memdata', teamData.data);
       setSelectedMember(memberData.data);
       setCandidatActive(teamData?.data?.[0]!);

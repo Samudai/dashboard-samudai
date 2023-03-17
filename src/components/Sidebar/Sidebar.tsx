@@ -58,7 +58,7 @@ const Sidebar: React.FC<SidebarProps> = ({ mini, className, onFocus }) => {
           type: 'member_id',
           value: memberId,
       },true).unwrap();
-      const connData = await getConnections(memberId).unwrap();
+      const connData = await getConnections(memberId,true).unwrap();
       // const connectionsData = [...rData?.data.connections, ...sData?.data.connections];
       dispatch(
         setMemberData({ member: member.data!.member, connections: connData.data })

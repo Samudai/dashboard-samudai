@@ -32,11 +32,9 @@ export const discussionApi = createApi({
     }),
     getDiscussionsByMemberId: builder.query<getDiscussionByMemberIdResponse, string>({
       query: (id) => `/api/discussion/getfor/${id}`,
-      providesTags : ['discussion']
     }),
     getDiscussionsByProposal: builder.query<discussionByProposalRes, string>({
       query: (id) => `/api/discussion/byproposal/${id}`,
-      providesTags: ['discussion']
     }),
     createMessage: builder.mutation<any, createMessageReq>({
       query: (body) => ({

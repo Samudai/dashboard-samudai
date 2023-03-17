@@ -85,7 +85,7 @@ const SidebarDao: React.FC<{ mini?: boolean }> = ({ mini }) => {
     const member_id = !!parsedData && parsedData.member_id;
     if (!!member_id) {
       try {
-        const response = await getDao(member_id).unwrap();
+        const response = await getDao(member_id,true).unwrap();
         console.log('response:', response);
         const obj: any = {};
         response?.data?.forEach((val) => {
@@ -141,7 +141,7 @@ const SidebarDao: React.FC<{ mini?: boolean }> = ({ mini }) => {
     const member_id = !!parsedData && parsedData.member_id;
     if (!!member_id) {
       try {
-        const response = await getDao(member_id).unwrap();
+        const response = await getDao(member_id,true).unwrap();
         console.log('response:', response);
         const obj: any = {};
         response?.data?.forEach((val) => {
@@ -179,7 +179,7 @@ const SidebarDao: React.FC<{ mini?: boolean }> = ({ mini }) => {
     const localData = localStorage.getItem('signUp');
     const parsedData = !!localData && JSON.parse(localData);
     const member_id = !!parsedData && parsedData.member_id;
-    getDao(member_id)
+    getDao(member_id,true)
       .unwrap()
       .then((res) => {
         if (res?.data?.length === 0 || !res?.data) navigate(`/${getMemberId()}/profile/`);

@@ -53,7 +53,7 @@ const ConnectionItem: React.FC<DiscoverySelectProps> = ({
         },
         true
       ).unwrap();
-      const connData = await getConnections(getMemberId()).unwrap();
+      const connData = await getConnections(getMemberId(),true).unwrap();
       // const connectionsData = [...rData?.data.connections, ...sData?.data.connections];
       dispatch(
         setMemberData({ member: member.data!.member, connections: connData.data })

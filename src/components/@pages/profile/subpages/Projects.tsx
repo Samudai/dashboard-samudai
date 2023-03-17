@@ -86,7 +86,7 @@ const Projects: React.FC = () => {
 
   const fun = () => {
     const obj: any = [];
-    getDao(getMemberId()!)
+    getDao(getMemberId()!, true)
       .unwrap()
       .then((res) => {
         console.log('res', { res });

@@ -96,7 +96,7 @@ const DiscussionsChat: React.FC<DiscussionsChatProps> = () => {
   };
 
   const checkOptIn = async () => {
-    const res = await check({ discussionId: id!, memberId: getMemberId() }).unwrap();
+    const res = await check({ discussionId: id!, memberId: getMemberId() },true).unwrap();
     if (res?.data?.is_participant) {
       setShowControl(res?.data?.is_participant);
     } else {

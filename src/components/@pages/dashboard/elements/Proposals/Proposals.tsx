@@ -56,7 +56,7 @@ const Proposals: React.FC = () => {
     const localData = localStorage.getItem('signUp');
     const parsedData = !!localData && JSON.parse(localData);
     const member_id = !!parsedData && parsedData.member_id;
-    const response = await getDao(member_id).unwrap();
+    const response = await getDao(member_id, true).unwrap();
     const daoData = response?.data?.find((val) => val.dao_id === daoid);
     const snap = new Snapshot(daoData?.snapshot || '');
     localStorage.setItem('daoData', daoData?.snapshot!);

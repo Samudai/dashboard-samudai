@@ -87,7 +87,7 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
       const memberData: any = await fetchMember({
         daoId: daoid!,
         memberId: user?.member?.member_id,
-      }).unwrap();
+      },true).unwrap();
       console.log('team memdata', memberData);
       setSelectedMember(memberData.data);
     };

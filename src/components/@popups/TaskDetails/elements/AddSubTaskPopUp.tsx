@@ -51,8 +51,8 @@ const AddSubTaskPopUp: React.FC<BlogsAddProps> = ({
           task_id: id,
         },
       }).unwrap();
-      await fetchTasks(projectId).unwrap();
-      await fetchTasks(projectId).unwrap();
+      await fetchTasks(projectId,true).unwrap();
+      await fetchTasks(projectId,true).unwrap();
       await getTaskDeatils();
       await getTaskDeatils();
       setLoad(false);

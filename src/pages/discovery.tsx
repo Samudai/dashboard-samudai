@@ -88,7 +88,7 @@ const Discovery: React.FC = () => {
     try {
       setLoading(true);
       const res = await getDiscoveryDao(!!search ? `query=${search}` : '').unwrap();
-      const res3 = await getFavoriteDaos(getMemberId()).unwrap();
+      const res3 = await getFavoriteDaos(getMemberId(),true).unwrap();
       setDaoData(res?.data || ([] as DiscoverDAOResponse[]));
       const daoToFavMap = res3?.data?.favourite_list?.reduce((acc: any, dao: any) => {
         acc[dao?.dao_id] = dao?.favourite_id;
