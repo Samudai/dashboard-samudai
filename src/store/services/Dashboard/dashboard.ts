@@ -72,9 +72,9 @@ export const dashboardApi = createApi({
       }),
       invalidatesTags: ['daoSocials'],
     }),
-    getDefaultProvider: builder.query<getDefaultProviderRequest, string>({
-      query: (daoId) => `/api/provider/get/default/${daoId}`,
-    }),
+    // getDefaultProvider: builder.query<getDefaultProviderRequest, string>({
+    //   query: (daoId) => `/api/provider/get/default/${daoId}`,
+    // }),
     getBlog: builder.query<getBlogResponse, string>({
       query: (daoId) => `/api/dao/blog/get/${daoId}`,
       providesTags: ['blog'],
@@ -182,7 +182,7 @@ export const {
   useLazyGetActivityQuery,
   useLazyGetProjectActivityQuery,
   useAddTweetMutation,
-  useLazyGetDefaultProviderQuery,
+  // useLazyGetDefaultProviderQuery,
   useAddBlogMutation,
   useLazyGetBlogQuery,
   useAddReviewsMutation,
