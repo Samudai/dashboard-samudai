@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react';
 import { clsx } from 'clsx';
-import {
-  changeDropdown,
-  changeNotionProject,
-  selectActiveDao,
+import { 
+  changeDropdown, 
+  changeNotionProject, 
+  selectActiveDao 
 } from 'store/features/common/slice';
+import { useLazyGetDepartmentsQuery } from "store/services/Settings/settings";
+
 import { NotionProperty } from 'store/services/projects/model';
-import {
-  useGetNotionDatabaseMutation,
-  useGetNotionPropertiesMutation,
-  useLazyGetDepartmentByDaoIdQuery,
+import { 
+  useGetNotionDatabaseMutation, useGetNotionPropertiesMutation,
 } from 'store/services/projects/totalProjects';
 import useInput from 'hooks/useInput';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
@@ -35,7 +35,7 @@ const departments = ['Department1', 'Department2', 'Department3', 'Department4']
 const Done: React.FC<DoneProps> = ({ setStep }) => {
   const [getNotionDB] = useGetNotionDatabaseMutation();
   const [notionProperties] = useGetNotionPropertiesMutation();
-  const [departmentByDao] = useLazyGetDepartmentByDaoIdQuery();
+  const [departmentByDao] = useLazyGetDepartmentsQuery();
   const activeDao = useTypedSelector(selectActiveDao);
   const dispatch = useTypedDispatch();
 
@@ -63,7 +63,7 @@ const Done: React.FC<DoneProps> = ({ setStep }) => {
         setProjectName(data || []);
       })
       .then(() => {
-        departmentByDao(activeDao)
+        departmentByDao(activeDao,true)
           .unwrap()
           .then((res) => {
             const data = res.data?.map((item) => ({

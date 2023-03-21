@@ -11,8 +11,9 @@ import dayjs, { Dayjs } from 'dayjs';
 import { selectActiveDao, selectRoles } from 'store/features/common/slice';
 import { addSingleProject } from 'store/features/projects/projectSlice';
 import { useLazySearchMemberByDaoQuery } from 'store/services/Search/Search';
+import { useLazyGetDepartmentsQuery } from "store/services/Settings/settings";
 import { getProjectByMemberIdQRequest } from 'store/services/projects/model';
-import { useLazyCheckGithubReposQuery, useLazyGetCurrencyForAddressQuery, useLazyGetDepartmentByDaoIdQuery, useLazyGetReposQuery, useLazyGetTokensQuery } from 'store/services/projects/totalProjects';
+import { useLazyCheckGithubReposQuery, useLazyGetCurrencyForAddressQuery, useLazyGetReposQuery, useLazyGetTokensQuery } from 'store/services/projects/totalProjects';
 import { useAddProjectsByMemberMutation, useGetProjectByMemberIdMutation } from 'store/services/userProfile/userProfile';
 import store from 'store/store';
 import useInput from 'hooks/useInput';
@@ -106,7 +107,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
   const [getProjects, { data: getProjectsData, isSuccess }] = useGetProjectByMemberIdMutation({ 
     fixedCacheKey: activeDAO 
   });
-  const [departmentByDao] = useLazyGetDepartmentByDaoIdQuery();
+  const [departmentByDao] = useLazyGetDepartmentsQuery();
   const [getTokens] = useLazyGetTokensQuery();
   
 
@@ -136,7 +137,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
   useEffect(() => {
     const fun = async () => {
       try {
-        const res = await departmentByDao(activeDAO);
+        const res = await departmentByDao(activeDAO,true);
         const dep = res?.data?.data?.map((val) => {
           return { id: val.department_id, name: val.name };
         });

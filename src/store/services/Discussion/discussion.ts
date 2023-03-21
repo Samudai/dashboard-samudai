@@ -1,13 +1,13 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import store from 'store/store';
-import {
-  addParticipantReq,
-  creatDiscussionRequest,
-  createMessageReq,
+import { 
+  addParticipantReq, 
+  creatDiscussionRequest, 
+  createMessageReq, 
   discussionByProposalRes,
-  getDiscussionByMemberIdResponse,
-  getDiscussionResponse,
-  getMessageResponse,
+  getDiscussionByMemberIdResponse, 
+  getDiscussionResponse, 
+  getMessageResponse, 
 } from './model';
 
 require('dotenv').config();
@@ -43,7 +43,13 @@ export const discussionApi = createApi({
         body,
         // headers: { daoId: daoId },
       }),
-      invalidatesTags: ['message', 'discussion'],
+      // async onQueryStarted(props, { dispatch, queryFulfilled }) {
+      //   await queryFulfilled;
+      //   setTimeout(() => {
+      //     dispatch(discussionApi.util.invalidateTags(['message']));
+      //   }, 3000);
+      // },
+      invalidatesTags: ['message','discussion']
     }),
     getDiscussions: builder.query<getDiscussionResponse, string>({
       query: (id) => ({

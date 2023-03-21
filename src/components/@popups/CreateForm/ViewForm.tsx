@@ -51,7 +51,7 @@ const ViewForm: React.FC<ViewFormProps> = ({
     const fun = async () => {
       try {
         setLoad(false);
-        const res = await getResponse(form_id).unwrap();
+        const res = await getResponse(form_id,true).unwrap();
         setData(res?.data?.response.responses);
         console.log(res?.data?.response.responses);
         setLoad(true);
@@ -63,7 +63,7 @@ const ViewForm: React.FC<ViewFormProps> = ({
     const fun2 = async () => {
       try {
         setLoad(false);
-        const res = await taskResponse(response_id || form_id).unwrap();
+        const res = await taskResponse(response_id || form_id, true).unwrap();
         setDiscussionId(res?.data?.discussion_id);
         setFormType(res?.data?.response_type);
         setLoad(true);

@@ -20,7 +20,16 @@ export const dashboardApi = createApi({
       return headers;
     },
   }),
-  tagTypes: ['tweets', 'blog', 'review', 'userReview', 'projectActivity', 'daoSocials'],
+  tagTypes: [
+    'tweets',
+    'blog',
+    'review',
+    'userReview',
+    'projectActivity',
+    'daoSocials',
+    'form',
+    'responses',
+  ],
   endpoints: (builder) => ({
     getTweet: builder.query<any, string>({
       query: (daoId) => `/api/twitter/get/featured/${daoId}`,
@@ -134,6 +143,7 @@ export const dashboardApi = createApi({
     }),
     getForm: builder.query<getFormRes, string>({
       query: (daoId) => `/api/form/deal/get/dao/${daoId}`,
+      // providesTags: ['form'],
     }),
     getDaoSocials: builder.query<any, string>({
       query: (daoId) => `/api/dao/social/get/${daoId}`,
@@ -141,13 +151,16 @@ export const dashboardApi = createApi({
     }),
     responsesByFormID: builder.query<any, string>({
       query: (formId) => `/api/form/deal/response/get/${formId}`,
+      providesTags: ['responses'],
     }),
     getFormbyFormId: builder.query<getFormRes, string>({
       query: (formId) => `/api/form/deal/get/${formId}`,
+      providesTags: ['form'],
     }),
 
     responsesByDaoID: builder.query<any, string>({
       query: (daoid) => `/api/form/deal/response/getbydao/${daoid}`,
+      providesTags: ['responses'],
     }),
     taskResponseByForm: builder.query<any, string>({
       query: (formId) => `/api/taskformresponse/byformresponse/${formId}`,
@@ -158,6 +171,7 @@ export const dashboardApi = createApi({
         method: 'POST',
         body,
       }),
+      invalidatesTags: ['form'],
     }),
     createResponse: builder.mutation<any, { response: FormResponse; daoId: string }>({
       query: (body) => ({
@@ -165,6 +179,7 @@ export const dashboardApi = createApi({
         method: 'POST',
         body,
       }),
+      invalidatesTags: ['responses'],
     }),
     updateForm: builder.mutation<any, updateFormReq>({
       query: (body) => ({
@@ -172,6 +187,7 @@ export const dashboardApi = createApi({
         method: 'POST',
         body,
       }),
+      invalidatesTags: ['form'],
     }),
   }),
 });

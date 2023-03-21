@@ -52,9 +52,61 @@ const ConnectedApps: React.FC<ConnectedAppsProps> = (props) => {
     },
   });
 
+    const getConnectionsWC = () => {
+    getConnectedApps(getMemberId(), true)
+      .unwrap()
+      .then((res) => {
+        res?.data?.forEach((item) => {
+          switch (item.pluginType) {
+            case 'discord':
+              setList((prev) => ({
+                ...prev,
+                discord: {
+                  connected: item.connected,
+                  value: item.connected ? item.value! : '',
+                },
+              }));
+              break;
+            case 'gcal':
+              setList((prev) => ({
+                ...prev,
+                gcal: {
+                  connected: item.connected,
+                  value: item.connected ? item.value! : '',
+                },
+              }));
+              break;
+            case 'notion':
+              setList((prev) => ({
+                ...prev,
+                notion: {
+                  connected: item.connected,
+                  value: item.connected ? item.value! : '',
+                },
+              }));
+              break;
+            case 'github':
+              setList((prev) => ({
+                ...prev,
+                github: {
+                  connected: item.connected,
+                  value: item.connected ? item.value! : '',
+                },
+              }));
+              break;
+          }
+        });
+        setLoad(false);
+      })
+      .catch(() => {
+        setLoad(false);
+        console.log('error');
+      });
+  }
+
   useEffect(() => {
     setLoad(true);
-    getConnectedApps(getMemberId())
+    getConnectedApps(getMemberId(), true)
       .unwrap()
       .then((res) => {
         res?.data?.forEach((item) => {
@@ -128,6 +180,7 @@ const ConnectedApps: React.FC<ConnectedAppsProps> = (props) => {
           icon="/img/socials/discord.svg"
           isConnected={list.discord.connected}
           value={list.discord.value}
+          getConnections={getConnectionsWC}
         />
         <GcalIntegration
           name="Google Calendar"
@@ -141,12 +194,14 @@ const ConnectedApps: React.FC<ConnectedAppsProps> = (props) => {
           icon="/img/socials/github-2.svg"
           isConnected={list.github.connected}
           value={list.github.value}
+          getConnections={getConnectionsWC}
         />
         <IntegrationsConnectItem
           name="Notion"
           icon="/img/socials/notion.svg"
           isConnected={notionConnected || list.notion.connected}
           value={list.notion.value}
+          getConnections={getConnectionsWC}
         />
         {/* <IntegrationsCeramic
           name="Ceramic"
