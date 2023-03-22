@@ -67,7 +67,7 @@ const UserProfile: React.FC = () => {
     const member_id = !!parsedData && parsedData.member_id;
     if (!!member_id) {
       try {
-        const response = await getDao(member_id, true).unwrap();
+        const response = await getDao(member_id).unwrap();
         console.log('response:', response);
         const dao = response?.data?.length;
         setTotalDaos(dao! || 0);

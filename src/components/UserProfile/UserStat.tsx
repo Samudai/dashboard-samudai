@@ -58,7 +58,7 @@ const UserStat: React.FC<UserStatProps> = (props) => {
   const fetchDao = async () => {
     if (!!memberid) {
       try {
-        const response = await getDao(memberid!,true).unwrap();
+        const response = await getDao(memberid!).unwrap();
         console.log('response:', response);
         setDaos(response?.data || []);
 

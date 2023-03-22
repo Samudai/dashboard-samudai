@@ -455,7 +455,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
           onShowProfile={handleClickShowProfile}
           user={task.assignees}
           task={task}
-          getTaskDetails={getTaskDeatils}
+          getTaskDetails={getTaskDeatilsWC}
           onClose={contributorPopup.close}
         />
       </TaskContainer>

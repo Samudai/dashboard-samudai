@@ -22,7 +22,7 @@ const ActiveProjects: React.FC = () => {
   useEffect(() => {
     console.log('memberid', memberid);
     const obj: any = [];
-    getDao(memberid!, true)
+    getDao(memberid!)
       .unwrap()
       .then((res) => {
         console.log('res', { res });
