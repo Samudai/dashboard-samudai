@@ -18,6 +18,7 @@ interface ControlPanelProps {
   className?: string;
   value: string;
   onChange: (e: React.ChangeEvent<HTMLTextAreaElement>) => void;
+  onSend?: (content: string) => void;
   clear?: () => void;
   fetch?: () => void;
 }
@@ -26,6 +27,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
   className,
   value,
   onChange,
+  onSend,
   clear,
   fetch,
 }) => {
@@ -37,6 +39,11 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
   const validExtensions = ['pdf', 'doc', 'csv', 'xlsx', 'docx', 'jpg', 'jpeg', 'png'];
 
   const handleSend = async () => {
+    if (onSend) {
+      onSend(value);
+      clear && clear?.();
+      return;
+    }
     const payload = {
       message: {
         discussion_id: id!,

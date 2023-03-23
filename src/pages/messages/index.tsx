@@ -1,9 +1,12 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Outlet } from 'react-router-dom';
+import * as PushAPI from '@pushprotocol/restapi';
+import { ENV } from '@pushprotocol/restapi/src/lib/constants';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
-import { selectAccess } from 'store/features/common/slice';
-import { useTypedSelector } from 'hooks/useStore';
+import { changeChatKey, changeChatUser, selectChatKey, selectChatUser, setChats } from 'store/features/chats/slice';
+import { selectAccess, selectAccount, selectProvider } from 'store/features/common/slice';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import useTabs from 'hooks/useTabs';
 import Header from 'components/Header/Header';
 import Button from 'ui/@buttons/Button/Button';
@@ -13,8 +16,8 @@ import styles from 'styles/pages/messages.module.scss';
 
 const Tabs = {
   Personal: '',
-  Clans: 'clans',
-  Collaboration: 'collaboration',
+  // Clans: 'clans',
+  // Collaboration: 'collaboration',
 };
 
 const Messages: React.FC = () => {

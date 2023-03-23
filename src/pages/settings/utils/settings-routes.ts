@@ -1,4 +1,4 @@
-export const getSettingsRoutes = (daoid?: string): SettingsRoute[] => [
+export const getSettingsRoutes = (daoid?: string, memberId?: string): SettingsRoute[] => [
   {
     name: 'DAO',
     baseUrl: '/' + daoid + '/settings/dao',
@@ -14,7 +14,7 @@ export const getSettingsRoutes = (daoid?: string): SettingsRoute[] => [
   },
   {
     name: 'Contributor',
-    baseUrl: '/' + daoid + '/settings/contributor',
+    baseUrl: '/' + memberId + '/settings/contributor',
     initial: '',
     paths: {
       Profile: '',

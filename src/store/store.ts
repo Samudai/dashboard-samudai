@@ -1,5 +1,6 @@
 import onboardingReducer from './features/Onboarding/slice';
 import appReducer from './features/app/slice';
+import chatReducer from './features/chats/slice';
 import commonReducer from './features/common/slice';
 import daoReducer from './features/dao/slice';
 import jobsSlice from './features/jobs/jobsSlice';
@@ -42,6 +43,7 @@ const store = configureStore({
     jobsSlice: jobsSlice,
     dao: daoReducer,
     commonReducer: commonReducer,
+    chatReducer: chatReducer,
     onboardingReducer: onboardingReducer,
     payments: paymentsSlice,
     notifications: notificationReducer,
