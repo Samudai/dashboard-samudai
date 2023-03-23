@@ -220,7 +220,9 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
         {/* END */}
         <SkillList
           className={styles.skillsList}
-          skills={['User Research', 'Design Systems']}
+          skills={selectedMember &&
+            selectedMember.skills &&
+            selectedMember.skills.length > 0 ? selectedMember.skills : []}
           hideCross
         />
         {/* <SkillList className={styles.skillsList} skills={[] || user.skills} /> */}
@@ -235,15 +237,21 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
       <li className={styles.updates}>
         <h3 className={styles.title}>Recent Activity</h3>
         <ul className={styles.updatesList}>
-          {[
-            {
-              action_type: 'taskCreated',
-            }, {
-              action_type: 'reviewAdded'
-            }
-          ].map((item: any, id: number) => {
-            return <TeamUpdate key={id}>{returnData(item, 'Daymere')}</TeamUpdate>;
-          })}
+          {selectedMember &&
+            selectedMember.last_activity &&
+            selectedMember.last_activity.length > 0 ? (
+          <ul className={styles.updatesList}>
+            {selectedMember?.last_activity?.map((item: any, id: number) => {
+              return (
+                <TeamUpdate key={id}>
+                  {returnData(item, selectedMember?.member?.name!)}
+                </TeamUpdate>
+              );
+            })}
+          </ul>
+        ) : (
+          <p className={styles.noInfo}>No actions yet.</p>
+        )}
         </ul>
 
         {/* {selectedMember &&
