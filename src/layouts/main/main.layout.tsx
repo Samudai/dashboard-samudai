@@ -2,37 +2,39 @@
 import React, { Suspense, useEffect } from 'react';
 import clsx from 'clsx';
 import { IRoute } from 'root/router/types';
-import { selectApp, toggleExtendedSidebar } from 'store/features/app/slice';
 import { fetchProjects } from 'store/features/projects/async';
 import { selectUserData } from 'store/features/user/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import Loader from 'components/Loader/Loader';
-import Sidebar from 'components/Sidebar/Sidebar';
-import styles from './main-layout.module.scss';
 import SidebarGroup from 'components/Sidebar';
+import Loader from 'components/Loader/Loader';
+import Header from 'components/new-header';
+import styles from './main-layout.module.scss';
 
 interface MainLayoutProps {
   component: IRoute['component'];
+  headerOff?: boolean;
+  sidebarOff?: boolean;
   sidebar: boolean;
 }
 
-const MainLayout: React.FC<MainLayoutProps> = ({ sidebar, component: Component }) => {
+const MainLayout: React.FC<MainLayoutProps> = ({ 
+  headerOff,
+  sidebar, 
+  component: Component 
+}) => {
   const user = useTypedSelector(selectUserData);
-  const { extendedSidebarActive } = useTypedSelector(selectApp);
   const dispatch = useTypedDispatch();
-
-  const onToggle = (action: boolean) => {
-    dispatch(toggleExtendedSidebar(action));
-  };
 
   useEffect(() => {
     if (!user) return;
     dispatch(fetchProjects());
   }, [user]);
+
   return (
     <div className={clsx(styles.root, sidebar && styles.rootSidebar)}>
       {sidebar && <SidebarGroup />}
       <div className={styles.content} id="app-content">
+        {!headerOff && <Header />}
         <Suspense fallback={<Loader />}>
           <Component />
         </Suspense>

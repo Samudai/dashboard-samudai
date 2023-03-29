@@ -95,7 +95,8 @@ const SidebarOverview = () => {
             title="Payments"
           />
         )}
-        {/* <RouteLink
+        {/* RM S */}
+         <RouteLink
           refValue={jobRef}
           // onClick={(e) => {
           //   e.stopPropagation();
@@ -114,8 +115,8 @@ const SidebarOverview = () => {
           to={`/messages/${activeDao}`}
           icon={<JobsBoardIcon />}
           title="Feed Board"
-        /> */}
-        {/* <RouteLink
+        /> 
+        <RouteLink
           onClick={onClick}
           to={routes.messages + '/' + activeDao}
           icon={<SidebarIcons.Sms />}
@@ -126,7 +127,8 @@ const SidebarOverview = () => {
           to={routes.rewards}
           icon={<SidebarIcons.Rewards />}
           title="Rewards"
-      />*/}
+      />
+        {/* RM E */}
       </nav>
       <PopupBox active={alertPopup.active} onClose={alertPopup.close}>
         <DashboardAlert onClose={alertPopup.close} />

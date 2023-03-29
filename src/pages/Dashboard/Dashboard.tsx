@@ -182,7 +182,7 @@ const Dao = () => {
   ) : (!!token_gating && !!token_val) || !token_gating ? (
     <React.Fragment>
       {/* <NotificationsExample /> */}
-      <Header hello />
+      {/* <Header hello /> */}
       {isFetching ? (
         <Loader />
       ) : (
