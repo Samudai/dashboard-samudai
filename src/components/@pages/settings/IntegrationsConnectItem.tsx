@@ -4,9 +4,9 @@ import { updateActivity } from '../../../utils/activity/updateActivity';
 import { AccessEnums, ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 import { selectAccess, selectActiveDao } from 'store/features/common/slice';
 import { useSnapshotAuthMutation } from 'store/services/Login/login';
-import {
-  useDeleteGitHubMutation,
-  useDeleteNotionMutation,
+import { 
+  useDeleteGitHubMutation, 
+  useDeleteNotionMutation, 
 } from 'store/services/Settings/settings';
 import store from 'store/store';
 import usePopup from 'hooks/usePopup';
@@ -27,6 +27,7 @@ interface IntegrationsConnectItemProps {
   isConnected?: boolean;
   contentModal?: React.ReactNode;
   value: string;
+  getConnections: () => void;
 }
 
 const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
@@ -35,6 +36,7 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
   contentModal,
   isConnected,
   value: value1,
+  getConnections,
 }) => {
   const [deleteNotion] = useDeleteNotionMutation();
   const [deleteGitHub] = useDeleteGitHubMutation();
@@ -145,6 +147,7 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
           });
       }
     }
+    getConnections();
   };
   const handleVerify = () => {
     setIsConnectedState(true);

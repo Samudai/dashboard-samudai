@@ -9,7 +9,7 @@ import {
   selectActiveDao,
   selectProvider,
 } from 'store/features/common/slice';
-import { useLazyGetDefaultProviderQuery } from 'store/services/Dashboard/dashboard';
+import { useLazyGetDefaultProviderQuery } from 'store/services/payments/payments';
 import useRequest from 'hooks/useRequest';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Block from 'components/Block/Block';
@@ -34,7 +34,7 @@ const Tokens: React.FC = () => {
   useEffect(() => {
     const fun = async () => {
       try {
-        const res = await defaultProvider(daoid!).unwrap();
+        const res = await defaultProvider(daoid!,true).unwrap();
         setLoading(true);
         const gnosis = new GnosisFetch(res.data?.address!, res.data?.chain_id!);
         const bal = await gnosis.getSafeBalance();

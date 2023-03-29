@@ -31,8 +31,19 @@ const Projects: React.FC = () => {
   const localData = localStorage.getItem('signUp');
   const parsedData = !!localData && JSON.parse(localData);
   const member_id = !!parsedData && parsedData.member_id;
-  const [getProjects, { data, isSuccess, isLoading }] = useGetProjectByMemberIdMutation();
+  const [getProjects, { data, isSuccess, isLoading }] = useGetProjectByMemberIdMutation({
+    fixedCacheKey : daoid
+  });
   const items = data?.data?.filter((p) => p.completed === isCompleted);
+
+
+  const afterFetch = async (res: any) => {
+    try {
+      dispatch(addProjects(res?.data));
+    } catch (err) {
+      console.log(err);
+    }
+  };
 
   const payload = {
     member_id: member_id,
@@ -44,14 +55,18 @@ const Projects: React.FC = () => {
     ],
   };
   const fetchProjects = async () => {
-    getProjects(payload)
-      .unwrap()
-      .then((res) => {
-        dispatch(addProjects(res?.data));
-      })
-      .catch((err) => {
-        console.error(err);
-      });
+    if(data){
+      afterFetch(data);
+    }else{
+      getProjects(payload)
+        .unwrap()
+        .then((res) => {
+          afterFetch(res);
+        })
+        .catch((err) => {
+          console.error(err);
+        });
+    } 
   };
 
   useEffect(() => {

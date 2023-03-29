@@ -43,7 +43,7 @@ const DaoHead: React.FC = () => {
   useEffect(() => {
     const fn = async () => {
       try {
-        const data = await daoData(daoid!).unwrap();
+        const data = await daoData(daoid!,true).unwrap();
         console.log(data);
         setDaoName(data.data!.dao.name);
       } catch (e) {

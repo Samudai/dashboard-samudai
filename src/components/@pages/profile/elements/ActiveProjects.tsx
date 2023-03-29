@@ -4,14 +4,12 @@ import { selectActiveDao, selectRoles } from 'store/features/common/slice';
 import { selectProjects } from 'store/features/projects/slice';
 import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
 import { getMemberByIdResponse } from 'store/services/userProfile/model';
-import {
-  useGetMemberByIdMutation,
-  useGetProjectByMemberIdMutation,
-} from 'store/services/userProfile/userProfile';
+import { useGetProjectByMemberIdMutation, useLazyGetMemberByIdQuery } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Block from 'components/Block/Block';
 import { ProjectList } from 'components/project';
 import '../styles/ActiveProjects.scss';
+
 
 const ActiveProjects: React.FC = () => {
   const activeDAO = useTypedSelector(selectActiveDao);
@@ -46,7 +44,9 @@ const ActiveProjects: React.FC = () => {
     member_id: memberid!,
     daos: userData,
   };
-  const [getProjects, { data, isSuccess }] = useGetProjectByMemberIdMutation();
+  const [getProjects, { data, isSuccess }] = useGetProjectByMemberIdMutation({
+    fixedCacheKey: memberid,
+  });
 
   const fetchProjects = async () => {
     getProjects(payload)
@@ -59,7 +59,9 @@ const ActiveProjects: React.FC = () => {
 
   useEffect(() => {
     // fetchProjects();
-    fetchProjects();
+    if(!data){
+      fetchProjects();
+    }
   }, [activeDAO, memberid, userData]);
 
   return (

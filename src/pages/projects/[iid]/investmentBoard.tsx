@@ -120,7 +120,7 @@ const InvestmentProjectsBoard = () => {
 
   console.log('project', project)
 
-  return isLoading && loader1 && loader3 ? (
+  return isLoading && loader1 ? (
     <Loader />
   ) : (
     <div className={styles.root}>

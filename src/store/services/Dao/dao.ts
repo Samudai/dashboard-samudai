@@ -2,13 +2,8 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { DAO, TeamMember, TeamMemberResponse } from '@samudai_xyz/gateway-consumer-types';
 import { string } from 'yup';
 import store from 'store/store';
-import {
-  addDaoResponse,
-  getDaoMembersResponse,
-  getDaoResponse,
-  getSingleDaoResponse,
-  inviteDaoResponse,
-} from './model';
+import { addDaoResponse, getDaoMembersResponse, getDaoResponse, getSingleDaoResponse, inviteDaoResponse } from './model';
+
 
 require('dotenv').config();
 
@@ -25,13 +20,15 @@ export const daoApi = createApi({
       return headers;
     },
   }),
-  tagTypes: ['dao'],
+  tagTypes: ['dao', 'member'],
   endpoints: (builder) => ({
     getDao: builder.query<getDaoResponse, string>({
       query: (memberId) => `/api/dao/getformember/${memberId}`,
+      providesTags: ['dao'],
     }),
     getDaoMembers: builder.query<TeamMember, string>({
       query: (daoId) => `/api/dao/member/list/${daoId}`,
+      providesTags: ['member'],
     }),
     getDaoMemberInfo: builder.query<
       TeamMemberResponse,
@@ -41,6 +38,7 @@ export const daoApi = createApi({
     }),
     getDaoByDaoId: builder.query<getSingleDaoResponse, string>({
       query: (daoId) => `/api/dao/get/${daoId}`,
+      providesTags: ['dao'],
     }),
     updateDao: builder.mutation<DAO, any>({
       query: (body) => ({
@@ -48,6 +46,7 @@ export const daoApi = createApi({
         method: 'POST',
         body,
       }),
+      invalidatesTags: ['dao'],
     }),
     createInvite: builder.mutation<
       inviteDaoResponse,
@@ -68,6 +67,7 @@ export const daoApi = createApi({
         method: 'POST',
         body,
       }),
+      invalidatesTags: ['member']
     }),
   }),
 });

@@ -98,7 +98,7 @@ const Projects: React.FC<ProjectsProps> = ({ projects, fetch1 }) => {
   const [getConnectedApps] = useLazyGetConnectedContributorQuery();
 
   useEffect(() => {
-    getConnectedApps(getMemberId())
+    getConnectedApps(getMemberId(),true)
       .unwrap()
       .then((res) => {
         console.log('plugin', res?.data);

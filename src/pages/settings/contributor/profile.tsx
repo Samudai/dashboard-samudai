@@ -9,7 +9,7 @@ import {
 } from 'store/services/Login/login';
 import { member } from 'store/services/userProfile/model';
 import {
-  useGetMemberByIdMutation,
+  useLazyGetMemberByIdQuery,
   useUpdateMemberMutation,
 } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch } from 'hooks/useStore';
@@ -47,7 +47,7 @@ const getDefaultLinks = () => ({
 });
 
 const Profile: React.FC<ProfileProps> = (props) => {
-  const [getMemberDetails] = useGetMemberByIdMutation();
+  const [getMemberDetails] = useLazyGetMemberByIdQuery();
   const [memberUpdate] = useUpdateMemberMutation();
   const [checkUserName] = useLazyCheckUserNameQuery();
   const [isValid, setIsValid] = useState<boolean>(true);
@@ -110,8 +110,8 @@ const Profile: React.FC<ProfileProps> = (props) => {
     const fun = async () => {
       try {
         const res = await getMemberDetails({
-          member: { type: 'member_id', value: getMemberId() },
-        }).unwrap();
+          type: 'member_id', value: getMemberId()
+        }, true).unwrap();
         setData(res?.data?.member);
         setDefaultUserName(res.data?.member?.username || '');
         const socials = getDefaultLinks();

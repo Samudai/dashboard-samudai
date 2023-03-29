@@ -10,7 +10,7 @@ import {
   selectProfilePicture,
 } from 'store/features/common/slice';
 import { selectUserData } from 'store/features/user/slice';
-import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
+import { useLazyGetMemberByIdQuery } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Notification from 'ui/SVG/Notification';
 import Settings from 'ui/SVG/Settings';
@@ -25,7 +25,7 @@ interface HeaderProps {
 }
 
 const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
-  const [fetchUserProfile] = useGetMemberByIdMutation();
+  const [fetchUserProfile] = useLazyGetMemberByIdQuery();
   const [userName, setUserName] = useState<string>('');
   const dispatch = useTypedDispatch();
   const user = useTypedSelector(selectUserData);
@@ -38,11 +38,9 @@ const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
     const parsedData = JSON.parse(localData!);
     const id = parsedData.member_id;
     fetchUserProfile({
-      member: {
         type: 'member_id',
         value: id,
-      },
-    })
+    },true)
       .unwrap()
       .then((res) => {
         setUserName(res.data?.member?.name || '');

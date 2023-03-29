@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import clsx from 'clsx';
-import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
+import { useLazyGetMemberByIdQuery } from 'store/services/userProfile/userProfile';
 import Rating from 'ui/Rating/Rating';
 import LocationIcon from 'ui/SVG/LocationIcon';
 import MedalIcon from 'ui/SVG/MedalIcon';
@@ -20,15 +20,13 @@ interface UserProfileDetailsProps {
 }
 
 const UserProfileDetails: React.FC<UserProfileDetailsProps> = ({ profile }) => {
-  const [fetchMember] = useGetMemberByIdMutation();
+  const [fetchMember] = useLazyGetMemberByIdQuery();
   const [memberData, setMemberData] = useState<any>(null);
   useEffect(() => {
     fetchMember({
-      member: {
         type: 'member_id',
         value: profile!.member_id,
-      },
-    })
+    }, true)
       .unwrap()
       .then((res) => {
         setMemberData(res.data?.member);

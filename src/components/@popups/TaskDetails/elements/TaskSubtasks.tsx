@@ -51,13 +51,16 @@ const TaskSubtasks: React.FC<TaskSubtasksProps> = ({
   const [fetchTasks] = useLazyGetTasksByProjectIdQuery();
   const updateHandler = async (id: string, completed: boolean) => {
     try {
-      const res = await updateSubTask({
+      updateSubTask({
         subtaskId: id,
         completed: !completed,
-      }).unwrap();
-      const fetch = await fetchTasks(projectId).unwrap();
-      await getTaskDeatils();
-      await getTaskDeatils();
+      }).unwrap()
+      .then(() => {
+        fetchTasks(projectId, true).unwrap();
+          getTaskDeatils();
+          getTaskDeatils();
+      })
+      
     } catch (err: any) {
       toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
     }
@@ -65,7 +68,7 @@ const TaskSubtasks: React.FC<TaskSubtasksProps> = ({
   const deleteHandler = async (id: string) => {
     try {
       const res = await deleteSubTask(id);
-      const fetch = await fetchTasks(projectId);
+      const fetch = await fetchTasks(projectId,true);
       await getTaskDeatils();
       await getTaskDeatils();
     } catch (err: any) {

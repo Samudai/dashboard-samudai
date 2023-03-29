@@ -22,7 +22,7 @@ const Discussions: React.FC = () => {
   const [data, setData] = useState<DiscussionResponse[]>([]);
   const [fetchData, loading] = useRequest(async function () {
     try {
-      const response = await discussions(daoid! + '?empty=true').unwrap();
+      const response = await discussions(daoid! + '?empty=true',true).unwrap();
       setData(response.data);
     } catch (error) {
       console.log(error);
