@@ -52,7 +52,7 @@ export const paymentsApi = createApi({
     }),
     getDefaultProvider: builder.query<getDefaultProviderRequest, string>({
       query: (dao_id) => `/api/provider/get/default/${dao_id}`,
-      providesTags: ['Payments'],
+      providesTags: ['Provider'],
     }),
     addProvider: builder.mutation<addProviderResponse, addProviderRequest>({
       query: (body) => ({

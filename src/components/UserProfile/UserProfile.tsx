@@ -4,7 +4,7 @@ import { useParams } from 'react-router-dom';
 import { changeProfilePicture } from 'store/features/common/slice';
 import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
 import { getMemberByIdResponse } from 'store/services/userProfile/model';
-import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
+import { useLazyGetMemberByIdQuery } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch } from 'hooks/useStore';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import { getMemberId } from 'utils/utils';
@@ -15,7 +15,7 @@ import styles from './styles/UserProfile.module.scss';
 import clsx from 'clsx';
 
 const UserProfile: React.FC = () => {
-  const [fetchUserProfile] = useGetMemberByIdMutation();
+  const [fetchUserProfile] = useLazyGetMemberByIdQuery();
   const [showStat, setShowState] = useState(false);
   const dispatch = useTypedDispatch();
   const { memberid } = useParams();
@@ -36,11 +36,9 @@ const UserProfile: React.FC = () => {
   useEffect(() => {
     console.log(data);
     fetchUserProfile({
-      member: {
         type: 'member_id',
         value: memberid!,
-      },
-    })
+    },true)
       .unwrap()
       .then((res) => {
         console.log({ res });

@@ -272,6 +272,14 @@ export const returnData = (data: any, username: string) => {
       </>
     );
   }
+  if (data.action_type === ActivityEnums.ActionType.VIEW_DELETED) {
+    return (
+      <>
+        <span data-lavender>{username}</span> Deleted View:{' '}
+        <span data-orange>{data.metadata?.view_name || ''}</span>
+      </>
+    );
+  }
 };
 
 const LogMerge: React.FC<LogMergeProps> = ({ data }) => {

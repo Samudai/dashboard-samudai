@@ -1,5 +1,6 @@
 import React from 'react';
 
+
 // import styles from './EditProfile.module.scss';
 
 interface EditProfileProps {
@@ -20,7 +21,7 @@ export default EditProfile;
 // } from 'store/services/Login/login';
 // import { member } from 'store/services/userProfile/model';
 // import { useUpdateMemberMutation } from 'store/services/userProfile/userProfile';
-// import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
+// import { useLazyGetMemberByIdQuery } from 'store/services/userProfile/userProfile';
 // import { useTypedDispatch } from 'hooks/useStore';
 // import Popup from 'components/@popups/components/Popup/Popup';
 // import Button from 'ui/@buttons/Button/Button';
@@ -59,7 +60,7 @@ export default EditProfile;
 // }
 
 // const EditProfile: React.FC<EditProfileProps> = ({ onClose }) => {
-//   const [getMemberDetails] = useGetMemberByIdMutation();
+//   const [getMemberDetails] = useLazyGetMemberByIdQuery();
 //   const [memberUpdate] = useUpdateMemberMutation();
 //   const [checkUserName] = useLazyCheckUserNameQuery();
 //   const [isValid, setIsValid] = useState<boolean>(true);
@@ -87,8 +88,8 @@ export default EditProfile;
 //     const fun = async () => {
 //       try {
 //         const res = await getMemberDetails({
-//           member: { type: 'member_id', value: getMemberId() },
-//         }).unwrap();
+//           type: 'member_id', value: getMemberId()
+//         }, true).unwrap();
 //         setData(res?.data?.member);
 //         setDefaultUserName(res.data?.member?.username || '');
 //         const socials: any = { twitter: '', behance: '', dribbble: '', mirror: '' };

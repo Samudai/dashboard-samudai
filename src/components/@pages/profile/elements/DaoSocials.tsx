@@ -60,7 +60,7 @@ const SocialPortfolio: React.FC<IProps> = () => {
   });
   const fun = async () => {
     try {
-      const res = await getDaoSocials(daoid!).unwrap();
+      const res = await getDaoSocials(daoid!,true).unwrap();
       setPopUpdata(res?.data?.socials);
       // setSocial(res?.data?.socials);
       const user: any = {};

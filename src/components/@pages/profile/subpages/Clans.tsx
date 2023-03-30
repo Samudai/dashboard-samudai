@@ -43,7 +43,7 @@ const Clans: React.FC = () => {
     const localData = localStorage.getItem('signUp');
     const parsedData = JSON.parse(localData!);
     const memberId = parsedData.member_id;
-    getClansByMember(memberId)
+    getClansByMember(memberId,true)
       .unwrap()
       .then((res) => {
         console.log('fetch1', res);

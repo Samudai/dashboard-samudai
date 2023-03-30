@@ -106,7 +106,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
   }, [daoid, access]);
 
   const getTaskDeatils = async () => {
-    getDetails(task?.task_id!)
+    getDetails(task?.task_id!,true)
       .unwrap()
       .then((res) => {
         if (!res?.data?.vc_claim?.includes(getMemberId())) {
@@ -123,8 +123,30 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
           files: res?.data?.files || [],
           github_pr: res?.data?.github_pr || ({} as GithubPR),
         });
-      });
+      }); 
   };
+
+    const getTaskDeatilsWC = async () => {
+    getDetails(task?.task_id!,)
+      .unwrap()
+      .then((res) => {
+        if (!res?.data?.vc_claim?.includes(getMemberId())) {
+          if (res?.data?.assignee_member?.includes(getMemberId())) {
+            setShowClaim(true);
+          }
+        }
+        setTask({
+          ...task,
+          assignees: res?.data?.assignees || [],
+          payout: res?.data?.payout || [],
+          comments: res?.data?.comments || [],
+          subtasks: res?.data?.subtasks || [],
+          files: res?.data?.files || [],
+          github_pr: res?.data?.github_pr || ({} as GithubPR),
+        });
+      }); 
+  };
+  
   useEffect(() => {
     dispatch(
       changeTaskid({
@@ -356,7 +378,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
               showComments={showComments}
               comments={task.comments}
               taskId={task?.task_id}
-              getTaskDeatils={getTaskDeatils}
+              getTaskDeatils={getTaskDeatilsWC}
             />
           </div>
           {/* Tags */}
@@ -413,7 +435,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
             subtasks={task.subtasks}
             id={task?.task_id!}
             projectId={project.project_id!}
-            getTaskDeatils={getTaskDeatils}
+            getTaskDeatils={getTaskDeatilsWC}
           />
           {/* Attachments */}
           <h4 className={styles.attachmentsTitle}>
@@ -433,7 +455,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
           onShowProfile={handleClickShowProfile}
           user={task.assignees}
           task={task}
-          getTaskDetails={getTaskDeatils}
+          getTaskDetails={getTaskDeatilsWC}
           onClose={contributorPopup.close}
         />
       </TaskContainer>

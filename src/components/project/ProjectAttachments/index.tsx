@@ -70,7 +70,7 @@ const ProjectAttachments: React.FC<ProjectAttachmentsProps> = ({ onClose, projec
   const fun = async () => {
     try {
       setLoad(true);
-      const res = await getFolders(project?.project_id!).unwrap();
+      const res = await getFolders(project?.project_id!,true).unwrap();
       setFolders(!!res?.data ? res.data : ([] as folderRes[]));
       setLoad(false);
     } catch (err) {

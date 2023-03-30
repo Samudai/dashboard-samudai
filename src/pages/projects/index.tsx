@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import async from 'react-select/dist/declarations/src/async/index';
 import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import { Project } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import clsx from 'clsx';
@@ -20,6 +21,7 @@ import { ProjectHelper } from 'utils/helpers/ProjectHelper';
 import { IProject } from 'utils/types/Project';
 import styles from 'styles/pages/projects.module.scss';
 
+
 const TotalProjects = () => {
   const [projects, setProjects] = useState<IProject[]>([]);
   const [projects1, setProjects1] = useState<ProjectResponse[]>([]);
@@ -31,12 +33,24 @@ const TotalProjects = () => {
   const parsedData = !!localData && JSON.parse(localData);
   const member_id = !!parsedData && parsedData.member_id;
 
-  const [getProjects, { data: getProjectsData, isSuccess, isLoading }] =
-    useGetProjectByMemberIdMutation();
+  const [getProjects, result] = useGetProjectByMemberIdMutation({
+    fixedCacheKey: activeDAO,
+  });
   // if (isSuccess && getProjectsData) {
   //   setProjects(getProjectsData.data);
   //   addProjects(getProjectsData.data);
   // }
+
+  const afterFetch = async (res: any) => {
+    try {
+      setProjects1(res?.data.filter((val: ProjectResponse) => val.access !== 'hidden'));
+      dispatch(
+        addProjects(res?.data.filter((val: ProjectResponse) => val.access !== 'hidden'))
+      );
+    } catch (err) {
+      console.log(err);
+    }
+  };
 
   const fetchProjects = async () => {
     try {
@@ -56,15 +70,19 @@ const TotalProjects = () => {
         },
       ],
     };
-    getProjects(payload)
-      .unwrap()
-      .then((res) => {
-        setProjects1(res?.data.filter((val) => val.access !== 'hidden'));
-        dispatch(addProjects(res?.data.filter((val) => val.access !== 'hidden')));
-      })
-      .catch((err) => {
-        console.error(err);
-      });
+
+    if (result.data) {
+      afterFetch(result.data);
+    } else {
+      getProjects(payload)
+        .unwrap()
+        .then((res) => {
+          afterFetch(res);
+        })
+        .catch((err) => {
+          console.error(err);
+        });
+    }
   }, [daoid, roles]);
 
   // useEffect(() => {
@@ -81,7 +99,7 @@ const TotalProjects = () => {
     <div className={styles.root}>
       <Header hello />
       <div className={styles.content}>
-        {isLoading ? (
+        {result.isLoading ? (
           <Loader />
         ) : (
           <div className={clsx('container', styles.container)}>

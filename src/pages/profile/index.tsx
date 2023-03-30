@@ -5,7 +5,7 @@ import ContributorLayout from 'root/layouts/ContributorLayout/ContributorLayout'
 import { selectStreamId } from 'store/features/common/slice';
 import { editProfileToggle, selectPopups } from 'store/features/popup/slice';
 import { getMemberByIdResponse } from 'store/services/userProfile/model';
-import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
+import { useLazyGetMemberByIdQuery } from 'store/services/userProfile/userProfile';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import ClanSetup from 'components/@pages/profile/popups/ClanSetup';
@@ -36,7 +36,7 @@ const Tabs: {
   // Clans: 'clans',
 };
 const Profile = () => {
-  const [fetchUserProfile, { isLoading }] = useGetMemberByIdMutation();
+  const [fetchUserProfile, { isLoading }] = useLazyGetMemberByIdQuery();
   const { isEditProfile } = useTypedSelector(selectPopups);
   const [tabActive, setTabActive] = useState<string>(Tabs.Profile);
   const [userData, setUserData] = useState<getMemberByIdResponse>(
@@ -53,11 +53,11 @@ const Profile = () => {
     if (!!sameMember) Tabs.Projects = 'projects';
     console.log('memberid', memberid);
     fetchUserProfile({
-      member: {
         type: 'member_id',
         value: memberid!,
       },
-    })
+      true
+    )
       .unwrap()
       .then((res) => {
         console.log({ res });

@@ -36,7 +36,7 @@ const Blogs: React.FC = (props = {}) => {
 
   const fetchData = () => {
     setLoading(true);
-    getBlogs(daoid!)
+    getBlogs(daoid!,true)
       .unwrap()
       .then((res) => {
         console.log(res.data);
