@@ -56,6 +56,8 @@ export const initializePush = async (
     account: `eip155:${account}`,
     env: chatEnv,
   });
+
+  // For creating a new user if unable to fetch user from SDK
   if (!user) {
     await PushAPI.user.create({
       account,
