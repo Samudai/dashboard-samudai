@@ -38,7 +38,7 @@ const UpcomingEvents: React.FC = () => {
   const [googleData, setGoogleData] = useState<any[]>([]);
 
   const [fetchData] = useRequest(async function () {
-    const response = await getDiscordEvents(getMemberId()).unwrap();
+    const response = await getDiscordEvents(getMemberId(),true).unwrap();
     setData(response?.data || []);
   });
 

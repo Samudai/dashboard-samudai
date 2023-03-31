@@ -2,11 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { updateActivity } from '../../../utils/activity/updateActivity';
 import { AccessEnums, ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
-import { selectAccess, selectActiveDao } from 'store/features/common/slice';
+import { selectAccess, selectActiveDao, changeTwitterData } from 'store/features/common/slice';
 import { useSnapshotAuthMutation } from 'store/services/Login/login';
 import { 
   useDeleteGitHubMutation, 
   useDeleteNotionMutation, 
+  useDeleteTwitterMutation,
 } from 'store/services/Settings/settings';
 import store from 'store/store';
 import usePopup from 'hooks/usePopup';
@@ -20,6 +21,7 @@ import { toast } from 'utils/toast';
 import { gitHubContributor, notionAuth } from 'utils/urls';
 import { getMemberId } from 'utils/utils';
 import styles from './styles/IntegrationsConnectItem.module.scss';
+import { useTypedDispatch } from 'hooks/useStore';
 
 interface IntegrationsConnectItemProps {
   icon: string;
@@ -40,12 +42,14 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
 }) => {
   const [deleteNotion] = useDeleteNotionMutation();
   const [deleteGitHub] = useDeleteGitHubMutation();
+  const [deleteTwitter] = useDeleteTwitterMutation();
 
   // Only used for deleting the snapshot auth
   const [snapshotAuth] = useSnapshotAuthMutation();
   const { active, open, close: handleClose } = usePopup();
   const [isConnectedState, setIsConnectedState] = useState(false);
   const [value, setValue] = useState<string>('');
+  const dispatch = useTypedDispatch();
   const navigate = useNavigate();
   const activeDao = useTypedSelector(selectActiveDao);
   const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
@@ -145,6 +149,26 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
           .catch((err: any) => {
             console.log('err:', err);
           });
+      } else if (name === 'Twitter'){
+        deleteTwitter(activeDao!)
+        .unwrap()
+        .then(() => {
+          setIsConnectedState(false);
+          dispatch(
+            changeTwitterData({
+              twitterData: {
+                connected: false,
+                value: '',
+              },
+            })
+          );
+          toast(
+              'Success',
+              5000,
+              'Twitter Disconnected',
+              'Successfully disconnected Twitter.'
+            )();
+        })
       }
     }
     getConnections();
