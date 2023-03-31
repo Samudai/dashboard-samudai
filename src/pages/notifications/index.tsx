@@ -6,7 +6,6 @@ import { changePaymentsData, changeReviewsData } from 'store/features/common/sli
 import { useLazyFetchNotificationsQuery } from 'store/services/Notifications/Notifications';
 import { useTypedDispatch } from 'hooks/useStore';
 import useTabs from 'hooks/useTabs';
-import Header from 'components/Header/Header';
 import { NfInfo, NfList } from 'components/notifications/elements';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
 import { toast } from 'utils/toast';
@@ -62,7 +61,6 @@ const Notifications = () => {
 
   return (
     <div className={styles.root}>
-      <Header hello />
       <div className={clsx(styles.container, 'container')}>
         <header className={styles.head}>
           <TabNavigation className={styles.navigation}>

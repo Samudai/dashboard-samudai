@@ -7,7 +7,6 @@ export const useClickOutside = function <T extends HTMLElement>(handler: Functio
         if (!ref.current) return;
         if (ev.button === 2) return;
         if (ev.composedPath().includes(ref.current)) return;
-        console.log(ev.button);
         handler();
     };
 

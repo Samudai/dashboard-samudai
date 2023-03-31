@@ -34,15 +34,15 @@ export const getHeaderNav = (): HeaderNavItem[] => [
         name: 'Discovery',
         icon: () => <SearchStatusIcon />,
         sublinks: [
-            { type: 'link', name: 'DAO', getHref: (payload) => `/discovery/${payload?.daoId}/dao` },
-            { type: 'link', name: 'Contributor', getHref: (payload) => `/discovery/${payload?.daoId}/contributor` },
+            { type: 'link', name: 'DAO', getHref: (payload) => `/${payload?.daoId}/discovery/dao` },
+            { type: 'link', name: 'Contributor', getHref: (payload) => `/${payload?.daoId}/discovery/contributor` },
         ],
     },
     {
         name: 'Jobs',
         icon: () => <SidebarIcons.Sms />,
         sublinks: [
-            { type: 'link', name: 'Project', getHref: () => '/jobs/projects' },
+            { type: 'link', name: 'Project', getHref: () => '/jobs/project' },
             { type: 'link', name: 'Task', getHref: () => '/jobs/task' },
             { type: 'link', name: 'Bounty', getHref: () => '/jobs/bounty' },
             { type: 'jobs-applicants', name: 'Applicants', getHref: () => '/jobs/applicants' },

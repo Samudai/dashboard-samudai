@@ -6,7 +6,10 @@ import { HeaderSearch } from './ui/header-search';
 import { HeaderUser } from './ui/header-user';
 import clsx from 'clsx';
 import { selectActiveDao } from 'store/features/common/slice';
+import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import FeedSoon from 'components/@popups/feed-soon';
 import NotificationIcon from 'ui/SVG/Notification';
 import SidebarIcons from 'ui/SVG/sidebar';
 import { getActiveNav, getHeaderNav } from './lib';
@@ -21,6 +24,7 @@ const Header: React.FC = () => {
         getActiveNav(location.pathname, { daoId: activeDao })
     );
     const firstRender = useRef(false);
+    const feedModal = usePopup();
 
     const onClickGroup = (item: HeaderNavItem) => {
         setActiveLink({
@@ -57,7 +61,7 @@ const Header: React.FC = () => {
                         ))}
                     </nav>
 
-                    <button className={css.header_feedBtn}>
+                    <button className={css.header_feedBtn} onClick={feedModal.open}>
                         <span>Feed</span>
                         <img src="/img/icons/stars.png" alt="✦" />
                     </button>
@@ -77,6 +81,11 @@ const Header: React.FC = () => {
                 </div>
             </div>
             <HeaderNav daoId={activeDao} links={activeLink.links} />
+            <PopupBox
+                active={feedModal.active}
+                onClose={feedModal.close}
+                children={<FeedSoon onClose={feedModal.close} />}
+            />
         </header>
     );
 };

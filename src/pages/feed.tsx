@@ -7,13 +7,11 @@ import JoinSamudai from 'components/@pages/feed/join-samudai';
 import LatestJobs from 'components/@pages/feed/latest-jobs';
 import TokenStatistic from 'components/@pages/feed/token-statistic';
 import WhatsGoing from 'components/@pages/feed/whats-going';
-import Header from 'components/Header/Header';
 import styles from 'styles/pages/feed.module.scss';
 
 const Feed: React.FC = () => {
   return (
     <div className={styles.feed}>
-      <Header hello />
       <div className={styles.container}>
         <div className={styles.left} />
         {/* Content part */}

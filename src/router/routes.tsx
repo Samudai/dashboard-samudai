@@ -7,230 +7,222 @@ import { IRoute } from './types';
 require('dotenv').config();
 
 const router: IRoute[] = [
-  {
-    path: '/login',
-    component: React.lazy(() => import('pages/Login/Login')),
-    sidebar: false,
-    access: ['authorization'],
-  },
-  {
-    path: '/dashboard/:id',
-    component: React.lazy(() => import('components/Loader/Loader')),
-    sidebar: true,
-    access: [],
-  },
-  {
-    path: '/:daoid/dashboard/:id',
-    component: React.lazy(() => import('pages/Dashboard/Dashboard')),
-    sidebar: true,
-    access: [],
-  },
-  {
-    path: '/:memberid/profile',
-    component: React.lazy(() => import('pages/profile')),
-    sidebar: true,
-    access: [],
-  },
-  {
-    path: '/:daoid/payments',
-    component: React.lazy(() => import('pages/payments')),
-    sidebar: true,
-    access: [],
-  },
-  {
-    path: '/:daoid/projects',
-    component: React.lazy(() => import('pages/projects')),
-    sidebar: true,
-    access: [],
-  },
-  {
-    path: '/projects/:daoid/:id',
-    component: React.lazy(() => import('pages/projects/[id]')),
-    sidebar: true,
-    access: [],
-  },
-  {
-    path: '/:daoid/projects/:id/board',
-    component: React.lazy(() => import('pages/projects/[id]/board')),
-    sidebar: true,
-    access: [],
-  },
-  {
-    path: '/:daoid/projects/:iid/investmentboard',
-    component: React.lazy(() => import('pages/projects/[iid]/investmentBoard')),
-    sidebar: true,
-    access: [],
-  },
-  {
-    path: '/signup',
-    component: React.lazy(() => import('pages/sign-up/SignUp')),
-    sidebar: true,
-    access: [],
-  },
-  {
-    path: '/adddao',
-    component: React.lazy(() => import('pages/AddDao/AddDao')),
-    sidebar: true,
-    access: [],
-  },
-  {
-    path: '/:daoid/discussions',
-    component: React.lazy(() => import('pages/discussions')),
-    sidebar: true,
-    access: [],
-    children: [
-      {
-        path: '',
-        component: React.lazy(
-          () => import('components/@pages/dicussions/view/DiscussionsIndex')
-        ),
-      },
-      {
-        path: ':id',
-        component: React.lazy(
-          () => import('components/@pages/dicussions/view/DiscussionsChat')
-        ),
-      },
-    ],
-  },
-  {
-    path: ':memberid/connections',
-    component: React.lazy(() => import('pages/connections')),
-    sidebar: true,
-    access: [],
-    children: [],
-  },
-  {
-    path: '/messages/:daoid/*',
-    component: React.lazy(() => import('pages/messages')),
-    sidebar: true,
-    access: [],
-    children: [
-      {
-        path: '',
-        component: React.lazy(
-          () => import('components/@pages/messages/elements/Personal')
-        ),
-      },
-      {
-        path: 'clans',
-        component: React.lazy(() => import('components/@pages/messages/elements/Clans')),
-      },
-      {
-        path: 'collaboration',
-        component: React.lazy(
-          () => import('components/@pages/messages/elements/Collaboration')
-        ),
-      },
-      // {
-      //   path: '*',
-      //   component: () => <Navigate to="" />,
-      // },
-    ],
-  },
-  {
-    path: '/:daoid/discovery/',
-    component: React.lazy(() => import('pages/discovery')),
-    sidebar: true,
-    access: [],
-    children: [],
-  },
-  {
-    path: '/:daoid/notifications/*',
-    component: React.lazy(() => import('pages/notifications')),
-    sidebar: true,
-    access: [],
-    children: [
-      {
-        path: '',
-        component: React.lazy(
-          () => import('components/@pages/notification/subpages/Payments')
-        ),
-      },
-      {
-        path: 'general',
-        component: React.lazy(
-          () => import('components/@pages/notification/subpages/Reviews')
-        ),
-      },
-      {
-        path: 'messages',
-        component: React.lazy(
-          () => import('components/@pages/notification/subpages/Messages')
-        ),
-      },
-      {
-        path: '*',
-        component: () => <Navigate to="" />,
-      },
-    ],
-  },
-  {
-    path: '/rewards',
-    component: React.lazy(() => import('pages/rewards')),
-    sidebar: true,
-    access: [],
-  },
-  {
-    path: '/applicants',
-    component: React.lazy(() => import('pages/applicants')),
-    sidebar: true,
-    access: [],
-  },
-  {
-    path: '/:daoid/team',
-    component: React.lazy(() => import('pages/team')),
-    sidebar: true,
-    access: [],
-  },
-  // {
-  //   path: '/:formid/form',
-  //   component: React.lazy(() => import('pages/pipeline-form')),
-  //   sidebar: false,
-  //   access: [],
-  // },
-  {
-    path: '/onboarding',
-    component: React.lazy(() => import('pages/onboarding')),
-    sidebar: false,
-    access: [],
-    children: [],
-  },
-  {
-    path: '/jobs',
-    component: React.lazy(() => import('pages/jobs')),
-    sidebar: true,
-    access: [],
-    children: [],
-  },
+    {
+        path: '/login',
+        component: React.lazy(() => import('pages/Login/Login')),
+        sidebar: false,
+        access: ['authorization'],
+    },
+    {
+        path: '/dashboard/:id',
+        component: React.lazy(() => import('components/Loader/Loader')),
+        sidebar: true,
+        access: [],
+    },
+    {
+        path: '/:daoid/dashboard/:id',
+        component: React.lazy(() => import('pages/Dashboard/Dashboard')),
+        sidebar: true,
+        access: [],
+    },
+    {
+        path: '/jobs/:role',
+        component: React.lazy(() => import('pages/jobs')),
+        sidebar: true,
+        access: [],
+        children: [],
+    },
+    {
+        path: '/:memberid/profile',
+        component: React.lazy(() => import('pages/profile')),
+        sidebar: true,
+        access: [],
+    },
+    {
+        path: '/:daoid/payments',
+        component: React.lazy(() => import('pages/payments')),
+        sidebar: true,
+        access: [],
+    },
+    {
+        path: '/:daoid/projects',
+        component: React.lazy(() => import('pages/projects')),
+        sidebar: true,
+        access: [],
+    },
+    {
+        path: '/projects/:daoid/:id',
+        component: React.lazy(() => import('pages/projects/[id]')),
+        sidebar: true,
+        access: [],
+    },
+    {
+        path: '/:daoid/projects/:id/board',
+        component: React.lazy(() => import('pages/projects/[id]/board')),
+        sidebar: true,
+        access: [],
+    },
+    {
+        path: '/:daoid/projects/:iid/investmentboard',
+        component: React.lazy(() => import('pages/projects/[iid]/investmentBoard')),
+        sidebar: true,
+        access: [],
+    },
+    {
+        path: '/signup',
+        component: React.lazy(() => import('pages/sign-up/SignUp')),
+        sidebar: true,
+        access: [],
+    },
+    {
+        path: '/adddao',
+        component: React.lazy(() => import('pages/AddDao/AddDao')),
+        sidebar: true,
+        access: [],
+    },
+    {
+        path: '/:daoid/forum',
+        component: React.lazy(() => import('pages/discussions')),
+        sidebar: true,
+        access: [],
+        children: [
+            {
+                path: '',
+                component: React.lazy(
+                    () => import('components/@pages/dicussions/view/DiscussionsIndex')
+                ),
+            },
+            {
+                path: ':id',
+                component: React.lazy(
+                    () => import('components/@pages/dicussions/view/DiscussionsChat')
+                ),
+            },
+        ],
+    },
+    {
+        path: ':memberid/connections',
+        component: React.lazy(() => import('pages/connections')),
+        sidebar: true,
+        access: [],
+        children: [],
+    },
+    {
+        path: '/messages/:daoid/*',
+        component: React.lazy(() => import('pages/messages')),
+        sidebar: true,
+        access: [],
+        children: [
+            {
+                path: '',
+                component: React.lazy(() => import('components/@pages/messages/elements/Personal')),
+            },
+            {
+                path: 'clans',
+                component: React.lazy(() => import('components/@pages/messages/elements/Clans')),
+            },
+            {
+                path: 'collaboration',
+                component: React.lazy(
+                    () => import('components/@pages/messages/elements/Collaboration')
+                ),
+            },
+            // {
+            //   path: '*',
+            //   component: () => <Navigate to="" />,
+            // },
+        ],
+    },
+    {
+        path: '/:daoid/discovery/:role',
+        component: React.lazy(() => import('pages/discovery')),
+        sidebar: true,
+        access: [],
+        children: [],
+    },
+    {
+        path: '/:daoid/notifications/*',
+        component: React.lazy(() => import('pages/notifications')),
+        sidebar: true,
+        access: [],
+        children: [
+            {
+                path: '',
+                component: React.lazy(
+                    () => import('components/@pages/notification/subpages/Payments')
+                ),
+            },
+            {
+                path: 'general',
+                component: React.lazy(
+                    () => import('components/@pages/notification/subpages/Reviews')
+                ),
+            },
+            {
+                path: 'messages',
+                component: React.lazy(
+                    () => import('components/@pages/notification/subpages/Messages')
+                ),
+            },
+            {
+                path: '*',
+                component: () => <Navigate to="" />,
+            },
+        ],
+    },
+    {
+        path: '/rewards',
+        component: React.lazy(() => import('pages/rewards')),
+        sidebar: true,
+        access: [],
+    },
+    {
+        path: '/:daoid/team',
+        component: React.lazy(() => import('pages/team')),
+        sidebar: true,
+        access: [],
+    },
+    // {
+    //   path: '/:formid/form',
+    //   component: React.lazy(() => import('pages/pipeline-form')),
+    //   sidebar: false,
+    //   access: [],
+    // },
+    {
+        path: '/onboarding',
+        component: React.lazy(() => import('pages/onboarding')),
+        sidebar: false,
+        access: [],
+        children: [],
+    },
 ];
 router.push({
-  path: '/feed',
-  component: React.lazy(() => import('pages/feed')),
-  sidebar: true,
-  access: [],
+    path: '/feed',
+    component: React.lazy(() => import('pages/feed')),
+    sidebar: true,
+    access: [],
 });
 router.push(...settingRoutes, ...redirectRoutes);
 
 enum routes {
-  login = '/login',
-  projectsTotal = '/projects',
-  project = '/projects/:id',
-  projectsBoard = '/projects/:id/board',
-  investmentBoard = '/projects/:iid/investmentboard',
-  dashboard = '/dashboard/:id',
-  profile = '/:memberid/profile',
-  jobs = '/jobs',
-  rewards = '/rewards',
-  team = '/team',
-  signUp = '/signup',
-  addDao = '/adddao',
-  payments = '/payments',
-  dicussions = '/discussions',
-  connections = '/connections',
-  messages = '/messages',
-  notifications = '/notifications',
-  discovery = '/discovery',
+    login = '/login',
+    projectsTotal = '/projects',
+    project = '/projects/:id',
+    projectsBoard = '/projects/:id/board',
+    investmentBoard = '/projects/:iid/investmentboard',
+    dashboard = '/dashboard/:id',
+    profile = '/:memberid/profile',
+    jobs = '/jobs',
+    rewards = '/rewards',
+    team = '/team',
+    signUp = '/signup',
+    addDao = '/adddao',
+    payments = '/payments',
+    dicussions = '/forum',
+    connections = '/connections',
+    messages = '/messages',
+    notifications = '/notifications',
+    discovery = '/discovery',
 }
 
 export { router };

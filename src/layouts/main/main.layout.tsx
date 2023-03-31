@@ -9,6 +9,7 @@ import SidebarGroup from 'components/Sidebar';
 import Loader from 'components/Loader/Loader';
 import Header from 'components/new-header';
 import styles from './main-layout.module.scss';
+import Sidebar from 'components/new-sidebar';
 
 interface MainLayoutProps {
   component: IRoute['component'];
@@ -19,6 +20,7 @@ interface MainLayoutProps {
 
 const MainLayout: React.FC<MainLayoutProps> = ({ 
   headerOff,
+  sidebarOff,
   sidebar, 
   component: Component 
 }) => {
@@ -32,7 +34,8 @@ const MainLayout: React.FC<MainLayoutProps> = ({
 
   return (
     <div className={clsx(styles.root, sidebar && styles.rootSidebar)}>
-      {sidebar && <SidebarGroup />}
+      {/* {sidebar && <SidebarGroup />} */}
+      {!sidebarOff && <Sidebar />}
       <div className={styles.content} id="app-content">
         {!headerOff && <Header />}
         <Suspense fallback={<Loader />}>

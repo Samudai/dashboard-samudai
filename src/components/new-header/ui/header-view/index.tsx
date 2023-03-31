@@ -11,8 +11,10 @@ import Select from 'ui/@form/Select/Select';
 import TextInput from 'ui/@form/TextInput/TextInput';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
+import TrashIcon from 'ui/SVG/TrashIcon';
 import { IView } from 'utils/types/DAO';
 import css from './header-view.module.scss';
+import { HeaderViewItem } from '../header-view-item';
 
 interface HeaderViewProps {
     href: string;
@@ -22,16 +24,12 @@ interface HeaderViewProps {
 export const HeaderView: React.FC<HeaderViewProps> = ({ name, href }) => {
     const {
         access,
-        editView,
         viewsLocal,
         daoActiveId,
         handleChangeView,
-        handleChangeViewValue,
-        handleClearViewValue,
         handleCreateView,
         buttonDisabled,
         handleSubmitViewValue,
-        setEditView,
     } = useView();
     const [menuActive, setMenuActive] = useState(false);
     const deleteView = usePopup<IView>();
@@ -44,8 +42,8 @@ export const HeaderView: React.FC<HeaderViewProps> = ({ name, href }) => {
         }
     };
 
-    const canRemove = (viewId: string) => {
-        return daoActiveId !== viewId && editView?.id !== viewId && access;
+    const canEdit = (viewId: string) => {
+        return daoActiveId !== viewId && access;
     };
 
     return (
@@ -64,17 +62,23 @@ export const HeaderView: React.FC<HeaderViewProps> = ({ name, href }) => {
                         className={clsx(
                             css.view_item,
                             view.id === daoActiveId && css.view_itemActive,
-                            view.id === editView?.id && css.view_itemEdit
                         )}
                         key={view.id}
                     >
-                        <Radio
+                        <HeaderViewItem 
+                            view={view}
+                            canEdit={canEdit(view.id)}
+                            active={view.id === daoActiveId}
+                            onSubmit={handleSubmitViewValue.bind(null, view.id)}
+                            onChangeView={handleChangeView}
+                        />
+                        {/* <Radio
                             value={view.id}
                             checked={view.id === daoActiveId}
                             onChange={handleChangeView.bind(null, view.id)}
-                        />
+                        /> */}
 
-                        <TextInput
+                        {/* <TextInput
                             className={css.view_input}
                             classNameAll={css.view_name}
                             value={view.name}
@@ -86,12 +90,26 @@ export const HeaderView: React.FC<HeaderViewProps> = ({ name, href }) => {
                             isActive={editView?.id === view.id}
                         />
 
-                        {canRemove(view.id) && (
-                            <CloseButton
-                                className={css.view_remove}
-                                onClick={deleteView.open.bind(null, view)}
-                            />
-                        )}
+                        {canChange(view.id) && (
+                            <>
+                                <button
+                                    className={css.view_controlBtn}
+
+                                >
+
+                                </button>
+                                <button
+                                    className={css.view_controlBtn}
+                                    onClick={deleteView.open.bind(null, view)}
+                                >
+                                    <TrashIcon />
+                                </button>
+                            </>
+                            // <CloseButton
+                            //     className={css.view_remove}
+                            //     onClick={deleteView.open.bind(null, view)}
+                            // />
+                        )} */}
                     </Select.Item>
                 ))}
                 {access && (

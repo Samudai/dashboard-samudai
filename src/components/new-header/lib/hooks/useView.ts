@@ -34,7 +34,6 @@ export const useView = () => {
     // States
     const [buttonDisabled, setButtonDisabled] = useState<boolean>(false);
     const [viewsLocal, setViewsLocal] = useState(views);
-    const [editView, setEditView] = useState<(typeof views)[0] | null>(null);
 
     const handleCreateView = async () => {
         try {
@@ -99,38 +98,18 @@ export const useView = () => {
         }
     };
 
-    const handleChangeViewValue = (viewId: string, value: string) => {
-        setViewsLocal(
-            viewsLocal.map((view) => (view.id === viewId ? { ...view, name: value } : view))
-        );
-    };
-
-    const handleClearViewValue = () => {
-        if (editView) {
-            let foundView = views.find((view) => view.id === editView.id);
-            if (foundView) {
-                setViewsLocal(
-                    viewsLocal.map((view) =>
-                        view.id === editView.id ? { ...view, name: foundView!.name } : view
-                    )
-                );
-            }
-            setEditView(null);
-        }
-    };
-
     const handleSubmitViewValue = async (viewId: string, value: string) => {
         try {
-            if (editView) {
-                let foundView = views.find((view) => view.id === editView.id);
+            console.log(' TEST ',viewId, value)
+            if (value) {
+                let foundView = views.find((view) => view.id === viewId);
                 if (foundView) {
-                    const newView = viewsLocal.filter((view) => view.id === editView.id);
-                    console.log(newView, foundView);
+                    const newView = viewsLocal.filter((view) => view.id === viewId);
 
-                    if (newView[0].name === foundView.name) return;
                     const res = await updateDashboardName({
-                        dashboard: { dashboard_id: editView.id, dashboard_name: value },
+                        dashboard: { dashboard_id: viewId, dashboard_name: value },
                     }).unwrap();
+
                     dispatch(updateView(newView[0]));
                     updateActivity({
                         dao_id: activeDao!,
@@ -182,15 +161,11 @@ export const useView = () => {
 
     return {
         handleSubmitViewValue,
-        handleClearViewValue,
         handleChangeView,
-        handleChangeViewValue,
         handleCreateView,
-        setEditView,
-        editView,
         viewsLocal,
         access,
         buttonDisabled,
-        daoActiveId: id
-    }
+        daoActiveId: id,
+    };
 };

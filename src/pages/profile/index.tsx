@@ -14,12 +14,9 @@ import ProfileClans from 'components/@pages/profile/subpages/ClansNew';
 import ProfileIndex from 'components/@pages/profile/subpages/Profile';
 import ProfileProjects from 'components/@pages/profile/subpages/Projects';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import Header from 'components/Header/Header';
 import Loader from 'components/Loader/Loader';
-import { ProjectCreator } from 'components/project';
 import Button from 'ui/@buttons/Button/Button';
 import MedalIcon from 'ui/SVG/MedalIcon';
-import PenIcon from 'ui/SVG/PenIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
 import { toast } from 'utils/toast';
@@ -85,7 +82,6 @@ const Profile = () => {
       className={isProfile && styles.withSidebar}
       hideSidebar={isProfile}
     >
-      <Header className={styles.header_main} hello />
       <div className={clsx('container', styles.container)}>
         <header className={styles.header}>
           <TabNavigation>
