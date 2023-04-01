@@ -30,5 +30,6 @@
       "root/*": ["./*"]
     }
   },
-  "extends": "./tsconfig.paths.json"
+  "extends": "./tsconfig.paths.json",
+  "exclude": ["archive"]
 }

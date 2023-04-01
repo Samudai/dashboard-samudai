@@ -1,5 +1,6 @@
 import React from 'react';
 import clsx from 'clsx';
+import { useScrollbar } from 'hooks/useScrollbar';
 import { useDAO } from 'components/new-sidebar/lib/hooks';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import { getInitial } from 'utils/utils';
@@ -13,11 +14,27 @@ interface SidebarDaosProps {
 
 export const SidebarDaos: React.FC<SidebarDaosProps> = ({ extended, className, onShrinkMenu }) => {
     const { DAOList, activeDAO, handleAddDao, handleChangeDao } = useDAO(onShrinkMenu);
-
+    const { ref, isScrollbar } = useScrollbar<HTMLDivElement>();
     const checkDaoActive = (daoId: string) => activeDAO.id === daoId;
 
+    const AddButton = () => (
+        <button className={clsx(css.daos_item, css.daos_itemAdd)} onClick={handleAddDao}>
+            <span className={css.daos_addBtn}>
+                <PlusIcon />
+            </span>
+        </button>
+    );
+
     return (
-        <div className={clsx(css.daos, extended && css.daosExtended, className)}>
+        <div
+            ref={ref}
+            className={clsx(
+                css.daos,
+                extended && css.daosExtended,
+                isScrollbar && css.daosScrollbar,
+                className
+            )}
+        >
             <div className={css.daos_list}>
                 {DAOList.map((dao) => (
                     <button
@@ -36,12 +53,9 @@ export const SidebarDaos: React.FC<SidebarDaosProps> = ({ extended, className, o
                         </span>
                     </button>
                 ))}
-                <button className={css.daos_item} onClick={handleAddDao}>
-                    <span className={css.daos_addBtn}>
-                        <PlusIcon />
-                    </span>
-                </button>
+                {!isScrollbar && <AddButton />}
             </div>
+            {isScrollbar && <AddButton />}
         </div>
     );
 };

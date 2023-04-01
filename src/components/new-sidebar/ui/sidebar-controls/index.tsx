@@ -5,6 +5,7 @@ import { useClickOutside } from 'hooks/useClickOutside';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import HelpCenterIcon from 'ui/SVG/HelpCenterIcon';
 import Settings from 'ui/SVG/Settings';
+import { getMemberId } from 'utils/utils';
 import css from './sidebar-controls.module.scss';
 
 interface SidebarControlsProps {
@@ -74,10 +75,14 @@ export const SidebarControls: React.FC<SidebarControlsProps> = ({ extended, onSh
                         </div>
                     )}
                 </div>
-                <button className={css.controls_btn}>
+                <NavLink
+                    to={'/' + getMemberId() + '/settings/contributor'}
+                    className={css.controls_btn}
+                    onClick={onShrinkMenu}
+                >
                     <Settings />
                     <span>Settings</span>
-                </button>
+                </NavLink>
             </div>
         </div>
     );
