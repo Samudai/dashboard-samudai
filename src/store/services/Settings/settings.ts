@@ -125,6 +125,12 @@ export const settingsApi = createApi({
       }),
       invalidatesTags: ['connection'],
     }),
+    deleteTwitter: builder.mutation< any, string>({
+      query: (linkId) => ({
+        url: `/api/twitter/delete/${linkId}`,
+        method: 'DELETE',
+      }),
+    })
   }),
 });
 
@@ -136,6 +142,7 @@ export const {
   useLazyGetConnectedQuery,
   useLazyGetConnectedContributorQuery,
   useVerifyTwitterMutation,
+  useDeleteTwitterMutation,
   useDeleteNotionMutation,
   useDeleteGcalMutation,
   useLazyGetTokenGatingQuery,

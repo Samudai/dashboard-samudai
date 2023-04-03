@@ -81,11 +81,13 @@ export const userProfileApi = createApi({
       }),
       invalidatesTags: ['Project'],
     }),
-    getMemberById: builder.query<getMemberByIdResponse, any>({
-      query: ({ type, value }) => ({
-        url: `/api/member/fetch/${type}/${value}`,
+    getMemberById: builder.mutation<getMemberByIdResponse, getClanByMemberIdRequest>({
+      query: (body) => ({
+        url: `/api/member/fetch`,
+        method: 'POST',
+        body,
       }),
-      providesTags : ['Member'],
+      invalidatesTags: ['Member'],
     }),
     updateMember: builder.mutation<any, updateMemberReq>({
       query: (body) => ({
@@ -129,7 +131,7 @@ export const {
   useLazyGetConnectionsByReceiverIdQuery,
   useLazyGetConnectionsBySenderIdQuery,
   useLazyGetConnectionStatusQuery,
-  useLazyGetMemberByIdQuery,
+  useGetMemberByIdMutation,
   useAddProjectsByMemberMutation,
   useGetProjectByMemberIdMutation,
   useGetAllProjectByMemberIdMutation,

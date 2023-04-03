@@ -9,7 +9,7 @@ import {
 } from 'store/services/Login/login';
 import { member } from 'store/services/userProfile/model';
 import {
-  useLazyGetMemberByIdQuery,
+  useGetMemberByIdMutation,
   useUpdateMemberMutation,
 } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch } from 'hooks/useStore';
@@ -47,7 +47,10 @@ const getDefaultLinks = () => ({
 });
 
 const Profile: React.FC<ProfileProps> = (props) => {
-  const [getMemberDetails] = useLazyGetMemberByIdQuery();
+  const memberId = getMemberId();
+  const [getMemberDetails, {data: memberData}] = useGetMemberByIdMutation({
+    fixedCacheKey: memberId,
+  });
   const [memberUpdate] = useUpdateMemberMutation();
   const [checkUserName] = useLazyCheckUserNameQuery();
   const [isValid, setIsValid] = useState<boolean>(true);
@@ -106,29 +109,40 @@ const Profile: React.FC<ProfileProps> = (props) => {
     links: getDefaultLinks(),
   });
 
+  const AfterFetch = (res:any) => {
+    setData(res?.data?.member);
+    setDefaultUserName(res.data?.member?.username || '');
+    const socials = getDefaultLinks();
+    res.data?.socials?.forEach(
+      (val:any) => (socials[val.type as keyof FormDataLinksType] = val.url)
+    );
+    setSubDomain(res.data?.member?.subdomain || '');
+    const data: FormDataType = {
+      name: res.data?.member?.name || '',
+      username: res.data?.member?.username || '',
+      skills: res?.data?.member?.skills || [],
+      avatar: null,
+      NFT: null,
+      links: socials,
+    };
+    setFormData(data);
+    setUserLinks(socials);
+  }
+
   useEffect(() => {
     const fun = async () => {
       try {
-        const res = await getMemberDetails({
-          type: 'member_id', value: getMemberId()
-        }, true).unwrap();
-        setData(res?.data?.member);
-        setDefaultUserName(res.data?.member?.username || '');
-        const socials = getDefaultLinks();
-        res.data?.socials?.forEach(
-          (val) => (socials[val.type as keyof FormDataLinksType] = val.url)
-        );
-        setSubDomain(res.data?.member?.subdomain || '');
-        const data: FormDataType = {
-          name: res.data?.member?.name || '',
-          username: res.data?.member?.username || '',
-          skills: res?.data?.member?.skills || [],
-          avatar: null,
-          NFT: null,
-          links: socials,
-        };
-        setFormData(data);
-        setUserLinks(socials);
+        if(memberData){
+          AfterFetch(memberData);
+        }
+        else{
+          getMemberDetails({
+            member: { type: 'member_id', value: memberId },
+          }).unwrap()
+          .then((res)=> {
+            AfterFetch(res);
+          })
+        }
       } catch (err: any) {
         toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
       }
@@ -247,6 +261,9 @@ const Profile: React.FC<ProfileProps> = (props) => {
 
       const res = await memberUpdate(payload).unwrap();
       setLoad(true);
+      getMemberDetails({
+        member: { type: 'member_id', value: memberId },
+      }).unwrap()
       toast('Success', 5000, 'Updated Successfuly', '')();
     } catch (err: any) {
       setLoad(true);

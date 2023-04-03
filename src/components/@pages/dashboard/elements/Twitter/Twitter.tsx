@@ -33,7 +33,7 @@ const Twitter: React.FC = () => {
   // const { data: tweetData } = useGetTweetQuery(activeDAO);
   const [data, setData] = useState<any[]>([]);
   const [fetchData, loading] = useRequest(async function () {
-    const res = await getTweet(daoid!).unwrap();
+    const res = await getTweet(daoid!,true).unwrap();
     setData(res?.data?.data || []);
   });
 

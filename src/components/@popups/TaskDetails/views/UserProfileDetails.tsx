@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import clsx from 'clsx';
-import { useLazyGetMemberByIdQuery } from 'store/services/userProfile/userProfile';
+import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
 import Rating from 'ui/Rating/Rating';
 import LocationIcon from 'ui/SVG/LocationIcon';
 import MedalIcon from 'ui/SVG/MedalIcon';
@@ -20,17 +20,30 @@ interface UserProfileDetailsProps {
 }
 
 const UserProfileDetails: React.FC<UserProfileDetailsProps> = ({ profile }) => {
-  const [fetchMember] = useLazyGetMemberByIdQuery();
+  const [fetchMember, { data }] = useGetMemberByIdMutation({
+    fixedCacheKey : profile?.member_id,
+  });
   const [memberData, setMemberData] = useState<any>(null);
+  
+  const AfterFetch = (res: any) => {
+    setMemberData(res.data?.member);
+  }
+  
   useEffect(() => {
-    fetchMember({
-        type: 'member_id',
-        value: profile!.member_id,
-    }, true)
+
+    if(data){
+      AfterFetch(data);
+    }
+    else{
+      fetchMember({
+          member: { type: 'member_id', value: profile!.member_id },
+      })
       .unwrap()
       .then((res) => {
-        setMemberData(res.data?.member);
+        AfterFetch(res);
       });
+    }
+    
   }, []);
 
   if (!profile) return null;

@@ -5,7 +5,7 @@ import clsx from 'clsx';
 import { setMemberData } from 'store/features/common/slice';
 import {
   useLazyGetConnectionsByMemberIdQuery,
-  useLazyGetMemberByIdQuery,
+  useGetMemberByIdMutation,
   useUpdateConnectionMutation,
 } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch } from 'hooks/useStore';
@@ -36,28 +36,40 @@ const ConnectionItem: React.FC<DiscoverySelectProps> = ({
   fetchRequests,
   fetchConnections,
 }) => {
+  const { memberid } = useParams();
   const navigate = useNavigate();
   const [updateConnection] = useUpdateConnectionMutation();
-  const [fetchUserProfile] = useLazyGetMemberByIdQuery();
+  const [fetchUserProfile, {data: memberData}] = useGetMemberByIdMutation({
+    fixedCacheKey : memberid
+  });
   const [getConnections] = useLazyGetConnectionsByMemberIdQuery();
   const dispatch = useTypedDispatch();
-  const { memberid } = useParams();
+  const memberId = getMemberId();
   const [loading, setLoading] = useState(false);
+
+  const AfterFetch = (res: any) => {
+    getConnections(memberId,true)
+    .unwrap()
+    .then((connData) => {
+      dispatch(
+        setMemberData({ member: res.data!.member, connections: connData.data })
+      );
+    })
+  }
 
   useEffect(() => {
     const fn = async () => {
-      const member = await fetchUserProfile(
-        {
-          type: 'member_id',
-          value: getMemberId(),
-        },
-        true
-      ).unwrap();
-      const connData = await getConnections(getMemberId(),true).unwrap();
-      // const connectionsData = [...rData?.data.connections, ...sData?.data.connections];
-      dispatch(
-        setMemberData({ member: member.data!.member, connections: connData.data })
-      );
+      if(memberData){
+        AfterFetch(memberData);
+      }
+      else{
+        fetchUserProfile({
+          member: { type: 'member_id', value: memberId },
+        }).unwrap()
+        .then((data) => {
+          AfterFetch(data);
+        })
+      }
     };
     fn();
   }, [loading]);
