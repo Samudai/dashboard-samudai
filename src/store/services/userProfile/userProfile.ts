@@ -82,10 +82,12 @@ export const userProfileApi = createApi({
       invalidatesTags: ['Project'],
     }),
     getMemberById: builder.query<getMemberByIdResponse, any>({
-      query: ({ type, value }) => ({
-        url: `/api/member/fetch/${type}/${value}`,
+      query: (data) => ({
+        url: `/api/member/fetch`,
+        method: 'POST',
+        body: { member: data },
       }),
-      providesTags : ['Member'],
+      providesTags: ['Member'],
     }),
     updateMember: builder.mutation<any, updateMemberReq>({
       query: (body) => ({

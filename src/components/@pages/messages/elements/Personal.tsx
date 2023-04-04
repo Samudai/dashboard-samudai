@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useLocation, useParams } from 'react-router-dom';
 import * as PushAPI from '@pushprotocol/restapi';
 import { ENV } from '@pushprotocol/restapi/src/lib/constants';
 import { DiscussionEnums } from '@samudai_xyz/gateway-consumer-types';
@@ -33,6 +33,15 @@ import { initializePush } from '../chatUtils';
 import { data as messagesData } from '../temp_data';
 import Attachments from './Attachments';
 import styles from '../styles/Personal.module.scss';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import usePopup from 'hooks/usePopup';
+import MessageCreate from 'components/@popups/MessageCreate/MessageCreate';
+import { currActiveChat, messagePopup, setMode, setOpenMessagePopup, setActiveChat } from 'store/features/messages/slice';
+import { membersDetail, addMember } from 'store/features/members/slice';
+import { useLazyGetMemberByIdQuery } from 'store/services/userProfile/userProfile';
+import { MemberResponse } from '@samudai_xyz/gateway-consumer-types';
+import { Mode } from 'store/features/messages/state';
+import Loader from 'components/Loader/Loader';
 
 const data = [
   {
@@ -70,7 +79,6 @@ const Tabs = {
 };
 
 const Personal: React.FC = (props) => {
-  const [activeChat, setActiveChat] = useState<PushAPI.IFeeds | null>(null);
   const [value, setValue, _, clearValue] = useInput<HTMLTextAreaElement>('');
   const [search, setSearch] = useState<string>('');
   const [activeTab, setActiveTab] = useState<string>(Tabs.Conversations);
@@ -84,16 +92,43 @@ const Personal: React.FC = (props) => {
   const dispatch = useTypedDispatch();
   const account = useTypedSelector(selectAccount);
   const [chatData, setChatData] = useState<ChatData[]>([] as ChatData[]);
+  const [chatRequestData, setChatRequestData] = useState<ChatData[]>([] as ChatData[]);
   const [chatHistory, setChatHistory] = useState<PushAPI.IMessageIPFS[]>(
     [] as PushAPI.IMessageIPFS[]
   );
   const [activeMessages, setActiveMessages] = useState<MessageResponse[]>(
     [] as MessageResponse[]
   );
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+
+  const [fetchMember] = useLazyGetMemberByIdQuery();
+  const { daoid } = useParams();
 
   // const chatEnv = process.env.REACT_APP_ENV !== 'production' ? ENV.STAGING : ENV.PROD;
   const chatEnv = ENV?.PROD;
   const _signer = provider?.getSigner();
+
+  const messageCreate = usePopup();
+  const openMessagePopup = useTypedSelector(messagePopup);
+  const allMembersDetail = useTypedSelector(membersDetail);
+  const activeChat = useTypedSelector(currActiveChat);
+
+  const isMemberExist = useCallback((walletAddress: string) => {
+    return allMembersDetail.find((member) => {
+      return member.wallets.find((wallet) => wallet.wallet_address === walletAddress);
+    }) ? true : false;
+  }, [allMembersDetail]);
+
+  const addMemberData = (walletAddress: string) => {
+    fetchMember({
+        type: 'wallet_address',
+        value: walletAddress,
+      })
+        .unwrap()
+        .then((res) => {
+          res.data?.member && dispatch(addMember(res.data?.member));
+        });   
+  };
 
   const decryptKey = async (user: PushAPI.IUser): Promise<string> => {
     const decryptedPvtKey = await PushAPI.chat.decryptPGPKey({
@@ -108,11 +143,17 @@ const Personal: React.FC = (props) => {
 
   const prepareChatData = (chats: PushAPI.IFeeds[]): ChatData[] => {
     const dataInFormat = chats.map((chatItem) => {
+      if (chatItem.wallets && !isMemberExist(chatItem.wallets)) {
+        addMemberData(chatItem.wallets.slice(7));
+      };
       const data = {
         id: chatItem.threadhash || '',
-        name: chatItem.wallets
-          ? chatItem.wallets
-          : chatItem?.groupInformation?.groupName || '',
+        img: chatItem.profilePicture
+          ? chatItem.profilePicture
+          : chatItem.groupInformation?.groupImage,
+        name: chatItem.name
+          ? chatItem.name
+          : chatItem?.groupInformation?.groupName || chatItem.wallets,
         time: chatItem.intentTimestamp.valueOf(),
         original: chatItem,
       };
@@ -166,31 +207,42 @@ const Personal: React.FC = (props) => {
     //     setChatData([...chatDataInFormat] || []);
     //   }
     // };
-    
+
     (async () => {
-      const chats = await initializePush(account!, chatEnv, chatKey, dispatch);
+      const { chats, chatRequests } = await initializePush(account!, chatEnv, chatKey, dispatch) || {};
 
       const chatDataInFormat = prepareChatData(chats || []);
-      setChatData([...chatDataInFormat] || []);
+      const chatRequestDataInFormat = prepareChatData(chatRequests || []);
+      setChatData(chatDataInFormat);
+      setChatRequestData(chatRequestDataInFormat)
     })();
   }, []);
 
-  const sendMessage = async (content: string) => {
-    // console.log(content);
+  useEffect(() => {
+    if (openMessagePopup) {
+      messageCreate.open();
+    } else {
+      messageCreate.close();
+    }
+  }, [openMessagePopup])
 
-    try {
-      const response = await PushAPI.chat.send({
-        messageContent: content,
-        messageType: 'Text', // can be "Text" | "Image" | "File" | "GIF"
-        receiverAddress: `${activeChat?.wallets}`,
-        signer: _signer,
-        pgpPrivateKey: chatKey,
-      });
-      response.messageContent = content;
-      const messageList = convertMessageToType([response]);
-      setActiveMessages([...activeMessages, ...messageList]);
-    } catch (e) {
-      console.log(e);
+  const sendMessage = (walletAddress: string) => {
+    // console.log(content);
+    return async (content: string) => {
+      try {
+        const response = await PushAPI.chat.send({
+          messageContent: content,
+          messageType: 'Text', // can be "Text" | "Image" | "File" | "GIF"
+          receiverAddress: walletAddress,
+          signer: _signer,
+          pgpPrivateKey: chatKey,
+        });
+        response.messageContent = content;
+        const messageList = convertMessageToType([response]);
+        setActiveMessages([...activeMessages, ...messageList]);
+      } catch (e) {
+        console.log(e);
+      }
     }
   };
 
@@ -198,24 +250,25 @@ const Personal: React.FC = (props) => {
     setSearch(e.target.value);
   };
 
-  useEffect(() => {
-    const list = listRef.current;
-    if (list) {
-      list.scrollTop = list.scrollHeight;
-    }
-  }, []);
+  // useEffect(() => {
+  //   const list = listRef.current;
+  //   if (list) {
+  //     list.scrollTop = list.scrollHeight;
+  //   }
+  // }, []);
 
   useEffect(() => {
     const fn = async () => {
       console.log('chatHistory check', activeChat);
       if (chatKey) {
+        setIsLoading(true);
         const chatHistory = await PushAPI.chat.history({
           threadhash: activeChat?.threadhash!,
           account: `eip155:${account!}`,
           toDecrypt: true,
           limit: 30,
           pgpPrivateKey: chatKey,
-        });
+        }).finally(() => setIsLoading(false));
         console.log('chatHistory', chatHistory);
         const messageList = convertMessageToType(chatHistory);
         setActiveMessages(messageList);
@@ -235,10 +288,10 @@ const Personal: React.FC = (props) => {
           message.messageType === 'Text'
             ? DiscussionEnums.MessageType.TEXT
             : message.messageType === 'Image'
-            ? DiscussionEnums.MessageType.FILE
-            : message.messageType === 'GIF'
-            ? 'gif'
-            : DiscussionEnums.MessageType.TEXT,
+              ? DiscussionEnums.MessageType.FILE
+              : message.messageType === 'GIF'
+                ? 'gif'
+                : DiscussionEnums.MessageType.TEXT,
         sender_id: message.fromCAIP10,
         content: message.messageContent,
         created_at: message.timestamp
@@ -250,14 +303,88 @@ const Personal: React.FC = (props) => {
     return messageArr;
   };
 
+  const handleCloseMessageCreate = () => {
+    messageCreate.close();
+    dispatch(setOpenMessagePopup(false));
+  }
+
+  const renderChats = useCallback(() => {
+    const data = [];
+    if (activeTab === 'Conversations' && chatData) {
+      data.push(...chatData)
+    } else if (chatRequestData) {
+      data.push(...chatRequestData)
+    }
+    return data.length ? data
+        .sort(
+          (i1, i2) =>
+            new Date(i2.original!.intentTimestamp).valueOf() -
+            new Date(i1.original!.intentTimestamp).valueOf()
+        )
+        .map((item) => (
+          <Sidebar.Item
+            type={item?.original?.wallets ? 'person' : 'clan'}
+            key={item?.original?.threadhash}
+            data={item}
+            onClick={() => dispatch(setActiveChat(item.original!))}
+          />
+        )) : null;
+  }, [activeTab, chatData, chatRequestData]);
+
+  const memberName = useCallback((walletAddress?: string) => {
+    let memberDetails;
+    if (walletAddress) {
+      memberDetails = allMembersDetail.find((member) => {
+        return member.wallets.find((wallet) => wallet.wallet_address === walletAddress.slice(7));
+      });
+    }
+    const name = activeChat?.name ? activeChat?.name : activeChat?.groupInformation?.groupName || activeChat?.wallets;
+    
+    return memberDetails?.name || name;
+  }, [activeChat, allMembersDetail]);
+
+  const memberImg = useCallback((walletAddress?: string) => {
+    let memberDetails;
+    if (walletAddress) {
+      memberDetails = allMembersDetail.find((member) => {
+        return member.wallets.find((wallet) => wallet.wallet_address === walletAddress?.slice(7));
+      });
+    }
+    const image = activeChat?.profilePicture ? activeChat?.profilePicture : activeChat?.groupInformation?.groupImage;
+    const src = memberDetails?.profile_picture || image;
+    return src ? <HatAvatar img={src} /> : null;
+  }, [activeChat, allMembersDetail]);
+
+  const getActiveMembers = useMemo(() => {
+    const members: PushAPI.Member[] = [];
+    if (activeChat && activeChat.wallets) {
+      members.push({
+        wallet: activeChat.wallets,
+        publicKey: activeChat.publicKey || '',
+        isAdmin: true,
+        image: activeChat.profilePicture,
+      })
+    } else if (activeChat?.groupInformation?.members) {
+      members.push(...activeChat?.groupInformation?.members);
+    }
+    return members;
+  }, [activeChat])
+
+  const bottomRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    // 👇️ scroll to bottom every time messages change
+    bottomRef.current?.scrollIntoView();
+  }, [activeMessages]);
+
   return (
     <div className={clsx(styles.chat, activeChat !== null && styles.chat_active)}>
-      {activeChat && (
+      {/* {activeChat && (
         <button className={styles.allMessagesBtn} onClick={() => setActiveChat(null)}>
           <ArrowLeftIcon />
           <span>All Messages</span>
         </button>
-      )}
+      )} */}
       <Sidebar
         title="All Messages"
         className={styles.sidebar}
@@ -269,10 +396,10 @@ const Personal: React.FC = (props) => {
         }}
         controls={
           <React.Fragment>
-            <Button color="green" className={styles.createNewBtn}>
+            {/* <Button color="green" className={styles.createNewBtn}>
               <PlusIcon />
               <span>Create New</span>
-            </Button>
+            </Button> */}
             <div className={styles.sidebarControls}>
               {Object.values(Tabs).map((tab) => (
                 <button
@@ -288,21 +415,7 @@ const Personal: React.FC = (props) => {
           </React.Fragment>
         }
       >
-        {chatData &&
-          chatData
-            .sort(
-              (i1, i2) =>
-                new Date(i2.original!.intentTimestamp).valueOf() -
-                new Date(i1.original!.intentTimestamp).valueOf()
-            )
-            .map((item) => (
-              <Sidebar.Item
-                type={item?.original?.wallets ? 'person' : 'clan'}
-                key={item?.original?.threadhash}
-                data={item}
-                onClick={() => setActiveChat(item.original!)}
-              />
-            ))}
+        {renderChats()}
       </Sidebar>
       <Content className={styles.content}>
         {isAttachments && <Attachments onClickBack={() => setAttachments(false)} />}
@@ -310,9 +423,9 @@ const Personal: React.FC = (props) => {
           <React.Fragment>
             <Hat className={styles.hat}>
               <div className={styles.hatLeft}>
-                <HatAvatar img="/img/icons/user-1.png" />
+                {memberImg(activeChat?.wallets)}
                 <HatTitle
-                  text={activeChat ? `${activeChat?.wallets}` : ''}
+                  text={memberName(activeChat?.wallets) || ''}
                   className={styles.hatTitle}
                 />
               </div>
@@ -336,31 +449,46 @@ const Personal: React.FC = (props) => {
                   icon="/img/icons/delete-history.svg"
                   title="Delete history"
                 />
+                {activeChat?.groupInformation && <Settings.Item
+                  icon="/img/icons/information.svg"
+                  title="Group Info"
+                  onClick={() => {
+                    dispatch(setOpenMessagePopup(true));
+                    dispatch(setMode(Mode.EDIT));
+                  }}
+                />}
               </Settings>
             </Hat>
             <Workspace className={styles.workspace}>
-              <ul className={clsx(styles.messages, 'orange-scrollbar')} ref={listRef}>
-                {activeMessages &&
-                  activeMessages.map((message, id, arr) => (
-                    <Message
-                      showAvatar
-                      key={id}
-                      me={message.sender_id === `eip155:${account}`}
-                      data={message}
-                    />
-                  ))}
-              </ul>
+              {isLoading ? <Loader /> : (
+                <ul className={clsx(styles.messages, 'orange-scrollbar')} ref={listRef}>
+                  {activeMessages &&
+                    activeMessages.map((message, id, arr) => (
+                      <Message
+                        showAvatar
+                        key={id}
+                        me={message.sender_id === `eip155:${account}`}
+                        data={message}
+                        members={getActiveMembers}
+                      />
+                    ))}
+                    <div ref={bottomRef}></div>
+                </ul>
+              )}
               <ControlPanel
                 className={styles.panel}
                 value={value}
                 onChange={setValue}
-                onSend={sendMessage}
+                onSend={sendMessage(activeChat?.wallets ? activeChat?.wallets : activeChat?.groupInformation?.chatId!)}
                 clear={clearValue}
               />
             </Workspace>
           </React.Fragment>
         )}
       </Content>
+      <PopupBox active={messageCreate.active} onClose={handleCloseMessageCreate}>
+        <MessageCreate sendRequest={sendMessage} onClose={handleCloseMessageCreate} />
+      </PopupBox>
     </div>
   );
 };

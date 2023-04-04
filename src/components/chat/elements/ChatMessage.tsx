@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Message, MessageResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
@@ -8,13 +8,15 @@ import { FileHelper } from 'utils/helpers/FileHelper';
 import { IMessage } from 'utils/types/Chat';
 import { StorageType } from 'utils/types/FileUpload';
 import styles from '../styles/Message.module.scss';
+import { Member } from '@pushprotocol/restapi';
 
 interface MessageProps {
   me: boolean;
-  data: any;
+  data: MessageResponse;
   className?: string;
   showAvatar?: boolean;
   innerRef?: (node: HTMLLIElement) => void;
+  members: Member[];
 }
 const ipfs = (url: string) => `https://${url}.ipfs.w3s.link/`;
 
@@ -24,11 +26,18 @@ const MessageComp: React.FC<MessageProps> = ({
   className,
   showAvatar,
   innerRef,
+  members,
 }) => {
   const fileExt = FileHelper.getFileExt(data.content!);
   const isImage = fileExt && FileHelper.extensions.image.includes(fileExt);
 
   const [imageUrl, setImageUrl] = useState('');
+
+  const checkDecryptMessage = data.content === 'Unable to decrypt message';
+
+  const getInfo = useMemo(() => {
+    return members.find((member) => member.wallet === data.sender_id);
+  }, [members, data]);
 
   useEffect(() => {
     (async () => {
@@ -45,72 +54,78 @@ const MessageComp: React.FC<MessageProps> = ({
   return (
     <li className={clsx(styles.root, me && styles.rootMe, className)}>
       {showAvatar && !me && (
-        <div className={styles.avatar} style={{ width: '80px' }}>
-          <img
-            src={data?.sender?.profile_picture || '/img/icons/user-4.png'}
+        <div className={styles.avatar}>
+          {getInfo?.image && <img
+            src={getInfo.image}
             alt="avatar"
             className="img-cover"
             style={{ maxHeight: '44px', maxWidth: '44px' }}
-          />
-          <span style={{ color: 'white' }}>{data.sender?.name?.slice(0, 10)}</span>
+          />}
+          <span style={{ color: 'white' }}>{''}</span>
         </div>
       )}
       <div className={styles.body}>
-        <div className={styles.msg}>
-          {/* Replies */}
-          {/* {data?.reply.map((msg) => (
-            <div key={msg.id} className={styles.reply}>
-              <p className={styles.replyName}>{msg.user.fullname}</p>
-              <p className={styles.replyText}>
-                {msg.text !== '' ? msg.text : msg.attachments.length + 'file(s)'}
-              </p>
-            </div>
-          ))} */}
-          {/* Text */}
-          {data.type === 'text' && <p className={styles.msgText}>{data.content}</p>}
-          {/* Attachments */}
+        {checkDecryptMessage ? (
+          <div className={styles.msg}>
+            <p className={styles.msgText}>message encrypted before you joined</p>
+          </div>
+        ) : (
+          <div className={styles.msg}>
+            {/* Replies */}
+            {/* {data?.reply.map((msg) => (
+                  <div key={msg.id} className={styles.reply}>
+                    <p className={styles.replyName}>{msg.user.fullname}</p>
+                    <p className={styles.replyText}>
+                      {msg.text !== '' ? msg.text : msg.attachments.length + 'file(s)'}
+                    </p>
+                  </div>
+                ))} */}
+            {/* Text */}
+            {data.type === 'text' && <p className={styles.msgText}>{data.content}</p>}
+            {/* Attachments */}
 
-          {data.type === 'gif' && (
-            <ul className={styles.attachments}>
-              <li className={styles.attachmentsItem} key={data.attachment_link}>
-                <div className={styles.attachmentsItemContent}>
-                  <p className={styles.attachmentsItemName} style={{ cursor: 'pointer' }}>
-                    <div className={styles.imageContainer} data-role="container">
-                      <img src={data.content} alt="img" className="img-cover" />
-                      {
-                        // <p className={styles.imageText} data-role="text">
-                        //   <span>.{fileExt}</span>
-                        // </p>
-                      }
-                    </div>
-                  </p>
-                </div>
-              </li>
-            </ul>
-          )}
-          {data.type === 'file' && (
-            <ul className={styles.attachments}>
-              <li className={styles.attachmentsItem} key={data.attachment_link}>
-                <div className={styles.attachmentsItemContent}>
-                  <p className={styles.attachmentsItemName} style={{ cursor: 'pointer' }}>
-                    <div className={styles.imageContainer} data-role="container">
-                      <img
-                        src={JSON.parse(data.content).content}
-                        alt="img"
-                        className="img-cover"
-                      />
-                      {
-                        // <p className={styles.imageText} data-role="text">
-                        //   <span>.{fileExt}</span>
-                        // </p>
-                      }
-                    </div>
-                  </p>
-                </div>
-              </li>
-            </ul>
-          )}
-        </div>
+            {data.type === 'gif' && (
+              <ul className={styles.attachments}>
+                <li className={styles.attachmentsItem} key={data.attachment_link}>
+                  <div className={styles.attachmentsItemContent}>
+                    <p className={styles.attachmentsItemName} style={{ cursor: 'pointer' }}>
+                      <div className={styles.imageContainer} data-role="container">
+                        <img src={data.content} alt="img" className="img-cover" />
+                        {
+                          // <p className={styles.imageText} data-role="text">
+                          //   <span>.{fileExt}</span>
+                          // </p>
+                        }
+                      </div>
+                    </p>
+                  </div>
+                </li>
+              </ul>
+            )}
+            {data.type === 'file' && (
+              <ul className={styles.attachments}>
+                <li className={styles.attachmentsItem} key={data.attachment_link}>
+                  <div className={styles.attachmentsItemContent}>
+                    <p className={styles.attachmentsItemName} style={{ cursor: 'pointer' }}>
+                      <div className={styles.imageContainer} data-role="container">
+                        <img
+                          src={JSON.parse(data.content).content}
+                          alt="img"
+                          className="img-cover"
+                        />
+                        {
+                          // <p className={styles.imageText} data-role="text">
+                          //   <span>.{fileExt}</span>
+                          // </p>
+                        }
+                      </div>
+                    </p>
+                  </div>
+                </li>
+              </ul>
+            )}
+          </div>
+        )}
         <div className={styles.foot}>
           {/* {me && (data.readed || true) && (
             <img src="/img/icons/mark-read.svg" alt="read" className={styles.footMark} />

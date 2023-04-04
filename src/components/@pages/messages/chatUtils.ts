@@ -14,6 +14,7 @@ import {
 import { selectAccount, selectProvider, selectSocket } from 'store/features/common/slice';
 import store from 'store/store';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import { ChatCreateGroupType } from '@pushprotocol/restapi/src/lib/chat';
 
 const account = store.getState().commonReducer.account;
 const provider = store.getState().commonReducer.provider;
@@ -46,6 +47,33 @@ export const decryptKey = async (user: PushAPI.IUser, dispatch: any): Promise<st
   return decryptedPvtKey;
 };
 
+export const fetchChats = async (
+  account: string,
+  chatEnv: ENV,
+  dispatch: any,
+  chatKey?: string,
+) => {
+  const chats = await PushAPI.chat.chats({
+    account: `eip155:${account}`,
+    toDecrypt: true,
+    pgpPrivateKey: chatKey,
+    env: chatEnv,
+  });
+
+  const chatRequests = await PushAPI.chat.requests({
+    account: `eip155:${account}`,
+    toDecrypt: true,
+    pgpPrivateKey: chatKey,
+    env: chatEnv,
+  });
+
+  console.log('chatRequests', chatRequests);
+
+  dispatch(setChats({ chats: [...chats] }));
+
+  return { chats, chatRequests };
+}
+
 export const initializePush = async (
   account: string,
   chatEnv: ENV,
@@ -75,24 +103,11 @@ export const initializePush = async (
   }
 
   if (decryptedPvtKey) {
-    console.log(account);
-    const chats = await PushAPI.chat.chats({
-      account: `eip155:${account}`,
-      toDecrypt: true,
-      pgpPrivateKey: decryptedPvtKey,
-      env: chatEnv,
-    });
-
-    const chatsRequests = await PushAPI.chat.requests({
-      account: `eip155:${account}`,
-      toDecrypt: true,
-      pgpPrivateKey: decryptedPvtKey,
-      env: chatEnv,
-    });
-
-    console.log('chatsRequests', chatsRequests);
-    dispatch(setChats({ chats: [...chats] }));
-
-    return chats;
+    return fetchChats(account, chatEnv, dispatch, decryptedPvtKey);
   }
+};
+
+export const createGroup = async (data: ChatCreateGroupType) => {
+  const response = await PushAPI.chat.createGroup(data);
+  return response;
 };
