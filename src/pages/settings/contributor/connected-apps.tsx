@@ -152,6 +152,7 @@ const ConnectedApps: React.FC<ConnectedAppsProps> = (props) => {
           isConnected={discordConnected || list.discord.connected}
           value={discordValue || list.discord.value}
           getConnections={getConnectionsWC}
+          component='contributor'
         />
         <GcalIntegration
           name="Google Calendar"

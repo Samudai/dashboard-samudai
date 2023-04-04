@@ -32,6 +32,7 @@ interface IntegrationsConnectItemProps {
   contentModal?: React.ReactNode;
   value: string;
   getConnections: () => void;
+  component? : string;
 }
 
 const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
@@ -41,6 +42,7 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
   isConnected,
   value: value1,
   getConnections,
+  component,
 }) => {
   const [deleteNotion] = useDeleteNotionMutation();
   const [deleteGitHub] = useDeleteGitHubMutation();
@@ -96,8 +98,10 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
             )();
           navigate(`/${activeDao}/payments`);
         } else if (name === 'Discord'){
-          const host = encodeURIComponent(window.location.origin + '/rediscord');
-          window.open(discordOAuth(host));
+          if(component === 'contributor'){
+            const host = encodeURIComponent(window.location.origin + '/rediscord');
+            window.open(discordOAuth(host));
+          }
         }
       } else {
         if (!access)
@@ -177,11 +181,13 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
             )();
         })
       } else if (name === 'Discord'){
-        await deleteDiscord(getMemberId()).unwrap()
-        setIsConnectedState(false);
-        setValue('');
-        localStorage.setItem('rediscord', 'false');
-        localStorage.setItem('rediscordvalue', ''); 
+        if( component === 'contributor'){
+            await deleteDiscord(getMemberId()).unwrap()
+            setIsConnectedState(false);
+            setValue('');
+            localStorage.setItem('rediscord', 'false');
+            localStorage.setItem('rediscordvalue', ''); 
+          }
       }
     }
     getConnections();

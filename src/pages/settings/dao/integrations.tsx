@@ -232,6 +232,7 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
             isConnected
             value={list.discord.value}
             getConnections={getConnectedApps}
+            component='dao'
           />
           <IntegrationsConnectItem
             name="Safe"
