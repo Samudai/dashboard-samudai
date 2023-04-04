@@ -9,6 +9,7 @@ import {
   getRolesResponse,
   getTokenTesponse,
 } from './model';
+import { discordRequest } from '../Login/model';
 
 require('dotenv').config();
 const jwt = localStorage.getItem('jwt');
@@ -130,6 +131,21 @@ export const settingsApi = createApi({
         url: `/api/twitter/delete/${linkId}`,
         method: 'DELETE',
       }),
+      invalidatesTags: ['connection'],
+    }),
+    reconnectDiscord : builder.mutation< any , discordRequest>({
+      query: (body) => ({
+        url: `/api/discord/reconnect`,
+        method: 'POST',
+        body,
+      }),
+    }),
+    deleteDiscord: builder.mutation< any, string>({
+      query: (id) => ({
+        url: `/api/discord/disconnect/${id}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['connection'],
     })
   }),
 });
@@ -143,6 +159,8 @@ export const {
   useLazyGetConnectedContributorQuery,
   useVerifyTwitterMutation,
   useDeleteTwitterMutation,
+  useReconnectDiscordMutation,
+  useDeleteDiscordMutation,
   useDeleteNotionMutation,
   useDeleteGcalMutation,
   useLazyGetTokenGatingQuery,
