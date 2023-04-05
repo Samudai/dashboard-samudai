@@ -445,7 +445,7 @@ const Personal: React.FC = (props) => {
           <React.Fragment>
             <Hat className={styles.hat}>
               <div className={styles.hatLeft}>
-                {memberImg(activeChat?.wallets)}
+                {memberImg(activeChat?.wallets) || <img src={`/img/icons/user-4.png`} alt="img" />}
                 <HatTitle
                   text={memberName(activeChat?.wallets) || ''}
                   className={styles.hatTitle}

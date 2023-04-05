@@ -75,7 +75,7 @@ const Item: React.FC<ItemProps> = ({
     <li {...props} className={clsx(styles.root, className, active && styles.rootActive)}>
       <div className={styles.left}>
         <div className={styles.img}>
-          {memberImg(data.original?.wallets)}
+          {memberImg(data.original?.wallets) || <img src={`/img/icons/user-4.png`} alt="img" />}
         </div>
         {type === 'person' && (
           <div className={styles.content}>
