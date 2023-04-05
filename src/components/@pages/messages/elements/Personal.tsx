@@ -29,7 +29,7 @@ import Workspace from 'components/chat/elements/Workspace';
 import Button from 'ui/@buttons/Button/Button';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
-import { initializePush } from '../chatUtils';
+import { fetchHistory, initializePush } from '../chatUtils';
 import { data as messagesData } from '../temp_data';
 import Attachments from './Attachments';
 import styles from '../styles/Personal.module.scss';
@@ -99,7 +99,9 @@ const Personal: React.FC = (props) => {
   const [activeMessages, setActiveMessages] = useState<MessageResponse[]>(
     [] as MessageResponse[]
   );
+  const [lastThreadHash, setLastThreadHash] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [isPrevChatLoading, setIsPrevChatLoading] = useState<boolean>(false);
 
   const [fetchMember] = useLazyGetMemberByIdQuery();
   const { daoid } = useParams();
@@ -262,14 +264,13 @@ const Personal: React.FC = (props) => {
       console.log('chatHistory check', activeChat);
       if (chatKey) {
         setIsLoading(true);
-        const chatHistory = await PushAPI.chat.history({
-          threadhash: activeChat?.threadhash!,
-          account: `eip155:${account!}`,
-          toDecrypt: true,
-          limit: 30,
-          pgpPrivateKey: chatKey,
-        }).finally(() => setIsLoading(false));
+        const chatHistory = await fetchHistory(
+          activeChat?.threadhash!,
+          account!,
+          chatKey
+        ).finally(() => setIsLoading(false));
         console.log('chatHistory', chatHistory);
+        setLastThreadHash(chatHistory[-1]?.link);
         const messageList = convertMessageToType(chatHistory);
         setActiveMessages(messageList);
       }
@@ -377,6 +378,27 @@ const Personal: React.FC = (props) => {
     bottomRef.current?.scrollIntoView();
   }, [activeMessages]);
 
+  const handleScroll = () => {
+    const scrollTop = listRef.current?.scrollTop
+    if (scrollTop === 0 && lastThreadHash) {
+      const fn = async () => {
+        if (chatKey) {
+          setIsPrevChatLoading(true);
+          const prevChatHistory = await fetchHistory(
+            lastThreadHash,
+            account!,
+            chatKey
+          ).finally(() => setIsPrevChatLoading(false));
+          console.log('chatHistory', prevChatHistory);
+          setLastThreadHash(prevChatHistory[-1]?.link);
+          const messageList = convertMessageToType(prevChatHistory);
+          setActiveMessages((activeMessage) => [...messageList, ...activeMessage]);
+        }
+      };
+      fn();
+    }
+  }
+
   return (
     <div className={clsx(styles.chat, activeChat !== null && styles.chat_active)}>
       {/* {activeChat && (
@@ -460,8 +482,9 @@ const Personal: React.FC = (props) => {
               </Settings>
             </Hat>
             <Workspace className={styles.workspace}>
+              {isPrevChatLoading && <Loader removeBg size={30} />}
               {isLoading ? <Loader /> : (
-                <ul className={clsx(styles.messages, 'orange-scrollbar')} ref={listRef}>
+                <ul className={clsx(styles.messages, 'orange-scrollbar')} ref={listRef} onScroll={handleScroll}>
                   {activeMessages &&
                     activeMessages.map((message, id, arr) => (
                       <Message

@@ -1,19 +1,11 @@
-import { Dispatch, useState } from 'react';
 import * as PushAPI from '@pushprotocol/restapi';
 import { ENV } from '@pushprotocol/restapi/src/lib/constants';
 import {
-  NotificationPartialData,
-  NotificationsEnums,
-} from '@samudai_xyz/gateway-consumer-types';
-import {
   changeChatKey,
   changeChatUser,
-  selectChatKey,
   setChats,
 } from 'store/features/chats/slice';
-import { selectAccount, selectProvider, selectSocket } from 'store/features/common/slice';
 import store from 'store/store';
-import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { ChatCreateGroupType } from '@pushprotocol/restapi/src/lib/chat';
 
 const account = store.getState().commonReducer.account;
@@ -72,6 +64,23 @@ export const fetchChats = async (
   dispatch(setChats({ chats: [...chats] }));
 
   return { chats, chatRequests };
+}
+
+export const fetchHistory = async (
+  threadHash: string,
+  account: string,
+  chatKey: string,
+) => {
+
+  const chatHistory = await PushAPI.chat.history({
+    threadhash: threadHash,
+    account: `eip155:${account}`,
+    toDecrypt: true,
+    limit: 30,
+    pgpPrivateKey: chatKey,
+  })
+
+  return chatHistory;
 }
 
 export const initializePush = async (
