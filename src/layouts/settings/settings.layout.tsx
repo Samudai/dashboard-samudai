@@ -9,6 +9,7 @@ import {
 import { useTypedSelector } from 'hooks/useStore';
 import { SettingsRoute } from 'pages/settings/utils/settings-routes';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
+import Head from 'ui/head';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import styles from './settings.layout.module.scss';
@@ -33,41 +34,47 @@ const SettingsLayout: React.FC<SettingsLayoutProps> = ({ routes, children, class
     );
     return !currentRoute ? null : (
         <div className={clsx(styles.root, className)}>
-            <div className={clsx('container', styles.container)}>
-                <TabNavigation className={styles.pages}>
-                    {router.map((route) => (
-                        <TabNavigation.Button
-                            className={styles.pagesItem}
-                            active={new RegExp(route.baseUrl, 'i').test(location.pathname)}
-                            onClick={() => {
-                                if (route.name === 'DAO') {
-                                    if (!access || activeDao === '') {
-                                        toast(
-                                            'Failure',
-                                            5000,
-                                            'You do not have appropriate access for this action',
-                                            ''
-                                        )();
-                                        navigate(`/${getMemberId()}/settings/contributor`);
+            <Head breadcrumbs={[{ name: 'Settings' }, { name: currentRoute.name }]}>
+                <div className={styles.root_head}>
+                    <TabNavigation className={styles.pages}>
+                        {router.map((route) => (
+                            <TabNavigation.Button
+                                className={styles.pagesItem}
+                                active={new RegExp(route.baseUrl, 'i').test(location.pathname)}
+                                onClick={() => {
+                                    if (route.name === 'DAO') {
+                                        if (!access || activeDao === '') {
+                                            toast(
+                                                'Failure',
+                                                5000,
+                                                'You do not have appropriate access for this action',
+                                                ''
+                                            )();
+                                            navigate(`/${getMemberId()}/settings/contributor`);
+                                        } else {
+                                            navigate(route.baseUrl + route.initial);
+                                        }
                                     } else {
                                         navigate(route.baseUrl + route.initial);
                                     }
-                                } else {
-                                    navigate(route.baseUrl + route.initial);
-                                }
-                            }}
-                        >
-                            {route.name !== 'DAO'
-                                ? route.name
-                                : !access || activeDao === ''
-                                ? 'Admin Settings'
-                                : activeName}
-                        </TabNavigation.Button>
-                    ))}
-                </TabNavigation>
-                <h1 className={styles.title}>Settings</h1>
+                                }}
+                            >
+                                <span>
+                                    {route.name !== 'DAO'
+                                        ? route.name
+                                        : !access || activeDao === ''
+                                        ? 'Admin Settings'
+                                        : activeName}
+                                </span>
+                            </TabNavigation.Button>
+                        ))}
+                    </TabNavigation>
+                </div>
+            </Head>
+            <div className={clsx('container', styles.container)}>
                 <div className={styles.layout}>
                     <div className={styles.tabs}>
+                        <h1 className={styles.title}>Settings</h1>
                         <ul className={styles.tabsList}>
                             {Object.entries(currentRoute.paths).map(([name, path]) => (
                                 <li className={styles.tabsItem} key={name}>

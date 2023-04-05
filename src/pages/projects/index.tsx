@@ -12,10 +12,11 @@ import Projects from 'components/@pages/totalProjects/elements/Projects';
 import Loader from 'components/Loader/Loader';
 import Breadcrumbs from 'components/breadcrumbs';
 import RouteHeader from 'ui/RouteHeader/RouteHeader';
+import Head from 'ui/head';
 import { ProjectApi } from 'utils/api/project';
 import { ProjectHelper } from 'utils/helpers/ProjectHelper';
 import { IProject } from 'utils/types/Project';
-import styles from 'styles/pages/projects.module.scss';
+import styles from './projects.module.scss';
 
 const TotalProjects = () => {
     const [projects, setProjects] = useState<IProject[]>([]);
@@ -81,35 +82,47 @@ const TotalProjects = () => {
                 {isLoading ? (
                     <Loader />
                 ) : (
-                    <div className={clsx('container', styles.container)}>
-                        <Breadcrumbs
-                            links={[
+                    <>
+                        <Head
+                            breadcrumbs={[
                                 { name: 'Workspace' },
                                 { name: 'Projects', href: location.pathname },
                             ]}
-                        />
-                        <RouteHeader
-                            title={
-                                projects1.filter((val) => val.access !== 'hidden').length +
-                                ' Total Projects'
-                            }
                         >
-                            {/* <div className={styles.rate}>
+                            <div className={styles.root_head}>
+                                <Head.Title title="Projects Summary" />
+                            </div>
+                        </Head>
+                        <div className={clsx('container', styles.container)}>
+                            {/* <Breadcrumbs
+                                links={[
+                                    { name: 'Workspace' },
+                                    { name: 'Projects', href: location.pathname },
+                                ]}
+                            />
+                            <RouteHeader
+                                title={
+                                    projects1.filter((val) => val.access !== 'hidden').length +
+                                    ' Total Projects'
+                                }
+                            >
+                                {/* <div className={styles.rate}>
                 <p className={styles.rateName}>On time completed rate</p>
                 <p className={styles.rateValue}>90%</p>
                 <div className={styles.rateStats}>
                   <ChartIcons.Increase />
                   <span>3.1%</span>
                 </div>
-              </div> */}
-                        </RouteHeader>
-                        <Progress
-                            statistic={ProjectHelper.countStatusAll(projects)}
-                            projects={projects1}
-                        />
-                        <Projects projects={projects1} fetch1={fetchProjects1} />
-                        <Calendar projects={projects1} />
-                    </div>
+              </div> 
+                            </RouteHeader> */}
+                            <Progress
+                                statistic={ProjectHelper.countStatusAll(projects)}
+                                projects={projects1}
+                            />
+                            <Projects projects={projects1} fetch1={fetchProjects1} />
+                            <Calendar projects={projects1} />
+                        </div>
+                    </>
                 )}
             </div>
         </div>

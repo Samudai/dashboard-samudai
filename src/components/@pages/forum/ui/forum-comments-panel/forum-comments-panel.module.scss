@@ -1,0 +1,64 @@
+.panel {
+    background: $clr-black-main;
+    border-radius: 15px;
+
+    display: flex;
+    align-items: flex-end;
+}
+.panel_input {
+    max-width: 100%;
+    padding: 18px 16px 16px;
+    min-height: 52px;
+    height: 50px;
+}
+.panel_controls {
+    padding-bottom  : 18px;
+    padding-right: 16px;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+
+    button + button {
+        margin-left: 14px;
+    }
+}
+.panel_gifBtn,
+.panel_smileBtn {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    svg {
+        width: 100%;
+        [data-fill] {
+            fill: $clr-gray-dark;
+        }
+    }
+}
+.panel_smileBtn {
+    margin-left: 14px;
+}
+.panel_sendBtn {
+    display: flex;
+    align-items: center;
+
+    svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+        [data-stroke] {
+            stroke: $clr-lavender;
+        }
+    }
+
+    span {
+        margin-left: 8px;
+        font: 600 14px/1 $lato;
+        color: $clr-lavender;
+        transform: translateY(.1em);
+    }
+}

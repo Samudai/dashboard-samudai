@@ -1,0 +1,74 @@
+import React, { useState } from 'react';
+import { DiscussionEnums } from '@samudai_xyz/gateway-consumer-types';
+import { useCreateMessageMutation } from 'store/services/Discussion/discussion';
+import { uploadFile } from 'utils/fileupload/fileupload';
+import mixpanel from 'utils/mixpanel/mixpanelInit';
+import { toast } from 'utils/toast';
+import { FileUploadType, StorageType } from 'utils/types/FileUpload';
+
+export const useCreateMessage = (dicussionId: string, refetchComments?: () => Promise<void>) => {
+    const [createMessage] = useCreateMessageMutation();
+    const locaData = localStorage.getItem('signUp');
+    const [load, setLoad] = React.useState(false);
+    const [text, setText] = useState('');
+    const member_id = locaData ? JSON.parse(locaData).member_id : '';
+    const validExtensions = ['pdf', 'doc', 'csv', 'xlsx', 'docx', 'jpg', 'jpeg', 'png'];
+
+    const handleSend = async () => {
+        const payload = {
+            message: {
+                discussion_id: dicussionId!,
+                type: !!text ? DiscussionEnums.MessageType.TEXT : DiscussionEnums.MessageType.FILE,
+                content: text,
+                sender_id: member_id,
+                attachment_link: null,
+                metadata: {},
+            },
+        };
+
+        try {
+            if (payload.message.content === '' && payload.message.type === 'file') {
+                toast('Failure', 5000, "You can't send an empty message", '')();
+                return;
+            }
+            const res = await createMessage(payload).unwrap();
+            mixpanel.track('create_discussion_message', {
+                discussion_id: dicussionId!,
+                created_by: member_id,
+                type_of_message: payload.message.type,
+                timestamp: new Date().toUTCString(),
+            });
+            await refetchComments?.();
+
+            setText('');
+        } catch (err: any) {
+            toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+        }
+    };
+
+    const handleFileLoad = async (file: File | null) => {
+        try {
+            const ext = file?.name.split('.').pop();
+            if (ext && !validExtensions.includes(ext)) {
+                toast('Attention', 5000, 'Something went wrong', 'Upload a different file')();
+                return;
+            }
+            if (!file) return toast('Failure', 5000, 'Upload a file', '')();
+            if (file?.size > 1e7) return toast('Failure', 5000, 'Upload a smaller file', '')();
+            setLoad(true);
+            toast('Attention', 5000, 'Uploading file', '')();
+            await uploadFile(file, FileUploadType.DISCUSSIONS, StorageType.IPFS, dicussionId!);
+            await refetchComments?.();
+            setLoad(false);
+        } catch (err: any) {
+            toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+        }
+    };
+
+    return {
+        text,
+        setText,
+        handleSend,
+        handleFileLoad
+    }
+};

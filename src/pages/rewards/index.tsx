@@ -1,16 +1,14 @@
 import React from 'react';
 import RewardsConfig from 'components/rewards-config/rewards-config';
 import RewardsMain from 'components/rewards-main/rewards-main';
-import styles from 'styles/pages/rewards.module.scss';
-
-interface RewardsProps {}
+import styles from './rewards.module.scss';
 
 enum RewardsPages {
     MAIN,
     CONFIG,
 }
 
-const Rewards: React.FC<RewardsProps> = (props) => {
+const Rewards: React.FC = () => {
     const [page, setPage] = React.useState(RewardsPages.MAIN);
 
     return (

@@ -5,7 +5,7 @@ import { HeaderNav } from './ui/header-nav';
 import { HeaderSearch } from './ui/header-search';
 import { HeaderUser } from './ui/header-user';
 import clsx from 'clsx';
-import { selectActiveDao } from 'store/features/common/slice';
+import { selectAccount, selectActiveDao, selectMember } from 'store/features/common/slice';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
@@ -19,12 +19,15 @@ const nav = getHeaderNav();
 
 const Header: React.FC = () => {
     const activeDao = useTypedSelector(selectActiveDao);
+    const accountData = useTypedSelector(selectMember);
     const location = useLocation();
     const [activeLink, setActiveLink] = useState(
         getActiveNav(location.pathname, { daoId: activeDao })
     );
     const firstRender = useRef(false);
     const feedModal = usePopup();
+
+    console.log(accountData?.data?.member_id)
 
     const onClickGroup = (item: HeaderNavItem) => {
         setActiveLink({
@@ -38,7 +41,10 @@ const Header: React.FC = () => {
             firstRender.current = true;
             return;
         }
-        setActiveLink(getActiveNav(location.pathname, { daoId: activeDao }));
+        setActiveLink(getActiveNav(location.pathname, { 
+            daoId: activeDao,
+            accountId: accountData?.data?.member_id
+        }));
     }, [activeDao, location.pathname]);
 
     return (
@@ -80,7 +86,11 @@ const Header: React.FC = () => {
                     <HeaderUser className={css.header_user} />
                 </div>
             </div>
-            <HeaderNav daoId={activeDao} links={activeLink.links} />
+            <HeaderNav
+                daoId={activeDao}
+                accountId={accountData?.data?.member_id || ''}
+                links={activeLink.links}
+            />
             <PopupBox
                 active={feedModal.active}
                 onClose={feedModal.close}

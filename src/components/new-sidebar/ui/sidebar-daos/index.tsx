@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useCallback } from 'react';
 import clsx from 'clsx';
 import { useScrollbar } from 'hooks/useScrollbar';
 import { useDAO } from 'components/new-sidebar/lib/hooks';
@@ -17,13 +17,15 @@ export const SidebarDaos: React.FC<SidebarDaosProps> = ({ extended, className, o
     const { ref, isScrollbar } = useScrollbar<HTMLDivElement>();
     const checkDaoActive = (daoId: string) => activeDAO.id === daoId;
 
-    const AddButton = () => (
-        <button className={clsx(css.daos_item, css.daos_itemAdd)} onClick={handleAddDao}>
+    const AddButton = useCallback(({ addDao }: { addDao: () => void }) => (
+        <button className={clsx(css.daos_item, css.daos_itemAdd)} onClick={addDao}>
             <span className={css.daos_addBtn}>
                 <PlusIcon />
             </span>
         </button>
-    );
+    ), []);
+
+    console.log('scr', isScrollbar)
 
     return (
         <div
@@ -53,9 +55,9 @@ export const SidebarDaos: React.FC<SidebarDaosProps> = ({ extended, className, o
                         </span>
                     </button>
                 ))}
-                {!isScrollbar && <AddButton />}
+                {!isScrollbar && <AddButton addDao={handleAddDao} />}
             </div>
-            {isScrollbar && <AddButton />}
+            {isScrollbar && <AddButton addDao={handleAddDao} />}
         </div>
     );
 };

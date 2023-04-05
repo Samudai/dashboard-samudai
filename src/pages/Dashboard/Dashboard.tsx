@@ -173,20 +173,8 @@ const Dao = () => {
                 <Loader />
             ) : (
                 <div className="page-dao">
+                    <DaoHead />
                     <div className="container page-dao__container">
-                        <Breadcrumbs
-                            className="page-dao__breadcrumbs"
-                            links={[
-                                { name: 'Workspace' },
-                                {
-                                    name: 'Dashboard',
-                                    href: `/${daoid}/dashboard/1`,
-                                    disabled: true,
-                                },
-                                { name: activeDaoName },
-                            ]}
-                        />
-                        <DaoHead />
                         <div className="page-dao__dashboard">
                             {createLayout(widgets).map((row, rowId) => (
                                 <div className={`page-dao__row page-dao__row_${rowId}`} key={rowId}>

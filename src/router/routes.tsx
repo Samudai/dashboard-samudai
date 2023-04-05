@@ -38,6 +38,13 @@ const router: IRoute[] = [
         sidebar: true,
         access: [],
     },
+
+    {
+        path: '/:memberid/profile/:type',
+        component: React.lazy(() => import('pages/profile')),
+        sidebar: true,
+        access: [],
+    },
     {
         path: '/:daoid/payments',
         component: React.lazy(() => import('pages/payments')),
@@ -80,25 +87,33 @@ const router: IRoute[] = [
         sidebar: true,
         access: [],
     },
+    // {
+    //     path: '/:daoid/discussions',
+    //     component: React.lazy(() => import('pages/discussions')),
+    //     sidebar: true,
+    //     access: [],
+    //     children: [
+    //         {
+    //             path: '',
+    //             component: React.lazy(() => import('components/@pages/dicussions/view/DiscussionsIndex')),
+    //         },
+    //         {
+    //             path: ':id',
+    //             component: React.lazy(() => import('components/@pages/dicussions/view/DiscussionsChat')),
+    //         },
+    //     ]
+    // },
     {
         path: '/:daoid/forum',
-        component: React.lazy(() => import('pages/discussions')),
+        component: React.lazy(() => import('pages/forum')),
         sidebar: true,
         access: [],
-        children: [
-            {
-                path: '',
-                component: React.lazy(
-                    () => import('components/@pages/dicussions/view/DiscussionsIndex')
-                ),
-            },
-            {
-                path: ':id',
-                component: React.lazy(
-                    () => import('components/@pages/dicussions/view/DiscussionsChat')
-                ),
-            },
-        ],
+    },
+    {
+        path: '/:daoid/forum/:discussionId',
+        component: React.lazy(() => import('pages/forum/buzzing')),
+        sidebar: true,
+        access: [],
     },
     {
         path: ':memberid/connections',

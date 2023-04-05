@@ -53,7 +53,7 @@ import { toast } from 'utils/toast';
 import { tokenTransaction } from 'utils/tokenTransaction/tokentransaction';
 import { IPaymentCurrency } from 'utils/types/Payments';
 import { getMemberId } from 'utils/utils';
-import styles1 from 'styles/pages/discovery.module.scss';
+import styles1 from 'pages/discovery/discovery.module.scss';
 import PaymentsCustomControl from '../PaymentsCustomControl';
 import styles from '../styles/AddPayment.module.scss';
 

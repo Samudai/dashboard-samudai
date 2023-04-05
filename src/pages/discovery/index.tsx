@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useFetcher, useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { DiscoverDAOResponse, DiscoverMemberResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import {
@@ -18,13 +18,12 @@ import { DiscoveryFilterType, DiscoverySortType } from 'components/@pages/discov
 import Filter from 'components/@popups/components/elements/Filter';
 import Loader from 'components/Loader/Loader';
 import Input from 'ui/@form/Input/Input';
-import RouteHeader from 'ui/RouteHeader/RouteHeader';
 import Magnifier from 'ui/SVG/Magnifier';
+import Head from 'ui/head';
 import { toast } from 'utils/toast';
 import { Roles } from 'utils/types/User';
 import { getMemberId } from 'utils/utils';
-import styles from 'styles/pages/discovery.module.scss';
-import Breadcrumbs from 'components/breadcrumbs';
+import styles from './discovery.module.scss';
 
 const getRole = (role?: string) => {
     switch ((role || '').toLowerCase()) {
@@ -167,39 +166,29 @@ const Discovery: React.FC = () => {
 
     return (
         <div className={styles.root}>
+            <Head breadcrumbs={[{ name: 'Discovery' }, { name: role }]}>
+                <div className={styles.root_head}>
+                    <Head.Title
+                        title={
+                            role === Roles.ADMIN
+                                ? 'Discover DAO'
+                                : role === Roles.CAPTAIN
+                                ? 'Discover Captains'
+                                : 'Discover Contributors'
+                        }
+                    />
+                    <Input
+                        placeholder="Search..."
+                        className={styles.search}
+                        value={search}
+                        onChange={setSearch}
+                        icon={<Magnifier className={styles.searchIcon} />}
+                    />
+                </div>
+            </Head>
             <div className={clsx('container', styles.container)}>
-                <Breadcrumbs 
-                    className={styles.root_breadcrumbs}
-                    links={[
-                        { name: 'Discovery' },
-                        { name: role },
-                    ]}
-                />
-                <RouteHeader
-                    title={
-                        role === Roles.ADMIN
-                            ? 'Discover DAO'
-                            : role === Roles.CAPTAIN
-                            ? 'Discover Captains'
-                            : 'Discover Contributors'
-                    }
-                    className={styles.header}
-                >
-                    {/* <Back
-            to={'/' + daoid + '/dashboard/1'}
-            className={styles.back}
-            title="Back To Dashboard"
-          /> */}
-                </RouteHeader>
                 <div className={styles.panel}>
                     <div className={styles.panelLeft}>
-                        <Input
-                            placeholder="Search..."
-                            className={styles.search}
-                            value={search}
-                            onChange={setSearch}
-                            icon={<Magnifier className={styles.searchIcon} />}
-                        />
                         {/* <Button
               color="orange"
               className={styles.filterBtn}

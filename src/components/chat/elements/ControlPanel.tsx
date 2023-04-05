@@ -104,6 +104,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
       return 13;
     }
   };
+  
   return (
     <div className={clsx(styles.root, className)}>
       <TextArea

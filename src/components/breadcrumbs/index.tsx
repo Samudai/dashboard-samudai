@@ -2,7 +2,7 @@ import React, { useCallback } from 'react';
 import { BreadcrumbsItem } from './ui/breadcrumbs-item';
 import css from './breadcrumbs.module.scss';
 
-type BreadcrumbsItem = {
+export type BreadcrumbsItem = {
     name: string;
     href?: string;
     disabled?: boolean;

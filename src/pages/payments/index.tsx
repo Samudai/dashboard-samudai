@@ -9,8 +9,9 @@ import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import PaymentsHistory from 'components/@pages/payments/PaymentsHistory';
 import PaymentsProviders from 'components/@pages/payments/PaymentsProviders';
 import 'components/@pages/payments/styles/PaymentsSelect.scss';
-import 'styles/pages/payments.scss';
 import Breadcrumbs from 'components/breadcrumbs';
+import Head from 'ui/head';
+import './payments.scss';
 
 const Payments: React.FC = (props) => {
     const activeDao = useTypedSelector(selectActiveDao);
@@ -53,14 +54,12 @@ const Payments: React.FC = (props) => {
 
     return (
         <div className="page-payments">
+            <Head breadcrumbs={[{ name: 'Workspace' }, { name: 'Payments' }]}>
+                <div className="page-payments__head">
+                    <Head.Title title="Payments" />
+                </div>
+            </Head>
             <div className="container page-payments__container">
-                <Breadcrumbs 
-                  className='page-payments__breadcrumbs'
-                  links={[
-                    { name: 'Workspace' },
-                    { name: 'Payments' },
-                  ]}
-                />
                 <div className="page-payments__hr">
                     <PaymentsProviders />
                     {/* <PaymentsWallets /> */}

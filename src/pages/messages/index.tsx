@@ -8,7 +8,8 @@ import useTabs from 'hooks/useTabs';
 import Button from 'ui/@buttons/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
-import styles from 'styles/pages/messages.module.scss';
+import Head from 'ui/head';
+import styles from './messages.module.scss';
 
 const Tabs = {
     Personal: '',
@@ -22,7 +23,7 @@ const Messages: React.FC = () => {
 
     return (
         <div className={styles.root}>
-            <div className={clsx(styles.container, 'container')}>
+            <Head breadcrumbs={[{ name: 'Messages' }, { name: 'Personal' }]}>
                 <header className={styles.header}>
                     <TabNavigation className={styles.headerTabs}>
                         {Object.values(Tabs).map((tab) => (
@@ -41,6 +42,8 @@ const Messages: React.FC = () => {
                         </Button>
                     )}
                 </header>
+            </Head>
+            <div className={clsx(styles.container, 'container')}>
                 <div className={styles.chat}>
                     <Outlet />
                 </div>

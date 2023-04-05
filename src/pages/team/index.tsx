@@ -8,7 +8,7 @@ import TeamInfo from 'components/@pages/team/elements/TeamInfo';
 import TeamSidebar from 'components/@pages/team/elements/TeamSidebar';
 import TeamUser from 'components/@pages/team/elements/TeamUser';
 import Loader from 'components/Loader/Loader';
-import styles from 'styles/pages/team.module.scss';
+import styles from './team.module.scss';
 
 const Team: React.FC = () => {
     const [candidatActive, setCandidatActive] = useState({} as TeamMember); // On change

@@ -16,9 +16,10 @@ import RouteHeader from 'ui/RouteHeader/RouteHeader';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import PersonAddIcon from 'ui/SVG/PersonAddIcon';
 import SettingsIcon from 'ui/SVG/SettingsV2Icon';
+import Switch from 'ui/Switch/Switch';
+import Head from 'ui/head';
 import { getMemberId } from 'utils/utils';
 import './DaoHead.scss';
-import Switch from 'ui/Switch/Switch';
 
 const DaoHead: React.FC = () => {
     const addWidget = usePopup();
@@ -51,56 +52,72 @@ const DaoHead: React.FC = () => {
         useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
 
     return (
-        <RouteHeader className="page-dao__header" title={`${daoName} Activity Dashboard`}>
-            {access && (
-                <div className="page-dao__header-left">
-                    <button className="page-dao__header-private">
-                        <span>Private</span>
-                        <Switch className='page-dao__header-private-switch' active={true} />
-                    </button>
-                </div>
-            )}
-            <div className="page-dao__header-right">
-                {access && (
-                    <button className="page-dao-header-collaborate" onClick={share.open}>
-                        <PersonAddIcon />
-                        <span>Invite</span>
-                    </button>
-                )}
-                <div className="page-dao__widget">
+        <>
+            <Head
+                breadcrumbs={[
+                    { name: 'Workspace' },
+                    {
+                        name: 'Dashboard',
+                        href: `/${daoid}/dashboard/1`,
+                        disabled: true,
+                    },
+                    { name: activeDaoName },
+                ]}
+            >
+                <div className="page-dao__header">
+                    <Head.Title title={`${daoName} Activity Dashboard`} />
                     {access && (
-                        <>
-                            <Button
-                                id="addwidget-btn"
-                                className="page-dao__widget-btn"
-                                onClick={addWidget.toggle}
-                            >
-                                <SettingsIcon />
-                                Customize
-                            </Button>
-                            <AddWidget
-                                active={addWidget.active}
-                                onClose={addWidget.toggle}
-                                className="page-dao__widget-popup"
-                            />
-                        </>
+                        <div className="page-dao__header-left">
+                            <button className="page-dao__header-private">
+                                <span>Private</span>
+                                <Switch className="page-dao__header-private-switch" active={true} />
+                            </button>
+                        </div>
                     )}
+                    <div className="page-dao__header-right">
+                        {access && (
+                            <button className="page-dao-header-collaborate" onClick={share.open}>
+                                <PersonAddIcon />
+                                <span>Invite</span>
+                            </button>
+                        )}
+                        <div className="page-dao__widget">
+                            {access && (
+                                <>
+                                    <Button
+                                        id="addwidget-btn"
+                                        className="page-dao__widget-btn"
+                                        onClick={addWidget.toggle}
+                                    >
+                                        <SettingsIcon />
+                                        Customize
+                                    </Button>
+                                    <AddWidget
+                                        active={addWidget.active}
+                                        onClose={addWidget.toggle}
+                                        className="page-dao__widget-popup"
+                                    />
+                                </>
+                            )}
+                        </div>
+                        <NavLink
+                            to={routes.profile.replace(':memberid', getMemberId())}
+                            className="page-dao__go-to-profile"
+                        >
+                            <span>Go to Profile</span>
+                            <ArrowLeftIcon />
+                        </NavLink>
+                    </div>
                 </div>
-                <NavLink
-                    to={routes.profile.replace(':memberid', getMemberId())}
-                    className="page-dao__go-to-profile"
-                >
-                    <span>Go to Profile</span>
-                    <ArrowLeftIcon />
-                </NavLink>
-            </div>
+            </Head>
+
             <PopupBox active={disscussion.active} onClose={disscussion.toggle}>
                 <CollaborateRequest />
             </PopupBox>
             <PopupBox active={share.active} onClose={share.toggle}>
                 <SharePopUp onClose={share.close} />
             </PopupBox>
-        </RouteHeader>
+        </>
     );
 };
 

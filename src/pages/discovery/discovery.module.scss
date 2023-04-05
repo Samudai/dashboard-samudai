@@ -4,12 +4,9 @@
 .root {
   padding-bottom: 65px;
 }
-.root_breadcrumbs {
-  margin-top: 32px;
-}
-.tabs {
-  margin-block: 22px 30px;
+.root_head {
   display: flex;
+  align-items: center;
 }
 .header {
   [data-role='rh-title'] {
@@ -20,23 +17,24 @@
   margin-left: 25px;
   margin-right: auto;
 }
-.panel {
-  margin-top: 7px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.panelLeft,
-.panelRight {
-  display: flex;
-  align-items: center;
-}
-.panelLeft {
-  flex-grow: 1;
-}
-.panelRight {
-}
+// .panel {
+//   margin-top: 7px;
+//   display: flex;
+//   align-items: center;
+//   justify-content: space-between;
+// }
+// .panelLeft,
+// .panelRight {
+//   display: flex;
+//   align-items: center;
+// }
+// .panelLeft {
+//   flex-grow: 1;
+// }
+// .panelRight {
+// }
 .search {
+  margin-left: auto;
   max-width: 400px;
   [data-role='field'] {
     border-radius: 25px;
