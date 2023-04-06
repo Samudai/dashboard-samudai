@@ -20,7 +20,7 @@ enum TabsEnum {
 };
 
 interface MessageCreateProps {
-    sendRequest: (walletAddress: string) => (content: string) => Promise<void>;
+    sendRequest: (walletAddress: string) => (content: string, type: 'Text' | 'Image' | 'File' | 'GIF') => Promise<void>;
     onClose?: () => void;
 }
 
@@ -32,30 +32,30 @@ const MessageCreate: React.FC<MessageCreateProps> = ({ sendRequest, onClose }) =
     const currMode = useTypedSelector(mode);
 
     const handleSendRequest = () => {
-        sendRequest(walletAddress)(message).then(() => onClose?.());
+        sendRequest(walletAddress)(message, 'Text').then(() => onClose?.());
     }
 
     const createForm = (
         <>
-                <Input
-                    value={walletAddress}
-                    className={styles.inputTitle}
-                    placeholder="Wallet Address"
-                    onChange={setWalletAddress}
+            <Input
+                value={walletAddress}
+                className={styles.inputTitle}
+                placeholder="Wallet Address"
+                onChange={setWalletAddress}
+                />
+            <>
+                <PopupSubtitle className={styles.subtitle} text="Message" />
+                <TextArea
+                    placeholder="Type your message."
+                    className={styles.textArea}
+                    value={message}
+                    onChange={setMessage}
                     />
-                <>
-                    <PopupSubtitle className={styles.subtitle} text="Message" />
-                    <TextArea
-                        placeholder="Type your message."
-                        className={styles.textArea}
-                        value={message}
-                        onChange={setMessage}
-                        />
-                </>
-                <Button color="orange" className={styles.submit} type="submit" onClick={handleSendRequest}>
-                    <span>Send Request</span>
-                </Button>
             </>
+            <Button color="orange" className={styles.submit} type="submit" onClick={handleSendRequest}>
+                <span>Send Request</span>
+            </Button>
+        </>
     );
 
     if (currMode === Mode.EDIT) {

@@ -230,11 +230,11 @@ const Personal: React.FC = (props) => {
 
   const sendMessage = (walletAddress: string) => {
     // console.log(content);
-    return async (content: string) => {
+    return async (content: string, type: 'Text' | 'Image' | 'File' | 'GIF') => {
       try {
         const response = await PushAPI.chat.send({
           messageContent: content,
-          messageType: 'Text', // can be "Text" | "Image" | "File" | "GIF"
+          messageType: type, // can be "Text" | "Image" | "File" | "GIF"
           receiverAddress: walletAddress,
           signer: _signer,
           pgpPrivateKey: chatKey,
@@ -504,6 +504,7 @@ const Personal: React.FC = (props) => {
                 onChange={setValue}
                 onSend={sendMessage(activeChat?.wallets ? activeChat?.wallets : activeChat?.groupInformation?.chatId!)}
                 clear={clearValue}
+                push
               />
             </Workspace>
           </React.Fragment>

@@ -18,9 +18,10 @@ interface ControlPanelProps {
   className?: string;
   value: string;
   onChange: (e: React.ChangeEvent<HTMLTextAreaElement>) => void;
-  onSend?: (content: string) => void;
+  onSend?: (content: string, type: 'Text' | 'Image' | 'File' | 'GIF') => void;
   clear?: () => void;
   fetch?: () => void;
+  push?: boolean;
 }
 
 const ControlPanel: React.FC<ControlPanelProps> = ({
@@ -30,6 +31,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
   onSend,
   clear,
   fetch,
+  push,
 }) => {
   const [createMessage] = useCreateMessageMutation();
   const locaData = localStorage.getItem('signUp');
@@ -40,7 +42,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
 
   const handleSend = async () => {
     if (onSend) {
-      onSend(value);
+      onSend(value, 'Text');
       clear && clear?.();
       return;
     }
@@ -76,6 +78,41 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
       toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
     }
   };
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      try {
+        const TWO_MB = 1024 * 1024 * 2;
+        if (file.size > TWO_MB) {
+          toast('Failure', 5000, 'Upload a smaller file', '')();
+          return;
+        }
+        setLoad(true);
+        const messageType = file.type.startsWith('image') ? 'Image' : 'File';
+        const reader = new FileReader();
+        let fileMessageContent;
+        reader.readAsDataURL(file);
+        reader.onloadend = async (e): Promise<void> => {
+          fileMessageContent = {
+            content: e.target?.result as string,
+            name: file.name,
+            type: file.type,
+            size: file.size,
+          };
+          if (onSend) {
+            onSend(
+              JSON.stringify(fileMessageContent),
+              messageType,
+            );
+            setLoad(false);
+          };
+        };
+      } catch (err: any) {
+        toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+      }
+    }
+  }
 
   const handleFileLoad = async (file: File | null) => {
     try {
@@ -132,7 +169,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
         </button> */}
 
         <button className={styles.controlItem}>
-          <FileInput onChange={handleFileLoad}>
+          <FileInput onChange={(file, event) => push ? handleFileUpload(event): handleFileLoad(file)}>
             <img src="/img/icons/chat-file.svg" alt="icon" />
           </FileInput>
         </button>
