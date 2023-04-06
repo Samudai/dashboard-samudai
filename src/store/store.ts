@@ -30,6 +30,7 @@ import { searchApi } from 'store/services/Search/Search';
 import { settingsApi } from 'store/services/Settings/settings';
 import { jobsApi } from 'store/services/jobs/totalJobs';
 import { projectApi } from 'store/services/projects/totalProjects';
+import { gifApi } from './services/Gif/gif';
 
 
 require('dotenv').config();
@@ -66,6 +67,7 @@ const store = configureStore({
     [notificationsApi.reducerPath]: notificationsApi.reducer,
     [discoveryApi.reducerPath]: discoveryApi.reducer,
     [searchApi.reducerPath]: searchApi.reducer,
+    [gifApi.reducerPath]: gifApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
@@ -87,6 +89,7 @@ const store = configureStore({
       notificationsApi.middleware,
       discoveryApi.middleware,
       searchApi.middleware,
+      gifApi.middleware,
     ]),
   devTools: process.env.NODE_ENV !== 'production',
 });

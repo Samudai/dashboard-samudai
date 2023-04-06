@@ -42,7 +42,7 @@ const MessageCreate: React.FC<MessageCreateProps> = ({ sendRequest, onClose }) =
                 className={styles.inputTitle}
                 placeholder="Wallet Address"
                 onChange={setWalletAddress}
-                />
+            />
             <>
                 <PopupSubtitle className={styles.subtitle} text="Message" />
                 <TextArea
