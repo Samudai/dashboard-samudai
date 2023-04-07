@@ -1,11 +1,13 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useDiscussionCreate } from '../../lib/hooks';
 import { ForumInvite } from '../forum-invite';
+import { Descendant } from 'slate';
 import { useObjectState } from 'hooks/use-object-state';
 import usePopup from 'hooks/usePopup';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
+import { Editor, deserialize, parseToString, serialize } from 'components/editor';
 import MultiSelect from 'components/multi-select';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
@@ -20,14 +22,21 @@ interface IMember {
 }
 
 interface ForumCreateProps {
-    edit?: Inputs;
+    edit?: InputsEdit;
     onClose: () => void;
     refetchDiscussions?: () => void;
 }
 
-interface Inputs {
+interface InputsEdit {
     title: string;
     description: string;
+    participants: IMember[];
+    tags: { value: string; label: string }[];
+}
+
+interface Inputs {
+    title: string;
+    description: Descendant[];
     participants: IMember[];
     tags: { value: string; label: string }[];
 }
@@ -43,13 +52,13 @@ export const ForumCreate: React.FC<ForumCreateProps> = ({ edit, onClose, refetch
         edit
             ? {
                   title: edit.title,
-                  description: edit.description,
+                  description: deserialize(edit.description),
                   participants: edit.participants,
                   tags: edit.tags,
               }
             : {
                   title: '',
-                  description: '',
+                  description: deserialize(''),
                   participants: [],
                   tags: [],
               }
@@ -58,7 +67,10 @@ export const ForumCreate: React.FC<ForumCreateProps> = ({ edit, onClose, refetch
     const onSubmit = (ev: React.FormEvent<HTMLFormElement>) => {
         ev.preventDefault();
         if (!edit) {
-            handleCreate(state);
+            handleCreate({
+                ...state,
+                description: serialize(state.description),
+            });
         } else {
             console.log('edit', state);
         }
@@ -88,12 +100,16 @@ export const ForumCreate: React.FC<ForumCreateProps> = ({ edit, onClose, refetch
                         className={css.create_input}
                         title="Title"
                     />
-                    <Input
-                        value={state.description}
-                        onChange={(ev) => setState({ description: ev.target.value })}
-                        className={css.create_input}
-                        title="Description (Temporary)"
-                    />
+                    <div className={css.create_input}>
+                        <h3 className={css.create_input_title}>Description</h3>
+                        <Editor
+                            readOnly={false}
+                            placeholder="Enter your text"
+                            className={css.create_input_editor}
+                            value={state.description}
+                            onChange={(value) => setState({ description: value })}
+                        />
+                    </div>
                     <div className={css.create_input}>
                         <div className={css.create_participants}>
                             <div className={css.create_participants_row}>

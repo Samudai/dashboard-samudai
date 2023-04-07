@@ -6,6 +6,7 @@ import Button from 'ui/@buttons/Button/Button';
 import MarkIcon from 'ui/SVG/MarkIcon';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import css from './forum-post-card.module.scss';
+import { deserialize, Editor } from 'components/editor';
 
 interface ForumPostCardProps {
     data: DiscussionResponse;
@@ -45,7 +46,12 @@ export const ForumPostCard: React.FC<ForumPostCardProps> = ({ data, optIn, onOpt
                 </SettingsDropdown>
             </header>
 
-            <p className={css.card_description}>{data.description}</p>
+            <Editor 
+                readOnly
+                className={css.card_description}
+                classNameEditor={css.card_description_editor}
+                value={deserialize(data.description)}
+            />
 
             <footer className={css.card_footer}>
                 <div className={css.card_tags_box}>

@@ -35,23 +35,6 @@
 }
 .forum_head_filterBtn {
     margin-left: auto;
-    display: flex;
-    align-items: center;
-
-    svg {
-        width: 16px;
-        flex-shrink: 0;
-        [data-stroke] {
-            stroke: $clr-orange;
-        }
-    }
-
-    span {
-        margin-left: 4px;
-        font: 600 14px/1 $lato;
-        color: $clr-orange;
-        transform: translateY(0.1em);
-    }
 }
 .forum_head_createBtn {
     margin-left: 44px;

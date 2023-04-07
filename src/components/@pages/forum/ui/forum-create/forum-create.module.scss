@@ -7,6 +7,15 @@
     flex-direction: column;
     width: 100%;
 }
+.create_input_title {
+    font: $font16;
+    color: $clr-gray-dark;
+}
+.create_input_editor {
+    margin-top: 14px;
+    width: 100%;
+    min-height: 127px;
+}
 .create_submitBtn {
     margin-top: 40px;
     margin-left: auto;
@@ -39,7 +48,7 @@
     + .create_participants_item {
         margin-left: -16px;
     }
-} 
+}
 .create_input {
     + .create_input {
         margin-top: 36px;

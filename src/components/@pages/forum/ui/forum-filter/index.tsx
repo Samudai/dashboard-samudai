@@ -1,0 +1,99 @@
+import React, { useState } from 'react';
+import { CSSTransition } from 'react-transition-group';
+import { FilterValues } from '../../lib/hooks/useForumFilter';
+import { ForumFilterAccordeon } from '../forum-filter-accordeon';
+import { DiscussionEnums } from '@samudai_xyz/gateway-consumer-types';
+import clsx from 'clsx';
+import { useClickOutside } from 'hooks/useClickOutside';
+import { useScrollbar } from 'hooks/useScrollbar';
+import Checkbox from 'ui/@form/Checkbox/Checkbox';
+import SettingsIcon from 'ui/SVG/SettingsIcon';
+import css from './forum-filter.module.scss';
+
+interface ForumFilterProps {
+    tags: string[];
+    filter: FilterValues;
+    toggleCategories: (name: string) => void;
+    toggleTags: (name: string) => void;
+}
+
+const categories = Object.values(DiscussionEnums.DiscussionCategory);
+
+export const ForumFilter: React.FC<ForumFilterProps> = ({
+    tags,
+    filter,
+    toggleCategories,
+    toggleTags,
+}) => {
+    const [active, setActive] = useState(false);
+    const { ref, isScrollbar } = useScrollbar<HTMLUListElement>();
+    const filterRef = useClickOutside<HTMLDivElement>(() => setActive(false));
+
+    const tagInFilter = (name: string) =>
+        filter.tags.findIndex((t) => t.toLowerCase() === name.toLowerCase()) !== -1;
+
+    const categoryInFilter = (name: string) =>
+        filter.categories.findIndex((c) => c.toLowerCase() === name.toLowerCase()) !== -1;
+
+    return (
+        <div className={css.filter} ref={filterRef}>
+            <button className={css.filter_btn} onClick={setActive.bind(null, !active)}>
+                <SettingsIcon />
+                <span>Filters</span>
+            </button>
+            <CSSTransition timeout={200} classNames={css} in={active} mountOnEnter unmountOnExit>
+                <div className={css.filter_dropdown}>
+                    <ForumFilterAccordeon className={css.filter_group} name="Category">
+                        <ul className={clsx(css.filter_list, css.filter_listLastic)}>
+                            {categories.map((category) => {
+                                const active = categoryInFilter(category);
+
+                                return (
+                                    <li
+                                        className={css.filter_item}
+                                        onClick={toggleCategories.bind(null, category)}
+                                        key={category}
+                                    >
+                                        <Checkbox
+                                            className={css.filter_item_checkbox}
+                                            active={active}
+                                        />
+                                        <span className={css.filter_item_name}>{category}</span>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    </ForumFilterAccordeon>
+
+                    <ForumFilterAccordeon className={css.filter_group} name="Tags">
+                        <ul
+                            className={clsx(
+                                'orange-scrollbar',
+                                css.filter_list,
+                                isScrollbar && css.filter_listScrollbar
+                            )}
+                            ref={ref}
+                        >
+                            {tags.map((tag) => {
+                                const active = tagInFilter(tag);
+                                return (
+                                    <li 
+                                        className={css.filter_item} 
+                                        onClick={toggleTags.bind(null, tag)}
+                                        key={tag}
+                                    >
+                                        <Checkbox
+                                            className={css.filter_item_checkbox}
+                                            active={active}
+                                        />
+                                        <span className={css.filter_item_name}>{tag}</span>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    </ForumFilterAccordeon>
+                </div>
+            </CSSTransition>
+        </div>
+    );
+};
