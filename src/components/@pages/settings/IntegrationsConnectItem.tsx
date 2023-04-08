@@ -8,6 +8,7 @@ import {
   useDeleteGitHubMutation, 
   useDeleteNotionMutation, 
   useDeleteTwitterMutation,
+  useDeleteDiscordMutation,
 } from 'store/services/Settings/settings';
 import store from 'store/store';
 import usePopup from 'hooks/usePopup';
@@ -22,6 +23,7 @@ import { gitHubContributor, notionAuth } from 'utils/urls';
 import { getMemberId } from 'utils/utils';
 import styles from './styles/IntegrationsConnectItem.module.scss';
 import { useTypedDispatch } from 'hooks/useStore';
+import { discordOAuth } from 'utils/urls';
 
 interface IntegrationsConnectItemProps {
   icon: string;
@@ -30,6 +32,7 @@ interface IntegrationsConnectItemProps {
   contentModal?: React.ReactNode;
   value: string;
   getConnections: () => void;
+  component? : string;
 }
 
 const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
@@ -39,10 +42,12 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
   isConnected,
   value: value1,
   getConnections,
+  component,
 }) => {
   const [deleteNotion] = useDeleteNotionMutation();
   const [deleteGitHub] = useDeleteGitHubMutation();
   const [deleteTwitter] = useDeleteTwitterMutation();
+  const [deleteDiscord] = useDeleteDiscordMutation();
 
   // Only used for deleting the snapshot auth
   const [snapshotAuth] = useSnapshotAuthMutation();
@@ -76,7 +81,7 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
 
   const handleConnect = async () => {
     if (!isConnectedState) {
-      if (name === 'Notion' || name === 'Github' || name === 'Safe') {
+      if (name === 'Notion' || name === 'Github' || name === 'Safe' || name === 'Discord') {
         if (name === 'Notion') {
           const host = encodeURIComponent(window.location.origin + '/notion');
           window.open(notionAuth(host));
@@ -92,6 +97,11 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
               'You do not have access to this DAO'
             )();
           navigate(`/${activeDao}/payments`);
+        } else if (name === 'Discord'){
+          if(component === 'contributor'){
+            const host = encodeURIComponent(window.location.origin + '/rediscord');
+            window.open(discordOAuth(host));
+          }
         }
       } else {
         if (!access)
@@ -102,6 +112,7 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
       if (name === 'Notion') {
         await deleteNotion(getMemberId()).unwrap();
         setIsConnectedState(false);
+        localStorage.setItem('notion', 'false');
       } else if (name === 'Github') {
         await deleteGitHub(getMemberId()).unwrap();
         localStorage.removeItem('git user');
@@ -169,6 +180,14 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
               'Successfully disconnected Twitter.'
             )();
         })
+      } else if (name === 'Discord'){
+        if( component === 'contributor'){
+            await deleteDiscord(getMemberId()).unwrap()
+            setIsConnectedState(false);
+            setValue('');
+            localStorage.setItem('rediscord', 'false');
+            localStorage.setItem('rediscordvalue', ''); 
+          }
       }
     }
     getConnections();
