@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { HeaderNavItem } from './lib/getHeaderNav';
 import { HeaderNav } from './ui/header-nav';
 import { HeaderSearch } from './ui/header-search';
@@ -26,8 +26,6 @@ const Header: React.FC = () => {
     );
     const firstRender = useRef(false);
     const feedModal = usePopup();
-
-    console.log(accountData?.data?.member_id)
 
     const onClickGroup = (item: HeaderNavItem) => {
         setActiveLink({
@@ -75,9 +73,12 @@ const Header: React.FC = () => {
                     <HeaderSearch className={css.header_search} />
 
                     <div className={css.header_controls}>
-                        <button className={css.header_controls_btn}>
+                        <NavLink 
+                            to={`/${activeDao}/notifications`}
+                            className={css.header_controls_btn}
+                        >
                             <NotificationIcon />
-                        </button>
+                        </NavLink>
                         <button className={css.header_controls_btn}>
                             <SidebarIcons.Sms />
                         </button>
