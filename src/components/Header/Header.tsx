@@ -10,7 +10,7 @@ import {
   selectProfilePicture,
 } from 'store/features/common/slice';
 import { selectUserData } from 'store/features/user/slice';
-import { useLazyGetMemberByIdQuery } from 'store/services/userProfile/userProfile';
+import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Notification from 'ui/SVG/Notification';
 import Settings from 'ui/SVG/Settings';
@@ -25,7 +25,10 @@ interface HeaderProps {
 }
 
 const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
-  const [fetchUserProfile] = useLazyGetMemberByIdQuery();
+  const memberId = getMemberId();
+  const [fetchUserProfile, {data}] = useGetMemberByIdMutation({
+    fixedCacheKey : memberId,
+  });
   const [userName, setUserName] = useState<string>('');
   const dispatch = useTypedDispatch();
   const user = useTypedSelector(selectUserData);
@@ -33,16 +36,7 @@ const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
   const activeDao = useTypedSelector(selectActiveDao);
   const profilePicture = useTypedSelector(selectProfilePicture);
 
-  useEffect(() => {
-    const localData = localStorage.getItem('signUp');
-    const parsedData = JSON.parse(localData!);
-    const id = parsedData.member_id;
-    fetchUserProfile({
-        type: 'member_id',
-        value: id,
-    },true)
-      .unwrap()
-      .then((res) => {
+  const AfterFetch = (res: any) => {
         setUserName(res.data?.member?.name || '');
         dispatch(
           changeProfilePicture({
@@ -59,10 +53,28 @@ const Header: React.FC<HeaderProps> = memo(({ title, className, hello }) => {
             userName: res.data?.member?.username || '',
           })
         );
+  }
+
+  useEffect(() => {
+    const localData = localStorage.getItem('signUp');
+    const parsedData = JSON.parse(localData!);
+    const id = parsedData.member_id;
+    if(data){
+      AfterFetch(data);
+    }
+    else{
+      fetchUserProfile({
+          member: { type: 'member_id', value: id },
+      })
+      .unwrap()
+      .then((res) => {
+        AfterFetch(res);
       })
       .catch((err) => {
         console.error(err);
       });
+    }
+    
   }, []);
 
   return (

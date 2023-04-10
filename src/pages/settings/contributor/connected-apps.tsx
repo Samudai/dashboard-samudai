@@ -32,6 +32,8 @@ const ConnectedApps: React.FC<ConnectedAppsProps> = (props) => {
   const [ceramic, setCeramic] = useState('');
   const [getConnectedApps] = useLazyGetConnectedContributorQuery();
   const [notionConnected, setNotionConnected] = useState(false);
+  const [discordValue, setDiscordValue] = useState('');
+  const [discordConnected, setDiscordConnected] = useState(false);
   const [load, setLoad] = useState(true);
   const [list, setList] = useState<connectedList>({
     discord: {
@@ -52,8 +54,8 @@ const ConnectedApps: React.FC<ConnectedAppsProps> = (props) => {
     },
   });
 
-    const getConnectionsWC = () => {
-    getConnectedApps(getMemberId(), true)
+  const getConnectionsWC = () => {
+    getConnectedApps(getMemberId())
       .unwrap()
       .then((res) => {
         res?.data?.forEach((item) => {
@@ -106,55 +108,24 @@ const ConnectedApps: React.FC<ConnectedAppsProps> = (props) => {
 
   useEffect(() => {
     setLoad(true);
-    getConnectedApps(getMemberId(), true)
-      .unwrap()
-      .then((res) => {
-        res?.data?.forEach((item) => {
-          switch (item.pluginType) {
-            case 'discord':
-              setList((prev) => ({
-                ...prev,
-                discord: {
-                  connected: item.connected,
-                  value: item.connected ? item.value! : '',
-                },
-              }));
-              break;
-            case 'gcal':
-              setList((prev) => ({
-                ...prev,
-                gcal: {
-                  connected: item.connected,
-                  value: item.connected ? item.value! : '',
-                },
-              }));
-              break;
-            case 'notion':
-              setList((prev) => ({
-                ...prev,
-                notion: {
-                  connected: item.connected,
-                  value: item.connected ? item.value! : '',
-                },
-              }));
-              break;
-            case 'github':
-              setList((prev) => ({
-                ...prev,
-                github: {
-                  connected: item.connected,
-                  value: item.connected ? item.value! : '',
-                },
-              }));
-              break;
-          }
-        });
-        setLoad(false);
-      })
-      .catch(() => {
-        setLoad(false);
-        console.log('error');
-      });
+    getConnectionsWC();
+  }, []);
+
+  useEffect(() => {
+    function checkUserData() {
+      const connectedApp = 'rediscord';
+      const localData = localStorage.getItem(connectedApp);
+      const localDataValue = localStorage.getItem(connectedApp + 'value')
+      if (!!localData) {
+        setDiscordConnected(localData === 'true');
+        setDiscordValue(localDataValue!);
+        localStorage.removeItem(connectedApp);
+      }
+    }
+    window.addEventListener('storage', checkUserData);
+    return () => {
+      window.removeEventListener('storage', checkUserData);
+    };
   }, []);
 
   useEffect(() => {
@@ -178,9 +149,10 @@ const ConnectedApps: React.FC<ConnectedAppsProps> = (props) => {
         <IntegrationsConnectItem
           name="Discord"
           icon="/img/socials/discord.svg"
-          isConnected={list.discord.connected}
-          value={list.discord.value}
+          isConnected={discordConnected || list.discord.connected}
+          value={discordValue || list.discord.value}
           getConnections={getConnectionsWC}
+          component='contributor'
         />
         <GcalIntegration
           name="Google Calendar"

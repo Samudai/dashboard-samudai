@@ -5,7 +5,7 @@ import ContributorLayout from 'root/layouts/ContributorLayout/ContributorLayout'
 import { selectStreamId } from 'store/features/common/slice';
 import { editProfileToggle, selectPopups } from 'store/features/popup/slice';
 import { getMemberByIdResponse } from 'store/services/userProfile/model';
-import { useLazyGetMemberByIdQuery } from 'store/services/userProfile/userProfile';
+import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import ClanSetup from 'components/@pages/profile/popups/ClanSetup';
@@ -36,7 +36,10 @@ const Tabs: {
   // Clans: 'clans',
 };
 const Profile = () => {
-  const [fetchUserProfile, { isLoading }] = useLazyGetMemberByIdQuery();
+  const { memberid } = useParams();
+  const [fetchUserProfile, { data, isLoading }] = useGetMemberByIdMutation({
+    fixedCacheKey : memberid
+  });
   const { isEditProfile } = useTypedSelector(selectPopups);
   const [tabActive, setTabActive] = useState<string>(Tabs.Profile);
   const [userData, setUserData] = useState<getMemberByIdResponse>(
@@ -44,28 +47,36 @@ const Profile = () => {
   );
   const dispatch = useTypedDispatch();
   const clanPopup = usePopup();
-  const { memberid } = useParams();
   const sameMember = memberid === getMemberId();
   const streamId = useTypedSelector(selectStreamId);
+
+  const AfterFetch = (res: any) => {
+    console.log({ res });
+    setUserData(res);
+  }
 
   useEffect(() => {
     if (!sameMember) delete Tabs?.Projects;
     if (!!sameMember) Tabs.Projects = 'projects';
     console.log('memberid', memberid);
-    fetchUserProfile({
-        type: 'member_id',
-        value: memberid!,
+
+    if(data){
+      AfterFetch(data);
+    }
+    else{
+      fetchUserProfile({
+        member: { type: 'member_id', value: memberid! },
       },
-      true
-    )
+      )
       .unwrap()
       .then((res) => {
-        console.log({ res });
-        setUserData(res);
+        AfterFetch(res);
       })
       .catch((err) => {
         console.error(err);
       });
+    }
+    
   }, [memberid]);
 
   const isProfile = tabActive === Tabs.Profile;

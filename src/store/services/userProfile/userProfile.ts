@@ -88,6 +88,7 @@ export const userProfileApi = createApi({
         body: { member: data },
       }),
       providesTags: ['Member'],
+
     }),
     updateMember: builder.mutation<any, updateMemberReq>({
       query: (body) => ({
@@ -131,7 +132,7 @@ export const {
   useLazyGetConnectionsByReceiverIdQuery,
   useLazyGetConnectionsBySenderIdQuery,
   useLazyGetConnectionStatusQuery,
-  useLazyGetMemberByIdQuery,
+  useGetMemberByIdMutation,
   useAddProjectsByMemberMutation,
   useGetProjectByMemberIdMutation,
   useGetAllProjectByMemberIdMutation,
