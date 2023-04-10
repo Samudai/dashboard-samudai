@@ -9,7 +9,7 @@ interface FileInputProps {
   name?: string;
   multiple?: boolean;
   accept?: HTMLInputElement['accept'];
-  onChange?: (file: File, event: React.ChangeEvent<HTMLInputElement>) => void;
+  onChange?: (file: File) => void;
   onDragOver?: (event: React.DragEvent<HTMLDivElement>) => void;
   onDragLeave?: (event: React.DragEvent<HTMLDivElement>) => void;
   onDrop?: (event: React.DragEvent<HTMLDivElement>) => void;
@@ -37,7 +37,7 @@ const FileInput: React.FC<FileInputProps> = ({
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       if (onChange) {
-        onChange(e.target.files[0], e);
+        onChange(e.target.files[0]);
       }
     }
   };

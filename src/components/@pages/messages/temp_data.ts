@@ -1,4 +1,3 @@
-import { DiscussionEnums } from '@samudai_xyz/gateway-consumer-types/';
 import { mockup_users } from 'root/mockup/users';
 import { MsgAttachmentsType } from 'components/chat/utils/files';
 import { IMessage } from 'utils/types/Chat';
@@ -7,13 +6,9 @@ export const data: IMessage[] = [
   {
     id: '1',
     user: mockup_users[1],
-    content: 'Hello! How are you today? 😍',
+    text: 'Hello! How are you today? 😍',
     attachments: [],
-    readReceipt: false,
-    message_id: '1',
-    sender_id: '0xab',
-    discussion_id: 'acbxb',
-    type: DiscussionEnums.MessageType.TEXT,
+    readed: false,
     reply: [],
     updated_at: new Date(Date.now() - 1000 * 600).toISOString(),
     created_at: new Date(Date.now() - 1000 * 600).toISOString(),
@@ -21,24 +16,16 @@ export const data: IMessage[] = [
   {
     id: '2',
     user: mockup_users[2],
-    content: 'Hello! I’m good! How are you today?',
+    text: 'Hello! I’m good! How are you today?',
     attachments: [],
-    readReceipt: true,
-    message_id: '1',
-    sender_id: '0xab',
-    discussion_id: 'acbxb',
-    type: DiscussionEnums.MessageType.TEXT,
+    readed: true,
     reply: [
       {
         id: '1',
         user: mockup_users[1],
-        content: 'Hello! How are you today? 😍',
+        text: 'Hello! How are you today? 😍',
         attachments: [],
-        readReceipt: false,
-        message_id: '1',
-        sender_id: '0xab',
-        discussion_id: 'acbxb',
-        type: DiscussionEnums.MessageType.TEXT,
+        readed: false,
         reply: [],
         updated_at: new Date(Date.now() - 1000 * 600).toISOString(),
         created_at: new Date(Date.now() - 1000 * 600).toISOString(),
@@ -50,7 +37,7 @@ export const data: IMessage[] = [
   {
     id: '1',
     user: mockup_users[1],
-    content: '',
+    text: '',
     attachments: [
       {
         id: '1',
@@ -65,11 +52,7 @@ export const data: IMessage[] = [
         url: '/mockup/img/attachment-2.png',
       },
     ],
-    readReceipt: false,
-    message_id: '1',
-    sender_id: '0xab',
-    discussion_id: 'acbxb',
-    type: DiscussionEnums.MessageType.FILE,
+    readed: false,
     reply: [],
     updated_at: new Date(Date.now() - 1000 * 400).toISOString(),
     created_at: new Date(Date.now() - 1000 * 400).toISOString(),

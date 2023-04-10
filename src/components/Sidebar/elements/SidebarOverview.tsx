@@ -111,22 +111,22 @@ const SidebarOverview = () => {
           //   e.stopPropagation();
           //   toast('Success', 5000, 'This feature is coming soon!', '')();
           // }}
-          to={`/feed`}
+          to={`/messages/${activeDao}`}
           icon={<JobsBoardIcon />}
           title="Feed Board"
         /> */}
-        <RouteLink
+        {/* <RouteLink
           onClick={onClick}
-          to={'/' + getMemberId() + routes.messages}
+          to={routes.messages + '/' + activeDao}
           icon={<SidebarIcons.Sms />}
           title="Messages"
         />
-        {/* <RouteLink
+        <RouteLink
           onClick={onClick}
           to={routes.rewards}
           icon={<SidebarIcons.Rewards />}
           title="Rewards"
-      /> */}
+      />*/}
       </nav>
       <PopupBox active={alertPopup.active} onClose={alertPopup.close}>
         <DashboardAlert onClose={alertPopup.close} />

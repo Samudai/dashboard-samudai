@@ -2,7 +2,7 @@ import { mockup_users } from 'root/mockup/users';
 import { IChat, IMessage } from 'utils/types/Chat';
 import { IClanInfo } from 'utils/types/Clan';
 
-type getMsgType = () => any[];
+type getMsgType = () => IMessage[];
 
 export const clansMockup = [
   { id: '1', name: 'Best Designers', img: '/mockup/img/cl-1.png' },
@@ -49,23 +49,21 @@ const getMessages: getMsgType = () => {
       ],
       updated_at: new Date(Date.now() - 1000 * (Math.random() * 1000)).toISOString(),
       created_at: new Date(Date.now() - 1000 * (Math.random() * 1000)).toISOString(),
-    },
-    {
+    }, {
       id: '1',
       user: mockup_users[1],
       text: '',
       attachments: [
         {
-          id: '1',
-          name: 'Presentation.mp4',
-          size: '489KB',
-          url: '/mockup/img/attachment-1.png',
-        },
-        {
-          id: '2',
-          name: 'Reference.jpeg',
-          size: '489KB',
-          url: '/mockup/img/attachment-2.png',
+          id: "1",
+          name: "Presentation.mp4",
+          size: "489KB",
+          url: "/mockup/img/attachment-1.png"
+        }, {
+          id: "2",
+          name: "Reference.jpeg",
+          size: "489KB",
+          url: "/mockup/img/attachment-2.png"
         },
       ],
       readed: false,
@@ -74,7 +72,7 @@ const getMessages: getMsgType = () => {
       created_at: new Date(Date.now() - 1000 * (Math.random() * 1000)).toISOString(),
     },
   ];
-};
+}
 
 export const mockup_clans: IClanInfo[] = [
   {
@@ -797,7 +795,7 @@ export const mockup_chats: IChat[] = [
       first_name: 'Alena',
       last_name: 'Williams',
       link: 'alenawilliams01',
-      unread_messages: 120,
+      unread_messages: 120
     },
     updated_at: (Date.now() - 1000 * (Math.random() * 100)).toString(),
     created_at: (Date.now() - 1000 * (Math.random() * 100)).toString(),
@@ -809,7 +807,7 @@ export const mockup_chats: IChat[] = [
       first_name: 'Diana',
       last_name: 'Sleom',
       link: 'tensy',
-      unread_messages: 54,
+      unread_messages: 54
     },
     updated_at: (Date.now() - 1000 * (Math.random() * 200)).toString(),
     created_at: (Date.now() - 1000 * (Math.random() * 200)).toString(),
@@ -821,7 +819,7 @@ export const mockup_chats: IChat[] = [
       first_name: 'Nick',
       last_name: 'Wesmin',
       link: 'wesminnn',
-      unread_messages: 120,
+      unread_messages: 120
     },
     updated_at: (Date.now() - 1000 * (Math.random() * 350)).toString(),
     created_at: (Date.now() - 1000 * (Math.random() * 350)).toString(),
@@ -833,7 +831,7 @@ export const mockup_chats: IChat[] = [
       first_name: 'Rick',
       last_name: 'Daniels',
       link: 'fglemm',
-      unread_messages: 120,
+      unread_messages: 120
     },
     updated_at: (Date.now() - 1000 * (Math.random() * 450)).toString(),
     created_at: (Date.now() - 1000 * (Math.random() * 450)).toString(),
