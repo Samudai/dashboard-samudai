@@ -1,4 +1,5 @@
-import { IUser } from "./User";
+import { MessageType } from '@samudai_xyz/gateway-consumer-types/dist/types/discussions/enums';
+import { IUser } from './User';
 
 interface C_IUser {
   id: string;
@@ -17,13 +18,17 @@ export interface IChat {
 export interface IMessage {
   id: string;
   user: IUser;
-  reply: IMessage[]
-  text: string;
-  readed: boolean;
+  reply: IMessage[];
+  content: string;
+  readReceipt: boolean;
   attachments: IAttachment[];
   updated_at: string;
   created_at: string;
-};
+  message_id: string;
+  discussion_id: string;
+  type: MessageType;
+  sender_id: string;
+}
 export interface IAttachment {
   id: string;
   name: string;

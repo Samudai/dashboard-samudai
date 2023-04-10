@@ -1,22 +1,31 @@
 import styles from './Loader.module.scss';
+import clsx from 'clsx';
 
 interface LoaderProps {
   text?: string;
+  removeBg?: boolean;
+  size?: number;
+  className?: string;
 }
 
-const Loader: React.FC<LoaderProps> = ({ text }) => {
+const Loader: React.FC<LoaderProps> = ({ text, removeBg, size, className }) => {
+
+  const svgSize = size ? size : 164;
+
   return (
-    <div className={styles.root} data-loader>
-      <div className={styles.logos}>
+    <div className={clsx(styles.root, className)} data-loader>
+      {!removeBg && <div className={styles.logos}>
         <picture>
           <source srcSet="/img/loader.webp" type="image/webp" />
           <img src="/img/loader.png" alt="loader" className={styles.logosImg} />
         </picture>
-      </div>
+      </div>}
       <div className={styles.content}>
         <svg
           className={styles.spinner}
           viewBox="0 0 164 164"
+          width={svgSize}
+          height={svgSize}
           xmlns="http://www.w3.org/2000/svg"
         >
           <circle

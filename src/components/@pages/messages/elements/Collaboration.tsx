@@ -68,7 +68,7 @@ const Collaboration: React.FC<CollaborationProps> = () => {
           </Button>
         }
       >
-        {data
+        {/* {data
           .sort((i1, i2) => i2.time - i1.time)
           .map((item) => (
             <Sidebar.Item
@@ -78,7 +78,7 @@ const Collaboration: React.FC<CollaborationProps> = () => {
               data={item}
               onClick={setActiveChat.bind(null, item.id)}
             />
-          ))}
+          ))} */}
       </Sidebar>
       <Content className={styles.main}>
         <Hat className={styles.hat}>
