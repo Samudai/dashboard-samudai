@@ -13,28 +13,21 @@ import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
 import { FileUploadType, StorageType } from 'utils/types/FileUpload';
 import styles from '../styles/ControlPanel.module.scss';
-import GifPicker from './GifPicker';
-import usePopup from 'hooks/usePopup';
-import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 
 interface ControlPanelProps {
   className?: string;
   value: string;
   onChange: (e: React.ChangeEvent<HTMLTextAreaElement>) => void;
-  onSend?: (content: string, type: 'Text' | 'Image' | 'File' | 'GIF') => void;
   clear?: () => void;
   fetch?: () => void;
-  push?: boolean;
 }
 
 const ControlPanel: React.FC<ControlPanelProps> = ({
   className,
   value,
   onChange,
-  onSend,
   clear,
   fetch,
-  push,
 }) => {
   const [createMessage] = useCreateMessageMutation();
   const locaData = localStorage.getItem('signUp');
@@ -43,14 +36,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
   const { id } = useParams();
   const validExtensions = ['pdf', 'doc', 'csv', 'xlsx', 'docx', 'jpg', 'jpeg', 'png'];
 
-  const gifPicker = usePopup();
-
   const handleSend = async () => {
-    if (onSend) {
-      onSend(value, 'Text');
-      clear && clear?.();
-      return;
-    }
     const payload = {
       message: {
         discussion_id: id!,
@@ -83,49 +69,6 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
       toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
     }
   };
-
-  const handleGifUpload = async (content: string) => {
-    if (content && onSend) {
-      try {
-        onSend(content, 'GIF');
-      } catch (err: any) {
-        toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
-      }
-    }
-  }
-
-  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      try {
-        const TWO_MB = 1024 * 1024 * 2;
-        if (file.size > TWO_MB) {
-          toast('Failure', 5000, 'Upload a smaller file', '')();
-          return;
-        }
-        const messageType = file.type.startsWith('image') ? 'Image' : 'File';
-        const reader = new FileReader();
-        let fileMessageContent;
-        reader.readAsDataURL(file);
-        reader.onloadend = async (e): Promise<void> => {
-          fileMessageContent = {
-            content: e.target?.result as string,
-            name: file.name,
-            type: file.type,
-            size: file.size,
-          };
-          if (onSend) {
-            onSend(
-              JSON.stringify(fileMessageContent),
-              messageType,
-            );
-          };
-        };
-      } catch (err: any) {
-        toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
-      }
-    }
-  }
 
   const handleFileLoad = async (file: File | null) => {
     try {
@@ -182,10 +125,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
         </button> */}
 
         <button className={styles.controlItem}>
-          <img src="/img/icons/chat-file.svg" alt="icon" onClick={() => gifPicker.open()} /> {/* Change the icon to gif icon */}
-        </button>
-        <button className={styles.controlItem}>
-          <FileInput onChange={(file, event) => push ? handleFileUpload(event): handleFileLoad(file)}>
+          <FileInput onChange={handleFileLoad}>
             <img src="/img/icons/chat-file.svg" alt="icon" />
           </FileInput>
         </button>
@@ -196,9 +136,6 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
           <img src="/img/icons/chat-send.svg" alt="icon" />
         </button>
       </div>
-      <PopupBox active={gifPicker.active} onClose={gifPicker.close}>
-        <GifPicker setIsOpen={gifPicker.close} onSelect={(url) => handleGifUpload(url)} />
-      </PopupBox>
     </div>
   );
 };

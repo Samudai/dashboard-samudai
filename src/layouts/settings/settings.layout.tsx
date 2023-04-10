@@ -34,8 +34,8 @@ const SettingsLayout: React.FC<SettingsLayoutProps> = ({
   const { daoid } = useParams();
   const location = useLocation();
   const navigate = useNavigate();
+  const router = routes(daoid, getMemberId());
   const activeDao = useTypedSelector(selectActiveDao);
-  const router = routes(activeDao, getMemberId());
   const activeName = useTypedSelector(selectActiveDaoName);
   const access =
     useTypedSelector(selectAccessList)?.[activeDao!] ===

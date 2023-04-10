@@ -573,20 +573,6 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
         {currentTab === JT.TASK && (
           <div className={styles.item}>
             <h3 className={styles.title}>Associated Project</h3>
-            <Select
-              value={formData.department}
-              classNamePrefix="rs"
-              styles={departmentSelectStyles}
-              options={departmentList.map((d) => ({
-                value: d.id,
-                name: d.name,
-                id: d.id,
-              }))}
-              onChange={(e) => handleSetField('department', e)}
-              formatOptionLabel={(data) => (
-                <div className={styles.select_department_value}>{data.name}</div>
-              )}
-            />
           </div>
         )}
         {/* Open To */}
