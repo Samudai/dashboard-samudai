@@ -6,6 +6,7 @@ import { useCallback, useMemo } from 'react';
 import VerifyIcon from 'ui/SVG/VerifyIcon';
 import styles from '../styles/Item.module.scss';
 import { membersDetail } from 'store/features/members/slice';
+import { IFeedsNew } from 'store/features/messages/state';
 
 type ItemBaseProps = {
   hideMessage?: boolean;
@@ -20,7 +21,7 @@ export interface ChatData {
   img?: string | null;
   time?: number;
   messages?: number;
-  original?: PushAPI.IFeeds;
+  original?: IFeedsNew;
 }
 
 type PersonProps = {

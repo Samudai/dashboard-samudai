@@ -38,40 +38,10 @@ import usePopup from 'hooks/usePopup';
 import MessageCreate from 'components/@popups/MessageCreate/MessageCreate';
 import { currActiveChat, messagePopup, setMode, setOpenMessagePopup, setActiveChat } from 'store/features/messages/slice';
 import { membersDetail, addMember } from 'store/features/members/slice';
-import { useLazyGetMemberByIdQuery } from 'store/services/userProfile/userProfile';
+import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
 import { MemberResponse } from '@samudai_xyz/gateway-consumer-types';
-import { Mode } from 'store/features/messages/state';
+import { IFeedsNew, Mode } from 'store/features/messages/state';
 import Loader from 'components/Loader/Loader';
-
-const data = [
-  {
-    id: '1',
-    link: 'alenawilliams01',
-    name: 'Alena Williams',
-    verified: true,
-    img: '/img/icons/user-1.png',
-    time: Date.now() - 1000 * 600,
-    messages: 99,
-  },
-  {
-    id: '2',
-    link: 'alenawilliams02',
-    name: 'Alena Williams',
-    verified: true,
-    img: '/img/icons/user-2.png',
-    time: Date.now() - 1000 * 750,
-    messages: 129,
-  },
-  {
-    id: '3',
-    link: 'alenawilliams03',
-    name: 'Alena Williams',
-    verified: true,
-    img: '/img/icons/user-1.png',
-    time: Date.now() - 1000 * 100,
-    messages: 12,
-  },
-];
 
 const Tabs = {
   Conversations: 'Conversations',
@@ -103,7 +73,7 @@ const Personal: React.FC = (props) => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [isPrevChatLoading, setIsPrevChatLoading] = useState<boolean>(false);
 
-  const [fetchMember] = useLazyGetMemberByIdQuery();
+  const [fetchMember] = useGetMemberByIdMutation();
   const { daoid } = useParams();
 
   // const chatEnv = process.env.REACT_APP_ENV !== 'production' ? ENV.STAGING : ENV.PROD;
@@ -143,7 +113,7 @@ const Personal: React.FC = (props) => {
     return decryptedPvtKey;
   };
 
-  const prepareChatData = (chats: PushAPI.IFeeds[]): ChatData[] => {
+  const prepareChatData = (chats: IFeedsNew[]): ChatData[] => {
     const dataInFormat = chats.map((chatItem) => {
       if (chatItem.wallets && !isMemberExist(chatItem.wallets)) {
         addMemberData(chatItem.wallets.slice(7));
@@ -211,7 +181,8 @@ const Personal: React.FC = (props) => {
     // };
 
     (async () => {
-      const { chats, chatRequests } = await initializePush(account!, chatEnv, chatKey, dispatch) || {};
+      const { chats, chatRequests } = 
+        await initializePush(account!, chatEnv, chatKey, dispatch) as { chats: IFeedsNew[], chatRequests: IFeedsNew[]} || {};
 
       const chatDataInFormat = prepareChatData(chats || []);
       const chatRequestDataInFormat = prepareChatData(chatRequests || []);
@@ -325,7 +296,7 @@ const Personal: React.FC = (props) => {
         .map((item) => (
           <Sidebar.Item
             type={item?.original?.wallets ? 'person' : 'clan'}
-            key={item?.original?.threadhash}
+            key={item?.original?.did}
             data={item}
             onClick={() => dispatch(setActiveChat(item.original!))}
           />
@@ -357,13 +328,13 @@ const Personal: React.FC = (props) => {
   }, [activeChat, allMembersDetail]);
 
   const getActiveMembers = useMemo(() => {
-    const members: PushAPI.Member[] = [];
+    const members = [];
     if (activeChat && activeChat.wallets) {
       members.push({
         wallet: activeChat.wallets,
         publicKey: activeChat.publicKey || '',
         isAdmin: true,
-        image: activeChat.profilePicture,
+        image: activeChat.profilePicture || '',
       })
     } else if (activeChat?.groupInformation?.members) {
       members.push(...activeChat?.groupInformation?.members);

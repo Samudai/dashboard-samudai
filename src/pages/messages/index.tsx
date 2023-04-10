@@ -35,6 +35,7 @@ const Messages: React.FC = () => {
           <TabNavigation className={styles.headerTabs}>
             {Object.values(Tabs).map((tab) => (
               <TabNavigation.Button
+                key={tab}
                 active={activeTab === tab}
                 onClick={() => navigate(tab)}
               >

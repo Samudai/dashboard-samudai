@@ -1,5 +1,9 @@
 import { IFeeds } from "@pushprotocol/restapi";
 
+export interface IFeedsNew extends IFeeds {
+  name: string;
+}
+
 export enum Mode {
     EDIT = 'Edit',
     CREATE = 'Create',
@@ -8,7 +12,7 @@ export enum Mode {
 export interface MessageSliceState {
     openMessagePopup: boolean,
     mode: Mode,
-    activeChat?: IFeeds,
+    activeChat?: IFeedsNew,
 };
 
 export const initialState: MessageSliceState = {

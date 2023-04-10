@@ -8,7 +8,13 @@ import { FileHelper } from 'utils/helpers/FileHelper';
 import { IMessage } from 'utils/types/Chat';
 import { StorageType } from 'utils/types/FileUpload';
 import styles from '../styles/Message.module.scss';
-import { Member } from '@pushprotocol/restapi';
+
+interface Member {
+  wallet: string;
+  publicKey: string;
+  isAdmin: boolean;
+  image: string;
+}
 
 interface MessageProps {
   me: boolean;
@@ -109,7 +115,7 @@ const MessageComp: React.FC<MessageProps> = ({
                     <p className={styles.attachmentsItemName} style={{ cursor: 'pointer' }}>
                       <div className={styles.imageContainer} data-role="container">
                         <img
-                          src={JSON.parse(data.content).content}
+                          src={JSON.parse(data.content || '').content}
                           alt="img"
                           className="img-cover"
                         />

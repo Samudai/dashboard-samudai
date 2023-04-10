@@ -90,6 +90,7 @@ const MessageCreate: React.FC<MessageCreateProps> = ({ sendRequest, onClose }) =
                 <TabNavigation className={styles.tabs}>
                     {Object.values(TabsEnum).map((tab) => (
                         <TabNavigation.Button
+                            key={tab}
                             active={currTab === tab}
                             onClick={() => setCurrTab(tab)}
                         >

@@ -1,6 +1,5 @@
 import { PayloadAction } from '@reduxjs/toolkit';
-import { MessageSliceState, Mode } from './state';
-import { IFeeds } from '@pushprotocol/restapi';
+import { IFeedsNew, MessageSliceState, Mode } from './state';
 
 const reducers = {
     setOpenMessagePopup: (state: MessageSliceState, { payload }: PayloadAction<boolean>) => {
@@ -9,7 +8,7 @@ const reducers = {
     setMode: (state: MessageSliceState, { payload }: PayloadAction<Mode>) => {
         state.mode = payload;
     },
-    setActiveChat: (state: MessageSliceState, { payload }: PayloadAction<IFeeds>) => {
+    setActiveChat: (state: MessageSliceState, { payload }: PayloadAction<IFeedsNew>) => {
         state.activeChat = payload;
     },
 };
