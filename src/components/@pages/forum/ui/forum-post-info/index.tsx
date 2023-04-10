@@ -41,7 +41,7 @@ export const ForumPostInfo: React.FC<ForumPostInfoProps> = ({
                 <li className={css.list_block}>
                     <div className={css.list_block_box}>
                         <img
-                            src={author.profile_picture || '/img/icons/user-4.png'}
+                            src={author.profile_picture || '/img/icons/user-5.png'}
                             className={css.list_block_picture}
                             alt="user"
                         />

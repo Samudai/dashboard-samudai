@@ -53,10 +53,16 @@ const router: IRoute[] = [
     },
     {
         path: '/:daoid/projects',
-        component: React.lazy(() => import('pages/projects')),
+        component: React.lazy(() => import('pages/new-projects')),
         sidebar: true,
         access: [],
     },
+    // {
+    //     path: '/:daoid/projects',
+    //     component: React.lazy(() => import('pages/projects')),
+    //     sidebar: true,
+    //     access: [],
+    // },
     {
         path: '/projects/:daoid/:id',
         component: React.lazy(() => import('pages/projects/[id]')),
