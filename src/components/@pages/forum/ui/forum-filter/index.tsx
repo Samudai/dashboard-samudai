@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { CSSTransition } from 'react-transition-group';
 import { FilterValues } from '../../lib/hooks/useForumFilter';
 import { ForumFilterAccordeon } from '../forum-filter-accordeon';
@@ -9,6 +9,9 @@ import { useScrollbar } from 'hooks/useScrollbar';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import SettingsIcon from 'ui/SVG/SettingsIcon';
 import css from './forum-filter.module.scss';
+import useInput from 'hooks/useInput';
+import Input from 'ui/@form/Input/Input';
+import Magnifier from 'ui/SVG/Magnifier';
 
 interface ForumFilterProps {
     tags: string[];
@@ -26,6 +29,7 @@ export const ForumFilter: React.FC<ForumFilterProps> = ({
     toggleTags,
 }) => {
     const [active, setActive] = useState(false);
+    const [search, setSearch, searchTrimValue] = useInput('');
     const { ref, isScrollbar } = useScrollbar<HTMLUListElement>();
     const filterRef = useClickOutside<HTMLDivElement>(() => setActive(false));
 
@@ -34,6 +38,11 @@ export const ForumFilter: React.FC<ForumFilterProps> = ({
 
     const categoryInFilter = (name: string) =>
         filter.categories.findIndex((c) => c.toLowerCase() === name.toLowerCase()) !== -1;
+
+    const searchedTags = useMemo(() => {
+        if(searchTrimValue === '') return tags;
+        return tags.filter(tag => tag === 'All' || tag.toLowerCase().includes(searchTrimValue))
+    }, [tags, search])
 
     return (
         <div className={css.filter} ref={filterRef}>
@@ -66,6 +75,13 @@ export const ForumFilter: React.FC<ForumFilterProps> = ({
                     </ForumFilterAccordeon>
 
                     <ForumFilterAccordeon className={css.filter_group} name="Tags">
+                        <Input 
+                            value={search}
+                            onChange={setSearch}
+                            className={css.filter_input}
+                            icon={<Magnifier className={css.filter_input_icon} />}
+                            placeholder="Searsh Tags"
+                        />
                         <ul
                             className={clsx(
                                 'orange-scrollbar',
@@ -74,7 +90,7 @@ export const ForumFilter: React.FC<ForumFilterProps> = ({
                             )}
                             ref={ref}
                         >
-                            {tags.map((tag) => {
+                            {searchedTags.map((tag) => {
                                 const active = tagInFilter(tag);
                                 return (
                                     <li 

@@ -49,9 +49,6 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   pinned,
   board = false,
 }) => {
-  // const contributors = ProjectHelper.getContributorsAll(project);
-  // const comments = ProjectHelper.getCommentsAll(project);
-  // const { progress, hours } = ProjectHelper.getStatistics(project);
   const [bookmark, setBookmark] = useState<boolean>(project?.pinned || false);
   const [updatePinned] = useUpdatePinnedMutation();
   const { daoid } = useParams();

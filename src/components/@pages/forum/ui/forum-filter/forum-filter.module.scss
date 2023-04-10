@@ -35,6 +35,17 @@
 
     transform-origin: top center;
 }
+.filter_input {
+    margin-bottom: 16px;
+
+    [data-role='input'] {
+        min-height: 43px;
+    }
+}
+.filter_input_icon {
+    width: 20px;
+    flex-shrink: 0;
+}
 .filter_group {
     padding-block: 8px;
 
