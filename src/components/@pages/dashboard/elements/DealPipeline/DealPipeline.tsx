@@ -45,7 +45,7 @@ const DealPipeline: React.FC<DealPipelineProps> = (props) => {
     useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
   const editFormClick = async () => {
     try {
-      const res = await getForm(activeDao);
+      const res = await getForm(activeDao,true);
       const modifiedData = res?.data?.data?.form?.questions.map((item, index) => ({
         id: index + 1,
         question: item.question,
@@ -83,7 +83,7 @@ const DealPipeline: React.FC<DealPipelineProps> = (props) => {
     const fun = async () => {
       if (daoid) {
         try {
-          const res = await getResponses(daoid).unwrap();
+          const res = await getResponses(daoid,true).unwrap();
           setTempData(res?.data?.response || []);
         } catch (err: any) {
           console.error(err);

@@ -20,19 +20,30 @@ interface UserProfileDetailsProps {
 }
 
 const UserProfileDetails: React.FC<UserProfileDetailsProps> = ({ profile }) => {
-  const [fetchMember] = useGetMemberByIdMutation();
+  const [fetchMember, { data }] = useGetMemberByIdMutation({
+    fixedCacheKey : profile?.member_id,
+  });
   const [memberData, setMemberData] = useState<any>(null);
+  
+  const AfterFetch = (res: any) => {
+    setMemberData(res.data?.member);
+  }
+  
   useEffect(() => {
-    fetchMember({
-      member: {
-        type: 'member_id',
-        value: profile!.member_id,
-      },
-    })
+
+    if(data){
+      AfterFetch(data);
+    }
+    else{
+      fetchMember({
+          member: { type: 'member_id', value: profile!.member_id },
+      })
       .unwrap()
       .then((res) => {
-        setMemberData(res.data?.member);
+        AfterFetch(res);
       });
+    }
+    
   }, []);
 
   if (!profile) return null;

@@ -87,8 +87,8 @@ const Discovery: React.FC = () => {
     if (search.length > 1 && search.length < 3) return;
     try {
       setLoading(true);
-      const res = await getDiscoveryDao(!!search ? `query=${search}` : '').unwrap();
-      const res3 = await getFavoriteDaos(getMemberId()).unwrap();
+      const res = await getDiscoveryDao(!!search ? `query=${search}` : '', true).unwrap();
+      const res3 = await getFavoriteDaos(getMemberId(),true).unwrap();
       setDaoData(res?.data || ([] as DiscoverDAOResponse[]));
       const daoToFavMap = res3?.data?.favourite_list?.reduce((acc: any, dao: any) => {
         acc[dao?.dao_id] = dao?.favourite_id;
@@ -105,7 +105,7 @@ const Discovery: React.FC = () => {
     if (search.length > 1 && search.length < 3) return;
     try {
       setLoading(true);
-      const res2 = await getDiscoveryMember(!!search ? `query=${search}` : '').unwrap();
+      const res2 = await getDiscoveryMember(!!search ? `query=${search}` : '',true).unwrap();
       setMemberData(res2?.data || ([] as DiscoverMemberResponse[]));
       setLoading(false);
     } catch (err) {

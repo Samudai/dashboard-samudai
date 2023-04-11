@@ -1,19 +1,9 @@
-import {
-  addProjectsByMemberResponse,
-  getProjectByMemberIdQRequest,
-  getProjectByMemberIdResponse,
-} from '../projects/model';
+import { addProjectsByMemberResponse, getProjectByMemberIdQRequest, getProjectByMemberIdResponse } from '../projects/model';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { Project } from '@samudai_xyz/gateway-consumer-types';
 import store from 'store/store';
-import {
-  createConnectionReq,
-  getClanByMemberIdRequest,
-  getMemberByIdResponse,
-  searchMemberRes,
-  updateConnectionReq,
-  updateMemberReq,
-} from './model';
+import { createConnectionReq, getClanByMemberIdRequest, getMemberByIdResponse, searchMemberRes, updateConnectionReq, updateMemberReq } from './model';
+
 
 require('dotenv').config();
 

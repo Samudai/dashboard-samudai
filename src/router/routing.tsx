@@ -14,6 +14,7 @@ import { router } from './routes';
 
 const BotsTemp = React.lazy(() => import('pages/DiscordTemp/BotsTemp'));
 const DiscordTemp = React.lazy(() => import('pages/DiscordTemp/DiscordTemp'));
+const ReDiscord = React.lazy(() => import('pages/DiscordTemp/ReDiscord'));
 const GCalDao = React.lazy(() => import('pages/Gcal/GcalDao'));
 const GCalUser = React.lazy(() => import('pages/Gcal/GcalUser'));
 const GithubOrg = React.lazy(() => import('pages/GitHub/GithubOrg'));
@@ -43,6 +44,7 @@ const Routing = () => {
       '/githuborg',
       '/notion',
       '/discord',
+      '/rediscord',
       '/bot',
     ];
     const check = async () => {
@@ -101,6 +103,7 @@ const Routing = () => {
       <Route path="" element={<SignUp />} />
       <Route path="/signup" element={<SignUp />} />
       <Route path="/discord" element={<DiscordTemp />} />
+      <Route path="/rediscord" element={<ReDiscord />} />
       <Route path="/bot" element={<BotsTemp />} />
       <Route path="/githubuser" element={<GithubUser />} />
       <Route path="/notion" element={<Notion />} />

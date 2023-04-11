@@ -15,10 +15,13 @@ import styles from './styles/UserProfile.module.scss';
 import clsx from 'clsx';
 
 const UserProfile: React.FC = () => {
-  const [fetchUserProfile] = useGetMemberByIdMutation();
+  const { memberid } = useParams();
+  
+  const [fetchUserProfile, {data : memberData}] = useGetMemberByIdMutation({
+    fixedCacheKey : memberid
+  });
   const [showStat, setShowState] = useState(false);
   const dispatch = useTypedDispatch();
-  const { memberid } = useParams();
   const memberId = getMemberId();
   const data = useParams();
   const [userData, setUserData] = useState<getMemberByIdResponse>(
@@ -33,33 +36,40 @@ const UserProfile: React.FC = () => {
     fn();
   }, []);
 
+  const AfterFetch = (res : any) => {
+    console.log({ res });
+    setSubdomain(res?.data?.member?.subdomain || null);
+    setCode(res?.data?.member?.invite_code || null);
+    setCount(res?.data?.member?.invite_count || 0);
+    if (memberid === getMemberId()) {
+      dispatch(
+        changeProfilePicture({
+          profilePicture: res.data?.member?.profile_picture || '',
+        })
+      );
+    }
+
+    setUserData(res);
+  }
+
   useEffect(() => {
     console.log(data);
-    fetchUserProfile({
-      member: {
-        type: 'member_id',
-        value: memberid!,
-      },
-    })
+
+    if(memberData){
+      AfterFetch(memberData);
+    }
+    else{
+      fetchUserProfile({
+        member: { type: 'member_id', value: memberid! },
+      })
       .unwrap()
       .then((res) => {
-        console.log({ res });
-        setSubdomain(res?.data?.member?.subdomain || null);
-        setCode(res?.data?.member?.invite_code || null);
-        setCount(res?.data?.member?.invite_count || 0);
-        if (memberid === getMemberId()) {
-          dispatch(
-            changeProfilePicture({
-              profilePicture: res.data?.member?.profile_picture || '',
-            })
-          );
-        }
-
-        setUserData(res);
+        AfterFetch(res);
       })
       .catch((err) => {
         console.error(err);
       });
+    } 
   }, [memberid]);
 
   const [getDao] = useLazyGetDaoQuery();

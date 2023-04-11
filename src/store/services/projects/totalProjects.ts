@@ -1,41 +1,42 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import store from 'store/store';
-import {
-  IGetNotionProperties,
-  addColumnRequest,
-  addCommentRequest,
-  bulkResponsePositionUpdateRequest,
-  bulkTaskPositionUpdateRequest,
-  createFileRq,
-  createFolderReq,
-  createFolderRes,
-  createTaskRequest,
-  createTaskResponse,
-  getAccessResponse,
-  getCurrencyResp,
-  getDepartmentByDaoIdResponse,
-  getFolderByFIdRes,
-  getFolderByPIdRes,
-  getNotionDatabaseResponse,
-  getProjectByIdResponse,
-  getProjectByLinkResponse,
-  getTaskByTaskIdResponse,
-  getTasksByProjectIdResponse,
-  getTokenRes,
-  gitHubReposRes,
-  importNotionRequest,
-  personalTaskResponse,
-  taskUpdateReq,
-  tokenCreate,
-  updateColumnHeadsRequest,
-  updateColumnsRequest,
+import { 
+  IGetNotionProperties, 
+  addColumnRequest, 
+  addCommentRequest, 
+  bulkResponsePositionUpdateRequest, 
+  bulkTaskPositionUpdateRequest, 
+  createFileRq, 
+  createFolderReq, 
+  createFolderRes, 
+  createTaskRequest, 
+  createTaskResponse, 
+  getAccessResponse, 
+  getCurrencyResp, 
+  getDepartmentByDaoIdResponse, 
+  getFolderByFIdRes, 
+  getFolderByPIdRes, 
+  getNotionDatabaseResponse, 
+  getProjectByIdResponse, 
+  getProjectByLinkResponse, 
+  getTaskByTaskIdResponse, 
+  getTasksByProjectIdResponse, 
+  getTokenRes, 
+  gitHubReposRes, 
+  importNotionRequest, 
+  personalTaskResponse, 
+  taskUpdateReq, 
+  tokenCreate, 
+  updateColumnHeadsRequest, 
+  updateColumnsRequest, 
   updateInvestmentColumnsRequest,
-  updateInvestmentPositionRequest,
-  updatePinnedRequest,
-  updatePositionRequest,
-  updateProjectAccessRequest,
+  updateInvestmentPositionRequest, 
+  updatePinnedRequest, 
+  updatePositionRequest, 
+  updateProjectAccessRequest, 
   updateProjectReq,
 } from './model';
+
 
 require('dotenv').config();
 
@@ -95,9 +96,9 @@ export const projectApi = createApi({
     checkGithubRepos: builder.query<any, string>({
       query: (id) => `/api/plugin/githubapp/exists/${id}`,
     }),
-    getDepartmentByDaoId: builder.query<getDepartmentByDaoIdResponse, string>({
-      query: (id) => `/api/dao/department/get/${id}`,
-    }),
+    // getDepartmentByDaoId: builder.query<getDepartmentByDaoIdResponse, string>({
+    //   query: (id) => `/api/dao/department/get/${id}`,
+    // }),
     getTokens: builder.query<getTokenRes, string>({
       query: (id) => `/api/dao/token/get/${id}`,
     }),
@@ -128,6 +129,7 @@ export const projectApi = createApi({
         method: 'POST',
         body,
       }),
+      invalidatesTags: ['Folder'],
     }),
     createFileInFolder: builder.mutation<any, createFileRq>({
       query: (body) => ({
@@ -135,6 +137,7 @@ export const projectApi = createApi({
         method: 'POST',
         body,
       }),
+      invalidatesTags: ['Folder'],
     }),
     addToken: builder.mutation<any, tokenCreate>({
       query: (body) => ({
@@ -309,7 +312,7 @@ export const {
   useAddCommentsMutation,
   useGetNotionDatabaseMutation,
   useGetNotionPropertiesMutation,
-  useLazyGetDepartmentByDaoIdQuery,
+  // useLazyGetDepartmentByDaoIdQuery,
   useImportNotionMutation,
   useGetProjectByLinkIdQuery,
   useAddColumnMutation,

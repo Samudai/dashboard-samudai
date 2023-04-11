@@ -1,10 +1,6 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import {
-  DiscoveryDaoResp,
-  DiscoveryMemberResp,
-  FavDAOReq,
-  FavouriteDaoRes,
-} from './model';
+import { DiscoveryDaoResp, DiscoveryMemberResp, FavDAOReq, FavouriteDaoRes } from './model';
+
 
 require('dotenv').config();
 
@@ -20,6 +16,7 @@ export const discoveryApi = createApi({
       return headers;
     },
   }),
+  tagTypes: ['Fav-Dao'],
   endpoints: (builder) => ({
     discoveryDao: builder.query<DiscoveryDaoResp, string>({
       query: (value) => `/api/discovery/dao?${value}`,
@@ -29,6 +26,7 @@ export const discoveryApi = createApi({
     }),
     getFavDaos: builder.query<FavouriteDaoRes, string>({
       query: (memberId) => `/api/dao/favourites/get/${memberId}`,
+      providesTags: ['Fav-Dao'],
     }),
     // removeFavDao: builder.query<any, string>({
     //   query: (daoId) => `/api/dao/favourites/delete/${daoId}`,
@@ -39,12 +37,14 @@ export const discoveryApi = createApi({
         method: 'POST',
         body,
       }),
+      invalidatesTags: ['Fav-Dao'],
     }),
     removeFavDao: builder.mutation<any, string>({
       query: (favouriteId) => ({
         url: `/api/dao/favourites/delete/${favouriteId}`,
         method: 'DELETE',
       }),
+      invalidatesTags: ['Fav-Dao'],
     }),
   }),
 });

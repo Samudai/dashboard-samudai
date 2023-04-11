@@ -9,6 +9,7 @@ import { ProjectList } from 'components/project';
 import { getMemberId } from 'utils/utils';
 import styles from '../styles/AllProjects.module.scss';
 
+
 interface AllProjectsProps {
   showProjects: boolean;
   setShowProjects: () => void;
@@ -33,7 +34,9 @@ const AllProjects: React.FC<AllProjectsProps> = ({ setShowProjects, showProjects
       },
     ],
   };
-  const [getProjects, { data, isSuccess }] = useGetProjectByMemberIdMutation();
+  const [getProjects, { data, isSuccess }] = useGetProjectByMemberIdMutation({
+    fixedCacheKey: activeDAO,
+  });
 
   const fetchProjects = async () => {
     getProjects(payload)
@@ -45,7 +48,9 @@ const AllProjects: React.FC<AllProjectsProps> = ({ setShowProjects, showProjects
   };
 
   useEffect(() => {
-    fetchProjects();
+    if(!data){
+      fetchProjects();
+    }
     console.log('Dao Changed to', activeDAO);
   }, [activeDAO]);
 
