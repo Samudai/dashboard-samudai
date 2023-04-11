@@ -14,7 +14,7 @@ const WhatsGoing: React.FC<WhatsGoingProps> = (props) => {
   const [getTweet] = useLazyGetTweetQuery();
 
   const [fetchData, loading] = useRequest(async function () {
-    const res = await getTweet(daoid!).unwrap();
+    const res = await getTweet(daoid!,true).unwrap();
     setData(res?.data?.data || []);
   });
 

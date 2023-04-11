@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import Select from 'react-select';
-import {
-  CreateJobData,
-  IJobTask,
-  IQuestion,
+import { 
+  CreateJobData, 
+  IJobTask, 
+  IQuestion, 
   getDefaultCreateData,
 } from '../utils/getDefaultCreateData';
 import { contactsSelectStyles, departmentSelectStyles } from '../utils/job-select.styles';
@@ -16,13 +16,13 @@ import { v4 as uuidv4 } from 'uuid';
 import { selectActiveDao } from 'store/features/common/slice';
 import { useLazySearchMemberByDaoQuery } from 'store/services/Search/Search';
 import { createBountyRequest, createOpportunityRequest } from 'store/services/jobs/model';
-import {
-  useCreateBountyMutation,
-  useCreateOpportunityMutation,
-  useGetSkillListForJobQuery,
-  useLazyGetSkillListForJobQuery,
+import { 
+  useCreateBountyMutation, 
+  useCreateOpportunityMutation, 
+  useGetSkillListForJobQuery, 
+  useLazyGetSkillListForJobQuery, 
 } from 'store/services/jobs/totalJobs';
-import { useLazyGetDepartmentByDaoIdQuery } from 'store/services/projects/totalProjects';
+import { useLazyGetDepartmentsQuery } from 'store/services/Settings/settings';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
 import Popup from 'components/@popups/components/Popup/Popup';
@@ -53,6 +53,7 @@ import JobTags, { TagType } from '../JobTags';
 import JobTask from '../JobTask';
 import styles from '../styles/JobCreate.module.scss';
 
+
 interface JobCreateProps {
   onClose: () => void;
 }
@@ -79,7 +80,7 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
   const [searchDaoMember] = useLazySearchMemberByDaoQuery();
   const [members, setMembers] = useState<IMember[]>([] as IMember[]);
   const [departmentList, setDepartmentList] = useState<dep[]>([] as dep[]);
-  const [departmentByDao] = useLazyGetDepartmentByDaoIdQuery();
+  const [departmentByDao] = useLazyGetDepartmentsQuery();
 
   const handleSetField = function <T extends keyof typeof formData>(
     key: T,

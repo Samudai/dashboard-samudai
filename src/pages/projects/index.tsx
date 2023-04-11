@@ -18,6 +18,7 @@ import { ProjectHelper } from 'utils/helpers/ProjectHelper';
 import { IProject } from 'utils/types/Project';
 import styles from './projects.module.scss';
 
+
 const TotalProjects = () => {
     const [projects, setProjects] = useState<IProject[]>([]);
     const [projects1, setProjects1] = useState<ProjectResponse[]>([]);

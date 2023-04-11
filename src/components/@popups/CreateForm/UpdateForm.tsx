@@ -5,8 +5,9 @@ import PopupTitle from '../components/PopupTitle/PopupTitle';
 import { AnswerType, GetFormDataItemType, getFormDataItem } from './utils/createFormData';
 import { FormEnums, NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 import { selectActiveDao } from 'store/features/common/slice';
-import {
-  useCreateResponseMutation,
+import { 
+  useCreateResponseMutation, 
+  useLazyGetFormQuery, 
   useUpdateFormMutation,
 } from 'store/services/Dashboard/dashboard';
 import { useTypedSelector } from 'hooks/useStore';
@@ -58,6 +59,7 @@ const UpdateForm: React.FC<CreateFormProps> = ({
   const [updateForm] = useUpdateFormMutation();
   const [createResponse] = useCreateResponseMutation();
   const activeDAO = useTypedSelector(selectActiveDao);
+  const [getForm] = useLazyGetFormQuery();
 
   const handleAddItem = (type: AnswerType) => {
     if (data.length < MAX_QUESTIONS_LENGTH) {
@@ -118,6 +120,7 @@ const UpdateForm: React.FC<CreateFormProps> = ({
       },
     };
     const res = await updateForm(payload).unwrap();
+    await getForm(activeDAO);
     await editFormClick?.();
     await editFormClick?.();
     onClose?.();

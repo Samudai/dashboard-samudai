@@ -1,5 +1,6 @@
 import React from 'react';
 
+
 // import styles from './EditProfile.module.scss';
 
 interface EditProfileProps {
@@ -87,7 +88,7 @@ export default EditProfile;
 //     const fun = async () => {
 //       try {
 //         const res = await getMemberDetails({
-//           member: { type: 'member_id', value: getMemberId() },
+//           member: { type: 'member_id', value: profile!.member_id },
 //         }).unwrap();
 //         setData(res?.data?.member);
 //         setDefaultUserName(res.data?.member?.username || '');

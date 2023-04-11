@@ -13,7 +13,7 @@ import {
   selectTokenCurrency,
 } from 'store/features/common/slice';
 import { selectUserData } from 'store/features/user/slice';
-import { useLazyGetDefaultProviderQuery } from 'store/services/Dashboard/dashboard';
+import { useLazyGetDefaultProviderQuery } from 'store/services/payments/payments';
 import useRequest from 'hooks/useRequest';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import styles from 'components/@pages/dashboard/styles/Reviews.module.scss';
@@ -41,7 +41,7 @@ const Balance: React.FC = (props = {}) => {
   useEffect(() => {
     const fun = async () => {
       try {
-        const res = await defaultProvider(daoid!).unwrap();
+        const res = await defaultProvider(daoid!,true).unwrap();
         const gnosis = new GnosisFetch(res.data?.address!, res.data?.chain_id!);
         const bal = await gnosis.getSafeBalance();
         const balance = bal as GnosisTypes.SafeBalanceUsdResponse[];

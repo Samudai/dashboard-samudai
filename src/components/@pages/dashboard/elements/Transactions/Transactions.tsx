@@ -9,7 +9,7 @@ import {
   selectProvider,
   selectTokenCurrency,
 } from 'store/features/common/slice';
-import { useLazyGetDefaultProviderQuery } from 'store/services/Dashboard/dashboard';
+import { useLazyGetDefaultProviderQuery } from 'store/services/payments/payments';
 import useRequest from 'hooks/useRequest';
 import { useTypedSelector } from 'hooks/useStore';
 import Block from 'components/Block/Block';
@@ -40,7 +40,7 @@ const Transactions: React.FC = () => {
   useEffect(() => {
     const fun = async () => {
       try {
-        const res = await defaultProvider(daoid!).unwrap();
+        const res = await defaultProvider(daoid!,true).unwrap();
         setChainId(res?.data?.chain_id || 0);
         setLoading(true);
         const gnosis = new GnosisFetch(res?.data?.address!, res?.data?.chain_id!);

@@ -42,7 +42,7 @@ const Reviews1: React.FC<ReviewsProps> = ({ className }) => {
   const sameProfile = getMemberId() === memberid;
   const fetchData = () => {
     setLoading(true);
-    getReview(memberid!)
+    getReview(memberid!,true)
       .unwrap()
       .then((res) => {
         console.log(res.data);
