@@ -32,12 +32,14 @@ interface SidebarProps {
 }
 
 const Sidebar: React.FC<SidebarProps> = ({ mini, className, onFocus }) => {
-  const [fetchUserProfile] = useGetMemberByIdMutation();
+  const { daoid, memberid } = useParams();
+  const [fetchUserProfile, {data}] = useGetMemberByIdMutation({
+    fixedCacheKey : memberid,
+  });
   const [getConnections] = useLazyGetConnectionsByMemberIdQuery();
   const dispatch = useTypedDispatch();
   const memberId = getMemberId();
   const navigate = useNavigate();
-  const { daoid, memberid } = useParams();
   const [connections, setConnections] = useState<any[]>([]);
   const [searchValue, setSearchValue] = useState('');
   const { sidebarActive } = useTypedSelector(selectApp);
@@ -52,19 +54,31 @@ const Sidebar: React.FC<SidebarProps> = ({ mini, className, onFocus }) => {
     navigate('/signup');
   };
 
+  const AfterFetch = (res: any) => {
+    getConnections(memberId,true)
+    .unwrap()
+    .then((connData) => {
+      dispatch(
+        setMemberData({ member: res.data!.member, connections: connData.data })
+      );
+    })
+  }
+
   useEffect(() => {
     const fn = async () => {
-      const member = await fetchUserProfile({
-        member: {
-          type: 'member_id',
-          value: memberId,
-        },
-      }).unwrap();
-      const connData = await getConnections(memberId).unwrap();
+
+      if(data){
+        AfterFetch(data);
+      }
+      else{
+        fetchUserProfile({
+          member: { type: 'member_id', value: memberId },
+        }).unwrap()
+        .then((data) => {
+          AfterFetch(data);
+        })
+      }
       // const connectionsData = [...rData?.data.connections, ...sData?.data.connections];
-      dispatch(
-        setMemberData({ member: member.data!.member, connections: connData.data })
-      );
     };
     fn();
   }, [memberid]);

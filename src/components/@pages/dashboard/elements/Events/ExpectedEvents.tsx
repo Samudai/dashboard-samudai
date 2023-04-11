@@ -38,7 +38,7 @@ const ExpectedEvents: React.FC = () => {
   const [finalEvents, setFinalEvents] = useState<any>([]);
   const [googleData, setGoogleData] = useState<any[]>([]);
   const [fetchData, loading] = useRequest(async function () {
-    const response = await getDiscordEvents(guildId!).unwrap();
+    const response = await getDiscordEvents(guildId!,true).unwrap();
     setData(response?.data || []);
   });
   const [fetchGData, loading1] = useRequest(async function () {

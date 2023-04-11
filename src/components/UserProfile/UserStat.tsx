@@ -2,11 +2,9 @@ import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { NavLink, useNavigate, useParams } from 'react-router-dom';
 import clsx from 'clsx';
-import {
-  changeActiveDaoName,
-  selectMemberConnections,
-} from 'store/features/common/slice';
+import { changeActiveDaoName, selectMemberConnections } from 'store/features/common/slice';
 import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
+import { useLazyGetConnectionsByMemberIdQuery } from 'store/services/userProfile/userProfile';
 import { useTypedSelector } from 'hooks/useStore';
 import InformationIcon from 'ui/SVG/InformationIcon';
 import PeopleIcon from 'ui/SVG/PeopleIcon';
@@ -16,6 +14,7 @@ import { getDynamicClassColors } from 'utils/dynamic-colors';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import styles from './styles/UserStat.module.scss';
+
 
 interface UserStatProps {}
 
@@ -51,8 +50,11 @@ const UserStat: React.FC<UserStatProps> = (props) => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [daos, setDaos] = useState<any[]>([]);
-  const connections = useTypedSelector(selectMemberConnections);
+  const [getConnections] = useLazyGetConnectionsByMemberIdQuery();
   const sameMember = getMemberId() === memberid;
+  const connections = useTypedSelector(selectMemberConnections);
+  var [memberConnections, setMemberConnections] = useState<any>();
+
   const fetchDao = async () => {
     if (!!memberid) {
       try {
@@ -73,6 +75,13 @@ const UserStat: React.FC<UserStatProps> = (props) => {
   };
   useEffect(() => {
     fetchDao();
+    if (!sameMember) {
+      getConnections(memberid!,true)
+        .unwrap()
+        .then((res) => {
+          setMemberConnections(res.data);
+        });
+    }
   }, []);
 
   return (
@@ -89,7 +98,7 @@ const UserStat: React.FC<UserStatProps> = (props) => {
           </div>
           <div className={styles.blocksData}>
             <p className={styles.blocksValue}>
-              {connections?.total ? connections?.total : '0'}
+              {(sameMember? connections?.total ? connections?.total : '0' : memberConnections?.total ? memberConnections?.total : '0' )}
             </p>
             {/* <p className={styles.blocksPercentage} data-green>
               +2%

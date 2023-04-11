@@ -34,7 +34,7 @@ const PipelineFormPage: React.FC<PipelineFormProps> = (props) => {
   useEffect(() => {
     const fun = async () => {
       try {
-        const res = await getForm(formid!);
+        const res = await getForm(formid!,true);
         const modifiedData = res?.data?.data?.form?.questions.map((item, index) => ({
           id: index + 1,
           question: item.question,
