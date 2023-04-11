@@ -1,18 +1,17 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import useInput from "hooks/useInput";
 import Button from "ui/@buttons/Button/Button";
-import Input from "ui/@form/Input/Input";
 import TextArea from "ui/@form/TextArea/TextArea";
 import Popup from "../components/Popup/Popup";
 import PopupSubtitle from "../components/PopupSubtitle/PopupSubtitle";
 import PopupTitle from "../components/PopupTitle/PopupTitle";
 import styles from './MessageCreate.module.scss';
 import TabNavigation from "ui/TabNavigation/TabNavigation";
-import useTabs from "hooks/useTabs";
 import GroupCreateForm from "./GroupCreateForm";
 import { useTypedSelector } from "hooks/useStore";
 import { mode } from "store/features/messages/slice";
 import { Mode } from "store/features/messages/state";
+import SearchMember from "./SearchMember";
 
 enum TabsEnum {
   PERSONAL = 'Personal',
@@ -26,7 +25,7 @@ interface MessageCreateProps {
 
 const MessageCreate: React.FC<MessageCreateProps> = ({ sendRequest, onClose }) => {
     const [ currTab, setCurrTab ] = useState(TabsEnum.PERSONAL);
-    const [walletAddress, setWalletAddress] = useInput<HTMLInputElement>('');
+    const [walletAddress, setWalletAddress] = useState<string>('');
     const [message, setMessage] = useInput<HTMLTextAreaElement>('');
 
     const currMode = useTypedSelector(mode);
@@ -35,14 +34,11 @@ const MessageCreate: React.FC<MessageCreateProps> = ({ sendRequest, onClose }) =
         sendRequest(walletAddress)(message, 'Text').then(() => onClose?.());
     }
 
+    console.log(walletAddress)
+
     const createForm = (
         <>
-            <Input
-                value={walletAddress}
-                className={styles.inputTitle}
-                placeholder="Wallet Address"
-                onChange={setWalletAddress}
-            />
+            <SearchMember value={walletAddress} setValue={setWalletAddress} />
             <>
                 <PopupSubtitle className={styles.subtitle} text="Message" />
                 <TextArea

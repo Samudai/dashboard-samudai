@@ -278,6 +278,7 @@ const Personal: React.FC = (props) => {
   const handleCloseMessageCreate = () => {
     messageCreate.close();
     dispatch(setOpenMessagePopup(false));
+    dispatch(setMode(Mode.CREATE));
   }
 
   const renderChats = useCallback(() => {

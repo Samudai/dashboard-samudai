@@ -1,8 +1,8 @@
-import { DAO, Member, ProjectEnums } from '@samudai_xyz/gateway-consumer-types';
+import { DAO, Member, ProjectEnums, MemberResponse } from '@samudai_xyz/gateway-consumer-types';
 
 export interface searchMemberRes {
   message: string;
-  data?: Member[];
+  data?: MemberResponse[];
   error?: string;
 }
 

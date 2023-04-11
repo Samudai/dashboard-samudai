@@ -1,19 +1,12 @@
 import React, { useEffect, useState } from "react";
-import useInput from "hooks/useInput";
 import Button from "ui/@buttons/Button/Button";
 import Input from "ui/@form/Input/Input";
 import TextArea from "ui/@form/TextArea/TextArea";
-import Popup from "../components/Popup/Popup";
 import PopupSubtitle from "../components/PopupSubtitle/PopupSubtitle";
-import PopupTitle from "../components/PopupTitle/PopupTitle";
 import styles from './MessageCreate.module.scss';
-import TabNavigation from "ui/TabNavigation/TabNavigation";
-import useTabs from "hooks/useTabs";
 import clsx from "clsx";
 import Radio from "ui/@form/Radio/Radio";
 import PlusIcon from "ui/SVG/PlusIcon";
-import TextInput from "ui/@form/TextInput/TextInput";
-import CloseIcon from "ui/SVG/CloseIcon";
 import CloseButton from "ui/@buttons/Close/Close";
 import { selectChatKey } from "store/features/chats/slice";
 import { useTypedSelector } from 'hooks/useStore';
@@ -26,6 +19,7 @@ import * as Yup from 'yup';
 import { useForm } from "react-hook-form";
 import { ChatCreateGroupType } from "@pushprotocol/restapi/src/lib/chat";
 import { yupResolver } from '@hookform/resolvers/yup';
+import SearchMember from "./SearchMember";
 
 
 enum GroupTypeEnum {
@@ -103,6 +97,14 @@ const GroupCreateForm: React.FC<GroupCreateFormProps> = ({onClose}) => {
 
     console.log(errors);
 
+    const handleChange = (value: string, index: number) => {
+        setWallets((wallets) => {
+            const newWallets = [...wallets];
+            newWallets[index].wallet = value;
+            return newWallets
+        })
+    }
+
     useEffect(() => {
         defaultValues && reset(defaultValues);
     }, [defaultValues])
@@ -157,15 +159,7 @@ const GroupCreateForm: React.FC<GroupCreateFormProps> = ({onClose}) => {
                 {
                     wallets.map((wallet, index) => (
                         <div className={styles.addWallet}>
-                            <Input
-                                value={wallets[index].wallet}
-                                placeholder="Enter Wallet Address"
-                                onChange={(e) => setWallets((wallets) => {
-                                    const newWallets = [...wallets];
-                                    newWallets[index].wallet = e.target.value;
-                                    return newWallets
-                                })}
-                            />
+                            <SearchMember value={wallets[index].wallet} setValue={(value) => handleChange(value, index)} />
                             <div className={styles.switchContainer}>
                                 <PopupSubtitle className={styles.isAdmin} text="Admin" />
                                 <Switch
