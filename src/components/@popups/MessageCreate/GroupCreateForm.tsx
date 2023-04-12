@@ -9,10 +9,10 @@ import Radio from "ui/@form/Radio/Radio";
 import PlusIcon from "ui/SVG/PlusIcon";
 import CloseButton from "ui/@buttons/Close/Close";
 import { selectChatKey } from "store/features/chats/slice";
-import { useTypedSelector } from 'hooks/useStore';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { createGroup } from "components/@pages/messages/chatUtils";
 import { selectAccount } from "store/features/common/slice";
-import { currActiveChat, mode } from "store/features/messages/slice";
+import { currActiveChat, mode, setReloadChats } from "store/features/messages/slice";
 import { Mode } from "store/features/messages/state";
 import Switch from "ui/Switch/Switch";
 import * as Yup from 'yup';
@@ -58,6 +58,7 @@ const GroupCreateForm: React.FC<GroupCreateFormProps> = ({onClose}) => {
     const account = useTypedSelector(selectAccount);
     const currMode = useTypedSelector(mode);
     const activeChat = useTypedSelector(currActiveChat);
+    const dispatch = useTypedDispatch();
 
     useEffect(() => {
         if (currMode === Mode.EDIT && activeChat?.groupInformation) {
@@ -90,7 +91,8 @@ const GroupCreateForm: React.FC<GroupCreateFormProps> = ({onClose}) => {
     });
 
     const onSubmit = (data: ChatCreateGroupType) => {
-        createGroup({...data, account: account || undefined, pgpPrivateKey: chatKey});
+        createGroup({...data, account: account || undefined, pgpPrivateKey: chatKey})
+            .then(() => dispatch(setReloadChats(true)));
     }
 
     const description = watch('groupDescription');

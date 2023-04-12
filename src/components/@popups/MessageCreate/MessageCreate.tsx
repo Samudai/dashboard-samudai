@@ -8,8 +8,8 @@ import PopupTitle from "../components/PopupTitle/PopupTitle";
 import styles from './MessageCreate.module.scss';
 import TabNavigation from "ui/TabNavigation/TabNavigation";
 import GroupCreateForm from "./GroupCreateForm";
-import { useTypedSelector } from "hooks/useStore";
-import { mode } from "store/features/messages/slice";
+import { useTypedDispatch, useTypedSelector } from "hooks/useStore";
+import { mode, setReloadChats } from "store/features/messages/slice";
 import { Mode } from "store/features/messages/state";
 import SearchMember from "./SearchMember";
 
@@ -29,9 +29,13 @@ const MessageCreate: React.FC<MessageCreateProps> = ({ sendRequest, onClose }) =
     const [message, setMessage] = useInput<HTMLTextAreaElement>('');
 
     const currMode = useTypedSelector(mode);
+    const dispatch = useTypedDispatch();
 
     const handleSendRequest = () => {
-        sendRequest(walletAddress)(message, 'Text').then(() => onClose?.());
+        sendRequest(walletAddress)(message, 'Text').then(() => {
+            onClose?.();
+            dispatch(setReloadChats(true));
+        })
     }
 
     console.log(walletAddress)

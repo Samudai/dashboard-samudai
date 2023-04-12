@@ -11,6 +11,9 @@ const reducers = {
     setActiveChat: (state: MessageSliceState, { payload }: PayloadAction<IFeedsNew>) => {
         state.activeChat = payload;
     },
+    setReloadChats: (state: MessageSliceState, { payload }: PayloadAction<boolean>) => {
+        state.reloadChats = payload;
+    },
 };
 
 export default reducers;

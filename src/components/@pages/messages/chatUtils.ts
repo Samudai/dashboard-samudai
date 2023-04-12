@@ -8,7 +8,6 @@ import {
 import store from 'store/store';
 import { ChatCreateGroupType } from '@pushprotocol/restapi/src/lib/chat';
 
-const account = store.getState().commonReducer.account;
 const provider = store.getState().commonReducer.provider;
 const _signer = provider?.getSigner();
 const chatEnv = ENV?.PROD;
@@ -118,5 +117,19 @@ export const initializePush = async (
 
 export const createGroup = async (data: ChatCreateGroupType) => {
   const response = await PushAPI.chat.createGroup(data);
+  return response;
+};
+
+interface ApproveRequest {
+  senderAddress: string;
+  pgpPrivateKey?: string;
+  status?: 'Approved';
+  account?: string;
+  signer?: PushAPI.SignerType;
+  env?: ENV;
+}
+
+export const approveRequest = async (data: ApproveRequest) => {
+  const response = await PushAPI.chat.approve(data);
   return response;
 };

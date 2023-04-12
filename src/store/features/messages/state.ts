@@ -12,10 +12,12 @@ export enum Mode {
 export interface MessageSliceState {
     openMessagePopup: boolean,
     mode: Mode,
+    reloadChats: boolean,
     activeChat?: IFeedsNew,
 };
 
 export const initialState: MessageSliceState = {
     openMessagePopup: false,
     mode: Mode.CREATE,
+    reloadChats: false,
 };
