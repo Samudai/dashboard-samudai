@@ -7,10 +7,11 @@ import Input from 'ui/@form/Input/Input';
 import { toast } from 'utils/toast';
 import './Login.scss';
 
-
 const log = 'SamudaiFren';
 const pass = 'JAISAMUDAI';
+
 require('dotenv').config();
+
 const Login: React.FC = () => {
   const [login, setLogin] = useState<string>('');
   const [password, setPassword] = useState<string>('');

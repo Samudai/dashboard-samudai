@@ -1,6 +1,7 @@
 .progress {
     display: flex;
     align-items: center;
+    font-size: 16px;
     &Done {
         .progress_icon {
             border-color: $clr-green;
@@ -15,8 +16,8 @@
     }
 }
 .progress_icon {
-    width: 20px;
-    height: 20px;
+    width: 1.25em;
+    height: 1.25em;
     flex-shrink: 0;
     border-radius: 50%;
     border: 2px solid $clr-gray-dark;
@@ -38,9 +39,9 @@
     }
 }
 .progress_value {
-    transform: translateY(0.1em);
+    transform: translateY(0.05m);
     margin-left: 5px;
-    font: $font24;
+    font: 1.5em;
     color: $clr-white;
 }
 .progress_value_done {
