@@ -1,0 +1,99 @@
+.subtasks_item {
+    padding: 12px 16px;
+    background: $clr-black-main;
+    border-radius: 16px;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    max-width: 100%;
+    width: 100%;
+
+    + .subtasks_item {
+        margin-top: 8px;
+    }
+}
+.subtasks_addBtn {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    width: 100%;
+    padding-block: 2px;
+
+    svg {
+        width: 12px;
+        height: 12px;
+        flex-shrink: 0;
+        [data-stroke] {
+            stroke: $clr-orange;
+        }
+    }
+    span {
+        margin-left: 8px;
+        font: 600 14px/1 $lato;
+        color: $clr-orange;
+        transform: translateY(0.1em);
+    }
+}
+
+.subtasks_creation {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+.subtasks_titleinput {
+    flex-grow: 1;
+
+    [data-role='input'] {
+        min-height: auto;
+        padding: 0;
+        caret-color: $clr-orange;
+        padding-right: 8px;
+    }
+
+    [data-role='field'] {
+        padding: 0;
+    }
+}
+.subtasks_submitBtn {
+    padding: 6px 8px;
+    white-space: nowrap;
+}
+.subtasks_cancelBtn {
+    margin-left: 14px;
+}
+.subtasks_settingsBtn {
+    margin-left: 30px;
+
+    [data-role='button'] {
+        transform: rotate(-90deg);
+    }
+}
+.subtasks_col_1 {
+    flex: 1 1 auto;
+    overflow: hidden;
+}
+.subtasks_col_2 {
+    width: 28%;
+    flex-shrink: 0;
+}
+.subtasks_col_3 {
+    width: 28%;
+    flex-shrink: 0;
+}
+.subtasks_item_title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font: $fontMedium;
+    color: $clr-white;
+}
+.subtasks_item_column {
+    padding-left: 10px;
+    font: $fontMedium;
+    color: $clr-lavender;
+}
+.subtasks_item_members {
+    [data-class='list'] {
+        justify-content: flex-end;
+    }
+}

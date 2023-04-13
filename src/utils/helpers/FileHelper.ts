@@ -57,7 +57,7 @@ export class FileHelper {
       case extensions.pdf.includes(ext):
         return '/img/extensions/pdf.svg';
       default:
-        return '';
+        return '/img/extensions/any.svg';
     }
   }
 }

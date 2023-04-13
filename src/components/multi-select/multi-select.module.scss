@@ -33,6 +33,11 @@
         flex: 1 0 auto;
         position: relative;
     }
+
+    &Void {
+        padding: 0;
+        background: transparent;
+    }
 }
 .minput_closeBtn {
     width: 10px;
@@ -80,8 +85,15 @@
     font: 400 14px/1 $lato;
     color: $clr-white;
     cursor: pointer;
+    display: flex;
 
     + .minput_hint_item {
         margin-top: 16px;
+    }
+
+    span {
+        overflow: hidden;
+        max-width: 100%;
+        text-overflow: ellipsis;
     }
 }
