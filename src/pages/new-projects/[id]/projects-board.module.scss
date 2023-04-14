@@ -1,4 +1,9 @@
-.board {}
+.board {
+    padding-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
 .board_headComponent {
     padding-bottom: 0;
 }
@@ -80,5 +85,15 @@
     &Active {
         color: $clr-green;
         border-color: $clr-green;
+    }
+}
+.board_tasks {
+    padding-top: 26px;
+
+    &,
+    :global(.container) {
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
     }
 }

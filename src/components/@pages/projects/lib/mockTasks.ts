@@ -1,13 +1,13 @@
 import { ITemporaryTaskItem } from './../types';
 
-export const getMockTasks = (): ITemporaryTaskItem[] => ([
+export const getMockTasks = (): ITemporaryTaskItem[] => [
     {
         task_id: 'sdsd',
         created_by: {
-            member_id: 'dsds',
+            member_id: '1',
             username: 'daymere',
-            name: "Daymere(Ivan)",
-            profile_picture: '/img/icons/user-4.png'
+            name: 'Daymere(Ivan)',
+            profile_picture: '/img/icons/user-4.png',
         },
         departments: [
             { value: '1', label: 'Design' },
@@ -15,26 +15,28 @@ export const getMockTasks = (): ITemporaryTaskItem[] => ([
         ],
         title: 'Adaptive Version',
         status: 'Backlog',
-    }, {
+        position: 65536,
+    },
+    {
         task_id: 'sdsd1',
         created_by: {
-            member_id: 'dsds',
+            member_id: '1',
             username: 'daymere',
-            name: "Daymere(Ivan)",
-            profile_picture: '/img/icons/user-4.png'
+            name: 'Daymere(Ivan)',
+            profile_picture: '/img/icons/user-4.png',
         },
-        departments: [
-            { value: '1', label: 'Design' },
-        ],
+        departments: [{ value: '1', label: 'Design' }],
         title: 'Mockups',
         status: 'Backlog',
-    }, {
+        position: 131072,
+    },
+    {
         task_id: 'sdsd2',
         created_by: {
-            member_id: 'dsds',
+            member_id: '2',
             username: 'Ann',
-            name: "Anastasia",
-            profile_picture: '/img/icons/user-2.png'
+            name: 'Anastasia',
+            profile_picture: '/img/icons/user-2.png',
         },
         departments: [
             { value: '1', label: 'Design' },
@@ -42,71 +44,87 @@ export const getMockTasks = (): ITemporaryTaskItem[] => ([
         ],
         title: 'Stylegiude Updates',
         status: 'To Do',
-    }, {
+        position: 65536,
+    },
+    {
         task_id: 'sdsd3',
         created_by: {
-            member_id: 'dsds',
+            member_id: '2',
             username: 'Ann',
-            name: "Anastasia",
-            profile_picture: '/img/icons/user-2.png'
+            name: 'Anastasia',
+            profile_picture: '/img/icons/user-2.png',
         },
-        departments: [
-            { value: '3', label: 'Animationd' },
-        ],
+        departments: [{ value: '3', label: 'Animationd' }],
         title: 'Animationd',
         status: 'To Do',
-    }, {
+        position: 65536,
+    },
+    {
         task_id: 'sdsd4',
         created_by: {
-            member_id: 'dsds',
+            member_id: '3',
             username: 'alen',
-            name: "Alena Williams",
-            profile_picture: '/img/icons/user-1.png'
+            name: 'Alena Williams',
+            profile_picture: '/img/icons/user-1.png',
         },
         departments: [
             { value: '6', label: 'Someelse' },
             { value: '7', label: 'Dev' },
         ],
-        title: 'Adaptive Version',
+        title: 'Adaptive Version 2',
         status: 'In Progress',
-    }, {
+        position: 131072,
+    },
+    {
+        task_id: 'sdsd11',
+        created_by: {
+            member_id: '4',
+            username: 'alen',
+            name: 'Phylp Marvin',
+            profile_picture: '/img/icons/user-2.png',
+        },
+        departments: [{ value: '7', label: 'Dev' }],
+        title: 'Lorem ipsum',
+        status: 'Reviews',
+        position: 65536,
+    },
+    {
         task_id: 'sdsd5',
         created_by: {
-            member_id: 'qdwqdqw',
+            member_id: '4',
             username: 'alen',
-            name: "Phylp Marvin",
-            profile_picture: '/img/icons/user-2.png'
+            name: 'Phylp Marvin',
+            profile_picture: '/img/icons/user-2.png',
         },
-        departments: [
-            { value: '7', label: 'Dev' },
-        ],
-        title: 'Adaptive Version',
+        departments: [{ value: '7', label: 'Dev' }],
+        title: 'Adaptive Version 1',
         status: 'In Progress',
-    },{
+        position: 65536,
+    },
+    {
         task_id: 'sdsd6',
         created_by: {
-            member_id: 'qdwqdqw',
+            member_id: '4',
             username: 'alen',
-            name: "Phylp Marvin",
-            profile_picture: '/img/icons/user-2.png'
+            name: 'Phylp Marvin',
+            profile_picture: '/img/icons/user-2.png',
         },
-        departments: [
-            { value: '1', label: 'Design' },
-        ],
+        departments: [{ value: '1', label: 'Design' }],
         title: 'Adaptive Version',
         status: 'Done',
-    }, {
+        position: 65536,
+    },
+    {
         task_id: 'sdsd7',
         created_by: {
-            member_id: 'qdwqdqw',
+            member_id: '3',
             username: 'alen',
-            name: "Anastasia",
-            profile_picture: '/img/icons/user-3.png'
+            name: 'Anastasia',
+            profile_picture: '/img/icons/user-3.png',
         },
-        departments: [
-            { value: '2', label: 'Development' },
-        ],
+        departments: [{ value: '2', label: 'Development' }],
         title: 'Not Adaptive Version',
         status: 'Done',
+        position: 131072,
     },
-])
+];

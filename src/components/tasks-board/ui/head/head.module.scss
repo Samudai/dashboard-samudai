@@ -1,0 +1,40 @@
+.header {
+
+    + * {
+        margin-top: 16px;
+    }
+}
+.header_list {
+    display: flex;
+}
+.header_item {
+    display: flex;
+    align-items: center;
+    padding-bottom: 18px;
+    min-width: 229px;
+    width: 229px;
+    flex-shrink: 0;
+    border-bottom: 1px solid $clr-black;
+
+    + .header_item {
+        margin-left: 20px;
+    }
+}
+.header_title {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+
+    &_text {
+        font: $font16;
+        color: $clr-white;
+    }
+    &_count {
+        margin-left: 8px;
+        padding: 3px 7.5px;
+        background: $clr-black;
+        border-radius: 4px;
+        font: 700 12px/1 $lato;
+        color: $clr-lavender;
+    }
+}

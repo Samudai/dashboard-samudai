@@ -10,9 +10,12 @@ import SettingsIcon from 'ui/SVG/Settings';
 import css from './projects-board.module.scss';
 import { BoardGroupByEnum } from 'components/@pages/projects/types';
 import clsx from 'clsx';
+import { getMockTasks } from 'components/@pages/projects/lib';
+import { TasksBoard } from 'components/tasks-board';
 
 const ProjectsBoard: React.FC = () => {
     const [groupBy, setGroupBy] = useState(BoardGroupByEnum.STATUS); 
+    const [tasks, setTasks] = useState(getMockTasks());
     const { daoid } = useParams();
 
     return (
@@ -89,6 +92,15 @@ const ProjectsBoard: React.FC = () => {
                     </div>
                 </div>
             </Head>
+            <div className={css.board_tasks}>
+                <div className="container">
+                    <TasksBoard 
+                        groupBy={groupBy}
+                        items={tasks}
+                        onChange={setTasks}
+                    />
+                </div>
+            </div>
         </div>
     );
 }

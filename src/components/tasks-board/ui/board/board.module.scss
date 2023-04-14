@@ -1,0 +1,18 @@
+.board {
+    display: flex;
+}
+.board_column {
+    width: 229px;
+    min-width: 229px;
+    min-height: 300px;
+
+    + .board_column {
+        margin-left: 20px;
+    }
+}
+.board_item {
+
+    + .board_item {
+        margin-top: 8px;
+    }
+}

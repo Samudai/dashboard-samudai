@@ -17,4 +17,5 @@ export interface ITemporaryTaskItem {
     status: string;
     subtasks?: any;
     comments?: any;
+    position: number;
 }
