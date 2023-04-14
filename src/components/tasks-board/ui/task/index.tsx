@@ -1,0 +1,54 @@
+import { ITemporaryTaskItem } from 'components/@pages/projects/types';
+import MultiSelect from 'components/multi-select';
+import React from 'react';
+import ProjectProgress from 'ui/project-progress';
+import CommentsIcon from 'ui/SVG/CommentsIcon';
+import css from './task.module.scss';
+
+interface TaskProps {
+    data: ITemporaryTaskItem;
+    fields: ("department" | "person")[];
+}
+
+export const Task: React.FC<TaskProps> = ({ data, fields }) => {
+    return (
+        <div className={css.card}>
+            {fields.includes("department") && (
+                <MultiSelect 
+                    className={css.card_departments}
+                    classNameItem={css.card_departments_item}
+                    data={data.departments}
+                    onChange={() => {}}
+                    disabled
+                />
+            )}
+            <h3 className={css.card_title}>{data.title}</h3>
+            {fields.includes("person") && (
+                <div className={css.card_person}>
+                    <div className={css.card_person_img}>
+                        <img 
+                            src={data.created_by.profile_picture || "/img/icons/user-4.png"} 
+                            className="img-cover" 
+                            alt="user" 
+                        />
+                    </div>
+                    <p className={css.card_person_name}>{data.created_by.name || "Unknown"}</p>
+                </div>
+            )}
+            <div className={css.card_controls}>
+                <button className={css.card_subtaskBtn}>
+                    <ProjectProgress 
+                        done={0} 
+                        total={4} 
+                        className={css.card_progress} 
+                    />
+                    <span>Sub-Task</span>
+                </button>
+                <button className={css.card_chatBtn}>
+                    <CommentsIcon />
+                    <span>Chat</span>
+                </button>
+            </div>
+        </div>
+    );
+}
