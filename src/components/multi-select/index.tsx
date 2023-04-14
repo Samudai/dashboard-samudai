@@ -70,7 +70,7 @@ function MultiSelect<T extends BaseObject>({
             {title && <h3 className={css.minput_title}>{title}</h3>}
             <div className={css.minput_box}>
                 <ul className={css.minput_list}>
-                    {data.map((item) => {
+                    {data?.map((item) => {
                         return (
                             <li className={css.minput_item} key={item.value}>
                                 {formatOption 

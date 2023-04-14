@@ -5,9 +5,11 @@ import { uploadFile } from 'utils/fileupload/fileupload';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
 import { FileUploadType, StorageType } from 'utils/types/FileUpload';
+import { useFetchDiscussion } from './useFetchDiscussion';
 
-export const useCreateMessage = (dicussionId: string, refetchComments?: () => Promise<void>) => {
+export const useCreateMessage = (dicussionId: string) => {
     const [createMessage] = useCreateMessageMutation();
+    const { fetchComments } = useFetchDiscussion(dicussionId);
     const locaData = localStorage.getItem('signUp');
     const [load, setLoad] = React.useState(false);
     const [text, setText] = useState('');
@@ -38,7 +40,7 @@ export const useCreateMessage = (dicussionId: string, refetchComments?: () => Pr
                 type_of_message: payload.message.type,
                 timestamp: new Date().toUTCString(),
             });
-            await refetchComments?.();
+            await fetchComments();
 
             setText('');
         } catch (err: any) {
@@ -58,7 +60,7 @@ export const useCreateMessage = (dicussionId: string, refetchComments?: () => Pr
             setLoad(true);
             toast('Attention', 5000, 'Uploading file', '')();
             await uploadFile(file, FileUploadType.DISCUSSIONS, StorageType.IPFS, dicussionId!);
-            await refetchComments?.();
+            await fetchComments();
             setLoad(false);
         } catch (err: any) {
             toast('Failure', 5000, 'Something went wrong', err?.data?.message)();

@@ -173,8 +173,13 @@ $kTagsColors: $clr-orange, $clr-blue, $clr-lavender, $clr-yellow;
 }
 
 .post_controls {
-    padding-left: 10px;
+    padding-right: 30px;
     width: 11.3%;
+}
+.post_controlsContent {
+    width: 100%;
+    display: flex;
+    justify-content: center;
 }
 .post_controlsBtn {
     padding: 12px 22px;

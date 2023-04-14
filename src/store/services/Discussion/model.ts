@@ -76,3 +76,17 @@ export interface addParticipantReq {
     member_id: string;
   };
 }
+
+export interface archiveForumRequest {
+  discussion_id: string;
+  closed: boolean;
+  updated_by: string;
+}
+
+export interface bookmarkForumRequest {
+  discussion: {
+    discussion_id: string;
+    pinned: boolean;
+    updated_by: string;
+  }
+}

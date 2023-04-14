@@ -2,6 +2,8 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import store from 'store/store';
 import { 
   addParticipantReq, 
+  archiveForumRequest, 
+  bookmarkForumRequest, 
   creatDiscussionRequest, 
   createMessageReq, 
   discussionByProposalRes,
@@ -67,6 +69,14 @@ export const discussionApi = createApi({
       }),
       invalidatesTags: ['discussion', 'message'],
     }),
+    removeParticipant: builder.mutation<any, addParticipantReq>({
+      query: (body) => ({
+        url: `/api/discussion/participant/remove`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['discussion', 'message'],
+    }),
     checkIsParticipant: builder.query<any, { discussionId: string; memberId: string }>({
       query: ({ discussionId, memberId }) =>
         `/api/discussion/isparticipant/${discussionId}/${memberId}`,
@@ -80,16 +90,45 @@ export const discussionApi = createApi({
       }),
       invalidatesTags: ['discussion'],
     }),
+    updateDiscussion: builder.mutation<any, creatDiscussionRequest>({
+      query: (body) => ({
+        url: `/api/discussion/update`,
+        method: 'POST',
+        body,
+        // headers: { daoId: daoId },
+      }),
+      invalidatesTags: ['discussion'],
+    }),
+    archiveForum: builder.mutation<any, archiveForumRequest>({
+      query: (body) => ({
+        url: `/api/discussion/close`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['discussion'],
+    }),
+    bookmarkForum: builder.mutation<any, bookmarkForumRequest>({
+      query: (body) => ({
+        url: `/api/discussion/updatebookmark`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['discussion'],
+    }),
   }),
 });
 
 export const {
   useCreateDiscussionMutation,
+  useUpdateDiscussionMutation,
   useLazyGetDiscussionsQuery,
   useLazyGetMessagesQuery,
   useCreateMessageMutation,
   useAddParticipantMutation,
+  useRemoveParticipantMutation,
   useLazyCheckIsParticipantQuery,
   useLazyGetDiscussionsByMemberIdQuery,
   useLazyGetDiscussionsByProposalQuery,
+  useArchiveForumMutation,
+  useBookmarkForumMutation,
 } = discussionApi;

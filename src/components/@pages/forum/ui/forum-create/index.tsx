@@ -31,14 +31,14 @@ interface InputsEdit {
     title: string;
     description: string;
     participants: IMember[];
-    tags: { value: string; label: string }[];
+    tags: string[];
 }
 
 interface Inputs {
     title: string;
     description: Descendant[];
     participants: IMember[];
-    tags: { value: string; label: string }[];
+    tags: string[];
 }
 
 export const ForumCreate: React.FC<ForumCreateProps> = ({ edit, onClose, refetchDiscussions }) => {
@@ -66,14 +66,10 @@ export const ForumCreate: React.FC<ForumCreateProps> = ({ edit, onClose, refetch
 
     const onSubmit = (ev: React.FormEvent<HTMLFormElement>) => {
         ev.preventDefault();
-        if (!edit) {
-            handleCreate({
-                ...state,
-                description: serialize(state.description),
-            });
-        } else {
-            console.log('edit', state);
-        }
+        handleCreate({
+            ...state,
+            description: serialize(state.description),
+        }, Boolean(edit));
     };
 
     return (
@@ -107,7 +103,10 @@ export const ForumCreate: React.FC<ForumCreateProps> = ({ edit, onClose, refetch
                             placeholder="Enter your text"
                             className={css.create_input_editor}
                             value={state.description}
-                            onChange={(value) => setState({ description: value })}
+                            onChange={(value) => {
+                                setState({ description: value });
+                                console.log(serialize(value));
+                            }}
                         />
                     </div>
                     <div className={css.create_input}>
@@ -136,8 +135,10 @@ export const ForumCreate: React.FC<ForumCreateProps> = ({ edit, onClose, refetch
                         </div>
                     </div>
                     <MultiSelect
-                        data={state.tags}
-                        onChange={(tags) => setState({ tags })}
+                        data={state.tags.map(val => {
+                            return { value: val, label: val }
+                        })}
+                        onChange={(data) => setState({ tags: data.map(val => val.value) })}
                         className={css.create_input}
                         title="Tags"
                         offerHints={[

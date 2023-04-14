@@ -10,6 +10,7 @@ import popupReducer from './features/popup/slice';
 import projectSlice from './features/projects/projectSlice';
 import projectsReducer from './features/projects/slice';
 import userReducer from './features/user/slice';
+import discussionReducer from './features/discussion/slice';
 import { daoApi } from './services/Dao/dao';
 import { daoAnalyticsApi } from './services/DaoAnalytics/daoAnalytics';
 import { dashboardApi } from './services/Dashboard/dashboard';
@@ -45,6 +46,7 @@ const store = configureStore({
     onboardingReducer: onboardingReducer,
     payments: paymentsSlice,
     notifications: notificationReducer,
+    discussion: discussionReducer,
     [projectApi.reducerPath]: projectApi.reducer,
     [jobsApi.reducerPath]: jobsApi.reducer,
     [paymentsApi.reducerPath]: paymentsApi.reducer,

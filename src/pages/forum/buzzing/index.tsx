@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import clsx from 'clsx';
 import usePopup from 'hooks/usePopup';
@@ -17,6 +17,8 @@ import Button from 'ui/@buttons/Button/Button';
 import UserAddIcon from 'ui/SVG/UserAddIcon';
 import Head from 'ui/head';
 import css from './buzzing.module.scss';
+import { comments } from 'store/features/discussion/slice';
+import { useTypedSelector } from 'hooks/useStore';
 
 const Buzzing: React.FC = () => {
     const { daoid, discussionId } = useParams<{ daoid: string; discussionId: string }>();
@@ -24,14 +26,16 @@ const Buzzing: React.FC = () => {
         loading,
         discussion,
         buzzing,
-        handleOptIn,
-        messages,
-        leads,
-        handleAddLead,
         showControl,
-        fetchComments
+        fetchComments,
     } = useFetchDiscussion(discussionId);
     const inviteModal = usePopup();
+
+    const messages = useTypedSelector(comments);
+
+    useEffect(() => {
+        fetchComments();
+    }, [discussionId]);
 
     return (
         <div className={css.post}>
@@ -61,14 +65,13 @@ const Buzzing: React.FC = () => {
                                 <ForumPostCard
                                     data={discussion}
                                     optIn={showControl}
-                                    onOptIn={handleOptIn}
+                                    discussionId={discussionId!}
                                 />
                                 <div className={css.post_comments}>
                                     <ForumComments comments={messages} />
                                     <div className={css.post_comments_panel}>
                                         <ForumCommentsPanel 
                                             discussionId={discussion.discussion_id}
-                                            fetchComments={fetchComments}
                                         />
                                     </div>
                                 </div>
@@ -77,7 +80,7 @@ const Buzzing: React.FC = () => {
                             <div className={css.post_right}>
                                 <ForumPostInfo
                                     views={88}
-                                    comments={88}
+                                    comments={messages.length}
                                     author={discussion.created_by}
                                     lastUpdated={discussion.updated_at}
                                 />

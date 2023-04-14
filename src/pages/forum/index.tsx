@@ -5,10 +5,12 @@ import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Loader from 'components/Loader/Loader';
 import Button from 'ui/@buttons/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';
-import SettingsIcon from 'ui/SVG/SettingsIcon';
 import ChartIcons from 'ui/SVG/chart';
 import Head from 'ui/head';
 import css from './forum.module.scss';
+import { useMemo } from 'react';
+import { useTypedSelector } from 'hooks/useStore';
+import { bookmarkedDiscussions } from 'store/features/discussion/slice';
 
 const Forum = () => {
     const { items, loaded, fetchDiscussions } = useForum();
@@ -20,6 +22,15 @@ const Forum = () => {
     ]);
     const { daoid } = useParams();
     const createModal = usePopup();
+    const pinnedDiscussions = useTypedSelector(bookmarkedDiscussions);
+
+    const getBookmarkedDiscussions = useMemo(() => {
+        return items.filter((item) => pinnedDiscussions.includes(item.discussion_id)).map((item) => (
+            <li className={css.forum_attached_item} key={item.discussion_id}>
+                <ForumPost data={item} small />
+            </li>
+        ))
+    }, [items, pinnedDiscussions])
 
     return (
         <div className={css.forum}>
@@ -37,11 +48,6 @@ const Forum = () => {
                         <ChartIcons.Increase />
                         <span>{items?.length} Posts</span>
                     </p>
-
-                    {/* <button className={css.forum_head_filterBtn}>
-                        <SettingsIcon />
-                        <span>Filters</span>
-                    </button> */}
 
                     <div className={css.forum_head_filterBtn}>
                         <ForumFilter
@@ -67,11 +73,7 @@ const Forum = () => {
                 <div className={css.forum_content}>
                     <div className="container">
                         <ul className={css.forum_attached}>
-                            {items.slice(0, 4).map((item) => (
-                                <li className={css.forum_attached_item} key={item.discussion_id}>
-                                    <ForumPost data={item} small />
-                                </li>
-                            ))}
+                            {getBookmarkedDiscussions}
                         </ul>
 
                         <ul className={css.forum_list}>

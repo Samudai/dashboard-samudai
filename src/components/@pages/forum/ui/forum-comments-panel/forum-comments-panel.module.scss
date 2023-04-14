@@ -32,11 +32,19 @@
     align-items: center;
     justify-content: center;
 
+    margin-right: 14px;
+
     svg {
+        stroke: $clr-gray-dark;
         width: 100%;
+        stroke-width: 1px;
         [data-fill] {
             fill: $clr-gray-dark;
         }
+    }
+
+    img {
+        color: $clr-gray-dark;
     }
 }
 .panel_smileBtn {

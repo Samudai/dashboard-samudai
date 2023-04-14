@@ -8,8 +8,9 @@ import {
 import { selectAccess } from 'store/features/common/slice';
 import { useLazyGetDaoByDaoIdQuery } from 'store/services/Dao/dao';
 import { useLazyGetDiscussionsByMemberIdQuery } from 'store/services/Discussion/discussion';
-import { useTypedSelector } from 'hooks/useStore';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { getMemberId } from 'utils/utils';
+import { updateBookmarkCount } from 'store/features/discussion/slice';
 
 export const useForum = () => {
     const [discussions] = useLazyGetDiscussionsByMemberIdQuery();
@@ -25,11 +26,20 @@ export const useForum = () => {
     const [loaded, setLoaded] = useState(false);
     const [daoName, setDaoName] = useState('Dao');
 
+    const dispatch = useTypedDispatch();
+
     const fetchDiscussions = async () => {
         try {
             const response = await discussions(`${getMemberId()}?daoId=${daoid!}`).unwrap();
             setItems(response?.data);
             setItems1(response?.data);
+            let bookmarkCount = 0;
+            response.data.forEach((item) => {
+                if (item.pinned) {
+                    bookmarkCount += 1;
+                }
+            })
+            dispatch(updateBookmarkCount(bookmarkCount));
         } catch (error) {
             console.log(error);
         }
