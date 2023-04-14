@@ -1,0 +1,23 @@
+.board {
+    height: 400px;
+    padding-block: 28px 22px;
+    display: flex;
+    flex-direction: column;
+
+    :global(.container),
+    .board_wrapper {
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+    }
+}
+.css.board_wrapper {
+    &Scrollbar {
+        margin-right: -16px;
+    }
+}
+.board_container {
+    flex: 1 1 auto;
+    height: 0px;
+    overflow: auto;
+}

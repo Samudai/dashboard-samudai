@@ -1,38 +1,60 @@
 import { IMember } from 'utils/types/User';
-import { ITemporaryTaskItem } from '../types';
 
-export interface SortByStatus {
+export interface RequiredFields {
+    task_id?: string;
+    subtask_id?: string;
+    created_by?: IMember;
+    departments?: {
+        value: string | number;
+        label: string;
+    }[];
+    position: number;
+    status: string;
+}
+
+// export interface RequiredFieldsMember extends RequiredFields {
+//     created_by: IMember;
+// }
+
+// export interface RequiredFieldsDepartment extends RequiredFields {
+//     departments: {
+//         value: string;
+//         label: string
+//     }[];
+// }
+
+export interface SortByStatus<T extends RequiredFields> {
     column: string;
-    items: ITemporaryTaskItem[];
+    items: T[];
 }
 
-export interface GroupByContributor {
-    contributor: IMember;
+export interface GroupByContributor<T extends RequiredFields>  {
+    contributor?: IMember;
     type: 'contributor';
-    data: ITemporaryTaskItem[];
+    data: T[];
 }
 
-export interface GroupByDepartment {
+export interface GroupByDepartment<T extends RequiredFields>  {
     department: string;
     type: 'department';
-    data: ITemporaryTaskItem[];
+    data: T[];
 }
 
-export interface GroupByStatus {
+export interface GroupByStatus<T extends RequiredFields>  {
     type: 'status';
-    data: ITemporaryTaskItem[];
+    data: T[];
 }
 
-export const countAllTasks = (data: SortByStatus[]) => {
+export function countAllTasks<T extends RequiredFields>(data: SortByStatus<T>[]) {
     return data.reduce((acc, item) => acc + item.items.length, 0);
 }
 
-export const sortTasksByOrder = (arr: ITemporaryTaskItem[]) => {
+export function sortTasksByOrder<T extends RequiredFields>(arr: T[]) {
     return arr.sort((item1, item2) => item1.position - item2.position);
-};
+}
 
-export const sortTasksByStatus = (columns: SortByStatus[], arr: ITemporaryTaskItem[]) => {
-    const groups: SortByStatus[] = columns.map((col) => ({
+export function sortTasksByStatus<T extends RequiredFields>(columns: SortByStatus<T>[], arr: T[]) {
+    const groups: SortByStatus<T>[] = columns.map((col) => ({
         column: col.column,
         items: [],
     }));
@@ -50,10 +72,10 @@ export const sortTasksByStatus = (columns: SortByStatus[], arr: ITemporaryTaskIt
     }
 
     return groups.map((item) => ({ ...item, items: sortTasksByOrder(item.items) }));
-};
+}
 
-export const getDynamicColumns = (arr: ITemporaryTaskItem[]) => {
-    const columns: Omit<SortByStatus, 'type'>[] = [];
+export function getDynamicColumns<T extends RequiredFields>(arr: T[]) {
+    const columns: Omit<SortByStatus<T>, 'type'>[] = [];
 
     for (let item of arr) {
         let group = columns.find((g) => g.column === item.status);
@@ -63,18 +85,18 @@ export const getDynamicColumns = (arr: ITemporaryTaskItem[]) => {
     }
 
     return columns;
-};
+}
 
-export const groupByStatus = (columns: SortByStatus[], arr: ITemporaryTaskItem[]) => {
+export function groupByStatus<T extends RequiredFields>(columns: SortByStatus<T>[], arr: T[]) {
     const data = sortTasksByStatus(columns, arr);
     return [{ data, type: 'status' as const }];
-};
+}
 
-export const groupByContributor = (columns: SortByStatus[], arr: ITemporaryTaskItem[]) => {
-    const groups: GroupByContributor[] = [];
+export function groupByContributor<T extends RequiredFields>(columns: SortByStatus<T>[], arr: T[]) {
+    const groups: GroupByContributor<T>[] = [];
 
     for (let item of arr) {
-        let group = groups.find((g) => g.contributor.member_id === item.created_by.member_id);
+        let group = groups.find((g) => g.contributor?.member_id === item.created_by?.member_id);
         if (group) {
             group.data.push(item);
         } else {
@@ -87,13 +109,13 @@ export const groupByContributor = (columns: SortByStatus[], arr: ITemporaryTaskI
     }
 
     return groups.map((item) => ({ ...item, data: sortTasksByStatus(columns, item.data) }));
-};
+}
 
-export const groupByDepartment = (columns: SortByStatus[], arr: ITemporaryTaskItem[]) => {
-    const groups: GroupByDepartment[] = [];
+export function groupByDepartment<T extends RequiredFields>(columns: SortByStatus<T>[], arr: T[]) {
+    const groups: GroupByDepartment<T>[] = [];
 
     for (let item of arr) {
-        for (let department of item.departments) {
+        for (let department of (item.departments || [])) {
             let group = groups.find((g) => g.department === department.label);
             if (group) {
                 group.data.push(item);
@@ -106,6 +128,6 @@ export const groupByDepartment = (columns: SortByStatus[], arr: ITemporaryTaskIt
             }
         }
     }
-    
+
     return groups.map((item) => ({ ...item, data: sortTasksByStatus(columns, item.data) }));
-};
+}

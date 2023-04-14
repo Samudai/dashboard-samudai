@@ -1,9 +1,10 @@
-import { SortByStatus } from 'components/@pages/projects/lib';
+import { RequiredFields, SortByStatus } from 'components/@pages/projects/lib';
 import React from 'react';
+import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import css from './head.module.scss';
 
 interface HeadProps {
-    data: SortByStatus[];
+    data: SortByStatus<RequiredFields>[];
 }
 
 export const Head: React.FC<HeadProps> = ({ data }) => {
@@ -16,6 +17,11 @@ export const Head: React.FC<HeadProps> = ({ data }) => {
                             <span className={css.header_title_text}>{column.column}</span>
                             <span className={css.header_title_count}>{column.items.length}</span>
                         </h3>
+                        <SettingsDropdown className={css.header_settings}>
+                            <SettingsDropdown.Item>Option 1</SettingsDropdown.Item>
+                            <SettingsDropdown.Item>Option 2</SettingsDropdown.Item>
+                            <SettingsDropdown.Item>Option 3</SettingsDropdown.Item>
+                        </SettingsDropdown>
                     </li>
                 ))}
             </ul>

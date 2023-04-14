@@ -1,63 +1,71 @@
 import React from 'react';
 import { DragDropContext, Draggable, Droppable, OnDragEndResponder } from 'react-beautiful-dnd';
 import clsx from 'clsx';
-import { SortByStatus } from 'components/@pages/projects/lib';
-import { BoardGroupByEnum } from 'components/@pages/projects/types';
-import { Task } from '../task';
+import { RequiredFields, SortByStatus } from 'components/@pages/projects/lib';
 import css from './board.module.scss';
 
-interface BoardProps {
+interface BoardProps<T extends RequiredFields> {
     className?: string;
-    data: SortByStatus[];
-    groupBy: BoardGroupByEnum;
+    data: SortByStatus<T>[];
     onChange: OnDragEndResponder;
+    renderElement: (data: T, index: number) => JSX.Element;
+    renderCreator?: (columnId: string) => JSX.Element;
 }
 
-export const Board: React.FC<BoardProps> = ({ className, data, onChange, groupBy }) => {
+export function Board<T extends RequiredFields>({
+    className,
+    data,
+    onChange,
+    renderElement,
+    renderCreator,
+}: BoardProps<T>) {
     return (
-        <div className={clsx(css.board, className)}>
-            <DragDropContext onDragEnd={onChange}>
-                {data.map((group) => (
-                    <Droppable key={group.column} droppableId={group.column}>
-                        {(provided, snapshot) => (
-                            <div
-                                className={css.board_column}
-                                ref={provided.innerRef}
-                                {...provided.droppableProps}
-                            >
-                                {group.items.map((item, index) => (
-                                    <Draggable
-                                        key={item.task_id}
-                                        draggableId={item.task_id}
-                                        index={index}
-                                    >
-                                        {(provided, snapshot) => (
-                                            <div
-                                                className={css.board_item}
-                                                ref={provided.innerRef}
-                                                {...provided.draggableProps}
-                                                {...provided.dragHandleProps}
-                                            >
-                                                <Task
-                                                    data={item}
-                                                    fields={
-                                                        groupBy === BoardGroupByEnum.DEPARTMENT
-                                                            ? ['person']
-                                                            : groupBy ===
-                                                              BoardGroupByEnum.CONTRIBUTOR
-                                                            ? ['department']
-                                                            : ['department', 'person']
-                                                    }
-                                                />
-                                            </div>
-                                        )}
-                                    </Draggable>
-                                ))}
-                            </div>
-                        )}
-                    </Droppable>
-                ))}
-            </DragDropContext>
-        </div>
+        <>
+            <div className={clsx(css.board, className)}>
+                <DragDropContext onDragEnd={onChange}>
+                    {data.map((group) => (
+                        <Droppable key={group.column} droppableId={group.column}>
+                            {(provided, snapshot) => (
+                                <div
+                                    className={clsx(
+                                        css.board_column,
+                                        snapshot.isDraggingOver && css.board_columnDragging
+                                    )}
+                                    ref={provided.innerRef}
+                                    {...provided.droppableProps}
+                                >
+                                    {group.items.map((item, index) => (
+                                        <Draggable
+                                            key={item.task_id || item.subtask_id}
+                                            draggableId={
+                                                item.task_id || item.subtask_id || index.toString()
+                                            }
+                                            index={index}
+                                        >
+                                            {(provided, snapshot) => (
+                                                <div
+                                                    className={css.board_item}
+                                                    ref={provided.innerRef}
+                                                    {...provided.draggableProps}
+                                                    {...provided.dragHandleProps}
+                                                >
+                                                    {renderElement(item, index)}
+                                                </div>
+                                            )}
+                                        </Draggable>
+                                    ))}
+                                    {provided.placeholder}
+                                    {renderCreator && (
+                                        <div className={css.board_creator}>
+                                            {renderCreator(group.column)}
+                                        </div>
+                                    )}
+                                </div>
+                            )}
+                        </Droppable>
+                    ))}
+                </DragDropContext>
+            </div>
+        </>
     );
-};
+}
