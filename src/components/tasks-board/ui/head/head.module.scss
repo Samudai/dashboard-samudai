@@ -10,6 +10,7 @@
 .header_item {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     padding-bottom: 18px;
     min-width: 229px;
     width: 229px;
@@ -36,5 +37,10 @@
         border-radius: 4px;
         font: 700 12px/1 $lato;
         color: $clr-lavender;
+    }
+}
+.header_settings {
+    [data-role="button"] {
+        transform: rotate(-90deg);
     }
 }

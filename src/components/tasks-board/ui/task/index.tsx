@@ -1,5 +1,6 @@
 import { ITemporaryTaskItem } from 'components/@pages/projects/types';
 import MultiSelect from 'components/multi-select';
+import { useSubtaskState } from 'components/tasks-board/providers/withSubtasks';
 import React from 'react';
 import ProjectProgress from 'ui/project-progress';
 import CommentsIcon from 'ui/SVG/CommentsIcon';
@@ -11,6 +12,8 @@ interface TaskProps {
 }
 
 export const Task: React.FC<TaskProps> = ({ data, fields }) => {
+    const { open } = useSubtaskState();
+
     return (
         <div className={css.card}>
             {fields.includes("department") && (
@@ -36,7 +39,7 @@ export const Task: React.FC<TaskProps> = ({ data, fields }) => {
                 </div>
             )}
             <div className={css.card_controls}>
-                <button className={css.card_subtaskBtn}>
+                <button className={css.card_subtaskBtn} onClick={open}>
                     <ProjectProgress 
                         done={0} 
                         total={4} 
