@@ -70,7 +70,7 @@ const router: IRoute[] = [
         access: [],
     },
     {
-        path: "/:daoid/projects/:id/board",
+        path: "/:daoid/projects/:projectId/board",
         component: React.lazy(() => import('pages/new-projects/[id]')),
         sidebar: true,
         access: []

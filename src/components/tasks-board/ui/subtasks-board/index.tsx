@@ -23,12 +23,13 @@ export const SubtasksBoard: React.FC<SubtasksBoardProps> = (props) => {
     const [columns] = useState(getDynamicColumns(items));
     const { ref, isScrollbar } = useScrollbar<HTMLDivElement>();
 
-    const renderItems = useMemo(() =>  groupByStatus(columns, items), [columns]);
-
     const handleChange = (groupIndex: number, { source, destination }: DropResult) => {
         let dbItems = items;
         if (!destination) return null;
-        if (source.droppableId === destination.droppableId && source.index === destination.index) {
+        if (
+            source.droppableId === destination.droppableId && 
+            source.index === destination.index
+        ) {
             return null;
         }
         let sourceItem: ITemporarySubtaskItem | undefined;
@@ -64,6 +65,8 @@ export const SubtasksBoard: React.FC<SubtasksBoardProps> = (props) => {
             position = nextItem.position / 2;
         }
 
+        console.log(prevItem, nextItem, position, destination, sourceItem)
+
         setItems(
             dbItems.map((item) =>
                 item.subtask_id === sourceItem?.subtask_id
@@ -76,6 +79,8 @@ export const SubtasksBoard: React.FC<SubtasksBoardProps> = (props) => {
             )
         );
     };
+
+    const renderItems = useMemo(() =>  groupByStatus(columns, items), [columns, items]);
     
     return (
         <Popup className={css.board}>

@@ -47,9 +47,12 @@ export const projectApi = createApi({
     baseUrl: process.env.REACT_APP_GATEWAY,
     prepareHeaders: (headers, { getState }) => {
       if (true) {
+        const projectId = 
+          localStorage.getItem('_projectId') || 
+          store.getState().commonReducer.projectid;
         headers.set('authorization', `Bearer ${localStorage.getItem('jwt')}`);
         headers.set('daoId', store.getState().commonReducer.activeDao);
-        headers.set('projectid', store.getState().commonReducer.projectid);
+        headers.set('projectid', projectId);
         // headers.set('taskid', store.getState().commonReducer.taskid);
       }
       return headers;

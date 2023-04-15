@@ -12,9 +12,11 @@ import { BoardGroupByEnum } from 'components/@pages/projects/types';
 import clsx from 'clsx';
 import { getMockTasks } from 'components/@pages/projects/lib';
 import { TasksBoard } from 'components/tasks-board';
+import { useTasks } from 'components/tasks-board/lib/hooks';
 
 const ProjectsBoard: React.FC = () => {
     const [groupBy, setGroupBy] = useState(BoardGroupByEnum.STATUS); 
+    const {} = useTasks();
     const [tasks, setTasks] = useState(getMockTasks());
     const { daoid } = useParams();
 
