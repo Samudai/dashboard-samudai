@@ -51,7 +51,7 @@ export const useFetchDiscussion = (postId?: string) => {
     const fetchDiscussion = async () => {
         setLoading(true);
         try {
-            const response = await discussions(`${getMemberId()}?daoId=${daoid!}`).unwrap();
+            const response = await discussions(`${getMemberId()}/${daoid!}`).unwrap();
             if (response.data) {
                 let list: DiscussionResponse[] = [];
                 let currentDiscussion: DiscussionResponse | null = null;

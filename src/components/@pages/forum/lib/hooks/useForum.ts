@@ -30,7 +30,7 @@ export const useForum = () => {
 
     const fetchDiscussions = async () => {
         try {
-            const response = await discussions(`${getMemberId()}?daoId=${daoid!}`).unwrap();
+            const response = await discussions(`${getMemberId()}/${daoid!}`).unwrap();
             setItems(response?.data);
             setItems1(response?.data);
             let bookmarkCount = 0;

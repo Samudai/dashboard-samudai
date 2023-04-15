@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useFetchDiscussion, useOptIn } from '../../lib/hooks';
 import { DiscussionResponse } from '@samudai_xyz/gateway-consumer-types';
@@ -88,7 +88,7 @@ export const ForumPost: React.FC<ForumPostProps> = ({ className, data, small = f
             <div className={css.post_info}>
                 <div className={css.post_info_item}>
                     <CommentsIcon />
-                    <span>{data.messages.length}</span>
+                    <span>{data.message_count}</span>
                 </div>
                 <div className={css.post_info_item}>
                     <EyeIcon />
