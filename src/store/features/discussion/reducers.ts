@@ -12,6 +12,9 @@ const reducers = {
   updateComments: (state: DiscussionSliceState, { payload }: PayloadAction<Message[]>) => {
     state.comments = payload;
   },
+  updateTags: (state: DiscussionSliceState, { payload }: PayloadAction<string[]>) => {
+    state.tags = payload;
+  },
 };
 
 export default reducers;

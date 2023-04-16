@@ -7,10 +7,12 @@ import {
 
 export interface creatDiscussionRequest {
   discussion: {
+    discussion_id?: string;
     dao_id: string;
     topic: string;
     description: string;
-    created_by: string;
+    created_by?: string;
+    updated_by?: string;
     category: string;
     category_id?: string;
     closed: boolean;
@@ -24,6 +26,12 @@ export interface getDiscussionResponse {
   data: DiscussionResponse[];
   error?: string;
 }
+
+export interface getTagsResponse {
+  message: string;
+  data: string[];
+  error?: string;
+} 
 
 export interface DiscussionData {
   discussion_id: string;

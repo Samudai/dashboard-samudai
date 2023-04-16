@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import clsx from 'clsx';
 import usePopup from 'hooks/usePopup';
@@ -8,6 +8,7 @@ import {
     ForumPost,
     ForumPostCard,
     ForumPostInfo,
+    useDiscussionCreate,
     useFetchDiscussion,
 } from 'components/@pages/forum';
 import { ForumComments } from 'components/@pages/forum';
@@ -19,6 +20,14 @@ import Head from 'ui/head';
 import css from './buzzing.module.scss';
 import { comments } from 'store/features/discussion/slice';
 import { useTypedSelector } from 'hooks/useStore';
+import { deserialize } from 'components/editor';
+
+interface IMember {
+    member_id?: string;
+    profile_picture?: string | null;
+    username: string;
+    name?: string;
+}
 
 const Buzzing: React.FC = () => {
     const { daoid, discussionId } = useParams<{ daoid: string; discussionId: string }>();
@@ -28,10 +37,35 @@ const Buzzing: React.FC = () => {
         buzzing,
         showControl,
         fetchComments,
+        fetchDiscussion,
     } = useFetchDiscussion(discussionId);
+    const [participants, setParticipants] = useState<IMember[]>([]);
     const inviteModal = usePopup();
+    const handleCreate = useDiscussionCreate(() => {
+        fetchDiscussion?.();
+        inviteModal.close();
+    }, discussionId);
 
     const messages = useTypedSelector(comments);
+
+    const handleAddParticipant = () => {
+        if (discussion) {
+            handleCreate({
+                title: discussion.topic,
+                description: discussion.description!,
+                description_raw: discussion.description_raw || '',
+                participants: participants,
+                tags: discussion.tags!,
+                category: discussion.category,
+                closed: discussion.closed,
+                discussion_id: discussion.discussion_id,
+            }, true).then(inviteModal.close);
+        }
+    }
+
+    useEffect(() => {
+        if (discussion?.participants) setParticipants(discussion?.participants);
+    }, [discussion]);
 
     useEffect(() => {
         fetchComments();
@@ -102,9 +136,10 @@ const Buzzing: React.FC = () => {
                 onClose={inviteModal.close}
                 children={
                     <ForumInvite 
-                        members={ discussion?.participants || []}
-                        onClose={inviteModal.close} 
-                        onMemberChange={() => {}}
+                        members={ participants }
+                        onClose={ inviteModal.close } 
+                        onMemberChange={(participants) => setParticipants(participants)}
+                        onSubmit={ handleAddParticipant }
                     />
                 }
             />

@@ -12,9 +12,11 @@ export const discussionSlice = createSlice({
 export const bookmarkCount = (state: RootState) => state.discussion.bookmarkCount;
 export const bookmarkedDiscussions = (state: RootState) => state.discussion.bookmarkedDiscussions;
 export const comments = (state: RootState) => state.discussion.comments;
+export const tags = (state: RootState) => state.discussion.tags;
 export const {
   updateBookmarkCount,
   updateBookmarkedDiscussions,
   updateComments,
+  updateTags,
 } = discussionSlice.actions;
 export default discussionSlice.reducer;

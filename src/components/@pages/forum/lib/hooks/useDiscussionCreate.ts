@@ -20,11 +20,15 @@ interface IMember {
 interface Inputs {
     title: string;
     description: string;
+    description_raw: string;
     participants: IMember[];
     tags: string[];
+    category?: string;
+    closed?: boolean;
+    discussion_id?: string;
 }
 
-export const useDiscussionCreate = (callback?: () => void) => {
+export const useDiscussionCreate = (callback?: () => void, postId?: string) => {
     const [createDiscussion] = useCreateDiscussionMutation();
     const [updateDiscussion] = useUpdateDiscussionMutation();
     const activeDao = useTypedSelector(selectActiveDao);
@@ -37,10 +41,20 @@ export const useDiscussionCreate = (callback?: () => void) => {
     }
 
     const handleCreate = async (formData: Inputs, edit: boolean) => {
-        const data = {
+        const data = edit ? {
+            dao_id: activeDao,
+            discussion_id: postId!,
+            topic: formData.title.trim(),
+            description: formData.description.trim(),
+            description_raw: formData.description_raw,
+            updated_by: member_id,
+            category: formData.category!,
+            closed: formData.closed!,
+        } : {
             dao_id: activeDao,
             topic: formData.title.trim(),
             description: formData.description.trim(),
+            description_raw: formData.description_raw,
             created_by: member_id,
             category: DiscussionType.Community,
             closed: false,
@@ -69,13 +83,14 @@ export const useDiscussionCreate = (callback?: () => void) => {
             })
                 .unwrap()
                 .then((res) => {
-                    mixpanel.track('create_discussion', {
+                    mixpanel.track(edit ? 'update_discussion' : 'create_discussion', {
                         discussion_id: res.data.discussion_id,
                         dao_id: activeDao,
                         topic: data.topic,
-                        created_by: member_id,
-                        category: DiscussionType.Project,
-                        closedStatus: false,
+                        created_by: !edit ? data.created_by : undefined,
+                        updated_by: edit ? data.updated_by : undefined,
+                        category: data.category,
+                        closedStatus: data.closed,
                         origin: 'discussion',
                         timestamp: new Date().toUTCString(),
                     });
@@ -88,7 +103,9 @@ export const useDiscussionCreate = (callback?: () => void) => {
                         job_id: '',
                         payment_id: '',
                         bounty_id: '',
-                        action_type: ActivityEnums.ActionType.DISCUSSION_ADDED,
+                        action_type: !edit ? 
+                            ActivityEnums.ActionType.DISCUSSION_ADDED : 
+                            ActivityEnums.ActionType.DISCUSSION_UPDATED,
                         visibility: ActivityEnums.Visibility.PUBLIC,
                         member: {
                             username: store.getState().commonReducer?.member?.data.username || '',

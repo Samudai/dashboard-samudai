@@ -9,7 +9,8 @@ import {
   discussionByProposalRes,
   getDiscussionByMemberIdResponse, 
   getDiscussionResponse, 
-  getMessageResponse, 
+  getMessageResponse,
+  getTagsResponse, 
 } from './model';
 
 require('dotenv').config();
@@ -27,7 +28,7 @@ export const discussionApi = createApi({
       return headers;
     },
   }),
-  tagTypes: ['discussion', 'message'],
+  tagTypes: ['discussion', 'message', 'tags'],
   endpoints: (builder) => ({
     getMessages: builder.query<getMessageResponse, string>({
       query: (id) => `/api/discussion/message/${id}`,
@@ -115,6 +116,14 @@ export const discussionApi = createApi({
       }),
       invalidatesTags: ['discussion'],
     }),
+    getTags: builder.query<getTagsResponse, string>({
+      query: (id) => ({
+        url: `/api/discussion/gettags/${id}`,
+        method: 'GET',
+        // headers: { daoId: daoId },
+      }),
+      providesTags: ['tags'],
+    }),
   }),
 });
 
@@ -131,4 +140,5 @@ export const {
   useLazyGetDiscussionsByProposalQuery,
   useArchiveForumMutation,
   useBookmarkForumMutation,
+  useLazyGetTagsQuery,
 } = discussionApi;

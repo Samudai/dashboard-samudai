@@ -1,7 +1,7 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { useDiscussionCreate } from '../../lib/hooks';
 import { ForumInvite } from '../forum-invite';
-import { Descendant } from 'slate';
+import { Descendant, Node } from 'slate';
 import { useObjectState } from 'hooks/use-object-state';
 import usePopup from 'hooks/usePopup';
 import Popup from 'components/@popups/components/Popup/Popup';
@@ -13,11 +13,13 @@ import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import css from './forum-create.module.scss';
+import { useTypedSelector } from 'hooks/useStore';
+import { tags } from 'store/features/discussion/slice';
 
 interface IMember {
     member_id?: string;
     profile_picture?: string | null;
-    username?: string;
+    username: string;
     name?: string;
 }
 
@@ -32,6 +34,9 @@ interface InputsEdit {
     description: string;
     participants: IMember[];
     tags: string[];
+    category?: string;
+    closed?: boolean;
+    discussion_id?: string;
 }
 
 interface Inputs {
@@ -39,22 +44,30 @@ interface Inputs {
     description: Descendant[];
     participants: IMember[];
     tags: string[];
+    category?: string;
+    closed?: boolean;
+    discussion_id?: string;
 }
 
 export const ForumCreate: React.FC<ForumCreateProps> = ({ edit, onClose, refetchDiscussions }) => {
+    // const [tagList]
     const inviteModal = usePopup();
+    const tagList = useTypedSelector(tags);
     const handleCreate = useDiscussionCreate(() => {
         refetchDiscussions?.();
         onClose();
-    });
+    }, edit?.discussion_id);
 
     const [state, setState] = useObjectState<Inputs>(
         edit
             ? {
-                  title: edit.title,
-                  description: deserialize(edit.description),
-                  participants: edit.participants,
-                  tags: edit.tags,
+                title: edit.title,
+                description: deserialize(edit.description),
+                participants: edit.participants,
+                tags: edit.tags,
+                category: edit.category,
+                closed: edit.closed,
+                discussion_id: edit.discussion_id,
               }
             : {
                   title: '',
@@ -64,11 +77,16 @@ export const ForumCreate: React.FC<ForumCreateProps> = ({ edit, onClose, refetch
               }
     );
 
+    const getRawText = (data: Descendant[]) => {
+        return data.map((item) => Node.string(item)).join(' ').trim();
+    }
+
     const onSubmit = (ev: React.FormEvent<HTMLFormElement>) => {
         ev.preventDefault();
         handleCreate({
             ...state,
             description: serialize(state.description),
+            description_raw: getRawText(state.description),
         }, Boolean(edit));
     };
 
@@ -105,7 +123,6 @@ export const ForumCreate: React.FC<ForumCreateProps> = ({ edit, onClose, refetch
                             value={state.description}
                             onChange={(value) => {
                                 setState({ description: value });
-                                console.log(serialize(value));
                             }}
                         />
                     </div>
@@ -141,14 +158,7 @@ export const ForumCreate: React.FC<ForumCreateProps> = ({ edit, onClose, refetch
                         onChange={(data) => setState({ tags: data.map(val => val.value) })}
                         className={css.create_input}
                         title="Tags"
-                        offerHints={[
-                            'Design systems',
-                            'UI Design',
-                            'User Research',
-                            'User Flow',
-                            'Development',
-                            'Managment',
-                        ]}
+                        offerHints={tagList}
                     />
                     <Button className={css.create_submitBtn} color="green" type="submit">
                         <span>{edit ? 'Save' : 'Post'}</span>

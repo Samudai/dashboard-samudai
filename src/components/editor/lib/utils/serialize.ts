@@ -143,7 +143,7 @@ export const deserialize = (text?: string) => {
     const newDescedant = [
         {
             type: 'paragraph',
-            children: [{ text }],
+            children: [{ text: '' }],
         },
     ] as Descendant[];
 
