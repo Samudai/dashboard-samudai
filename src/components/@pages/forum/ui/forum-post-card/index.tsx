@@ -19,14 +19,15 @@ interface ForumPostCardProps {
     data: DiscussionResponse;
     optIn: boolean;
     discussionId: string;
+    access: boolean;
 }
 
-export const ForumPostCard: React.FC<ForumPostCardProps> = ({ data, optIn, discussionId }) => {
+export const ForumPostCard: React.FC<ForumPostCardProps> = ({ data, optIn, discussionId, access }) => {
 
     const [isHovering, setHover] = useState(false);
 
     const createModal = usePopup();
-    const { items, loaded, fetchDiscussions } = useForum();
+    const { fetchDiscussions } = useForum();
     const {
         handleOptIn,
         handleOptOut,
@@ -63,16 +64,18 @@ export const ForumPostCard: React.FC<ForumPostCardProps> = ({ data, optIn, discu
                     {data.category}
                 </div>
 
-                <SettingsDropdown className={css.card_settings}>
-                    <SettingsDropdown.Item className={css.card_settingsItem} onClick={() => createModal.open()}>
-                        <PenIcon />
-                        <span>Edit</span>
-                    </SettingsDropdown.Item>
-                    <SettingsDropdown.Item className={css.card_settingsItem} onClick={() => closeForum()}>
-                        <CloseIcon />
-                        <span>Close Forum</span>
-                    </SettingsDropdown.Item>
-                </SettingsDropdown>
+                {access && (
+                    <SettingsDropdown className={css.card_settings}>
+                        <SettingsDropdown.Item className={css.card_settingsItem} onClick={() => createModal.open()}>
+                            <PenIcon />
+                            <span>Edit</span>
+                        </SettingsDropdown.Item>
+                        <SettingsDropdown.Item className={css.card_settingsItem} onClick={() => closeForum()}>
+                            <CloseIcon />
+                            <span>Close Forum</span>
+                        </SettingsDropdown.Item>
+                    </SettingsDropdown>
+                )}
             </header>
 
             <Editor 

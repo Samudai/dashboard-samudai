@@ -92,7 +92,7 @@ export const ForumPost: React.FC<ForumPostProps> = ({ className, data, small = f
                 </div>
                 <div className={css.post_info_item}>
                     <EyeIcon />
-                    <span>N/A</span>
+                    <span>{data.views}</span>
                 </div>
             </div>
 

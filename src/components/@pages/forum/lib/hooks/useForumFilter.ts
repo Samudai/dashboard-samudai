@@ -63,7 +63,7 @@ export const useFilter = (discussionTags: string[]) => {
                     discussionList.push(discussion);
                 } else {
                     if(
-                        tags.findIndex(c => discussion.tags!.includes(c)) === -1
+                        tags.findIndex(c => discussion.tags && discussion.tags.includes(c)) === -1
                     ) {
                         continue;
                     }
@@ -80,11 +80,16 @@ export const useFilter = (discussionTags: string[]) => {
         setFilter({ ...filter, tags: ['All', ...filter.tags] });
     };
 
+    const updateTags = (tags: string[]) => {
+        setFilter({...filter, tags: ['All', ...tags]});
+    }
+
     return {
         toggleCategory,
         toggleTags,
         filterDiscussions,
         filter,
         updateFilter,
+        updateTags,
     };
 };

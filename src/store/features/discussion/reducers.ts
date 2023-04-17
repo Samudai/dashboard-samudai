@@ -1,6 +1,6 @@
 import { PayloadAction } from '@reduxjs/toolkit';
 import { DiscussionSliceState } from './state';
-import { Message } from "@samudai_xyz/gateway-consumer-types";
+import { DiscussionResponse, Message } from "@samudai_xyz/gateway-consumer-types";
 
 const reducers = {
   updateBookmarkCount: (state: DiscussionSliceState, { payload }: PayloadAction<number>) => {
@@ -14,6 +14,12 @@ const reducers = {
   },
   updateTags: (state: DiscussionSliceState, { payload }: PayloadAction<string[]>) => {
     state.tags = payload;
+  },
+  updateDiscussions: (state: DiscussionSliceState, { payload }: PayloadAction<DiscussionResponse[]>) => {
+    state.discussions = payload;
+  },
+  changeOptIn: (state: DiscussionSliceState, { payload }: PayloadAction<boolean>) => {
+    state.optIn = payload;
   },
 };
 

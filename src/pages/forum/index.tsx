@@ -8,17 +8,21 @@ import PlusIcon from 'ui/SVG/PlusIcon';
 import ChartIcons from 'ui/SVG/chart';
 import Head from 'ui/head';
 import css from './forum.module.scss';
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useTypedSelector } from 'hooks/useStore';
 import { bookmarkedDiscussions, tags } from 'store/features/discussion/slice';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import { selectAccessList } from 'store/features/common/slice';
 
 const Forum = () => {
     const { items, loaded, fetchDiscussions } = useForum();
     const tagList = useTypedSelector(tags);
-    const { filter, filterDiscussions, toggleCategory, toggleTags, updateFilter } = useFilter(['Community']);
+    const { filter, filterDiscussions, toggleCategory, toggleTags, updateTags } = useFilter(tagList);
     const { daoid } = useParams();
     const createModal = usePopup();
     const pinnedDiscussions = useTypedSelector(bookmarkedDiscussions);
+    const access =
+        useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
 
     const getBookmarkedDiscussions = useMemo(() => {
         return items.filter((item) => pinnedDiscussions.includes(item.discussion_id)).map((item) => (
@@ -27,6 +31,12 @@ const Forum = () => {
             </li>
         ))
     }, [items, pinnedDiscussions])
+
+    useEffect(() => {
+        if (tagList.length) {
+            updateTags(tagList);
+        }
+    },[tagList])
 
     return (
         <div className={css.forum}>
@@ -50,18 +60,20 @@ const Forum = () => {
                             toggleCategories={toggleCategory}
                             toggleTags={toggleTags}
                             filter={filter}
-                            tags={['All', 'Community']}
+                            tags={['All', ...tagList]}
                         />
                     </div>
 
-                    <Button
-                        className={css.forum_head_createBtn}
-                        color="orange"
-                        onClick={createModal.open}
-                    >
-                        <PlusIcon />
-                        <span>Create New</span>
-                    </Button>
+                    {access && (
+                        <Button
+                            className={css.forum_head_createBtn}
+                            color="orange"
+                            onClick={createModal.open}
+                        >
+                            <PlusIcon />
+                            <span>Create New</span>
+                        </Button>
+                    )}
                 </div>
             </Head>
             {loaded && <Loader />}

@@ -50,6 +50,7 @@ export const useDiscussionCreate = (callback?: () => void, postId?: string) => {
             updated_by: member_id,
             category: formData.category!,
             closed: formData.closed!,
+            tags: formData.tags,
         } : {
             dao_id: activeDao,
             topic: formData.title.trim(),
@@ -79,10 +80,11 @@ export const useDiscussionCreate = (callback?: () => void, postId?: string) => {
         try {
             getResponse(edit, {
                 discussion: data,
-                participants: formData.participants.map((m) => m.member_id!),
+                participants: formData.participants?.map((m) => m.member_id!),
             })
                 .unwrap()
                 .then((res) => {
+                    toast('Success', 5000, `Forum ${edit ? 'updated' : 'created'} successfully`, '')();
                     mixpanel.track(edit ? 'update_discussion' : 'create_discussion', {
                         discussion_id: res.data.discussion_id,
                         dao_id: activeDao,

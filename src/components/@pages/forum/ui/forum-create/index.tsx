@@ -126,7 +126,7 @@ export const ForumCreate: React.FC<ForumCreateProps> = ({ edit, onClose, refetch
                             }}
                         />
                     </div>
-                    <div className={css.create_input}>
+                    {!edit && <div className={css.create_input}>
                         <div className={css.create_participants}>
                             <div className={css.create_participants_row}>
                                 <p className={css.create_participants_title}>Participants</p>
@@ -150,7 +150,7 @@ export const ForumCreate: React.FC<ForumCreateProps> = ({ edit, onClose, refetch
                                 </div>
                             )}
                         </div>
-                    </div>
+                    </div>}
                     <MultiSelect
                         data={state.tags.map(val => {
                             return { value: val, label: val }

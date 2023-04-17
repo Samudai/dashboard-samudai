@@ -1,10 +1,12 @@
-import { Message } from "@samudai_xyz/gateway-consumer-types";
+import { DiscussionResponse, Message } from "@samudai_xyz/gateway-consumer-types";
 
 export interface DiscussionSliceState {
   bookmarkCount: number;
   bookmarkedDiscussions: string[];
   comments: Message[];
   tags: string[];
+  discussions: DiscussionResponse[];
+  optIn: boolean;
 }
 
 const initialState: DiscussionSliceState = {
@@ -12,6 +14,8 @@ const initialState: DiscussionSliceState = {
   bookmarkedDiscussions: [],
   comments: [],
   tags: [],
+  discussions: [],
+  optIn: false,
 };
 
 export default initialState;

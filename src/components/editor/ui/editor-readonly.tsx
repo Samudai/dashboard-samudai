@@ -9,12 +9,15 @@ import styles from '../editor.module.scss';
 export const EditorReadonly: React.FC<ReadonlyEditorProps> = ({ value, classNameEditor }) => {
   const editor = useEditor();
 
-  useEffect(() => {
-    editor.children = value;
-  }, [value]);
+  // useEffect(() => {
+  //   editor.children = value;
+  // }, [value]);
+  editor.children = value;
+
+  console.log('CHECK2', value);
 
   return (
-    <Slate editor={editor as ReactEditor} value={value} onChange={() => {}}>
+    <Slate editor={editor as ReactEditor} value={value}>
       <Editable
         autoFocus={false}
         readOnly={true}

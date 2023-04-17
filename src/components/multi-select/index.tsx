@@ -114,6 +114,7 @@ function MultiSelect<T extends BaseObject>({
                                         addItem.bind(null, inputValue)();
                                     }
                                 }}
+                                placeholder='Select or Add Tag'
                                 className={css.minput_input}
                             />
                             {!!hints.length && (

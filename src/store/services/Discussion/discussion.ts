@@ -133,6 +133,14 @@ export const discussionApi = createApi({
       }),
       providesTags: ['tags'],
     }),
+    updateView: builder.query<{ message: string }, string>({
+      query: (id) => ({
+        url: `/api/discussion/updateview/${id}`,
+        method: 'GET',
+        // headers: { daoId: daoId },
+      }),
+      providesTags: ['discussion'],
+    }),
   }),
 });
 
@@ -151,4 +159,5 @@ export const {
   useBookmarkForumMutation,
   useLazyGetTagsQuery,
   useAddParticipantBulkMutation,
+  useLazyUpdateViewQuery,
 } = discussionApi;

@@ -1,8 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import {
-    DiscussionResponse,
-    Message,
     MessageResponse,
     NotificationsEnums,
 } from '@samudai_xyz/gateway-consumer-types';
@@ -10,7 +8,6 @@ import {
     useAddParticipantMutation,
     useRemoveParticipantMutation,
     useLazyCheckIsParticipantQuery,
-    useLazyGetDiscussionsByMemberIdQuery,
     useLazyGetMessagesQuery,
     useArchiveForumMutation,
     useBookmarkForumMutation,
@@ -20,7 +17,7 @@ import mixpanel from 'utils/mixpanel/mixpanelInit';
 import sendNotification from 'utils/notification/sendNotification';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
-import { bookmarkCount, bookmarkedDiscussions, updateBookmarkCount, updateBookmarkedDiscussions, updateComments } from 'store/features/discussion/slice';
+import { bookmarkCount, bookmarkedDiscussions, changeOptIn, updateBookmarkCount, updateBookmarkedDiscussions, updateComments } from 'store/features/discussion/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 
 interface IMember {
@@ -31,60 +28,21 @@ interface IMember {
 }
 
 export const useFetchDiscussion = (postId?: string) => {
-    const [discussions] = useLazyGetDiscussionsByMemberIdQuery();
-    const [messages, setMessages] = useState<MessageResponse[]>([]);
     const [leads, setLeads] = useState<IMember[]>([]);
-    const [showControl, setShowControl] = useState(false);
-    const [fetchMessages, { isSuccess }] = useLazyGetMessagesQuery();
+    const [loading, setLoading] = useState<boolean>(false);
+    const [fetchMessages] = useLazyGetMessagesQuery();
     const [addParticipant] = useAddParticipantMutation();
     const [addParticipantsBulk] = useAddParticipantBulkMutation();
     const [removeParticipant] = useRemoveParticipantMutation();
     const [archiveForum] = useArchiveForumMutation();
     const [bookmarkForum] = useBookmarkForumMutation();
-    const [loading, setLoading] = useState(false);
     const [check] = useLazyCheckIsParticipantQuery();
-    const [discussion, setDiscussion] = useState<DiscussionResponse | null>(null);
-    const [buzzing, setBuzzing] = useState<DiscussionResponse[]>([]);
-    const { daoid } = useParams();
     const pinnedCount = useTypedSelector(bookmarkCount);
     const pinnedDiscussions = useTypedSelector(bookmarkedDiscussions);
     const dispatch = useTypedDispatch();
 
-    const fetchDiscussion = async () => {
-        setLoading(true);
-        try {
-            const response = await discussions(`${getMemberId()}/${daoid!}`).unwrap();
-            if (response.data) {
-                let list: DiscussionResponse[] = [];
-                let currentDiscussion: DiscussionResponse | null = null;
-                for(let discussion of response.data) {
-                    if(discussion.discussion_id === postId) {
-                        currentDiscussion = discussion;
-                    } else {
-                        list.push(discussion);
-                    }
-                }
-                setDiscussion(currentDiscussion);
-                setBuzzing(list);
-                let bookmarkCount = 0;
-                const bookmarkedDiscussions: string[] = [];
-                response.data.forEach((item) => {
-                    if (item.pinned) {
-                        bookmarkCount += 1;
-                        bookmarkedDiscussions.push(item.discussion_id);
-                    }
-                })
-                dispatch(updateBookmarkCount(bookmarkCount));
-                dispatch(updateBookmarkedDiscussions(bookmarkedDiscussions));
-            }
-        } catch (error: any) {
-            console.log(error);
-        } finally {
-            setLoading(false);
-        }
-    };
-
     const fetchComments = async () => {
+        setLoading(true);
         await fetchMessages(postId!)
             .unwrap()
             .then((res) => {
@@ -93,11 +51,13 @@ export const useFetchDiscussion = (postId?: string) => {
             })
             .catch((err) => {
                 console.error(err);
-            });
+            })
+            .finally(() => {
+                setLoading(false);
+            })
     };
 
     const handleOptIn = async () => {
-        setShowControl(true);
         try {
             await addParticipant({
                 participant: { discussion_id: postId!, member_id: getMemberId() },
@@ -107,8 +67,9 @@ export const useFetchDiscussion = (postId?: string) => {
                 member_id: getMemberId(),
                 timestamp: new Date().toUTCString(),
             });
+            // setShowControl(true);
+            dispatch(changeOptIn(true));
         } catch (error: any) {
-            setShowControl(false);
             toast('Failure', 5000, 'Cannot Opt-In', error?.data?.message)();
         }
     };
@@ -123,7 +84,8 @@ export const useFetchDiscussion = (postId?: string) => {
                 member_id: getMemberId(),
                 timestamp: new Date().toUTCString(),
             });
-            setShowControl(false);
+            // setShowControl(false);
+            dispatch(changeOptIn(false));
         } catch (error: any) {
             toast('Failure', 5000, 'Cannot Opt-out', error?.data?.message)();
         }
@@ -132,9 +94,11 @@ export const useFetchDiscussion = (postId?: string) => {
     const checkOptIn = async () => {
         const res = await check({ discussionId: postId!, memberId: getMemberId() }).unwrap();
         if (res?.data?.is_participant) {
-            setShowControl(res?.data?.is_participant);
+            // setShowControl(res?.data?.is_participant);
+            dispatch(changeOptIn(true));
         } else {
-            setShowControl(false);
+            // setShowControl(false);
+            dispatch(changeOptIn(false));
         }
     };
 
@@ -162,6 +126,7 @@ export const useFetchDiscussion = (postId?: string) => {
                 closed: true,
                 updated_by: getMemberId(),
             }).unwrap();
+            toast('Success', 5000, 'Forum Archived successfully', '')();
         } catch (error: any) {
             toast('Failure', 5000, 'Error while archiving forum', error?.data?.message)();
         }
@@ -180,6 +145,7 @@ export const useFetchDiscussion = (postId?: string) => {
                     updated_by: getMemberId(),
                 }
             }).unwrap();
+            toast('Success', 5000, 'Bookmarked successfully', '')();
             const updatedCount = pinned ? pinnedCount + 1 : pinnedCount - 1;
             dispatch(updateBookmarkCount(updatedCount));
             const newPinnedDiscussion = pinned ? [...pinnedDiscussions, postId!] : pinnedDiscussions.filter(item => item !== postId!);
@@ -198,33 +164,22 @@ export const useFetchDiscussion = (postId?: string) => {
                     participants: members,
                 }
             }).unwrap();
+            toast('Success', 5000, 'Participants added successfully', '')();
         } catch (error: any) {
             toast('Failure', 5000, 'Error while adding participants', error?.data?.message)();
         }
     };
 
     useEffect(() => {
-        fetchDiscussion();
+        checkOptIn();
     }, [postId]);
 
-    // useEffect(() => {
-    //     fetchComments();
-    //     checkOptIn();
-    // }, [postId, fetch]);
-
-    // console.log('msg', messages)
-
     return {
-        showControl,
-        leads,
-        messages,
-        discussion,
         loading,
-        buzzing,
+        leads,
         handleAddLead,
         handleOptIn,
         handleOptOut,
-        fetchDiscussion,
         fetchComments,
         closeForum,
         updateForum,
