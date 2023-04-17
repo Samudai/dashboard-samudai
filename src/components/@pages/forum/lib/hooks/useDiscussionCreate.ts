@@ -58,7 +58,7 @@ export const useDiscussionCreate = (callback?: () => void, postId?: string) => {
             created_by: member_id,
             category: DiscussionType.Community,
             closed: false,
-            tags: [DiscussionType.Community, ...formData.tags],
+            tags: formData.tags,
         };
         if (data.topic === '') {
             toast('Failure', 5000, 'Title Field cannot be empty', '')();

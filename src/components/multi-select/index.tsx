@@ -4,6 +4,7 @@ import { useClickOutside } from 'hooks/useClickOutside';
 import CloseButton from 'ui/@buttons/Close/Close';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import css from './multi-select.module.scss';
+import { DiscussionType } from 'utils/types/Discussions';
 
 type BaseObject = { value: string; label: string };
 
@@ -41,7 +42,7 @@ function MultiSelect<T extends BaseObject>({
         if (value.length > 2) {
             offers.push(value);
         }
-        setHints(offers);
+        setHints(offers.length ? offers : [inputValue]);
     };
 
     const addItem = (label: string) => {
@@ -61,6 +62,12 @@ function MultiSelect<T extends BaseObject>({
         }
     }, [isInput]);
 
+    // useEffect(() => {
+    //     if (inputRef.current) {
+    //         inputRef.current.onkeydown();
+    //     }
+    // }, [inputRef]);
+
     useEffect(() => {
         getHints();
     }, [inputValue]);
@@ -77,10 +84,10 @@ function MultiSelect<T extends BaseObject>({
                                     ? formatOption(item) 
                                     : <span>{item.label}</span>
                                 }
-                                <CloseButton
+                                {!Object.values(DiscussionType).includes(item.label as any) && <CloseButton
                                     onClick={removeItem.bind(null, item)}
                                     className={css.minput_closeBtn}
-                                />
+                                />}
                             </li>
                         );
                     })}
@@ -101,6 +108,12 @@ function MultiSelect<T extends BaseObject>({
                                 ref={inputRef}
                                 value={inputValue}
                                 onChange={(ev) => setInputValue(ev.target.value)}
+                                onKeyDown={(event) => {
+                                    if (event.key === 'Enter') {
+                                        event.preventDefault();
+                                        addItem.bind(null, inputValue)();
+                                    }
+                                }}
                                 className={css.minput_input}
                             />
                             {!!hints.length && (
