@@ -10,16 +10,12 @@ import Head from 'ui/head';
 import css from './forum.module.scss';
 import { useMemo } from 'react';
 import { useTypedSelector } from 'hooks/useStore';
-import { bookmarkedDiscussions } from 'store/features/discussion/slice';
+import { bookmarkedDiscussions, tags } from 'store/features/discussion/slice';
 
 const Forum = () => {
     const { items, loaded, fetchDiscussions } = useForum();
-    const { filter, filterDiscussions, toggleCategory, toggleTags, updateFilter } = useFilter([
-        'User Flow',
-        'User Research',
-        'Design Systems',
-        'UI/UX',
-    ]);
+    const tagList = useTypedSelector(tags);
+    const { filter, filterDiscussions, toggleCategory, toggleTags, updateFilter } = useFilter(['Community']);
     const { daoid } = useParams();
     const createModal = usePopup();
     const pinnedDiscussions = useTypedSelector(bookmarkedDiscussions);
@@ -54,7 +50,7 @@ const Forum = () => {
                             toggleCategories={toggleCategory}
                             toggleTags={toggleTags}
                             filter={filter}
-                            tags={['All', 'User Flow', 'User Research', 'Design Systems', 'UI/UX']}
+                            tags={['All', 'Community']}
                         />
                     </div>
 

@@ -62,11 +62,11 @@ export const useFilter = (discussionTags: string[]) => {
                 if (tags.includes('All')) {
                     discussionList.push(discussion);
                 } else {
-                    // if(
-                    //     tags.findIndex(t => discussion.tags.includes(c)) === -1
-                    // ) {
-                    //     continue;
-                    // }
+                    if(
+                        tags.findIndex(c => discussion.tags!.includes(c)) === -1
+                    ) {
+                        continue;
+                    }
                     discussionList.push(discussion);
                 }
             }

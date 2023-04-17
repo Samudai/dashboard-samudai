@@ -14,6 +14,7 @@ import {
     useLazyGetMessagesQuery,
     useArchiveForumMutation,
     useBookmarkForumMutation,
+    useAddParticipantBulkMutation,
 } from 'store/services/Discussion/discussion';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
 import sendNotification from 'utils/notification/sendNotification';
@@ -36,6 +37,7 @@ export const useFetchDiscussion = (postId?: string) => {
     const [showControl, setShowControl] = useState(false);
     const [fetchMessages, { isSuccess }] = useLazyGetMessagesQuery();
     const [addParticipant] = useAddParticipantMutation();
+    const [addParticipantsBulk] = useAddParticipantBulkMutation();
     const [removeParticipant] = useRemoveParticipantMutation();
     const [archiveForum] = useArchiveForumMutation();
     const [bookmarkForum] = useBookmarkForumMutation();
@@ -188,6 +190,19 @@ export const useFetchDiscussion = (postId?: string) => {
         }
     };
 
+    const addParticipants = async (members: string[]) => {
+        try {
+            await addParticipantsBulk({
+                participants: {
+                    discussion_id: postId!,
+                    participants: members,
+                }
+            }).unwrap();
+        } catch (error: any) {
+            toast('Failure', 5000, 'Error while adding participants', error?.data?.message)();
+        }
+    };
+
     useEffect(() => {
         fetchDiscussion();
     }, [postId]);
@@ -213,5 +228,6 @@ export const useFetchDiscussion = (postId?: string) => {
         fetchComments,
         closeForum,
         updateForum,
+        addParticipants,
     };
 };

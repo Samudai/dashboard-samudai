@@ -85,6 +85,13 @@ export interface addParticipantReq {
   };
 }
 
+export interface addParticipantBulkReq {
+  participants: {
+    discussion_id: string;
+    participants: string[];
+  }
+}
+
 export interface archiveForumRequest {
   discussion_id: string;
   closed: boolean;

@@ -88,31 +88,36 @@ export const ForumPostCard: React.FC<ForumPostCardProps> = ({ data, optIn, discu
                         {data.tags && displayTags(data.tags)}
                     </ul>
                 </div>
-
-                {!optIn && (
-                    <Button color="green" className={css.card_joinBtn} onClick={handleOptIn}>
-                        <span>Join</span>
-                    </Button>
-                )}
-                {optIn && (
-                    <div
-                        className={css.card_joinContainer}
-                        onMouseEnter={() => setHover(true)}
-                        onMouseLeave={() => setHover(false)}
-                    >
-                        {isHovering ? (
-                            <div className={clsx(css.card_joinBtn, css.card_leaveBtn)} onClick={handleOptOut}>
-                                <span>Leave</span>
-                                <ArrowRightIcon />
+                {data.closed ? 
+                    (<div className={clsx(css.card_joinBtn, css.card_closedBtn)}>
+                        <span>Closed</span>
+                    </div>) : 
+                    optIn ? 
+                        (
+                            <div
+                                className={css.card_joinContainer}
+                                onMouseEnter={() => setHover(true)}
+                                onMouseLeave={() => setHover(false)}
+                            >
+                                {isHovering ? (
+                                    <div className={clsx(css.card_joinBtn, css.card_leaveBtn)} onClick={handleOptOut}>
+                                        <span>Leave</span>
+                                        <ArrowRightIcon />
+                                    </div>
+                                ) : (
+                                    <div className={clsx(css.card_joinBtn, css.card_joinedBtn)}>
+                                        <MarkIcon />
+                                        <span>Joined</span>
+                                    </div>
+                                )}
                             </div>
-                        ) : (
-                            <div className={clsx(css.card_joinBtn, css.card_joinedBtn)}>
-                                <MarkIcon />
-                                <span>Joined</span>
-                            </div>
-                        )}
-                    </div>
-                )}
+                        ) :
+                        (
+                            <Button color="green" className={css.card_joinBtn} onClick={handleOptIn}>
+                                <span>Join</span>
+                            </Button>
+                        )
+                }
             </footer>
             <PopupBox
                 active={createModal.active}

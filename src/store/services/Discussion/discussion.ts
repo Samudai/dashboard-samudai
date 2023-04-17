@@ -1,6 +1,7 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import store from 'store/store';
 import { 
+  addParticipantBulkReq,
   addParticipantReq, 
   archiveForumRequest, 
   bookmarkForumRequest, 
@@ -65,6 +66,14 @@ export const discussionApi = createApi({
     addParticipant: builder.mutation<any, addParticipantReq>({
       query: (body) => ({
         url: `/api/discussion/participant/add`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['discussion', 'message'],
+    }),
+    addParticipantBulk: builder.mutation<any, addParticipantBulkReq>({
+      query: (body) => ({
+        url: `/api/discussion/participant/addbulk`,
         method: 'POST',
         body,
       }),
@@ -141,4 +150,5 @@ export const {
   useArchiveForumMutation,
   useBookmarkForumMutation,
   useLazyGetTagsQuery,
+  useAddParticipantBulkMutation,
 } = discussionApi;

@@ -25,7 +25,7 @@ export const ForumPostInfo: React.FC<ForumPostInfoProps> = ({
                 <li className={css.list_block}>
                     <div className={css.list_block_box}>
                         <EyeIcon className={css.list_block_icon} />
-                        <h3 className={css.list_block_value}>{views}</h3>
+                        <h3 className={css.list_block_value}>N/A</h3>
                         <p className={css.list_block_description}>Views</p>
                     </div>
                 </li>

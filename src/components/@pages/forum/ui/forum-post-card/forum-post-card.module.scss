@@ -136,6 +136,16 @@
     border-radius: 100px;
 }
 
+.card_closedBtn {
+    background: $clr-black;
+    user-select: none;
+    cursor: default;
+
+    span {
+        color: $clr-red;
+    }
+}
+
 .card_joinedBtn {
     background: $clr-black;
     user-select: none;

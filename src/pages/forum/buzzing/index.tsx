@@ -8,7 +8,6 @@ import {
     ForumPost,
     ForumPostCard,
     ForumPostInfo,
-    useDiscussionCreate,
     useFetchDiscussion,
 } from 'components/@pages/forum';
 import { ForumComments } from 'components/@pages/forum';
@@ -41,26 +40,12 @@ const Buzzing: React.FC = () => {
     } = useFetchDiscussion(discussionId);
     const [participants, setParticipants] = useState<IMember[]>([]);
     const inviteModal = usePopup();
-    const handleCreate = useDiscussionCreate(() => {
-        fetchDiscussion?.();
-        inviteModal.close();
-    }, discussionId);
+    const {addParticipants} = useFetchDiscussion(discussionId);
 
     const messages = useTypedSelector(comments);
 
     const handleAddParticipant = () => {
-        if (discussion) {
-            handleCreate({
-                title: discussion.topic,
-                description: discussion.description!,
-                description_raw: discussion.description_raw || '',
-                participants: participants,
-                tags: discussion.tags!,
-                category: discussion.category,
-                closed: discussion.closed,
-                discussion_id: discussion.discussion_id,
-            }, true).then(inviteModal.close);
-        }
+        addParticipants(participants.map(member => member.member_id!)).then(inviteModal.close);
     }
 
     useEffect(() => {
