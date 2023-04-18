@@ -9,7 +9,7 @@ import colors from 'root/constants/colors';
 import { selectStyles } from 'root/constants/selectStyles1';
 import { mockup_users } from 'root/mockup/users';
 import { selectActiveDao } from 'store/features/common/slice';
-import { IMember } from 'store/services/projects/model';
+// import { IMember } from 'store/services/projects/model';
 import {
   useLazyCheckGithubReposQuery,
   useLazyGetReposQuery,
@@ -34,6 +34,7 @@ import UserInfo from 'ui/UserInfo/UserInfo';
 import { toast } from 'utils/toast';
 import { gitHubAdmin } from 'utils/urls';
 import styles from '../styles/Project.module.scss';
+import { IMember } from 'utils/types/User';
 
 interface ProjectProps {
   project: ProjectResponse;

@@ -8,15 +8,27 @@ import PlusIcon from 'ui/SVG/PlusIcon';
 import css from './creator.module.scss';
 
 interface CreatorProps {
-    onSubmit?: (columnId: string) => void;
+    columnId?: number;
+    onSubmit?: (title: string, columnId: number) => Promise<void>;
 }
 
-export const Creator: React.FC<CreatorProps> = ({ onSubmit }) => {
+export const Creator: React.FC<CreatorProps> = ({ columnId, onSubmit }) => {
     const [inputValue, setInputValue] = useState('');
     const [isCreate, setIsCreate] = useState(false);
 
+    const handleSubmit = async () => {
+        let title = inputValue.trim();
+        if(
+            columnId !== undefined && 
+            onSubmit !== undefined &&
+            title.length > 0
+        ) {
+            onSubmit(title, columnId);
+        }
+    }
+
     return (
-        <div className={css.creator}>
+        <div className={css.creator} data-card>
             {!isCreate && (
                 <button 
                     className={css.creator_createBtn}
@@ -35,7 +47,11 @@ export const Creator: React.FC<CreatorProps> = ({ onSubmit }) => {
                         placeholder="Enter a title for this card..."
                     />
                     <div className={css.creator_controls}>
-                        <Button className={css.creator_submitBtn} color="orange">
+                        <Button 
+                            className={css.creator_submitBtn} 
+                            onClick={handleSubmit}
+                            color="orange"
+                        >
                             <span>Add Card</span>
                         </Button>
 

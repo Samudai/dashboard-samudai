@@ -9,7 +9,7 @@ interface BoardProps<T extends RequiredFields> {
     data: SortByStatus<T>[];
     onChange: OnDragEndResponder;
     renderElement: (data: T, index: number) => JSX.Element;
-    renderCreator?: (columnId: string | number) => JSX.Element;
+    renderCreator?: (columnId: number) => JSX.Element;
 }
 
 export function Board<T extends RequiredFields>({
@@ -50,6 +50,7 @@ export function Board<T extends RequiredFields>({
                                                     ref={provided.innerRef}
                                                     {...provided.draggableProps}
                                                     {...provided.dragHandleProps}
+                                                    data-card
                                                 >
                                                     {renderElement(item, index)}
                                                 </div>

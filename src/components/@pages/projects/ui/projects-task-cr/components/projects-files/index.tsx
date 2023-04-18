@@ -1,31 +1,53 @@
 import React from 'react';
+import { ProjectsFilePreview } from '../projects-file-preview';
+import { TaskFile } from '@samudai_xyz/gateway-consumer-types';
 import { useScrollbar } from 'hooks/useScrollbar';
 import FileInput from 'ui/@form/FileInput/FileInput';
-import DownloadIcon from 'ui/SVG/DownloadIcon';
-import TrashIcon from 'ui/SVG/TrashIcon';
 import UploadIcon from 'ui/SVG/UploadIcon';
-import { FileHelper } from 'utils/helpers/FileHelper';
 import css from './projects-files.module.scss';
+import { toast } from 'utils/toast';
+import { FileUploadType, StorageType } from 'utils/types/FileUpload';
+import { uploadFile } from 'utils/fileupload/fileupload';
 
 interface ProjectsFilesProps {
-    files: File[];
-    onChange: (files: File[]) => void;
+    taskId: string;
+    files: TaskFile[];
+    updateDetails: () => void;
 }
 
-export const ProjectsFiles: React.FC<ProjectsFilesProps> = ({ files, onChange }) => {
+const validExtensions = ['pdf', 'doc', 'csv', 'xlsx', 'docx', 'png', 'jpg', 'jpeg'];
+
+export const ProjectsFiles: React.FC<ProjectsFilesProps> = ({ taskId, files, updateDetails }) => {
     const { ref: listRef, isScrollbar } = useScrollbar<HTMLUListElement>();
 
-    const onRemove = (file: File) => {
-        onChange(files.filter((f) => f !== file));
+    // const onRemove = (file: File) => {
+    //     onChange(files.filter((f) => f !== file));
+    // };
+
+    const handleFileLoad = async (file: File | null) => {
+        const ext = file?.name.split('.').pop();
+        if (ext && !validExtensions.includes(ext))
+            return toast('Failure', 5000, 'Invalid file type', '')();
+        if (!file) return toast('Failure', 5000, 'Invalid file type', '')();
+        if (file?.size > 1e7) return toast('Failure', 5000, 'File size too large', '')();
+        toast('Attention', 5000, 'Uploading file...', '')();
+        await uploadFile(
+            file, 
+            FileUploadType.TASK, 
+            StorageType.IPFS, 
+            taskId
+        );
+        toast('Success', 5000, 'File uploaded successfully', '')();
+        updateDetails();
     };
 
     return (
         <div className={css.files}>
             <div className={css.files_head}>
-                <h3 className={css.files_count}>67 items</h3>
+                <h3 className={css.files_count}>{files.length} items</h3>
                 <FileInput
                     name="media"
-                    onChange={(file) => onChange([...files, file])}
+                    onChange={handleFileLoad}
                     className={css.files_uploadBtn}
                 >
                     <UploadIcon />
@@ -34,29 +56,13 @@ export const ProjectsFiles: React.FC<ProjectsFilesProps> = ({ files, onChange })
             </div>
             {files.length > 0 && (
                 <ul className={css.files_list}>
-                    {files.map((file) => {
-                        const fileURL = URL.createObjectURL(file);
-                        return (
-                            <li className={css.files_item} key={file.name}>
-                                <div className={css.files_icon}>
-                                    <img src={FileHelper.getIcon(file.name)} alt="file" />
-                                </div>
-                                <p className={css.files_name}>
-                                    {FileHelper.getOnlyFileName(file.name)}
-                                </p>
-                                <p className={css.files_size}>{(file.size / 1000).toFixed(1)} KB</p>
-                                <a download={fileURL} href={fileURL} className={css.files_download}>
-                                    <DownloadIcon />
-                                </a>
-                                <button
-                                    className={css.files_removeBtn}
-                                    onClick={onRemove.bind(null, file)}
-                                >
-                                    <TrashIcon />
-                                </button>
-                            </li>
-                        );
-                    })}
+                    {files.map((file) => (
+                        <li className={css.files_item} key={file.task_file_id}>
+                            <ProjectsFilePreview 
+                                file={file} 
+                            />
+                        </li>
+                    ))}
                 </ul>
             )}
         </div>

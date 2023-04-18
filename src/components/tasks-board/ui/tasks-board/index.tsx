@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { DropResult } from 'react-beautiful-dnd';
 import { SubtasksBoard } from '../subtasks-board';
-import { Task as ITask, ProjectColumn, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
+import { Task as ITask, ProjectColumn, TaskResponse, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { useScrollbar } from 'hooks/useScrollbar';
 import {
@@ -20,12 +20,16 @@ import { Creator } from '../creator';
 import { Head } from '../head';
 import { Task } from '../task';
 import css from './tasks-board.module.scss';
+import { useHorizontalScroll } from 'hooks/useHorizontalScroll';
+import { ProjectsTaskCr } from 'components/@pages/projects/ui/projects-task-cr';
+import { useCreateTask } from 'components/tasks-board/lib/hooks';
 
 interface TasksBoardProps {
     className?: string;
     groupBy: BoardGroupByEnum;
     items: TaskResponse[];
     columns: ProjectColumn[];
+    project: ProjectResponse;
     onChange: (tasks: TaskResponse[]) => void;
     onUpdate: (task: ITask, dropResult: DropResult) => void;
 }
@@ -36,10 +40,15 @@ function TasksBoardWrapper({
     items,
     columns,
     onChange,
+    project,
     onUpdate,
 }: TasksBoardProps) {
-    const subtaskState = useSubtaskState();
+    const { subtaskState, detailState } = useSubtaskState();
+    const { targetRef } = useHorizontalScroll<HTMLDivElement>({
+        ignoreElements: "[data-card]"
+    });
     const { ref, isScrollbar } = useScrollbar<HTMLDivElement>();
+    const { onSubmit } = useCreateTask();
 
     const renderItems = useMemo(() => {
         if (groupBy === BoardGroupByEnum.CONTRIBUTOR) {
@@ -55,7 +64,6 @@ function TasksBoardWrapper({
 
     const handleChange = (groupIndex: number, dropResult: DropResult) => {
         const { source, destination } = dropResult;
-        let dbItems = items;
         if (!destination) return null;
         if (source.droppableId === destination.droppableId && source.index === destination.index) {
             return null;
@@ -101,24 +109,26 @@ function TasksBoardWrapper({
             },
             dropResult
         );
-
-        // onChange(
-        //     dbItems.map((item) =>
-        //         item.task_id === sourceItem?.task_id
-        //             ? {
-        //                   ...item,
-        //                   status: destination.droppableId,
-        //                   position,
-        //               }
-        //             : item
-        //     )
-        // );
     };
+
+    const handleCreateTask = (title: string, columnId: number) => {
+        return onSubmit(
+            {
+                columnId,
+                title,
+                contributors: [],
+                description: '',
+                deadline: undefined
+            },
+            project
+        );
+    }
 
     return (
         <>
             <div className={clsx(css.board, className)}>
                 <div
+                    ref={targetRef}
                     className={clsx(
                         'orange-scrollbar',
                         css.board_wrapper,
@@ -192,7 +202,12 @@ function TasksBoardWrapper({
                                                 }
                                             />
                                         )}
-                                        renderCreator={() => <Creator />}
+                                        renderCreator={(columnId) => (
+                                            <Creator 
+                                                columnId={columnId}
+                                                onSubmit={handleCreateTask} 
+                                            />
+                                        )}
                                     />
                                 </div>
                             ) : null
@@ -205,6 +220,18 @@ function TasksBoardWrapper({
                 onClose={subtaskState.close}
                 effect="bottom"
                 children={<SubtasksBoard columns={columns} />}
+            />
+            <PopupBox 
+                active={detailState.active}
+                onClose={detailState.close}
+                effect="side"
+                children={
+                    <ProjectsTaskCr 
+                        project={project}
+                        data={detailState.payload!}
+                        column={columns.find(col => col.column_id === detailState.payload?.col)!}
+                    />
+                }
             />
         </>
     );

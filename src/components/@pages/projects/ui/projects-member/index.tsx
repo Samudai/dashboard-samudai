@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { CSSTransition } from 'react-transition-group';
 import clsx from 'clsx';
 import { useMembers } from 'hooks/use-members';
@@ -42,6 +43,7 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
     const [isDropdown, setIsDropdown] = useState(false);
     const { ref: listRef, isScrollbar } = useScrollbar<HTMLUListElement>();
     const ref = useClickOutside<HTMLDivElement>(() => setIsDropdown(false));
+    const navigate = useNavigate();
 
     const inList = (member: IMember) =>
         values.findIndex((m) => m.member_id === member.member_id) !== -1;
@@ -76,7 +78,11 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
             {title && <h3 className={css.members_title}>{title}</h3>}
             <ul className={css.members_list} data-class="list">
                 {renderValues.map((member) => (
-                    <li className={css.members_item} style={style}>
+                    <li
+                        className={css.members_item}
+                        style={{ ...style, cursor: 'pointer' }}
+                        onClick={() => window.open(`/${member.member_id}/profile`)}
+                    >
                         <img
                             className={css.members_img}
                             src={member.profile_picture || '/img/icons/user-4.png'}

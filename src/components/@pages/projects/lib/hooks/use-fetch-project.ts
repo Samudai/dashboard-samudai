@@ -12,7 +12,7 @@ export const useFetchProject = () => {
         daoid: string;
     }>();
 
-    localStorage.setItem('_projectId', projectId!);
+    localStorage.setItem('_projectid', projectId!);
 
     const {
         data: projectData,
@@ -24,13 +24,16 @@ export const useFetchProject = () => {
     });
 
     useEffect(() => {
-        localStorage.removeItem('_projectId');
+        localStorage.removeItem('_projectid');
     });
 
-    return {
+    const access = projectData?.data.project.access === ('manage_project' || 'create_task');
+    
+        return {
         projectData: projectData?.data,
         isLoading,
         isSuccess,
-        isFetching
+        isFetching,
+        access
     };
 };

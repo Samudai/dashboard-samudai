@@ -1,34 +1,46 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import { ProjectsMember } from '../projects-member';
+import {
+    AccessEnums,
+    GithubPR,
+    ProjectColumn,
+    ProjectResponse,
+    TaskResponse,
+} from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import dayjs, { Dayjs } from 'dayjs';
 import { Descendant } from 'slate';
+import { selectAccessList } from 'store/features/common/slice';
+import { useLazyGetTaskDetailsQuery } from 'store/services/projects/tasks';
+import { useGetPRsMutation, useTaskUpdateMutation } from 'store/services/projects/totalProjects';
 import { useObjectState } from 'hooks/use-object-state';
+import { useTypedSelector } from 'hooks/useStore';
 import Popup from 'components/@popups/components/Popup/Popup';
-import { Editor, deserialize } from 'components/editor';
+import { Editor, deserialize, serialize } from 'components/editor';
 import MultiSelect from 'components/multi-select';
+import Button from 'ui/@buttons/Button/Button';
 import CloseButton from 'ui/@buttons/Close/Close';
 import Input from 'ui/@form/Input/Input';
 import DatePicker from 'ui/@form/date-picker/date-picker';
 import CalendarIcon from 'ui/SVG/CalendarIcon';
 import PenIcon from 'ui/SVG/PenIcon';
 import ProjectProgress from 'ui/project-progress';
+import { toast } from 'utils/toast';
 import { IMember } from 'utils/types/User';
+import { getMemberId } from 'utils/utils';
 import { ProjectsComments, ProjectsFiles, ProjectsSubtasks } from './components';
 import { ISubtask, ITemporaryComment } from './types';
 import css from './projects-task-cr.module.scss';
 
 interface ProjectsTaskCrProps {
-    canEdit?: boolean;
-    data?: Omit<Inputs, 'description' | 'deadline'> & {
-        description: string;
-        deadline: string | null;
-    };
+    data?: TaskResponse;
+    column: ProjectColumn;
+    project: ProjectResponse;
 }
 
 interface Inputs {
     title: string;
-    column: string;
     departments: {
         value: string | number;
         label: string;
@@ -38,7 +50,6 @@ interface Inputs {
     contributors: IMember[];
     description: Descendant[];
     subtasks: ISubtask[];
-    files: File[];
     comments: ITemporaryComment[];
 }
 
@@ -46,21 +57,130 @@ type TaskTabs = 'subtasks' | 'files' | 'comments';
 
 const tabs = ['subtasks', 'files', 'comments'] as const;
 
-export const ProjectsTaskCr: React.FC<ProjectsTaskCrProps> = ({ canEdit = false, data }) => {
-    const [editMode, setEditMode] = useState(false);
+export const ProjectsTaskCr: React.FC<ProjectsTaskCrProps> = ({ data, column, project }) => {
+    const { daoid } = useParams<{ daoid: string }>();
+    const daoAccess = useTypedSelector(selectAccessList)?.[daoid!];
     const [activeTab, setActiveTab] = useState<TaskTabs>('subtasks');
+    const [taskData, setTaskData] = useState<TaskResponse>(data!);
+    const [getDetails] = useLazyGetTaskDetailsQuery();
+    const [editMode, setEditMode] = useState(false);
     const [state, setState] = useObjectState<Inputs>({
         title: data?.title || '',
-        column: data?.column || 'Backlog',
-        departments: data?.departments || [],
+        departments: [],
         deadline: data?.deadline ? dayjs(data.deadline) : null,
-        reviewer: data?.reviewer || null,
-        contributors: data?.contributors || [],
+        reviewer: null,
+        contributors: [],
         description: deserialize(data?.description || ''),
-        subtasks: data?.subtasks || [],
-        files: data?.files || [],
-        comments: data?.comments || [],
+        subtasks: [],
+        comments: [],
     });
+    const [updateTask] = useTaskUpdateMutation();
+    const [getPrs] = useGetPRsMutation();
+    const [selectedPr, setSelectedPr] = useState<any>({});
+    const [prs, setPrs] = useState<any[]>([]);
+
+    const fun = async () => {
+        try {
+            const res = await getPrs({
+                dao_id: daoid!,
+                github_repos: !!project?.github_repos ? project?.github_repos : [],
+            }).unwrap();
+
+            setPrs(res?.data?.pull_requests || []);
+
+            setSelectedPr(
+                res?.data.pull_requests.filter((pr: any) => pr.id === taskData?.github_pr?.id)[0]
+            );
+        } catch (err) {
+            console.log(err);
+        } 
+    };
+
+    const fetchDetails = async () => {
+        localStorage.setItem('_taskid', data?.task_id!);
+        localStorage.setItem('_projectid', data?.project_id!);
+
+        getDetails(data?.task_id!)
+            .unwrap()
+            .then((res) => {
+                if (!res?.data?.vc_claim?.includes(getMemberId())) {
+                    if (res?.data?.assignee_member?.includes(getMemberId())) {
+                        // setShowClaim(true);
+                    }
+                }
+                setTaskData({
+                    ...taskData,
+                    assignees: res?.data?.assignees || [],
+                    payout: res?.data?.payout || [],
+                    comments: res?.data?.comments || [],
+                    subtasks: res?.data?.subtasks || [],
+                    files: res?.data?.files || [],
+                    github_pr: res?.data?.github_pr || ({} as GithubPR),
+                });
+            })
+            .finally(() => {
+                localStorage.removeItem('_taskid');
+                localStorage.removeItem('_projectid');
+            });
+    };
+
+    const onSave = () => {
+        const payload = {
+            task: {
+                task_id: taskData?.task_id!,
+                created_by: taskData?.created_by!,
+                position: taskData?.position!,
+                poc_member_id: taskData?.poc_member_id!,
+                github_issue: taskData?.github_issue!,
+                tags: taskData?.tags!,
+                assignee_member: taskData?.assignee_member!,
+                assignee_clan: taskData?.assignee_clan!,
+                feedback: taskData?.feedback!,
+                notion_page: taskData?.notion_page!,
+                title: state.title,
+                description: serialize(state.description),
+                updated_by: getMemberId(),
+                deadline: state.deadline?.toISOString()!,
+                notion_property: '',
+                github_pr: {
+                    id: selectedPr.id,
+                    html_url: selectedPr.html_url,
+                    state: selectedPr.state,
+                    title: selectedPr.title,
+                },
+            },
+        };
+
+        localStorage.setItem('_taskid', data?.task_id!);
+        localStorage.setItem('_projectid', data?.project_id!);
+
+        updateTask(payload)
+            .then(() => {
+                setEditMode(false);
+            })
+            .catch((err) => {
+                toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+            })
+            .finally(() => {
+                localStorage.removeItem('_taskid');
+                localStorage.removeItem('_projectid');
+            });
+    };
+
+    const hasAccess = useMemo(
+        () =>
+            daoAccess === AccessEnums.AccessType.MANAGE_DAO ||
+            daoAccess === AccessEnums.AccessType.MANAGE_PROJECT,
+        [daoid]
+    );
+
+    useEffect(() => {
+        fetchDetails();
+    }, [data?.task_id]);
+
+    useEffect(() => {
+        fun();
+    }, []);
 
     return (
         <Popup className={css.creator}>
@@ -76,7 +196,7 @@ export const ProjectsTaskCr: React.FC<ProjectsTaskCrProps> = ({ canEdit = false,
                     )}
                     {!editMode && <h3 className={css.creator_header_title}>{state.title}</h3>}
                     <div className={css.creator_header_controls}>
-                        {!editMode && canEdit && (
+                        {!editMode && hasAccess && (
                             <button
                                 className={css.creator_header_editBtn}
                                 onClick={() => setEditMode(true)}
@@ -91,7 +211,7 @@ export const ProjectsTaskCr: React.FC<ProjectsTaskCrProps> = ({ canEdit = false,
 
                 <p className={css.creator_lastupdate}>
                     <span>Last Updated</span>{' '}
-                    <span data-white>{dayjs('2023-04-12T12:47:47.958Z').fromNow()}</span>
+                    <span data-white>{dayjs(taskData.updated_at).fromNow()}</span>
                 </p>
 
                 <MultiSelect
@@ -106,7 +226,7 @@ export const ProjectsTaskCr: React.FC<ProjectsTaskCrProps> = ({ canEdit = false,
                     disabled={!editMode}
                     voidLabel={
                         <p className={css.creator_departments_void}>
-                            <span>In</span> <span data-column>{state.column}</span> <span>for</span>
+                            <span>In</span> <span data-column>{column.name}</span> <span>for</span>
                         </p>
                     }
                 />
@@ -125,7 +245,9 @@ export const ProjectsTaskCr: React.FC<ProjectsTaskCrProps> = ({ canEdit = false,
                     )}
                     {!editMode && (
                         <p className={css.creator_deadline_date}>
-                            {dayjs(state.deadline).format('ddd, DD MMM,YYYY')}
+                            {state.deadline
+                                ? dayjs(state.deadline).format('ddd, DD MMM,YYYY')
+                                : 'No deadline'}
                         </p>
                     )}
                 </div>
@@ -143,8 +265,8 @@ export const ProjectsTaskCr: React.FC<ProjectsTaskCrProps> = ({ canEdit = false,
                     </div>
                     <div className={css.creator_members_col}>
                         <ProjectsMember
-                            values={state.contributors}
-                            onChange={(contributors) => setState({ contributors })}
+                            values={taskData.assignees || []}
+                            onChange={(contributors) => {}}
                             disabled={!editMode}
                             title="Contributors"
                         />
@@ -192,7 +314,7 @@ export const ProjectsTaskCr: React.FC<ProjectsTaskCrProps> = ({ canEdit = false,
                                 <>
                                     <span className={css.creator_tabs_name}>Сomments</span>
                                     <strong className={css.creator_tabs_count}>
-                                        {state.comments.length}
+                                        {taskData?.comments?.length || 0}
                                     </strong>
                                 </>
                             )}
@@ -203,24 +325,34 @@ export const ProjectsTaskCr: React.FC<ProjectsTaskCrProps> = ({ canEdit = false,
                 <div className={css.creator_content}>
                     {activeTab === 'subtasks' && (
                         <ProjectsSubtasks
-                            column={state.column}
+                            column={column.name}
                             values={state.subtasks}
                             onChange={(subtasks) => setState({ subtasks })}
                         />
                     )}
                     {activeTab === 'files' && (
                         <ProjectsFiles
-                            files={state.files}
-                            onChange={(files) => setState({ files })}
+                            taskId={taskData?.task_id!}
+                            files={taskData?.files || []}
+                            updateDetails={fetchDetails}
                         />
                     )}
                     {activeTab === 'comments' && (
                         <ProjectsComments
-                            comments={state.comments}
-                            onChange={(comments) => setState({ comments })}
+                            taskId={taskData?.task_id!}
+                            comments={taskData?.comments || []}
+                            updateDetails={fetchDetails}
                         />
                     )}
                 </div>
+
+                {editMode && (
+                    <div className={css.creator_controls}>
+                        <Button className={css.creator_submitBtn} onClick={onSave} color="green">
+                            <span>Save</span>
+                        </Button>
+                    </div>
+                )}
             </form>
         </Popup>
     );

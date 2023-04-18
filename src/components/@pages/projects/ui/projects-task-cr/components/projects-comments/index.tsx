@@ -1,28 +1,69 @@
 import React from 'react';
 import { ITemporaryComment } from '../../types';
+import { Comment } from '@samudai_xyz/gateway-consumer-types';
 import dayjs from 'dayjs';
-import css from './projects-comments.module.scss';
+import { useAddCommentsMutation } from 'store/services/projects/totalProjects';
 import MessagePanel from 'components/message-panel';
+import { toast } from 'utils/toast';
+import css from './projects-comments.module.scss';
 
-interface ProjectsCommentsProps {
-    comments: ITemporaryComment[];
-    onChange: (comments: ITemporaryComment[]) => void;
+export enum CommentType {
+  TASK = 'task',
+  PROJECT = 'project',
 }
 
-export const ProjectsComments: React.FC<ProjectsCommentsProps> = ({ comments, onChange }) => {
+interface ProjectsCommentsProps {
+    taskId: string;
+    comments: Comment[];
+    updateDetails: () => void;
+}
+
+export const ProjectsComments: React.FC<ProjectsCommentsProps> = ({ 
+    taskId,
+    comments, 
+    updateDetails
+}) => {
+    const [addComment] = useAddCommentsMutation();
+
     const onSubmit = (value: string) => {
-        onChange([...comments, {
-            created_by: {
-                member_id: Date.now().toString(),
-                username: 'daymere',
-                name: 'Daymere',
-                profile_picture: '/img/icons/user-2.png'
+        let text = value.trim();
+        if (text.length === 0) {
+            toast('Failure', 5000, 'Input Field cannot be empty', '')();
+            return;
+        }
+        const localData = localStorage.getItem('signUp');
+        const parsedData = !!localData && JSON.parse(localData);
+        const member_id = !!parsedData && parsedData.member_id;
+        addComment({
+            comment: {
+                body: text,
+                type: CommentType.TASK,
+                link_id: taskId,
+                author: member_id,
             },
-            text: value,
-            createdAt: new Date().toISOString(),
-            id: Date.now().toString()
-        }])
-    }
+        })
+            .unwrap()
+            .then((res) => {
+                updateDetails();
+                // emptyText();
+                // setTimeout(() => {
+                //     getTaskDeatils();
+                //     getTaskDeatils();
+                // }, 1000);
+                // console.log(res);
+            });
+        // onChange([...comments, {
+        //     created_by: {
+        //         member_id: Date.now().toString(),
+        //         username: 'daymere',
+        //         name: 'Daymere',
+        //         profile_picture: '/img/icons/user-2.png'
+        //     },
+        //     text: value,
+        //     createdAt: new Date().toISOString(),
+        //     id: Date.now().toString()
+        // }])
+    };
 
     return (
         <div className={css.comments}>
@@ -32,29 +73,29 @@ export const ProjectsComments: React.FC<ProjectsCommentsProps> = ({ comments, on
                         <div className={css.comments_item_head}>
                             <div className={css.comments_item_img}>
                                 <img
-                                    className='img-cover'
+                                    className="img-cover"
                                     src={
-                                        comment.created_by.profile_picture ||
+                                        comment.author_member?.profile_picture ||
                                         '/img/icons/user-4.png'
                                     }
                                     alt="user"
                                 />
                             </div>
                             <p className={css.comments_item_name}>
-                                {comment.created_by.name || 'Unknown'}
+                                {comment.author_member?.name || 'Unknown'}
                             </p>
                             <p className={css.comments_item_createdAt}>
-                                {dayjs(comment.createdAt).fromNow()}
+                                {dayjs(comment.created_at).fromNow()}
                             </p>
                         </div>
-                        <p className={css.comments_item_text}>{comment.text}</p>
+                        <p className={css.comments_item_text}>{comment.body}</p>
                     </li>
                 ))}
             </ul>
-            <MessagePanel 
+            <MessagePanel
                 placeholder="Add your comment"
                 onSend={onSubmit}
-                className={css.comments_panel} 
+                className={css.comments_panel}
             />
         </div>
     );
