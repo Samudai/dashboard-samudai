@@ -21,7 +21,7 @@ import { Head } from '../head';
 import { Task } from '../task';
 import css from './tasks-board.module.scss';
 import { useHorizontalScroll } from 'hooks/useHorizontalScroll';
-import { ProjectsTaskCr } from 'components/@pages/projects/ui/projects-task-cr';
+import { ProjectsTaskDetails } from 'components/@pages/projects/ui/projects-task-cr';
 import { useCreateTask } from 'components/tasks-board/lib/hooks';
 
 interface TasksBoardProps {
@@ -226,7 +226,7 @@ function TasksBoardWrapper({
                 onClose={detailState.close}
                 effect="side"
                 children={
-                    <ProjectsTaskCr 
+                    <ProjectsTaskDetails 
                         project={project}
                         data={detailState.payload!}
                         column={columns.find(col => col.column_id === detailState.payload?.col)!}

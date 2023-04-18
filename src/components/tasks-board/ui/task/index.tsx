@@ -18,8 +18,6 @@ export const Task: React.FC<TaskProps> = ({ data, fields }) => {
         let target = ev.target as HTMLDivElement;
         if(target.closest("button")) return;
         detailState.open(data);
-
-        console.log('open')
     }
 
     return (
