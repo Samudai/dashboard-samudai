@@ -40,6 +40,7 @@ export const useTasks = () => {
 
     const activeDAO = useTypedSelector(selectActiveDao);
     const [tasks, setTasks] = useState<Task[]>([]);
+    const [contributors, setContributors] = useState<IMember[]>([]);
 
     const { daoid, projectId } = useParams<{
         daoid: string;
@@ -70,9 +71,11 @@ export const useTasks = () => {
         ) {
             console.log('td', taskData)
             setTasks(taskData?.data || []);
+            setContributors(taskData?.contributors || [])
         } else if(!!activeDAO && projectSuccess) {
             console.log('tfd', taskForFormData)
             setTasks(taskForFormData?.data || []);
+            setContributors(taskForFormData?.contributors || [])
         }
     };
 
@@ -369,6 +372,7 @@ export const useTasks = () => {
     return {
         isLoading: firstLoading || secondLoading || projectLoading,
         updateTask,
+        contributors,
         projectData,
         tasks,
     };

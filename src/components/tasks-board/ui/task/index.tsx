@@ -12,10 +12,18 @@ interface TaskProps {
 }
 
 export const Task: React.FC<TaskProps> = ({ data, fields }) => {
-    const { open } = useSubtaskState();
+    const { subtaskState, detailState } = useSubtaskState();
+
+    const handleOpen = (ev: React.MouseEvent<HTMLDivElement>) => {
+        let target = ev.target as HTMLDivElement;
+        if(target.closest("button")) return;
+        detailState.open(data);
+
+        console.log('open')
+    }
 
     return (
-        <div className={css.card}>
+        <div className={css.card} onClick={handleOpen}>
             {fields.includes("department") && (
                 <MultiSelect 
                     className={css.card_departments}
@@ -39,7 +47,7 @@ export const Task: React.FC<TaskProps> = ({ data, fields }) => {
                 </div>
             )}
             <div className={css.card_controls}>
-                <button className={css.card_subtaskBtn} onClick={open}>
+                <button className={css.card_subtaskBtn} onClick={subtaskState.open}>
                     <ProjectProgress 
                         done={0} 
                         total={4} 

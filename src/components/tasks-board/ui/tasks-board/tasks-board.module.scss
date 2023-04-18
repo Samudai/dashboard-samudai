@@ -11,6 +11,7 @@
     flex-direction: column;
 
     &Scrollbar {
+        padding-right: 8px;
         margin-right: -16px;
     }
 }
@@ -18,7 +19,7 @@
     flex: 1 1 auto;
     height: 0px;
     min-height: calc(100vh - 160px);
-    overflow: auto;
+    // overflow: auto;
 }
 .board_box {
     + .board_box {

@@ -48,7 +48,7 @@ export const projectApi = createApi({
     prepareHeaders: (headers, { getState }) => {
       if (true) {
         const projectId = 
-          localStorage.getItem('_projectId') || 
+          localStorage.getItem('_projectid') || 
           store.getState().commonReducer.projectid;
         headers.set('authorization', `Bearer ${localStorage.getItem('jwt')}`);
         headers.set('daoId', store.getState().commonReducer.activeDao);

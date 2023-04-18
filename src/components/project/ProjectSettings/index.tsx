@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
-import { IMember } from 'store/services/projects/model';
+// import { IMember } from 'store/services/projects/model';
 import Popup from 'components/@popups/components/Popup/Popup';
 import Managment from './Managment';
 import Project from './Project';
 import styles from '../styles/ProjectSettings.module.scss';
+import { IMember } from 'utils/types/User';
 
 interface ProjectSettingsProps {
   onClose?: () => void;

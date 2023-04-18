@@ -1,66 +1,61 @@
-import { ProjectsMember } from 'components/@pages/projects/ui/projects-member';
 import React, { useState } from 'react';
 import { useParams } from 'react-router-dom';
-import Button from 'ui/@buttons/Button/Button';
-import Head from 'ui/head';
-import PersonAddIcon from 'ui/SVG/PersonAddIcon';
-import PlusIcon from 'ui/SVG/PlusIcon';
-import AttachmentIcon from 'ui/SVG/AttachmentIcon';
-import SettingsIcon from 'ui/SVG/Settings';
-import css from './projects-board.module.scss';
-import { BoardGroupByEnum } from 'components/@pages/projects/types';
 import clsx from 'clsx';
+import usePopup from 'hooks/usePopup';
 import { getMockTasks } from 'components/@pages/projects/lib';
+import { BoardGroupByEnum } from 'components/@pages/projects/types';
+import { ProjectsMember } from 'components/@pages/projects/ui/projects-member';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import Loader from 'components/Loader/Loader';
+import ProjectAttachments from 'components/project/ProjectAttachments';
 import { TasksBoard } from 'components/tasks-board';
 import { useTasks } from 'components/tasks-board/lib/hooks';
-import Loader from 'components/Loader/Loader';
+import Button from 'ui/@buttons/Button/Button';
+import AttachmentIcon from 'ui/SVG/AttachmentIcon';
+import PersonAddIcon from 'ui/SVG/PersonAddIcon';
+import PlusIcon from 'ui/SVG/PlusIcon';
+import SettingsIcon from 'ui/SVG/Settings';
+import Head from 'ui/head';
+import css from './projects-board.module.scss';
+import ProjectSettings from 'components/project/ProjectSettings';
 
 const ProjectsBoard: React.FC = () => {
-    const [groupBy, setGroupBy] = useState(BoardGroupByEnum.STATUS); 
-    const { projectData, tasks, isLoading, updateTask } = useTasks();
-    // const [tasks, setTasks] = useState(getMockTasks());
+    const [groupBy, setGroupBy] = useState(BoardGroupByEnum.STATUS);
+    const { projectData, tasks, isLoading, updateTask, contributors } = useTasks();
+    const attachmentsPopup = usePopup();
+    const settingsPopup = usePopup();
     const { daoid } = useParams();
 
-    if(isLoading || !projectData) return <Loader /> 
+    if (isLoading || !projectData) return <Loader />;
 
     return (
         <div className={css.board}>
-            <Head 
+            <Head
                 classNameRoot={css.board_headComponent}
                 breadcrumbs={[
-                    { name: "Workspace" },
-                    { name: "Projects", href: `/${daoid}/projects` },
-                    { 
-                        name: projectData.project.title, 
+                    { name: 'Workspace' },
+                    { name: 'Projects', href: `/${daoid}/projects` },
+                    {
+                        name: projectData.project.title,
                         href: `/${daoid}/projects/${projectData.project.project_id}`,
-                        disabled: true
+                        disabled: true,
                     },
-                    { name: "Tasks" },
+                    { name: 'Tasks' },
                 ]}
             >
                 <div className={css.board_head}>
                     <div className={css.board_head_up}>
                         <Head.Title title={projectData.project.title} />
-                        
-                        <div className={css.board_head_panel}>
-                            
-                            <h3 className={css.board_head_title}>
-                                Reviewer
-                            </h3>
 
-                            <ProjectsMember 
+                        <div className={css.board_head_panel}>
+                            <h3 className={css.board_head_title}>Reviewer</h3>
+
+                            <ProjectsMember
                                 className={css.board_head_reviewer}
-                                values={[
-                                    {
-                                        member_id: 'dsds',
-                                        username: 'dsdsds',
-                                        name: 'Somename',
-                                        profile_picture: '/img/icons/user-3.png'
-                                    }
-                                ]}
+                                values={contributors}
                                 size={36}
-                                onChange={() => {}}
-                                icon={<PersonAddIcon style={{ width: "55%", height: "55%" }} />}
+                                onChange={(member) => console.log(member)}
+                                icon={<PersonAddIcon style={{ width: '55%', height: '55%' }} />}
                             />
 
                             <Button className={css.board_addColumnBtn} color="transparent">
@@ -76,17 +71,23 @@ const ProjectsBoard: React.FC = () => {
                                 <span>Payout</span>
                             </Button>
 
-                            <button className={css.board_iconBtn}>
+                            <button 
+                                className={css.board_iconBtn} 
+                                onClick={attachmentsPopup.open}
+                            >
                                 <AttachmentIcon />
                             </button>
-                            
-                            <button className={css.board_iconBtn}>
+
+                            <button 
+                                className={css.board_iconBtn}
+                                onClick={settingsPopup.open}
+                            >
                                 <SettingsIcon />
                             </button>
                         </div>
                     </div>
                     <div className={css.board_group}>
-                        {Object.values(BoardGroupByEnum).map(group => (
+                        {Object.values(BoardGroupByEnum).map((group) => (
                             <button
                                 className={clsx(
                                     css.board_group_btn,
@@ -103,17 +104,45 @@ const ProjectsBoard: React.FC = () => {
             </Head>
             <div className={css.board_tasks}>
                 <div className="container">
-                    <TasksBoard 
-                        groupBy={groupBy}
-                        items={tasks}
-                        columns={projectData.project.columns || []}
-                        onChange={() => {}}
-                        onUpdate={updateTask}
-                    />
+                    {projectData?.project && (
+                        <TasksBoard
+                            groupBy={groupBy}
+                            items={tasks}
+                            columns={projectData.project.columns || []}
+                            project={projectData.project}
+                            onChange={() => {}}
+                            onUpdate={updateTask}
+                        />
+                    )}
                 </div>
             </div>
+            {projectData?.project && (
+                <>
+                    <PopupBox
+                        active={attachmentsPopup.active}
+                        onClose={attachmentsPopup.close}
+                        children={
+                            <ProjectAttachments
+                                onClose={attachmentsPopup.close}
+                                project={projectData.project}
+                            />
+                        }
+                    />
+                    <PopupBox
+                        active={settingsPopup.active}
+                        onClose={settingsPopup.close}
+                        children={
+                            <ProjectSettings
+                                onClose={settingsPopup.close}
+                                project={projectData.project}
+                                members={contributors || []}
+                            />
+                        }
+                    />
+                </>
+            )}
         </div>
     );
-}
+};
 
 export default ProjectsBoard;

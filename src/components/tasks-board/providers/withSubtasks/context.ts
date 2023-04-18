@@ -1,9 +1,21 @@
-import usePopup from 'hooks/usePopup';
 import { createContext, useContext } from 'react';
+import { TaskResponse } from '@samudai_xyz/gateway-consumer-types';
+import usePopup from 'hooks/usePopup';
 
-type SubtasksContextType = ReturnType<typeof usePopup>;
+type PopupType<T = any> = {
+    active: boolean;
+    payload: T | null;
+    open: (payload?: T) => void;
+    toggle: (payload?: T) => void;
+    close: () => void;
+};
 
-export const SubtasksContext = createContext<SubtasksContextType>({
+type SubtasksContextType = {
+    subtaskState: PopupType;
+    detailState: PopupType<TaskResponse>;
+};
+
+const getState = () => ({
     active: false,
     payload: null,
     close: () => {},
@@ -11,13 +23,22 @@ export const SubtasksContext = createContext<SubtasksContextType>({
     toggle: () => {},
 });
 
+export const SubtasksContext = createContext<SubtasksContextType>({
+    subtaskState: getState(),
+    detailState: getState(),
+});
+
 export const useSubtaskInitialValue = () => {
-    const subtaskValue = usePopup();
-    return subtaskValue;
-}
+    const subtaskState = usePopup();
+    const detailState = usePopup<TaskResponse>();
+
+    return {
+        subtaskState,
+        detailState,
+    };
+};
 
 export const useSubtaskState = () => {
     const context = useContext(SubtasksContext);
     return context;
-}
-
+};
