@@ -1,0 +1,23 @@
+.nav {
+    width: 100%;
+    background: $clr-black;
+}
+.nav_list {
+    padding-left: 25px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+}
+.nav_item {
+    font: $font16;
+    color: #cbcbcb;
+
+    &:global(.active) {
+        color: $clr-green;
+        cursor: default;
+    }
+
+    + .nav_item {
+        margin-left: 60px;
+    }
+}

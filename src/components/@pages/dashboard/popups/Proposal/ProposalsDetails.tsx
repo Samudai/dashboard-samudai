@@ -48,7 +48,7 @@ const ProposalsDetails: React.FC<ProposalsDetailsProps> = ({
 
     !!response?.data?.discussion_id
       ? navigate(
-          `/${response?.data?.dao_id}/discussions/${response?.data?.discussion_id}`
+          `/${response?.data?.dao_id}/forum/${response?.data?.discussion_id}`
         )
       : createPopUp.open();
   };

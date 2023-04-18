@@ -1,0 +1,63 @@
+import React, { useCallback } from 'react';
+import clsx from 'clsx';
+import { useScrollbar } from 'hooks/useScrollbar';
+import { useDAO } from 'components/new-sidebar/lib/hooks';
+import PlusIcon from 'ui/SVG/PlusIcon';
+import { getInitial } from 'utils/utils';
+import css from './sidebar-daos.module.scss';
+
+interface SidebarDaosProps {
+    extended: boolean;
+    className?: string;
+    onShrinkMenu?: () => void;
+}
+
+export const SidebarDaos: React.FC<SidebarDaosProps> = ({ extended, className, onShrinkMenu }) => {
+    const { DAOList, activeDAO, handleAddDao, handleChangeDao } = useDAO(onShrinkMenu);
+    const { ref, isScrollbar } = useScrollbar<HTMLDivElement>();
+    const checkDaoActive = (daoId: string) => activeDAO.id === daoId;
+
+    const AddButton = useCallback(({ addDao }: { addDao: () => void }) => (
+        <button className={clsx(css.daos_item, css.daos_itemAdd)} onClick={addDao}>
+            <span className={css.daos_addBtn}>
+                <PlusIcon />
+            </span>
+        </button>
+    ), []);
+
+    console.log('scr', isScrollbar)
+
+    return (
+        <div
+            ref={ref}
+            className={clsx(
+                css.daos,
+                extended && css.daosExtended,
+                isScrollbar && css.daosScrollbar,
+                className
+            )}
+        >
+            <div className={css.daos_list}>
+                {DAOList.map((dao) => (
+                    <button
+                        className={clsx(
+                            css.daos_item,
+                            checkDaoActive(dao.id) && css.daos_itemActive
+                        )}
+                        onClick={!checkDaoActive(dao.id) ? () => handleChangeDao(dao) : undefined}
+                        key={dao.id}
+                    >
+                        <span className={css.daos_logo}>
+                            <span>{getInitial(dao.name)}</span>
+                        </span>
+                        <span className={css.daos_name}>
+                            <span>{dao.name}</span>
+                        </span>
+                    </button>
+                ))}
+                {!isScrollbar && <AddButton addDao={handleAddDao} />}
+            </div>
+            {isScrollbar && <AddButton addDao={handleAddDao} />}
+        </div>
+    );
+};

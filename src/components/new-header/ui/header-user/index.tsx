@@ -1,0 +1,70 @@
+import React, { useEffect, useState } from 'react';
+import { NavLink, useParams } from 'react-router-dom';
+import clsx from 'clsx';
+import routes from 'root/router/routes';
+import {
+    changeProfilePicture,
+    changeStreamId,
+    changeUserName,
+    selectProfilePicture,
+} from 'store/features/common/slice';
+import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import { getMemberId } from 'utils/utils';
+import css from './header-user.module.scss';
+
+export const HeaderUser: React.FC<{ className?: string }> = ({ className }) => {
+    const [fetchUserProfile] = useGetMemberByIdMutation();
+    const [userName, setUserName] = useState<string>('');
+    const dispatch = useTypedDispatch();
+    const profilePicture = useTypedSelector(selectProfilePicture);
+
+    useEffect(() => {
+        const localData = localStorage.getItem('signUp');
+        const parsedData = JSON.parse(localData!);
+        const id = parsedData.member_id;
+        fetchUserProfile({
+            member: {
+                type: 'member_id',
+                value: id,
+            },
+        })
+            .unwrap()
+            .then((res) => {
+                setUserName(res.data?.member?.name || '');
+                dispatch(
+                    changeProfilePicture({
+                        profilePicture: res.data?.member?.profile_picture || '',
+                    })
+                );
+                dispatch(
+                    changeStreamId({
+                        streamId: res.data?.member?.ceramic_stream || '',
+                    })
+                );
+                dispatch(
+                    changeUserName({
+                        userName: res.data?.member?.username || '',
+                    })
+                );
+            })
+            .catch((err) => {
+                console.error(err);
+            });
+    }, []);
+
+    return (
+        <NavLink
+            className={clsx(css.user, className)}
+            to={routes.profile.replace(':memberid', getMemberId())}
+        >
+            <span className={css.user_img}>
+                <img
+                    src={!!profilePicture ? profilePicture : '/img/icons/user-5.png'}
+                    alt="avatar"
+                />
+            </span>
+            <span className={css.user_name}>Johnson</span>
+        </NavLink>
+    );
+};

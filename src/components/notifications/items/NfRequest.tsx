@@ -55,7 +55,7 @@ const NfRequest: React.FC<NfRequestProps> = ({ type, data }) => {
           onClick={() => {
             if (!!data?.notificationContent?.metaData?.onView?.discussion_id) {
               navigate(
-                `/${data?.notificationContent?.metaData?.onView?.dao_id}/discussions/${data?.notificationContent?.metaData?.onView?.discussion_id}`
+                `/${data?.notificationContent?.metaData?.onView?.dao_id}/forum/${data?.notificationContent?.metaData?.onView?.discussion_id}`
               );
             }
             if (data?.notificationContent?.metaData?.onView?.project_id) {

@@ -101,7 +101,7 @@ const ViewForm: React.FC<ViewFormProps> = ({
             className={styles.headBtn}
             data-discuss
             onClick={() => {
-              navigate(`/${activeDAO}/discussions/${discussionId}`);
+              navigate(`/${activeDAO}/forum/${discussionId}`);
             }}
           >
             <span>Go to Discussion</span>
