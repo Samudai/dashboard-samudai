@@ -40,8 +40,6 @@ const Profiles: React.FC = () => {
     onActiveIndexChange: (swiper) => setActiveIndex(swiper.activeIndex),
   };
 
-  console.log(swiper);
-
   const [fetchData, loading] = useRequest(async function () {
     const res = await getDiscoveryMember({ daoId: daoid!, value: '' }).unwrap();
     setData([...res.data || [], ...res.data || []]);

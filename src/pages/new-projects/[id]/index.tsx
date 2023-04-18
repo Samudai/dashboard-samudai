@@ -13,12 +13,15 @@ import clsx from 'clsx';
 import { getMockTasks } from 'components/@pages/projects/lib';
 import { TasksBoard } from 'components/tasks-board';
 import { useTasks } from 'components/tasks-board/lib/hooks';
+import Loader from 'components/Loader/Loader';
 
 const ProjectsBoard: React.FC = () => {
     const [groupBy, setGroupBy] = useState(BoardGroupByEnum.STATUS); 
-    const {} = useTasks();
-    const [tasks, setTasks] = useState(getMockTasks());
+    const { projectData, tasks, isLoading, updateTask } = useTasks();
+    // const [tasks, setTasks] = useState(getMockTasks());
     const { daoid } = useParams();
+
+    if(isLoading || !projectData) return <Loader /> 
 
     return (
         <div className={css.board}>
@@ -27,13 +30,17 @@ const ProjectsBoard: React.FC = () => {
                 breadcrumbs={[
                     { name: "Workspace" },
                     { name: "Projects", href: `/${daoid}/projects` },
-                    { name: "Sleep App Project" },
+                    { 
+                        name: projectData.project.title, 
+                        href: `/${daoid}/projects/${projectData.project.project_id}`,
+                        disabled: true
+                    },
                     { name: "Tasks" },
                 ]}
             >
                 <div className={css.board_head}>
                     <div className={css.board_head_up}>
-                        <Head.Title title='Sleep App Project' />
+                        <Head.Title title={projectData.project.title} />
                         
                         <div className={css.board_head_panel}>
                             
@@ -99,7 +106,9 @@ const ProjectsBoard: React.FC = () => {
                     <TasksBoard 
                         groupBy={groupBy}
                         items={tasks}
-                        onChange={setTasks}
+                        columns={projectData.project.columns || []}
+                        onChange={() => {}}
+                        onUpdate={updateTask}
                     />
                 </div>
             </div>

@@ -45,7 +45,6 @@ const Activity: React.FC = (props = {}) => {
     getActivity(daoid!)
       .unwrap()
       .then((res) => {
-        console.log('activity', res);
         setActivityResponse(res);
         const data = res.data.map((item, id) => {
           return {
@@ -56,7 +55,6 @@ const Activity: React.FC = (props = {}) => {
             time: getTime(item.timestamp_property),
           };
         });
-        console.log('activity resp', data);
         let uniq: any = {};
         res.data.forEach((item) => {
           if (item.project_id) {

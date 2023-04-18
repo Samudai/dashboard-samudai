@@ -1,16 +1,18 @@
 import React, { useMemo, useState } from 'react';
 import { DropResult } from 'react-beautiful-dnd';
+import { SubtasksBoard } from '../subtasks-board';
+import { Task as ITask, ProjectColumn, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { useScrollbar } from 'hooks/useScrollbar';
 import {
     countAllTasks,
-    getDynamicColumns,
     groupByContributor,
     groupByDepartment,
     groupByStatus,
 } from 'components/@pages/projects/lib';
 import { BoardGroupByEnum, ITemporaryTaskItem } from 'components/@pages/projects/types';
-import { useSubtaskState, WithSubtasks } from 'components/tasks-board/providers/withSubtasks';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import { WithSubtasks, useSubtaskState } from 'components/tasks-board/providers/withSubtasks';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import { Board } from '../board';
@@ -18,19 +20,25 @@ import { Creator } from '../creator';
 import { Head } from '../head';
 import { Task } from '../task';
 import css from './tasks-board.module.scss';
-import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import { SubtasksBoard } from '../subtasks-board';
 
 interface TasksBoardProps {
     className?: string;
     groupBy: BoardGroupByEnum;
-    items: ITemporaryTaskItem[];
-    onChange: (tasks: ITemporaryTaskItem[]) => void;
+    items: TaskResponse[];
+    columns: ProjectColumn[];
+    onChange: (tasks: TaskResponse[]) => void;
+    onUpdate: (task: ITask, dropResult: DropResult) => void;
 }
 
-function TasksBoardWrapper({ className, groupBy, items, onChange }: TasksBoardProps) {
+function TasksBoardWrapper({
+    className,
+    groupBy,
+    items,
+    columns,
+    onChange,
+    onUpdate,
+}: TasksBoardProps) {
     const subtaskState = useSubtaskState();
-    const [columns] = useState(getDynamicColumns(items));
     const { ref, isScrollbar } = useScrollbar<HTMLDivElement>();
 
     const renderItems = useMemo(() => {
@@ -45,14 +53,15 @@ function TasksBoardWrapper({ className, groupBy, items, onChange }: TasksBoardPr
         return groupByStatus(columns, items);
     }, [items, groupBy, columns]);
 
-    const handleChange = (groupIndex: number, { source, destination }: DropResult) => {
+    const handleChange = (groupIndex: number, dropResult: DropResult) => {
+        const { source, destination } = dropResult;
         let dbItems = items;
         if (!destination) return null;
         if (source.droppableId === destination.droppableId && source.index === destination.index) {
             return null;
         }
-        let sourceItem: ITemporaryTaskItem | undefined;
-        let destinationCol: ITemporaryTaskItem[] = [];
+        let sourceItem: TaskResponse | undefined;
+        let destinationCol: TaskResponse[] = [];
 
         for (let i = 0; i < renderItems.length; i++) {
             let { data } = renderItems[i];
@@ -60,10 +69,10 @@ function TasksBoardWrapper({ className, groupBy, items, onChange }: TasksBoardPr
             if (i !== groupIndex) continue;
 
             for (let col of data) {
-                if (col.column === destination.droppableId) {
+                if (col.column.column_id.toString() === destination.droppableId) {
                     destinationCol = col.items;
                 }
-                if (col.column === source.droppableId) {
+                if (col.column.column_id.toString() === source.droppableId) {
                     sourceItem = col.items.find((_, id) => id === source.index);
                 }
             }
@@ -84,17 +93,26 @@ function TasksBoardWrapper({ className, groupBy, items, onChange }: TasksBoardPr
             position = nextItem.position / 2;
         }
 
-        onChange(
-            dbItems.map((item) =>
-                item.task_id === sourceItem?.task_id
-                    ? {
-                          ...item,
-                          status: destination.droppableId,
-                          position,
-                      }
-                    : item
-            )
+        onUpdate(
+            {
+                ...sourceItem,
+                position,
+                col: +destination.droppableId,
+            },
+            dropResult
         );
+
+        // onChange(
+        //     dbItems.map((item) =>
+        //         item.task_id === sourceItem?.task_id
+        //             ? {
+        //                   ...item,
+        //                   status: destination.droppableId,
+        //                   position,
+        //               }
+        //             : item
+        //     )
+        // );
     };
 
     return (
@@ -107,7 +125,11 @@ function TasksBoardWrapper({ className, groupBy, items, onChange }: TasksBoardPr
                         isScrollbar && css.board_wrapperScrollbar
                     )}
                 >
-                    <Head data={renderItems[0]?.data} />
+                    <Head
+                        data={
+                            renderItems[0]?.data || columns.map((column) => ({ column, items: [] }))
+                        }
+                    />
                     <div ref={ref} className={`orange-scrollbar ${css.board_container}`}>
                         {renderItems.map((item, index) =>
                             item.data.length > 0 ? (
@@ -182,7 +204,7 @@ function TasksBoardWrapper({ className, groupBy, items, onChange }: TasksBoardPr
                 active={subtaskState.active}
                 onClose={subtaskState.close}
                 effect="bottom"
-                children={<SubtasksBoard />}
+                children={<SubtasksBoard columns={columns} />}
             />
         </>
     );

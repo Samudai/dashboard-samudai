@@ -1,10 +1,12 @@
-import { ITemporarySubtaskItem } from 'components/@pages/projects/types';
+import { RequiredFields } from 'components/@pages/projects/lib';
 import React from 'react';
 import CommentsIcon from 'ui/SVG/CommentsIcon';
 import css from './subtask.module.scss';
 
 interface SubtaskProps {
-    data: ITemporarySubtaskItem;
+    data: RequiredFields & {
+        title: string;
+    };
 }
 
 export const Subtask: React.FC<SubtaskProps> = ({ data }) => {
@@ -15,17 +17,17 @@ export const Subtask: React.FC<SubtaskProps> = ({ data }) => {
                 <div className={css.card_contributor}>
                     <div className={css.card_contributor_img}>
                         <img 
-                            src={data.created_by.profile_picture || "/img/icons/user-4.png"} 
+                            src={data.created_by_member?.profile_picture || "/img/icons/user-4.png"} 
                             className="img-cover" 
                             alt="contributor"
                         />
                     </div>
-                    <p className={css.card_contributor_name}>{data.created_by.name || "Unknown"}</p>
+                    <p className={css.card_contributor_name}>{data.created_by_member?.name || "Unknown"}</p>
                 </div>
 
                 <button className={css.card_commentsBtn}>
                     <CommentsIcon />
-                    <span>{data.comments}</span>
+                    <span>20</span>
                 </button>
             </div>
         </div>

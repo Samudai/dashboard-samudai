@@ -46,7 +46,6 @@ const Balance: React.FC = (props = {}) => {
         const bal = await gnosis.getSafeBalance();
         const balance = bal as GnosisTypes.SafeBalanceUsdResponse[];
         dispatch(changeTokenCurrency({ tokenCurrency: res?.data?.chain_id || 0 }));
-        console.log('gnosis', balance);
         if (balance[0] && balance[0].balance && balance[0].fiatBalance) {
           let totalBal = 0;
           balance.map((item) => (totalBal += parseFloat(item.fiatBalance)));
@@ -57,7 +56,6 @@ const Balance: React.FC = (props = {}) => {
           // setFiatBalance(balance[0].fiatBalance);
           setFiatBalance(Math.round(totalBal * 100) / 100);
         }
-        console.log('bal:', bal);
       } catch (err) {
         console.error(err);
       }

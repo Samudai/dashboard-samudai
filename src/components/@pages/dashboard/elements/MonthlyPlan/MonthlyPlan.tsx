@@ -21,7 +21,6 @@ const MonthlyPlan: React.FC = () => {
       try {
         const res = await getProgress(daoid!).unwrap();
 
-        console.log('monthly', res);
         let count = 0;
         let completed = 0;
         res.data.projects.map((item: any) => {
@@ -31,11 +30,9 @@ const MonthlyPlan: React.FC = () => {
         setTotal(count);
         targetData.value = count;
         targetData.duration = count;
-        console.log('monthly', targetData);
         setComplete(completed);
         doneData.value = completed;
         doneData.duration = count;
-        console.log('monthly', doneData);
       } catch (err) {
         toast('Failure', 5000, 'Work Plan fetching failed', '');
       }

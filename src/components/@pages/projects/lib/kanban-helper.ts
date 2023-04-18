@@ -1,15 +1,21 @@
+import { ProjectColumn } from '@samudai_xyz/gateway-consumer-types';
 import { IMember } from 'utils/types/User';
+
+export interface ProjectTasksWithColumn<T extends RequiredFields> {
+    column: ProjectColumn;
+    items: T[];
+}
 
 export interface RequiredFields {
     task_id?: string;
     subtask_id?: string;
-    created_by?: IMember;
+    created_by_member?: IMember;
     departments?: {
         value: string | number;
         label: string;
     }[];
     position: number;
-    status: string;
+    col: number;
 }
 
 // export interface RequiredFieldsMember extends RequiredFields {
@@ -24,7 +30,7 @@ export interface RequiredFields {
 // }
 
 export interface SortByStatus<T extends RequiredFields> {
-    column: string;
+    column: ProjectColumn;
     items: T[];
 }
 
@@ -45,7 +51,7 @@ export interface GroupByStatus<T extends RequiredFields>  {
     data: T[];
 }
 
-export function countAllTasks<T extends RequiredFields>(data: SortByStatus<T>[]) {
+export function countAllTasks<T extends RequiredFields>(data: ProjectTasksWithColumn<T>[]) {
     return data.reduce((acc, item) => acc + item.items.length, 0);
 }
 
@@ -53,22 +59,23 @@ export function sortTasksByOrder<T extends RequiredFields>(arr: T[]) {
     return arr.sort((item1, item2) => item1.position - item2.position);
 }
 
-export function sortTasksByStatus<T extends RequiredFields>(columns: SortByStatus<T>[], arr: T[]) {
-    const groups: SortByStatus<T>[] = columns.map((col) => ({
-        column: col.column,
+export function sortTasksByStatus<T extends RequiredFields>(columns: ProjectColumn[], arr: T[]) {
+    const groups: ProjectTasksWithColumn<T>[] = columns.map((col) => ({
+        column: col,
         items: [],
     }));
 
     for (let item of arr) {
-        let group = groups.find((g) => g.column === item.status);
+        let group = groups.find((g) => g.column.column_id === item.col);
         if (group) {
             group.items.push(item);
-        } else {
-            groups.push({
-                column: item.status,
-                items: [item],
-            });
-        }
+        } 
+        // else {
+        //     groups.push({
+        //         column: item.col,
+        //         items: [item],
+        //     });
+        // }
     }
 
     return groups.map((item) => ({ ...item, items: sortTasksByOrder(item.items) }));
@@ -78,30 +85,30 @@ export function getDynamicColumns<T extends RequiredFields>(arr: T[]) {
     const columns: Omit<SortByStatus<T>, 'type'>[] = [];
 
     for (let item of arr) {
-        let group = columns.find((g) => g.column === item.status);
-        if (!group) {
-            columns.push({ column: item.status, items: [] });
-        }
+        let group = columns.find((g) => g.column.column_id === item.col);
+        // if (!group) {
+        //     columns.push({ column: item.status, items: [] });
+        // }
     }
 
     return columns;
 }
 
-export function groupByStatus<T extends RequiredFields>(columns: SortByStatus<T>[], arr: T[]) {
+export function groupByStatus<T extends RequiredFields>(columns: ProjectColumn[], arr: T[]) {
     const data = sortTasksByStatus(columns, arr);
     return [{ data, type: 'status' as const }];
 }
 
-export function groupByContributor<T extends RequiredFields>(columns: SortByStatus<T>[], arr: T[]) {
+export function groupByContributor<T extends RequiredFields>(columns: ProjectColumn[], arr: T[]) {
     const groups: GroupByContributor<T>[] = [];
 
     for (let item of arr) {
-        let group = groups.find((g) => g.contributor?.member_id === item.created_by?.member_id);
+        let group = groups.find((g) => g.contributor?.member_id === item.created_by_member?.member_id);
         if (group) {
             group.data.push(item);
         } else {
             groups.push({
-                contributor: item.created_by,
+                contributor: item.created_by_member,
                 data: [item],
                 type: 'contributor',
             });
@@ -111,7 +118,7 @@ export function groupByContributor<T extends RequiredFields>(columns: SortByStat
     return groups.map((item) => ({ ...item, data: sortTasksByStatus(columns, item.data) }));
 }
 
-export function groupByDepartment<T extends RequiredFields>(columns: SortByStatus<T>[], arr: T[]) {
+export function groupByDepartment<T extends RequiredFields>(columns: ProjectColumn[], arr: T[]) {
     const groups: GroupByDepartment<T>[] = [];
 
     for (let item of arr) {

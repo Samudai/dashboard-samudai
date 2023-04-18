@@ -61,7 +61,6 @@ const Proposals: React.FC = () => {
     const snap = new Snapshot(daoData?.snapshot || '');
     localStorage.setItem('daoData', daoData?.snapshot!);
     const recentVal = await snap.getRecentProposals();
-    console.log('recentVal:', recentVal);
     setData(recentVal.data.proposals);
     setLoading1(false);
   };

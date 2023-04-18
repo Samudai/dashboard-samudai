@@ -1,4 +1,4 @@
-import { ITemporaryTaskItem } from 'components/@pages/projects/types';
+import { TaskResponse } from '@samudai_xyz/gateway-consumer-types';
 import MultiSelect from 'components/multi-select';
 import { useSubtaskState } from 'components/tasks-board/providers/withSubtasks';
 import React from 'react';
@@ -7,7 +7,7 @@ import CommentsIcon from 'ui/SVG/CommentsIcon';
 import css from './task.module.scss';
 
 interface TaskProps {
-    data: ITemporaryTaskItem;
+    data: TaskResponse;
     fields: ("department" | "person")[];
 }
 
@@ -20,7 +20,7 @@ export const Task: React.FC<TaskProps> = ({ data, fields }) => {
                 <MultiSelect 
                     className={css.card_departments}
                     classNameItem={css.card_departments_item}
-                    data={data.departments}
+                    data={[]}
                     onChange={() => {}}
                     disabled
                 />
@@ -30,12 +30,12 @@ export const Task: React.FC<TaskProps> = ({ data, fields }) => {
                 <div className={css.card_person}>
                     <div className={css.card_person_img}>
                         <img 
-                            src={data.created_by.profile_picture || "/img/icons/user-4.png"} 
+                            src={data.created_by_member?.profile_picture || "/img/icons/user-4.png"} 
                             className="img-cover" 
                             alt="user" 
                         />
                     </div>
-                    <p className={css.card_person_name}>{data.created_by.name || "Unknown"}</p>
+                    <p className={css.card_person_name}>{data.created_by_member?.name || "Unknown"}</p>
                 </div>
             )}
             <div className={css.card_controls}>

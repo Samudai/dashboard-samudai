@@ -1,5 +1,6 @@
+import { ProjectColumn,  } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
-import { getDynamicColumns, groupByStatus } from 'components/@pages/projects/lib';
+import { groupByStatus, RequiredFields } from 'components/@pages/projects/lib';
 import { getMockSubTasks } from 'components/@pages/projects/lib/mockTasks';
 import { ITemporarySubtaskItem } from 'components/@pages/projects/types';
 import Popup from 'components/@popups/components/Popup/Popup';
@@ -13,14 +14,14 @@ import { Subtask } from '../subtask';
 import css from './subtasks-board.module.scss';
 
 interface SubtasksBoardProps {
-
+    columns: ProjectColumn[];
+    // tasks: RequiredFields[];
 }
 
 const mockItems = getMockSubTasks();
 
-export const SubtasksBoard: React.FC<SubtasksBoardProps> = (props) => {
+export const SubtasksBoard: React.FC<SubtasksBoardProps> = ({ columns }) => {
     const [items, setItems] = useState(mockItems)
-    const [columns] = useState(getDynamicColumns(items));
     const { ref, isScrollbar } = useScrollbar<HTMLDivElement>();
 
     const handleChange = (groupIndex: number, { source, destination }: DropResult) => {
@@ -35,49 +36,47 @@ export const SubtasksBoard: React.FC<SubtasksBoardProps> = (props) => {
         let sourceItem: ITemporarySubtaskItem | undefined;
         let destinationCol: ITemporarySubtaskItem[] = [];
 
-        for (let i = 0; i < renderItems.length; i++) {
-            let { data } = renderItems[i];
+        // for (let i = 0; i < renderItems.length; i++) {
+        //     let { data } = renderItems[i];
 
-            if (i !== groupIndex) continue;
+        //     if (i !== groupIndex) continue;
 
-            for (let col of data) {
-                if (col.column === destination.droppableId) {
-                    destinationCol = col.items;
-                }
-                if (col.column === source.droppableId) {
-                    sourceItem = col.items.find((_, id) => id === source.index);
-                }
-            }
-        }
+        //     for (let col of data) {
+        //         if (col.column === destination.droppableId) {
+        //             destinationCol = col.items;
+        //         }
+        //         if (col.column === source.droppableId) {
+        //             sourceItem = col.items.find((_, id) => id === source.index);
+        //         }
+        //     }
+        // }
 
-        if (!sourceItem || !destinationCol) return;
+        // if (!sourceItem || !destinationCol) return;
 
-        let prevItem = destinationCol[destination.index - 1];
-        let nextItem = destinationCol[destination.index];
+        // let prevItem = destinationCol[destination.index - 1];
+        // let nextItem = destinationCol[destination.index];
 
-        let position = sourceItem.position;
+        // let position = sourceItem.position;
 
-        if (prevItem && nextItem) {
-            position = (prevItem.position + nextItem.position) / 2;
-        } else if (prevItem) {
-            position = prevItem.position + prevItem.position / 2;
-        } else if (nextItem) {
-            position = nextItem.position / 2;
-        }
+        // if (prevItem && nextItem) {
+        //     position = (prevItem.position + nextItem.position) / 2;
+        // } else if (prevItem) {
+        //     position = prevItem.position + prevItem.position / 2;
+        // } else if (nextItem) {
+        //     position = nextItem.position / 2;
+        // }
 
-        console.log(prevItem, nextItem, position, destination, sourceItem)
-
-        setItems(
-            dbItems.map((item) =>
-                item.subtask_id === sourceItem?.subtask_id
-                    ? {
-                          ...item,
-                          status: destination.droppableId,
-                          position,
-                      }
-                    : item
-            )
-        );
+        // setItems(
+        //     dbItems.map((item) =>
+        //         item.subtask_id === sourceItem?.subtask_id
+        //             ? {
+        //                   ...item,
+        //                   status: destination.droppableId,
+        //                   position,
+        //               }
+        //             : item
+        //     )
+        // );
     };
 
     const renderItems = useMemo(() =>  groupByStatus(columns, items), [columns, items]);
