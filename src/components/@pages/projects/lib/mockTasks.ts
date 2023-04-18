@@ -1,3 +1,4 @@
+import { RequiredFields } from 'components/@pages/projects/lib';
 import { ITemporarySubtaskItem, ITemporaryTaskItem } from './../types';
 
 export const getMockTasks = (): ITemporaryTaskItem[] => [
@@ -129,122 +130,113 @@ export const getMockTasks = (): ITemporaryTaskItem[] => [
     },
 ];
 
-export const getMockSubTasks = (): ITemporarySubtaskItem[] => [
+export const getMockSubTasks = () => [
     {
         subtask_id: 'sdsd',
-        created_by: {
+        created_by_member: {
             member_id: '1',
             username: 'daymere',
             name: 'Daymere(Ivan)',
             profile_picture: '/img/icons/user-4.png',
         },
-        comments: 20,
         title: 'Adaptive Version',
-        status: 'Backlog',
+        col: 0,
         position: 65536,
     },
     {
         subtask_id: 'sdsd1',
-        created_by: {
+        created_by_member: {
             member_id: '1',
             username: 'daymere',
             name: 'Daymere(Ivan)',
             profile_picture: '/img/icons/user-4.png',
         },
-        comments: 20,
         title: 'Mockups',
-        status: 'Backlog',
+        col: 0,
         position: 131072,
     },
     {
         subtask_id: 'sdsd2',
-        created_by: {
+        created_by_member: {
             member_id: '2',
             username: 'Ann',
             name: 'Anastasia',
             profile_picture: '/img/icons/user-2.png',
         },
-        comments: 20,
         title: 'Stylegiude Updates',
-        status: 'To Do',
+        col: 1,
         position: 65536,
     },
     {
         subtask_id: 'sdsd3',
-        created_by: {
+        created_by_member: {
             member_id: '2',
             username: 'Ann',
             name: 'Anastasia',
             profile_picture: '/img/icons/user-2.png',
         },
-        comments: 20,
         title: 'Animationd',
-        status: 'To Do',
+        col: 1,
         position: 65536,
     },
     {
         subtask_id: 'sdsd4',
-        created_by: {
+        created_by_member: {
             member_id: '3',
             username: 'alen',
             name: 'Alena Williams',
             profile_picture: '/img/icons/user-1.png',
         },
-        comments: 20,
         title: 'Adaptive Version 2',
-        status: 'In Progress',
+        col: 2,
         position: 131072,
     },
     {
         subtask_id: 'sdsd11',
-        created_by: {
+        created_by_member: {
             member_id: '4',
             username: 'alen',
             name: 'Phylp Marvin',
             profile_picture: '/img/icons/user-2.png',
         },
-        comments: 20,
         title: 'Lorem ipsum',
-        status: 'Reviews',
+        col: 3,
         position: 65536,
     },
     {
         subtask_id: 'sdsd5',
-        created_by: {
+        created_by_member: {
             member_id: '4',
             username: 'alen',
             name: 'Phylp Marvin',
             profile_picture: '/img/icons/user-2.png',
         },
-        comments: 20,
         title: 'Adaptive Version 1',
-        status: 'In Progress',
+        col: 2,
         position: 65536,
     },
     {
         subtask_id: 'sdsd6',
-        created_by: {
+        created_by_member: {
             member_id: '4',
             username: 'alen',
             name: 'Phylp Marvin',
             profile_picture: '/img/icons/user-2.png',
         },
-        comments: 20,
         title: 'Adaptive Version',
-        status: 'Done',
+        col: 4,
         position: 65536,
     },
     {
         subtask_id: 'sdsd7',
-        created_by: {
+        created_by_member: {
             member_id: '3',
             username: 'alen',
             name: 'Anastasia',
             profile_picture: '/img/icons/user-3.png',
         },
-        comments: 20,
         title: 'Not Adaptive Version',
-        status: 'Done',
+        col: 4,
         position: 131072,
     },
 ];

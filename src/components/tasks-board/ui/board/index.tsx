@@ -9,7 +9,7 @@ interface BoardProps<T extends RequiredFields> {
     data: SortByStatus<T>[];
     onChange: OnDragEndResponder;
     renderElement: (data: T, index: number) => JSX.Element;
-    renderCreator?: (columnId: string) => JSX.Element;
+    renderCreator?: (columnId: string | number) => JSX.Element;
 }
 
 export function Board<T extends RequiredFields>({
@@ -24,7 +24,9 @@ export function Board<T extends RequiredFields>({
             <div className={clsx(css.board, className)}>
                 <DragDropContext onDragEnd={onChange}>
                     {data.map((group) => (
-                        <Droppable key={group.column} droppableId={group.column}>
+                        <Droppable key={group.column.column_id} droppableId={
+                            group.column.column_id.toString()
+                        }>
                             {(provided, snapshot) => (
                                 <div
                                     className={clsx(
@@ -57,7 +59,7 @@ export function Board<T extends RequiredFields>({
                                     {provided.placeholder}
                                     {renderCreator && (
                                         <div className={css.board_creator}>
-                                            {renderCreator(group.column)}
+                                            {renderCreator(group.column.column_id)}
                                         </div>
                                     )}
                                 </div>
