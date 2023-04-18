@@ -4,7 +4,6 @@ import { useConnection } from 'hooks/use-connection';
 import usePopup from 'hooks/usePopup';
 import { ProjectsList } from 'components/@pages/projects';
 import { useFetchProjects } from 'components/@pages/projects/lib';
-import { ProjectsTaskCr } from 'components/@pages/projects/ui/projects-task-cr';
 import Calendar from 'components/@pages/totalProjects/elements/Calendar';
 import ProjectCreate from 'components/@popups/ProjectCreate/ProjectCreate';
 import ProjectImport from 'components/@popups/ProjectImport/ProjectImport';

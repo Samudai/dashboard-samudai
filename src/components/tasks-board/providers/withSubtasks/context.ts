@@ -1,6 +1,7 @@
 import { createContext, useContext } from 'react';
 import { TaskResponse } from '@samudai_xyz/gateway-consumer-types';
 import usePopup from 'hooks/usePopup';
+import { RequiredFields } from 'components/@pages/projects/lib';
 
 type PopupType<T = any> = {
     active: boolean;
@@ -13,6 +14,7 @@ type PopupType<T = any> = {
 type SubtasksContextType = {
     subtaskState: PopupType;
     detailState: PopupType<TaskResponse>;
+    subtaskDetailState: PopupType<RequiredFields & { title: string }>;
 };
 
 const getState = () => ({
@@ -26,15 +28,18 @@ const getState = () => ({
 export const SubtasksContext = createContext<SubtasksContextType>({
     subtaskState: getState(),
     detailState: getState(),
+    subtaskDetailState: getState(),
 });
 
 export const useSubtaskInitialValue = () => {
     const subtaskState = usePopup();
     const detailState = usePopup<TaskResponse>();
+    const subtaskDetailState = usePopup<RequiredFields & { title: string }>();
 
     return {
         subtaskState,
         detailState,
+        subtaskDetailState,
     };
 };
 

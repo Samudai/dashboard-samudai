@@ -31,9 +31,9 @@ import { IMember } from 'utils/types/User';
 import { getMemberId } from 'utils/utils';
 import { ProjectsComments, ProjectsFiles, ProjectsSubtasks } from './components';
 import { ISubtask, ITemporaryComment } from './types';
-import css from './projects-task-cr.module.scss';
+import css from './projects-task-details.module.scss';
 
-interface ProjectsTaskCrProps {
+interface ProjectsTaskDetailsProps {
     data?: TaskResponse;
     column: ProjectColumn;
     project: ProjectResponse;
@@ -57,7 +57,7 @@ type TaskTabs = 'subtasks' | 'files' | 'comments';
 
 const tabs = ['subtasks', 'files', 'comments'] as const;
 
-export const ProjectsTaskCr: React.FC<ProjectsTaskCrProps> = ({ data, column, project }) => {
+export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({ data, column, project }) => {
     const { daoid } = useParams<{ daoid: string }>();
     const daoAccess = useTypedSelector(selectAccessList)?.[daoid!];
     const [activeTab, setActiveTab] = useState<TaskTabs>('subtasks');
