@@ -52,8 +52,9 @@ export const useDAO = (callback?: () => void) => {
                 if (path[2] === 'dashboard') newPath = path.slice(0, 4).join('/');
                 else if (path[2] === 'settings') newPath = path.slice(0, 6).join('/');
                 else if (path[2] === 'projects') newPath = path.slice(0, 8).join('/');
-                else newPath = path.slice(0, 3).join('/');
-                // const newPath = path.join('/');
+                else newPath = path.join('/');
+                // else newPath = path.slice(0, 3).join('/');
+                console.log('ROUTES', path, newPath);
                 navigate(`${newPath}`);
             }
         } else {
@@ -108,6 +109,7 @@ export const useDAO = (callback?: () => void) => {
                 dispatch(changeTokenGating({ token_gating: response?.data?.[0].token_gating! }));
                 setDAOList(dao! || []);
                 setActiveDAO(dao?.find((val) => val.id === daoid) || dao![0] || ({} as DAOType));
+                console.log(loadUrl);
                 if (!!dao![0].id) {
                     if (!!loadUrl) {
                         if (loadUrl === '/' || '/signup' || '/check')

@@ -9,6 +9,7 @@ import {
     ForumPostCard,
     ForumPostInfo,
     useFetchDiscussion,
+    useForum,
 } from 'components/@pages/forum';
 import { ForumComments } from 'components/@pages/forum';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
@@ -21,6 +22,7 @@ import { comments, discussions, optIn } from 'store/features/discussion/slice';
 import { useTypedSelector } from 'hooks/useStore';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import { selectAccessList } from 'store/features/common/slice';
+import { useLazyUpdateViewQuery } from 'store/services/Discussion/discussion';
 
 interface IMember {
     member_id?: string;
@@ -36,12 +38,14 @@ const Buzzing: React.FC = () => {
         fetchComments,
         addParticipants,
     } = useFetchDiscussion(discussionId);
+    const { loaded, fetchDiscussions } = useForum();
     const [participants, setParticipants] = useState<IMember[]>([]);
     const inviteModal = usePopup();
     const access = useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
     const messages = useTypedSelector(comments);
     const discussionItems = useTypedSelector(discussions);
     const showControl = useTypedSelector(optIn);
+    const [updateView] = useLazyUpdateViewQuery();
 
     const handleAddParticipant = () => {
         addParticipants(participants.map(member => member.member_id!)).then(inviteModal.close);
@@ -63,12 +67,17 @@ const Buzzing: React.FC = () => {
         fetchComments();
     }, [discussionId]);
 
-    console.log(discussionId);
+    useEffect(() => {
+        if (!discussionItems.length) {
+            fetchDiscussions();
+            updateView(discussionId!);
+        };
+    }, [discussionItems]);
 
     return (
         <div className={css.post}>
-            {loading && <Loader />}
-            {!loading && discussion && (
+            {(loading || loaded) && <Loader />}
+            {!(loading || loaded) && discussion && (
                 <>
                     <Head
                         breadcrumbs={[
