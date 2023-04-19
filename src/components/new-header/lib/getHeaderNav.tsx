@@ -26,49 +26,46 @@ export const getHeaderNav = (): HeaderNavItem[] => [
         icon: () => <SidebarIcons.Dashboard />,
         sublinks: [
             {
-                daoType: 'Contributor',
-                type: 'link',
-                name: 'Profile',
-                getHref: (payload) => `/${payload?.accountId}/profile`,
-                exact: true
-            },
-            {
-                daoType: 'Contributor',
-                type: 'link',
-                name: 'Projects',
-                getHref: (payload) => `/${payload?.accountId}/profile/projects`,
-            },
-            {
-                daoType: 'Contributor',
-                type: 'link',
-                name: 'Clans',
-                getHref: (payload) => `/${payload?.accountId}/profile/clans`,
-            },
-            {
-                daoType: 'Admin',
                 type: 'dashboard-dash',
                 name: 'Dashboard',
                 getHref: (payload) => `/${payload?.daoId}/dashboard/1`,
             },
+            // {
+            //     daoType: 'Contributor',
+            //     type: 'link',
+            //     name: 'Profile',
+            //     getHref: (payload) => `/${payload?.accountId}/profile`,
+            //     exact: true
+            // },
+            // {
+            //     daoType: 'Contributor',
+            //     type: 'link',
+            //     name: 'Projects',
+            //     getHref: (payload) => `/${payload?.accountId}/profile/projects`,
+            // },
+            // {
+            //     daoType: 'Contributor',
+            //     type: 'link',
+            //     name: 'Clans',
+            //     getHref: (payload) => `/${payload?.accountId}/profile/clans`,
+            // },
             {
-                daoType: 'Admin',
                 type: 'link',
                 name: 'Projects',
                 getHref: (payload) => `/${payload?.daoId}/projects`,
             },
             {
-                daoType: 'Admin',
                 type: 'link',
                 name: 'Team',
                 getHref: (payload) => `/${payload?.daoId}/team`,
             },
             {
+                daoType: 'Admin',
                 type: 'link',
                 name: 'Payments',
                 getHref: (payload) => `/${payload?.daoId}/payments`,
             },
             {
-                daoType: 'Admin',
                 type: 'link',
                 name: 'Forum',
                 getHref: (payload) => `/${payload?.daoId}/forum`,

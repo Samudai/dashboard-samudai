@@ -17,8 +17,6 @@ interface ForumFilterProps {
     toggleTags: (name: string) => void;
 }
 
-const categories = Object.values(DiscussionEnums.DiscussionCategory);
-
 export const ForumFilter: React.FC<ForumFilterProps> = ({
     tags,
     filter,
@@ -28,6 +26,12 @@ export const ForumFilter: React.FC<ForumFilterProps> = ({
     const [active, setActive] = useState(false);
     const { ref, isScrollbar } = useScrollbar<HTMLUListElement>();
     const filterRef = useClickOutside<HTMLDivElement>(() => setActive(false));
+
+    const capitaliseFirstLetter = (string: string) => {
+        return string.charAt(0).toUpperCase() + string.slice(1);
+    };
+
+    const categories = Object.values(DiscussionEnums.DiscussionCategory).map(str => capitaliseFirstLetter(str));
 
     const tagInFilter = (name: string) =>
         filter.tags.findIndex((t) => t.toLowerCase() === name.toLowerCase()) !== -1;
