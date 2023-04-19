@@ -9,6 +9,7 @@ import ArchiveIcon from 'ui/SVG/ArchiveIcon';
 import CommentsIcon from 'ui/SVG/CommentsIcon';
 import EyeIcon from 'ui/SVG/EyeIcon';
 import css from './forum-post.module.scss';
+import { useLazyUpdateViewQuery } from 'store/services/Discussion/discussion';
 
 interface ForumPostProps {
     small?: boolean;
@@ -23,6 +24,7 @@ export const ForumPost: React.FC<ForumPostProps> = ({ className, data, small = f
     const { optedIn, handleOptIn } = useOptIn(data);
     const navigate = useNavigate();
     const { updateForum } = useFetchDiscussion(data.discussion_id);
+    const [updateView] = useLazyUpdateViewQuery();
 
     const linkHref = `/${daoid}/forum/${data.discussion_id}`;
 
@@ -31,6 +33,7 @@ export const ForumPost: React.FC<ForumPostProps> = ({ className, data, small = f
         let target = ev.target as HTMLDivElement;
         if (!target.closest('button')) {
             navigate(linkHref);
+            updateView(data.discussion_id);
         }
     };
 

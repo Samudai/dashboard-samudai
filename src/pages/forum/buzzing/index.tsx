@@ -9,7 +9,6 @@ import {
     ForumPostCard,
     ForumPostInfo,
     useFetchDiscussion,
-    useForum,
 } from 'components/@pages/forum';
 import { ForumComments } from 'components/@pages/forum';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
@@ -20,8 +19,7 @@ import Head from 'ui/head';
 import css from './buzzing.module.scss';
 import { comments, discussions, optIn } from 'store/features/discussion/slice';
 import { useTypedSelector } from 'hooks/useStore';
-import { useLazyUpdateViewQuery } from 'store/services/Discussion/discussion';
-import { AccessEnums, DiscussionResponse } from '@samudai_xyz/gateway-consumer-types';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import { selectAccessList } from 'store/features/common/slice';
 
 interface IMember {
@@ -38,7 +36,6 @@ const Buzzing: React.FC = () => {
         fetchComments,
         addParticipants,
     } = useFetchDiscussion(discussionId);
-    const [updateView] = useLazyUpdateViewQuery();
     const [participants, setParticipants] = useState<IMember[]>([]);
     const inviteModal = usePopup();
     const access = useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
@@ -64,8 +61,9 @@ const Buzzing: React.FC = () => {
 
     useEffect(() => {
         fetchComments();
-        updateView(discussionId!);
     }, [discussionId]);
+
+    console.log(discussionId);
 
     return (
         <div className={css.post}>
