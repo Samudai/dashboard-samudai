@@ -15,6 +15,7 @@ type SubtasksContextType = {
     subtaskState: PopupType;
     detailState: PopupType<TaskResponse>;
     subtaskDetailState: PopupType<RequiredFields & { title: string }>;
+    assigneesState: PopupType;
 };
 
 const getState = () => ({
@@ -29,17 +30,20 @@ export const SubtasksContext = createContext<SubtasksContextType>({
     subtaskState: getState(),
     detailState: getState(),
     subtaskDetailState: getState(),
+    assigneesState: getState()
 });
 
 export const useSubtaskInitialValue = () => {
     const subtaskState = usePopup();
     const detailState = usePopup<TaskResponse>();
     const subtaskDetailState = usePopup<RequiredFields & { title: string }>();
+    const assigneesState = usePopup();
 
     return {
         subtaskState,
         detailState,
         subtaskDetailState,
+        assigneesState
     };
 };
 

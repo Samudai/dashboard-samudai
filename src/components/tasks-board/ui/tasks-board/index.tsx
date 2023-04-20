@@ -1,8 +1,14 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { DropResult } from 'react-beautiful-dnd';
 import { SubtasksBoard } from '../subtasks-board';
-import { Task as ITask, ProjectColumn, TaskResponse, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
+import {
+    Task as ITask,
+    ProjectColumn,
+    ProjectResponse,
+    TaskResponse,
+} from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
+import { useHorizontalScroll } from 'hooks/useHorizontalScroll';
 import { useScrollbar } from 'hooks/useScrollbar';
 import {
     countAllTasks,
@@ -10,8 +16,10 @@ import {
     groupByDepartment,
     groupByStatus,
 } from 'components/@pages/projects/lib';
-import { BoardGroupByEnum, ITemporaryTaskItem } from 'components/@pages/projects/types';
+import { BoardGroupByEnum } from 'components/@pages/projects/types';
+import { ProjectsTaskDetails } from 'components/@pages/projects/ui/projects-task-cr';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import { useCreateTask } from 'components/tasks-board/lib/hooks';
 import { WithSubtasks, useSubtaskState } from 'components/tasks-board/providers/withSubtasks';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
@@ -20,9 +28,7 @@ import { Creator } from '../creator';
 import { Head } from '../head';
 import { Task } from '../task';
 import css from './tasks-board.module.scss';
-import { useHorizontalScroll } from 'hooks/useHorizontalScroll';
-import { ProjectsTaskDetails } from 'components/@pages/projects/ui/projects-task-cr';
-import { useCreateTask } from 'components/tasks-board/lib/hooks';
+import { Assignees } from '../assignees';
 
 interface TasksBoardProps {
     className?: string;
@@ -43,9 +49,9 @@ function TasksBoardWrapper({
     project,
     onUpdate,
 }: TasksBoardProps) {
-    const { subtaskState, detailState } = useSubtaskState();
+    const { subtaskState, detailState, assigneesState } = useSubtaskState();
     const { targetRef } = useHorizontalScroll<HTMLDivElement>({
-        ignoreElements: "[data-card]"
+        ignoreElements: '[data-card]',
     });
     const { ref, isScrollbar } = useScrollbar<HTMLDivElement>();
     const { onSubmit } = useCreateTask();
@@ -118,11 +124,11 @@ function TasksBoardWrapper({
                 title,
                 contributors: [],
                 description: '',
-                deadline: undefined
+                deadline: undefined,
             },
             project
         );
-    }
+    };
 
     return (
         <>
@@ -203,9 +209,9 @@ function TasksBoardWrapper({
                                             />
                                         )}
                                         renderCreator={(columnId) => (
-                                            <Creator 
+                                            <Creator
                                                 columnId={columnId}
-                                                onSubmit={handleCreateTask} 
+                                                onSubmit={handleCreateTask}
                                             />
                                         )}
                                     />
@@ -221,16 +227,24 @@ function TasksBoardWrapper({
                 effect="bottom"
                 children={<SubtasksBoard columns={columns} />}
             />
-            <PopupBox 
+            <PopupBox
                 active={detailState.active}
                 onClose={detailState.close}
                 effect="side"
                 children={
-                    <ProjectsTaskDetails 
+                    <ProjectsTaskDetails
                         project={project}
                         data={detailState.payload!}
-                        column={columns.find(col => col.column_id === detailState.payload?.col)!}
+                        column={columns.find((col) => col.column_id === detailState.payload?.col)!}
                     />
+                }
+            />
+            <PopupBox 
+                active={assigneesState.active}
+                onClose={assigneesState.close}
+                effect="side"
+                children={
+                    <Assignees />
                 }
             />
         </>

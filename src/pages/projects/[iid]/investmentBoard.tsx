@@ -204,7 +204,7 @@ const InvestmentProjectsBoard = () => {
                             )}
                         </div>
                     </div>
-                    <PopupBox active={newColumn.active} onClose={newColumn.close}>
+                    {/* <PopupBox active={newColumn.active} onClose={newColumn.close}>
                         <TaskAddColumn
                             close={newColumn.close}
                             columns={project ? project?.columns : []}
@@ -212,7 +212,7 @@ const InvestmentProjectsBoard = () => {
                             id={project?.project_id!}
                             setNewColumn={setNewTaskColumn}
                         />
-                    </PopupBox>
+                    </PopupBox> */}
                     {/* <PopupBox active={taskAdd !== null} onClose={handleTaskAddClose}>
             <TaskAdd close={handleTaskAddClose}/>
           </PopupBox> */}
