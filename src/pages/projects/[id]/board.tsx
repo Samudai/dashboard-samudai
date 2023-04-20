@@ -245,14 +245,14 @@ const ProjectsBoard = () => {
                             )}
                         </div>
                     </div>
-                    <PopupBox active={newColumn.active} onClose={newColumn.close}>
+                    {/* <PopupBox active={newColumn.active} onClose={newColumn.close}>
                         <TaskAddColumn
                             close={newColumn.close}
                             columns={project ? project?.columns : []}
                             status={KanbanHelper.getListItems(project!)}
                             id={project?.project_id!}
                         />
-                    </PopupBox>
+                    </PopupBox> */}
                     {/* <PopupBox active={taskAdd !== null} onClose={handleTaskAddClose}>
             <TaskAdd close={handleTaskAddClose}/>
           </PopupBox> */}

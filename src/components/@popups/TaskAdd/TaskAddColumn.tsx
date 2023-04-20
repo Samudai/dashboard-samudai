@@ -9,7 +9,7 @@ import {
 import { bulkResponsePositionUpdateRequest } from '../../../store/services/projects/model';
 import Popup from '../components/Popup/Popup';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
-import { ProjectColumn, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
+import { ProjectColumn, Task, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
 import { selectActiveDao } from 'store/features/common/slice';
 import {
   useAddColumnMutation,
@@ -26,11 +26,12 @@ import Radio from 'ui/@form/Radio/Radio';
 import { dynamicColumnType } from 'utils/helpers/KanbanHelper';
 import { toast } from 'utils/toast';
 import styles from './TaskAdd.module.scss';
+import { ProjectTasksWithColumn } from 'components/@pages/projects/lib';
 
 interface ColumnAddProps {
   close?: () => void;
-  status: dynamicColumnType[];
-  columns?: ProjectColumn[];
+  status: ProjectTasksWithColumn<Task>[];
+  columns: ProjectColumn[];
   id: string;
   setNewColumn?: any;
 }
@@ -44,6 +45,7 @@ const TaskAddColumn: React.FC<ColumnAddProps> = ({
   close: onClose,
   status,
   id,
+  columns,
   setNewColumn,
 }) => {
   const [addColumn] = useAddColumnMutation();
@@ -57,14 +59,10 @@ const TaskAddColumn: React.FC<ColumnAddProps> = ({
   const [addRemove, setAddRemove] = useState<string>('add');
 
   const getDropdownOptions = () => {
-    const options: SelectOption[] = [];
-    status.forEach((item, index) => {
-      options.push({
-        value: item.id,
-        label: item.name,
-      });
-    });
-    return options;
+    return columns.map(item => ({
+      value: item.column_id,
+      label: item.name
+    }))
   };
 
   const [selectOptions, setSelectOptions] = useState<SelectOption[]>(
@@ -110,31 +108,31 @@ const TaskAddColumn: React.FC<ColumnAddProps> = ({
             });
             status?.forEach((i) => {
               output.push({
-                name: i.name,
-                column_id: i.id + 1,
+                name: i.column.name,
+                column_id: i.column.column_id + 1,
               });
             });
           } else {
             status?.forEach((i) => {
-              if (i.id < dropDown.value) {
+              if (i.column.column_id < dropDown.value) {
                 output.push({
-                  name: i.name,
-                  column_id: i.id,
+                  name: i.column.name,
+                  column_id: i.column.column_id,
                 });
-              } else if (i.id === dropDown.value) {
+              } else if (i.column.column_id === dropDown.value) {
                 output.push({
                   name: name,
-                  column_id: i.id,
+                  column_id: i.column.column_id,
                 });
-                newIndex = i.id;
+                newIndex = i.column.column_id;
                 output.push({
-                  name: i.name,
-                  column_id: i.id + 1,
+                  name: i.column.name,
+                  column_id: i.column.column_id + 1,
                 });
               } else {
                 output.push({
-                  name: i.name,
-                  column_id: i.id + 1,
+                  name: i.column.name,
+                  column_id: i.column.column_id + 1,
                   member_id,
                 });
               }
@@ -144,8 +142,8 @@ const TaskAddColumn: React.FC<ColumnAddProps> = ({
           if (dropDown.value === status.length) {
             status?.forEach((i) => {
               output.push({
-                name: i.name,
-                column_id: i.id,
+                name: i.column.name,
+                column_id: i.column.column_id,
               });
             });
             output.push({
@@ -155,25 +153,25 @@ const TaskAddColumn: React.FC<ColumnAddProps> = ({
             newIndex = status.length + 1;
           } else {
             status?.forEach((i) => {
-              if (i.id < dropDown.value) {
+              if (i.column.column_id < dropDown.value) {
                 output.push({
-                  name: i.name,
-                  column_id: i.id,
+                  name: i.column.name,
+                  column_id: i.column.column_id,
                 });
-              } else if (i.id === dropDown.value) {
+              } else if (i.column.column_id === dropDown.value) {
                 output.push({
-                  name: i.name,
-                  column_id: i.id,
+                  name: i.column.name,
+                  column_id: i.column.column_id,
                 });
                 output.push({
                   name: name,
-                  column_id: i.id + 1,
+                  column_id: i.column.column_id + 1,
                 });
-                newIndex = i.id + 1;
+                newIndex = i.column.column_id + 1;
               } else {
                 output.push({
-                  name: i.name,
-                  column_id: i.id + 1,
+                  name: i.column.name,
+                  column_id: i.column.column_id + 1,
                 });
               }
             });
@@ -199,15 +197,15 @@ const TaskAddColumn: React.FC<ColumnAddProps> = ({
       } else if (addRemove === 'remove') {
         // if()
         status?.forEach((i, index) => {
-          if (i.id < dropDown.value) {
+          if (i.column.column_id < dropDown.value) {
             output.push({
-              name: i.name,
+              name: i.column.name,
               column_id: index + 1,
             });
           }
-          if (i.id > dropDown.value) {
+          if (i.column.column_id > dropDown.value) {
             output.push({
-              name: i.name,
+              name: i.column.name,
               column_id: index,
             });
           }

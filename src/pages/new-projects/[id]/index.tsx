@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import clsx from 'clsx';
 import usePopup from 'hooks/usePopup';
-import { getMockTasks } from 'components/@pages/projects/lib';
+import { getMockTasks, groupByStatus } from 'components/@pages/projects/lib';
 import { BoardGroupByEnum } from 'components/@pages/projects/types';
 import { ProjectsMember } from 'components/@pages/projects/ui/projects-member';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
@@ -18,12 +18,14 @@ import SettingsIcon from 'ui/SVG/Settings';
 import Head from 'ui/head';
 import css from './projects-board.module.scss';
 import ProjectSettings from 'components/project/ProjectSettings';
+import TaskAddColumn from 'components/@popups/TaskAdd/TaskAddColumn';
 
 const ProjectsBoard: React.FC = () => {
     const [groupBy, setGroupBy] = useState(BoardGroupByEnum.STATUS);
     const { projectData, tasks, isLoading, updateTask, contributors } = useTasks();
     const attachmentsPopup = usePopup();
     const settingsPopup = usePopup();
+    const columnModal = usePopup();
     const { daoid } = useParams();
 
     if (isLoading || !projectData) return <Loader />;
@@ -58,7 +60,11 @@ const ProjectsBoard: React.FC = () => {
                                 icon={<PersonAddIcon style={{ width: '55%', height: '55%' }} />}
                             />
 
-                            <Button className={css.board_addColumnBtn} color="transparent">
+                            <Button 
+                                className={css.board_addColumnBtn} 
+                                onClick={columnModal.open}
+                                color="transparent"
+                            >
                                 <PlusIcon />
                                 <span>New Column</span>
                             </Button>
@@ -139,6 +145,17 @@ const ProjectsBoard: React.FC = () => {
                             />
                         }
                     />
+                    <PopupBox 
+                        active={columnModal.active} 
+                        onClose={columnModal.close}
+                    >
+                        <TaskAddColumn
+                            close={columnModal.close}
+                            columns={projectData.project.columns || []}
+                            status={groupByStatus(projectData.project.columns || [], tasks)[0]?.data || []}
+                            id={projectData.project.project_id!}
+                        />
+                    </PopupBox>
                 </>
             )}
         </div>

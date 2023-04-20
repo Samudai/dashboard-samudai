@@ -2,19 +2,20 @@ import React, { useMemo, useState } from 'react';
 import { DropResult } from 'react-beautiful-dnd';
 import { ProjectColumn } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
+import { useHorizontalScroll } from 'hooks/useHorizontalScroll';
 import { useScrollbar } from 'hooks/useScrollbar';
 import { RequiredFields, groupByStatus } from 'components/@pages/projects/lib';
 import { getMockSubTasks } from 'components/@pages/projects/lib/mockTasks';
 import { ITemporarySubtaskItem } from 'components/@pages/projects/types';
+import { ProjectsSubtasksDetails } from 'components/@pages/projects/ui/projects-subtasks-details';
 import Popup from 'components/@popups/components/Popup/Popup';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import { useSubtaskState } from 'components/tasks-board/providers/withSubtasks';
 import { Board } from '../board';
 import { Creator } from '../creator';
 import { Head } from '../head';
 import { Subtask } from '../subtask';
 import css from './subtasks-board.module.scss';
-import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import { ProjectsSubtasksDetails } from 'components/@pages/projects/ui/projects-subtasks-details';
 
 interface SubtasksBoardProps {
     columns: ProjectColumn[];
@@ -27,6 +28,9 @@ export const SubtasksBoard: React.FC<SubtasksBoardProps> = ({ columns }) => {
     const [items, setItems] = useState(mockItems);
     const { ref, isScrollbar } = useScrollbar<HTMLDivElement>();
     const { subtaskDetailState } = useSubtaskState();
+    const { targetRef } = useHorizontalScroll<HTMLDivElement>({
+        ignoreElements: '[data-card]'
+    });
 
     const handleChange = (groupIndex: number, { source, destination }: DropResult) => {
         let dbItems = items;
@@ -87,6 +91,7 @@ export const SubtasksBoard: React.FC<SubtasksBoardProps> = ({ columns }) => {
             <Popup className={css.board}>
                 <div className="container">
                     <div
+                        ref={targetRef}
                         className={clsx(
                             'orange-scrollbar',
                             css.board_wrapper,
@@ -111,16 +116,12 @@ export const SubtasksBoard: React.FC<SubtasksBoardProps> = ({ columns }) => {
                     </div>
                 </div>
             </Popup>
-            <PopupBox 
+            <PopupBox
                 active={subtaskDetailState.active}
                 onClose={subtaskDetailState.close}
                 effect="side"
                 enableScrollOnActive
-                children={
-                    <ProjectsSubtasksDetails 
-                        data={subtaskDetailState.payload!}
-                    />
-                }
+                children={<ProjectsSubtasksDetails data={subtaskDetailState.payload!} />}
             />
         </>
     );

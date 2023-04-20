@@ -12,7 +12,7 @@ interface TaskProps {
 }
 
 export const Task: React.FC<TaskProps> = ({ data, fields }) => {
-    const { subtaskState, detailState } = useSubtaskState();
+    const { subtaskState, detailState, assigneesState } = useSubtaskState();
 
     const handleOpen = (ev: React.MouseEvent<HTMLDivElement>) => {
         let target = ev.target as HTMLDivElement;
@@ -45,7 +45,10 @@ export const Task: React.FC<TaskProps> = ({ data, fields }) => {
                 </div>
             )}
             <div className={css.card_controls}>
-                <button className={css.card_subtaskBtn} onClick={subtaskState.open}>
+                <button 
+                    className={css.card_subtaskBtn} 
+                    onClick={subtaskState.open}
+                >
                     <ProjectProgress 
                         done={0} 
                         total={4} 
@@ -53,7 +56,10 @@ export const Task: React.FC<TaskProps> = ({ data, fields }) => {
                     />
                     <span>Sub-Task</span>
                 </button>
-                <button className={css.card_chatBtn}>
+                <button 
+                    className={css.card_chatBtn}
+                    onClick={assigneesState.open}
+                >
                     <CommentsIcon />
                     <span>Chat</span>
                 </button>
