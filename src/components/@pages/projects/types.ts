@@ -1,9 +1,9 @@
-import { IMember } from "utils/types/User";
+import { IMember } from 'utils/types/User';
 
 export enum BoardGroupByEnum {
-    STATUS = "By Status",
-    DEPARTMENT = "By Department",
-    CONTRIBUTOR = "By Contributor",
+    STATUS = 'By Status',
+    DEPARTMENT = 'By Department',
+    CONTRIBUTOR = 'By Contributor',
 }
 
 export interface ITemporaryTaskItem {
@@ -28,3 +28,5 @@ export interface ITemporarySubtaskItem {
     comments: number;
     position: number;
 }
+
+export type ProjectOption = 'payout' | 'create-job' | null;

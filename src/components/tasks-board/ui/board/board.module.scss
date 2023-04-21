@@ -7,7 +7,7 @@
     padding-bottom: 150px;
 
     &Dragging {
-        background: rgba($clr-black-main, .3);
+        background: rgba($clr-black-main, 0.3);
     }
 
     + .board_column {
@@ -15,7 +15,6 @@
     }
 }
 .board_item {
-
     + .board_item {
         margin-top: 8px;
     }

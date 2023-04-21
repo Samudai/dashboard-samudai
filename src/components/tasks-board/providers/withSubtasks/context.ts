@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import { TaskResponse } from '@samudai_xyz/gateway-consumer-types';
+import { Task, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
 import usePopup from 'hooks/usePopup';
 import { RequiredFields } from 'components/@pages/projects/lib';
 
@@ -16,6 +16,8 @@ type SubtasksContextType = {
     detailState: PopupType<TaskResponse>;
     subtaskDetailState: PopupType<RequiredFields & { title: string }>;
     assigneesState: PopupType;
+    payoutState: PopupType<Task>;
+    postJobState: PopupType<Task>;
 };
 
 const getState = () => ({
@@ -30,7 +32,9 @@ export const SubtasksContext = createContext<SubtasksContextType>({
     subtaskState: getState(),
     detailState: getState(),
     subtaskDetailState: getState(),
-    assigneesState: getState()
+    assigneesState: getState(),
+    payoutState: getState(),
+    postJobState: getState()
 });
 
 export const useSubtaskInitialValue = () => {
@@ -38,12 +42,16 @@ export const useSubtaskInitialValue = () => {
     const detailState = usePopup<TaskResponse>();
     const subtaskDetailState = usePopup<RequiredFields & { title: string }>();
     const assigneesState = usePopup();
+    const payoutState = usePopup<Task>();
+    const postJobState = usePopup<Task>();
 
     return {
         subtaskState,
         detailState,
         subtaskDetailState,
-        assigneesState
+        assigneesState,
+        payoutState,
+        postJobState
     };
 };
 

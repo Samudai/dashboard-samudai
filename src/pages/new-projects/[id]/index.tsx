@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 import clsx from 'clsx';
 import usePopup from 'hooks/usePopup';
 import { getMockTasks, groupByStatus } from 'components/@pages/projects/lib';
-import { BoardGroupByEnum } from 'components/@pages/projects/types';
+import { BoardGroupByEnum, ProjectOption } from 'components/@pages/projects/types';
 import { ProjectsMember } from 'components/@pages/projects/ui/projects-member';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Loader from 'components/Loader/Loader';
@@ -22,6 +22,7 @@ import TaskAddColumn from 'components/@popups/TaskAdd/TaskAddColumn';
 
 const ProjectsBoard: React.FC = () => {
     const [groupBy, setGroupBy] = useState(BoardGroupByEnum.STATUS);
+    const [optionActive, setOptionActive] = useState<ProjectOption>(null);
     const { projectData, tasks, isLoading, updateTask, contributors } = useTasks();
     const attachmentsPopup = usePopup();
     const settingsPopup = usePopup();
@@ -29,6 +30,11 @@ const ProjectsBoard: React.FC = () => {
     const { daoid } = useParams();
 
     if (isLoading || !projectData) return <Loader />;
+
+    const handleOption = (option: ProjectOption) => {
+        if(option === optionActive) setOptionActive(null)
+        else setOptionActive(option)
+    }
 
     return (
         <div className={css.board}>
@@ -69,11 +75,25 @@ const ProjectsBoard: React.FC = () => {
                                 <span>New Column</span>
                             </Button>
 
-                            <Button className={css.board_addNewJob} color="green">
+                            <Button 
+                                className={clsx(
+                                    css.board_addNewJob,
+                                    optionActive === 'create-job' && css.board_addNewJobActive
+                                )} 
+                                onClick={handleOption.bind(null, 'create-job')}
+                                color="green"
+                            >
                                 <span>Post as Job</span>
                             </Button>
 
-                            <Button className={css.board_payoutBtn} color="orange">
+                            <Button 
+                                className={clsx(
+                                    css.board_payoutBtn,
+                                    optionActive === 'payout' && css.board_payoutBtnActive
+                                )} 
+                                onClick={handleOption.bind(null, 'payout')}
+                                color="orange"
+                            >
                                 <span>Payout</span>
                             </Button>
 
@@ -116,7 +136,8 @@ const ProjectsBoard: React.FC = () => {
                             items={tasks}
                             columns={projectData.project.columns || []}
                             project={projectData.project}
-                            onChange={() => {}}
+                            option={optionActive}
+                            onChangeOption={handleOption}
                             onUpdate={updateTask}
                         />
                     )}
