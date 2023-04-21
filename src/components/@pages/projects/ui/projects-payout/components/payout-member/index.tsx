@@ -1,9 +1,9 @@
 import React from 'react';
 import { IPayout, ITransaction } from '../..';
-import { PayoutAccordeon } from '../payout-accordeon';
+import { ProjectsAccordeon } from '../../../projects-accordeon';
 import { PayoutData } from '../payout-data';
+import { v4 as uuidv4 } from 'uuid';
 import { ArrowDownIcon } from 'components/editor/ui/icons';
-import { v4 as uuidv4 } from 'uuid'
 import PlusIcon from 'ui/SVG/PlusIcon';
 import css from './payout-member.module.scss';
 
@@ -29,24 +29,24 @@ export const PayoutMember: React.FC<PayoutMemberProps> = ({ payout, onChangePayo
     };
 
     const changeTransaction = (item: ITransaction) => {
-        onChangePayout({ 
-            ...payout, 
-            payout: payout.payout.map((oldItem) => oldItem.id === item.id ? item : oldItem) 
-        })
-    } 
+        onChangePayout({
+            ...payout,
+            payout: payout.payout.map((oldItem) => (oldItem.id === item.id ? item : oldItem)),
+        });
+    };
 
     const removeTransaction = (item: ITransaction) => {
-        onChangePayout({ 
-            ...payout, 
-            payout: payout.payout.filter(i => i.id !== item.id) 
+        onChangePayout({
+            ...payout,
+            payout: payout.payout.filter((i) => i.id !== item.id),
         });
-    }
+    };
 
     return (
-        <PayoutAccordeon
+        <ProjectsAccordeon
             className={css.item}
             classNameActive={css.itemActive}
-            button={
+            button={(active) => (
                 <div className={css.item_button}>
                     <div className={css.item_user_img}>
                         <img
@@ -56,19 +56,22 @@ export const PayoutMember: React.FC<PayoutMemberProps> = ({ payout, onChangePayo
                         />
                     </div>
                     <h4 className={css.item_user_name}>{payout.receiver.name || 'Unknown'}</h4>
-                    {payout.payout.length > 0 && <p className={css.item_progress}>Payout Set</p>}
+                    {active && <p className={css.item_progress}>Payout Set</p>}
+                    {!active && payout.payout.length > 0 && (
+                        <p className={css.item_progress}>{payout.payout.length} Transaction(s)</p>
+                    )}
                     <ArrowDownIcon className={css.item_downIcon} />
                 </div>
-            }
+            )}
             content={
                 <div className={css.item_content}>
                     <div className={css.item_list}>
                         {payout.payout.map((item, idx) => (
-                            <PayoutData 
-                                data={item} 
+                            <PayoutData
+                                data={item}
                                 onRemove={removeTransaction.bind(null, item)}
-                                onChange={newItem => changeTransaction(newItem)}
-                                key={item.id} 
+                                onChange={(newItem) => changeTransaction(newItem)}
+                                key={item.id}
                             />
                         ))}
                     </div>

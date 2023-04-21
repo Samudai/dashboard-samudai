@@ -1,22 +1,35 @@
 import clsx from 'clsx';
 import React, { useEffect, useRef, useState } from 'react';
-import css from './payout-accordeon.module.scss';
+import css from './projects-accordeon.module.scss';
 
-interface PayoutAccordeonProps {
+type ContentType = React.ReactNode | ((active: boolean) => React.ReactNode);
+
+interface ProjectsAccordeonProps {
     className?: string;
     classNameActive?: string;
-    button: React.ReactNode;
-    content: React.ReactNode;
+    button: ContentType;
+    content: ContentType;
+    onClose?: () => void;
 }
 
-export const PayoutAccordeon: React.FC<PayoutAccordeonProps> = ({ 
+export const ProjectsAccordeon: React.FC<ProjectsAccordeonProps> = ({ 
     className,
     classNameActive,
     button, 
-    content 
+    content,
+    onClose
 }) => {
     const [active, setActive] = useState(false);
     const contentRef = useRef<HTMLDivElement>(null);
+
+    const toggle = () => {
+        if(active) {
+            setActive(false);
+            onClose?.();
+        } else {
+            setActive(true);
+        }
+    }
 
     useEffect(() => {
         if(!contentRef.current) return;
@@ -31,14 +44,14 @@ export const PayoutAccordeon: React.FC<PayoutAccordeonProps> = ({
             css.accordeon,
             active && classNameActive 
         )}>
-            <div className={css.accordeon_btn} onClick={setActive.bind(null, !active)}>
-                {button}
+            <div className={css.accordeon_btn} onClick={toggle}>
+                {typeof button === 'function' ? button(active) : button}
             </div>
             <div 
                 ref={contentRef}
                 className={css.accordeon_content}
             >
-                {content}
+                {typeof content === 'function' ? content(active) : content}
             </div>
         </div>
     );

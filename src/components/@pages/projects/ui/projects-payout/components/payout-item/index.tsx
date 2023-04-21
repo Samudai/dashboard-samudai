@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { IPayout } from '../..';
-import { PayoutAccordeon } from '../payout-accordeon';
+import { ProjectsAccordeon } from '../../../projects-accordeon';
 import { PayoutAddContributor } from '../payout-add-contributor';
 import { PayoutMember } from '../payout-member';
 import { v4 as uuidv4 } from 'uuid';
@@ -52,7 +52,7 @@ export const PayoutItem: React.FC<PayoutItemProps> = ({
     }, [payoutList]);
 
     return (
-        <PayoutAccordeon
+        <ProjectsAccordeon
             className={css.item}
             classNameActive={css.itemActive}
             button={

@@ -268,7 +268,10 @@ function TasksBoardWrapper({
                 onClose={postJobState.close}
                 effect="side"
                 children={
-                    <ProjectsPostJob data={postJobState.payload!} />
+                    <ProjectsPostJob 
+                        data={postJobState.payload!} 
+                        onClose={postJobState.close}
+                    />
                 }
             />
         </>

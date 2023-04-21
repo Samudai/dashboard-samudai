@@ -65,10 +65,16 @@ export const ProjectsPayout: React.FC<ProjectsPayoutProps> = ({ data, onClose })
     }, [taskData.assignees, payoutList]);
 
     const totalPayout = useMemo(() => {
-        return payoutList.reduce((acc, item) => {
-            item.payout.forEach((p) => (acc += +p.ammount || 0));
-            return acc;
-        }, 0);
+        const total: Record<string, number> = {};
+
+        for(let { payout } of payoutList) {
+            for(let { currency, ammount } of payout) {
+                if(!+ammount) continue;
+                total[currency] = total[currency] ? total[currency] + +ammount : +ammount;
+            }
+        }
+
+        return Object.entries(total);
     }, [payoutList]);
 
     return (
@@ -93,10 +99,18 @@ export const ProjectsPayout: React.FC<ProjectsPayoutProps> = ({ data, onClose })
             </div>
             <div className={css.payout_total}>
                 <h3 className={css.payout_content_title}>Total Payout</h3>
-                <div className={css.payout_total_row}>
-                    <p>Total Payout</p>
-                    <p>{totalPayout || '----'}</p>
-                </div>
+                {totalPayout.length === 0 && (
+                    <div className={css.payout_total_row}>
+                        <p>Total Payout</p>
+                        <p>----</p>
+                    </div>
+                )}
+                {totalPayout.length > 0 && totalPayout.map(([currency, count]) => (
+                    <div className={css.payout_total_row}>
+                        <p>{currency} Payout</p>
+                        <p>{count}</p>
+                    </div>
+                ))}
             </div>
             <div className={css.payout_controls}>
                 <Button className={css.payout_confirmBtn} color="green">
