@@ -88,7 +88,7 @@ function MultiSelect<T extends BaseObject>({
 
     return (
         <div className={clsx(css.minput, className)}>
-            {title && <h3 className={css.minput_title}>{title}</h3>}
+            {title && <h3 className={css.minput_title} data-class="title">{title}</h3>}
             <div className={css.minput_box}>
                 <ul className={css.minput_list}>
                     {voidLabel && (
