@@ -7,7 +7,8 @@
 .board_headComponent {
     padding-bottom: 0;
 }
-.board_head {}
+.board_head {
+}
 .board_head_up {
     display: flex;
     align-items: center;
@@ -39,9 +40,17 @@
 }
 .board_addNewJob {
     margin-left: 32px;
+    
+    &Active {
+        opacity: 0.6;
+    }
 }
 .board_payoutBtn {
     margin-left: 8px;
+
+    &Active {
+        opacity: 0.6;
+    }
 }
 .board_iconBtn {
     margin-left: 32px;
@@ -51,7 +60,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    
+
     svg {
         width: 100%;
         height: 100%;

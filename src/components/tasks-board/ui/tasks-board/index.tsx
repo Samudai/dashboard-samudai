@@ -16,7 +16,7 @@ import {
     groupByDepartment,
     groupByStatus,
 } from 'components/@pages/projects/lib';
-import { BoardGroupByEnum } from 'components/@pages/projects/types';
+import { BoardGroupByEnum, ProjectOption } from 'components/@pages/projects/types';
 import { ProjectsTaskDetails } from 'components/@pages/projects/ui/projects-task-cr';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import { useCreateTask } from 'components/tasks-board/lib/hooks';
@@ -29,6 +29,7 @@ import { Head } from '../head';
 import { Task } from '../task';
 import css from './tasks-board.module.scss';
 import { Assignees } from '../assignees';
+import { ProjectsPayout, ProjectsPostJob } from 'components/@pages/projects';
 
 interface TasksBoardProps {
     className?: string;
@@ -36,7 +37,8 @@ interface TasksBoardProps {
     items: TaskResponse[];
     columns: ProjectColumn[];
     project: ProjectResponse;
-    onChange: (tasks: TaskResponse[]) => void;
+    option: ProjectOption;
+    onChangeOption: (option: ProjectOption) => void;
     onUpdate: (task: ITask, dropResult: DropResult) => void;
 }
 
@@ -45,11 +47,12 @@ function TasksBoardWrapper({
     groupBy,
     items,
     columns,
-    onChange,
     project,
     onUpdate,
+    option,
+    onChangeOption
 }: TasksBoardProps) {
-    const { subtaskState, detailState, assigneesState } = useSubtaskState();
+    const { subtaskState, detailState, assigneesState, payoutState, postJobState } = useSubtaskState();
     const { targetRef } = useHorizontalScroll<HTMLDivElement>({
         ignoreElements: '[data-card]',
     });
@@ -196,9 +199,11 @@ function TasksBoardWrapper({
                                     <Board
                                         data={item.data}
                                         onChange={handleChange.bind(null, index)}
-                                        renderElement={(data) => (
+                                        renderElement={(data, shaking) => (
                                             <Task
                                                 data={data}
+                                                shaking={option}
+                                                cancelShaking={() => onChangeOption(null)}
                                                 fields={
                                                     groupBy === BoardGroupByEnum.DEPARTMENT
                                                         ? ['person']
@@ -245,6 +250,25 @@ function TasksBoardWrapper({
                 effect="side"
                 children={
                     <Assignees />
+                }
+            />
+            <PopupBox 
+                active={payoutState.active}
+                onClose={payoutState.close}
+                effect="side"
+                children={
+                    <ProjectsPayout 
+                        data={payoutState.payload!} 
+                        onClose={payoutState.close}
+                    />
+                }
+            />
+            <PopupBox 
+                active={postJobState.active}
+                onClose={postJobState.close}
+                effect="side"
+                children={
+                    <ProjectsPostJob data={postJobState.payload!} />
                 }
             />
         </>

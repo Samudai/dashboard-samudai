@@ -24,9 +24,10 @@ export function Board<T extends RequiredFields>({
             <div className={clsx(css.board, className)}>
                 <DragDropContext onDragEnd={onChange}>
                     {data.map((group) => (
-                        <Droppable key={group.column.column_id} droppableId={
-                            group.column.column_id.toString()
-                        }>
+                        <Droppable
+                            key={group.column.column_id}
+                            droppableId={group.column.column_id.toString()}
+                        >
                             {(provided, snapshot) => (
                                 <div
                                     className={clsx(
