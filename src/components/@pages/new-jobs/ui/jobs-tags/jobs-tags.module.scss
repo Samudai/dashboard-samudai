@@ -1,0 +1,19 @@
+.tags_list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: -4px -4px 0;
+}
+
+.tags_item {
+    margin: 4px 4px 0;
+    padding: 8px 14px;
+    border-radius: 20px;
+    background: $clr-black;
+    font: 400 14px/1 $lato;
+    color: $clr-white;
+
+    &Last {
+        color: $clr-green;
+    }
+}
