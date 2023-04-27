@@ -10,3 +10,8 @@
 .list_item {
     margin-top: 16px;
 }
+.list_item_titleRed {
+    [data-class="title"] {
+        color: $clr-green;
+    }
+}

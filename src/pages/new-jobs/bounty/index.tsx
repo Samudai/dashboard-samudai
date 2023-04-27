@@ -18,12 +18,10 @@ const Bounty: React.FC= () => {
                             key={id}
                         >
                             <JobsCard 
-                                controls={{
-                                    settings: true,
-                                    apply: true,
-                                    payout: true,
-                                    winners: true
-                                }}
+                                title='Customer Experience Designer'
+                                projectName='Project Name'
+                                daoName='DAO Name'
+                                reviewer
                                 payout={[
                                     {
                                       currency: "ETH",
@@ -46,6 +44,14 @@ const Bounty: React.FC= () => {
                                     "Big Data",
                                     "Managment",
                                 ]}
+                                winners={10}
+                                onApply={() => {}}
+                                settings={{
+                                    onArchive: () => {},
+                                    onSave: () => {},
+                                    onEdit: () => {},
+                                    onRemove: () => {},
+                                }}
                             />
                         </li>
                     ))}

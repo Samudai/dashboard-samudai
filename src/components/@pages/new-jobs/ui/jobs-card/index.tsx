@@ -1,84 +1,92 @@
 import React from 'react';
-import { JobsCardPayout } from '../jobs-card-payout';
-import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
-import { EditIcon, FolderIcon, SaveIcon, TrashIcon } from '../icons';
-import css from './jobs-card.module.scss';
-import clsx from 'clsx';
 import { NavLink } from 'react-router-dom';
+import { JobsCardPayout } from '../jobs-card-payout';
 import { JobsTags } from '../jobs-tags';
+import clsx from 'clsx';
 import TrashIcon2 from 'ui/SVG/TrashIcon';
+import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
+import { ArchiveIcon, EditIcon, FolderIcon, SaveIcon, TrashIcon } from '../icons';
+import css from './jobs-card.module.scss';
 
 interface JobsCardProps {
+    className?: string;
+    title: string;
+    projectName?: string;
+    daoName?: string;
+    reviewer: boolean; // temp
+    winners?: number;
+    payout?: {
+        icon: string; // temp
+        currency: string;
+        value: number;
+    }[];
     closed?: boolean;
-    applied?: boolean;
     tags?: string[];
-    type?: string;
-    applyStatus?: string;
     applicants?: {
         count: number | string;
         href: string;
     };
-    payout?: {
-        icon: string;
-        currency: string;
-        value: number;
-    }[];
-    controls?: {
-        type?: boolean;
-        payout?: boolean;
-        winners?: boolean;
-        applicants?: boolean;
-        settings?: boolean;
-        apply?: boolean;
-        applyStatus?: boolean;
-        removeBtn?: boolean;
+    applyStatus?: string;
+    type?: 'archive' | 'bounty' | 'task' | string;
+    onApply?: () => void;
+    settings?: {
+        onEdit?: () => void;
+        onArchive?: () => void;
+        onSave?: () => void;
+        onRemove?: () => void;
     };
 }
 
-export const JobsCard: React.FC<JobsCardProps> = ({ 
+export const JobsCard: React.FC<JobsCardProps> = ({
+    className,
     closed,
     type,
-    controls = {}, 
-    tags = [], 
+    tags = [],
     payout = [],
     applicants,
-    applyStatus
+    applyStatus,
+    reviewer,
+    title,
+    daoName,
+    onApply,
+    projectName,
+    settings,
+    winners,
 }) => {
     return (
-        <div className={css.card}>
+        <div className={clsx(css.card, className)}>
             <div className={css.card_main}>
-                {controls.type && <h4 className={css.card_type}>{type}</h4>}
-                <h3 className={css.card_title}>Customer Experience Designer</h3>
+                {type && <h4 className={css.card_type}>{type}</h4>}
+                <h3 className={css.card_title} data-class="title">
+                    {title}
+                </h3>
                 <p className={css.card_nameAndDao}>
-                    <span>Project Name</span>
-                    <span>DAO Name</span>
+                    {projectName && <span>{projectName}</span>}
+                    {daoName && <span>{daoName}</span>}
                 </p>
-                {tags.length > 0 && (
-                    <JobsTags 
-                        className={css.tags}
-                        tags={tags}
-                    />
-                )}
+                {tags.length > 0 && <JobsTags className={css.tags} tags={tags} />}
             </div>
 
-            <ul className={clsx(
-                css.info,
-                !controls.apply && !controls.applicants && css.infoExpand,
-                (!controls.payout || !controls.winners) && css.infoShrink
-            )}>
+            <ul
+                className={clsx(
+                    css.info,
+                    !onApply && !applicants && css.infoExpand,
+                    (!payout || winners === undefined) && css.infoShrink
+                )}
+            >
                 <li className={css.info_item}>
                     <div className={css.info_image}>
                         <img src="/img/icons/user-1.png" alt="user" className="img-cover" />
                     </div>
                     <p className={css.info_label}>Reviewer</p>
                 </li>
-                {controls.winners && (
+                {!!winners && (
                     <li className={css.info_item}>
-                        <div className={css.info_text}>5</div>
+                        <div className={css.info_text}>{winners}</div>
                         <p className={css.info_label}>Winners</p>
                     </li>
                 )}
-                {controls.payout && (
+                {payout && (
                     <li className={css.info_item}>
                         <JobsCardPayout data={payout} disabled={payout.length <= 1}>
                             <div className={css.info_tokens}>
@@ -100,15 +108,15 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                 )}
             </ul>
 
-            {controls.apply && !closed && (
-                <button className={css.big_button}>
-                   <span>Apply</span>
+            {onApply && !closed && (
+                <button className={css.big_button} onClick={onApply}>
+                    <span>Apply</span>
                 </button>
             )}
 
-            {controls.applicants && (
+            {applicants && !closed && (
                 <NavLink to={applicants?.href || '/jobs'} className={css.big_button}>
-                   <span>Applicants ({applicants?.count || 0})</span>
+                    <span>Applicants ({applicants?.count || 0})</span>
                 </NavLink>
             )}
 
@@ -118,40 +126,68 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                 </div>
             )}
 
-            {controls.settings && (
+            {settings && Object.keys(settings).length > 1 && (
                 <SettingsDropdown className={css.settings}>
-                    <SettingsDropdown.Item className={css.settings_option}>
-                        <EditIcon />
-                        <span>Edit</span>
-                    </SettingsDropdown.Item>
-                    <SettingsDropdown.Item className={css.settings_option}>
-                        <FolderIcon />
-                        <span>Archive</span>
-                    </SettingsDropdown.Item>
-                    <SettingsDropdown.Item className={css.settings_option}>
-                        <SaveIcon />
-                        <span>Save</span>
-                    </SettingsDropdown.Item>
-                    <SettingsDropdown.Item className={css.settings_option}>
-                        <TrashIcon />
-                        <span>Delete</span>
-                    </SettingsDropdown.Item>
+                    {settings.onEdit && (
+                        <SettingsDropdown.Item
+                            className={css.settings_option}
+                            onClick={settings.onEdit}
+                        >
+                            <EditIcon />
+                            <span>Edit</span>
+                        </SettingsDropdown.Item>
+                    )}
+                    {settings.onArchive && (
+                        <SettingsDropdown.Item
+                            className={css.settings_option}
+                            onClick={settings.onArchive}
+                        >
+                            <FolderIcon />
+                            <span>Archive</span>
+                        </SettingsDropdown.Item>
+                    )}
+                    {settings.onSave && (
+                        <SettingsDropdown.Item
+                            className={css.settings_option}
+                            onClick={settings.onSave}
+                        >
+                            <SaveIcon />
+                            <span>Save</span>
+                        </SettingsDropdown.Item>
+                    )}
+                    {settings.onRemove && (
+                        <SettingsDropdown.Item
+                            className={css.settings_option}
+                            onClick={settings.onRemove}
+                        >
+                            <TrashIcon />
+                            <span>Delete</span>
+                        </SettingsDropdown.Item>
+                    )}
                 </SettingsDropdown>
             )}
 
-            {controls.applyStatus && applyStatus !== undefined && (
-                <div 
-                    className={css.apply_status} 
-                    data-status={applyStatus.toLowerCase()}
+            {settings && Object.keys(settings).length === 1 && (
+                <button
+                    className={css.set_btn}
+                    onClick={
+                        settings.onArchive ||
+                        settings.onEdit ||
+                        settings.onRemove ||
+                        settings.onSave
+                    }
                 >
-                    <span>{applyStatus}</span>
-                </div>
+                    {settings.onArchive && <SaveIcon />}
+                    {settings.onSave && <FolderIcon />}
+                    {settings.onRemove && <TrashIcon2 />}
+                    {settings.onEdit && <EditIcon />}
+                </button>
             )}
 
-            {controls.removeBtn && (
-                <button className={css.remove_btn}>
-                    <TrashIcon2 />
-                </button>
+            {applyStatus !== undefined && (
+                <div className={css.apply_status} data-status={applyStatus.toLowerCase()}>
+                    <span>{applyStatus}</span>
+                </div>
             )}
         </div>
     );

@@ -22,11 +22,10 @@ const Jobs: React.FC<JobsProps> = () => {
                             key={id}
                         >
                             <JobsCard 
-                                controls={{
-                                    settings: true,
-                                    apply: true,
-                                    payout: true,
-                                }}
+                                title='Customer Experience Designer'
+                                projectName='Project Name'
+                                daoName='DAO Name'
+                                reviewer
                                 payout={[
                                     {
                                       currency: "ETH",
@@ -49,6 +48,13 @@ const Jobs: React.FC<JobsProps> = () => {
                                     "Big Data",
                                     "Managment",
                                 ]}
+                                onApply={() => {}}
+                                settings={{
+                                    onArchive: () => {},
+                                    onSave: () => {},
+                                    onEdit: () => {},
+                                    onRemove: () => {},
+                                }}
                             />
                         </li>
                     ))}

@@ -52,16 +52,15 @@ const Applicants: React.FC = () => {
                         {Array.from({ length: 5 }).map((_, id) => (
                             <li className={css.content_item} key={id}>
                                 <JobsCard
+                                    title='Customer Experience Designer'
+                                    projectName='Project Name'
+                                    daoName='DAO Name'
+                                    reviewer
                                     applicants={{
                                         count: (id+1) * 37,
                                         href: `/jobs/applicants/${id + 1}/${activeTab.toLowerCase()}`
                                     }}
-                                    controls={{
-                                        applicants: true,
-                                        payout: true,
-                                        settings: true,
-                                        winners: activeTab === 'bounty'
-                                    }}
+                                    winners={activeTab === 'bounty' ? 5 : undefined}
                                     payout={[
                                         {
                                             currency: 'ETH',
@@ -84,6 +83,12 @@ const Applicants: React.FC = () => {
                                         'Big Data',
                                         'Managment',
                                     ]}
+                                    settings={{
+                                        onArchive: () => {},
+                                        onSave: () => {},
+                                        onEdit: () => {},
+                                        onRemove: () => {},
+                                    }}
                                 />
                             </li>
                         ))}

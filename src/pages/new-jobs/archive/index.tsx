@@ -35,11 +35,11 @@ const Archive: React.FC<ArchiveProps> = () => {
                             key={id}
                         >
                             <JobsCard 
-                                controls={{
-                                    settings: true,
-                                    payout: true,
-                                    winners: jobType?.toLowerCase() === 'bounty',
-                                }}
+                                title='Customer Experience Designer'
+                                projectName='Project Name'
+                                daoName='DAO Name'
+                                reviewer
+                                winners={jobType?.toLowerCase() === 'bounty' ? 10 : undefined}
                                 payout={[
                                     {
                                       currency: "ETH",
@@ -62,6 +62,12 @@ const Archive: React.FC<ArchiveProps> = () => {
                                     "Big Data",
                                     "Managment",
                                 ]}
+                                settings={{
+                                    onArchive: () => {},
+                                    onSave: () => {},
+                                    onEdit: () => {},
+                                    onRemove: () => {},
+                                }}
                             />
                         </li>
                     ))}

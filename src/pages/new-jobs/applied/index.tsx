@@ -41,6 +41,12 @@ const Applied: React.FC = () => {
                         >
                             {['tasks', 'bounty'].includes(activeTab) && (
                                 <JobsCard 
+                                    title='Customer Experience Designer'
+                                    projectName='Project Name'
+                                    daoName='DAO Name'
+                                    className={css.list_item_titleRed}
+                                    reviewer
+                                    winners={activeTab === 'bounty' ? 2 : 0}
                                     payout={[
                                         {
                                         currency: "ETH",
@@ -52,18 +58,17 @@ const Applied: React.FC = () => {
                                             value: 1000,
                                             icon: '/img/tokens/usdt.png' 
                                         }
-                                    ]}                            
-                                    controls={{
-                                        winners: activeTab === 'bounty',
-                                        payout: true,
-                                        applyStatus: true
-                                    }}
+                                    ]}     
                                     applyStatus={item.applyStatus}
                                 />
 
                             )}
                             {activeTab === 'saved' && (
                                 <JobsCard 
+                                    title='Customer Experience Designer'
+                                    projectName='Project Name'
+                                    daoName='DAO Name'
+                                    reviewer
                                     type={item.type}
                                     payout={[
                                         {
@@ -77,12 +82,7 @@ const Applied: React.FC = () => {
                                             icon: '/img/tokens/usdt.png' 
                                         }
                                     ]}                            
-                                    controls={{
-                                        winners: item.type === 'bounty',
-                                        payout: true,
-                                        removeBtn: true,
-                                        apply: true
-                                    }}
+                                    winners={item.type === 'bounty' ? 4 : undefined}
                                     closed={item.isClosed}
                                     tags={[
                                         "UI Design",
@@ -91,6 +91,10 @@ const Applied: React.FC = () => {
                                         "Managment",
                                         "Animation",
                                     ]}
+                                    onApply={() => {}}
+                                    settings={{
+                                        onRemove: () => {}
+                                    }}
                                 />
                             )}
                         </li>
