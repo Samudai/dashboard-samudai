@@ -17,7 +17,7 @@ export interface ITransaction {
     id: string;
     provider: string;
     currency: string;
-    ammount: string | number;
+    amount: string | number;
 }
 
 export interface IPayout {
@@ -68,9 +68,9 @@ export const ProjectsPayout: React.FC<ProjectsPayoutProps> = ({ data, onClose })
         const total: Record<string, number> = {};
 
         for(let { payout } of payoutList) {
-            for(let { currency, ammount } of payout) {
-                if(!+ammount) continue;
-                total[currency] = total[currency] ? total[currency] + +ammount : +ammount;
+            for(let { currency, amount } of payout) {
+                if(!+amount) continue;
+                total[currency] = total[currency] ? total[currency] + +amount : +amount;
             }
         }
 

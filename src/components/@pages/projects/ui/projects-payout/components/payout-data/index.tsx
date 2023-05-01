@@ -87,8 +87,8 @@ export const PayoutData: React.FC<PayoutDataProps> = ({ data, onRemove, onChange
 
             <Input 
                 className={css.data_input}
-                value={localData.ammount}
-                onChange={(ev) => setLocalData({ ...localData, ammount: ev.target.value })}
+                value={localData.amount}
+                onChange={(ev) => setLocalData({ ...localData, amount: ev.target.value })}
                 disabled={!editMode}
             />
 

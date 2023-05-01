@@ -17,7 +17,7 @@ export interface ITaskPayout {
     id: string;
     provider: string;
     currency: string;
-    ammount: string | number;
+    amount: string | number;
 }
 
 export interface ITaskJob {
@@ -73,9 +73,9 @@ export const ProjectsPostJob: React.FC<ProjectsPostJobProps> = ({ data, onClose 
         const total: Record<string, number> = {};
 
         for (let { payouts } of jobs) {
-            for (let { currency, ammount } of payouts) {
-                if (!+ammount) continue;
-                total[currency] = total[currency] ? total[currency] + +ammount : +ammount;
+            for (let { currency, amount } of payouts) {
+                if (!+amount) continue;
+                total[currency] = total[currency] ? total[currency] + +amount : +amount;
             }
         }
 

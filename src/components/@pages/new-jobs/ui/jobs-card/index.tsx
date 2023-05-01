@@ -28,7 +28,8 @@ interface JobsCardProps {
     };
     applyStatus?: string;
     type?: 'archive' | 'bounty' | 'task' | string;
-    onApply?: () => void;
+    onApply?: (jobId: string) => void;
+    onView?: (jobId: string) => void;
     settings?: {
         onEdit?: () => void;
         onArchive?: () => void;
@@ -49,12 +50,23 @@ export const JobsCard: React.FC<JobsCardProps> = ({
     title,
     daoName,
     onApply,
+    onView,
     projectName,
     settings,
     winners,
 }) => {
+    const onClick = (ev: React.MouseEvent<HTMLDivElement>) => {
+        let target = ev.target as HTMLDivElement;
+        if(!target.closest('button') && !target.closest('[data-prevent]')) {
+            onView?.('1');;
+        }    
+    }
+
     return (
-        <div className={clsx(css.card, className)}>
+        <div 
+            className={clsx(css.card, className)}
+            onClick={onClick}
+        >
             <div className={css.card_main}>
                 {type && <h4 className={css.card_type}>{type}</h4>}
                 <h3 className={css.card_title} data-class="title">
@@ -87,7 +99,7 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                     </li>
                 )}
                 {payout && (
-                    <li className={css.info_item}>
+                    <li className={css.info_item} data-prevent>
                         <JobsCardPayout data={payout} disabled={payout.length <= 1}>
                             <div className={css.info_tokens}>
                                 {payout.map((item) => (
@@ -109,7 +121,7 @@ export const JobsCard: React.FC<JobsCardProps> = ({
             </ul>
 
             {onApply && !closed && (
-                <button className={css.big_button} onClick={onApply}>
+                <button className={css.big_button} onClick={onApply.bind(null, '1')}>
                     <span>Apply</span>
                 </button>
             )}

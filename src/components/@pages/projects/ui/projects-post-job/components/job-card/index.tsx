@@ -55,7 +55,7 @@ const styles: StylesConfig<any> = {
 
 const createPayout = (): ITaskPayout => ({
     id: uuidv4(),
-    ammount: '1',
+    amount: '1',
     currency: 'USDT',
     provider: 'Gnosis Safe',
 });
@@ -238,11 +238,11 @@ export const JobCard: React.FC<JobCardProps> = ({ title, data, onChange }) => {
 
                                 <Input
                                     className={css.item_input}
-                                    value={payout.ammount}
+                                    value={payout.amount}
                                     onChange={(ev) =>
                                         onChangePayout({
                                             ...payout,
-                                            ammount: ev.target.value,
+                                            amount: ev.target.value,
                                         })
                                     }
                                 />

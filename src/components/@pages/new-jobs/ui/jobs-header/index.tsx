@@ -19,12 +19,14 @@ interface JobsHeaderProps {
         addNew?: boolean;
         filterRow?: boolean;
     }
+    onCreator?: () => void;
 }
 
 export const JobsHeader: React.FC<JobsHeaderProps> = ({ 
     currentLink, 
     title,
     jobType,
+    onCreator,
     controls = {
         addNew: true,
         archive: true,
@@ -64,7 +66,11 @@ export const JobsHeader: React.FC<JobsHeaderProps> = ({
                     </NavLink>
                 )}
                 {controls.addNew && (
-                    <Button className={css.add_btn} color="orange">
+                    <Button 
+                        className={css.add_btn} 
+                        onClick={onCreator}
+                        color="orange"
+                    >
                         <PlusIcon />
                         <span>Add New</span>
                     </Button>

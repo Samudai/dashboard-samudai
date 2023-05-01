@@ -20,7 +20,7 @@ export const PayoutMember: React.FC<PayoutMemberProps> = ({ payout, onChangePayo
                 ...payout.payout,
                 {
                     id: uuidv4(),
-                    ammount: 1,
+                    amount: 1,
                     currency: 'USDT',
                     provider: 'Gnosis Safe',
                 },
