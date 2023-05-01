@@ -4,9 +4,12 @@ import { ChatIcon } from '../icons';
 import { JobsTags } from '../jobs-tags';
 import css from './jobs-applicant.module.scss';
 
-interface JobsApplicantProps {}
+interface JobsApplicantProps {
+    onViewProfile?: (profileId: string) => void;
+    onSubmission?: () => void;
+}
 
-export const JobsApplicant: React.FC<JobsApplicantProps> = (props) => {
+export const JobsApplicant: React.FC<JobsApplicantProps> = ({ onViewProfile, onSubmission }) => {
     return (
         <div className={css.applicant}>
             <div className={css.user}>
@@ -36,12 +39,25 @@ export const JobsApplicant: React.FC<JobsApplicantProps> = (props) => {
             </div>
 
             <div className={css.controls}>
-                <Button 
-                    className={css.controls_viewProfileBtn}
-                    color="green" 
-                >
-                    <span>View Profile</span>
-                </Button>
+                {onViewProfile && (
+                    <Button 
+                        className={css.controls_viewProfileBtn}
+                        onClick={() => onViewProfile('1')}
+                        color="green" 
+                    >
+                        <span>View Profile</span>
+                    </Button>
+                )}
+                {onSubmission && (
+                    <Button 
+                        className={css.controls_viewProfileBtn}
+                        onClick={onSubmission}
+                        color="green" 
+                    >
+                        <span>View Submission</span>
+                    </Button>
+
+                )}
                 <button className={css.controls_chatBtn}>
                     <ChatIcon />
                 </button>
