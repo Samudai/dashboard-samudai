@@ -56,8 +56,8 @@ const PaySmallComponent: React.FC<props> = ({ payout, state, setState, taskId })
   const pay = async (transaction_hash: string) => {
     try {
       setLoading(true);
-      const currentPay = state.find((p) => p.id === payout.id);
-      const filter = state.filter((p) => p.id !== payout.id);
+      const currentPay = state.find((p) => p.provider_id === payout.provider_id);
+      const filter = state.filter((p) => p.provider_id !== payout.provider_id);
       const val = [...filter, { ...currentPay, completed: true } as Payout];
       setState([...filter, { ...currentPay, completed: true } as Payout]);
       update({
@@ -67,7 +67,7 @@ const PaySmallComponent: React.FC<props> = ({ payout, state, setState, taskId })
       }).unwrap();
       addPaymentTrigger({
         payment: {
-          sender: payout?.safe_address,
+          sender: payout?.,
           receiver: payout?.receiver_address!,
           value: {
             currency: payout?.payout_currency,

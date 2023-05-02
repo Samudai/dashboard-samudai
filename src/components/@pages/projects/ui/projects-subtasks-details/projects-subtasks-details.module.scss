@@ -15,6 +15,20 @@
     text-transform: uppercase;
     transform: translateY(0.15em);
 }
+.subtask_header_input {
+    padding-right: 20px;
+
+    [data-role='field'] {
+        background: transparent;
+        padding: 0;
+    }
+
+    [data-role='input'] {
+        font: $font24;
+        min-height: auto;
+        padding: 0;
+    }
+}
 .subtask_header_controls {
     display: flex;
     align-items: center;
@@ -85,37 +99,57 @@
         vertical-align: middle;
     }
 }
+
 .subtask_deadline {
-    margin-top: 32px;
+    margin-top: 36px;
     display: flex;
     align-items: center;
 
-    > svg {
-        width: 24px;
-        height: 24px;
-        flex-shrink: 0;
-
-        [data-stroke] {
-            stroke: $clr-gray-dark;
-        }
-    }
-    > span {
-        margin-left: 8px;
+    &_title {
+        display: flex;
+        align-items: center;
         font: $fontSmall;
         color: $clr-gray-dark;
 
-        + span {
-            color: $clr-white;
-            margin-left: 16px;
+        svg {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+
+            [data-stroke] {
+                stroke: $clr-gray-dark;
+            }
+        }
+
+        span {
+            margin-left: 8px;
+            transform: translateY(0.15em);
         }
     }
+
+    &_picker {
+        margin-left: 16px;
+        max-width: 163px;
+
+        [data-role='field'] {
+            background: $clr-black;
+        }
+    }
+
+    &_date {
+        margin-left: 16px;
+        font: $fontSmall;
+        color: $clr-white;
+        transform: translateY(.15em);
+    }
 }
-.creator_members {
+
+.subtask_members {
     margin-top: 48px;
     display: flex;
 }
 
-.creator_members_col {
+.subtask_members_col {
     flex: 1 1;
 
     &:first-child {
@@ -134,6 +168,14 @@
         margin-top: 8px;
         font: $fontMedium;
         color: $clr-white;
+    }
+
+    &_input {
+        margin-top: 8px;
+        background: $clr-black;
+        border-radius: 15px;
+        padding: 14px;
+        min-height: 100px;
     }
 }
 .creator_controls {

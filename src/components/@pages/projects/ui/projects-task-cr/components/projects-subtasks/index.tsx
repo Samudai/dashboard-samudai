@@ -1,32 +1,39 @@
 import { useState } from 'react';
 import React from 'react';
-import { ISubtask } from '../../types';
 import { useObjectState } from 'hooks/use-object-state';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import css from './projects-subtasks.module.scss';
 import Input from 'ui/@form/Input/Input';
 import Button from 'ui/@buttons/Button/Button';
 import CloseButton from 'ui/@buttons/Close/Close';
-import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import { ProjectsMember } from '../../../projects-member';
 import { IMember } from 'utils/types/User';
 import PersonAddIcon from 'ui/SVG/PersonAddIcon';
+import { ProjectColumn, SubTask } from '@samudai_xyz/gateway-consumer-types';
+import { getMemberId } from 'utils/utils';
+import { useParams } from 'react-router-dom';
+import { useSubTasks } from 'components/tasks-board/lib/hooks/use-subTasks';
 
 interface ProjectsSubtasksProps {
-    column: string;
-    values: ISubtask[];
-    onChange: (subtasks: ISubtask[]) => void;
+    columns: ProjectColumn[];
+    values: SubTask[];
+    taskId: string;
+    onChange: (subtasks: SubTask[]) => void;
 }
 
 interface ISubtaskCreation {
     title: string;
 }
 
-export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({ values, onChange, column }) => {
+export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({ values, onChange, columns, taskId }) => {
     const [state, setState] = useObjectState<ISubtaskCreation>({
         title: '',
     });
     const [isCreation, setIsCreation] = useState(false);
+    
+    const member_id = getMemberId();
+    const { projectId } = useParams();
+    const { createSubTask } = useSubTasks(taskId);
 
     const onClear = () => {
         setState({ title: '' });
@@ -34,25 +41,27 @@ export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({ values, onCh
     }
 
     const onSubmit = () => {
+        const currSubTasks = values.filter(subtask => subtask.col === columns[0].column_id)
+                                .sort((subtask1, subtask2) => subtask1.position - subtask2.position);
+                                
         if(!!state.title.trim()) {
-            onChange([ ...values, { ...state, members: [
-                { 
-                    member_id: 'dsd',
-                    username: 'dasdasda',
-                    name: 'dasdasd',
-                    profile_picture: null
-                },{ 
-                    member_id: 'dsd',
-                    username: 'dasdasda',
-                    name: 'dasdasd',
-                    profile_picture: null
-                },{ 
-                    member_id: 'dsd',
-                    username: 'dasdasda',
-                    name: 'dasdasd',
-                    profile_picture: null
-                },
-            ] } ]);
+            createSubTask(
+                {
+                    columnId: columns[0].column_id,
+                    title: state.title,
+                    taskId,
+                    position: currSubTasks.length ? currSubTasks[-1].position + 65536 : 65536,
+                }
+            );
+            onChange([ ...values, {
+                project_id: projectId!,
+                task_id: taskId,
+                title: state.title,
+                created_by: member_id as string,
+                poc_member_id: member_id as string,
+                col: columns[0].column_id,
+                position: currSubTasks.length ? currSubTasks[-1].position + 65536 : 65536,
+            } ]);
             onClear();
         }
     }
@@ -75,7 +84,9 @@ export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({ values, onCh
                         </div>
 
                         <div className={css.subtasks_col_2}>
-                            <p className={css.subtasks_item_column}>{column}</p>
+                            <p className={css.subtasks_item_column}>
+                                {columns.find(col => col.column_id === subtask.col)?.name}
+                            </p>
                         </div>
 
                         <div className={css.subtasks_col_3}>
@@ -84,7 +95,7 @@ export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({ values, onCh
                                 edgeSide="right"
                                 icon={<PersonAddIcon style={{ width: '55%', height: '55%' }} />}
                                 className={css.subtasks_item_members}
-                                values={subtask.members}
+                                values={[]}
                                 onChange={(members) => onMember(idx, members)}
                             />
                         </div>
@@ -97,7 +108,7 @@ export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({ values, onCh
                             onClick={setIsCreation.bind(null, true)}
                         >
                             <PlusIcon />
-                            <span>Add a Subask</span>
+                            <span>Add a Subtask</span>
                         </button>
                     )}
                     {isCreation && (
@@ -121,14 +132,6 @@ export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({ values, onCh
                                 className={css.subtasks_cancelBtn}
                                 onClick={onClear}
                             />
-
-                            <SettingsDropdown
-                                className={css.subtasks_settingsBtn}
-                            >
-                                <SettingsDropdown.Item>Option 1</SettingsDropdown.Item>
-                                <SettingsDropdown.Item>Option 2</SettingsDropdown.Item>
-                                <SettingsDropdown.Item>Option 3</SettingsDropdown.Item>
-                            </SettingsDropdown>
                         </div>
                     )}
                 </li>

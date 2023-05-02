@@ -23,7 +23,7 @@ export const Creator: React.FC<CreatorProps> = ({ columnId, onSubmit }) => {
             onSubmit !== undefined &&
             title.length > 0
         ) {
-            onSubmit(title, columnId);
+            onSubmit(title, columnId).then(() => setIsCreate(false));
         }
     }
 

@@ -114,6 +114,8 @@
     margin: -10px -10px 0;
     display: flex;
     flex-wrap: wrap;
+    overflow: scroll;
+    max-height: 430px;
 }
 
 .projects_item {

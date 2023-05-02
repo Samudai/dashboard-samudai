@@ -3,14 +3,13 @@ import store from 'store/store';
 import {
     assignTask,
     createSubTaskReq,
+    getSubTaskByIdResponse,
     getTaskByTaskIdResponse,
-    getTaskFormResponse,
     getTasksByProjectIdResponse,
     updatePayout,
     updateSubTaskReq,
 } from './model';
 
-const jwt = localStorage.getItem('jwt');
 export const tasksApi = createApi({
     reducerPath: 'tasksApi',
     tagTypes: ['Task', 'Project', 'Subtask'],
@@ -90,6 +89,10 @@ export const tasksApi = createApi({
             }),
             invalidatesTags: ['Task', 'Subtask'],
         }),
+        getSubTaskDetails: builder.query<getSubTaskByIdResponse, string>({
+            query: (id) => `/api/subtask/${id}`,
+            // providesTags: ['Task'],
+        }),
     }),
 });
 
@@ -104,4 +107,5 @@ export const {
     useLazyGetTaskForFormQuery,
     useDeleteTaskMutation,
     useUpdatePayoutMutation,
+    useLazyGetSubTaskDetailsQuery,
 } = tasksApi;

@@ -15,7 +15,7 @@ export interface RequiredFields {
         label: string;
     }[];
     position: number;
-    col: number;
+    col?: number;
 }
 
 // export interface RequiredFieldsMember extends RequiredFields {
@@ -102,7 +102,19 @@ export function groupByStatus<T extends RequiredFields>(columns: ProjectColumn[]
 export function groupByContributor<T extends RequiredFields>(columns: ProjectColumn[], arr: T[]) {
     const groups: GroupByContributor<T>[] = [];
 
+    const unassignedGroup: GroupByContributor<T> = {
+        contributor: {
+            member_id: '',
+            username: '',
+            name: 'Unassigned',
+            profile_picture: null,
+        },
+        type: 'contributor',
+        data: []
+    };
+
     for (let item of arr) {
+        if (!item.created_by_member) unassignedGroup.data.push(item);
         let group = groups.find((g) => g.contributor?.member_id === item.created_by_member?.member_id);
         if (group) {
             group.data.push(item);
@@ -115,13 +127,22 @@ export function groupByContributor<T extends RequiredFields>(columns: ProjectCol
         }
     }
 
+    groups.push(unassignedGroup);
+
     return groups.map((item) => ({ ...item, data: sortTasksByStatus(columns, item.data) }));
 }
 
 export function groupByDepartment<T extends RequiredFields>(columns: ProjectColumn[], arr: T[]) {
     const groups: GroupByDepartment<T>[] = [];
 
+    const unassignedGroup: GroupByDepartment<T> = {
+        department: 'Unassigned',
+        type: 'department',
+        data: []
+    }
+
     for (let item of arr) {
+        if (!item.departments?.length) unassignedGroup.data.push(item);
         for (let department of (item.departments || [])) {
             let group = groups.find((g) => g.department === department.label);
             if (group) {
@@ -135,6 +156,8 @@ export function groupByDepartment<T extends RequiredFields>(columns: ProjectColu
             }
         }
     }
+
+    groups.push(unassignedGroup);
 
     return groups.map((item) => ({ ...item, data: sortTasksByStatus(columns, item.data) }));
 }

@@ -1,12 +1,10 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { DropResult } from 'react-beautiful-dnd';
-import { ProjectColumn } from '@samudai_xyz/gateway-consumer-types';
+import { ProjectColumn, SubTask } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { useHorizontalScroll } from 'hooks/useHorizontalScroll';
 import { useScrollbar } from 'hooks/useScrollbar';
-import { RequiredFields, groupByStatus } from 'components/@pages/projects/lib';
-import { getMockSubTasks } from 'components/@pages/projects/lib/mockTasks';
-import { ITemporarySubtaskItem } from 'components/@pages/projects/types';
+import { groupByStatus } from 'components/@pages/projects/lib';
 import { ProjectsSubtasksDetails } from 'components/@pages/projects/ui/projects-subtasks-details';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
@@ -16,75 +14,98 @@ import { Creator } from '../creator';
 import { Head } from '../head';
 import { Subtask } from '../subtask';
 import css from './subtasks-board.module.scss';
+import { useSubTasks } from 'components/tasks-board/lib/hooks/use-subTasks';
 
 interface SubtasksBoardProps {
     columns: ProjectColumn[];
-    // tasks: RequiredFields[];
+    taskId: string;
 }
 
-const mockItems = getMockSubTasks();
-
-export const SubtasksBoard: React.FC<SubtasksBoardProps> = ({ columns }) => {
-    const [items, setItems] = useState(mockItems);
+export const SubtasksBoard: React.FC<SubtasksBoardProps> = ({ columns, taskId }) => {
+    const { subTasks, createSubTask, updateSubTask } = useSubTasks(taskId);
     const { ref, isScrollbar } = useScrollbar<HTMLDivElement>();
     const { subtaskDetailState } = useSubtaskState();
     const { targetRef } = useHorizontalScroll<HTMLDivElement>({
         ignoreElements: '[data-card]'
     });
 
-    const handleChange = (groupIndex: number, { source, destination }: DropResult) => {
-        let dbItems = items;
+    const getRequiredFields = (subTasks: SubTask[]) => {
+        return subTasks.map(subtask => {
+            return {
+                ...subtask,
+                subtask_id: subtask.subtask_id,
+                title: subtask.title,
+                col: subtask.col,
+                position: subtask.position,
+            }
+        })
+    }
+
+    const renderItems = useMemo(() => groupByStatus(columns, getRequiredFields(subTasks)), [columns, subTasks]);
+
+    const handleChange = (groupIndex: number, dropResult: DropResult) => {
+        const { source, destination } = dropResult;
         if (!destination) return null;
         if (source.droppableId === destination.droppableId && source.index === destination.index) {
             return null;
         }
-        let sourceItem: ITemporarySubtaskItem | undefined;
-        let destinationCol: ITemporarySubtaskItem[] = [];
 
-        // for (let i = 0; i < renderItems.length; i++) {
-        //     let { data } = renderItems[i];
+        let sourceItem: SubTask | undefined;
+        let destinationCol: SubTask[] = [];
 
-        //     if (i !== groupIndex) continue;
+        for (let i = 0; i < renderItems.length; i++) {
+            let { data } = renderItems[i];
 
-        //     for (let col of data) {
-        //         if (col.column === destination.droppableId) {
-        //             destinationCol = col.items;
-        //         }
-        //         if (col.column === source.droppableId) {
-        //             sourceItem = col.items.find((_, id) => id === source.index);
-        //         }
-        //     }
-        // }
+            if (i !== groupIndex) continue;
 
-        // if (!sourceItem || !destinationCol) return;
+            for (let col of data) {
+                if (col.column.column_id.toString() === destination.droppableId) {
+                    destinationCol = col.items;
+                }
+                if (col.column.column_id.toString() === source.droppableId) {
+                    sourceItem = col.items.find((_, id) => id === source.index);
+                }
+            }
+        }
 
-        // let prevItem = destinationCol[destination.index - 1];
-        // let nextItem = destinationCol[destination.index];
+        if (!sourceItem || !destinationCol) return;
 
-        // let position = sourceItem.position;
+        let prevItem = destinationCol[destination.index - 1];
+        let nextItem = destinationCol[destination.index];
 
-        // if (prevItem && nextItem) {
-        //     position = (prevItem.position + nextItem.position) / 2;
-        // } else if (prevItem) {
-        //     position = prevItem.position + prevItem.position / 2;
-        // } else if (nextItem) {
-        //     position = nextItem.position / 2;
-        // }
+        let position = sourceItem.position;
 
-        // setItems(
-        //     dbItems.map((item) =>
-        //         item.subtask_id === sourceItem?.subtask_id
-        //             ? {
-        //                   ...item,
-        //                   status: destination.droppableId,
-        //                   position,
-        //               }
-        //             : item
-        //     )
-        // );
+        if (prevItem && nextItem) {
+            position = (prevItem.position + nextItem.position) / 2;
+        } else if (prevItem) {
+            position = prevItem.position + 65536;
+        } else if (nextItem) {
+            position = nextItem.position / 2;
+        }
+
+        updateSubTask(
+            {
+                ...sourceItem,
+                position,
+                col: +destination.droppableId,
+            },
+            dropResult
+        );
     };
 
-    const renderItems = useMemo(() => groupByStatus(columns, items), [columns, items]);
+    const handleCreateSubTask = (title: string, columnId: number) => {
+        const currSubTasks = subTasks.filter(subtask => subtask.col === columnId)
+                                .sort((subtask1, subtask2) => subtask1.position - subtask2.position);
+
+        return createSubTask(
+            {
+                columnId,
+                title,
+                taskId,
+                position: currSubTasks.length ? currSubTasks[-1].position + 65536 : 65536,
+            }
+        );
+    };
 
     return (
         <>
@@ -107,7 +128,12 @@ export const SubtasksBoard: React.FC<SubtasksBoardProps> = ({ columns }) => {
                                             data={item.data}
                                             onChange={handleChange.bind(null, index)}
                                             renderElement={(item) => <Subtask data={item} />}
-                                            renderCreator={() => <Creator />}
+                                            renderCreator={(columnId) => (
+                                                <Creator
+                                                    columnId={columnId}
+                                                    onSubmit={handleCreateSubTask}
+                                                />
+                                            )}
                                         />
                                     </div>
                                 ) : null

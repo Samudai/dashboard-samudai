@@ -1,6 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import ReactSelect, { StylesConfig } from 'react-select';
-import { IPayout, ITransaction } from '../..';
 import { selectStyles } from 'root/constants/selectStyles';
 import css from './payout-data.module.scss';
 import Input from 'ui/@form/Input/Input';
@@ -9,11 +8,22 @@ import PenIcon from 'ui/SVG/PenIcon';
 import TrashIcon from 'ui/SVG/TrashIcon';
 import CloseButton from 'ui/@buttons/Close/Close';
 import MarkIcon from 'ui/SVG/MarkIcon';
+import { useGetParcelBalanceMutation, useGetProviderQuery } from 'store/services/payments/payments';
+import { Auth, Provider } from '@samudai_xyz/gateway-consumer-types/dist/types';
+import { useParams } from 'react-router-dom';
+import { IPaymentCurrency } from 'utils/types/Payments';
+import { useTypedSelector } from 'hooks/useStore';
+import { selectProvider } from 'store/features/common/slice';
+import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
+import { parcelSign } from 'utils/parcelUtils';
+import { IPayoutRequest } from 'store/services/projects/model';
 
 interface PayoutDataProps {
-    data: ITransaction;
-    onChange: (data: ITransaction) => void;
-    onRemove: () => void;
+    data: IPayoutRequest;
+    index: number;
+    onChange: (data: IPayoutRequest, type: 'add' | 'edit') => void;
+    onRemove: (index: number) => void;
+    onDelete: (payoutId?: string) => void
 }
 
 const styles: StylesConfig<any> = {
@@ -35,32 +45,147 @@ const styles: StylesConfig<any> = {
     }),
 };
 
-export const PayoutData: React.FC<PayoutDataProps> = ({ data, onRemove, onChange }) => {
+export const PayoutData: React.FC<PayoutDataProps> = ({
+        data,
+        index,
+        onRemove,
+        onChange,
+        onDelete
+    }) => {
     const [localData, setLocalData] = useState(data);
-    const [editMode, setEditMode] = useState(false);
+    const [editMode, setEditMode] = useState(!Boolean(data.provider_id));
+    const [type, setType] = useState(Boolean(data.provider_id));
+    const [options, setOptions] = useState<Provider[]>([]);
+    const [activeProvider, setActiveProvider] = useState<Provider>({} as Provider);
+    const [currencyList, setCurrencyList] = useState<IPaymentCurrency[]>(
+        [] as IPaymentCurrency[]
+    );
+    
+    const providerEth = useTypedSelector(selectProvider);
+    const [getParcelBalance] = useGetParcelBalanceMutation();
+    const { daoid } = useParams();
+    const { data: providerData } = useGetProviderQuery(daoid!);
 
     const onSubmit = () => {
-        onChange(localData);
+        onChange({...localData, provider_id: activeProvider.provider_id}, type ? 'edit' : 'add');
+        setType(true);
         setEditMode(false);
     }
 
     const onCancel = () => {
+        if (type) setLocalData({ ...data });
+        else {
+            onRemove(index);
+        }
         setLocalData({ ...data });
         setEditMode(false);
     }
+
+    useEffect(() => {
+        // const opt = filteredOptions();
+        const data = providerData?.data?.data;
+        if (data && data.length) {
+            setOptions(data);
+            setActiveProvider(data.find(item => item.provider_id === localData.provider_id) || {} as Provider)
+        }
+    }, [providerData]);
+
+    useEffect(() => {
+        const getCurrency = async () => {
+            const provider = activeProvider;
+            // setCurrency({} as IPaymentCurrency);
+            setCurrencyList([] as IPaymentCurrency[]);
+            let value;
+            let currencyVal: IPaymentCurrency[] = [];
+            if (provider.provider_type === 'gnosis') {
+                if (!!providerEth && !!provider.chain_id) {
+                value = new Gnosis(providerEth, provider.chain_id);
+                const res = (await value.getSafeBalance(
+                    provider.address!
+                )) as GnosisTypes.SafeBalanceUsdResponse[];
+                if (res.length > 0) {
+                    res.forEach((item: GnosisTypes.SafeBalanceUsdResponse, id: number) => {
+                    currencyVal.push({
+                        currency: !!item.token
+                        ? item.token.name
+                        : activeProvider.chain_id === 1 || activeProvider.chain_id === 5
+                        ? 'ETH'
+                        : 'MATIC',
+                        symbol: !!item.token
+                        ? item.token.name
+                        : activeProvider.chain_id === 1 || activeProvider.chain_id === 5
+                        ? 'ETH'
+                        : 'MATIC',
+                        balance: item.balance,
+                        token_address: item.tokenAddress,
+                        value: !!item.token
+                        ? item.token.name
+                        : activeProvider.chain_id === 1 || activeProvider.chain_id === 5
+                        ? 'ETH'
+                        : 'MATIC',
+                    });
+                    });
+                    // setCurrency(currencyVal[0]);
+                    setCurrencyList(currencyVal);
+                }
+                }
+            } else if (provider.provider_type === 'parcel') {
+                if (!!provider.chain_id) {
+                // setCurrency({} as IPaymentCurrency);
+                setCurrencyList([] as IPaymentCurrency[]);
+                const auth: Auth = await parcelSign(providerEth!);
+                const payload = {
+                    auth,
+                    chainId: provider.chain_id,
+                    safeAddress: provider.address,
+                };
+                getParcelBalance(payload)
+                    .unwrap()
+                    .then((res) => {
+                    if (
+                        (res?.data?.balances as GnosisTypes.SafeBalanceUsdResponse[]).length > 0
+                    ) {
+                        res.data?.balances.forEach((item: GnosisTypes.SafeBalanceUsdResponse) => {
+                        currencyVal.push({
+                            currency: !!item.token
+                            ? item.token.name
+                            : activeProvider.chain_id === 1 || activeProvider.chain_id === 5
+                            ? 'ETH'
+                            : 'MATIC',
+                            symbol: !!item.token
+                            ? item.token.name
+                            : activeProvider.chain_id === 1 || activeProvider.chain_id === 5
+                            ? 'ETH'
+                            : 'MATIC',
+                            balance: item.balance,
+                            token_address: item.tokenAddress,
+                            value: !!item.token
+                            ? item.token.name
+                            : activeProvider.chain_id === 1 || activeProvider.chain_id === 5
+                            ? 'ETH'
+                            : 'MATIC',
+                        });
+                        });
+                        // setCurrency(currencyVal[0]);
+                        setCurrencyList(currencyVal);
+                    }
+                    });
+                }
+            } else if (provider.provider_type === 'wallet') {
+                console.log(providerEth?._network.name);
+            }
+        };
+        getCurrency();
+    }, [activeProvider.id, daoid]);
 
     return (
         <div className={css.data}>
             <ReactSelect
                 className={css.data_provider}
-                options={[
-                    { label: 'Gnosis Safe', value: 'gnosis-safe' },
-                    { label: 'Blockdaemon', value: 'Blockdaemon' },
-                    { label: 'Chainstack', value: 'Chainstack' },
-                ]}
-                value={{ value: localData.provider, label: localData.provider }}
+                options={options.map(option => ({ value: option.provider_id, label: option.name }))}
+                value={{value: activeProvider.provider_id, label: activeProvider.name }}
                 classNamePrefix="rs"
-                onChange={(item: any) => setLocalData({ ...localData, provider: item.label })}
+                onChange={(item: any) => setActiveProvider(options.find(provider => provider.provider_id === item.value)!)}
                 styles={styles}
                 formatOptionLabel={(data: { label: string; value: string }) => (
                     <p className={css.data_label}>{data.label}</p>
@@ -70,14 +195,10 @@ export const PayoutData: React.FC<PayoutDataProps> = ({ data, onRemove, onChange
 
             <ReactSelect
                 className={css.data_currency}
-                options={[
-                    { label: 'USDT', value: 'usdt' },
-                    { label: 'CFX', value: 'cfx' },
-                    { label: 'BUSD', value: 'busd' },
-                ]}
-                value={{ value: localData.currency, label: localData.currency }}
+                options={currencyList.map(currency => ({ value: currency.value, label: currency.value }))}
+                value={{ value: localData.payout_currency, label: localData.payout_currency }}
                 classNamePrefix="rs"
-                onChange={(item: any) => setLocalData({ ...localData, currency: item.label })}
+                onChange={(item: any) => setLocalData({ ...localData, payout_currency: item.value })}
                 styles={styles}
                 formatOptionLabel={(data: { label: string; value: string }) => (
                     <p className={css.data_label}>{data.label}</p>
@@ -87,8 +208,9 @@ export const PayoutData: React.FC<PayoutDataProps> = ({ data, onRemove, onChange
 
             <Input 
                 className={css.data_input}
-                value={localData.ammount}
-                onChange={(ev) => setLocalData({ ...localData, ammount: ev.target.value })}
+                value={localData.payout_amount}
+                onChange={(ev) => setLocalData({ ...localData, payout_amount: Number(ev.target.value) })}
+                pattern="[0-9]*"
                 disabled={!editMode}
             />
 
@@ -104,7 +226,7 @@ export const PayoutData: React.FC<PayoutDataProps> = ({ data, onRemove, onChange
                         </SettingsDropdown.Item>
                         <SettingsDropdown.Item 
                             className={css.data_dropdown_item} 
-                            onClick={onRemove}
+                            onClick={() => onDelete(data.payout_id)}
                         >
                             <TrashIcon />
                             <span>Remove Payout</span>

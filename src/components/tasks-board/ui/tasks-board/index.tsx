@@ -21,8 +21,6 @@ import { ProjectsTaskDetails } from 'components/@pages/projects/ui/projects-task
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import { useCreateTask } from 'components/tasks-board/lib/hooks';
 import { WithSubtasks, useSubtaskState } from 'components/tasks-board/providers/withSubtasks';
-import PlusIcon from 'ui/SVG/PlusIcon';
-import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import { Board } from '../board';
 import { Creator } from '../creator';
 import { Head } from '../head';
@@ -105,7 +103,7 @@ function TasksBoardWrapper({
         if (prevItem && nextItem) {
             position = (prevItem.position + nextItem.position) / 2;
         } else if (prevItem) {
-            position = prevItem.position + prevItem.position / 2;
+            position = prevItem.position + 65536;
         } else if (nextItem) {
             position = nextItem.position / 2;
         }
@@ -121,13 +119,14 @@ function TasksBoardWrapper({
     };
 
     const handleCreateTask = (title: string, columnId: number) => {
+        const currTasks = items.filter(task => task.col === columnId)
+                            .sort((task1, task2) => task1.position - task2.position);
+
         return onSubmit(
             {
                 columnId,
                 title,
-                contributors: [],
-                description: '',
-                deadline: undefined,
+                position: currTasks.length ? currTasks[currTasks.length-1].position + 65536 : 65536,
             },
             project
         );
@@ -148,6 +147,7 @@ function TasksBoardWrapper({
                         data={
                             renderItems[0]?.data || columns.map((column) => ({ column, items: [] }))
                         }
+                        menu
                     />
                     <div ref={ref} className={`orange-scrollbar ${css.board_container}`}>
                         {renderItems.map((item, index) =>
@@ -180,20 +180,6 @@ function TasksBoardWrapper({
                                             <p className={css.board_count}>
                                                 {countAllTasks(item.data)}
                                             </p>
-                                            <button className={css.board_addTask}>
-                                                <PlusIcon />
-                                            </button>
-                                            <SettingsDropdown className={css.board_settings}>
-                                                <SettingsDropdown.Item>
-                                                    Option 1
-                                                </SettingsDropdown.Item>
-                                                <SettingsDropdown.Item>
-                                                    Option 1
-                                                </SettingsDropdown.Item>
-                                                <SettingsDropdown.Item>
-                                                    Option 1
-                                                </SettingsDropdown.Item>
-                                            </SettingsDropdown>
                                         </div>
                                     )}
                                     <Board
@@ -230,7 +216,7 @@ function TasksBoardWrapper({
                 active={subtaskState.active}
                 onClose={subtaskState.close}
                 effect="bottom"
-                children={<SubtasksBoard columns={columns} />}
+                children={<SubtasksBoard columns={columns} taskId={subtaskState.payload} />}
             />
             <PopupBox
                 active={detailState.active}
@@ -240,7 +226,7 @@ function TasksBoardWrapper({
                     <ProjectsTaskDetails
                         project={project}
                         data={detailState.payload!}
-                        column={columns.find((col) => col.column_id === detailState.payload?.col)!}
+                        columns={columns}
                     />
                 }
             />
@@ -257,9 +243,12 @@ function TasksBoardWrapper({
                 onClose={payoutState.close}
                 effect="side"
                 children={
-                    <ProjectsPayout 
-                        data={payoutState.payload!} 
+                    <ProjectsPayout
                         onClose={payoutState.close}
+                        link={{
+                            type: 'task',
+                            id: payoutState.payload!
+                        }}
                     />
                 }
             />

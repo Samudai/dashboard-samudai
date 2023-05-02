@@ -8,6 +8,9 @@ import Members from 'ui/new-members';
 import ProjectProgress from 'ui/project-progress';
 import css from './projects-card.module.scss';
 import { useProject } from '../../lib';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import usePopup from 'hooks/usePopup';
+import ProjectUpdate from 'components/@popups/ProjectCreate/ProjectUpdate';
 
 interface ProjectsCardProps {
     className?: string;
@@ -22,24 +25,103 @@ export const ProjectsCard: React.FC<ProjectsCardProps> = ({
     isBoard = false,
     variant = 'block',
 }) => {
-    const { bookmark, isPrivate, onNavigate, onPinned } = useProject(data, isBoard);
+    const { bookmark, onNavigate, onPinned } = useProject(data, isBoard);
+    const updateModal = usePopup();
     
     return (
-        <div 
-            className={clsx(
-                className, 
-                css.card, 
-                css[`card_` + variant]
-            )}
-            onClick={onNavigate}
-        >
-            {variant === 'block' && (
-                <>
-                    <header className={css.card_header}>
+        <>
+            <div 
+                className={clsx(
+                    className, 
+                    css.card, 
+                    css[`card_` + variant]
+                )}
+                onClick={onNavigate}
+            >
+                {variant === 'block' && (
+                    <>
+                        <header className={css.card_header}>
+                            <BookIcon className={css.card_header_bookIcon} />
+                            <h3 className={css.card_header_title}>{data.title || 'Unknown'}</h3>
+                            <div className={css.card_header_controls}>
+                                <button className={css.card_header_controls_btn} onClick={updateModal.open}>
+                                    <PenIcon />
+                                </button>
+                                <button 
+                                    className={clsx(
+                                        css.card_header_controls_btn,
+                                        bookmark && css.card_header_controls_btnActive
+                                    )} 
+                                    data-button="archive"
+                                    onClick={onPinned}
+                                >
+                                    <ArchiveIcon />
+                                </button>
+                            </div>
+                        </header>
+                        <ul className={css.card_info}>
+                            <li className={css.card_info_item}>
+                                <h4 className={css.card_info_title}>Reviewer:</h4>
+                                <div className={css.card_info_value}>
+                                    <div className={css.card_members}>
+                                        <Members
+                                            maxShow={4}
+                                            members={data.contributor_list || []}
+                                            size={30}
+                                        />
+                                    </div>
+                                </div>
+                            </li>
+                            <li className={css.card_info_item}>
+                                <h4 className={css.card_info_title}>Jobs Posted</h4>
+                                <div className={css.card_info_value}>
+                                    <p className={css.card_jobs}>NN</p>
+                                </div>
+                            </li>
+                            <li className={css.card_info_item}>
+                                <h4 className={css.card_info_title}>Progress</h4>
+                                <div className={css.card_info_value}>
+                                    <ProjectProgress
+                                        done={data.completed_task_count || 0}
+                                        total={data.task_count || 0}
+                                    />
+                                </div>
+                            </li>
+                        </ul>
+                    </>
+                )}
+                {variant === 'row' && (
+                    <>
                         <BookIcon className={css.card_header_bookIcon} />
-                        <h3 className={css.card_header_title}>{data.title || 'Unknown'}</h3>
+                        <h3 className={css.card_header_title}>{data.title}</h3>
+                        <ul className={css.card_list}>
+                            <li className={css.card_list_item}>
+                                <h4 className={css.card_list_title} data-gray>Reviewer:</h4>
+                                <Members
+                                    className={css.card_list_members}
+                                    maxShow={4}
+                                    members={data.contributor_list || []}
+                                    size={36}
+                                />
+                            </li>
+                            <li className={css.card_list_item}>
+                                <h4 className={css.card_list_title}>Jobs Posted</h4>
+                                <p className={css.card_list_value}>
+                                    <p className={css.card_jobs}>NN</p>
+                                </p>
+                            </li>
+                            <li className={css.card_list_item}>
+                                <h4 className={css.card_list_title}>Progress</h4>
+                                <p className={css.card_list_value}>
+                                    <ProjectProgress
+                                        done={data.completed_task_count || 0}
+                                        total={data.task_count || 0}
+                                    />
+                                </p>
+                            </li>
+                        </ul>
                         <div className={css.card_header_controls}>
-                            <button className={css.card_header_controls_btn}>
+                            <button className={css.card_header_controls_btn} onClick={updateModal.open}>
                                 <PenIcon />
                             </button>
                             <button 
@@ -53,85 +135,14 @@ export const ProjectsCard: React.FC<ProjectsCardProps> = ({
                                 <ArchiveIcon />
                             </button>
                         </div>
-                    </header>
-                    <ul className={css.card_info}>
-                        <li className={css.card_info_item}>
-                            <h4 className={css.card_info_title}>Reviewer:</h4>
-                            <div className={css.card_info_value}>
-                                <div className={css.card_members}>
-                                    <Members
-                                        maxShow={4}
-                                        members={data.contributor_list || []}
-                                        size={30}
-                                    />
-                                </div>
-                            </div>
-                        </li>
-                        <li className={css.card_info_item}>
-                            <h4 className={css.card_info_title}>Jobs Posted</h4>
-                            <div className={css.card_info_value}>
-                                <p className={css.card_jobs}>NN</p>
-                            </div>
-                        </li>
-                        <li className={css.card_info_item}>
-                            <h4 className={css.card_info_title}>Progress</h4>
-                            <div className={css.card_info_value}>
-                                <ProjectProgress
-                                    done={data.completed_task_count || 0}
-                                    total={data.task_count || 0}
-                                />
-                            </div>
-                        </li>
-                    </ul>
-                </>
-            )}
-            {variant === 'row' && (
-                <>
-                    <BookIcon className={css.card_header_bookIcon} />
-                    <h3 className={css.card_header_title}>{data.title}</h3>
-                    <ul className={css.card_list}>
-                        <li className={css.card_list_item}>
-                            <h4 className={css.card_list_title} data-gray>Reviewer:</h4>
-                            <Members
-                                className={css.card_list_members}
-                                maxShow={4}
-                                members={data.contributor_list || []}
-                                size={36}
-                            />
-                        </li>
-                        <li className={css.card_list_item}>
-                            <h4 className={css.card_list_title}>Jobs Posted</h4>
-                            <p className={css.card_list_value}>
-                                <p className={css.card_jobs}>NN</p>
-                            </p>
-                        </li>
-                        <li className={css.card_list_item}>
-                            <h4 className={css.card_list_title}>Progress</h4>
-                            <p className={css.card_list_value}>
-                                <ProjectProgress
-                                    done={data.completed_task_count || 0}
-                                    total={data.task_count || 0}
-                                />
-                            </p>
-                        </li>
-                    </ul>
-                    <div className={css.card_header_controls}>
-                        <button className={css.card_header_controls_btn}>
-                            <PenIcon />
-                        </button>
-                        <button 
-                            className={clsx(
-                                css.card_header_controls_btn,
-                                bookmark && css.card_header_controls_btnActive
-                            )} 
-                            data-button="archive"
-                            onClick={onPinned}
-                        >
-                            <ArchiveIcon />
-                        </button>
-                    </div>
-                </>
-            )}
-        </div>
+                    </>
+                )}
+            </div>
+            <PopupBox
+                active={updateModal.active}
+                onClose={updateModal.close}
+                children={<ProjectUpdate values={data} onClose={updateModal.close} />}
+            />
+        </>
     );
 };

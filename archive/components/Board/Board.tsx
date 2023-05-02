@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { DragDropContext, DropResult, Droppable } from 'react-beautiful-dnd';
 import ScrollContainer from 'react-indiana-drag-scroll';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { selectActiveDao, selectProvider } from '../../store/features/common/slice';
-import { parcelSign } from '../../utils/parcelUtils';
+import { selectActiveDao, selectProvider } from '../../../src/store/features/common/slice';
+import { parcelSign } from '../../../src/utils/parcelUtils';
 import {
     ActivityEnums,
     Auth,

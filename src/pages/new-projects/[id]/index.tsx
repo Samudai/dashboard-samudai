@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import clsx from 'clsx';
 import usePopup from 'hooks/usePopup';
-import { getMockTasks, groupByStatus } from 'components/@pages/projects/lib';
+import { groupByStatus } from 'components/@pages/projects/lib';
 import { BoardGroupByEnum, ProjectOption } from 'components/@pages/projects/types';
 import { ProjectsMember } from 'components/@pages/projects/ui/projects-member';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
@@ -19,21 +19,64 @@ import Head from 'ui/head';
 import css from './projects-board.module.scss';
 import ProjectSettings from 'components/project/ProjectSettings';
 import TaskAddColumn from 'components/@popups/TaskAdd/TaskAddColumn';
+import { useTypedDispatch } from 'hooks/useStore';
+import { changeProjectid } from 'store/features/common/slice';
+import { useUpdateProjectMutation } from 'store/services/projects/totalProjects';
+import { getMemberId } from 'utils/utils';
+import { IMember } from 'utils/types/User';
+import { useClickOutside } from 'hooks/useClickOutside';
+import { toast } from 'utils/toast';
 
 const ProjectsBoard: React.FC = () => {
     const [groupBy, setGroupBy] = useState(BoardGroupByEnum.STATUS);
     const [optionActive, setOptionActive] = useState<ProjectOption>(null);
+    const [reviewers, setReviewers] = useState<IMember[]>([]);
+    const [newReviewers, setNewReviewers] = useState<IMember[]>([]);
     const { projectData, tasks, isLoading, updateTask, contributors } = useTasks();
     const attachmentsPopup = usePopup();
     const settingsPopup = usePopup();
     const columnModal = usePopup();
     const { daoid } = useParams();
+    const dispatch = useTypedDispatch();
+    const [updateProject] = useUpdateProjectMutation();
+    const ref = useClickOutside<HTMLDivElement>(() => handleUpdateReviewer());
+
+    useEffect(() => {
+        if (projectData?.project.project_id) {
+            dispatch(changeProjectid({ projectid: projectData?.project.project_id}));
+        }
+        if (projectData?.project?.contributor_list?.length) {
+            setReviewers(projectData?.project?.contributor_list || []);
+        }   
+    }, [projectData]);
 
     if (isLoading || !projectData) return <Loader />;
 
     const handleOption = (option: ProjectOption) => {
         if(option === optionActive) setOptionActive(null)
         else setOptionActive(option)
+    }
+
+    const handleUpdateReviewer = () => {
+        const payload = {
+            project: {
+                link_id: projectData.project.link_id,
+                type: projectData.project.type,
+                project_type: projectData.project.project_type,
+                title: projectData.project.title,
+                created_by: projectData.project.created_by,
+                contributors: newReviewers.map(i => i.member_id),
+                updated_by: getMemberId()
+            }
+        }
+
+        updateProject(payload).unwrap()
+            .then((res) => {
+                toast('Success', 5000, 'Reviewers updated successfully', '')();
+            })
+            .catch((err) => {
+                toast('Success', 5000, 'Failed to update reviewers', '')();
+            });
     }
 
     return (
@@ -57,14 +100,15 @@ const ProjectsBoard: React.FC = () => {
 
                         <div className={css.board_head_panel}>
                             <h3 className={css.board_head_title}>Reviewer</h3>
-
-                            <ProjectsMember
-                                className={css.board_head_reviewer}
-                                values={contributors}
-                                size={36}
-                                onChange={(member) => console.log(member)}
-                                icon={<PersonAddIcon style={{ width: '55%', height: '55%' }} />}
-                            />
+                            <div ref={ref}>
+                                <ProjectsMember
+                                    className={css.board_head_reviewer}
+                                    values={reviewers}
+                                    size={36}
+                                    onChange={(member) => setNewReviewers(member)}
+                                    icon={<PersonAddIcon style={{ width: '55%', height: '55%' }} />}
+                                />
+                            </div>
 
                             <Button 
                                 className={css.board_addColumnBtn} 

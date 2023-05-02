@@ -2,12 +2,12 @@ import clsx from 'clsx';
 import { useClickOutside } from 'hooks/useClickOutside';
 import React, { useEffect, useRef, useState } from 'react';
 import PersonAddIcon from 'ui/SVG/PersonAddIcon';
-import { IMember } from 'utils/types/User';
 import css from './payout-add-contributor.module.scss';
+import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
 
 interface PayoutAddContributorProps {
     contributors: IMember[];
-    onChange: (contributor: IMember) => void;
+    onChange: (data: IMember) => void;
 }
 
 export const PayoutAddContributor: React.FC<PayoutAddContributorProps> = ({

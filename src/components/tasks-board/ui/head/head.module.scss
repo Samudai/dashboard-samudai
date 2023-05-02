@@ -30,6 +30,12 @@
         font: $font16;
         color: $clr-white;
     }
+    &_input {
+        div {
+            align-items: center !important;
+            height: 40px !important;
+        }
+    }
     &_count {
         margin-left: 8px;
         padding: 3px 7.5px;

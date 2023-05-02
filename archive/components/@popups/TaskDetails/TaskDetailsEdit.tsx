@@ -2,10 +2,10 @@ import React, { useEffect, useState } from 'react';
 import Linkify from 'react-linkify';
 import { useParams } from 'react-router-dom';
 import ReactSelect, { components } from 'react-select';
-import Popup from '../components/Popup/Popup';
-import PopupBox from '../components/PopupBox/PopupBox';
-import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
-import PopupTitle from '../components/PopupTitle/PopupTitle';
+import Popup from '../../../../src/components/@popups/components/Popup/Popup';
+import PopupBox from '../../../../src/components/@popups/components/PopupBox/PopupBox';
+import PopupSubtitle from '../../../../src/components/@popups/components/PopupSubtitle/PopupSubtitle';
+import PopupTitle from '../../../../src/components/@popups/components/PopupTitle/PopupTitle';
 import TaskAttachments from './elements/TaskAttachments';
 import TaskComments from './elements/TaskComments';
 import TaskContainer from './elements/TaskContainer';
@@ -133,7 +133,7 @@ const TaskDetailsEdit: React.FC<TaskDetailsProps> = ({
           },
         },
       };
-      const res = await updateTask(payload);
+      // const res = await updateTask(payload);
       onClose();
     } catch (err: any) {
       toast('Failure', 5000, 'Something went wrong', err?.data?.message)();

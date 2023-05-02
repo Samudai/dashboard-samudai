@@ -25,7 +25,7 @@ export const Task: React.FC<TaskProps> = ({ data, fields, shaking, cancelShaking
             detailState.open(data);
         }
         if(shaking === 'payout') {
-            payoutState.open(data)
+            payoutState.open(data.task_id)
             cancelShaking()
         }   
         if(shaking === 'create-job') {
@@ -61,8 +61,15 @@ export const Task: React.FC<TaskProps> = ({ data, fields, shaking, cancelShaking
                 </div>
             )}
             <div className={css.card_controls}>
-                <button className={css.card_subtaskBtn} onClick={subtaskState.open}>
-                    <ProjectProgress done={0} total={4} className={css.card_progress} />
+                <button 
+                    className={css.card_subtaskBtn} 
+                    onClick={() => subtaskState.open(data.task_id)}
+                >
+                    <ProjectProgress 
+                        done={data?.completed_subtask_count || 0} 
+                        total={data.subtasks?.length || 0} 
+                        className={css.card_progress} 
+                    />
                     <span>Sub-Task</span>
                 </button>
                 <button className={css.card_chatBtn} onClick={assigneesState.open}>
