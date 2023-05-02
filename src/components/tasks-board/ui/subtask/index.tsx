@@ -1,13 +1,11 @@
 import React from 'react';
-import { RequiredFields } from 'components/@pages/projects/lib';
 import { useSubtaskState } from 'components/tasks-board/providers/withSubtasks';
 import CommentsIcon from 'ui/SVG/CommentsIcon';
 import css from './subtask.module.scss';
+import { SubTaskResponse } from '@samudai_xyz/gateway-consumer-types';
 
 interface SubtaskProps {
-    data: RequiredFields & {
-        title: string;
-    };
+    data: SubTaskResponse;
 }
 
 export const Subtask: React.FC<SubtaskProps> = ({ data }) => {

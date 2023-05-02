@@ -26,7 +26,7 @@ import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import MembersInvite from 'components/@pages/project/elements/MembersInvite';
 import TaskAddColumn from 'components/@popups/TaskAdd/TaskAddColumn';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import Board from 'components/Board/Board';
+// import Board from 'components/Board/Board';
 import Loader from 'components/Loader/Loader';
 import Breadcrumbs from 'components/breadcrumbs';
 import ProjectAttachments from 'components/project/ProjectAttachments';
@@ -235,14 +235,14 @@ const ProjectsBoard = () => {
                                 )}
                         </div>
                         <div className={clsx(styles.body, 'orange-scrollbar')} ref={targetRef}>
-                            {project && (
+                            {/* {project && (
                                 <Board
                                     project={project}
                                     newTask={newTask}
                                     setNewTask={setNewTask}
                                     onUpdate={setProject}
                                 />
-                            )}
+                            )} */}
                         </div>
                     </div>
                     {/* <PopupBox active={newColumn.active} onClose={newColumn.close}>

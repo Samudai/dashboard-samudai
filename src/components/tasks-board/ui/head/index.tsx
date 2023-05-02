@@ -1,27 +1,174 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ProjectTasksWithColumn } from 'components/@pages/projects/lib';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import css from './head.module.scss';
+import Input from 'ui/@form/Input/Input';
+import { useBulkTaskPositionUpdateMutation, useUpdateColumnHeadsMutation } from 'store/services/projects/totalProjects';
+import { useParams } from 'react-router-dom';
+import { getMemberId } from 'utils/utils';
+import { toast } from 'utils/toast';
+import { ProjectColumn } from '@samudai_xyz/gateway-consumer-types/dist/types';
 
 interface HeadProps {
     data: ProjectTasksWithColumn<any>[];
+    menu?: boolean;
 }
 
-export const Head: React.FC<HeadProps> = ({ data }) => {
+interface EditColumn {
+    state: boolean;
+    col?: number;
+    name?: string;
+}
+
+export const Head: React.FC<HeadProps> = ({ data, menu }) => {
+    const [isEdit, setIsEdit] = useState<EditColumn>({
+        state: false,
+    });
+    const selectRef = useRef<HTMLDivElement>(null);
+    const [updateColumn] = useUpdateColumnHeadsMutation();
+    const [bulkTaskPositionUpdate] = useBulkTaskPositionUpdateMutation();
+    const { projectId } = useParams();
+    const member_id = getMemberId();
+
+    const onClickOutsideSelect = (e: MouseEvent) => {
+        const selectEl = selectRef.current;
+        if (selectEl && !e.composedPath().includes(selectEl)) {
+            setIsEdit({ state: false })
+        }
+    };
+
+    const renameColumn = () => {
+        const newColumns = data.map(i => {
+            if (i.column.column_id === isEdit.col) {
+                return {
+                    column_id: isEdit.col!,
+                    name: isEdit.name!,
+                }
+            }
+            return i.column;
+        });
+        updateColumn({
+            projectId: projectId!,
+            columns: newColumns,
+            updatedBy: member_id as string,
+            totalCol: newColumns.length
+        }).unwrap().then((res) => {
+            toast('Success', 3000, 'Column renamed successfully', '')();
+            setIsEdit({state: false});
+        }).catch((err) => {
+            toast('Failure', 3000, err?.data?.message, '')();
+        })
+    };
+
+    const deleteColumn = async (column: ProjectTasksWithColumn<any>) => {
+        if (column.items.length) {
+            toast('Attention', 3000, 'This column contains active tasks', '')();
+            return;
+        }
+
+        const newColumns: ProjectColumn[] = [];
+        let updatedTasks: any = [];
+        const columnId = column.column.column_id;
+
+        data.forEach((i) => {
+            if (i.column.column_id < columnId) {
+            newColumns.push({
+                name: i.column.name,
+                column_id: i.column.column_id,
+            });
+            } else if (i.column.column_id > columnId) {
+            newColumns.push({
+                name: i.column.name,
+                column_id: i.column.column_id - 1,
+            });
+            }
+        });
+
+        const allTasks = data.map((i) => i.items).flat();
+
+        updatedTasks = allTasks.map((i) => {
+            return {
+                col: i.col < columnId ? i.col : i.col - 1,
+                task_id: i.task_id,
+                updated_by: member_id,
+            };
+        });
+
+        updateColumn({
+            projectId: projectId!,
+            columns: newColumns,
+            updatedBy: member_id as string,
+            totalCol: newColumns.length
+        })
+        .unwrap()
+        .then((res) => {
+            toast('Success', 3000, 'Column removed successfully', '')();
+        })
+        .catch((err) => {
+            toast('Failure', 3000, 'Failed to remove column', err?.data?.message)();
+        })
+
+        bulkTaskPositionUpdate({
+            tasks: updatedTasks,
+        })
+        .unwrap()
+        .catch((err: any) => {
+            toast('Success', 5000, 'Failed to update tasks', err?.data?.message)();
+        });
+    };
+
+    useEffect(() => {
+        if (selectRef.current) {
+            document.addEventListener('click', onClickOutsideSelect, true);
+            return () => document.removeEventListener('click', onClickOutsideSelect, true);
+        }
+    });
+    
     return (
         <header className={css.header}>
             <ul className={css.header_list}>
                 {data.map((column) => (
                     <li className={css.header_item} key={column.column.column_id}>
                         <h3 className={css.header_title}>
-                            <span className={css.header_title_text}>{column.column.name}</span>
+                            {!(isEdit.state && isEdit.col === column.column.column_id) ? (
+                                <span className={css.header_title_text}>
+                                    {column.column.name}
+                                </span>
+                            ) : (
+                                <span className={css.header_title_text}>
+                                    <Input
+                                        className={css.header_title_input}
+                                        ref={selectRef}
+                                        value={isEdit.name}
+                                        onChange={(e) => setIsEdit(data => {
+                                            return {...data, name: e.target.value}
+                                        })}
+                                        onKeyDown={(e) => {
+                                            if (e.key === 'Enter') {
+                                                renameColumn();
+                                            }
+                                        }}
+                                    />
+                                </span>
+                            )}
                             <span className={css.header_title_count}>{column.items.length}</span>
                         </h3>
-                        <SettingsDropdown className={css.header_settings}>
-                            <SettingsDropdown.Item>Option 1</SettingsDropdown.Item>
-                            <SettingsDropdown.Item>Option 2</SettingsDropdown.Item>
-                            <SettingsDropdown.Item>Option 3</SettingsDropdown.Item>
-                        </SettingsDropdown>
+                        {menu && (
+                            <SettingsDropdown className={css.header_settings}>
+                                <SettingsDropdown.Item
+                                    onClick={() => setIsEdit({
+                                        state: true,
+                                        col: column.column.column_id,
+                                        name: column.column.name
+                                    })}
+                                >
+                                    Rename Column
+                                </SettingsDropdown.Item>
+                                <SettingsDropdown.Item onClick={() => deleteColumn(column)}>
+                                    Delete Column
+                                </SettingsDropdown.Item>
+                            </SettingsDropdown>
+                        )}
                     </li>
                 ))}
             </ul>

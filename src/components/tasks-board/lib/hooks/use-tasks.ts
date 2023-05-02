@@ -69,11 +69,9 @@ export const useTasks = () => {
             projectSuccess &&
             projectData?.project?.project_type !== ProjectEnums.ProjectType.INVESTMENT
         ) {
-            console.log('td', taskData)
             setTasks(taskData?.data || []);
             setContributors(taskData?.contributors || [])
         } else if(!!activeDAO && projectSuccess) {
-            console.log('tfd', taskForFormData)
             setTasks(taskForFormData?.data || []);
             setContributors(taskForFormData?.contributors || [])
         }
@@ -81,6 +79,7 @@ export const useTasks = () => {
 
     const updateTask = (newTask: Task, dropResult: DropResult) => {
         const oldTasks = tasks.slice();
+        const oldTask = oldTasks.find(task => task.task_id === newTask.task_id);
         const project = projectData?.project;
         if (!project) return;
         const columns = project.columns || [];
@@ -91,8 +90,11 @@ export const useTasks = () => {
             tasks.map((task) => (task.task_id === newTask.task_id ? newTask : task))
         );
 
+        const checkCol = oldTask?.col === newTask.col;
+        const checkPos = oldTask?.position === newTask.position;
+
         if (project.project_type === 'investment') {
-            if (newTask && colNew) {
+            if (!checkCol) {
                 updateInvestmentColumn({
                     response_id: newTask?.response_id!,
                     col: colNew?.column_id,
@@ -207,7 +209,8 @@ export const useTasks = () => {
                     .catch(() => {
                         setTasks(oldTasks);
                     });
-            } else if (newTask) {
+            };
+            if (!checkPos) {
                 updateInvestmentRow({
                     taskResponsePosition: {
                         response_id: newTask?.response_id!,
@@ -224,12 +227,15 @@ export const useTasks = () => {
                                 task: newTask,
                             })
                         );
+                    })
+                    .catch(() => {
+                        setTasks(oldTasks);
                     });
-            }
+            };
         } else {
-            if (colNew && newTask) {
+            if (!checkCol) {
                 updateColumn({
-                    task_id: newTask?.task_id,
+                    task_id: newTask?.task_id!,
                     col: colNew?.column_id,
                     updated_by: member_id,
                 })
@@ -241,6 +247,7 @@ export const useTasks = () => {
                                 task: newTask,
                             })
                         );
+
                         if (colNew.column_id === columns.length - 1) {
                             sendNotification({
                                 to: [newTask?.poc_member_id!],
@@ -255,6 +262,7 @@ export const useTasks = () => {
                                 type: NotificationsEnums.SocketEventsToService.TASK_REVIEW,
                             });
                         }
+
                         if (colNew.column_id === columns.length - 1) {
                             updateActivity({
                                 dao_id: daoid!,
@@ -296,6 +304,7 @@ export const useTasks = () => {
                                 },
                             });
                         }
+
                         updateActivity({
                             dao_id: daoid!,
                             member_id: getMemberId(),
@@ -339,9 +348,10 @@ export const useTasks = () => {
                     .catch(() => {
                         setTasks(oldTasks);
                     });
-            } else {
+            };
+            if (!checkPos) {
                 updateRow({
-                    task_id: newTask?.task_id,
+                    task_id: newTask?.task_id!,
                     updated_by: member_id,
                     position: newTask.position,
                     project_id: project.project_id!,
@@ -354,15 +364,12 @@ export const useTasks = () => {
                                 task: newTask,
                             })
                         );
-                        if (colNew.column_id === columns.length - 1) {
-                            console.log('in review');
-                        }
                     })
                     .catch((err) => {
                         setTasks(oldTasks);
                     });
-            }
-        }
+            };
+        };
     };
 
     useEffect(() => {

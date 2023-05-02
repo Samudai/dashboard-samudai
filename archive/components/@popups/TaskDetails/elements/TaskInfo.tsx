@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import PersonAddIcon from '../../../../UI/SVG/PersonAddIcon';
+import PersonAddIcon from '../../../../../src/UI/SVG/PersonAddIcon';
 import clsx from 'clsx';
 import dayjs, { Dayjs } from 'dayjs';
 import DatePicker from 'ui/@form/date-picker/date-picker';

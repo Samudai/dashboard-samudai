@@ -39,7 +39,7 @@ const BoardCard: React.FC<BoardCardProps> = ({
   });
   return (
     <Draggable
-      draggableId={item.task_id.toString() || item.mongo_object?.toString() || ''}
+      draggableId={item.task_id?.toString() || item.mongo_object?.toString() || ''}
       index={index}
       key={item.task_id || item.mongo_object?.toString() || ''}
     >

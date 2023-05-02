@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import Linkify from 'react-linkify';
 import { useParams } from 'react-router-dom';
-import Popup from '../components/Popup/Popup';
-import PopupBox from '../components/PopupBox/PopupBox';
+import Popup from '../../../../src/components/@popups/components/Popup/Popup';
+import PopupBox from '../../../../src/components/@popups/components/PopupBox/PopupBox';
 import AddSubTaskPopUp from './elements/AddSubTaskPopUp';
 import TaskAttachments from './elements/TaskAttachments';
 import TaskCommentItem from './elements/TaskCommentItem';
@@ -227,42 +227,42 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
     }
   };
 
-  const handlePayment = async () => {
-    try {
-      const sdk = new Gnosis(providerEth!, task?.payout?.[0]?.provider?.chain_id!);
-      const res = (await sdk.createSingleGnosisTx(
-        task?.payout?.[0]?.receiver_address!,
-        task?.payout?.[0]?.payout_amount?.toString()!,
-        task?.payout?.[0]?.provider?.address!,
-        address!,
-        task?.payout?.[0]?.token_address!!
-          ? task?.payout?.[0]?.token_address!!
-          : undefined
-      )) as unknown as GnosisTypes.SafeTransactionResponse;
+  // const handlePayment = async () => {
+  //   try {
+  //     const sdk = new Gnosis(providerEth!, task?.payout?.[0]?.provider?.chain_id!);
+  //     const res = (await sdk.createSingleGnosisTx(
+  //       task?.payout?.[0]?.receiver_address!,
+  //       task?.payout?.[0]?.payout_amount?.toString()!,
+  //       task?.payout?.[0]?.provider?.address!,
+  //       address!,
+  //       task?.payout?.[0]?.token_address!!
+  //         ? task?.payout?.[0]?.token_address!!
+  //         : undefined
+  //     )) as unknown as GnosisTypes.SafeTransactionResponse;
 
-      const payload = {
-        payment: {
-          sender: task?.payout?.[0]?.provider?.address!,
-          receiver: task?.payout?.[0]?.receiver_address?.[0]!, //TODO fetch UUID of receive from backend
-          value: {
-            currency: task?.payout?.[0]?.payout_currency!,
-            amount: task?.payout?.[0]?.payout_amount!.toString()!,
-            contract_address: task?.payout?.[0]?.token_address! || '',
-          },
-          dao_id: activeDao!,
-          transaction_hash: res?.safeTxHash,
-          payment_type: 'gnosis',
-          initiated_at: new Date().toISOString(),
-          created_by: getMemberId(),
-          status: 'pending',
-          chain_id: task?.payout?.[0]?.provider?.chain_id!,
-        },
-      };
-      await addPaymentTrigger(payload).unwrap();
-    } catch (err) {
-      console.log(err);
-    }
-  };
+  //     const payload = {
+  //       payment: {
+  //         sender: task?.payout?.[0]?.provider?.address!,
+  //         receiver: task?.payout?.[0]?.receiver_address?.[0]!, //TODO fetch UUID of receive from backend
+  //         value: {
+  //           currency: task?.payout?.[0]?.payout_currency!,
+  //           amount: task?.payout?.[0]?.payout_amount!.toString()!,
+  //           contract_address: task?.payout?.[0]?.token_address! || '',
+  //         },
+  //         dao_id: activeDao!,
+  //         transaction_hash: res?.safeTxHash,
+  //         payment_type: 'gnosis',
+  //         initiated_at: new Date().toISOString(),
+  //         created_by: getMemberId(),
+  //         status: 'pending',
+  //         chain_id: task?.payout?.[0]?.provider?.chain_id!,
+  //       },
+  //     };
+  //     await addPaymentTrigger(payload).unwrap();
+  //   } catch (err) {
+  //     console.log(err);
+  //   }
+  // };
 
   const statusName = status.find((val) => val.id === task?.col);
 
@@ -273,7 +273,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
           <header className={styles.head}>
             <h3 className={styles.headTitle}>Task Details</h3>
             {!!task1 &&
-              task1?.payout?.length > 0 &&
+              task1?.payout?.length! > 0 &&
               statusName?.name === 'done' &&
               access && (
                 <Button
@@ -355,7 +355,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
             <TaskComments
               showComments={showComments}
               comments={task.comments}
-              taskId={task?.task_id}
+              taskId={task?.task_id!}
               getTaskDeatils={getTaskDeatils}
             />
           </div>
@@ -409,12 +409,12 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ project, task: task1, status 
             <p className={styles.taskCount}>{task?.subtasks?.length || 0}</p>
             {/* <Checkbox className={styles.taskCheckbox} active /> */}
           </div>
-          <TaskSubtasks
-            subtasks={task.subtasks}
+          {/* <TaskSubtasks
+            subtasks={task?.subtasks}
             id={task?.task_id!}
             projectId={project.project_id!}
             getTaskDeatils={getTaskDeatils}
-          />
+          /> */}
           {/* Attachments */}
           <h4 className={styles.attachmentsTitle}>
             <AttachmentIcon />

@@ -20,6 +20,8 @@ interface InputProps {
   onChange?: InputType['onChange'];
   onFocus?: InputType['onFocus'];
   onBlur?: InputType['onBlur'];
+  onKeyDown?: InputType['onKeyDown'];
+  pattern?: InputType['pattern']
   error?: string | false;
   inputHeight?: string;
 }

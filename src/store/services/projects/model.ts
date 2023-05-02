@@ -1,5 +1,18 @@
-import { AccessEnums, FileFolder, GithubPR, Payout, Project, ProjectColumn, ProjectEnums, ProjectFile, ProjectResponse, Task, TaskResponse, Token } from '@samudai_xyz/gateway-consumer-types';
-
+import { 
+  AccessEnums, 
+  GithubPR, 
+  Payout, 
+  Project, 
+  ProjectColumn, 
+  ProjectEnums, 
+  ProjectFile,
+  ProjectResponse,
+  SubTask,
+  SubTaskResponse,
+  Task,
+  TaskResponse,
+  Token 
+} from '@samudai_xyz/gateway-consumer-types';
 
 export interface getTokenRes {
   message: string;
@@ -83,17 +96,24 @@ export interface getTaskByTaskIdResponse {
   error?: string;
 }
 
+
+export interface getSubTaskByIdResponse {
+  data?: SubTaskResponse;
+  message: string;
+  error?: string;
+}
+
 export interface createTaskRequest {
   task: {
     project_id: string;
     title: string;
-    description: string;
-    col?: number;
+    description?: string;
+    col: number;
     created_by: string;
     position?: number;
     poc_member_id: string;
     deadline?: string;
-    assignee_member: string[];
+    assignee_member?: string[];
     github_issue?: any;
     github_pr?: GithubPR;
     payout?: {
@@ -118,12 +138,10 @@ export interface updateInvestmentColumnsRequest {
 }
 
 export interface updateColumnHeadsRequest {
-  project_id: string;
-  columns: {
-    id: number;
-    name: string;
-  }[];
-  updated_by: string;
+  projectId: string;
+  columns: ProjectColumn[];
+  updatedBy: string;
+  totalCol: number;
 }
 
 export interface updatePinnedRequest {
@@ -257,24 +275,7 @@ export interface gitHubReposRes {
 }
 
 export interface updateProjectReq {
-  project: {
-    project_id: string;
-    link_id: string;
-    type: ProjectEnums.LinkType;
-    title: string;
-    description: string;
-    visibility: ProjectEnums.Visibility;
-    start_date?: string;
-    end_date?: string;
-    created_by: string;
-    updated_by: string;
-    department: string;
-    github_repos: string[];
-    poc_member_id: string;
-    discord_channel: string;
-    captain: string;
-    project_type: ProjectEnums.ProjectType;
-  };
+  project: Project;
 }
 
 export interface createFolderReq {
@@ -336,21 +337,22 @@ export interface tokenCreate {
 export interface taskUpdateReq {
   task: {
     task_id: string;
+    project_id: string;
     title: string;
     description: string;
     created_by: string;
-    position: number;
+    position?: number;
     updated_by: string;
-    poc_member_id: string;
-    github_issue: number;
+    poc_member_id?: string;
+    github_issue?: number;
     tags: string[];
     deadline: string;
     assignee_member: string[];
-    assignee_clan: string[];
-    feedback: string;
-    notion_page: string;
-    notion_property: string;
-    github_pr: GithubPR;
+    assignee_clan?: string[];
+    feedback?: string;
+    notion_page?: string;
+    notion_property?: string;
+    github_pr?: GithubPR;
   };
 }
 
@@ -411,4 +413,45 @@ export interface getTaskFormResponse {
     }[];
   };
   error?: any;
+}
+
+export interface getSubTasksByProjectIdResponse {
+  message: string;
+  data?: {
+    subtasks: SubTask[];
+    total: number;
+  };
+  error?: string;
+}
+
+export interface createSubTaskRequest {
+  subtask: {
+    project_id: string;
+    title: string;
+    task_id: string;
+    col: number;
+    created_by: string;
+    poc_member_id: string;
+    position: number;
+  };
+}
+
+export interface updateSubTaskRequest {
+  subtask: SubTask;
+}
+
+export interface updateSubTaskColumnRequest {
+  subtaskId: string;
+  col: number;
+  updated_by: string;
+}
+
+export interface updateSubTaskRowRequest {
+  subtaskId: string;
+  position: number;
+  updated_by: string;
+}
+
+export interface IPayoutRequest extends Omit<Payout, 'payout_id'> {
+  payout_id?: string;
 }

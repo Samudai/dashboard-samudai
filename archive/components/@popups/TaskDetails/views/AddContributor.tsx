@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { updateActivity } from '../../../../utils/activity/updateActivity';
+import { updateActivity } from '../../../../../src/utils/activity/updateActivity';
 import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 import { TaskResponse } from '@samudai_xyz/gateway-consumer-types/';
 import dayjs from 'dayjs';
