@@ -10,7 +10,7 @@
     "@emoji-mart/react": "^1.1.1",
     "@hookform/resolvers": "^3.0.0",
     "@lit-protocol/sdk-browser": "^1.1.228",
-    "@pushprotocol/restapi": "^1.2.2",
+    "@pushprotocol/restapi": "^1.2.4",
     "@pushprotocol/socket": "^0.4.2",
     "@reduxjs/toolkit": "^1.8.2",
     "@samudai_xyz/gateway-consumer-types": "^0.7.11",

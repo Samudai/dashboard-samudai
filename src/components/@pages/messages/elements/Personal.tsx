@@ -123,7 +123,7 @@ const Personal: React.FC = (props) => {
   };
 
   const getShortWalletAddress = (wallet?: string) => {
-    if (!wallet) return null;
+    if (!wallet) return '';
     const len = wallet.length;
     return wallet.substring(7, 15) + '...' + wallet.substring(len - 8, len - 1)
   }
