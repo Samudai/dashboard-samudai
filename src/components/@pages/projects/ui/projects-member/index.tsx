@@ -82,6 +82,7 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
                         className={css.members_item}
                         style={{ ...style, cursor: 'pointer' }}
                         onClick={() => window.open(`/${member.member_id}/profile`)}
+                        key={member.member_id}
                     >
                         <img
                             className={css.members_img}

@@ -31,7 +31,8 @@ const ProjectsBoard: React.FC = () => {
     const [groupBy, setGroupBy] = useState(BoardGroupByEnum.STATUS);
     const [optionActive, setOptionActive] = useState<ProjectOption>(null);
     const [reviewers, setReviewers] = useState<IMember[]>([]);
-    const [newReviewers, setNewReviewers] = useState<IMember[]>([]);
+    const [check, setCheck] = useState(false);
+
     const { projectData, tasks, isLoading, updateTask, contributors } = useTasks();
     const attachmentsPopup = usePopup();
     const settingsPopup = usePopup();
@@ -58,14 +59,12 @@ const ProjectsBoard: React.FC = () => {
     }
 
     const handleUpdateReviewer = () => {
+        if (!check) return;
+
         const payload = {
             project: {
-                link_id: projectData.project.link_id,
-                type: projectData.project.type,
-                project_type: projectData.project.project_type,
-                title: projectData.project.title,
-                created_by: projectData.project.created_by,
-                contributors: newReviewers.map(i => i.member_id),
+                ...projectData.project,
+                contributors: reviewers.map(i => i.member_id),
                 updated_by: getMemberId()
             }
         }
@@ -75,7 +74,7 @@ const ProjectsBoard: React.FC = () => {
                 toast('Success', 5000, 'Reviewers updated successfully', '')();
             })
             .catch((err) => {
-                toast('Success', 5000, 'Failed to update reviewers', '')();
+                toast('Failure', 5000, 'Failed to update reviewers', '')();
             });
     }
 
@@ -105,7 +104,10 @@ const ProjectsBoard: React.FC = () => {
                                     className={css.board_head_reviewer}
                                     values={reviewers}
                                     size={36}
-                                    onChange={(member) => setNewReviewers(member)}
+                                    onChange={(member) => {
+                                        setReviewers(member);
+                                        setCheck(true);
+                                    }}
                                     icon={<PersonAddIcon style={{ width: '55%', height: '55%' }} />}
                                 />
                             </div>
