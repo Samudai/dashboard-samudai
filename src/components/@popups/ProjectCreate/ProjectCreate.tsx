@@ -4,11 +4,11 @@ import {
   ActivityEnums,
   ProjectEnums,
 } from '@samudai_xyz/gateway-consumer-types';
-import { selectActiveDao } from 'store/features/common/slice';
+import { selectActiveDao, selectRoles } from 'store/features/common/slice';
 import { addSingleProject } from 'store/features/projects/projectSlice';
 import { getProjectByMemberIdQRequest } from 'store/services/projects/model';
 import {
-  useAddProjectsByMemberMutation,
+  useAddProjectsByMemberMutation, useGetProjectByMemberIdMutation,
 } from 'store/services/userProfile/userProfile';
 import store from 'store/store';
 import useInput from 'hooks/useInput';
@@ -26,11 +26,14 @@ interface ProjectCreateProps {
   onClose?: () => void;
 }
 
-const ProjectCreate: React.FC<ProjectCreateProps> = ({ fetch1, onClose }) => {
+const ProjectCreate: React.FC<ProjectCreateProps> = ({ onClose }) => {
   const [title, setTitle] = useInput('');
+  
   const dispatch = useTypedDispatch();
   const activeDAO = useTypedSelector(selectActiveDao);
+  const roles = useTypedSelector(selectRoles);
   const [ addProjectApi ] = useAddProjectsByMemberMutation();
+  const [ getProjects ] = useGetProjectByMemberIdMutation();
 
   const handleAddProject = () => {
     const localData = localStorage.getItem('signUp');
