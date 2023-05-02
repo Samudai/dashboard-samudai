@@ -45,7 +45,6 @@ import {
 
 require('dotenv').config();
 
-const jwt = localStorage.getItem('jwt');
 export const projectApi = createApi({
   reducerPath: 'projectApi',
   tagTypes: ['Task', 'Project', 'Folder', 'SubTask', 'Payout'],
@@ -101,9 +100,9 @@ export const projectApi = createApi({
     checkGithubRepos: builder.query<any, string>({
       query: (id) => `/api/plugin/githubapp/exists/${id}`,
     }),
-    // getDepartmentByDaoId: builder.query<getDepartmentByDaoIdResponse, string>({
-    //   query: (id) => `/api/dao/department/get/${id}`,
-    // }),
+    getDepartmentByDaoId: builder.query<getDepartmentByDaoIdResponse, string>({
+      query: (id) => `/api/dao/department/get/${id}`,
+    }),
     getTokens: builder.query<getTokenRes, string>({
       query: (id) => `/api/dao/token/get/${id}`,
     }),
@@ -386,7 +385,7 @@ export const {
   useAddCommentsMutation,
   useGetNotionDatabaseMutation,
   useGetNotionPropertiesMutation,
-  // useLazyGetDepartmentByDaoIdQuery,
+  useLazyGetDepartmentByDaoIdQuery,
   useImportNotionMutation,
   useGetProjectByLinkIdQuery,
   useAddColumnMutation,
