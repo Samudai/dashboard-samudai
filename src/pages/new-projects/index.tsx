@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { useConnection } from 'hooks/use-connection';
 import usePopup from 'hooks/usePopup';
 import { ProjectsList } from 'components/@pages/projects';
@@ -28,8 +28,12 @@ const Projects: React.FC = () => {
     const notionModal = usePopup();
     const createModal = usePopup();
     const { daoid } = useParams();
-    const access =
-        useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_PROJECT;
+    const daoAccess = useTypedSelector(selectAccessList)?.[daoid!];
+
+    const access = useMemo(() => (
+        daoAccess === AccessEnums.AccessType.MANAGE_PROJECT || 
+        daoAccess === AccessEnums.AccessType.MANAGE_DAO
+    ), [daoid]);
 
     const onImport = () => {
         if (notion.connected) {

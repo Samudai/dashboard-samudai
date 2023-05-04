@@ -46,6 +46,7 @@ import { getMemberId } from 'utils/utils';
 import Bounty from './Bounty';
 import styles from './TaskAdd.module.scss';
 import { ProjectEnums } from '@samudai_xyz/gateway-consumer-types';
+import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
 
 const githubMock = [
   {
@@ -83,12 +84,12 @@ interface gitHubDropDown {
   value: '';
 }
 
-interface IMember {
-  member_id: string;
-  profile_picture: string | null;
-  username: string;
-  name: string;
-}
+// interface IMember {
+//   member_id: string;
+//   profile_picture: string | null;
+//   username: string;
+//   name: string;
+// }
 
 const TaskAdd: React.FC<TaskAddProps> = ({
   close,

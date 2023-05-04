@@ -5,6 +5,7 @@ import {
     Task as ITask,
     ProjectColumn,
     ProjectResponse,
+    TaskFormResponse,
     TaskResponse,
 } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
@@ -23,10 +24,13 @@ import { Task } from '../task';
 import css from '../tasks-board/tasks-board.module.scss';
 import { Assignees } from '../assignees';
 import { ProjectsPayout, ProjectsPostJob } from 'components/@pages/projects';
+import ViewForm from 'components/@popups/CreateForm/ViewForm';
+import usePopup from 'hooks/usePopup';
+import { TaskInvestment } from '../task-investment';
 
 interface TasksBoardInvestmentProps {
     className?: string;
-    items: TaskResponse[];
+    items: ITask[];
     columns: ProjectColumn[];
     project: ProjectResponse;
     onUpdate: (task: ITask, dropResult: DropResult) => void;
@@ -39,11 +43,12 @@ function TasksBoardInvestmentWrapper({
     project,
     onUpdate,
 }: TasksBoardInvestmentProps) {
-    const { subtaskState, detailState, assigneesState, payoutState, postJobState } = useSubtaskState();
     const { targetRef } = useHorizontalScroll<HTMLDivElement>({
         ignoreElements: '[data-card]',
     });
     const { ref, isScrollbar } = useScrollbar<HTMLDivElement>();
+
+    const taskState = usePopup();
 
     const renderItems = useMemo(() => {
         return groupByStatus(columns, items);
@@ -55,8 +60,8 @@ function TasksBoardInvestmentWrapper({
         if (source.droppableId === destination.droppableId && source.index === destination.index) {
             return null;
         }
-        let sourceItem: TaskResponse | undefined;
-        let destinationCol: TaskResponse[] = [];
+        let sourceItem: ITask | undefined;
+        let destinationCol: ITask[] = [];
 
         for (let i = 0; i < renderItems.length; i++) {
             let { data } = renderItems[i];
@@ -123,11 +128,9 @@ function TasksBoardInvestmentWrapper({
                                         data={item.data}
                                         onChange={handleChange.bind(null, index)}
                                         renderElement={(data, shaking) => (
-                                            <Task
+                                            <TaskInvestment
                                                 data={data}
-                                                shaking={null}
-                                                fields={['department', 'person']}
-                                                investment
+                                                handleOpen={taskState.open}
                                             />
                                         )}
                                     />
@@ -138,53 +141,14 @@ function TasksBoardInvestmentWrapper({
                 </div>
             </div>
             <PopupBox
-                active={subtaskState.active}
-                onClose={subtaskState.close}
-                effect="bottom"
-                children={<SubtasksBoard columns={columns} taskData={subtaskState.payload} />}
-            />
-            <PopupBox
-                active={detailState.active}
-                onClose={detailState.close}
+                active={taskState.active}
+                onClose={taskState.close}
                 effect="side"
                 children={
-                    <ProjectsTaskDetails
-                        project={project}
-                        data={detailState.payload!}
-                        columns={columns}
-                    />
-                }
-            />
-            <PopupBox 
-                active={assigneesState.active}
-                onClose={assigneesState.close}
-                effect="side"
-                children={
-                    <Assignees />
-                }
-            />
-            <PopupBox 
-                active={payoutState.active}
-                onClose={payoutState.close}
-                effect="side"
-                children={
-                    <ProjectsPayout
-                        onClose={payoutState.close}
-                        link={{
-                            type: 'task',
-                            id: payoutState.payload!
-                        }}
-                    />
-                }
-            />
-            <PopupBox 
-                active={postJobState.active}
-                onClose={postJobState.close}
-                effect="side"
-                children={
-                    <ProjectsPostJob 
-                        data={postJobState.payload!} 
-                        onClose={postJobState.close}
+                    <ViewForm
+                        onClose={taskState.close}
+                        form_id={taskState.payload}
+                        response_id={taskState.payload}
                     />
                 }
             />

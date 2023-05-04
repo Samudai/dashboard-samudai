@@ -47,19 +47,19 @@ interface dep {
   name: string;
 }
 
-interface IMember {
-  member_id: string;
-  profile_picture: string | null;
-  username: string;
-  name: string;
-}
+// interface IMember {
+//   member_id: string;
+//   profile_picture: string | null;
+//   username: string;
+//   name: string;
+// }
 
 const ProjectUpdate: React.FC<ProjectUpdateProps> = ({ values, onClose }) => {
   const [state, setState] = useObjectState<ProjectResponse>(values);
   const [startDate, setStartDate] = useState<Dayjs | null>(null);
   const [endDate, setEndDate] = useState<Dayjs | null>(null);
   const [department, setDepartment] = useState<dep | null>(null);
-  const [reviewer, setReviewer] = useState<IMember[]>([]);
+  const [reviewer, setReviewer] = useState<ProjectMember[]>([]);
   const [selected, setSelected] = useState<string[]>([] as string[]);
   const [isOpen, setOpen] = useState(false);
   const dispatch = useTypedDispatch();
@@ -73,13 +73,13 @@ const ProjectUpdate: React.FC<ProjectUpdateProps> = ({ values, onClose }) => {
   const [checkGithubRepos] = useLazyCheckGithubReposQuery();
   const [ fetchProject ] = useLazyGetProjectByIdQuery();
 
-  const getMembers = (data: ProjectMember[]): IMember[] => {
+  const getMembers = (data: ProjectMember[]): ProjectMember[] => {
     return data.map(member => {
       return {
         member_id: member.member_id,
-        profile_picture: member.profile_picture || null,
+        profile_picture: member.profile_picture,
         username: member.username,
-        name: member.name || ''
+        name: member.name
       }
     })
   }
@@ -214,11 +214,12 @@ const ProjectUpdate: React.FC<ProjectUpdateProps> = ({ values, onClose }) => {
         onClose?.();
       })
       .catch((err) => {
+        toast('Failure', 3000, 'Failed to update project', '')();
         console.log(err);
       });
   };
 
-  const handleAddReviewer = (user: IMember) => {
+  const handleAddReviewer = (user: ProjectMember) => {
     setReviewer([user]);
   };
 

@@ -13,10 +13,9 @@ interface TaskProps {
     shaking: ProjectOption;
     fields: ('department' | 'person')[];
     cancelShaking?: () => void;
-    investment?: boolean;
 }
 
-export const Task: React.FC<TaskProps> = ({ data, fields, shaking, cancelShaking, investment }) => {
+export const Task: React.FC<TaskProps> = ({ data, fields, shaking, cancelShaking }) => {
     const { subtaskState, detailState, assigneesState, payoutState, postJobState } = useSubtaskState();
 
     const handleOpen = (ev: React.MouseEvent<HTMLDivElement>) => {
@@ -61,25 +60,23 @@ export const Task: React.FC<TaskProps> = ({ data, fields, shaking, cancelShaking
                     </p>
                 </div>
             )}
-            {!investment && (
-                <div className={css.card_controls}>
-                    <button 
-                        className={css.card_subtaskBtn} 
-                        onClick={() => subtaskState.open(data)}
-                    >
-                        <ProjectProgress 
-                            done={data?.completed_subtask_count || 0} 
-                            total={data.subtasks?.length || 0} 
-                            className={css.card_progress} 
-                        />
-                        <span>Sub-Task</span>
-                    </button>
-                    <button className={css.card_chatBtn} onClick={assigneesState.open}>
-                        <CommentsIcon />
-                        <span>Chat</span>
-                    </button>
-                </div>
-            )}
+            <div className={css.card_controls}>
+                <button 
+                    className={css.card_subtaskBtn} 
+                    onClick={() => subtaskState.open(data)}
+                >
+                    <ProjectProgress 
+                        done={data?.completed_subtask_count || 0} 
+                        total={data.subtasks?.length || 0} 
+                        className={css.card_progress} 
+                    />
+                    <span>Sub-Task</span>
+                </button>
+                <button className={css.card_chatBtn} onClick={assigneesState.open}>
+                    <CommentsIcon />
+                    <span>Chat</span>
+                </button>
+            </div>
         </div>
     );
 };

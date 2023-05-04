@@ -114,6 +114,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
       await updateProject({ project: payload })
         .unwrap()
         .then((res => {
+          toast('Success', 5000, 'Project updated successfully', '')();
           if (res.data) onClose && onClose();
           updateActivity({
             dao_id: daoid!,
@@ -149,7 +150,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
         }));
     } catch (err: any) {
       console.error(err);
-      toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+      toast('Failure', 5000, 'Failed to update project', '')();
     }
   };
 

@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { selectActiveDao } from 'store/features/common/slice';
 import { useLazySearchMemberByDaoQuery } from 'store/services/Search/Search';
 import useInput from 'hooks/useInput';
-import { IMember } from 'utils/types/User';
 import useDelayedSearch from './useDelayedSearch';
 import { useTypedSelector } from './useStore';
+import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
 
 export const useMembers = () => {
     const [searchDaoMember] = useLazySearchMemberByDaoQuery();

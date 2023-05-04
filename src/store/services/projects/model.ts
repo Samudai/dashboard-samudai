@@ -10,6 +10,7 @@ import {
   SubTask,
   SubTaskResponse,
   Task,
+  TaskFormResponse,
   TaskResponse,
   Token 
 } from '@samudai_xyz/gateway-consumer-types';
@@ -82,6 +83,13 @@ export interface getProjectByLinkResponse {
   message: string;
   data?: { projects: ProjectResponse[] };
   error?: any;
+}
+
+export interface getTasksFormByProjectIdResponse {
+  data?: Task[];
+  contributors?: IMember[];
+  message: string;
+  error?: string;
 }
 
 export interface getTasksByProjectIdResponse {
@@ -383,6 +391,14 @@ export interface bulkTaskPositionUpdateRequest {
   tasks: {
     updated_by: string;
     task_id: string;
+    col: number;
+  }[];
+}
+
+export interface bulkSubTaskPositionUpdateRequest {
+  subtasks: {
+    updated_by: string;
+    subtask_id: string;
     col: number;
   }[];
 }

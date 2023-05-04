@@ -1,5 +1,5 @@
 import { ProjectColumn } from '@samudai_xyz/gateway-consumer-types';
-import { IMember } from 'utils/types/User';
+import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
 
 export interface ProjectTasksWithColumn<T extends RequiredFields> {
     column: ProjectColumn;
@@ -9,6 +9,7 @@ export interface ProjectTasksWithColumn<T extends RequiredFields> {
 export interface RequiredFields {
     task_id?: string;
     subtask_id?: string;
+    response_id?: string;
     created_by_member?: IMember;
     departments?: {
         value: string | number;
@@ -16,6 +17,8 @@ export interface RequiredFields {
     }[];
     position: number;
     col?: number;
+    assignees?: IMember[];
+    tags?: string[]
 }
 
 // export interface RequiredFieldsMember extends RequiredFields {
@@ -95,7 +98,7 @@ export function getDynamicColumns<T extends RequiredFields>(arr: T[]) {
 }
 
 export function groupByStatus<T extends RequiredFields>(columns: ProjectColumn[], arr: T[]) {
-    const data = sortTasksByStatus(columns, arr);
+    const data = sortTasksByStatus(columns, arr).sort((item1, item2) => item1.column.column_id - item2.column.column_id);
     return [{ data, type: 'status' as const }];
 }
 
@@ -107,14 +110,17 @@ export function groupByContributor<T extends RequiredFields>(columns: ProjectCol
             member_id: '',
             username: '',
             name: 'Unassigned',
-            profile_picture: null,
+            profile_picture: '',
         },
         type: 'contributor',
         data: []
     };
 
     for (let item of arr) {
-        if (!item.created_by_member) unassignedGroup.data.push(item);
+        // if (!item.assignees?.length) {
+        //     unassignedGroup.data.push(item);
+        //     continue;
+        // };
         let group = groups.find((g) => g.contributor?.member_id === item.created_by_member?.member_id);
         if (group) {
             group.data.push(item);
@@ -125,9 +131,21 @@ export function groupByContributor<T extends RequiredFields>(columns: ProjectCol
                 type: 'contributor',
             });
         }
+        // item.assignees.forEach(assignee => {
+        //     let group = groups.find((g) => g.contributor?.member_id === assignee.member_id);
+        //     if (group) {
+        //         group.data.push(item);
+        //     } else {
+        //         groups.push({
+        //             contributor: item.created_by_member,
+        //             data: [item],
+        //             type: 'contributor',
+        //         });
+        //     }
+        // })
     }
 
-    groups.push(unassignedGroup);
+    unassignedGroup.data.length && groups.push(unassignedGroup);
 
     return groups.map((item) => ({ ...item, data: sortTasksByStatus(columns, item.data) }));
 }
@@ -142,14 +160,14 @@ export function groupByDepartment<T extends RequiredFields>(columns: ProjectColu
     }
 
     for (let item of arr) {
-        if (!item.departments?.length) unassignedGroup.data.push(item);
-        for (let department of (item.departments || [])) {
-            let group = groups.find((g) => g.department === department.label);
+        if (!item.tags?.length) unassignedGroup.data.push(item);
+        for (let tag of (item.tags || [])) {
+            let group = groups.find((g) => g.department === tag);
             if (group) {
                 group.data.push(item);
             } else {
                 groups.push({
-                    department: department.label,
+                    department: tag,
                     type: 'department',
                     data: [item],
                 });
@@ -157,7 +175,7 @@ export function groupByDepartment<T extends RequiredFields>(columns: ProjectColu
         }
     }
 
-    groups.push(unassignedGroup);
+    unassignedGroup.data.length && groups.push(unassignedGroup);
 
     return groups.map((item) => ({ ...item, data: sortTasksByStatus(columns, item.data) }));
 }

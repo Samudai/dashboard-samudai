@@ -11,6 +11,10 @@
 .card_title {
     font: $font16;
     color: $clr-white;
+
+    &_investment {
+        padding-bottom: 20px;
+    }
 }
 .card_departments {
     margin-bottom: 24px;

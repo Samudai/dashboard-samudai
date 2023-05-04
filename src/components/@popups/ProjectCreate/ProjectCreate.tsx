@@ -67,7 +67,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ onClose }) => {
       .then((res) => {
         console.log(res.data);
         dispatch(addSingleProject(res.data));
-        toast('Success', 3000, res.message, '')();
+        toast('Success', 3000, 'Project created successfully', '')();
         updateActivity({
           dao_id: activeDAO,
           member_id: getMemberId(),
@@ -98,6 +98,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ onClose }) => {
         onClose?.();
       })
       .catch((err) => {
+        toast('Failure', 3000, 'Failed to create project', '')();
         console.log(err);
       });
   };

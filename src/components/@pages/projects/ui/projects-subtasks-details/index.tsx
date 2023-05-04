@@ -155,6 +155,7 @@ export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = (
                         placeholder="Type title..."
                     />
                 )}
+                {!editMode && <h3 className={css.subtask_header_title}>{subTaskData.title}</h3>}
                 <p className={css.subtask_lastupdate}>
                     <span>Last Updated</span>{' '}
                     <span data-white>{dayjs(subTaskData.updated_at).fromNow()}</span>

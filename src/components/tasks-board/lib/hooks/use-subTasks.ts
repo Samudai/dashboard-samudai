@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ActivityEnums, SubTask } from "@samudai_xyz/gateway-consumer-types";
+import { ActivityEnums, SubTask, SubTaskResponse } from "@samudai_xyz/gateway-consumer-types";
 import { 
 	useCreateSubTaskMutation,
 	useGetSubTasksByProjectIdQuery,
@@ -22,7 +22,7 @@ interface Inputs {
 }
 
 export const useSubTasks = (taskId: string) => {
-	const [subTasks, setSubTasks] = useState<SubTask[]>([]);
+	const [subTasks, setSubTasks] = useState<SubTaskResponse[]>([]);
 
 	const { daoid, projectId } = useParams();
 	const member_id = getMemberId();

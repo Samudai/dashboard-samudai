@@ -47,6 +47,7 @@ export const useCreateTask = () => {
             return createTask(payload)
                 .unwrap()
                 .then((res) => {
+                    toast('Success', 5000, 'Task added succesfukky', '')();
                     updateActivity({
                         dao_id: daoid!,
                         member_id: getMemberId(),
@@ -86,7 +87,7 @@ export const useCreateTask = () => {
                     localStorage.removeItem('_projectid');
                 });
         } catch (error) {
-            toast('Failure', 5000, 'Task Creation Failed', '')();
+            toast('Failure', 5000, 'Failed to add task', '')();
         }
     };
 

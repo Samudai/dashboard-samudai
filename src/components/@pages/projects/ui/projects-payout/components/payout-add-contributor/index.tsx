@@ -66,10 +66,11 @@ export const PayoutAddContributor: React.FC<PayoutAddContributorProps> = ({
                     ref={buttonRef}
                 >
                     <PersonAddIcon />
-                    <span>Add a Contributor</span>
+                    <span>Select a Contributor</span>
                 </div>
             )}
             <div className={css.creator_dropdown} ref={dropdownRef}>
+                {!contributors.length && <div className={clsx(css.creator_item, css.creator_item_name)}>No Contributors added</div>}
                 {contributors.map(member => (
                     <div 
                         className={css.creator_item} 

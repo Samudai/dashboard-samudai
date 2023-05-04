@@ -30,7 +30,7 @@ import PenIcon from 'ui/SVG/PenIcon';
 import ProjectProgress from 'ui/project-progress';
 import { toast } from 'utils/toast';
 import { IMember } from 'utils/types/User';
-import { getMemberId } from 'utils/utils';
+import { getMemberId, getRawText } from 'utils/utils';
 import { ProjectsComments, ProjectsFiles, ProjectsSubtasks } from './components';
 import css from './projects-task-details.module.scss';
 import { PayoutItem } from '../projects-payout/components';
@@ -41,6 +41,7 @@ interface ProjectsTaskDetailsProps {
     data?: TaskResponse;
     columns: ProjectColumn[];
     project: ProjectResponse;
+    onClose?: () => void;
 }
 
 interface Inputs {
@@ -61,7 +62,9 @@ type TaskTabs = 'subtasks' | 'payouts' | 'files' | 'comments';
 
 const tabs = ['subtasks', 'payouts', 'files', 'comments'] as const;
 
-export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({ data, columns, project }) => {
+export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
+    data, columns, project, onClose
+}) => {
     const { daoid, projectId } = useParams<{ daoid: string, projectId: string }>();
     const daoAccess = useTypedSelector(selectAccessList)?.[daoid!];
     const [activeTab, setActiveTab] = useState<TaskTabs>('subtasks');
@@ -138,6 +141,7 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({ data, 
                 assignee_member: state.contributors.map(i => i.member_id),
                 title: state.title,
                 description: serialize(state.description),
+                description_raw: getRawText(state.description),
                 updated_by: memberId,
                 deadline: state.deadline?.toISOString()!,
                 // github_pr: {
@@ -196,10 +200,9 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({ data, 
             });
     };
 
-    console.log(taskData);
-
     const access = useMemo(
         () =>
+            daoAccess === AccessEnums.AccessType.MANAGE_DAO ||
             daoAccess === AccessEnums.AccessType.MANAGE_PROJECT ||
             daoAccess === AccessEnums.AccessType.CREATE_TASK ||
             taskData.poc_member_id === memberId,
@@ -237,7 +240,7 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({ data, 
                                 <PenIcon />
                             </button>
                         )}
-                        <CloseButton className={css.creator_header_closeBtn} onClick={() => {}} />
+                        <CloseButton className={css.creator_header_closeBtn} onClick={() => onClose?.()} />
                     </div>
                 </header>
 
@@ -263,6 +266,7 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({ data, 
                             <span> for</span>
                         </p>
                     }
+                    title='Departments'
                 />
 
                 <div className={css.creator_deadline}>

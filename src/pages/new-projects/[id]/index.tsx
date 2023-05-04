@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import clsx from 'clsx';
 import usePopup from 'hooks/usePopup';
@@ -21,7 +21,7 @@ import ProjectSettings from 'components/project/ProjectSettings';
 import TaskAddColumn from 'components/@popups/TaskAdd/TaskAddColumn';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { changeProjectid, selectAccessList } from 'store/features/common/slice';
-import { useUpdateProjectMutation } from 'store/services/projects/totalProjects';
+import { useGetSubTasksByProjectIdQuery, useUpdateProjectMutation } from 'store/services/projects/totalProjects';
 import { getMemberId } from 'utils/utils';
 import { IMember } from 'utils/types/User';
 import { useClickOutside } from 'hooks/useClickOutside';
@@ -34,20 +34,25 @@ const ProjectsBoard: React.FC = () => {
     const [reviewer, setReviewer] = useState<IMember>();
     const [check, setCheck] = useState(false);
 
+    const { daoid, projectId } = useParams();
     const { projectData, tasks, isLoading, updateTask, contributors } = useTasks();
+    const { data: subTasksData} = useGetSubTasksByProjectIdQuery(projectId!);
     const attachmentsPopup = usePopup();
     const settingsPopup = usePopup();
     const columnModal = usePopup();
-    const { daoid } = useParams();
     const dispatch = useTypedDispatch();
     const [updateProject] = useUpdateProjectMutation();
     const ref = useClickOutside<HTMLDivElement>(() => {
         handleUpdateReviewer();
         setCheck(false);
     });
-    const access =
-        useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_PROJECT ||
-        projectData?.project.poc_member_id === getMemberId();
+    const daoAccess = useTypedSelector(selectAccessList)?.[daoid!];
+
+    const access = useMemo(() => (
+        daoAccess === AccessEnums.AccessType.MANAGE_DAO ||
+        daoAccess === AccessEnums.AccessType.MANAGE_PROJECT ||
+        projectData?.project.poc_member_id === getMemberId()
+    ), [daoid, projectData])
 
     useEffect(() => {
         if (projectData?.project.project_id) {
@@ -233,6 +238,7 @@ const ProjectsBoard: React.FC = () => {
                             close={columnModal.close}
                             columns={projectData.project.columns || []}
                             status={groupByStatus(projectData.project.columns || [], tasks)[0]?.data || []}
+                            subtaskStatus={groupByStatus(projectData.project.columns || [], subTasksData?.data?.subtasks || [])[0]?.data || []}
                             projectData={projectData.project}
                         />
                     </PopupBox>

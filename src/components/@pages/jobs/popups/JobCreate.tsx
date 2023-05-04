@@ -9,7 +9,7 @@ import {
 import { contactsSelectStyles, departmentSelectStyles } from '../utils/job-select.styles';
 import JobSubmitted from './job-submitted';
 import { JobsEnums } from '@samudai_xyz/gateway-consumer-types';
-import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/notifications/types';
+// import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/notifications/types';
 import clsx from 'clsx';
 import { v4 as uuidv4 } from 'uuid';
 // import { members } from 'root/members';
@@ -52,6 +52,7 @@ import JobSkills from '../JobSkills';
 import JobTags, { TagType } from '../JobTags';
 import JobTask from '../JobTask';
 import styles from '../styles/JobCreate.module.scss';
+import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
 
 
 interface JobCreateProps {

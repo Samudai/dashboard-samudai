@@ -36,12 +36,15 @@ export const SubtasksBoard: React.FC<SubtasksBoardProps> = ({ columns, taskData 
     const { daoid } = useParams();
     const memberId = getMemberId();
     const daoAccess = useTypedSelector(selectAccessList)?.[daoid!];
-    
-    const adminAccess =
+
+    const adminAccess = useMemo(() => (
+        daoAccess === AccessEnums.AccessType.MANAGE_DAO ||
         daoAccess === AccessEnums.AccessType.MANAGE_PROJECT ||
         daoAccess === AccessEnums.AccessType.CREATE_TASK ||
         projectData?.project.poc_member_id === memberId || 
-        taskData.poc_member_id === memberId;
+        taskData.poc_member_id === memberId
+    ), [daoid, projectData, taskData]);
+    
     const contributorAccess = taskData.assignee_member?.includes(memberId);
 
     const getRequiredFields = (subTasks: SubTask[]) => {
@@ -52,6 +55,7 @@ export const SubtasksBoard: React.FC<SubtasksBoardProps> = ({ columns, taskData 
                 title: subtask.title,
                 col: subtask.col,
                 position: subtask.position,
+                task_id: '',
             }
         })
     }

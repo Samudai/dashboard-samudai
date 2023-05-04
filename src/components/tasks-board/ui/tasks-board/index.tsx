@@ -64,12 +64,17 @@ function TasksBoardWrapper({
     const { onSubmit } = useCreateTask();
     const { daoid } = useParams();
     const memberId = getMemberId();
-    const adminAccess =
-        useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_PROJECT ||
-        project.poc_member_id === memberId;
-    const taskAccess =
-        useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.CREATE_TASK ||
-        project.poc_member_id === memberId;
+    const daoAccess = useTypedSelector(selectAccessList)?.[daoid!];
+
+    const adminAccess = useMemo(() => (
+        daoAccess === AccessEnums.AccessType.MANAGE_DAO ||
+        daoAccess === AccessEnums.AccessType.MANAGE_PROJECT ||
+        project.poc_member_id === memberId
+    ), [daoid, project]);
+    const taskAccess = useMemo(() => (
+        daoAccess === AccessEnums.AccessType.CREATE_TASK ||
+        project.poc_member_id === memberId
+    ), [daoid, project]);
     const contributorAccess = project.contributors?.includes(memberId);
 
     const renderItems = useMemo(() => {
@@ -91,7 +96,8 @@ function TasksBoardWrapper({
             return null;
         }
         if (!(adminAccess || taskAccess || contributorAccess)) return null;
-        if (+destination.droppableId === columns[columns.length - 1].column_id && !adminAccess) {
+        if ((+destination.droppableId === columns[columns.length - 1].column_id ||
+                +source.droppableId === columns[columns.length - 1].column_id) && !adminAccess) {
             return toast('Failure', 3000, `You don't have access for this action`, '')();;
         }
 
@@ -247,6 +253,7 @@ function TasksBoardWrapper({
                         project={project}
                         data={detailState.payload!}
                         columns={columns}
+                        onClose={detailState.close}
                     />
                 }
             />
@@ -269,6 +276,7 @@ function TasksBoardWrapper({
                             type: 'task',
                             id: payoutState.payload!
                         }}
+                        taskData={items.find(i => i.task_id === payoutState.payload)!}
                     />
                 }
             />

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import React from 'react';
 import { useObjectState } from 'hooks/use-object-state';
 import PlusIcon from 'ui/SVG/PlusIcon';
@@ -9,10 +9,12 @@ import CloseButton from 'ui/@buttons/Close/Close';
 import { ProjectsMember } from '../../../projects-member';
 import { IMember } from 'utils/types/User';
 import PersonAddIcon from 'ui/SVG/PersonAddIcon';
-import { ProjectColumn, SubTask } from '@samudai_xyz/gateway-consumer-types';
+import { ProjectColumn, SubTask, SubTaskResponse } from '@samudai_xyz/gateway-consumer-types';
 import { getMemberId } from 'utils/utils';
 import { useParams } from 'react-router-dom';
 import { useSubTasks } from 'components/tasks-board/lib/hooks/use-subTasks';
+import { useUpdateSubTaskMutation } from 'store/services/projects/totalProjects';
+import { toast } from 'utils/toast';
 
 interface ProjectsSubtasksProps {
     columns: ProjectColumn[];
@@ -33,10 +35,12 @@ export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({
         title: '',
     });
     const [isCreation, setIsCreation] = useState(false);
+    const [ subTasks, setSubTasks ] = useState<SubTaskResponse[]>(values)
     
     const member_id = getMemberId();
     const { projectId } = useParams();
-    const { createSubTask } = useSubTasks(taskId);
+    const { createSubTask, subTasks: newSubTasks } = useSubTasks(taskId);
+    const [updateSubTask] = useUpdateSubTaskMutation()
 
     const onClear = () => {
         setState({ title: '' });
@@ -44,7 +48,7 @@ export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({
     }
 
     const onSubmit = () => {
-        const currSubTasks = values.filter(subtask => subtask.col === columns[0].column_id)
+        const currSubTasks = subTasks.filter(subtask => subtask.col === columns[0].column_id)
                                 .sort((subtask1, subtask2) => subtask1.position - subtask2.position);
                                 
         if(!!state.title.trim()) {
@@ -53,34 +57,63 @@ export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({
                     columnId: columns[0].column_id,
                     title: state.title,
                     taskId,
-                    position: currSubTasks.length ? currSubTasks[-1].position + 65536 : 65536,
+                    position: currSubTasks.length ? currSubTasks[currSubTasks.length - 1].position + 65536 : 65536,
                 }
             );
-            onChange([ ...values, {
+            onChange([ ...subTasks, {
                 project_id: projectId!,
                 task_id: taskId,
                 title: state.title,
                 created_by: member_id as string,
                 poc_member_id: member_id as string,
                 col: columns[0].column_id,
-                position: currSubTasks.length ? currSubTasks[-1].position + 65536 : 65536,
+                position: currSubTasks.length ? currSubTasks[currSubTasks.length - 1].position + 65536 : 65536,
             } ]);
             onClear();
         }
     }
     
-    const onMember = (taskId: number, members: IMember[]) => {
-        onChange(
-            values.map(
-                (member, id) => id === taskId ? { ...member, members } : member
-            )
-        )
+    const onMember = (index: number, members: IMember[]) => {
+        const newMembers = members.map((member) => ({
+            member_id: member.member_id,
+            username: member.username,
+            name: member.name,
+            profile_picture: member.profile_picture || '',
+        }))
+        const newSubtasks = subTasks.map(
+            (member, id) => id === index ? { ...member, assignees: newMembers } : { ...member, assignees: []}
+        );
+
+        const payload = {
+            subtask: {
+                ...newSubTasks[index],
+                assignee_member: members.map(m => m.member_id),
+                payout: undefined,
+            }
+        }
+
+        updateSubTask(payload)
+            .unwrap()
+            .then(() => {
+                setSubTasks(newSubtasks);
+                onChange(newSubtasks);
+                toast('Success', 3000, 'Contributor added successfully', '')();
+            })
+            .catch(() => {
+                toast('Success', 3000, 'Failed to add contributor', '')();
+            })
     }
+
+    useEffect(() => {
+        if (newSubTasks.length) {
+            setSubTasks(newSubTasks);
+        }
+    }, [newSubTasks])
 
     return (
         <div className={css.subtasks}>
             <ul className={css.subtasks_list}>
-                {values.map((subtask, idx) => (
+                {subTasks.map((subtask, idx) => (
                     <li className={css.subtasks_item} key={subtask.title}>
                         <div className={css.subtasks_col_1}>
                             <h3 className={css.subtasks_item_title}>{subtask.title}</h3>
@@ -98,8 +131,9 @@ export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({
                                 edgeSide="right"
                                 icon={<PersonAddIcon style={{ width: '55%', height: '55%' }} />}
                                 className={css.subtasks_item_members}
-                                values={[]}
+                                values={subtask.assignees || []}
                                 onChange={(members) => onMember(idx, members)}
+                                closeOnClick
                             />
                         </div>
                     </li>

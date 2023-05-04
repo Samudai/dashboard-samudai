@@ -10,7 +10,7 @@ import store from "store/store";
 import { updateActivity } from "utils/activity/updateActivity";
 import sendNotification from "utils/notification/sendNotification";
 import { getMemberId } from "utils/utils";
-import { ActivityEnums, NotificationsEnums, Task } from "@samudai_xyz/gateway-consumer-types";
+import { ActivityEnums, NotificationsEnums, Task, TaskFormResponse } from "@samudai_xyz/gateway-consumer-types";
 
 export const useInvestment = () => {
   const [ taskData, setTaskData ] = useState<Task[]>([]);
@@ -63,20 +63,6 @@ export const useInvestment = () => {
               task: newTask,
             })
           );
-
-          if (newTask.col === columns.length - 1) {
-            sendNotification({
-              to: [newTask?.poc_member_id!],
-              for: NotificationsEnums.NotificationFor.MEMBER,
-              from: member_id,
-              origin: `projects/${newTask?.project_id}/updateInvestmentTask/${newTask?.response_id}`,
-              by: NotificationsEnums.NotificationCreatedby.MEMBER,
-              metadata: {
-                id: newTask?.response_id!,
-              },
-              type: NotificationsEnums.SocketEventsToService.TASK_REVIEW,
-            });
-          }
 
           if (newTask.col === columns.length) {
             updateActivity({

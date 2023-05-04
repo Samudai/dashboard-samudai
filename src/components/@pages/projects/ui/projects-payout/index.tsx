@@ -3,15 +3,19 @@ import Popup from 'components/@popups/components/Popup/Popup';
 import CloseButton from 'ui/@buttons/Close/Close';
 import { PayoutItem } from './components';
 import css from './projects-payout.module.scss';
-import { usePayouts } from 'components/tasks-board/lib/hooks/use-payouts';
 import { useTypedSelector } from 'hooks/useStore';
 import { payoutsList } from 'store/features/projects/projectSlice';
+import { AccessEnums, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
+import { selectAccessList } from 'store/features/common/slice';
+import { useParams } from 'react-router-dom';
+import { getMemberId } from 'utils/utils';
 
 interface ProjectsPayoutProps {
     link: {
         type: 'task' | 'subtask',
         id: string
     }
+    taskData?: TaskResponse,
     onClose?: () => void;
 }
 
@@ -22,8 +26,10 @@ export interface ITransaction {
     ammount: string | number;
 }
 
-export const ProjectsPayout: React.FC<ProjectsPayoutProps> = ({ link, onClose }) => {
+export const ProjectsPayout: React.FC<ProjectsPayoutProps> = ({ link, taskData, onClose }) => {
+    const { daoid } = useParams();
     const payoutList = useTypedSelector(payoutsList);
+    const daoAccess = useTypedSelector(selectAccessList)?.[daoid!];
 
     const totalPayout = useMemo(() => {
         const total: Record<string, number> = {};
@@ -35,6 +41,15 @@ export const ProjectsPayout: React.FC<ProjectsPayoutProps> = ({ link, onClose })
 
         return Object.entries(total);
     }, [payoutList]);
+
+    const access = useMemo(
+        () =>
+            daoAccess === AccessEnums.AccessType.MANAGE_DAO ||
+            daoAccess === AccessEnums.AccessType.MANAGE_PROJECT ||
+            daoAccess === AccessEnums.AccessType.CREATE_TASK ||
+            taskData?.poc_member_id === getMemberId(),
+        [daoid, taskData]
+    );
 
     return (
         <Popup className={css.payout}>
@@ -48,6 +63,7 @@ export const ProjectsPayout: React.FC<ProjectsPayoutProps> = ({ link, onClose })
                     <li className={css.payout_content_item}>
                         <PayoutItem
                             link={link}
+                            access={access}
                         />
                     </li>
                 </ul>

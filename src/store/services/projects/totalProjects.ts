@@ -6,6 +6,7 @@ import {
   addColumnRequest,
   addCommentRequest,
   bulkResponsePositionUpdateRequest,
+  bulkSubTaskPositionUpdateRequest,
   bulkTaskPositionUpdateRequest,
   createFileRq,
   createFolderReq,
@@ -172,6 +173,14 @@ export const projectApi = createApi({
         body,
       }),
       invalidatesTags: ['Task'],
+    }),
+    bulkSubTaskPositionUpdate: builder.mutation<any, bulkSubTaskPositionUpdateRequest>({
+      query: (body) => ({
+        url: `/api/subtask/update/column/bulk`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Task', 'SubTask'],
     }),
     bulkResponsePositionUpdate: builder.mutation<any, bulkResponsePositionUpdateRequest>({
       query: (body) => ({
@@ -405,6 +414,7 @@ export const {
   useGetPRsMutation,
   useTaskUpdateMutation,
   useBulkTaskPositionUpdateMutation,
+  useBulkSubTaskPositionUpdateMutation,
   useBulkResponsePositionUpdateMutation,
   useUpdatePinnedMutation,
   useDeleteProjectMutation,

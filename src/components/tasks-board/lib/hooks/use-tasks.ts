@@ -51,25 +51,10 @@ export const useTasks = () => {
             !activeDAO,
     });
 
-    const { data: taskForFormData, isLoading: secondLoading } = useGetTaskForFormQuery(projectId!, {
-        skip:
-            !daoid ||
-            !activeDAO ||
-            !projectId ||
-            projectData?.project?.project_type !== ProjectEnums.ProjectType.INVESTMENT,
-    });
-
     const fetchTasks = () => {
-        if (
-            !!activeDAO &&
-            projectSuccess &&
-            projectData?.project?.project_type !== ProjectEnums.ProjectType.INVESTMENT
-        ) {
+        if (!!activeDAO && projectSuccess) {
             setTasks(taskData?.data || []);
             setContributors(taskData?.contributors || [])
-        } else if(!!activeDAO && projectSuccess) {
-            setTasks(taskForFormData?.data || []);
-            setContributors(taskForFormData?.contributors || [])
         }
     };
 
@@ -229,10 +214,10 @@ export const useTasks = () => {
 
     useEffect(() => {
         fetchTasks();
-    }, [daoid, projectId, taskData, taskForFormData, activeDAO, projectData]);
+    }, [daoid, projectId, taskData, activeDAO, projectData]);
 
     return {
-        isLoading: firstLoading || secondLoading || projectLoading,
+        isLoading: firstLoading || projectLoading,
         updateTask,
         contributors,
         projectData,

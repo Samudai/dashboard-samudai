@@ -2,13 +2,15 @@ import { useMemo, useState } from 'react';
 import Select from 'react-select';
 import {
   addColumnRequest,
+  bulkSubTaskPositionUpdateRequest,
   bulkTaskPositionUpdateRequest,
 } from '../../../store/services/projects/model';
 import Popup from '../components/Popup/Popup';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
-import { ActivityEnums, ProjectColumn, ProjectResponse, Task } from '@samudai_xyz/gateway-consumer-types';
+import { ActivityEnums, ProjectColumn, ProjectResponse, SubTask, Task } from '@samudai_xyz/gateway-consumer-types';
 import {
   useAddColumnMutation,
+  useBulkSubTaskPositionUpdateMutation,
   useBulkTaskPositionUpdateMutation,
 } from 'store/services/projects/totalProjects';
 import useInput from 'hooks/useInput';
@@ -29,6 +31,7 @@ import store from 'store/store';
 interface ColumnAddProps {
   close?: () => void;
   status: ProjectTasksWithColumn<Task>[];
+  subtaskStatus: ProjectTasksWithColumn<SubTask>[]
   columns: ProjectColumn[];
   projectData: ProjectResponse;
   setNewColumn?: any;
@@ -42,6 +45,7 @@ interface SelectOption {
 const TaskAddColumn: React.FC<ColumnAddProps> = ({
   close: onClose,
   status,
+  subtaskStatus,
   projectData,
   columns,
   setNewColumn,
@@ -56,6 +60,7 @@ const TaskAddColumn: React.FC<ColumnAddProps> = ({
   const member_id = getMemberId();
   const [addColumn] = useAddColumnMutation();
   const [bulkTaskPositionUpdate] = useBulkTaskPositionUpdateMutation();
+  const [bulkSubTaskPositionUpdate] = useBulkSubTaskPositionUpdateMutation();
   const activeDAO = useTypedSelector(selectActiveDao);
 
   const dropdownOptions = useMemo(() => {
@@ -75,6 +80,7 @@ const TaskAddColumn: React.FC<ColumnAddProps> = ({
 
     const output = [];
     let updatedTasks: any = [];
+    let updatedSubTasks: any = [];
 
     if (type === 'before') {
       output.push({
@@ -96,11 +102,19 @@ const TaskAddColumn: React.FC<ColumnAddProps> = ({
       });
 
       const allTasks = status.map((i) => i.items).flat();
+      const allSubTasks = subtaskStatus.map((i) => i.items).flat();
 
       updatedTasks = allTasks.map((i) => {
         return {
           col: i.col < dropDown.value ? i.col : i.col + 1,
           task_id: i.task_id,
+          updated_by: member_id,
+        };
+      });
+      updatedSubTasks = allSubTasks.map((i) => {
+        return {
+          col: i.col! < dropDown.value ? i.col : i.col! + 1,
+          subtask_id: i.subtask_id,
           updated_by: member_id,
         };
       });
@@ -124,11 +138,19 @@ const TaskAddColumn: React.FC<ColumnAddProps> = ({
       });
 
       const allTasks = status.map((i) => i.items).flat();
+      const allSubTasks = subtaskStatus.map((i) => i.items).flat();
 
       updatedTasks = allTasks.map((i) => {
         return {
           col: i.col <= dropDown.value ? i.col : i.col + 1,
           task_id: i.task_id,
+          updated_by: member_id,
+        };
+      });
+      updatedSubTasks = allSubTasks.map((i) => {
+        return {
+          col: i.col! <= dropDown.value ? i.col : i.col! + 1,
+          subtask_id: i.subtask_id,
           updated_by: member_id,
         };
       });
@@ -143,6 +165,10 @@ const TaskAddColumn: React.FC<ColumnAddProps> = ({
     
     const payloadTasks: bulkTaskPositionUpdateRequest = {
       tasks: updatedTasks,
+    };
+
+    const payloadSubTasks: bulkSubTaskPositionUpdateRequest = {
+      subtasks: updatedSubTasks,
     };
 
     addColumn(payloadColumns)
@@ -178,7 +204,7 @@ const TaskAddColumn: React.FC<ColumnAddProps> = ({
         onClose?.();
       })
       .catch((err: any) => {
-        toast('Success', 5000, 'Failed to add new column', err?.data?.message)();
+        toast('Failure', 5000, 'Failed to add new column', '')();
       });
 
     bulkTaskPositionUpdate(payloadTasks!)
@@ -188,7 +214,16 @@ const TaskAddColumn: React.FC<ColumnAddProps> = ({
         onClose?.();
       })
       .catch((err: any) => {
-        toast('Success', 5000, 'Failed to update tasks', err?.data?.message)();
+        toast('Failure', 5000, 'Failed to update tasks', '')();
+      });
+
+    bulkSubTaskPositionUpdate(payloadSubTasks!)
+      .unwrap()
+      .then((res: any) => {
+        onClose?.();
+      })
+      .catch((err: any) => {
+        toast('Failure', 5000, 'Failed to update subtasks', '')();
       });
   }
 

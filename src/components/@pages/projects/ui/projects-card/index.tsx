@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { AccessEnums, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import ArchiveIcon from 'ui/SVG/ArchiveIcon';
@@ -32,9 +32,15 @@ export const ProjectsCard: React.FC<ProjectsCardProps> = ({
     const { bookmark, onNavigate, onPinned } = useProject(data, isBoard);
     const updateModal = usePopup();
     const { daoid } = useParams();
-    const access =
-        useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_PROJECT ||
-        data.poc_member_id === getMemberId();
+    const daoAccess = useTypedSelector(selectAccessList)?.[daoid!];
+
+    const access = useMemo(
+        () =>
+            daoAccess === AccessEnums.AccessType.MANAGE_DAO ||
+            daoAccess === AccessEnums.AccessType.MANAGE_PROJECT ||
+            data.poc_member_id === getMemberId(),
+        [daoid, data]
+    );
     
     return (
         <>
@@ -71,7 +77,7 @@ export const ProjectsCard: React.FC<ProjectsCardProps> = ({
                         </header>
                         <ul className={css.card_info}>
                             <li className={css.card_info_item}>
-                                <h4 className={css.card_info_title}>Reviewer:</h4>
+                                <h4 className={css.card_info_title}>Contributors:</h4>
                                 <div className={css.card_info_value}>
                                     <div className={css.card_members}>
                                         <Members
@@ -106,7 +112,7 @@ export const ProjectsCard: React.FC<ProjectsCardProps> = ({
                         <h3 className={css.card_header_title}>{data.title}</h3>
                         <ul className={css.card_list}>
                             <li className={css.card_list_item}>
-                                <h4 className={css.card_list_title} data-gray>Reviewer:</h4>
+                                <h4 className={css.card_list_title} data-gray>Contributors:</h4>
                                 <Members
                                     className={css.card_list_members}
                                     maxShow={4}
