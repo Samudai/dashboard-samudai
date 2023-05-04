@@ -52,20 +52,22 @@ export const useProject = (data: ProjectResponse, board = false) => {
         if (isPrivate) {
             toast('Attention', 5000, 'Unable to open project', 'This project is private');
             return;
-        } else if (
-            data.project_type === ProjectEnums.ProjectType.INTERNAL ||
-            ProjectEnums.ProjectType.DEFAULT
-        ) {
-            console.log('test')
-            dispatch(changeProjectid({ projectid: data.project_id! }));
-            setTimeout(() => {
-                navigate(`/${data.link_id}/projects/${data.project_id}/board`);
-            }, 100);
-        } else if (data.project_type === ProjectEnums.ProjectType.INVESTMENT) {
-            console.log('test')
+        } 
+        
+        else if (data.project_type === ProjectEnums.ProjectType.INVESTMENT) {
             dispatch(changeProjectid({ projectid: data.project_id! }));
             setTimeout(() => {
                 navigate(`/${data.link_id}/projects/${data.project_id}/investmentboard`);
+            }, 100);
+        }
+        
+        else if (
+            data.project_type === ProjectEnums.ProjectType.INTERNAL ||
+            ProjectEnums.ProjectType.DEFAULT
+        ) {
+            dispatch(changeProjectid({ projectid: data.project_id! }));
+            setTimeout(() => {
+                navigate(`/${data.link_id}/projects/${data.project_id}/board`);
             }, 100);
         }
     };

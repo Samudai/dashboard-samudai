@@ -8,11 +8,13 @@ import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/
 interface PayoutAddContributorProps {
     contributors: IMember[];
     onChange: (data: IMember) => void;
+    access?: boolean;
 }
 
 export const PayoutAddContributor: React.FC<PayoutAddContributorProps> = ({
     contributors,
-    onChange
+    onChange,
+    access
 }) => {
     const [active, setActive] = useState(false);
     const targetRef = useClickOutside<HTMLDivElement>(() => setActive(false));
@@ -57,14 +59,16 @@ export const PayoutAddContributor: React.FC<PayoutAddContributorProps> = ({
                 active && css.creatorActive
             )} 
         >
-            <div 
-                className={css.creator_button}
-                onClick={setActive.bind(null, !active)}
-                ref={buttonRef}
-            >
-                <PersonAddIcon />
-                <span>Add a Contributor</span>
-            </div>
+            {access && (
+                <div 
+                    className={css.creator_button}
+                    onClick={setActive.bind(null, !active)}
+                    ref={buttonRef}
+                >
+                    <PersonAddIcon />
+                    <span>Add a Contributor</span>
+                </div>
+            )}
             <div className={css.creator_dropdown} ref={dropdownRef}>
                 {contributors.map(member => (
                     <div 

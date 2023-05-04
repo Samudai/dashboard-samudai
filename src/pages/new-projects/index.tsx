@@ -16,6 +16,9 @@ import Head from 'ui/head';
 import css from './projects.module.scss';
 import { useTypedSelector } from 'hooks/useStore';
 import { projectsList } from 'store/features/projects/projectSlice';
+import { selectAccessList } from 'store/features/common/slice';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import { useParams } from 'react-router-dom';
 
 const Projects: React.FC = () => {
     const { isLoading, fetchProjects } = useFetchProjects();
@@ -24,6 +27,9 @@ const Projects: React.FC = () => {
     const importModal = usePopup();
     const notionModal = usePopup();
     const createModal = usePopup();
+    const { daoid } = useParams();
+    const access =
+        useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_PROJECT;
 
     const onImport = () => {
         if (notion.connected) {
@@ -51,24 +57,26 @@ const Projects: React.FC = () => {
                         </p>
                     </div> */}
 
-                    <div className={css.projects_controls}>
-                        <Button
-                            className={css.projects_controls_btn}
-                            onClick={createModal.open}
-                            color="green"
-                        >
-                            <PlusIcon />
-                            <span>New Project</span>
-                        </Button>
-                        <Button
-                            className={css.projects_controls_btn}
-                            onClick={onImport}
-                            color="orange"
-                        >
-                            <ImportIcon />
-                            <span>Import Project</span>
-                        </Button>
-                    </div>
+                    {access && (
+                        <div className={css.projects_controls}>
+                            <Button
+                                className={css.projects_controls_btn}
+                                onClick={createModal.open}
+                                color="green"
+                            >
+                                <PlusIcon />
+                                <span>New Project</span>
+                            </Button>
+                            <Button
+                                className={css.projects_controls_btn}
+                                onClick={onImport}
+                                color="orange"
+                            >
+                                <ImportIcon />
+                                <span>Import Project</span>
+                            </Button>
+                        </div>
+                    )}
                 </div>
             </Head>
             <div className={css.projects_content}>

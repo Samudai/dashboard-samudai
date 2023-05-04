@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import { DropResult } from 'react-beautiful-dnd';
 import { SubtasksBoard } from '../subtasks-board';
 import {
+    AccessEnums,
     Task as ITask,
     ProjectColumn,
     ProjectResponse,
@@ -28,6 +29,11 @@ import { Task } from '../task';
 import css from './tasks-board.module.scss';
 import { Assignees } from '../assignees';
 import { ProjectsPayout, ProjectsPostJob } from 'components/@pages/projects';
+import { useTypedSelector } from 'hooks/useStore';
+import { selectAccessList } from 'store/features/common/slice';
+import { getMemberId } from 'utils/utils';
+import { useParams } from 'react-router-dom';
+import { toast } from 'utils/toast';
 
 interface TasksBoardProps {
     className?: string;
@@ -56,6 +62,15 @@ function TasksBoardWrapper({
     });
     const { ref, isScrollbar } = useScrollbar<HTMLDivElement>();
     const { onSubmit } = useCreateTask();
+    const { daoid } = useParams();
+    const memberId = getMemberId();
+    const adminAccess =
+        useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_PROJECT ||
+        project.poc_member_id === memberId;
+    const taskAccess =
+        useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.CREATE_TASK ||
+        project.poc_member_id === memberId;
+    const contributorAccess = project.contributors?.includes(memberId);
 
     const renderItems = useMemo(() => {
         if (groupBy === BoardGroupByEnum.CONTRIBUTOR) {
@@ -75,6 +90,11 @@ function TasksBoardWrapper({
         if (source.droppableId === destination.droppableId && source.index === destination.index) {
             return null;
         }
+        if (!(adminAccess || taskAccess || contributorAccess)) return null;
+        if (+destination.droppableId === columns[columns.length - 1].column_id && !adminAccess) {
+            return toast('Failure', 3000, `You don't have access for this action`, '')();;
+        }
+
         let sourceItem: TaskResponse | undefined;
         let destinationCol: TaskResponse[] = [];
 
@@ -147,7 +167,7 @@ function TasksBoardWrapper({
                         data={
                             renderItems[0]?.data || columns.map((column) => ({ column, items: [] }))
                         }
-                        menu
+                        menu={adminAccess}
                     />
                     <div ref={ref} className={`orange-scrollbar ${css.board_container}`}>
                         {renderItems.map((item, index) =>
@@ -199,12 +219,12 @@ function TasksBoardWrapper({
                                                 }
                                             />
                                         )}
-                                        renderCreator={(columnId) => (
+                                        renderCreator={(adminAccess || taskAccess) ? (columnId) => (
                                             <Creator
                                                 columnId={columnId}
                                                 onSubmit={handleCreateTask}
                                             />
-                                        )}
+                                        ) : undefined}
                                     />
                                 </div>
                             ) : null
@@ -216,7 +236,7 @@ function TasksBoardWrapper({
                 active={subtaskState.active}
                 onClose={subtaskState.close}
                 effect="bottom"
-                children={<SubtasksBoard columns={columns} taskId={subtaskState.payload} />}
+                children={<SubtasksBoard columns={columns} taskData={subtaskState.payload} />}
             />
             <PopupBox
                 active={detailState.active}

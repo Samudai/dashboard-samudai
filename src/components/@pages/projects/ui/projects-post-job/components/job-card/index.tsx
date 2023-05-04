@@ -1,10 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import ReactSelect, { StylesConfig } from 'react-select';
 import { ITaskJob, ITaskPayout } from '../..';
 import { ProjectsAccordeon } from '../../../projects-accordeon';
 import clsx from 'clsx';
-import { v4 as uuidv4 } from 'uuid';
-import { selectStyles } from 'root/constants/selectStyles';
 import { ArrowDownIcon } from 'components/editor/ui/icons';
 import MultiSelect from 'components/multi-select';
 import Button from 'ui/@buttons/Button/Button';
@@ -14,10 +11,18 @@ import Radio from 'ui/@form/Radio/Radio';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import { CloneObject } from 'utils/clone-object';
 import css from './job-card.module.scss';
+import { Provider, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
+import { Payout } from './payout';
+import { useParams } from 'react-router-dom';
+import { JobsEnums } from '@samudai_xyz/gateway-consumer-types';
+import { getMemberId } from 'utils/utils';
+import { BountyRequest, OpportunityRequest } from 'store/services/jobs/model';
+import { useCreateOpportunityMutation, useCreateBountyMutation } from 'store/services/jobs/totalJobs';
+import { toast } from 'utils/toast';
 
 interface JobCardProps {
     data: ITaskJob;
-    title: string;
+    taskData: TaskResponse;
     onChange: (job: ITaskJob) => void;
 }
 
@@ -34,57 +39,40 @@ const indexes = [
     'Tenth',
 ];
 
-const styles: StylesConfig<any> = {
-    ...selectStyles,
-    control: (base, props) => ({
-        ...selectStyles.control?.(base, props),
-        padding: '2px 14px',
-        minHeight: 40,
-        background: '#2B2E31',
-        borderRadius: 12,
-    }),
-    menu: (base, props) => ({
-        ...selectStyles.menu?.(base, props),
-        background: '#2B2E31',
-    }),
-    option: (base, props) => ({
-        ...selectStyles.option?.(base, props),
-        padding: '2px 14px',
-    }),
-};
-
 const createPayout = (): ITaskPayout => ({
-    id: uuidv4(),
-    ammount: '1',
-    currency: 'USDT',
-    provider: 'Gnosis Safe',
+    amount: '',
+    currency: '',
+    provider: {} as Provider,
 });
 
-export const JobCard: React.FC<JobCardProps> = ({ title, data, onChange }) => {
+export const JobCard: React.FC<JobCardProps> = ({ taskData, data, onChange }) => {
     const [localData, setLocalData] = useState<ITaskJob>(CloneObject(data));
+    const [countWinners, setCountWinners] = useState<number>();
+    const [countContributors, setCountContributors] = useState<number>();
     const [payoutIndex, setPayoutIndex] = useState(0);
+    const [isEdit, setIdEdit] = useState(true);
+
+    const { daoid, projectId } = useParams();
+    const [createOpportunity] = useCreateOpportunityMutation();
+    const [createBounty] = useCreateBountyMutation();
 
     const onChangeWinners = (ev: React.ChangeEvent<HTMLInputElement>) => {
         let value = +ev.target.value.replaceAll(/\D+/g, '');
         if (value > 10) {
-            setLocalData({ ...localData, count_winners: 10 });
+            setCountWinners(10);
         } else {
-            setLocalData({ ...localData, count_winners: value });
+            setCountWinners(value);
         }
     };
 
-    const correctPayoutLength = () => {
-        const payouts = localData.payouts.slice(0, localData.count_winners);
-        for (let i = payouts.length - 1; i < localData.count_winners - 1; i++) {
-            payouts.push(createPayout());
-        }
-        setLocalData({ ...localData, payouts });
+    const onChangeContributors = (ev: React.ChangeEvent<HTMLInputElement>) => {
+        let value = +ev.target.value.replaceAll(/\D+/g, '');
+        setCountContributors(value);
     };
 
     const onChangeType = (type: 'Task' | 'Bounties') => {
         setLocalData({
             ...data,
-            count_winners: data.payouts.length,
             type,
         });
         setPayoutIndex(0);
@@ -98,26 +86,95 @@ export const JobCard: React.FC<JobCardProps> = ({ title, data, onChange }) => {
         setPayoutIndex(Math.min(localData.payouts.length - 1, payoutIndex + 1));
     };
 
-    const onChangePayout = (payout: ITaskPayout) => {
+    const onChangePayout = (payout: ITaskPayout, key: number) => {
         setLocalData({
             ...localData,
-            payouts: localData.payouts.map((item) => (item.id === payout.id ? payout : item)),
+            payouts: localData.payouts.map((item, index) => (index === key ? payout : item)),
         });
     };
 
-    const addPayout = () => {
-        setLocalData({ ...localData, payouts: [...localData.payouts, createPayout()] });
-    };
-
-    const saveData = () => {
+    const onSave = () => {
         onChange(localData);
-    };
+        if (localData.type === 'Task') {
+            const payload: OpportunityRequest = {
+                dao_id: daoid!,
+                project_id: projectId!,
+                type: JobsEnums.JobType.TASK,
+                title: taskData.title,
+                description: '',
+                description_raw: '',
+                created_by: getMemberId(),
+                visibility: JobsEnums.Visibility.PUBLIC,
+                status: JobsEnums.JobStatus.OPEN,
+                req_people_count: countContributors || 0,
+                captain: false,
+                skills: localData.skills,
+                tags: taskData.tags!,
+                experience: 0,
+                open_to: Object.values(JobsEnums.OpportunityOpenTo),
+                job_format: JobsEnums.JobFormat.FREELANCE,
+                payout: localData.payouts.map(payout => {
+                    return {
+                        link_type: 'task',
+                        link_id: taskData.task_id!,
+                        provider_id: payout.provider.provider_id,
+                        payout_amount: +payout.amount,
+                        payout_currency: payout.currency,
+                        completed: false,
+                        status: JobsEnums.JobPayoutStatus.UNASSIGNED,
+                    }
+                }),
+            }
 
-    useEffect(() => {
-        if (localData.type === 'Bounties') {
-            correctPayoutLength();
+            try {
+                createOpportunity({ opportunity: payload })
+                    .unwrap()
+                    .then((res) => {
+                        setIdEdit(false);
+                        toast('Success', 3000, 'Job created successfully', '')();
+                    })
+            } catch (err: any) {
+                toast('Failure', 3000, 'Failed to create job', '')();
+            }
         }
-    }, [localData.count_winners]);
+
+        else if (localData.type === 'Bounties') {
+            const payload: BountyRequest = {
+                dao_id: daoid!,
+                project_id: projectId!,
+                task_id: taskData.task_id!,
+                title: taskData.title,
+                winner_count: countWinners || 0,
+                created_by: getMemberId(),
+                visibility: JobsEnums.Visibility.PUBLIC,
+                status: JobsEnums.JobStatus.OPEN,
+                tags: taskData.tags!,
+                skills: localData.skills,
+                payout: localData.payouts.map(payout => {
+                    return {
+                        link_type: 'task',
+                        link_id: taskData.task_id!,
+                        provider_id: payout.provider.provider_id,
+                        payout_amount: +payout.amount,
+                        payout_currency: payout.currency,
+                        completed: false,
+                        status: JobsEnums.JobPayoutStatus.UNASSIGNED,
+                    }
+                }),
+            }
+
+            try {
+                createBounty({ bounty: payload })
+                    .unwrap()
+                    .then((res) => {
+                        setIdEdit(false);
+                        toast('Success', 3000, 'Job created successfully', '')();
+                    })
+            } catch (err: any) {
+                toast('Failure', 3000, 'Failed to create job', '')();
+            }
+        }
+    }
 
     const payoutList = useMemo(() => {
         if (localData.type === 'Task') {
@@ -127,6 +184,38 @@ export const JobCard: React.FC<JobCardProps> = ({ title, data, onChange }) => {
         return payout ? [payout] : [];
     }, [payoutIndex, localData]);
 
+    useEffect(() => {
+        setLocalData(CloneObject(data));
+    }, [data])
+
+    useEffect(() => {
+        if (localData.type === 'Bounties' && countWinners) {
+            if (countWinners < localData.payouts.length) {
+                setLocalData({ ...localData, payouts: localData.payouts.slice(0, countWinners) });
+                return;
+            }
+            const payouts = localData.payouts.slice(0, countWinners);
+            for (let i = payouts.length - 1; i < countWinners - 1; i++) {
+                payouts.push(createPayout());
+            }
+            setLocalData({ ...localData, payouts });
+        }
+    }, [localData.type, countWinners]);
+
+    useEffect(() => {
+        if (localData.type === 'Task' && countContributors) {
+            if (countContributors < localData.payouts.length) {
+                setLocalData({ ...localData, payouts: localData.payouts.slice(0, countContributors) });
+                return;
+            }
+            const payouts = localData.payouts.slice(0, countContributors);
+            for (let i = payouts.length - 1; i < countContributors - 1; i++) {
+                payouts.push(createPayout());
+            }
+            setLocalData({ ...localData, payouts });
+        }
+    }, [localData.type, countContributors]);
+
     return (
         <ProjectsAccordeon
             className={css.item}
@@ -135,7 +224,7 @@ export const JobCard: React.FC<JobCardProps> = ({ title, data, onChange }) => {
             button={
                 <div className={css.item_button}>
                     <Checkbox className={css.item_checkbox} active={false} />
-                    <h4 className={css.item_title}>{title}</h4>
+                    <h4 className={css.item_title}>{taskData.title}</h4>
                     <p className={css.item_postJobTitle}>Post as Job</p>
                     <ArrowDownIcon className={css.item_downIcon} />
                 </div>
@@ -148,14 +237,14 @@ export const JobCard: React.FC<JobCardProps> = ({ title, data, onChange }) => {
                     )}
                 >
                     <div className={css.item_type}>
-                        <div className={css.item_type_btn} onClick={() => onChangeType('Task')}>
+                        <div className={css.item_type_btn} onClick={() => isEdit && onChangeType('Task')}>
                             <Radio
                                 className={css.item_type_radio}
                                 checked={localData.type === 'Task'}
                             />
                             <span>Task</span>
                         </div>
-                        <div className={css.item_type_btn} onClick={() => onChangeType('Bounties')}>
+                        <div className={css.item_type_btn} onClick={() => isEdit && onChangeType('Bounties')}>
                             <Radio
                                 className={css.item_type_radio}
                                 checked={localData.type === 'Bounties'}
@@ -173,14 +262,27 @@ export const JobCard: React.FC<JobCardProps> = ({ title, data, onChange }) => {
                         classNameAdd={css.item_skills_add}
                         title="Skills"
                         addLabel="Add Skill"
+                        disabled={!isEdit}
                     />
                     {localData.type === 'Bounties' && (
                         <div className={css.item_group}>
                             <h4 className={css.item_subtitle}>Number of Winners</h4>
                             <Input
                                 className={css.item_numberWinners}
-                                value={localData.count_winners}
+                                value={countWinners}
                                 onChange={onChangeWinners}
+                                disabled={!isEdit}
+                            />
+                        </div>
+                    )}
+                    {localData.type === 'Task' && (
+                        <div className={css.item_group}>
+                            <h4 className={css.item_subtitle}>Number of Contributors</h4>
+                            <Input
+                                className={css.item_numberWinners}
+                                value={countContributors}
+                                onChange={onChangeContributors}
+                                disabled={!isEdit}
                             />
                         </div>
                     )}
@@ -192,59 +294,12 @@ export const JobCard: React.FC<JobCardProps> = ({ title, data, onChange }) => {
                                 {localData.payouts.length}
                             </p>
                         )}
-                        {payoutList.map((payout) => (
-                            <div className={css.item_row}>
-                                <ReactSelect
-                                    className={css.item_provider}
-                                    options={[
-                                        { label: 'Gnosis Safe', value: 'gnosis-safe' },
-                                        { label: 'Blockdaemon', value: 'Blockdaemon' },
-                                        { label: 'Chainstack', value: 'Chainstack' },
-                                    ]}
-                                    value={{
-                                        value: payout.provider,
-                                        label: payout.provider,
-                                    }}
-                                    classNamePrefix="rs"
-                                    onChange={(data: any) => {
-                                        onChangePayout({ ...payout, provider: data.label });
-                                    }}
-                                    styles={styles}
-                                    formatOptionLabel={(data: { label: string; value: string }) => (
-                                        <p className={css.item_label}>{data.label}</p>
-                                    )}
-                                />
-
-                                <ReactSelect
-                                    className={css.item_currency}
-                                    options={[
-                                        { label: 'USDT', value: 'usdt' },
-                                        { label: 'CFX', value: 'cfx' },
-                                        { label: 'BUSD', value: 'busd' },
-                                    ]}
-                                    value={{
-                                        value: payout.currency,
-                                        label: payout.currency,
-                                    }}
-                                    classNamePrefix="rs"
-                                    onChange={(data: any) =>
-                                        onChangePayout({ ...payout, currency: data.label })
-                                    }
-                                    styles={styles}
-                                    formatOptionLabel={(data: { label: string; value: string }) => (
-                                        <p className={css.item_label}>{data.label}</p>
-                                    )}
-                                />
-
-                                <Input
-                                    className={css.item_input}
-                                    value={payout.ammount}
-                                    onChange={(ev) =>
-                                        onChangePayout({
-                                            ...payout,
-                                            ammount: ev.target.value,
-                                        })
-                                    }
+                        {payoutList.map((payout, key) => (
+                            <div className={css.item_row} key={key}>
+                                <Payout
+                                    data={payout}
+                                    onChange={(payout) => onChangePayout(payout, key)}
+                                    disabled={!isEdit}
                                 />
 
                                 {localData.type === 'Bounties' && (
@@ -267,22 +322,20 @@ export const JobCard: React.FC<JobCardProps> = ({ title, data, onChange }) => {
                                 )}
                             </div>
                         ))}
-                        {localData.type === 'Task' && (
+                        {/* {localData.type === 'Task' && isEdit && (
                             <button className={css.item_addPayout} onClick={addPayout}>
                                 <PlusIcon />
                                 <span>Add a New Transaction</span>
                             </button>
-                        )}
-                        {localData.payouts.length > 0 && (
+                        )} */}
+                        {localData.payouts.length > 0 && isEdit && (
                             <div className={css.item_footer}>
                                 <Button 
                                     className={css.item_submitBtn} 
-                                    onClick={saveData}
+                                    onClick={onSave}
                                     color="green" 
                                 >
-                                    <span>
-                                        {localData.type === 'Task' ? 'Save Task' : 'Save Bounty'}
-                                    </span>
+                                    <span>Save Job</span>
                                 </Button>
                             </div>
                         )}

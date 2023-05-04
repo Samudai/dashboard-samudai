@@ -9,7 +9,7 @@ import CalendarIcon from 'ui/SVG/CalendarIcon';
 import PenIcon from 'ui/SVG/PenIcon';
 import css from './projects-subtasks-details.module.scss';
 import Button from 'ui/@buttons/Button/Button';
-import { SubTask } from '@samudai_xyz/gateway-consumer-types';
+import { ActivityEnums, SubTask } from '@samudai_xyz/gateway-consumer-types';
 import { useLazyGetSubTaskDetailsQuery } from 'store/services/projects/tasks';
 import Input from 'ui/@form/Input/Input';
 import { useObjectState } from 'hooks/use-object-state';
@@ -22,23 +22,33 @@ import { getMemberId } from 'utils/utils';
 import clsx from 'clsx';
 import { PayoutItem } from '../projects-payout/components';
 import createrCss from '../projects-task-cr/projects-task-details.module.scss';
+import { updateActivity } from 'utils/activity/updateActivity';
+import store from "store/store";
+import { useParams } from 'react-router-dom';
+import { useFetchProject } from '../../lib/hooks/use-fetch-project';
 
 interface ProjectsSubtasksDetailsProps {
     data: SubTask;
+    access?: boolean;
 }
 
 type TaskTabs = 'payouts';
 
-export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = ({ data }) => {
+export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = ({ data, access }) => {
     const [editMode, setEditMode] = useState(false);
-    const { subtaskDetailState } = useSubtaskState();
     const [subTaskData, setSubTaskData] = useObjectState<SubTask>(data);
     const [reviewer, setReviewer] = useState<IMember | null>();
     const [contributors, setContributors] = useState<IMember[]>();
     const [activeTab, setActiveTab] = useState<TaskTabs>('payouts');
+    const { projectData } = useFetchProject();
 
+    const { subtaskDetailState } = useSubtaskState();
+    const { daoid } = useParams();
     const [getDetails] = useLazyGetSubTaskDetailsQuery();
     const [updateSubTask] = useUpdateSubTaskMutation();
+    const memberId = getMemberId();
+
+    const adminAccess = access || data.poc_member_id === memberId;
 
     const tabs: TaskTabs[] = ['payouts'];
 
@@ -70,6 +80,37 @@ export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = (
 
         updateSubTask(payload).unwrap()
             .then((res) => {
+                updateActivity({
+                    dao_id: daoid!,
+                    member_id: getMemberId(),
+                    project_id: subTaskData.project_id,
+                    task_id: subTaskData.task_id,
+                    subtask_id: subTaskData.subtask_id!,
+                    action_type: ActivityEnums.ActionType.SUBTASK_UPDATED,
+                    visibility: projectData?.project.visibility!,
+                    member: {
+                            username: store.getState().commonReducer?.member?.data.username || '',
+                            profile_picture:
+                                    store.getState().commonReducer?.member?.data.profile_picture || '',
+                    },
+                    dao: {
+                            dao_name: store.getState().commonReducer?.activeDaoName || '',
+                            profile_picture: store.getState().commonReducer?.profilePicture || '',
+                    },
+                    project: {
+                            project_name: projectData?.project.title!,
+                    },
+                    subtask: {
+                            subtask_name: subTaskData.title,
+                    },
+                    action: {
+                            message: '',
+                    },
+                    metadata: {
+                            id: subTaskData.subtask_id!,
+                            title: subTaskData.title,
+                    },
+                });
                 setEditMode(false);
                 toast('Success', 5000, 'Subtask updated successfully', res?.data?.message)();
             })
@@ -93,7 +134,7 @@ export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = (
                 <h4 className={css.subtask_header_title}>Subtask</h4>
 
                 <div className={css.subtask_header_controls}>
-                    {!editMode && (<button
+                    {!editMode && adminAccess && (<button
                         className={css.subtask_header_editBtn}
                         onClick={setEditMode.bind(null, true)}
                     >
@@ -199,6 +240,7 @@ export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = (
                                 id: subTaskData?.subtask_id!,
                             }}
                             title={subTaskData.title}
+                            access={adminAccess}
                         />
                     )}
                 </div>

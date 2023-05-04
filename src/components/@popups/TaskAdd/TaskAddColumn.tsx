@@ -6,7 +6,7 @@ import {
 } from '../../../store/services/projects/model';
 import Popup from '../components/Popup/Popup';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
-import { ProjectColumn, Task } from '@samudai_xyz/gateway-consumer-types';
+import { ActivityEnums, ProjectColumn, ProjectResponse, Task } from '@samudai_xyz/gateway-consumer-types';
 import {
   useAddColumnMutation,
   useBulkTaskPositionUpdateMutation,
@@ -21,12 +21,16 @@ import { toast } from 'utils/toast';
 import styles from './TaskAdd.module.scss';
 import { ProjectTasksWithColumn } from 'components/@pages/projects/lib';
 import { getMemberId } from 'utils/utils';
+import { updateActivity } from 'utils/activity/updateActivity';
+import { useTypedSelector } from 'hooks/useStore';
+import { selectActiveDao } from 'store/features/common/slice';
+import store from 'store/store';
 
 interface ColumnAddProps {
   close?: () => void;
   status: ProjectTasksWithColumn<Task>[];
   columns: ProjectColumn[];
-  id: string;
+  projectData: ProjectResponse;
   setNewColumn?: any;
 }
 
@@ -38,19 +42,21 @@ interface SelectOption {
 const TaskAddColumn: React.FC<ColumnAddProps> = ({
   close: onClose,
   status,
-  id,
+  projectData,
   columns,
   setNewColumn,
 }) => {
-  const [addColumn] = useAddColumnMutation();
-  const [bulkTaskPositionUpdate] = useBulkTaskPositionUpdateMutation();
   const [dropDown, setDropDown] = useState<SelectOption>({
     value: 0,
     label: 'Please Select',
   });
   const [name, setName] = useInput('');
   const [type, setType] = useState<string>('before');
+
   const member_id = getMemberId();
+  const [addColumn] = useAddColumnMutation();
+  const [bulkTaskPositionUpdate] = useBulkTaskPositionUpdateMutation();
+  const activeDAO = useTypedSelector(selectActiveDao);
 
   const dropdownOptions = useMemo(() => {
     return columns.map(item => ({
@@ -129,7 +135,7 @@ const TaskAddColumn: React.FC<ColumnAddProps> = ({
     }
 
     const payloadColumns: addColumnRequest = {
-      projectId: id,
+      projectId: projectData.project_id!,
       columns: output,
       updatedBy: member_id,
       totalCol: output.length,
@@ -143,6 +149,32 @@ const TaskAddColumn: React.FC<ColumnAddProps> = ({
       .unwrap()
       .then((res: any) => {
         toast('Success', 5000, 'New column added successfully', '')();
+        updateActivity({
+          dao_id: activeDAO,
+          member_id: getMemberId(),
+          project_id: projectData.project_id!,
+          action_type: ActivityEnums.ActionType.PROJECT_UPDATED,
+          visibility: projectData.visibility!,
+          member: {
+            username: store.getState().commonReducer?.member?.data.username || '',
+            profile_picture:
+              store.getState().commonReducer?.member?.data.profile_picture || '',
+          },
+          dao: {
+            dao_name: store.getState().commonReducer?.activeDaoName || '',
+            profile_picture: store.getState().commonReducer?.profilePicture || '',
+          },
+          project: {
+            project_name: projectData.title,
+          },
+          action: {
+            message: '',
+          },
+          metadata: {
+            title: projectData.title,
+            id: projectData.project_id!,
+          },
+        });
         onClose?.();
       })
       .catch((err: any) => {

@@ -18,9 +18,10 @@ interface PayoutMemberProps {
         type: 'task' | 'subtask',
         id: string
     }
+    access?: boolean,
 }
 
-export const PayoutMember: React.FC<PayoutMemberProps> = ({ memberData, link }) => {
+export const PayoutMember: React.FC<PayoutMemberProps> = ({ memberData, link, access }) => {
     const [payout, setPayout] = useState<IPayoutRequest[]>([]);
     const [address, setAddress] = useState('');
     
@@ -113,10 +114,12 @@ export const PayoutMember: React.FC<PayoutMemberProps> = ({ memberData, link }) 
                             />
                         ))}
                     </div>
-                    <button className={css.item_addTransaction} onClick={addTransaction}>
-                        <PlusIcon />
-                        <span>Add a New Transaction</span>
-                    </button>
+                    {access && (
+                        <button className={css.item_addTransaction} onClick={addTransaction}>
+                            <PlusIcon />
+                            <span>Add a New Transaction</span>
+                        </button>
+                    )}
                 </div>
             }
         />

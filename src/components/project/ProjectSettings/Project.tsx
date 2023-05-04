@@ -1,13 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import Select from 'react-select';
-import { ProjectEnums, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
+import { ActivityEnums, Project, ProjectEnums, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import dayjs, { Dayjs } from 'dayjs';
-import { entropyToMnemonic } from 'ethers/lib/utils';
 import colors from 'root/constants/colors';
 import { selectStyles } from 'root/constants/selectStyles1';
-import { mockup_users } from 'root/mockup/users';
 import { selectActiveDao } from 'store/features/common/slice';
 // import { IMember } from 'store/services/projects/model';
 import {
@@ -22,12 +20,10 @@ import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import AccessManagmentItem from 'components/@pages/settings/AccessManagmentItem';
 import styles1 from 'components/@pages/settings/styles/SelectRole.module.scss';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
 import DeletePopUp from 'components/UserProfile/DeleteTaskPopUp';
 import ShareProject from 'components/UserProfile/ShareProjectPopUp';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
-import TextArea from 'ui/@form/TextArea/TextArea';
 import DatePicker from 'ui/@form/date-picker/date-picker';
 import Highlighter from 'ui/Highlighter/Highlighter';
 import UserInfo from 'ui/UserInfo/UserInfo';
@@ -35,6 +31,9 @@ import { toast } from 'utils/toast';
 import { gitHubAdmin } from 'utils/urls';
 import styles from '../styles/Project.module.scss';
 import { IMember } from 'utils/types/User';
+import { getMemberId } from 'utils/utils';
+import store from 'store/store';
+import { updateActivity } from 'utils/activity/updateActivity';
 
 interface ProjectProps {
   project: ProjectResponse;
@@ -99,30 +98,55 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
     //     'End date must be after start date'
     //   )();
 
-    const localData = localStorage.getItem('signUp');
-    let storedData = JSON.parse(localData!);
-    const member_id = storedData.member_id;
-    const payload = {
-      project_id: project.project_id!,
+    const payload: Project = {
+      ...project,
       link_id: daoid!,
       type: ProjectEnums.LinkType.DAO,
       title,
       description: text,
-      visibility: project.visibility,
       start_date: startDate?.toISOString(),
       end_date: deadline?.toISOString(),
-      created_by: project.created_by,
-      updated_by: member_id,
+      updated_by: getMemberId(),
       github_repos: searchedRepos,
-      department: project.department!,
-      poc_member_id: project.poc_member_id!,
-      discord_channel: project.discord_channel!,
-      captain: project.captain!,
-      project_type: project.project_type,
     };
+
     try {
-      const res = await updateProject({ project: payload }).unwrap();
-      if (res.data) onClose && onClose();
+      await updateProject({ project: payload })
+        .unwrap()
+        .then((res => {
+          if (res.data) onClose && onClose();
+          updateActivity({
+            dao_id: daoid!,
+            member_id: getMemberId(),
+            project_id: res.data.project_id!,
+            task_id: '',
+            discussion_id: '',
+            job_id: '',
+            payment_id: '',
+            bounty_id: '',
+            action_type: ActivityEnums.ActionType.PROJECT_UPDATED,
+            visibility: payload.visibility!,
+            member: {
+              username: store.getState().commonReducer?.member?.data.username || '',
+              profile_picture:
+                store.getState().commonReducer?.member?.data.profile_picture || '',
+            },
+            dao: {
+              dao_name: store.getState().commonReducer?.activeDaoName || '',
+              profile_picture: store.getState().commonReducer?.profilePicture || '',
+            },
+            project: {
+              project_name: title,
+            },
+            action: {
+              message: '',
+            },
+            metadata: {
+              title: title,
+              id: res.data.project_id,
+            },
+          });
+        }));
     } catch (err: any) {
       console.error(err);
       toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
@@ -134,11 +158,8 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
     searchDelay(value);
   };
   const handleChange = (e: any) => {
-    console.log(e.map((x: { label: any }) => x.label));
-    //setvales multiselect react-select
     setSearchedRepos(e.map((x: { label: any }) => x.label));
   };
-  console.log(searchedRepos);
   const fun = async () => {
     try {
       const res = await checkGithubRepos(daoid!);

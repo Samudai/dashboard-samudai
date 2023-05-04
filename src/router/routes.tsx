@@ -81,12 +81,12 @@ const router: IRoute[] = [
     //     sidebar: true,
     //     access: [],
     // },
-    // {
-    //     path: '/:daoid/projects/:iid/investmentboard',
-    //     component: React.lazy(() => import('pages/projects/[iid]/investmentBoard')),
-    //     sidebar: true,
-    //     access: [],
-    // },
+    {
+        path: '/:daoid/projects/:projectId/investmentboard',
+        component: React.lazy(() => import('pages/new-projects/[id]/investmentBoard')),
+        sidebar: true,
+        access: [],
+    },
     {
         path: '/signup',
         component: React.lazy(() => import('pages/sign-up/SignUp')),

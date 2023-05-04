@@ -19,13 +19,16 @@ interface ProjectsSubtasksProps {
     values: SubTask[];
     taskId: string;
     onChange: (subtasks: SubTask[]) => void;
+    access?: boolean;
 }
 
 interface ISubtaskCreation {
     title: string;
 }
 
-export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({ values, onChange, columns, taskId }) => {
+export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({
+    values, onChange, columns, taskId, access
+}) => {
     const [state, setState] = useObjectState<ISubtaskCreation>({
         title: '',
     });
@@ -101,40 +104,42 @@ export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({ values, onCh
                         </div>
                     </li>
                 ))}
-                <li className={css.subtasks_item}>
-                    {!isCreation && (
-                        <button
-                            className={css.subtasks_addBtn}
-                            onClick={setIsCreation.bind(null, true)}
-                        >
-                            <PlusIcon />
-                            <span>Add a Subtask</span>
-                        </button>
-                    )}
-                    {isCreation && (
-                        <div className={css.subtasks_creation}>
-                            <Input 
-                                value={state.title}
-                                onChange={ev => setState({ title: ev.target.value })}
-                                className={css.subtasks_titleinput}
-                                placeholder='Enter a title for this card...'
-                            />
-
-                            <Button 
-                                className={css.subtasks_submitBtn} 
-                                onClick={onSubmit}
-                                color="orange" 
+                {access && (
+                    <li className={css.subtasks_item}>
+                        {!isCreation && (
+                            <button
+                                className={css.subtasks_addBtn}
+                                onClick={setIsCreation.bind(null, true)}
                             >
-                                <span>Add card</span>
-                            </Button>
+                                <PlusIcon />
+                                <span>Add a Subtask</span>
+                            </button>
+                        )}
+                        {isCreation && (
+                            <div className={css.subtasks_creation}>
+                                <Input 
+                                    value={state.title}
+                                    onChange={ev => setState({ title: ev.target.value })}
+                                    className={css.subtasks_titleinput}
+                                    placeholder='Enter a title for this card...'
+                                />
 
-                            <CloseButton 
-                                className={css.subtasks_cancelBtn}
-                                onClick={onClear}
-                            />
-                        </div>
-                    )}
-                </li>
+                                <Button 
+                                    className={css.subtasks_submitBtn} 
+                                    onClick={onSubmit}
+                                    color="orange" 
+                                >
+                                    <span>Add card</span>
+                                </Button>
+
+                                <CloseButton 
+                                    className={css.subtasks_cancelBtn}
+                                    onClick={onClear}
+                                />
+                            </div>
+                        )}
+                    </li>
+                )}
             </ul>
         </div>
     );

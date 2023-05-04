@@ -137,6 +137,7 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
               : JobsEnums.JobType.TASK,
           title: data.title,
           description: data.description,
+          description_raw: '',
           created_by: getMemberId(),
           visibility: JobsEnums.Visibility.PUBLIC,
           status: JobStatus.OPEN,
@@ -153,8 +154,7 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
           experience: 0,
           open_to: data.openTo,
           job_format: JobsEnums.JobFormat.FREELANCE,
-          payout_amount: data.payoutAmount,
-          payout_currency: data.payoutCurrency,
+          payout: [],
         },
       };
       console.log(payload, attachments);
@@ -190,6 +190,7 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
         bounty: {
           bounty_id: '',
           dao_id: daoid,
+          task_id: '',
           title: data.title,
           description: data.description,
           created_by: getMemberId(),
@@ -202,8 +203,7 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
           department: data.department ? data.department.id : undefined,
           skills: skills.map((s) => s.name),
           tags: tags.map((t) => t.name),
-          payout_amount: data.payoutAmount,
-          payout_currency: data.payoutCurrency,
+          payout: [],
         },
       };
       await createBounty(payload)

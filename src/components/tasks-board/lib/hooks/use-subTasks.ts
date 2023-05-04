@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { SubTask } from "@samudai_xyz/gateway-consumer-types";
+import { ActivityEnums, SubTask } from "@samudai_xyz/gateway-consumer-types";
 import { 
 	useCreateSubTaskMutation,
 	useGetSubTasksByProjectIdQuery,
@@ -11,6 +11,8 @@ import { useParams } from "react-router-dom";
 import { getMemberId } from 'utils/utils';
 import { DropResult } from "react-beautiful-dnd";
 import { useFetchProject } from "components/@pages/projects/lib/hooks/use-fetch-project";
+import { updateActivity } from 'utils/activity/updateActivity';
+import store from "store/store";
 
 interface Inputs {
 	title: string;
@@ -22,7 +24,7 @@ interface Inputs {
 export const useSubTasks = (taskId: string) => {
 	const [subTasks, setSubTasks] = useState<SubTask[]>([]);
 
-	const { projectId } = useParams();
+	const { daoid, projectId } = useParams();
 	const member_id = getMemberId();
 	const { projectData } = useFetchProject();
 	const { data: subTasksData, isLoading: firstLoading} = useGetSubTasksByProjectIdQuery(projectId!);
@@ -56,7 +58,41 @@ export const useSubTasks = (taskId: string) => {
 		};
 
 		try {
-				return createSubtask(payload).unwrap();
+				return createSubtask(payload)
+					.unwrap()
+					.then((res) => {
+						updateActivity({
+							dao_id: daoid!,
+							member_id: getMemberId(),
+							project_id: projectId!,
+							task_id: taskId,
+							subtask_id: res.data?.subtask_id!,
+							action_type: ActivityEnums.ActionType.SUBTASK_CREATED,
+							visibility: projectData?.project.visibility!,
+							member: {
+									username: store.getState().commonReducer?.member?.data.username || '',
+									profile_picture:
+											store.getState().commonReducer?.member?.data.profile_picture || '',
+							},
+							dao: {
+									dao_name: store.getState().commonReducer?.activeDaoName || '',
+									profile_picture: store.getState().commonReducer?.profilePicture || '',
+							},
+							project: {
+									project_name: projectData?.project.title!,
+							},
+							subtask: {
+									subtask_name: inputs.title,
+							},
+							action: {
+									message: '',
+							},
+							metadata: {
+									id: res.data?.subtask_id!,
+									title: inputs.title,
+							},
+						});
+					});
 		} catch (error) {
 				toast('Failure', 5000, 'Sub-Task Creation Failed', '')();
 		}
@@ -109,6 +145,7 @@ export const useSubTasks = (taskId: string) => {
 	return {
 		isLoading: firstLoading,
 		subTasks,
+		projectData,
 		createSubTask,
 		updateSubTask
 	};

@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { DropResult } from 'react-beautiful-dnd';
-import { ProjectColumn, SubTask } from '@samudai_xyz/gateway-consumer-types';
+import { AccessEnums, ProjectColumn, SubTask, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { useHorizontalScroll } from 'hooks/useHorizontalScroll';
 import { useScrollbar } from 'hooks/useScrollbar';
@@ -15,19 +15,34 @@ import { Head } from '../head';
 import { Subtask } from '../subtask';
 import css from './subtasks-board.module.scss';
 import { useSubTasks } from 'components/tasks-board/lib/hooks/use-subTasks';
+import { useTypedSelector } from 'hooks/useStore';
+import { useParams } from 'react-router-dom';
+import { selectAccessList } from 'store/features/common/slice';
+import { getMemberId } from 'utils/utils';
+import { toast } from 'utils/toast';
 
 interface SubtasksBoardProps {
     columns: ProjectColumn[];
-    taskId: string;
+    taskData: TaskResponse;
 }
 
-export const SubtasksBoard: React.FC<SubtasksBoardProps> = ({ columns, taskId }) => {
-    const { subTasks, createSubTask, updateSubTask } = useSubTasks(taskId);
+export const SubtasksBoard: React.FC<SubtasksBoardProps> = ({ columns, taskData }) => {
+    const { subTasks, projectData, createSubTask, updateSubTask } = useSubTasks(taskData.task_id!);
     const { ref, isScrollbar } = useScrollbar<HTMLDivElement>();
     const { subtaskDetailState } = useSubtaskState();
     const { targetRef } = useHorizontalScroll<HTMLDivElement>({
         ignoreElements: '[data-card]'
     });
+    const { daoid } = useParams();
+    const memberId = getMemberId();
+    const daoAccess = useTypedSelector(selectAccessList)?.[daoid!];
+    
+    const adminAccess =
+        daoAccess === AccessEnums.AccessType.MANAGE_PROJECT ||
+        daoAccess === AccessEnums.AccessType.CREATE_TASK ||
+        projectData?.project.poc_member_id === memberId || 
+        taskData.poc_member_id === memberId;
+    const contributorAccess = taskData.assignee_member?.includes(memberId);
 
     const getRequiredFields = (subTasks: SubTask[]) => {
         return subTasks.map(subtask => {
@@ -48,6 +63,11 @@ export const SubtasksBoard: React.FC<SubtasksBoardProps> = ({ columns, taskId })
         if (!destination) return null;
         if (source.droppableId === destination.droppableId && source.index === destination.index) {
             return null;
+        }
+
+        if (!(adminAccess || contributorAccess)) return null;
+        if (+destination.droppableId === columns[columns.length - 1].column_id && !adminAccess) {
+            return toast('Failure', 3000, `You don't have access for this action`, '')();;
         }
 
         let sourceItem: SubTask | undefined;
@@ -101,7 +121,7 @@ export const SubtasksBoard: React.FC<SubtasksBoardProps> = ({ columns, taskId })
             {
                 columnId,
                 title,
-                taskId,
+                taskId: taskData.task_id!,
                 position: currSubTasks.length ? currSubTasks[-1].position + 65536 : 65536,
             }
         );
@@ -128,12 +148,12 @@ export const SubtasksBoard: React.FC<SubtasksBoardProps> = ({ columns, taskId })
                                             data={item.data}
                                             onChange={handleChange.bind(null, index)}
                                             renderElement={(item) => <Subtask data={item} />}
-                                            renderCreator={(columnId) => (
+                                            renderCreator={adminAccess ? (columnId) => (
                                                 <Creator
                                                     columnId={columnId}
                                                     onSubmit={handleCreateSubTask}
                                                 />
-                                            )}
+                                            ) : undefined}
                                         />
                                     </div>
                                 ) : null
@@ -147,7 +167,7 @@ export const SubtasksBoard: React.FC<SubtasksBoardProps> = ({ columns, taskId })
                 onClose={subtaskDetailState.close}
                 effect="side"
                 enableScrollOnActive
-                children={<ProjectsSubtasksDetails data={subtaskDetailState.payload!} />}
+                children={<ProjectsSubtasksDetails data={subtaskDetailState.payload!} access={adminAccess} />}
             />
         </>
     );

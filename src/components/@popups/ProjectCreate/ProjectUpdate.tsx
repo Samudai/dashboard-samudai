@@ -39,7 +39,6 @@ import { IMember as ProjectMember } from '@samudai_xyz/gateway-consumer-types/di
 
 interface ProjectUpdateProps {
   values: ProjectResponse;
-  fetch1?: (arg0: getProjectByMemberIdQRequest) => void;
   onClose?: () => void;
 }
 
@@ -55,13 +54,12 @@ interface IMember {
   name: string;
 }
 
-const ProjectUpdate: React.FC<ProjectUpdateProps> = ({ values, fetch1, onClose }) => {
+const ProjectUpdate: React.FC<ProjectUpdateProps> = ({ values, onClose }) => {
   const [state, setState] = useObjectState<ProjectResponse>(values);
   const [startDate, setStartDate] = useState<Dayjs | null>(null);
   const [endDate, setEndDate] = useState<Dayjs | null>(null);
   const [department, setDepartment] = useState<dep | null>(null);
   const [reviewer, setReviewer] = useState<IMember[]>([]);
-  const [contributors, setContributors] = useState<IMember[]>([]);
   const [selected, setSelected] = useState<string[]>([] as string[]);
   const [isOpen, setOpen] = useState(false);
   const dispatch = useTypedDispatch();
@@ -73,9 +71,7 @@ const ProjectUpdate: React.FC<ProjectUpdateProps> = ({ values, fetch1, onClose }
   const [updateProject] = useUpdateProjectMutation();
   const [getRepos] = useLazyGetReposQuery();
   const [checkGithubRepos] = useLazyCheckGithubReposQuery();
-  const [ fetchProjects ] = useLazyGetProjectByIdQuery();
-
-  console.log(values);
+  const [ fetchProject ] = useLazyGetProjectByIdQuery();
 
   const getMembers = (data: ProjectMember[]): IMember[] => {
     return data.map(member => {
@@ -91,18 +87,17 @@ const ProjectUpdate: React.FC<ProjectUpdateProps> = ({ values, fetch1, onClose }
   useEffect(() => {
     if (values.project_id) {
       localStorage.setItem('_projectid', values.project_id);
-      fetchProjects(values.project_id).unwrap()
+      fetchProject(values.project_id).unwrap()
         .then((res) => setState(res.data.project))
         .finally(() => localStorage.removeItem('_projectid'))
     }
   }, [values])
 
   useEffect(() => {
-    if (values.contributor_list) setContributors(getMembers(values.contributor_list));
-    if (values.poc_member) setReviewer(getMembers([values.poc_member]));
-    if (values.start_date) setStartDate(dayjs(values.start_date));
-    if (values.end_date) setEndDate(dayjs(values.end_date));
-  }, [values])
+    if (state.poc_member) setReviewer(getMembers([state.poc_member]));
+    if (state.start_date) setStartDate(dayjs(state.start_date));
+    if (state.end_date) setEndDate(dayjs(state.end_date));
+  }, [state])
 
   useEffect(() => {
     const fun = async () => {
@@ -122,7 +117,6 @@ const ProjectUpdate: React.FC<ProjectUpdateProps> = ({ values, fetch1, onClose }
 
   useEffect(() => {
     const fun = async () => {
-      console.log('check');
       try {
         const res = await checkGithubRepos(activeDAO);
         const val = res?.data?.data?.exists;
@@ -158,7 +152,6 @@ const ProjectUpdate: React.FC<ProjectUpdateProps> = ({ values, fetch1, onClose }
         end_date: endDate ? endDate.toISOString() : undefined,
         department: department?.id,
         poc_member_id: reviewer[0]?.member_id,
-        contributors: contributors?.map(i => i.member_id),
         github_repos: selected.length ? selected : undefined,
         visibility: isOpen
           ? ProjectEnums.Visibility.PUBLIC
@@ -167,7 +160,6 @@ const ProjectUpdate: React.FC<ProjectUpdateProps> = ({ values, fetch1, onClose }
     })
       .unwrap() //TODO: add back to reducer
       .then((res) => {
-        console.log(res.data);
         dispatch(updateExistingProject(state));
         toast('Success', 5000, 'Project updated successfully', '')();
         if (state.poc_member_id) {
@@ -183,7 +175,7 @@ const ProjectUpdate: React.FC<ProjectUpdateProps> = ({ values, fetch1, onClose }
             type: NotificationsEnums.SocketEventsToService.ADDED_TO_PROJECT,
           });
         }
-        updateActivity({
+      updateActivity({
           dao_id: activeDAO,
           member_id: getMemberId(),
           project_id: res.data.project_id!,
@@ -192,7 +184,7 @@ const ProjectUpdate: React.FC<ProjectUpdateProps> = ({ values, fetch1, onClose }
           job_id: '',
           payment_id: '',
           bounty_id: '',
-          action_type: ActivityEnums.ActionType.PROJECT_CREATED,
+          action_type: ActivityEnums.ActionType.PROJECT_UPDATED,
           visibility: isOpen
             ? ActivityEnums.Visibility.PUBLIC
             : ActivityEnums.Visibility.PRIVATE,
@@ -230,10 +222,6 @@ const ProjectUpdate: React.FC<ProjectUpdateProps> = ({ values, fetch1, onClose }
     setReviewer([user]);
   };
 
-  const handleAddContributor = (user: IMember) => {
-    setContributors([...contributors, user]);
-  };
-
   return (
     <Popup className={styles.root}>
       <PopupTitle
@@ -264,27 +252,22 @@ const ProjectUpdate: React.FC<ProjectUpdateProps> = ({ values, fetch1, onClose }
         </li>
       </ul>
 
-      <PopupSubtitle className={styles.subtitle} text="Department" />
-      <ProjectSelect
-        value={department}
-        options={departmentList}
-        onChange={(item) => setDepartment(item)}
-        isClearable
-      />
-
       <ul className={`${styles.row} ${styles.rowDates}`}>
         <li className={styles.colLeft}>
-          <AddPeople
-            title="Reviewer/Project Lead"
-            users={reviewer}
-            onAddUser={handleAddReviewer}
+          <PopupSubtitle className={styles.subtitleCol} text="Department" />
+          <ProjectSelect
+            value={department}
+            options={departmentList}
+            onChange={(item) => setDepartment(item)}
+            isClearable
           />
         </li>
         <li className={styles.colRight}>
+          <PopupSubtitle className={styles.subtitleCol} text="Reviewer/Project Lead" />
           <AddPeople
-            title="Contributors"
-            users={contributors}
-            onAddUser={handleAddContributor}
+            title=""
+            users={reviewer}
+            onAddUser={handleAddReviewer}
           />
         </li>
       </ul>

@@ -17,11 +17,13 @@ interface PayoutItemProps {
         id: string
     },
     title?: string,
+    access?: boolean,
 }
 
 export const PayoutItem: React.FC<PayoutItemProps> = ({
     link,
-    title
+    title,
+    access
 }) => {
     const [selectedContributors, setSelectedContributors] = useState<IMember[]>([]);
     const payoutList = useTypedSelector(payoutsList);
@@ -79,7 +81,7 @@ export const PayoutItem: React.FC<PayoutItemProps> = ({
                         active={(stats && stats.count === stats.done) || false}
                     />
                     <h4 className={css.item_title}>{title || data.title}</h4>
-                    {stats === null && (
+                    {stats === null && access && (
                         <button className={css.item_addPayoutBtn}>
                             <PlusIcon />
                             <span>Add Payout</span>
@@ -100,6 +102,7 @@ export const PayoutItem: React.FC<PayoutItemProps> = ({
                     <PayoutAddContributor
                         contributors={restContributors}
                         onChange={handleAddContributor}
+                        access={access}
                     />
                     <div className={css.item_payouts}>
                         {selectedContributors.map((contributor, id) => (
@@ -107,6 +110,7 @@ export const PayoutItem: React.FC<PayoutItemProps> = ({
                                 memberData={contributor}
                                 key={id}
                                 link={link}
+                                access={access}
                             />
                         ))}
                     </div>

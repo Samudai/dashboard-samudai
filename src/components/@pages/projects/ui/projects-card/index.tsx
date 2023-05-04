@@ -1,5 +1,5 @@
 import React from 'react';
-import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
+import { AccessEnums, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import ArchiveIcon from 'ui/SVG/ArchiveIcon';
 import BookIcon from 'ui/SVG/BookIcon';
@@ -11,6 +11,10 @@ import { useProject } from '../../lib';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import usePopup from 'hooks/usePopup';
 import ProjectUpdate from 'components/@popups/ProjectCreate/ProjectUpdate';
+import { useTypedSelector } from 'hooks/useStore';
+import { selectAccessList } from 'store/features/common/slice';
+import { useParams } from 'react-router-dom';
+import { getMemberId } from 'utils/utils';
 
 interface ProjectsCardProps {
     className?: string;
@@ -27,6 +31,10 @@ export const ProjectsCard: React.FC<ProjectsCardProps> = ({
 }) => {
     const { bookmark, onNavigate, onPinned } = useProject(data, isBoard);
     const updateModal = usePopup();
+    const { daoid } = useParams();
+    const access =
+        useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_PROJECT ||
+        data.poc_member_id === getMemberId();
     
     return (
         <>
@@ -43,21 +51,23 @@ export const ProjectsCard: React.FC<ProjectsCardProps> = ({
                         <header className={css.card_header}>
                             <BookIcon className={css.card_header_bookIcon} />
                             <h3 className={css.card_header_title}>{data.title || 'Unknown'}</h3>
-                            <div className={css.card_header_controls}>
-                                <button className={css.card_header_controls_btn} onClick={updateModal.open}>
-                                    <PenIcon />
-                                </button>
-                                <button 
-                                    className={clsx(
-                                        css.card_header_controls_btn,
-                                        bookmark && css.card_header_controls_btnActive
-                                    )} 
-                                    data-button="archive"
-                                    onClick={onPinned}
-                                >
-                                    <ArchiveIcon />
-                                </button>
-                            </div>
+                            {access && (
+                                <div className={css.card_header_controls}>
+                                    <button className={css.card_header_controls_btn} onClick={updateModal.open}>
+                                        <PenIcon />
+                                    </button>
+                                    <button 
+                                        className={clsx(
+                                            css.card_header_controls_btn,
+                                            bookmark && css.card_header_controls_btnActive
+                                        )} 
+                                        data-button="archive"
+                                        onClick={onPinned}
+                                    >
+                                        <ArchiveIcon />
+                                    </button>
+                                </div>
+                            )}
                         </header>
                         <ul className={css.card_info}>
                             <li className={css.card_info_item}>
@@ -120,21 +130,23 @@ export const ProjectsCard: React.FC<ProjectsCardProps> = ({
                                 </p>
                             </li>
                         </ul>
-                        <div className={css.card_header_controls}>
-                            <button className={css.card_header_controls_btn} onClick={updateModal.open}>
-                                <PenIcon />
-                            </button>
-                            <button 
-                                className={clsx(
-                                    css.card_header_controls_btn,
-                                    bookmark && css.card_header_controls_btnActive
-                                )} 
-                                data-button="archive"
-                                onClick={onPinned}
-                            >
-                                <ArchiveIcon />
-                            </button>
-                        </div>
+                        {access && (
+                            <div className={css.card_header_controls}>
+                                <button className={css.card_header_controls_btn} onClick={updateModal.open}>
+                                    <PenIcon />
+                                </button>
+                                <button 
+                                    className={clsx(
+                                        css.card_header_controls_btn,
+                                        bookmark && css.card_header_controls_btnActive
+                                    )} 
+                                    data-button="archive"
+                                    onClick={onPinned}
+                                >
+                                    <ArchiveIcon />
+                                </button>
+                            </div>
+                        )}
                     </>
                 )}
             </div>

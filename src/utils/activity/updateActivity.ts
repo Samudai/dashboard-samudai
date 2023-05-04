@@ -154,6 +154,7 @@ export const updateActivity: {
     member_id: string;
     project_id?: string;
     task_id?: string;
+    subtask_id?: string;
     discussion_id?: string;
     job_id?: string;
     payment_id?: string;
@@ -173,6 +174,9 @@ export const updateActivity: {
     };
     task?: {
       task_name: string;
+    };
+    subtask?: {
+      subtask_name: string;
     };
     action: {
       message: string;

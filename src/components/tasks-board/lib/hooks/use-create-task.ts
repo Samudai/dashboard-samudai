@@ -57,7 +57,7 @@ export const useCreateTask = () => {
                         payment_id: '',
                         bounty_id: '',
                         action_type: ActivityEnums.ActionType.TASK_CREATED,
-                        visibility: ActivityEnums.Visibility.PUBLIC,
+                        visibility: project.visibility!,
                         member: {
                             username: store.getState().commonReducer?.member?.data.username || '',
                             profile_picture:

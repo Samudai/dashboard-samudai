@@ -16,12 +16,14 @@ interface ProjectsCommentsProps {
     taskId: string;
     comments: Comment[];
     updateDetails: () => void;
+    access?: boolean;
 }
 
 export const ProjectsComments: React.FC<ProjectsCommentsProps> = ({ 
     taskId,
     comments, 
-    updateDetails
+    updateDetails,
+    access,
 }) => {
     const [addComment] = useAddCommentsMutation();
 
@@ -92,11 +94,13 @@ export const ProjectsComments: React.FC<ProjectsCommentsProps> = ({
                     </li>
                 ))}
             </ul>
-            <MessagePanel
-                placeholder="Add your comment"
-                onSend={onSubmit}
-                className={css.comments_panel}
-            />
+            {access && (
+                <MessagePanel
+                    placeholder="Add your comment"
+                    onSend={onSubmit}
+                    className={css.comments_panel}
+                />
+            )}
         </div>
     );
 };

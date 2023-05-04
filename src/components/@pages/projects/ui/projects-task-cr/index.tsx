@@ -8,6 +8,7 @@ import {
     SubTask,
     TaskResponse,
     Comment,
+    ActivityEnums,
 } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import dayjs, { Dayjs } from 'dayjs';
@@ -33,6 +34,8 @@ import { getMemberId } from 'utils/utils';
 import { ProjectsComments, ProjectsFiles, ProjectsSubtasks } from './components';
 import css from './projects-task-details.module.scss';
 import { PayoutItem } from '../projects-payout/components';
+import { updateActivity } from 'utils/activity/updateActivity';
+import store from 'store/store';
 
 interface ProjectsTaskDetailsProps {
     data?: TaskResponse;
@@ -79,6 +82,8 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({ data, 
         };
     }
     const [state, setState] = useObjectState<Inputs>(getInputs(data!));
+
+    const memberId = getMemberId();
     const [updateTask] = useTaskUpdateMutation();
     const [getPrs] = useGetPRsMutation();
     const [selectedPr, setSelectedPr] = useState<any>({});
@@ -108,8 +113,8 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({ data, 
         getDetails(data?.task_id!)
             .unwrap()
             .then((res) => {
-                if (!res?.data?.vc_claim?.includes(getMemberId())) {
-                    if (res?.data?.assignee_member?.includes(getMemberId())) {
+                if (!res?.data?.vc_claim?.includes(memberId)) {
+                    if (res?.data?.assignee_member?.includes(memberId)) {
                         // setShowClaim(true);
                     }
                 }
@@ -133,7 +138,7 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({ data, 
                 assignee_member: state.contributors.map(i => i.member_id),
                 title: state.title,
                 description: serialize(state.description),
-                updated_by: getMemberId(),
+                updated_by: memberId,
                 deadline: state.deadline?.toISOString()!,
                 // github_pr: {
                 //     id: selectedPr.id,
@@ -149,6 +154,36 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({ data, 
 
         updateTask(payload).unwrap()
             .then((res) => {
+                updateActivity({
+                    dao_id: daoid!,
+                    member_id: memberId,
+                    project_id: project.project_id,
+                    task_id: taskData.task_id!,
+                    action_type: ActivityEnums.ActionType.TASK_UPDATED,
+                    visibility: project.visibility!,
+                    member: {
+                        username: store.getState().commonReducer?.member?.data.username || '',
+                        profile_picture:
+                            store.getState().commonReducer?.member?.data.profile_picture || '',
+                    },
+                    dao: {
+                        dao_name: store.getState().commonReducer?.activeDaoName || '',
+                        profile_picture: store.getState().commonReducer?.profilePicture || '',
+                    },
+                    project: {
+                        project_name: project.title,
+                    },
+                    task: {
+                        task_name: taskData.title,
+                    },
+                    action: {
+                        message: '',
+                    },
+                    metadata: {
+                        id: taskData.task_id!,
+                        title: taskData.title,
+                    },
+                });
                 setEditMode(false);
                 toast('Success', 5000, res?.data?.message, '')();
             })
@@ -161,11 +196,14 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({ data, 
             });
     };
 
-    const hasAccess = useMemo(
+    console.log(taskData);
+
+    const access = useMemo(
         () =>
-            daoAccess === AccessEnums.AccessType.MANAGE_DAO ||
-            daoAccess === AccessEnums.AccessType.MANAGE_PROJECT,
-        [daoid]
+            daoAccess === AccessEnums.AccessType.MANAGE_PROJECT ||
+            daoAccess === AccessEnums.AccessType.CREATE_TASK ||
+            taskData.poc_member_id === memberId,
+        [daoid, taskData]
     );
 
     useEffect(() => {
@@ -190,7 +228,7 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({ data, 
                     )}
                     {!editMode && <h3 className={css.creator_header_title}>{state.title}</h3>}
                     <div className={css.creator_header_controls}>
-                        {!editMode && hasAccess && (
+                        {!editMode && access && (
                             <button
                                 className={css.creator_header_editBtn}
                                 onClick={() => setEditMode(true)}
@@ -328,6 +366,7 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({ data, 
                             values={state.subtasks}
                             onChange={(subtasks) => setState({ subtasks })}
                             taskId={data?.task_id!}
+                            access={access}
                         />
                     )}
                     {activeTab === 'payouts' && (
@@ -337,6 +376,7 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({ data, 
                                 id: taskData?.task_id!,
                             }}
                             title={taskData.title}
+                            access={access}
                         />
                     )}
                     {activeTab === 'files' && (
@@ -344,6 +384,7 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({ data, 
                             taskId={taskData?.task_id!}
                             files={taskData?.files || []}
                             updateDetails={fetchDetails}
+                            access={access}
                         />
                     )}
                     {activeTab === 'comments' && (
@@ -351,6 +392,7 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({ data, 
                             taskId={taskData?.task_id!}
                             comments={taskData?.comments || []}
                             updateDetails={fetchDetails}
+                            access={access}
                         />
                     )}
                 </div>

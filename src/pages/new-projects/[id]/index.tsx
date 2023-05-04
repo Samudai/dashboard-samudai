@@ -19,18 +19,19 @@ import Head from 'ui/head';
 import css from './projects-board.module.scss';
 import ProjectSettings from 'components/project/ProjectSettings';
 import TaskAddColumn from 'components/@popups/TaskAdd/TaskAddColumn';
-import { useTypedDispatch } from 'hooks/useStore';
-import { changeProjectid } from 'store/features/common/slice';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import { changeProjectid, selectAccessList } from 'store/features/common/slice';
 import { useUpdateProjectMutation } from 'store/services/projects/totalProjects';
 import { getMemberId } from 'utils/utils';
 import { IMember } from 'utils/types/User';
 import { useClickOutside } from 'hooks/useClickOutside';
 import { toast } from 'utils/toast';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 
 const ProjectsBoard: React.FC = () => {
     const [groupBy, setGroupBy] = useState(BoardGroupByEnum.STATUS);
     const [optionActive, setOptionActive] = useState<ProjectOption>(null);
-    const [reviewers, setReviewers] = useState<IMember[]>([]);
+    const [reviewer, setReviewer] = useState<IMember>();
     const [check, setCheck] = useState(false);
 
     const { projectData, tasks, isLoading, updateTask, contributors } = useTasks();
@@ -40,14 +41,20 @@ const ProjectsBoard: React.FC = () => {
     const { daoid } = useParams();
     const dispatch = useTypedDispatch();
     const [updateProject] = useUpdateProjectMutation();
-    const ref = useClickOutside<HTMLDivElement>(() => handleUpdateReviewer());
+    const ref = useClickOutside<HTMLDivElement>(() => {
+        handleUpdateReviewer();
+        setCheck(false);
+    });
+    const access =
+        useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_PROJECT ||
+        projectData?.project.poc_member_id === getMemberId();
 
     useEffect(() => {
         if (projectData?.project.project_id) {
             dispatch(changeProjectid({ projectid: projectData?.project.project_id}));
         }
-        if (projectData?.project?.contributor_list?.length) {
-            setReviewers(projectData?.project?.contributor_list || []);
+        if (projectData?.project?.poc_member) {
+            setReviewer(projectData?.project?.poc_member);
         }   
     }, [projectData]);
 
@@ -64,7 +71,7 @@ const ProjectsBoard: React.FC = () => {
         const payload = {
             project: {
                 ...projectData.project,
-                contributors: reviewers.map(i => i.member_id),
+                poc_member_id: reviewer?.member_id,
                 updated_by: getMemberId()
             }
         }
@@ -101,61 +108,67 @@ const ProjectsBoard: React.FC = () => {
                             <h3 className={css.board_head_title}>Reviewer</h3>
                             <div ref={ref}>
                                 <ProjectsMember
+                                    single
                                     className={css.board_head_reviewer}
-                                    values={reviewers}
+                                    values={reviewer ? [reviewer] : []}
                                     size={36}
-                                    onChange={(member) => {
-                                        setReviewers(member);
+                                    onChange={([member]) => {
+                                        setReviewer(member);
                                         setCheck(true);
                                     }}
                                     icon={<PersonAddIcon style={{ width: '55%', height: '55%' }} />}
+                                    disabled={!access}
                                 />
                             </div>
 
-                            <Button 
-                                className={css.board_addColumnBtn} 
-                                onClick={columnModal.open}
-                                color="transparent"
-                            >
-                                <PlusIcon />
-                                <span>New Column</span>
-                            </Button>
+                            {access && (
+                                <>
+                                    <Button 
+                                        className={css.board_addColumnBtn} 
+                                        onClick={columnModal.open}
+                                        color="transparent"
+                                    >
+                                        <PlusIcon />
+                                        <span>New Column</span>
+                                    </Button>
 
-                            <Button 
-                                className={clsx(
-                                    css.board_addNewJob,
-                                    optionActive === 'create-job' && css.board_addNewJobActive
-                                )} 
-                                onClick={handleOption.bind(null, 'create-job')}
-                                color="green"
-                            >
-                                <span>Post as Job</span>
-                            </Button>
+                                    <Button 
+                                        className={clsx(
+                                            css.board_addNewJob,
+                                            optionActive === 'create-job' && css.board_addNewJobActive
+                                        )} 
+                                        onClick={handleOption.bind(null, 'create-job')}
+                                        color="green"
+                                    >
+                                        <span>Post as Job</span>
+                                    </Button>
 
-                            <Button 
-                                className={clsx(
-                                    css.board_payoutBtn,
-                                    optionActive === 'payout' && css.board_payoutBtnActive
-                                )} 
-                                onClick={handleOption.bind(null, 'payout')}
-                                color="orange"
-                            >
-                                <span>Payout</span>
-                            </Button>
+                                    <Button 
+                                        className={clsx(
+                                            css.board_payoutBtn,
+                                            optionActive === 'payout' && css.board_payoutBtnActive
+                                        )} 
+                                        onClick={handleOption.bind(null, 'payout')}
+                                        color="orange"
+                                    >
+                                        <span>Payout</span>
+                                    </Button>
 
-                            <button 
-                                className={css.board_iconBtn} 
-                                onClick={attachmentsPopup.open}
-                            >
-                                <AttachmentIcon />
-                            </button>
+                                    <button 
+                                        className={css.board_iconBtn} 
+                                        onClick={attachmentsPopup.open}
+                                    >
+                                        <AttachmentIcon />
+                                    </button>
 
-                            <button 
-                                className={css.board_iconBtn}
-                                onClick={settingsPopup.open}
-                            >
-                                <SettingsIcon />
-                            </button>
+                                    <button 
+                                        className={css.board_iconBtn}
+                                        onClick={settingsPopup.open}
+                                    >
+                                        <SettingsIcon />
+                                    </button>
+                                </>
+                            )}
                         </div>
                     </div>
                     <div className={css.board_group}>
@@ -220,7 +233,7 @@ const ProjectsBoard: React.FC = () => {
                             close={columnModal.close}
                             columns={projectData.project.columns || []}
                             status={groupByStatus(projectData.project.columns || [], tasks)[0]?.data || []}
-                            id={projectData.project.project_id!}
+                            projectData={projectData.project}
                         />
                     </PopupBox>
                 </>
