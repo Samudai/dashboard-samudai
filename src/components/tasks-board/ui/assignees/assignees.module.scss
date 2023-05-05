@@ -20,7 +20,7 @@
     flex-direction: column;
     flex: 1 1 auto;
     height: 0;
-    min-height: 407px;
+    max-height: 407px;
     overflow: auto;
 
     &Scrollbar {

@@ -1,51 +1,64 @@
 import React, { useEffect, useState } from 'react';
 import clsx from 'clsx';
-import dayjs from 'dayjs';
-import { useMembers } from 'hooks/use-members';
 import { useScrollbar } from 'hooks/useScrollbar';
 import Popup from 'components/@popups/components/Popup/Popup';
 import CloseButton from 'ui/@buttons/Close/Close';
-// import { IMember } from 'utils/types/User';
 import css from './assignees.module.scss';
 import { Chat } from '../chat';
-import { IMember, TaskResponse } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
-import { useLazyGetTaskDetailsQuery } from 'store/services/projects/tasks';
+import { IMember, SubTaskResponse, TaskResponse } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
+import { useLazyGetSubTaskDetailsQuery, useLazyGetTaskDetailsQuery } from 'store/services/projects/tasks';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { ENV } from '@pushprotocol/restapi/src/lib/constants';
-import { selectChatKey } from 'store/features/chats/slice';
 import { selectAccount, selectPgpDecryptedPvtKey, changePgpDecryptedPvtKey } from 'store/features/common/slice';
-import { IFeedsNew } from 'store/features/messages/state';
 import * as PushAPI from '@pushprotocol/restapi';
 import { getMemberId } from 'utils/utils';
-import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
 import store from 'store/store';
 
 interface AssigneesProps {
-    taskData: TaskResponse;
+    subtaskData?: SubTaskResponse;
+    taskData?: TaskResponse;
+    onClose?: () => void;
 }
 
-export const Assignees: React.FC<AssigneesProps> = ({ taskData }) => {
+export const Assignees: React.FC<AssigneesProps> = ({ subtaskData, taskData, onClose }) => {
     const [members, setMembers] = useState<IMember[]>([]);
     const [chat, setChat] = useState<IMember | null>(null);
     const [pgpDecryptedKey, setPgpDecryptedKey] = useState<string>('');
     const { ref, isScrollbar } = useScrollbar<HTMLUListElement>();
 
-    const [getDetails] = useLazyGetTaskDetailsQuery();
+    const [getTaskDetails] = useLazyGetTaskDetailsQuery();
+    const [getSubTaskDetails] = useLazyGetSubTaskDetailsQuery();
 
     const dispatch = useTypedDispatch();
     const provider = store.getState().commonReducer.provider;
     const _signer = provider?.getSigner();
     const account = useTypedSelector(selectAccount);
     const pgpDecryptedPvtKey = useTypedSelector(selectPgpDecryptedPvtKey);
+    const memberId = getMemberId();
 
-    const fetchDetails = async () => {
+    const fetchTaskDetails = async () => {
         localStorage.setItem('_taskid', taskData?.task_id!);
         localStorage.setItem('_projectid', taskData?.project_id!);
 
-        getDetails(taskData?.task_id!)
+        await getTaskDetails(taskData?.task_id!)
             .unwrap()
             .then((res) => {
-                setMembers(res.data?.assignees || []);
+                setMembers(res.data?.assignees?.filter(i => i.member_id !== memberId) || []);
+            })
+            .finally(() => {
+                localStorage.removeItem('_taskid');
+                localStorage.removeItem('_projectid');
+            });
+    };
+
+    const fetchSubTaskDetails = async () => {
+        localStorage.setItem('_taskid', subtaskData?.task_id!);
+        localStorage.setItem('_projectid', subtaskData?.project_id!);
+
+        await getSubTaskDetails(subtaskData?.subtask_id!)
+            .unwrap()
+            .then((res) => {
+                setMembers(res.data?.assignees?.filter(i => i.member_id !== memberId) || []);
             })
             .finally(() => {
                 localStorage.removeItem('_taskid');
@@ -69,28 +82,31 @@ export const Assignees: React.FC<AssigneesProps> = ({ taskData }) => {
             encryptedPGPPrivateKey: user ? user.encryptedPrivateKey : newUser?.encryptedPrivateKey, 
             signer: _signer
         });
-        dispatch(changePgpDecryptedPvtKey(newPgpDecryptedPvtKey));
+        dispatch(changePgpDecryptedPvtKey({pgpDecryptedPvtKey: newPgpDecryptedPvtKey}));
         setPgpDecryptedKey(newPgpDecryptedPvtKey);
     }
 
     useEffect(() => {
-        fetchDetails()
-    }, [taskData]);
+        if (taskData?.task_id) fetchTaskDetails()
+        else if (subtaskData?.subtask_id) fetchSubTaskDetails()
+    }, [taskData, subtaskData]);
 
     useEffect(() => {
         if (pgpDecryptedPvtKey) {
             setPgpDecryptedKey(pgpDecryptedPvtKey);
         }
         else if (account && !pgpDecryptedKey) {
+            console.log('check')
             initializePush(account);
         };
-    }, [taskData, account]);
+    }, [subtaskData, taskData, account]);
+
 
     return (
         <Popup className={css.assignees}>
             <div className={css.assignees_head}>
                 <h2 className={css.assignees_title}>Assignees</h2>
-                <CloseButton className={css.assignees_closeBtn} onClick={() => {}} />
+                <CloseButton className={css.assignees_closeBtn} onClick={() => onClose?.()} />
             </div>
             {!members.length && (
                 <div className={css.assignees_empty}>

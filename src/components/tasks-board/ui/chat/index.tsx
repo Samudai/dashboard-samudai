@@ -1,11 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
-import dayjs from 'dayjs';
 import CloseButton from 'ui/@buttons/Close/Close';
 import { IMember } from 'utils/types/User';
 import css from './chat.module.scss';
 import { useScrollbar } from 'hooks/useScrollbar';
-import { ChatPanel } from '../chat-panel';
 import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
 import * as PushAPI from '@pushprotocol/restapi';
 import { convertMessageToType, fetchHistory } from 'components/@pages/messages/chatUtils';
@@ -14,6 +12,7 @@ import Message from 'components/chat/elements/ChatMessage';
 import ControlPanel from 'components/chat/elements/ControlPanel';
 import useInput from 'hooks/useInput';
 import store from 'store/store';
+import Loader from 'components/Loader/Loader';
 
 interface ChatProps {
     data: IMember;
@@ -28,8 +27,12 @@ export const Chat: React.FC<ChatProps> = ({
     const [memberData, setMemberData] = useState<MemberResponse>();
     const [chats, setChats] = useState<MessageResponse[]>([]);
     const [value, setValue, _, clearValue] = useInput<HTMLTextAreaElement>('');
+    const [lastThreadHash, setLastThreadHash] = useState<string | null>(null);
+    const [isLoading, setIsLoading] = useState<boolean>(false);
+    const [isPrevChatLoading, setIsPrevChatLoading] = useState<boolean>(false);
 
     const { isScrollbar, ref: listRef } = useScrollbar<HTMLUListElement>();
+    const bottomRef = useRef<HTMLDivElement>(null);
     const [getMemberDetails] = useGetMemberByIdMutation();
     const provider = store.getState().commonReducer.provider;
     const _signer = provider?.getSigner();
@@ -51,45 +54,55 @@ export const Chat: React.FC<ChatProps> = ({
             conversationId: `eip155:${walletAddress}`
         });
         if (conversationHash && account) {
+            setIsLoading(true);
             const chatHistory = await fetchHistory(
                 conversationHash.threadHash, account, pgpDecryptedPvtKey
-            );
+            ).finally(() => setIsLoading(false));
+            setLastThreadHash(chatHistory[-1]?.link);
             setChats(convertMessageToType(chatHistory));
         }
     }
 
     const sendMessage = (walletAddress: string) => {
-        // if (activeTab === Tabs.Requests) {
-        //     approveRequest({
-        //         status: 'Approved',
-        //         account: account || '',
-        //         senderAddress: walletAddress,
-        //         signer: _signer,
-        //     });
-        // }
         return async (content: string, type: 'Text' | 'Image' | 'File' | 'GIF') => {
-        try {
-            const response = await PushAPI.chat.send({
-                messageContent: content,
-                messageType: type, // can be "Text" | "Image" | "File" | "GIF"
-                receiverAddress: walletAddress,
-                signer: _signer,
-                pgpPrivateKey: pgpDecryptedPvtKey,
-            });
-            response.messageContent = content;
-            const messageList = convertMessageToType([response]);
-            setChats([...chats, ...messageList]);
-        } catch (e) {
-            console.log(e);
-        }
+            try {
+                const response = await PushAPI.chat.send({
+                    messageContent: content,
+                    messageType: type, // can be "Text" | "Image" | "File" | "GIF"
+                    receiverAddress: walletAddress,
+                    signer: _signer,
+                    pgpPrivateKey: pgpDecryptedPvtKey,
+                });
+                response.messageContent = content;
+                const messageList = convertMessageToType([response]);
+                setChats([...chats, ...messageList]);
+                bottomRef.current?.scrollIntoView();
+            } catch (e) {
+                console.log(e);
+            }
         }
     };
 
-    useEffect(() => {
-        if(listRef.current) {
-            listRef.current.scrollTop = 9999;
+    const handleScroll = () => {
+        const scrollTop = listRef.current?.scrollTop
+        if (scrollTop === 0 && lastThreadHash) {
+            const fn = async () => {
+                if (pgpDecryptedPvtKey) {
+                setIsPrevChatLoading(true);
+                const prevChatHistory = await fetchHistory(
+                    lastThreadHash,
+                    account!,
+                    pgpDecryptedPvtKey
+                ).finally(() => setIsPrevChatLoading(false));
+                console.log('chatHistory', prevChatHistory);
+                setLastThreadHash(prevChatHistory[-1]?.link);
+                const messageList = convertMessageToType(prevChatHistory);
+                setChats((chats) => [...messageList, ...chats]);
+                }
+            };
+            fn();
         }
-    }, [data]);
+    }
 
     useEffect(() => {
         if(data.member_id) {
@@ -102,8 +115,6 @@ export const Chat: React.FC<ChatProps> = ({
                 })
         }
     }, [data]);
-
-    console.log(chats);
 
     return (
         <div className={css.chat}>
@@ -127,26 +138,30 @@ export const Chat: React.FC<ChatProps> = ({
 
             <div className={css.chat_content}>
                 <div className={css.chat_messagesWrapper}>
-                    <ul ref={listRef} className={clsx(
-                        "orange-scrollbar",
-                        css.chat_messagesList,
-                        isScrollbar && css.chat_messagesListScrollbar,
-                    )}>
-                        {chats.map((message, id, arr) => (
-                            <Message
-                                showAvatar
-                                key={id}
-                                me={message.sender_id === `eip155:${account}`}
-                                data={message}
-                                members={[{
-                                    wallet: memberData?.default_wallet_address!,
-                                    publicKey: '',
-                                    isAdmin: true,
-                                    image: memberData?.profile_picture || '/img/icons/user-4.png',
-                                }]}
-                            />
-                        ))}
-                    </ul>
+                    {isPrevChatLoading && <Loader removeBg size={30} />}
+                    {isLoading ? <Loader /> : (
+                        <ul ref={listRef} onScroll={handleScroll} className={clsx(
+                            "orange-scrollbar",
+                            css.chat_messagesList,
+                            isScrollbar && css.chat_messagesListScrollbar,
+                        )}>
+                            {chats.map((message, id, arr) => (
+                                <Message
+                                    showAvatar
+                                    key={id}
+                                    me={message.sender_id === `eip155:${account}`}
+                                    data={message}
+                                    members={[{
+                                        wallet: memberData?.default_wallet_address!,
+                                        publicKey: '',
+                                        isAdmin: true,
+                                        image: memberData?.profile_picture || '/img/icons/user-4.png',
+                                    }]}
+                                />
+                            ))}
+                            <div ref={bottomRef}></div>
+                        </ul>
+                    )}
                 </div>
                 <ControlPanel
                     value={value}
