@@ -262,7 +262,7 @@ function TasksBoardWrapper({
                 onClose={assigneesState.close}
                 effect="side"
                 children={
-                    <Assignees />
+                    <Assignees taskData={assigneesState.payload} />
                 }
             />
             <PopupBox 

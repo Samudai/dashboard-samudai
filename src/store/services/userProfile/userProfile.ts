@@ -81,7 +81,7 @@ export const userProfileApi = createApi({
       }),
       invalidatesTags: ['Project'],
     }),
-    getMemberById: builder.mutation<getMemberByIdResponse, getClanByMemberIdRequest>({
+    getMemberById: builder.mutation<getMemberByIdResponse, { member: {type: string, value: string}}>({
       query: (body) => ({
         url: `/api/member/fetch`,
         method: 'POST',

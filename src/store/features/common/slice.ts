@@ -13,6 +13,7 @@ export const selectActiveDao = (state: RootState) => state.commonReducer.activeD
 export const selectActiveDaoName = (state: RootState) =>
   state.commonReducer.activeDaoName;
 export const selectProvider = (state: RootState) => state.commonReducer.provider;
+export const selectWallet = (state: RootState) => state.commonReducer.provider;
 export const selectAccount = (state: RootState) => state.commonReducer.account;
 export const selectJwt = (state: RootState) => state.commonReducer.jwt;
 export const selectRoles = (state: RootState) => state.commonReducer.roles;
@@ -34,6 +35,7 @@ export const selectShowSettings = (state: RootState) => state.commonReducer.show
 export const selectStreamId = (state: RootState) => state.commonReducer.streamId;
 export const selectGuildId = (state: RootState) => state.commonReducer.guildId;
 export const selectSocket = (state: RootState) => state.commonReducer.socket;
+export const selectPushSDKSocket = (state: RootState) => state.commonReducer.pushSDKSocket;
 export const selectUrl = (state: RootState) => state.commonReducer.url;
 export const selectDiscordLoader = (state: RootState) =>
   state.commonReducer.discordLoader;
@@ -60,10 +62,12 @@ export const selectCreateEvent = (state: RootState) => state.commonReducer.creat
 export const selectProjectDao = (state: RootState) => state.commonReducer.projectDao;
 export const selectTokenCurrency = (state: RootState) =>
   state.commonReducer.tokenCurrency;
+export const selectPgpDecryptedPvtKey = (state: RootState) => state.commonReducer.pgpDecryptedPvtKey;
 export const {
   changeActiveDao,
   changeActiveDaoName,
   changeProvider,
+  changeWallet,
   changeAccount,
   changeJwt,
   changeRoles,
@@ -83,6 +87,7 @@ export const {
   changeStreamId,
   changeGuildId,
   setNotificationSocket,
+  setPushNotificationSocket,
   changeUrl,
   changeDiscordLoader,
   changeWeb3ModalProvider,
@@ -100,6 +105,7 @@ export const {
   changeProjectDao,
   addPinnedProjectBulk,
   changeTokenCurrency,
+  changePgpDecryptedPvtKey,
 } = commonSlice.actions;
 
 export default commonSlice.reducer;

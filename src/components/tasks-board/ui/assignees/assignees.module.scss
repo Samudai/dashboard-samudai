@@ -10,6 +10,10 @@
     align-items: center;
     justify-content: space-between;
 }
+.assignees_empty {
+    margin: 40px 0;
+    color: $clr-gray-dark;
+}
 .assignees_list {
     margin-top: 40px;
     display: flex;

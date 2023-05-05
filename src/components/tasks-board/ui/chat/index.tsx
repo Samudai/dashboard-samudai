@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
 import CloseButton from 'ui/@buttons/Close/Close';
@@ -6,78 +6,104 @@ import { IMember } from 'utils/types/User';
 import css from './chat.module.scss';
 import { useScrollbar } from 'hooks/useScrollbar';
 import { ChatPanel } from '../chat-panel';
+import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
+import * as PushAPI from '@pushprotocol/restapi';
+import { convertMessageToType, fetchHistory } from 'components/@pages/messages/chatUtils';
+import { MemberResponse, MessageResponse } from '@samudai_xyz/gateway-consumer-types';
+import Message from 'components/chat/elements/ChatMessage';
+import ControlPanel from 'components/chat/elements/ControlPanel';
+import useInput from 'hooks/useInput';
+import store from 'store/store';
 
 interface ChatProps {
-    data: IMember; // for der
-    onClose: () => void; // for dev
+    data: IMember;
+    pgpDecryptedPvtKey: string;
+    account: string | null; 
+    onClose: () => void;
 }
 
-const messages = [
-    {
-        author: {
-            name: 'Alena',
-            username: 'sdsd',
-            member_id: 'sdasdsa',
-            profile_picture: '/img/icons/user-3.png',
-        },
-        me: false,
-        content: 'Can you help me?',
-        created_at: '2023-04-20T11:14:02.048Z',
-    },
-    {
-        author: {
-            name: 'Alena',
-            username: 'sdsd',
-            member_id: 'sdasdsa',
-            profile_picture: '/img/icons/user-3.png',
-        },
-        me: false,
-        content: 'Can you help me?',
-        created_at: '2023-04-20T11:18:02.048Z',
-    },
-    {
-        author: {
-            name: 'Not Alena',
-            username: 'sdsd',
-            member_id: 'sdasdsa',
-            profile_picture: '/img/icons/user-4.png',
-        },
-        me: true,
-        content: 'Can you help me?',
-        created_at: '2023-04-20T11:20:02.048Z',
-    },
-    {
-        author: {
-            name: 'Alena',
-            username: 'sdsd',
-            member_id: 'sdasdsa',
-            profile_picture: '/img/icons/user-3.png',
-        },
-        me: false,
-        content: 'This new landing page, What do you think?',
-        created_at: '2023-04-20T11:24:02.048Z',
-    },
-    {
-        author: {
-            name: 'Not Alena',
-            username: 'sdsd',
-            member_id: 'sdasdsa',
-            profile_picture: '/img/icons/user-4.png',
-        },
-        me: true,
-        content: 'Have a great working week!',
-        created_at: '2023-04-20T11:26:02.048Z',
-    },
-];
+export const Chat: React.FC<ChatProps> = ({
+    data, account, pgpDecryptedPvtKey, onClose
+}) => {
+    const [memberData, setMemberData] = useState<MemberResponse>();
+    const [chats, setChats] = useState<MessageResponse[]>([]);
+    const [value, setValue, _, clearValue] = useInput<HTMLTextAreaElement>('');
 
-export const Chat: React.FC<ChatProps> = ({ data, onClose }) => {
-    const { isScrollbar, ref: listRef } = useScrollbar<HTMLUListElement>()
+    const { isScrollbar, ref: listRef } = useScrollbar<HTMLUListElement>();
+    const [getMemberDetails] = useGetMemberByIdMutation();
+    const provider = store.getState().commonReducer.provider;
+    const _signer = provider?.getSigner();
+
+    const fetchMemberDetails = async (memberId: string) => {
+        return await getMemberDetails({
+            member: {
+                type: 'member_id',
+                value: memberId,
+            },
+        }).unwrap().then(res => {
+            return res.data?.member;
+        });
+    }
+
+    const fetchConversation = async (walletAddress: string) => {
+        const conversationHash = await PushAPI.chat.conversationHash({
+            account: `eip155:${account}`,
+            conversationId: `eip155:${walletAddress}`
+        });
+        if (conversationHash && account) {
+            const chatHistory = await fetchHistory(
+                conversationHash.threadHash, account, pgpDecryptedPvtKey
+            );
+            setChats(convertMessageToType(chatHistory));
+        }
+    }
+
+    const sendMessage = (walletAddress: string) => {
+        // if (activeTab === Tabs.Requests) {
+        //     approveRequest({
+        //         status: 'Approved',
+        //         account: account || '',
+        //         senderAddress: walletAddress,
+        //         signer: _signer,
+        //     });
+        // }
+        return async (content: string, type: 'Text' | 'Image' | 'File' | 'GIF') => {
+        try {
+            const response = await PushAPI.chat.send({
+                messageContent: content,
+                messageType: type, // can be "Text" | "Image" | "File" | "GIF"
+                receiverAddress: walletAddress,
+                signer: _signer,
+                pgpPrivateKey: pgpDecryptedPvtKey,
+            });
+            response.messageContent = content;
+            const messageList = convertMessageToType([response]);
+            setChats([...chats, ...messageList]);
+        } catch (e) {
+            console.log(e);
+        }
+        }
+    };
 
     useEffect(() => {
         if(listRef.current) {
             listRef.current.scrollTop = 9999;
         }
     }, [data]);
+
+    useEffect(() => {
+        if(data.member_id) {
+            fetchMemberDetails(data.member_id)
+                .then(res => {
+                    if (res?.default_wallet_address) {
+                        setMemberData(res);
+                        fetchConversation(res.default_wallet_address);
+                    }
+                })
+        }
+    }, [data]);
+
+    console.log(chats);
 
     return (
         <div className={css.chat}>
@@ -92,7 +118,7 @@ export const Chat: React.FC<ChatProps> = ({ data, onClose }) => {
                     </div>
                     <div className={css.chat_user_content}>
                         <h4 className={css.chat_user_name}>{data.name || 'Unknown'}</h4>
-                        <p className={css.chat_user_position}>Senior UI Designer</p>
+                        {/* <p className={css.chat_user_position}>Senior UI Designer</p> */}
                     </div>
                 </div>
 
@@ -106,32 +132,29 @@ export const Chat: React.FC<ChatProps> = ({ data, onClose }) => {
                         css.chat_messagesList,
                         isScrollbar && css.chat_messagesListScrollbar,
                     )}>
-                        {messages.map((item, id) => (
-                            <li
-                                className={clsx(css.chat_message, item.me && css.chat_messageMe)}
+                        {chats.map((message, id, arr) => (
+                            <Message
+                                showAvatar
                                 key={id}
-                            >
-                                <div className={css.chat_message_img}>
-                                    <img
-                                        src={item.author.profile_picture || '/img/icons/user-4.png'}
-                                        className="img-cover"
-                                        alt="user"
-                                    />
-                                </div>
-                                <div className={css.chat_message_content}>
-                                    <h4 className={css.chat_message_name}>
-                                        {item.me ? 'You' : item.author.name}
-                                    </h4>
-                                    <p className={css.chat_message_text}>{item.content}</p>
-                                    <p className={css.chat_message_date}>
-                                        {dayjs(item.created_at).fromNow()}
-                                    </p>
-                                </div>
-                            </li>
+                                me={message.sender_id === `eip155:${account}`}
+                                data={message}
+                                members={[{
+                                    wallet: memberData?.default_wallet_address!,
+                                    publicKey: '',
+                                    isAdmin: true,
+                                    image: memberData?.profile_picture || '/img/icons/user-4.png',
+                                }]}
+                            />
                         ))}
                     </ul>
                 </div>
-                <ChatPanel />
+                <ControlPanel
+                    value={value}
+                    onChange={setValue}
+                    onSend={sendMessage(memberData?.default_wallet_address!)}
+                    clear={clearValue}
+                    push
+                />
             </div>
         </div>
     );

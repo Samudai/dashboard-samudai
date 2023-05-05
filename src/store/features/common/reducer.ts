@@ -26,6 +26,12 @@ const reducers = {
   ) => {
     state.provider = payload.provider;
   },
+  changeWallet: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ wallet: ethers.Wallet }>
+  ) => {
+    state.wallet = payload.wallet;
+  },
   changeAccount: (
     state: CommonSliceState,
     { payload }: PayloadAction<{ account: string }>
@@ -143,6 +149,12 @@ const reducers = {
   ) => {
     state.socket = payload.socket;
   },
+  setPushNotificationSocket: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ pushSDKSocket: Socket }>
+  ) => {
+    state.pushSDKSocket = payload.pushSDKSocket;
+  },
   changeUrl: (state: CommonSliceState, { payload }: PayloadAction<{ url: string }>) => {
     state.url = payload.url;
   },
@@ -252,6 +264,12 @@ const reducers = {
     { payload }: PayloadAction<{ tokenCurrency: number }>
   ) => {
     state.tokenCurrency = payload.tokenCurrency;
+  },
+  changePgpDecryptedPvtKey: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ pgpDecryptedPvtKey: string }>
+  ) => {
+    state.pgpDecryptedPvtKey = payload.pgpDecryptedPvtKey;
   },
 };
 

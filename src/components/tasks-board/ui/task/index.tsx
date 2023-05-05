@@ -72,7 +72,7 @@ export const Task: React.FC<TaskProps> = ({ data, fields, shaking, cancelShaking
                     />
                     <span>Sub-Task</span>
                 </button>
-                <button className={css.card_chatBtn} onClick={assigneesState.open}>
+                <button className={css.card_chatBtn} onClick={() => assigneesState.open(data)}>
                     <CommentsIcon />
                     <span>Chat</span>
                 </button>
