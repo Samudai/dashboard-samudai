@@ -1,4 +1,4 @@
-import { JobsAddModal, JobsCard, JobsHeader } from 'components/@pages/new-jobs';
+import { JobsAddModal, JobsCard, JobsHeader, useFetchJobs } from 'components/@pages/new-jobs';
 import { JobsViewModal } from 'components/@pages/new-jobs/ui/jobs-view-modal';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import usePopup from 'hooks/usePopup';
@@ -10,6 +10,7 @@ interface JobsProps {
 }
 
 const Jobs: React.FC<JobsProps> = () => {
+    const { jobsList } = useFetchJobs();
     const addModal = usePopup();
     const viewModal = usePopup<{  
         jobId: string;
