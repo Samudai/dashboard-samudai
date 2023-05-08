@@ -189,10 +189,10 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                     },
                 });
                 setEditMode(false);
-                toast('Success', 5000, res?.data?.message, '')();
+                toast('Success', 5000, 'Task updated successfully', '')();
             })
             .catch((err) => {
-                toast('Failure', 5000, err?.data?.message, '')();
+                toast('Failure', 5000, 'Failed to update task', '')();
             })
             .finally(() => {
                 localStorage.removeItem('_taskid');

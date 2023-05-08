@@ -8,6 +8,7 @@ import store from 'store/store';
 import { updateActivity } from 'utils/activity/updateActivity';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
+import { createTaskRequest } from 'store/services/projects/model';
 
 interface Inputs {
     title: string;
@@ -22,24 +23,9 @@ export const useCreateTask = () => {
         projectId: string;
     }>();
 
-    const onSubmit = async (inputs: Inputs, project: ProjectResponse) => {
-        if (!inputs.title)
+    const onSubmit = async (payload: createTaskRequest, project: ProjectResponse) => {
+        if (!payload.task.title)
             return toast('Failure', 5000, 'Invalid Title', 'Title cannot be empty')();
-
-        const localData = localStorage.getItem('signUp');
-        const parsedData = JSON.parse(localData!);
-        const member_id = parsedData.member_id;
-
-        const payload = {
-            task: {
-                project_id: project.project_id!,
-                title: inputs.title,
-                created_by: member_id as string,
-                poc_member_id: member_id as string,
-                col: inputs.columnId,
-                position: inputs.position,
-            },
-        };
 
         localStorage.setItem('_projectid', project.project_id!);
 
@@ -72,14 +58,14 @@ export const useCreateTask = () => {
                             project_name: project?.title ? project.title : '',
                         },
                         task: {
-                            task_name: inputs.title,
+                            task_name: payload.task.title,
                         },
                         action: {
                             message: '',
                         },
                         metadata: {
                             id: res?.data!.task_id!,
-                            title: inputs.title,
+                            title: payload.task.title,
                         },
                     });
                 })

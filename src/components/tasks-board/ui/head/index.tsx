@@ -3,7 +3,7 @@ import { ProjectTasksWithColumn } from 'components/@pages/projects/lib';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import css from './head.module.scss';
 import Input from 'ui/@form/Input/Input';
-import { useBulkTaskPositionUpdateMutation, useUpdateColumnHeadsMutation } from 'store/services/projects/totalProjects';
+import { useBulkTaskPositionUpdateMutation, useGetSubTasksByProjectIdQuery, useUpdateColumnHeadsMutation } from 'store/services/projects/totalProjects';
 import { useParams } from 'react-router-dom';
 import { getMemberId } from 'utils/utils';
 import { toast } from 'utils/toast';
@@ -24,10 +24,12 @@ export const Head: React.FC<HeadProps> = ({ data, menu }) => {
     const [isEdit, setIsEdit] = useState<EditColumn>({
         state: false,
     });
+
+    const { projectId } = useParams();
+    const { data: subTasksData} = useGetSubTasksByProjectIdQuery(projectId!);
     const selectRef = useRef<HTMLDivElement>(null);
     const [updateColumn] = useUpdateColumnHeadsMutation();
     const [bulkTaskPositionUpdate] = useBulkTaskPositionUpdateMutation();
-    const { projectId } = useParams();
     const member_id = getMemberId();
 
     const onClickOutsideSelect = (e: MouseEvent) => {
@@ -63,6 +65,11 @@ export const Head: React.FC<HeadProps> = ({ data, menu }) => {
     const deleteColumn = async (column: ProjectTasksWithColumn<any>) => {
         if (column.items.length) {
             toast('Attention', 3000, 'This column contains active tasks', '')();
+            return;
+        }
+
+        if (subTasksData?.data?.subtasks.filter(subtask => subtask.col === column.column.column_id).length) {
+            toast('Attention', 3000, 'This column contains active subtasks', '')();
             return;
         }
 

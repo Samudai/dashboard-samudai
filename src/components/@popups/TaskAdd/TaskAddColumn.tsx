@@ -278,7 +278,7 @@ const TaskAddColumn: React.FC<ColumnAddProps> = ({
       </div>
       <Select
         value={dropDown}
-        options={dropdownOptions}
+        options={dropdownOptions.sort((a, b) => a.value - b.value)}
         styles={paymentsSelectStyles}
         onChange={(e) => handleDropDown(e!)}
         formatOptionLabel={(data: any) => (

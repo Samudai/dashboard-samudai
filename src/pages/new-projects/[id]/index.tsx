@@ -36,7 +36,7 @@ const ProjectsBoard: React.FC = () => {
 
     const { daoid, projectId } = useParams();
     const { projectData, tasks, isLoading, updateTask, contributors } = useTasks();
-    const { data: subTasksData} = useGetSubTasksByProjectIdQuery(projectId!);
+    const { data: subTasksData } = useGetSubTasksByProjectIdQuery(projectId!);
     const attachmentsPopup = usePopup();
     const settingsPopup = usePopup();
     const columnModal = usePopup();
@@ -101,8 +101,7 @@ const ProjectsBoard: React.FC = () => {
                         name: projectData.project.title,
                         href: `/${daoid}/projects/${projectData.project.project_id}`,
                         disabled: true,
-                    },
-                    { name: 'Tasks' },
+                    }
                 ]}
             >
                 <div className={css.board_head}>

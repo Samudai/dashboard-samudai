@@ -13,6 +13,7 @@ import { DropResult } from "react-beautiful-dnd";
 import { useFetchProject } from "components/@pages/projects/lib/hooks/use-fetch-project";
 import { updateActivity } from 'utils/activity/updateActivity';
 import store from "store/store";
+import { createSubTaskRequest } from "store/services/projects/model";
 
 interface Inputs {
 	title: string;
@@ -41,21 +42,9 @@ export const useSubTasks = (taskId: string) => {
         setSubTasks(data ? getSubTasksByTaskId(data) : []);
     };
 
-	const createSubTask = async (inputs: Inputs) => {
-		if (!inputs.title)
+	const createSubTask = async (payload: createSubTaskRequest) => {
+		if (!payload.subtask.title)
 				return toast('Failure', 5000, 'Invalid Title', 'Title cannot be empty')();
-
-		const payload = {
-				subtask: {
-						project_id: projectId!,
-						task_id: taskId,
-						title: inputs.title,
-						created_by: member_id as string,
-						poc_member_id: member_id as string,
-						col: inputs.columnId,
-						position: inputs.position,
-				},
-		};
 
 		try {
 				return createSubtask(payload)
@@ -82,14 +71,14 @@ export const useSubTasks = (taskId: string) => {
 									project_name: projectData?.project.title!,
 							},
 							subtask: {
-									subtask_name: inputs.title,
+									subtask_name: payload.subtask.title,
 							},
 							action: {
 									message: '',
 							},
 							metadata: {
 									id: res.data?.subtask_id!,
-									title: inputs.title,
+									title: payload.subtask.title,
 							},
 						});
 					});
@@ -147,6 +136,7 @@ export const useSubTasks = (taskId: string) => {
 		subTasks,
 		projectData,
 		createSubTask,
-		updateSubTask
+		updateSubTask,
+		setSubTasks
 	};
 };

@@ -8,7 +8,6 @@ import Button from 'ui/@buttons/Button/Button';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Input from 'ui/@form/Input/Input';
 import Radio from 'ui/@form/Radio/Radio';
-import PlusIcon from 'ui/SVG/PlusIcon';
 import { CloneObject } from 'utils/clone-object';
 import css from './job-card.module.scss';
 import { Provider, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
@@ -67,7 +66,11 @@ export const JobCard: React.FC<JobCardProps> = ({ taskData, data, onChange }) =>
 
     const onChangeContributors = (ev: React.ChangeEvent<HTMLInputElement>) => {
         let value = +ev.target.value.replaceAll(/\D+/g, '');
-        setCountContributors(value);
+        if (value > 5) {
+            setCountWinners(5);
+        } else {
+            setCountWinners(value);
+        }
     };
 
     const onChangeType = (type: 'Task' | 'Bounties') => {
@@ -94,6 +97,24 @@ export const JobCard: React.FC<JobCardProps> = ({ taskData, data, onChange }) =>
     };
 
     const onSave = () => {
+        let check = false;
+        localData.payouts.forEach(payout => {
+            if (!payout.provider.provider_id) {
+                check = true;
+                return toast('Attention', 5000, 'Invalid Provider', 'Select a provider')();
+            }
+            if (!payout.currency) {
+                check = true;
+                return toast('Attention', 5000, 'Invalid Currency', 'Select a currency')();
+            }
+            if (!payout.amount) {
+                check = true;
+                return toast('Attention', 5000, 'Invalid Amount', 'Enter an amount')();
+            }
+        })
+
+        if (check) return;
+
         onChange(localData);
         if (localData.type === 'Task') {
             const payload: OpportunityRequest = {

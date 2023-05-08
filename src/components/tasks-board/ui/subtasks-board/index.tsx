@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { DropResult } from 'react-beautiful-dnd';
-import { AccessEnums, ProjectColumn, SubTask, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
+import { AccessEnums, ProjectColumn, SubTask, SubTaskResponse, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { useHorizontalScroll } from 'hooks/useHorizontalScroll';
 import { useScrollbar } from 'hooks/useScrollbar';
@@ -20,6 +20,7 @@ import { useParams } from 'react-router-dom';
 import { selectAccessList } from 'store/features/common/slice';
 import { getMemberId } from 'utils/utils';
 import { toast } from 'utils/toast';
+import { createSubTaskRequest } from 'store/services/projects/model';
 
 interface SubtasksBoardProps {
     columns: ProjectColumn[];
@@ -27,13 +28,15 @@ interface SubtasksBoardProps {
 }
 
 export const SubtasksBoard: React.FC<SubtasksBoardProps> = ({ columns, taskData }) => {
-    const { subTasks, projectData, createSubTask, updateSubTask } = useSubTasks(taskData.task_id!);
+    const {
+        subTasks, projectData, createSubTask, updateSubTask, setSubTasks
+    } = useSubTasks(taskData.task_id!);
     const { ref, isScrollbar } = useScrollbar<HTMLDivElement>();
     const { subtaskDetailState } = useSubtaskState();
     const { targetRef } = useHorizontalScroll<HTMLDivElement>({
         ignoreElements: '[data-card]'
     });
-    const { daoid } = useParams();
+    const { daoid, projectId } = useParams();
     const memberId = getMemberId();
     const daoAccess = useTypedSelector(selectAccessList)?.[daoid!];
 
@@ -121,14 +124,25 @@ export const SubtasksBoard: React.FC<SubtasksBoardProps> = ({ columns, taskData 
         const currSubTasks = subTasks.filter(subtask => subtask.col === columnId)
                                 .sort((subtask1, subtask2) => subtask1.position - subtask2.position);
 
-        return createSubTask(
-            {
-                columnId,
-                title,
-                taskId: taskData.task_id!,
-                position: currSubTasks.length ? currSubTasks[-1].position + 65536 : 65536,
-            }
-        );
+        const oldSubtasks = [...subTasks];
+
+        console.log(currSubTasks);
+
+        const payload: createSubTaskRequest = {
+            subtask: {
+                    project_id: projectId!,
+                    task_id: taskData.task_id!,
+                    title: title,
+                    created_by: memberId as string,
+                    poc_member_id: memberId as string,
+                    col: columnId,
+                    position: currSubTasks.length ? currSubTasks[currSubTasks.length-1].position + 65536 : 65536,
+            },
+		};
+
+        setSubTasks([...subTasks, payload.subtask as SubTaskResponse]);
+
+        return createSubTask(payload).catch(() => setSubTasks(oldSubtasks));
     };
 
     return (

@@ -159,6 +159,7 @@ export const Payout: React.FC<PayoutProps> = ({data, onChange, disabled}) => {
               <p className={css.item_label}>{data.label}</p>
           )}
           isDisabled={disabled}
+          placeholder='Provider'
       />
 
       <ReactSelect
@@ -172,6 +173,7 @@ export const Payout: React.FC<PayoutProps> = ({data, onChange, disabled}) => {
               <p className={css.item_label}>{data.label}</p>
           )}
           isDisabled={disabled}
+          placeholder='Currency'
       />
 
       <Input
@@ -185,6 +187,7 @@ export const Payout: React.FC<PayoutProps> = ({data, onChange, disabled}) => {
           }
           pattern="[0-9]*"
           disabled={disabled}
+          placeholder='Amount'
       />
     </>
   );

@@ -15,6 +15,7 @@ import { useParams } from 'react-router-dom';
 import { useSubTasks } from 'components/tasks-board/lib/hooks/use-subTasks';
 import { useUpdateSubTaskMutation } from 'store/services/projects/totalProjects';
 import { toast } from 'utils/toast';
+import { createSubTaskRequest } from 'store/services/projects/model';
 
 interface ProjectsSubtasksProps {
     columns: ProjectColumn[];
@@ -50,25 +51,22 @@ export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({
     const onSubmit = () => {
         const currSubTasks = subTasks.filter(subtask => subtask.col === columns[0].column_id)
                                 .sort((subtask1, subtask2) => subtask1.position - subtask2.position);
-                                
-        if(!!state.title.trim()) {
-            createSubTask(
-                {
-                    columnId: columns[0].column_id,
+                   
+        const payload: createSubTaskRequest = {
+            subtask: {
+                    project_id: projectId!,
+                    task_id: taskId,
                     title: state.title,
-                    taskId,
+                    created_by: member_id as string,
+                    poc_member_id: member_id as string,
+                    col: columns[0].column_id,
                     position: currSubTasks.length ? currSubTasks[currSubTasks.length - 1].position + 65536 : 65536,
-                }
-            );
-            onChange([ ...subTasks, {
-                project_id: projectId!,
-                task_id: taskId,
-                title: state.title,
-                created_by: member_id as string,
-                poc_member_id: member_id as string,
-                col: columns[0].column_id,
-                position: currSubTasks.length ? currSubTasks[currSubTasks.length - 1].position + 65536 : 65536,
-            } ]);
+            },
+		};
+
+        if(!!state.title.trim()) {
+            createSubTask(payload);
+            onChange([ ...subTasks, payload.subtask]);
             onClear();
         }
     }

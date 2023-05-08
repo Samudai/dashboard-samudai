@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import usePopup from 'hooks/usePopup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
@@ -38,8 +38,7 @@ const InvestmentBoard: React.FC = () => {
                         name: projectData.project.title,
                         href: `/${daoid}/projects/${projectData.project.project_id}`,
                         disabled: true,
-                    },
-                    { name: 'Tasks' },
+                    }
                 ]}
             >
                 <div className={css.board_head}>

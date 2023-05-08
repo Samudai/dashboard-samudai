@@ -191,6 +191,7 @@ export const PayoutData: React.FC<PayoutDataProps> = ({
                     <p className={css.data_label}>{data.label}</p>
                 )}
                 isDisabled={!editMode}
+                placeholder='Provider'
             />
 
             <ReactSelect
@@ -204,6 +205,7 @@ export const PayoutData: React.FC<PayoutDataProps> = ({
                     <p className={css.data_label}>{data.label}</p>
                 )}
                 isDisabled={!editMode}
+                placeholder='Currency'
             />
 
             <Input 
@@ -212,6 +214,7 @@ export const PayoutData: React.FC<PayoutDataProps> = ({
                 onChange={(ev) => setLocalData({ ...localData, payout_amount: Number(ev.target.value) })}
                 pattern="[0-9]*"
                 disabled={!editMode}
+                placeholder='Amount'
             />
 
             <div className={css.data_controls}>

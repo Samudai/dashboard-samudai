@@ -112,6 +112,7 @@ export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = (
                     },
                 });
                 setEditMode(false);
+                fetchDetails();
                 toast('Success', 5000, 'Subtask updated successfully', res?.data?.message)();
             })
             .catch((err) => {

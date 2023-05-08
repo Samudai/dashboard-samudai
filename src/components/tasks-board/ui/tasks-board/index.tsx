@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { DropResult } from 'react-beautiful-dnd';
 import { SubtasksBoard } from '../subtasks-board';
 import {
@@ -34,6 +34,7 @@ import { selectAccessList } from 'store/features/common/slice';
 import { getMemberId } from 'utils/utils';
 import { useParams } from 'react-router-dom';
 import { toast } from 'utils/toast';
+import { createTaskRequest } from 'store/services/projects/model';
 
 interface TasksBoardProps {
     className?: string;
@@ -56,6 +57,8 @@ function TasksBoardWrapper({
     option,
     onChangeOption
 }: TasksBoardProps) {
+    const [taskData, setTaskData] = useState(items);
+
     const { subtaskState, detailState, assigneesState, payoutState, postJobState } = useSubtaskState();
     const { targetRef } = useHorizontalScroll<HTMLDivElement>({
         ignoreElements: '[data-card]',
@@ -79,15 +82,15 @@ function TasksBoardWrapper({
 
     const renderItems = useMemo(() => {
         if (groupBy === BoardGroupByEnum.CONTRIBUTOR) {
-            return groupByContributor(columns, items);
+            return groupByContributor(columns, taskData);
         }
 
         if (groupBy === BoardGroupByEnum.DEPARTMENT) {
-            return groupByDepartment(columns, items);
+            return groupByDepartment(columns, taskData);
         }
 
-        return groupByStatus(columns, items);
-    }, [items, groupBy, columns]);
+        return groupByStatus(columns, taskData);
+    }, [taskData, groupBy, columns]);
 
     const handleChange = (groupIndex: number, dropResult: DropResult) => {
         const { source, destination } = dropResult;
@@ -145,18 +148,33 @@ function TasksBoardWrapper({
     };
 
     const handleCreateTask = (title: string, columnId: number) => {
-        const currTasks = items.filter(task => task.col === columnId)
+        const currTasks = taskData.filter(task => task.col === columnId)
                             .sort((task1, task2) => task1.position - task2.position);
 
-        return onSubmit(
-            {
-                columnId,
-                title,
+        const oldTasks = [...taskData];
+        
+        const newTask: createTaskRequest = {
+            task: {
+                project_id: project.project_id!,
+                title: title,
+                created_by: memberId as string,
+                poc_member_id: memberId as string,
+                col: columnId,
                 position: currTasks.length ? currTasks[currTasks.length-1].position + 65536 : 65536,
-            },
+            }
+        };
+
+        setTaskData([...taskData, newTask.task as TaskResponse]);
+
+        return onSubmit(
+            newTask,
             project
-        );
+        ).catch(() => setTaskData(oldTasks));
     };
+
+    useEffect(() => {
+        items.length && setTaskData(items);
+    }, [items]);
 
     return (
         <>
