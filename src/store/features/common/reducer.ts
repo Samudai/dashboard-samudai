@@ -265,12 +265,6 @@ const reducers = {
   ) => {
     state.tokenCurrency = payload.tokenCurrency;
   },
-  changePgpDecryptedPvtKey: (
-    state: CommonSliceState,
-    { payload }: PayloadAction<{ pgpDecryptedPvtKey: string }>
-  ) => {
-    state.pgpDecryptedPvtKey = payload.pgpDecryptedPvtKey;
-  },
 };
 
 export default reducers;

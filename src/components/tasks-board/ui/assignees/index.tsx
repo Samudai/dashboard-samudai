@@ -9,10 +9,11 @@ import { IMember, SubTaskResponse, TaskResponse } from '@samudai_xyz/gateway-con
 import { useLazyGetSubTaskDetailsQuery, useLazyGetTaskDetailsQuery } from 'store/services/projects/tasks';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { ENV } from '@pushprotocol/restapi/src/lib/constants';
-import { selectAccount, selectPgpDecryptedPvtKey, changePgpDecryptedPvtKey } from 'store/features/common/slice';
+import { selectAccount } from 'store/features/common/slice';
 import * as PushAPI from '@pushprotocol/restapi';
 import { getMemberId } from 'utils/utils';
 import store from 'store/store';
+import { changeChatKey, selectChatKey } from 'store/features/chats/slice';
 
 interface AssigneesProps {
     subtaskData?: SubTaskResponse;
@@ -33,7 +34,7 @@ export const Assignees: React.FC<AssigneesProps> = ({ subtaskData, taskData, onC
     const provider = store.getState().commonReducer.provider;
     const _signer = provider?.getSigner();
     const account = useTypedSelector(selectAccount);
-    const pgpDecryptedPvtKey = useTypedSelector(selectPgpDecryptedPvtKey);
+    const pgpDecryptedPvtKey = useTypedSelector(selectChatKey);
     const memberId = getMemberId();
 
     const fetchTaskDetails = async () => {
@@ -82,7 +83,7 @@ export const Assignees: React.FC<AssigneesProps> = ({ subtaskData, taskData, onC
             encryptedPGPPrivateKey: user ? user.encryptedPrivateKey : newUser?.encryptedPrivateKey, 
             signer: _signer
         });
-        dispatch(changePgpDecryptedPvtKey({pgpDecryptedPvtKey: newPgpDecryptedPvtKey}));
+        dispatch(changeChatKey({ chatKey: newPgpDecryptedPvtKey }));
         setPgpDecryptedKey(newPgpDecryptedPvtKey);
     }
 

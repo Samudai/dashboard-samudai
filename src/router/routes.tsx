@@ -135,7 +135,7 @@ const router: IRoute[] = [
         children: [],
     },
     {
-        path: '/messages/:daoid/*',
+        path: '/messages/*',
         component: React.lazy(() => import('pages/messages')),
         sidebar: true,
         access: [],

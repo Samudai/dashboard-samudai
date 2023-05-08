@@ -117,32 +117,22 @@ export function groupByContributor<T extends RequiredFields>(columns: ProjectCol
     };
 
     for (let item of arr) {
-        // if (!item.assignees?.length) {
-        //     unassignedGroup.data.push(item);
-        //     continue;
-        // };
-        let group = groups.find((g) => g.contributor?.member_id === item.created_by_member?.member_id);
-        if (group) {
-            group.data.push(item);
-        } else {
-            groups.push({
-                contributor: item.created_by_member,
-                data: [item],
-                type: 'contributor',
-            });
-        }
-        // item.assignees.forEach(assignee => {
-        //     let group = groups.find((g) => g.contributor?.member_id === assignee.member_id);
-        //     if (group) {
-        //         group.data.push(item);
-        //     } else {
-        //         groups.push({
-        //             contributor: item.created_by_member,
-        //             data: [item],
-        //             type: 'contributor',
-        //         });
-        //     }
-        // })
+        if (!item.assignees?.length) {
+            unassignedGroup.data.push(item);
+            continue;
+        };
+        item.assignees.forEach(assignee => {
+            let group = groups.find((g) => g.contributor?.member_id === assignee.member_id);
+            if (group) {
+                group.data.push(item);
+            } else {
+                groups.push({
+                    contributor: assignee,
+                    data: [item],
+                    type: 'contributor',
+                });
+            }
+        })
     }
 
     unassignedGroup.data.length && groups.push(unassignedGroup);

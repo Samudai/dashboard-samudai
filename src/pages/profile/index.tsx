@@ -2,7 +2,7 @@ import { Suspense, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import clsx from 'clsx';
 import ContributorLayout from 'root/layouts/ContributorLayout/ContributorLayout';
-import { selectStreamId } from 'store/features/common/slice';
+import { selectActiveDao, selectStreamId } from 'store/features/common/slice';
 import { editProfileToggle, selectPopups } from 'store/features/popup/slice';
 import { getMemberByIdResponse } from 'store/services/userProfile/model';
 import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
@@ -22,6 +22,8 @@ import Head from 'ui/head';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import styles from './profile.module.scss';
+import { getProfileNav } from 'components/new-header/lib/getHeaderNav';
+import { HeaderNav } from 'components/new-header/ui/header-nav';
 
 // import styles from './Profile.module.scss';
 
@@ -53,6 +55,8 @@ const Profile = () => {
     const sameMember = memberid === getMemberId();
     const streamId = useTypedSelector(selectStreamId);
     const navigate = useNavigate();
+    const profileNav = getProfileNav();
+    const activeDao = useTypedSelector(selectActiveDao);
 
     useEffect(() => {
         if(type !== undefined && type !== 'profile' && type !== 'projects' && type !== 'clans') {
@@ -96,7 +100,7 @@ const Profile = () => {
         <ContributorLayout className={isProfile && styles.withSidebar} hideSidebar={isProfile}>
             <Head
                 classNameRoot={clsx(styles.head, type && styles.headDefault)}
-                breadcrumbs={[{ name: 'Workspace' }, { name: 'Profile' }]}
+                breadcrumbs={[{ name: 'Account' }, { name: 'Profile' }]}
             >
                 <div className={styles.header}>
                     <Head.Title title="My Profile" />

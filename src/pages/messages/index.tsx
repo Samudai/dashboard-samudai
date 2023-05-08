@@ -26,7 +26,7 @@ const Messages: React.FC = () => {
 
   return (
     <div className={styles.root}>
-      <Header hello />
+      {/* <Header hello /> */}
       <div className={clsx(styles.container, 'container')}>
         <header className={styles.header}>
           <TabNavigation className={styles.headerTabs}>

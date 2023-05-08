@@ -7,6 +7,8 @@ import { useSubtaskState } from 'components/tasks-board/providers/withSubtasks';
 import CommentsIcon from 'ui/SVG/CommentsIcon';
 import ProjectProgress from 'ui/project-progress';
 import css from './task.module.scss';
+import { ProjectsMember } from 'components/@pages/projects/ui/projects-member';
+import Members from 'ui/new-members';
 
 interface TaskProps {
     data: TaskResponse;
@@ -48,16 +50,11 @@ export const Task: React.FC<TaskProps> = ({ data, fields, shaking, cancelShaking
             <h3 className={css.card_title}>{data.title}</h3>
             {fields.includes('person') && (
                 <div className={css.card_person}>
-                    <div className={css.card_person_img}>
-                        <img
-                            src={data.created_by_member?.profile_picture || '/img/icons/user-4.png'}
-                            className="img-cover"
-                            alt="user"
-                        />
-                    </div>
-                    <p className={css.card_person_name}>
-                        {data.created_by_member?.name || 'Unknown'}
-                    </p>
+                    <Members
+                        maxShow={4}
+                        members={data.assignees || []}
+                        size={30}
+                    />
                 </div>
             )}
             <div className={css.card_controls}>

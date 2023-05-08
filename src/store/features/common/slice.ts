@@ -62,7 +62,6 @@ export const selectCreateEvent = (state: RootState) => state.commonReducer.creat
 export const selectProjectDao = (state: RootState) => state.commonReducer.projectDao;
 export const selectTokenCurrency = (state: RootState) =>
   state.commonReducer.tokenCurrency;
-export const selectPgpDecryptedPvtKey = (state: RootState) => state.commonReducer.pgpDecryptedPvtKey;
 export const {
   changeActiveDao,
   changeActiveDaoName,
@@ -105,7 +104,6 @@ export const {
   changeProjectDao,
   addPinnedProjectBulk,
   changeTokenCurrency,
-  changePgpDecryptedPvtKey,
 } = commonSlice.actions;
 
 export default commonSlice.reducer;
