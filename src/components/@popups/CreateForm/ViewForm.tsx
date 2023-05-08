@@ -2,22 +2,13 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Popup from '../components/Popup/Popup';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
-import { AnswerType, GetFormDataItemType, getFormDataItem } from './utils/createFormData';
-import { FormEnums } from '@samudai_xyz/gateway-consumer-types';
 import { selectActiveDao } from 'store/features/common/slice';
 import {
-  useCreateResponseMutation,
   useLazyResponsesByFormIDQuery,
   useLazyTaskResponseByFormQuery,
-  useUpdateFormMutation,
 } from 'store/services/Dashboard/dashboard';
 import { useTypedSelector } from 'hooks/useStore';
-import Loader from 'components/Loader/Loader';
-import Button from 'ui/@buttons/Button/Button';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
-import { toast } from 'utils/toast';
-import CreateFormItem from './CreateFormItem';
-import UpdateFormItem from './UpdateFormItem';
 import ViewFormItem from './ViewFormItem';
 import styles from './styles/CreateForm.module.scss';
 
@@ -51,7 +42,7 @@ const ViewForm: React.FC<ViewFormProps> = ({
     const fun = async () => {
       try {
         setLoad(false);
-        const res = await getResponse(form_id).unwrap();
+        const res = await getResponse(form_id,true).unwrap();
         setData(res?.data?.response.responses);
         console.log(res?.data?.response.responses);
         setLoad(true);
@@ -63,7 +54,7 @@ const ViewForm: React.FC<ViewFormProps> = ({
     const fun2 = async () => {
       try {
         setLoad(false);
-        const res = await taskResponse(response_id || form_id).unwrap();
+        const res = await taskResponse(response_id || form_id, true).unwrap();
         setDiscussionId(res?.data?.discussion_id);
         setFormType(res?.data?.response_type);
         setLoad(true);
@@ -83,11 +74,9 @@ const ViewForm: React.FC<ViewFormProps> = ({
     }
   }, [form_id]);
 
-  const [updateForm] = useUpdateFormMutation();
-  const [createResponse] = useCreateResponseMutation();
   const activeDAO = useTypedSelector(selectActiveDao);
 
-  return load ? (
+  return (
     <Popup className={styles.root}>
       {/* prettier-ignore */}
       <PopupTitle
@@ -97,7 +86,7 @@ const ViewForm: React.FC<ViewFormProps> = ({
       <ul className={styles.body}>
         {!!discussionId && (
           <button
-            style={{ marginLeft: '5px' }}
+            style={{ margin: '0 0 5px 5px' }}
             className={styles.headBtn}
             data-discuss
             onClick={() => {
@@ -119,17 +108,7 @@ const ViewForm: React.FC<ViewFormProps> = ({
             />
           ))}
       </ul>
-      <footer className={styles.controls}>
-        {/* <Button color="green" className={styles.controlsBtn}>
-          <span>Save</span>
-        </Button> */}
-        <Button color="orange" className={styles.controlsBtn} onClick={onClose}>
-          <span>Close</span>
-        </Button>
-      </footer>
     </Popup>
-  ) : (
-    <Loader />
   );
 };
 

@@ -3,10 +3,10 @@ import { Task, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
 import { v4 as uuidv4 } from 'uuid';
 import { useLazyGetTaskDetailsQuery } from 'store/services/projects/tasks';
 import Popup from 'components/@popups/components/Popup/Popup';
-import Button from 'ui/@buttons/Button/Button';
 import CloseButton from 'ui/@buttons/Close/Close';
 import { JobCard } from './components';
 import css from './projects-post-job.module.scss';
+import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types';
 
 interface ProjectsPostJobProps {
     data: Task;
@@ -14,8 +14,7 @@ interface ProjectsPostJobProps {
 }
 
 export interface ITaskPayout {
-    id: string;
-    provider: string;
+    provider: Provider;
     currency: string;
     amount: string | number;
 }
@@ -24,7 +23,6 @@ export interface ITaskJob {
     id: string;
     type: 'Task' | 'Bounties';
     skills: string[];
-    count_winners: number;
     payouts: ITaskPayout[];
 }
 
@@ -32,7 +30,6 @@ const getDefaultJob = (): ITaskJob => ({
     id: uuidv4(),
     type: 'Task',
     skills: [],
-    count_winners: 0,
     payouts: [],
 });
 
@@ -75,7 +72,7 @@ export const ProjectsPostJob: React.FC<ProjectsPostJobProps> = ({ data, onClose 
         for (let { payouts } of jobs) {
             for (let { currency, amount } of payouts) {
                 if (!+amount) continue;
-                total[currency] = total[currency] ? total[currency] + +amount : +amount;
+                total[currency] = total[amount] ? total[currency] + +amount : +amount;
             }
         }
 
@@ -85,15 +82,13 @@ export const ProjectsPostJob: React.FC<ProjectsPostJobProps> = ({ data, onClose 
     return (
         <Popup className={css.creator}>
             <div className={css.creator_head}>
-                <h2 className={css.creator_title}>Setup a Payout</h2>
+                <h2 className={css.creator_title}>Post a Job</h2>
                 <CloseButton className={css.creator_closeBtn} onClick={onClose} />
             </div>
             <div className={css.creator_content}>
-                <h3 className={css.creator_content_title}>Task</h3>
                 <ul className={css.creator_content_list}>
-                    <JobCard title={taskData.title} data={jobs[0]} onChange={onChangeJob} />
+                    <JobCard taskData={taskData} data={jobs[0]} onChange={onChangeJob} />
                 </ul>
-                <h3 className={css.creator_content_title}>Sub Task</h3>
             </div>
             <div className={css.creator_total}>
                 <h3 className={css.creator_content_title}>Total Payout</h3>
@@ -111,11 +106,11 @@ export const ProjectsPostJob: React.FC<ProjectsPostJobProps> = ({ data, onClose 
                         </div>
                     ))}
             </div>
-            <div className={css.creator_controls}>
+            {/* <div className={css.creator_controls}>
                 <Button className={css.creator_confirmBtn} color="green">
                     <span>Post Jobs</span>
                 </Button>
-            </div>
+            </div> */}
         </Popup>
     );
 };

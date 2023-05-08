@@ -16,7 +16,7 @@ import css from './forum-invite.module.scss';
 interface IMember {
     member_id?: string;
     profile_picture?: string | null;
-    username?: string;
+    username: string;
     name?: string;
 }
 interface ForumInviteProps {

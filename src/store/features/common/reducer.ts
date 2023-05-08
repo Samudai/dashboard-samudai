@@ -26,6 +26,12 @@ const reducers = {
   ) => {
     state.provider = payload.provider;
   },
+  changeWallet: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ wallet: ethers.Wallet }>
+  ) => {
+    state.wallet = payload.wallet;
+  },
   changeAccount: (
     state: CommonSliceState,
     { payload }: PayloadAction<{ account: string }>
@@ -142,6 +148,12 @@ const reducers = {
     { payload }: PayloadAction<{ socket: Socket }>
   ) => {
     state.socket = payload.socket;
+  },
+  setPushNotificationSocket: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ pushSDKSocket: Socket }>
+  ) => {
+    state.pushSDKSocket = payload.pushSDKSocket;
   },
   changeUrl: (state: CommonSliceState, { payload }: PayloadAction<{ url: string }>) => {
     state.url = payload.url;

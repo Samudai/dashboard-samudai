@@ -1,27 +1,24 @@
-import React, { useState } from 'react';
+import React from 'react';
 import FileInput from 'ui/@form/FileInput/FileInput';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import SendIcon from 'ui/SVG/SendIcon';
 import { useCreateMessage } from '../../lib/hooks';
-import { GifIcon } from '../icons/gif-icon';
 import { SmileIcon } from '../icons/smile-icon';
 import css from './forum-comments-panel.module.scss';
 
 interface ForumCommentsPanelProps {
     discussionId: string;
-    fetchComments: () => Promise<void>;
 }
 
 export const ForumCommentsPanel: React.FC<ForumCommentsPanelProps> = ({
     discussionId,
-    fetchComments
 }) => {
     const {  
         text,
         setText,
         handleSend,
         handleFileLoad
-    } = useCreateMessage(discussionId, fetchComments);
+    } = useCreateMessage(discussionId);
 
     const onSubmit = (ev: React.FormEvent<HTMLFormElement>) => {
         ev.preventDefault();
@@ -44,12 +41,12 @@ export const ForumCommentsPanel: React.FC<ForumCommentsPanelProps> = ({
                     accept='images/gif'
                     onChange={handleFileLoad}
                 >
-                    <GifIcon />
+                    <img src="/img/icons/chat-file.svg" alt="icon" />
                 </FileInput>
 
-                <button className={css.panel_smileBtn} type="button">
+                {/* <button className={css.panel_smileBtn} type="button">
                     <SmileIcon />
-                </button>
+                </button> */}
 
                 <button className={css.panel_sendBtn} type="submit">
                     <SendIcon />

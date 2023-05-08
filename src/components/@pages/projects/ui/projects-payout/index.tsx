@@ -1,15 +1,21 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { Task, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
-import { useLazyGetTaskDetailsQuery } from 'store/services/projects/tasks';
+import React, { useMemo } from 'react';
 import Popup from 'components/@popups/components/Popup/Popup';
-import Button from 'ui/@buttons/Button/Button';
 import CloseButton from 'ui/@buttons/Close/Close';
-import { IMember } from 'utils/types/User';
 import { PayoutItem } from './components';
 import css from './projects-payout.module.scss';
+import { useTypedSelector } from 'hooks/useStore';
+import { payoutsList } from 'store/features/projects/projectSlice';
+import { AccessEnums, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
+import { selectAccessList } from 'store/features/common/slice';
+import { useParams } from 'react-router-dom';
+import { getMemberId } from 'utils/utils';
 
 interface ProjectsPayoutProps {
-    data: Task;
+    link: {
+        type: 'task' | 'subtask',
+        id: string
+    }
+    taskData?: TaskResponse,
     onClose?: () => void;
 }
 
@@ -17,65 +23,33 @@ export interface ITransaction {
     id: string;
     provider: string;
     currency: string;
-    amount: string | number;
+    ammount: string | number;
 }
 
-export interface IPayout {
-    id: string;
-    task_id?: string;
-    subtask_id?: string;
-    receiver: IMember;
-    payout: ITransaction[];
-}
-
-export const ProjectsPayout: React.FC<ProjectsPayoutProps> = ({ data, onClose }) => {
-    const [payoutList, setPayoutList] = useState<IPayout[]>([]);
-    const [taskData, setTaskData] = useState<TaskResponse>(data!); 
-    const [getDetails] = useLazyGetTaskDetailsQuery();
-
-    const fetchTask = async () => {
-        localStorage.setItem('_taskid', data.task_id!);
-        localStorage.setItem('_projectid', data.project_id!);
-
-        getDetails(data?.task_id!)
-            .unwrap()
-            .then((res) => {
-                setTaskData({
-                    ...taskData,
-                    assignees: res?.data?.assignees || [],
-                    payout: res?.data?.payout || [],
-                    subtasks: res?.data?.subtasks || [],
-                });
-            })
-            .finally(() => {
-                localStorage.removeItem('_taskid');
-                localStorage.removeItem('_projectid');
-            });
-    };
-
-    useEffect(() => {
-        fetchTask();
-    }, []);
-
-    const contributors = useMemo(() => {
-        if (!taskData.assignees) return [];
-        return taskData.assignees.filter(
-            (c) => payoutList.findIndex((f) => f.receiver.member_id === c.member_id) === -1
-        );
-    }, [taskData.assignees, payoutList]);
+export const ProjectsPayout: React.FC<ProjectsPayoutProps> = ({ link, taskData, onClose }) => {
+    const { daoid } = useParams();
+    const payoutList = useTypedSelector(payoutsList);
+    const daoAccess = useTypedSelector(selectAccessList)?.[daoid!];
 
     const totalPayout = useMemo(() => {
         const total: Record<string, number> = {};
 
-        for(let { payout } of payoutList) {
-            for(let { currency, amount } of payout) {
-                if(!+amount) continue;
-                total[currency] = total[currency] ? total[currency] + +amount : +amount;
-            }
+        for(let {payout_currency, payout_amount} of payoutList) {
+            if(!+payout_amount) continue;
+            total[payout_currency] = total[payout_currency] ? total[payout_currency] + +payout_amount : +payout_amount;
         }
 
         return Object.entries(total);
     }, [payoutList]);
+
+    const access = useMemo(
+        () =>
+            daoAccess === AccessEnums.AccessType.MANAGE_DAO ||
+            daoAccess === AccessEnums.AccessType.MANAGE_PROJECT ||
+            daoAccess === AccessEnums.AccessType.CREATE_TASK ||
+            taskData?.poc_member_id === getMemberId(),
+        [daoid, taskData]
+    );
 
     return (
         <Popup className={css.payout}>
@@ -88,14 +62,11 @@ export const ProjectsPayout: React.FC<ProjectsPayoutProps> = ({ data, onClose })
                 <ul className={css.payout_content_list}>
                     <li className={css.payout_content_item}>
                         <PayoutItem
-                            title={taskData.title}
-                            contributors={contributors}
-                            payoutList={payoutList}
-                            onChangePayout={setPayoutList}
+                            link={link}
+                            access={access}
                         />
                     </li>
                 </ul>
-                <h3 className={css.payout_content_title}>Sub Task</h3>
             </div>
             <div className={css.payout_total}>
                 <h3 className={css.payout_content_title}>Total Payout</h3>
@@ -112,11 +83,11 @@ export const ProjectsPayout: React.FC<ProjectsPayoutProps> = ({ data, onClose })
                     </div>
                 ))}
             </div>
-            <div className={css.payout_controls}>
+            {/* <div className={css.payout_controls}>
                 <Button className={css.payout_confirmBtn} color="green">
                     <span>Confirm Payout</span>
                 </Button>
-            </div>
+            </div> */}
         </Popup>
     );
 };

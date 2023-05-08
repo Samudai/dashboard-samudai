@@ -62,11 +62,11 @@ export const useFilter = (discussionTags: string[]) => {
                 if (tags.includes('All')) {
                     discussionList.push(discussion);
                 } else {
-                    // if(
-                    //     tags.findIndex(t => discussion.tags.includes(c)) === -1
-                    // ) {
-                    //     continue;
-                    // }
+                    if(
+                        tags.findIndex(c => discussion.tags && discussion.tags.includes(c)) === -1
+                    ) {
+                        continue;
+                    }
                     discussionList.push(discussion);
                 }
             }
@@ -80,11 +80,16 @@ export const useFilter = (discussionTags: string[]) => {
         setFilter({ ...filter, tags: ['All', ...filter.tags] });
     };
 
+    const updateTags = (tags: string[]) => {
+        setFilter({...filter, tags: ['All', ...tags]});
+    }
+
     return {
         toggleCategory,
         toggleTags,
         filterDiscussions,
         filter,
         updateFilter,
+        updateTags,
     };
 };

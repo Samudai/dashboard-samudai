@@ -3,32 +3,19 @@ import { useParams } from 'react-router-dom';
 import AllProjects from '../elements/AllProjects';
 import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
-import {
-  changeProjectid,
-  selectActiveDao,
-  selectRoles,
-} from 'store/features/common/slice';
+import { changeProjectid, selectActiveDao, selectRoles } from 'store/features/common/slice';
 import { projectsList } from 'store/features/projects/projectSlice';
 import { selectProjects } from 'store/features/projects/slice';
 import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
-import {
-  useGetAssignedTaskQuery,
-  useGetPersonalTasksQuery,
-  useGetProjectByIdQuery,
-  useGetProjectByLinkIdQuery,
-  useGetTasksByProjectIdQuery,
-} from 'store/services/projects/totalProjects';
-import {
-  useGetAllProjectByMemberIdMutation,
-  useGetProjectByMemberIdMutation,
-} from 'store/services/userProfile/userProfile';
+import { useGetAssignedTaskQuery, useGetPersonalTasksQuery, useGetProjectByIdQuery, useGetProjectByLinkIdQuery, useGetTasksByProjectIdQuery } from 'store/services/projects/totalProjects';
+import { useGetAllProjectByMemberIdMutation, useGetProjectByMemberIdMutation } from 'store/services/userProfile/userProfile';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import LastActiveProject from 'components/@pages/profile/elements/LastActiveProject';
 import ProjectSelect from 'components/@popups/ProjectImport/elements/ProjectSelect';
 import TaskAdd from 'components/@popups/TaskAdd/TaskAdd';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import Board from 'components/Board/Board';
+// import Board from 'components/Board/Board';
 import Loader from 'components/Loader/Loader';
 import TaskCalendar from 'components/TaskCalendar/TaskCalendar';
 import { ProjectCard } from 'components/project';
@@ -41,6 +28,7 @@ import PlusIcon from 'ui/SVG/PlusIcon';
 import { KanbanHelper, dynamicColumnType } from 'utils/helpers/KanbanHelper';
 import { getMemberId } from 'utils/utils';
 import styles from '../styles/Projects.module.scss';
+
 
 type viewType = {
   type: 'kanban' | 'calendar';
@@ -87,6 +75,15 @@ const Projects: React.FC = () => {
   const { memberid } = useParams();
   const [userData, setUserData] = useState<any[]>([]);
 
+  const afterFetch = async (res: any) => {
+    try {
+      setData(res?.data);
+      console.log(res?.data);
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
   const fun = () => {
     const obj: any = [];
     getDao(getMemberId()!)
@@ -113,8 +110,9 @@ const Projects: React.FC = () => {
   };
   const { data: projectData1, isSuccess: projectSuccess1 } =
     useGetProjectByLinkIdQuery(member_id);
-  const [getProjects, { data: getProjectsData, isSuccess, isError }] =
-    useGetAllProjectByMemberIdMutation();
+  const [getProjects, result] = useGetAllProjectByMemberIdMutation({
+    fixedCacheKey: activeDAO + getMemberId(),
+  });
   // const { data: projectData, isSuccess: projectSuccess } =
   //   useGetProjectByIdQuery(member_id);
   // const { data: taskData, isSuccess: taskSuccess } =
@@ -127,15 +125,18 @@ const Projects: React.FC = () => {
 
   const fetchProjects = async () => {
     console.log('payload', payload);
-    getProjects(payload)
-      .unwrap()
-      .then((res) => {
-        setData(res?.data);
-        console.log(res?.data);
-      })
-      .catch((err) => {
-        console.error(err);
-      });
+    if (result.data) {
+      afterFetch(result.data);
+    } else {
+      getProjects(payload)
+        .unwrap()
+        .then((res) => {
+          afterFetch(res);
+        })
+        .catch((err) => {
+          console.error(err);
+        });
+    }
   };
 
   useEffect(() => {
@@ -274,7 +275,7 @@ const Projects: React.FC = () => {
           )}
         </RouteHeader>
         <div className={styles.calendars}>
-          {view === defaultViews.Kanban && !!project1 && <Board project={project1} />}
+          {/* {view === defaultViews.Kanban && !!project1 && <Board project={project1} />} */}
           {view === defaultViews.Calendar && !!project1 && (
             <TaskCalendar className={styles.taskCalendar} project={project1} />
           )}

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
-import { HeaderNavItem } from './lib/getHeaderNav';
+import { NavLink, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { HeaderNavItem, getProfileNav } from './lib/getHeaderNav';
 import { HeaderNav } from './ui/header-nav';
 import { HeaderSearch } from './ui/header-search';
 import { HeaderUser } from './ui/header-user';
@@ -16,6 +16,7 @@ import { getActiveNav, getHeaderNav } from './lib';
 import css from './header.module.scss';
 
 const nav = getHeaderNav();
+const profileNav = getProfileNav();
 
 const Header: React.FC = () => {
     const activeDao = useTypedSelector(selectActiveDao);
@@ -24,8 +25,13 @@ const Header: React.FC = () => {
     const [activeLink, setActiveLink] = useState(
         getActiveNav(location.pathname, { daoId: activeDao })
     );
+    const [currLink, setCurrLink] = useState(
+        getActiveNav(location.pathname, { daoId: activeDao })
+    );
     const firstRender = useRef(false);
     const feedModal = usePopup();
+    const { daoid } = useParams();
+    const navigate = useNavigate();
 
     const onClickGroup = (item: HeaderNavItem) => {
         setActiveLink({
@@ -43,21 +49,32 @@ const Header: React.FC = () => {
             daoId: activeDao,
             accountId: accountData?.data?.member_id
         }));
+        setCurrLink(getActiveNav(location.pathname, { 
+            daoId: activeDao,
+            accountId: accountData?.data?.member_id
+        }));
     }, [activeDao, location.pathname]);
 
     return (
-        <header className={clsx(css.header, activeLink.groupName === '' && css.headerNone)}>
+        <header
+            className={clsx(css.header, currLink.groupName === '' && css.headerNone)}
+            onMouseLeave={() => setCurrLink(activeLink)}   
+        >
             <div className="container">
                 <div className={css.header_content}>
                     <nav className={css.header_nav}>
                         {nav.map((item) => (
                             <button
-                                onClick={() => onClickGroup(item)}
+                                // onClick={() => onClickGroup(item)}
                                 className={clsx(
                                     css.header_nav_item,
-                                    activeLink.groupName === item.name && css.header_nav_itemActive
+                                    currLink.groupName === item.name && css.header_nav_itemActive
                                 )}
                                 key={item.name}
+                                onMouseEnter={() => setCurrLink({
+                                    groupName: item.name,
+                                    links: item.sublinks.slice(),
+                                })}
                             >
                                 {<item.icon />}
                                 <span>{item.name}</span>
@@ -79,18 +96,27 @@ const Header: React.FC = () => {
                         >
                             <NotificationIcon />
                         </NavLink>
-                        <button className={css.header_controls_btn}>
+                        <button className={css.header_controls_btn} onClick={() => navigate('/messages')}>
                             <SidebarIcons.Sms />
                         </button>
                     </div>
 
-                    <HeaderUser className={css.header_user} />
+                    <div
+                        className={css.header_user}
+                        // onMouseEnter={() => setCurrLink({
+                        //     groupName: profileNav.name,
+                        //     links: profileNav.sublinks.slice(),
+                        // })}
+                    >
+                        <HeaderUser />
+                    </div>
+
                 </div>
             </div>
             <HeaderNav
                 daoId={activeDao}
                 accountId={accountData?.data?.member_id || ''}
-                links={activeLink.links}
+                links={currLink.links}
             />
             <PopupBox
                 active={feedModal.active}

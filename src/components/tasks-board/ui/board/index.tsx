@@ -39,9 +39,9 @@ export function Board<T extends RequiredFields>({
                                 >
                                     {group.items.map((item, index) => (
                                         <Draggable
-                                            key={item.task_id || item.subtask_id}
+                                            key={item.task_id || item.subtask_id || item.response_id}
                                             draggableId={
-                                                item.task_id || item.subtask_id || index.toString()
+                                                item.task_id || item.subtask_id || item.response_id || index.toString()
                                             }
                                             index={index}
                                         >

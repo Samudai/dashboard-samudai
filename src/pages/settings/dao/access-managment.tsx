@@ -15,7 +15,7 @@ import {
   useLazyGetRolesQuery,
   useUpdateAccessMutation,
 } from 'store/services/Settings/settings';
-import { IMember } from 'store/services/projects/model';
+// import { IMember } from 'store/services/projects/model';
 import store from 'store/store';
 import { useTypedSelector } from 'hooks/useStore';
 import AccessManagmentItem from 'components/@pages/settings/AccessManagmentItem';
@@ -29,6 +29,7 @@ import sendNotification from 'utils/notification/sendNotification';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import styles from 'styles/pages/access-managment.module.scss';
+import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
 
 interface AccessManagmentProps {}
 export interface FormDataType {
@@ -159,6 +160,12 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
           by: NotificationsEnums.NotificationCreatedby.MEMBER,
           metadata: {
             id: activeDao!,
+            extra: {
+              header: 'Dao Access Updated',
+              body: `${
+                store.getState().commonReducer.userName
+              } updated dao access`,
+            },
             // id: paymentMock.payment_id,
           },
           type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
@@ -227,6 +234,12 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
           by: NotificationsEnums.NotificationCreatedby.MEMBER,
           metadata: {
             id: activeDao!,
+            extra: {
+              header: 'Project Access Updated',
+              body: `${
+                store.getState().commonReducer.userName
+              } updated project access for DAO`,
+            },
             // id: paymentMock.payment_id,
           },
           type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
@@ -295,6 +308,12 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
           by: NotificationsEnums.NotificationCreatedby.MEMBER,
           metadata: {
             id: activeDao!,
+            extra: {
+              header: 'Task Access Updated',
+              body: `${
+                store.getState().commonReducer.userName
+              } updated task access for DAO`,
+            },
             // id: paymentMock.payment_id,
           },
           type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,

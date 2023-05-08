@@ -8,13 +8,11 @@ import {
     Task,
 } from '@samudai_xyz/gateway-consumer-types';
 import { selectActiveDao } from 'store/features/common/slice';
-import { updateInvestmentItem, updateItem } from 'store/features/jobs/slice';
+import { updateItem } from 'store/features/jobs/slice';
 import { useGetTaskForFormQuery } from 'store/services/projects/tasks';
 import {
     useGetTasksByProjectIdQuery,
     useUpdateColumnsMutation,
-    useUpdateInvestmentColumnsMutation,
-    useUpdateInvestmentRowMutation,
     useUpdateRowMutation,
 } from 'store/services/projects/totalProjects';
 import store from 'store/store';
@@ -31,8 +29,6 @@ export interface ITaskData extends Omit<Task, 'created_by'> {
 
 export const useTasks = () => {
     const { projectData, isSuccess: projectSuccess, isLoading: projectLoading } = useFetchProject();
-    const [updateInvestmentColumn] = useUpdateInvestmentColumnsMutation();
-    const [updateInvestmentRow] = useUpdateInvestmentRowMutation();
     const [updateColumn] = useUpdateColumnsMutation();
     const [updateRow] = useUpdateRowMutation();
     const member_id = getMemberId();
@@ -55,32 +51,16 @@ export const useTasks = () => {
             !activeDAO,
     });
 
-    const { data: taskForFormData, isLoading: secondLoading } = useGetTaskForFormQuery(projectId!, {
-        skip:
-            !daoid ||
-            !activeDAO ||
-            !projectId ||
-            projectData?.project?.project_type !== ProjectEnums.ProjectType.INVESTMENT,
-    });
-
     const fetchTasks = () => {
-        if (
-            !!activeDAO &&
-            projectSuccess &&
-            projectData?.project?.project_type !== ProjectEnums.ProjectType.INVESTMENT
-        ) {
-            console.log('td', taskData)
+        if (!!activeDAO && projectSuccess) {
             setTasks(taskData?.data || []);
             setContributors(taskData?.contributors || [])
-        } else if(!!activeDAO && projectSuccess) {
-            console.log('tfd', taskForFormData)
-            setTasks(taskForFormData?.data || []);
-            setContributors(taskForFormData?.contributors || [])
         }
     };
 
     const updateTask = (newTask: Task, dropResult: DropResult) => {
         const oldTasks = tasks.slice();
+        const oldTask = oldTasks.find(task => task.task_id === newTask.task_id);
         const project = projectData?.project;
         if (!project) return;
         const columns = project.columns || [];
@@ -91,211 +71,40 @@ export const useTasks = () => {
             tasks.map((task) => (task.task_id === newTask.task_id ? newTask : task))
         );
 
-        if (project.project_type === 'investment') {
-            if (newTask && colNew) {
-                updateInvestmentColumn({
-                    response_id: newTask?.response_id!,
-                    col: colNew?.column_id,
-                    updated_by: member_id,
-                })
-                    .unwrap()
-                    .then((res) => {
-                        dispatch(
-                            updateInvestmentItem({
-                                project_id: project.project_id!,
-                                task: newTask,
-                            })
-                        );
+        const checkCol = oldTask?.col === newTask.col;
+        const checkPos = oldTask?.position === newTask.position;
 
-                        if (newTask.col === columns.length - 1) {
-                            sendNotification({
-                                to: [newTask?.poc_member_id!],
-                                for: NotificationsEnums.NotificationFor.MEMBER,
-                                from: member_id,
-                                origin: `projects/${newTask?.project_id}/updateInvestmentTask/${newTask?.response_id}`,
-                                by: NotificationsEnums.NotificationCreatedby.MEMBER,
-                                metadata: {
-                                    id: newTask?.response_id!,
-                                    // id: paymentMock.payment_id,
-                                },
-                                type: NotificationsEnums.SocketEventsToService.TASK_REVIEW,
-                            });
-                        }
+        if (!checkCol) {
+            updateColumn({
+                task_id: newTask?.task_id!,
+                col: colNew?.column_id,
+                updated_by: member_id,
+            })
+                .unwrap()
+                .then((res) => {
+                    dispatch(
+                        updateItem({
+                            project_id: project.project_id!,
+                            task: newTask,
+                        })
+                    );
 
-                        if (newTask.col === columns.length) {
-                            updateActivity({
-                                dao_id: daoid!,
-                                member_id: getMemberId(),
-                                project_id: newTask.project_id!,
-                                task_id: newTask.response_id!,
-                                discussion_id: '',
-                                job_id: '',
-                                payment_id: '',
-                                bounty_id: '',
-                                action_type: ActivityEnums.ActionType.TASK_COMPLETED,
-                                visibility: ActivityEnums.Visibility.PUBLIC,
-                                member: {
-                                    username:
-                                        store.getState().commonReducer?.member?.data.username || '',
-                                    profile_picture:
-                                        store.getState().commonReducer?.member?.data
-                                            .profile_picture || '',
-                                },
-                                dao: {
-                                    dao_name: store.getState().commonReducer?.activeDaoName || '',
-                                    profile_picture:
-                                        store.getState().commonReducer?.profilePicture || '',
-                                },
-                                project: {
-                                    project_name: '',
-                                },
-                                task: {
-                                    task_name: newTask?.title!,
-                                },
-                                action: {
-                                    message: '',
-                                },
-                                metadata: {
-                                    id: newTask?.response_id!,
-                                    title: newTask?.title!,
-                                    from: dropResult.source?.droppableId!,
-                                    to: dropResult.destination?.droppableId!,
-                                },
-                            });
-                        }
-
-                        updateActivity({
-                            dao_id: daoid!,
-                            member_id: getMemberId(),
-                            project_id: newTask.project_id!,
-                            task_id: newTask.response_id!,
-                            discussion_id: '',
-                            job_id: '',
-                            payment_id: '',
-                            bounty_id: '',
-                            action_type: ActivityEnums.ActionType.TASK_UPDATED,
-                            visibility: ActivityEnums.Visibility.PUBLIC,
-                            member: {
-                                username:
-                                    store.getState().commonReducer?.member?.data.username || '',
-                                profile_picture:
-                                    store.getState().commonReducer?.member?.data.profile_picture ||
-                                    '',
-                            },
-                            dao: {
-                                dao_name: store.getState().commonReducer?.activeDaoName || '',
-                                profile_picture:
-                                    store.getState().commonReducer?.profilePicture || '',
-                            },
-                            project: {
-                                project_name: '',
-                            },
-                            task: {
-                                task_name: newTask?.title!,
-                            },
-                            action: {
-                                message: '',
-                            },
+                    if (colNew.column_id === columns.length - 1) {
+                        sendNotification({
+                            to: [newTask?.poc_member_id!],
+                            for: NotificationsEnums.NotificationFor.MEMBER,
+                            from: member_id,
+                            origin: `projects/${newTask?.project_id}/updateTask/${newTask?.task_id}`,
+                            by: NotificationsEnums.NotificationCreatedby.MEMBER,
                             metadata: {
-                                id: newTask?.response_id!,
-                                title: newTask?.title!,
-                                from: dropResult.source?.droppableId!,
-                                to: dropResult.destination?.droppableId!,
+                                id: newTask?.task_id!,
+                                // id: paymentMock.payment_id,
                             },
+                            type: NotificationsEnums.SocketEventsToService.TASK_REVIEW,
                         });
-                    })
-                    .catch(() => {
-                        setTasks(oldTasks);
-                    });
-            } else if (newTask) {
-                updateInvestmentRow({
-                    taskResponsePosition: {
-                        response_id: newTask?.response_id!,
-                        updated_by: member_id,
-                        position: newTask.position,
-                        project_id: project.project_id!,
-                    },
-                })
-                    .unwrap()
-                    .then((res) => {
-                        dispatch(
-                            updateInvestmentItem({
-                                project_id: project.project_id!,
-                                task: newTask,
-                            })
-                        );
-                    });
-            }
-        } else {
-            if (colNew && newTask) {
-                updateColumn({
-                    task_id: newTask?.task_id,
-                    col: colNew?.column_id,
-                    updated_by: member_id,
-                })
-                    .unwrap()
-                    .then((res) => {
-                        dispatch(
-                            updateItem({
-                                project_id: project.project_id!,
-                                task: newTask,
-                            })
-                        );
-                        if (colNew.column_id === columns.length - 1) {
-                            sendNotification({
-                                to: [newTask?.poc_member_id!],
-                                for: NotificationsEnums.NotificationFor.MEMBER,
-                                from: member_id,
-                                origin: `projects/${newTask?.project_id}/updateTask/${newTask?.task_id}`,
-                                by: NotificationsEnums.NotificationCreatedby.MEMBER,
-                                metadata: {
-                                    id: newTask?.task_id!,
-                                    // id: paymentMock.payment_id,
-                                },
-                                type: NotificationsEnums.SocketEventsToService.TASK_REVIEW,
-                            });
-                        }
-                        if (colNew.column_id === columns.length - 1) {
-                            updateActivity({
-                                dao_id: daoid!,
-                                member_id: getMemberId(),
-                                project_id: newTask.project_id!,
-                                task_id: newTask.task_id!,
-                                discussion_id: '',
-                                job_id: '',
-                                payment_id: '',
-                                bounty_id: '',
-                                action_type: ActivityEnums.ActionType.TASK_COMPLETED,
-                                visibility: ActivityEnums.Visibility.PUBLIC,
-                                member: {
-                                    username:
-                                        store.getState().commonReducer?.member?.data.username || '',
-                                    profile_picture:
-                                        store.getState().commonReducer?.member?.data
-                                            .profile_picture || '',
-                                },
-                                dao: {
-                                    dao_name: store.getState().commonReducer?.activeDaoName || '',
-                                    profile_picture:
-                                        store.getState().commonReducer?.profilePicture || '',
-                                },
-                                project: {
-                                    project_name: '',
-                                },
-                                task: {
-                                    task_name: newTask?.title!,
-                                },
-                                action: {
-                                    message: '',
-                                },
-                                metadata: {
-                                    id: newTask?.task_id!,
-                                    title: newTask?.title!,
-                                    from: dropResult.source?.droppableId!,
-                                    to: dropResult.destination?.droppableId!,
-                                },
-                            });
-                        }
+                    }
+
+                    if (colNew.column_id === columns.length - 1) {
                         updateActivity({
                             dao_id: daoid!,
                             member_id: getMemberId(),
@@ -305,14 +114,14 @@ export const useTasks = () => {
                             job_id: '',
                             payment_id: '',
                             bounty_id: '',
-                            action_type: ActivityEnums.ActionType.TASK_UPDATED,
+                            action_type: ActivityEnums.ActionType.TASK_COMPLETED,
                             visibility: ActivityEnums.Visibility.PUBLIC,
                             member: {
                                 username:
                                     store.getState().commonReducer?.member?.data.username || '',
                                 profile_picture:
-                                    store.getState().commonReducer?.member?.data.profile_picture ||
-                                    '',
+                                    store.getState().commonReducer?.member?.data
+                                        .profile_picture || '',
                             },
                             dao: {
                                 dao_name: store.getState().commonReducer?.activeDaoName || '',
@@ -335,42 +144,80 @@ export const useTasks = () => {
                                 to: dropResult.destination?.droppableId!,
                             },
                         });
-                    })
-                    .catch(() => {
-                        setTasks(oldTasks);
+                    }
+
+                    updateActivity({
+                        dao_id: daoid!,
+                        member_id: getMemberId(),
+                        project_id: newTask.project_id!,
+                        task_id: newTask.task_id!,
+                        discussion_id: '',
+                        job_id: '',
+                        payment_id: '',
+                        bounty_id: '',
+                        action_type: ActivityEnums.ActionType.TASK_UPDATED,
+                        visibility: ActivityEnums.Visibility.PUBLIC,
+                        member: {
+                            username:
+                                store.getState().commonReducer?.member?.data.username || '',
+                            profile_picture:
+                                store.getState().commonReducer?.member?.data.profile_picture ||
+                                '',
+                        },
+                        dao: {
+                            dao_name: store.getState().commonReducer?.activeDaoName || '',
+                            profile_picture:
+                                store.getState().commonReducer?.profilePicture || '',
+                        },
+                        project: {
+                            project_name: '',
+                        },
+                        task: {
+                            task_name: newTask?.title!,
+                        },
+                        action: {
+                            message: '',
+                        },
+                        metadata: {
+                            id: newTask?.task_id!,
+                            title: newTask?.title!,
+                            from: dropResult.source?.droppableId!,
+                            to: dropResult.destination?.droppableId!,
+                        },
                     });
-            } else {
-                updateRow({
-                    task_id: newTask?.task_id,
-                    updated_by: member_id,
-                    position: newTask.position,
-                    project_id: project.project_id!,
                 })
-                    .unwrap()
-                    .then((res) => {
-                        dispatch(
-                            updateItem({
-                                project_id: project.project_id!,
-                                task: newTask,
-                            })
-                        );
-                        if (colNew.column_id === columns.length - 1) {
-                            console.log('in review');
-                        }
-                    })
-                    .catch((err) => {
-                        setTasks(oldTasks);
-                    });
-            }
-        }
+                .catch(() => {
+                    setTasks(oldTasks);
+                });
+        };
+        if (!checkPos) {
+            updateRow({
+                task_id: newTask?.task_id!,
+                updated_by: member_id,
+                position: newTask.position,
+                project_id: project.project_id!,
+            })
+                .unwrap()
+                .then((res) => {
+                    dispatch(
+                        updateItem({
+                            project_id: project.project_id!,
+                            task: newTask,
+                        })
+                    );
+                })
+                .catch((err) => {
+                    setTasks(oldTasks);
+                });
+        };
     };
 
     useEffect(() => {
         fetchTasks();
-    }, [daoid, projectId, taskData, taskForFormData, activeDAO, projectData]);
+    }, [daoid, projectId, taskData, activeDAO, projectData]);
 
     return {
-        isLoading: firstLoading || secondLoading || projectLoading,
+        isLoading: firstLoading || projectLoading,
         updateTask,
         contributors,
         projectData,

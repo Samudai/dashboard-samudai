@@ -40,9 +40,36 @@ const Activity: React.FC = (props = {}) => {
     return str.substring(indexOfSpace + 1);
   };
 
+  const afterActivity = (res: activityResponse) => {
+    console.log('activity', res);
+    setActivityResponse(res);
+    const data = res.data.map((item, id) => {
+      return {
+        idx: id,
+        img: item.member.profile_picture,
+        name: item.member.username,
+        action: removeFirstWord(item.action.message),
+        time: getTime(item.timestamp_property),
+      };
+    });
+    console.log('activity resp', data);
+    let uniq: any = {};
+    res.data.forEach((item) => {
+      if (item.project_id) {
+        uniq[item.project_id] = {
+          project_id: item.project_id,
+          project_name: item.project?.project_name,
+        };
+      }
+    });
+    const projects = Object.values(uniq).map((item: any) => item);
+    setProject(projects);
+    setData(data);
+  };
+
   useEffect(() => {
     // fetchData();
-    getActivity(daoid!)
+    getActivity(daoid!,true)
       .unwrap()
       .then((res) => {
         setActivityResponse(res);
@@ -71,6 +98,15 @@ const Activity: React.FC = (props = {}) => {
       .catch(() => {
         setData([]);
       });
+
+    getActivity(daoid!)
+      .unwrap()
+      .then((res) => {
+        afterActivity(res);
+      })
+      .catch(() => {
+        setData([]);
+      });  
   }, [daoid]);
 
   return (

@@ -45,7 +45,7 @@ const Calendar: React.FC = () => {
   const eventPopupBool = useTypedSelector(selectEventPopUp);
   const [dData, setDData] = useState<any[]>([]);
   const [fetchDData, loading1] = useRequest(async function () {
-    const response = await getDiscordEvents(guildId!).unwrap();
+    const response = await getDiscordEvents(guildId!,true).unwrap();
     setDData(response?.data || []);
   });
 

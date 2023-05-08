@@ -40,7 +40,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
   const fun = async () => {
     try {
       setLoad(false);
-      const res = await getDepartments(activeDao).unwrap();
+      const res = await getDepartments(activeDao,true).unwrap();
       const val: { name: string; department_id: string }[] = [];
       res?.data?.forEach((item) =>
         val.push({ name: item.name, department_id: item.department_id })

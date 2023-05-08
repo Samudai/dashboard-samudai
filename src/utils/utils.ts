@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { Descendant, Node } from 'slate';
 import store from 'store/store';
 
 export const getMemberId = () => {
@@ -78,3 +79,7 @@ export const getTime = (timestamp: number) => {
   if (diff * 60 < 1000 * 24 * 60 * 60) return `${hours}:${mins} ${am}`;
   return `${time.getDate()}/${time.getMonth() + 1}/${time.getFullYear()}`;
 };
+
+export const getRawText = (data: Descendant[]) => {
+        return data.map((item) => Node.string(item)).join(' ').trim();
+    }

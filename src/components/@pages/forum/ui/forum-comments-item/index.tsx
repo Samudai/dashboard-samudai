@@ -47,12 +47,12 @@ export const ForumCommentsItem: React.FC<ForumCommentsItemProps> = ({ data }) =>
                     <img className={css.comment_attachment} src={imageUrl} alt={data.content} />
                 </>
             )}
-            <div className={css.comment_controls}>
+            {/* <div className={css.comment_controls}>
                 <button className={css.comment_likeBtn}>
                     <LikeIcon />
                     <span>NN</span>
                 </button>
-            </div>
+            </div> */}
         </div>
     );
 };

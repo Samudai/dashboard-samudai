@@ -1,0 +1,109 @@
+import React, { useState } from "react";
+import useInput from "hooks/useInput";
+import Button from "ui/@buttons/Button/Button";
+import TextArea from "ui/@form/TextArea/TextArea";
+import Popup from "../components/Popup/Popup";
+import PopupSubtitle from "../components/PopupSubtitle/PopupSubtitle";
+import PopupTitle from "../components/PopupTitle/PopupTitle";
+import styles from './MessageCreate.module.scss';
+import TabNavigation from "ui/TabNavigation/TabNavigation";
+import GroupCreateForm from "./GroupCreateForm";
+import { useTypedDispatch, useTypedSelector } from "hooks/useStore";
+import { mode, setReloadChats } from "store/features/messages/slice";
+import { Mode } from "store/features/messages/state";
+import SearchMember from "./SearchMember";
+
+enum TabsEnum {
+  PERSONAL = 'Personal',
+  GROUP = 'Group',
+};
+
+interface MessageCreateProps {
+    sendRequest: (walletAddress: string) => (content: string, type: 'Text' | 'Image' | 'File' | 'GIF') => Promise<void>;
+    onClose?: () => void;
+}
+
+const MessageCreate: React.FC<MessageCreateProps> = ({ sendRequest, onClose }) => {
+    const [ currTab, setCurrTab ] = useState(TabsEnum.PERSONAL);
+    const [walletAddress, setWalletAddress] = useState<string>('');
+    const [message, setMessage] = useInput<HTMLTextAreaElement>('');
+
+    const currMode = useTypedSelector(mode);
+    const dispatch = useTypedDispatch();
+
+    const handleSendRequest = () => {
+        sendRequest(walletAddress)(message, 'Text').then(() => {
+            onClose?.();
+            dispatch(setReloadChats(true));
+        })
+    }
+
+    console.log(walletAddress)
+
+    const createForm = (
+        <>
+            <SearchMember value={walletAddress} setValue={setWalletAddress} />
+            <>
+                <PopupSubtitle className={styles.subtitle} text="Message" />
+                <TextArea
+                    placeholder="Type your message."
+                    className={styles.textArea}
+                    value={message}
+                    onChange={setMessage}
+                    />
+            </>
+            <Button color="orange" className={styles.submit} type="submit" onClick={handleSendRequest}>
+                <span>Send Request</span>
+            </Button>
+        </>
+    );
+
+    if (currMode === Mode.EDIT) {
+        return (
+            <Popup className={styles.root}>
+                <PopupTitle
+                    icon="/img/icons/write.png"
+                    className={styles.mainTitle}
+                    title={
+                        <>
+                            Edit Group Info
+                        </>
+                    }
+                />
+                <GroupCreateForm />
+            </Popup>
+        );
+    }
+
+    return (
+        <Popup className={styles.root}>
+            <PopupTitle
+                icon="/img/icons/line-star.png"
+                className={styles.mainTitle}
+                title={
+                    <>
+                        Create <strong>New</strong> Message Request
+                    </>
+                }
+            />
+            <div className={styles.headerTabs}>
+                <TabNavigation className={styles.tabs}>
+                    {Object.values(TabsEnum).map((tab) => (
+                        <TabNavigation.Button
+                            key={tab}
+                            active={currTab === tab}
+                            onClick={() => setCurrTab(tab)}
+                        >
+                            <span>{tab}</span>
+                        </TabNavigation.Button>
+                    ))}
+                </TabNavigation>
+            </div>
+            {
+                currTab === TabsEnum.PERSONAL ? createForm : <GroupCreateForm />
+            }
+        </Popup>
+    );
+}
+
+export default MessageCreate;

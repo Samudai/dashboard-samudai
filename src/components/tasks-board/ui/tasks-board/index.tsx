@@ -1,7 +1,8 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { DropResult } from 'react-beautiful-dnd';
 import { SubtasksBoard } from '../subtasks-board';
 import {
+    AccessEnums,
     Task as ITask,
     ProjectColumn,
     ProjectResponse,
@@ -21,8 +22,6 @@ import { ProjectsTaskDetails } from 'components/@pages/projects/ui/projects-task
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import { useCreateTask } from 'components/tasks-board/lib/hooks';
 import { WithSubtasks, useSubtaskState } from 'components/tasks-board/providers/withSubtasks';
-import PlusIcon from 'ui/SVG/PlusIcon';
-import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import { Board } from '../board';
 import { Creator } from '../creator';
 import { Head } from '../head';
@@ -30,6 +29,12 @@ import { Task } from '../task';
 import css from './tasks-board.module.scss';
 import { Assignees } from '../assignees';
 import { ProjectsPayout, ProjectsPostJob } from 'components/@pages/projects';
+import { useTypedSelector } from 'hooks/useStore';
+import { selectAccessList } from 'store/features/common/slice';
+import { getMemberId } from 'utils/utils';
+import { useParams } from 'react-router-dom';
+import { toast } from 'utils/toast';
+import { createTaskRequest } from 'store/services/projects/model';
 
 interface TasksBoardProps {
     className?: string;
@@ -52,24 +57,40 @@ function TasksBoardWrapper({
     option,
     onChangeOption
 }: TasksBoardProps) {
+    const [taskData, setTaskData] = useState(items);
+
     const { subtaskState, detailState, assigneesState, payoutState, postJobState } = useSubtaskState();
     const { targetRef } = useHorizontalScroll<HTMLDivElement>({
         ignoreElements: '[data-card]',
     });
     const { ref, isScrollbar } = useScrollbar<HTMLDivElement>();
     const { onSubmit } = useCreateTask();
+    const { daoid } = useParams();
+    const memberId = getMemberId();
+    const daoAccess = useTypedSelector(selectAccessList)?.[daoid!];
+
+    const adminAccess = useMemo(() => (
+        daoAccess === AccessEnums.AccessType.MANAGE_DAO ||
+        daoAccess === AccessEnums.AccessType.MANAGE_PROJECT ||
+        project.poc_member_id === memberId
+    ), [daoid, project]);
+    const taskAccess = useMemo(() => (
+        daoAccess === AccessEnums.AccessType.CREATE_TASK ||
+        project.poc_member_id === memberId
+    ), [daoid, project]);
+    const contributorAccess = project.contributors?.includes(memberId);
 
     const renderItems = useMemo(() => {
         if (groupBy === BoardGroupByEnum.CONTRIBUTOR) {
-            return groupByContributor(columns, items);
+            return groupByContributor(columns, taskData);
         }
 
         if (groupBy === BoardGroupByEnum.DEPARTMENT) {
-            return groupByDepartment(columns, items);
+            return groupByDepartment(columns, taskData);
         }
 
-        return groupByStatus(columns, items);
-    }, [items, groupBy, columns]);
+        return groupByStatus(columns, taskData);
+    }, [taskData, groupBy, columns]);
 
     const handleChange = (groupIndex: number, dropResult: DropResult) => {
         const { source, destination } = dropResult;
@@ -77,6 +98,12 @@ function TasksBoardWrapper({
         if (source.droppableId === destination.droppableId && source.index === destination.index) {
             return null;
         }
+        if (!(adminAccess || taskAccess || contributorAccess)) return null;
+        if ((+destination.droppableId === columns[columns.length - 1].column_id ||
+                +source.droppableId === columns[columns.length - 1].column_id) && !adminAccess) {
+            return toast('Failure', 3000, `You don't have access for this action`, '')();;
+        }
+
         let sourceItem: TaskResponse | undefined;
         let destinationCol: TaskResponse[] = [];
 
@@ -105,7 +132,7 @@ function TasksBoardWrapper({
         if (prevItem && nextItem) {
             position = (prevItem.position + nextItem.position) / 2;
         } else if (prevItem) {
-            position = prevItem.position + prevItem.position / 2;
+            position = prevItem.position + 65536;
         } else if (nextItem) {
             position = nextItem.position / 2;
         }
@@ -121,17 +148,33 @@ function TasksBoardWrapper({
     };
 
     const handleCreateTask = (title: string, columnId: number) => {
+        const currTasks = taskData.filter(task => task.col === columnId)
+                            .sort((task1, task2) => task1.position - task2.position);
+
+        const oldTasks = [...taskData];
+        
+        const newTask: createTaskRequest = {
+            task: {
+                project_id: project.project_id!,
+                title: title,
+                created_by: memberId as string,
+                poc_member_id: memberId as string,
+                col: columnId,
+                position: currTasks.length ? currTasks[currTasks.length-1].position + 65536 : 65536,
+            }
+        };
+
+        setTaskData([...taskData, newTask.task as TaskResponse]);
+
         return onSubmit(
-            {
-                columnId,
-                title,
-                contributors: [],
-                description: '',
-                deadline: undefined,
-            },
+            newTask,
             project
-        );
+        ).catch(() => setTaskData(oldTasks));
     };
+
+    useEffect(() => {
+        items.length && setTaskData(items);
+    }, [items]);
 
     return (
         <>
@@ -148,6 +191,7 @@ function TasksBoardWrapper({
                         data={
                             renderItems[0]?.data || columns.map((column) => ({ column, items: [] }))
                         }
+                        menu={adminAccess}
                     />
                     <div ref={ref} className={`orange-scrollbar ${css.board_container}`}>
                         {renderItems.map((item, index) =>
@@ -180,20 +224,6 @@ function TasksBoardWrapper({
                                             <p className={css.board_count}>
                                                 {countAllTasks(item.data)}
                                             </p>
-                                            <button className={css.board_addTask}>
-                                                <PlusIcon />
-                                            </button>
-                                            <SettingsDropdown className={css.board_settings}>
-                                                <SettingsDropdown.Item>
-                                                    Option 1
-                                                </SettingsDropdown.Item>
-                                                <SettingsDropdown.Item>
-                                                    Option 1
-                                                </SettingsDropdown.Item>
-                                                <SettingsDropdown.Item>
-                                                    Option 1
-                                                </SettingsDropdown.Item>
-                                            </SettingsDropdown>
                                         </div>
                                     )}
                                     <Board
@@ -213,12 +243,12 @@ function TasksBoardWrapper({
                                                 }
                                             />
                                         )}
-                                        renderCreator={(columnId) => (
+                                        renderCreator={(adminAccess || taskAccess) ? (columnId) => (
                                             <Creator
                                                 columnId={columnId}
                                                 onSubmit={handleCreateTask}
                                             />
-                                        )}
+                                        ) : undefined}
                                     />
                                 </div>
                             ) : null
@@ -230,7 +260,7 @@ function TasksBoardWrapper({
                 active={subtaskState.active}
                 onClose={subtaskState.close}
                 effect="bottom"
-                children={<SubtasksBoard columns={columns} />}
+                children={<SubtasksBoard columns={columns} taskData={subtaskState.payload} />}
             />
             <PopupBox
                 active={detailState.active}
@@ -240,7 +270,8 @@ function TasksBoardWrapper({
                     <ProjectsTaskDetails
                         project={project}
                         data={detailState.payload!}
-                        column={columns.find((col) => col.column_id === detailState.payload?.col)!}
+                        columns={columns}
+                        onClose={detailState.close}
                     />
                 }
             />
@@ -249,7 +280,7 @@ function TasksBoardWrapper({
                 onClose={assigneesState.close}
                 effect="side"
                 children={
-                    <Assignees />
+                    <Assignees taskData={assigneesState.payload} />
                 }
             />
             <PopupBox 
@@ -257,9 +288,13 @@ function TasksBoardWrapper({
                 onClose={payoutState.close}
                 effect="side"
                 children={
-                    <ProjectsPayout 
-                        data={payoutState.payload!} 
+                    <ProjectsPayout
                         onClose={payoutState.close}
+                        link={{
+                            type: 'task',
+                            id: payoutState.payload!
+                        }}
+                        taskData={items.find(i => i.task_id === payoutState.payload)!}
                     />
                 }
             />

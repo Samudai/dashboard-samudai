@@ -7,10 +7,12 @@ import {
 
 export interface creatDiscussionRequest {
   discussion: {
+    discussion_id?: string;
     dao_id: string;
     topic: string;
     description: string;
-    created_by: string;
+    created_by?: string;
+    updated_by?: string;
     category: string;
     category_id?: string;
     closed: boolean;
@@ -24,6 +26,12 @@ export interface getDiscussionResponse {
   data: DiscussionResponse[];
   error?: string;
 }
+
+export interface getTagsResponse {
+  message: string;
+  data: string[];
+  error?: string;
+} 
 
 export interface DiscussionData {
   discussion_id: string;
@@ -75,4 +83,25 @@ export interface addParticipantReq {
     discussion_id: string;
     member_id: string;
   };
+}
+
+export interface addParticipantBulkReq {
+  participants: {
+    discussion_id: string;
+    participants: string[];
+  }
+}
+
+export interface archiveForumRequest {
+  discussion_id: string;
+  closed: boolean;
+  updated_by: string;
+}
+
+export interface bookmarkForumRequest {
+  discussion: {
+    discussion_id: string;
+    pinned: boolean;
+    updated_by: string;
+  }
 }

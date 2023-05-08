@@ -3,11 +3,11 @@ import React from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import SettingsLayout from 'root/layouts/settings/settings.layout';
-import {
-  selectAccessList,
-  selectActiveDao,
-  selectGcal,
-  selectNotion,
+import { 
+  selectAccessList, 
+  selectActiveDao, 
+  selectGcal, 
+  selectNotion, 
   selectTwitterData,
 } from 'store/features/common/slice';
 import { useLazyGetConnectedQuery } from 'store/services/Settings/settings';
@@ -86,8 +86,68 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
     }
   }, [activeDao]);
 
-  useEffect(() => {
+  const getConnectedApps = () => {
     getConnections(activeDao!)
+      .unwrap()
+      .then((res) => {
+        res?.data?.forEach((item) => {
+          switch (item.pluginType) {
+            case 'gnosis':
+              setList((prev) => ({
+                ...prev,
+                gnosis: {
+                  connected: item.connected,
+                  value: item.connected ? item.value! : '',
+                },
+              }));
+              break;
+            case 'discord':
+              setList((prev) => ({
+                ...prev,
+                discord: {
+                  connected: item.connected,
+                  value: item.connected ? item.value! : '',
+                },
+              }));
+              break;
+            case 'twitter':
+              setList((prev) => ({
+                ...prev,
+                twitter: {
+                  connected: item.connected,
+                  value: item.connected ? item.value! : '',
+                },
+              }));
+              break;
+            case 'snapshot':
+              setList((prev) => ({
+                ...prev,
+                snapshot: {
+                  connected: item.connected,
+                  value: item.connected ? item.value! : '',
+                },
+              }));
+              break;
+            case 'gcal':
+              setList((prev) => ({
+                ...prev,
+                gcal: {
+                  connected: item.connected,
+                  value: item.connected ? item.value! : '',
+                },
+              }));
+              break;
+          }
+        });
+        console.log(list);
+      })
+      .catch(() => {
+        console.log('error');
+      });
+  };
+
+  useEffect(() => {
+    getConnections(activeDao!, true)
       .unwrap()
       .then((res) => {
         res?.data?.forEach((item) => {
@@ -171,12 +231,15 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
             icon="/img/socials/discord.svg"
             isConnected
             value={list.discord.value}
+            getConnections={getConnectedApps}
+            component='dao'
           />
           <IntegrationsConnectItem
             name="Safe"
             icon="/img/icons/gnosis.png"
             isConnected={list.gnosis.connected}
             value={list.gnosis.value}
+            getConnections={getConnectedApps}
           />
           <IntegrationsConnectItem
             name="Snapshot"
@@ -184,6 +247,7 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
             contentModal={<ConnectSnapshot />}
             isConnected={list.snapshot.connected}
             value={list.snapshot.value}
+            getConnections={getConnectedApps}
           />
           <GcalIntegration
             name="Google Calendar"
@@ -197,6 +261,7 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
             contentModal={<ConnectTwitter />}
             isConnected={list.twitter.connected || twitterData.connected}
             value={list.twitter.value || twitterData.value}
+            getConnections={getConnectedApps}
           />
         </ul>
       )}

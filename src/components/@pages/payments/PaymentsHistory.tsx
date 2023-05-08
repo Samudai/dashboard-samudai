@@ -10,7 +10,7 @@ import dayjs from 'dayjs';
 import { BigNumber, ethers } from 'ethers';
 import { selectActiveDao, selectProvider } from 'store/features/common/slice';
 import { providerList } from 'store/features/payments/paymentsSlice';
-import { useLazyGetDefaultProviderQuery } from 'store/services/Dashboard/dashboard';
+import { useLazyGetDefaultProviderQuery } from 'store/services/payments/payments';
 import { addPaymentsRequest, daoPaymentObject } from 'store/services/payments/model';
 import {
   useAddPaymentsMutation,
@@ -432,7 +432,7 @@ const PaymentsHistory: React.FC = () => {
   };
 
   const getTransactions = async () => {
-    const defaultProviderData: any = await getDefaultProvider(daoid!).unwrap();
+    const defaultProviderData: any = await getDefaultProvider(daoid!,true).unwrap();
     // console.log('payment provider', defaultProviderData);
     if (defaultProviderData.data) {
       const gnosis = new GnosisFetch(

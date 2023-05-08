@@ -13,11 +13,12 @@ interface ProjectsFilesProps {
     taskId: string;
     files: TaskFile[];
     updateDetails: () => void;
+    access?: boolean;
 }
 
 const validExtensions = ['pdf', 'doc', 'csv', 'xlsx', 'docx', 'png', 'jpg', 'jpeg'];
 
-export const ProjectsFiles: React.FC<ProjectsFilesProps> = ({ taskId, files, updateDetails }) => {
+export const ProjectsFiles: React.FC<ProjectsFilesProps> = ({ taskId, files, updateDetails, access }) => {
     const { ref: listRef, isScrollbar } = useScrollbar<HTMLUListElement>();
 
     // const onRemove = (file: File) => {
@@ -45,14 +46,16 @@ export const ProjectsFiles: React.FC<ProjectsFilesProps> = ({ taskId, files, upd
         <div className={css.files}>
             <div className={css.files_head}>
                 <h3 className={css.files_count}>{files.length} items</h3>
-                <FileInput
-                    name="media"
-                    onChange={handleFileLoad}
-                    className={css.files_uploadBtn}
-                >
-                    <UploadIcon />
-                    <span>Upload Files</span>
-                </FileInput>
+                {access && (
+                    <FileInput
+                        name="media"
+                        onChange={handleFileLoad}
+                        className={css.files_uploadBtn}
+                    >
+                        <UploadIcon />
+                        <span>Upload Files</span>
+                    </FileInput>
+                )}
             </div>
             {files.length > 0 && (
                 <ul className={css.files_list}>

@@ -1,8 +1,9 @@
-import { DAO, Member, ProjectEnums } from '@samudai_xyz/gateway-consumer-types';
+import { DAO, Member, MemberResponse, ProjectEnums } from '@samudai_xyz/gateway-consumer-types';
+import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
 
 export interface searchMemberRes {
   message: string;
-  data?: Member[];
+  data?: MemberResponse[];
   error?: string;
 }
 
@@ -60,9 +61,9 @@ export interface searchMemberforDao {
   error?: string;
 }
 
-interface IMember {
-  member_id: string;
-  profile_picture: string | null;
-  username: string;
-  name: string;
-}
+// interface IMember {
+//   member_id: string;
+//   profile_picture: string | null;
+//   username: string;
+//   name: string;
+// }

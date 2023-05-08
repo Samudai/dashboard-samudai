@@ -1,46 +1,84 @@
-import React from 'react';
-import { IPayout, ITransaction } from '../..';
+import React, { useEffect, useState } from 'react';
 import { ProjectsAccordeon } from '../../../projects-accordeon';
 import { PayoutData } from '../payout-data';
-import { v4 as uuidv4 } from 'uuid';
 import { ArrowDownIcon } from 'components/editor/ui/icons';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import css from './payout-member.module.scss';
+import { IPayoutRequest } from 'store/services/projects/model';
+import { toast } from 'utils/toast';
+import { usePayouts } from 'components/tasks-board/lib/hooks/use-payouts';
+import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
+import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import { payoutsList, updatePayoutList } from 'store/features/projects/projectSlice';
 
 interface PayoutMemberProps {
-    payout: IPayout;
-    onChangePayout: (payout: IPayout) => void;
+    memberData: IMember;
+    link: {
+        type: 'task' | 'subtask',
+        id: string
+    }
+    access?: boolean,
 }
 
-export const PayoutMember: React.FC<PayoutMemberProps> = ({ payout, onChangePayout }) => {
+export const PayoutMember: React.FC<PayoutMemberProps> = ({ memberData, link, access }) => {
+    const [payout, setPayout] = useState<IPayoutRequest[]>([]);
+    const [address, setAddress] = useState('');
+    
+    const { addPayout, editPayout, removePayout } = usePayouts(link);
+    const [getMemberDetails] = useGetMemberByIdMutation();
+    const dispatch = useTypedDispatch();
+    const payoutList = useTypedSelector(payoutsList);
+
     const addTransaction = () => {
-        onChangePayout({
+        dispatch(updatePayoutList([
             ...payout,
-            payout: [
-                ...payout.payout,
-                {
-                    id: uuidv4(),
-                    amount: 1,
-                    currency: 'USDT',
-                    provider: 'Gnosis Safe',
-                },
-            ],
-        });
+            {
+                name: memberData.name || '',
+                member_id: memberData.member_id,
+                link_type : link.type,
+                link_id : link.id,
+                provider_id: '',
+                receiver_address: address,
+                payout_amount: 0,
+                payout_currency: '',
+                completed: false,
+            }
+        ]));
     };
 
-    const changeTransaction = (item: ITransaction) => {
-        onChangePayout({
-            ...payout,
-            payout: payout.payout.map((oldItem) => (oldItem.id === item.id ? item : oldItem)),
-        });
-    };
+    const updateTransaction = async (data: IPayoutRequest, type: 'add' | 'edit') => {
+        if (!data.provider_id)
+			return toast('Attention', 5000, 'Invalid Provider', 'Select a provider')();
+        if (!data.payout_currency)
+            return toast('Attention', 5000, 'Invalid Currency', 'Select a currency')();
+        if (!data.payout_amount)
+            return toast('Attention', 5000, 'Invalid Amount', 'Enter an amount')();
 
-    const removeTransaction = (item: ITransaction) => {
-        onChangePayout({
-            ...payout,
-            payout: payout.payout.filter((i) => i.id !== item.id),
-        });
-    };
+        if (type === 'add') await addPayout(data);
+        else if (type === 'edit') await editPayout(data);
+    }
+
+    const removeTransaction = async (index: number) => {
+        dispatch(updatePayoutList(payout.filter((item, i) => i !== index)));
+    }
+
+    const deleteTransaction = async (payoutId?: string) => {
+        if (payoutId) removePayout(payoutId);
+    }
+
+    useEffect(() => {
+        getMemberDetails({
+            member: {
+                type: 'member_id',
+                value: memberData.member_id,
+            },
+        }).unwrap().then(res => setAddress(res.data?.member.default_wallet_address || ''))
+    }, [memberData.member_id]);
+
+    useEffect(() => {
+        setPayout(payoutList.filter(payout => payout.name === memberData.name))
+    }, [payoutList, memberData])
 
     return (
         <ProjectsAccordeon
@@ -50,15 +88,15 @@ export const PayoutMember: React.FC<PayoutMemberProps> = ({ payout, onChangePayo
                 <div className={css.item_button}>
                     <div className={css.item_user_img}>
                         <img
-                            src={payout.receiver.profile_picture || '/img/icons/user-4.png'}
+                            src={memberData.profile_picture || '/img/icons/user-4.png'}
                             className="img-cover"
                             alt="avatar"
                         />
                     </div>
-                    <h4 className={css.item_user_name}>{payout.receiver.name || 'Unknown'}</h4>
+                    <h4 className={css.item_user_name}>{memberData.name || 'Unknown'}</h4>
                     {active && <p className={css.item_progress}>Payout Set</p>}
-                    {!active && payout.payout.length > 0 && (
-                        <p className={css.item_progress}>{payout.payout.length} Transaction(s)</p>
+                    {!active && payout.length > 0 && (
+                        <p className={css.item_progress}>{payout.length} Transaction(s)</p>
                     )}
                     <ArrowDownIcon className={css.item_downIcon} />
                 </div>
@@ -66,19 +104,22 @@ export const PayoutMember: React.FC<PayoutMemberProps> = ({ payout, onChangePayo
             content={
                 <div className={css.item_content}>
                     <div className={css.item_list}>
-                        {payout.payout.map((item, idx) => (
+                        {payoutList.filter(payout => payout.name === memberData.name)?.map((item, idx) => (
                             <PayoutData
                                 data={item}
-                                onRemove={removeTransaction.bind(null, item)}
-                                onChange={(newItem) => changeTransaction(newItem)}
-                                key={item.id}
+                                onRemove={removeTransaction}
+                                onChange={updateTransaction}
+                                onDelete={deleteTransaction}
+                                index={idx}
                             />
                         ))}
                     </div>
-                    <button className={css.item_addTransaction} onClick={addTransaction}>
-                        <PlusIcon />
-                        <span>Add a New Transaction</span>
-                    </button>
+                    {access && (
+                        <button className={css.item_addTransaction} onClick={addTransaction}>
+                            <PlusIcon />
+                            <span>Add a New Transaction</span>
+                        </button>
+                    )}
                 </div>
             }
         />

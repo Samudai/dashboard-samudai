@@ -1,6 +1,6 @@
 import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 import { selectActiveDao } from 'store/features/common/slice';
-import { useCreateDiscussionMutation } from 'store/services/Discussion/discussion';
+import { useCreateDiscussionMutation, useUpdateDiscussionMutation } from 'store/services/Discussion/discussion';
 import store from 'store/store';
 import { useTypedSelector } from 'hooks/useStore';
 import { updateActivity } from 'utils/activity/updateActivity';
@@ -8,6 +8,7 @@ import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
 import { DiscussionType } from 'utils/types/Discussions';
 import { getMemberId } from 'utils/utils';
+import { creatDiscussionRequest } from 'store/services/Discussion/model';
 
 interface IMember {
     member_id?: string;
@@ -19,25 +20,46 @@ interface IMember {
 interface Inputs {
     title: string;
     description: string;
+    description_raw: string;
     participants: IMember[];
-    tags: { value: string; label: string }[];
+    tags: string[];
+    category?: string;
+    closed?: boolean;
+    discussion_id?: string;
 }
 
-export const useDiscussionCreate = (callback?: () => void) => {
+export const useDiscussionCreate = (callback?: () => void, postId?: string) => {
     const [createDiscussion] = useCreateDiscussionMutation();
+    const [updateDiscussion] = useUpdateDiscussionMutation();
     const activeDao = useTypedSelector(selectActiveDao);
     const localData = localStorage.getItem('signUp');
     const member_id =
         JSON.parse(localData!) && JSON.parse(localStorage.getItem('signUp')!).member_id;
 
-    const handleCreate = async (formData: Inputs) => {
-        const data = {
+    const getResponse = (edit: boolean, data: creatDiscussionRequest) => {
+        return edit ? updateDiscussion(data) : createDiscussion(data)
+    }
+
+    const handleCreate = async (formData: Inputs, edit: boolean) => {
+        const data = edit ? {
+            dao_id: activeDao,
+            discussion_id: postId!,
+            topic: formData.title.trim(),
+            description: formData.description.trim(),
+            description_raw: formData.description_raw,
+            updated_by: member_id,
+            category: formData.category!,
+            closed: formData.closed!,
+            tags: formData.tags,
+        } : {
             dao_id: activeDao,
             topic: formData.title.trim(),
             description: formData.description.trim(),
+            description_raw: formData.description_raw,
             created_by: member_id,
-            category: DiscussionType.Project,
+            category: DiscussionType.Community,
             closed: false,
+            tags: formData.tags,
         };
         if (data.topic === '') {
             toast('Failure', 5000, 'Title Field cannot be empty', '')();
@@ -56,19 +78,21 @@ export const useDiscussionCreate = (callback?: () => void) => {
             return;
         }
         try {
-            createDiscussion({
+            getResponse(edit, {
                 discussion: data,
-                participants: formData.participants.map((m) => m.member_id!),
+                participants: formData.participants?.map((m) => m.member_id!),
             })
                 .unwrap()
                 .then((res) => {
-                    mixpanel.track('create_discussion', {
+                    toast('Success', 5000, `Forum ${edit ? 'updated' : 'created'} successfully`, '')();
+                    mixpanel.track(edit ? 'update_discussion' : 'create_discussion', {
                         discussion_id: res.data.discussion_id,
                         dao_id: activeDao,
                         topic: data.topic,
-                        created_by: member_id,
-                        category: DiscussionType.Project,
-                        closedStatus: false,
+                        created_by: !edit ? data.created_by : undefined,
+                        updated_by: edit ? data.updated_by : undefined,
+                        category: data.category,
+                        closedStatus: data.closed,
                         origin: 'discussion',
                         timestamp: new Date().toUTCString(),
                     });
@@ -81,7 +105,9 @@ export const useDiscussionCreate = (callback?: () => void) => {
                         job_id: '',
                         payment_id: '',
                         bounty_id: '',
-                        action_type: ActivityEnums.ActionType.DISCUSSION_ADDED,
+                        action_type: !edit ? 
+                            ActivityEnums.ActionType.DISCUSSION_ADDED : 
+                            ActivityEnums.ActionType.DISCUSSION_UPDATED,
                         visibility: ActivityEnums.Visibility.PUBLIC,
                         member: {
                             username: store.getState().commonReducer?.member?.data.username || '',

@@ -23,7 +23,10 @@ export const Creator: React.FC<CreatorProps> = ({ columnId, onSubmit }) => {
             onSubmit !== undefined &&
             title.length > 0
         ) {
-            onSubmit(title, columnId);
+            onSubmit(title, columnId).then(() => {
+                setIsCreate(false);
+                setInputValue('');
+            });
         }
     }
 
@@ -45,11 +48,16 @@ export const Creator: React.FC<CreatorProps> = ({ columnId, onSubmit }) => {
                         value={inputValue}
                         onChange={(ev) => setInputValue(ev.target.value)}
                         placeholder="Enter a title for this card..."
+                        onKeyDown={e => {
+                            if (e.key === 'Enter') {
+                                handleSubmit();
+                            }
+                        }}
                     />
                     <div className={css.creator_controls}>
                         <Button 
                             className={css.creator_submitBtn} 
-                            onClick={handleSubmit}
+                            onClick={handleSubmit}  
                             color="orange"
                         >
                             <span>Add Card</span>
@@ -60,11 +68,11 @@ export const Creator: React.FC<CreatorProps> = ({ columnId, onSubmit }) => {
                             onClick={setIsCreate.bind(null, false)}
                         />
 
-                        <SettingsDropdown className={css.creator_settingsBtn}>
+                        {/* <SettingsDropdown className={css.creator_settingsBtn}>
                             <SettingsDropdown.Item>Option 1</SettingsDropdown.Item>
                             <SettingsDropdown.Item>Option 2</SettingsDropdown.Item>
                             <SettingsDropdown.Item>Option 3</SettingsDropdown.Item>
-                        </SettingsDropdown>
+                        </SettingsDropdown> */}
                     </div>
                 </>
             )}

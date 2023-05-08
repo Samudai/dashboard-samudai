@@ -66,6 +66,32 @@
     margin-left: 32px;
 }
 
+.card_settingsItem {
+    background: $clr-black;
+    user-select: none;
+    cursor: pointer;
+
+    svg {
+        width: 12px;
+        flex-shrink: 0;
+        margin-right: 8px;
+        color: $clr-white;
+
+        [data-full] {
+            stroke-width: 2px;
+            stroke: $clr-white;
+        }
+        [data-fill] {
+            stroke-width: 1px;
+            stroke: $clr-white;
+        }
+    }
+
+    span {
+        color: $clr-white;
+    }
+}
+
 .card_description {
     border-radius: 0;
 }
@@ -100,10 +126,24 @@
     color: $clr-white;
 }
 
+.card_joinContainer {
+    margin-left: auto;
+}
+
 .card_joinBtn {
     margin-left: auto;
     padding: 12px 15.5px;
     border-radius: 100px;
+}
+
+.card_closedBtn {
+    background: $clr-black;
+    user-select: none;
+    cursor: default;
+
+    span {
+        color: $clr-red;
+    }
 }
 
 .card_joinedBtn {
@@ -124,5 +164,28 @@
 
     span {
         color: $clr-green;
+    }
+}
+
+.card_leaveBtn {
+    background: $clr-orange;
+    user-select: none;
+    cursor: pointer;
+
+    svg {
+        // width: 12px;
+        height: 7px;
+        flex-shrink: 0;
+        margin: 2px 0 2px 8px;
+
+        [data-fill] {
+            stroke-width: 0.2px;
+            fill: $clr-black;
+            stroke: $clr-black;
+        }
+    }
+
+    span {
+        color: $clr-black;
     }
 }

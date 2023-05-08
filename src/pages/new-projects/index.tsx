@@ -1,5 +1,4 @@
-import React from 'react';
-import dayjs from 'dayjs';
+import React, { useMemo } from 'react';
 import { useConnection } from 'hooks/use-connection';
 import usePopup from 'hooks/usePopup';
 import { ProjectsList } from 'components/@pages/projects';
@@ -13,16 +12,28 @@ import NotionPopup from 'components/UserProfile/ImportNotionIntegrate';
 import Button from 'ui/@buttons/Button/Button';
 import ImportIcon from 'ui/SVG/ImportIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
-import IncreaseIcon from 'ui/SVG/chart/IncreaseIcon';
 import Head from 'ui/head';
 import css from './projects.module.scss';
+import { useTypedSelector } from 'hooks/useStore';
+import { projectsList } from 'store/features/projects/projectSlice';
+import { selectAccessList } from 'store/features/common/slice';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import { useParams } from 'react-router-dom';
 
 const Projects: React.FC = () => {
-    const { isLoading, projects, fetchProjects } = useFetchProjects();
+    const { isLoading, fetchProjects } = useFetchProjects();
     const { notion } = useConnection();
+    const projects = useTypedSelector(projectsList);
     const importModal = usePopup();
     const notionModal = usePopup();
     const createModal = usePopup();
+    const { daoid } = useParams();
+    const daoAccess = useTypedSelector(selectAccessList)?.[daoid!];
+
+    const access = useMemo(() => (
+        daoAccess === AccessEnums.AccessType.MANAGE_PROJECT || 
+        daoAccess === AccessEnums.AccessType.MANAGE_DAO
+    ), [daoid]);
 
     const onImport = () => {
         if (notion.connected) {
@@ -40,7 +51,7 @@ const Projects: React.FC = () => {
                 <div className={css.projects_header}>
                     <Head.Title title="Projects Summary" />
 
-                    <div className={css.projects_center}>
+                    {/* <div className={css.projects_center}>
                         <p className={css.projects_center_rate}>
                             <span>On time completed rate</span> <strong>90%</strong>
                         </p>
@@ -48,26 +59,28 @@ const Projects: React.FC = () => {
                             <IncreaseIcon />
                             <span>3.1%</span>
                         </p>
-                    </div>
+                    </div> */}
 
-                    <div className={css.projects_controls}>
-                        <Button
-                            className={css.projects_controls_btn}
-                            onClick={createModal.open}
-                            color="green"
-                        >
-                            <PlusIcon />
-                            <span>New Project</span>
-                        </Button>
-                        <Button
-                            className={css.projects_controls_btn}
-                            onClick={onImport}
-                            color="orange"
-                        >
-                            <ImportIcon />
-                            <span>Import Project</span>
-                        </Button>
-                    </div>
+                    {access && (
+                        <div className={css.projects_controls}>
+                            <Button
+                                className={css.projects_controls_btn}
+                                onClick={createModal.open}
+                                color="green"
+                            >
+                                <PlusIcon />
+                                <span>New Project</span>
+                            </Button>
+                            <Button
+                                className={css.projects_controls_btn}
+                                onClick={onImport}
+                                color="orange"
+                            >
+                                <ImportIcon />
+                                <span>Import Project</span>
+                            </Button>
+                        </div>
+                    )}
                 </div>
             </Head>
             <div className={css.projects_content}>

@@ -20,38 +20,46 @@ export type HeaderNavSubLinkPayload = {
     accountId?: string;
 };
 
+export const getProfileNav = (): HeaderNavItem => ({
+    name: 'Account',
+    icon: () => <SidebarIcons.Sms />,
+    sublinks: [
+        { type: 'link', name: 'Profile', getHref: (payload) => `/${payload?.accountId}/profile`},
+        { type: 'link', name: 'Projects', getHref: (payload) => `/${payload?.accountId}/profile/projects` },
+        { type: 'link', name: 'Connections', getHref: (payload) => `/${payload?.accountId}/connections` },
+    ],
+})
+
 export const getHeaderNav = (): HeaderNavItem[] => [
     {
         name: 'Workspace',
         icon: () => <SidebarIcons.Dashboard />,
         sublinks: [
             {
-                daoType: 'Contributor',
-                type: 'link',
-                name: 'Profile',
-                getHref: (payload) => `/${payload?.accountId}/profile`,
-                exact: true,
-            },
-            {
-                daoType: 'Contributor',
-                type: 'link',
-                name: 'Projects',
-                getHref: (payload) => `/${payload?.accountId}/profile/projects`,
-            },
-            {
-                daoType: 'Contributor',
-                type: 'link',
-                name: 'Clans',
-                getHref: (payload) => `/${payload?.accountId}/profile/clans`,
-            },
-            {
-                daoType: 'Admin',
                 type: 'dashboard-dash',
                 name: 'Dashboard',
                 getHref: (payload) => `/${payload?.daoId}/dashboard/1`,
             },
+            // {
+            //     daoType: 'Contributor',
+            //     type: 'link',
+            //     name: 'Profile',
+            //     getHref: (payload) => `/${payload?.accountId}/profile`,
+            //     exact: true
+            // },
+            // {
+            //     daoType: 'Contributor',
+            //     type: 'link',
+            //     name: 'Projects',
+            //     getHref: (payload) => `/${payload?.accountId}/profile/projects`,
+            // },
+            // {
+            //     daoType: 'Contributor',
+            //     type: 'link',
+            //     name: 'Clans',
+            //     getHref: (payload) => `/${payload?.accountId}/profile/clans`,
+            // },
             {
-                daoType: 'Admin',
                 type: 'link',
                 name: 'Projects',
                 getHref: (payload) => `/${payload?.daoId}/projects`,
@@ -63,12 +71,12 @@ export const getHeaderNav = (): HeaderNavItem[] => [
                 getHref: (payload) => `/${payload?.daoId}/team`,
             },
             {
+                daoType: 'Admin',
                 type: 'link',
                 name: 'Payments',
                 getHref: (payload) => `/${payload?.daoId}/payments`,
             },
             {
-                daoType: 'Admin',
                 type: 'link',
                 name: 'Forum',
                 getHref: (payload) => `/${payload?.daoId}/forum`,

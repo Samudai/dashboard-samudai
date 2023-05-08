@@ -2,15 +2,23 @@
     padding: 16px;
     background: $clr-black-main;
     border-radius: 16px;
-    cursor: pointer;
+    cursor: grab;
 
     &Shaking:not(:hover) {
         animation: jiggle 0.2s infinite;
+    }
+
+    :active {
+        cursor: grabbing;
     }
 }
 .card_title {
     font: $font16;
     color: $clr-white;
+
+    &_investment {
+        padding-bottom: 20px;
+    }
 }
 .card_departments {
     margin-bottom: 24px;

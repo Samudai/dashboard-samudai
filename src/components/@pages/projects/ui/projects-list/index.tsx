@@ -63,16 +63,7 @@ export const ProjectsList: React.FC<ProjectsListProps> = ({
                     </div>
 
                     <div className={css.projects_right}>
-                        <button
-                            className={clsx(
-                                css.projects_allBtn,
-                                state.all && css.projects_allBtnAll
-                            )}
-                            onClick={onAll}
-                        >
-                            <span>{state.all ? 'Show Less' : 'View All'}</span>
-                            <ArrowDownIcon />
-                        </button>
+                        
 
                         <button
                             className={clsx(
@@ -95,12 +86,23 @@ export const ProjectsList: React.FC<ProjectsListProps> = ({
                         </button>
 
                         <button
+                            className={clsx(
+                                css.projects_allBtn,
+                                state.all && css.projects_allBtnAll
+                            )}
+                            onClick={onAll}
+                        >
+                            <span>{state.all ? 'Show Less' : 'View All'}</span>
+                            <ArrowDownIcon />
+                        </button>
+
+                        {/* <button
                             className={css.projects_filterBtn}
                             onClick={() => {}}
                         >
                             <SettingsIcon />
                             <span>Filter Department</span>
-                        </button>
+                        </button> */}
                     </div>
                 </header>
             )}

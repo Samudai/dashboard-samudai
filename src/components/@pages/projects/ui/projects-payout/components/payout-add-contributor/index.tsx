@@ -2,17 +2,19 @@ import clsx from 'clsx';
 import { useClickOutside } from 'hooks/useClickOutside';
 import React, { useEffect, useRef, useState } from 'react';
 import PersonAddIcon from 'ui/SVG/PersonAddIcon';
-import { IMember } from 'utils/types/User';
 import css from './payout-add-contributor.module.scss';
+import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
 
 interface PayoutAddContributorProps {
     contributors: IMember[];
-    onChange: (contributor: IMember) => void;
+    onChange: (data: IMember) => void;
+    access?: boolean;
 }
 
 export const PayoutAddContributor: React.FC<PayoutAddContributorProps> = ({
     contributors,
-    onChange
+    onChange,
+    access
 }) => {
     const [active, setActive] = useState(false);
     const targetRef = useClickOutside<HTMLDivElement>(() => setActive(false));
@@ -57,15 +59,18 @@ export const PayoutAddContributor: React.FC<PayoutAddContributorProps> = ({
                 active && css.creatorActive
             )} 
         >
-            <div 
-                className={css.creator_button}
-                onClick={setActive.bind(null, !active)}
-                ref={buttonRef}
-            >
-                <PersonAddIcon />
-                <span>Add a Contributor</span>
-            </div>
+            {access && (
+                <div 
+                    className={css.creator_button}
+                    onClick={setActive.bind(null, !active)}
+                    ref={buttonRef}
+                >
+                    <PersonAddIcon />
+                    <span>Select a Contributor</span>
+                </div>
+            )}
             <div className={css.creator_dropdown} ref={dropdownRef}>
+                {!contributors.length && <div className={clsx(css.creator_item, css.creator_item_name)}>No Contributors added</div>}
                 {contributors.map(member => (
                     <div 
                         className={css.creator_item} 

@@ -1,13 +1,17 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import store from 'store/store';
-import {
-  addParticipantReq,
-  creatDiscussionRequest,
-  createMessageReq,
+import { 
+  addParticipantBulkReq,
+  addParticipantReq, 
+  archiveForumRequest, 
+  bookmarkForumRequest, 
+  creatDiscussionRequest, 
+  createMessageReq, 
   discussionByProposalRes,
-  getDiscussionByMemberIdResponse,
-  getDiscussionResponse,
+  getDiscussionByMemberIdResponse, 
+  getDiscussionResponse, 
   getMessageResponse,
+  getTagsResponse, 
 } from './model';
 
 require('dotenv').config();
@@ -25,7 +29,7 @@ export const discussionApi = createApi({
       return headers;
     },
   }),
-  tagTypes: ['discussion', 'message'],
+  tagTypes: ['discussion', 'message', 'tags'],
   endpoints: (builder) => ({
     getMessages: builder.query<getMessageResponse, string>({
       query: (id) => `/api/discussion/message/${id}`,
@@ -43,7 +47,13 @@ export const discussionApi = createApi({
         body,
         // headers: { daoId: daoId },
       }),
-      invalidatesTags: ['message', 'discussion'],
+      // async onQueryStarted(props, { dispatch, queryFulfilled }) {
+      //   await queryFulfilled;
+      //   setTimeout(() => {
+      //     dispatch(discussionApi.util.invalidateTags(['message']));
+      //   }, 3000);
+      // },
+      invalidatesTags: ['message','discussion']
     }),
     getDiscussions: builder.query<getDiscussionResponse, string>({
       query: (id) => ({
@@ -56,6 +66,22 @@ export const discussionApi = createApi({
     addParticipant: builder.mutation<any, addParticipantReq>({
       query: (body) => ({
         url: `/api/discussion/participant/add`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['discussion', 'message'],
+    }),
+    addParticipantBulk: builder.mutation<any, addParticipantBulkReq>({
+      query: (body) => ({
+        url: `/api/discussion/participant/addbulk`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['discussion', 'message'],
+    }),
+    removeParticipant: builder.mutation<any, addParticipantReq>({
+      query: (body) => ({
+        url: `/api/discussion/participant/remove`,
         method: 'POST',
         body,
       }),
@@ -74,16 +100,64 @@ export const discussionApi = createApi({
       }),
       invalidatesTags: ['discussion'],
     }),
+    updateDiscussion: builder.mutation<any, creatDiscussionRequest>({
+      query: (body) => ({
+        url: `/api/discussion/update`,
+        method: 'POST',
+        body,
+        // headers: { daoId: daoId },
+      }),
+      invalidatesTags: ['discussion'],
+    }),
+    archiveForum: builder.mutation<any, archiveForumRequest>({
+      query: (body) => ({
+        url: `/api/discussion/close`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['discussion'],
+    }),
+    bookmarkForum: builder.mutation<any, bookmarkForumRequest>({
+      query: (body) => ({
+        url: `/api/discussion/updatebookmark`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['discussion'],
+    }),
+    getTags: builder.query<getTagsResponse, string>({
+      query: (id) => ({
+        url: `/api/discussion/gettags/${id}`,
+        method: 'GET',
+        // headers: { daoId: daoId },
+      }),
+      providesTags: ['tags'],
+    }),
+    updateView: builder.query<{ message: string }, string>({
+      query: (id) => ({
+        url: `/api/discussion/updateview/${id}`,
+        method: 'GET',
+        // headers: { daoId: daoId },
+      }),
+      providesTags: ['discussion'],
+    }),
   }),
 });
 
 export const {
   useCreateDiscussionMutation,
+  useUpdateDiscussionMutation,
   useLazyGetDiscussionsQuery,
   useLazyGetMessagesQuery,
   useCreateMessageMutation,
   useAddParticipantMutation,
+  useRemoveParticipantMutation,
   useLazyCheckIsParticipantQuery,
   useLazyGetDiscussionsByMemberIdQuery,
   useLazyGetDiscussionsByProposalQuery,
+  useArchiveForumMutation,
+  useBookmarkForumMutation,
+  useLazyGetTagsQuery,
+  useAddParticipantBulkMutation,
+  useLazyUpdateViewQuery,
 } = discussionApi;

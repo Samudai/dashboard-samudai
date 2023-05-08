@@ -46,7 +46,7 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
 
   const fetchData = () => {
     setLoading(true);
-    getReview(daoid!)
+    getReview(daoid!,true)
       .unwrap()
       .then((res) => {
         console.log(res.data);

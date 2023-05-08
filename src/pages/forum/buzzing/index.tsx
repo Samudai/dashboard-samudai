@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import clsx from 'clsx';
 import usePopup from 'hooks/usePopup';
@@ -9,6 +9,7 @@ import {
     ForumPostCard,
     ForumPostInfo,
     useFetchDiscussion,
+    useForum,
 } from 'components/@pages/forum';
 import { ForumComments } from 'components/@pages/forum';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
@@ -17,21 +18,54 @@ import Button from 'ui/@buttons/Button/Button';
 import UserAddIcon from 'ui/SVG/UserAddIcon';
 import Head from 'ui/head';
 import css from './buzzing.module.scss';
+import { comments, discussions, optIn } from 'store/features/discussion/slice';
+import { useTypedSelector } from 'hooks/useStore';
+import { useLazyUpdateViewQuery } from 'store/services/Discussion/discussion';
+import { AccessEnums, DiscussionResponse } from '@samudai_xyz/gateway-consumer-types';
+import { selectAccessList } from 'store/features/common/slice';
+
+interface IMember {
+    member_id?: string;
+    profile_picture?: string | null;
+    username: string;
+    name?: string;
+}
 
 const Buzzing: React.FC = () => {
     const { daoid, discussionId } = useParams<{ daoid: string; discussionId: string }>();
     const {
         loading,
-        discussion,
-        buzzing,
-        handleOptIn,
-        messages,
-        leads,
-        handleAddLead,
-        showControl,
-        fetchComments
+        fetchComments,
+        addParticipants,
     } = useFetchDiscussion(discussionId);
+    const [updateView] = useLazyUpdateViewQuery();
+    const [participants, setParticipants] = useState<IMember[]>([]);
     const inviteModal = usePopup();
+    const access = useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
+    const messages = useTypedSelector(comments);
+    const discussionItems = useTypedSelector(discussions);
+    const showControl = useTypedSelector(optIn);
+
+    const handleAddParticipant = () => {
+        addParticipants(participants.map(member => member.member_id!)).then(inviteModal.close);
+    }
+
+    const discussion = useMemo(() => {
+        return discussionItems.filter((item) => item.discussion_id === discussionId)[0];
+    }, [discussionItems]);
+
+    const buzzing = useMemo(() => {
+        return discussionItems.filter((item) => item.discussion_id !== discussionId);
+    }, [discussionItems])
+
+    useEffect(() => {
+        if (discussion?.participants) setParticipants(discussion?.participants);
+    }, [discussion]);
+
+    useEffect(() => {
+        fetchComments();
+        updateView(discussionId!);
+    }, [discussionId]);
 
     return (
         <div className={css.post}>
@@ -48,10 +82,12 @@ const Buzzing: React.FC = () => {
                     >
                         <div className={css.post_head}>
                             <Head.Title title={discussion.topic} />
-                            <Button className={css.post_head_addBtn} onClick={inviteModal.open}>
-                                <UserAddIcon />
-                                <span>Add</span>
-                            </Button>
+                            {access && (
+                                <Button className={css.post_head_addBtn} onClick={inviteModal.open}>
+                                    <UserAddIcon />
+                                    <span>Add</span>
+                                </Button>
+                            )}
                         </div>
                     </Head>
 
@@ -61,23 +97,25 @@ const Buzzing: React.FC = () => {
                                 <ForumPostCard
                                     data={discussion}
                                     optIn={showControl}
-                                    onOptIn={handleOptIn}
+                                    discussionId={discussionId!}
+                                    access
                                 />
                                 <div className={css.post_comments}>
                                     <ForumComments comments={messages} />
-                                    <div className={css.post_comments_panel}>
-                                        <ForumCommentsPanel 
-                                            discussionId={discussion.discussion_id}
-                                            fetchComments={fetchComments}
-                                        />
-                                    </div>
+                                    {showControl && (
+                                        <div className={css.post_comments_panel}>
+                                            <ForumCommentsPanel 
+                                                discussionId={discussion.discussion_id}
+                                            />
+                                        </div>
+                                    )}
                                 </div>
                             </div>
 
                             <div className={css.post_right}>
                                 <ForumPostInfo
-                                    views={88}
-                                    comments={88}
+                                    views={discussion.views!}
+                                    comments={messages.length}
                                     author={discussion.created_by}
                                     lastUpdated={discussion.updated_at}
                                 />
@@ -99,9 +137,10 @@ const Buzzing: React.FC = () => {
                 onClose={inviteModal.close}
                 children={
                     <ForumInvite 
-                        members={ discussion?.participants || []}
-                        onClose={inviteModal.close} 
-                        onMemberChange={() => {}}
+                        members={ participants }
+                        onClose={ inviteModal.close } 
+                        onMemberChange={(participants) => setParticipants(participants)}
+                        onSubmit={ handleAddParticipant }
                     />
                 }
             />

@@ -1,28 +1,28 @@
 import { useEffect, useState } from 'react';
 import Select from 'react-select';
-import {
-  CreateJobData,
-  IJobTask,
-  IQuestion,
+import { 
+  CreateJobData, 
+  IJobTask, 
+  IQuestion, 
   getDefaultCreateData,
 } from '../utils/getDefaultCreateData';
 import { contactsSelectStyles, departmentSelectStyles } from '../utils/job-select.styles';
 import JobSubmitted from './job-submitted';
 import { JobsEnums } from '@samudai_xyz/gateway-consumer-types';
-import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/notifications/types';
+// import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/notifications/types';
 import clsx from 'clsx';
 import { v4 as uuidv4 } from 'uuid';
 // import { members } from 'root/members';
 import { selectActiveDao } from 'store/features/common/slice';
 import { useLazySearchMemberByDaoQuery } from 'store/services/Search/Search';
 import { createBountyRequest, createOpportunityRequest } from 'store/services/jobs/model';
-import {
-  useCreateBountyMutation,
-  useCreateOpportunityMutation,
-  useGetSkillListForJobQuery,
-  useLazyGetSkillListForJobQuery,
+import { 
+  useCreateBountyMutation, 
+  useCreateOpportunityMutation, 
+  useGetSkillListForJobQuery, 
+  useLazyGetSkillListForJobQuery, 
 } from 'store/services/jobs/totalJobs';
-import { useLazyGetDepartmentByDaoIdQuery } from 'store/services/projects/totalProjects';
+import { useLazyGetDepartmentsQuery } from 'store/services/Settings/settings';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
 import Popup from 'components/@popups/components/Popup/Popup';
@@ -52,6 +52,8 @@ import JobSkills from '../JobSkills';
 import JobTags, { TagType } from '../JobTags';
 import JobTask from '../JobTask';
 import styles from '../styles/JobCreate.module.scss';
+import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
+
 
 interface JobCreateProps {
   onClose: () => void;
@@ -79,7 +81,7 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
   const [searchDaoMember] = useLazySearchMemberByDaoQuery();
   const [members, setMembers] = useState<IMember[]>([] as IMember[]);
   const [departmentList, setDepartmentList] = useState<dep[]>([] as dep[]);
-  const [departmentByDao] = useLazyGetDepartmentByDaoIdQuery();
+  const [departmentByDao] = useLazyGetDepartmentsQuery();
 
   const handleSetField = function <T extends keyof typeof formData>(
     key: T,
@@ -136,6 +138,7 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
               : JobsEnums.JobType.TASK,
           title: data.title,
           description: data.description,
+          description_raw: '',
           created_by: getMemberId(),
           visibility: JobsEnums.Visibility.PUBLIC,
           status: JobStatus.OPEN,
@@ -152,8 +155,7 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
           experience: 0,
           open_to: data.openTo,
           job_format: JobsEnums.JobFormat.FREELANCE,
-          payout_amount: data.payoutAmount,
-          payout_currency: data.payoutCurrency,
+          payout: [],
         },
       };
       console.log(payload, attachments);
@@ -189,6 +191,7 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
         bounty: {
           bounty_id: '',
           dao_id: daoid,
+          task_id: '',
           title: data.title,
           description: data.description,
           created_by: getMemberId(),
@@ -201,8 +204,7 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
           department: data.department ? data.department.id : undefined,
           skills: skills.map((s) => s.name),
           tags: tags.map((t) => t.name),
-          payout_amount: data.payoutAmount,
-          payout_currency: data.payoutCurrency,
+          payout: [],
         },
       };
       await createBounty(payload)

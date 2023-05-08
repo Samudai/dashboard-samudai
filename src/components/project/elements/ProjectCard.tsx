@@ -101,7 +101,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
           return;
         } else if (
           project.project_type === ProjectEnums.ProjectType.INTERNAL ||
-          ProjectEnums.ProjectType.DEFAULT
+          project.project_type === ProjectEnums.ProjectType.DEFAULT
         ) {
           dispatch(changeProjectid({ projectid: project.project_id! }));
           setTimeout(() => {
@@ -122,7 +122,10 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
           <React.Fragment>
             {isPrivate && (
               <div className={styles.header} data-role="header">
-                <h4 className={clsx(styles.headerName, styles.headerNameNoMg)} data-role="title">
+                <h4
+                  className={clsx(styles.headerName, styles.headerNameNoMg)}
+                  data-role="title"
+                >
                   {project?.title}
                 </h4>
                 <LockIcon className={styles.lock} />

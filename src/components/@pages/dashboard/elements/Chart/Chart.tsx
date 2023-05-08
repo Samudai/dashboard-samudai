@@ -6,16 +6,7 @@ import TabsSkeleton from './skeleton/ChartTabsSkeleton';
 import { chartPeriod, chartTabs } from './utils/settings';
 import { filterData } from './utils/utils';
 import axios from 'axios';
-import {
-  CategoryScale,
-  Chart as ChartJS,
-  Filler,
-  LineElement,
-  LinearScale,
-  PointElement,
-  Title,
-  Tooltip,
-} from 'chart.js';
+import { CategoryScale, Chart as ChartJS, Filler, LineElement, LinearScale, PointElement, Title, Tooltip } from 'chart.js';
 import clsx from 'clsx';
 import { useLazyGetPageVisitsQuery } from 'store/services/DaoAnalytics/daoAnalytics';
 import useRequest from 'hooks/useRequest';
@@ -52,6 +43,12 @@ const Chart: React.FC = () => {
   const onChangeTab = (tab: ChartTabType) => {
     setActiveTab(tab);
   };
+
+  const AfterPageVisit = (data: any )=>{
+    console.log('analytics data', data.data.analytics);
+    setPageVisitData(data.data.analytics);
+    console.log('analytics period', activePeriod);
+  }
 
   useEffect(() => {
     const fn = async () => {

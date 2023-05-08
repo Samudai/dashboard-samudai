@@ -1,6 +1,6 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { useOptIn } from '../../lib/hooks';
+import { useFetchDiscussion, useOptIn } from '../../lib/hooks';
 import { DiscussionResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
@@ -17,9 +17,12 @@ interface ForumPostProps {
 }
 
 export const ForumPost: React.FC<ForumPostProps> = ({ className, data, small = false }) => {
+    const [ isPinned,  setIsPinned ] = useState(data.pinned!);
+
     const { daoid } = useParams<{ daoid: string; }>();
     const { optedIn, handleOptIn } = useOptIn(data);
     const navigate = useNavigate();
+    const { updateForum } = useFetchDiscussion(data.discussion_id);
 
     const linkHref = `/${daoid}/forum/${data.discussion_id}`;
 
@@ -37,20 +40,24 @@ export const ForumPost: React.FC<ForumPostProps> = ({ className, data, small = f
         };
     }, [data]);
 
-    const active = Math.random() - 0.5 < 0; // Only for design
+    const isNew = useMemo(() => {
+        const createdTime = new Date(data.created_at);
+        const currTime = new Date();
+        const timeDiff = (currTime.getTime() - createdTime.getTime())/(1000 * 60 * 60);
+        return timeDiff < 6 ? true : false;
+    }, [data])
 
     return (
         <a href={linkHref} onClick={openLink} className={clsx(css.post, small && css.postSmall, className)}>
             <div className={css.post_short}>
                 <ul className={css.post_tags}>
-                    {active && <li className={clsx(css.post_tags_item, css.post_new)}>New</li>}
-                    <li className={css.post_tags_item}>Design</li>
-                    <li className={css.post_tags_item}>Design</li>
-                    <li className={css.post_tags_item}>Development</li>
-                    <li className={css.post_tags_item}>Job</li>
+                    {isNew && <li className={clsx(css.post_tags_item, css.post_new)}>New</li>}
+                    {data.tags && data.tags.map((tag) => (
+                        <li className={css.post_tags_item} key={tag}>{tag}</li>
+                    ))}
                 </ul>
                 <h3 className={css.post_title}>
-                    {active && <span className={css.post_new}>New</span>} {data.topic || '...'}
+                    {isNew && <span className={css.post_new}>New</span>} {data.topic || '...'}
                 </h3>
             </div>
 
@@ -81,25 +88,35 @@ export const ForumPost: React.FC<ForumPostProps> = ({ className, data, small = f
             <div className={css.post_info}>
                 <div className={css.post_info_item}>
                     <CommentsIcon />
-                    <span>NN</span>
+                    <span>{data.message_count}</span>
                 </div>
                 <div className={css.post_info_item}>
                     <EyeIcon />
-                    <span>NN</span>
+                    <span>{data.views}</span>
                 </div>
             </div>
 
             <div className={css.post_controls}>
-                {data.closed && <p className={css.post_closed}>Closed</p>}
-                {!optedIn && !data.closed && (
-                    <Button className={css.post_controlsBtn} color="green" onClick={handleOptIn}>
-                        <span>Join</span>
-                    </Button>
-                )}
-                {optedIn && <p className={css.post_closed}>Joined</p>}
+                <div className={css.post_controlsContent}>
+                    {data.closed
+                        ? (<p className={css.post_closed}>Closed</p>)
+                        : optedIn 
+                            ? (<p className={css.post_closed}>Joined</p>)
+                            : (
+                                <Button className={css.post_controlsBtn} color="green" onClick={handleOptIn}>
+                                    <span>Join</span>
+                                </Button>
+                            )
+                    }
+                </div>
             </div>
 
-            <button className={clsx(css.post_archiveBtn, active && css.post_archiveBtnAchived)}>
+            <button
+                className={clsx(css.post_archiveBtn, isPinned && css.post_archiveBtnAchived)}
+                onClick={() => {
+                    updateForum(!isPinned, () => setIsPinned(!isPinned));
+                }}
+            >
                 <ArchiveIcon />
             </button>
         </a>

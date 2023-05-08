@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { CSSTransition } from 'react-transition-group';
 import clsx from 'clsx';
 import { useMembers } from 'hooks/use-members';
@@ -9,8 +9,12 @@ import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Input from 'ui/@form/Input/Input';
 import Magnifier from 'ui/SVG/Magnifier';
 import PlusIcon from 'ui/SVG/PlusIcon';
-import { IMember } from 'utils/types/User';
 import css from './projects-member.module.scss';
+import { SubTaskResponse } from '@samudai_xyz/gateway-consumer-types/dist/types';
+import { useUpdateSubTaskMutation } from 'store/services/projects/totalProjects';
+import { toast } from 'utils/toast';
+import { IMember } from 'utils/types/User';
+import { useSubTasks } from 'components/tasks-board/lib/hooks/use-subTasks';
 
 interface ProjectsMemberProps {
     className?: string;
@@ -39,11 +43,11 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
     edgeSide = 'left',
     maxShow,
 }) => {
-    const { handleChange, inputValue, list } = useMembers();
     const [isDropdown, setIsDropdown] = useState(false);
+
+    const { handleChange, inputValue, list } = useMembers();
     const { ref: listRef, isScrollbar } = useScrollbar<HTMLUListElement>();
     const ref = useClickOutside<HTMLDivElement>(() => setIsDropdown(false));
-    const navigate = useNavigate();
 
     const inList = (member: IMember) =>
         values.findIndex((m) => m.member_id === member.member_id) !== -1;
@@ -69,7 +73,7 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
         [maxShow, values]
     );
 
-    const restValuesLength = maxShow ? values.length - maxShow : 0;
+    const restValuesLength = maxShow ? renderValues.length - maxShow : 0;
 
     const style = { width: `${size}px`, height: `${size}px` };
 
@@ -82,6 +86,7 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
                         className={css.members_item}
                         style={{ ...style, cursor: 'pointer' }}
                         onClick={() => window.open(`/${member.member_id}/profile`)}
+                        key={member.member_id}
                     >
                         <img
                             className={css.members_img}

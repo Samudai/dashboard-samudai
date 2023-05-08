@@ -14,6 +14,7 @@ import { FormDataType } from 'pages/settings/dao/access-managment';
 import Highlighter from 'ui/Highlighter/Highlighter';
 import { IUser } from 'utils/types/User';
 import styles from './styles/SelectMembers.module.scss';
+import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
 
 interface SelectMembersProps {
   roles: roles[];
@@ -21,11 +22,11 @@ interface SelectMembersProps {
   id: 'dao' | 'project' | 'task' | 'view';
   formData: FormDataType;
 }
-interface IMember {
-  member_id: string;
-  profile_picture: string | null;
-  username: string;
-}
+// interface IMember {
+//   member_id: string;
+//   profile_picture: string | null;
+//   username: string;
+// }
 
 const SelectMembers: React.FC<SelectMembersProps> = ({
   roles,

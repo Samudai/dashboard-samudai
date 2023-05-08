@@ -59,6 +59,8 @@ export const useDAO = (callback?: () => void) => {
         } else {
             if (!!path[1] && path[1] === 'jobs') {
                 navigate(`/jobs`);
+            } else if (path[1] === 'messages') {
+                navigate(`/messages`);
             } else if (path[1] === 'dashboard' && DAOList.length > 0) {
                 navigate(`/${activeDAO.id}/dashboard/1`);
             } else {

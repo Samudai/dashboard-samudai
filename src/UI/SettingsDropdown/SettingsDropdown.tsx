@@ -44,7 +44,12 @@ const SettingsDropdown: React.FC<SettingsDropdownProps> = ({
     useEffect(() => {
         if (selectRef.current) {
             document.addEventListener('click', onClickOutsideSelect, true);
-            return () => document.removeEventListener('click', onClickOutsideSelect, true);
+        }
+    });
+
+    useEffect(() => {
+        if (selectRef.current) {
+            selectRef.current.addEventListener('click', function () {setActive(!active)});
         }
     });
 

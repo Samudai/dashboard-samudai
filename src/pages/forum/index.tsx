@@ -5,21 +5,38 @@ import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Loader from 'components/Loader/Loader';
 import Button from 'ui/@buttons/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';
-import SettingsIcon from 'ui/SVG/SettingsIcon';
 import ChartIcons from 'ui/SVG/chart';
 import Head from 'ui/head';
 import css from './forum.module.scss';
+import { useEffect, useMemo } from 'react';
+import { useTypedSelector } from 'hooks/useStore';
+import { bookmarkedDiscussions, tags } from 'store/features/discussion/slice';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import { selectAccessList } from 'store/features/common/slice';
 
 const Forum = () => {
     const { items, loaded, fetchDiscussions } = useForum();
-    const { filter, filterDiscussions, toggleCategory, toggleTags, updateFilter } = useFilter([
-        'User Flow',
-        'User Research',
-        'Design Systems',
-        'UI/UX',
-    ]);
+    const tagList = useTypedSelector(tags);
+    const { filter, filterDiscussions, toggleCategory, toggleTags, updateTags } = useFilter(tagList);
     const { daoid } = useParams();
     const createModal = usePopup();
+    const pinnedDiscussions = useTypedSelector(bookmarkedDiscussions);
+    const access =
+        useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
+
+    const getBookmarkedDiscussions = useMemo(() => {
+        return items.filter((item) => pinnedDiscussions.includes(item.discussion_id)).map((item) => (
+            <li className={css.forum_attached_item} key={item.discussion_id}>
+                <ForumPost data={item} small />
+            </li>
+        ))
+    }, [items, pinnedDiscussions])
+
+    useEffect(() => {
+        if (tagList.length) {
+            updateTags(tagList);
+        }
+    },[tagList])
 
     return (
         <div className={css.forum}>
@@ -38,28 +55,25 @@ const Forum = () => {
                         <span>{items?.length} Posts</span>
                     </p>
 
-                    {/* <button className={css.forum_head_filterBtn}>
-                        <SettingsIcon />
-                        <span>Filters</span>
-                    </button> */}
-
                     <div className={css.forum_head_filterBtn}>
                         <ForumFilter
                             toggleCategories={toggleCategory}
                             toggleTags={toggleTags}
                             filter={filter}
-                            tags={['All', 'User Flow', 'User Research', 'Design Systems', 'UI/UX']}
+                            tags={['All', ...tagList]}
                         />
                     </div>
 
-                    <Button
-                        className={css.forum_head_createBtn}
-                        color="orange"
-                        onClick={createModal.open}
-                    >
-                        <PlusIcon />
-                        <span>Create New</span>
-                    </Button>
+                    {access && (
+                        <Button
+                            className={css.forum_head_createBtn}
+                            color="orange"
+                            onClick={createModal.open}
+                        >
+                            <PlusIcon />
+                            <span>Create New</span>
+                        </Button>
+                    )}
                 </div>
             </Head>
             {loaded && <Loader />}
@@ -67,11 +81,7 @@ const Forum = () => {
                 <div className={css.forum_content}>
                     <div className="container">
                         <ul className={css.forum_attached}>
-                            {items.slice(0, 4).map((item) => (
-                                <li className={css.forum_attached_item} key={item.discussion_id}>
-                                    <ForumPost data={item} small />
-                                </li>
-                            ))}
+                            {getBookmarkedDiscussions}
                         </ul>
 
                         <ul className={css.forum_list}>
