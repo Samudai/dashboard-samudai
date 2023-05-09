@@ -219,16 +219,15 @@ const Personal: React.FC = (props) => {
   }, [openMessagePopup])
 
   const sendMessage = (walletAddress: string) => {
-    if (activeTab === Tabs.Requests) {
-      approveRequest({
-        status: 'Approved',
-        account: account || '',
-        senderAddress: walletAddress,
-        signer: _signer,
-      });
-    }
-    // console.log(content);
     return async (content: string, type: 'Text' | 'Image' | 'File' | 'GIF') => {
+      if (activeTab === Tabs.Requests) {
+        approveRequest({
+          status: 'Approved',
+          account: account || '',
+          senderAddress: walletAddress,
+          signer: _signer,
+        });
+      }
       try {
         const response = await PushAPI.chat.send({
           messageContent: content,
