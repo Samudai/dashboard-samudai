@@ -10,9 +10,9 @@ interface NavigationProps {
 const Navigation: React.FC<NavigationProps> = ({ label, onClickPrev, onClickNext }) => {
   return (
     <div className={styles.root}>
-      <NavButton onClick={onClickPrev} />
+      {/* <NavButton onClick={onClickPrev} /> */}
       <div className={styles.label}>{label}</div>
-      <NavButton onClick={onClickNext} variant="next" />
+      {/* <NavButton onClick={onClickNext} variant="next" /> */}
     </div>
   );
 };

@@ -1,56 +1,64 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import store from 'store/store';
-import { 
-  IGetNotionProperties, 
-  addColumnRequest, 
-  addCommentRequest, 
-  bulkResponsePositionUpdateRequest, 
-  bulkTaskPositionUpdateRequest, 
-  createFileRq, 
-  createFolderReq, 
-  createFolderRes, 
-  createTaskRequest, 
-  createTaskResponse, 
-  getAccessResponse, 
-  getCurrencyResp, 
-  getDepartmentByDaoIdResponse, 
-  getFolderByFIdRes, 
-  getFolderByPIdRes, 
-  getNotionDatabaseResponse, 
-  getProjectByIdResponse, 
-  getProjectByLinkResponse, 
-  getTaskByTaskIdResponse, 
-  getTasksByProjectIdResponse, 
-  getTokenRes, 
-  gitHubReposRes, 
-  importNotionRequest, 
-  personalTaskResponse, 
-  taskUpdateReq, 
-  tokenCreate, 
-  updateColumnHeadsRequest, 
-  updateColumnsRequest, 
+import {
+  IGetNotionProperties,
+  IPayoutRequest,
+  addColumnRequest,
+  addCommentRequest,
+  bulkResponsePositionUpdateRequest,
+  bulkSubTaskPositionUpdateRequest,
+  bulkTaskPositionUpdateRequest,
+  createFileRq,
+  createFolderReq,
+  createFolderRes,
+  createSubTaskRequest,
+  createTaskRequest,
+  createTaskResponse,
+  getAccessResponse,
+  getCurrencyResp,
+  getDepartmentByDaoIdResponse,
+  getFolderByFIdRes,
+  getFolderByPIdRes,
+  getNotionDatabaseResponse,
+  getProjectByIdResponse,
+  getProjectByLinkResponse,
+  getSubTasksByProjectIdResponse,
+  getTasksByProjectIdResponse,
+  getTokenRes,
+  gitHubReposRes,
+  importNotionRequest,
+  personalTaskResponse,
+  taskUpdateReq,
+  tokenCreate,
+  updateColumnHeadsRequest,
+  updateColumnsRequest,
   updateInvestmentColumnsRequest,
   updateInvestmentPositionRequest, 
   updatePinnedRequest, 
   updatePositionRequest, 
   updateProjectAccessRequest, 
   updateProjectReq,
+  updateSubTaskColumnRequest,
+  updateSubTaskRequest,
+  updateSubTaskRowRequest,
 } from './model';
 
 
 require('dotenv').config();
 
-const jwt = localStorage.getItem('jwt');
 export const projectApi = createApi({
   reducerPath: 'projectApi',
-  tagTypes: ['Task', 'Project', 'Folder'],
+  tagTypes: ['Task', 'Project', 'Folder', 'SubTask', 'Payout'],
   baseQuery: fetchBaseQuery({
     baseUrl: process.env.REACT_APP_GATEWAY,
     prepareHeaders: (headers, { getState }) => {
       if (true) {
+        const projectId = 
+          localStorage.getItem('_projectid') || 
+          store.getState().commonReducer.projectid;
         headers.set('authorization', `Bearer ${localStorage.getItem('jwt')}`);
         headers.set('daoId', store.getState().commonReducer.activeDao);
-        headers.set('projectid', store.getState().commonReducer.projectid);
+        if (projectId) headers.set('projectid', projectId);
         // headers.set('taskid', store.getState().commonReducer.taskid);
       }
       return headers;
@@ -65,9 +73,6 @@ export const projectApi = createApi({
     }),
     getProjectById: builder.query<getProjectByIdResponse, string>({
       query: (id) => `/api/project/${id}`,
-      // headers: {
-      //   daoId: localStorage.getItem('projectDao')!,
-      // },
       providesTags: ['Task', 'Project'],
     }),
     getProjectByLinkId: builder.query<getProjectByLinkResponse, string>({
@@ -96,9 +101,9 @@ export const projectApi = createApi({
     checkGithubRepos: builder.query<any, string>({
       query: (id) => `/api/plugin/githubapp/exists/${id}`,
     }),
-    // getDepartmentByDaoId: builder.query<getDepartmentByDaoIdResponse, string>({
-    //   query: (id) => `/api/dao/department/get/${id}`,
-    // }),
+    getDepartmentByDaoId: builder.query<getDepartmentByDaoIdResponse, string>({
+      query: (id) => `/api/dao/department/get/${id}`,
+    }),
     getTokens: builder.query<getTokenRes, string>({
       query: (id) => `/api/dao/token/get/${id}`,
     }),
@@ -169,6 +174,14 @@ export const projectApi = createApi({
       }),
       invalidatesTags: ['Task'],
     }),
+    bulkSubTaskPositionUpdate: builder.mutation<any, bulkSubTaskPositionUpdateRequest>({
+      query: (body) => ({
+        url: `/api/subtask/update/column/bulk`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Task', 'SubTask'],
+    }),
     bulkResponsePositionUpdate: builder.mutation<any, bulkResponsePositionUpdateRequest>({
       query: (body) => ({
         url: `/api/taskformresponse/update/column/bulk`,
@@ -189,6 +202,7 @@ export const projectApi = createApi({
     }),
     updateProject: builder.mutation<{ message: string; data?: any }, updateProjectReq>({
       query: (body) => ({
+        headers: { projectid: body.project.project_id },
         url: `/api/project/update`,
         method: 'POST',
         body,
@@ -228,7 +242,7 @@ export const projectApi = createApi({
     }),
     updateColumnHeads: builder.mutation<any, updateColumnHeadsRequest>({
       query: (body) => ({
-        url: `/api/task/update/columns`,
+        url: `/api/project/update/columns`,
         method: 'POST',
         body,
       }),
@@ -300,11 +314,79 @@ export const projectApi = createApi({
         body,
       }),
     }),
+    getTaskById: builder.query<any, string>({
+      query: (id) => `/api/task/${id}`,
+      providesTags: ['Task', 'SubTask'],
+    }),
+    getSubTasksByProjectId: builder.query<getSubTasksByProjectIdResponse, string>({
+      query: (id) => `/api/subtask/allsubtask/${id}`,
+      providesTags: ['SubTask'],
+    }),
+    createSubTask: builder.mutation<any, createSubTaskRequest>({
+      query: (body) => ({
+        url: `/api/subtask/create`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Task', 'SubTask'],
+    }),
+    updateSubTask: builder.mutation<any, updateSubTaskRequest>({
+      query: (body) => ({
+        url: `/api/subtask/update`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Task', 'SubTask'],
+    }),
+    updateSubTaskColumn: builder.mutation<any, updateSubTaskColumnRequest>({
+      query: (body) => ({
+        url: `/api/subtask/update/column`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['SubTask'],
+    }),
+    updateSubTaskRow: builder.mutation<any, updateSubTaskRowRequest>({
+      query: (body) => ({
+        url: `/api/subtask/update/position`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['SubTask'],
+    }),
+    createPayout: builder.mutation<any, { payout: IPayoutRequest }>({
+      query: (body) => ({
+        url: `/api/payout/create`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Task', 'SubTask', 'Payout'],
+    }),
+    updatePayout: builder.mutation<any, { payout: IPayoutRequest }>({
+      query: (body) => ({
+        url: `/api/payout/update`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Task', 'SubTask', 'Payout'],
+    }),
+    DeletePayout: builder.mutation<any, string>({
+      query: (id) => ({
+        url: `/api/payout/delete/${id}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['Task', 'SubTask', 'Payout'],
+    }),
+    getPayoutById: builder.query<any, string>({
+      query: (id) => `/api/payout/get/${id}`,
+      providesTags: ['Task', 'SubTask', 'Payout'],
+    }),
   }),
 });
 
 export const {
   useGetProjectByIdQuery,
+  useLazyGetProjectByIdQuery,
   useLazyGetMonthlyProgressByDaoIdQuery,
   useCreateTaskMutation,
   useGetTasksByProjectIdQuery,
@@ -312,7 +394,7 @@ export const {
   useAddCommentsMutation,
   useGetNotionDatabaseMutation,
   useGetNotionPropertiesMutation,
-  // useLazyGetDepartmentByDaoIdQuery,
+  useLazyGetDepartmentByDaoIdQuery,
   useImportNotionMutation,
   useGetProjectByLinkIdQuery,
   useAddColumnMutation,
@@ -332,6 +414,7 @@ export const {
   useGetPRsMutation,
   useTaskUpdateMutation,
   useBulkTaskPositionUpdateMutation,
+  useBulkSubTaskPositionUpdateMutation,
   useBulkResponsePositionUpdateMutation,
   useUpdatePinnedMutation,
   useDeleteProjectMutation,
@@ -344,4 +427,13 @@ export const {
   useCreateFolderMutation,
   useCreateFileInFolderMutation,
   useDeleteFileinFolderMutation,
+  useGetTaskByIdQuery,
+  useGetSubTasksByProjectIdQuery,
+  useCreateSubTaskMutation,
+  useUpdateSubTaskColumnMutation,
+  useUpdateSubTaskRowMutation,
+  useCreatePayoutMutation,
+  useUpdatePayoutMutation,
+  useUpdateSubTaskMutation,
+  useDeletePayoutMutation,
 } = projectApi;

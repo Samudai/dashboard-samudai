@@ -37,8 +37,6 @@ const Chart: React.FC = () => {
   const [pageVisitData, setPageVisitData] = useState<any[]>([]);
   const [fetchData, loading] = useRequest(async function (period: number) {
     const { data } = await axios.get<any[]>('/mockup/chart.json');
-    // console.log('analytics date', activePeriod);
-    // console.log('analytics', data.slice(0, activePeriod.value));
     setData(filterData(data).slice(0, period));
   });
 
@@ -54,16 +52,8 @@ const Chart: React.FC = () => {
 
   useEffect(() => {
     const fn = async () => {
-      fetchPageVisits(daoid!, true)
-        .unwrap()
-        .then((data) => {
-          AfterPageVisit(data);
-        });
-      fetchPageVisits(daoid!)
-        .unwrap()
-        .then((data) => {
-          AfterPageVisit(data);
-        });   
+      const data = await fetchPageVisits(daoid!).unwrap();
+      setPageVisitData(data.data.analytics);
     };
     fn();
   }, [daoid]);

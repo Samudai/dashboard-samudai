@@ -12,7 +12,7 @@ interface PopupBoxProps {
   active: boolean;
   children: React.ReactNode;
   containerId?: string;
-  effect?: 'side' | 'filter' | 'default';
+  effect?: 'side' | 'filter' | 'default' | 'bottom';
   timeout?: number;
   enableScrollOnActive?: boolean;
   onClose?: () => void;

@@ -1,23 +1,22 @@
 import React, { useEffect, useState } from 'react';
-import { NavLink, useParams } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import clsx from 'clsx';
 import routes from 'root/router/routes';
 import {
     changeProfilePicture,
     changeStreamId,
     changeUserName,
-    selectProfilePicture,
 } from 'store/features/common/slice';
 import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
-import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import { useTypedDispatch } from 'hooks/useStore';
 import { getMemberId } from 'utils/utils';
 import css from './header-user.module.scss';
 
 export const HeaderUser: React.FC<{ className?: string }> = ({ className }) => {
     const [fetchUserProfile] = useGetMemberByIdMutation();
-    const [userName, setUserName] = useState<string>('');
+    const [userName, setUserName] = useState<string>('--');
+    const [profilePicture, setProfilePicture] = useState<string>('');
     const dispatch = useTypedDispatch();
-    const profilePicture = useTypedSelector(selectProfilePicture);
 
     useEffect(() => {
         const localData = localStorage.getItem('signUp');
@@ -32,6 +31,8 @@ export const HeaderUser: React.FC<{ className?: string }> = ({ className }) => {
             .unwrap()
             .then((res) => {
                 setUserName(res.data?.member?.name || '');
+                setProfilePicture(res.data?.member?.profile_picture || '');
+                console.log(res);
                 dispatch(
                     changeProfilePicture({
                         profilePicture: res.data?.member?.profile_picture || '',
@@ -64,7 +65,7 @@ export const HeaderUser: React.FC<{ className?: string }> = ({ className }) => {
                     alt="avatar"
                 />
             </span>
-            <span className={css.user_name}>Johnson</span>
+            <span className={css.user_name}>{userName}</span>
         </NavLink>
     );
 };

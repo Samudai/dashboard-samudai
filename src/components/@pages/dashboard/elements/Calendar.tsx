@@ -36,7 +36,6 @@ const Calendar: React.FC = () => {
       new Date(new Date().setDate(new Date().getDate() + 30)).toISOString()
     );
     const output = gcalDataArrange(data);
-    // console.log('calendar output', output);
     setData(output);
   });
 

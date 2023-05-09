@@ -10,7 +10,7 @@ interface CalendarProps {
 const Calendar: React.FC<CalendarProps> = ({ projects }) => {
   return (
     <div className={styles.root}>
-      <h2 className={styles.title}>Projects</h2>
+      <h2 className={styles.title}>Projects Calendar</h2>
       <div className={styles.calendar}>
         <ProjectCalendar projects={projects} />
       </div>

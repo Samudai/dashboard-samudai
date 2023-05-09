@@ -16,6 +16,7 @@ import css from './forum-create.module.scss';
 import { useTypedSelector } from 'hooks/useStore';
 import { tags } from 'store/features/discussion/slice';
 import { DiscussionType } from 'utils/types/Discussions';
+import { getRawText } from 'utils/utils';
 
 interface IMember {
     member_id?: string;
@@ -76,10 +77,6 @@ export const ForumCreate: React.FC<ForumCreateProps> = ({ edit, onClose, refetch
                   tags: [DiscussionType.Community],
               }
     );
-
-    const getRawText = (data: Descendant[]) => {
-        return data.map((item) => Node.string(item)).join(' ').trim();
-    }
 
     const onSubmit = (ev: React.FormEvent<HTMLFormElement>) => {
         ev.preventDefault();

@@ -15,7 +15,7 @@ import {
   useLazyGetRolesQuery,
   useUpdateAccessMutation,
 } from 'store/services/Settings/settings';
-import { IMember } from 'store/services/projects/model';
+// import { IMember } from 'store/services/projects/model';
 import store from 'store/store';
 import { useTypedSelector } from 'hooks/useStore';
 import AccessManagmentItem from 'components/@pages/settings/AccessManagmentItem';
@@ -29,6 +29,7 @@ import sendNotification from 'utils/notification/sendNotification';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import styles from 'styles/pages/access-managment.module.scss';
+import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
 
 interface AccessManagmentProps {}
 export interface FormDataType {

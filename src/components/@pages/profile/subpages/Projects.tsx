@@ -15,7 +15,7 @@ import LastActiveProject from 'components/@pages/profile/elements/LastActiveProj
 import ProjectSelect from 'components/@popups/ProjectImport/elements/ProjectSelect';
 import TaskAdd from 'components/@popups/TaskAdd/TaskAdd';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import Board from 'components/Board/Board';
+// import Board from 'components/Board/Board';
 import Loader from 'components/Loader/Loader';
 import TaskCalendar from 'components/TaskCalendar/TaskCalendar';
 import { ProjectCard } from 'components/project';
@@ -275,7 +275,7 @@ const Projects: React.FC = () => {
           )}
         </RouteHeader>
         <div className={styles.calendars}>
-          {view === defaultViews.Kanban && !!project1 && <Board project={project1} />}
+          {/* {view === defaultViews.Kanban && !!project1 && <Board project={project1} />} */}
           {view === defaultViews.Calendar && !!project1 && (
             <TaskCalendar className={styles.taskCalendar} project={project1} />
           )}

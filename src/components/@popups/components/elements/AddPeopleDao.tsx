@@ -16,14 +16,15 @@ import Members from 'ui/Members/Members';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import { IUser } from 'utils/types/User';
 import styles from '../styles/AddPeople.module.scss';
+import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
 
-interface IMember {
-  member_id: string;
-  profile_picture: string | null;
-  username: string;
-  name: string;
-  default_wallet_address?: string;
-}
+// interface IMember {
+//   member_id: string;
+//   profile_picture: string | null;
+//   username: string;
+//   name: string;
+//   // default_wallet_address?: string;
+// }
 
 interface AddPeopleProps {
   title: string;

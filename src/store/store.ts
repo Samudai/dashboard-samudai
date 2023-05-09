@@ -1,5 +1,6 @@
 import onboardingReducer from './features/Onboarding/slice';
 import appReducer from './features/app/slice';
+import chatReducer from './features/chats/slice';
 import commonReducer from './features/common/slice';
 import daoReducer from './features/dao/slice';
 import jobsSlice from './features/jobs/jobsSlice';
@@ -11,6 +12,8 @@ import projectSlice from './features/projects/projectSlice';
 import projectsReducer from './features/projects/slice';
 import userReducer from './features/user/slice';
 import discussionReducer from './features/discussion/slice';
+import messageReducer from './features/messages/slice';
+import memberReducer from './features/members/slice';
 import { daoApi } from './services/Dao/dao';
 import { daoAnalyticsApi } from './services/DaoAnalytics/daoAnalytics';
 import { dashboardApi } from './services/Dashboard/dashboard';
@@ -43,10 +46,13 @@ const store = configureStore({
     jobsSlice: jobsSlice,
     dao: daoReducer,
     commonReducer: commonReducer,
+    chatReducer: chatReducer,
     onboardingReducer: onboardingReducer,
     payments: paymentsSlice,
     notifications: notificationReducer,
     discussion: discussionReducer,
+    messages: messageReducer,
+    members: memberReducer,
     [projectApi.reducerPath]: projectApi.reducer,
     [jobsApi.reducerPath]: jobsApi.reducer,
     [paymentsApi.reducerPath]: paymentsApi.reducer,

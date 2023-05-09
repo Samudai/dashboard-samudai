@@ -53,25 +53,37 @@ const router: IRoute[] = [
     },
     {
         path: '/:daoid/projects',
-        component: React.lazy(() => import('pages/projects')),
+        component: React.lazy(() => import('pages/new-projects')),
         sidebar: true,
         access: [],
     },
+    // {
+    //     path: '/:daoid/projects',
+    //     component: React.lazy(() => import('pages/projects')),
+    //     sidebar: true,
+    //     access: [],
+    // },
+    // {
+    //     path: '/projects/:daoid/:id',
+    //     component: React.lazy(() => import('pages/projects/[id]')),
+    //     sidebar: true,
+    //     access: [],
+    // },
     {
-        path: '/projects/:daoid/:id',
-        component: React.lazy(() => import('pages/projects/[id]')),
+        path: "/:daoid/projects/:projectId/board",
+        component: React.lazy(() => import('pages/new-projects/[id]')),
         sidebar: true,
-        access: [],
+        access: []
     },
+    // {
+    //     path: '/:daoid/projects/:id/old-board',
+    //     component: React.lazy(() => import('pages/projects/[id]/board')),
+    //     sidebar: true,
+    //     access: [],
+    // },
     {
-        path: '/:daoid/projects/:id/board',
-        component: React.lazy(() => import('pages/projects/[id]/board')),
-        sidebar: true,
-        access: [],
-    },
-    {
-        path: '/:daoid/projects/:iid/investmentboard',
-        component: React.lazy(() => import('pages/projects/[iid]/investmentBoard')),
+        path: '/:daoid/projects/:projectId/investmentboard',
+        component: React.lazy(() => import('pages/new-projects/[id]/investmentBoard')),
         sidebar: true,
         access: [],
     },
@@ -123,7 +135,7 @@ const router: IRoute[] = [
         children: [],
     },
     {
-        path: '/messages/:daoid/*',
+        path: '/messages/*',
         component: React.lazy(() => import('pages/messages')),
         sidebar: true,
         access: [],

@@ -19,7 +19,6 @@ const ChartTab: React.FC<ChartTabProps> = ({
   values: values1,
 }) => {
   const Icon = tab.icon;
-  // console.log('chart', values1);
   return (
     <li className={clsx('chart-tab', className, { active })}>
       <button className="chart-tab__btn" onClick={() => onChangeTab(tab)}>

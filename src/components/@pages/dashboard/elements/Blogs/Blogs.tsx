@@ -39,10 +39,8 @@ const Blogs: React.FC = (props = {}) => {
     getBlogs(daoid!,true)
       .unwrap()
       .then((res) => {
-        console.log(res.data);
         setData(res?.data || []);
         setLoading(false);
-        console.log(res);
       })
       .catch((err) => console.error(err));
   };

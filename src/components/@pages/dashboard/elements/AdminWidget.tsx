@@ -19,8 +19,6 @@ const AdminWidget: React.FC<AdminWidgetProps> = ({
 }) => {
   const Widget = getWidgetComponent(widget.id);
 
-  // console.log('widget', Widget?.name)
-
   return Widget ? (
     <CSSTransition
       in={widget.active}

@@ -53,7 +53,7 @@ const UserProfile: React.FC = () => {
   }
 
   useEffect(() => {
-    console.log(data);
+    console.log(memberData);
 
     if(memberData){
       AfterFetch(memberData);

@@ -6,24 +6,36 @@ import PlusIcon from 'ui/SVG/PlusIcon';
 import css from './multi-select.module.scss';
 import { DiscussionType } from 'utils/types/Discussions';
 
-type BaseObject = { value: string; label: string };
+type BaseObject = { value: string | number; label: string };
 
 interface MultiSelectProps<T extends BaseObject> {
     className?: string;
+    classNameItem?: string;
+    classNameAdd?: string,
     title?: string;
     data: T[];
     offerHints?: string[];
+    addLabel?: string;
+    voidLabel?: React.ReactNode;
+    maxOptions?: number;
+    disabled?: boolean;
     formatOption?: (item: T) => JSX.Element;
     onChange: (data: T[]) => void;
 }
 
 function MultiSelect<T extends BaseObject>({
     className,
+    classNameItem,
+    classNameAdd,
     title,
     formatOption,
     offerHints = [],
     data,
     onChange,
+    addLabel,
+    voidLabel,
+    disabled,
+    maxOptions
 }: MultiSelectProps<T>) {
     const inputRef = useRef<HTMLInputElement>(null);
     const [inputValue, setInputValue] = useState('');
@@ -72,33 +84,43 @@ function MultiSelect<T extends BaseObject>({
         getHints();
     }, [inputValue]);
 
+    const isNotMaximumOptions = maxOptions !== undefined ? data.length < maxOptions : true; 
+
     return (
         <div className={clsx(css.minput, className)}>
-            {title && <h3 className={css.minput_title}>{title}</h3>}
+            {title && <h3 className={css.minput_title} data-class="title">{title}</h3>}
             <div className={css.minput_box}>
                 <ul className={css.minput_list}>
-                    {data?.map((item) => {
+                    {voidLabel && (
+                        <li className={`${css.minput_item} ${css.minput_itemVoid}`}>
+                            {voidLabel}
+                        </li>
+                    )}
+                    {data.map((item) => {
                         return (
-                            <li className={css.minput_item} key={item.value}>
+                            <li className={clsx(css.minput_item, classNameItem)} key={item.value}>
                                 {formatOption 
                                     ? formatOption(item) 
                                     : <span>{item.label}</span>
                                 }
-                                {!Object.values(DiscussionType).includes(item.label as any) && <CloseButton
+                                {!disabled && <CloseButton
                                     onClick={removeItem.bind(null, item)}
                                     className={css.minput_closeBtn}
                                 />}
                             </li>
                         );
                     })}
-                    {!isInput && (
-                        <li className={`${css.minput_item} ${css.minput_itemTag}`}>
+                    {!isInput && isNotMaximumOptions && !disabled && (
+                        <li className={clsx(
+                            `${css.minput_item} ${css.minput_itemTag}`,
+                            classNameAdd
+                        )}>
                             <button
                                 className={css.minput_addTag}
                                 onClick={setIsInput.bind(null, true)}
                             >
                                 <PlusIcon />
-                                <span>Add Tag</span>
+                                <span>{addLabel || "Add"}</span>
                             </button>
                         </li>
                     )}
@@ -114,7 +136,7 @@ function MultiSelect<T extends BaseObject>({
                                         addItem.bind(null, inputValue)();
                                     }
                                 }}
-                                placeholder='Select or Add Tag'
+                                placeholder={`Select or Add ${title}`}
                                 className={css.minput_input}
                             />
                             {!!hints.length && (
