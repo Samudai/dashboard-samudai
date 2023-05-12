@@ -10,8 +10,11 @@ interface HeadProps {
     children: React.ReactNode;
 }
 
-const Title: React.FC<{ title: string }> = ({ title }) => (
-    <h2 className={css.head_title}>{title}</h2>
+const Title: React.FC<{ 
+    title: string;
+    className?: string; 
+}> = ({ title, className }) => (
+    <h2 className={clsx(css.head_title, className)}>{title}</h2>
 );
 
 const Head: React.FC<HeadProps> = ({ className, classNameRoot, breadcrumbs, children }) => {

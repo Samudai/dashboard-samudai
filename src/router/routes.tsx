@@ -204,6 +204,13 @@ const router: IRoute[] = [
     },
     {
         path: '/:daoid/discovery/:role',
+        component: React.lazy(() => import('pages/new-discovery')),
+        sidebar: true,
+        access: [],
+        children: [],
+    },
+    {
+        path: '/:daoid/old-discovery/:role',
         component: React.lazy(() => import('pages/discovery')),
         sidebar: true,
         access: [],
