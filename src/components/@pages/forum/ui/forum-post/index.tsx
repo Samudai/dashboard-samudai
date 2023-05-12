@@ -71,7 +71,7 @@ export const ForumPost: React.FC<ForumPostProps> = ({ className, data, small = f
             </p>
 
             <p className={css.post_date}>
-                <span>{dayjs(data.created_at).fromNow()}</span>
+                {dayjs(data.created_at).fromNow()}
             </p>
 
             <div className={css.post_members}>

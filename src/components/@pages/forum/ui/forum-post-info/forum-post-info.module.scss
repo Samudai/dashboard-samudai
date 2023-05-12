@@ -49,6 +49,9 @@
     font: $font24;
     color: $clr-white;
     padding-bottom: 24px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
 
     &Small {
         margin-top: 12px;

@@ -99,7 +99,7 @@ export const ForumCreate: React.FC<ForumCreateProps> = ({ edit, onClose, refetch
                             </>
                         ) : (
                             <>
-                                Create <strong>New</strong> Discussion
+                                Create <strong>New</strong> Forum
                             </>
                         )
                     }

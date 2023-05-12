@@ -56,7 +56,7 @@ export const ForumPostInfo: React.FC<ForumPostInfoProps> = ({
                     <div className={css.list_block_box}>
                         <UpdateIcon className={css.list_block_icon} />
                         <h3 className={`${css.list_block_value} ${css.list_block_valueSmall}`}>
-                            {dayjs(lastUpdated).fromNow()}
+                            {dayjs(lastUpdated).fromNow() || 'a few seconds ago'}
                         </h3>
                         <p className={css.list_block_description}>Last Update</p>
                     </div>

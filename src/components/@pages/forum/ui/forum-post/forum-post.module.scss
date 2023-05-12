@@ -92,6 +92,8 @@ $kTagsColors: $clr-orange, $clr-blue, $clr-lavender, $clr-yellow;
     padding-left: 10px;
     font: $fontSmall;
     color: $clr-gray-dark;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .post_members {
