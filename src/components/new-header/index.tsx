@@ -5,7 +5,7 @@ import { HeaderNav } from './ui/header-nav';
 import { HeaderSearch } from './ui/header-search';
 import { HeaderUser } from './ui/header-user';
 import clsx from 'clsx';
-import { selectAccount, selectActiveDao, selectMember } from 'store/features/common/slice';
+import { selectActiveDao, selectMember } from 'store/features/common/slice';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
@@ -55,6 +55,10 @@ const Header: React.FC = () => {
         }));
     }, [activeDao, location.pathname]);
 
+    useEffect(() => {
+        setCurrLink(activeLink);
+    }, [activeLink])
+
     return (
         <header
             className={clsx(css.header, currLink.groupName === '' && css.headerNone)}
@@ -65,7 +69,16 @@ const Header: React.FC = () => {
                     <nav className={css.header_nav}>
                         {nav.map((item) => (
                             <button
-                                // onClick={() => onClickGroup(item)}
+                                onClick={() => {
+                                    setActiveLink({
+                                        groupName: item.name,
+                                        links: item.sublinks.slice(),
+                                    });
+                                    navigate(item.sublinks[0].getHref({
+                                        daoId: activeDao,
+                                        accountId: accountData?.data?.member_id || '',
+                                    }));
+                                }}
                                 className={clsx(
                                     css.header_nav_item,
                                     currLink.groupName === item.name && css.header_nav_itemActive
