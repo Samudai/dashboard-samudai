@@ -103,10 +103,6 @@ export const getHeaderNav = (): HeaderNavItem[] => [
             { type: 'link', name: 'Bounty', getHref: () => '/jobs/bounty' },
             { type: 'link', name: 'Applicants', getHref: () => '/jobs/applicants' },
             { type: 'link', name: 'Applied Job', getHref: () => '/jobs/applied' }
-            // { type: 'link', name: 'Project', getHref: () => '/jobs/project' },
-            // { type: 'link', name: 'Task', getHref: () => '/jobs/task' },
-            // { type: 'link', name: 'Bounty', getHref: () => '/jobs/bounty' },
-            // { type: 'jobs-applicants', name: 'Applicants', getHref: () => '/jobs/applicants' },
         ],
     },
 ];

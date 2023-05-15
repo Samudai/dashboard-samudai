@@ -1,14 +1,13 @@
-import { getMemberByIdResponse } from '../../services/userProfile/model';
-import { AccessEnums, Connection, Member } from '@samudai_xyz/gateway-consumer-types';
+import { AccessEnums, Connection } from '@samudai_xyz/gateway-consumer-types';
 import { WebNotification } from '@samudai_xyz/gateway-consumer-types';
 import { ethers } from 'ethers';
-import { StringLiteral } from 'typescript';
-import { member } from 'store/services/userProfile/model';
+import { DAOType } from 'root/mockup/daos';
 
 export interface CommonSliceState {
   activeDao: string;
   projectDao: string;
   activeDaoName: string;
+  daoList: DAOType[];
   provider: ethers.providers.Web3Provider | null;
   wallet: ethers.Wallet | null;
   socket: any | null;
@@ -65,6 +64,7 @@ export interface CommonSliceState {
 export const initialState: CommonSliceState = {
   activeDao: '',
   activeDaoName: '',
+  daoList: [],
   projectDao: '',
   provider: null,
   wallet: null,

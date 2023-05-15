@@ -76,12 +76,11 @@ const Jobs: React.FC = () => {
         const fetchJobs = async () => {
             const res = await getPublicJobs(undefined, true).unwrap();
             const res2 = await getOpenBounties(undefined, true).unwrap();
-            setJobsList(res.data.opportunities || []);
+            // setJobsList(res.data.opportunities || []);
             const bounties = res2?.data?.bounty?.map((b) => {
                 return { ...b, type: JobType.BOUNTY };
             });
-            setBountyList(bounties);
-            console.log(res);
+            // setBountyList(bounties);
         };
         fetchJobs();
     }, [daoid]);

@@ -1,72 +1,94 @@
-import { JobsAddModal, JobsCard, JobsHeader, useFetchJobs } from 'components/@pages/new-jobs';
+import { JobsAddModal, JobsCard, JobsHeader, useApplicants, useFavourites, useJobs } from 'components/@pages/new-jobs';
 import { JobsViewModal } from 'components/@pages/new-jobs/ui/jobs-view-modal';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import usePopup from 'hooks/usePopup';
-import React from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import css from './jobs.module.scss';
+import { Applicant, JobsEnums } from '@samudai_xyz/gateway-consumer-types';
+import { getMemberId } from 'utils/utils';
 
 interface JobsProps {
 
 }
 
 const Jobs: React.FC<JobsProps> = () => {
-    const { jobsList } = useFetchJobs();
+    const [search, setSearch] = useState('');
+    const [applicants, setApplicants] = useState<Applicant[]>([]);
+
+    const { getFilteredList, archiveOpportunity, removeOpportunity } = useJobs();
+    const { FavouriteOpportunity } = useFavourites(true);
+    const { getApplicantsForMember } = useApplicants(true);
+    const memberId = getMemberId();
+
     const addModal = usePopup();
+    const editModal = usePopup<{
+        data: any;
+    }>();
     const viewModal = usePopup<{  
-        jobId: string;
+        data: any;
         apply_tab: boolean;
         type: 'task' | 'bounty';
+        status?: JobsEnums.ApplicantStatusType; 
     }>();
+
+    const fetchApplicants = async () => {
+        await getApplicantsForMember(memberId).then(res => setApplicants(res));
+    };
+
+    useEffect(() => {
+        if (memberId) {
+            fetchApplicants();
+        }
+    }, [memberId])
+
+    const getApplicantDetails = useCallback((jobId: string) => {
+        return applicants.find(applicant => applicant.job_id === jobId);
+    }, [applicants]);
 
     return (
         <div className={css.jobs}>
             <JobsHeader 
                 currentLink='Tasks'
                 title="Tasks"
-                onCreator={addModal.open}
+                onCreator={() => addModal.open()}
+                search={search}
+                setSearch={data => setSearch(data)}
             />
             <div className="container">
                 <ul className={css.jobs_list}>
-                    {Array.from({ length: 6 }).map((_, id) => (
+                    {getFilteredList(search).map((job) => (
                         <li 
                             className={css.jobs_item}
-                            key={id}
+                            key={job.job_id}
                         >
                             <JobsCard 
-                                title='Customer Experience Designer'
-                                projectName='Project Name'
-                                daoName='DAO Name'
-                                reviewer
-                                payout={[
-                                    {
-                                      currency: "ETH",
-                                      value: 0.5,
-                                      icon: '/img/tokens/ethereum-blue.png'  
-                                    },
-                                    { 
-                                        currency: 'USDT', 
-                                        value: 1000,
-                                        icon: '/img/tokens/usdt.png' 
-                                    }
-                                ]}
-                                tags={[
-                                    "User Research",
-                                    "Development",
-                                    "UI Design",
-                                    "UX Design",
-                                    "Animation",
-                                    "Motion",
-                                    "Big Data",
-                                    "Managment",
-                                ]}
-                                onApply={(jobId) => viewModal.open({ jobId, apply_tab: true, type: 'task' })}
-                                onView={(jobId) => viewModal.open({ jobId, apply_tab: false, type: 'task' })}
+                                title={job.title}
+                                projectName={job?.project_name}
+                                daoName={job?.dao_name}
+                                reviewer={job.poc_member}
+                                payout={job.payout?.map(payout => {
+                                    return {
+                                        currency: payout.payout_currency,
+                                        value: payout.payout_amount,
+                                        icon: '/img/tokens/ethereum-blue.png' 
+                                    };
+                                })}
+                                tags={job.skills}
+                                onApply={() => viewModal.open({ data: job, apply_tab: true, type: 'task' })}
+                                onView={() => viewModal.open({
+                                    data: job,
+                                    apply_tab: false,
+                                    type: 'task',
+                                    status: getApplicantDetails(job.job_id)?.status
+                                })}
                                 settings={{
-                                    onArchive: () => {},
-                                    onSave: () => {},
-                                    onEdit: () => {},
-                                    onRemove: () => {},
+                                    onArchive: () => archiveOpportunity(job.job_id),
+                                    onSave: () => FavouriteOpportunity(job.job_id),
+                                    onEdit: () => editModal.open({data: job}),
+                                    onRemove: () => removeOpportunity(job.job_id)
                                 }}
+                                closed={job.status === 'closed'}
+                                applyStatus={getApplicantDetails(job.job_id)?.status}
                             />
                         </li>
                     ))}
@@ -84,6 +106,18 @@ const Jobs: React.FC<JobsProps> = () => {
                 }
             />
             <PopupBox 
+                active={editModal.active}
+                onClose={editModal.close}
+                effect="side"
+                children={
+                    <JobsAddModal 
+                        type="task"
+                        jobData={editModal.payload?.data}
+                        onClose={editModal.close}
+                    />
+                }
+            />
+            <PopupBox 
                 active={viewModal.active}
                 onClose={viewModal.close}
                 effect="side"
@@ -91,8 +125,10 @@ const Jobs: React.FC<JobsProps> = () => {
                     <JobsViewModal 
                         type={viewModal.payload?.type!}
                         apply_tab={viewModal.payload?.apply_tab!}
-                        jobId={viewModal.payload?.jobId!}
+                        data={viewModal.payload?.data!}
+                        applicantStatus={viewModal.payload?.status}
                         onClose={viewModal.close}
+                        callback={fetchApplicants}
                     />
                 }
             />

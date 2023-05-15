@@ -1,18 +1,46 @@
-import { JobsCard, JobsHeader } from 'components/@pages/new-jobs';
-import React, { useEffect } from 'react';
+import { JobsAddModal, JobsCard, JobsHeader, useBounty, useJobs } from 'components/@pages/new-jobs';
+import React, { useCallback, useEffect, useState } from 'react';
 import css from 'pages/new-jobs/jobs.module.scss';
 import { useNavigate, useParams } from 'react-router-dom';
+import usePopup from 'hooks/usePopup';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import { JobsViewModal } from 'components/@pages/new-jobs/ui/jobs-view-modal';
 
 interface ArchiveProps {
 
 }
 
 const Archive: React.FC<ArchiveProps> = () => {
+    const [search, setSearch] = useState('');
+    
     const { jobType } = useParams<{ jobType: string }>();
     const navigate = useNavigate();
+    const {archivedOpportunities, unarchiveOpportunity, removeOpportunity} = useJobs();
+    const {archivedBounties, unarchiveBounty, removeBounty} = useBounty();
+    const editModal = usePopup<{
+        type: 'task' | 'bounty';
+        data: any;
+    }>();
+    const viewModal = usePopup<{  
+        data: any;
+        apply_tab: boolean;
+        type: 'task' | 'bounty';
+    }>();
+
+    let type = jobType?.toLowerCase();
+    const title = type === 'tasks' ? 'Archived Tasks' : 'Archived Bounties';
+
+    const getFilteredOpportunityList = useCallback(() => {
+        return archivedOpportunities
+            .filter(opportunity => opportunity.title.toLowerCase().includes(search.toLowerCase()))
+    }, [archivedOpportunities])
+
+    const getFilteredBountyList = useCallback(() => {
+        return archivedBounties
+            .filter(bounty => bounty.title.toLowerCase().includes(search.toLowerCase()))
+    }, [archivedBounties])
 
     useEffect(() => {
-        let type = jobType?.toLowerCase();
         if(type !== 'bounty' && type !== 'tasks') {
             return navigate('/jobs/tasks');
         }
@@ -21,58 +49,99 @@ const Archive: React.FC<ArchiveProps> = () => {
     return (
         <div className={css.jobs}>
             <JobsHeader 
-                currentLink='Archived Tasks'
-                title="Archived Tasks"
+                currentLink={title}
+                title={title}
                 controls={{
                     filter: true
                 }}
+                search={search}
+                setSearch={data => setSearch(data)}
             />
             <div className="container">
                 <ul className={css.jobs_list}>
-                    {Array.from({ length: 6 }).map((_, id) => (
-                        <li 
-                            className={css.jobs_item}
-                            key={id}
-                        >
-                            <JobsCard 
-                                title='Customer Experience Designer'
-                                projectName='Project Name'
-                                daoName='DAO Name'
-                                reviewer
-                                winners={jobType?.toLowerCase() === 'bounty' ? 10 : undefined}
-                                payout={[
-                                    {
-                                      currency: "ETH",
-                                      value: 0.5,
-                                      icon: '/img/tokens/ethereum-blue.png'  
-                                    },
-                                    { 
-                                        currency: 'USDT', 
-                                        value: 1000,
-                                        icon: '/img/tokens/usdt.png' 
-                                    }
-                                ]}
-                                tags={[
-                                    "User Research",
-                                    "Development",
-                                    "UI Design",
-                                    "UX Design",
-                                    "Animation",
-                                    "Motion",
-                                    "Big Data",
-                                    "Managment",
-                                ]}
-                                settings={{
-                                    onArchive: () => {},
-                                    onSave: () => {},
-                                    onEdit: () => {},
-                                    onRemove: () => {},
-                                }}
-                            />
-                        </li>
-                    ))}
+                    {type === 'tasks' ? (
+                        <>
+                            {getFilteredOpportunityList().map((job) => (
+                                <li className={css.content_item} key={job.job_id}>
+                                    <JobsCard
+                                        title={job.title}
+                                        projectName={job?.project_name}
+                                        daoName={job?.dao_name}
+                                        reviewer={job.poc_member}
+                                        payout={job.payout?.map(payout => {
+                                            return {
+                                                currency: payout.payout_currency,
+                                                value: payout.payout_amount,
+                                                icon: '/img/tokens/ethereum-blue.png' 
+                                            };
+                                        })}
+                                        onView={() => viewModal.open({ data: job, apply_tab: false, type: 'task' })}
+                                        tags={job.skills}
+                                        settings={{
+                                            onUnarchive: () => unarchiveOpportunity(job.job_id),
+                                            onEdit: () => editModal.open({data: job, type: 'task'}),
+                                            onRemove: () => removeOpportunity(job.job_id)
+                                        }}
+                                    />
+                                </li>
+                            ))}
+                        </>
+                    ) : (
+                        <>
+                            {getFilteredBountyList().map((bounty) => (
+                                <li className={css.content_item} key={bounty.bounty_id}>
+                                    <JobsCard
+                                        title={bounty.title}
+                                        projectName={bounty?.project_name}
+                                        daoName={bounty?.dao_name}
+                                        reviewer={bounty.poc_member}
+                                        winners={bounty.winner_count}
+                                        payout={bounty.payout?.map(payout => {
+                                            return {
+                                                currency: payout.payout_currency,
+                                                value: payout.payout_amount,
+                                                icon: '/img/tokens/ethereum-blue.png' 
+                                            };
+                                        })}
+                                        onView={() => viewModal.open({ data: bounty, apply_tab: false, type: 'bounty' })}
+                                        tags={bounty.skills}
+                                        settings={{
+                                            onUnarchive: () => unarchiveBounty(bounty.bounty_id),
+                                            onEdit: () => editModal.open({data: bounty, type: 'bounty'}),
+                                            onRemove: () => removeBounty(bounty.bounty_id)
+                                        }}
+                                    />
+                                </li>
+                            ))}
+                        </>
+                    )}
                 </ul>
             </div>
+            <PopupBox 
+                active={editModal.active}
+                onClose={editModal.close}
+                effect="side"
+                children={
+                    <JobsAddModal 
+                        type={editModal.payload?.type!}
+                        jobData={editModal.payload?.data}
+                        onClose={editModal.close}
+                    />
+                }
+            />
+            <PopupBox 
+                active={viewModal.active}
+                onClose={viewModal.close}
+                effect="side"
+                children={
+                    <JobsViewModal 
+                        type={viewModal.payload?.type!}
+                        apply_tab={viewModal.payload?.apply_tab!}
+                        data={viewModal.payload?.data!}
+                        onClose={viewModal.close}
+                    />
+                }
+            />
         </div>
     );
 }

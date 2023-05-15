@@ -16,6 +16,17 @@
     }
 }
 .view_col {}
+
+.view_payout {
+    display: flex;
+    justify-content: space-between;
+    color: $clr-white;
+    padding: 20px 0;
+    border-bottom: 1px solid $clr-black;
+}
+.task_row {
+    margin-top: 20px;
+}
 .view_subtitle {
     font: $fontMedium;
     color: $clr-gray-dark;

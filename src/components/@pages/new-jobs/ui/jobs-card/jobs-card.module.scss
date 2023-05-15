@@ -54,9 +54,9 @@
         // width: 25%;
         justify-content: center;
 
-        .info_item + .info_item {
-            margin-left: 75px;
-        }
+        // .info_item + .info_item {
+        //     margin-left: 75px;
+        // }
     }
 }
 
@@ -64,6 +64,7 @@
     display: flex;
     align-items: center;
     flex-direction: column;
+    width: 100%;
 }
 
 .info_image {
@@ -175,6 +176,7 @@
     font: 600 14px/1 $lato;
     color: #f9f9f9;
     text-transform: capitalize;
+    cursor: default;
 
     &[data-status='applied'] {
     }

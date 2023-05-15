@@ -1,7 +1,7 @@
 import { IPayout } from '../../types';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import css from './payout-field.module.scss';
-import ReactSelect, { StylesConfig } from 'react-select';
+import { StylesConfig } from 'react-select';
 import { selectStyles } from 'root/constants/selectStyles';
 import Input from 'ui/@form/Input/Input';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
@@ -10,6 +10,13 @@ import TrashIcon from 'ui/SVG/TrashIcon';
 import CloseButton from 'ui/@buttons/Close/Close';
 import MarkIcon from 'ui/SVG/MarkIcon';
 import { ArrowDownIcon } from 'components/editor/ui/icons/arrow-down-icon';
+import ProviderField from './ProviderField';
+import CurrencyField from './CurrencyField';
+import { Provider } from "@samudai_xyz/gateway-consumer-types";
+import { useGetProviderQuery } from 'store/services/payments/payments';
+import { useParams } from 'react-router-dom';
+import { useTypedSelector } from 'hooks/useStore';
+import { selectDao } from 'store/features/jobs/slice';
 
 interface PayoutFieldProps {
     controllers?: {
@@ -21,19 +28,6 @@ interface PayoutFieldProps {
     onChange: (payout: IPayout) => void;
     onRemove: (payout: IPayout) => void;
 }
-
-const currencies = [
-    { label: 'BUSD', value: 'busd' }, 
-    { label: 'CFX', value: 'cfx' }, 
-    { label: 'USDT', value: 'usdt' }, 
-    { label: 'ETH', value: 'eth' }, 
-];
-
-const providers = [
-    { label: 'Gnosis safe', value: 'gnosis' },
-    { label: 'Ethereum mainnet', value: 'eth' },
-];
-
 
 const styles: StylesConfig<any> = {
     ...selectStyles,
@@ -61,8 +55,13 @@ export const PayoutField: React.FC<PayoutFieldProps> = ({
     onRemove,
     controllersVoid
 }) => {
-    const [editMode, setEditMode] = useState(!!controllers);
+    const [editMode, setEditMode] = useState(!!controllers || !payout.provider);
     const [localData, setLocalData] = useState(payout);
+    const [activeProvider, setActiveProvider] = useState({} as Provider);
+
+    const { daoid } = useParams();
+    const { data: providerData } = useGetProviderQuery(daoid!);
+    const currDao = useTypedSelector(selectDao);
 
     const onSubmit = () => {
         onChange(localData);
@@ -77,9 +76,36 @@ export const PayoutField: React.FC<PayoutFieldProps> = ({
     const data = !!controllers ? payout : localData;
     const setData = !!controllers ? onChange : setLocalData;
 
-    return ( 
+    useEffect(() => {
+        if (payout.provider) {
+            const data = providerData?.data?.data;
+            if (data && data.length) {
+                setActiveProvider(data.find(item => item.provider_id === payout.provider) || {} as Provider);
+            }
+        }
+    }, [payout]);
+
+    return (
         <div className={css.payout}>
-            <ReactSelect 
+            <ProviderField
+                className={css.payout_provider}
+                value={data.provider}
+                daoid={currDao}
+                onChange={(provider_id) => setData({ ...data, provider: provider_id })}
+                onProviderChange={(provider) => setActiveProvider(provider)}
+                disabled={!editMode}
+                placeholder='Provider'
+            />
+            <CurrencyField
+                className={css.payout_currency}
+                value={data.currency}
+                daoid={currDao}
+                provider={activeProvider}
+                onChange={(currency) => setData({ ...data, currency })}
+                disabled={!editMode}
+                placeholder='Currency'
+            />
+            {/* <ReactSelect 
                 className={css.payout_provider}
                 value={{ value: data.provider, label: data.provider }}
                 onChange={(item: any) => setData({ ...data, provider: item.label })}
@@ -103,7 +129,7 @@ export const PayoutField: React.FC<PayoutFieldProps> = ({
                 formatOptionLabel={(data: { label: string; value: string }) => (
                     <p className={css.payout_label}>{data.label}</p>
                 )}
-            />
+            /> */}
 
             <Input 
                 className={css.payout_input}

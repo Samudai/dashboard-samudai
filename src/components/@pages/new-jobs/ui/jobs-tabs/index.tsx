@@ -34,7 +34,7 @@ export const JobsTabs: React.FC<JobsTabsProps> = ({
                         key={item.name}
                     >
                         <span className={css.tabs_name}>{item.name}</span>
-                        {item.count && <span className={css.tabs_count}>{item.count}</span>}
+                        <span className={css.tabs_count}>{item.count}</span>
                     </li>
                 ))}
             </ul>

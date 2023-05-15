@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
@@ -19,6 +19,8 @@ interface JobsHeaderProps {
         addNew?: boolean;
         filterRow?: boolean;
     }
+    search?: string;
+    setSearch?: (search: string) => void;
     onCreator?: () => void;
 }
 
@@ -26,6 +28,8 @@ export const JobsHeader: React.FC<JobsHeaderProps> = ({
     currentLink, 
     title,
     jobType,
+    search,
+    setSearch,
     onCreator,
     controls = {
         addNew: true,
@@ -34,6 +38,7 @@ export const JobsHeader: React.FC<JobsHeaderProps> = ({
         filterRow: true
     }
 }) => {
+
     const location = useLocation();
     const links = Array.isArray(currentLink) ? currentLink : [currentLink];
 
@@ -45,7 +50,9 @@ export const JobsHeader: React.FC<JobsHeaderProps> = ({
                 <Head.Title 
                     title={title} 
                 />
-                <Input 
+                <Input
+                    value={search}
+                    onChange={e => setSearch?.(e.target.value)}
                     className={css.header_input}
                     icon={<Magnifier className={css.header_input_magnifier} />}
                     placeholder="Search Job"

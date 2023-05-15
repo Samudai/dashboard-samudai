@@ -1,61 +1,76 @@
 import Popup from 'components/@popups/components/Popup/Popup';
-import React, { useState } from 'react';
+import React from 'react';
 import Button from 'ui/@buttons/Button/Button';
 import CloseButton from 'ui/@buttons/Close/Close';
 import TextArea from 'ui/@form/TextArea/TextArea';
-import { Behance, Dribbble, LinkedIn, Website2 } from 'ui/SVG/socials';
+import { Discord, Dribbble, LinkedIn, Website2 } from 'ui/SVG/socials';
 import { ChatIcon } from '../icons';
 import { JobsSkills } from '../jobs-skills';
 import css from './jobs-profile-modal.module.scss';
+import { Applicant } from '@samudai_xyz/gateway-consumer-types';
+import { useApplicants } from '../../libs/hooks';
+import { deserialize } from 'components/editor';
+import { getRawText } from 'utils/utils';
 
 interface JobsProfileModalProps {
-    profileId: string;
+    jobId: string;
+    data: Applicant;
     onClose: () => void;
+    onChatClick?: () => void;
 }
 
-export const JobsProfileModal: React.FC<JobsProfileModalProps> = ({ onClose, profileId }) => {
-    const [message, setMessage] = useState('');
+export const JobsProfileModal: React.FC<JobsProfileModalProps> = ({ onClose, jobId, data, onChatClick }) => {
+    const {acceptApplicant, rejectApplicant} = useApplicants();
+
+    const member = data?.member_details;
+
+    const handleSelect = () => {
+        acceptApplicant({
+            job_id: jobId,
+            member_id: data.member_id,
+            applicant_id: data.applicant_id
+        }).then(() => onClose())
+    }
+
+    const handleReject = () => {
+        rejectApplicant({
+            job_id: jobId,
+            member_id: data.member_id,
+            applicant_id: data.applicant_id
+        }).then(() => onClose())
+    }
 
     return (
         <Popup className={css.profile}>
             <div className={css.head}>
-                <h4 className={css.head_title}>CANDIDATE (0 SELECTED)</h4>
+                <h4 className={css.head_title}>CANDIDATE</h4>
                 <CloseButton onClick={onClose} />
             </div>
 
             <div className={css.user}>
                 <div className={css.user_img}>
-                    <img src="/img/icons/user-4.png" alt="user" className='img-cover' />
+                    <img src={member?.profile_picture || "/img/icons/user-4.png"} alt="user" className='img-cover' />
                 </div>
 
                 <div className={css.user_content}>
-                    <h3 className={css.user_name}>Alex F</h3>
-                    <p className={css.user_position}>Product Design Manager</p>
+                    <h3 className={css.user_name}>{member?.name}</h3>
+                    {/* <p className={css.user_position}>Product Design Manager</p> */}
                 </div>
 
-                <button className={css.user_messageBtn}>
+                <button className={css.user_messageBtn} onClick={onChatClick}>
                     <ChatIcon />
                 </button>
             </div>
 
             <div className={css.skills}>
                 <JobsSkills 
-                    values={[
-                        'User Research',
-                        'Development',
-                        'UI Design',
-                        'UX Design',
-                        'Animation',
-                        'Motion',
-                        'Big Data',
-                        'Managment'
-                    ]}
+                    values={member?.skills || []}
                     onChange={() => {}}
                     readOnly
                 />
             </div>
 
-            <div className={css.portfolio}>
+            {/* <div className={css.portfolio}>
                 <h4 className={css.profile_title}>Portfolio</h4>
                 <div className={css.portfolio_list}>
                     <a href="/" className={css.portfolio_item}>
@@ -67,7 +82,7 @@ export const JobsProfileModal: React.FC<JobsProfileModalProps> = ({ onClose, pro
                     </a>
                 
                     <a href="/" className={css.portfolio_item}>
-                        <Behance />
+                        <Discord />
                     </a>
 
                     
@@ -75,19 +90,19 @@ export const JobsProfileModal: React.FC<JobsProfileModalProps> = ({ onClose, pro
                         <Dribbble />
                     </a>
                 </div>
-            </div>
+            </div> */}
 
             <div className={css.message}>
                 <h4 className={css.profile_title}>Messsage from the Contributor</h4>
                 <TextArea 
-                    value={message}
-                    onChange={ev => setMessage(ev.target.value)}
+                    value={getRawText(deserialize(data.application))}
+                    onChange={() => {}}
                     className={css.message_input}
-                    placeholder="Message..."
+                    readOnly
                 />
             </div>
 
-            <div className={css.worked}>
+            {/* <div className={css.worked}>
                 <h4 className={css.profile_title}>DAOs worked with</h4>
 
                 <ul className={css.worked_list}>
@@ -110,13 +125,21 @@ export const JobsProfileModal: React.FC<JobsProfileModalProps> = ({ onClose, pro
                         <p className={css.worked_name}>Developer DAO</p>
                     </li>
                 </ul>
-            </div>
+            </div> */}
 
             <div className={css.controls}>
-                <Button className={css.controls_rejectBtn} color="transparent">
+                <Button
+                    className={css.controls_rejectBtn}
+                    color="transparent"
+                    onClick={handleReject}
+                >
                     <span>Reject</span>
                 </Button>
-                <Button className={css.controls_btn} color="green">
+                <Button
+                    className={css.controls_btn}
+                    color="green"
+                    onClick={handleSelect}
+                >
                     <span>Select</span>
                 </Button>
             </div>

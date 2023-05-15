@@ -48,6 +48,9 @@
     padding: 10px;
     background: $clr-black;
     border-radius: 15px;
+    z-index: 1;
+    overflow: auto;
+    height: 175px;
 }
 
 .field_hint {

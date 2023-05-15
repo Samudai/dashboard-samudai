@@ -2,21 +2,52 @@ import React, { useState } from 'react';
 import dayjs from 'dayjs';
 import Popup from 'components/@popups/components/Popup/Popup';
 import BackButton from 'components/@signup/elements/BackButton/BackButton';
-import { IBountyPayout } from 'components/payout/types';
 import Button from 'ui/@buttons/Button/Button';
 import CloseButton from 'ui/@buttons/Close/Close';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import { LinkIcon } from '../icons';
 import css from './jobs-submission-modal.module.scss';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
+import { BountyResponse, Submission } from '@samudai_xyz/gateway-consumer-types';
+import { useSubmissions } from '../../libs/hooks';
+import { indexes } from 'components/@pages/projects/ui/projects-post-job/components/job-card';
+import sideBarCss from 'components/new-sidebar/ui/sidebar-daos/sidebar-daos.module.scss'
+import { getInitial } from 'utils/utils';
+import clsx from 'clsx';
 
 interface JobsSubmissionModalProps {
+    bountyId: string;
+    data: Submission;
+    bounty?: BountyResponse;
     onClose: () => void;
 }
 
-export const JobsSubmissionModal: React.FC<JobsSubmissionModalProps> = ({ onClose }) => {
+export const JobsSubmissionModal: React.FC<JobsSubmissionModalProps> = ({
+    bountyId, data, bounty, onClose 
+}) => {
     const [tab, setTab] = useState<'rejection' | 'award' | 'main'>('main');
+    const [rank, setRank] = useState<number>();
     const [description, setDescription] = useState('');
+
+    const {acceptSubmission, rejectSubmission} = useSubmissions();
+
+    const handleAward = () => {
+        acceptSubmission({
+            bounty_id: bountyId,
+            member_id: data.member_id!,
+            submission_id: data.submission_id,
+            rank,
+        }).then(() => onClose())
+    }
+
+    const handleReject = () => {
+        rejectSubmission({
+            bounty_id: bountyId,
+            member_id: data.member_id!,
+            submission_id: data.submission_id,
+            feedback: description,
+        }).then(() => onClose())
+    }
 
     return (
         <Popup className={css.submission}>
@@ -32,11 +63,11 @@ export const JobsSubmissionModal: React.FC<JobsSubmissionModalProps> = ({ onClos
                 <CloseButton onClick={onClose} />
             </div>
 
-            <h3 className={css.title}>Customer Experience Designer</h3>
+            <h3 className={css.title}>{bounty?.title}</h3>
 
             <p className={css.lastupdated}>
                 <span>Posted</span>{' '}
-                <strong>{dayjs('2023-05-01T00:23:53.177Z').format('MMM DD, YYYY')}</strong>
+                <strong>{dayjs(bounty?.created_at).format('MMM DD, YYYY')}</strong>
             </p>
 
             {tab === 'main' && (
@@ -48,25 +79,21 @@ export const JobsSubmissionModal: React.FC<JobsSubmissionModalProps> = ({ onClos
                                 <div className={css.profile}>
                                     <div className={css.profile_image}>
                                         <img
-                                            src="/img/icons/user-4.png"
+                                            src={data?.member_details?.profile_picture || "/img/icons/user-4.png"}
                                             alt="user"
                                             className="img-cover"
                                         />
                                     </div>
-                                    <p className={css.profile_name}>rachitxdesign.eth</p>
+                                    <p className={css.profile_name}>{data.member_details?.name}</p>
                                 </div>
                             </div>
                             <div className={css.submission_col}>
                                 <h4 className={css.submission_subtitle}>DAO</h4>
                                 <div className={css.profile}>
-                                    <div className={css.profile_image}>
-                                        <img
-                                            src="/img/erudite-dao.png"
-                                            alt="user"
-                                            className="img-cover"
-                                        />
-                                    </div>
-                                    <p className={css.profile_name}>Erudite DAO</p>
+                                    <span className={clsx(sideBarCss.daos_logo, css.profile_image)}>
+                                        <span>{getInitial(bounty?.dao_name || '')}</span>
+                                    </span>
+                                    <p className={css.profile_name}>{bounty?.dao_name}</p>
                                 </div>
                             </div>
                         </div>
@@ -75,7 +102,7 @@ export const JobsSubmissionModal: React.FC<JobsSubmissionModalProps> = ({ onClos
                     <div className={css.submission_item}>
                         <h4 className={css.submission_subtitle}>Link to the Project</h4>
                         <a className={css.link} href="/" target="_blank">
-                            <span>https://rachitxdesign.eth</span>
+                            <span>{data.file}</span>
                             <LinkIcon />
                         </a>
                     </div>
@@ -86,9 +113,7 @@ export const JobsSubmissionModal: React.FC<JobsSubmissionModalProps> = ({ onClos
                 <div className={css.submission_item}>
                     <h4 className={css.submission_subtitle}>Description</h4>
                     <p className={css.description}>
-                        Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint.
-                        Velit officia consequat duis enim velit mollit. Exercitation veniam
-                        consequat sunt nostrud amet.
+                        {data.submission}
                     </p>
                 </div>
             )}
@@ -109,7 +134,22 @@ export const JobsSubmissionModal: React.FC<JobsSubmissionModalProps> = ({ onClos
                 <div className={css.submission_item}>
                     <h4 className={css.submission_subtitle}>Award Position</h4>
                     <ul className={css.position}>
-                        <li className={css.position_item}>
+                        {bounty?.payout
+                            ?.sort((payout1,payout2) => payout2.payout_amount - payout1.payout_amount)
+                            .map((payout, index) => (
+                                <li
+                                    className={css.position_item}
+                                    onClick={() => setRank(index+1)}
+                                >
+                                    <span>{indexes[index]} Position</span>
+                                    <span>{payout.payout_currency} {payout.payout_amount}</span>
+                                    <Checkbox
+                                        className={css.position_checkbox}
+                                        active={rank === index+1}
+                                    />
+                                </li>
+                            ))}
+                        {/* <li className={css.position_item}>
                             <span>First Position</span>
                             <span>USDT 1000</span>
                             <Checkbox className={css.position_checkbox} active={false} />
@@ -123,7 +163,7 @@ export const JobsSubmissionModal: React.FC<JobsSubmissionModalProps> = ({ onClos
                             <span>Third Position</span>
                             <span>USDT 500</span>
                             <Checkbox className={css.position_checkbox} active={false} />
-                        </li>
+                        </li> */}
                     </ul>
                 </div>
             )}
@@ -149,13 +189,21 @@ export const JobsSubmissionModal: React.FC<JobsSubmissionModalProps> = ({ onClos
                 )}
 
                 {tab === 'award' && (
-                    <Button className={css.controls_btn} color="green">
+                    <Button
+                        className={css.controls_btn}
+                        color="green"
+                        onClick={handleAward}    
+                    >
                         <span>Confirm Award</span>
                     </Button>
                 )}
 
                 {tab === 'rejection' && (
-                    <Button className={css.controls_btn} color="green">
+                    <Button
+                        className={css.controls_btn}
+                        color="green"
+                        onClick={handleReject}    
+                    >
                         <span>Confirm Rejection</span>
                     </Button>
                 )}

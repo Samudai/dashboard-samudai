@@ -83,6 +83,8 @@
     top: calc(100% + 8px);
     padding: 10px;
     background: $clr-black;
+    overflow: auto;
+    height: 170px;
 }
 .select_option {
     padding: 10px;
@@ -102,10 +104,10 @@
 }
 
 .controls {
-    margin-top: auto;
+    margin-top: 48px;
     padding-top: 20px;
     display: flex;
-    justify-content: flex-end;
+    justify-content: space-between;
 }
 
 .controls_setupBtn {

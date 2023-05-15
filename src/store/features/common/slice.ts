@@ -12,6 +12,7 @@ export const commonSlice = createSlice({
 export const selectActiveDao = (state: RootState) => state.commonReducer.activeDao;
 export const selectActiveDaoName = (state: RootState) =>
   state.commonReducer.activeDaoName;
+export const selectDaoList = (state: RootState) => state.commonReducer.daoList;
 export const selectProvider = (state: RootState) => state.commonReducer.provider;
 export const selectWallet = (state: RootState) => state.commonReducer.provider;
 export const selectAccount = (state: RootState) => state.commonReducer.account;
@@ -65,6 +66,7 @@ export const selectTokenCurrency = (state: RootState) =>
 export const {
   changeActiveDao,
   changeActiveDaoName,
+  changeDaoList,
   changeProvider,
   changeWallet,
   changeAccount,
@@ -103,7 +105,7 @@ export const {
   createEventPopUp,
   changeProjectDao,
   addPinnedProjectBulk,
-  changeTokenCurrency,
+  changeTokenCurrency
 } = commonSlice.actions;
 
 export default commonSlice.reducer;

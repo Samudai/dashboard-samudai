@@ -1,110 +1,125 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { JobsSkills } from '../jobs-skills';
 import dayjs from 'dayjs';
 import { useObjectState } from 'hooks/use-object-state';
 import { ProjectsMember } from 'components/@pages/projects/ui/projects-member';
 import Popup from 'components/@popups/components/Popup/Popup';
-import { Editor, deserialize } from 'components/editor';
+import { Editor, deserialize, serialize } from 'components/editor';
 import { PayoutTotal } from 'components/payout';
 import Button from 'ui/@buttons/Button/Button';
 import CloseButton from 'ui/@buttons/Close/Close';
 import Input from 'ui/@form/Input/Input';
 import css from './jobs-view-modal.module.scss';
+import { BountyResponse, JobsEnums, OpportunityResponse } from '@samudai_xyz/gateway-consumer-types';
+import { createApplicantRequest, createSubmissionRequest } from 'store/services/jobs/model';
+import { getInitial, getMemberId } from 'utils/utils';
+import { useBounty, useJobs } from '../../libs/hooks';
+import { toast } from 'utils/toast';
+import jobsCardCss from '../jobs-card/jobs-card.module.scss';
+import clsx from 'clsx';
+import { getPositions } from 'components/payout/lib';
+import sideBarCss from 'components/new-sidebar/ui/sidebar-daos/sidebar-daos.module.scss'
 
 interface JobsViewModalProps {
-    jobId: string;
+    data: OpportunityResponse & BountyResponse;
     apply_tab: boolean;
     type: 'task' | 'bounty';
+    applicantStatus?: JobsEnums.ApplicantStatusType;
     onClose: () => void;
+    callback?: () => void;
 }
 
 export const JobsViewModal: React.FC<JobsViewModalProps> = ({
     apply_tab,
-    jobId,
+    data,
+    applicantStatus,
     onClose,
+    callback,
     type,
 }) => {
     const [isApply, setIsApply] = useState(apply_tab);
-    const [jobData, setJobData] = useState({
-        title: 'Customer Experience Designer',
-        description: deserialize(
-            'Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit. Exercitation veniam consequat sunt nostrud amet.'
-        ),
-        skills: [
-            'User Research',
-            'UI/UX Design',
-            'Managment',
-            'Development',
-            'Discovery',
-            'Mockup',
-            'Animation',
-        ],
-        reviewer: {
-            member_id: 'dsds',
-            username: 'Daymere',
-            name: 'Daymere',
-            profile_picture: '/img/icons/user-4.png',
-        },
-        associated_project: {
-            id: '1',
-            title: 'Landing Page Designs',
-        },
-        deadline: '2023-05-24T22:11:07.177Z',
-        updatedAt: '2023-05-01T00:23:53.177Z',
-    });
-
     const [state, setState] = useObjectState({
         projectLink: '',
         description: deserialize(''),
     });
 
-    const contributors = [
-        {
-            member_id: '2',
-            username: 'Daymere',
-            name: 'Daymere',
-            profile_picture: '/img/icons/user-1.png',
-        },
-        {
-            member_id: '2',
-            username: 'Daymere',
-            name: 'Daymere',
-            profile_picture: '/img/icons/user-2.png',
-        },
-        {
-            member_id: '3',
-            username: 'Daymere',
-            name: 'Daymere',
-            profile_picture: '/img/icons/user-3.png',
-        },
-        {
-            member_id: '4',
-            username: 'Daymere',
-            name: 'Daymere',
-            profile_picture: '/img/icons/user-4.png',
-        },
-        {
-            member_id: '5',
-            username: 'Daymere',
-            name: 'Daymere',
-            profile_picture: '/img/icons/user-5.png',
-        },
-    ];
+    const memberId = getMemberId();
+    const {createApplicant} = useJobs();
+    const {createSubmission} = useBounty();
+    const positions = getPositions();
+
+    const totalPayout = useMemo(() => {
+        const total: Record<string, number> = {};
+
+        for (let { payout_currency, payout_amount } of data?.payout || []) {
+            if (!+payout_amount) continue;
+            total[payout_currency] = total[payout_amount] ? total[payout_currency] + +payout_amount : +payout_amount;
+        }
+
+        return Object.entries(total);
+    }, [data]);
+
+    const handleSubmit = () => {
+        if (type === 'task') {
+            const payload: createApplicantRequest = {
+                applicant: {
+                    job_id: data.job_id,
+                    member_id: memberId,
+                    application: serialize(state.description),
+                    status: JobsEnums.ApplicantStatusType.APPLIED,
+                },
+                type: JobsEnums.ApplicantType.MEMBER,
+            }
+
+            createApplicant(payload).then(() => {
+                onClose();
+                callback?.();
+            });
+        }
+
+        else {
+            if (!state.projectLink) {
+                toast('Attention', 5000, 'Please add project link', '')();
+                return;
+            }
+
+            if (!state.description) {
+                toast('Attention', 5000, 'Please add description', '')();
+                return;
+            }
+
+            const payload: createSubmissionRequest = {
+                submission: {
+                    bounty_id: data.bounty_id,
+                    member_id: memberId,
+                    submission: serialize(state.description),
+                    status: JobsEnums.ApplicantStatusType.APPLIED,
+                    file: state.projectLink
+                },
+                type: JobsEnums.ApplicantType.MEMBER,
+            }
+
+            createSubmission(payload).then(() => {
+                onClose();
+                callback?.();
+            });
+        }
+    }
 
     return (
         <Popup className={css.view}>
             <div className={css.head}>
-                <h3 className={css.head_title}>{jobData.title}</h3>
+                <h3 className={css.head_title}>{data.title}</h3>
                 <CloseButton onClick={onClose} />
             </div>
             <p className={css.lastupdated}>
                 <span>Posted</span>{' '}
-                <strong>{dayjs(jobData.updatedAt).format('MMM DD, YYYY')}</strong>
+                <strong>{dayjs(data.created_at).format('MMM DD, YYYY')}</strong>
             </p>
             <ProjectsMember
                 className={css.reviewer}
                 title="Reviewer"
-                values={[jobData.reviewer]}
+                values={data.poc_member ? [data.poc_member] : []}
                 size={44}
                 onChange={() => {}}
                 single
@@ -115,21 +130,25 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                 <div className={css.view_row} data-size="205">
                     <div className={css.view_col}>
                         <h4 className={css.view_subtitle}>Associated Project</h4>
-                        <p className={css.project}>{jobData.associated_project.title}</p>
+                        <p className={css.project}>{data.project_name}</p>
                     </div>
                     <div className={css.view_col}>
                         <h4 className={css.view_subtitle}>DAO</h4>
                         <div className={css.dao}>
-                            <div className={css.dao_image}>
-                                <img
-                                    src="/img/erudite-dao.png"
-                                    alt="erudite"
-                                    className="img-cover"
-                                />
-                            </div>
-                            <p className={css.dao_name}>Erudite DAO</p>
+                            <span className={clsx(sideBarCss.daos_logo)}>
+                                <span>{getInitial(data.dao_name || '')}</span>
+                            </span>
+                            <p className={css.dao_name}>{data.dao_name}</p>
                         </div>
                     </div>
+                </div>
+                <div className={clsx(css.view_row, css.task_row)} data-size="205">
+                    {Boolean(data.task_id) && (
+                        <div className={css.view_col}>
+                            <h4 className={css.view_subtitle}>Associated Task</h4>
+                            <p className={css.project}>{data.task_name}</p>
+                        </div>
+                    )}
                 </div>
             </div>
 
@@ -140,22 +159,38 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                         <Editor
                             className={css.editor}
                             classNameEditor={css.editor_field}
-                            value={jobData.description}
+                            value={deserialize(data.description)}
                             readOnly
                         />
                     </div>
 
                     <div className={css.view_item}>
-                        <JobsSkills values={jobData.skills} onChange={() => {}} readOnly />
+                        <JobsSkills values={data.skills} onChange={() => {}} readOnly />
                     </div>
 
                     {type === 'bounty' && (
-                        <div className={css.view_item}>
-                            <p className={css.deadline}>
-                                <span>Due Deadline</span>{' '}
-                                <strong>{dayjs(jobData.deadline).format('MMM DD, YYYY')}</strong>
-                            </p>
-                        </div>
+                        <>
+                            <div className={css.view_item}>
+                                <p className={css.deadline}>
+                                    <span>Due Deadline</span>{' '}
+                                    <strong>{dayjs(data.end_date).format('MMM DD, YYYY')}</strong>
+                                </p>
+                            </div>
+
+                            <div className={css.view_item}>
+                                <p className={css.deadline}>
+                                    <span>Bounty Winners and Payout</span>
+                                    {data?.payout?.map((payout, i) => {
+                                        return (
+                                            <div className={css.view_payout}>
+                                                <span>{positions[i].toLocaleUpperCase()} position</span>
+                                                <strong>{payout.payout_currency} {payout.payout_amount}</strong>
+                                            </div>
+                                        );
+                                    })}
+                                </p>
+                            </div>
+                        </>
                     )}
                 </>
             )}
@@ -189,40 +224,52 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
             )}
 
             <div className={css.foot}>
-                {!isApply && (
-                    <PayoutTotal
-                        title={
-                            type === 'task' ? 'Total Expected Payout' : 'Bounty Winners and Payout'
-                        }
-                        data={{
-                            USDT: 1000,
-                        }}
-                    />
+                {!isApply && type === 'task' && (
+                    <>
+                        {totalPayout.length > 0 && totalPayout.map(([currency, count]) => (
+                            <PayoutTotal
+                                title='Total Expected Payout'
+                                data={{
+                                    [currency]: count,
+                                }}
+                            />
+                        ))}
+                    </>
                 )}
 
-                <div className={css.foot_row}>
-                    <ProjectsMember
-                        values={contributors}
-                        onChange={() => {}}
-                        size={44}
-                        maxShow={4}
-                        disabled
-                    />
-                    <p className={css.foot_label}>have submitted the bounty</p>
-                    {!isApply ? (
-                        <Button
-                            className={css.foot_applyBtn}
-                            onClick={setIsApply.bind(null, true)}
-                            color="green"
-                        >
-                            <span>Apply</span>
-                        </Button>
-                    ) : (
-                        <Button className={css.foot_applyBtn} onClick={() => {}} color="green">
-                            <span>Submit</span>
-                        </Button>
-                    )}
-                </div>
+                {!applicantStatus && data.status !== 'archived' && (
+                    <div className={css.foot_row}>
+                        {/* <ProjectsMember
+                            values={contributors}
+                            onChange={() => {}}
+                            size={44}
+                            maxShow={4}
+                            disabled
+                        />
+                        <p className={css.foot_label}>have submitted the bounty</p> */}
+                        {!isApply ? (
+                            <Button
+                                className={css.foot_applyBtn}
+                                onClick={setIsApply.bind(null, true)}
+                                color="green"
+                            >
+                                <span>Apply</span>
+                            </Button>
+                        ) : (
+                            <Button className={css.foot_applyBtn} onClick={() => handleSubmit()} color="green">
+                                <span>Submit</span>
+                            </Button>
+                        )}
+                    </div>
+                )}
+
+                {applicantStatus && (
+                    <div className={css.foot_row}>
+                        <div className={clsx(jobsCardCss.apply_status, css.foot_applyBtn)} data-status={applicantStatus.toLowerCase()}>
+                            <span>{applicantStatus}</span>
+                        </div>
+                    </div>
+                )}
             </div>
         </Popup>
     );

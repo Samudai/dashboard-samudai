@@ -11,7 +11,7 @@ export const PayoutTotal: React.FC<PayoutTotalProps> = ({ title, data }) => {
         const payout = Object.entries(data).map(([currency, value]) => ({ currency, value }));
 
         if (payout.length <= 1)
-            return [{ currency: 'Total', value: `${payout[0]?.currency || ''} ${payout[0]?.value || 0}` }];
+            return [{ currency: `${payout[0]?.currency || ''}`, value: `${payout[0]?.value || 0}` }];
 
         return payout;
     }, [data]);

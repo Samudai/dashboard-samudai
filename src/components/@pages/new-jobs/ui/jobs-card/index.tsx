@@ -5,15 +5,16 @@ import { JobsTags } from '../jobs-tags';
 import clsx from 'clsx';
 import TrashIcon2 from 'ui/SVG/TrashIcon';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
-import { ArchiveIcon, EditIcon, FolderIcon, SaveIcon, TrashIcon } from '../icons';
+import { EditIcon, FolderIcon, SaveIcon, TrashIcon } from '../icons';
 import css from './jobs-card.module.scss';
+import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/jobs/types';
 
 interface JobsCardProps {
     className?: string;
     title: string;
     projectName?: string;
     daoName?: string;
-    reviewer: boolean; // temp
+    reviewer?: IMember; // temp
     winners?: number;
     payout?: {
         icon: string; // temp
@@ -28,11 +29,12 @@ interface JobsCardProps {
     };
     applyStatus?: string;
     type?: 'archive' | 'bounty' | 'task' | string;
-    onApply?: (jobId: string) => void;
-    onView?: (jobId: string) => void;
+    onApply?: () => void;
+    onView?: () => void;
     settings?: {
         onEdit?: () => void;
         onArchive?: () => void;
+        onUnarchive?: () => void;
         onSave?: () => void;
         onRemove?: () => void;
     };
@@ -58,7 +60,7 @@ export const JobsCard: React.FC<JobsCardProps> = ({
     const onClick = (ev: React.MouseEvent<HTMLDivElement>) => {
         let target = ev.target as HTMLDivElement;
         if(!target.closest('button') && !target.closest('[data-prevent]')) {
-            onView?.('1');;
+            onView?.();
         }    
     }
 
@@ -76,7 +78,7 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                     {projectName && <span>{projectName}</span>}
                     {daoName && <span>{daoName}</span>}
                 </p>
-                {tags.length > 0 && <JobsTags className={css.tags} tags={tags} />}
+                {tags?.length > 0 && <JobsTags className={css.tags} tags={tags} />}
             </div>
 
             <ul
@@ -88,7 +90,11 @@ export const JobsCard: React.FC<JobsCardProps> = ({
             >
                 <li className={css.info_item}>
                     <div className={css.info_image}>
-                        <img src="/img/icons/user-1.png" alt="user" className="img-cover" />
+                        <img
+                            src={reviewer?.profile_picture || "/img/icons/user-4.png"}
+                            alt="user"
+                            className="img-cover"
+                        />
                     </div>
                     <p className={css.info_label}>Reviewer</p>
                 </li>
@@ -98,11 +104,37 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                         <p className={css.info_label}>Winners</p>
                     </li>
                 )}
-                {payout && (
-                    <li className={css.info_item} data-prevent>
+                <li className={css.info_item} data-prevent>
+                    {payout && Boolean(payout.length) && (
                         <JobsCardPayout data={payout} disabled={payout.length <= 1}>
                             <div className={css.info_tokens}>
-                                {payout.map((item) => (
+                                {payout.length === 1 ? (
+                                    <>
+                                        <img
+                                            src='/img/tokens/ethereum-blue.png'
+                                            className={css.info_tokens_img}
+                                            alt={payout[0].currency}
+                                            key={payout[0].currency}
+                                        />
+                                        <span className={css.info_tokens_val}>{payout[0].value}</span>
+                                    </>   
+                                ) : (
+                                    <>
+                                        <img
+                                            src='/img/tokens/ethereum-blue.png'
+                                            className={css.info_tokens_img}
+                                            alt={payout[0].currency}
+                                            key={payout[0].currency}
+                                        />
+                                        <img
+                                            src='/img/tokens/ethereum-blue.png'
+                                            className={css.info_tokens_img}
+                                            alt={payout[1].currency}
+                                            key={payout[1].currency}
+                                        />
+                                    </>
+                                )}
+                                {/* {payout.map((item) => (
                                     <img
                                         src={item.icon}
                                         className={css.info_tokens_img}
@@ -112,16 +144,20 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                                 ))}
                                 {payout.length === 1 && (
                                     <span className={css.info_tokens_val}>{payout[0].value}</span>
-                                )}
+                                )} */}
                             </div>
                             <p className={css.info_label}>Payout</p>
                         </JobsCardPayout>
-                    </li>
+                    )}
+                </li>
+                {!winners && (
+                    <li className={css.info_item} />
                 )}
+                
             </ul>
 
-            {onApply && !closed && (
-                <button className={css.big_button} onClick={onApply.bind(null, '1')}>
+            {onApply && !closed && !applyStatus && (
+                <button className={css.big_button} onClick={() => onApply()}>
                     <span>Apply</span>
                 </button>
             )}
@@ -138,12 +174,21 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                 </div>
             )}
 
+            {applyStatus !== undefined && (
+                <div className={css.apply_status} data-status={applyStatus.toLowerCase()}>
+                    <span>{applyStatus}</span>
+                </div>
+            )}
+
             {settings && Object.keys(settings).length > 1 && (
                 <SettingsDropdown className={css.settings}>
                     {settings.onEdit && (
                         <SettingsDropdown.Item
                             className={css.settings_option}
-                            onClick={settings.onEdit}
+                            onClick={(e) => {
+                                settings.onEdit?.();
+                                e.stopPropagation();
+                            }}
                         >
                             <EditIcon />
                             <span>Edit</span>
@@ -152,16 +197,34 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                     {settings.onArchive && (
                         <SettingsDropdown.Item
                             className={css.settings_option}
-                            onClick={settings.onArchive}
+                            onClick={(e) => {
+                                settings.onArchive?.()
+                                e.stopPropagation();
+                            }}
                         >
                             <FolderIcon />
                             <span>Archive</span>
                         </SettingsDropdown.Item>
                     )}
+                    {settings.onUnarchive && (
+                        <SettingsDropdown.Item
+                            className={css.settings_option}
+                            onClick={(e) => {
+                                settings.onUnarchive?.()
+                                e.stopPropagation();
+                            }}
+                        >
+                            <FolderIcon />
+                            <span>Unarchive</span>
+                        </SettingsDropdown.Item>
+                    )}
                     {settings.onSave && (
                         <SettingsDropdown.Item
                             className={css.settings_option}
-                            onClick={settings.onSave}
+                            onClick={(e) => {
+                                settings.onSave?.()
+                                e.stopPropagation();
+                            }}
                         >
                             <SaveIcon />
                             <span>Save</span>
@@ -170,7 +233,10 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                     {settings.onRemove && (
                         <SettingsDropdown.Item
                             className={css.settings_option}
-                            onClick={settings.onRemove}
+                            onClick={(e) => {
+                                settings.onRemove?.()
+                                e.stopPropagation();
+                            }}
                         >
                             <TrashIcon />
                             <span>Delete</span>
@@ -186,20 +252,16 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                         settings.onArchive ||
                         settings.onEdit ||
                         settings.onRemove ||
-                        settings.onSave
+                        settings.onSave ||
+                        settings.onUnarchive
                     }
                 >
                     {settings.onArchive && <SaveIcon />}
                     {settings.onSave && <FolderIcon />}
                     {settings.onRemove && <TrashIcon2 />}
                     {settings.onEdit && <EditIcon />}
+                    {settings.onUnarchive && <FolderIcon />}
                 </button>
-            )}
-
-            {applyStatus !== undefined && (
-                <div className={css.apply_status} data-status={applyStatus.toLowerCase()}>
-                    <span>{applyStatus}</span>
-                </div>
             )}
         </div>
     );
