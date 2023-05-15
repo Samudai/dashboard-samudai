@@ -25,7 +25,7 @@ interface JobCardProps {
     onChange: (job: ITaskJob) => void;
 }
 
-const indexes = [
+export const indexes = [
     'First',
     'Second',
     'Third',
