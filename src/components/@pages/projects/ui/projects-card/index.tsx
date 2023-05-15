@@ -91,7 +91,7 @@ export const ProjectsCard: React.FC<ProjectsCardProps> = ({
                             <li className={css.card_info_item}>
                                 <h4 className={css.card_info_title}>Jobs Posted</h4>
                                 <div className={css.card_info_value}>
-                                    <p className={css.card_jobs}>NN</p>
+                                    <p className={css.card_jobs}>{data.total_jobs_posted}</p>
                                 </div>
                             </li>
                             <li className={css.card_info_item}>
