@@ -70,7 +70,11 @@ export const JobCard: React.FC<JobCardProps> = ({
 
     const onChangeContributors = (ev: React.ChangeEvent<HTMLInputElement>) => {
         let value = +ev.target.value.replaceAll(/\D+/g, '');
-        setCountContributors(value);
+        if (value > 5) {
+            setCountContributors(5);
+        } else {
+            setCountContributors(value);
+        }
     };
 
     const onChangeType = (type: 'Task' | 'Bounties') => {
@@ -206,7 +210,13 @@ export const JobCard: React.FC<JobCardProps> = ({
     }, [localData.type, countWinners]);
 
     useEffect(() => {
-        if (localData.type === 'Task' && countContributors) {
+        if (localData.type === 'Task' && countContributors !== undefined) {
+            console.log('check1')
+            if (countContributors === 0) {
+                console.log('check2')
+                setLocalData({...localData, payouts: []})
+                return;
+            }
             if (countContributors < localData.payouts.length) {
                 setLocalData({ ...localData, payouts: localData.payouts.slice(0, countContributors) });
                 return;
@@ -218,6 +228,8 @@ export const JobCard: React.FC<JobCardProps> = ({
             setLocalData({ ...localData, payouts });
         }
     }, [localData.type, countContributors]);
+
+    console.log(countContributors, localData);
 
     return (
         <ProjectsAccordeon
