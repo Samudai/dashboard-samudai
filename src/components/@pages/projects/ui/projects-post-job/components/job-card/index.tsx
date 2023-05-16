@@ -8,6 +8,7 @@ import Button from 'ui/@buttons/Button/Button';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Input from 'ui/@form/Input/Input';
 import Radio from 'ui/@form/Radio/Radio';
+import PlusIcon from 'ui/SVG/PlusIcon';
 import { CloneObject } from 'utils/clone-object';
 import css from './job-card.module.scss';
 import { Provider, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
@@ -23,6 +24,7 @@ interface JobCardProps {
     data: ITaskJob;
     taskData: TaskResponse;
     onChange: (job: ITaskJob) => void;
+    edit?: boolean;
 }
 
 const indexes = [
@@ -44,12 +46,14 @@ const createPayout = (): ITaskPayout => ({
     provider: {} as Provider,
 });
 
-export const JobCard: React.FC<JobCardProps> = ({ taskData, data, onChange }) => {
+export const JobCard: React.FC<JobCardProps> = ({
+    taskData, data, onChange, edit = true
+}) => {
     const [localData, setLocalData] = useState<ITaskJob>(CloneObject(data));
     const [countWinners, setCountWinners] = useState<number>();
     const [countContributors, setCountContributors] = useState<number>();
     const [payoutIndex, setPayoutIndex] = useState(0);
-    const [isEdit, setIdEdit] = useState(true);
+    const [isEdit, setIdEdit] = useState(edit);
 
     const { daoid, projectId } = useParams();
     const [createOpportunity] = useCreateOpportunityMutation();
@@ -67,9 +71,9 @@ export const JobCard: React.FC<JobCardProps> = ({ taskData, data, onChange }) =>
     const onChangeContributors = (ev: React.ChangeEvent<HTMLInputElement>) => {
         let value = +ev.target.value.replaceAll(/\D+/g, '');
         if (value > 5) {
-            setCountWinners(5);
+            setCountContributors(5);
         } else {
-            setCountWinners(value);
+            setCountContributors(value);
         }
     };
 
@@ -97,24 +101,6 @@ export const JobCard: React.FC<JobCardProps> = ({ taskData, data, onChange }) =>
     };
 
     const onSave = () => {
-        let check = false;
-        localData.payouts.forEach(payout => {
-            if (!payout.provider.provider_id) {
-                check = true;
-                return toast('Attention', 5000, 'Invalid Provider', 'Select a provider')();
-            }
-            if (!payout.currency) {
-                check = true;
-                return toast('Attention', 5000, 'Invalid Currency', 'Select a currency')();
-            }
-            if (!payout.amount) {
-                check = true;
-                return toast('Attention', 5000, 'Invalid Amount', 'Enter an amount')();
-            }
-        })
-
-        if (check) return;
-
         onChange(localData);
         if (localData.type === 'Task') {
             const payload: OpportunityRequest = {
@@ -224,7 +210,13 @@ export const JobCard: React.FC<JobCardProps> = ({ taskData, data, onChange }) =>
     }, [localData.type, countWinners]);
 
     useEffect(() => {
-        if (localData.type === 'Task' && countContributors) {
+        if (localData.type === 'Task' && countContributors !== undefined) {
+            console.log('check1')
+            if (countContributors === 0) {
+                console.log('check2')
+                setLocalData({...localData, payouts: []})
+                return;
+            }
             if (countContributors < localData.payouts.length) {
                 setLocalData({ ...localData, payouts: localData.payouts.slice(0, countContributors) });
                 return;
@@ -236,6 +228,8 @@ export const JobCard: React.FC<JobCardProps> = ({ taskData, data, onChange }) =>
             setLocalData({ ...localData, payouts });
         }
     }, [localData.type, countContributors]);
+
+    console.log(countContributors, localData);
 
     return (
         <ProjectsAccordeon

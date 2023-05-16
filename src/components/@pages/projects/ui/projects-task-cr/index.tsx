@@ -36,6 +36,7 @@ import css from './projects-task-details.module.scss';
 import { PayoutItem } from '../projects-payout/components';
 import { updateActivity } from 'utils/activity/updateActivity';
 import store from 'store/store';
+import { useLazyGetDepartmentsQuery } from 'store/services/Settings/settings';
 
 interface ProjectsTaskDetailsProps {
     data?: TaskResponse;
@@ -91,6 +92,19 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
     const [getPrs] = useGetPRsMutation();
     const [selectedPr, setSelectedPr] = useState<any>({});
     const [prs, setPrs] = useState<any[]>([]);
+    const [fetchDepartmentList] = useLazyGetDepartmentsQuery();
+
+    const departmentList = useMemo(() => {
+        const list: string[] = [];
+        if (daoid) {
+            fetchDepartmentList(daoid)
+                .unwrap()
+                .then(res => {
+                    list.push(...res.data.map(department => department.name));
+                })
+        }
+        return list;
+    }, [daoid])
 
     const fun = async () => {
         try {
@@ -257,7 +271,7 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                     classNameAdd={css.creator_departments_add}
                     maxOptions={3}
                     addLabel="Add Department"
-                    offerHints={['UX Design', 'Design', 'Product Design', 'Development']}
+                    offerHints={departmentList}
                     disabled={!editMode}
                     voidLabel={
                         <p className={css.creator_departments_void}>

@@ -35,9 +35,10 @@ export const ForumPostCard: React.FC<ForumPostCardProps> = ({ data, optIn, discu
     } = useFetchDiscussion(discussionId);
 
     const displayTags = (tags: string[]) => {
-        return tags.map((tag) => (
-            <li className={css.card_tags_item} key={tag}>{tag}</li>
-        ))
+        return tags.filter(tag => tag.toLocaleLowerCase() !== data.category.toLowerCase())
+            .map((tag) => (
+                <li className={css.card_tags_item} key={tag}>{tag}</li>
+            ));
     };
 
     return (

@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useFetchDiscussion, useOptIn } from '../../lib/hooks';
-import { DiscussionResponse } from '@samudai_xyz/gateway-consumer-types';
+import { AccessEnums, DiscussionResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
 import Button from 'ui/@buttons/Button/Button';
@@ -9,6 +9,8 @@ import ArchiveIcon from 'ui/SVG/ArchiveIcon';
 import CommentsIcon from 'ui/SVG/CommentsIcon';
 import EyeIcon from 'ui/SVG/EyeIcon';
 import css from './forum-post.module.scss';
+import { useTypedSelector } from 'hooks/useStore';
+import { selectAccessList } from 'store/features/common/slice';
 
 interface ForumPostProps {
     small?: boolean;
@@ -25,6 +27,8 @@ export const ForumPost: React.FC<ForumPostProps> = ({ className, data, small = f
     const { updateForum } = useFetchDiscussion(data.discussion_id);
 
     const linkHref = `/${daoid}/forum/${data.discussion_id}`;
+    const access =
+        useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
 
     const openLink = (ev: React.MouseEvent<HTMLAnchorElement>) => {
         ev.preventDefault();
@@ -71,7 +75,7 @@ export const ForumPost: React.FC<ForumPostProps> = ({ className, data, small = f
             </p>
 
             <p className={css.post_date}>
-                <span>{dayjs(data.created_at).fromNow()}</span>
+                {dayjs(data.created_at).fromNow()}
             </p>
 
             <div className={css.post_members}>
@@ -111,14 +115,16 @@ export const ForumPost: React.FC<ForumPostProps> = ({ className, data, small = f
                 </div>
             </div>
 
-            <button
-                className={clsx(css.post_archiveBtn, isPinned && css.post_archiveBtnAchived)}
-                onClick={() => {
-                    updateForum(!isPinned, () => setIsPinned(!isPinned));
-                }}
-            >
-                <ArchiveIcon />
-            </button>
+            {access && (
+                <button
+                    className={clsx(css.post_archiveBtn, isPinned && css.post_archiveBtnAchived)}
+                    onClick={() => {
+                        updateForum(!isPinned, () => setIsPinned(!isPinned));
+                    }}
+                >
+                    <ArchiveIcon />
+                </button>
+            )}
         </a>
     );
 };
