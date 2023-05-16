@@ -9,34 +9,58 @@ export const settingRoutes: IRoute[] = [
     access: [],
     sidebar: true,
     component: () => <SettingsPage />,
+    meta: {
+      name: 'Settings',
+    },
     children: [
       {
         path: 'dao/access-managment',
         component: React.lazy(() => import('pages/settings/dao/access-managment')),
+        meta: {
+          name: 'Access Management',
+        },
       },
       {
         path: 'dao/token-gating',
         component: React.lazy(() => import('pages/settings/dao/token-gating')),
+        meta: {
+          name: 'Token Gating',
+        },
       },
       {
         path: 'dao/integrations',
         component: React.lazy(() => import('pages/settings/dao/integrations')),
+        meta: {
+          name: 'DAO Integrations',
+        },
       },
       {
         path: 'dao/departments',
         component: React.lazy(() => import('pages/settings/dao/departments')),
+        meta: {
+          name: 'DAO Departments',
+        },
       },
       {
         path: 'contributor',
         component: React.lazy(() => import('pages/settings/contributor/profile')),
+        meta: {
+          name: 'Contribuitor Profile',
+        },
       },
       {
         path: 'contributor/apps',
         component: React.lazy(() => import('pages/settings/contributor/connected-apps')),
+        meta: {
+          name: 'Contributor Connected Apps',
+        },
       },
       {
         path: '*',
         component: () => <Navigate to="dao/access-managment" />,
+        meta: {
+          name: '',
+        },
       },
     ],
   },

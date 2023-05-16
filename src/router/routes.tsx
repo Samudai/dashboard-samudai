@@ -12,73 +12,46 @@ const router: IRoute[] = [
         component: React.lazy(() => import('pages/Login/Login')),
         sidebar: false,
         access: ['authorization'],
+        meta: {
+            name: 'Login'
+        },
     },
     {
         path: '/dashboard/:id',
         component: React.lazy(() => import('components/Loader/Loader')),
         sidebar: true,
         access: [],
+        meta: {
+            name: 'Dashboard Loader'
+        },
     },
     {
         path: '/:daoid/dashboard/:id',
         component: React.lazy(() => import('pages/Dashboard/Dashboard')),
         sidebar: true,
         access: [],
+        meta: {
+            name: 'Dashboard'
+        },
     },
     {
-        path: '/old-jobs/:role',
+        path: '/jobs/:role',
         component: React.lazy(() => import('pages/jobs')),
         sidebar: true,
         access: [],
+        meta: {
+            name: 'Jobs'
+        },
         children: [],
-    },
-    {
-        path: '/jobs/tasks',
-        component: React.lazy(() => import('pages/new-jobs')),
-        sidebar: true,
-        access: [],
-        children: []
-    },
-    {
-        path: '/jobs/bounty',
-        component: React.lazy(() => import('pages/new-jobs/bounty')),
-        sidebar: true,
-        access: [],
-        children: []
-    },
-    {
-        path: '/jobs/:jobType/archive',
-        component: React.lazy(() => import('pages/new-jobs/archive')),
-        sidebar: true,
-        access: [],
-        children: []
-    },
-    {
-        path: '/jobs/applicants',
-        component: React.lazy(() => import('pages/new-jobs/applicants')),
-        sidebar: true,
-        access: [],
-        children: []
-    },
-    {
-        path: '/jobs/applied',
-        component: React.lazy(() => import('pages/new-jobs/applied')),
-        sidebar: true,
-        access: [],
-        children: []
-    },
-    {
-        path: '/jobs/applicants/:jobId/:jobType',
-        component: React.lazy(() => import('pages/new-jobs/applicants/[jobId]')),
-        sidebar: true,
-        access: [],
-        children: []
     },
     {
         path: '/:memberid/profile',
         component: React.lazy(() => import('pages/profile')),
         sidebar: true,
         access: [],
+        meta: {
+            name: 'Contributor Profile'
+        },
     },
 
     {
@@ -86,66 +59,99 @@ const router: IRoute[] = [
         component: React.lazy(() => import('pages/profile')),
         sidebar: true,
         access: [],
+        meta: {
+            name: ''
+        },
     },
     {
         path: '/:daoid/payments',
         component: React.lazy(() => import('pages/payments')),
         sidebar: true,
         access: [],
+        meta: {
+            name: 'Payments'
+        },
     },
     {
         path: '/:daoid/projects',
         component: React.lazy(() => import('pages/new-projects')),
         sidebar: true,
         access: [],
+        meta: {
+            name: 'Projects'
+        },
     },
     // {
     //     path: '/:daoid/projects',
     //     component: React.lazy(() => import('pages/projects')),
     //     sidebar: true,
     //     access: [],
+    // meta: {
+    //     name: ''
+    // },
     // },
     // {
     //     path: '/projects/:daoid/:id',
     //     component: React.lazy(() => import('pages/projects/[id]')),
     //     sidebar: true,
     //     access: [],
+    // meta: {
+    //     name: ''
+    // },
     // },
     {
         path: "/:daoid/projects/:projectId/board",
         component: React.lazy(() => import('pages/new-projects/[id]')),
         sidebar: true,
-        access: []
+        access: [],
+        meta: {
+            name: 'Project Board'
+        },
     },
     // {
     //     path: '/:daoid/projects/:id/old-board',
     //     component: React.lazy(() => import('pages/projects/[id]/board')),
     //     sidebar: true,
     //     access: [],
+    // meta: {
+    //     name: ''
+    // },
     // },
     {
         path: '/:daoid/projects/:projectId/investmentboard',
         component: React.lazy(() => import('pages/new-projects/[id]/investmentBoard')),
         sidebar: true,
         access: [],
+        meta: {
+            name: 'Investment Board'
+        },
     },
     {
         path: '/signup',
         component: React.lazy(() => import('pages/sign-up/SignUp')),
         sidebar: true,
         access: [],
+        meta: {
+            name: 'Sign up'
+        },
     },
     {
         path: '/adddao',
         component: React.lazy(() => import('pages/AddDao/AddDao')),
         sidebar: true,
         access: [],
+        meta: {
+            name: 'Add Dao'
+        },
     },
     // {
     //     path: '/:daoid/discussions',
     //     component: React.lazy(() => import('pages/discussions')),
     //     sidebar: true,
     //     access: [],
+    // meta: {
+    //     name: ''
+    // },
     //     children: [
     //         {
     //             path: '',
@@ -162,18 +168,27 @@ const router: IRoute[] = [
         component: React.lazy(() => import('pages/forum')),
         sidebar: true,
         access: [],
+        meta: {
+            name: 'Forums'
+        },
     },
     {
         path: '/:daoid/forum/:discussionId',
         component: React.lazy(() => import('pages/forum/buzzing')),
         sidebar: true,
         access: [],
+        meta: {
+            name: 'Forum Details'
+        },
     },
     {
         path: ':memberid/connections',
         component: React.lazy(() => import('pages/connections')),
         sidebar: true,
         access: [],
+        meta: {
+            name: 'Member Connections'
+        },
         children: [],
     },
     {
@@ -181,24 +196,37 @@ const router: IRoute[] = [
         component: React.lazy(() => import('pages/messages')),
         sidebar: true,
         access: [],
+        meta: {
+            name: 'Messages'
+        },
         children: [
             {
                 path: '',
                 component: React.lazy(() => import('components/@pages/messages/elements/Personal')),
+                meta: {
+                    name: 'Personal Messages',
+                },
             },
             {
                 path: 'clans',
                 component: React.lazy(() => import('components/@pages/messages/elements/Clans')),
+                meta: {
+                    name: 'Clan Messages',
+                },
             },
             {
                 path: 'collaboration',
-                component: React.lazy(
-                    () => import('components/@pages/messages/elements/Collaboration')
-                ),
+                component: React.lazy(() => import('components/@pages/messages/elements/Collaboration')),
+                    meta: {
+                        name: 'Collaboration Messages',
+                    },
             },
             // {
             //   path: '*',
             //   component: () => <Navigate to="" />,
+            // meta: {
+            //     name: '',
+            // },
             // },
         ],
     },
@@ -207,6 +235,9 @@ const router: IRoute[] = [
         component: React.lazy(() => import('pages/discovery')),
         sidebar: true,
         access: [],
+        meta: {
+            name: 'Discovery'
+        },
         children: [],
     },
     {
@@ -214,28 +245,43 @@ const router: IRoute[] = [
         component: React.lazy(() => import('pages/notifications')),
         sidebar: true,
         access: [],
+        meta: {
+            name: 'Notification Centre'
+        },
         children: [
             {
                 path: '',
                 component: React.lazy(
                     () => import('components/@pages/notification/subpages/Payments')
                 ),
+                meta: {
+                    name: 'Payment Notifications',
+                },
             },
             {
                 path: 'general',
                 component: React.lazy(
                     () => import('components/@pages/notification/subpages/Reviews')
                 ),
+                meta: {
+                    name: 'General Notifications',
+                },
             },
             {
                 path: 'messages',
                 component: React.lazy(
                     () => import('components/@pages/notification/subpages/Messages')
                 ),
+                meta: {
+                    name: 'Messages Notifications',
+                },
             },
             {
                 path: '*',
                 component: () => <Navigate to="" />,
+                meta: {
+                    name: '',
+                },
             },
         ],
     },
@@ -244,24 +290,36 @@ const router: IRoute[] = [
         component: React.lazy(() => import('pages/rewards')),
         sidebar: true,
         access: [],
+        meta: {
+            name: 'Rewards Page'
+        },
     },
     {
         path: '/:daoid/team',
         component: React.lazy(() => import('pages/team')),
         sidebar: true,
         access: [],
+        meta: {
+            name: 'Team Page'
+        },
     },
     // {
     //   path: '/:formid/form',
     //   component: React.lazy(() => import('pages/pipeline-form')),
     //   sidebar: false,
     //   access: [],
+    // meta: {
+    //     name: ''
+    // },
     // },
     {
         path: '/onboarding',
         component: React.lazy(() => import('pages/onboarding')),
         sidebar: false,
         access: [],
+        meta: {
+            name: 'Onboarding'
+        },
         children: [],
     },
 ];
@@ -270,6 +328,9 @@ router.push({
     component: React.lazy(() => import('pages/feed')),
     sidebar: true,
     access: [],
+    meta: {
+        name: 'Feed'
+    },
 });
 router.push(...settingRoutes, ...redirectRoutes);
 
