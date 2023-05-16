@@ -46,9 +46,10 @@ function MultiSelect<T extends BaseObject>({
     const getHints = () => {
         const value = inputValue.trim().toLowerCase();
         if (value === '') {
-            if (hints.length) {
-                return setHints([]);
-            }
+            return setHints(offerHints);
+            // if (hints.length) {
+            //     return setHints([]);
+            // }
         }
         const offers = offerHints.filter((hint) => hint.toLowerCase().includes(value));
         if (value.length > 2) {
