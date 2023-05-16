@@ -81,20 +81,24 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
         <div className={clsx(css.members, css[`members_` + edgeSide], className)} ref={ref}>
             {title && <h3 className={css.members_title}>{title}</h3>}
             <ul className={css.members_list} data-class="list">
-                {renderValues.map((member) => (
-                    <li
-                        className={css.members_item}
-                        style={{ ...style, cursor: 'pointer' }}
-                        onClick={() => window.open(`/${member.member_id}/profile`)}
-                        key={member.member_id}
-                    >
-                        <img
-                            className={css.members_img}
-                            src={member.profile_picture || '/img/icons/user-4.png'}
-                            alt="user"
-                        />
-                    </li>
-                ))}
+                {renderValues.map((member) => {
+                    if (member?.member_id) {
+                        return (
+                            <li
+                                className={css.members_item}
+                                style={{ ...style, cursor: 'pointer' }}
+                                onClick={() => window.open(`/${member.member_id}/profile`)}
+                                key={member.member_id}
+                            >
+                                <img
+                                    className={css.members_img}
+                                    src={member.profile_picture || '/img/icons/user-4.png'}
+                                    alt="user"
+                                />
+                            </li>
+                        )
+                    }
+                })}
                 {restValuesLength > 0 && (
                     <li className={clsx(css.members_item, css.members_itemRest)} style={style}>
                         <span> +{restValuesLength}</span>

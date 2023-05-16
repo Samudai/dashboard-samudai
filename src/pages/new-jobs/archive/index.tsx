@@ -67,6 +67,7 @@ const Archive: React.FC<ArchiveProps> = () => {
                                         title={job.title}
                                         projectName={job?.project_name}
                                         daoName={job?.dao_name}
+                                        daoId={job.dao_id}
                                         reviewer={job.poc_member}
                                         payout={job.payout?.map(payout => {
                                             return {
@@ -94,6 +95,7 @@ const Archive: React.FC<ArchiveProps> = () => {
                                         title={bounty.title}
                                         projectName={bounty?.project_name}
                                         daoName={bounty?.dao_name}
+                                        daoId={bounty.dao_id}
                                         reviewer={bounty.poc_member}
                                         winners={bounty.winner_count}
                                         payout={bounty.payout?.map(payout => {

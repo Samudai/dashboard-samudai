@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
@@ -8,6 +8,9 @@ import PlusIcon from 'ui/SVG/PlusIcon';
 import SettingsIcon from 'ui/SVG/SettingsIcon';
 import { ArchiveIcon } from '../icons/archive-icon';
 import css from './jobs-header.module.scss';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import { useTypedSelector } from 'hooks/useStore';
+import { selectAccessList } from 'store/features/common/slice';
 
 interface JobsHeaderProps {
     currentLink: string | string[];
@@ -41,6 +44,13 @@ export const JobsHeader: React.FC<JobsHeaderProps> = ({
 
     const location = useLocation();
     const links = Array.isArray(currentLink) ? currentLink : [currentLink];
+    const daoAccessList = useTypedSelector(selectAccessList);
+
+    const createAccess = useMemo(() => {
+        const manageAccessList = Object.values(daoAccessList)
+            .filter(access => access === AccessEnums.AccessType.MANAGE_DAO)
+        return Boolean(manageAccessList.length)
+    }, [daoAccessList]);
 
     return (
         <Head
@@ -72,7 +82,7 @@ export const JobsHeader: React.FC<JobsHeaderProps> = ({
                         <span>Archive</span>
                     </NavLink>
                 )}
-                {controls.addNew && (
+                {controls.addNew && createAccess && (
                     <Button 
                         className={css.add_btn} 
                         onClick={onCreator}
