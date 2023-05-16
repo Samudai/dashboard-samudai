@@ -62,6 +62,7 @@ const Bounty: React.FC= () => {
                                 title={bounty.title}
                                 projectName={bounty?.project_name}
                                 daoName={bounty?.dao_name}
+                                daoId={bounty.dao_id}
                                 reviewer={bounty.poc_member}
                                 payout={bounty.payout?.map(payout => {
                                     return {

@@ -22,11 +22,11 @@ import { toast } from 'utils/toast';
 import DatePicker from 'ui/@form/date-picker/date-picker';
 import dayjs, { Dayjs } from 'dayjs';
 import { createBountyRequest, createOpportunityRequest } from 'store/services/jobs/model';
-import { BountyResponse, JobsEnums, OpportunityResponse } from '@samudai_xyz/gateway-consumer-types';
+import { AccessEnums, BountyResponse, JobsEnums, OpportunityResponse } from '@samudai_xyz/gateway-consumer-types';
 import { getMemberId, getRawText } from 'utils/utils';
 import { useBounty, useJobs } from '../../libs/hooks';
 import { useGetProjectByMemberIdMutation } from 'store/services/userProfile/userProfile';
-import { selectDaoList, selectRoles } from 'store/features/common/slice';
+import { selectAccessList, selectDaoList, selectRoles } from 'store/features/common/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { useLazyGetTasksByProjectIdQuery } from 'store/services/projects/totalProjects';
 import { updateSelectDao } from 'store/features/jobs/slice';
@@ -91,6 +91,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
     const { createOpportunity, updateOpportunity } = useJobs();
     const { createBounty, updateBounty } = useBounty();
     const DAOList = useTypedSelector(selectDaoList);
+    const DAOAccessList = useTypedSelector(selectAccessList);
     const roles = useTypedSelector(selectRoles);
     const member_id = getMemberId()
     const [getProjects] = useGetProjectByMemberIdMutation();
@@ -98,17 +99,26 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
     const dispatch = useTypedDispatch();
     const {data: skillList} = useGetSkillListForJobQuery();
 
+    console.log(state.associated_dao);
+
     useEffect(() => {
         if (DAOList.length) {
-            setDaoList(DAOList.map(dao => ({
-                label: dao.name,
-                value: dao.id
-            })))
+            setDaoList(
+                DAOList
+                    .filter(dao => DAOAccessList[dao.id] === AccessEnums.AccessType.MANAGE_DAO)
+                    .map(dao => ({
+                        label: dao.name,
+                        value: dao.id
+                    }))
+            )
         }
-    }, [DAOList])
+    }, [DAOList, DAOAccessList])
 
     useEffect(() => {
         if (state.associated_dao) {
+            if (!daoList.map(dao => dao.value).includes(state.associated_dao.value)) {
+                setDaoList([...daoList, state.associated_dao])
+            }
             dispatch(updateSelectDao(state.associated_dao.value));
             const payload = {
                 member_id: member_id,
@@ -177,7 +187,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
                 skills: jobData?.skills,
                 multipleApplicants: jobData?.req_people_count > 1,
                 countApplicants: jobData?.req_people_count,
-                associated_dao: daoList.find(dao => dao.value === jobData?.dao_id),
+                associated_dao: {value: jobData.dao_id, label: jobData.dao_name},
                 payout: jobData?.payout?.map(payout => {
                     return {
                         id: payout.payout_id,
@@ -194,7 +204,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
                 description: deserialize(bountyData?.description || ''),
                 skills: bountyData?.skills,
                 countWinners: bountyData?.winner_count,
-                associated_dao: daoList.find(dao => dao.value === bountyData?.dao_id),
+                associated_dao: {value: bountyData.dao_id, label: bountyData.dao_name},
                 bountyPayout: bountyData?.payout
                                 ?.sort((payout1, payout2) => payout2.payout_amount - payout1.payout_amount)
                                 .map((payout, index) => {
@@ -212,7 +222,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
                 deadline: dayjs(bountyData?.end_date),
             })
         }
-    }, [jobData, bountyData])
+    }, [jobData, bountyData, daoList])
 
     const changePayout = (payout: IPayout) => {
         setState({ payout: state.payout.map(p => p.id === payout.id ? payout : p) });
