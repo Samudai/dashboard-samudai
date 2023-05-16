@@ -52,13 +52,13 @@ export const useFavourites = (noFetch?: boolean) => {
   useEffect(() => {
     if (jobData?.data || bountyData?.data) {
       const list: any[] = [];
-      jobData?.data?.favourite_list.forEach((opportunity) => {
+      jobData?.data?.favourite_list?.forEach((opportunity) => {
         list.push({
           ...opportunity,
           type: 'task'
         })
       })
-      bountyData?.data?.favourite_list.forEach((bounty) => {
+      bountyData?.data?.favourite_list?.forEach((bounty) => {
         list.push({
           ...bounty,
           type: 'bounty'
