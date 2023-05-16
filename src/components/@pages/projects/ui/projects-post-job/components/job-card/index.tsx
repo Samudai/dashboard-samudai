@@ -27,7 +27,7 @@ interface JobCardProps {
     edit?: boolean;
 }
 
-const indexes = [
+export const indexes = [
     'First',
     'Second',
     'Third',

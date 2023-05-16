@@ -1,0 +1,129 @@
+import { JobsEnums, OpportunityResponse } from "@samudai_xyz/gateway-consumer-types";
+import { useCallback, useEffect, useState } from "react";
+import { createApplicantRequest, createOpportunityRequest, updateOpportunityStatusRequest } from "store/services/jobs/model";
+import {
+  useCreateApplicantMutation,
+  useCreateOpportunityMutation,
+  useDeleteOpportunityMutation,
+  useGetPublicOpportunitiesQuery,
+  useUpdateOpportunityMutation,
+  useUpdateOpportunityStatusMutation
+} from "store/services/jobs/totalJobs";
+import { toast } from "utils/toast";
+import { getMemberId } from "utils/utils";
+
+export const useJobs = (noFetch?: boolean) => {
+  const [opportunities, setOpportunities] = useState<OpportunityResponse[]>([]);
+
+  const { data: jobData, isLoading: firstLoading } = useGetPublicOpportunitiesQuery(undefined, {skip: noFetch});
+  const memberId = getMemberId();
+  const [createJob] = useCreateOpportunityMutation();
+  const [updateJob] = useUpdateOpportunityMutation();
+  const [updateStatus] = useUpdateOpportunityStatusMutation();
+  const [deleteOpportunity] = useDeleteOpportunityMutation();
+  const [addApplicant] = useCreateApplicantMutation();
+
+  useEffect(() => {
+    setOpportunities(jobData?.data.opportunities || []);
+  }, [jobData]);
+
+  const createOpportunity = async (data: createOpportunityRequest) => {
+      await createJob(data)
+        .unwrap()
+        .then((res) => {
+          toast('Success', 5000, 'Job is succesfully created', '')();
+        })
+        .catch(() => {
+          toast('Failure', 5000, 'Failed to create job', '')();
+        });
+  }
+
+  const updateOpportunity = async (data: createOpportunityRequest) => {
+      await updateJob(data)
+        .unwrap()
+        .then((res) => {
+          toast('Success', 5000, 'Job is succesfully updated', '')();
+        })
+        .catch(() => {
+          toast('Failure', 5000, 'Failed to update job', '')();
+        });
+  }
+
+  const getFilteredList = useCallback((search: string) => {
+    const list = jobData?.data.opportunities.filter(item => item.status !== 'archived')
+      if (!list?.length) {
+        return [];
+      }
+      if (search === '') {
+        return list;
+      }
+      return list.filter(item => item.title.toLowerCase().includes(search.toLowerCase()));
+  }, [jobData])
+
+  const archiveOpportunity = async (jobId: string) => {
+    const payload: updateOpportunityStatusRequest = {
+      jobId,
+      status: JobsEnums.JobStatus.ARCHIVED,
+      updatedBy: memberId,
+    }
+      await updateStatus(payload)
+        .unwrap()
+        .then((res) => {
+          toast('Success', 5000, 'Job is succesfully archived', '')();
+        })
+        .catch(() => {
+          toast('Failure', 5000, 'Failed to archive job', '')();
+        });
+  }
+
+  const unarchiveOpportunity = async (jobId: string) => {
+    const payload: updateOpportunityStatusRequest = {
+      jobId,
+      status: JobsEnums.JobStatus.OPEN,
+      updatedBy: memberId,
+    }
+      await updateStatus(payload)
+        .unwrap()
+        .then((res) => {
+          toast('Success', 5000, 'Job is succesfully unarchived', '')();
+        })
+        .catch(() => {
+          toast('Failure', 5000, 'Failed to unarchive job', '')();
+        });
+  }
+
+  const removeOpportunity = async (jobId: string) => {
+      await deleteOpportunity(jobId)
+        .unwrap()
+        .then((res) => {
+          toast('Success', 5000, 'Job is succesfully deleted', '')();
+        })
+        .catch(() => {
+          toast('Failure', 5000, 'Failed to delete job', '')();
+        });
+  }
+
+  const createApplicant = async (data: createApplicantRequest) => {
+      await addApplicant(data)
+        .unwrap()
+        .then((res) => {
+          toast('Success', 5000, 'Successfully applied', '')();
+        })
+        .catch(() => {
+          toast('Failure', 5000, 'Failed to apply', '')();
+        });
+  }
+
+  return {
+    isLoading: firstLoading,
+    opportunities: opportunities.filter(item => item.status === 'open'),
+    archivedOpportunities: opportunities.filter(item => item.status === 'archived'),
+    getFilteredList,
+    createOpportunity,
+    createApplicant,
+    updateOpportunity,
+    archiveOpportunity,
+    removeOpportunity,
+    unarchiveOpportunity
+  };
+}

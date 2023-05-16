@@ -6,6 +6,7 @@ import {
     changeAccessList,
     changeActiveDao,
     changeActiveDaoName,
+    changeDaoList,
     changeGcal,
     changeGuildId,
     changeRoles,
@@ -41,6 +42,10 @@ export const useDAO = (callback?: () => void) => {
         { id: '', name: '', token_gating: true, guildId: '' },
     ]);
 
+    useEffect(() => {
+        dispatch(changeDaoList({list: DAOList}))
+    }, [DAOList])
+
     const routesFun = (bool?: true) => {
         const path = window.location.pathname.split('/');
         if (!!path[1] && checkIfValidUUID(path[1])) {
@@ -58,7 +63,8 @@ export const useDAO = (callback?: () => void) => {
             }
         } else {
             if (!!path[1] && path[1] === 'jobs') {
-                navigate(`/jobs`);
+                const newPath = path.join('/');
+                navigate(newPath);
             } else if (path[1] === 'messages') {
                 navigate(`/messages`);
             } else if (path[1] === 'dashboard' && DAOList.length > 0) {

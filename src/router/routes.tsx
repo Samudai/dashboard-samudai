@@ -26,11 +26,53 @@ const router: IRoute[] = [
         access: [],
     },
     {
-        path: '/jobs/:role',
+        path: '/old-jobs/:role',
         component: React.lazy(() => import('pages/jobs')),
         sidebar: true,
         access: [],
         children: [],
+    },
+    {
+        path: '/jobs/tasks',
+        component: React.lazy(() => import('pages/new-jobs')),
+        sidebar: true,
+        access: [],
+        children: []
+    },
+    {
+        path: '/jobs/bounty',
+        component: React.lazy(() => import('pages/new-jobs/bounty')),
+        sidebar: true,
+        access: [],
+        children: []
+    },
+    {
+        path: '/jobs/:jobType/archive',
+        component: React.lazy(() => import('pages/new-jobs/archive')),
+        sidebar: true,
+        access: [],
+        children: []
+    },
+    {
+        path: '/jobs/applicants',
+        component: React.lazy(() => import('pages/new-jobs/applicants')),
+        sidebar: true,
+        access: [],
+        children: []
+    },
+    {
+        path: '/jobs/applied',
+        component: React.lazy(() => import('pages/new-jobs/applied')),
+        sidebar: true,
+        access: [],
+        children: []
+    },
+    {
+        path: '/jobs/applicants/:jobId/:jobType',
+        component: React.lazy(() => import('pages/new-jobs/applicants/[jobId]')),
+        sidebar: true,
+        access: [],
+        children: []
     },
     {
         path: '/:memberid/profile',

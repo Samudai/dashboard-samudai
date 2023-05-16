@@ -1,0 +1,170 @@
+import { 
+    JobsApplicant,
+    JobsHeader, 
+    JobsProfileModal, 
+    JobsSubmissionModal, 
+    useApplicants, 
+    useSubmissions,
+    JobsChat
+} from 'components/@pages/new-jobs';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import usePopup from 'hooks/usePopup';
+import React, { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import css from './applicants-job.module.scss';
+import { Applicant, BountyResponse, Submission } from '@samudai_xyz/gateway-consumer-types';
+import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
+
+interface ApplicantsJobProps {
+
+}
+
+const ApplicantsJob: React.FC<ApplicantsJobProps> = (props) => {
+    const [jobTitle, setJobTitle] = useState<string>('');
+    const [bountyDetails, setBountyDetails] = useState<BountyResponse>();
+    const [applicants, setApplicants] = useState<Applicant[]>([]);
+    const [submissions, setSubmissions] = useState<Submission[]>([]);
+
+    const { jobId, jobType } = useParams();
+    const profileModal = usePopup<{
+        jobId: string;
+        applicantDetails: Applicant;
+        onChatClick: () => void;
+    }>();
+    const submissionModal = usePopup<{
+        bountyId: string;
+        submissionDetails: Submission;
+    }>();
+    const navigate = useNavigate();
+    const {getOpportunityDetails, getApplicants} = useApplicants();
+    const {getBountyDetails, getSubmissions} = useSubmissions();
+    const assigneesState = usePopup<{
+        member: IMember;
+    }>();
+
+    const type = jobType?.toLowerCase();
+
+    useEffect(() => {
+        if(type !== 'bounty' && type !== 'tasks') {
+            return navigate('/jobs/applicants')
+        }
+        if (type === 'tasks') {
+            getOpportunityDetails(jobId!).then((res) => setJobTitle(res.title));
+            getApplicants(jobId!).then((res) => setApplicants(res));
+        }
+        else {
+            getBountyDetails(jobId!).then((res) => {
+                setJobTitle(res.title);
+                setBountyDetails(res);
+            });
+            getSubmissions(jobId!).then((res) => setSubmissions(res));
+        }
+    }, [jobType, jobId]);
+    
+    return (
+        <div className={css.applicants}>    
+            <JobsHeader
+                title={jobTitle}
+                currentLink={["Applicants", jobTitle]}
+                controls={{
+                    filter: true,
+                }}
+            />
+
+            <div className="container">
+                <ul className={css.list}>
+                    {type === 'tasks' ? (
+                        <>
+                            {applicants?.map((applicant) => (
+                                <li className={css.list_item} key={applicant.applicant_id}>
+                                    <JobsApplicant
+                                        data={applicant?.member_details}
+                                        onViewProfile={() => profileModal.open({
+                                            jobId: jobId!,
+                                            applicantDetails: applicant,
+                                            onChatClick: () => assigneesState.open({
+                                                member: {
+                                                    member_id: applicant?.member_details?.member_id!,
+                                                    username: applicant?.member_details?.username!,
+                                                    profile_picture: applicant?.member_details?.profile_picture,
+                                                    name: applicant?.member_details?.name,
+                                                }
+                                            })
+                                        })}
+                                        onChatClick={() => assigneesState.open({
+                                            member: {
+                                                member_id: applicant?.member_details?.member_id!,
+                                                username: applicant?.member_details?.username!,
+                                                profile_picture: applicant?.member_details?.profile_picture,
+                                                name: applicant?.member_details?.name,
+                                            }
+                                        })}
+                                    />
+                                </li>
+                            ))}
+                        </>
+                    ) : (
+                        <>
+                            {submissions?.map((submission) => (
+                                <li className={css.list_item} key={submission.submission_id}>
+                                    <JobsApplicant
+                                        data={submission?.member_details}
+                                        onSubmission={() => submissionModal.open({
+                                            bountyId: jobId!,
+                                            submissionDetails: submission
+                                        })}
+                                        onChatClick={() => assigneesState.open({
+                                            member: {
+                                                member_id: submission?.member_details?.member_id!,
+                                                username: submission?.member_details?.username!,
+                                                profile_picture: submission?.member_details?.profile_picture,
+                                                name: submission?.member_details?.name,
+                                            }
+                                        })}
+                                    />
+                                </li>
+                            ))}
+                        </>
+                    )}
+                </ul>
+            </div>
+
+            <PopupBox 
+                active={profileModal.active}
+                onClose={profileModal.close}
+                effect="side"
+                children={
+                    <JobsProfileModal
+                        jobId={profileModal.payload?.jobId!}
+                        data={profileModal.payload?.applicantDetails!}
+                        onClose={profileModal.close}
+                        onChatClick={profileModal.payload?.onChatClick}
+                    />
+                }
+            />
+            <PopupBox 
+                active={submissionModal.active}
+                onClose={submissionModal.close}
+                effect="side"
+                children={
+                    <JobsSubmissionModal
+                        bountyId={submissionModal.payload?.bountyId!}
+                        data={submissionModal.payload?.submissionDetails!}
+                        bounty={bountyDetails}
+                        onClose={submissionModal.close}
+                    />
+                }
+            />
+            <PopupBox 
+                active={assigneesState.active}
+                onClose={assigneesState.close}
+                effect="side"
+                children={
+                    <JobsChat member={assigneesState.payload?.member!} onClose={assigneesState.close} />
+                }
+            />
+        </div>
+    );
+}
+
+export default ApplicantsJob;

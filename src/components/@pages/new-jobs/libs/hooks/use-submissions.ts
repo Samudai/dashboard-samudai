@@ -1,0 +1,126 @@
+import { BountyResponse, JobsEnums } from "@samudai_xyz/gateway-consumer-types";
+import { useTypedSelector } from "hooks/useStore";
+import { useCallback, useEffect, useState } from "react";
+import { selectAccessList } from "store/features/common/slice";
+import { reviewSubmissionRequest } from "store/services/jobs/model";
+import {
+  useLazyGetSubmissionsByBountyIdQuery,
+  useGetBountiesByDAOIdBulkMutation,
+  useLazyGetBountyByIdQuery,
+  useReviewSubmissionMutation,
+  useLazyGetSubmissionsByMemberIdQuery
+} from "store/services/jobs/totalJobs";
+import { toast } from "utils/toast";
+import { getMemberId } from "utils/utils";
+
+export interface SubmissionRequest {
+  submission_id: string;
+  member_id: string;
+  bounty_id: string;
+  feedback?: string;
+  rank?: number;
+}
+
+export const useSubmissions = (noFetch?: boolean) => {
+  const [bountyList, setBountyList] = useState<BountyResponse[]>([]);
+
+  const [fetchBounties, {isLoading: firstLoading}] = useGetBountiesByDAOIdBulkMutation();
+  const memberId = getMemberId();
+  const [fetchBounty] = useLazyGetBountyByIdQuery();
+  const [fetchSubmissions] = useLazyGetSubmissionsByBountyIdQuery();
+  const [reviewSubmission] = useReviewSubmissionMutation();
+  const [fetchSubmissionsForMember] = useLazyGetSubmissionsByMemberIdQuery();
+  const accessList = useTypedSelector(selectAccessList);
+
+  const getFilteredList = useCallback((search: string) => {
+      if (!bountyList?.length) {
+        return [];
+      }
+      if (search === '') {
+        return bountyList;
+      }
+      return bountyList.filter(item => item.title.toLowerCase().includes(search.toLowerCase()));
+  }, [bountyList])
+
+  const getBountyDetails = async (bountyId: string) => {
+    return await fetchBounty(bountyId)
+      .unwrap()
+      .then((res) => {
+        return res.data.bounty;
+      })
+  };
+
+  const getSubmissions = async (bountyId: string) => {
+    return await fetchSubmissions(bountyId)
+      .unwrap()
+      .then((res) => {
+        return res.data.submissions.clans;
+      })
+  }
+
+  const getSubmissionsForMember = async (memberId: string) => {
+    return await fetchSubmissionsForMember(memberId)
+      .unwrap()
+      .then((res) => {
+        return res.data.submissions;
+      })
+  }
+
+  const acceptSubmission = async (data: SubmissionRequest) => {
+    const payload: reviewSubmissionRequest = {
+      submission: {
+        ...data,
+        status: JobsEnums.ApplicantStatusType.ACCEPTED,
+        updated_by: memberId,
+      },
+    }
+    
+    return await reviewSubmission(payload)
+      .unwrap()
+      .then((res) => {
+        toast('Success', 5000, 'Submission accepted', '')();
+      })
+      .catch(() => {
+        toast('Failure', 5000, 'Failed to accept submission', '')();
+      });
+  }
+
+  const rejectSubmission = async (data: SubmissionRequest) => {
+    const payload: reviewSubmissionRequest = {
+      submission: {
+        ...data,
+        status: JobsEnums.ApplicantStatusType.REJECTED,
+        updated_by: memberId,
+      },
+    }
+    
+    return await reviewSubmission(payload)
+      .unwrap()
+      .then((res) => {
+        toast('Success', 5000, 'Submission rejected', '')();
+      })
+      .catch(() => {
+        toast('Failure', 5000, 'Failed to reject submission', '')();
+      });
+  }
+
+  useEffect(() => {
+    const dao_ids = Object.keys(accessList).filter(daoid => accessList[daoid] === 'manage_dao');
+    if (dao_ids.length && !noFetch) {
+      fetchBounties({dao_ids})
+        .unwrap()
+        .then((res) => setBountyList(res.data[0].bounty || []));
+    }
+  }, [accessList]);
+
+  return {
+    isLoading: firstLoading,
+    bountyList,
+    getFilteredList,
+    getBountyDetails,
+    getSubmissions,
+    acceptSubmission,
+    rejectSubmission,
+    getSubmissionsForMember
+  };
+}

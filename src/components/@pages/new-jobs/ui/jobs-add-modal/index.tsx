@@ -1,0 +1,705 @@
+import React, { useEffect, useState } from 'react';
+import { CSSTransition } from 'react-transition-group';
+import { JobsPayout } from '../jobs-payout';
+import { JobsSkills } from '../jobs-skills';
+import clsx from 'clsx';
+import { Descendant } from 'slate';
+import { useObjectState } from 'hooks/use-object-state';
+import { ProjectsMember } from 'components/@pages/projects/ui/projects-member';
+import Popup from 'components/@popups/components/Popup/Popup';
+import { Editor, deserialize, serialize } from 'components/editor';
+import { PayoutBounty, PayoutMultiple, PayoutSingle } from 'components/payout';
+import { IBountyPayout, IPayout } from 'components/payout/types';
+import Button from 'ui/@buttons/Button/Button';
+import CloseButton from 'ui/@buttons/Close/Close';
+import Input from 'ui/@form/Input/Input';
+import Select from 'ui/@form/Select/Select';
+import { IMember } from 'utils/types/User';
+import css from './jobs-add-modal.module.scss';
+import { createPayoutDef, totalPayout } from 'components/payout/lib';
+import { PayoutAdd } from 'components/payout/ui/payout-add';
+import { toast } from 'utils/toast';
+import DatePicker from 'ui/@form/date-picker/date-picker';
+import dayjs, { Dayjs } from 'dayjs';
+import { createBountyRequest, createOpportunityRequest } from 'store/services/jobs/model';
+import { BountyResponse, JobsEnums, OpportunityResponse } from '@samudai_xyz/gateway-consumer-types';
+import { getMemberId, getRawText } from 'utils/utils';
+import { useBounty, useJobs } from '../../libs/hooks';
+import { useGetProjectByMemberIdMutation } from 'store/services/userProfile/userProfile';
+import { selectDaoList, selectRoles } from 'store/features/common/slice';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import { useLazyGetTasksByProjectIdQuery } from 'store/services/projects/totalProjects';
+import { updateSelectDao } from 'store/features/jobs/slice';
+import { useGetSkillListForJobQuery } from 'store/services/jobs/totalJobs';
+
+interface JobsAddModalProps {
+    type: 'task' | 'bounty';
+    jobData?: OpportunityResponse;
+    bountyData?: BountyResponse;
+    onClose: () => void;
+}
+
+interface SelectOption {
+    value: string;
+    label: string;
+}
+
+interface Inputs {
+    title: string;
+    reviewer: IMember | null;
+    description: Descendant[];
+    skills: string[];
+    multipleApplicants: boolean;
+    countApplicants: number;
+    countWinners: number;
+    associated_dao: SelectOption | null;
+    associated_project: SelectOption | null;
+    associated_task: SelectOption | null;
+    payout: IPayout[];
+    bountyPayout: IBountyPayout[];
+    deadline: Dayjs;
+}
+
+const optionApplicants = [
+    { value: true, label: 'Yes' },
+    { value: false, label: 'No' },
+];
+
+export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bountyData, onClose }) => {
+    const [isPayout, setIsPayout] = useState(false);
+    const [confirmedPayout, setConfirmedPayout] = useState(false);
+    const [state, setState] = useObjectState<Inputs>({
+        title: '',
+        reviewer: null,
+        description: deserialize(''),
+        skills: [],
+        multipleApplicants: false,
+        countApplicants: 0,
+        countWinners: 0,
+        associated_dao: null,
+        associated_project: null,
+        associated_task: null,
+        payout: [],
+        bountyPayout: [],
+        deadline: dayjs(),
+    });
+    const [daoList, setDaoList] = useState<SelectOption[]>([]);
+    const [projectList, setProjectList] = useState<SelectOption[]>([]);
+    const [taskList, setTaskList] = useState<SelectOption[]>([]);
+
+    const memberId = getMemberId();
+    const { createOpportunity, updateOpportunity } = useJobs();
+    const { createBounty, updateBounty } = useBounty();
+    const DAOList = useTypedSelector(selectDaoList);
+    const roles = useTypedSelector(selectRoles);
+    const member_id = getMemberId()
+    const [getProjects] = useGetProjectByMemberIdMutation();
+    const [getTasks] = useLazyGetTasksByProjectIdQuery();
+    const dispatch = useTypedDispatch();
+    const {data: skillList} = useGetSkillListForJobQuery();
+
+    useEffect(() => {
+        if (DAOList.length) {
+            setDaoList(DAOList.map(dao => ({
+                label: dao.name,
+                value: dao.id
+            })))
+        }
+    }, [DAOList])
+
+    useEffect(() => {
+        if (state.associated_dao) {
+            dispatch(updateSelectDao(state.associated_dao.value));
+            const payload = {
+                member_id: member_id,
+                daos: [
+                    {
+                        dao_id: state.associated_dao.value,
+                        roles,
+                    },
+                ],
+            };
+            getProjects(payload)
+                .unwrap()
+                .then((res) => {
+                    setProjectList(
+                        res?.data.filter((val) => val.access !== 'hidden')
+                            .map(project => ({ label: project.title, value: project.project_id! }))
+                    );
+                    if (jobData?.dao_id === state.associated_dao?.value) {
+                        const currProject = res.data.find(val => val.project_id === jobData?.project_id);
+                        if (currProject) 
+                            setState({ associated_project: {label: currProject?.title, value: currProject?.project_id!}})
+                    }
+                    if (bountyData?.dao_id === state.associated_dao?.value) {
+                        const currProject = res.data.find(val => val.project_id === bountyData?.project_id);
+                        if (currProject) 
+                            setState({ associated_project: {label: currProject?.title, value: currProject?.project_id!}})
+                    }
+                })
+                .catch((err) => {
+                    console.error(err);
+                })
+        }
+    }, [state.associated_dao]);
+
+    useEffect(() => {
+        if (state.associated_project) {
+            getTasks(state.associated_project.value!)
+                .unwrap()
+                .then((res) => {
+                    setTaskList(
+                        res?.data?.map(task => ({label: task.title, value: task.task_id!})) || []
+                    );
+                    if (jobData?.project_id === state.associated_project?.value) {
+                        const currTask = res.data?.find(val => val.task_id === jobData?.task_id);
+                        if (currTask)
+                            setState({associated_task: { label: currTask.title, value: currTask.task_id! }})
+                    }
+                    if (bountyData?.project_id === state.associated_project?.value) {
+                        const currTask = res.data?.find(val => val.task_id === bountyData?.task_id);
+                        if (currTask)
+                            setState({associated_task: { label: currTask.title, value: currTask.task_id! }})
+                    }
+                })
+                .catch((err) => {
+                    console.error(err);
+                })
+        }
+    }, [state.associated_project]);
+
+    useEffect(() => {
+        if (!!jobData) {
+            setState({
+                title: jobData?.title,
+                reviewer: jobData?.poc_member,
+                description: deserialize(jobData?.description || ''),
+                skills: jobData?.skills,
+                multipleApplicants: jobData?.req_people_count > 1,
+                countApplicants: jobData?.req_people_count,
+                associated_dao: daoList.find(dao => dao.value === jobData?.dao_id),
+                payout: jobData?.payout?.map(payout => {
+                    return {
+                        id: payout.payout_id,
+                        provider: payout.provider_id,
+                        amount: payout.payout_amount,
+                        currency: payout.payout_currency,
+                    };
+                }),
+            })
+        } else if (!!bountyData) {
+            setState({
+                title: bountyData?.title,
+                reviewer: bountyData?.poc_member,
+                description: deserialize(bountyData?.description || ''),
+                skills: bountyData?.skills,
+                countWinners: bountyData?.winner_count,
+                associated_dao: daoList.find(dao => dao.value === bountyData?.dao_id),
+                bountyPayout: bountyData?.payout
+                                ?.sort((payout1, payout2) => payout2.payout_amount - payout1.payout_amount)
+                                .map((payout, index) => {
+                                    return {
+                                        id: payout.payout_id,
+                                        position: index+1,
+                                        transactions: [{
+                                            id: payout.payout_id,
+                                            provider: payout.provider_id,
+                                            amount: payout.payout_amount,
+                                            currency: payout.payout_currency,
+                                        }]
+                                    }
+                                }),
+                deadline: dayjs(bountyData?.end_date),
+            })
+        }
+    }, [jobData, bountyData])
+
+    const changePayout = (payout: IPayout) => {
+        setState({ payout: state.payout.map(p => p.id === payout.id ? payout : p) });
+    }
+
+    const removePayout = (payout: IPayout) => {
+        setState({ payout: state.payout.filter(p => p.id !== payout.id) });
+    }
+
+    const addPayout = () => {
+        setState({ payout: [...state.payout, createPayoutDef()] })
+    }
+
+    const confirmPayout = () => {
+        setConfirmedPayout(true);
+        setIsPayout(false);
+    }
+
+    const onSubmit = async () => {
+        if (state.title === '') {
+            return toast('Attention', 5000, 'Please enter a valid title', '')();
+        };
+        if (!state.reviewer) {
+            return toast('Attention', 5000, 'Please add a reviewer', '')();
+        };
+        if (!state.associated_dao) {
+            return toast('Attention', 5000, 'Please select an associated DAO', '')();
+        };
+        if (state.associated_dao && !state.associated_project) {
+            return toast('Attention', 5000, 'Please select an associated project', '')();
+        };
+
+        if (type === 'task') {
+            if (state.multipleApplicants && state.countApplicants < 2) {
+                return toast('Attention', 5000, 'Number of applicants should be more than 2', '')();
+            };
+            if (jobData) {
+                const payload: createOpportunityRequest = {
+                    opportunity: {
+                        ...jobData,
+                        title: state.title,
+                        description: serialize(state.description),
+                        description_raw: getRawText(state.description),
+                        created_by: jobData.created_by.member_id,
+                        updated_by: memberId,
+                        req_people_count: state.multipleApplicants ? state.countApplicants : 1,
+                        payout: state.payout.map(payout => {
+                            return {
+                                payout_amount: +payout.amount,
+                                payout_currency: payout.currency,
+                                provider_id: payout.provider,
+                                completed: false,
+                                status: JobsEnums.JobPayoutStatus.UNASSIGNED,
+                            };
+                        }),
+                        poc_member_id: state.reviewer?.member_id,
+                        skills: state.skills,
+                    }
+                }
+
+                updateOpportunity(payload).then(() => onClose());
+            } else {
+                const payload: createOpportunityRequest = {
+                    opportunity: {
+                        dao_id: state.associated_dao.value,
+                        project_id: state.associated_project?.value,
+                        task_id: state.associated_task?.value,
+                        type: JobsEnums.JobType.TASK,
+                        title: state.title,
+                        description: serialize(state.description),
+                        description_raw: getRawText(state.description),
+                        created_by: memberId,
+                        visibility: JobsEnums.Visibility.PUBLIC,
+                        status: JobsEnums.JobStatus.OPEN,
+                        req_people_count: state.multipleApplicants ? state.countApplicants : 1,
+                        payout: state.payout.map(payout => {
+                            return {
+                                payout_amount: +payout.amount,
+                                payout_currency: payout.currency,
+                                provider_id: payout.provider,
+                                completed: false,
+                                status: JobsEnums.JobPayoutStatus.UNASSIGNED,
+                            };
+                        }),
+                        poc_member_id: state.reviewer?.member_id,
+                        skills: state.skills,
+                        tags: [],
+                        captain: false,
+                        experience: 0,
+                        open_to: Object.values(JobsEnums.OpportunityOpenTo),
+                        job_format: JobsEnums.JobFormat.FREELANCE
+                    }
+                }
+
+                createOpportunity(payload).then(() => onClose());
+            }
+        }
+
+        else {
+            if (state.countWinners < 1) {
+                return toast('Attention', 5000, 'Number of winners should be more than equal to 1', '')();
+            };
+            if (state.countWinners < 1) {
+                return toast('Attention', 5000, 'Number of winners should be more than equal to 1', '')();
+            };
+            if (state.deadline.diff(dayjs(), 'day') < 0) {
+                return toast('Attention', 5000, 'Deadline should be greater than or equal to today', '')();
+            };
+
+            if (bountyData) {
+                const payload: createBountyRequest = {
+                    bounty: {
+                        ...bountyData,
+                        title: state.title,
+                        description: serialize(state.description),
+                        description_raw: getRawText(state.description),
+                        winner_count: state.countWinners,
+                        created_by: bountyData.created_by.member_id,
+                        updated_by: memberId,
+                        end_date: state.deadline.toISOString(),
+                        payout: state.bountyPayout.map(payout => {
+                            return {
+                                payout_amount: +payout.transactions[0].amount,
+                                payout_currency: payout.transactions[0].currency,
+                                provider_id: payout.transactions[0].provider,
+                                completed: false,
+                                status: JobsEnums.JobPayoutStatus.UNASSIGNED,
+                            };
+                        }),
+                        poc_member_id: state.reviewer?.member_id,
+                        skills: state.skills,
+                    }
+                }
+
+                updateBounty(payload).then(() => onClose())
+            } else {
+                const payload: createBountyRequest = {
+                    bounty: {
+                        dao_id: state.associated_dao.value,
+                        project_id: state.associated_project?.value,
+                        task_id: state.associated_task?.value,
+                        title: state.title,
+                        description: serialize(state.description),
+                        description_raw: getRawText(state.description),
+                        winner_count: state.countWinners,
+                        created_by: memberId,
+                        visibility: JobsEnums.Visibility.PUBLIC,
+                        status: JobsEnums.JobStatus.OPEN,
+                        end_date: state.deadline.toISOString(),
+                        payout: state.bountyPayout.map(payout => {
+                            return {
+                                payout_amount: +payout.transactions[0].amount,
+                                payout_currency: payout.transactions[0].currency,
+                                provider_id: payout.transactions[0].provider,
+                                completed: false,
+                                status: JobsEnums.JobPayoutStatus.UNASSIGNED,
+                            };
+                        }),
+                        poc_member_id: state.reviewer?.member_id,
+                        skills: state.skills,
+                        tags: [],
+                    }
+                }
+
+                createBounty(payload).then(() => onClose());
+            }
+        }
+    }
+
+    return (
+        <Popup className={css.creator}>
+            <div className={css.head}>
+                <Input
+                    className={css.head_input}
+                    value={state.title}
+                    onChange={(ev) => setState({ title: ev.target.value })}
+                    placeholder="Add Job Title"
+                />
+                <CloseButton onClick={onClose} />
+            </div>
+
+            <ProjectsMember
+                className={css.reviewer}
+                values={state.reviewer ? [state.reviewer] : []}
+                onChange={([reviewer]) => setState({ reviewer: reviewer || null })}
+                title="Reviewer"
+                single
+                closeOnClick
+            />
+
+            <div className={css.creator_item}>
+                <h3 className={css.creator_title}>Description</h3>
+                <Editor
+                    placeholder="Enter your text"
+                    className={css.editor}
+                    value={state.description}
+                    onChange={(value) => setState({ description: value })}
+                />
+            </div>
+
+            <div className={css.creator_item}>
+                <JobsSkills
+                    values={state.skills}
+                    onChange={(skills) => setState({ skills })}
+                    hints={skillList?.data.skills}
+                />
+            </div>
+
+            {type === 'task' && (
+                <div className={css.creator_item}>
+                    <div className={css.creator_row}>
+                        <div className={css.creator_col}>
+                            <h3 className={css.creator_title}>Multiple Applicants</h3>
+                            <Select
+                                className={`${css.select} ${css.selectApplicants}`}
+                                closeClickItem
+                                closeClickOuside
+                            >
+                                <Select.Button className={css.select_button} arrow>
+                                    {state.multipleApplicants ? 'Yes' : 'No'}
+                                </Select.Button>
+                                <Select.List className={css.select_list}>
+                                    {optionApplicants.map((item) => (
+                                        <Select.Item
+                                            className={clsx(
+                                                css.select_option,
+                                                item.value === state.multipleApplicants &&
+                                                    css.select_optionActive
+                                            )}
+                                            onClick={() =>
+                                                setState({ multipleApplicants: item.value })
+                                            }
+                                            key={item.label}
+                                        >
+                                            {item.label}
+                                        </Select.Item>
+                                    ))}
+                                </Select.List>
+                            </Select>
+                        </div>
+                        {state.multipleApplicants && (
+                            <div className={css.creator_col} data-margin>
+                                <h3 className={css.creator_title}>Number of Applicants</h3>
+                                <Input
+                                    value={state.countApplicants}
+                                    onChange={(ev) =>
+                                        setState({ countApplicants: +ev.target.value || 0 })
+                                    }
+                                    className={css.count_applicants}
+                                    placeholder="Value..."
+                                />
+                            </div>
+                        )}
+                    </div>
+                </div>
+            )}
+
+            {type === 'bounty' && (
+                <div className={css.creator_item}>
+                    <div className={css.creator_row} data-spacer>
+                        <div className={css.creator_col}>
+                                <h3 className={css.creator_title}>Number of Winners</h3>
+                                <Input
+                                    className={css.count_winners}
+                                    value={state.countWinners}
+                                    onChange={(ev) =>
+                                        setState({ countWinners: +ev.target.value || 0 })
+                                    }
+                                    placeholder="Value..."
+                                />
+
+                        </div>
+                        <div className={css.creator_col}>
+                            <h3 className={css.creator_title}>Deadline</h3>
+                            <DatePicker 
+                                position="right"
+                                className={css.deadline}
+                                value={state.deadline}
+                                onChange={deadline => deadline && setState({ deadline })}
+                            />
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            <div className={css.creator_item}>
+                <h3 className={css.creator_title}>Associated DAO</h3>
+
+                <Select className={css.select} closeClickItem closeClickOuside>
+                    <Select.Button className={css.select_button} arrow>
+                        {state.associated_dao ? (
+                            state.associated_dao.label
+                        ) : (
+                            <strong>Choose dao...</strong>
+                        )}
+                    </Select.Button>
+                    <Select.List className={css.select_list}>
+                        {daoList.map((item) => (
+                            <Select.Item
+                                className={clsx(
+                                    css.select_option,
+                                    item.value === state.associated_dao?.value &&
+                                        css.select_optionActive
+                                )}
+                                onClick={() => setState({ associated_dao: item })}
+                                key={item.value}
+                            >
+                                {item.label}
+                            </Select.Item>
+                        ))}
+                    </Select.List>
+                </Select>
+            </div>
+
+            {Boolean(state.associated_dao) && (
+                <div className={css.creator_item}>
+                    <h3 className={css.creator_title}>Associated Project</h3>
+
+                    <Select className={css.select} closeClickItem closeClickOuside>
+                        <Select.Button className={css.select_button} arrow>
+                            {state.associated_project ? (
+                                state.associated_project.label
+                            ) : (
+                                <strong>Choose project...</strong>
+                            )}
+                        </Select.Button>
+                        <Select.List className={css.select_list}>
+                            {projectList.map((item) => (
+                                <Select.Item
+                                    className={clsx(
+                                        css.select_option,
+                                        item.value === state.associated_project?.value &&
+                                            css.select_optionActive
+                                    )}
+                                    onClick={() => setState({ associated_project: item })}
+                                    key={item.value}
+                                >
+                                    {item.label}
+                                </Select.Item>
+                            ))}
+                        </Select.List>
+                    </Select>
+                </div>
+            )}
+
+            {Boolean(state.associated_project) && (
+                <div className={css.creator_item}>
+                    <h3 className={css.creator_title}>Associated Task</h3>
+
+                    <Select className={css.select} closeClickItem closeClickOuside>
+                        <Select.Button className={css.select_button} arrow>
+                            {state.associated_task ? (
+                                state.associated_task.label
+                            ) : (
+                                <strong>Choose task...</strong>
+                            )}
+                        </Select.Button>
+                        <Select.List className={css.select_list}>
+                            {taskList.map((item) => (
+                                <Select.Item
+                                    className={clsx(
+                                        css.select_option,
+                                        item.value === state.associated_task?.value &&
+                                            css.select_optionActive
+                                    )}
+                                    onClick={() => setState({ associated_task: item })}
+                                    key={item.value}
+                                >
+                                    {item.label}
+                                </Select.Item>
+                            ))}
+                        </Select.List>
+                    </Select>
+                </div>
+            )}
+
+            <div className={css.controls}>
+                <Button
+                    className={css.controls_setupBtn}
+                    onClick={() => {
+                        if (!state.associated_dao) {
+                            toast('Attention', 5000, 'Please select dao', '')();
+                        } else {
+                            setIsPayout.bind(null, true)();
+                        }
+                    }}
+                    color="orange-outlined"
+                >
+                    <span>Set Up Payout</span>
+                </Button>
+                <Button
+                    className={css.controls_setupBtn}
+                    onClick={onSubmit}
+                    color="green"
+                >
+                    <span>{(jobData || bountyData) ? 'Update' : 'Create'}</span>
+                </Button>
+                {/* {!confirmedPayout && (
+                    <Button
+                        className={css.controls_setupBtn}
+                        onClick={setIsPayout.bind(null, true)}
+                        color="green"
+                    >
+                        <span>Set Up Payout</span>
+                    </Button>
+                )}
+                {confirmedPayout && (
+                    <Button
+                        className={css.controls_setupBtn}
+                        onClick={onSubmit}
+                        color="green"
+                    >
+                        <span>Apply Edits</span>
+                    </Button>
+                )} */}
+            </div>
+
+            <CSSTransition 
+                classNames={css} 
+                in={isPayout} 
+                timeout={350} 
+                mountOnEnter 
+                unmountOnExit
+            >
+                <div className={css.payout}>
+                    {type === 'task' && state.multipleApplicants && (
+                        <JobsPayout 
+                            onClose={setIsPayout.bind(null, false)}
+                            onConfirm={confirmPayout}
+                            totalPayout={totalPayout(state.payout)}
+                            renderPayout={ 
+                                <>
+                                    {state.payout.map(p => (
+                                        <div 
+                                            className={css.payout_multipleItem} 
+                                            key={p.id}
+                                        >
+                                            <PayoutMultiple
+                                                countApplicants={state.countApplicants}
+                                                payout={p}
+                                                onChange={changePayout}
+                                                onRemove={removePayout}        
+                                            />
+                                        </div>
+                                    ))}
+                                    <div className={css.payout_addItem}>
+                                        <PayoutAdd onAdd={addPayout} />
+                                    </div>
+                                </>
+                            }
+                        />
+                    )}
+
+                    {type === 'task' && !state.multipleApplicants && (
+                        <JobsPayout 
+                            onClose={setIsPayout.bind(null, false)}
+                            onConfirm={confirmPayout}
+                            totalPayout={totalPayout(state.payout)}
+                            renderPayout={ 
+                                <PayoutSingle
+                                    payout={state.payout}
+                                    onChange={(payout) => setState({ payout })}
+                                />
+                            }
+                        />
+                    )}
+
+                    {type === 'bounty' && (
+                        <JobsPayout 
+                            onClose={setIsPayout.bind(null, false)}
+                            onConfirm={confirmPayout}
+                            totalPayout={
+                                totalPayout(
+                                    state.bountyPayout.map(item => item.transactions).flat()
+                                )
+                            }
+                            renderPayout={
+                                <PayoutBounty 
+                                    payout={state.bountyPayout}
+                                    onChange={(bountyPayout) => setState({ bountyPayout })}
+                                />
+                            }
+                        />
+                    )}
+                </div>
+            </CSSTransition>
+        </Popup>
+    );
+};
+

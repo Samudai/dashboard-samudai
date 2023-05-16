@@ -1,0 +1,217 @@
+import React, { useCallback, useEffect, useState } from 'react';
+import { JobsAddModal, JobsCard, JobsHeader, JobsStat, JobsTabs, useApplicants, useBounty, useJobs, useSubmissions } from 'components/@pages/new-jobs';
+import SidebarIcons from 'ui/SVG/sidebar';
+import css from './applicants.module.scss';
+import usePopup from 'hooks/usePopup';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import { JobsViewModal } from 'components/@pages/new-jobs/ui/jobs-view-modal';
+import { Applicant, JobsEnums, Submission } from '@samudai_xyz/gateway-consumer-types';
+import { getMemberId } from 'utils/utils';
+
+const Applicants: React.FC = () => {
+    const [activeTab, setActiveTab] = useState('tasks');
+    const [search, setSearch] = useState('');
+    const [applicants, setApplicants] = useState<Applicant[]>([]);
+    const [submissions, setSubmissions] = useState<Submission[]>([]);
+
+    const memberId = getMemberId();
+    const { archiveOpportunity, removeOpportunity } = useJobs(true);
+    const { archiveBounty, removeBounty } = useBounty(true);
+    const { opportunities: jobsList, getFilteredList: getFilteredOpportunityList, getApplicantsForMember } = useApplicants();
+    const { bountyList, getFilteredList: getFilteredBountyList, getSubmissionsForMember } = useSubmissions();
+    const viewModal = usePopup<{  
+        data: any;
+        apply_tab: boolean;
+        type: 'task' | 'bounty';
+        status?: JobsEnums.ApplicantStatusType; 
+    }>();
+    const editModal = usePopup<{
+        type: 'task' | 'bounty';
+        data: any;
+    }>();
+
+    const fetchApplicants = async () => {
+        await getApplicantsForMember(memberId).then(res => setApplicants(res));
+    };
+
+    const fetchSubmissions = () => {
+        getSubmissionsForMember(memberId).then(res => setSubmissions(res));
+    }
+
+    useEffect(() => {
+        if (memberId) {
+            fetchApplicants();
+            fetchSubmissions();
+        }
+    }, [memberId])
+
+    const getApplicantDetails = useCallback((jobId: string) => {
+        return applicants.find(applicant => applicant.job_id === jobId);
+    }, [applicants]);
+
+    const getSubmissionDetails = useCallback((bountyId: string) => {
+        return submissions.find(submission => submission.bounty_id === bountyId);
+    }, [submissions]);
+
+    return (
+        <div className={css.applicants}>
+            <JobsHeader
+                title="Applicants"
+                currentLink="Applicants"
+                controls={{
+                    filter: true,
+                }}
+                search={search}
+                setSearch={data => setSearch(data)}
+            />
+            <div className="container">
+                <div className={css.stats}>
+                    <div className={css.stats_item}>
+                        <JobsStat
+                            icon={<SidebarIcons.JobsBoard className={css.stats_icon_yellow} />}
+                            value={jobsList.length + bountyList.length}
+                            title="Total Jobs"
+                        />
+                    </div>
+                    {/* <div className={css.stats_item}>
+                        <JobsStat
+                            icon={<EyeIcon className={css.stats_icon_orange} />}
+                            value={0}
+                            title="Total Views"
+                        />
+                    </div>
+                    <div className={css.stats_item}>
+                        <JobsStat icon={<FilterIcon />} value="25" title="CTR %" />
+                    </div> */}
+                </div>
+
+                <div className={css.content}>
+                    <JobsTabs
+                        activeTab={activeTab}
+                        tabs={[
+                            { 
+                                name: 'tasks', 
+                                count: getFilteredOpportunityList(search).length
+                            },
+                            { 
+                                name: 'bounty', 
+                                count: getFilteredBountyList(search).length
+                            },
+                        ]}
+                        onChange={(tab) => setActiveTab(tab.name)}
+                    />
+
+                    <ul className={css.content_list}>
+                        {activeTab === 'tasks' ? (
+                            <>
+                                {getFilteredOpportunityList(search).map((job) => (
+                                    <li className={css.content_item} key={job.job_id}>
+                                        <JobsCard
+                                            title={job.title}
+                                            projectName={job?.project_name}
+                                            daoName={job?.dao_name}
+                                            reviewer={job.poc_member}
+                                            applicants={{
+                                                count: job.total_applicant_count,
+                                                href: `/jobs/applicants/${job.job_id}/${activeTab.toLowerCase()}`
+                                            }}
+                                            payout={job.payout?.map(payout => {
+                                                return {
+                                                    currency: payout.payout_currency,
+                                                    value: payout.payout_amount,
+                                                    icon: '/img/tokens/ethereum-blue.png' 
+                                                };
+                                            })}
+                                            tags={job.skills}
+                                            onView={() => viewModal.open({ 
+                                                data: job, 
+                                                apply_tab: false, 
+                                                type: 'task',
+                                                status: getApplicantDetails(job.job_id)?.status,
+                                            })}
+                                            settings={{
+                                                onArchive: () => archiveOpportunity(job.job_id),
+                                                onEdit: () => editModal.open({data: job, type: 'task'}),
+                                                onRemove: () => removeOpportunity(job.job_id)
+                                            }}
+                                        />
+                                    </li>
+                                ))}
+                            </>
+                        ) : (
+                            <>
+                                {getFilteredBountyList(search).map((bounty) => (
+                                    <li className={css.content_item} key={bounty.bounty_id}>
+                                        <JobsCard
+                                            title={bounty.title}
+                                            projectName={bounty?.project_name}
+                                            daoName={bounty?.dao_name}
+                                            reviewer={bounty.poc_member}
+                                            applicants={{
+                                                count: bounty.total_applicant_count,
+                                                href: `/jobs/applicants/${bounty.bounty_id}/${activeTab.toLowerCase()}`
+                                            }}
+                                            winners={bounty.winner_count}
+                                            payout={bounty.payout?.map(payout => {
+                                                return {
+                                                    currency: payout.payout_currency,
+                                                    value: payout.payout_amount,
+                                                    icon: '/img/tokens/ethereum-blue.png' 
+                                                };
+                                            })}
+                                            tags={bounty.skills}
+                                            onView={() => viewModal.open({ 
+                                                data: bounty, 
+                                                apply_tab: false, 
+                                                type: 'bounty',
+                                                status: getSubmissionDetails(bounty.bounty_id)?.status,
+                                            })}
+                                            settings={{
+                                                onArchive: () => archiveBounty(bounty.bounty_id),
+                                                onEdit: () => editModal.open({data: bounty, type: 'bounty'}),
+                                                onRemove: () => removeBounty(bounty.bounty_id)
+                                            }}
+                                        />
+                                    </li>
+                                ))}
+                            </>
+                        )}
+                    </ul>
+                </div>
+            </div>
+            <PopupBox 
+                active={editModal.active}
+                onClose={editModal.close}
+                effect="side"
+                children={
+                    <JobsAddModal 
+                        type={editModal.payload?.type!}
+                        jobData={editModal.payload?.data}
+                        onClose={editModal.close}
+                    />
+                }
+            />
+            <PopupBox 
+                active={viewModal.active}
+                onClose={viewModal.close}
+                effect="side"
+                children={
+                    <JobsViewModal 
+                        type={viewModal.payload?.type!}
+                        apply_tab={viewModal.payload?.apply_tab!}
+                        data={viewModal.payload?.data!}
+                        applicantStatus={viewModal.payload?.status}
+                        onClose={viewModal.close}
+                        callback={() => {
+                            if (viewModal.payload?.type === 'task')
+                                fetchApplicants();
+                            else fetchSubmissions();
+                        }}
+                    />
+                }
+            />
+        </div>
+    );
+};
+
+export default Applicants;

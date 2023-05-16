@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { createApplicantRequest } from '../../../../store/services/jobs/model';
 import { JobsEnums } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { useCreateApplicantMutation } from 'store/services/jobs/totalJobs';
@@ -33,9 +32,8 @@ const JobApply: React.FC<JobApplyProps> = ({ data, isSaved, onSubmit, onSave }) 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     try {
       e.preventDefault();
-      console.log(questions);
       const fn = async () => {
-        const payload: createApplicantRequest = {
+        const payload: any = {
           applicant: {
             applicant_id: '',
             job_id: data.job_id,
@@ -48,7 +46,6 @@ const JobApply: React.FC<JobApplyProps> = ({ data, isSaved, onSubmit, onSave }) 
           type: JobsEnums.ApplicantType.MEMBER,
         };
         const res = await createApplicant(payload).unwrap();
-        console.log(res);
         if (res.data.applicant_id) {
           toast('Success', 5000, 'Success', 'Successfully applied for job')();
           onSubmit();
@@ -64,7 +61,6 @@ const JobApply: React.FC<JobApplyProps> = ({ data, isSaved, onSubmit, onSave }) 
       };
       fn();
     } catch (error) {
-      console.log(error);
       toast('Failure', 5000, 'Error while applying for job', 'Something went wrong')();
       onSubmit();
     }

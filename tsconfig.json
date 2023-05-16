@@ -31,5 +31,5 @@
     }
   },
   "extends": "./tsconfig.paths.json",
-  "exclude": ["archive"]
+  "exclude": ["archive"],
 }

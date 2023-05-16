@@ -18,7 +18,7 @@ interface ChatProps {
     data: IMember;
     pgpDecryptedPvtKey: string;
     account: string | null; 
-    onClose: () => void;
+    onClose?: () => void;
 }
 
 export const Chat: React.FC<ChatProps> = ({
@@ -133,7 +133,7 @@ export const Chat: React.FC<ChatProps> = ({
                     </div>
                 </div>
 
-                <CloseButton onClick={onClose} />
+                {onClose && <CloseButton onClick={onClose} />}
             </div>
 
             <div className={css.chat_content}>

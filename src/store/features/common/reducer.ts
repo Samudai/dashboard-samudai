@@ -1,11 +1,10 @@
-import { getMemberByIdResponse } from '../../services/userProfile/model';
 import { PayloadAction } from '@reduxjs/toolkit';
-import { Member } from '@samudai_xyz/gateway-consumer-types';
 import { WebNotification } from '@samudai_xyz/gateway-consumer-types';
 import { AccessEnums, Connection } from '@samudai_xyz/gateway-consumer-types/';
 import { ethers } from 'ethers';
 import { Socket } from 'socket.io-client';
 import { CommonSliceState } from './state';
+import { DAOType } from 'root/mockup/daos';
 
 const reducers = {
   changeActiveDao: (
@@ -19,6 +18,12 @@ const reducers = {
     { payload }: PayloadAction<{ activeDaoName: string }>
   ) => {
     state.activeDaoName = payload.activeDaoName;
+  },
+  changeDaoList: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ list: DAOType[] }>
+  ) => {
+    state.daoList = payload.list;
   },
   changeProvider: (
     state: CommonSliceState,
