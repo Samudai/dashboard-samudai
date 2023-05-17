@@ -65,6 +65,7 @@ const Jobs: React.FC<JobsProps> = () => {
                                 title={job.title}
                                 projectName={job?.project_name}
                                 daoName={job?.dao_name}
+                                daoId={job.dao_id}
                                 reviewer={job.poc_member}
                                 payout={job.payout?.map(payout => {
                                     return {

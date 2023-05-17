@@ -133,6 +133,7 @@ const Applied: React.FC = () => {
                                         title={opportunity?.job_details?.title || ''}
                                         projectName={opportunity?.job_details?.project_name}
                                         daoName={opportunity?.job_details?.dao_name}
+                                        daoId={opportunity?.job_details?.dao_id}
                                         className={css.list_item_titleRed}
                                         reviewer={opportunity?.job_details?.poc_member}
                                         payout={opportunity?.job_details?.payout?.map(payout => {
@@ -165,6 +166,7 @@ const Applied: React.FC = () => {
                                         title={bounty?.bounty_details?.title || ''}
                                         projectName={bounty?.bounty_details?.project_name}
                                         daoName={bounty?.bounty_details?.dao_name}
+                                        daoId={bounty?.bounty_details?.dao_id}
                                         className={css.list_item_titleRed}
                                         reviewer={bounty?.bounty_details?.poc_member}
                                         payout={bounty?.bounty_details?.payout?.map(payout => {
@@ -198,6 +200,7 @@ const Applied: React.FC = () => {
                                         title={favourite.title}
                                         projectName={favourite?.project_name}
                                         daoName={favourite?.dao_name}
+                                        daoId={favourite?.dao_id}
                                         reviewer={favourite?.poc_member}
                                         type={favourite.type}
                                         payout={favourite.payout?.map((payout: any) => {

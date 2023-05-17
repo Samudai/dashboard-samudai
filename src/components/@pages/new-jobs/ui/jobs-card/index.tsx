@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { NavLink } from 'react-router-dom';
 import { JobsCardPayout } from '../jobs-card-payout';
 import { JobsTags } from '../jobs-tags';
@@ -8,12 +8,17 @@ import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import { EditIcon, FolderIcon, SaveIcon, TrashIcon } from '../icons';
 import css from './jobs-card.module.scss';
 import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/jobs/types';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import { useTypedSelector } from 'hooks/useStore';
+import { selectAccessList } from 'store/features/common/slice';
+import { getMemberId } from 'utils/utils';
 
 interface JobsCardProps {
     className?: string;
     title: string;
     projectName?: string;
     daoName?: string;
+    daoId?: string;
     reviewer?: IMember; // temp
     winners?: number;
     payout?: {
@@ -51,12 +56,21 @@ export const JobsCard: React.FC<JobsCardProps> = ({
     reviewer,
     title,
     daoName,
+    daoId,
     onApply,
     onView,
     projectName,
     settings,
     winners,
 }) => {
+    const daoAccessList = useTypedSelector(selectAccessList);
+    const memberId = getMemberId();
+
+    const editAccess = useMemo(() => (
+        (daoId && daoAccessList[daoId] === AccessEnums.AccessType.MANAGE_DAO) ||
+        reviewer?.member_id === memberId
+    ), [daoAccessList, daoId]);
+    
     const onClick = (ev: React.MouseEvent<HTMLDivElement>) => {
         let target = ev.target as HTMLDivElement;
         if(!target.closest('button') && !target.closest('[data-prevent]')) {
@@ -89,14 +103,18 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                 )}
             >
                 <li className={css.info_item}>
-                    <div className={css.info_image}>
-                        <img
-                            src={reviewer?.profile_picture || "/img/icons/user-4.png"}
-                            alt="user"
-                            className="img-cover"
-                        />
-                    </div>
-                    <p className={css.info_label}>Reviewer</p>
+                    {reviewer?.member_id && (
+                        <>
+                            <div className={css.info_image}>
+                                <img
+                                    src={reviewer?.profile_picture || "/img/icons/user-4.png"}
+                                    alt="user"
+                                    className="img-cover"
+                                />
+                            </div>
+                            <p className={css.info_label}>Reviewer</p>
+                        </>
+                    )}
                 </li>
                 {!!winners && (
                     <li className={css.info_item}>
@@ -182,7 +200,7 @@ export const JobsCard: React.FC<JobsCardProps> = ({
 
             {settings && Object.keys(settings).length > 1 && (
                 <SettingsDropdown className={css.settings}>
-                    {settings.onEdit && (
+                    {settings.onEdit && editAccess && (
                         <SettingsDropdown.Item
                             className={css.settings_option}
                             onClick={(e) => {
@@ -194,7 +212,7 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                             <span>Edit</span>
                         </SettingsDropdown.Item>
                     )}
-                    {settings.onArchive && (
+                    {settings.onArchive && editAccess && (
                         <SettingsDropdown.Item
                             className={css.settings_option}
                             onClick={(e) => {
@@ -206,7 +224,7 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                             <span>Archive</span>
                         </SettingsDropdown.Item>
                     )}
-                    {settings.onUnarchive && (
+                    {settings.onUnarchive && editAccess && (
                         <SettingsDropdown.Item
                             className={css.settings_option}
                             onClick={(e) => {
@@ -230,7 +248,7 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                             <span>Save</span>
                         </SettingsDropdown.Item>
                     )}
-                    {settings.onRemove && (
+                    {settings.onRemove && editAccess && (
                         <SettingsDropdown.Item
                             className={css.settings_option}
                             onClick={(e) => {

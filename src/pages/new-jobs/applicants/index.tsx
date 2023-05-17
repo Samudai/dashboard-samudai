@@ -110,6 +110,7 @@ const Applicants: React.FC = () => {
                                             title={job.title}
                                             projectName={job?.project_name}
                                             daoName={job?.dao_name}
+                                            daoId={job.dao_id}
                                             reviewer={job.poc_member}
                                             applicants={{
                                                 count: job.total_applicant_count,
@@ -146,6 +147,7 @@ const Applicants: React.FC = () => {
                                             title={bounty.title}
                                             projectName={bounty?.project_name}
                                             daoName={bounty?.dao_name}
+                                            daoId={bounty.dao_id}
                                             reviewer={bounty.poc_member}
                                             applicants={{
                                                 count: bounty.total_applicant_count,
