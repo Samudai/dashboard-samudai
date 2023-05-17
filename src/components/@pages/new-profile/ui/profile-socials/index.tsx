@@ -31,7 +31,6 @@ export const ProfileSocials: React.FC<ProfileSocialsProps> = ({
                     target="_blank"  
                     rel="noreferrer"
                     key={item.name}
-                    aria-disabled
                 >
                     <Sprite url={item.icon} className={clsx(css.social_icon, item.url && css.social_icon_active)} />
                 </a>

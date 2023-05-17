@@ -48,7 +48,6 @@ export const useFetchProfileDaos = () => {
             getConnections(memberid!, true)
                 .unwrap()
                 .then((res) => {
-                    console.log(res);
                     setMemberConnections(res.data?.connections || []);
                 });
         }

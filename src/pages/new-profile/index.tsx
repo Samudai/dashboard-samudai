@@ -20,7 +20,7 @@ import Head from 'ui/head';
 import css from './profile.module.scss';
 import { getMemberId } from 'utils/utils';
 
-const Profile = () => {
+const Profile: React.FC = () => {
     const { userData } = useProfile();
 
     const isMyProfile = userData?.member.member_id === getMemberId();

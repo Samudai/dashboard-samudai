@@ -21,13 +21,12 @@ export const useFetchEvent = () => {
     });
 
     const [fetchGData, loading1] = useRequest(async function () {
-        const res = await gcalGetEvents(
-            '0302ff99-e4dc-44fe-a884-9a5a182c67a9',
+        const data = await gcalGetEvents(
+            memberid!,
             new Date(new Date().setDate(new Date().getDate() - 30)).toISOString(),
             new Date(new Date().setDate(new Date().getDate() + 30)).toISOString()
         );
-        const output = gcalDataArrange(res);
-        console.log(output, res);
+        const output = gcalDataArrange(data);
         setGData(output);
         const meetingsFlat: any[] = [];
         output?.map((item) => {
@@ -57,8 +56,6 @@ export const useFetchEvent = () => {
                 dayjs(events.scheduled_start_timestamp).isAfter(dayjs())
         );
     }, [finalEvents]);
-
-    console.log(gData, data, events, finalEvents, googleData)
 
     return {
         finalEvents,

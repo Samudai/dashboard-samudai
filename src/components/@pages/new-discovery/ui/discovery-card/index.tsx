@@ -143,6 +143,9 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                     </li>
                 )}
             </ul>
+            <div className={css.tags}>
+                <DaoTags tags={tags} />
+            </div>
 
             <div className={css.footer}>
                 <div className={css.footer_left}>
