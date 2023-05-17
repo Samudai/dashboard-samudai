@@ -7,6 +7,7 @@ export { ProfileRating } from './profile-rating';
 export { ProfileBadges } from './profile-badges';
 export { ProfilePrevDaos } from './profile-prev-daos';
 export { ProfileEvents } from './profile-events';
+export { ProfileConnections } from './profile-connections';
 
 export { ProfileFeaturedModal } from './profile-featured-modal';
 export { ProfileWorksModal } from './profile-works-modal'; 

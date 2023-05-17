@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { ProfileProvider, ProfileSidebar } from 'components/@pages/new-profile';
+import { ProfileSidebar, useProfile } from 'components/@pages/new-profile';
 import React from 'react';
 import css from './profile-layout.module.scss';
 
@@ -16,24 +16,26 @@ const ProfileLayout: React.FC<ProfileLayoutProps> = ({
     children,
     head
 }) => {
+    const { initiated } = useProfile(); 
+
     return (
-        <ProfileProvider>
+        // <ProfileProvider>
             <div className={clsx(css.profile, className)}>
                 {head}
                 <div className="container">
                     <div className={css.profile_row}>
-                        {!disableSidebar && (
+                        {!disableSidebar && initiated && (
                             <div className={css.profile_sidebar}>
                                 <ProfileSidebar />
                             </div>
-                            )}
+                        )}
                         <div className={css.profile_content}>
                             {children}
                         </div>
                     </div>
                 </div>
             </div>
-        </ProfileProvider>
+        // </ProfileProvider>
     );
 }
 

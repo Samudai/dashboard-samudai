@@ -2,22 +2,25 @@ import React from 'react';
 import ProfileLayout from 'root/layouts/profile-layout';
 import {
     ProfileBadges,
+    ProfileConnections,
     ProfileEvents,
     ProfileFeatured,
     ProfilePrevDaos,
     ProfileProgress,
     ProfileProjects,
+    ProfileProvider,
     ProfileRating,
     ProfileSkills,
     ProfileWorks,
     useProfile,
+    withProfile,
 } from 'components/@pages/new-profile';
 import PersonAddIcon from 'ui/SVG/PersonAddIcon';
 import Head from 'ui/head';
 import css from './profile.module.scss';
 import { getMemberId } from 'utils/utils';
 
-const Profile: React.FC = () => {
+const Profile = () => {
     const { userData } = useProfile();
 
     const isMyProfile = userData?.member.member_id === getMemberId();
@@ -40,44 +43,86 @@ const Profile: React.FC = () => {
                 />
             }
         >
-            <ProfileProgress />
+            {!isMyProfile && (
+                <>
+                    <div className={css.row}>
 
-            <div className={css.row} data-mt>
-                <div className={css.col}>
-                    <div className={css.col_item}>
-                        <ProfileSkills />
+                        <div className={css.col}>
+                            <div className={css.col_item}>
+                                <ProfileSkills />
+                            </div>
+
+                            <div className={css.col_item}>
+                                <ProfileWorks />
+                            </div>
+                        </div>
+
+                        <div className={css.col}>
+
+                            <div className={css.col_item}>
+                                <ProfileFeatured />
+                            </div>
+
+                        </div>
                     </div>
 
-                    <div className={css.col_item}>
-                        <ProfileWorks />
+                    <div className={css.row} data-mt>
+                        <ProfileRating />
                     </div>
-                </div>
 
-                <div className={css.col}>
-                    <div className={css.col_item}>
-                        {/* <ProfileProjects /> */}
-                        <ProfileFeatured />
+                    <div className={css.row} data-mt>
+                        <ProfileBadges />
                     </div>
-                </div>
-            </div>
 
-            <div className={css.row} data-mt>
-                <ProfileEvents />
-            </div>
+                    <div className={css.row} data-mt>
+                        <ProfilePrevDaos />
+                    </div>
+                </>
+            )}
+            
+            {isMyProfile && (
+                <>
+                    {true && <ProfileProgress />} {/* Your condition */}
 
-            <div className={css.row} data-mt>
-                <ProfileRating />
-            </div>
+                     <div className={css.row} data-mt>
 
-            <div className={css.row} data-mt>
-                <ProfileBadges />
-            </div>
+                        <div className={css.col}>
+                            <div className={css.col_item}>
+                                <ProfileWorks />
+                            </div>
+                            
+                            <div className={css.col_item}>
+                                <ProfileProjects />
+                            </div>
+                        </div>
+                      
+                        <div className={css.col}>
+                            <div className={css.col_item}>
+                                <ProfileSkills />
+                            </div>
 
-            <div className={css.row} data-mt>
-                <ProfilePrevDaos />
-            </div>
+                            <div className={css.col_item}>
+                                <ProfileConnections />
+                            </div>
+                        </div>
+                   
+                    </div>
+
+                    <div className={css.row} data-mt>
+                        <ProfileEvents />
+                    </div>
+
+                    <div className={css.row} data-mt>
+                        <ProfileRating />
+                    </div>
+
+                    <div className={css.row} data-mt>
+                        <ProfileBadges />
+                    </div>
+                </>
+            )}
         </ProfileLayout>
     );
 };
 
-export default Profile;
+export default withProfile(<Profile />);

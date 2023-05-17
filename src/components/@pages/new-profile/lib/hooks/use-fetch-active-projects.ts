@@ -51,9 +51,10 @@ export const useFetchActiveProjects = () => {
         if (!data) fetchProjects();
     }, [activeDAO, memberid, userData]);
 
+    const projectData = data && Array.isArray(data?.data) ? data.data : [];
 
     return {
-        data: data ? data.data.filter(p => p.completed === false) : [],
+        data: projectData.filter(p => p.completed === false),
         isLoading,
     };
 };
