@@ -76,13 +76,18 @@ const router: IRoute[] = [
     },
     {
         path: '/:memberid/profile',
+        component: React.lazy(() => import('pages/new-profile')),
+        sidebar: true,
+        access: [],
+    },
+    {
+        path: '/:memberid/old-profile',
         component: React.lazy(() => import('pages/profile')),
         sidebar: true,
         access: [],
     },
-
     {
-        path: '/:memberid/profile/:type',
+        path: '/:memberid/old-profile/:type',
         component: React.lazy(() => import('pages/profile')),
         sidebar: true,
         access: [],
@@ -99,30 +104,12 @@ const router: IRoute[] = [
         sidebar: true,
         access: [],
     },
-    // {
-    //     path: '/:daoid/projects',
-    //     component: React.lazy(() => import('pages/projects')),
-    //     sidebar: true,
-    //     access: [],
-    // },
-    // {
-    //     path: '/projects/:daoid/:id',
-    //     component: React.lazy(() => import('pages/projects/[id]')),
-    //     sidebar: true,
-    //     access: [],
-    // },
     {
         path: "/:daoid/projects/:projectId/board",
         component: React.lazy(() => import('pages/new-projects/[id]')),
         sidebar: true,
         access: []
     },
-    // {
-    //     path: '/:daoid/projects/:id/old-board',
-    //     component: React.lazy(() => import('pages/projects/[id]/board')),
-    //     sidebar: true,
-    //     access: [],
-    // },
     {
         path: '/:daoid/projects/:projectId/investmentboard',
         component: React.lazy(() => import('pages/new-projects/[id]/investmentBoard')),
@@ -141,22 +128,6 @@ const router: IRoute[] = [
         sidebar: true,
         access: [],
     },
-    // {
-    //     path: '/:daoid/discussions',
-    //     component: React.lazy(() => import('pages/discussions')),
-    //     sidebar: true,
-    //     access: [],
-    //     children: [
-    //         {
-    //             path: '',
-    //             component: React.lazy(() => import('components/@pages/dicussions/view/DiscussionsIndex')),
-    //         },
-    //         {
-    //             path: ':id',
-    //             component: React.lazy(() => import('components/@pages/dicussions/view/DiscussionsChat')),
-    //         },
-    //     ]
-    // },
     {
         path: '/:daoid/forum',
         component: React.lazy(() => import('pages/forum')),
@@ -196,10 +167,6 @@ const router: IRoute[] = [
                     () => import('components/@pages/messages/elements/Collaboration')
                 ),
             },
-            // {
-            //   path: '*',
-            //   component: () => <Navigate to="" />,
-            // },
         ],
     },
     {

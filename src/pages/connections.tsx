@@ -10,7 +10,7 @@ import RouteHeader from 'ui/RouteHeader/RouteHeader';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
 import { getMemberId } from 'utils/utils';
 import styles from 'styles/pages/connections.module.scss';
-import ConnectionItem from './ConnectionItem';
+import ConnectionItem from './connection-item/ConnectionItem';
 
 enum TabType {
     Requests,

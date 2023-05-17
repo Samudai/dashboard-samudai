@@ -1,0 +1,45 @@
+.root {
+    max-width: 100%;
+}
+
+.title {
+    display: flex;
+    align-items: center;
+
+    &_text {
+        font: 500 22px/1.15 $lato;
+        color: $clr-white;
+    }
+
+    &_btn {
+        margin-left: 30px;
+        width: 24px;
+        height: 24px;
+
+        svg {
+            width: 100%;
+            height: 100%;
+            stroke: $clr-gray-dark;
+        }
+    }
+}
+
+.list {
+    margin-top: 24.5px;
+    max-width: 100%;
+    overflow: auto;
+
+    display: flex;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+.list_item {
+    flex-shrink: 0;
+    
+    + .list_item {
+        margin-left: 23px;
+    }
+}

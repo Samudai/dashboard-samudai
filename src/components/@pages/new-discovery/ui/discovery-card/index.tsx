@@ -7,6 +7,8 @@ import { IconsList } from '../icons-list';
 import { useAddDiscoveryViewMutation } from 'store/services/Discovery/Discovery';
 import { DiscoveryViewRequest } from 'store/services/Discovery/model';
 import { getMemberId } from 'utils/utils';
+import { getAbbr } from 'utils/getAbbr';
+import { DaoTags } from '../dao-tags';
 
 interface DiscoveryCardProps {
     type: 'contributor' | 'dao';
@@ -41,12 +43,9 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
 
     const [addView] = useAddDiscoveryViewMutation();
     const nameAbbr = useMemo(
-        () =>
-            name
-                .split(' ')
-                .map((w) => w.match(/[a-z]/i)?.join('') || '')
-                .slice(0, 2)
-                .join('_'),
+        () => getAbbr(name, {
+            separator: '_'
+        }),
         [name]
     );
 
