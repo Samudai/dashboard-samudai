@@ -87,11 +87,11 @@ export const getHeaderNav = (): HeaderNavItem[] => [
         name: 'Discovery',
         icon: () => <SearchStatusIcon />,
         sublinks: [
-            { type: 'link', name: 'DAO', getHref: (payload) => `/${payload?.daoId}/discovery/dao` },
+            { type: 'link', name: 'DAO', getHref: (payload) => `/discovery/dao` },
             {
                 type: 'link',
                 name: 'Contributor',
-                getHref: (payload) => `/${payload?.daoId}/discovery/contributor`,
+                getHref: (payload) => `/discovery/contributor`,
             },
         ],
     },

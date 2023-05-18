@@ -203,19 +203,19 @@ const router: IRoute[] = [
         ],
     },
     {
-        path: '/:daoid/discovery/:role',
+        path: '/discovery/:role',
         component: React.lazy(() => import('pages/new-discovery')),
         sidebar: true,
         access: [],
         children: [],
     },
-    {
-        path: '/:daoid/old-discovery/:role',
-        component: React.lazy(() => import('pages/discovery')),
-        sidebar: true,
-        access: [],
-        children: [],
-    },
+    // {
+    //     path: '/:daoid/old-discovery/:role',
+    //     component: React.lazy(() => import('pages/discovery')),
+    //     sidebar: true,
+    //     access: [],
+    //     children: [],
+    // },
     {
         path: '/:daoid/notifications/*',
         component: React.lazy(() => import('pages/notifications')),

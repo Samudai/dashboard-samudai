@@ -1,18 +1,18 @@
 import { useObjectState } from "hooks/use-object-state";
 import { DiscoveryFilterInputs } from "../../types";
-import { getDiscoverySort } from "../utils";
 
-const sortData = getDiscoverySort()['Team Members'];
+const defaultFilter = {
+    search: '',
+    dao_types: [],
+    members: [],
+    tags: [],
+    open_to_collaborate: false,
+    open_for_opportunity: false,
+    skills: []
+}
 
 export const useDiscoveryFilter = () => {
-    const [filter, setFilter] = useObjectState<DiscoveryFilterInputs>({
-        search: '',
-        sort: sortData[0],
-        dao_types: [],
-        members: [],
-        tags: [],
-        open_to_collaborate: true,
-    });
+    const [filter, setFilter] = useObjectState<DiscoveryFilterInputs>(defaultFilter);
 
-    return { filter, setFilter };
+    return { filter, setFilter, defaultFilter };
 }

@@ -12,8 +12,9 @@ export interface DiscoveryFilterRange {
 export interface DiscoveryFilterInputs {
     search: string;
     open_to_collaborate: boolean;
+    open_for_opportunity: boolean;
     dao_types: string[];
     tags: string[];
+    skills: string[];
     members: DiscoveryFilterRange[];
-    sort: DiscoverySortType;
 }

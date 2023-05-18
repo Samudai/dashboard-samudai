@@ -1,19 +1,22 @@
 import {
-  DiscoverDAOResponse,
-  DiscoverMemberResponse,
-  FavouriteDAO,
   FavouriteDAOResponse,
+  MemberResponse,
+  DAOView,
+  MostActiveResponse,
+  MostViewedResponse
 } from '@samudai_xyz/gateway-consumer-types';
 
 export interface DiscoveryDaoResp {
   message: string;
   error?: any;
-  data?: DiscoverDAOResponse[];
+  data?: {
+    daos: DAOView[]
+  };
 }
 export interface DiscoveryMemberResp {
   message: string;
   error?: any;
-  data?: DiscoverMemberResponse[];
+  data?: MemberResponse[];
 }
 
 export interface FavDAOReq {
@@ -27,4 +30,39 @@ export interface FavouriteDaoRes {
   message: string;
   error?: any;
   data?: { favourite_list: FavouriteDAOResponse[] };
+}
+
+export interface getMostActiveResponse {
+  message: string;
+  error?: any;
+  data?: MostActiveResponse;
+}
+
+export interface getMostViewedResponse {
+  message: string;
+  error?: any;
+  data?: MostViewedResponse;
+}
+
+export interface DiscoveryViewRequest {
+  newView: {
+    type: 'dao' | 'contributor';
+    link_id: string;
+  }
+}
+
+export interface getAllSkillsResponse {
+  message: string;
+  error?: any;
+  data?: {
+    skills: string[];
+  };
+}
+
+export interface getAllTagsResponse {
+  message: string;
+  error?: any;
+  data?: {
+    tags: string[];
+  };
 }

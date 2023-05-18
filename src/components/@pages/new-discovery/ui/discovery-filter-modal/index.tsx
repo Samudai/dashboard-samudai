@@ -1,50 +1,49 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import Switch from 'ui/Switch/Switch';
 import { DiscoveryFilterInputs } from '../../types';
 import { DiscoveryFilterItem } from '../discovery-filter-item';
 import css from './discovery-filter-modal.module.scss';
+import { 
+    useGetDaoTagsQuery, 
+    useGetContributorTagsQuery, 
+    useGetContributorSkillsQuery 
+} from 'store/services/Discovery/Discovery';
+import { SetFieldsType } from 'hooks/use-object-state';
+import { useDiscoveryFilter } from '../../lib/hooks';
 
 interface DiscoveryFilterModalProps {
-    dao_types: string[];
-    tags: string[];
-    members: DiscoveryFilterInputs['members'];
+    type: string;
     filter: DiscoveryFilterInputs;
     onClose: () => void
-    onFilterChange: (filter: DiscoveryFilterInputs) => void;
+    setFilter: SetFieldsType<DiscoveryFilterInputs>;
 }
 
 export const DiscoveryFilterModal: React.FC<DiscoveryFilterModalProps> = ({
-    dao_types,
-    members,
+    type,
     filter,
-    tags,
-    onFilterChange,
+    setFilter,
     onClose
 }) => {
-    const [localFilter, setLocalFilter] = useState(filter);
+    const {data: daoTagList} = useGetDaoTagsQuery();
+    const {data: contributorTagList} = useGetContributorTagsQuery();
+    const {data: contributorSkillList} = useGetContributorSkillsQuery();
+    const { defaultFilter } = useDiscoveryFilter();
 
     const onClear = () => {
-        onFilterChange({
-            ...filter,
-            dao_types: [],
-            members: [],
-            tags: [],
-            open_to_collaborate: true,
-            search: '',
-        });
-        onClose();
+        setFilter(defaultFilter);
     }
 
     const onCollaborate = () => {
-        setLocalFilter({ 
-            ...localFilter, open_to_collaborate: 
-            !localFilter.open_to_collaborate 
+        setFilter({ 
+            open_to_collaborate: !filter.open_to_collaborate 
         });
     }
 
-    useEffect(() => {
-        return () => onFilterChange(localFilter);
-    }, []);
+    const onOpportunity = () => {
+        setFilter({ 
+            open_for_opportunity: !filter.open_for_opportunity 
+        });
+    }
 
     return (
         <div className={css.filter}>
@@ -58,47 +57,59 @@ export const DiscoveryFilterModal: React.FC<DiscoveryFilterModalProps> = ({
                 </button>
             </div>
 
-            <div 
-                className={css.collaborate}
-                onClick={onCollaborate}
-            >
-                <p className={css.collaborate_text}>
-                    <span>Open to</span>{' '}
-                    <span>Collaborate</span>
-                </p>
-                
-                <Switch 
-                    className={css.collaborate_radio}
-                    active={localFilter.open_to_collaborate} 
+            {type === 'dao' && (
+                <div 
+                    className={css.collaborate}
+                    onClick={onCollaborate}
+                >
+                    <p className={css.collaborate_text}>
+                        <span>Open to</span>{' '}
+                        <span>Collaborate</span>
+                    </p>
+                    
+                    <Switch 
+                        className={css.collaborate_radio}
+                        active={filter.open_to_collaborate} 
+                    />
+                </div>
+            )}
+
+            {type === 'contributor' && (
+                <div 
+                    className={css.collaborate}
+                    onClick={onOpportunity}
+                >
+                    <p className={css.collaborate_text}>
+                        <span>Open for</span>{' '}
+                        <span>Opportunity</span>
+                    </p>
+                    
+                    <Switch 
+                        className={css.collaborate_radio}
+                        active={filter.open_for_opportunity} 
+                    />
+                </div>
+            )}
+
+            <DiscoveryFilterItem 
+                title="Tags"
+                items={(type === 'dao' ? daoTagList?.data?.tags : contributorTagList?.data?.tags) || []}
+                maxShowItems={7}
+                selectedItems={filter.tags}
+                renderItem={item => <>{item}</>}
+                onChange={(tags) => setFilter({ tags })}
+            />
+
+            {type === 'contributor' && (
+                <DiscoveryFilterItem 
+                    title="Skills"
+                    items={contributorSkillList?.data?.skills || []}
+                    maxShowItems={7}
+                    selectedItems={filter.skills}
+                    renderItem={item => <>{item}</>}
+                    onChange={(skills) => setFilter({ skills })}
                 />
-            </div>
-
-            <DiscoveryFilterItem 
-                title="DAO Types"
-                items={dao_types}
-                maxShowItems={5}
-                selectedItems={localFilter.dao_types}
-                renderItem={item => <>{item}</>}
-                onChange={(dao_types) => setLocalFilter({ ...localFilter, dao_types })}
-            />
-
-            <DiscoveryFilterItem 
-                title="Tags"
-                items={tags}
-                maxShowItems={7}
-                selectedItems={localFilter.tags}
-                renderItem={item => <>{item}</>}
-                onChange={(tags) => setLocalFilter({ ...localFilter, tags })}
-            />
-
-            <DiscoveryFilterItem 
-                title="Tags"
-                items={members}
-                maxShowItems={7}
-                selectedItems={localFilter.members}
-                renderItem={item => <>{item.label}</>}
-                onChange={(members) => setLocalFilter({ ...localFilter, members })}
-            />
+            )}
         </div>
     );
 }

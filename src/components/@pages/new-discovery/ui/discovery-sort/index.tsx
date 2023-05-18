@@ -2,25 +2,29 @@ import React, { useState } from 'react';
 import { type DiscoverySortType } from '../../types';
 import { ArrowDownIcon } from 'components/editor/ui/icons';
 import { useClickOutside } from 'hooks/useClickOutside';
-import { getDiscoverySort } from '../../lib/utils';
+import { getDiscoveryContributorSort, getDiscoveryDaoSort } from '../../lib/utils';
 import Radio from 'ui/@form/Radio/Radio';
 import css from './discovery-sort.module.scss';
 
 interface DiscoverySortProps {
+    type: string;
     value: DiscoverySortType;
     onChange: (value: DiscoverySortType) => void;
     onClear?: () => void;
 }
 
-const sortData = Object.entries(getDiscoverySort()).map(([title, options]) => ({ title, options }));
-
 export const DiscoverySort: React.FC<DiscoverySortProps> = ({ 
+    type,
     value, 
     onChange,
     onClear 
 }) => {
     const [activeDropdown, setActiveDropdown] = useState(false);
     const sortRef = useClickOutside<HTMLDivElement>(() => setActiveDropdown(false));
+
+    const sortData = type === 'dao'
+        ? Object.entries(getDiscoveryDaoSort()).map(([title, options]) => ({ title, options }))
+        : Object.entries(getDiscoveryContributorSort()).map(([title, options]) => ({ title, options }))
 
     const toggleDropdown = () => setActiveDropdown(!activeDropdown);
 
