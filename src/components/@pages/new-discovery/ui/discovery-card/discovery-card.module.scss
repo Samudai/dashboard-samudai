@@ -1,3 +1,21 @@
+.container {
+    // background: linear-gradient(90deg, #ffc700 -0.05%, #fff500 99.99%);
+    border-radius: 25px;
+    padding: 1px;
+
+    &:global(.featured-gradient-color) {
+        background: linear-gradient(90deg, #6cffb1 -0.05%, #ffc266 99.99%);
+    }
+
+    &:global(.most-active-color) {
+        background: linear-gradient(90deg, #ffc700 -0.05%, #fff500 99.99%);
+    }
+
+    &:global(.most-viewed-color) {
+        background: linear-gradient(90deg, #ffa16c -0.05%, #ff6666 99.99%);
+    }
+}
+
 .card {
     padding: 24px 22px 20px;
     background: $clr-black-main;

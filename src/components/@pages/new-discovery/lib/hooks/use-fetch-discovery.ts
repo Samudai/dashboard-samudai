@@ -101,7 +101,7 @@ export const useFetchDiscovery = (filter: DiscoveryFilterInputs) => {
                 memberId,
                 filter: getContributorQueryParam(filter),
             }).unwrap();
-            setMemberData(res2?.data?.filter(member => member.member_id !== memberId) || ([] as MemberResponse[]));
+            setMemberData(res2?.data || ([] as MemberResponse[]));
         } catch (err) {
             toast('Failure', 5000, 'Error in fetching discovery data', '');
         }
@@ -121,6 +121,46 @@ export const useFetchDiscovery = (filter: DiscoveryFilterInputs) => {
             setMostViewed(data => ({...data, contributor: res.data?.link_id || ''}))
         )
     }
+
+    const rearrangedDaoData = useMemo(() => {
+        const checkList = [mostActive.dao, mostViewed.dao];
+        const newDaoData = [...daoData];
+        return newDaoData.sort((a, b) => {
+            const aIndex = checkList.indexOf(a.dao_id);
+            const bIndex = checkList.indexOf(b.dao_id);
+
+            if (aIndex !== -1 && bIndex !== -1) {
+                return aIndex - bIndex;
+            }
+            if (aIndex !== -1) {
+                return -1;
+            }
+            if (bIndex !== -1) {
+                return 1;
+            }
+            return 0;
+        })
+    }, [daoData, mostActive, mostViewed])
+
+    const rearrangedContributorData = useMemo(() => {
+        const checkList = [mostActive.contributor, mostViewed.contributor];
+        const newMemberData = [...memberData];
+        return newMemberData.sort((a, b) => {
+            const aIndex = checkList.indexOf(a.member_id);
+            const bIndex = checkList.indexOf(b.member_id);
+
+            if (aIndex !== -1 && bIndex !== -1) {
+                return aIndex - bIndex;
+            }
+            if (aIndex !== -1) {
+                return -1;
+            }
+            if (bIndex !== -1) {
+                return 1;
+            }
+            return 0;
+        })
+    }, [memberData, mostActive, mostViewed])
     
     useEffect(() => {
         setLoading(true);
@@ -144,8 +184,8 @@ export const useFetchDiscovery = (filter: DiscoveryFilterInputs) => {
     }, []);
 
     return {
-        daoData,
-        favDaos,
+        daoData: rearrangedDaoData,
+        favDaos: rearrangedContributorData,
         memberData,
         loading,
         mostActive,

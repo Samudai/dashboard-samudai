@@ -6,6 +6,7 @@ import css from './discovery-card.module.scss';
 import { IconsList } from '../icons-list';
 import { useAddDiscoveryViewMutation } from 'store/services/Discovery/Discovery';
 import { DiscoveryViewRequest } from 'store/services/Discovery/model';
+import { getMemberId } from 'utils/utils';
 
 interface DiscoveryCardProps {
     type: 'contributor' | 'dao';
@@ -36,6 +37,7 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
 }) => {
     const statusData = status ? getDiscoveryStatus(status) : null;
     const countHideTags = tags?.length - 2;
+    const memberId = getMemberId();
 
     const [addView] = useAddDiscoveryViewMutation();
     const nameAbbr = useMemo(
@@ -61,11 +63,11 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
     }
 
     return (
+        <div className={`${css.container} ${statusData?.className}`}>
         <div className={`${css.card} ${css['card_' + type]}`}>
             <div className={css.head}>
                 <a
                     href={href}
-                    target="_blank"
                     rel="noreferrer"
                     className={css.head_img}
                     onClick={handleClick}
@@ -90,7 +92,6 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                     </div>
                     <a
                         href={href}
-                        target="_blank"
                         rel="noreferrer"
                         className={css.head_name}
                         onClick={handleClick}
@@ -129,6 +130,9 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
 
                     return (
                         <li className={css.tags_item} key={item}>
+                            <svg>
+                                <use href={`/img/sprites/discovery.svg#default`}></use>
+                            </svg>
                             <span style={{ color: 'white' }}>{item}</span>
                         </li>
                     );                    
@@ -154,17 +158,18 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                         size={36}
                     />
                 </div>
-                {isMember && (
+                {isMember && memberId !== id && (
                     <Button className={css.footer_btn} color="orange-outlined" style={{ cursor: 'default' }}>
                         <span>{type === 'dao' ? 'Joined' : 'Connected'}</span>
                     </Button>
                 )}
-                {!isMember && (
+                {!isMember && memberId !== id && (
                     <Button className={css.footer_btn} color="green">
                         <span>{type === 'dao' ? 'Join' : 'Connect'}</span>
                     </Button>
                 )}
             </div>
+        </div>
         </div>
     );
 };
