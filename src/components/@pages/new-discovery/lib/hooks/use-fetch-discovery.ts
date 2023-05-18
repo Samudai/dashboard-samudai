@@ -101,7 +101,7 @@ export const useFetchDiscovery = (filter: DiscoveryFilterInputs) => {
                 memberId,
                 filter: getContributorQueryParam(filter),
             }).unwrap();
-            setMemberData(res2?.data || ([] as MemberResponse[]));
+            setMemberData(res2?.data?.filter(member => member.member_id !== memberId) || ([] as MemberResponse[]));
         } catch (err) {
             toast('Failure', 5000, 'Error in fetching discovery data', '');
         }
