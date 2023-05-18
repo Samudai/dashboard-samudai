@@ -1,0 +1,63 @@
+import React from 'react';
+import Sprite from 'components/sprite';
+import Button from 'ui/@buttons/Button/Button';
+import Head from 'ui/head';
+import css from './dao.module.scss';
+import { DaoCollaborations, DaoInformation, DaoJobs, DaoReviews } from 'components/@pages/discovery-dao';
+
+const Dao = () => {
+    return (
+        <div className={css.dao}>
+            <Head 
+                breadcrumbs={[
+                    { name: "Discovery" },
+                    { name: "DAO" },
+                    { name: "Samudai DAO" },
+                ]}
+            >
+                <div className={css.head_row}>
+                    <Head.Title title="Samudai DAO" />
+                    <div className={css.head_controls}>
+                        <Button className={css.collaborateBtn} color="green-outlined">
+                            <Sprite url="/img/sprite.svg#collaborate" />
+                            <span>Collaborate</span>
+                        </Button>
+
+                        <Button className={css.joinBtn} color="green">
+                            <span>Join DAO</span>
+                        </Button>
+                        
+                        {/* <button className={css.editBtn}>
+                            <Sprite url="/img/sprite.svg#pen" />
+                        </button> */}
+                    </div>
+                </div>
+            </Head>
+            <div className="container">
+                <div className={css.content}>
+                    
+                    <div className={css.content_info}>
+                        <DaoInformation />
+                    </div>
+
+                    <div className={css.content_widgets}>
+                        <div className={css.content_item}>
+                            <DaoJobs />
+                        </div>
+
+                        <div className={css.content_item}>
+                            <DaoReviews />
+                        </div>
+
+                        <div className={css.content_item}>
+                            <DaoCollaborations />
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    );
+}
+
+export default Dao;

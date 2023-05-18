@@ -56,6 +56,12 @@
     border: 1px solid $clr-orange;
     color: $clr-orange;
   }
+
+  &.green-outlined {
+    background: transparent;
+    border: 1px solid $clr-green;
+    color: $clr-green;
+  }
 }
 
 .btn-loading {

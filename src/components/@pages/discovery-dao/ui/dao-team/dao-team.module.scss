@@ -1,0 +1,26 @@
+.list {
+    display: flex;
+}
+.list_item {
+    border-radius: 50%;
+    flex-shrink: 0;
+    position: relative;
+
+    + .list_item {
+        margin-left: 12px;
+    }
+
+    &_hide {
+        border: 1px dashed $clr-orange;
+
+        span {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+
+            font: 400 10px/1.2 $lato;
+            color: $clr-orange;
+        }
+    }
+}

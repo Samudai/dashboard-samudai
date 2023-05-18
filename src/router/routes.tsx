@@ -183,6 +183,13 @@ const router: IRoute[] = [
         access: [],
         children: [],
     },
+    
+    {
+        path: '/:daoid/discovery/:id/dao',
+        component: React.lazy(() => import('pages/discovery/dao')),
+        sidebar: true,
+        access: [],
+    },
     {
         path: '/:daoid/notifications/*',
         component: React.lazy(() => import('pages/notifications')),
