@@ -73,7 +73,7 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
         [maxShow, values]
     );
 
-    const restValuesLength = maxShow ? renderValues.length - maxShow : 0;
+    const restValuesLength = maxShow ? values.length - maxShow : 0;
 
     const style = { width: `${size}px`, height: `${size}px` };
 

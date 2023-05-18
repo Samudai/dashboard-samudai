@@ -53,7 +53,6 @@ import { toast } from 'utils/toast';
 import { tokenTransaction } from 'utils/tokenTransaction/tokentransaction';
 import { IPaymentCurrency } from 'utils/types/Payments';
 import { getMemberId } from 'utils/utils';
-import styles1 from 'pages/discovery/discovery.module.scss';
 import PaymentsCustomControl from '../PaymentsCustomControl';
 import styles from '../styles/AddPayment.module.scss';
 
@@ -578,7 +577,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                 placeholder="Type to search"
                 styles={selectRoleStyles}
                 formatOptionLabel={(user: IMember) => (
-                  <div className={styles1.content}>
+                  <div>
                     {/* <div className={styles1.contentImg} data-select-avatar>
                     <img
                       src={user.profile_picture || '/mockup/img/header-avatar.png'}
@@ -587,7 +586,6 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                     />
                   </div> */}
                     <p
-                      className={styles1.contentName}
                       data-select-name
                       style={{ color: 'white' }}
                     >

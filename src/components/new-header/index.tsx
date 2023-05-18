@@ -59,6 +59,8 @@ const Header: React.FC = () => {
         setCurrLink(activeLink);
     }, [activeLink])
 
+    console.log(currLink);
+
     return (
         <header
             className={clsx(css.header, currLink.groupName === '' && css.headerNone)}
@@ -115,11 +117,24 @@ const Header: React.FC = () => {
                     </div>
 
                     <div
-                        className={css.header_user}
-                        // onMouseEnter={() => setCurrLink({
-                        //     groupName: profileNav.name,
-                        //     links: profileNav.sublinks.slice(),
-                        // })}
+                        className={clsx(
+                            css.header_user,
+                            currLink.groupName === profileNav.name && css.header_nav_itemActive
+                        )}
+                        onClick={() => {
+                            setActiveLink({
+                                groupName: profileNav.name,
+                                links: profileNav.sublinks.slice(),
+                            });
+                            navigate(profileNav.sublinks[0].getHref({
+                                daoId: activeDao,
+                                accountId: accountData?.data?.member_id || '',
+                            }));
+                        }}
+                        onMouseEnter={() => setCurrLink({
+                            groupName: profileNav.name,
+                            links: profileNav.sublinks.slice(),
+                        })}
                     >
                         <HeaderUser />
                     </div>
