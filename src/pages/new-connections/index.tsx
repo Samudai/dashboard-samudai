@@ -1,5 +1,7 @@
 import { ConnectionsItem } from 'components/@pages/connections';
+import { Skeleton } from 'components/new-skeleton';
 import Sprite from 'components/sprite'
+import { useLoading } from 'hooks/use-loading';
 import { useState } from 'react';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
@@ -7,6 +9,7 @@ import Head from 'ui/head';
 import css from './connections.module.scss';
 
 const Connections = () => {
+    const loading = useLoading(3000);
     const [searchValue, setSearchValue] = useState('');
     const [tab, setTab] = useState<'main' | 'pending'>('main');
 
@@ -79,7 +82,7 @@ const Connections = () => {
                 </div>
 
                 <ul className={css.list}>
-                    {[1,2,3,4,5,6,7,8,9,10,11,12].map((item) => (
+                    {!loading && [1,2,3,4,5,6,7,8,9,10,11,12].map((item) => (
                         <li 
                             className={css.list_item} 
                             key={item}
@@ -95,6 +98,19 @@ const Connections = () => {
                                     : undefined}
                                 status={item === 1 ? 'featured' : undefined}
                                 pending={tab === 'pending'}
+                            />
+                        </li>
+                    ))}
+
+                    {loading && [1,2,3,4,5,6].map((index) => (
+                        <li 
+                            className={css.list_item}
+                            key={index}
+                        >
+                            <Skeleton 
+                                styles={{
+                                    height: 360
+                                }}
                             />
                         </li>
                     ))}
