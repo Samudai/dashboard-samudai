@@ -91,7 +91,7 @@ const ProjectsBoard: React.FC = () => {
     }
 
     return (
-        <div className={css.board}>
+        <div className={css.board} data-analytics-page="dao_project_board">
             <Head
                 classNameRoot={css.board_headComponent}
                 breadcrumbs={[

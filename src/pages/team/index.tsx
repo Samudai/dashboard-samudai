@@ -54,7 +54,11 @@ const Team: React.FC = () => {
     }, [daoid]);
 
     return (
-        <div className={clsx(styles.root, isScrollbar && styles.rootScrollbar)} ref={ref}>
+        <div
+            className={clsx(styles.root, isScrollbar && styles.rootScrollbar)}
+            ref={ref}
+            data-analytics-page="dao_team"
+        >
             <div className={clsx('container', styles.container)}>
                 <div className={styles.sidebar}>
                     <TeamSidebar

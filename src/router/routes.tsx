@@ -55,7 +55,7 @@ const router: IRoute[] = [
     },
 
     {
-        path: '/:memberid/profile/:type',
+        path: '/:memberid/profile/:type', // TODO: Add data triggers page level
         component: React.lazy(() => import('pages/profile')),
         sidebar: true,
         access: [],
@@ -100,7 +100,7 @@ const router: IRoute[] = [
     // },
     // },
     {
-        path: "/:daoid/projects/:projectId/board",
+        path: "/:daoid/projects/:projectId/board", //TODO: To figure out how to pass project id
         component: React.lazy(() => import('pages/new-projects/[id]')),
         sidebar: true,
         access: [],
@@ -182,7 +182,7 @@ const router: IRoute[] = [
         },
     },
     {
-        path: ':memberid/connections',
+        path: ':memberid/connections', //TODO: check if these are working properly on page level, coz Contributor Profile > Connections
         component: React.lazy(() => import('pages/connections')),
         sidebar: true,
         access: [],

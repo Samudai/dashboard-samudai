@@ -57,7 +57,7 @@ const Notifications = () => {
     }, []);
 
     return (
-        <div className={styles.root}>
+        <div className={styles.root} data-analytics-page={`notifications_${activeTab}`}>
             <Head
                 breadcrumbs={[
                     { name: 'Notification Center' },

@@ -46,7 +46,7 @@ const Projects: React.FC = () => {
     if(isLoading) return <Loader />
 
     return (
-        <div className={css.projects}>
+        <div className={css.projects} data-analytics-page="dao_projects">
             <Head breadcrumbs={[{ name: 'Workspace' }, { name: 'Projects' }]}>
                 <div className={css.projects_header}>
                     <Head.Title title="Projects Summary" />

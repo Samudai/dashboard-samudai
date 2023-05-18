@@ -59,7 +59,7 @@ const Clans: React.FC<ClansProps> = (props) => {
   }, []);
 
   return (
-    <div className={clsx(styles.chat, activeChat !== null && styles.chat_active)}>
+    <div className={clsx(styles.chat, activeChat !== null && styles.chat_active)} data-analytics-page="messages_clans">
       <Sidebar
         title="All Messages"
         className={styles.sidebar}

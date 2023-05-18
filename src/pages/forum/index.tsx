@@ -39,7 +39,7 @@ const Forum = () => {
     },[tagList])
 
     return (
-        <div className={css.forum}>
+        <div className={css.forum} data-analytics-page="forums_overview">
             <Head
                 breadcrumbs={[
                     { name: 'Workspace' },

@@ -53,7 +53,7 @@ const Payments: React.FC = (props) => {
     }, [daoid, fetchProviderAndWallets]);
 
     return (
-        <div className="page-payments">
+        <div className="page-payments" data-analytics-page="payments">
             <Head breadcrumbs={[{ name: 'Workspace' }, { name: 'Payments' }]}>
                 <div className="page-payments__head">
                     <Head.Title title="Payments" />

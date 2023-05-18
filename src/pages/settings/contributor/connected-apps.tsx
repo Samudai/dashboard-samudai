@@ -144,7 +144,7 @@ const ConnectedApps: React.FC<ConnectedAppsProps> = (props) => {
   }, []);
 
   return !load ? (
-    <div className={styles.root}>
+    <div className={styles.root} data-analytics-page="settings_dao_connected_apps">
       <ul className={styles.links}>
         <IntegrationsConnectItem
           name="Discord"

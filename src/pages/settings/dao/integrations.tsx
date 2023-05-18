@@ -221,7 +221,7 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
   }, []);
 
   return (
-    <React.Fragment>
+    <React.Fragment data-analytics-page="settings_dao_integrations">
       {isLoading ? (
         <Loader />
       ) : (

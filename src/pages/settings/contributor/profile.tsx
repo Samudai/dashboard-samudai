@@ -302,7 +302,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
   };
 
   return (
-    <div className={styles.root}>
+    <div className={styles.root} data-analytics-page="settings_contributor_profile">
       <ProfilePicture
         className={styles.avatar}
         avatar={formData.avatar || formData.NFT}

@@ -10,7 +10,7 @@ import FastNotifications from 'components/FastNotifications';
 import Menu from 'components/menu/menu';
 import listenNotification, { listenPushNotification } from 'utils/notification/listenNotification';
 import { getMemberId } from 'utils/utils';
-
+import { onClick as onClickAnalyticsHook } from 'utils/analytics';
 const socket = store.getState().commonReducer.socket;
 
 const App = () => {
@@ -19,6 +19,13 @@ const App = () => {
     const pushSDKSocket = useTypedSelector(selectPushSDKSocket);
 
     (window as any).navigate = navigate;
+
+
+    useEffect(() => {
+        window.addEventListener('click', onClickAnalyticsHook);
+
+        return () => window.removeEventListener('click', onClickAnalyticsHook);
+    }, []);
 
     useEffect(() => {
         const member_id = getMemberId();
@@ -33,11 +40,11 @@ const App = () => {
         listenPushNotification();
     }, [account, pushSDKSocket]);
 
-    useEffect(() => {
-        window.addEventListener('click', (e) => {
-            console.log('click', e.target);
-        });
-    }, []);
+    // useEffect(() => {
+    //     window.addEventListener('click', (e) => {
+    //         console.log('click', e);
+    //     });
+    // }, []);
 
     return (
         <React.Fragment>

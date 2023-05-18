@@ -54,7 +54,7 @@ const Login: React.FC = () => {
   };
 
   return (
-    <div className="temp-login">
+    <div className="temp-login" data-analytics-page="login">
       <form className="temp-login__block" onSubmit={onSubmit}>
         <h2 className="team-login__title">Samudai Beta</h2>
         <Input

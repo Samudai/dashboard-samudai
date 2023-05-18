@@ -25,7 +25,7 @@ const Messages: React.FC = () => {
   const dispatch = useTypedDispatch();
 
   return (
-    <div className={styles.root}>
+    <div className={styles.root} data-analytics-page="messages">
       {/* <Header hello /> */}
       <div className={clsx(styles.container, 'container')}>
         <header className={styles.header}>

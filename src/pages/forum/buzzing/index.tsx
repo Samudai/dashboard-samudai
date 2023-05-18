@@ -68,7 +68,7 @@ const Buzzing: React.FC = () => {
     }, [discussionId]);
 
     return (
-        <div className={css.post}>
+        <div className={css.post} data-analytics-page="forum_details">
             {loading && <Loader />}
             {!loading && discussion && (
                 <>

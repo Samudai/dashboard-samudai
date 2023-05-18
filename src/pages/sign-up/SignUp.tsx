@@ -61,7 +61,7 @@ const SignUp: React.FC = () => {
   }, []);
 
   return (
-    <div className="sign-up">
+    <div className="sign-up" data-analytics-page="sign-up">
       <SwitchTransition mode="out-in">
         <CSSTransition key={modal} classNames="modal" timeout={500}>
           <div className="sign-up__modal">

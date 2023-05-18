@@ -24,7 +24,7 @@ const Onboarding: React.FC = (props) => {
   const [screen, setScreen] = useState(OnboardingScreens.CONNECT_WALLET);
 
   return (
-    <div className={styles.onboarding}>
+    <div className={styles.onboarding} data-analytics-page="onboarding">
       <SwitchTransition mode="out-in">
         <CSSTransition key={screen} classNames={styles} timeout={500}>
           <React.Fragment>

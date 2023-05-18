@@ -33,7 +33,7 @@ const SettingsLayout: React.FC<SettingsLayoutProps> = ({ routes, children, class
         new RegExp(route.baseUrl, 'i').test(location.pathname)
     );
     return !currentRoute ? null : (
-        <div className={clsx(styles.root, className)}>
+        <div className={clsx(styles.root, className)} data-analytics-page="settings">
             <Head breadcrumbs={[{ name: 'Settings' }, { name: currentRoute.name }]}>
                 <div className={styles.root_head}>
                     <TabNavigation className={styles.pages}>

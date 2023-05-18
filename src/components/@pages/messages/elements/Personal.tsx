@@ -364,7 +364,7 @@ const Personal: React.FC = (props) => {
   }
 
   return (
-    <div className={clsx(styles.chat, activeChat !== null && styles.chat_active)}>
+    <div className={clsx(styles.chat, activeChat !== null && styles.chat_active)} data-analytics-page="messages_personal">
       {/* {activeChat && (
         <button className={styles.allMessagesBtn} onClick={() => setActiveChat(null)}>
           <ArrowLeftIcon />

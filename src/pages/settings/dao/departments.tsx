@@ -91,7 +91,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
   };
 
   return (
-    <React.Fragment>
+    <React.Fragment data-analytics-page="settings_dao_departments">
       {load ? (
         <div className={styles.root}>
           <h2 className={styles.title}>Added Departments</h2>

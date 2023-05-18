@@ -165,7 +165,7 @@ const Discovery: React.FC = () => {
     }, [role]);
 
     return (
-        <div className={styles.root}>
+        <div className={styles.root} data-analytics-page={`discovery_${discoveryRole}`}>
             <Head breadcrumbs={[{ name: 'Discovery' }, { name: role }]}>
                 <div className={styles.root_head}>
                     <Head.Title
