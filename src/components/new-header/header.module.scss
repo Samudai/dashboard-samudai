@@ -144,6 +144,39 @@
 }
 .header_user {
     margin-left: 40px;
+    padding: 7px 7px;
+    border-radius: 12px 12px 0 0;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    // transition: background .2s ease-in-out;;
+
+    &::after,
+    &::before {
+        content: '';
+        display: block;
+        width: 22px;
+        height: 22px;
+        background: transparent;
+        position: absolute;
+        bottom: 0;
+        z-index: 0;
+        opacity: 0;
+        // transition: opacity 0.2s ease-in-out;
+    }
+
+    &::after {
+        left: 100%;
+        box-shadow: -3px 3px 0 0 $clr-black;
+        border-radius: 0 0 0 50%;
+    }
+
+    &::before {
+        right: 100%;
+        border-radius: 0 0 50% 0;
+        box-shadow: 3px 3px 0 0 $clr-black;
+    }
 }
 
 // Active

@@ -192,7 +192,7 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                 </div>
             )}
 
-            {applyStatus !== undefined && (
+            {applyStatus !== undefined && !closed && (
                 <div className={css.apply_status} data-status={applyStatus.toLowerCase()}>
                     <span>{applyStatus}</span>
                 </div>
