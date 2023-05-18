@@ -161,6 +161,8 @@ export const useFetchDiscovery = (filter: DiscoveryFilterInputs) => {
             return 0;
         })
     }, [memberData, mostActive, mostViewed])
+
+    console.log(rearrangedContributorData);
     
     useEffect(() => {
         setLoading(true);
@@ -185,8 +187,8 @@ export const useFetchDiscovery = (filter: DiscoveryFilterInputs) => {
 
     return {
         daoData: rearrangedDaoData,
-        favDaos: rearrangedContributorData,
-        memberData,
+        favDaos,
+        memberData: rearrangedContributorData,
         loading,
         mostActive,
         mostViewed
