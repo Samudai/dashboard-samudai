@@ -22,6 +22,7 @@ const team = [
 ];
 
 export const DaoInformation: React.FC<DaoInformationProps> = (props) => {
+    const isJoined = true;
     const loading = useLoading(3000);
 
     if(loading) {
@@ -101,21 +102,55 @@ export const DaoInformation: React.FC<DaoInformationProps> = (props) => {
                     <div className={css.socials}>
                         <DaoSocials />
 
-                        <button className={css.aboutUsBtn}>
-                            <span className={css.aboutUsBtn_img}>
-                                <img src="/img/icons/user-4.png" alt="user" className="img-cover" />
-                            </span>
+                        {!isJoined && (
+                            <button className={css.aboutUsBtn}>
+                                <span className={css.aboutUsBtn_img}>
+                                    <img src="/img/icons/user-4.png" alt="user" className="img-cover" />
+                                </span>
 
-                            <span className={css.aboutUsBtn_text}>Get to know us</span>
+                                <span className={css.aboutUsBtn_text}>Get to know us</span>
 
-                            <Sprite
-                                url="/img/sprite.svg#arrow-right"
-                                className={css.aboutUsBtn_arrow}
-                            />
-                        </button>
+                                <Sprite
+                                    url="/img/sprite.svg#arrow-right"
+                                    className={css.aboutUsBtn_arrow}
+                                />
+                            </button>
+                        )}
                     </div>
                 </div>
             </header>
+
+            {isJoined && ( 
+                <div className={css.controls}>
+                    <button className={css.aboutUsBtn}>
+                        <span className={css.aboutUsBtn_img}>
+                            <img src="/img/icons/user-4.png" alt="user" className="img-cover" />
+                        </span>
+
+                        <span className={css.aboutUsBtn_text}>Get to know us</span>
+
+                        <Sprite
+                            url="/img/sprite.svg#arrow-right"
+                            className={css.aboutUsBtn_arrow}
+                        />
+                    </button>
+
+                    <button className={css.controls_collaborateBtn}>
+                        <Sprite url="/img/sprite.svg#collaborate" />
+                        <span>Collaborate</span>
+                    </button>
+
+                    <button className={css.controls_inviteBtn}>
+                        <Sprite url="/img/sprite.svg#user-add" />
+                        <span>Invite</span>
+                    </button>
+
+                    <Button className={css.controls_joinBtn} color="green">
+                        <span>Go to Dashboard</span>
+                        <Sprite url="/img/sprite.svg#arrow-right" />
+                    </Button>
+                </div>
+            )}
 
             <div className={css.item}>
                 <h4 className={css.subtitle}>BIO</h4>
