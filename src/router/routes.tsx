@@ -141,8 +141,15 @@ const router: IRoute[] = [
         access: [],
     },
     {
-        path: ':memberid/connections',
+        path: ':memberid/old-connections',
         component: React.lazy(() => import('pages/connections')),
+        sidebar: true,
+        access: [],
+        children: [],
+    },
+    {
+        path: ':memberid/connections',
+        component: React.lazy(() => import('pages/new-connections')),
         sidebar: true,
         access: [],
         children: [],
