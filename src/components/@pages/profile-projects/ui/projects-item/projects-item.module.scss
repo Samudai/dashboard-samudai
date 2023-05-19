@@ -1,0 +1,142 @@
+.root {
+    padding: 16px;
+    padding-left: 42px;
+    border-radius: 16px;
+
+    background: $clr-black-main;
+
+    display: flex;
+    align-items: center;
+}
+
+.col {
+    position: relative;
+    $sizes: 257, 171, 182, 130;
+
+    &_1 {
+        flex-grow: 1;
+    }
+
+    &_2 {
+        display: flex;
+        align-items: center;
+    }
+
+    &_4 {
+        display: flex;
+        justify-content: center;
+    }
+
+    &_5 {
+        width: 130px;
+    }
+
+    @for $i from 2 through 4 {
+        &_#{$i} {
+            $size: nth($sizes, $i - 1);
+            width: columnWidth($size, 1115);
+        }
+    }
+}
+
+.title {
+    @include textOverflowLine;
+    font: 600 18px/1 $lato;
+    color: $clr-white;
+}
+
+.typeAndDao {
+    margin-top: 11px;
+    font: 400 16px/0.9 $lato;
+    color: $clr-gray-dark;
+
+    span + span {
+        &::before {
+            content: '|';
+            display: inline;
+            margin-inline: 4px;
+        }
+    }
+}
+
+.chatBtn {
+    margin-left: 16px;
+    width: 67px;
+    height: 35px;
+    border-radius: 8px;
+    background: #34383c;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    svg {
+        width: 17px;
+        height: 17px;
+        flex-shrink: 0;
+        stroke: $clr-gray-dark;
+        transform: translateY(-0.1em);
+    }
+
+    span {
+        margin-left: 5px;
+        font: $fontMedium;
+        color: $clr-white;
+        transform: translateY(0.1em);
+    }
+}
+
+.deadline {
+    text-align: center;
+    font: 400 16px/1 $lato;
+    color: $clr-orange;
+    text-decoration: underline;
+}
+
+.progress {
+    padding: 6px;
+    border-radius: 8px;
+    
+    display: flex;
+    align-items: center;
+    
+    background: $clr-black;
+
+    &_val {
+        font-size: 12px;
+    }
+
+    &_title {
+        margin-left: 4px;
+        font: 500 12px/1 $lato;
+        color: $clr-white;
+    }
+}
+
+.label {
+    &::before {
+        content: attr(data-label);
+        display: block;
+        padding: 6px 16px;
+        min-width: 122px;
+        border-radius: 31px;
+
+        font: 700 16px/1.4 $lato;
+        text-transform: capitalize;
+    }
+
+    &[data-label="to-do"]::before {
+        background: $clr-lavender;
+        color: #5900AB;
+    }
+    
+    &[data-label="in progress"]::before {
+        background: $clr-yellow;
+        color: #978800;
+    }
+
+    &[data-label="done"]::before {
+        background: $clr-green;
+        color: #24B500;
+    }
+}

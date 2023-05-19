@@ -81,6 +81,12 @@ const router: IRoute[] = [
         access: [],
     },
     {
+        path: '/:memberid/profile/projects',
+        component: React.lazy(() => import('pages/new-profile/projects')),
+        sidebar: true,
+        access: [],
+    },
+    {
         path: '/:memberid/old-profile',
         component: React.lazy(() => import('pages/profile')),
         sidebar: true,
