@@ -52,7 +52,7 @@ const ConnectionItem: React.FC<DiscoverySelectProps> = ({
     .unwrap()
     .then((connData) => {
       dispatch(
-        setMemberData({ member: res.data!.member, connections: connData.data })
+        setMemberData({ member: res.data!.member, connections: connData.data! })
       );
     })
   }

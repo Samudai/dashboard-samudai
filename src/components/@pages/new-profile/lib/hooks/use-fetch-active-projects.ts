@@ -4,12 +4,14 @@ import { selectActiveDao } from 'store/features/common/slice';
 import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
 import { useGetProjectByMemberIdMutation } from 'store/services/userProfile/userProfile';
 import { useTypedSelector } from 'hooks/useStore';
+import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 
 export const useFetchActiveProjects = () => {
     const activeDAO = useTypedSelector(selectActiveDao);
     const { memberid } = useParams();
     const [getDao] = useLazyGetDaoQuery();
     const [userData, setUserData] = useState<any[]>([]);
+    const [projects, setProjects] = useState<ProjectResponse[]>()
 
     useEffect(() => {
         const obj: any = [];
@@ -34,27 +36,23 @@ export const useFetchActiveProjects = () => {
         daos: userData,
     };
 
-    const [getProjects, { data, isLoading }] = useGetProjectByMemberIdMutation({
-        fixedCacheKey: memberid,
-    });
+    const [getProjects, { isLoading }] = useGetProjectByMemberIdMutation();
 
     const fetchProjects = async () => {
         getProjects(payload)
             .unwrap()
-            .then((res) => {})
+            .then((res) => setProjects(res?.data))
             .catch((err) => {
                 console.error(err);
             });
     };
 
     useEffect(() => {
-        if (!data) fetchProjects();
-    }, [activeDAO, memberid, userData]);
-
-    const projectData = data && Array.isArray(data?.data) ? data.data : [];
+        if (!projects) fetchProjects();
+    }, [activeDAO, memberid, userData, projects]);
 
     return {
-        data: projectData.filter(p => p.completed === false),
+        data: projects?.filter(p => p.completed === false) || [],
         isLoading,
     };
 };

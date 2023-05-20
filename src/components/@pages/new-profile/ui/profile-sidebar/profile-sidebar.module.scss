@@ -69,28 +69,6 @@
     justify-content: center;
 }
 
-.rate {
-    margin-top: 22px;
-    padding: 22px;
-    border-radius: 16px;
-    width: 100%;
-    background: $clr-black;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    &_text {
-        font: $fontMedium;
-        color: $clr-gray;
-    }
-
-    &_value {
-        font: $font16;
-        color: $clr-gray;
-    }
-}
-
 .dao {
     margin-top: 22px;
 
@@ -104,26 +82,6 @@
     &_title {
         font: $fontMedium;
         color: $clr-gray-dark;
-    }
-}
-
-.openJobs {
-    margin-top: 32px;
-    
-    padding-inline: 16.5px;
-    width: 100%;
-    
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    &_title {
-        font: 600 14px/1.25 $lato;
-        color: $clr-green;
-    }
-
-    &_switch {
-        font-size: 11px;
     }
 }
 
@@ -176,5 +134,25 @@
         span > {
             font: 400 14px/1 $lato;
         }
+    }
+}
+
+.addBtn {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    padding: 8px;
+
+    svg {
+        width: 14px;
+        height: 14px;
+        stroke: $clr-orange;
+    }
+
+    span {
+        margin-left: 8px;
+        font: 600 14px/1 $lato;
+        color: $clr-orange;
+        transform: translateY(.1em);
     }
 }

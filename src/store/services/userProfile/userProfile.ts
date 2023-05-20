@@ -2,7 +2,17 @@ import { addProjectsByMemberResponse, getProjectByMemberIdQRequest, getProjectBy
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { Project } from '@samudai_xyz/gateway-consumer-types';
 import store from 'store/store';
-import { createConnectionReq, getClanByMemberIdRequest, getMemberByIdResponse, searchMemberRes, updateConnectionReq, updateMemberReq } from './model';
+import { 
+  createConnectionReq, 
+  getClanByMemberIdRequest, 
+  getConnectionsById, 
+  getMemberByIdResponse, 
+  searchMemberRes, 
+  updateConnectionReq, 
+  updateHourlyRate,
+  updateMemberReq,
+  updateOpenForOpportunity
+} from './model';
 
 
 require('dotenv').config();
@@ -23,11 +33,11 @@ export const userProfileApi = createApi({
   }),
   tagTypes: ['Project', 'Member', 'Connections'],
   endpoints: (builder) => ({
-    getConnectionsByReceiverId: builder.query<any, string>({
+    getConnectionsByReceiverId: builder.query<getConnectionsById, string>({
       query: (id) => `/api/member/connection/receiver/${id}`,
       providesTags: ['Connections'],
     }),
-    getConnectionsByMemberId: builder.query<any, string>({
+    getConnectionsByMemberId: builder.query<getConnectionsById, string>({
       query: (id) => `/api/member/connection/list/${id}`,
       providesTags: ['Connections'],
     }),
@@ -120,8 +130,32 @@ export const userProfileApi = createApi({
         body,
       }),
     }),
+    updateHourlyRate: builder.mutation<any, updateHourlyRate>({
+      query: (body) => ({
+        url: `/api/member/rate/update`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Member'],
+    }),
     searchMember: builder.query<searchMemberRes, string>({
       query: (value) => `/api/search/member/${value}`,
+    }),
+    updateOpenForOpportunity: builder.mutation<any, updateOpenForOpportunity>({
+      query: (body) => ({
+        url: `/api/member/update/opportunitystatus`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Member'],
+    }),
+    updateDomainTagsForWork: builder.mutation<any, { member_id: string; domain_tags_for_work: string[] }>({
+      query: (body) => ({
+        url: `/api/member/update/domaintags`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Member'],
     }),
   }),
 });
@@ -141,4 +175,7 @@ export const {
   useUpdateSubDomainMutation,
   useUpdateSkillsMutation,
   useUpdateConnectionMutation,
+  useUpdateHourlyRateMutation,
+  useUpdateOpenForOpportunityMutation,
+  useUpdateDomainTagsForWorkMutation
 } = userProfileApi;

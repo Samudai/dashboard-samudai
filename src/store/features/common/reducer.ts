@@ -187,7 +187,7 @@ const reducers = {
       payload,
     }: PayloadAction<{
       member: any;
-      connections: { total: number; connections: Connection[] };
+      connections: { total?: number; connections: any[] };
     }>
   ) => {
     const member = {

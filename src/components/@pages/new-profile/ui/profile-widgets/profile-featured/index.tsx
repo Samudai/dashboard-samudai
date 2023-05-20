@@ -8,7 +8,7 @@ import { ProfileFeaturedModal } from '../profile-featured-modal';
 import css from './profile-featured.module.scss';
 
 export const ProfileFeatured: React.FC = () => {
-    const { loading } = useProfile();
+    const { userData, loading } = useProfile();
     const { ref, isScrollbar } = useScrollbar<HTMLDivElement>();
 
     if(loading) {
@@ -27,13 +27,13 @@ export const ProfileFeatured: React.FC = () => {
                 )}
             >
                 <ul className={css.list}>
-                    {[1, 2, 3, 4, 5, 6, 7].map((index) => (
+                    {userData?.member?.featured_projects?.map((item, index) => (
                         <li className={css.list_item} key={index}>
                             <div className={css.item}>
                                 <div className={css.item_img}>
                                     <img
-                                        src="/mockup/img/project.jpg"
-                                        alt="image"
+                                        src={"/mockup/img/project.jpg"}
+                                        alt="img"
                                         className="img-cover"
                                     />
                                 </div>
@@ -41,10 +41,10 @@ export const ProfileFeatured: React.FC = () => {
                                 <div className={css.item_content}>
                                     <h4 className={css.item_category}>Blog</h4>
 
-                                    <h3 className={css.item_title}>Fitness app Project</h3>
+                                    <h3 className={css.item_title}>{item.about}</h3>
 
-                                    <a href="/" target="_blank" className={css.item_link}>
-                                        behance.net
+                                    <a href={item.url} className={css.item_link}>
+                                        {item.url}
                                     </a>
 
                                     <p className={css.item_text}>

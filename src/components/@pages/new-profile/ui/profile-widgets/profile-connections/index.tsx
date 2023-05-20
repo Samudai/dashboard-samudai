@@ -4,9 +4,19 @@ import Sprite from 'components/sprite';
 import { ProfileConnectionItem } from '../../profile-connection-item';
 import { ConnectionsSkeleton } from '../../profile-skeleton';
 import css from './profile-connections.module.scss';
+import { useFetchProfileDaos } from 'components/@pages/new-profile/lib/hooks';
+import { JobsChat } from 'components/@pages/new-jobs';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import usePopup from 'hooks/usePopup';
+import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
 
 export const ProfileConnections = () => {
+    const { connections } = useFetchProfileDaos();
     const { loading } = useProfile();
+
+    const assigneesState = usePopup<{
+        member: IMember;
+    }>();
     
     if(loading) {
         return <ConnectionsSkeleton />
@@ -23,13 +33,32 @@ export const ProfileConnections = () => {
 
             <div className={css.content}>
                 <ul className={css.list}>
-                    {[1,2,3,4,5].map((item) => (
-                        <li className={css.list_item} key={item}>
-                            <ProfileConnectionItem />
+                    {connections?.connections.map((item) => (
+                        <li className={css.list_item} key={item.member_id}>
+                            <ProfileConnectionItem
+                                data={item}
+                                onChatClick={() => assigneesState.open({
+                                    member: {
+                                        member_id: item?.member_id!,
+                                        username: item?.username!,
+                                        profile_picture: item?.profile_picture,
+                                        name: item?.name,
+                                    }
+                                })}
+                            />
                         </li>
                     ))}
                 </ul>
             </div>
+
+            <PopupBox 
+                active={assigneesState.active}
+                onClose={assigneesState.close}
+                effect="side"
+                children={
+                    <JobsChat member={assigneesState.payload?.member!} onClose={assigneesState.close} />
+                }
+            />
         </div>
     );
 }

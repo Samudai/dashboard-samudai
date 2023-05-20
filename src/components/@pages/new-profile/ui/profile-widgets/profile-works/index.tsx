@@ -7,11 +7,21 @@ import Sprite from 'components/sprite';
 import UserSkill from 'ui/UserSkill/UserSkill';
 import css from './profile-works.module.scss';
 
-const mockItems = ['Investment', 'Marketing', 'Videography', 'Podcasting'];
-
 export const ProfileWorks = () => {
-    const { loading, isMyProfile } = useProfile();
+    const { userData, loading, isMyProfile, updateData } = useProfile();
     const worksModal = usePopup();
+
+    const handleUpdate = (tags: string[]) => {
+        if (!userData) return;
+
+        updateData({
+            ...userData,
+            member: {
+                ...userData.member,
+                domain_tags_for_work: tags,
+            },
+        });
+    };
 
     if (loading) {
         return <BlockTitleSkeleton />;
@@ -23,7 +33,7 @@ export const ProfileWorks = () => {
 
             <div className={css.content}>
                 <ul className={css.list}>
-                    {mockItems.map((item) => (
+                    {userData?.member.domain_tags_for_work?.map((item) => (
                         <li className={css.list_item} key={item}>
                             <UserSkill skill={item} hideCross />
                         </li>
@@ -42,7 +52,13 @@ export const ProfileWorks = () => {
             <PopupBox
                 active={worksModal.active}
                 onClose={worksModal.close}
-                children={<ProfileWorksModal data={mockItems} onUpdate={() => {}} />}
+                children={
+                    <ProfileWorksModal
+                        data={userData?.member.domain_tags_for_work || []}
+                        onUpdate={handleUpdate}
+                        onClose={worksModal.close}
+                    />
+                }
             />
         </div>
     );

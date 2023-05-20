@@ -7,6 +7,10 @@ import { ProfileDaos } from '../profile-daos';
 import { ProfileSocials } from '../profile-socials';
 import css from './profile-sidebar.module.scss';
 import { useProfile } from '../../providers';
+import { ProfileConnections, ProfileHourlyRate, ProfileMembers } from '../profile-widgets';
+import { ProfileSwitch } from '../profile-widgets/profile-switch';
+import { ProjectsMember } from 'components/@pages/projects/ui/projects-member';
+import { getMemberId } from 'utils/utils';
 
 export const ProfileSidebar: React.FC = () => {
     const {
@@ -19,9 +23,9 @@ export const ProfileSidebar: React.FC = () => {
 
     const {
         daos,
-        connections
     } = useFetchProfileDaos();
 
+    const isMyProfile = userData?.member.member_id === getMemberId();
 
     const socials = useMemo(() => {
         const obj: Record<string, string> = {};
@@ -29,9 +33,10 @@ export const ProfileSidebar: React.FC = () => {
         if(!userData?.socials) return obj;
 
         return userData?.socials.reduce((acc, item) => {
-            if(item.url) {
-                acc[item.type] = item.url;
-            }
+            // if(item.url) {
+            //     acc[item.type] = item.url;
+            // }
+            acc[item.type] = item.url;
             return acc;
         }, obj);
     }, [userData])
@@ -67,18 +72,15 @@ export const ProfileSidebar: React.FC = () => {
 
             <h3 className={css.name}>{memberData.username}</h3>
 
-            <p className={css.position}>Product Design Manager // design</p>
+            <p className={css.position}>{memberData.present_role}</p>
 
             {memberData.about && (
-                <p className={css.about}>
-                    Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit
-                    officia consequat duis enim velit mollit.
-                </p>
+                <p className={css.about}>{memberData.about || ''}</p>
             )}
 
-            <p className={css.location}>
+            {/* <p className={css.location}>
                 📍 Dubai | +4:00 GMT // design
-            </p>
+            </p> */}
 
             {Object.keys(socials).length > 0 && (
                 <div className={css.socials}>
@@ -128,37 +130,21 @@ export const ProfileSidebar: React.FC = () => {
                 />
             </div>
 
-            <div className={css.rate}>
-                <p className={css.rate_text}>Hourly Rate</p>
-                <p className={css.rate_value}>USDT 1000</p>
-            </div>
+            {isMyProfile && <ProfileMembers />}
+
+            <ProfileHourlyRate />
 
             <div className={css.dao}>
                 <h4 className={css.dao_title}>DAO</h4>
 
                 <ProfileDaos 
                     className={css.dao_list}
-                    daos={daos} 
-                />
-                {/* <ProjectsMember 
-                    className={css.dao_member}
-                    values={[
-                        { profile_picture: '/img/icons/user-1.png', member_id: '1', username: '1' },
-                        { profile_picture: '/img/icons/user-2.png', member_id: '2', username: '2' },
-                        { profile_picture: '/img/icons/user-3.png', member_id: '3', username: '3' },
-                        { profile_picture: '/img/icons/user-4.png', member_id: '4', username: '4' },
-                        { profile_picture: '/img/icons/user-5.png', member_id: '5', username: '5' },
-                        { profile_picture: '/img/icons/user-1.png', member_id: '6', username: '6' },
-                    ]}
-                    disabled
+                    daos={daos}
                     maxShow={5}
-                /> */}
+                />
             </div>
 
-            {/* <div className={css.openJobs}>
-                <p className={css.openJobs_title}>Open for Jobs</p>
-                <Switch active className={css.openJobs_switch} />
-            </div> */}
+            <ProfileSwitch />
         </div>
     );
 };

@@ -80,6 +80,8 @@ export const gcalGetEvents = async (
         }
       );
 
+      console.log(events);
+
       return events.data;
     }
     return null;
