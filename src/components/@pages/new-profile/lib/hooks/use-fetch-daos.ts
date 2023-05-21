@@ -1,32 +1,34 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { selectMemberConnections } from 'store/features/common/slice';
+import { selectMemberConnections, selectMemberData, setMemberData } from 'store/features/common/slice';
 import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
-import { useLazyGetConnectionsByMemberIdQuery, useLazyGetConnectionsByReceiverIdQuery } from 'store/services/userProfile/userProfile';
-import { useTypedSelector } from 'hooks/useStore';
+import { useLazyGetConnectionsByMemberIdQuery, useLazyGetConnectionsByReceiverIdQuery, useUpdateConnectionMutation } from 'store/services/userProfile/userProfile';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
-import { MemberResponse } from '@samudai_xyz/gateway-consumer-types/dist/types';
+import { MemberResponse, MembersEnums } from '@samudai_xyz/gateway-consumer-types';
 
 export const useFetchProfileDaos = () => {
-    const [getDao] = useLazyGetDaoQuery();
-    const { memberid } = useParams();
     const [daos, setDaos] = useState<any[]>([]);
-    const [getConnections] = useLazyGetConnectionsByMemberIdQuery();
-    const [getRequests] = useLazyGetConnectionsByReceiverIdQuery();
-    const sameMember = getMemberId() === memberid;
-    const connections = useTypedSelector(selectMemberConnections);
     const [memberConnections, setMemberConnections] = useState<MemberResponse[]>([]);
     const [memberRequests, setMemberRequests] = useState<MemberResponse[]>([]);
+    
+    const [getDao] = useLazyGetDaoQuery();
+    const { memberid } = useParams();
+    const [getConnections, {isLoading}] = useLazyGetConnectionsByMemberIdQuery();
+    const [getRequests] = useLazyGetConnectionsByReceiverIdQuery();
+    const [updateConnection] = useUpdateConnectionMutation();
+    const sameMember = getMemberId() === memberid;
+    const connections = useTypedSelector(selectMemberConnections);
+    const memberData = useTypedSelector(selectMemberData);
+    
+    const dispatch = useTypedDispatch();
 
     const fetchDao = async () => {
         if (!!memberid) {
             try {
                 const response = await getDao(memberid!).unwrap();
-                console.log('response:', response);
                 setDaos(response?.data || []);
-
-                console.log('dao list', response);
             } catch (err: any) {
                 toast(
                     'Failure',
@@ -37,6 +39,32 @@ export const useFetchProfileDaos = () => {
             }
         }
     };
+
+    const acceptConnection = async (id: string) => {
+        const payload = {
+            connection: {
+                sender_id: id,
+                receiver_id: getMemberId(),
+                status: MembersEnums.InviteStatus.ACCEPTED
+            }
+        }
+
+        await updateConnection(payload)
+            .unwrap()
+            .then(() => {
+                toast('Success', 5000, 'Request accepted', '')();
+                // dispatch(setMemberData({
+                //     member: memberData,
+                //     connections: {
+                //         ...connections,
+                //         connections: [...connections?.connections || [], memberRequests.find(member => member.member_id === id)]
+                //     } }));
+            })
+            .catch(err => {
+                toast('Failure', 5000, 'Failed to accept request', '')();
+            });
+    }
+
     useEffect(() => {
         fetchDao();
         if (memberid) {
@@ -54,9 +82,11 @@ export const useFetchProfileDaos = () => {
     }, [memberid]);
 
     return {
-        connections,
+        loading: isLoading,
+        connections: connections?.connections || [],
         memberConnections,
         memberRequests,
         daos,
+        acceptConnection,
     };
 };

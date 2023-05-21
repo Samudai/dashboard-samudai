@@ -33,7 +33,7 @@ export const ProfileConnections = () => {
 
             <div className={css.content}>
                 <ul className={css.list}>
-                    {connections?.connections.map((item) => (
+                    {connections.map((item) => (
                         <li className={css.list_item} key={item.member_id}>
                             <ProfileConnectionItem
                                 data={item}

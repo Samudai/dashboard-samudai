@@ -11,7 +11,7 @@ export const ProfileMembers = () => {
             <div className={css.rate_display}>
                 <p className={css.rate_text}>Connections</p>
                 <ProjectsMember
-                    values={connections?.connections || []}
+                    values={connections}
                 />
             </div>
             <div className={css.rate_button}>

@@ -2,6 +2,7 @@ import {
   Member,
   MemberResponse,
   ProjectEnums,
+  MembersEnums
 } from '@samudai_xyz/gateway-consumer-types';
 
 export interface getMemberByIdResponse {
@@ -154,7 +155,7 @@ export interface searchMemberRes {
 
 export interface updateConnectionReq {
   connection: {
-    id: string;
+    id?: string;
     sender_id: string;
     receiver_id: string;
     status: string;

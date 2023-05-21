@@ -2,16 +2,25 @@ import { ConnectionsItem } from 'components/@pages/connections';
 import { Skeleton } from 'components/new-skeleton';
 import Sprite from 'components/sprite'
 import { useLoading } from 'hooks/use-loading';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import Head from 'ui/head';
 import css from './connections.module.scss';
+import { useFetchProfileDaos } from 'components/@pages/new-profile';
+import { MemberResponse } from '@samudai_xyz/gateway-consumer-types/dist/types';
 
 const Connections = () => {
-    const loading = useLoading(3000);
     const [searchValue, setSearchValue] = useState('');
     const [tab, setTab] = useState<'main' | 'pending'>('main');
+
+    const { loading, connections, memberRequests } = useFetchProfileDaos();
+
+    const [requests, setRequests] = useState<MemberResponse[]>([]);
+
+    useEffect(() => {
+        setRequests(memberRequests);
+    }, [memberRequests])
 
     return (
         <div className={css.con}>
@@ -56,7 +65,7 @@ const Connections = () => {
                                 className={css.head_pendingBtn}
                                 onClick={() => setTab('pending')}
                             >
-                                <span>Pending Requests (205)</span>
+                                <span>Pending Requests ({memberRequests?.length})</span>
                             </button>
                         )}
 
@@ -82,22 +91,26 @@ const Connections = () => {
                 </div>
 
                 <ul className={css.list}>
-                    {!loading && [1,2,3,4,5,6,7,8,9,10,11,12].map((item) => (
+                    {!loading && tab === 'main' && connections.map((item) => (
                         <li 
                             className={css.list_item} 
-                            key={item}
+                            key={item.member_id}
                         >
                             <ConnectionsItem 
-                                text={tab === 'pending' 
-                                    ? `
-                                        Everything in web3 is a social interaction, I am 
-                                        here to leverage it. Love what’s you’re doing at 
-                                        Samudai and I’d want to learn more on it. Can’t wait
-                                        to get on a call.
-                                    `
-                                    : undefined}
-                                status={item === 1 ? 'featured' : undefined}
-                                pending={tab === 'pending'}
+                                data={item}
+                            />
+                        </li>
+                    ))}
+
+                    {!loading && tab === 'pending' && requests.map((item) => (
+                        <li 
+                            className={css.list_item} 
+                            key={item.member_id}
+                        >
+                            <ConnectionsItem
+                                data={item}
+                                setData={setRequests}
+                                pending
                             />
                         </li>
                     ))}
