@@ -19,5 +19,9 @@ export const tagsList = [
 export const getTagData = (name: string) => {
     return tagsList.find(
         n => n.name.toLowerCase().includes(name.toLowerCase())
-    );
+    ) || ({
+        name,
+        color: null,
+        icon: null
+    });
 }

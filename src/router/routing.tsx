@@ -25,6 +25,7 @@ const MemberDao = React.lazy(() => import('pages/Invite/MemberDao'));
 const Login = React.lazy(() => import('pages/Login/Login'));
 const Notion = React.lazy(() => import('pages/Notion/Notion'));
 const PipelineFormPage = React.lazy(() => import('pages/pipeline-form'));
+const Onboarding = React.lazy(() => import('pages/onboarding'));
 // const SignUp = React.lazy(() => import('pages/sign-up/SignUp'));
 
 const Routing = () => {
@@ -101,6 +102,7 @@ const Routing = () => {
       )}
       <Route path="" element={<SignUp />} />
       <Route path="/signup" element={<SignUp />} />
+      <Route path="/onboarding" element={<Onboarding />} />
       <Route path="/discord" element={<DiscordTemp />} />
       <Route path="/rediscord" element={<ReDiscord />} />
       <Route path="/bot" element={<BotsTemp />} />

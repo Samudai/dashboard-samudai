@@ -251,13 +251,13 @@ const router: IRoute[] = [
     //   sidebar: false,
     //   access: [],
     // },
-    {
-        path: '/onboarding',
-        component: React.lazy(() => import('pages/onboarding')),
-        sidebar: false,
-        access: [],
-        children: [],
-    },
+    // {
+    //     path: '/onboarding',
+    //     component: React.lazy(() => import('pages/onboarding')),
+    //     sidebar: false,
+    //     access: [],
+    //     children: [],
+    // },
 ];
 router.push({
     path: '/feed',

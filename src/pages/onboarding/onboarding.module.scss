@@ -1,0 +1,139 @@
+:global(.app),
+.root,
+.wrapper {
+    position: absolute;
+    inset: 0;
+}
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.content {
+    margin: auto;
+    max-width: 555px;
+    width: 100%;
+}
+
+.title {
+    font: 400 32px/1.15 $lato;
+    color: $clr-gray-dark;
+}
+
+.form {
+    margin-top: 30px;
+
+    font: 400 32px/1.8 $lato;
+    color: $clr-white;
+}
+
+.form_name {
+    display: inline-block;
+    width: 100%;
+    max-width: 237px;
+
+    transform: translateY(-5px);
+
+    [data-role='field'] {
+        width: auto;
+        padding: 0 5px;
+        background: transparent;
+        border-radius: 0;
+
+        border-bottom: 1.2px dashed $clr-gray-dark;
+    }
+
+    [data-role='input'] {
+        padding: 0;
+        min-height: auto;
+        text-align: center;
+        font: 400 20px/1.2 $lato;
+        color: $clr-gray-dark;
+        padding-bottom: 5px;
+
+        color: $clr-white;
+    }
+}
+
+.text {
+    margin-top: 40px;
+
+    font: 400 32px/1.15 $lato;
+    color: $clr-white;
+}
+
+.controls {
+    margin-top: 32px;
+    display: flex;
+
+    &_discordBtn {
+        display: flex;
+        align-items: center;
+
+        padding: 17px 28px;
+        background: linear-gradient(90deg, #6cffb1 -0.05%, #ffc266 99.99%);
+        border-radius: 12px;
+
+        svg {
+            width: 24px;
+            height: 24px;
+            fill: #000;
+        }
+
+        span {
+            margin-left: 7px;
+
+            font: 700 21px/1.2 $lato;
+            color: #161819;
+        }
+    }
+
+    &_tryBtn {
+        margin-left: 24px;
+        padding: 17px 28px;
+        border-radius: 12px;
+        background: $clr-black;
+
+        span {
+            margin-left: 7px;
+
+            font: 700 21px/1.2 $lato;
+            color: #fff;
+        }
+    }
+}
+
+.home_link {
+    position: absolute;
+    top: 56px;
+    left: 64px;
+
+    display: flex;
+    align-items: center;
+
+    img {
+        width: 39px;
+        height: 39px;
+    }
+
+    svg {
+        margin-left: 12px;
+        max-width: 91px;
+        height: 15px;
+        width: 100%;
+
+        fill: #fff;
+    }
+}
+
+.logos {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+
+    img {
+        width: 567px;
+    }
+}
