@@ -108,9 +108,10 @@
 }
 
 .empty_text {
-    margin-inline: auto 36px;
+    // margin-inline: auto 36px;
     font: 500 16px/2 $lato;
     color: $clr-gray-dark;
+    margin: 10px 36px 10px auto;
 }
 .empty_btn {
 }

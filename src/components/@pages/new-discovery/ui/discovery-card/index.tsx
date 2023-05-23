@@ -1,5 +1,5 @@
-import React, { useMemo } from 'react';
-import { getDiscoveryStatus, getTagData } from '../../lib/utils';
+import React, { useMemo, useState } from 'react';
+import { getDiscoveryStatus } from '../../lib/utils';
 import { UserTickIcon } from '../icons/user-tick-icon';
 import Button from 'ui/@buttons/Button/Button';
 import css from './discovery-card.module.scss';
@@ -9,6 +9,14 @@ import { DiscoveryViewRequest } from 'store/services/Discovery/model';
 import { getMemberId } from 'utils/utils';
 import { getAbbr } from 'utils/getAbbr';
 import { DaoTags } from '../dao-tags';
+import usePopup from 'hooks/usePopup';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import { SetupConnection } from 'components/@signup/ProfileSetup/steps';
+import { useCreateConnectionMutation } from 'store/services/userProfile/userProfile';
+import sendNotification from 'utils/notification/sendNotification';
+import { NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
+import mixpanel from 'utils/mixpanel/mixpanelInit';
+import { toast } from 'utils/toast';
 
 interface DiscoveryCardProps {
     type: 'contributor' | 'dao';
@@ -37,11 +45,47 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
     totalPictures,
     isMember
 }) => {
-    const statusData = status ? getDiscoveryStatus(status) : null;
-    const countHideTags = tags?.length - 2;
-    const memberId = getMemberId();
+    const [connect, setConnect] = useState<boolean>(false);
 
+    const statusData = status ? getDiscoveryStatus(status) : null;
+    const memberId = getMemberId();
+    const connectionModal = usePopup();
     const [addView] = useAddDiscoveryViewMutation();
+    const [createConnection] = useCreateConnectionMutation();
+
+    const handleConnect = async (message: string) => {
+        try {
+            const payload = {
+                sender_id: memberId,
+                receiver_id: id,
+                status: 'pending' as const,
+                message,
+            };
+            const res = await createConnection({ connection: payload });
+            sendNotification({
+                to: [id!],
+                for: NotificationsEnums.NotificationFor.MEMBER,
+                from: memberId,
+                origin: '',
+                by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                metadata: {
+                    id: '',
+                },
+                type: NotificationsEnums.SocketEventsToService.CONNECTION,
+            });
+            mixpanel.track('member_connection_request', {
+                sender_id: memberId,
+                receiver_id: id,
+                status: 'pending',
+                timestamp: new Date().toUTCString(),
+            });
+            setConnect(true);
+            toast('Success', 5000, 'Request sent', '')();
+        } catch (err: any) {
+            toast('Failure', 5000, 'Failed to send request', '')();
+        }
+    };
+
     const nameAbbr = useMemo(
         () => getAbbr(name, {
             separator: '_'
@@ -63,84 +107,105 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
 
     return (
         <div className={`${css.container} ${statusData?.className}`}>
-        <div className={`${css.card} ${css['card_' + type]}`}>
-            <div className={css.head}>
-                <a
-                    href={href}
-                    rel="noreferrer"
-                    className={css.head_img}
-                    onClick={handleClick}
-                >
-                    {type === 'contributor' && (
-                        <img
-                            className="img-cover"
-                            src={profilePicture ? profilePicture : '/img/icons/user-5.png'}
-                            alt="dao"
-                        />
-                    )}
-                    {type === 'dao' && !profilePicture && <span>{nameAbbr}</span>}
-                </a>
-
-                <div className={css.head_content}>
-                    <div style={{ height: '35px' }}>
-                        {statusData && (
-                            <p className={`${css.head_status} ${statusData.className}`}>
-                                {statusData.icon} <span>{statusData.name}</span>
-                            </p>
-                        )}
-                    </div>
+            <div className={`${css.card} ${css['card_' + type]}`}>
+                <div className={css.head}>
                     <a
                         href={href}
                         rel="noreferrer"
-                        className={css.head_name}
+                        className={css.head_img}
                         onClick={handleClick}
                     >
-                        {name}
+                        {type === 'contributor' && (
+                            <img
+                                className="img-cover"
+                                src={profilePicture ? profilePicture : '/img/icons/user-5.png'}
+                                alt="dao"
+                            />
+                        )}
+                        {type === 'dao' && !profilePicture && <span>{nameAbbr}</span>}
                     </a>
-                    {type === 'dao' && open && (
-                        <button className={css.head_btn}>
-                            <UserTickIcon />
-                            <span>Looking to Collaborate</span>
-                        </button>
+
+                    <div className={css.head_content}>
+                        <div style={{ height: '35px' }}>
+                            {statusData && (
+                                <p className={`${css.head_status} ${statusData.className}`}>
+                                    {statusData.icon} <span>{statusData.name}</span>
+                                </p>
+                            )}
+                        </div>
+                        <a
+                            href={href}
+                            rel="noreferrer"
+                            className={css.head_name}
+                            onClick={handleClick}
+                        >
+                            {name}
+                        </a>
+                        {type === 'dao' && open && (
+                            <button className={css.head_btn}>
+                                <UserTickIcon />
+                                <span>Looking to Collaborate</span>
+                            </button>
+                        )}
+                        {type === 'contributor' && open && (
+                            <button className={css.head_btn}>
+                                <UserTickIcon />
+                                <span>Looking for Opportunity</span>
+                            </button>
+                        )}
+                    </div>
+                </div>
+
+                <div className={css.tags}>
+                    <DaoTags tags={tags || []} />
+                </div>
+
+                <div className={css.footer}>
+                    <div className={css.footer_left}>
+                        <p className={css.footer_name}>
+                            {type === 'dao' ? 'Members' : 'Previous DAOs'}
+                        </p>
+                        <IconsList
+                            className={css.footer_members}
+                            values={pictures}
+                            length={totalPictures}
+                            maxShow={4}
+                            size={36}
+                        />
+                    </div>
+                    {memberId !== id && connect && (
+                        <Button className={css.footer_btn} color="green-outlined" style={{ cursor: 'default' }}>
+                            <span>Request Sent</span>
+                        </Button>
                     )}
-                    {type === 'contributor' && open && (
-                        <button className={css.head_btn}>
-                            <UserTickIcon />
-                            <span>Looking for Opportunity</span>
-                        </button>
+                    {isMember && memberId !== id && !connect && (
+                        <Button className={css.footer_btn} color="orange-outlined" style={{ cursor: 'default' }}>
+                            <span>{type === 'dao' ? 'Joined' : 'Connected'}</span>
+                        </Button>
+                    )}
+                    {!isMember && memberId !== id && !connect && (
+                        <Button className={css.footer_btn} color="green" onClick={connectionModal.open}>
+                            <span>{type === 'dao' ? 'Join' : 'Connect'}</span>
+                        </Button>
                     )}
                 </div>
             </div>
-
-            <div className={css.tags}>
-                <DaoTags tags={tags} />
-            </div>
-
-            <div className={css.footer}>
-                <div className={css.footer_left}>
-                    <p className={css.footer_name}>
-                        {type === 'dao' ? 'Members' : 'Previous DAOs'}
-                    </p>
-                    <IconsList
-                        className={css.footer_members}
-                        values={pictures}
-                        length={totalPictures}
-                        maxShow={4}
-                        size={36}
+            <PopupBox
+                active={connectionModal.active}
+                onClose={connectionModal.close}
+                children={
+                    <SetupConnection
+                        data={{
+                            member_id: id,
+                            username: '',
+                            name: name,
+                            profile_picture: profilePicture
+                        }}
+                        onClose={connectionModal.close}
+                        callback={handleConnect}
                     />
-                </div>
-                {isMember && memberId !== id && (
-                    <Button className={css.footer_btn} color="orange-outlined" style={{ cursor: 'default' }}>
-                        <span>{type === 'dao' ? 'Joined' : 'Connected'}</span>
-                    </Button>
-                )}
-                {!isMember && memberId !== id && (
-                    <Button className={css.footer_btn} color="green">
-                        <span>{type === 'dao' ? 'Join' : 'Connect'}</span>
-                    </Button>
-                )}
-            </div>
-        </div>
+                }
+            />
         </div>
     );
 };

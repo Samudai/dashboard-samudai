@@ -1,5 +1,5 @@
 .root {
-    padding: 24px 24px 70px;
+    padding: 30px 30px 50px 30px;
     border-radius: 15px;
     background: $clr-black-main;
     width: 100%;
@@ -11,17 +11,15 @@
 }
 
 .content {
-    margin-top: 9px;
-
     display: flex;
     align-items: center;
+    height: 120px;
 }
 
 .content_data {
-    margin-right: 16px;
+    margin: 20px 16px 0 0;
     padding-inline: 19px 32px;
     border-right: 1px solid $clr-gray-dark;
-
     display: flex;
     align-items: center;
 
@@ -52,8 +50,10 @@
 // Item
 
 .item {
-    padding-inline: 16px;
+    padding: 20px;
     position: relative;
+    height: 100%;
+    width: 35%;
 }
 
 .item_note {
@@ -81,8 +81,12 @@
 
 .item_name {
     padding-left: 8px;
+    padding-right: 20px;
     font: $font16;
     color: $clr-white;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .item_stars {
@@ -93,10 +97,12 @@
 }
 
 .item_text {
-    margin-top: 4px;
+    margin-top: 10px;
 
     font: $fontMedium;
     color: $clr-gray-dark;
+    height: -webkit-fill-available;
+    overflow: hidden;
 }
 
 // Skeleton
@@ -115,7 +121,7 @@
     margin: 16px auto 0;
 
     display: flex;
-    align-items: flex-end;
+    align-items: flex-start;
     justify-content: space-between;
 }
 
@@ -152,4 +158,10 @@
     padding: 14px;
     max-width: 100%;
     width: 100%;
+}
+
+.addbtn_container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }

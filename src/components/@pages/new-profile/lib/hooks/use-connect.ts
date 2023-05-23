@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
-import { NotificationsEnums } from '@samudai_xyz/gateway-consumer-types/';
+import { NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 import { selectMemberConnections } from 'store/features/common/slice';
 import {
     useCreateConnectionMutation,
@@ -26,7 +26,7 @@ export const useConnect = () => {
     const connections = useTypedSelector(selectMemberConnections);
     const [status, setStatus] = useState<string>('');
 
-    const handleConnect = async () => {
+    const handleConnect = async (message: string) => {
         if(status === 'pending' || status === 'accepted') return;
 
         try {
@@ -34,6 +34,7 @@ export const useConnect = () => {
                 sender_id: memberId,
                 receiver_id: memberIdOnProfile!,
                 status: 'pending' as const,
+                message,
             };
             const res = await createConnection({ connection: payload });
             sendNotification({
@@ -54,9 +55,9 @@ export const useConnect = () => {
                 timestamp: new Date().toUTCString(),
             });
             setConnect(true);
-            console.log(res);
+            toast('Success', 5000, 'Request sent', '')();
         } catch (err: any) {
-            toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+            toast('Failure', 5000, 'Failed to send request', '')();
         }
     };
 

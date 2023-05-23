@@ -34,7 +34,7 @@
     }
 
     &_text {
-        max-width: 171px;
+        max-width: 200px;
         margin-top: 12px;
         font: 400 16px/1.5 $lato;
         color: $clr-gray-dark;
@@ -53,4 +53,18 @@
     &_item + &_item {
         margin-top: 16px;
     }
+}
+
+.popup_root {
+    padding: 45px 30px 30px;
+    max-width: 600px;
+}
+
+.popup_title {
+    margin-bottom: 20px;
+}
+
+.popup_list {
+    overflow: auto;
+    max-height: 500px;
 }

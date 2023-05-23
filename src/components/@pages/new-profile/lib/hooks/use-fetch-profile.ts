@@ -15,10 +15,9 @@ export const useFetchProfile = () => {
     });
     const [loading, setLoading] = useState(false);
     const [getDao] = useLazyGetDaoQuery();
-
     const dispatch = useTypedDispatch();
-    const [userData, setUserData] = useState<getMemberByIdResponse>({} as getMemberByIdResponse);
 
+    const [userData, setUserData] = useState<getMemberByIdResponse>({} as getMemberByIdResponse);
     const [subdomain, setSubdomain] = useState<string | null>(null);
     const [code, setCode] = useState<string | null>(null);
     const [count, setCount] = useState<number>(0);

@@ -5,25 +5,33 @@ import Sprite from 'components/sprite';
 import Button from 'ui/@buttons/Button/Button';
 import UserSkill from 'ui/UserSkill/UserSkill';
 import css from './dao-information.module.scss';
-import useLoading from 'hooks/use-loading';
 import { Skeleton } from 'components/new-skeleton';
+import useFetchDao from 'components/@pages/new-discovery/lib/hooks/use-fetch-dao';
+import SharePopUp from 'components/UserProfile/InviteMembersPopUp';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import usePopup from 'hooks/usePopup';
+import { JobsChat } from 'components/@pages/new-jobs';
+import { toast } from 'utils/toast';
+import { useNavigate } from 'react-router-dom';
+import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
 
 interface DaoInformationProps {}
 
-const works = ['Investment', 'Design', 'Managment', 'Development', 'Animation', 'User Research'];
-const team = [
-    { member_id: '1', username: '1', profile_picture: '/img/icons/user-1.png' },
-    { member_id: '2', username: '2', profile_picture: '/img/icons/user-2.png' },
-    { member_id: '3', username: '3', profile_picture: '/img/icons/user-3.png' },
-    { member_id: '4', username: '4', profile_picture: '/img/icons/user-4.png' },
-    { member_id: '5', username: '5', profile_picture: '/img/icons/user-5.png' },
-    { member_id: '6', username: '6', profile_picture: '/img/icons/user-1.png' },
-    { member_id: '7', username: '7', profile_picture: '/img/icons/user-2.png' },
-];
-
 export const DaoInformation: React.FC<DaoInformationProps> = (props) => {
-    const isJoined = true;
-    const loading = useLoading(3000);
+    const { daoData, isMember, loading } = useFetchDao();
+    const navigate = useNavigate();
+    const share = usePopup();
+    const assigneesState = usePopup<{
+        member: IMember;
+    }>();
+
+    const handlePocContact = () => {
+        if (daoData?.poc_member?.member_id) {
+            assigneesState.open({member: daoData.poc_member});
+        } else {
+            toast('Failure', 5000, 'No POC assigned', '')();
+        }
+    }
 
     if(loading) {
         return (
@@ -95,15 +103,19 @@ export const DaoInformation: React.FC<DaoInformationProps> = (props) => {
         <div className={css.dao}>
             <header className={css.head}>
                 <div className={css.head_img}>
-                    <img src="/mockup/img/clan-logo-1.png" alt="dao avatar" className="img-cover" />
+                    <img
+                        src={daoData?.profile_picture || "/mockup/img/clan-logo-1.png"}
+                        alt="dao avatar"
+                        className="img-cover"
+                    />
                 </div>
 
                 <div className={css.head_right}>
                     <div className={css.socials}>
-                        <DaoSocials />
+                        <DaoSocials socials={daoData?.socials || []} />
 
-                        {!isJoined && (
-                            <button className={css.aboutUsBtn}>
+                        {!isMember && (
+                            <button className={css.aboutUsBtn} onClick={handlePocContact}>
                                 <span className={css.aboutUsBtn_img}>
                                     <img src="/img/icons/user-4.png" alt="user" className="img-cover" />
                                 </span>
@@ -120,9 +132,9 @@ export const DaoInformation: React.FC<DaoInformationProps> = (props) => {
                 </div>
             </header>
 
-            {isJoined && ( 
+            {isMember && ( 
                 <div className={css.controls}>
-                    <button className={css.aboutUsBtn}>
+                    <button className={css.aboutUsBtn} onClick={handlePocContact}>
                         <span className={css.aboutUsBtn_img}>
                             <img src="/img/icons/user-4.png" alt="user" className="img-cover" />
                         </span>
@@ -140,12 +152,16 @@ export const DaoInformation: React.FC<DaoInformationProps> = (props) => {
                         <span>Collaborate</span>
                     </button>
 
-                    <button className={css.controls_inviteBtn}>
+                    {/* <button className={css.controls_inviteBtn}>
                         <Sprite url="/img/sprite.svg#user-add" />
                         <span>Invite</span>
-                    </button>
+                    </button> */}
 
-                    <Button className={css.controls_joinBtn} color="green">
+                    <Button
+                        className={css.controls_joinBtn}
+                        color="green"
+                        onClick={() => navigate(`/${daoData?.dao_id}/dashboard/1`)}
+                    >
                         <span>Go to Dashboard</span>
                         <Sprite url="/img/sprite.svg#arrow-right" />
                     </Button>
@@ -155,9 +171,7 @@ export const DaoInformation: React.FC<DaoInformationProps> = (props) => {
             <div className={css.item}>
                 <h4 className={css.subtitle}>BIO</h4>
                 <p className={css.description}>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
-                    incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
-                    nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                    {daoData?.about}
                 </p>
             </div>
 
@@ -165,9 +179,9 @@ export const DaoInformation: React.FC<DaoInformationProps> = (props) => {
                 <h4 className={css.subtitle}>Team</h4>
 
                 <div className={css.item_row}>
-                    <DaoTeam members={team} maxShow={6} />
+                    <DaoTeam members={daoData?.members || []} maxShow={6} />
 
-                    <Button className={css.inviteBtn} color="green-outlined">
+                    <Button className={css.inviteBtn} color="green-outlined" onClick={share.open}>
                         <Sprite url="/img/sprite.svg#user-add" />
                         <span>Invite</span>
                     </Button>
@@ -177,7 +191,7 @@ export const DaoInformation: React.FC<DaoInformationProps> = (props) => {
             <div className={css.item}>
                 <h4 className={css.subtitle}>Type of work</h4>
                 <ul className={css.works}>
-                    {works.map((item) => (
+                    {daoData?.tags?.map((item) => (
                         <li className={css.works_item} key={item}>
                             <UserSkill skill={item} hideCross />
                         </li>
@@ -218,6 +232,17 @@ export const DaoInformation: React.FC<DaoInformationProps> = (props) => {
 
                 </div>
             </div>
+            <PopupBox active={share.active} onClose={share.toggle}>
+                <SharePopUp onClose={share.close} />
+            </PopupBox>
+            <PopupBox 
+                active={assigneesState.active}
+                onClose={assigneesState.close}
+                effect="side"
+                children={
+                    <JobsChat member={assigneesState.payload?.member!} onClose={assigneesState.close} />
+                }
+            />
         </div>
     );
 };

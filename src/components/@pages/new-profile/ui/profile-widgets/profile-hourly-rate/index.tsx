@@ -53,7 +53,7 @@ export const ProfileHourlyRate = () => {
                     <p className={css.rate_value}>{memberData?.currency} {memberData?.hourly_rate}</p>
                 )}
             </div>
-            {!!memberData?.hourly_rate && (
+            {!!memberData?.hourly_rate && isMyProfile && (
                 <div className={css.rate_button}>
                     <Button
                         color="orange-outlined"

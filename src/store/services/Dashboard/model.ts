@@ -1,4 +1,4 @@
-import { Activity, Dashboard, FormEnums } from '@samudai_xyz/gateway-consumer-types';
+import { Activity, Dashboard, FormEnums, ReviewResponse } from '@samudai_xyz/gateway-consumer-types';
 import { IWidget } from 'utils/types/DAO';
 
 export interface getDefaultProviderRequest {
@@ -192,4 +192,10 @@ export interface updateDaosocialsReq {
     type: string;
     url: string;
   }[];
+}
+
+export interface getReviewResponse {
+  message: string;
+  error?: any;
+  data?: ReviewResponse[];
 }

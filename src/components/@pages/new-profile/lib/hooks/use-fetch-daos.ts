@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { selectMemberConnections, selectMemberData, setMemberData } from 'store/features/common/slice';
 import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
@@ -7,22 +7,25 @@ import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import { MemberResponse, MembersEnums } from '@samudai_xyz/gateway-consumer-types';
+import { useLazyGetMostActiveContributorQuery, useLazyGetMostViewedContributorQuery } from 'store/services/Discovery/Discovery';
 
 export const useFetchProfileDaos = () => {
     const [daos, setDaos] = useState<any[]>([]);
     const [memberConnections, setMemberConnections] = useState<MemberResponse[]>([]);
     const [memberRequests, setMemberRequests] = useState<MemberResponse[]>([]);
+    const [mostActive, setMostActive] = useState<string>('');
+    const [mostViewed, setMostViewed] = useState<string>('');
     
     const [getDao] = useLazyGetDaoQuery();
     const { memberid } = useParams();
     const [getConnections, {isLoading}] = useLazyGetConnectionsByMemberIdQuery();
     const [getRequests] = useLazyGetConnectionsByReceiverIdQuery();
     const [updateConnection] = useUpdateConnectionMutation();
+    const [getMostActiveContributor] = useLazyGetMostActiveContributorQuery();
+    const [getMostViewedContributor] = useLazyGetMostViewedContributorQuery();
     const sameMember = getMemberId() === memberid;
     const connections = useTypedSelector(selectMemberConnections);
-    const memberData = useTypedSelector(selectMemberData);
-    
-    const dispatch = useTypedDispatch();
+
 
     const fetchDao = async () => {
         if (!!memberid) {
@@ -39,6 +42,55 @@ export const useFetchProfileDaos = () => {
             }
         }
     };
+
+    const fetchStatusDetails = async () => {
+        await getMostActiveContributor().unwrap().then((res) => 
+            setMostActive(res.data?.link_id || '')
+        )
+        await getMostViewedContributor().unwrap().then((res) => 
+            setMostViewed(res.data?.link_id || '')
+        )
+    }
+
+    const rearrangedConnectionData = useMemo(() => {
+        const checkList = [mostActive, mostViewed];
+        const newConnectionData = [...(connections?.connections || [])];
+        return newConnectionData.sort((a, b) => {
+            const aIndex = checkList.indexOf(a.member_id);
+            const bIndex = checkList.indexOf(b.member_id);
+
+            if (aIndex !== -1 && bIndex !== -1) {
+                return aIndex - bIndex;
+            }
+            if (aIndex !== -1) {
+                return -1;
+            }
+            if (bIndex !== -1) {
+                return 1;
+            }
+            return 0;
+        })
+    }, [connections, mostActive, mostViewed])
+
+    const rearrangedRequestData = useMemo(() => {
+        const checkList = [mostActive, mostViewed];
+        const newRequestData = [...memberRequests];
+        return newRequestData.sort((a, b) => {
+            const aIndex = checkList.indexOf(a.member_id);
+            const bIndex = checkList.indexOf(b.member_id);
+
+            if (aIndex !== -1 && bIndex !== -1) {
+                return aIndex - bIndex;
+            }
+            if (aIndex !== -1) {
+                return -1;
+            }
+            if (bIndex !== -1) {
+                return 1;
+            }
+            return 0;
+        })
+    }, [memberRequests, mostActive, mostViewed])
 
     const acceptConnection = async (id: string) => {
         const payload = {
@@ -81,12 +133,18 @@ export const useFetchProfileDaos = () => {
         }
     }, [memberid]);
 
+    useEffect(() => {
+        fetchStatusDetails();
+    }, []);
+
     return {
         loading: isLoading,
-        connections: connections?.connections || [],
+        connections: rearrangedConnectionData,
         memberConnections,
-        memberRequests,
+        memberRequests: rearrangedRequestData,
         daos,
         acceptConnection,
+        mostActive,
+        mostViewed
     };
 };

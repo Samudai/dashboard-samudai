@@ -23,4 +23,8 @@
     + .socials_link {
         margin-left: 26px;
     }
+
+    &_disabled {
+        fill: $clr-gray-dark !important;
+    }
 }

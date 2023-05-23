@@ -155,6 +155,13 @@ const router: IRoute[] = [
         children: [],
     },
     {
+        path: ':memberid/connections/requests',
+        component: React.lazy(() => import('pages/new-connections/ConnectionRequests')),
+        sidebar: true,
+        access: [],
+        children: [],
+    },
+    {
         path: '/messages/*',
         component: React.lazy(() => import('pages/messages')),
         sidebar: true,
@@ -185,7 +192,7 @@ const router: IRoute[] = [
     },
     
     {
-        path: '/:daoid/discovery/:id/dao',
+        path: '/discovery/dao/:id',
         component: React.lazy(() => import('pages/discovery/dao')),
         sidebar: true,
         access: [],

@@ -14,6 +14,15 @@
     color: $clr-white;
 }
 
+.head_btn_container {
+    display: flex;
+    align-items: center;
+}
+
+.head_btn {
+    margin-right: 10px;
+}
+
 .head_link {
     width: 24px;
     height: 24px;
@@ -80,7 +89,7 @@
     }
 
     &_right {
-        max-width: 164px;
+        max-width: 200px;
     }
 
     &_rating {
@@ -109,4 +118,17 @@
         padding: 14px;
         min-width: 100%;
     }
+}
+
+.popup_root {
+    padding: 45px 30px 30px;
+}
+
+.popup_title {
+    margin-bottom: 20px;
+}
+
+.popup_list {
+    overflow: auto;
+    max-height: 500px;
 }

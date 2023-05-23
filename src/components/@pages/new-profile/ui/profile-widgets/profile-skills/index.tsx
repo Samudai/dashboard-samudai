@@ -6,10 +6,13 @@ import SkillsAdd from 'components/@signup/ProfileSetup/steps/SetupSkills/SkillsA
 import Sprite from 'components/sprite';
 import UserSkill from 'ui/UserSkill/UserSkill';
 import css from './profile-skills.module.scss';
+import Button from 'ui/@buttons/Button/Button';
 
 export const ProfileSkills = () => {
     const { userData, loading, updateData, isMyProfile } = useProfile();
     const skillsModal = usePopup();
+
+    const skills = userData?.member.skills || [];
 
     const handleUpdate = (skills: string[]) => {
         if (!userData) return;
@@ -32,21 +35,41 @@ export const ProfileSkills = () => {
             <h3 className={css.title}>Skills / Tech Stack</h3>
 
             <div className={css.content}>
-                <ul className={css.skills}>
-                    {(userData?.member.skills || []).map((skill) => (
-                        <li className={css.skills_item} key={skill}>
-                            <UserSkill skill={skill} hideCross />
-                        </li>
-                    ))}
-                    {isMyProfile && (
-                        <li className={css.skills_item}>
-                            <button className={css.addBtn} onClick={skillsModal.open}>
-                                <Sprite url="/img/sprite.svg#plus" />
-                                <span>Add tech stack</span>
-                            </button>
-                        </li>
-                    )}
-                </ul>
+                {!skills.length ? (
+                    <div className={css.skel}>
+                        {!isMyProfile && (
+                            <p className={css.skel_text} style={{ width: '200px' }}>
+                                {`Skills/Tech Stack Not Added for ${userData?.member?.name}`}
+                            </p>
+                        )}
+                        {isMyProfile && (
+                            <>
+                                <p className={css.skel_text}>
+                                    Skills/Tech Stack Not Added.
+                                </p>
+                                <Button className={css.skel_btn} color='orange-outlined' onClick={skillsModal.open}>
+                                    Add Your Skills
+                                </Button>
+                            </>
+                        )}
+                    </div>
+                ) : (
+                    <ul className={css.skills}>
+                        {skills.map((skill) => (
+                            <li className={css.skills_item} key={skill}>
+                                <UserSkill skill={skill} hideCross />
+                            </li>
+                        ))}
+                        {isMyProfile && (
+                            <li className={css.skills_item}>
+                                <button className={css.addBtn} onClick={skillsModal.open}>
+                                    <Sprite url="/img/sprite.svg#plus" />
+                                    <span>Add more</span>
+                                </button>
+                            </li>
+                        )}
+                    </ul>
+                )}
             </div>
 
             <PopupBox
@@ -54,7 +77,7 @@ export const ProfileSkills = () => {
                 onClose={skillsModal.close}
                 children={
                     <SkillsAdd
-                        data={userData?.member.skills}
+                        data={skills}
                         onClose={skillsModal.close}
                         changeSkills={handleUpdate}
                     />

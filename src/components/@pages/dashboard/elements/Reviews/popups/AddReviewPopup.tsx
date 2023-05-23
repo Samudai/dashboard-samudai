@@ -32,9 +32,9 @@ import { getMemberId } from 'utils/utils';
 import styles from '../styles/AddReviewPopup.module.scss';
 
 interface AddReviewProps {
-  onClose: () => void;
-  fetchData: () => void;
-  onClose1: () => void;
+  onClose?: () => void;
+  fetchData?: () => void;
+  onClose1?: () => void;
   user?: boolean;
 }
 
@@ -101,10 +101,10 @@ const AddReview: React.FC<AddReviewProps> = ({ onClose, onClose1, fetchData, use
             metadata: {},
           });
           clearlink();
-          onClose1();
-          onClose();
+          onClose1?.();
+          onClose?.();
           setTimeout(() => {
-            fetchData();
+            fetchData?.();
           }, 3000);
         })
         .catch((err) => {
@@ -148,10 +148,10 @@ const AddReview: React.FC<AddReviewProps> = ({ onClose, onClose1, fetchData, use
             metadata: {},
           });
           clearlink();
-          onClose1();
-          onClose();
+          onClose1?.();
+          onClose?.();
           setTimeout(() => {
-            fetchData();
+            fetchData?.();
           }, 3000);
         })
         .catch((err) => {

@@ -61,6 +61,8 @@
 }
 
 .content_item {
+    // overflow: auto;
+    // max-height: 385px;
 
     + .content_item {
         margin-top: 32px;

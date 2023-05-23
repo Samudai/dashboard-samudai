@@ -4,28 +4,36 @@ import Button from 'ui/@buttons/Button/Button';
 import Head from 'ui/head';
 import css from './dao.module.scss';
 import { DaoCollaborations, DaoInformation, DaoJobs, DaoReviews } from 'components/@pages/discovery-dao';
+import useFetchDao from 'components/@pages/new-discovery/lib/hooks/use-fetch-dao';
 
 const Dao = () => {
+    const { daoData, isMember } = useFetchDao();
     return (
         <div className={css.dao}>
             <Head 
                 breadcrumbs={[
                     { name: "Discovery" },
                     { name: "DAO" },
-                    { name: "Samudai DAO" },
+                    { name: daoData?.name || '' },
                 ]}
             >
                 <div className={css.head_row}>
-                    <Head.Title title="Samudai DAO" />
+                    <Head.Title title={daoData?.name || ''} />
                     <div className={css.head_controls}>
                         <Button className={css.collaborateBtn} color="green-outlined">
                             <Sprite url="/img/sprite.svg#collaborate" />
                             <span>Collaborate</span>
                         </Button>
 
-                        <Button className={css.joinBtn} color="green">
-                            <span>Join DAO</span>
-                        </Button>
+                        {isMember ? (
+                            <Button className={css.joinBtn} color="orange-outlined" style={{ cursor: 'default' }}>
+                                <span>Joined</span>
+                            </Button>
+                        ) : (
+                            <Button className={css.joinBtn} color="green">
+                                <span>Join DAO</span>
+                            </Button>
+                        )}
                         
                         {/* <button className={css.editBtn}>
                             <Sprite url="/img/sprite.svg#pen" />

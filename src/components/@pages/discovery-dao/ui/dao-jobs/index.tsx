@@ -1,20 +1,28 @@
 import { Skeleton } from 'components/new-skeleton';
 import Sprite from 'components/sprite';
-import useLoading from 'hooks/use-loading';
 import React from 'react';
 import Button from 'ui/@buttons/Button/Button';
 import { DaoJobsItem } from '../dao-jobs-item';
 import { DaoBlockSkeleton } from '../dao-skeleton';
 import css from './dao-jobs.module.scss';
+import useFetchDao from 'components/@pages/new-discovery/lib/hooks/use-fetch-dao';
+import { useNavigate } from 'react-router-dom';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import Popup from 'components/@popups/components/Popup/Popup';
+import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
+import usePopup from 'hooks/usePopup';
+import clsx from 'clsx';
 
 interface DaoJobsProps {
 
 }
 
 export const DaoJobs: React.FC<DaoJobsProps> = (props) => {
-    const loading = useLoading(3000);
+    const { daoData, jobsList, jobsLoading, isMember } = useFetchDao();
+    const navigate = useNavigate();
+    const jobsModal = usePopup();
 
-    if(loading) {
+    if(jobsLoading) {
         return (
             <>
                 <Skeleton 
@@ -43,13 +51,13 @@ export const DaoJobs: React.FC<DaoJobsProps> = (props) => {
         <div className={css.root}>
             <div className={css.head}>
                 <h3 className={css.head_title}>Recent Jobs</h3>
-                <button className={css.head_link}>
+                <button className={css.head_link} onClick={() => jobsList.length && jobsModal.open()}>
                     <Sprite url="/img/sprite.svg#arrow-send" />
                 </button>
             </div>
 
             <div className={css.content}>
-                {false && (
+                {!jobsList.length && (
                     <div className={css.empty}>
                         <img 
                             className={css.empty_img}
@@ -57,28 +65,42 @@ export const DaoJobs: React.FC<DaoJobsProps> = (props) => {
                             alt="icon"
                         />
                         <p className={css.empty_text}>
-                            You have no recent jobs. 
-                            Create a Job.
+                            {daoData?.name} has no active jobs.
                         </p>
-                        <Button 
-                            className={css.empty_btn} 
-                            color="orange-outlined"
-                        >
-                            <span>Create a Job</span>
-                        </Button>
+                        {isMember && (
+                            <Button 
+                                className={css.empty_btn} 
+                                color="orange-outlined"
+                                onClick={() => navigate('/jobs/tasks')}
+                            >
+                                <span>Create a Job</span>
+                            </Button>
+                        )}
                     </div>
                 )}
 
-                {true && (
+                {!!jobsList.length && (
                     <ul className={css.list}>
-                        {[1,2].map((item) => (
-                            <li className={css.list_item} key={item}>
-                                <DaoJobsItem />
+                        {jobsList.slice(0,2).map((item) => (
+                            <li className={css.list_item} key={item.job_id}>
+                                <DaoJobsItem data={item} />
                             </li>
                         ))}
                     </ul>
                 )}
             </div>
+            <PopupBox active={jobsModal.active} onClose={jobsModal.toggle}>
+                <Popup className={css.popup_root}>
+                    <PopupTitle className={css.popup_title} title='Recent Jobs' icon="/img/icons/magnifier.png" />
+                    <ul className={clsx(css.list, css.popup_list)}>
+                        {jobsList.map((item) => (
+                            <li className={css.list_item} key={item.job_id}>
+                                <DaoJobsItem data={item} />
+                            </li>
+                        ))}
+                    </ul>
+                </Popup>
+            </PopupBox>
         </div>
     );
 }

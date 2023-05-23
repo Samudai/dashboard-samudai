@@ -1,42 +1,47 @@
 import { ConnectionsItem } from 'components/@pages/connections';
 import { Skeleton } from 'components/new-skeleton';
 import Sprite from 'components/sprite'
-import { useLoading } from 'hooks/use-loading';
-import { useEffect, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import Head from 'ui/head';
 import css from './connections.module.scss';
 import { useFetchProfileDaos } from 'components/@pages/new-profile';
-import { MemberResponse } from '@samudai_xyz/gateway-consumer-types/dist/types';
+import { useNavigate, useParams } from 'react-router-dom';
+
+const enum Status {
+    MOST_ACTIVE = 'Most Active',
+    MOST_VIEWED = 'Most Viewed',
+    FEATURED = 'Featured'
+}
 
 const Connections = () => {
     const [searchValue, setSearchValue] = useState('');
-    const [tab, setTab] = useState<'main' | 'pending'>('main');
 
-    const { loading, connections, memberRequests } = useFetchProfileDaos();
+    const { loading, connections, memberRequests, mostActive, mostViewed } = useFetchProfileDaos();
 
-    const [requests, setRequests] = useState<MemberResponse[]>([]);
+    const {memberid} = useParams();
+    const navigate = useNavigate();
 
-    useEffect(() => {
-        setRequests(memberRequests);
-    }, [memberRequests])
+    const filteredConnections = useMemo(() => {
+        if (searchValue === '') return connections;
+        return connections.filter((member) => 
+            member.name?.toLowerCase().includes(searchValue.toLowerCase())
+            || member.username?.toLowerCase().includes(searchValue.toLowerCase()))
+    }, [searchValue, connections])
+
+    const getMemberStatus = useCallback((memberId: string) => {
+        if (mostActive === memberId) return Status.MOST_ACTIVE
+        if (mostViewed === memberId) return Status.MOST_VIEWED
+    }, [mostActive, mostViewed])
 
     return (
         <div className={css.con}>
             <Head 
-                breadcrumbs={
-                    tab === 'pending' 
-                        ? [
-                            { name: 'Profile' },
-                            { name: 'Connections' },
-                            { name: 'Pending Requests' },
-                        ]
-                        : [
-                            { name: 'Profile' },
-                            { name: 'Connections' },
-                        ]
-                }
+                breadcrumbs={[
+                    { name: 'Profile', href: `/${memberid}/profile` },
+                    { name: 'Connections' },
+                ]}
                 breadcrumbsComp={
                     <div className={css.controls}>
                         <button className={css.inviteBtn}>
@@ -60,14 +65,12 @@ const Connections = () => {
                     <div className={css.head_row}>
                         <Head.Title title="Connections" />
 
-                        {tab !== 'pending' && (
-                            <button 
-                                className={css.head_pendingBtn}
-                                onClick={() => setTab('pending')}
-                            >
-                                <span>Pending Requests ({memberRequests?.length})</span>
-                            </button>
-                        )}
+                        <button 
+                            className={css.head_pendingBtn}
+                            onClick={() => navigate(`/${memberid}/connections/requests`)}
+                        >
+                            <span>Pending Requests ({memberRequests?.length})</span>
+                        </button>
 
                         <Input 
                             className={css.search}
@@ -82,35 +85,23 @@ const Connections = () => {
                             placeholder="Search Network"
                         />
 
-                        <Button className={css.filterBtn} color="orange">
+                        {/* <Button className={css.filterBtn} color="orange">
                             <Sprite url="/img/sprite.svg#filter" />
                             <span>Filter</span>
-                        </Button>
+                        </Button> */}
                     </div>
                     {/* <div className={css.head_row}></div> */}
                 </div>
 
                 <ul className={css.list}>
-                    {!loading && tab === 'main' && connections.map((item) => (
+                    {!loading && filteredConnections.map((item) => (
                         <li 
                             className={css.list_item} 
                             key={item.member_id}
                         >
                             <ConnectionsItem 
                                 data={item}
-                            />
-                        </li>
-                    ))}
-
-                    {!loading && tab === 'pending' && requests.map((item) => (
-                        <li 
-                            className={css.list_item} 
-                            key={item.member_id}
-                        >
-                            <ConnectionsItem
-                                data={item}
-                                setData={setRequests}
-                                pending
+                                status={getMemberStatus(item.member_id)}
                             />
                         </li>
                     ))}

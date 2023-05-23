@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { getVerifiableCredentials } from 'utils/ceramic/verifiableCreds';
 import { toast } from 'utils/toast';
+import { getMemberId } from 'utils/utils';
 
 export const useFetchBadges = () => {
     const [data, setData] = useState<any[]>([]);
@@ -38,7 +39,8 @@ export const useFetchBadges = () => {
 
     return {
         data, 
-        loading
+        loading,
+        isMyProfile: memberid === getMemberId()
     }
 };
 

@@ -22,7 +22,7 @@ const items = [
 ]
 
 export const DaoCollaborations: React.FC<DaoCollaborationsProps> = (props) => {
-    const isEmpty = false;
+    const isEmpty = true;
     const loading = useLoading(3000);
     const [swiperCore, setSwiperCore] = useState<SwiperCore>();
 
@@ -78,7 +78,7 @@ export const DaoCollaborations: React.FC<DaoCollaborationsProps> = (props) => {
 
                         <div className={css.empty_right}>
                             <p className={css.empty_text}>
-                                Your Collaborations will appear here.
+                                No Collaborations yet.
                             </p>
                             <Button 
                                 className={css.empty_btn}

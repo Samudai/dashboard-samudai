@@ -42,40 +42,6 @@
     padding-left: 24px;
 }
 
-.head_status {
-    padding: 4px 12px;
-    background: $clr-black;
-    border-radius: 40px;
-    margin-bottom: 8px;
-    display: inline-block;
-
-    font: 600 12px/1.67 $lato;
-
-    &_featured span {
-        background: linear-gradient(90deg, #6cffb1 -0.05%, #ffc266 99.99%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        text-fill-color: transparent;
-    }
-
-    &_most_active span {
-        background: linear-gradient(90deg, #ffc700 -0.05%, #fff500 99.99%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        text-fill-color: transparent;
-    }
-
-    &_most_viewed span {
-        background: linear-gradient(90deg, #ffa16c -0.05%, #ff6666 99.99%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        text-fill-color: transparent;
-    }
-}
-
 .head_name {
     font: 700 24px/1.17 $lato;
     color: $clr-white;

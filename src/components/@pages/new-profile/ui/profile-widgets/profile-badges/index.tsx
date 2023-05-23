@@ -4,9 +4,28 @@ import { Skeleton } from 'components/new-skeleton';
 import Sprite from 'components/sprite';
 import Button from 'ui/@buttons/Button/Button';
 import css from './profile-badges.module.scss';
+import { useTypedSelector } from 'hooks/useStore';
+import { selectStreamId } from 'store/features/common/slice';
+import { toast } from 'utils/toast';
 
 export const ProfileBadges: React.FC = () => {
-    const { data, loading } = useFetchBadges();
+    const { data, isMyProfile, loading } = useFetchBadges();
+    const streamId = useTypedSelector(selectStreamId);
+
+    const handleClick = () => {
+        if (!streamId) {
+            return toast(
+                'Failure',
+                5000,
+                'No verifiable credentials claimed on this platform',
+                ''
+            )();
+        }
+        window.open(
+            'https://cerscan.com/mainnet/stream/' + streamId,
+            '_blank'
+        );
+    }
 
     if (loading) {
         return (
@@ -30,15 +49,23 @@ export const ProfileBadges: React.FC = () => {
                     <li className={css.empty_item} />
                     <li className={css.empty_item} />
                     <li className={css.empty_item} />
-                    <li className={css.empty_text}>
-                        <p>Your Badges Appear Here</p>
-                    </li>
-                    <li className={css.empty_btn}>
-                        <Button className={css.credentials_btn} color="orange">
-                            <Sprite url="/img/sprite.svg#mark-border" />
-                            <span>Credentials</span>
-                        </Button>
-                    </li>
+                    {isMyProfile ? (
+                        <>
+                            <li className={css.empty_text}>
+                                <p>Your Badges Appear Here</p>
+                            </li>
+                            <li className={css.empty_btn}>
+                                <Button className={css.credentials_btn} color="orange" onClick={handleClick}>
+                                    <Sprite url="/img/sprite.svg#mark-border" />
+                                    <span>Credentials</span>
+                                </Button>
+                            </li>
+                        </>
+                    ) : (
+                        <li className={css.empty_text}>
+                            <p>Credentials are not Added.</p>
+                        </li>
+                    )}
                 </ul>
             </div>
         );
@@ -47,34 +74,36 @@ export const ProfileBadges: React.FC = () => {
     return (
         <div className={css.badges}>
             <ul className={css.list}>
-                {[3, 3, 3, 3, 3, 3, 3, 3, 3, 3].map((count, id) => (
-                    <li className={css.list_item} key={id}>
+                {data.slice(0, 10).map((item, index) => (
+                    <li className={css.list_item} key={index}>
                         <div className={css.badge}>
                             <div className={css.badge_icon}>
                                 <img 
-                                    src="/mockup/img/badge.svg" 
+                                    src={item.icon || "/mockup/img/badge.svg"} 
                                     alt="icon" 
                                     className="img-cover" 
                                 />
                             </div>
 
-                            <p className={css.badge_count}>{count}</p>
+                            <p className={css.badge_count}>{1}</p>
                         </div>
                     </li>
                 ))}
 
-                <li className={css.list_item}>
-                    <div className={css.badge}>
-                        <div className={css.badge_bordered}>
-                            <span>+5</span>
+                {data.length > 10 && (
+                    <li className={css.list_item}>
+                        <div className={css.badge}>
+                            <div className={css.badge_bordered}>
+                                <span>+5</span>
+                            </div>
+
+                            <p className={css.badge_count}>More</p>
                         </div>
-
-                        <p className={css.badge_count}>More</p>
-                    </div>
-                </li>
+                    </li>
+                )}
 
                 <li className={css.list_item}>
-                    <Button className={css.credentials_btn} color="orange">
+                    <Button className={css.credentials_btn} color="orange" onClick={handleClick}>
                         <Sprite url="/img/sprite.svg#mark-border" />
                         <span>Credentials</span>
                     </Button>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { IMember } from 'utils/types/User';
 import css from './dao-team.module.scss';
+import Hint from 'ui/hint/hint';
 
 interface DaoTeamProps {
     members: IMember[];
@@ -28,11 +29,24 @@ export const DaoTeam: React.FC<DaoTeamProps> = ({
                         style={style}
                         key={member.member_id}
                     >
-                        <img 
-                            src={member.profile_picture || '/img/icons/user-4.png'}
-                            alt="member"
-                            className="img-cover"
-                        />
+                        <Hint 
+                            text={member?.name || member.username} 
+                            className={css.dao_hint}
+                            position="top"
+                        >
+                            <a
+                                className={css.dao_wrapper}
+                                href={`/${member.member_id}/profile`}
+                                target="_blank"
+                                rel="noreferrer"
+                            >
+                                <img 
+                                    src={member.profile_picture || '/img/icons/user-4.png'}
+                                    alt="member"
+                                    className="img-cover"
+                                />
+                            </a>
+                        </Hint>
                     </li>
                 ))}
 

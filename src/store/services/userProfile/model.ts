@@ -2,7 +2,7 @@ import {
   Member,
   MemberResponse,
   ProjectEnums,
-  MembersEnums
+  FeaturedProjects
 } from '@samudai_xyz/gateway-consumer-types';
 
 export interface getMemberByIdResponse {
@@ -179,4 +179,9 @@ export interface getConnectionsById {
     connections: MemberResponse[]
   }
   error?: string;
+}
+
+export interface updateFeaturedProjectsRequest {
+  member_id: string;
+  featured_projects: FeaturedProjects[]
 }

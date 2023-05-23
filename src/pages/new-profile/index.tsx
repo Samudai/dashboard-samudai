@@ -6,9 +6,7 @@ import {
     ProfileEvents,
     ProfileFeatured,
     ProfilePrevDaos,
-    ProfileProgress,
     ProfileProjects,
-    ProfileProvider,
     ProfileRating,
     ProfileSkills,
     ProfileWorks,
@@ -49,11 +47,11 @@ const Profile: React.FC = () => {
 
                         <div className={css.col}>
                             <div className={css.col_item}>
-                                <ProfileSkills />
+                                <ProfileWorks />
                             </div>
 
                             <div className={css.col_item}>
-                                <ProfileWorks />
+                                <ProfileSkills />
                             </div>
                         </div>
 
@@ -82,13 +80,17 @@ const Profile: React.FC = () => {
             
             {isMyProfile && (
                 <>
-                    {true && <ProfileProgress />} {/* Your condition */}
+                    {/* {true && <ProfileProgress />} */}
 
                      <div className={css.row} data-mt>
 
                         <div className={css.col}>
                             <div className={css.col_item}>
                                 <ProfileWorks />
+                            </div>
+
+                            <div className={css.col_item}>
+                                <ProfileSkills />
                             </div>
                             
                             <div className={css.col_item}>
@@ -98,7 +100,7 @@ const Profile: React.FC = () => {
                       
                         <div className={css.col}>
                             <div className={css.col_item}>
-                                <ProfileSkills />
+                                <ProfileFeatured />
                             </div>
 
                             <div className={css.col_item}>

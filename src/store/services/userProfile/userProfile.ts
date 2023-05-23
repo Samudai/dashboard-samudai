@@ -4,11 +4,11 @@ import { Project } from '@samudai_xyz/gateway-consumer-types';
 import store from 'store/store';
 import { 
   createConnectionReq, 
-  getClanByMemberIdRequest, 
   getConnectionsById, 
   getMemberByIdResponse, 
   searchMemberRes, 
   updateConnectionReq, 
+  updateFeaturedProjectsRequest, 
   updateHourlyRate,
   updateMemberReq,
   updateOpenForOpportunity
@@ -157,6 +157,14 @@ export const userProfileApi = createApi({
       }),
       invalidatesTags: ['Member'],
     }),
+    updateFeaturedProjects: builder.mutation<any, updateFeaturedProjectsRequest>({
+      query: (body) => ({
+        url: `/api/member/update/featuredprojects`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Member'],
+    }),
   }),
 });
 
@@ -177,5 +185,6 @@ export const {
   useUpdateConnectionMutation,
   useUpdateHourlyRateMutation,
   useUpdateOpenForOpportunityMutation,
-  useUpdateDomainTagsForWorkMutation
+  useUpdateDomainTagsForWorkMutation,
+  useUpdateFeaturedProjectsMutation
 } = userProfileApi;

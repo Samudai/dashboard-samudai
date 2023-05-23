@@ -8,7 +8,7 @@ export const createSocials = (data: Record<string, string | undefined>) => {
     const socials: SocialItem[] = [];
     
     for(let [name, url] of Object.entries(data)) {
-        if(url === undefined) continue;
+        // if(url === undefined) continue;
 
         let icon = "/img/sprite.svg#";
         // let lName = name.toLowerCase();
@@ -19,7 +19,7 @@ export const createSocials = (data: Record<string, string | undefined>) => {
 
         socials.push({
             name,
-            url, 
+            url: url || '', 
             icon
         });
     

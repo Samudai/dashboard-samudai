@@ -2,16 +2,36 @@ import { ProjectsMember } from 'components/@pages/projects/ui/projects-member';
 import dayjs from 'dayjs';
 import React from 'react';
 import css from './profile-event-item.module.scss';
+import { useNavigate } from 'react-router-dom';
+import { openUrl } from 'utils/linkOpen';
 
-export const ProfileEventItem = () => {
+interface ProfileEventItemProps {
+    data: any;
+}
+
+export const ProfileEventItem: React.FC<ProfileEventItemProps> = ({data}) => {
+    const navigate = useNavigate();
+
+    const httpRegex =
+    /^https?:\/\/(?:www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b(?:[-a-zA-Z0-9()@:%_\+.~#?&\/=]*)$/;
+
+    const handleClick = () => {
+        const href = !!data.link
+                ? openUrl(data.link)
+                : !!data?.entity_metadata?.location && httpRegex.test(data?.entity_metadata?.location)
+                    ? openUrl(data?.entity_metadata?.location)
+                    : '#'
+        navigate(href);
+    }
+
     return (
-        <div className={css.root}>
-            <h4 className={css.title}>Samudai AMA</h4>
+        <div className={css.root} onClick={handleClick}>
+            <h4 className={css.title}>{data.name}</h4>
             <p className={css.location}>Discord</p>
             <p className={css.date}>
-                {dayjs('2023-05-27T14:00:49.135Z').format('MMM DD | H:mm')}
+                {dayjs(data.scheduled_start_timestamp).format('MMM DD | H:mm')}
             </p>
-            <div className={css.row}>
+            {/* <div className={css.row}>
                 <ProjectsMember 
                     className={css.members}
                     values={[
@@ -27,7 +47,7 @@ export const ProfileEventItem = () => {
                     maxShow={4}
                 />
                 <p className={css.attending}>attending</p>
-            </div>
+            </div> */}
         </div>
     );
 }

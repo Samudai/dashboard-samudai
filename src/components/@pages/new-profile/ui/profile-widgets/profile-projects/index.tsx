@@ -6,12 +6,17 @@ import { useFetchActiveProjects } from 'components/@pages/new-profile/lib/hooks'
 import { ProjectCard } from 'components/project';
 import Button from 'ui/@buttons/Button/Button';
 import css from './profile-projects.module.scss';
+import { useNavigate } from 'react-router-dom';
+import { useTypedSelector } from 'hooks/useStore';
+import { selectActiveDao } from 'store/features/common/slice';
 
 export const ProfileProjects: React.FC = () => {
     const {
         data,
         isLoading
     } = useFetchActiveProjects();
+    const navigate = useNavigate();
+    const activeDao = useTypedSelector(selectActiveDao);
 
     const { ref, isScrollbar } = useScrollbar<HTMLDivElement>();
 
@@ -41,6 +46,7 @@ export const ProfileProjects: React.FC = () => {
                         <Button
                             className={css.skel_btn}
                             color="orange-outlined"
+                            onClick={() => navigate(`/${activeDao}/projects`)}
                         >
                             <span>Look for Projects</span>
                         </Button>

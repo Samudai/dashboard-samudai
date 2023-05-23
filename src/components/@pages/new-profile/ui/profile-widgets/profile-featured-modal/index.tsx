@@ -7,9 +7,16 @@ import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import css from './profile-featured-modal.module.scss';
+import { FeaturedProjects } from '@samudai_xyz/gateway-consumer-types';
+import { useUpdateFeaturedProjectsMutation } from 'store/services/userProfile/userProfile';
+import { updateFeaturedProjectsRequest } from 'store/services/userProfile/model';
+import { getMemberId } from 'utils/utils';
+import { toast } from 'utils/toast';
 
 interface ProfileFeaturedModalProps {
-
+    data: FeaturedProjects[];
+    onClose?: () => void;
+    callback?: (data: FeaturedProjects[]) => void;
 }
 
 interface Inputs {
@@ -17,11 +24,41 @@ interface Inputs {
     about: string;
 }
 
-export const ProfileFeaturedModal: React.FC<ProfileFeaturedModalProps> = (props) => {
+export const ProfileFeaturedModal: React.FC<ProfileFeaturedModalProps> = ({
+    data, onClose, callback
+}) => {
     const [state, setState] = useObjectState<Inputs>({
         link: '',
         about: '',
     });
+
+    const [updateFeaturedProjects] = useUpdateFeaturedProjectsMutation();
+
+    const handleSubmit = async () => {
+        if (!state.link) {
+            return toast('Attention', 5000, 'Please add link to the project', '')();
+        }
+        if (!state.about) {
+            return toast('Attention', 5000, 'Please add about the project', '')();
+        }
+
+        const newData = [...data, {url: state.link, about: state.about}];
+        const payload: updateFeaturedProjectsRequest = {
+            member_id: getMemberId(),
+            featured_projects: newData
+        }
+
+        await updateFeaturedProjects(payload)
+            .unwrap()
+            .then(() => {
+                toast('Success', 5000, 'Featured projects successfully updated', '')();
+                callback?.(newData);
+                onClose?.()
+            })
+            .catch(() => {
+                toast('Failure', 5000, 'Failed to update featured projects', '')();
+            })
+    }
 
     return (
         <Popup className={css.root}>
@@ -60,6 +97,7 @@ export const ProfileFeaturedModal: React.FC<ProfileFeaturedModalProps> = (props)
             <Button 
                 className={css.submit_btn}
                 color="orange"
+                onClick={handleSubmit}
             >
                 <span>Done</span>
             </Button>

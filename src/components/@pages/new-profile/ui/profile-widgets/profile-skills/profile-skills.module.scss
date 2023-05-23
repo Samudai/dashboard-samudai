@@ -39,3 +39,20 @@
         transform: translateY(.1em);
     }
 }
+
+.skel {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    align-items: center;
+}
+
+.skel_text {
+    text-align: center;
+    font: 400 16px/1.25 $lato;
+    color: $clr-gray-dark;
+}
+
+.skel_btn {
+    margin-top: 20px;
+}
