@@ -184,7 +184,15 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                         </Button>
                     )}
                     {!isMember && memberId !== id && !connect && (
-                        <Button className={css.footer_btn} color="green" onClick={connectionModal.open}>
+                        <Button
+                            className={css.footer_btn}
+                            color="green"
+                            onClick={() => {
+                                if (type === 'contributor') {
+                                    connectionModal.open()
+                                }
+                            }}
+                        >
                             <span>{type === 'dao' ? 'Join' : 'Connect'}</span>
                         </Button>
                     )}
