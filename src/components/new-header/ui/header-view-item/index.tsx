@@ -69,10 +69,14 @@ export const HeaderViewItem: React.FC<HeaderViewItemProps> = ({
                             <button
                                 className={css.view_controls_btn}
                                 onClick={() => setIsEdit(true)}
+                                data-analytics-click="header_nav_dashboard_view_edit"
                             >
                                 <PenIcon />
                             </button>
-                            <button className={css.view_controls_btn}>
+                            <button
+                                className={css.view_controls_btn}
+                                data-analytics-click="header_nav_dashboard_view_delete"
+                            >
                                 <TrashIcon />
                             </button>
                         </>
@@ -82,6 +86,7 @@ export const HeaderViewItem: React.FC<HeaderViewItemProps> = ({
                             className={clsx(css.view_controls_btn, css.view_controls_btnMark)}
                             onClick={handleSubmit}
                             disabled={inputValue.trim() === ''}
+                            data-analytics-click="header_nav_dashboard_view_complete_edit"
                         >
                             <MarkIcon />
                         </button>

@@ -1,21 +1,24 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { ProjectsMember } from '../projects-member';
+import { PayoutItem } from '../projects-payout/components';
 import {
     AccessEnums,
+    ActivityEnums,
+    Comment,
     ProjectColumn,
     ProjectResponse,
     SubTask,
     TaskResponse,
-    Comment,
-    ActivityEnums,
 } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import dayjs, { Dayjs } from 'dayjs';
 import { Descendant } from 'slate';
 import { selectAccessList } from 'store/features/common/slice';
+import { useLazyGetDepartmentsQuery } from 'store/services/Settings/settings';
 import { useLazyGetTaskDetailsQuery } from 'store/services/projects/tasks';
 import { useGetPRsMutation, useTaskUpdateMutation } from 'store/services/projects/totalProjects';
+import store from 'store/store';
 import { useObjectState } from 'hooks/use-object-state';
 import { useTypedSelector } from 'hooks/useStore';
 import Popup from 'components/@popups/components/Popup/Popup';
@@ -28,15 +31,12 @@ import DatePicker from 'ui/@form/date-picker/date-picker';
 import CalendarIcon from 'ui/SVG/CalendarIcon';
 import PenIcon from 'ui/SVG/PenIcon';
 import ProjectProgress from 'ui/project-progress';
+import { updateActivity } from 'utils/activity/updateActivity';
 import { toast } from 'utils/toast';
 import { IMember } from 'utils/types/User';
 import { getMemberId, getRawText } from 'utils/utils';
 import { ProjectsComments, ProjectsFiles, ProjectsSubtasks } from './components';
 import css from './projects-task-details.module.scss';
-import { PayoutItem } from '../projects-payout/components';
-import { updateActivity } from 'utils/activity/updateActivity';
-import store from 'store/store';
-import { useLazyGetDepartmentsQuery } from 'store/services/Settings/settings';
 
 interface ProjectsTaskDetailsProps {
     data?: TaskResponse;
@@ -64,9 +64,12 @@ type TaskTabs = 'subtasks' | 'payouts' | 'files' | 'comments';
 const tabs = ['subtasks', 'payouts', 'files', 'comments'] as const;
 
 export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
-    data, columns, project, onClose
+    data,
+    columns,
+    project,
+    onClose,
 }) => {
-    const { daoid, projectId } = useParams<{ daoid: string, projectId: string }>();
+    const { daoid, projectId } = useParams<{ daoid: string; projectId: string }>();
     const daoAccess = useTypedSelector(selectAccessList)?.[daoid!];
     const [activeTab, setActiveTab] = useState<TaskTabs>('subtasks');
     const [taskData, setTaskData] = useState<TaskResponse>(data!);
@@ -76,7 +79,10 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
     const getInputs = (task: TaskResponse): Inputs => {
         return {
             title: task?.title || '',
-            departments: task?.tags?.map(i => {return {value: i, label: i}}) || [],
+            departments:
+                task?.tags?.map((i) => {
+                    return { value: i, label: i };
+                }) || [],
             deadline: task?.deadline ? dayjs(task.deadline) : null,
             reviewer: task.poc_member || null,
             contributors: task.assignees || [],
@@ -84,7 +90,7 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
             subtasks: task.subtasks || [],
             comments: task.comments || [],
         };
-    }
+    };
     const [state, setState] = useObjectState<Inputs>(getInputs(data!));
 
     const memberId = getMemberId();
@@ -99,12 +105,12 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
         if (daoid) {
             fetchDepartmentList(daoid)
                 .unwrap()
-                .then(res => {
-                    list.push(...res.data.map(department => department.name));
-                })
+                .then((res) => {
+                    list.push(...res.data.map((department) => department.name));
+                });
         }
         return list;
-    }, [daoid])
+    }, [daoid]);
 
     const fun = async () => {
         try {
@@ -120,7 +126,7 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
             );
         } catch (err) {
             console.log(err);
-        } 
+        }
     };
 
     const fetchDetails = async () => {
@@ -151,8 +157,8 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                 project_id: projectId!,
                 created_by: taskData?.created_by!,
                 poc_member_id: state?.reviewer?.member_id,
-                tags: state?.departments.map(i => i.label),
-                assignee_member: state.contributors.map(i => i.member_id),
+                tags: state?.departments.map((i) => i.label),
+                assignee_member: state.contributors.map((i) => i.member_id),
                 title: state.title,
                 description: serialize(state.description),
                 description_raw: getRawText(state.description),
@@ -170,7 +176,8 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
         localStorage.setItem('_taskid', data?.task_id!);
         localStorage.setItem('_projectid', data?.project_id!);
 
-        updateTask(payload).unwrap()
+        updateTask(payload)
+            .unwrap()
             .then((res) => {
                 updateActivity({
                     dao_id: daoid!,
@@ -232,7 +239,7 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
     }, []);
 
     return (
-        <Popup className={css.creator}>
+        <Popup className={css.creator} dataParentId="project_task_details_sidebar">
             <form onSubmit={(ev) => ev.preventDefault()} className={css.creator_form}>
                 <header className={css.creator_header}>
                     {editMode && (
@@ -241,6 +248,7 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                             value={state.title}
                             onChange={(ev) => setState({ title: ev.target.value })}
                             placeholder="Type title..."
+                            data-analytics-click="task_details_edit_title"
                         />
                     )}
                     {!editMode && <h3 className={css.creator_header_title}>{state.title}</h3>}
@@ -250,11 +258,15 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                                 className={css.creator_header_editBtn}
                                 onClick={() => setEditMode(true)}
                                 type="button"
+                                data-analytics-click="task_details_edit_pencil"
                             >
                                 <PenIcon />
                             </button>
                         )}
-                        <CloseButton className={css.creator_header_closeBtn} onClick={() => onClose?.()} />
+                        <CloseButton
+                            className={css.creator_header_closeBtn}
+                            onClick={() => onClose?.()}
+                        />
                     </div>
                 </header>
 
@@ -271,16 +283,21 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                     classNameAdd={css.creator_departments_add}
                     maxOptions={3}
                     addLabel="Add Department"
+                    data-analytics-click={
+                        editMode ? 'task_details_edit_department' : 'task_details_department'
+                    }
                     offerHints={departmentList}
                     disabled={!editMode}
                     voidLabel={
                         <p className={css.creator_departments_void}>
                             <span>In </span>
-                            <span data-column>{columns.find((col) => col.column_id === data?.col)?.name}</span>
+                            <span data-column>
+                                {columns.find((col) => col.column_id === data?.col)?.name}
+                            </span>
                             <span> for</span>
                         </p>
                     }
-                    title='Departments'
+                    title="Departments"
                 />
 
                 <div className={css.creator_deadline}>
@@ -318,7 +335,9 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                     <div className={css.creator_members_col}>
                         <ProjectsMember
                             values={state.contributors || []}
-                            onChange={(contributors) => setState({ contributors: contributors || null })}
+                            onChange={(contributors) =>
+                                setState({ contributors: contributors || null })
+                            }
                             disabled={!editMode}
                             title="Contributors"
                         />
@@ -335,6 +354,8 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                         classNameEditor={css.creator_description_editor_field}
                         value={state.description}
                         onChange={(description) => setState({ description })}
+                        dataAnalyticsReadOnly="task_details_description"
+                        dataAnalyticsEditable="edit_task_details_description"
                         readOnly={!editMode}
                         placeholder="Description"
                     />
@@ -347,6 +368,7 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                                 css.creator_tabs_item,
                                 activeTab === tab && css.creator_tabs_itemActive
                             )}
+                            data-analytics-click={`task_details_${tab}_tab`}
                             onClick={setActiveTab.bind(null, tab)}
                         >
                             {tab === 'subtasks' && (

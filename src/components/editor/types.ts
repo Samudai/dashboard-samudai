@@ -1,5 +1,6 @@
 import { BaseEditor, Descendant } from 'slate';
 import { ReactEditor } from 'slate-react';
+import data from '../@popups/EventCreate/data';
 
 export enum EditorAlignFormats {
     LEFT = 'left',
@@ -20,6 +21,8 @@ interface CommonProps {
     classNameEditor?: string;
     readOnly?: boolean;
     value: Descendant[];
+    dataAnalyticsReadOnly?: string;
+    dataAnalyticsEditable?: string;
 }
 
 export interface WithEditProps {

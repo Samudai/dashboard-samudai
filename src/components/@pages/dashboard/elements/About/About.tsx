@@ -164,7 +164,7 @@ const About: React.FC = () => {
                 )}
             </Block>
             <PopupBox active={aboutPopup.active} onClose={aboutPopup.close}>
-                <Popup className={styles1.popup}>
+                <Popup className={styles1.popup} dataParentId='add_about_dao_modal'>
                     <AddAbout
                         daoData={daoData!}
                         setValue={setValue}
@@ -174,7 +174,7 @@ const About: React.FC = () => {
                 </Popup>
             </PopupBox>
             <PopupBox active={showText.active} onClose={showText.close}>
-                <Popup className={styles1.popup}>
+                <Popup className={styles1.popup} dataParentId='about_dao_expanded_modal'>
                     <ShowText text={value || ''} title={'About DAO'} />
                 </Popup>
             </PopupBox>

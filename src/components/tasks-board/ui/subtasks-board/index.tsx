@@ -147,7 +147,7 @@ export const SubtasksBoard: React.FC<SubtasksBoardProps> = ({ columns, taskData 
 
     return (
         <>
-            <Popup className={css.board}>
+            <Popup className={css.board} dataParentId='subtask_board_bottom'>
                 <div className="container">
                     <div
                         ref={targetRef}
@@ -170,6 +170,11 @@ export const SubtasksBoard: React.FC<SubtasksBoardProps> = ({ columns, taskData 
                                                 <Creator
                                                     columnId={columnId}
                                                     onSubmit={handleCreateSubTask}
+                                                    dataClickIds={{
+                                                        createButton: 'subtask_card_create_button',
+                                                        titleInput: 'subtask_card_create_input',
+                                                        submitButton: 'subtask_card_create_submit',
+                                                    }}
                                                 />
                                             ) : undefined}
                                         />

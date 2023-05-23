@@ -25,9 +25,7 @@ const Header: React.FC = () => {
     const [activeLink, setActiveLink] = useState(
         getActiveNav(location.pathname, { daoId: activeDao })
     );
-    const [currLink, setCurrLink] = useState(
-        getActiveNav(location.pathname, { daoId: activeDao })
-    );
+    const [currLink, setCurrLink] = useState(getActiveNav(location.pathname, { daoId: activeDao }));
     const firstRender = useRef(false);
     const feedModal = usePopup();
     const { daoid } = useParams();
@@ -45,24 +43,29 @@ const Header: React.FC = () => {
             firstRender.current = true;
             return;
         }
-        setActiveLink(getActiveNav(location.pathname, { 
-            daoId: activeDao,
-            accountId: accountData?.data?.member_id
-        }));
-        setCurrLink(getActiveNav(location.pathname, { 
-            daoId: activeDao,
-            accountId: accountData?.data?.member_id
-        }));
+        setActiveLink(
+            getActiveNav(location.pathname, {
+                daoId: activeDao,
+                accountId: accountData?.data?.member_id,
+            })
+        );
+        setCurrLink(
+            getActiveNav(location.pathname, {
+                daoId: activeDao,
+                accountId: accountData?.data?.member_id,
+            })
+        );
     }, [activeDao, location.pathname]);
 
     useEffect(() => {
         setCurrLink(activeLink);
-    }, [activeLink])
+    }, [activeLink]);
 
     return (
         <header
             className={clsx(css.header, currLink.groupName === '' && css.headerNone)}
-            onMouseLeave={() => setCurrLink(activeLink)}   
+            onMouseLeave={() => setCurrLink(activeLink)}
+            data-analytics-parent="header"
         >
             <div className="container">
                 <div className={css.header_content}>
@@ -74,20 +77,25 @@ const Header: React.FC = () => {
                                         groupName: item.name,
                                         links: item.sublinks.slice(),
                                     });
-                                    navigate(item.sublinks[0].getHref({
-                                        daoId: activeDao,
-                                        accountId: accountData?.data?.member_id || '',
-                                    }));
+                                    navigate(
+                                        item.sublinks[0].getHref({
+                                            daoId: activeDao,
+                                            accountId: accountData?.data?.member_id || '',
+                                        })
+                                    );
                                 }}
+                                data-analytics-click={`header_item_${item.name}`}
                                 className={clsx(
                                     css.header_nav_item,
                                     currLink.groupName === item.name && css.header_nav_itemActive
                                 )}
                                 key={item.name}
-                                onMouseEnter={() => setCurrLink({
-                                    groupName: item.name,
-                                    links: item.sublinks.slice(),
-                                })}
+                                onMouseEnter={() =>
+                                    setCurrLink({
+                                        groupName: item.name,
+                                        links: item.sublinks.slice(),
+                                    })
+                                }
                             >
                                 {<item.icon />}
                                 <span>{item.name}</span>
@@ -95,7 +103,7 @@ const Header: React.FC = () => {
                         ))}
                     </nav>
 
-                    <button className={css.header_feedBtn} onClick={feedModal.open}>
+                    <button className={css.header_feedBtn} onClick={feedModal.open} data-analytics-click={`header_item_feed`}>
                         <span>Feed</span>
                         <img src="/img/icons/stars.png" alt="✦" />
                     </button>
@@ -103,13 +111,18 @@ const Header: React.FC = () => {
                     <HeaderSearch className={css.header_search} />
 
                     <div className={css.header_controls}>
-                        <NavLink 
+                        <NavLink
                             to={`/${activeDao}/notifications`}
                             className={css.header_controls_btn}
+                            data-analytics-click='header_notifications_button'
                         >
                             <NotificationIcon />
                         </NavLink>
-                        <button className={css.header_controls_btn} onClick={() => navigate('/messages')}>
+                        <button
+                            className={css.header_controls_btn}
+                            onClick={() => navigate('/messages')}
+                            data-analytics-click='header_messages_button'
+                        >
                             <SidebarIcons.Sms />
                         </button>
                     </div>
@@ -123,7 +136,6 @@ const Header: React.FC = () => {
                     >
                         <HeaderUser />
                     </div>
-
                 </div>
             </div>
             <HeaderNav

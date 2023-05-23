@@ -4,10 +4,10 @@ import { TaskFile } from '@samudai_xyz/gateway-consumer-types';
 import { useScrollbar } from 'hooks/useScrollbar';
 import FileInput from 'ui/@form/FileInput/FileInput';
 import UploadIcon from 'ui/SVG/UploadIcon';
-import css from './projects-files.module.scss';
+import { uploadFile } from 'utils/fileupload/fileupload';
 import { toast } from 'utils/toast';
 import { FileUploadType, StorageType } from 'utils/types/FileUpload';
-import { uploadFile } from 'utils/fileupload/fileupload';
+import css from './projects-files.module.scss';
 
 interface ProjectsFilesProps {
     taskId: string;
@@ -18,7 +18,12 @@ interface ProjectsFilesProps {
 
 const validExtensions = ['pdf', 'doc', 'csv', 'xlsx', 'docx', 'png', 'jpg', 'jpeg'];
 
-export const ProjectsFiles: React.FC<ProjectsFilesProps> = ({ taskId, files, updateDetails, access }) => {
+export const ProjectsFiles: React.FC<ProjectsFilesProps> = ({
+    taskId,
+    files,
+    updateDetails,
+    access,
+}) => {
     const { ref: listRef, isScrollbar } = useScrollbar<HTMLUListElement>();
 
     // const onRemove = (file: File) => {
@@ -32,12 +37,7 @@ export const ProjectsFiles: React.FC<ProjectsFilesProps> = ({ taskId, files, upd
         if (!file) return toast('Failure', 5000, 'Invalid file type', '')();
         if (file?.size > 1e7) return toast('Failure', 5000, 'File size too large', '')();
         toast('Attention', 5000, 'Uploading file...', '')();
-        await uploadFile(
-            file, 
-            FileUploadType.TASK, 
-            StorageType.IPFS, 
-            taskId
-        );
+        await uploadFile(file, FileUploadType.TASK, StorageType.IPFS, taskId);
         toast('Success', 5000, 'File uploaded successfully', '')();
         updateDetails();
     };
@@ -51,6 +51,7 @@ export const ProjectsFiles: React.FC<ProjectsFilesProps> = ({ taskId, files, upd
                         name="media"
                         onChange={handleFileLoad}
                         className={css.files_uploadBtn}
+                        dataAnalyticsId="task_upload_file_button"
                     >
                         <UploadIcon />
                         <span>Upload Files</span>
@@ -61,9 +62,7 @@ export const ProjectsFiles: React.FC<ProjectsFilesProps> = ({ taskId, files, upd
                 <ul className={css.files_list}>
                     {files.map((file) => (
                         <li className={css.files_item} key={file.task_file_id}>
-                            <ProjectsFilePreview 
-                                file={file} 
-                            />
+                            <ProjectsFilePreview file={file} />
                         </li>
                     ))}
                 </ul>

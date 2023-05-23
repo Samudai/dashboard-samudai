@@ -1,12 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Task, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
+import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import { v4 as uuidv4 } from 'uuid';
 import { useLazyGetTaskDetailsQuery } from 'store/services/projects/tasks';
 import Popup from 'components/@popups/components/Popup/Popup';
 import CloseButton from 'ui/@buttons/Close/Close';
 import { JobCard } from './components';
 import css from './projects-post-job.module.scss';
-import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types';
 
 interface ProjectsPostJobProps {
     data: Task;
@@ -80,7 +80,7 @@ export const ProjectsPostJob: React.FC<ProjectsPostJobProps> = ({ data, onClose 
     }, [jobs]);
 
     return (
-        <Popup className={css.creator}>
+        <Popup className={css.creator} dataParentId="post_as_job_sidebar">
             <div className={css.creator_head}>
                 <h2 className={css.creator_title}>Post a Job</h2>
                 <CloseButton className={css.creator_closeBtn} onClick={onClose} />

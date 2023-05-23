@@ -89,6 +89,7 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
                                 style={{ ...style, cursor: 'pointer' }}
                                 onClick={() => window.open(`/${member.member_id}/profile`)}
                                 key={member.member_id}
+                                data-analytics-click="project_board_contributor_icon"
                             >
                                 <img
                                     className={css.members_img}
@@ -106,7 +107,7 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
                 )}
                 {!disabled && (
                     <li className={css.members_item} style={style}>
-                        <button className={css.members_btn} onClick={() => setIsDropdown(true)}>
+                        <button className={css.members_btn} onClick={() => setIsDropdown(true)}                 data-analytics-click="project_board_header_add_contributor">
                             {icon}
                         </button>
                     </li>
@@ -126,6 +127,7 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
                         onChange={handleChange}
                         icon={<Magnifier className={css.members_search_magnifier} />}
                         placeholder="Search members..."
+                        data-analytics-click="project_board_header_add_contributor_search"
                     />
                     {list.length > 0 && (
                         <ul
@@ -146,6 +148,7 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
                                         )}
                                         onClick={() => handleMember(member)}
                                         key={member.member_id}
+                                        data-analytics-click="project_board_header_add_contributor_item"
                                     >
                                         <div className={css.members_dropdown_img}>
                                             <img

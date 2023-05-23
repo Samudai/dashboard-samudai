@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { NavLink, useMatch } from 'react-router-dom';
+import { HeaderViewItem } from '../header-view-item';
 import clsx from 'clsx';
 import { useClickOutside } from 'hooks/useClickOutside';
 import usePopup from 'hooks/usePopup';
@@ -14,7 +15,6 @@ import PlusIcon from 'ui/SVG/PlusIcon';
 import TrashIcon from 'ui/SVG/TrashIcon';
 import { IView } from 'utils/types/DAO';
 import css from './header-view.module.scss';
-import { HeaderViewItem } from '../header-view-item';
 
 interface HeaderViewProps {
     href: string;
@@ -47,7 +47,7 @@ export const HeaderView: React.FC<HeaderViewProps> = ({ name, href }) => {
     };
 
     return (
-        <div className={css.view} ref={clickRef}>
+        <div className={css.view} ref={clickRef} data-analytics-click="header_nav_dashboard">
             <NavLink
                 className={clsx(css.view_btn, menuActive && css.view_btnActive)}
                 to={href}
@@ -56,16 +56,21 @@ export const HeaderView: React.FC<HeaderViewProps> = ({ name, href }) => {
                 <span>{name}</span>
                 <ArrowLeftIcon />
             </NavLink>
-            <Select.List active={menuActive} className={css.view_list}>
+            <Select.List
+                active={menuActive}
+                className={css.view_list}
+                data-analytics-parent="header_nav_dashboard_view_select"
+            >
                 {viewsLocal.map((view) => (
                     <Select.Item
                         className={clsx(
                             css.view_item,
-                            view.id === daoActiveId && css.view_itemActive,
+                            view.id === daoActiveId && css.view_itemActive
                         )}
+                        data-analytics-click="header_nav_dashboard_view_select_item"
                         key={view.id}
                     >
-                        <HeaderViewItem 
+                        <HeaderViewItem
                             view={view}
                             canEdit={canEdit(view.id)}
                             active={view.id === daoActiveId}
@@ -118,6 +123,7 @@ export const HeaderView: React.FC<HeaderViewProps> = ({ name, href }) => {
                             className={css.view_createBtn}
                             disabled={buttonDisabled}
                             onClick={handleCreateView}
+                            data-analytics-click="header_nav_dashboard_view_create"
                         >
                             <PlusIcon />
                             <span>Create</span>

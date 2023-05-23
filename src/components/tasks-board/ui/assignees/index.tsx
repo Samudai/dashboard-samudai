@@ -104,7 +104,7 @@ export const Assignees: React.FC<AssigneesProps> = ({ subtaskData, taskData, onC
 
 
     return (
-        <Popup className={css.assignees}>
+        <Popup className={css.assignees} dataParentId='project_chat_assignees_sidebar'>
             <div className={css.assignees_head}>
                 <h2 className={css.assignees_title}>Assignees</h2>
                 <CloseButton className={css.assignees_closeBtn} onClick={() => onClose?.()} />
@@ -127,6 +127,7 @@ export const Assignees: React.FC<AssigneesProps> = ({ subtaskData, taskData, onC
                         className={css.assignees_item}
                         onClick={setChat.bind(null, item)}
                         key={item.member_id}
+                        data-analytics-click='project_assignees_chat_item'
                     >
                         <div className={css.assignees_user}>
                             <div className={css.assignees_user_img}>

@@ -20,43 +20,51 @@ import BlogsPopupItem from './BlogsPopupItem';
 import styles from '../../styles/popups/BlogsPopup.module.scss';
 
 interface BlogsPopupProps {
-  blogs: blogData[];
-  fetchData: () => void;
-  onClose1: () => void;
+    blogs: blogData[];
+    fetchData: () => void;
+    onClose1: () => void;
 }
 
 const BlogsPopup: React.FC<BlogsPopupProps> = ({ blogs, fetchData, onClose1 }) => {
-  const blogsAdd = usePopup();
-  const { daoid } = useParams();
-  const access =
-    useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
+    const blogsAdd = usePopup();
+    const { daoid } = useParams();
+    const access =
+        useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
 
-  return (
-    <Popup className={styles.root} onClose={onClose1}>
-      <div className={styles.head}>
-        <h2 className={styles.headTitle}>Latest Blogs</h2>
-        {access && (
-          <Button color="orange" onClick={blogsAdd.open}>
-            <PlusIcon />
-            <span>Add Post</span>
-          </Button>
-        )}
-      </div>
-      <ul className={clsx(styles.blogs, 'orange-scrollbar')}>
-        {blogs.map((blog) => (
-          <BlogsPopupItem
-            blog={blog}
-            key={blog.id}
-            access={access}
-            fetchData={fetchData}
-          />
-        ))}
-      </ul>
-      <PopupBox active={blogsAdd.active} onClose={blogsAdd.close}>
-        <BlogsAdd onClose={onClose1} fetchData={fetchData} onClose1={blogsAdd.close} />
-      </PopupBox>
-    </Popup>
-  );
+    return (
+        <Popup
+            className={styles.root}
+            onClose={onClose1}
+            data-analytics-parent="blogs_widget_modal"
+        >
+            <div className={styles.head}>
+                <h2 className={styles.headTitle}>Latest Blogs</h2>
+                {access && (
+                    <Button
+                        color="orange"
+                        onClick={blogsAdd.open}
+                        data-analytics-click="add_website_blog_expanded_button"
+                    >
+                        <PlusIcon />
+                        <span>Add Post</span>
+                    </Button>
+                )}
+            </div>
+            <ul className={clsx(styles.blogs, 'orange-scrollbar')}>
+                {blogs.map((blog) => (
+                    <BlogsPopupItem
+                        blog={blog}
+                        key={blog.id}
+                        access={access}
+                        fetchData={fetchData}
+                    />
+                ))}
+            </ul>
+            <PopupBox active={blogsAdd.active} onClose={blogsAdd.close}>
+                <BlogsAdd onClose={onClose1} fetchData={fetchData} onClose1={blogsAdd.close} />
+            </PopupBox>
+        </Popup>
+    );
 };
 
 export default BlogsPopup;

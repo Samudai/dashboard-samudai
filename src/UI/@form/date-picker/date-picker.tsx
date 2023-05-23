@@ -13,6 +13,7 @@ interface DatePickerProps {
     placeholder?: string;
     position?: 'left' | 'center' | 'right';
     onChange: (date: Dayjs | null) => void;
+    dataClickId?: string;
 }
 
 const DatePicker: React.FC<DatePickerProps> = ({
@@ -21,6 +22,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
     className,
     onChange,
     position = 'center',
+    dataClickId,
 }) => {
     const [activeCalendar, setActiveCalendar] = useState(false);
     const rootRef = useRef<HTMLDivElement>(null);
@@ -69,6 +71,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
                         onClick={handleToggleCalendar}
                         data-role="calendar-button"
                         type="button"
+                        data-analytics-click={dataClickId}
                     >
                         <CalendarIcon />
                     </button>

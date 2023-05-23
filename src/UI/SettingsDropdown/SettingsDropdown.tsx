@@ -49,7 +49,9 @@ const SettingsDropdown: React.FC<SettingsDropdownProps> = ({
 
     useEffect(() => {
         if (selectRef.current) {
-            selectRef.current.addEventListener('click', function () {setActive(!active)});
+            selectRef.current.addEventListener('click', function () {
+                setActive(!active);
+            });
         }
     });
 
@@ -57,6 +59,7 @@ const SettingsDropdown: React.FC<SettingsDropdownProps> = ({
         <div
             className={clsx('settings-dropdown', { '--dots': !button }, className)}
             style={{ cursor: 'pointer' }}
+            data-analytics-click="settings-dropdown-button"
         >
             <button
                 className="settings-dropdown__button"

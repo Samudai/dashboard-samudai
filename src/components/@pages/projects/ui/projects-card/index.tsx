@@ -1,20 +1,20 @@
 import React, { useMemo } from 'react';
+import { useParams } from 'react-router-dom';
+import { useProject } from '../../lib';
 import { AccessEnums, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
+import { selectAccessList } from 'store/features/common/slice';
+import usePopup from 'hooks/usePopup';
+import { useTypedSelector } from 'hooks/useStore';
+import ProjectUpdate from 'components/@popups/ProjectCreate/ProjectUpdate';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import ArchiveIcon from 'ui/SVG/ArchiveIcon';
 import BookIcon from 'ui/SVG/BookIcon';
 import PenIcon from 'ui/SVG/PenIcon';
 import Members from 'ui/new-members';
 import ProjectProgress from 'ui/project-progress';
-import css from './projects-card.module.scss';
-import { useProject } from '../../lib';
-import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import usePopup from 'hooks/usePopup';
-import ProjectUpdate from 'components/@popups/ProjectCreate/ProjectUpdate';
-import { useTypedSelector } from 'hooks/useStore';
-import { selectAccessList } from 'store/features/common/slice';
-import { useParams } from 'react-router-dom';
 import { getMemberId } from 'utils/utils';
+import css from './projects-card.module.scss';
 
 interface ProjectsCardProps {
     className?: string;
@@ -41,16 +41,14 @@ export const ProjectsCard: React.FC<ProjectsCardProps> = ({
             data.poc_member_id === getMemberId(),
         [daoid, data]
     );
-    
+
     return (
         <>
-            <div 
-                className={clsx(
-                    className, 
-                    css.card, 
-                    css[`card_` + variant]
-                )}
+            <div
+                className={clsx(className, css.card, css[`card_` + variant])}
                 onClick={onNavigate}
+                data-analytics-parent={`project_item_${data.project_id}`}
+                data-analytics-click="project_item"
             >
                 {variant === 'block' && (
                     <>
@@ -59,16 +57,21 @@ export const ProjectsCard: React.FC<ProjectsCardProps> = ({
                             <h3 className={css.card_header_title}>{data.title || 'Unknown'}</h3>
                             {access && (
                                 <div className={css.card_header_controls}>
-                                    <button className={css.card_header_controls_btn} onClick={updateModal.open}>
+                                    <button
+                                        className={css.card_header_controls_btn}
+                                        onClick={updateModal.open}
+                                        data-analytics-click={`edit_project_pencil`}
+                                    >
                                         <PenIcon />
                                     </button>
-                                    <button 
+                                    <button
                                         className={clsx(
                                             css.card_header_controls_btn,
                                             bookmark && css.card_header_controls_btnActive
-                                        )} 
+                                        )}
                                         data-button="archive"
                                         onClick={onPinned}
+                                        data-analytics-click={`bookmark_project_button`}
                                     >
                                         <ArchiveIcon />
                                     </button>
@@ -112,7 +115,9 @@ export const ProjectsCard: React.FC<ProjectsCardProps> = ({
                         <h3 className={css.card_header_title}>{data.title}</h3>
                         <ul className={css.card_list}>
                             <li className={css.card_list_item}>
-                                <h4 className={css.card_list_title} data-gray>Contributors:</h4>
+                                <h4 className={css.card_list_title} data-gray>
+                                    Contributors:
+                                </h4>
                                 <Members
                                     className={css.card_list_members}
                                     maxShow={4}
@@ -138,16 +143,21 @@ export const ProjectsCard: React.FC<ProjectsCardProps> = ({
                         </ul>
                         {access && (
                             <div className={css.card_header_controls}>
-                                <button className={css.card_header_controls_btn} onClick={updateModal.open}>
+                                <button
+                                    className={css.card_header_controls_btn}
+                                    onClick={updateModal.open}
+                                    data-analytics-click={`edit_project_pencil`}
+                                >
                                     <PenIcon />
                                 </button>
-                                <button 
+                                <button
                                     className={clsx(
                                         css.card_header_controls_btn,
                                         bookmark && css.card_header_controls_btnActive
-                                    )} 
+                                    )}
                                     data-button="archive"
                                     onClick={onPinned}
+                                    data-analytics-click={`bookmark_project_button`}
                                 >
                                     <ArchiveIcon />
                                 </button>

@@ -171,6 +171,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
         onChange={onChange}
         placeholder="Type message..."
         onKeyDown={handleKeyDown}
+        data-analytics-click='message_input_box'
       />
       <div className={styles.control}>
         {/* <button className={styles.controlItem}>
@@ -183,10 +184,10 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
           <img src="/img/icons/chat-image.svg" alt="icon" />
         </button> */}
 
-        <button className={styles.controlItem}>
+        <button className={styles.controlItem} data-analytics-click='message_input_gif'>
           <GifIcon onClick={() => gifPicker.open()}/>
         </button>
-        <button className={styles.controlItem}>
+        <button className={styles.controlItem} data-analytics-click='message_input_file'>
           <FileInput onChange={(file, event) => push ? handleFileUpload(event): handleFileLoad(file)}>
             <FileIcon />
           </FileInput>
@@ -194,6 +195,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
         <button
           className={clsx(styles.controlItem, styles.controlItemSend)}
           onClick={handleSend}
+          data-analytics-click='message_input_send'
         >
           <img src="/img/icons/chat-send.svg" alt="icon" />
         </button>

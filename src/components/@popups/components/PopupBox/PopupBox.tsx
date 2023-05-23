@@ -16,7 +16,6 @@ interface PopupBoxProps {
     timeout?: number;
     enableScrollOnActive?: boolean;
     onClose?: () => void;
-    dataTriggerIdOnClose?: string;
 }
 
 const PopupBox: React.FC<PopupBoxProps> = ({
@@ -29,7 +28,6 @@ const PopupBox: React.FC<PopupBoxProps> = ({
     containerId,
     effect = 'default',
     onClose,
-    dataTriggerIdOnClose = 'outside',
 }) => {
     const rendered = useRef<boolean>(false);
     const transitionClassName = effect === 'default' ? 'popup-box' : `popup-${effect}`;
@@ -70,7 +68,6 @@ const PopupBox: React.FC<PopupBoxProps> = ({
         >
             <div
                 className={clsx('popup-box custom-scrollbar', `popup-box-${effect}`, className)}
-                data-analytics-click={`${dataTriggerIdOnClose || ''}`}
             >
                 <div
                     className={clsx('popup-box__scrollable', popupClassName || 'popup-box__fade')}

@@ -26,17 +26,23 @@ export const ProjectsFilePreview: React.FC<ProjectsFilePreviewProps> = ({ file }
     }, []);
 
     return (
-        <div className={css.file}>
+        <div className={css.file} data-analytics-click="file_item">
             <div className={css.files_icon}>
                 <img src={FileHelper.getIcon(file.name)} alt="file" />
             </div>
             <p className={css.files_name}>{FileHelper.getOnlyFileName(file.name)}</p>
             <p className={css.files_size}>999 KB</p>
-            <a download={url} href={url} className={css.files_download}>
+            <a
+                download={url}
+                href={url}
+                className={css.files_download}
+                data-analytics-click="download_file"
+            >
                 <DownloadIcon />
             </a>
             <button
                 className={css.files_removeBtn}
+                data-analytics-click="delete_file"
                 // onClick={onRemove.bind(null, file)}
             >
                 <TrashIcon />

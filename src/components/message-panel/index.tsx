@@ -34,9 +34,10 @@ const MessagePanel: React.FC<MessagePanelProps> = ({
     };
 
     return (
-        <div 
-            className={clsx(css.panel, className)} 
-            onClick={onClick} 
+        <div
+            className={clsx(css.panel, className)}
+            onClick={onClick}
+            data-analytics-click="message-panel"
         >
             <Input
                 inputRef={inputRef}
@@ -44,12 +45,18 @@ const MessagePanel: React.FC<MessagePanelProps> = ({
                 onChange={setValue}
                 className={css.panel_input}
                 placeholder={placeholder || 'Type text...'}
+                data-analytics-click="message-panel"
             />
             <div className={css.panel_controls}>
-                <button className={css.panel_smileBtn}>
+                <button className={css.panel_smileBtn} data-analytics-click="emoji_button">
                     <SmileIcon />
                 </button>
-                <button className={css.panel_sendBtn} onClick={onSubmit} type="submit">
+                <button
+                    className={css.panel_sendBtn}
+                    onClick={onSubmit}
+                    type="submit"
+                    data-analytics-click="send_message_button"
+                >
                     <SendIcon />
                     <span>Send</span>
                 </button>

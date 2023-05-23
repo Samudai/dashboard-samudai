@@ -4,10 +4,10 @@ import { ProjectsCard } from '../projects-card';
 import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { useObjectState } from 'hooks/use-object-state';
-import css from './projects-list.module.scss';
-import LayoutRowIcon from 'ui/SVG/LayoutRowIcon';
 import LayoutGridIcon from 'ui/SVG/LayoutGridIcon';
+import LayoutRowIcon from 'ui/SVG/LayoutRowIcon';
 import SettingsIcon from 'ui/SVG/SettingsIcon';
+import css from './projects-list.module.scss';
 
 interface ProjectsListProps {
     className?: string;
@@ -49,11 +49,7 @@ export const ProjectsList: React.FC<ProjectsListProps> = ({
     }, [projects, state.all, maxShow, version]);
 
     return (
-        <div className={clsx(
-            className,
-            css.projects,
-            css[`projects_` + state.view] 
-        )}>
+        <div className={clsx(className, css.projects, css[`projects_` + state.view])}>
             {version === 'full' && (
                 <header className={css.projects_heading}>
                     <div className={css.projects_left}>
@@ -63,13 +59,12 @@ export const ProjectsList: React.FC<ProjectsListProps> = ({
                     </div>
 
                     <div className={css.projects_right}>
-                        
-
                         <button
                             className={clsx(
                                 css.projects_viewBtn,
                                 state.view === 'row' && css.projects_viewBtnActive
                             )}
+                            data-analytics-click="project_view_row"
                             onClick={onView.bind(null, 'row')}
                         >
                             <LayoutRowIcon />
@@ -78,8 +73,9 @@ export const ProjectsList: React.FC<ProjectsListProps> = ({
                         <button
                             className={clsx(
                                 css.projects_viewBtn,
-                                state.view === "block" && css.projects_viewBtnActive
+                                state.view === 'block' && css.projects_viewBtnActive
                             )}
+                            data-analytics-click="project_view_block"
                             onClick={onView.bind(null, 'block')}
                         >
                             <LayoutGridIcon />
@@ -91,6 +87,7 @@ export const ProjectsList: React.FC<ProjectsListProps> = ({
                                 state.all && css.projects_allBtnAll
                             )}
                             onClick={onAll}
+                            data-analytics-click="project_view_show_all"
                         >
                             <span>{state.all ? 'Show Less' : 'View All'}</span>
                             <ArrowDownIcon />
@@ -110,11 +107,7 @@ export const ProjectsList: React.FC<ProjectsListProps> = ({
             <ul className={css.projects_list}>
                 {renderProjects.map((project) => (
                     <li className={css.projects_item} key={project.project_id}>
-                        <ProjectsCard 
-                            variant={state.view} 
-                            data={project} 
-                            isBoard={isBoard} 
-                        />
+                        <ProjectsCard variant={state.view} data={project} isBoard={isBoard} />
                     </li>
                 ))}
             </ul>

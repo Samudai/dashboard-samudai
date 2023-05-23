@@ -1,13 +1,23 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
+import { changeProjectid, selectAccessList } from 'store/features/common/slice';
+import {
+    useGetSubTasksByProjectIdQuery,
+    useUpdateProjectMutation,
+} from 'store/services/projects/totalProjects';
+import { useClickOutside } from 'hooks/useClickOutside';
 import usePopup from 'hooks/usePopup';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { groupByStatus } from 'components/@pages/projects/lib';
 import { BoardGroupByEnum, ProjectOption } from 'components/@pages/projects/types';
 import { ProjectsMember } from 'components/@pages/projects/ui/projects-member';
+import TaskAddColumn from 'components/@popups/TaskAdd/TaskAddColumn';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Loader from 'components/Loader/Loader';
 import ProjectAttachments from 'components/project/ProjectAttachments';
+import ProjectSettings from 'components/project/ProjectSettings';
 import { TasksBoard } from 'components/tasks-board';
 import { useTasks } from 'components/tasks-board/lib/hooks';
 import Button from 'ui/@buttons/Button/Button';
@@ -16,17 +26,10 @@ import PersonAddIcon from 'ui/SVG/PersonAddIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import SettingsIcon from 'ui/SVG/Settings';
 import Head from 'ui/head';
-import css from './projects-board.module.scss';
-import ProjectSettings from 'components/project/ProjectSettings';
-import TaskAddColumn from 'components/@popups/TaskAdd/TaskAddColumn';
-import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import { changeProjectid, selectAccessList } from 'store/features/common/slice';
-import { useGetSubTasksByProjectIdQuery, useUpdateProjectMutation } from 'store/services/projects/totalProjects';
-import { getMemberId } from 'utils/utils';
-import { IMember } from 'utils/types/User';
-import { useClickOutside } from 'hooks/useClickOutside';
 import { toast } from 'utils/toast';
-import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import { IMember } from 'utils/types/User';
+import { getMemberId } from 'utils/utils';
+import css from './projects-board.module.scss';
 
 const ProjectsBoard: React.FC = () => {
     const [groupBy, setGroupBy] = useState(BoardGroupByEnum.STATUS);
@@ -48,27 +51,29 @@ const ProjectsBoard: React.FC = () => {
     });
     const daoAccess = useTypedSelector(selectAccessList)?.[daoid!];
 
-    const access = useMemo(() => (
-        daoAccess === AccessEnums.AccessType.MANAGE_DAO ||
-        daoAccess === AccessEnums.AccessType.MANAGE_PROJECT ||
-        projectData?.project.poc_member_id === getMemberId()
-    ), [daoid, projectData])
+    const access = useMemo(
+        () =>
+            daoAccess === AccessEnums.AccessType.MANAGE_DAO ||
+            daoAccess === AccessEnums.AccessType.MANAGE_PROJECT ||
+            projectData?.project.poc_member_id === getMemberId(),
+        [daoid, projectData]
+    );
 
     useEffect(() => {
         if (projectData?.project.project_id) {
-            dispatch(changeProjectid({ projectid: projectData?.project.project_id}));
+            dispatch(changeProjectid({ projectid: projectData?.project.project_id }));
         }
         if (projectData?.project?.poc_member) {
             setReviewer(projectData?.project?.poc_member);
-        }   
+        }
     }, [projectData]);
 
     if (isLoading || !projectData) return <Loader />;
 
     const handleOption = (option: ProjectOption) => {
-        if(option === optionActive) setOptionActive(null)
-        else setOptionActive(option)
-    }
+        if (option === optionActive) setOptionActive(null);
+        else setOptionActive(option);
+    };
 
     const handleUpdateReviewer = () => {
         if (!check) return;
@@ -77,18 +82,19 @@ const ProjectsBoard: React.FC = () => {
             project: {
                 ...projectData.project,
                 poc_member_id: reviewer?.member_id,
-                updated_by: getMemberId()
-            }
-        }
+                updated_by: getMemberId(),
+            },
+        };
 
-        updateProject(payload).unwrap()
+        updateProject(payload)
+            .unwrap()
             .then((res) => {
                 toast('Success', 5000, 'Reviewers updated successfully', '')();
             })
             .catch((err) => {
                 toast('Failure', 5000, 'Failed to update reviewers', '')();
             });
-    }
+    };
 
     return (
         <div className={css.board} data-analytics-page="dao_project_board">
@@ -101,10 +107,10 @@ const ProjectsBoard: React.FC = () => {
                         name: projectData.project.title,
                         href: `/${daoid}/projects/${projectData.project.project_id}`,
                         disabled: true,
-                    }
+                    },
                 ]}
             >
-                <div className={css.board_head}>
+                <div className={css.board_head} data-analytics-parent="project_board_header">
                     <div className={css.board_head_up}>
                         <Head.Title title={projectData.project.title} />
 
@@ -127,47 +133,53 @@ const ProjectsBoard: React.FC = () => {
 
                             {access && (
                                 <>
-                                    <Button 
-                                        className={css.board_addColumnBtn} 
+                                    <Button
+                                        className={css.board_addColumnBtn}
                                         onClick={columnModal.open}
                                         color="transparent"
+                                        data-analytics-click="project_board_add_column"
                                     >
                                         <PlusIcon />
                                         <span>New Column</span>
                                     </Button>
 
-                                    <Button 
+                                    <Button
                                         className={clsx(
                                             css.board_addNewJob,
-                                            optionActive === 'create-job' && css.board_addNewJobActive
-                                        )} 
+                                            optionActive === 'create-job' &&
+                                                css.board_addNewJobActive
+                                        )}
                                         onClick={handleOption.bind(null, 'create-job')}
+                                        data-analytics-click="project_board_post_as_job"
                                         color="green"
                                     >
                                         <span>Post as Job</span>
                                     </Button>
 
-                                    <Button 
+                                    <Button
                                         className={clsx(
                                             css.board_payoutBtn,
                                             optionActive === 'payout' && css.board_payoutBtnActive
-                                        )} 
+                                        )}
                                         onClick={handleOption.bind(null, 'payout')}
+                                        data-analytics-click="project_board_payout"
                                         color="orange"
                                     >
                                         <span>Payout</span>
                                     </Button>
 
-                                    <button 
-                                        className={css.board_iconBtn} 
+                                    <button
+                                        className={css.board_iconBtn}
                                         onClick={attachmentsPopup.open}
+                                        data-analytics-click="project_board_attachments"
                                     >
                                         <AttachmentIcon />
                                     </button>
 
-                                    <button 
+                                    <button
                                         className={css.board_iconBtn}
                                         onClick={settingsPopup.open}
+                                        data-analytics-click="project_board_settings"
                                     >
                                         <SettingsIcon />
                                     </button>
@@ -183,6 +195,7 @@ const ProjectsBoard: React.FC = () => {
                                     group === groupBy && css.board_group_btnActive
                                 )}
                                 onClick={() => setGroupBy(group)}
+                                data-analytics-click={`project_board_layout_${group}`}
                                 key={group}
                             >
                                 <span>{group}</span>
@@ -191,7 +204,7 @@ const ProjectsBoard: React.FC = () => {
                     </div>
                 </div>
             </Head>
-            <div className={css.board_tasks}>
+            <div className={css.board_tasks} data-analytics-parent='dao_projects_task_board'>
                 <div className="container">
                     {projectData?.project && (
                         <TasksBoard
@@ -229,15 +242,20 @@ const ProjectsBoard: React.FC = () => {
                             />
                         }
                     />
-                    <PopupBox 
-                        active={columnModal.active} 
-                        onClose={columnModal.close}
-                    >
+                    <PopupBox active={columnModal.active} onClose={columnModal.close}>
                         <TaskAddColumn
                             close={columnModal.close}
                             columns={projectData.project.columns || []}
-                            status={groupByStatus(projectData.project.columns || [], tasks)[0]?.data || []}
-                            subtaskStatus={groupByStatus(projectData.project.columns || [], subTasksData?.data?.subtasks || [])[0]?.data || []}
+                            status={
+                                groupByStatus(projectData.project.columns || [], tasks)[0]?.data ||
+                                []
+                            }
+                            subtaskStatus={
+                                groupByStatus(
+                                    projectData.project.columns || [],
+                                    subTasksData?.data?.subtasks || []
+                                )[0]?.data || []
+                            }
                             projectData={projectData.project}
                         />
                     </PopupBox>

@@ -14,7 +14,13 @@ export const Editor: React.FC<EditorProps> = (props) => {
 
     return (
         <RootProvider editor={editor} container={containerRef}>
-            <div ref={containerRef} className={clsx(styles.editor, props.className)}>
+            <div
+                ref={containerRef}
+                className={clsx(styles.editor, props.className)}
+                data-analytics-click={
+                    props.readOnly ? props.dataAnalyticsReadOnly : props.dataAnalyticsEditable
+                }
+            >
                 {props.readOnly === true ? (
                     <EditorReadonly {...props} />
                 ) : (

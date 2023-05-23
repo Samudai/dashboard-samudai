@@ -1,17 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react';
+import data from '../@popups/EventCreate/data';
 import clsx from 'clsx';
 import { useClickOutside } from 'hooks/useClickOutside';
 import CloseButton from 'ui/@buttons/Close/Close';
 import PlusIcon from 'ui/SVG/PlusIcon';
-import css from './multi-select.module.scss';
 import { DiscussionType } from 'utils/types/Discussions';
+import css from './multi-select.module.scss';
 
 type BaseObject = { value: string | number; label: string };
 
 interface MultiSelectProps<T extends BaseObject> {
     className?: string;
     classNameItem?: string;
-    classNameAdd?: string,
+    classNameAdd?: string;
     title?: string;
     data: T[];
     offerHints?: string[];
@@ -21,6 +22,7 @@ interface MultiSelectProps<T extends BaseObject> {
     disabled?: boolean;
     formatOption?: (item: T) => JSX.Element;
     onChange: (data: T[]) => void;
+    dataClickId?: string;
 }
 
 function MultiSelect<T extends BaseObject>({
@@ -35,7 +37,8 @@ function MultiSelect<T extends BaseObject>({
     addLabel,
     voidLabel,
     disabled,
-    maxOptions
+    maxOptions,
+    dataClickId,
 }: MultiSelectProps<T>) {
     const inputRef = useRef<HTMLInputElement>(null);
     const [inputValue, setInputValue] = useState('');
@@ -85,43 +88,50 @@ function MultiSelect<T extends BaseObject>({
         getHints();
     }, [inputValue]);
 
-    const isNotMaximumOptions = maxOptions !== undefined ? data.length < maxOptions : true; 
+    const isNotMaximumOptions = maxOptions !== undefined ? data.length < maxOptions : true;
 
     return (
         <div className={clsx(css.minput, className)}>
-            {title && <h3 className={css.minput_title} data-class="title">{title}</h3>}
+            {title && (
+                <h3 className={css.minput_title} data-class="title">
+                    {title}
+                </h3>
+            )}
             <div className={css.minput_box}>
                 <ul className={css.minput_list}>
                     {voidLabel && (
-                        <li className={`${css.minput_item} ${css.minput_itemVoid}`}>
-                            {voidLabel}
-                        </li>
+                        <li className={`${css.minput_item} ${css.minput_itemVoid}`}>{voidLabel}</li>
                     )}
                     {data.map((item) => {
                         return (
                             <li className={clsx(css.minput_item, classNameItem)} key={item.value}>
-                                {formatOption 
-                                    ? formatOption(item) 
-                                    : <span>{item.label}</span>
-                                }
-                                {!disabled && <CloseButton
-                                    onClick={removeItem.bind(null, item)}
-                                    className={css.minput_closeBtn}
-                                />}
+                                {formatOption ? formatOption(item) : <span>{item.label}</span>}
+                                {!disabled && (
+                                    <div data-analytics-click="remove_skill">
+                                        <CloseButton
+                                            onClick={removeItem.bind(null, item)}
+                                            className={css.minput_closeBtn}
+                                        />
+                                    </div>
+                                )}
                             </li>
                         );
                     })}
                     {!isInput && isNotMaximumOptions && !disabled && (
-                        <li className={clsx(
-                            `${css.minput_item} ${css.minput_itemTag}`,
-                            classNameAdd
-                        )}>
+                        <li
+                            className={clsx(
+                                `${css.minput_item} ${css.minput_itemTag}`,
+                                classNameAdd
+                            )}
+                            data-analytics-click={`${dataClickId}_add`}
+                        >
                             <button
                                 className={css.minput_addTag}
                                 onClick={setIsInput.bind(null, true)}
+                                data-analytics-click={`${dataClickId}_add`}
                             >
                                 <PlusIcon />
-                                <span>{addLabel || "Add"}</span>
+                                <span>{addLabel || 'Add'}</span>
                             </button>
                         </li>
                     )}
@@ -137,6 +147,7 @@ function MultiSelect<T extends BaseObject>({
                                         addItem.bind(null, inputValue)();
                                     }
                                 }}
+                                data-analytics-click={`${dataClickId}_add_input`}
                                 placeholder={`Select or Add ${title}`}
                                 className={css.minput_input}
                             />

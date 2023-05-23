@@ -56,7 +56,7 @@ const Calendar: React.FC = () => {
   }, [currentMonth, daoid]);
 
   return (
-    <Block media={media} className="block-calendar">
+    <Block media={media} className="block-calendar" data-analytics-parent="calendar_widget">
       <Block.Header className="block-calendar__header">
         <Block.Title className="block-calendar__header-title">Calendar</Block.Title>
         <Block.Link className="block-calendar__header-link" onClick={() => dispatch(setEventPopUp({ eventPopUp: true }))} />

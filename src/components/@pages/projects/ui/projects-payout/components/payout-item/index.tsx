@@ -2,50 +2,43 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ProjectsAccordeon } from '../../../projects-accordeon';
 import { PayoutAddContributor } from '../payout-add-contributor';
 import { PayoutMember } from '../payout-member';
+import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
+import { payoutsList } from 'store/features/projects/projectSlice';
+import { useTypedSelector } from 'hooks/useStore';
 import { ArrowDownIcon } from 'components/editor/ui/icons';
+import { usePayouts } from 'components/tasks-board/lib/hooks/use-payouts';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import css from './payout-item.module.scss';
-import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
-import { usePayouts } from 'components/tasks-board/lib/hooks/use-payouts';
-import { useTypedSelector } from 'hooks/useStore';
-import { payoutsList } from 'store/features/projects/projectSlice';
 
 interface PayoutItemProps {
     link: {
-        type: 'task' | 'subtask',
-        id: string
-    },
-    title?: string,
-    access?: boolean,
+        type: 'task' | 'subtask';
+        id: string;
+    };
+    title?: string;
+    access?: boolean;
 }
 
-export const PayoutItem: React.FC<PayoutItemProps> = ({
-    link,
-    title,
-    access
-}) => {
+export const PayoutItem: React.FC<PayoutItemProps> = ({ link, title, access }) => {
     const [selectedContributors, setSelectedContributors] = useState<IMember[]>([]);
     const payoutList = useTypedSelector(payoutsList);
     const { data } = usePayouts(link);
 
     const handleAddContributor = (data: IMember) => {
-        setSelectedContributors([
-            ...selectedContributors,
-            data,
-        ]);
+        setSelectedContributors([...selectedContributors, data]);
     };
 
     useEffect(() => {
         const existing: IMember[] = [];
-        payoutList.forEach(payout => {
-            if (!existing.map(payout => payout.name).includes(payout.name)) {
-                const item = data.assignees.find(contributor => contributor.name === payout.name);
+        payoutList.forEach((payout) => {
+            if (!existing.map((payout) => payout.name).includes(payout.name)) {
+                const item = data.assignees.find((contributor) => contributor.name === payout.name);
                 if (item) existing.push(item);
             }
         });
         setSelectedContributors(existing);
-    }, [payoutList, data.assignees])
+    }, [payoutList, data.assignees]);
 
     // const handleChangePayout = (payout: IPayout) => {
     //     onChangePayout(
@@ -65,15 +58,17 @@ export const PayoutItem: React.FC<PayoutItemProps> = ({
     }, [payoutList]);
 
     const restContributors = useMemo(() => {
-        return data.assignees.filter(contributor => (
-            !selectedContributors.map(i => i.member_id).includes(contributor.member_id)
-        ))
+        return data.assignees.filter(
+            (contributor) =>
+                !selectedContributors.map((i) => i.member_id).includes(contributor.member_id)
+        );
     }, [data.assignees, selectedContributors]);
 
     return (
         <ProjectsAccordeon
             className={css.item}
             classNameActive={css.itemActive}
+            dataAnalyticsId="payout_item"
             button={
                 <div className={css.item_button}>
                     <Checkbox

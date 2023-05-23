@@ -28,6 +28,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links })
                                     <HeaderView
                                         name={link.name}
                                         href={link.getHref({ daoId, accountId })}
+                                        data-analytics-click={`header_nav_dashboard`}
                                     />
                                 )}
                                 {link.type === 'link' && (
@@ -35,6 +36,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links })
                                         to={link.getHref({ daoId, accountId })}
                                         className={css.nav_item}
                                         end={link.exact}
+                                        data-analytics-click={`header_nav_${link.name}`}
                                     >
                                         <span>{link.name}</span>
                                     </NavLink>
