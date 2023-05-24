@@ -18,6 +18,19 @@ import { NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
 
+const enum DaoStatus {
+    JOINED = 'joined',
+    NOT_JOINED = 'not-joined'
+}
+
+const enum ContributorStatus {
+    REVOKED = 'revoked',
+    PENDING = 'pending',
+    ACCEPTED = 'accepted',
+    REJECTED = 'rejected',
+    NOT_CONNECTED = 'not-connected'
+}
+
 interface DiscoveryCardProps {
     type: 'contributor' | 'dao';
     id: string;
@@ -28,7 +41,7 @@ interface DiscoveryCardProps {
     open?: boolean;
     pictures: string[];
     totalPictures?: number;
-    isMember?: boolean;
+    isMember?: string;
     profilePicture?: string | null;
 }
 
@@ -52,6 +65,48 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
     const connectionModal = usePopup();
     const [addView] = useAddDiscoveryViewMutation();
     const [createConnection] = useCreateConnectionMutation();
+
+    const buttonName = useMemo(() => {
+        if (type === 'dao') {
+            switch (isMember) {
+                case DaoStatus.JOINED:
+                    return 'Joined'
+                case DaoStatus.NOT_JOINED:
+                    return 'Join'
+            }
+        }
+        if (type === 'contributor') {
+            switch (isMember) {
+                case ContributorStatus.ACCEPTED:
+                    return 'Connected'
+                case ContributorStatus.NOT_CONNECTED:
+                    return 'Connect'
+                case ContributorStatus.PENDING:
+                    return 'Pending'
+            }
+        }
+    }, [type, isMember])
+
+    const buttonColor = useMemo(() => {
+        if (type === 'dao') {
+            switch (isMember) {
+                case DaoStatus.JOINED:
+                    return 'orange-outlined'
+                case DaoStatus.NOT_JOINED:
+                    return 'green'
+            }
+        }
+        if (type === 'contributor') {
+            switch (isMember) {
+                case ContributorStatus.ACCEPTED:
+                    return 'orange-outlined'
+                case ContributorStatus.NOT_CONNECTED:
+                    return 'green'
+                case ContributorStatus.PENDING:
+                    return 'green-outlined'
+            }
+        }
+    }, [type, isMember])
 
     const handleConnect = async (message: string) => {
         try {
@@ -174,26 +229,23 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                         />
                     </div>
                     {memberId !== id && connect && (
-                        <Button className={css.footer_btn} color="green-outlined" style={{ cursor: 'default' }}>
+                        <Button className={css.footer_btn} color="gray" style={{ cursor: 'default' }}>
                             <span>Request Sent</span>
                         </Button>
                     )}
                     {isMember && memberId !== id && !connect && (
-                        <Button className={css.footer_btn} color="orange-outlined" style={{ cursor: 'default' }}>
-                            <span>{type === 'dao' ? 'Joined' : 'Connected'}</span>
-                        </Button>
-                    )}
-                    {!isMember && memberId !== id && !connect && (
                         <Button
                             className={css.footer_btn}
-                            color="green"
+                            color={buttonColor}
+                            style={(isMember === DaoStatus.NOT_JOINED || isMember === ContributorStatus.NOT_CONNECTED)
+                                ? {} : { cursor: 'default' }}
                             onClick={() => {
-                                if (type === 'contributor') {
+                                if (type === 'contributor' && isMember === ContributorStatus.NOT_CONNECTED) {
                                     connectionModal.open()
                                 }
                             }}
                         >
-                            <span>{type === 'dao' ? 'Join' : 'Connect'}</span>
+                            <span>{buttonName}</span>
                         </Button>
                     )}
                 </div>
