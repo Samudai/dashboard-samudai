@@ -1,20 +1,20 @@
 import React, { useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { CSSTransition } from 'react-transition-group';
+import { SubTaskResponse } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import clsx from 'clsx';
+import { useUpdateSubTaskMutation } from 'store/services/projects/totalProjects';
 import { useMembers } from 'hooks/use-members';
 import { useClickOutside } from 'hooks/useClickOutside';
 import { useScrollbar } from 'hooks/useScrollbar';
+import { useSubTasks } from 'components/tasks-board/lib/hooks/use-subTasks';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Input from 'ui/@form/Input/Input';
 import Magnifier from 'ui/SVG/Magnifier';
 import PlusIcon from 'ui/SVG/PlusIcon';
-import css from './projects-member.module.scss';
-import { SubTaskResponse } from '@samudai_xyz/gateway-consumer-types/dist/types';
-import { useUpdateSubTaskMutation } from 'store/services/projects/totalProjects';
 import { toast } from 'utils/toast';
 import { IMember } from 'utils/types/User';
-import { useSubTasks } from 'components/tasks-board/lib/hooks/use-subTasks';
+import css from './projects-member.module.scss';
 
 interface ProjectsMemberProps {
     className?: string;
@@ -89,7 +89,7 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
                                 style={{ ...style, cursor: 'pointer' }}
                                 onClick={() => window.open(`/${member.member_id}/profile`)}
                                 key={member.member_id}
-                                data-analytics-click="project_board_contributor_icon"
+                                data-analytics-click="add_contributor_icon"
                             >
                                 <img
                                     className={css.members_img}
@@ -97,7 +97,7 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
                                     alt="user"
                                 />
                             </li>
-                        )
+                        );
                     }
                 })}
                 {restValuesLength > 0 && (
@@ -107,7 +107,11 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
                 )}
                 {!disabled && (
                     <li className={css.members_item} style={style}>
-                        <button className={css.members_btn} onClick={() => setIsDropdown(true)}                 data-analytics-click="project_board_header_add_contributor">
+                        <button
+                            className={css.members_btn}
+                            onClick={() => setIsDropdown(true)}
+                            data-analytics-click="add_contributor_icon"
+                        >
                             {icon}
                         </button>
                     </li>
@@ -127,7 +131,7 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
                         onChange={handleChange}
                         icon={<Magnifier className={css.members_search_magnifier} />}
                         placeholder="Search members..."
-                        data-analytics-click="project_board_header_add_contributor_search"
+                        data-analytics-click="add_contributor_search"
                     />
                     {list.length > 0 && (
                         <ul
@@ -148,7 +152,7 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
                                         )}
                                         onClick={() => handleMember(member)}
                                         key={member.member_id}
-                                        data-analytics-click="project_board_header_add_contributor_item"
+                                        data-analytics-click="search_add_contributor_item"
                                     >
                                         <div className={css.members_dropdown_img}>
                                             <img
