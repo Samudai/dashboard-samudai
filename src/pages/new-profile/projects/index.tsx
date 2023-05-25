@@ -12,7 +12,7 @@ import Button from 'ui/@buttons/Button/Button';
 import Head from 'ui/head';
 import Tabs from 'ui/tabs/tabs';
 import css from './projects.module.scss';
-import { useLoading } from 'hooks/use-loading';
+import useLoading from 'hooks/use-loading';
 
 const Projects = () => {
     const loading = useLoading(3000);
