@@ -35,7 +35,7 @@ const SettingsLayout: React.FC<SettingsLayoutProps> = ({ routes, children, class
     return !currentRoute ? null : (
         <div className={clsx(styles.root, className)}>
             <Head breadcrumbs={[{ name: 'Settings' }, { name: currentRoute.name }]}>
-                <div className={styles.root_head}>
+                {/* <div className={styles.root_head}>
                     <TabNavigation className={styles.pages}>
                         {router.map((route) => (
                             <TabNavigation.Button
@@ -69,7 +69,7 @@ const SettingsLayout: React.FC<SettingsLayoutProps> = ({ routes, children, class
                             </TabNavigation.Button>
                         ))}
                     </TabNavigation>
-                </div>
+                </div> */}
             </Head>
             <div className={clsx('container', styles.container)}>
                 <div className={styles.layout}>

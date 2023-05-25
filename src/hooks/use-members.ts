@@ -9,7 +9,7 @@ import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/
 export const useMembers = () => {
     const [searchDaoMember] = useLazySearchMemberByDaoQuery();
     const activeDAO = useTypedSelector(selectActiveDao);
-    const [inputValue, setInputValue] = useInput('');
+    const [inputValue, setInputValue, _, clearInputValue] = useInput('');
     const [list, setList] = useState<IMember[]>([]);
 
     const searchDelay = useDelayedSearch(async (input: string) => {
@@ -32,10 +32,18 @@ export const useMembers = () => {
     useEffect(() => {
         searchDelay('');
     }, [])
+    
+    const clearData = () => {
+        setList([]);
+        clearInputValue();
+    }
 
     return {
         list,
+        setList,
+        setInputValue,
         inputValue,
         handleChange,
+        clearData
     };
 };

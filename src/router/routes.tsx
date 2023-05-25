@@ -204,7 +204,14 @@ const router: IRoute[] = [
         access: [],
     },
     {
-        path: '/:daoid/notifications/*',
+        path: '/:daoid/notifications',
+        component: React.lazy(() => import('pages/new-notifications')),
+        sidebar: true,
+        access: [],
+        children: [],
+    },
+    {
+        path: '/:daoid/old-notifications/*',
         component: React.lazy(() => import('pages/notifications')),
         sidebar: true,
         access: [],

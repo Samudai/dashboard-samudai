@@ -30,11 +30,19 @@ const Tabs: React.FC<TabsProps> = ({
                             css.tabs_item,
                             activeTab === item.name && css.tabs_itemActive
                         )} 
+                        data-active={activeTab === item.name}
                         onClick={() => onChange?.(item)}
                         key={item.name}
                     >
                         <span className={css.tabs_name}>{item.name}</span>
-                        {item.count && <span className={css.tabs_count}>{item.count}</span>}
+                        {item.count && (
+                            <span 
+                                className={css.tabs_count}
+                                data-class="count"
+                            >
+                                {item.count}
+                            </span>
+                        )}
                     </li>
                 ))}
             </ul>

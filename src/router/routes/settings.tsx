@@ -11,6 +11,10 @@ export const settingRoutes: IRoute[] = [
     component: () => <SettingsPage />,
     children: [
       {
+        path: 'dao/profile',
+        component: React.lazy(() => import('pages/settings/dao/profile')), 
+      },
+      {
         path: 'dao/access-managment',
         component: React.lazy(() => import('pages/settings/dao/access-managment')),
       },

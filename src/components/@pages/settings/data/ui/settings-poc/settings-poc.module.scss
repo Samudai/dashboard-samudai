@@ -1,0 +1,65 @@
+.root {
+    position: relative;
+}
+
+.input {
+    [data-role='field'] {
+        align-items: center;
+    }
+
+    [data-role='input'] {
+        padding-left: 15px;
+    }
+
+    &_icon {
+        width: 20px;
+        height: 20px;
+
+        stroke: $clr-gray-dark;
+    }
+}
+
+.dropdown {
+    padding: 14px 12px;
+    border-radius: 16px;
+    
+    box-shadow: 0px 36px 36px rgba(15, 16, 17, 0.5);
+    background: $clr-black-main;
+
+    position: absolute;
+    left: 0;
+    top: calc(100% + 8px);
+    z-index: 100;
+
+    min-width: 100%;
+
+    &_item {
+        padding: 8px 14px;
+        display: flex;
+        align-items: center;
+        border-radius: 8px;
+
+        cursor: pointer;
+
+        &:hover {
+            background: $clr-black;
+        }
+    }
+
+    &_picture {
+        width: 24px;
+        height: 24px;
+        flex-shrink: 0;
+        border-radius: 50%;
+    }
+
+    &_name {
+        padding-left: 16px;
+        font: $fontMedium;
+        color: $clr-gray-dark;
+
+        span {
+            color: $clr-white;
+        }
+    }
+}

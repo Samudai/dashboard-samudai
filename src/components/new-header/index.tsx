@@ -14,6 +14,7 @@ import NotificationIcon from 'ui/SVG/Notification';
 import SidebarIcons from 'ui/SVG/sidebar';
 import { getActiveNav, getHeaderNav } from './lib';
 import css from './header.module.scss';
+import { HeaderNotifications } from './ui/header-notifications';
 
 const nav = getHeaderNav();
 const profileNav = getProfileNav();
@@ -95,12 +96,15 @@ const Header: React.FC = () => {
                     <HeaderSearch className={css.header_search} />
 
                     <div className={css.header_controls}>
-                        <NavLink 
+                        {/* <NavLink 
                             to={`/${activeDao}/notifications`}
                             className={css.header_controls_btn}
                         >
                             <NotificationIcon />
-                        </NavLink>
+                        </NavLink> */}
+                        <HeaderNotifications 
+                            activeDao={activeDao}
+                        />
                         <button className={css.header_controls_btn} onClick={() => navigate('/messages')}>
                             <SidebarIcons.Sms />
                         </button>
