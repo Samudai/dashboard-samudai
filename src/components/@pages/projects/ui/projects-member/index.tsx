@@ -1,20 +1,20 @@
 import React, { useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { CSSTransition } from 'react-transition-group';
+import { SubTaskResponse } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import clsx from 'clsx';
+import { useUpdateSubTaskMutation } from 'store/services/projects/totalProjects';
 import { useMembers } from 'hooks/use-members';
 import { useClickOutside } from 'hooks/useClickOutside';
 import { useScrollbar } from 'hooks/useScrollbar';
+import { useSubTasks } from 'components/tasks-board/lib/hooks/use-subTasks';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Input from 'ui/@form/Input/Input';
 import Magnifier from 'ui/SVG/Magnifier';
 import PlusIcon from 'ui/SVG/PlusIcon';
-import css from './projects-member.module.scss';
-import { SubTaskResponse } from '@samudai_xyz/gateway-consumer-types/dist/types';
-import { useUpdateSubTaskMutation } from 'store/services/projects/totalProjects';
 import { toast } from 'utils/toast';
 import { IMember } from 'utils/types/User';
-import { useSubTasks } from 'components/tasks-board/lib/hooks/use-subTasks';
+import css from './projects-member.module.scss';
 
 interface ProjectsMemberProps {
     className?: string;
@@ -27,7 +27,7 @@ interface ProjectsMemberProps {
     size?: number;
     icon?: React.ReactNode;
     edgeSide?: 'left' | 'right';
-    onChange: (value: IMember[]) => void;
+    onChange?: (value: IMember[]) => void;
 }
 
 export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
@@ -55,12 +55,12 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
     const handleMember = (member: IMember) => {
         if (inList(member)) {
             if (single) {
-                onChange([]);
+                onChange?.([]);
             } else {
-                onChange(values.filter((m) => m.member_id !== member.member_id));
+                onChange?.(values.filter((m) => m.member_id !== member.member_id));
             }
         } else {
-            onChange(single ? [member] : [...values, member]);
+            onChange?.(single ? [member] : [...values, member]);
         }
 
         if (closeOnClick) {
@@ -81,31 +81,32 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
         <div className={clsx(css.members, css[`members_` + edgeSide], className)} ref={ref}>
             {title && <h3 className={css.members_title}>{title}</h3>}
             <ul className={css.members_list} data-class="list">
-                {renderValues.map((member) => {
-                    if (member?.member_id) {
-                        return (
-                            <li
-                                className={css.members_item}
-                                style={{ ...style, cursor: 'pointer' }}
-                                onClick={() => window.open(`/${member.member_id}/profile`)}
-                                key={member.member_id}
-                            >
-                                <img
-                                    className={css.members_img}
-                                    src={member.profile_picture || '/img/icons/user-4.png'}
-                                    alt="user"
-                                />
-                            </li>
-                        )
-                    }
-                })}
+                {renderValues.map((member) => (
+                    <li
+                        className={css.members_item}
+                        data-class="item"
+                        style={{ ...style, cursor: 'pointer' }}
+                        onClick={() => window.open(`/${member.member_id}/profile`)}
+                        key={member.member_id}
+                    >
+                        <img
+                            className={css.members_img}
+                            src={member.profile_picture || '/img/icons/user-4.png'}
+                            alt="user"
+                        />
+                    </li>
+                ))}
                 {restValuesLength > 0 && (
-                    <li className={clsx(css.members_item, css.members_itemRest)} style={style}>
+                    <li
+                        data-class="item"
+                        className={clsx(css.members_item, css.members_itemRest)}
+                        style={style}
+                    >
                         <span> +{restValuesLength}</span>
                     </li>
                 )}
                 {!disabled && (
-                    <li className={css.members_item} style={style}>
+                    <li data-class="item" className={css.members_item} style={style}>
                         <button className={css.members_btn} onClick={() => setIsDropdown(true)}>
                             {icon}
                         </button>

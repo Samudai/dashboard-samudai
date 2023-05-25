@@ -54,7 +54,6 @@ export const JobsChat: React.FC<JobsChatProps> = ({ member, onClose }) => {
         };
     }, [account, pgpDecryptedPvtKey]);
 
-
     return (
         <Popup className={css.assignees}>
             <div className={css.assignees_head}>

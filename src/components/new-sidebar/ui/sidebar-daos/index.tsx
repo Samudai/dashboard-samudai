@@ -25,8 +25,6 @@ export const SidebarDaos: React.FC<SidebarDaosProps> = ({ extended, className, o
         </button>
     ), []);
 
-    console.log('scr', isScrollbar)
-
     return (
         <div
             ref={ref}

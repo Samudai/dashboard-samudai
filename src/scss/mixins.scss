@@ -53,3 +53,10 @@
 @function fullwidth($containerW: 1305px, $paddingW: 40px) {
     @return calc(100% + (((100vw - 103px) - $containerW) / 2) + $paddingW);
 }
+
+@mixin strokeGradient($background: #fff, $stroke) {
+    border: 2px solid transparent;
+    background: $background, $stroke;
+    background-clip: padding-box, border-box;
+    background-origin: padding-box, border-box;
+}

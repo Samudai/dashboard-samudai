@@ -26,7 +26,7 @@ export const daoApi = createApi({
       query: (memberId) => `/api/dao/getformember/${memberId}`,
       providesTags: ['dao'],
     }),
-    getDaoMembers: builder.query<TeamMember, string>({
+    getDaoMembers: builder.query<getDaoMembersResponse, string>({
       query: (daoId) => `/api/dao/member/list/${daoId}`,
       providesTags: ['member'],
     }),

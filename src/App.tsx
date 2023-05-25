@@ -19,7 +19,7 @@ const App = () => {
     const pushSDKSocket = useTypedSelector(selectPushSDKSocket);
 
     (window as any).navigate = navigate;
-
+    
     useEffect(() => {
         const member_id = getMemberId();
         if (member_id) connectSocket(member_id);

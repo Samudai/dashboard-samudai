@@ -105,7 +105,7 @@ export const Chat: React.FC<ChatProps> = ({
     }
 
     useEffect(() => {
-        if(data.member_id) {
+        if(data.member_id && pgpDecryptedPvtKey) {
             fetchMemberDetails(data.member_id)
                 .then(res => {
                     if (res?.default_wallet_address) {
@@ -114,7 +114,7 @@ export const Chat: React.FC<ChatProps> = ({
                     }
                 })
         }
-    }, [data]);
+    }, [data, pgpDecryptedPvtKey]);
 
     return (
         <div className={css.chat}>

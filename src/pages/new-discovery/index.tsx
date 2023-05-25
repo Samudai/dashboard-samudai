@@ -153,7 +153,7 @@ const Discovery: React.FC = () => {
                                     type="dao"
                                     id={item.dao_id}
                                     name={item.name}
-                                    href={`/${item.dao_id}/dashboard/1`}
+                                    href={`/discovery/dao/${item.dao_id}`}
                                     profilePicture={item.profile_picture}
                                     totalPictures={item.members_count}
                                     pictures={item.members_profile_pictures || []}

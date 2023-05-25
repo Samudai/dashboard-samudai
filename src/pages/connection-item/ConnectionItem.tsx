@@ -9,7 +9,7 @@ import {
   useUpdateConnectionMutation,
 } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch } from 'hooks/useStore';
-import styles from 'components/@pages/discovery/styles/DiscoveryCard.module.scss';
+import styles from './connection-item.module.scss';
 import Button from 'ui/@buttons/Button/Button';
 import Select from 'ui/@form/Select/Select';
 import BookIcon from 'ui/SVG/BookIcon';
@@ -52,7 +52,7 @@ const ConnectionItem: React.FC<DiscoverySelectProps> = ({
     .unwrap()
     .then((connData) => {
       dispatch(
-        setMemberData({ member: res.data!.member, connections: connData.data })
+        setMemberData({ member: res.data!.member, connections: connData.data! })
       );
     })
   }

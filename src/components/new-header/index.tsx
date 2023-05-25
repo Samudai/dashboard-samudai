@@ -23,22 +23,14 @@ const Header: React.FC = () => {
     const accountData = useTypedSelector(selectMember);
     const location = useLocation();
     const [activeLink, setActiveLink] = useState(
-        getActiveNav(location.pathname, { daoId: activeDao })
+        getActiveNav(location.pathname, { daoId: activeDao, accountId: accountData?.data?.member_id })
     );
     const [currLink, setCurrLink] = useState(
-        getActiveNav(location.pathname, { daoId: activeDao })
+        getActiveNav(location.pathname, { daoId: activeDao, accountId: accountData?.data?.member_id })
     );
     const firstRender = useRef(false);
     const feedModal = usePopup();
-    const { daoid } = useParams();
     const navigate = useNavigate();
-
-    const onClickGroup = (item: HeaderNavItem) => {
-        setActiveLink({
-            groupName: item.name,
-            links: item.sublinks.slice(),
-        });
-    };
 
     useEffect(() => {
         if (!firstRender.current) {
@@ -53,13 +45,11 @@ const Header: React.FC = () => {
             daoId: activeDao,
             accountId: accountData?.data?.member_id
         }));
-    }, [activeDao, location.pathname]);
+    }, [activeDao, location.pathname, accountData]);
 
     useEffect(() => {
         setCurrLink(activeLink);
     }, [activeLink])
-
-    console.log(currLink);
 
     return (
         <header
