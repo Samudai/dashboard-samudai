@@ -7,16 +7,13 @@ import {
 } from 'components/@pages/profile-projects';
 import { ProjectsSkeleton } from 'components/@pages/profile-projects';
 import Sprite from 'components/sprite';
-import { TasksBoard } from 'components/tasks-board';
 import Button from 'ui/@buttons/Button/Button';
 import Head from 'ui/head';
 import Tabs from 'ui/tabs/tabs';
 import css from './projects.module.scss';
-import useLoading from 'hooks/use-loading';
 
 const Projects = () => {
-    const loading = useLoading(3000);
-    const data = useFetchProfileProjects();
+    const {workProgress, loading} = useFetchProfileProjects();
     const [tab, setTab] = useState<string>('assigned tasks');
 
     return (
@@ -55,7 +52,7 @@ const Projects = () => {
                                             url="/img/sprite.svg#document-normal"
                                         />
                                     }
-                                    value="12"
+                                    value={String(workProgress?.overdue_tasks_count || 0)}
                                     title="Overdue\nTasks"
                                 />
                             </div>
@@ -68,7 +65,7 @@ const Projects = () => {
                                             url="/img/sprite.svg#tasks"
                                         />
                                     }
-                                    value="7"
+                                    value={String(workProgress?.ongoing_tasks_count || 0)}
                                     title="Ongoing\nTasks"
                                 />
                             </div>
@@ -81,8 +78,8 @@ const Projects = () => {
                                             url="/img/sprite.svg#format-circle"
                                         />
                                     }
-                                    value="20"
-                                    title="Total Tasks\nTaken"
+                                    value={'0'}
+                                    title="DAOs\nworked with"
                                 />
                             </div>
 
@@ -94,8 +91,8 @@ const Projects = () => {
                                             url="/img/sprite.svg#3ssquare"
                                         />
                                     }
-                                    value="55"
-                                    title="Tasks under\nreview"
+                                    value={String(workProgress?.total_tasks_taken || 0)}
+                                    title="Total Tasks\nTaken"
                                 />
                             </div>
 
@@ -107,8 +104,8 @@ const Projects = () => {
                                             url="/img/sprite.svg#box-search"
                                         />
                                     }
-                                    value="12"
-                                    title="Overdue\nTasks"
+                                    value={String(workProgress?.pending_admin_reviews || 0)}
+                                    title="Tasks under\nreview"
                                 />
                             </div>
                         </div>

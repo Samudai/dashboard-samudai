@@ -20,6 +20,8 @@
     &_2 {
         display: flex;
         align-items: center;
+        justify-content: space-between;
+        padding-right: 30px;
     }
 
     &_4 {
@@ -91,6 +93,12 @@
     font: 400 16px/1 $lato;
     color: $clr-orange;
     text-decoration: underline;
+}
+
+.empty_deadline {
+    text-align: center;
+    font: 400 16px/1 $lato;
+    color: $clr-gray-dark;
 }
 
 .progress {

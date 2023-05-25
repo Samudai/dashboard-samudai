@@ -1,35 +1,42 @@
 import Sprite from 'components/sprite';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import { ProjectsItem } from '../projects-item';
 import { ProjectsSearch } from '../projects-search';
 import { ProjectsSkeleton } from '../projects-skeleton';
 import css from './assigned-tasks.module.scss';
+import { useFetchProfileProjects } from 'components/@pages/profile-projects';
+import { TaskResponse } from '@samudai_xyz/gateway-consumer-types';
 
 interface AssignedTasksProps {
 
 }
 
-const tempProjects = [
-    { project_id: '1', title: 'Erudite DAO' },
-    { project_id: '2', title: 'Biryani DAO' },
-    { project_id: '3', title: 'Lex DAO' },
-    { project_id: '4', title: 'Kush DAO' },
-    { project_id: '5', title: 'DMR DAO' },
-];
-
 export const AssignedTasks: React.FC<AssignedTasksProps> = (props) => {
-    const isEmpty = false;
+    const [search, setSearch] = useState<string>('');
+    const [filteredTasks, setFilteredTasks] = useState<TaskResponse[]>([]);
+
+    const {assignedTasks} = useFetchProfileProjects();
+
+    useEffect(() => {
+        setFilteredTasks(
+            assignedTasks.filter(task => 
+                task?.dao_name && task.dao_name.toLowerCase().includes(search.toLowerCase()) ||
+                task?.project_name && task.project_name.toLowerCase().includes(search.toLowerCase()) ||
+                task.title.toLowerCase().includes(search.toLowerCase())
+            )
+        )
+    }, [assignedTasks, search])
     
     return (
         <div className={css.root}>
             <div className={css.head}>
                 <div className={css.head_search_col}>
-                    <ProjectsSearch projects={tempProjects} />
+                    <ProjectsSearch search={search} setSearch={setSearch} />
                 </div>
 
-                <div className={css.head_last}>
+                {/* <div className={css.head_last}>
                     <button className={css.due}>
                         <span>Due Latest</span>
                         <Sprite url="/img/sprite.svg#arrow-down" />
@@ -39,25 +46,25 @@ export const AssignedTasks: React.FC<AssignedTasksProps> = (props) => {
                         <span>Todo</span>
                         <Sprite url="/img/sprite.svg#arrow-down" />
                     </button>
-                </div>
+                </div> */}
             </div>
 
-            {!isEmpty && (
+            {!!assignedTasks.length && (
                 <ul className={css.list}>
-                    {tempProjects.map((item) => (
+                    {filteredTasks.map((task) => (
                         <li 
                             className={css.list_item} 
-                            key={item.project_id}
+                            key={task.task_id}
                         >
                             <ProjectsItem 
-
+                                data={task}
                             />
                         </li>
                     ))}
                 </ul>
             )}
 
-            {isEmpty && (
+            {!assignedTasks.length && (
                 <div className={css.empty}>
                     <img 
                         src="/img/project-empty.svg"

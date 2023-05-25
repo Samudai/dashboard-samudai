@@ -406,6 +406,7 @@ export const {
   useLazyGetPersonalTasksQuery,
   useGetPersonalTasksQuery,
   useGetAssignedTaskQuery,
+  useLazyGetAssignedTaskQuery,
   useLazyGetReposQuery,
   useLazyCheckGithubReposQuery,
   useLazyGetProjectAccessQuery,

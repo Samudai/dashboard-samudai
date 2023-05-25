@@ -43,6 +43,8 @@ interface ProjectsTaskDetailsProps {
     columns: ProjectColumn[];
     project: ProjectResponse;
     onClose?: () => void;
+    access?: boolean;
+    personal?: boolean;
 }
 
 interface Inputs {
@@ -63,11 +65,12 @@ type TaskTabs = 'subtasks' | 'payouts' | 'files' | 'comments';
 
 const tabs = ['subtasks', 'payouts', 'files', 'comments'] as const;
 
+const personalTabs = ['subtasks', 'files', 'comments'] as const;
+
 export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
-    data, columns, project, onClose
+    data, columns, project, onClose, access, personal
 }) => {
     const { daoid, projectId } = useParams<{ daoid: string, projectId: string }>();
-    const daoAccess = useTypedSelector(selectAccessList)?.[daoid!];
     const [activeTab, setActiveTab] = useState<TaskTabs>('subtasks');
     const [taskData, setTaskData] = useState<TaskResponse>(data!);
     const [getDetails] = useLazyGetTaskDetailsQuery();
@@ -148,7 +151,7 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
         const payload = {
             task: {
                 task_id: taskData?.task_id!,
-                project_id: projectId!,
+                project_id: taskData.project_id!,
                 created_by: taskData?.created_by!,
                 poc_member_id: state?.reviewer?.member_id,
                 tags: state?.departments.map(i => i.label),
@@ -214,15 +217,6 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
             });
     };
 
-    const access = useMemo(
-        () =>
-            daoAccess === AccessEnums.AccessType.MANAGE_DAO ||
-            daoAccess === AccessEnums.AccessType.MANAGE_PROJECT ||
-            daoAccess === AccessEnums.AccessType.CREATE_TASK ||
-            taskData.poc_member_id === memberId,
-        [daoid, taskData]
-    );
-
     useEffect(() => {
         fetchDetails();
     }, [data?.task_id]);
@@ -263,25 +257,27 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                     <span data-white>{dayjs(taskData.updated_at).fromNow()}</span>
                 </p>
 
-                <MultiSelect
-                    data={state.departments}
-                    onChange={(departments) => setState({ departments })}
-                    className={css.creator_departments}
-                    classNameItem={css.creator_departments_item}
-                    classNameAdd={css.creator_departments_add}
-                    maxOptions={3}
-                    addLabel="Add Department"
-                    offerHints={departmentList}
-                    disabled={!editMode}
-                    voidLabel={
-                        <p className={css.creator_departments_void}>
-                            <span>In </span>
-                            <span data-column>{columns.find((col) => col.column_id === data?.col)?.name}</span>
-                            <span> for</span>
-                        </p>
-                    }
-                    title='Departments'
-                />
+                {!personal && (
+                    <MultiSelect
+                        data={state.departments}
+                        onChange={(departments) => setState({ departments })}
+                        className={css.creator_departments}
+                        classNameItem={css.creator_departments_item}
+                        classNameAdd={css.creator_departments_add}
+                        maxOptions={3}
+                        addLabel="Add Department"
+                        offerHints={departmentList}
+                        disabled={!editMode}
+                        voidLabel={
+                            <p className={css.creator_departments_void}>
+                                <span>In </span>
+                                <span data-column>{columns.find((col) => col.column_id === data?.col)?.name}</span>
+                                <span> for</span>
+                            </p>
+                        }
+                        title='Departments'
+                    />
+                )}
 
                 <div className={css.creator_deadline}>
                     <h3 className={css.creator_deadline_title}>
@@ -304,26 +300,43 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                     )}
                 </div>
 
-                <div className={css.creator_members}>
-                    <div className={css.creator_members_col}>
-                        <ProjectsMember
-                            title="Reviewer"
-                            values={state.reviewer ? [state.reviewer] : []}
-                            onChange={([reviewer]) => setState({ reviewer: reviewer || null })}
-                            single
-                            closeOnClick
-                            disabled={!editMode}
-                        />
+                {!personal && (
+                    <div className={css.creator_members}>
+                        <div className={css.creator_members_col}>
+                            <ProjectsMember
+                                title="Reviewer"
+                                values={state.reviewer ? [state.reviewer] : []}
+                                onChange={([reviewer]) => setState({ reviewer: reviewer || null })}
+                                single
+                                closeOnClick
+                                disabled={!editMode}
+                            />
+                        </div>
+                        <div className={css.creator_members_col}>
+                            <ProjectsMember
+                                values={state.contributors || []}
+                                onChange={(contributors) => setState({ contributors: contributors || null })}
+                                disabled={!editMode}
+                                title="Contributors"
+                            />
+                        </div>
                     </div>
-                    <div className={css.creator_members_col}>
-                        <ProjectsMember
-                            values={state.contributors || []}
-                            onChange={(contributors) => setState({ contributors: contributors || null })}
-                            disabled={!editMode}
-                            title="Contributors"
-                        />
+                )}
+
+                {personal && (
+                    <div className={css.creator_members}>
+                        <div className={css.creator_members_col}>
+                            <ProjectsMember
+                                title="Owner"
+                                values={state.reviewer ? [state.reviewer] : []}
+                                onChange={([reviewer]) => setState({ reviewer: reviewer || null })}
+                                single
+                                closeOnClick
+                                disabled
+                            />
+                        </div>
                     </div>
-                </div>
+                )}
 
                 <div className={css.creator_description}>
                     <h3 className={css.creator_description_title}>Description</h3>
@@ -341,7 +354,7 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                 </div>
 
                 <div className={css.creator_tabs}>
-                    {tabs.map((tab) => (
+                    {(personal ? personalTabs : tabs).map((tab) => (
                         <button
                             className={clsx(
                                 css.creator_tabs_item,
@@ -383,7 +396,7 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                             columns={columns}
                             values={state.subtasks}
                             onChange={(subtasks) => setState({ subtasks })}
-                            taskId={data?.task_id!}
+                            taskData={data!}
                             access={access}
                         />
                     )}

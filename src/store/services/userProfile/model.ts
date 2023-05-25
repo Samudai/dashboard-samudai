@@ -2,7 +2,7 @@ import {
   Member,
   MemberResponse,
   ProjectEnums,
-  FeaturedProjects
+  FeaturedProjects,
 } from '@samudai_xyz/gateway-consumer-types';
 
 export interface getMemberByIdResponse {
@@ -184,4 +184,19 @@ export interface getConnectionsById {
 export interface updateFeaturedProjectsRequest {
   member_id: string;
   featured_projects: FeaturedProjects[]
+}
+
+export interface MemberWorkProgress {
+  overdue_tasks_count: number;
+  ongoing_tasks_count: number;
+  total_tasks_taken: number;
+  pending_admin_reviews: number;
+}
+
+export interface getMemberWorkProgress {
+  message: string;
+  data?: {
+    member_work_progress: MemberWorkProgress;
+  };
+  error?: string;
 }

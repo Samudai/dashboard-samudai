@@ -4,45 +4,47 @@ import dayjs from 'dayjs';
 import React from 'react';
 import ProjectProgress from 'ui/project-progress';
 import css from './projects-item.module.scss';
+import { TaskResponse } from '@samudai_xyz/gateway-consumer-types';
 
 interface ProjectsItemProps {
-
+    data: TaskResponse
 }
 
-export const ProjectsItem: React.FC<ProjectsItemProps> = (props) => {
+export const ProjectsItem: React.FC<ProjectsItemProps> = ({data}) => {
     return (
         <div className={css.root}>
 
             <div className={`${css.col} ${css.col_1}`}>
-                <h3 className={css.title}>Fitness app Project</h3>
+                <h3 className={css.title}>{data.title}</h3>
                 <p className={css.typeAndDao}>
-                    <span>Erudite DAO</span>
-                    <span>Technology</span>
+                    <span>{data?.dao_name}</span>
+                    <span>{data?.project_name}</span>
                 </p>
             </div>
 
             <div className={`${css.col} ${css.col_2}`}>
                 <ProjectsMember 
-                    values={[
-                        { member_id: '1', username: '123', profile_picture: '/img/icons/user-1.png' },
-                        { member_id: '2', username: '123', profile_picture: '/img/icons/user-2.png' },
-                        { member_id: '3', username: '123', profile_picture: '/img/icons/user-3.png' },
-                        { member_id: '4', username: '123', profile_picture: '/img/icons/user-4.png' },
-                    ]}
+                    values={data.assignees || []}
                     disabled
                     maxShow={4}
                 />
 
                 <button className={css.chatBtn}>
                     <Sprite url="/img/sprite.svg#message" />
-                    <span>20</span>
+                    {/* <span>20</span> */}
                 </button>
             </div>
 
             <div className={`${css.col} ${css.col_3}`}>
-                <p className={css.deadline}>
-                    {dayjs('2023-05-19T16:26:22.237Z').format('MMM DD')}
-                </p>
+                {!!data?.deadline ? (
+                    <p className={css.deadline}>
+                        {dayjs(data.deadline).format('MMM DD')}
+                    </p>
+                ) : (
+                    <p className={css.empty_deadline}>
+                        No deadline assigned
+                    </p>
+                )}
             </div>
 
             <div className={`${css.col} ${css.col_4}`}>

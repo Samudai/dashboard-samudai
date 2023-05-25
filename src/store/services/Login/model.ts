@@ -8,6 +8,7 @@ export interface LoginRequest {
     did: string;
   };
   inviteCode?: string;
+  existing: boolean;
 }
 
 export interface LoginResponse {

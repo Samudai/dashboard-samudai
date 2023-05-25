@@ -272,6 +272,7 @@ function TasksBoardWrapper({
                         data={detailState.payload!}
                         columns={columns}
                         onClose={detailState.close}
+                        access={adminAccess || taskAccess}
                     />
                 }
             />

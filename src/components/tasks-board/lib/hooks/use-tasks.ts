@@ -27,7 +27,7 @@ export interface ITaskData extends Omit<Task, 'created_by'> {
     created_by: IMember;
 }
 
-export const useTasks = () => {
+export const useTasks = (project_id?: string) => {
     const { projectData, isSuccess: projectSuccess, isLoading: projectLoading } = useFetchProject();
     const [updateColumn] = useUpdateColumnsMutation();
     const [updateRow] = useUpdateRowMutation();
@@ -43,12 +43,8 @@ export const useTasks = () => {
         projectId: string;
     }>();
 
-    const { data: taskData, isLoading: firstLoading } = useGetTasksByProjectIdQuery(projectId!, {
-        skip:
-            projectData?.project.project_type === ProjectEnums.ProjectType.INVESTMENT ||
-            !daoid ||
-            !projectId ||
-            !activeDAO,
+    const { data: taskData, isLoading: firstLoading } = useGetTasksByProjectIdQuery((project_id || projectId)!, {
+        skip: !(project_id || projectId)
     });
 
     const fetchTasks = () => {
@@ -214,7 +210,7 @@ export const useTasks = () => {
 
     useEffect(() => {
         fetchTasks();
-    }, [daoid, projectId, taskData, activeDAO, projectData]);
+    }, [daoid, (project_id || projectId), taskData, activeDAO, projectData]);
 
     return {
         isLoading: firstLoading || projectLoading,

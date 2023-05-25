@@ -76,6 +76,7 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({
               did: did!,
             },
             inviteCode: !!inviteCode ? inviteCode : undefined,
+            existing: true,
           })
             .unwrap()
             .then((res) => {

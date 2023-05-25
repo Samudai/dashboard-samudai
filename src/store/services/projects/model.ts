@@ -241,7 +241,7 @@ export interface getDepartmentByDaoIdResponse {
 
 export interface personalTaskResponse {
   data?: {
-    tasks: Task[];
+    tasks: TaskResponse[];
   };
   message: string;
   error?: string;

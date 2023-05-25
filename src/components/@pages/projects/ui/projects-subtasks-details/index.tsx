@@ -26,15 +26,18 @@ import { updateActivity } from 'utils/activity/updateActivity';
 import store from "store/store";
 import { useParams } from 'react-router-dom';
 import { useFetchProject } from '../../lib/hooks/use-fetch-project';
+import { useTypedSelector } from 'hooks/useStore';
+import { selectProjectid } from 'store/features/common/slice';
 
 interface ProjectsSubtasksDetailsProps {
     data: SubTask;
     access?: boolean;
+    personal?: boolean;
 }
 
 type TaskTabs = 'payouts';
 
-export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = ({ data, access }) => {
+export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = ({ data, access, personal }) => {
     const [editMode, setEditMode] = useState(false);
     const [subTaskData, setSubTaskData] = useObjectState<SubTask>(data);
     const [reviewer, setReviewer] = useState<IMember | null>();
@@ -47,8 +50,7 @@ export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = (
     const [getDetails] = useLazyGetSubTaskDetailsQuery();
     const [updateSubTask] = useUpdateSubTaskMutation();
     const memberId = getMemberId();
-
-    const adminAccess = access || data.poc_member_id === memberId;
+    const projectID = useTypedSelector(selectProjectid);
 
     const tabs: TaskTabs[] = ['payouts'];
 
@@ -135,7 +137,7 @@ export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = (
                 <h4 className={css.subtask_header_title}>Subtask</h4>
 
                 <div className={css.subtask_header_controls}>
-                    {!editMode && adminAccess && (<button
+                    {!editMode && access && (<button
                         className={css.subtask_header_editBtn}
                         onClick={setEditMode.bind(null, true)}
                     >
@@ -181,26 +183,42 @@ export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = (
                         </p>
                     )}
                 </div>
-                <div className={css.subtask_members}>
-                    <div className={css.subtask_members_col}>
-                        <ProjectsMember
-                            title="Reviewer"
-                            values={reviewer ? [reviewer] : []}
-                            onChange={([reviewer]) => setReviewer(reviewer)}
-                            single
-                            closeOnClick
-                            disabled={!editMode}
-                        />
+                {!personal && (
+                    <div className={css.subtask_members}>
+                        <div className={css.subtask_members_col}>
+                            <ProjectsMember
+                                title="Reviewer"
+                                values={reviewer ? [reviewer] : []}
+                                onChange={([reviewer]) => setReviewer(reviewer)}
+                                single
+                                closeOnClick
+                                disabled={!editMode}
+                            />
+                        </div>
+                        <div className={css.subtask_members_col}>
+                            <ProjectsMember
+                                values={contributors|| []}
+                                onChange={(contributors) => setContributors(contributors)}
+                                disabled={!editMode}
+                                title="Contributors"
+                            />
+                        </div>
                     </div>
-                    <div className={css.subtask_members_col}>
-                        <ProjectsMember
-                            values={contributors|| []}
-                            onChange={(contributors) => setContributors(contributors)}
-                            disabled={!editMode}
-                            title="Contributors"
-                        />
+                )}
+                {personal && (
+                    <div className={css.subtask_members}>
+                        <div className={css.subtask_members_col}>
+                            <ProjectsMember
+                                title="Owner"
+                                values={reviewer ? [reviewer] : []}
+                                onChange={([reviewer]) => setReviewer(reviewer)}
+                                single
+                                closeOnClick
+                                disabled
+                            />
+                        </div>
                     </div>
-                </div>
+                )}
                 <div className={css.subtask_description}>
                     <h4 className={css.subtask_description_title}>Description</h4>
                     {editMode && (
@@ -218,34 +236,39 @@ export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = (
                     )}
                 </div>
 
-                <div className={createrCss.creator_tabs}>
-                    {tabs.map((tab) => (
-                        <button
-                            className={clsx(
-                                createrCss.creator_tabs_item,
-                                activeTab === tab && createrCss.creator_tabs_itemActive
-                            )}
-                            onClick={setActiveTab.bind(null, tab)}
-                        >
-                            {tab === 'payouts' && (
-                                <span className={createrCss.creator_tabs_name}>Payout</span>
-                            )}
-                        </button>
-                    ))}
-                </div>
+                {!personal && (
+                    <>
+                        <div className={createrCss.creator_tabs}>
+                            {tabs.map((tab) => (
+                                <button
+                                    className={clsx(
+                                        createrCss.creator_tabs_item,
+                                        activeTab === tab && createrCss.creator_tabs_itemActive
+                                    )}
+                                    onClick={setActiveTab.bind(null, tab)}
+                                >
+                                    {tab === 'payouts' && (
+                                        <span className={createrCss.creator_tabs_name}>Payout</span>
+                                    )}
+                                </button>
+                            ))}
+                        </div>
 
-                <div className={createrCss.creator_content}>
-                    {activeTab === 'payouts' && (
-                        <PayoutItem
-                            link={{
-                                type: 'subtask',
-                                id: subTaskData?.subtask_id!,
-                            }}
-                            title={subTaskData.title}
-                            access={adminAccess}
-                        />
-                    )}
-                </div>
+                        <div className={createrCss.creator_content}>
+                            {activeTab === 'payouts' && (
+                                <PayoutItem
+                                    link={{
+                                        type: 'subtask',
+                                        id: subTaskData?.subtask_id!,
+                                    }}
+                                    title={subTaskData.title}
+                                    access={access}
+                                />
+                            )}
+                        </div>
+                    </>
+
+                )}
 
                 {editMode && (
                     <div className={css.creator_controls}>
