@@ -177,7 +177,13 @@ const Jobs: React.FC = () => {
                     />
                     <span>Saved Jobs</span>
                 </button>
-                <JobFilters bounty={data.bounty} filter={data.filter} setFilter={handleSetFilter} />
+
+                <JobFilters 
+                    bounty={data.bounty} 
+                    filter={data.filter} 
+                    setFilter={handleSetFilter} 
+                />
+                
                 {/* List */}
                 <ul className={styles.jobs}>
                     <JobItem placeholder />
