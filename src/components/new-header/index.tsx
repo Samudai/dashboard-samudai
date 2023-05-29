@@ -93,7 +93,11 @@ const Header: React.FC = () => {
                         ))}
                     </nav>
 
-                    <button className={css.header_feedBtn} onClick={feedModal.open} data-analytics-click={`header_item_feed`}>
+                    <button
+                        className={css.header_feedBtn}
+                        onClick={feedModal.open}
+                        data-analytics-click={`header_item_feed`}
+                    >
                         <span>Feed</span>
                         <img src="/img/icons/stars.png" alt="✦" />
                     </button>
@@ -104,14 +108,14 @@ const Header: React.FC = () => {
                         <NavLink
                             to={`/${activeDao}/notifications`}
                             className={css.header_controls_btn}
-                            data-analytics-click='header_notifications_button'
+                            data-analytics-click="header_notifications_button"
                         >
                             <NotificationIcon />
                         </NavLink>
                         <button
                             className={css.header_controls_btn}
                             onClick={() => navigate('/messages')}
-                            data-analytics-click='header_messages_button'
+                            data-analytics-click="header_messages_button"
                         >
                             <SidebarIcons.Sms />
                         </button>

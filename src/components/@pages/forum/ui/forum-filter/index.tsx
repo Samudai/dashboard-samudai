@@ -5,13 +5,13 @@ import { ForumFilterAccordeon } from '../forum-filter-accordeon';
 import { DiscussionEnums } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { useClickOutside } from 'hooks/useClickOutside';
+import useInput from 'hooks/useInput';
 import { useScrollbar } from 'hooks/useScrollbar';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
-import SettingsIcon from 'ui/SVG/SettingsIcon';
-import css from './forum-filter.module.scss';
-import useInput from 'hooks/useInput';
 import Input from 'ui/@form/Input/Input';
 import Magnifier from 'ui/SVG/Magnifier';
+import SettingsIcon from 'ui/SVG/SettingsIcon';
+import css from './forum-filter.module.scss';
 
 interface ForumFilterProps {
     tags: string[];
@@ -40,19 +40,27 @@ export const ForumFilter: React.FC<ForumFilterProps> = ({
         filter.categories.findIndex((c) => c.toLowerCase() === name.toLowerCase()) !== -1;
 
     const searchedTags = useMemo(() => {
-        if(searchTrimValue === '') return tags;
-        return tags.filter(tag => tag === 'All' || tag.toLowerCase().includes(searchTrimValue))
-    }, [tags, search])
+        if (searchTrimValue === '') return tags;
+        return tags.filter((tag) => tag === 'All' || tag.toLowerCase().includes(searchTrimValue));
+    }, [tags, search]);
 
     return (
         <div className={css.filter} ref={filterRef}>
-            <button className={css.filter_btn} onClick={setActive.bind(null, !active)}>
+            <button
+                className={css.filter_btn}
+                onClick={setActive.bind(null, !active)}
+                data-analytics-click="filter_button"
+            >
                 <SettingsIcon />
                 <span>Filters</span>
             </button>
             <CSSTransition timeout={200} classNames={css} in={active} mountOnEnter unmountOnExit>
                 <div className={css.filter_dropdown}>
-                    <ForumFilterAccordeon className={css.filter_group} name="Category">
+                    <ForumFilterAccordeon
+                        className={css.filter_group}
+                        name="Category"
+                        dataClickId="category"
+                    >
                         <ul className={clsx(css.filter_list, css.filter_listLastic)}>
                             {categories.map((category) => {
                                 const active = categoryInFilter(category);
@@ -62,6 +70,7 @@ export const ForumFilter: React.FC<ForumFilterProps> = ({
                                         className={css.filter_item}
                                         onClick={toggleCategories.bind(null, category)}
                                         key={category}
+                                        data-analytics-click={'filter_category_item_' + category}
                                     >
                                         <Checkbox
                                             className={css.filter_item_checkbox}
@@ -74,13 +83,18 @@ export const ForumFilter: React.FC<ForumFilterProps> = ({
                         </ul>
                     </ForumFilterAccordeon>
 
-                    <ForumFilterAccordeon className={css.filter_group} name="Tags">
-                        <Input 
+                    <ForumFilterAccordeon
+                        className={css.filter_group}
+                        name="Tags"
+                        dataClickId="tags"
+                    >
+                        <Input
                             value={search}
                             onChange={setSearch}
                             className={css.filter_input}
                             icon={<Magnifier className={css.filter_input_icon} />}
                             placeholder="Searsh Tags"
+                            data-analytics-click="search_tags"
                         />
                         <ul
                             className={clsx(
@@ -93,10 +107,11 @@ export const ForumFilter: React.FC<ForumFilterProps> = ({
                             {searchedTags.map((tag) => {
                                 const active = tagInFilter(tag);
                                 return (
-                                    <li 
-                                        className={css.filter_item} 
+                                    <li
+                                        className={css.filter_item}
                                         onClick={toggleTags.bind(null, tag)}
                                         key={tag}
+                                        data-analytics-click={'filter_tags_item_' + tag}
                                     >
                                         <Checkbox
                                             className={css.filter_item_checkbox}

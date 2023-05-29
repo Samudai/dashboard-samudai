@@ -26,7 +26,12 @@ interface ForumInviteProps {
     onMemberChange: (members: IMember[]) => void;
 }
 
-export const ForumInvite: React.FC<ForumInviteProps> = ({ members, onMemberChange, onClose, onSubmit }) => {
+export const ForumInvite: React.FC<ForumInviteProps> = ({
+    members,
+    onMemberChange,
+    onClose,
+    onSubmit,
+}) => {
     const [searchDaoMember] = useLazySearchMemberByDaoQuery();
     const activeDAO = useTypedSelector(selectActiveDao);
     const [searchValue, setSearchValue] = useState('');
@@ -61,7 +66,7 @@ export const ForumInvite: React.FC<ForumInviteProps> = ({ members, onMemberChang
     };
 
     return (
-        <Popup className={css.invite} onClose={onClose}>
+        <Popup className={css.invite} onClose={onClose} dataParentId="add_participants_modal">
             <PopupTitle
                 icon={'/img/icons/woman-wave.png'}
                 title={
@@ -76,6 +81,7 @@ export const ForumInvite: React.FC<ForumInviteProps> = ({ members, onMemberChang
                 onChange={onChange}
                 icon={<Magnifier className={css.invite_input_icon} />}
                 placeholder="Name..."
+                data-analytics-click="search_participant_name"
             />
             {!!list.length && (
                 <ul
@@ -87,7 +93,11 @@ export const ForumInvite: React.FC<ForumInviteProps> = ({ members, onMemberChang
                     )}
                 >
                     {list.map((member) => (
-                        <li className={css.invite_item} key={member.member_id}>
+                        <li
+                            className={css.invite_item}
+                            key={member.member_id}
+                            data-analytics-click={'participant_' + member.member_id}
+                        >
                             <button
                                 className={css.invite_member}
                                 onClick={onChangeMembership.bind(null, member)}
@@ -113,11 +123,12 @@ export const ForumInvite: React.FC<ForumInviteProps> = ({ members, onMemberChang
                     ))}
                 </ul>
             )}
-            <Button 
-                onClick={onSubmit} 
-                className={css.invite_addBtn} 
+            <Button
+                onClick={onSubmit}
+                className={css.invite_addBtn}
                 color="orange"
                 type="button"
+                data-analytics-click="add_participants_button"
             >
                 <span>Add</span>
             </Button>
