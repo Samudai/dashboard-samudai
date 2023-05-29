@@ -7,12 +7,14 @@ interface ForumFilterAccordeonProps {
     className?: string;
     name: string;
     children: React.ReactNode;
+    dataClickId: string;
 }
 
 export const ForumFilterAccordeon: React.FC<ForumFilterAccordeonProps> = ({
     children,
     name,
-    className
+    className,
+    dataClickId,
 }) => {
     const [active, setActive] = useState(false);
     const contentRef = useRef<HTMLDivElement>(null);
@@ -33,6 +35,7 @@ export const ForumFilterAccordeon: React.FC<ForumFilterAccordeonProps> = ({
             <button 
                 className={css.accordeon_button}
                 onClick={setActive.bind(null, !active)}
+                data-analytics-click={dataClickId}
             >
                 <span>{name}</span>
                 <ArrowLeftIcon />

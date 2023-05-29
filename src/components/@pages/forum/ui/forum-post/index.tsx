@@ -4,13 +4,13 @@ import { useFetchDiscussion, useOptIn } from '../../lib/hooks';
 import { AccessEnums, DiscussionResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
+import { selectAccessList } from 'store/features/common/slice';
+import { useTypedSelector } from 'hooks/useStore';
 import Button from 'ui/@buttons/Button/Button';
 import ArchiveIcon from 'ui/SVG/ArchiveIcon';
 import CommentsIcon from 'ui/SVG/CommentsIcon';
 import EyeIcon from 'ui/SVG/EyeIcon';
 import css from './forum-post.module.scss';
-import { useTypedSelector } from 'hooks/useStore';
-import { selectAccessList } from 'store/features/common/slice';
 
 interface ForumPostProps {
     small?: boolean;
@@ -19,9 +19,9 @@ interface ForumPostProps {
 }
 
 export const ForumPost: React.FC<ForumPostProps> = ({ className, data, small = false }) => {
-    const [ isPinned,  setIsPinned ] = useState(data.pinned!);
+    const [isPinned, setIsPinned] = useState(data.pinned!);
 
-    const { daoid } = useParams<{ daoid: string; }>();
+    const { daoid } = useParams<{ daoid: string }>();
     const { optedIn, handleOptIn } = useOptIn(data);
     const navigate = useNavigate();
     const { updateForum } = useFetchDiscussion(data.discussion_id);
@@ -47,18 +47,25 @@ export const ForumPost: React.FC<ForumPostProps> = ({ className, data, small = f
     const isNew = useMemo(() => {
         const createdTime = new Date(data.created_at);
         const currTime = new Date();
-        const timeDiff = (currTime.getTime() - createdTime.getTime())/(1000 * 60 * 60);
+        const timeDiff = (currTime.getTime() - createdTime.getTime()) / (1000 * 60 * 60);
         return timeDiff < 6 ? true : false;
-    }, [data])
+    }, [data]);
 
     return (
-        <a href={linkHref} onClick={openLink} className={clsx(css.post, small && css.postSmall, className)}>
+        <a
+            href={linkHref}
+            onClick={openLink}
+            className={clsx(css.post, small && css.postSmall, className)}
+        >
             <div className={css.post_short}>
                 <ul className={css.post_tags}>
                     {isNew && <li className={clsx(css.post_tags_item, css.post_new)}>New</li>}
-                    {data.tags && data.tags.map((tag) => (
-                        <li className={css.post_tags_item} key={tag}>{tag}</li>
-                    ))}
+                    {data.tags &&
+                        data.tags.map((tag) => (
+                            <li className={css.post_tags_item} key={tag}>
+                                {tag}
+                            </li>
+                        ))}
                 </ul>
                 <h3 className={css.post_title}>
                     {isNew && <span className={css.post_new}>New</span>} {data.topic || '...'}
@@ -74,9 +81,7 @@ export const ForumPost: React.FC<ForumPostProps> = ({ className, data, small = f
                 <span>{data.created_by.name || '???'}</span>
             </p>
 
-            <p className={css.post_date}>
-                {dayjs(data.created_at).fromNow()}
-            </p>
+            <p className={css.post_date}>{dayjs(data.created_at).fromNow()}</p>
 
             <div className={css.post_members}>
                 {data.participants.map((item) => (
@@ -102,16 +107,19 @@ export const ForumPost: React.FC<ForumPostProps> = ({ className, data, small = f
 
             <div className={css.post_controls}>
                 <div className={css.post_controlsContent}>
-                    {data.closed
-                        ? (<p className={css.post_closed}>Closed</p>)
-                        : optedIn 
-                            ? (<p className={css.post_closed}>Joined</p>)
-                            : (
-                                <Button className={css.post_controlsBtn} color="green" onClick={handleOptIn}>
-                                    <span>Join</span>
-                                </Button>
-                            )
-                    }
+                    {data.closed ? (
+                        <p className={css.post_closed}>Closed</p>
+                    ) : optedIn ? (
+                        <p className={css.post_closed}>Joined</p>
+                    ) : (
+                        <Button
+                            className={css.post_controlsBtn}
+                            color="green"
+                            onClick={handleOptIn}
+                        >
+                            <span>Join</span>
+                        </Button>
+                    )}
                 </div>
             </div>
 
@@ -121,6 +129,7 @@ export const ForumPost: React.FC<ForumPostProps> = ({ className, data, small = f
                     onClick={() => {
                         updateForum(!isPinned, () => setIsPinned(!isPinned));
                     }}
+                    data-analytics-click="bookmark"
                 >
                     <ArchiveIcon />
                 </button>
