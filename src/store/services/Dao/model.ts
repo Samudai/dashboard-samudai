@@ -1,6 +1,4 @@
-import { DAOEnums } from '@samudai_xyz/gateway-consumer-types';
-import { AccessEnums, TeamMember } from '@samudai_xyz/gateway-consumer-types/';
-import { string } from 'yup';
+import { DAOEnums, DAOView, AccessEnums, TeamMember } from '@samudai_xyz/gateway-consumer-types';
 
 export interface getDaoResponse {
   message: string;
@@ -8,15 +6,9 @@ export interface getDaoResponse {
   error?: string;
 }
 
-export interface getDaoMembersResponse {
-  message: string;
-  data?: { members: TeamMember[] };
-  error?: string;
-}
-
 export interface getSingleDaoResponse {
   message: string;
-  data?: { dao: daoData };
+  data?: { dao: DAOView };
   error?: string;
 }
 
@@ -56,5 +48,11 @@ export interface addDaoResponse {
   data?: {
     dao_id: string;
   };
+  error?: string;
+}
+
+export interface getDaoMembersResponse {
+  message: string;
+  data?: TeamMember[];
   error?: string;
 }

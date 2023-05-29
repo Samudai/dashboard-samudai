@@ -68,14 +68,16 @@ const InviteMembersPopUp: React.FC<IProps> = ({ onClose }) => {
                 style={{
                   width: '98%',
                   marginTop: '20px',
-                  textAlign: 'center',
                   background: '#1f2123',
-                  height: '40px',
+                  height: '60px',
                   lineHeight: 2.4,
                   borderRadius: '15px',
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
                 }}
               >
-                <span style={{ color: 'white', padding: '15px' }}>{link}</span>
+                <span style={{ color: '#52585e', padding: '15px' }}>{link}</span>
               </div>
               <div style={{ marginTop: '30px', minWidth: '30px' }}>
                 <Button

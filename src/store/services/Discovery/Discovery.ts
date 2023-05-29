@@ -1,5 +1,15 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { DiscoveryDaoResp, DiscoveryMemberResp, FavDAOReq, FavouriteDaoRes } from './model';
+import { 
+  DiscoveryDaoResp, 
+  DiscoveryMemberResp, 
+  FavDAOReq, 
+  FavouriteDaoRes, 
+  getMostViewedResponse, 
+  getMostActiveResponse, 
+  DiscoveryViewRequest,
+  getAllSkillsResponse,
+  getAllTagsResponse
+} from './model';
 
 
 require('dotenv').config();
@@ -18,11 +28,11 @@ export const discoveryApi = createApi({
   }),
   tagTypes: ['Fav-Dao'],
   endpoints: (builder) => ({
-    discoveryDao: builder.query<DiscoveryDaoResp, string>({
-      query: (value) => `/api/discovery/dao?${value}`,
+    discoveryDao: builder.query<DiscoveryDaoResp, {memberId: string, filter: string}>({
+      query: ({memberId, filter}) => `/api/discovery/dao/${memberId}?${filter}`,
     }),
-    discoveryMember: builder.query<DiscoveryMemberResp, string>({
-      query: (value) => `/api/discovery/member?${value}`,
+    discoveryMember: builder.query<DiscoveryMemberResp, {memberId: string, filter: string}>({
+      query: ({memberId, filter}) => `/api/discovery/member/${memberId}?${filter}`,
     }),
     getFavDaos: builder.query<FavouriteDaoRes, string>({
       query: (memberId) => `/api/dao/favourites/get/${memberId}`,
@@ -46,6 +56,34 @@ export const discoveryApi = createApi({
       }),
       invalidatesTags: ['Fav-Dao'],
     }),
+    getMostActiveDao: builder.query<getMostActiveResponse, void>({
+      query: () => `/api/discovery/mostactive/dao`,
+    }),
+    getMostViewedDao: builder.query<getMostViewedResponse, void>({
+      query: () => `/api/discovery/mostviewed/dao`,
+    }),
+    getMostActiveContributor: builder.query<getMostActiveResponse, void>({
+      query: () => `/api/discovery/mostactive/contributor`,
+    }),
+    getMostViewedContributor: builder.query<getMostViewedResponse, void>({
+      query: () => `/api/discovery/mostviewed/contributor`,
+    }),
+    addDiscoveryView: builder.mutation<any, DiscoveryViewRequest>({
+      query: (body) => ({
+        url: `/api/discovery/views/add`,
+        method: 'POST',
+        body,
+      }),
+    }),
+    getContributorSkills: builder.query<getAllSkillsResponse, void>({
+      query: () => `/api/member/skill/getall`,
+    }),
+    getContributorTags: builder.query<getAllTagsResponse, void>({
+      query: () => `/api/member/tag/getall`,
+    }),
+    getDaoTags: builder.query<getAllTagsResponse, void>({
+      query: () => `/api/dao/tag/getall`,
+    }),
   }),
 });
 
@@ -55,4 +93,15 @@ export const {
   useCreateFavDaoMutation,
   useLazyGetFavDaosQuery,
   useRemoveFavDaoMutation,
+  useLazyGetMostActiveContributorQuery,
+  useLazyGetMostActiveDaoQuery,
+  useLazyGetMostViewedContributorQuery,
+  useLazyGetMostViewedDaoQuery,
+  useAddDiscoveryViewMutation,
+  useGetContributorSkillsQuery,
+  useGetContributorTagsQuery,
+  useGetDaoTagsQuery,
+  useLazyGetContributorSkillsQuery,
+  useLazyGetDaoTagsQuery,
+  useLazyGetContributorTagsQuery
 } = discoveryApi;

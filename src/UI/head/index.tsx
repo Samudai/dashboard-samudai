@@ -7,24 +7,39 @@ interface HeadProps {
     className?: string;
     classNameRoot?: string;
     breadcrumbs?: BreadcrumbsItem[];
-    children: React.ReactNode;
+    breadcrumbsComp?: React.ReactNode;
+    children?: React.ReactNode;
     dataParentId?: string;
 }
 
-const Title: React.FC<{ title: string }> = ({ title }) => (
-    <h2 className={css.head_title}>{title}</h2>
+const Title: React.FC<{ 
+    title: string;
+    className?: string; 
+}> = ({ title, className }) => (
+    <h2 className={clsx(css.head_title, className)}>{title}</h2>
 );
 
-const Head: React.FC<HeadProps> = ({ className, classNameRoot, breadcrumbs, children, dataParentId }) => {
+const Head: React.FC<HeadProps> = ({ 
+    className, 
+    classNameRoot, 
+    breadcrumbs, 
+    breadcrumbsComp, 
+    children, dataParentId 
+}) => {
     return (
         <header className={clsx(css.head, classNameRoot)} data-analytics-parent={dataParentId}>
             <div className="container">
                 {breadcrumbs && (
                     <div className={css.head_breadcrumbs}>
                         <Breadcrumbs links={breadcrumbs} />
+                        {breadcrumbsComp}
                     </div>
                 )}
-                <div className={clsx(css.head_content, className)}>{children}</div>
+                {children && (
+                    <div className={clsx(css.head_content, className)}>
+                        {children}
+                    </div>
+                )}
             </div>
         </header>
     );

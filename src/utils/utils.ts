@@ -81,5 +81,35 @@ export const getTime = (timestamp: number) => {
 };
 
 export const getRawText = (data: Descendant[]) => {
-        return data.map((item) => Node.string(item)).join(' ').trim();
+    return data.map((item) => Node.string(item)).join(' ').trim();
+}
+
+export const getQueryParam = (obj: Record<string, any>): string => {
+  const queryParams: string[] = [];
+
+  for (let key in obj) {
+    if (obj.hasOwnProperty(key)) {
+      const value = obj[key];
+
+      if (Array.isArray(value) && value.length === 0) {
+        continue; // Skip empty arrays
+      }
+
+      if (value === '' || value === null || value === undefined) {
+        continue; // Skip empty strings and null/undefined values
+      }
+
+      if (Array.isArray(value)) {
+        const encodedKey = encodeURIComponent(key);
+        const encodedValue = value.map(item => encodeURIComponent(item)).join(',');
+        queryParams.push(`${encodedKey}=${encodedValue}`);
+      } else {
+        const encodedKey = encodeURIComponent(key);
+        const encodedValue = encodeURIComponent(value);
+        queryParams.push(`${encodedKey}=${encodedValue}`);
+      }
     }
+  }
+
+  return queryParams.join('&');
+}

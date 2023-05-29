@@ -1,0 +1,88 @@
+import { useProfile } from 'components/@pages/new-profile/providers';
+import Sprite from 'components/sprite';
+import { ProfileConnectionItem } from '../../profile-connection-item';
+import { ConnectionsSkeleton } from '../../profile-skeleton';
+import css from './profile-connections.module.scss';
+import { useFetchProfileDaos } from 'components/@pages/new-profile/lib/hooks';
+import { JobsChat } from 'components/@pages/new-jobs';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import usePopup from 'hooks/usePopup';
+import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
+import clsx from 'clsx';
+import Popup from 'components/@popups/components/Popup/Popup';
+import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
+
+export const ProfileConnections = () => {
+    const { connections } = useFetchProfileDaos();
+    const { loading } = useProfile();
+    const connectionModal = usePopup();
+    const assigneesState = usePopup<{
+        member: IMember;
+    }>();
+    
+    if(loading) {
+        return <ConnectionsSkeleton />
+    }
+
+    return (
+        <div className={css.root}>
+            <h3 className={css.title}>
+                <span className={css.title_text}>Recent Connections</span>
+                <button className={css.title_btn} onClick={() => connections.length && connectionModal.open()}>
+                    <Sprite url="/img/sprite.svg#arrow-send" />
+                </button>
+            </h3>
+
+            <div className={css.content}>
+                <ul className={css.list}>
+                    {connections.slice(0,5).map((item) => (
+                        <li className={css.list_item} key={item.member_id}>
+                            <ProfileConnectionItem
+                                data={item}
+                                onChatClick={() => assigneesState.open({
+                                    member: {
+                                        member_id: item?.member_id!,
+                                        username: item?.username!,
+                                        profile_picture: item?.profile_picture,
+                                        name: item?.name,
+                                    }
+                                })}
+                            />
+                        </li>
+                    ))}
+                </ul>
+            </div>
+
+            <PopupBox 
+                active={assigneesState.active}
+                onClose={assigneesState.close}
+                effect="side"
+                children={
+                    <JobsChat member={assigneesState.payload?.member!} onClose={assigneesState.close} />
+                }
+            />
+            <PopupBox active={connectionModal.active} onClose={connectionModal.toggle}>
+                <Popup className={css.popup_root}>
+                    <PopupTitle className={css.popup_title} title='Recent Connections' icon="/img/icons/handshake.png" />
+                    <ul className={clsx(css.list, css.popup_list)}>
+                        {connections.map((item) => (
+                            <li className={css.list_item} key={item.member_id}>
+                                <ProfileConnectionItem
+                                    data={item}
+                                    onChatClick={() => assigneesState.open({
+                                        member: {
+                                            member_id: item?.member_id!,
+                                            username: item?.username!,
+                                            profile_picture: item?.profile_picture,
+                                            name: item?.name,
+                                        }
+                                    })}
+                                />
+                            </li>
+                        ))}
+                    </ul>
+                </Popup>
+            </PopupBox>
+        </div>
+    );
+}

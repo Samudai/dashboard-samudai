@@ -51,6 +51,9 @@ export const useDAO = (callback?: () => void) => {
         if (!!path[1] && checkIfValidUUID(path[1])) {
             if (!!path[2] && path[2] === 'profile') {
                 navigate(`/${path[1]}/profile`);
+            } else if (!!path[2] && path[2] === 'connections') {
+                const newPath = path.join('/');
+                navigate(newPath);
             } else {
                 path[1] = bool ? activeDAO.id : daoid!;
                 let newPath: string;
@@ -63,6 +66,9 @@ export const useDAO = (callback?: () => void) => {
             }
         } else {
             if (!!path[1] && path[1] === 'jobs') {
+                const newPath = path.join('/');
+                navigate(newPath);
+            } else if (!!path[1] && path[1] === 'discovery') {
                 const newPath = path.join('/');
                 navigate(newPath);
             } else if (path[1] === 'messages') {

@@ -28,7 +28,7 @@ import styles from './SkillsAdd.module.scss';
 interface AddReviewProps {
   onClose: () => void;
   data?: string[];
-  changeSkills: Dispatch<SetStateAction<string[] | undefined>>;
+  changeSkills: (data: string[]) => void;
 }
 
 const AddReview: React.FC<AddReviewProps> = ({ onClose, data, changeSkills }) => {

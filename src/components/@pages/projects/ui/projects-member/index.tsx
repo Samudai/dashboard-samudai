@@ -27,7 +27,7 @@ interface ProjectsMemberProps {
     size?: number;
     icon?: React.ReactNode;
     edgeSide?: 'left' | 'right';
-    onChange: (value: IMember[]) => void;
+    onChange?: (value: IMember[]) => void;
 }
 
 export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
@@ -55,12 +55,12 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
     const handleMember = (member: IMember) => {
         if (inList(member)) {
             if (single) {
-                onChange([]);
+                onChange?.([]);
             } else {
-                onChange(values.filter((m) => m.member_id !== member.member_id));
+                onChange?.(values.filter((m) => m.member_id !== member.member_id));
             }
         } else {
-            onChange(single ? [member] : [...values, member]);
+            onChange?.(single ? [member] : [...values, member]);
         }
 
         if (closeOnClick) {
@@ -73,7 +73,7 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
         [maxShow, values]
     );
 
-    const restValuesLength = maxShow ? renderValues.length - maxShow : 0;
+    const restValuesLength = maxShow ? values.length - maxShow : 0;
 
     const style = { width: `${size}px`, height: `${size}px` };
 
@@ -86,6 +86,7 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
                         return (
                             <li
                                 className={css.members_item}
+                                data-class="item"
                                 style={{ ...style, cursor: 'pointer' }}
                                 onClick={() => window.open(`/${member.member_id}/profile`)}
                                 key={member.member_id}
@@ -101,12 +102,16 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
                     }
                 })}
                 {restValuesLength > 0 && (
-                    <li className={clsx(css.members_item, css.members_itemRest)} style={style}>
+                    <li
+                        data-class="item"
+                        className={clsx(css.members_item, css.members_itemRest)}
+                        style={style}
+                    >
                         <span> +{restValuesLength}</span>
                     </li>
                 )}
                 {!disabled && (
-                    <li className={css.members_item} style={style}>
+                    <li className={css.members_item} style={style} data-class="item">
                         <button
                             className={css.members_btn}
                             onClick={() => setIsDropdown(true)}

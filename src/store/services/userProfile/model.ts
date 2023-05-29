@@ -2,6 +2,7 @@ import {
   Member,
   MemberResponse,
   ProjectEnums,
+  FeaturedProjects
 } from '@samudai_xyz/gateway-consumer-types';
 
 export interface getMemberByIdResponse {
@@ -9,6 +10,7 @@ export interface getMemberByIdResponse {
   data?: {
     member: MemberResponse;
     socials: {
+      member_id: string;
       type: string;
       url: string;
     }[];
@@ -23,11 +25,11 @@ export interface updateMemberReq {
     did: string;
     open_for_opportunity: boolean;
     captain: boolean;
-    name: string;
-    email: string;
-    about: string;
+    name?: string;
+    email?: string;
+    about?: string;
     skills: string[];
-    profile_picture: string;
+    profile_picture?: string;
     ceramic_stream?: string;
   };
   socials: {
@@ -153,9 +155,33 @@ export interface searchMemberRes {
 
 export interface updateConnectionReq {
   connection: {
-    id: string;
+    id?: string;
     sender_id: string;
     receiver_id: string;
     status: string;
   };
+}
+
+export interface updateHourlyRate {
+  member_id: string;
+  currency: string;
+  hourly_rate: string;
+}
+
+export interface updateOpenForOpportunity {
+  member_id: string;
+  open_for_opportunity: boolean;
+}
+
+export interface getConnectionsById {
+  message: string;
+  data?: {
+    connections: MemberResponse[]
+  }
+  error?: string;
+}
+
+export interface updateFeaturedProjectsRequest {
+  member_id: string;
+  featured_projects: FeaturedProjects[]
 }

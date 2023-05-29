@@ -1,4 +1,4 @@
-import { AccessEnums, Connection } from '@samudai_xyz/gateway-consumer-types';
+import { AccessEnums, Connection, MemberResponse } from '@samudai_xyz/gateway-consumer-types';
 import { WebNotification } from '@samudai_xyz/gateway-consumer-types';
 import { ethers } from 'ethers';
 import { DAOType } from 'root/mockup/daos';
@@ -35,8 +35,8 @@ export interface CommonSliceState {
   member: {
     data: any | null;
     connections: {
-      connections: Connection[];
-      total: number;
+      connections: MemberResponse[];
+      total?: number;
     };
   } | null;
   showSettings: boolean;

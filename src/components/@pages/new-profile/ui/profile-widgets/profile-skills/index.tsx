@@ -1,0 +1,88 @@
+import { BlockTitleSkeleton } from '../../profile-skeleton';
+import usePopup from 'hooks/usePopup';
+import { useProfile } from 'components/@pages/new-profile/providers';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import SkillsAdd from 'components/@signup/ProfileSetup/steps/SetupSkills/SkillsAdd';
+import Sprite from 'components/sprite';
+import UserSkill from 'ui/UserSkill/UserSkill';
+import css from './profile-skills.module.scss';
+import Button from 'ui/@buttons/Button/Button';
+
+export const ProfileSkills = () => {
+    const { userData, loading, updateData, isMyProfile } = useProfile();
+    const skillsModal = usePopup();
+
+    const skills = userData?.member.skills || [];
+
+    const handleUpdate = (skills: string[]) => {
+        if (!userData) return;
+
+        updateData({
+            ...userData,
+            member: {
+                ...userData.member,
+                skills,
+            },
+        });
+    };
+
+    if (loading) {
+        return <BlockTitleSkeleton />;
+    }
+
+    return (
+        <div className={css.block}>
+            <h3 className={css.title}>Skills / Tech Stack</h3>
+
+            <div className={css.content}>
+                {!skills.length ? (
+                    <div className={css.skel}>
+                        {!isMyProfile && (
+                            <p className={css.skel_text} style={{ width: '200px' }}>
+                                {`Skills/Tech Stack Not Added for ${userData?.member?.name}`}
+                            </p>
+                        )}
+                        {isMyProfile && (
+                            <>
+                                <p className={css.skel_text}>
+                                    Skills/Tech Stack Not Added.
+                                </p>
+                                <Button className={css.skel_btn} color='orange-outlined' onClick={skillsModal.open}>
+                                    Add Your Skills
+                                </Button>
+                            </>
+                        )}
+                    </div>
+                ) : (
+                    <ul className={css.skills}>
+                        {skills.map((skill) => (
+                            <li className={css.skills_item} key={skill}>
+                                <UserSkill skill={skill} hideCross />
+                            </li>
+                        ))}
+                        {isMyProfile && (
+                            <li className={css.skills_item}>
+                                <button className={css.addBtn} onClick={skillsModal.open}>
+                                    <Sprite url="/img/sprite.svg#plus" />
+                                    <span>Add more</span>
+                                </button>
+                            </li>
+                        )}
+                    </ul>
+                )}
+            </div>
+
+            <PopupBox
+                active={skillsModal.active}
+                onClose={skillsModal.close}
+                children={
+                    <SkillsAdd
+                        data={skills}
+                        onClose={skillsModal.close}
+                        changeSkills={handleUpdate}
+                    />
+                }
+            />
+        </div>
+    );
+};

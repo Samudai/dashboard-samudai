@@ -32,9 +32,9 @@ import { getMemberId } from 'utils/utils';
 import styles from '../styles/AddReviewPopup.module.scss';
 
 interface AddReviewProps {
-    onClose: () => void;
-    fetchData: () => void;
-    onClose1: () => void;
+    onClose?: () => void;
+    fetchData?: () => void;
+    onClose1?: () => void;
     user?: boolean;
     dataParentId?: string;
 }
@@ -108,10 +108,10 @@ const AddReview: React.FC<AddReviewProps> = ({
                         metadata: {},
                     });
                     clearlink();
-                    onClose1();
-                    onClose();
+                    onClose1?.();
+                    onClose?.();
                     setTimeout(() => {
-                        fetchData();
+                        fetchData?.();
                     }, 3000);
                 })
                 .catch((err) => {
@@ -155,10 +155,10 @@ const AddReview: React.FC<AddReviewProps> = ({
                         metadata: {},
                     });
                     clearlink();
-                    onClose1();
-                    onClose();
+                    onClose1?.();
+                    onClose?.();
                     setTimeout(() => {
-                        fetchData();
+                        fetchData?.();
                     }, 3000);
                 })
                 .catch((err) => {
@@ -195,7 +195,7 @@ const AddReview: React.FC<AddReviewProps> = ({
                 className={styles.postBtn}
                 disabled={!computedForm.isValid}
                 onClick={addBlogHandler}
-                data-analytics-click='submit_review'
+                data-analytics-click="submit_review"
             >
                 <span>Post</span>
             </Button>

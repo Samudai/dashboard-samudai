@@ -109,7 +109,7 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
     return (
         <Popup className={css.view}>
             <div className={css.head}>
-                <h3 className={css.head_title}>{data.title}</h3>
+                <h3 className={css.head_title}>{data?.title}</h3>
                 <CloseButton onClick={onClose} />
             </div>
             <p className={css.lastupdated}>

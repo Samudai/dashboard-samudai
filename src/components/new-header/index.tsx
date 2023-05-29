@@ -23,39 +23,29 @@ const Header: React.FC = () => {
     const accountData = useTypedSelector(selectMember);
     const location = useLocation();
     const [activeLink, setActiveLink] = useState(
-        getActiveNav(location.pathname, { daoId: activeDao })
+        getActiveNav(location.pathname, { daoId: activeDao, accountId: accountData?.data?.member_id })
     );
-    const [currLink, setCurrLink] = useState(getActiveNav(location.pathname, { daoId: activeDao }));
+    const [currLink, setCurrLink] = useState(
+        getActiveNav(location.pathname, { daoId: activeDao, accountId: accountData?.data?.member_id })
+    );
     const firstRender = useRef(false);
     const feedModal = usePopup();
-    const { daoid } = useParams();
     const navigate = useNavigate();
-
-    const onClickGroup = (item: HeaderNavItem) => {
-        setActiveLink({
-            groupName: item.name,
-            links: item.sublinks.slice(),
-        });
-    };
 
     useEffect(() => {
         if (!firstRender.current) {
             firstRender.current = true;
             return;
         }
-        setActiveLink(
-            getActiveNav(location.pathname, {
-                daoId: activeDao,
-                accountId: accountData?.data?.member_id,
-            })
-        );
-        setCurrLink(
-            getActiveNav(location.pathname, {
-                daoId: activeDao,
-                accountId: accountData?.data?.member_id,
-            })
-        );
-    }, [activeDao, location.pathname]);
+        setActiveLink(getActiveNav(location.pathname, { 
+            daoId: activeDao,
+            accountId: accountData?.data?.member_id
+        }));
+        setCurrLink(getActiveNav(location.pathname, { 
+            daoId: activeDao,
+            accountId: accountData?.data?.member_id
+        }));
+    }, [activeDao, location.pathname, accountData]);
 
     useEffect(() => {
         setCurrLink(activeLink);
@@ -128,11 +118,24 @@ const Header: React.FC = () => {
                     </div>
 
                     <div
-                        className={css.header_user}
-                        // onMouseEnter={() => setCurrLink({
-                        //     groupName: profileNav.name,
-                        //     links: profileNav.sublinks.slice(),
-                        // })}
+                        className={clsx(
+                            css.header_user,
+                            currLink.groupName === profileNav.name && css.header_nav_itemActive
+                        )}
+                        onClick={() => {
+                            setActiveLink({
+                                groupName: profileNav.name,
+                                links: profileNav.sublinks.slice(),
+                            });
+                            navigate(profileNav.sublinks[0].getHref({
+                                daoId: activeDao,
+                                accountId: accountData?.data?.member_id || '',
+                            }));
+                        }}
+                        onMouseEnter={() => setCurrLink({
+                            groupName: profileNav.name,
+                            links: profileNav.sublinks.slice(),
+                        })}
                     >
                         <HeaderUser />
                     </div>
