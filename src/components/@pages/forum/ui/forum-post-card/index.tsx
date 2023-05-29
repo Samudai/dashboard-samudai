@@ -1,19 +1,19 @@
 import React, { useState } from 'react';
+import { useFetchDiscussion, useForum } from '../../lib/hooks';
+import { ForumCreate } from '../forum-create';
 import { DiscussionResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
+import usePopup from 'hooks/usePopup';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import { Editor, deserialize } from 'components/editor';
 import Button from 'ui/@buttons/Button/Button';
+import ArrowRightIcon from 'ui/SVG/ArrowRightIcon';
+import CloseIcon from 'ui/SVG/CloseIcon';
 import MarkIcon from 'ui/SVG/MarkIcon';
+import PenIcon from 'ui/SVG/PenIcon';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import css from './forum-post-card.module.scss';
-import { deserialize, Editor } from 'components/editor';
-import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import usePopup from 'hooks/usePopup';
-import { ForumCreate } from '../forum-create';
-import { useFetchDiscussion, useForum } from '../../lib/hooks';
-import ArrowRightIcon from 'ui/SVG/ArrowRightIcon';
-import PenIcon from 'ui/SVG/PenIcon';
-import CloseIcon from 'ui/SVG/CloseIcon';
 
 interface ForumPostCardProps {
     data: DiscussionResponse;
@@ -22,27 +22,30 @@ interface ForumPostCardProps {
     access: boolean;
 }
 
-export const ForumPostCard: React.FC<ForumPostCardProps> = ({ data, optIn, discussionId, access }) => {
-
+export const ForumPostCard: React.FC<ForumPostCardProps> = ({
+    data,
+    optIn,
+    discussionId,
+    access,
+}) => {
     const [isHovering, setHover] = useState(false);
 
     const createModal = usePopup();
     const { fetchDiscussions } = useForum();
-    const {
-        handleOptIn,
-        handleOptOut,
-        closeForum,
-    } = useFetchDiscussion(discussionId);
+    const { handleOptIn, handleOptOut, closeForum } = useFetchDiscussion(discussionId);
 
     const displayTags = (tags: string[]) => {
-        return tags.filter(tag => tag.toLocaleLowerCase() !== data.category.toLowerCase())
+        return tags
+            .filter((tag) => tag.toLocaleLowerCase() !== data.category.toLowerCase())
             .map((tag) => (
-                <li className={css.card_tags_item} key={tag}>{tag}</li>
+                <li className={css.card_tags_item} key={tag}>
+                    {tag}
+                </li>
             ));
     };
 
     return (
-        <div className={css.card}>
+        <div className={css.card} data-analytics-parent="forum_post_card">
             <header className={css.card_head}>
                 <div className={css.card_author}>
                     <img
@@ -66,12 +69,23 @@ export const ForumPostCard: React.FC<ForumPostCardProps> = ({ data, optIn, discu
                 </div>
 
                 {access && (
-                    <SettingsDropdown className={css.card_settings}>
-                        <SettingsDropdown.Item className={css.card_settingsItem} onClick={() => createModal.open()}>
+                    <SettingsDropdown
+                        className={css.card_settings}
+                        data-analytics-click="forum_settings_modal"
+                    >
+                        <SettingsDropdown.Item
+                            className={css.card_settingsItem}
+                            onClick={() => createModal.open()}
+                            data-analytics-click="edit_forum"
+                        >
                             <PenIcon />
                             <span>Edit</span>
                         </SettingsDropdown.Item>
-                        <SettingsDropdown.Item className={css.card_settingsItem} onClick={() => closeForum()}>
+                        <SettingsDropdown.Item
+                            className={css.card_settingsItem}
+                            onClick={() => closeForum()}
+                            data-analytics-click="close_forum"
+                        >
                             <CloseIcon />
                             <span>Close Forum</span>
                         </SettingsDropdown.Item>
@@ -79,7 +93,7 @@ export const ForumPostCard: React.FC<ForumPostCardProps> = ({ data, optIn, discu
                 )}
             </header>
 
-            <Editor 
+            <Editor
                 readOnly
                 className={css.card_description}
                 classNameEditor={css.card_description_editor}
@@ -88,40 +102,44 @@ export const ForumPostCard: React.FC<ForumPostCardProps> = ({ data, optIn, discu
 
             <footer className={css.card_footer}>
                 <div className={css.card_tags_box}>
-                    <ul className={css.card_tags}>
-                        {data.tags && displayTags(data.tags)}
-                    </ul>
+                    <ul className={css.card_tags}>{data.tags && displayTags(data.tags)}</ul>
                 </div>
-                {data.closed ? 
-                    (<div className={clsx(css.card_joinBtn, css.card_closedBtn)}>
+                {data.closed ? (
+                    <div className={clsx(css.card_joinBtn, css.card_closedBtn)}>
                         <span>Closed</span>
-                    </div>) : 
-                    optIn ? 
-                        (
+                    </div>
+                ) : optIn ? (
+                    <div
+                        className={css.card_joinContainer}
+                        onMouseEnter={() => setHover(true)}
+                        onMouseLeave={() => setHover(false)}
+                    >
+                        {isHovering ? (
                             <div
-                                className={css.card_joinContainer}
-                                onMouseEnter={() => setHover(true)}
-                                onMouseLeave={() => setHover(false)}
+                                className={clsx(css.card_joinBtn, css.card_leaveBtn)}
+                                onClick={handleOptOut}
+                                data-analytics-click="leave_button"
                             >
-                                {isHovering ? (
-                                    <div className={clsx(css.card_joinBtn, css.card_leaveBtn)} onClick={handleOptOut}>
-                                        <span>Leave</span>
-                                        <ArrowRightIcon />
-                                    </div>
-                                ) : (
-                                    <div className={clsx(css.card_joinBtn, css.card_joinedBtn)}>
-                                        <MarkIcon />
-                                        <span>Joined</span>
-                                    </div>
-                                )}
+                                <span>Leave</span>
+                                <ArrowRightIcon />
                             </div>
-                        ) :
-                        (
-                            <Button color="green" className={css.card_joinBtn} onClick={handleOptIn}>
-                                <span>Join</span>
-                            </Button>
-                        )
-                }
+                        ) : (
+                            <div className={clsx(css.card_joinBtn, css.card_joinedBtn)}>
+                                <MarkIcon />
+                                <span>Joined</span>
+                            </div>
+                        )}
+                    </div>
+                ) : (
+                    <Button
+                        color="green"
+                        className={css.card_joinBtn}
+                        onClick={handleOptIn}
+                        data-analytics-click="join_button"
+                    >
+                        <span>Join</span>
+                    </Button>
+                )}
             </footer>
             <PopupBox
                 active={createModal.active}
