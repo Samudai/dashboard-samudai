@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import axios from 'axios';
 import { changeDiscordData } from 'store/features/Onboarding/slice';
-import { useDiscordMutation } from 'store/services/Login/login';
+import { useDiscordMutation, useCompleteTrialDashboardMutation } from 'store/services/Login/login';
 import { discordRequest } from 'store/services/Login/model';
 import { useTypedDispatch } from 'hooks/useStore';
 import Loader from 'components/Loader/Loader';
@@ -14,6 +14,7 @@ require('dotenv').config();
 
 function DiscordTemp() {
   const [discordUpdate] = useDiscordMutation();
+  const [completeTrial] = useCompleteTrialDashboardMutation();
   const navigate = useNavigate();
   const jwt = localStorage.getItem('jwt');
   const dispatch = useTypedDispatch();
@@ -36,6 +37,10 @@ function DiscordTemp() {
             : navigate('/signup');
           console.log(storedData);
           localStorage.setItem('signUp', JSON.stringify(storedData));
+          completeTrial({
+            linkId: getMemberId(),
+            stepId: 'TRIAL_DASHBOARD',
+          }).catch((err) => console.log(err))
           if (localStorage.getItem('account_type') === 'admin') {
             axios
               .get(
@@ -76,11 +81,12 @@ function DiscordTemp() {
             'Failed to link discord, please close this tab and retry again',
             ''
           )();
-          setTimeout(() => {
-            window.opener = null;
-            window.open('', '_self');
-            window.close();
-          }, 10000);
+          console.log(err);
+          // setTimeout(() => {
+          //   window.opener = null;
+          //   window.open('', '_self');
+          //   window.close();
+          // }, 10000);
         });
     }
   }, []);

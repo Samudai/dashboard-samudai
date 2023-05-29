@@ -67,6 +67,7 @@
 .controls {
     margin-top: 32px;
     display: flex;
+    justify-content: space-between;
 
     &_discordBtn {
         display: flex;

@@ -4,9 +4,9 @@ import Sprite from 'components/sprite';
 import React from 'react';
 import { DiscordIcons } from '../icons/discord-icons';
 import css from './connect-discord-modal.module.scss';
+import DiscordConnectButton from 'pages/onboarding/DiscordConnectButton';
 
 interface ConnectDiscordModalProps {
-
 }
 
 export const ConnectDiscordModal: React.FC<ConnectDiscordModalProps> = (props) => {
@@ -24,11 +24,10 @@ export const ConnectDiscordModal: React.FC<ConnectDiscordModalProps> = (props) =
             <div className={css.blocks}>
                 <DiscordIcons />
             </div>
-                                
-            <button className={css.discordBtn}>
-                <Sprite url="/img/sprite.svg#inline-discord" />
-                <span>Connect Discord</span>
-            </button>
+
+            <div className={css.btn_container}>
+                <DiscordConnectButton />
+            </div>           
         </Popup>
     );
 }

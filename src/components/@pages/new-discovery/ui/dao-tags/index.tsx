@@ -27,7 +27,7 @@ export const DaoTags: React.FC<DaoTagsProps> = ({
                             <svg>
                                 <use href={`/img/sprites/discovery.svg${data.icon}`}></use>
                             </svg>
-                            <span style={{ color: data.color }}>{data.name}</span>
+                            <span style={{ color: data.color || undefined }}>{data.name}</span>
                         </li>
                     );
                 }

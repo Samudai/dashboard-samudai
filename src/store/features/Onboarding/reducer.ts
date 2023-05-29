@@ -14,6 +14,12 @@ const reducers = {
   ) => {
     state.selectedDiscord = { ...payload.selectedDiscord };
   },
+  changeTrailDashboard: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ trial_dashboard: boolean }>
+  ) => {
+    state.trialDashboard = payload.trial_dashboard;
+  },
 };
 
 export default reducers;

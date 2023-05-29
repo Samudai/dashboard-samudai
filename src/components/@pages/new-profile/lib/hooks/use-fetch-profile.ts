@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { changeProfilePicture } from 'store/features/common/slice';
 import { getMemberByIdResponse } from 'store/services/userProfile/model';
-import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
+import { useGetContributorProgressQuery, useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch } from 'hooks/useStore';
 import { getMemberId } from 'utils/utils';
 import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
@@ -13,6 +13,7 @@ export const useFetchProfile = () => {
     const [fetchUserProfile, { data: memberData, isLoading }] = useGetMemberByIdMutation({
         fixedCacheKey: memberid,
     });
+    const {data: ContributorProgressResponse} = useGetContributorProgressQuery(memberid!, {skip: !memberid});
     const [loading, setLoading] = useState(false);
     const [getDao] = useLazyGetDaoQuery();
     const dispatch = useTypedDispatch();
@@ -89,6 +90,7 @@ export const useFetchProfile = () => {
         code,
         count,
         totalDaos,
+        contributorProgress: ContributorProgressResponse?.data?.items,
         loading: loading || isLoading
     }
 };

@@ -3,6 +3,7 @@ import { string } from 'yup';
 export interface CommonSliceState {
   discord: discordData;
   selectedDiscord: GuildStatus;
+  trialDashboard: boolean;
 }
 
 export interface discordData {
@@ -42,4 +43,5 @@ export const initialState: CommonSliceState = {
     name: '',
     isOnboarded: false,
   },
+  trialDashboard: false,
 };

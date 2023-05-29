@@ -3,41 +3,52 @@ import React from 'react';
 import { ContributorScreens } from '../contributor-screens';
 import { OnboardingCarousel } from '../onboarding-carousel';
 import css from './contributor-carousel-modal.module.scss';
+import DiscordConnectButton from 'pages/onboarding/DiscordConnectButton';
+import usePopup from 'hooks/usePopup';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import { SurveyModal } from '../survey-modal';
 
 interface ContributorCarouselModalProps {
-
 }
 
 export const ContributorCarouselModal: React.FC<ContributorCarouselModalProps> = (props) => {
+    const surveyPopup = usePopup();
+
     return (
-        <Popup className={css.root}>
-            <h2 className={css.title}>What all can you do?</h2>
+        <>
+            <Popup className={css.root}>
+                <h2 className={css.title}>What all can you do?</h2>
 
-            <p className={css.text}>
-                You will be the happiest<br/>DAO Admin on Earth{' '}
-                <img src="/img/icons/handlove.png" alt="handlove" />
-            </p>
+                <p className={css.text}>
+                    You will never have to switch tabs<br/>anything DAO, it’s Samudai{' '}
+                    <img src="/img/icons/handlove.png" alt="handlove" />
+                </p>
 
-            <div className={css.carousel}>
-                <OnboardingCarousel 
-                    items={[
-                        <ContributorScreens screen={0} />,
-                        <ContributorScreens screen={1} />,
-                        <ContributorScreens screen={2} />,
-                        <ContributorScreens screen={3} />,
-                    ]}
-                />
-            </div>
+                <div className={css.carousel}>
+                    <OnboardingCarousel 
+                        items={[
+                            <ContributorScreens screen={0} />,
+                            <ContributorScreens screen={1} />,
+                            <ContributorScreens screen={2} />,
+                            <ContributorScreens screen={3} />,
+                        ]}
+                    />
+                </div>
 
-            <div className={css.controls}>
-                <button className={css.controls_disBtn}>
-                    <span>Skip</span>
-                </button>
+                <div className={css.controls}>
+                    <button
+                        className={css.controls_disBtn}
+                        onClick={surveyPopup.open}
+                    >
+                        <span>I don't feel like</span>
+                    </button>
 
-                <button className={css.controls_connectBtn}>
-                    <span>Connect Discord</span>
-                </button>
-            </div>
-        </Popup>
+                    <DiscordConnectButton />
+                </div>
+            </Popup>
+            <PopupBox active={surveyPopup.active} onClose={surveyPopup.close}>
+                <SurveyModal type='contributor' onClose={surveyPopup.close} />
+            </PopupBox>
+        </>
     );
 }

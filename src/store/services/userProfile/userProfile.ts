@@ -5,6 +5,7 @@ import store from 'store/store';
 import { 
   createConnectionReq, 
   getConnectionsById, 
+  getContributorProgressResponse, 
   getMemberByIdResponse, 
   getMemberWorkProgress, 
   searchMemberRes, 
@@ -169,7 +170,9 @@ export const userProfileApi = createApi({
       }),
       invalidatesTags: ['Member'],
     }),
-    
+    getContributorProgress: builder.query<getContributorProgressResponse, string>({
+      query: (id) => `/api/progressbar/get/contributor/${id}`,
+    }),
   }),
 });
 
@@ -193,5 +196,6 @@ export const {
   useUpdateDomainTagsForWorkMutation,
   useUpdateFeaturedProjectsMutation,
   useGetMemberWorkProgressQuery,
-  useLazyGetMemberWorkProgressQuery
+  useLazyGetMemberWorkProgressQuery,
+  useGetContributorProgressQuery
 } = userProfileApi;

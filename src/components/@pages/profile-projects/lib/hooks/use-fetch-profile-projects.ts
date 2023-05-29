@@ -25,9 +25,8 @@ export const useFetchProfileProjects = () => {
     const dispatch = useTypedDispatch();
     
     const { data: projectData } = useGetProjectByLinkIdQuery(memberId, {skip: !memberId});
-    const { data: personalTasksData } = useGetPersonalTasksQuery(memberId, {skip: !memberId});
+    const { data: personalTasksData, isLoading: secondLoading } = useGetPersonalTasksQuery(memberId, {skip: !memberId});
     const [ getAssignedTasks, {isLoading: firstLoading} ] = useLazyGetAssignedTaskQuery();
-    const [ getPersonalTasks, {isLoading: secondLoading} ] = useLazyGetPersonalTasksQuery();
     const [ getMemberWorkProgress, {isLoading: thirdLoading} ] = useLazyGetMemberWorkProgressQuery();
     const [updateColumn] = useUpdateColumnsMutation();
     const [updateRow] = useUpdateRowMutation();
@@ -55,6 +54,23 @@ export const useFetchProfileProjects = () => {
                 projectid: projectData?.data?.projects[0].project_id
             }))
     }, [projectData])
+
+    const updateAssignedTaskColumn = (taskId: string, col: number) => {
+        return updateColumn({
+            task_id: taskId,
+            col: col,
+            updated_by: memberId,
+        })
+            .unwrap()
+            .then(() => {
+                setAssignedTasks(assignedTasks.map(task => {
+                    if (task?.task_id === taskId) {
+                        return {...task, col}
+                    }
+                    return task
+                }))
+            })
+    }
 
     const updateTask = (newTask: TaskResponse, dropResult: DropResult) => {
         const oldTasks = personalTasks.slice();
@@ -125,6 +141,7 @@ export const useFetchProfileProjects = () => {
         assignedTasks,
         personalTasks,
         personalProject: projectData?.data?.projects[0],
-        updateTask
+        updateTask,
+        updateAssignedTaskColumn
     }
 }

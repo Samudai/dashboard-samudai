@@ -13,6 +13,8 @@ import {
   onboardingUpdateRequest,
   typeOfMemberReq,
   uploadProfilePicRequest,
+  TrialDashboardReq,
+  submitFeedbackReq
 } from './model';
 
 require('dotenv').config();
@@ -169,6 +171,20 @@ export const loginApi = createApi({
     >({
       query: (name) => `/api/member/checkusername/${name}`,
     }),
+    completeTrialDashboard: builder.mutation<any, TrialDashboardReq>({
+      query: (body) => ({
+        url: `/api/onboarding/add`,
+        method: 'POST',
+        body,
+      }),
+    }),
+    submitFeedback: builder.mutation<any, submitFeedbackReq>({
+      query: (body) => ({
+        url: `/api/feedback/survey`,
+        method: 'POST',
+        body,
+      }),
+    }),
   }),
 });
 
@@ -190,4 +206,6 @@ export const {
   useConnectAppsSendMutation,
   useUpdateProfilePicMutation,
   useGnosisAuthMutation,
+  useCompleteTrialDashboardMutation,
+  useSubmitFeedbackMutation,
 } = loginApi;

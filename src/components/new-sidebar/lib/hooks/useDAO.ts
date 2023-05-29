@@ -50,7 +50,8 @@ export const useDAO = (callback?: () => void) => {
         const path = window.location.pathname.split('/');
         if (!!path[1] && checkIfValidUUID(path[1])) {
             if (!!path[2] && path[2] === 'profile') {
-                navigate(`/${path[1]}/profile`);
+                const newPath = path.join('/');
+                navigate(newPath);
             } else if (!!path[2] && path[2] === 'connections') {
                 const newPath = path.join('/');
                 navigate(newPath);

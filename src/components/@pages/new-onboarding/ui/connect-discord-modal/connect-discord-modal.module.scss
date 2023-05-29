@@ -47,6 +47,13 @@
     }
 }
 
+.btn_container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 20px;
+}
+
 .blocks {
     padding-top: 10px;
     border-radius: 21px 21px 0 0;

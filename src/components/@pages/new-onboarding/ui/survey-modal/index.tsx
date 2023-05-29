@@ -3,12 +3,48 @@ import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import React from 'react';
 import Select from 'ui/@form/Select/Select';
 import css from './survey-modal.module.scss';
+import { useSubmitFeedbackMutation } from 'store/services/Login/login';
+import { submitFeedbackReq } from 'store/services/Login/model';
+import { getMemberId } from 'utils/utils';
+import { toast } from 'utils/toast';
+import { useNavigate } from 'react-router-dom';
 
 interface SurveyModalProps {
-
+    type: 'admin' | 'contributor';
+    onClose: () => void;
 }
 
-export const SurveyModal: React.FC<SurveyModalProps> = (props) => {
+const feedbackOptions = [
+    'Too confusing for me',
+    'I have better alternative',
+    'Didn’t get enough time to explore',
+    'Other (Reason text)'
+]
+
+export const SurveyModal: React.FC<SurveyModalProps> = ({ type, onClose }) => {
+    const [submitFeedback] = useSubmitFeedbackMutation();
+    const navigate = useNavigate();
+
+    const handleSubmit = async (feedback: string) => {
+        const payload: submitFeedbackReq = {
+            feedback: {
+                member_id: getMemberId(),
+                type_of_member: type,
+                feedback
+            }
+        }
+        await submitFeedback(payload)
+            .unwrap()
+            .then((res) => {
+                toast('Success', 5000, 'Feedback submitted!', '')();
+                navigate('/signup');
+            })
+            .catch((err) => {
+                toast('Success', 5000, 'Failed to submit feedback', '')();
+                console.log(err)
+            })
+    }
+
     return (
         <Popup className={css.root}>
             <div className={css.wrapper}>
@@ -28,14 +64,19 @@ export const SurveyModal: React.FC<SurveyModalProps> = (props) => {
                     </Select.Button>
                     
                     <Select.List className={css.select_list}>
-                        <Select.Item className={css.select_item}>Option 1</Select.Item>
-                        <Select.Item className={css.select_item}>Option 2</Select.Item>
-                        <Select.Item className={css.select_item}>Option 3</Select.Item>
+                        {feedbackOptions.map(option => (
+                            <Select.Item
+                                className={css.select_item}
+                                onClick={() => handleSubmit(option)}
+                            >
+                                {option}
+                            </Select.Item>
+                        ))}
                     </Select.List>
                 </Select>
 
                 <div className={css.controls}>
-                    <button className={css.controls_backBtn}>
+                    <button className={css.controls_backBtn} onClick={onClose}>
                         <span>Go back</span>
                     </button>
 

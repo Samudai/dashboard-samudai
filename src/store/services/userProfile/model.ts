@@ -4,6 +4,7 @@ import {
   ProjectEnums,
   FeaturedProjects,
 } from '@samudai_xyz/gateway-consumer-types';
+import { ContributorItems } from '@samudai_xyz/gateway-consumer-types/dist/types/activity/enums';
 
 export interface getMemberByIdResponse {
   message: string;
@@ -197,6 +198,16 @@ export interface getMemberWorkProgress {
   message: string;
   data?: {
     member_work_progress: MemberWorkProgress;
+  };
+  error?: string;
+}
+
+export interface getContributorProgressResponse {
+  message: string;
+  data?: {
+    items: {
+      [key in ContributorItems]: boolean;
+    }
   };
   error?: string;
 }

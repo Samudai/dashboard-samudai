@@ -124,7 +124,7 @@ const router: IRoute[] = [
     },
     {
         path: '/signup',
-        component: React.lazy(() => import('pages/sign-up/SignUp')),
+        component: React.lazy(() => import('pages/onboarding')),
         sidebar: true,
         access: [],
     },

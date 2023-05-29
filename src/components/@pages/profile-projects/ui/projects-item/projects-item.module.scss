@@ -30,7 +30,7 @@
     }
 
     &_5 {
-        width: 130px;
+        width: 150px;
     }
 
     @for $i from 2 through 4 {
@@ -122,29 +122,63 @@
 }
 
 .label {
-    &::before {
-        content: attr(data-label);
-        display: block;
-        padding: 6px 16px;
-        min-width: 122px;
-        border-radius: 31px;
+    display: block;
+    min-width: 122px;
+    border-radius: 31px;
+    height: 30px;
 
-        font: 700 16px/1.4 $lato;
-        text-transform: capitalize;
-    }
+    font: 700 16px/1.4 $lato;
+    text-transform: capitalize;
 
-    &[data-label="to-do"]::before {
+    &_lavender {
         background: $clr-lavender;
         color: #5900AB;
     }
     
-    &[data-label="in progress"]::before {
+    &_yellow {
         background: $clr-yellow;
         color: #978800;
     }
 
-    &[data-label="done"]::before {
+    &_green {
         background: $clr-green;
         color: #24B500;
+    }
+}
+
+.select {
+    margin-top: 24px;
+
+    &_button,
+    &_item {
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        margin: 10px 0;
+        width: 150px;
+    }
+
+    &_button {
+        min-height: unset;
+        height: 40px !important;
+    }
+
+    &_list {
+        padding: 20px;
+        width: fit-content;
+        display: flex;
+        flex-wrap: wrap;
+        margin: 15px 0px 0px -40px;
+        box-shadow: 0px 6.63793px 26.5517px rgba(0, 0, 0, 0.35);
+    }
+
+    &_item {
+        cursor: pointer;
+        padding: 16px 20px;
+
+        &:hover {
+            background: $clr-black;
+        }
     }
 }
