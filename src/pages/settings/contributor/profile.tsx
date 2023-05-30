@@ -22,6 +22,7 @@ import TextArea from 'ui/@form/TextArea/TextArea';
 import Switch from 'ui/Switch/Switch';
 import Select from 'ui/@form/Select/Select';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
+import { getMemberByIdResponse } from 'store/services/userProfile/model';
 
 interface ProfileProps {}
 
@@ -34,6 +35,9 @@ interface FormDataType {
     NFT: string | null;
     bio: string;
     present_role: string;
+    open_for_opportunity: boolean;
+    domain_tags_for_work: string[];
+    hourly_rate: number | null;
 }
 
 const getDefaultLinks = () => ({
@@ -110,9 +114,12 @@ const Profile: React.FC<ProfileProps> = (props) => {
         links: getDefaultLinks(),
         bio: '',
         present_role: '',
+        open_for_opportunity: false,
+        domain_tags_for_work: [],
+        hourly_rate: null,
     });
 
-    const AfterFetch = (res: any) => {
+    const AfterFetch = (res: getMemberByIdResponse) => {
         setData(res?.data?.member);
         setDefaultUserName(res.data?.member?.username || '');
         const socials = getDefaultLinks();
@@ -120,15 +127,20 @@ const Profile: React.FC<ProfileProps> = (props) => {
             (val: any) => (socials[val.type as keyof FormDataLinksType] = val.url)
         );
         setSubDomain(res.data?.member?.subdomain || '');
+        const member = res?.data?.member;
+        console.log(member);
         const data: FormDataType = {
-            name: res.data?.member?.name || '',
-            username: res.data?.member?.username || '',
-            skills: res?.data?.member?.skills || [],
+            name: member?.name || '',
+            username: member?.username || '',
+            skills: member?.skills || [],
             avatar: null,
             NFT: null,
             links: socials,
-            bio: '',
-            present_role: '',
+            bio: member?.about || '',
+            present_role: member?.present_role || '',
+            open_for_opportunity: member?.open_for_opportunity || false,
+            domain_tags_for_work: member?.domain_tags_for_work || [],
+            hourly_rate: member?.hourly_rate ? Number(member?.hourly_rate) : null,
         };
         setFormData(data);
         setUserLinks(socials);
@@ -214,17 +226,22 @@ const Profile: React.FC<ProfileProps> = (props) => {
 
             const payload = {
                 member: {
+                    ...data,
                     member_id: getMemberId(),
                     username: formData.username.toLowerCase().trim(),
                     did: data?.did || '',
-                    open_for_opportunity: data?.open_for_opportunity || false,
+                    open_for_opportunity: formData?.open_for_opportunity,
                     captain: data?.captain || false,
                     name: formData.name,
                     email: data?.email || '',
-                    about: data?.about || '',
-                    skills: data?.skills || [],
+                    about: formData?.bio,
+                    skills: formData?.skills,
                     profile_picture: picUrl || data?.profile_picture || '',
                     ceramin_stream: data?.ceramic_stream || '',
+                    present_role: formData?.present_role,
+                    domain_tags_for_work: formData?.domain_tags_for_work,
+                    hourly_rate: String(formData?.hourly_rate),
+                    currency: data?.currency || 'USDT',
                 },
                 socials: [
                     {
@@ -294,6 +311,17 @@ const Profile: React.FC<ProfileProps> = (props) => {
         });
     };
 
+    const handleAddJobTags = (tag: string) => {
+        setFormData({ ...formData, domain_tags_for_work: [...formData.domain_tags_for_work, tag] });
+    };
+
+    const handleRemoveJobTags = (tag: string) => {
+        setFormData({
+            ...formData,
+            domain_tags_for_work: formData.domain_tags_for_work.filter((s) => s !== tag),
+        });
+    };
+
     const handleAvatar = (file: File) => {
         if (file!.size > 1000000) {
             toast('Failure', 5000, 'Please Select an Image less than 1MB', '')();
@@ -308,6 +336,8 @@ const Profile: React.FC<ProfileProps> = (props) => {
     };
 
     // return <SettingsProfileSkeleton />
+
+    console.log(formData);
 
     return (
         <div className={css.main}>
@@ -458,7 +488,10 @@ const Profile: React.FC<ProfileProps> = (props) => {
                                     </h3>
                                     <Switch 
                                         className={css.openFor_switch}
-                                        active 
+                                        active={formData.open_for_opportunity}
+                                        onClick={() => setFormData(
+                                            {...formData, open_for_opportunity: !formData.open_for_opportunity}
+                                        )}
                                     />
                                 </div>
                             </div>
@@ -467,9 +500,9 @@ const Profile: React.FC<ProfileProps> = (props) => {
                                 <EditProfileSkills
                                     title="Open to Work"
                                     subtitle="Domains you’re open to work"
-                                    skills={['Investment', 'Marketing', 'Videography', 'Podcasting']}
-                                    onAddSkill={() => {}}
-                                    onRemoveSkill={() => {}}
+                                    skills={formData.domain_tags_for_work}
+                                    onAddSkill={handleAddJobTags}
+                                    onRemoveSkill={handleRemoveJobTags}
                                 />
                             </div>
                         </>
@@ -487,7 +520,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
 
                             <div className={css.rate}>
                                 <Select className={css.rate_select} closeClickOuside>
-                                    <Select.Button className={css.rate_select_btn} arrow>
+                                    <Select.Button className={css.rate_select_btn} disabled arrow>
                                         USDT
                                     </Select.Button>
 
@@ -500,16 +533,21 @@ const Profile: React.FC<ProfileProps> = (props) => {
 
                                 <Input 
                                     className={css.rate_input}
-                                    onChange={() => {}}
-                                    placeholder="Ammount"
-                                    value=""
+                                    placeholder="Amount"
+                                    value={formData.hourly_rate || ''}
+                                    onChange={e => {
+                                        const re = /^\d+(\.\d+)*$/;
+                                        if (e.target.value === '' || re.test(e.target.value)) {
+                                            setFormData({...formData, hourly_rate: +e.target.value})
+                                        }
+                                    }}
                                 />
 
-                                <SettingsDropdown className={css.rate_settings}>
+                                {/* <SettingsDropdown className={css.rate_settings}>
                                     <SettingsDropdown.Item>Option 1</SettingsDropdown.Item>
                                     <SettingsDropdown.Item>Option 2</SettingsDropdown.Item>
                                     <SettingsDropdown.Item>Option 3</SettingsDropdown.Item>
-                                </SettingsDropdown>
+                                </SettingsDropdown> */}
                             </div>
                         </div>
                     }

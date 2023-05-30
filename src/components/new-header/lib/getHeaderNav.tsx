@@ -24,9 +24,10 @@ export const getProfileNav = (): HeaderNavItem => ({
     name: 'Account',
     icon: () => <SidebarIcons.Sms />,
     sublinks: [
-        { type: 'link', name: 'Profile', getHref: (payload) => `/${payload?.accountId}/profile`},
+        { type: 'link', name: 'Profile', getHref: (payload) => `/${payload?.accountId}/profile`, exact: true},
         { type: 'link', name: 'Projects', getHref: (payload) => `/${payload?.accountId}/profile/projects` },
         { type: 'link', name: 'Connections', getHref: (payload) => `/${payload?.accountId}/connections` },
+        { type: 'link', name: 'Settings', getHref: (payload) => `/${payload?.accountId}/settings/contributor` },
     ],
 })
 
