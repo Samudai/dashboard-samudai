@@ -125,9 +125,9 @@ export const useDAO = (callback?: () => void) => {
                 setActiveDAO(dao?.find((val) => val.id === daoid) || dao![0] || ({} as DAOType));
                 if (!!dao![0].id) {
                     if (!!loadUrl) {
-                        if (loadUrl === '/' || '/signup' || '/check')
+                        if (loadUrl === '/' || '/signup' || '/check' || '/login')
                             navigate(`/${dao![0].id}/dashboard/1`);
-                        loadUrl !== ('/check' || '/' || '/signup' || '/jobs')
+                        loadUrl !== ('/check' || '/' || '/signup' || '/jobs' || '/login')
                             ? navigate(loadUrl)
                             : navigate(`/${dao![0].id}/dashboard/1`);
                     }

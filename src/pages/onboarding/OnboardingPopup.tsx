@@ -4,13 +4,13 @@ import { useEffect } from "react";
 
 interface OnboardingPopupProps {
     timestamp: number;
-    content: any;
+    Component: React.FC<any>;
     skippable?: boolean;
     callback?: () => void;
 }
 
 const OnboardingPopup: React.FC<OnboardingPopupProps> = ({
-    timestamp, content, skippable, callback
+    timestamp, Component, skippable, callback
 }) => {
     const popup = usePopup();
 
@@ -27,7 +27,7 @@ const OnboardingPopup: React.FC<OnboardingPopupProps> = ({
 
     return (
         <PopupBox active={popup.active} onClose={() => skippable && popup.close()}>
-            {content}
+            <Component onClose={popup.close}/>
         </PopupBox>
     );
 }

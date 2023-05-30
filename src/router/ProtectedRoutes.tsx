@@ -5,7 +5,7 @@ import '@samudai_xyz/gateway-consumer-types';
 import { selectJwt, selectProvider } from 'store/features/common/slice';
 import store from 'store/store';
 import { useTypedSelector } from 'hooks/useStore';
-import SignUp from 'pages/sign-up/SignUp';
+import Login from 'pages/onboarding/ConnectWallet';
 
 const useAuth = (providerEth: Web3Provider | null) => {
   const jwt = localStorage.getItem('jwt');
@@ -18,7 +18,7 @@ const useAuth = (providerEth: Web3Provider | null) => {
 const ProtectedRoutes = () => {
   const providerEth: Web3Provider | null = useTypedSelector(selectProvider);
   const isAuth = useAuth(providerEth);
-  return isAuth ? <Outlet /> : <SignUp />;
+  return isAuth ? <Outlet /> : <Login />;
 };
 
 export default ProtectedRoutes;

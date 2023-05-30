@@ -76,7 +76,6 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({
               did: did!,
             },
             inviteCode: !!inviteCode ? inviteCode : undefined,
-            existing: true,
           })
             .unwrap()
             .then((res) => {
@@ -122,7 +121,7 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({
                       account_type: res?.data?.member_type!,
                     })
                   );
-                  localStorage.setItem('account_type', res?.data?.member_type!);
+                    
 
                   step === 3 && onNextModalSkip?.(SignUpModals.ConnectApps);
                   step === 4 && onNextModalSkip?.(SignUpModals.ProfileSetup);

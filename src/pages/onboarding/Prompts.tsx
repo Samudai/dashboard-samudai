@@ -18,20 +18,22 @@ const Prompt = () => {
       stepId: 'TRIAL_DASHBOARD'
     }).catch((err) => console.log(err))
   }
+  
+  console.log(memberType);
 
   return (
     <>
-      <OnboardingPopup timestamp={60} content={<ConnectDiscordModal />} skippable />
+      <OnboardingPopup timestamp={60} Component={ConnectDiscordModal} skippable />
       {memberType === 'contributor' ? (
         <OnboardingPopup
           timestamp={180}
-          content={<ContributorCarouselModal />}
+          Component={ContributorCarouselModal}
           callback={updateTrialDashboard}
         />
       ) : (
         <OnboardingPopup
           timestamp={180}
-          content={<DaoCarouselModal />}
+          Component={DaoCarouselModal}
           callback={updateTrialDashboard}
         />
       )}

@@ -20,6 +20,12 @@ const reducers = {
   ) => {
     state.trialDashboard = payload.trial_dashboard;
   },
+  changeGoTo: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ goTo?: number }>
+  ) => {
+    state.goTo = payload.goTo;
+  },
 };
 
 export default reducers;

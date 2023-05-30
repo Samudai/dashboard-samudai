@@ -4,6 +4,7 @@ export interface CommonSliceState {
   discord: discordData;
   selectedDiscord: GuildStatus;
   trialDashboard: boolean;
+  goTo?: number;
 }
 
 export interface discordData {
@@ -44,4 +45,5 @@ export const initialState: CommonSliceState = {
     isOnboarded: false,
   },
   trialDashboard: false,
+  goTo: undefined
 };

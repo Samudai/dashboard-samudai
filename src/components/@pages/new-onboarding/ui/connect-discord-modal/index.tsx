@@ -7,11 +7,12 @@ import css from './connect-discord-modal.module.scss';
 import DiscordConnectButton from 'pages/onboarding/DiscordConnectButton';
 
 interface ConnectDiscordModalProps {
+    onClose?: () => void;
 }
 
-export const ConnectDiscordModal: React.FC<ConnectDiscordModalProps> = (props) => {
+export const ConnectDiscordModal: React.FC<ConnectDiscordModalProps> = ({onClose}) => {
     return (
-        <Popup className={css.connect}>
+        <Popup className={css.connect} onClose={onClose}>
             <PopupTitle 
                 icon="/img/icons/create-form.png"
                 title="Connect Discord"

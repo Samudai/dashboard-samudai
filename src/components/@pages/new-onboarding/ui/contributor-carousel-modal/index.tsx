@@ -9,9 +9,10 @@ import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import { SurveyModal } from '../survey-modal';
 
 interface ContributorCarouselModalProps {
+    onClose?: () => void;
 }
 
-export const ContributorCarouselModal: React.FC<ContributorCarouselModalProps> = (props) => {
+export const ContributorCarouselModal: React.FC<ContributorCarouselModalProps> = ({onClose}) => {
     const surveyPopup = usePopup();
 
     return (
@@ -38,7 +39,9 @@ export const ContributorCarouselModal: React.FC<ContributorCarouselModalProps> =
                 <div className={css.controls}>
                     <button
                         className={css.controls_disBtn}
-                        onClick={surveyPopup.open}
+                        onClick={() => {
+                            surveyPopup.open();
+                        }}
                     >
                         <span>I don't feel like</span>
                     </button>
@@ -47,7 +50,7 @@ export const ContributorCarouselModal: React.FC<ContributorCarouselModalProps> =
                 </div>
             </Popup>
             <PopupBox active={surveyPopup.active} onClose={surveyPopup.close}>
-                <SurveyModal type='contributor' onClose={surveyPopup.close} />
+                <SurveyModal type='contributor' onClose={surveyPopup.close} callback={onClose} />
             </PopupBox>
         </>
     );

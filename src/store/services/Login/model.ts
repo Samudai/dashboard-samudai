@@ -8,7 +8,6 @@ export interface LoginRequest {
     did: string;
   };
   inviteCode?: string;
-  existing?: boolean;
 }
 
 export interface LoginResponse {
@@ -115,7 +114,7 @@ export interface departmentRequest {
 
 export interface typeOfMemberReq {
   linkId: string;
-  stepId: 'type_of_member';
+  stepId: 'TYPE_OF_MEMBER';
   value: {
     user: 'admin' | 'contributor';
     name: string;

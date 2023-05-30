@@ -9,9 +9,10 @@ import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import { SurveyModal } from '../survey-modal';
 
 interface DaoCarouselModalProps {
+    onClose?: () => void;
 }
 
-export const DaoCarouselModal: React.FC<DaoCarouselModalProps> = () => {
+export const DaoCarouselModal: React.FC<DaoCarouselModalProps> = ({onClose}) => {
     const surveyPopup = usePopup();
 
     return (
@@ -38,7 +39,12 @@ export const DaoCarouselModal: React.FC<DaoCarouselModalProps> = () => {
                 </div>
 
                 <div className={css.controls}>
-                    <button className={css.controls_disBtn}>
+                    <button
+                        className={css.controls_disBtn}
+                        onClick={() => {
+                            surveyPopup.open();
+                        }}
+                    >
                         <span>I don’t feel like</span>
                     </button>
 
@@ -46,7 +52,7 @@ export const DaoCarouselModal: React.FC<DaoCarouselModalProps> = () => {
                 </div>
             </Popup>
             <PopupBox active={surveyPopup.active} onClose={surveyPopup.close}>
-                <SurveyModal type='admin' onClose={surveyPopup.close} />
+                <SurveyModal type='admin' onClose={() => surveyPopup.close()} callback={onClose}/>
             </PopupBox>
         </>
     );

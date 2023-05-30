@@ -13,11 +13,13 @@ export const selectDiscord = (state: RootState) => state.onboardingReducer.disco
 export const selectSelectedDiscord = (state: RootState) =>
   state.onboardingReducer.selectedDiscord;
 export const selectTrialDashboard = (state: RootState) => state.onboardingReducer.trialDashboard;
+export const selectGoTo = (state: RootState) => state.onboardingReducer.goTo;
 
 export const {
   changeDiscordData,
   changeSlectedDiscord,
-  changeTrailDashboard
+  changeTrailDashboard,
+  changeGoTo
 } = onboardingSlice.actions;
 
 export default onboardingSlice.reducer;

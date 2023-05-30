@@ -26,6 +26,7 @@ const Login = React.lazy(() => import('pages/Login/Login'));
 const Notion = React.lazy(() => import('pages/Notion/Notion'));
 const PipelineFormPage = React.lazy(() => import('pages/pipeline-form'));
 const Onboarding = React.lazy(() => import('pages/onboarding'));
+const ConnectWallet = React.lazy(() => import('pages/onboarding/ConnectWallet'));
 // const SignUp = React.lazy(() => import('pages/sign-up/SignUp'));
 
 const Routing = () => {
@@ -55,7 +56,7 @@ const Routing = () => {
         );
         let url = window.location.href.replace(window.location.origin, '');
         if (!urlLoad) {
-          if (url === '/' || url === '/login' || url === '/signup' || url === '/')
+          if (url === '/' || url === '/')
             url = '/dashboard/1';
           dispatch(changeUrl({ url: url }));
           setUrl(url);
@@ -98,9 +99,9 @@ const Routing = () => {
   return (
     <Routes>
       {process.env.REACT_APP_ENV !== 'production' && (
-        <Route path="/login" element={<Login />} />
+        <Route path="/login" element={<ConnectWallet />} />
       )}
-      <Route path="" element={<SignUp />} />
+      <Route path="" element={<Onboarding />} />
       <Route path="/signup" element={<Onboarding />} />
       <Route path="/onboarding" element={<Onboarding />} />
       <Route path="/discord" element={<DiscordTemp />} />

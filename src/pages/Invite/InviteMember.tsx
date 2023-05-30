@@ -15,7 +15,7 @@ const Invite = () => {
   const { inviteid } = useParams();
   useEffect(() => {
     localStorage.setItem('inviteid', inviteid || '');
-    window.open(window.location.origin + '/signup', '_self');
+    window.open(window.location.origin + '/login', '_self');
   }, []);
 
   return (

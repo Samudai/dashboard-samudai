@@ -9,7 +9,7 @@ require('dotenv').config();
 const router: IRoute[] = [
     {
         path: '/login',
-        component: React.lazy(() => import('pages/Login/Login')),
+        component: React.lazy(() => import('pages/onboarding/ConnectWallet')),
         sidebar: false,
         access: ['authorization'],
     },
