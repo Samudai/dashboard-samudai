@@ -1,5 +1,5 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { Activity, FormResponse, MemberReviewResponse } from '@samudai_xyz/gateway-consumer-types';
+import { FormResponse, MemberReviewResponse } from '@samudai_xyz/gateway-consumer-types';
 import store from 'store/store';
 import { DiscordEventsRes, activityResponse, addReviewRequest, addUserReviewReq, createDashboardRequest, createFormReq, dashboardIdResponse, getBlogResponse, getDefaultProviderRequest, getFormRes, getReviewResponse, updateDaosocialsReq, updateDashBoardRequest, updateDashboardNameRequest, updateFormReq } from './model';
 
@@ -15,7 +15,7 @@ export const dashboardApi = createApi({
     prepareHeaders: (headers, { getState }) => {
       if (true) {
         headers.set('authorization', `Bearer ${localStorage.getItem('jwt')}`);
-        headers.set('daoId', store.getState().commonReducer.activeDao);
+        headers.set('daoId', localStorage.getItem('daoid') || store.getState().commonReducer.activeDao);
       }
       return headers;
     },

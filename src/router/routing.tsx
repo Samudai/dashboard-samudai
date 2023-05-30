@@ -56,7 +56,7 @@ const Routing = () => {
         );
         let url = window.location.href.replace(window.location.origin, '');
         if (!urlLoad) {
-          if (url === '/' || url === '/')
+          if (url === '/' || url === '/login' || url === '/signup' || url === '/')
             url = '/dashboard/1';
           dispatch(changeUrl({ url: url }));
           setUrl(url);

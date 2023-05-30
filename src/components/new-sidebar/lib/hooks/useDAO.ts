@@ -13,14 +13,17 @@ import {
     changeSnapshot,
     changeTokenGating,
     selectActiveDaoName,
+    selectDaoList,
     selectUrl,
 } from 'store/features/common/slice';
-import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
+import { useLazyGetDaoByDaoIdQuery, useLazyGetDaoQuery } from 'store/services/Dao/dao';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { getArrayFromObject } from 'utils/arrayHelperFunctions';
 import checkIfValidUUID from 'utils/checkIfValidUUID';
 import { getMemberId } from 'utils/utils';
 import { getInitial } from '../getInitial';
+import { selectTrialDashboard } from 'store/features/Onboarding/slice';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 
 export const useDAO = (callback?: () => void) => {
     const dispatch = useTypedDispatch();
@@ -28,8 +31,11 @@ export const useDAO = (callback?: () => void) => {
     const activeDaoName = useTypedSelector(selectActiveDaoName);
     const { daoid } = useParams();
     const navigate = useNavigate();
+    const trialDashboard = useTypedSelector(selectTrialDashboard);
+    const daoList = useTypedSelector(selectDaoList);
 
     const [getDao] = useLazyGetDaoQuery();
+    const [getTrialDao] = useLazyGetDaoByDaoIdQuery();
     const [activeDAO, setActiveDAO] = useState<DAOType>({
         id: '',
         name: '',
@@ -170,6 +176,34 @@ export const useDAO = (callback?: () => void) => {
         }
     };
 
+    const fetchTrialDao = async () => {
+        const trialDao = 'dd304ed6-f758-4dec-8413-3d972eb08a39';
+        localStorage.setItem('daoid', trialDao);
+        try {
+            const response = await getTrialDao(trialDao).unwrap();
+            console.log('response:', response);
+            const dao = response.data?.dao!;
+            dispatch(changeAccessList({ accessList: {trialDao: AccessEnums.AccessType.VIEW} }));
+            dispatch(changeActiveDao({ activeDao: dao.dao_id }));
+            dispatch(changeActiveDaoName({ activeDaoName: dao.name }));
+            setInitial(getInitial(dao.name));
+            dispatch(changeTokenGating({ token_gating: false }));
+            dispatch(changeGuildId({ guildId: dao.guild_id }));
+
+            const daoDetails = {
+                id: dao.dao_id,
+                name: dao.name,
+                token_gating: false,
+                guildId: dao.guild_id,
+            }
+            setDAOList([daoDetails]);
+            setActiveDAO(daoDetails);
+            navigate(`/${dao.dao_id}/dashboard/1`);
+        } catch (err) {
+            console.error(err);
+        }
+    };
+
     useEffect(() => {
         fetchDao();
     }, []);
@@ -179,9 +213,16 @@ export const useDAO = (callback?: () => void) => {
     }, [daoid]);
 
     useEffect(() => {
+        if (trialDashboard) {
+            fetchTrialDao();
+        }
+    }, [trialDashboard]);
+
+    useEffect(() => {
         const localData = localStorage.getItem('signUp');
         const parsedData = !!localData && JSON.parse(localData);
         const member_id = !!parsedData && parsedData.member_id;
+        if (trialDashboard) return;
         getDao(member_id)
             .unwrap()
             .then((res) => {

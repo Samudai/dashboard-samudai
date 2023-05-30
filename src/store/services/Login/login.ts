@@ -12,9 +12,9 @@ import {
   onBoardingUpdateResponse,
   onboardingUpdateRequest,
   typeOfMemberReq,
-  uploadProfilePicRequest,
   TrialDashboardReq,
-  submitFeedbackReq
+  submitFeedbackReq,
+  BotAddedReq
 } from './model';
 
 require('dotenv').config();
@@ -178,6 +178,13 @@ export const loginApi = createApi({
         body,
       }),
     }),
+    completeBotAdded: builder.mutation<any, BotAddedReq>({
+      query: (body) => ({
+        url: `/api/onboarding/add`,
+        method: 'POST',
+        body,
+      }),
+    }),
     submitFeedback: builder.mutation<any, submitFeedbackReq>({
       query: (body) => ({
         url: `/api/feedback/survey`,
@@ -208,4 +215,5 @@ export const {
   useGnosisAuthMutation,
   useCompleteTrialDashboardMutation,
   useSubmitFeedbackMutation,
+  useCompleteBotAddedMutation,
 } = loginApi;

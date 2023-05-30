@@ -6,6 +6,7 @@ import {
   createConnectionReq, 
   getConnectionsById, 
   getContributorProgressResponse, 
+  getDiscordGuilds, 
   getMemberByIdResponse, 
   getMemberWorkProgress, 
   searchMemberRes, 
@@ -173,6 +174,9 @@ export const userProfileApi = createApi({
     getContributorProgress: builder.query<getContributorProgressResponse, string>({
       query: (id) => `/api/progressbar/get/contributor/${id}`,
     }),
+    getDiscordGuilds: builder.query<getDiscordGuilds, string>({
+      query: (id) => `/api/discord/get/guilds/${id}`,
+    }),
   }),
 });
 
@@ -197,5 +201,6 @@ export const {
   useUpdateFeaturedProjectsMutation,
   useGetMemberWorkProgressQuery,
   useLazyGetMemberWorkProgressQuery,
-  useGetContributorProgressQuery
+  useGetContributorProgressQuery,
+  useLazyGetDiscordGuildsQuery,
 } = userProfileApi;

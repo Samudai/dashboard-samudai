@@ -48,7 +48,7 @@ export const DaoCarouselModal: React.FC<DaoCarouselModalProps> = ({onClose}) => 
                         <span>I don’t feel like</span>
                     </button>
 
-                    <DiscordConnectButton />
+                    <DiscordConnectButton isTrialComplete />
                 </div>
             </Popup>
             <PopupBox active={surveyPopup.active} onClose={surveyPopup.close}>

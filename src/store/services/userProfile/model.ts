@@ -5,6 +5,7 @@ import {
   FeaturedProjects,
 } from '@samudai_xyz/gateway-consumer-types';
 import { ContributorItems } from '@samudai_xyz/gateway-consumer-types/dist/types/activity/enums';
+import { discordData } from 'store/features/Onboarding/state';
 
 export interface getMemberByIdResponse {
   message: string;
@@ -209,5 +210,11 @@ export interface getContributorProgressResponse {
       [key in ContributorItems]: boolean;
     }
   };
+  error?: string;
+}
+
+export interface getDiscordGuilds {
+  message: string;
+  data?: discordData;
   error?: string;
 }

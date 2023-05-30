@@ -132,6 +132,11 @@ export interface TrialDashboardReq {
   stepId: 'TRIAL_DASHBOARD';
 }
 
+export interface BotAddedReq {
+  linkId: string;
+  stepId: 'BOT_ADDED';
+}
+
 export interface submitFeedbackReq {
   feedback: Feedback;
 }
