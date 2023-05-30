@@ -52,6 +52,7 @@ const ConnectWallet = () => {
                                 })
                             );
                             localStorage.setItem('account_type', res?.data?.member_type!);
+                            localStorage.setItem('access_token', Date.now().toString());
                             if (!res?.data?.isOnboarded) {
                                 sessionStorage.setItem('new', JSON.stringify(res?.data?.member));
                                 localStorage.removeItem('google calendar');

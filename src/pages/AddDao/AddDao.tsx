@@ -33,7 +33,6 @@ const AddDao: React.FC = () => {
     const [state, setState] = useState<SignUpState>(initialState);
     const [modal, setModal] = useState<SignUpModals>(SignUpModals.ConnectApps);
     const dispatch = useTypedDispatch();
-    const navigate = useNavigate();
     const { checkAuth } = useLogin();
     const [load, setLoad] = useState(false);
 

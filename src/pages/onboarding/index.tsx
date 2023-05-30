@@ -20,6 +20,7 @@ import { selectStyles } from 'root/constants/selectStyles';
 import styles from 'root/components/@popups/ProjectCreate/ProjectCreate.module.scss';
 import { useLazyGetDiscordGuildsQuery } from 'store/services/userProfile/userProfile';
 import { discordBot } from 'utils/urls';
+import useLogin from 'hooks/useLogin';
 
 interface Inputs {
     name: string;
@@ -45,6 +46,7 @@ const Onboarding = () => {
     const navigate = useNavigate();
     const goto = useTypedSelector(selectGoTo);
     const discordData = useTypedSelector(selectDiscord);
+    const { checkAuth } = useLogin();
 
     const [typeOfMember] = useTypeOfMemberMutation();
     const [getDiscordGuilds] = useLazyGetDiscordGuildsQuery();
@@ -157,6 +159,10 @@ const Onboarding = () => {
             setTab('bot');
         }
     }, [goto])
+
+    useEffect(() => {
+        process.env.REACT_APP_ENV !== 'production' && checkAuth();
+    }, []);
 
     return (
         <div className={css.root}>

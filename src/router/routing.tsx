@@ -66,6 +66,7 @@ const Routing = () => {
         navigate(url);
       }
     };
+    
     if (window.location.pathname.split('/')[2] === 'form') {
       navigate(window.location.pathname);
     } else {
