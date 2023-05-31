@@ -21,7 +21,7 @@ export const getTagData = (name: string) => {
         n => n.name.toLowerCase().includes(name.toLowerCase())
     ) || ({
         name,
-        color: null,
-        icon: null
+        color: '#F9F9F9',
+        icon: '#default'
     });
 }
