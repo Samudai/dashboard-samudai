@@ -38,7 +38,7 @@ import { createTaskRequest } from 'store/services/projects/model';
 
 interface TasksBoardProps {
     className?: string;
-    groupBy: BoardGroupByEnum;
+    groupBy?: BoardGroupByEnum;
     items: TaskResponse[];
     columns: ProjectColumn[];
     project: ProjectResponse;
@@ -272,6 +272,7 @@ function TasksBoardWrapper({
                         data={detailState.payload!}
                         columns={columns}
                         onClose={detailState.close}
+                        access={adminAccess || taskAccess}
                     />
                 }
             />

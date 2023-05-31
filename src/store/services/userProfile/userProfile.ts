@@ -5,7 +5,10 @@ import store from 'store/store';
 import { 
   createConnectionReq, 
   getConnectionsById, 
+  getContributorProgressResponse, 
+  getDiscordGuilds, 
   getMemberByIdResponse, 
+  getMemberWorkProgress, 
   searchMemberRes, 
   updateConnectionReq, 
   updateFeaturedProjectsRequest, 
@@ -48,6 +51,9 @@ export const userProfileApi = createApi({
     getConnectionStatus: builder.query<{ data: null | { status: string } }, string>({
       query: (id) => `/api/member/connection/status/${id}`,
       providesTags: ['Connections'],
+    }),
+    getMemberWorkProgress: builder.query<getMemberWorkProgress, string>({
+      query: (id) => `/api/member/get/workprogress/${id}`,
     }),
 
     updateConnection: builder.mutation<any, updateConnectionReq>({
@@ -165,6 +171,12 @@ export const userProfileApi = createApi({
       }),
       invalidatesTags: ['Member'],
     }),
+    getContributorProgress: builder.query<getContributorProgressResponse, string>({
+      query: (id) => `/api/progressbar/get/contributor/${id}`,
+    }),
+    getDiscordGuilds: builder.query<getDiscordGuilds, string>({
+      query: (id) => `/api/discord/get/guilds/${id}`,
+    }),
   }),
 });
 
@@ -186,5 +198,9 @@ export const {
   useUpdateHourlyRateMutation,
   useUpdateOpenForOpportunityMutation,
   useUpdateDomainTagsForWorkMutation,
-  useUpdateFeaturedProjectsMutation
+  useUpdateFeaturedProjectsMutation,
+  useGetMemberWorkProgressQuery,
+  useLazyGetMemberWorkProgressQuery,
+  useGetContributorProgressQuery,
+  useLazyGetDiscordGuildsQuery,
 } = userProfileApi;

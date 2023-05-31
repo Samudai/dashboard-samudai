@@ -1,4 +1,4 @@
-import { MemberResponse } from '@samudai_xyz/gateway-consumer-types';
+import { Feedback, MemberResponse } from '@samudai_xyz/gateway-consumer-types';
 import { GuildInfo, MemberGuilds } from 'store/features/Onboarding/state';
 
 export interface LoginRequest {
@@ -47,6 +47,7 @@ export interface discordRequest {
   code: string;
   memberId: string;
   redirectUri: string;
+  type_of_member: string;
 }
 
 export interface uploadProfilePicRequest {
@@ -114,9 +115,10 @@ export interface departmentRequest {
 
 export interface typeOfMemberReq {
   linkId: string;
-  stepId: 'type_of_member';
+  stepId: 'TYPE_OF_MEMBER';
   value: {
     user: 'admin' | 'contributor';
+    name: string;
   };
 }
 
@@ -124,4 +126,18 @@ export interface AppsSendReq {
   linkId: string;
   stepId: 'INTEGRATIONS';
   value: any;
+}
+
+export interface TrialDashboardReq {
+  linkId: string;
+  stepId: 'TRIAL_DASHBOARD';
+}
+
+export interface BotAddedReq {
+  linkId: string;
+  stepId: 'BOT_ADDED';
+}
+
+export interface submitFeedbackReq {
+  feedback: Feedback;
 }

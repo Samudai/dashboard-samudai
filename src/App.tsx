@@ -10,6 +10,7 @@ import Menu from 'components/menu/menu';
 import listenNotification, { listenPushNotification } from 'utils/notification/listenNotification';
 import { getMemberId } from 'utils/utils';
 import { useTypedSelector } from 'hooks/useStore';
+import Prompt from 'pages/onboarding/Prompts';
 
 const socket = store.getState().commonReducer.socket;
 
@@ -38,6 +39,7 @@ const App = () => {
             <Menu />
             <FastNotifications />
             <Routing />
+            <Prompt />
         </React.Fragment>
     );
 };

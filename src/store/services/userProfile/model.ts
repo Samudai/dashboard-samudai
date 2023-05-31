@@ -2,8 +2,10 @@ import {
   Member,
   MemberResponse,
   ProjectEnums,
-  FeaturedProjects
+  FeaturedProjects,
 } from '@samudai_xyz/gateway-consumer-types';
+import { ContributorItems } from '@samudai_xyz/gateway-consumer-types/dist/types/activity/enums';
+import { discordData } from 'store/features/Onboarding/state';
 
 export interface getMemberByIdResponse {
   message: string;
@@ -184,4 +186,35 @@ export interface getConnectionsById {
 export interface updateFeaturedProjectsRequest {
   member_id: string;
   featured_projects: FeaturedProjects[]
+}
+
+export interface MemberWorkProgress {
+  overdue_tasks_count: number;
+  ongoing_tasks_count: number;
+  total_tasks_taken: number;
+  pending_admin_reviews: number;
+}
+
+export interface getMemberWorkProgress {
+  message: string;
+  data?: {
+    member_work_progress: MemberWorkProgress;
+  };
+  error?: string;
+}
+
+export interface getContributorProgressResponse {
+  message: string;
+  data?: {
+    items: {
+      [key in ContributorItems]: boolean;
+    }
+  };
+  error?: string;
+}
+
+export interface getDiscordGuilds {
+  message: string;
+  data?: discordData;
+  error?: string;
 }

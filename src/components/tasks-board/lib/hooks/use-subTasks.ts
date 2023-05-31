@@ -14,6 +14,8 @@ import { useFetchProject } from "components/@pages/projects/lib/hooks/use-fetch-
 import { updateActivity } from 'utils/activity/updateActivity';
 import store from "store/store";
 import { createSubTaskRequest } from "store/services/projects/model";
+import { useTypedDispatch } from "hooks/useStore";
+import { changeTaskid } from "store/features/common/slice";
 
 interface Inputs {
 	title: string;
@@ -22,13 +24,16 @@ interface Inputs {
 	position: number;
 }
 
-export const useSubTasks = (taskId: string) => {
+export const useSubTasks = (taskId: string, project_id?: string) => {
 	const [subTasks, setSubTasks] = useState<SubTaskResponse[]>([]);
 
 	const { daoid, projectId } = useParams();
 	const member_id = getMemberId();
-	const { projectData } = useFetchProject();
-	const { data: subTasksData, isLoading: firstLoading} = useGetSubTasksByProjectIdQuery(projectId!);
+	const dispatch = useTypedDispatch();
+	
+	const { projectData } = useFetchProject(project_id);
+	const { data: subTasksData, isLoading: firstLoading}
+		= useGetSubTasksByProjectIdQuery((project_id || projectId)!, {skip: !(project_id || projectId)});
 	const [createSubtask] = useCreateSubTaskMutation();
 	const [updateColumn] = useUpdateSubTaskColumnMutation();
 	const [updatePosition] = useUpdateSubTaskRowMutation();
@@ -50,37 +55,39 @@ export const useSubTasks = (taskId: string) => {
 				return createSubtask(payload)
 					.unwrap()
 					.then((res) => {
-						updateActivity({
-							dao_id: daoid!,
-							member_id: getMemberId(),
-							project_id: projectId!,
-							task_id: taskId,
-							subtask_id: res.data?.subtask_id!,
-							action_type: ActivityEnums.ActionType.SUBTASK_CREATED,
-							visibility: projectData?.project.visibility!,
-							member: {
-									username: store.getState().commonReducer?.member?.data.username || '',
-									profile_picture:
-											store.getState().commonReducer?.member?.data.profile_picture || '',
-							},
-							dao: {
-									dao_name: store.getState().commonReducer?.activeDaoName || '',
-									profile_picture: store.getState().commonReducer?.profilePicture || '',
-							},
-							project: {
-									project_name: projectData?.project.title!,
-							},
-							subtask: {
-									subtask_name: payload.subtask.title,
-							},
-							action: {
-									message: '',
-							},
-							metadata: {
-									id: res.data?.subtask_id!,
-									title: payload.subtask.title,
-							},
-						});
+						if (daoid) {
+							updateActivity({
+								dao_id: daoid,
+								member_id: getMemberId(),
+								project_id: projectId!,
+								task_id: taskId,
+								subtask_id: res.data?.subtask_id!,
+								action_type: ActivityEnums.ActionType.SUBTASK_CREATED,
+								visibility: projectData?.project.visibility!,
+								member: {
+										username: store.getState().commonReducer?.member?.data.username || '',
+										profile_picture:
+												store.getState().commonReducer?.member?.data.profile_picture || '',
+								},
+								dao: {
+										dao_name: store.getState().commonReducer?.activeDaoName || '',
+										profile_picture: store.getState().commonReducer?.profilePicture || '',
+								},
+								project: {
+										project_name: projectData?.project.title!,
+								},
+								subtask: {
+										subtask_name: payload.subtask.title,
+								},
+								action: {
+										message: '',
+								},
+								metadata: {
+										id: res.data?.subtask_id!,
+										title: payload.subtask.title,
+								},
+							});
+							}
 					});
 		} catch (error) {
 				toast('Failure', 5000, 'Sub-Task Creation Failed', '')();
@@ -130,6 +137,12 @@ export const useSubTasks = (taskId: string) => {
 	useEffect(() => {
         fetchSubTasks();
     }, [taskId, subTasksData]);
+
+	useEffect(() => {
+			taskId && dispatch(changeTaskid({
+					taskid: taskId
+			}))
+	}, [taskId])
     
 	return {
 		isLoading: firstLoading,

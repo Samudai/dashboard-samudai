@@ -22,7 +22,7 @@ export const tasksApi = createApi({
                     localStorage.getItem('_taskid') || store.getState().commonReducer.taskid;
                 const projectid =
                     localStorage.getItem('_projectid') || store.getState().commonReducer.projectid;
-
+                console.log(localStorage.getItem('_projectid'), store.getState().commonReducer.projectid);
                 headers.set('authorization', `Bearer ${localStorage.getItem('jwt')}`);
                 headers.set('daoId', store.getState().commonReducer.activeDao);
                 headers.set('projectid', projectid);

@@ -9,7 +9,7 @@ require('dotenv').config();
 const router: IRoute[] = [
     {
         path: '/login',
-        component: React.lazy(() => import('pages/Login/Login')),
+        component: React.lazy(() => import('pages/onboarding/ConnectWallet')),
         sidebar: false,
         access: ['authorization'],
     },
@@ -81,6 +81,12 @@ const router: IRoute[] = [
         access: [],
     },
     {
+        path: '/:memberid/profile/projects',
+        component: React.lazy(() => import('pages/new-profile/projects')),
+        sidebar: true,
+        access: [],
+    },
+    {
         path: '/:memberid/old-profile',
         component: React.lazy(() => import('pages/profile')),
         sidebar: true,
@@ -118,7 +124,7 @@ const router: IRoute[] = [
     },
     {
         path: '/signup',
-        component: React.lazy(() => import('pages/sign-up/SignUp')),
+        component: React.lazy(() => import('pages/onboarding')),
         sidebar: true,
         access: [],
     },
@@ -245,13 +251,13 @@ const router: IRoute[] = [
     //   sidebar: false,
     //   access: [],
     // },
-    {
-        path: '/onboarding',
-        component: React.lazy(() => import('pages/onboarding')),
-        sidebar: false,
-        access: [],
-        children: [],
-    },
+    // {
+    //     path: '/onboarding',
+    //     component: React.lazy(() => import('pages/onboarding')),
+    //     sidebar: false,
+    //     access: [],
+    //     children: [],
+    // },
 ];
 router.push({
     path: '/feed',

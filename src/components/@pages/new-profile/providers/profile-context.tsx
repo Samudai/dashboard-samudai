@@ -16,7 +16,8 @@ export const ProfileContext = createContext<ProfileState>({
     userData: undefined,
     initiated: false,
     isMyProfile: false,
-    updateData: () => {}
+    updateData: () => {},
+    contributorProgress: undefined,
 });
 
 ProfileContext.displayName = "ProfileContext";

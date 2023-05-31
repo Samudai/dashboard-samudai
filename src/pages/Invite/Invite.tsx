@@ -44,7 +44,7 @@ const Invite = () => {
           ''
         )();
         setTimeout(() => {
-          navigate('/signup');
+          navigate('/login');
         }, 5000);
       }
     };

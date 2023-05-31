@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import ProfileLayout from 'root/layouts/profile-layout';
 import {
     ProfileBadges,
@@ -6,6 +6,7 @@ import {
     ProfileEvents,
     ProfileFeatured,
     ProfilePrevDaos,
+    ProfileProgress,
     ProfileProjects,
     ProfileRating,
     ProfileSkills,
@@ -19,7 +20,7 @@ import css from './profile.module.scss';
 import { getMemberId } from 'utils/utils';
 
 const Profile: React.FC = () => {
-    const { userData } = useProfile();
+    const { userData, contributorProgress } = useProfile();
 
     const isMyProfile = userData?.member.member_id === getMemberId();
 
@@ -41,6 +42,9 @@ const Profile: React.FC = () => {
                 />
             }
         >
+            <ProfileProgress
+                progress={contributorProgress}
+            />
             {!isMyProfile && (
                 <>
                     <div className={css.row}>

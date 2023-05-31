@@ -25,6 +25,8 @@ const MemberDao = React.lazy(() => import('pages/Invite/MemberDao'));
 const Login = React.lazy(() => import('pages/Login/Login'));
 const Notion = React.lazy(() => import('pages/Notion/Notion'));
 const PipelineFormPage = React.lazy(() => import('pages/pipeline-form'));
+const Onboarding = React.lazy(() => import('pages/onboarding'));
+const ConnectWallet = React.lazy(() => import('pages/onboarding/ConnectWallet'));
 // const SignUp = React.lazy(() => import('pages/sign-up/SignUp'));
 
 const Routing = () => {
@@ -64,6 +66,7 @@ const Routing = () => {
         navigate(url);
       }
     };
+    
     if (window.location.pathname.split('/')[2] === 'form') {
       navigate(window.location.pathname);
     } else {
@@ -97,10 +100,11 @@ const Routing = () => {
   return (
     <Routes>
       {process.env.REACT_APP_ENV !== 'production' && (
-        <Route path="/login" element={<Login />} />
+        <Route path="/login" element={<ConnectWallet />} />
       )}
-      <Route path="" element={<SignUp />} />
-      <Route path="/signup" element={<SignUp />} />
+      <Route path="" element={<Onboarding />} />
+      <Route path="/signup" element={<Onboarding />} />
+      <Route path="/onboarding" element={<Onboarding />} />
       <Route path="/discord" element={<DiscordTemp />} />
       <Route path="/rediscord" element={<ReDiscord />} />
       <Route path="/bot" element={<BotsTemp />} />

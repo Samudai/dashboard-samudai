@@ -9,7 +9,7 @@ import CloseButton from 'ui/@buttons/Close/Close';
 import { ProjectsMember } from '../../../projects-member';
 import { IMember } from 'utils/types/User';
 import PersonAddIcon from 'ui/SVG/PersonAddIcon';
-import { ProjectColumn, SubTask, SubTaskResponse } from '@samudai_xyz/gateway-consumer-types';
+import { ProjectColumn, SubTask, SubTaskResponse, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
 import { getMemberId } from 'utils/utils';
 import { useParams } from 'react-router-dom';
 import { useSubTasks } from 'components/tasks-board/lib/hooks/use-subTasks';
@@ -20,7 +20,7 @@ import { createSubTaskRequest } from 'store/services/projects/model';
 interface ProjectsSubtasksProps {
     columns: ProjectColumn[];
     values: SubTask[];
-    taskId: string;
+    taskData: TaskResponse;
     onChange: (subtasks: SubTask[]) => void;
     access?: boolean;
 }
@@ -30,7 +30,7 @@ interface ISubtaskCreation {
 }
 
 export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({
-    values, onChange, columns, taskId, access
+    values, onChange, columns, taskData, access
 }) => {
     const [state, setState] = useObjectState<ISubtaskCreation>({
         title: '',
@@ -39,8 +39,7 @@ export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({
     const [ subTasks, setSubTasks ] = useState<SubTaskResponse[]>(values)
     
     const member_id = getMemberId();
-    const { projectId } = useParams();
-    const { createSubTask, subTasks: newSubTasks } = useSubTasks(taskId);
+    const { createSubTask, subTasks: newSubTasks } = useSubTasks(taskData.task_id!);
     const [updateSubTask] = useUpdateSubTaskMutation()
 
     const onClear = () => {
@@ -54,8 +53,8 @@ export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({
                    
         const payload: createSubTaskRequest = {
             subtask: {
-                    project_id: projectId!,
-                    task_id: taskId,
+                    project_id: taskData.project_id!,
+                    task_id: taskData.task_id!,
                     title: state.title,
                     created_by: member_id as string,
                     poc_member_id: member_id as string,
@@ -67,6 +66,7 @@ export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({
         if(!!state.title.trim()) {
             createSubTask(payload);
             onChange([ ...subTasks, payload.subtask]);
+            setSubTasks([ ...subTasks, payload.subtask]);
             onClear();
         }
     }
@@ -107,6 +107,8 @@ export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({
             setSubTasks(newSubTasks);
         }
     }, [newSubTasks])
+
+    console.log(subTasks, columns)
 
     return (
         <div className={css.subtasks}>

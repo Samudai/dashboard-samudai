@@ -185,7 +185,12 @@ export const SubtasksBoard: React.FC<SubtasksBoardProps> = ({ columns, taskData 
                 onClose={subtaskDetailState.close}
                 effect="side"
                 enableScrollOnActive
-                children={<ProjectsSubtasksDetails data={subtaskDetailState.payload!} access={adminAccess} />}
+                children={
+                    <ProjectsSubtasksDetails
+                        data={subtaskDetailState.payload!}
+                        access={adminAccess || subtaskDetailState.payload?.poc_member_id === memberId}
+                    />
+                }
             />
         </>
     );

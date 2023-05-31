@@ -12,6 +12,7 @@ import { ProjectColumn } from '@samudai_xyz/gateway-consumer-types/dist/types';
 interface HeadProps {
     data: ProjectTasksWithColumn<any>[];
     menu?: boolean;
+    project_id?: string;
 }
 
 interface EditColumn {
@@ -20,13 +21,14 @@ interface EditColumn {
     name?: string;
 }
 
-export const Head: React.FC<HeadProps> = ({ data, menu }) => {
+export const Head: React.FC<HeadProps> = ({ data, menu, project_id }) => {
     const [isEdit, setIsEdit] = useState<EditColumn>({
         state: false,
     });
 
     const { projectId } = useParams();
-    const { data: subTasksData} = useGetSubTasksByProjectIdQuery(projectId!);
+    const { data: subTasksData} = 
+        useGetSubTasksByProjectIdQuery((project_id || projectId)!, {skip: !(project_id || projectId)});
     const selectRef = useRef<HTMLDivElement>(null);
     const [updateColumn] = useUpdateColumnHeadsMutation();
     const [bulkTaskPositionUpdate] = useBulkTaskPositionUpdateMutation();
@@ -50,7 +52,7 @@ export const Head: React.FC<HeadProps> = ({ data, menu }) => {
             return i.column;
         });
         updateColumn({
-            projectId: projectId!,
+            projectId: (project_id || projectId)!,
             columns: newColumns,
             updatedBy: member_id as string,
             totalCol: newColumns.length
@@ -102,7 +104,7 @@ export const Head: React.FC<HeadProps> = ({ data, menu }) => {
         });
 
         updateColumn({
-            projectId: projectId!,
+            projectId: (project_id || projectId)!,
             columns: newColumns,
             updatedBy: member_id as string,
             totalCol: newColumns.length

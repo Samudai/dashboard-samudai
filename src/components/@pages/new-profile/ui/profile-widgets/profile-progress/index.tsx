@@ -1,22 +1,45 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import clsx from 'clsx';
 import Sprite from 'components/sprite';
 import css from './profile-progress.module.scss';
+import { ContributorItems } from '@samudai_xyz/gateway-consumer-types/dist/types/activity/enums';
 
 interface ProfileProgressProps {
-    progress?: number;
+    progress?: {
+        complete_profile: boolean;
+        invite_members: boolean;
+        connect_with_contributors: boolean;
+        apply_for_job: boolean;
+    };
 }
 
-export const ProfileProgress: React.FC<ProfileProgressProps> = ({ progress = 3 }) => {
+export const ProfileProgress: React.FC<ProfileProgressProps> = ({ progress }) => {
+    const total = useMemo(() => {
+        return progress ? Object.keys(progress).length : 4
+    }, [progress])
+
+    const currProgress = useMemo(() => {
+        let count = 0;
+        if (progress) {
+            for (const key in progress) {
+                if (progress[key as ContributorItems] === true) {
+                    count++;
+                }
+                else break;
+            }
+        }
+        return count;
+    }, [progress])
+
     return (
         <div 
             className={css.progress}
-            style={{    backgroundImage: 'url(/img/profile-progress-background.png)' }}
+            style={{ backgroundImage: 'url(/img/profile-progress-background.png)' }}
         >
             <ul className={css.bar}>
-                {Array.from({ length: 5 }).map((_, id) => (
+                {Array.from({ length: total + 1 }).map((_, id) => (
                     <li
-                        className={clsx(css.bar_item, id + 1 <= progress && css.bar_itemActive)}
+                        className={clsx(css.bar_item, id + 1 <= currProgress + 1 && css.bar_itemActive)}
                         key={id}
                     />
                 ))}
@@ -31,18 +54,30 @@ export const ProfileProgress: React.FC<ProfileProgressProps> = ({ progress = 3 }
             </p>
 
             <div className={css.controls}>
-                <button className={css.controls_btn}>
-                    <Sprite url="/img/sprite.svg#element-plus" />
-                    <span>Add Skill (5)</span>
-                </button>
-                <button className={css.controls_btn}>
-                    <Sprite url="/img/sprite.svg#element-plus" />
-                    <span>Add Experience (5)</span>
-                </button>
-                <button className={css.controls_btn}>
-                    <Sprite url="/img/sprite.svg#element-plus" />
-                    <span>Add About (5)</span>
-                </button>
+                {!progress?.complete_profile && (
+                    <button className={css.controls_btn}>
+                        <Sprite url="/img/sprite.svg#element-plus" />
+                        <span>Complete Profile</span>
+                    </button>
+                )}
+                {!progress?.invite_members && (
+                    <button className={css.controls_btn}>
+                        <Sprite url="/img/sprite.svg#element-plus" />
+                        <span>Invite 2 Members</span>
+                    </button>
+                )}
+                {!progress?.connect_with_contributors && (
+                    <button className={css.controls_btn}>
+                        <Sprite url="/img/sprite.svg#element-plus" />
+                        <span>Connect with 2 Contributors</span>
+                    </button>
+                )}
+                {!progress?.apply_for_job && (
+                    <button className={css.controls_btn}>
+                        <Sprite url="/img/sprite.svg#element-plus" />
+                        <span>Apply for a Job</span>
+                    </button>
+                )}
             </div>
         </div>
     );

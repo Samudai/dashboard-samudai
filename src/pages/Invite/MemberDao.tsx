@@ -43,7 +43,7 @@ const MemberDao = () => {
             ''
           )();
           setTimeout(() => {
-            navigate('/signup');
+            navigate('/login');
           }, 5000);
         }
       } catch (err) {
@@ -55,7 +55,7 @@ const MemberDao = () => {
           ''
         )();
         setTimeout(() => {
-          navigate('/signup');
+          navigate('/login');
         }, 5000);
       }
     };
@@ -67,7 +67,7 @@ const MemberDao = () => {
         ''
       )();
       setTimeout(() => {
-        navigate('/signup');
+        navigate('/login');
       }, 5000);
     } else {
       fun();
