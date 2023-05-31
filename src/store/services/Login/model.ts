@@ -47,6 +47,7 @@ export interface discordRequest {
   code: string;
   memberId: string;
   redirectUri: string;
+  type_of_member: string;
 }
 
 export interface uploadProfilePicRequest {
