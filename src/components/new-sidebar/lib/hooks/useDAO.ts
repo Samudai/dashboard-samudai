@@ -44,9 +44,7 @@ export const useDAO = (callback?: () => void) => {
     });
 
     const [initial, setInitial] = useState<string>('');
-    const [DAOList, setDAOList] = useState<DAOType[]>([
-        { id: '', name: '', token_gating: true, guildId: '' },
-    ]);
+    const [DAOList, setDAOList] = useState<DAOType[]>([]);
 
     useEffect(() => {
         dispatch(changeDaoList({list: DAOList}))
