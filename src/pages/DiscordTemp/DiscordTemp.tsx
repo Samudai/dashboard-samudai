@@ -39,10 +39,6 @@ function DiscordTemp() {
             : navigate('/signup');
           console.log(storedData);
           localStorage.setItem('signUp', JSON.stringify(storedData));
-          completeTrial({
-            linkId: getMemberId(),
-            stepId: 'TRIAL_DASHBOARD',
-          }).catch((err) => console.log(err))
           if (localStorage.getItem('account_type') === 'admin') {
             axios
               .get(

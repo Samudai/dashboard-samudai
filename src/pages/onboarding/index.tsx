@@ -72,13 +72,15 @@ const Onboarding = () => {
         if (!state.startAs) {
             return toast('Attention', 5000, 'Please select type', '')();
         }
+        const member_type = state.startAs === OnboardingStarsAs.Contributor
+            ? 'contributor' : 'admin'
+        localStorage.setItem('account_type', member_type);
         try {
             await typeOfMember({
                 linkId: getMemberId(),
                 stepId: 'TYPE_OF_MEMBER',
                 value: {
-                    user: state.startAs === OnboardingStarsAs.Contributor
-                        ? 'contributor' : 'admin',
+                    user: member_type,
                     name: state.name,
                 },
             });
@@ -133,13 +135,9 @@ const Onboarding = () => {
                     dao_id: localStorage.getItem('daoId') || '',
                     account_type: 'admin',
                 });
-                navigate('/dashboard/1');
-                toast(
-                    'Success',
-                    10000,
-                    'Initial onboarding successful. Please navigate to settings to complete your profile.',
-                    ''
-                )();
+                setTimeout(() => {
+                    navigate('/dashboard/1');
+                }, 1000);
                 } else {
                     timer = setTimeout(() => {
                         handleBotAdd();

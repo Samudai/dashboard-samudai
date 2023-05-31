@@ -37,12 +37,6 @@ const DiscordConnectButton: React.FC<DiscordConnectButtonProps> = ({ isTrialComp
         if (isContributor) {
           dispatch(changeUrl({ url: `/${memberId}/profile` }));
           navigate(`/${memberId}/profile`);
-          toast(
-            'Success',
-            10000,
-            'Initial onboarding successful. Please navigate to settings to complete your profile.',
-            ''
-          )();
         } else {
           dispatch(changeGoTo({ goTo: 5 }))
           navigate(`/signup`);
