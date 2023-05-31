@@ -17,6 +17,7 @@ function DiscordTemp() {
   const [completeTrial] = useCompleteTrialDashboardMutation();
   const navigate = useNavigate();
   const jwt = localStorage.getItem('jwt');
+  const memberType = localStorage.getItem('account_type');
   const dispatch = useTypedDispatch();
   const [searchParams, setSearchParams] = useSearchParams();
   useEffect(() => {
@@ -28,6 +29,7 @@ function DiscordTemp() {
         code: code,
         memberId: getMemberId(),
         redirectUri: window.location.origin + '/discord',
+        type_of_member: memberType,
       } as unknown as discordRequest;
       discordUpdate(payload)
         .unwrap()
