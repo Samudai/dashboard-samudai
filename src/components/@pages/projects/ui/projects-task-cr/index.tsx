@@ -417,7 +417,7 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                                     columns={columns}
                                     values={state.subtasks}
                                     onChange={(subtasks) => setState({ subtasks })}
-                                    taskId={data?.task_id!}
+                                    taskData={data!}
                                     access={access}
                                 />
                             )}
