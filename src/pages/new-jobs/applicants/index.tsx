@@ -7,6 +7,7 @@ import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import { JobsViewModal } from 'components/@pages/new-jobs/ui/jobs-view-modal';
 import { Applicant, JobsEnums, Submission } from '@samudai_xyz/gateway-consumer-types';
 import { getMemberId } from 'utils/utils';
+import Loader from 'components/Loader/Loader';
 
 const Applicants: React.FC = () => {
     const [activeTab, setActiveTab] = useState('tasks');
@@ -17,7 +18,7 @@ const Applicants: React.FC = () => {
     const memberId = getMemberId();
     const { archiveOpportunity, removeOpportunity } = useJobs(true);
     const { archiveBounty, removeBounty } = useBounty(true);
-    const { opportunities: jobsList, getFilteredList: getFilteredOpportunityList, getApplicantsForMember } = useApplicants();
+    const { opportunities: jobsList, isLoading, getFilteredList: getFilteredOpportunityList, getApplicantsForMember } = useApplicants();
     const { bountyList, getFilteredList: getFilteredBountyList, getSubmissionsForMember } = useSubmissions();
     const viewModal = usePopup<{  
         data: any;
@@ -53,9 +54,16 @@ const Applicants: React.FC = () => {
         return submissions.find(submission => submission.bounty_id === bountyId);
     }, [submissions]);
 
+    if (isLoading) {
+        return (<Loader />);
+    }
+
     return (
         <div className={css.applicants}>
             <JobsHeader
+                breadcrumbs={[
+                    { name: 'Applicants', disabled: true }
+                ]}
                 title="Applicants"
                 currentLink="Applicants"
                 controls={{

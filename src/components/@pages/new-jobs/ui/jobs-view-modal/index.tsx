@@ -12,7 +12,7 @@ import Input from 'ui/@form/Input/Input';
 import css from './jobs-view-modal.module.scss';
 import { BountyResponse, JobsEnums, OpportunityResponse } from '@samudai_xyz/gateway-consumer-types';
 import { createApplicantRequest, createSubmissionRequest } from 'store/services/jobs/model';
-import { getInitial, getMemberId } from 'utils/utils';
+import { getInitial, getMemberId, getRawText } from 'utils/utils';
 import { useBounty, useJobs } from '../../libs/hooks';
 import { toast } from 'utils/toast';
 import jobsCardCss from '../jobs-card/jobs-card.module.scss';
@@ -26,7 +26,7 @@ interface JobsViewModalProps {
     type: 'task' | 'bounty';
     applicantStatus?: JobsEnums.ApplicantStatusType;
     onClose: () => void;
-    callback?: () => void;
+    callback?: (id?: string) => void;
 }
 
 export const JobsViewModal: React.FC<JobsViewModalProps> = ({
@@ -61,6 +61,11 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
 
     const handleSubmit = () => {
         if (type === 'task') {
+            if (!getRawText(state.description)) {
+                toast('Attention', 5000, 'Please add description', '')();
+                return;
+            }
+            
             const payload: createApplicantRequest = {
                 applicant: {
                     job_id: data.job_id,
@@ -73,7 +78,7 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
 
             createApplicant(payload).then(() => {
                 onClose();
-                callback?.();
+                callback?.(data.job_id);
             });
         }
 
@@ -83,7 +88,7 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                 return;
             }
 
-            if (!state.description) {
+            if (!getRawText(state.description)) {
                 toast('Attention', 5000, 'Please add description', '')();
                 return;
             }
@@ -101,7 +106,7 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
 
             createSubmission(payload).then(() => {
                 onClose();
-                callback?.();
+                callback?.(data.bounty_id);
             });
         }
     }

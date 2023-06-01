@@ -25,8 +25,8 @@ export const useApplicants = (noFetch?: boolean) => {
   const [fetchJobs, {isLoading: firstLoading}] = useGetOpportunityByDAOIdBulkMutation();
   const memberId = getMemberId();
   const [fetchOpportunity] = useLazyGetOpportunityByIdQuery();
-  const [fetchApplicants] = useLazyGetApplicantsByJobIdQuery();
-  const [fetchApplicantsForMember] = useLazyGetApplicantsByMemberIdQuery()
+  const [fetchApplicants, {isLoading: applicantLoading}] = useLazyGetApplicantsByJobIdQuery();
+  const [fetchApplicantsForMember, {data: applicantData, isLoading: secondLoading}] = useLazyGetApplicantsByMemberIdQuery()
   const [updateApplicantStatus] = useUpdateApplicantStatusMutation();
   const accessList = useTypedSelector(selectAccessList)
 
@@ -114,8 +114,10 @@ export const useApplicants = (noFetch?: boolean) => {
   }, [accessList]);
 
   return {
-    isLoading: firstLoading,
+    isLoading: firstLoading || secondLoading,
     opportunities,
+    applicantLoading,
+    applicants: applicantData?.data.applicants,
     getFilteredList,
     getOpportunityDetails,
     getApplicants,

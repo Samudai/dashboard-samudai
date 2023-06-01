@@ -39,9 +39,9 @@ export const ProjectsComments: React.FC<ProjectsCommentsProps> = ({
     const myDetails = useMemo(() => {
         return {
             member_id,
-            name: memberData?.name,
-            profile_picture: memberData?.profile_picture,
-            username: memberData?.username,
+            name: memberData?.name || '',
+            profile_picture: memberData?.profile_picture || '',
+            username: memberData?.username || '',
         }
     }, [memberData, member_id])
 

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { CSSTransition } from 'react-transition-group';
 import { SubTaskResponse } from '@samudai_xyz/gateway-consumer-types/dist/types';
@@ -15,6 +15,7 @@ import PlusIcon from 'ui/SVG/PlusIcon';
 import { toast } from 'utils/toast';
 import { IMember } from 'utils/types/User';
 import css from './projects-member.module.scss';
+import PenIcon from 'ui/SVG/PenIcon';
 
 interface ProjectsMemberProps {
     className?: string;
@@ -39,7 +40,7 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
     closeOnClick,
     disabled,
     size = 36,
-    icon = <PlusIcon />,
+    icon,
     edgeSide = 'left',
     maxShow,
 }) => {
@@ -111,13 +112,13 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
                         className={clsx(css.members_item, css.members_itemRest)}
                         style={style}
                     >
-                        <div className={css.members_btn}>{icon}</div>
+                        <div className={css.members_btn}><PlusIcon /></div>
                     </li>
                 )}
                 {!disabled && (
                     <li data-class="item" className={css.members_item} style={style}>
                         <button className={css.members_btn} onClick={() => setIsDropdown(true)}>
-                            {icon}
+                            {single ? <PenIcon style={{ width: '50%', height: '50%'}} /> : <PlusIcon />}
                         </button>
                     </li>
                 )}

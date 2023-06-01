@@ -21,9 +21,10 @@ interface InputProps {
   onFocus?: InputType['onFocus'];
   onBlur?: InputType['onBlur'];
   onKeyDown?: InputType['onKeyDown'];
-  pattern?: InputType['pattern']
+  pattern?: InputType['pattern'];
   error?: string | false;
   inputHeight?: string;
+  autoFocus?: InputType['autoFocus'];
 }
 
 const Input = React.forwardRef<HTMLDivElement, InputProps>(

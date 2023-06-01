@@ -44,7 +44,7 @@ export const JobsSkills: React.FC<JobsSkillsProps> = ({
     useEffect(() => {
         let value = inputValue.toLowerCase().trim();
         if(value.length === 0) {
-            setHintsList([]);
+            setHintsList(hints);
             return;
         }
         const newHints = hints.filter(h => h.toLowerCase().trim().includes(value));
@@ -63,7 +63,7 @@ export const JobsSkills: React.FC<JobsSkillsProps> = ({
                         value={inputValue}
                         onChange={ev => setInputValue(ev.target.value)}
                         className={css.field_input}
-                        onClick={() => setActiveDropdown(true)}
+                        onClick={openHints}
                         onBlur={() => setActiveDropdown(false)}
                         placeholder="Search and add skills"
                     />
