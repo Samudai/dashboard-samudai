@@ -101,7 +101,7 @@ const DaoHead: React.FC = () => {
                             )}
                         </div>
                         <NavLink
-                            to={routes.profile.replace(':memberid', getMemberId())}
+                            to={`/discovery/dao/${daoid}`}
                             className="page-dao__go-to-profile"
                         >
                             <span>Go to Profile</span>

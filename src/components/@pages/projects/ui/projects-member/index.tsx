@@ -105,6 +105,15 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
                         <span> +{restValuesLength}</span>
                     </li>
                 )}
+                {!renderValues.length && disabled && (
+                    <li
+                        data-class="item"
+                        className={clsx(css.members_item, css.members_itemRest)}
+                        style={style}
+                    >
+                        <div className={css.members_btn}>{icon}</div>
+                    </li>
+                )}
                 {!disabled && (
                     <li data-class="item" className={css.members_item} style={style}>
                         <button className={css.members_btn} onClick={() => setIsDropdown(true)}>

@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Button from 'ui/@buttons/Button/Button';
 import CloseButton from 'ui/@buttons/Close/Close';
 import TextArea from 'ui/@form/TextArea/TextArea';
@@ -10,6 +10,13 @@ import css from './creator.module.scss';
 interface CreatorProps {
     columnId?: number;
     onSubmit?: (title: string, columnId: number) => Promise<void>;
+}
+
+const useFocus = () => {
+    const htmlElRef = useRef<HTMLTextAreaElement>(null)
+    const setFocus = () => {htmlElRef.current &&  htmlElRef.current.focus()}
+
+    return [ htmlElRef, setFocus ] 
 }
 
 export const Creator: React.FC<CreatorProps> = ({ columnId, onSubmit }) => {
@@ -43,7 +50,8 @@ export const Creator: React.FC<CreatorProps> = ({ columnId, onSubmit }) => {
             )}
             {isCreate && (
                 <>
-                    <TextArea 
+                    <TextArea
+                        autoFocus
                         className={css.creator_textarea}
                         value={inputValue}
                         onChange={(ev) => setInputValue(ev.target.value)}

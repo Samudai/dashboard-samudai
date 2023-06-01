@@ -31,7 +31,7 @@ export const useJobs = (noFetch?: boolean) => {
       await createJob(data)
         .unwrap()
         .then((res) => {
-          toast('Success', 5000, 'Job is succesfully created', '')();
+          toast('Success', 5000, 'Job is successfully created', '')();
         })
         .catch(() => {
           toast('Failure', 5000, 'Failed to create job', '')();
@@ -42,7 +42,7 @@ export const useJobs = (noFetch?: boolean) => {
       await updateJob(data)
         .unwrap()
         .then((res) => {
-          toast('Success', 5000, 'Job is succesfully updated', '')();
+          toast('Success', 5000, 'Job is successfully updated', '')();
         })
         .catch(() => {
           toast('Failure', 5000, 'Failed to update job', '')();
@@ -69,7 +69,7 @@ export const useJobs = (noFetch?: boolean) => {
       await updateStatus(payload)
         .unwrap()
         .then((res) => {
-          toast('Success', 5000, 'Job is succesfully archived', '')();
+          toast('Success', 5000, 'Job is successfully archived', '')();
         })
         .catch(() => {
           toast('Failure', 5000, 'Failed to archive job', '')();
@@ -85,7 +85,7 @@ export const useJobs = (noFetch?: boolean) => {
       await updateStatus(payload)
         .unwrap()
         .then((res) => {
-          toast('Success', 5000, 'Job is succesfully unarchived', '')();
+          toast('Success', 5000, 'Job is successfully unarchived', '')();
         })
         .catch(() => {
           toast('Failure', 5000, 'Failed to unarchive job', '')();
@@ -96,7 +96,7 @@ export const useJobs = (noFetch?: boolean) => {
       await deleteOpportunity(jobId)
         .unwrap()
         .then((res) => {
-          toast('Success', 5000, 'Job is succesfully deleted', '')();
+          toast('Success', 5000, 'Job is successfully deleted', '')();
         })
         .catch(() => {
           toast('Failure', 5000, 'Failed to delete job', '')();
