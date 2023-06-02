@@ -31,7 +31,7 @@ export const useBounty = (noFetch?: boolean) => {
       await createJob(data)
         .unwrap()
         .then((res) => {
-          toast('Success', 5000, 'Bounty is succesfully created', '')();
+          toast('Success', 5000, 'Bounty is successfully created', '')();
         })
         .catch(() => {
           toast('Failure', 5000, 'Failed to create bounty', '')();
@@ -42,7 +42,7 @@ export const useBounty = (noFetch?: boolean) => {
       await updateJob(data)
         .unwrap()
         .then((res) => {
-          toast('Success', 5000, 'Bounty is succesfully updated', '')();
+          toast('Success', 5000, 'Bounty is successfully updated', '')();
         })
         .catch(() => {
           toast('Failure', 5000, 'Failed to update bounty', '')();
@@ -69,7 +69,7 @@ export const useBounty = (noFetch?: boolean) => {
       await updateStatus(payload)
         .unwrap()
         .then((res) => {
-          toast('Success', 5000, 'Bounty is succesfully archived', '')();
+          toast('Success', 5000, 'Bounty is successfully archived', '')();
         })
         .catch(() => {
           toast('Failure', 5000, 'Failed to archive bounty', '')();
@@ -85,7 +85,7 @@ export const useBounty = (noFetch?: boolean) => {
       await updateStatus(payload)
         .unwrap()
         .then((res) => {
-          toast('Success', 5000, 'Bounty is succesfully unarchived', '')();
+          toast('Success', 5000, 'Bounty is successfully unarchived', '')();
         })
         .catch(() => {
           toast('Failure', 5000, 'Failed to unarchive bounty', '')();
@@ -96,7 +96,7 @@ export const useBounty = (noFetch?: boolean) => {
       await deleteStatus(bountyId)
         .unwrap()
         .then((res) => {
-          toast('Success', 5000, 'Bounty is succesfully deleted', '')();
+          toast('Success', 5000, 'Bounty is successfully deleted', '')();
         })
         .catch(() => {
           toast('Failure', 5000, 'Failed to delete bounty', '')();

@@ -143,14 +143,14 @@
     &_editor {
         margin-top: 8px;
         min-height: 127px;
+    }
+    &_readonly {
+        margin-top: 8px;
+        height: fit-content !important;
+        background-color: transparent !important;
 
-        &ReadOnly {
-            min-height: auto !important;
-            background-color: transparent !important;
-
-            .creator_description_editor_field {
-                padding: 0 !important;
-            }
+        .creator_description_editor_field {
+            padding: 0 !important;
         }
     }
 }
@@ -235,4 +235,8 @@
     padding: 14px;
     max-width: 127px;
     width: 100%;
+}
+.emptyText {
+    color: #FDC087;
+    font: 600 14px/1.22 $lato;
 }

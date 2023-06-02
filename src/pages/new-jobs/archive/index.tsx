@@ -1,10 +1,11 @@
 import { JobsAddModal, JobsCard, JobsHeader, useBounty, useJobs } from 'components/@pages/new-jobs';
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import css from 'pages/new-jobs/jobs.module.scss';
 import { useNavigate, useParams } from 'react-router-dom';
 import usePopup from 'hooks/usePopup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import { JobsViewModal } from 'components/@pages/new-jobs/ui/jobs-view-modal';
+import Loader from 'components/Loader/Loader';
 
 interface ArchiveProps {
 
@@ -15,8 +16,8 @@ const Archive: React.FC<ArchiveProps> = () => {
     
     const { jobType } = useParams<{ jobType: string }>();
     const navigate = useNavigate();
-    const {archivedOpportunities, unarchiveOpportunity, removeOpportunity} = useJobs();
-    const {archivedBounties, unarchiveBounty, removeBounty} = useBounty();
+    const {archivedOpportunities, isLoading: taskLoading, unarchiveOpportunity, removeOpportunity} = useJobs();
+    const {archivedBounties, isLoading: bountyLoading, unarchiveBounty, removeBounty} = useBounty();
     const editModal = usePopup<{
         type: 'task' | 'bounty';
         data: any;
@@ -40,15 +41,29 @@ const Archive: React.FC<ArchiveProps> = () => {
             .filter(bounty => bounty.title.toLowerCase().includes(search.toLowerCase()))
     }, [archivedBounties])
 
+    const jobTitle = useMemo(() => {
+        if (jobType === 'tasks') return 'Tasks'
+        if (jobType === 'bounty') return 'Bounty'
+        return ''
+    }, [jobType])
+
     useEffect(() => {
         if(type !== 'bounty' && type !== 'tasks') {
             return navigate('/jobs/tasks');
         }
     }, [jobType])
 
+    if ((type === 'tasks' && taskLoading) || (type === 'bounty' && bountyLoading)) {
+        return (<Loader />);
+    }
+
     return (
         <div className={css.jobs}>
-            <JobsHeader 
+            <JobsHeader
+                breadcrumbs={[
+                    { name: jobTitle, href: `/jobs/${jobType}` },
+                    { name: title, disabled: true }
+                ]}
                 currentLink={title}
                 title={title}
                 controls={{
@@ -62,7 +77,7 @@ const Archive: React.FC<ArchiveProps> = () => {
                     {type === 'tasks' ? (
                         <>
                             {getFilteredOpportunityList().map((job) => (
-                                <li className={css.content_item} key={job.job_id}>
+                                <li className={css.jobs_item} key={job.job_id}>
                                     <JobsCard
                                         title={job.title}
                                         projectName={job?.project_name}

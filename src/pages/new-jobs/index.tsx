@@ -6,6 +6,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import css from './jobs.module.scss';
 import { Applicant, JobsEnums } from '@samudai_xyz/gateway-consumer-types';
 import { getMemberId } from 'utils/utils';
+import Loader from 'components/Loader/Loader';
 
 interface JobsProps {
 
@@ -17,7 +18,7 @@ const Jobs: React.FC<JobsProps> = () => {
 
     const { getFilteredList, archiveOpportunity, removeOpportunity } = useJobs();
     const { FavouriteOpportunity } = useFavourites(true);
-    const { getApplicantsForMember } = useApplicants(true);
+    const { applicants: newApplicants, isLoading, getApplicantsForMember } = useApplicants(true);
     const memberId = getMemberId();
 
     const addModal = usePopup();
@@ -32,8 +33,14 @@ const Jobs: React.FC<JobsProps> = () => {
     }>();
 
     const fetchApplicants = async () => {
-        await getApplicantsForMember(memberId).then(res => setApplicants(res));
+        await getApplicantsForMember(memberId)
     };
+
+    useEffect(() => {
+        if (newApplicants?.length) {
+            setApplicants(newApplicants)
+        }
+    }, [newApplicants])
 
     useEffect(() => {
         if (memberId) {
@@ -45,9 +52,16 @@ const Jobs: React.FC<JobsProps> = () => {
         return applicants.find(applicant => applicant.job_id === jobId);
     }, [applicants]);
 
+    if (isLoading) {
+        return (<Loader />);
+    }
+
     return (
         <div className={css.jobs}>
-            <JobsHeader 
+            <JobsHeader
+                breadcrumbs={[
+                    { name: 'Tasks', disabled: true }
+                ]}
                 currentLink='Tasks'
                 title="Tasks"
                 onCreator={() => addModal.open()}
@@ -129,7 +143,18 @@ const Jobs: React.FC<JobsProps> = () => {
                         data={viewModal.payload?.data!}
                         applicantStatus={viewModal.payload?.status}
                         onClose={viewModal.close}
-                        callback={fetchApplicants}
+                        callback={(id) => {
+                            const newApplicant: Applicant = {
+                                applicant_id: '',
+                                job_id: id!,
+                                member_id: memberId,
+                                clan_id: '',
+                                answers: {},
+                                status: JobsEnums.ApplicantStatusType.APPLIED,
+                                application: '',
+                            }
+                            setApplicants([...applicants, newApplicant])
+                        }}
                     />
                 }
             />

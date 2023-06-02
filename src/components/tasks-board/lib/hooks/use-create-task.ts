@@ -33,7 +33,7 @@ export const useCreateTask = () => {
             return createTask(payload)
                 .unwrap()
                 .then((res) => {
-                    toast('Success', 5000, 'Task added succesfukky', '')();
+                    toast('Success', 5000, 'Task added successfully', '')();
                     updateActivity({
                         dao_id: daoid!,
                         member_id: getMemberId(),

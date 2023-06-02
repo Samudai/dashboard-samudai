@@ -205,6 +205,7 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                         title: taskData.title,
                     },
                 });
+                setActiveTab('subtasks')
                 setEditMode(false);
                 toast('Success', 5000, 'Task updated successfully', '')();
             })
@@ -248,7 +249,13 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                                 <PenIcon />
                             </button>
                         )}
-                        <CloseButton className={css.creator_header_closeBtn} onClick={() => onClose?.()} />
+                        <CloseButton
+                            className={css.creator_header_closeBtn}
+                            onClick={() => {
+                                if (editMode) setEditMode(false)
+                                else onClose?.()
+                            }}
+                        />
                     </div>
                 </header>
 
@@ -270,9 +277,12 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                         disabled={!editMode}
                         voidLabel={
                             <p className={css.creator_departments_void}>
-                                <span>In </span>
+                                <span>In &ensp;</span>
                                 <span data-column>{columns.find((col) => col.column_id === data?.col)?.name}</span>
-                                <span> for</span>
+                                <span>&ensp; for</span>
+                                {!state.departments.length && !editMode && (
+                                    <span className={css.emptyText}>&ensp; No department added</span>
+                                )}
                             </p>
                         }
                         title='Departments'
@@ -288,14 +298,21 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                         <DatePicker
                             className={css.creator_deadline_picker}
                             value={state.deadline}
-                            onChange={(deadline) => deadline && setState({ deadline })}
+                            onChange={(deadline) => {
+                                if (deadline) {
+                                    if (deadline.isBefore(dayjs())) {
+                                        return toast('Attention', 5000, `Deadline can't be less than today`, '')()
+                                    }
+                                    else setState({ deadline })
+                                }
+                            }}
                         />
                     )}
                     {!editMode && (
                         <p className={css.creator_deadline_date}>
                             {state.deadline
                                 ? dayjs(state.deadline).format('ddd, DD MMM,YYYY')
-                                : 'No deadline'}
+                                : <div className={css.emptyText}>No deadline</div>}
                         </p>
                     )}
                 </div>
@@ -342,91 +359,97 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                     <h3 className={css.creator_description_title}>Description</h3>
                     <Editor
                         className={clsx(
-                            css.creator_description_editor,
-                            !editMode && css.creator_description_editorReadOnly
+                            editMode 
+                            ? css.creator_description_editor
+                            : css.creator_description_readonly
                         )}
                         classNameEditor={css.creator_description_editor_field}
                         value={state.description}
                         onChange={(description) => setState({ description })}
                         readOnly={!editMode}
                         placeholder="Description"
+                        emptyText="No Description Added"
                     />
                 </div>
 
-                <div className={css.creator_tabs}>
-                    {(personal ? personalTabs : tabs).map((tab) => (
-                        <button
-                            className={clsx(
-                                css.creator_tabs_item,
-                                activeTab === tab && css.creator_tabs_itemActive
-                            )}
-                            onClick={setActiveTab.bind(null, tab)}
-                        >
-                            {tab === 'subtasks' && (
-                                <>
-                                    <span className={css.creator_tabs_name}>Sub Task</span>
-                                    <ProjectProgress
-                                        className={css.creator_tabs_progress}
-                                        done={0}
-                                        total={state.subtasks.length}
-                                    />
-                                </>
-                            )}
-                            {tab === 'payouts' && (
-                                <span className={css.creator_tabs_name}>Payout</span>
-                            )}
-                            {tab === 'files' && (
-                                <span className={css.creator_tabs_name}>Files</span>
-                            )}
-                            {tab === 'comments' && (
-                                <>
-                                    <span className={css.creator_tabs_name}>Сomments</span>
-                                    <strong className={css.creator_tabs_count}>
-                                        {taskData?.comments?.length || 0}
-                                    </strong>
-                                </>
-                            )}
-                        </button>
-                    ))}
-                </div>
+                {!editMode && (
+                    <>
+                        <div className={css.creator_tabs}>
+                            {(personal ? personalTabs : tabs).map((tab) => (
+                                <button
+                                    className={clsx(
+                                        css.creator_tabs_item,
+                                        activeTab === tab && css.creator_tabs_itemActive
+                                    )}
+                                    onClick={setActiveTab.bind(null, tab)}
+                                >
+                                    {tab === 'subtasks' && (
+                                        <>
+                                            <span className={css.creator_tabs_name}>Sub Task</span>
+                                            <ProjectProgress
+                                                className={css.creator_tabs_progress}
+                                                done={0}
+                                                total={state.subtasks.length}
+                                            />
+                                        </>
+                                    )}
+                                    {tab === 'payouts' && (
+                                        <span className={css.creator_tabs_name}>Payout</span>
+                                    )}
+                                    {tab === 'files' && (
+                                        <span className={css.creator_tabs_name}>Files</span>
+                                    )}
+                                    {tab === 'comments' && (
+                                        <>
+                                            <span className={css.creator_tabs_name}>Сomments</span>
+                                            <strong className={css.creator_tabs_count}>
+                                                {taskData?.comments?.length || 0}
+                                            </strong>
+                                        </>
+                                    )}
+                                </button>
+                            ))}
+                        </div>
 
-                <div className={css.creator_content}>
-                    {activeTab === 'subtasks' && (
-                        <ProjectsSubtasks
-                            columns={columns}
-                            values={state.subtasks}
-                            onChange={(subtasks) => setState({ subtasks })}
-                            taskData={data!}
-                            access={access}
-                        />
-                    )}
-                    {activeTab === 'payouts' && (
-                        <PayoutItem
-                            link={{
-                                type: 'task',
-                                id: taskData?.task_id!,
-                            }}
-                            title={taskData.title}
-                            access={access}
-                        />
-                    )}
-                    {activeTab === 'files' && (
-                        <ProjectsFiles
-                            taskId={taskData?.task_id!}
-                            files={taskData?.files || []}
-                            updateDetails={fetchDetails}
-                            access={access}
-                        />
-                    )}
-                    {activeTab === 'comments' && (
-                        <ProjectsComments
-                            taskId={taskData?.task_id!}
-                            comments={taskData?.comments || []}
-                            updateDetails={fetchDetails}
-                            access={access}
-                        />
-                    )}
-                </div>
+                        <div className={css.creator_content}>
+                            {activeTab === 'subtasks' && (
+                                <ProjectsSubtasks
+                                    columns={columns}
+                                    values={state.subtasks}
+                                    onChange={(subtasks) => setState({ subtasks })}
+                                    taskData={data!}
+                                    access={access}
+                                />
+                            )}
+                            {activeTab === 'payouts' && (
+                                <PayoutItem
+                                    link={{
+                                        type: 'task',
+                                        id: taskData?.task_id!,
+                                    }}
+                                    title={taskData.title}
+                                    access={access}
+                                />
+                            )}
+                            {activeTab === 'files' && (
+                                <ProjectsFiles
+                                    taskId={taskData?.task_id!}
+                                    files={taskData?.files || []}
+                                    updateDetails={fetchDetails}
+                                    access={access}
+                                />
+                            )}
+                            {activeTab === 'comments' && (
+                                <ProjectsComments
+                                    taskId={taskData?.task_id!}
+                                    comments={taskData?.comments || []}
+                                    updateDetails={fetchDetails}
+                                    access={access}
+                                />
+                            )}
+                        </div>
+                    </>
+                )}
 
                 {editMode && (
                     <div className={css.creator_controls}>

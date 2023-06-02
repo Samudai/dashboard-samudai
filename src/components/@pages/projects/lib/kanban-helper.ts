@@ -81,7 +81,8 @@ export function sortTasksByStatus<T extends RequiredFields>(columns: ProjectColu
         // }
     }
 
-    return groups.map((item) => ({ ...item, items: sortTasksByOrder(item.items) }));
+    return groups.map((item) => ({ ...item, items: sortTasksByOrder(item.items) }))
+        .sort((item1, item2) => item1.column.column_id - item2.column.column_id);
 }
 
 export function getDynamicColumns<T extends RequiredFields>(arr: T[]) {
@@ -98,7 +99,7 @@ export function getDynamicColumns<T extends RequiredFields>(arr: T[]) {
 }
 
 export function groupByStatus<T extends RequiredFields>(columns: ProjectColumn[], arr: T[]) {
-    const data = sortTasksByStatus(columns, arr).sort((item1, item2) => item1.column.column_id - item2.column.column_id);
+    const data = sortTasksByStatus(columns, arr);
     return [{ data, type: 'status' as const }];
 }
 
@@ -137,7 +138,7 @@ export function groupByContributor<T extends RequiredFields>(columns: ProjectCol
 
     unassignedGroup.data.length && groups.push(unassignedGroup);
 
-    return groups.map((item) => ({ ...item, data: sortTasksByStatus(columns, item.data) }));
+    return groups.map((item) => ({ ...item, data: sortTasksByStatus(columns, item.data)}));
 }
 
 export function groupByDepartment<T extends RequiredFields>(columns: ProjectColumn[], arr: T[]) {
@@ -167,5 +168,5 @@ export function groupByDepartment<T extends RequiredFields>(columns: ProjectColu
 
     unassignedGroup.data.length && groups.push(unassignedGroup);
 
-    return groups.map((item) => ({ ...item, data: sortTasksByStatus(columns, item.data) }));
+    return groups.map((item) => ({ ...item, data: sortTasksByStatus(columns, item.data)}));
 }

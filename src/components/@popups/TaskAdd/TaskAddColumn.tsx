@@ -58,7 +58,7 @@ const TaskAddColumn: React.FC<ColumnAddProps> = ({
   const [type, setType] = useState<string>('before');
 
   const member_id = getMemberId();
-  const [addColumn] = useAddColumnMutation();
+  const [addColumn, {isLoading}] = useAddColumnMutation();
   const [bulkTaskPositionUpdate] = useBulkTaskPositionUpdateMutation();
   const [bulkSubTaskPositionUpdate] = useBulkSubTaskPositionUpdateMutation();
   const activeDAO = useTypedSelector(selectActiveDao);
@@ -289,7 +289,7 @@ const TaskAddColumn: React.FC<ColumnAddProps> = ({
           </>
         )}
       />
-      <Button color="orange" className={styles.submit} onClick={handleSubmit}>
+      <Button color="orange" className={styles.submit} onClick={handleSubmit} isLoading={isLoading}>
         <span>Add Column</span>
       </Button>
     </Popup>

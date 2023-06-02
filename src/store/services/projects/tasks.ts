@@ -7,6 +7,7 @@ import {
     getTaskByTaskIdResponse,
     getTasksByProjectIdResponse,
     getTasksFormByProjectIdResponse,
+    taskUpdateReq,
     updatePayout,
     updateSubTaskReq,
 } from './model';
@@ -38,12 +39,20 @@ export const tasksApi = createApi({
 
         getTaskDetails: builder.query<getTaskByTaskIdResponse, string>({
             query: (id) => `/api/task/${id}`,
-            // providesTags: ['Task'],
+            providesTags: ['Task'],
         }),
         getTaskForForm: builder.query<getTasksFormByProjectIdResponse, string>({
             query: (id) => `/api/taskformresponse/get/project/${id}`,
 
             // providesTags: ['Task'],
+        }),
+        updateTask: builder.mutation<any, taskUpdateReq>({
+            query: (body) => ({
+                url: `/api/task/update`,
+                method: 'POST',
+                body,
+            }),
+            invalidatesTags: ['Task'],
         }),
         updatePayout: builder.mutation<any, updatePayout>({
             query: (body) => ({
@@ -109,4 +118,5 @@ export const {
     useDeleteTaskMutation,
     useUpdatePayoutMutation,
     useLazyGetSubTaskDetailsQuery,
+    useUpdateTaskMutation
 } = tasksApi;

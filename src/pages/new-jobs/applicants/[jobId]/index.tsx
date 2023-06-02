@@ -14,6 +14,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import css from './applicants-job.module.scss';
 import { Applicant, BountyResponse, Submission } from '@samudai_xyz/gateway-consumer-types';
 import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
+import Loader from 'components/Loader/Loader';
 
 interface ApplicantsJobProps {
 
@@ -36,8 +37,8 @@ const ApplicantsJob: React.FC<ApplicantsJobProps> = (props) => {
         submissionDetails: Submission;
     }>();
     const navigate = useNavigate();
-    const {getOpportunityDetails, getApplicants} = useApplicants();
-    const {getBountyDetails, getSubmissions} = useSubmissions();
+    const {getOpportunityDetails, getApplicants, applicantLoading} = useApplicants();
+    const {getBountyDetails, getSubmissions, submissionLoading} = useSubmissions();
     const assigneesState = usePopup<{
         member: IMember;
     }>();
@@ -60,10 +61,18 @@ const ApplicantsJob: React.FC<ApplicantsJobProps> = (props) => {
             getSubmissions(jobId!).then((res) => setSubmissions(res));
         }
     }, [jobType, jobId]);
+
+    if ((type === 'tasks' && applicantLoading) || (type === 'bounty' && submissionLoading)) {
+        return (<Loader />);
+    }
     
     return (
         <div className={css.applicants}>    
             <JobsHeader
+                breadcrumbs={[
+                    { name: 'Applicants', href: '/jobs/applicants' },
+                    { name: jobTitle, disabled: true }
+                ]}
                 title={jobTitle}
                 currentLink={["Applicants", jobTitle]}
                 controls={{

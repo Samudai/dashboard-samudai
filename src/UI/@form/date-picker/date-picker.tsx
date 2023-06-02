@@ -57,6 +57,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
         <div
             className={clsx(styles.root, activeCalendar && styles.rootActive, className)}
             ref={rootRef}
+            onClick={handleToggleCalendar}
         >
             <Input
                 value={value ? value.format('DD MMM YYYY') : ''}

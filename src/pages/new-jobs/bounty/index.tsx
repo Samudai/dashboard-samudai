@@ -6,6 +6,7 @@ import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import { JobsViewModal } from 'components/@pages/new-jobs/ui/jobs-view-modal';
 import { JobsEnums, Submission } from '@samudai_xyz/gateway-consumer-types';
 import { getMemberId } from 'utils/utils';
+import Loader from 'components/Loader/Loader';
 
 const Bounty: React.FC= () => {
     const [search, setSearch] = useState('');
@@ -13,7 +14,7 @@ const Bounty: React.FC= () => {
 
     const { archiveBounty, getFilteredList, removeBounty } = useBounty();
     const { FavouriteBounty } = useFavourites(true);
-    const { getSubmissionsForMember } = useSubmissions(true);
+    const { submissions: newSubmissions, isLoading, getSubmissionsForMember } = useSubmissions(true);
     const memberId = getMemberId();
     
     const addModal = usePopup();
@@ -32,6 +33,12 @@ const Bounty: React.FC= () => {
     }
 
     useEffect(() => {
+        if (newSubmissions?.length) {
+            setSubmissions(newSubmissions)
+        }
+    }, [newSubmissions])
+
+    useEffect(() => {
         if (memberId) {
             fetchSubmissions();
         }
@@ -40,10 +47,17 @@ const Bounty: React.FC= () => {
     const getSubmissionDetails = useCallback((bountyId: string) => {
         return submissions.find(submission => submission.bounty_id === bountyId);
     }, [submissions]);
+
+    if (isLoading) {
+        return (<Loader />);
+    }
     
     return (
         <div className={css.jobs}>
-            <JobsHeader 
+            <JobsHeader
+                breadcrumbs={[
+                    { name: 'Bounty', disabled: true }
+                ]}
                 currentLink='Bounty'
                 title="Bounty"
                 onCreator={addModal.open}
@@ -127,7 +141,18 @@ const Bounty: React.FC= () => {
                         data={viewModal.payload?.data!}
                         applicantStatus={viewModal.payload?.status}
                         onClose={viewModal.close}
-                        callback={fetchSubmissions}
+                        callback={(id) => {
+                            const newSubmission: Submission = {
+                                submission_id: '',
+                                bounty_id: id!,
+                                submission: '',
+                                file: '',
+                                status: JobsEnums.ApplicantStatusType.APPLIED,
+                                rank: 0,
+                                feedback: '',
+                            }
+                            setSubmissions([...submissions, newSubmission])
+                        }}
                     />
                 }
             />

@@ -7,6 +7,7 @@ import { useGetOpenBountiesQuery, useGetPublicOpportunitiesQuery } from 'store/s
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import { JobsViewModal } from 'components/@pages/new-jobs/ui/jobs-view-modal';
 import usePopup from 'hooks/usePopup';
+import Loader from 'components/Loader/Loader';
 
 interface AppliedOpportunityDetails extends OpportunityResponse {
     applicantStatus: JobsEnums.ApplicantStatusType;
@@ -24,10 +25,10 @@ const Applied: React.FC = () => {
     const [appliedBountyList, setAppliedBountyList] = useState<Submission[]>([]);
     const [search, setSearch] = useState('');
 
-    const { data: opportunityList } = useGetPublicOpportunitiesQuery();
+    const { data: opportunityList, isLoading } = useGetPublicOpportunitiesQuery();
     const { data: bountyList } = useGetOpenBountiesQuery();
     const memberId = getMemberId();
-    const { getApplicantsForMember } = useApplicants(true);
+    const { getApplicantsForMember, isLoading: applicantLoading } = useApplicants(true);
     const { getSubmissionsForMember } = useSubmissions(true);
     const { getFilteredList: getFilteredFavouriteList, DeleteOpportunity, DeleteBounty } = useFavourites();
 
@@ -97,10 +98,16 @@ const Applied: React.FC = () => {
         }
     }, [memberId, opportunityList, bountyList]);
 
+    if (applicantLoading || isLoading) {
+        return (<Loader />)
+    }
 
     return (
         <div className={css.applied}>
-            <JobsHeader 
+            <JobsHeader
+                breadcrumbs={[
+                    { name: 'Applied Jobs', disabled: true }
+                ]}
                 title='Applied Jobs'
                 currentLink="Applied Jobs"
                 controls={{

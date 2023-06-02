@@ -60,13 +60,14 @@ export const listenPushNotification = () => {
   
   if (pushSDKSocket) {
     pushSDKSocket.on(EVENTS.CHAT_RECEIVED_MESSAGE, (message: any) => {
-      console.log(message);
-      store.dispatch(setReloadChats(true));
-      toast(
-        'Attention',
-        5000,
-        'New message received', ''
-      )();
+      if (message?.messageOrigin !== 'self') {
+        store.dispatch(setReloadChats(true));
+        toast(
+          'Success',
+          5000,
+          'New message received', ''
+        )();
+      }
     });
   }
 };

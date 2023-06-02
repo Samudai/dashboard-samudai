@@ -20,6 +20,7 @@ interface CommonProps {
     classNameEditor?: string;
     readOnly?: boolean;
     value: Descendant[];
+    emptyText?: string;
 }
 
 export interface WithEditProps {

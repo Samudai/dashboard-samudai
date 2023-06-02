@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { selectActiveDao } from 'store/features/common/slice';
 import { useLazySearchMemberByDaoQuery } from 'store/services/Search/Search';
 import useInput from 'hooks/useInput';
@@ -14,18 +14,24 @@ export const useMembers = () => {
 
     const searchDelay = useDelayedSearch(async (input: string) => {
         let value = input.toLowerCase().trim();
-        if (value !== '') {
-            const res = await searchDaoMember({ daoId: activeDAO, value }).unwrap();
-            setList(res?.data || []);
-        } else {
-            setList([]);
-        }
+        const res = await searchDaoMember({ daoId: activeDAO, value }).unwrap();
+        setList(res?.data || []);
+        // if (value !== '') {
+        //     const res = await searchDaoMember({ daoId: activeDAO, value }).unwrap();
+        //     setList(res?.data || []);
+        // } else {
+        //     setList([]);
+        // }
     }, 250);
 
     const handleChange = (ev: React.ChangeEvent<HTMLInputElement>) => {
         setInputValue(ev);
         searchDelay(ev.target.value);
     };
+
+    useEffect(() => {
+        searchDelay('');
+    }, [])
 
     return {
         list,
