@@ -17,21 +17,21 @@ export function DiscoveryFilterItem<T>({
     selectedItems,
     onChange,
     renderItem,
-    title
+    title,
 }: DiscoveryFilterItemProps<T>) {
     const [countShow, setCountShow] = useState(maxShowItems);
-    
-    const inArray = (item: T) => selectedItems.findIndex(i => i === item) !== -1;
-    
+
+    const inArray = (item: T) => selectedItems.findIndex((i) => i === item) !== -1;
+
     const onShow = () => setCountShow(items.length);
 
     const onClick = (item: T) => {
-        if(inArray(item)) {
-            onChange(selectedItems.filter(i => i !== item));
+        if (inArray(item)) {
+            onChange(selectedItems.filter((i) => i !== item));
         } else {
-            onChange([...selectedItems, item])
+            onChange([...selectedItems, item]);
         }
-    }
+    };
 
     return (
         <div className={css.block}>
@@ -39,28 +39,19 @@ export function DiscoveryFilterItem<T>({
 
             <ul className={css.list}>
                 {items.slice(0, countShow).map((item, id) => (
-                    <li 
-                        className={css.list_item} 
+                    <li
+                        className={css.list_item}
                         onClick={() => onClick(item)}
                         key={id}
+                        data-analytics-click={'filter_tag_' + item}
                     >
-                        <Checkbox 
-                            className={css.list_checkbox}
-                            active={inArray(item)}
-                        />
-                        <span
-                            className={css.list_span}
-                        >
-                            {renderItem(item)}
-                        </span>
+                        <Checkbox className={css.list_checkbox} active={inArray(item)} />
+                        <span className={css.list_span}>{renderItem(item)}</span>
                     </li>
                 ))}
                 {countShow < items.length && (
                     <li className={css.list_item}>
-                        <button 
-                            className={css.list_showBtn}
-                            onClick={onShow}
-                        >
+                        <button className={css.list_showBtn} onClick={onShow}>
                             +{items.length - countShow} more
                         </button>
                     </li>

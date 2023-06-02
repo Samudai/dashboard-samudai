@@ -38,7 +38,7 @@ const TeamSidebar: React.FC<TeamSidebarProps> = ({ active, changeActiveUser, use
   }, []);
 
   return (
-    <div className={clsx(styles.root, showUsers && styles.root_users)} data-role="sidebar">
+    <div className={clsx(styles.root, showUsers && styles.root_users)} data-role="sidebar" data-analytics-parent="team_members_sidebar">
       <header className={styles.head}>
         <h3 className={styles.headTitle}>Team Members</h3>
         <button className={styles.headMore} onClick={() => setShowUsers(!showUsers)}>
@@ -54,6 +54,7 @@ const TeamSidebar: React.FC<TeamSidebarProps> = ({ active, changeActiveUser, use
         onChange={setSearch}
         className={styles.input}
         icon={<Magnifier className={styles.inputMagnifier} />}
+        data-analytics-click="members_search_bar"
       />
       <ul className={styles.userList}>
         {data.map((u) => (

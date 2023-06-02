@@ -90,7 +90,7 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
                                 style={{ ...style, cursor: 'pointer' }}
                                 onClick={() => window.open(`/${member.member_id}/profile`)}
                                 key={member.member_id}
-                                data-analytics-click="add_contributor_icon"
+                                data-analytics-click={'member_connection_' + member.member_id}
                             >
                                 <img
                                     className={css.members_img}
@@ -136,7 +136,7 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
                         onChange={handleChange}
                         icon={<Magnifier className={css.members_search_magnifier} />}
                         placeholder="Search members..."
-                        data-analytics-click="add_contributor_search"
+                        data-analytics-click="add_contributor_search_bar"
                     />
                     {list.length > 0 && (
                         <ul
@@ -157,7 +157,7 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
                                         )}
                                         onClick={() => handleMember(member)}
                                         key={member.member_id}
-                                        data-analytics-click="search_add_contributor_item"
+                                        data-analytics-click="add_contributor_item"
                                     >
                                         <div className={css.members_dropdown_img}>
                                             <img

@@ -1,11 +1,11 @@
+import { createContext, useContext } from 'react';
 import { useFetchProfile } from '../lib/hooks/use-fetch-profile';
-import { createContext, useContext } from "react";
 import { getMemberId } from 'utils/utils';
 
-type ProfileState = ReturnType<typeof useFetchProfile> & ({
+type ProfileState = ReturnType<typeof useFetchProfile> & {
     initiated: boolean;
     isMyProfile: boolean;
-})
+};
 
 export const ProfileContext = createContext<ProfileState>({
     code: null,
@@ -16,39 +16,34 @@ export const ProfileContext = createContext<ProfileState>({
     userData: undefined,
     initiated: false,
     isMyProfile: false,
-    updateData: () => {}
+    updateData: () => {},
 });
 
-ProfileContext.displayName = "ProfileContext";
+ProfileContext.displayName = 'ProfileContext';
 
-export const ProfileProvider = ({
-    children
-} : {
-    children: React.ReactNode;
-}) => {
+export const ProfileProvider = ({ children }: { children: React.ReactNode }) => {
     const value = useFetchProfile();
 
     const isMyProfile = value.userData?.member.member_id === getMemberId();
 
     return (
-        <ProfileContext.Provider value={{
-            ...value,
-            isMyProfile,
-            initiated: true
-        }}>
+        <ProfileContext.Provider
+            value={{
+                ...value,
+                isMyProfile,
+                initiated: true,
+            }}
+            data-analytics-page="contributor_profile_page"
+        >
             {children}
         </ProfileContext.Provider>
-    )
-}
+    );
+};
 
 export const withProfile = (component: React.ReactNode) => () => {
-    return (
-        <ProfileProvider>
-            {component}
-        </ProfileProvider>
-    );
-}
+    return <ProfileProvider>{component}</ProfileProvider>;
+};
 
 export const useProfile = () => {
     return useContext(ProfileContext);
-}
+};

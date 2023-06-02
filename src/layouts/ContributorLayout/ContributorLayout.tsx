@@ -14,10 +14,7 @@ const ContributorLayout: React.FC<ContributorLayoutProps> = ({
     children,
 }) => {
     return (
-        <div
-            className={clsx(styles.root, hideSidebar && styles.withoutSidebar, className)}
-            data-analytics-page="contributor_profile"
-        >
+        <div className={clsx(styles.root, hideSidebar && styles.withoutSidebar, className)}>
             {hideSidebar && (
                 <div className={styles.sidebar}>
                     <UserProfile />
