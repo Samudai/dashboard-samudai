@@ -281,7 +281,7 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                                 <span data-column>{columns.find((col) => col.column_id === data?.col)?.name}</span>
                                 <span>&ensp; for</span>
                                 {!state.departments.length && !editMode && (
-                                    <span className={css.emptyText}>&ensp; No Department Added</span>
+                                    <span className={css.emptyText}>&ensp; No department added</span>
                                 )}
                             </p>
                         }
