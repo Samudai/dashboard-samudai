@@ -63,7 +63,7 @@ export const listenPushNotification = () => {
       if (message?.messageOrigin !== 'self') {
         store.dispatch(setReloadChats(true));
         toast(
-          'Attention',
+          'Success',
           5000,
           'New message received', ''
         )();
