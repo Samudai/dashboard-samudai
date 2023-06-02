@@ -114,7 +114,7 @@ export const ProjectsCard: React.FC<ProjectsCardProps> = ({
                         <BookIcon className={css.card_header_bookIcon} />
                         <h3 className={css.card_header_title}>{data.title}</h3>
                         <ul className={css.card_list}>
-                            <li className={css.card_list_item}>
+                            <li className={css.card_list_item} style={{ width: '30%' }}>
                                 <h4 className={css.card_list_title} data-gray>
                                     Contributors:
                                 </h4>
@@ -128,7 +128,7 @@ export const ProjectsCard: React.FC<ProjectsCardProps> = ({
                             <li className={css.card_list_item}>
                                 <h4 className={css.card_list_title}>Jobs Posted</h4>
                                 <p className={css.card_list_value}>
-                                    <p className={css.card_jobs}>NN</p>
+                                    <p className={css.card_jobs}>{data.total_jobs_posted}</p>
                                 </p>
                             </li>
                             <li className={css.card_list_item}>

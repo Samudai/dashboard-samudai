@@ -11,6 +11,7 @@ import css from './jobs-header.module.scss';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import { useTypedSelector } from 'hooks/useStore';
 import { selectAccessList } from 'store/features/common/slice';
+import { BreadcrumbsItem } from 'components/breadcrumbs';
 
 interface JobsHeaderProps {
     currentLink: string | string[];
@@ -25,6 +26,7 @@ interface JobsHeaderProps {
     search?: string;
     setSearch?: (search: string) => void;
     onCreator?: () => void;
+    breadcrumbs: BreadcrumbsItem[];
 }
 
 export const JobsHeader: React.FC<JobsHeaderProps> = ({ 
@@ -34,6 +36,7 @@ export const JobsHeader: React.FC<JobsHeaderProps> = ({
     search,
     setSearch,
     onCreator,
+    breadcrumbs,
     controls = {
         addNew: true,
         archive: true,
@@ -54,7 +57,7 @@ export const JobsHeader: React.FC<JobsHeaderProps> = ({
 
     return (
         <Head
-            breadcrumbs={[{ name: 'Jobs' }].concat(links.map(name => ({ name })))}
+            breadcrumbs={[{ name: 'Jobs' }, ...breadcrumbs]}
         >
             <div className={css.header_row}>
                 <Head.Title 

@@ -35,9 +35,10 @@ const StartAs: React.FC<StartAsProps> = ({ state, setState, onNextModal }) => {
     try {
       const res = await typeOfMember({
         linkId: getMemberId(),
-        stepId: 'type_of_member',
+        stepId: 'TYPE_OF_MEMBER',
         value: {
           user: state.account_type!,
+          name: '',
         },
       });
       console.log(res);

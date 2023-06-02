@@ -23,6 +23,7 @@ interface CommonProps {
     value: Descendant[];
     dataAnalyticsReadOnly?: string;
     dataAnalyticsEditable?: string;
+    emptyText?: string;
 }
 
 export interface WithEditProps {

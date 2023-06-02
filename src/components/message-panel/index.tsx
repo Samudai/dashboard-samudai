@@ -28,7 +28,7 @@ const MessagePanel: React.FC<MessagePanelProps> = ({
         inputRef.current?.focus();
     };
 
-    const onSubmit = (ev: React.MouseEvent<HTMLButtonElement>) => {
+    const onSubmit = (ev?: React.MouseEvent<HTMLButtonElement>) => {
         if (onSend) onSend(value);
         clearValue();
     };
@@ -45,6 +45,13 @@ const MessagePanel: React.FC<MessagePanelProps> = ({
                 onChange={setValue}
                 className={css.panel_input}
                 placeholder={placeholder || 'Type text...'}
+                onKeyDown={(event) => {
+                    if (event.key === 'Enter') {
+                        event.preventDefault();
+                        if (value.trim() === '') return;
+                        onSubmit();
+                    }
+                }}
                 data-analytics-click="message-panel"
             />
             <div className={css.panel_controls}>

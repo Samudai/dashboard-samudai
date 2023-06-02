@@ -95,7 +95,7 @@ const Projects: React.FC = () => {
                     />
 
                     <div className={css.projects_projects}>
-                        <ProjectsList projects={projects} maxShow={6} isBoard />
+                        <ProjectsList projects={projects.filter((p) => !p.pinned)} maxShow={6} isBoard />
                     </div>
 
                     <Calendar projects={projects} />

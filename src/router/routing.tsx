@@ -27,6 +27,8 @@ const MemberDao = React.lazy(() => import('pages/Invite/MemberDao'));
 const Login = React.lazy(() => import('pages/Login/Login'));
 const Notion = React.lazy(() => import('pages/Notion/Notion'));
 const PipelineFormPage = React.lazy(() => import('pages/pipeline-form'));
+const Onboarding = React.lazy(() => import('pages/onboarding'));
+const ConnectWallet = React.lazy(() => import('pages/onboarding/ConnectWallet'));
 // const SignUp = React.lazy(() => import('pages/sign-up/SignUp'));
 
 const Routing = () => {
@@ -38,40 +40,41 @@ const Routing = () => {
     const dispatch = useTypedDispatch();
     const [url, setUrl] = useState<string>(urlLoad!);
 
-    useEffect(() => {
-        const locationCheck = [
-            '/gcaluser',
-            '/gcaldao',
-            '/githubuser',
-            '/githuborg',
-            '/notion',
-            '/discord',
-            '/rediscord',
-            '/bot',
-        ];
-        const check = async () => {
-            if (!!web3Modal.cachedProvider) {
-                locationCheck.forEach(
-                    (val) => window.location.pathname.includes(val) && navigate(url)
-                );
-                let url = window.location.href.replace(window.location.origin, '');
-                if (!urlLoad) {
-                    if (url === '/' || url === '/login' || url === '/signup' || url === '/')
-                        url = '/dashboard/1';
-                    dispatch(changeUrl({ url: url }));
-                    setUrl(url);
-                }
-                navigate('/check');
-            } else {
-                navigate(url);
-            }
-        };
-        if (window.location.pathname.split('/')[2] === 'form') {
-            navigate(window.location.pathname);
-        } else {
-            check();
+  useEffect(() => {
+    const locationCheck = [
+      '/gcaluser',
+      '/gcaldao',
+      '/githubuser',
+      '/githuborg',
+      '/notion',
+      '/discord',
+      '/rediscord',
+      '/bot',
+    ];
+    const check = async () => {
+      if (!!web3Modal.cachedProvider) {
+        locationCheck.forEach(
+          (val) => window.location.pathname.includes(val) && navigate(url)
+        );
+        let url = window.location.href.replace(window.location.origin, '');
+        if (!urlLoad) {
+          if (url === '/' || url === '/login' || url === '/signup' || url === '/')
+            url = '/dashboard/1';
+          dispatch(changeUrl({ url: url }));
+          setUrl(url);
         }
-    }, []);
+        navigate('/check');
+      } else {
+        navigate(url);
+      }
+    };
+    
+    if (window.location.pathname.split('/')[2] === 'form') {
+      navigate(window.location.pathname);
+    } else {
+      check();
+    }
+  }, []);
 
     useEffect(() => {
         process.env.REACT_APP_ENV !== 'production' && checkAuth();
@@ -96,47 +99,44 @@ const Routing = () => {
         return true;
     });
 
-    return (
-        <Routes>
-            {process.env.REACT_APP_ENV !== 'production' && (
-                <Route path="/login" element={<Login />} />
-            )}
-            <Route path="" element={<SignUp />} />
-            <Route path="/signup" element={<SignUp />} />
-            <Route path="/discord" element={<DiscordTemp />} />
-            <Route path="/rediscord" element={<ReDiscord />} />
-            <Route path="/bot" element={<BotsTemp />} />
-            <Route path="/githubuser" element={<GithubUser />} />
-            <Route path="/notion" element={<Notion />} />
-            <Route path="/githuborg" element={<GithubOrg />} />
-            <Route path="/gcaluser" element={<GCalUser />} />
-            <Route path="/gcaldao" element={<GCalDao />} />
-            <Route path="/:formid/form" element={<PipelineFormPage />} />
-            <Route path="/check" element={<CheckFile />} />
-            <Route path="/invite/project/:inviteid" element={<Invite />} />
-            <Route path="/invite/member/:inviteid" element={<InviteMember />} />
-            <Route path="/i/dm/:inviteid" element={<MemberDao />} />
-            <Route element={<ProtectedRoutes />}>
-                {filteredRoutes.map((route) => (
-                    <Route element={<RoutesWithEnter route={route} />}>
-                        <Route
-                            path={route.path}
-                            element={
-                                <MainLayout component={route.component} sidebar={route.sidebar} />
-                            }
-                            key={route.path}
-                        >
-                            {route.children &&
-                                route.children.map(({ component: Comp, ...route }) => (
-                                    <Route path={route.path} element={<Comp />} key={route.path} />
-                                ))}
-                        </Route>
-                    </Route>
-                ))}
-            </Route>
-            <Route path="*" element={<Navigate to="/signup" />} />
-        </Routes>
-    );
+  return (
+    <Routes>
+      {process.env.REACT_APP_ENV !== 'production' && (
+        <Route path="/login" element={<ConnectWallet />} />
+      )}
+      <Route path="" element={<Onboarding />} />
+      <Route path="/signup" element={<Onboarding />} />
+      <Route path="/onboarding" element={<Onboarding />} />
+      <Route path="/discord" element={<DiscordTemp />} />
+      <Route path="/rediscord" element={<ReDiscord />} />
+      <Route path="/bot" element={<BotsTemp />} />
+      <Route path="/githubuser" element={<GithubUser />} />
+      <Route path="/notion" element={<Notion />} />
+      <Route path="/githuborg" element={<GithubOrg />} />
+      <Route path="/gcaluser" element={<GCalUser />} />
+      <Route path="/gcaldao" element={<GCalDao />} />
+      <Route path="/:formid/form" element={<PipelineFormPage />} />
+      <Route path="/check" element={<CheckFile />} />
+      <Route path="/invite/project/:inviteid" element={<Invite />} />
+      <Route path="/invite/member/:inviteid" element={<InviteMember />} />
+      <Route path="/i/dm/:inviteid" element={<MemberDao />} />
+      <Route element={<ProtectedRoutes />}>
+        {filteredRoutes.map((route) => (
+          <Route
+            path={route.path}
+            element={<MainLayout component={route.component} sidebar={route.sidebar} />}
+            key={route.path}
+          >
+            {route.children &&
+              route.children.map(({ component: Comp, ...route }) => (
+                <Route path={route.path} element={<Comp />} key={route.path} />
+              ))}
+          </Route>
+        ))}
+      </Route>
+      <Route path="*" element={<Navigate to="/signup" />} />
+    </Routes>
+  );
 };
 
 export default Routing;

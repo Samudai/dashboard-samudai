@@ -60,3 +60,7 @@
     background-clip: padding-box, border-box;
     background-origin: padding-box, border-box;
 }
+
+@function columnWidth($size, $maxSize) {
+    @return ($size / $maxSize) * 100%;
+}

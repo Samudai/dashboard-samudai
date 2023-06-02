@@ -12,7 +12,14 @@ export const onboardingSlice = createSlice({
 export const selectDiscord = (state: RootState) => state.onboardingReducer.discord;
 export const selectSelectedDiscord = (state: RootState) =>
   state.onboardingReducer.selectedDiscord;
+export const selectTrialDashboard = (state: RootState) => state.onboardingReducer.trialDashboard;
+export const selectGoTo = (state: RootState) => state.onboardingReducer.goTo;
 
-export const { changeDiscordData, changeSlectedDiscord } = onboardingSlice.actions;
+export const {
+  changeDiscordData,
+  changeSlectedDiscord,
+  changeTrailDashboard,
+  changeGoTo
+} = onboardingSlice.actions;
 
 export default onboardingSlice.reducer;

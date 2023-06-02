@@ -1,0 +1,306 @@
+import { useEffect, useState } from 'react';
+import { useObjectState } from 'hooks/use-object-state';
+import {
+    OnboardingStarsAs,
+    OnboardingStartas,
+} from 'components/@pages/new-onboarding';
+import Sprite from 'components/sprite';
+import Input from 'ui/@form/Input/Input';
+import css from './onboarding.module.scss';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import { useNavigate } from 'react-router-dom';
+import { changeDiscordData, changeSlectedDiscord, changeTrailDashboard, selectDiscord, selectGoTo, selectSelectedDiscord } from 'store/features/Onboarding/slice';
+import { toast } from 'utils/toast';
+import { getMemberId } from 'utils/utils';
+import mixpanel from 'utils/mixpanel/mixpanelInit';
+import { useCompleteBotAddedMutation, useLazyGetLatestDaoForMemberQuery, useOnboardingUpdateAdminMutation, useOnboardingUpdateMutation, useTypeOfMemberMutation } from 'store/services/Login/login';
+import DiscordConnectButton from './DiscordConnectButton';
+import ReactSelect, { components } from 'react-select';
+import { selectStyles } from 'root/constants/selectStyles';
+import styles from 'root/components/@popups/ProjectCreate/ProjectCreate.module.scss';
+import { useLazyGetDiscordGuildsQuery } from 'store/services/userProfile/userProfile';
+import { discordBot } from 'utils/urls';
+import useLogin from 'hooks/useLogin';
+
+interface Inputs {
+    name: string;
+    startAs: OnboardingStarsAs | null;
+}
+
+interface dropdown {
+  value: string;
+  label: string;
+}
+
+const Onboarding = () => {
+    const [tab, setTab] = useState<'introduce' | 'discord' | 'bot'>('introduce');
+    const [state, setState] = useObjectState<Inputs>({
+        name: '',
+        startAs: null,
+    });
+    const [trialCheck, setTrialCheck] = useState(false);
+    const [discordSelected, setDiscordSelected] = useState<dropdown>({} as dropdown);
+
+    let timer: ReturnType<typeof setTimeout>;
+    const dispatch = useTypedDispatch();
+    const navigate = useNavigate();
+    const goto = useTypedSelector(selectGoTo);
+    const discordData = useTypedSelector(selectDiscord);
+    const { checkAuth } = useLogin();
+
+    const [typeOfMember] = useTypeOfMemberMutation();
+    const [getDiscordGuilds] = useLazyGetDiscordGuildsQuery();
+    const [daoData] = useLazyGetLatestDaoForMemberQuery();
+    const [completeBotAdded] = useCompleteBotAddedMutation();
+    const [onboardingUpdate] = useOnboardingUpdateAdminMutation();
+
+    const changeStartAs = (startAs: OnboardingStarsAs) => {
+        setState({ startAs });
+    };
+
+    const handleTrialClick = () => {
+        const trialDao = 'dd304ed6-f758-4dec-8413-3d972eb08a39';
+        localStorage.setItem('daoid', trialDao);
+        dispatch(changeTrailDashboard({ trial_dashboard: true }));
+        navigate(`/${trialDao}/dashboard/1`);
+    }
+
+    const handleStartAs = async () => {
+        if (!state.name) {
+            return toast('Attention', 5000, 'Please enter your name', '')();
+        }
+        if (!state.startAs) {
+            return toast('Attention', 5000, 'Please select type', '')();
+        }
+        const member_type = state.startAs === OnboardingStarsAs.Contributor
+            ? 'contributor' : 'admin'
+        localStorage.setItem('account_type', member_type);
+        try {
+            await typeOfMember({
+                linkId: getMemberId(),
+                stepId: 'TYPE_OF_MEMBER',
+                value: {
+                    user: member_type,
+                    name: state.name,
+                },
+            });
+
+            mixpanel.track('connect_wallet', {
+                member_id: getMemberId(),
+                wallet_address: localStorage.getItem('account'),
+            });
+            mixpanel.time_event('start-as');
+
+            setTab('discord');
+        } catch (err: any) {
+            toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+        }
+    }
+
+    const fetchDiscordGuilds = async () => {
+        await getDiscordGuilds(getMemberId())
+            .unwrap()
+            .then(res => {
+                if (res?.data) {
+                    dispatch(changeDiscordData({ discord: res?.data }));
+                } 
+            })
+    }
+
+    const handleBotAdd = async () => {
+        localStorage.setItem('daoId', 'fetching data...');
+        daoData(discordSelected.value)
+        .unwrap()
+        .then(async (res) => {
+            console.log('res:', res.data);
+            if (!!res?.data?.dao?.dao_id) {
+                clearTimeout(timer);
+                const daoid = res.data?.dao?.dao_id;
+                await completeBotAdded({
+                    linkId: daoid,
+                    stepId: 'BOT_ADDED',
+                })
+                    .unwrap()
+                    .then(() => {
+                        onboardingUpdate({
+                            daoId: daoid,
+                            onboarding: true,
+                            member_id: getMemberId(),
+                            updated_by: getMemberId(),
+                        })
+                    })
+                localStorage.setItem('daoId', daoid);
+                mixpanel.track('signup', {
+                    member_id: getMemberId(),
+                    dao_id: localStorage.getItem('daoId') || '',
+                    account_type: 'admin',
+                });
+                setTimeout(() => {
+                    navigate('/dashboard/1');
+                }, 1000);
+                } else {
+                    timer = setTimeout(() => {
+                        handleBotAdd();
+                    }, 2000);
+                }
+        });
+    }
+
+    useEffect(() => {
+        if (goto && goto === 3) {
+            setTab('discord')
+        } else if (goto && goto === 4) {
+            setTrialCheck(true);
+            setTab('discord');
+        } else if (goto && goto === 5) {
+            fetchDiscordGuilds();
+            setTab('bot');
+        }
+    }, [goto])
+
+    useEffect(() => {
+        process.env.REACT_APP_ENV !== 'production' && checkAuth();
+    }, []);
+
+    return (
+        <div className={css.root}>
+            <div className={css.wrapper}>
+                <div className={css.logos}>
+                    <img src="/img/graphic.png" alt="logo" />
+                </div>
+
+                <a className={css.home_link} href="/" target="_blank">
+                    <img src={require('images/logo.png')} alt="logo" />
+
+                    <Sprite url="/img/sprite.svg#samudai" />
+                </a>
+
+                <div className={css.content}>
+                    {tab === 'introduce' && (
+                        <>
+                            <h1 className={css.title}>
+                                INTRODUCE YOURSELF
+                            </h1>
+                            <div className={css.form}>
+                                My name is{' '}
+                                <Input
+                                    className={css.form_name}
+                                    value={state.name}
+                                    onChange={(ev) => setState({ name: ev.target.value })}
+                                    placeholder="enter your name"
+                                />
+                                , I want to get onboarded as a
+                                <OnboardingStartas
+                                    value={state.startAs}
+                                    onChange={(startAs) => changeStartAs(startAs)}
+                                />
+                                .
+                            </div>
+                            <div className={css.controls}>
+                                <button
+                                    className={css.controls_discordBtn}
+                                    onClick={handleStartAs}
+                                >
+                                    <span>I am all set!</span>
+                                </button>
+                            </div>
+                        </>
+                    )}
+
+                    {tab === 'discord' && (
+                        <>
+                            <h1 className={css.title}>
+                                CONNECT DISCORD
+                            </h1>
+                            <p className={css.text}>Get your DAO onboarded to Samudai.</p>
+
+                            <div className={css.controls}>
+                                <DiscordConnectButton />
+
+                                <button
+                                    className={css.controls_tryBtn}
+                                    onClick={handleTrialClick}
+                                    disabled={trialCheck}
+                                >
+                                    <span>I want to try</span>
+                                </button>
+                            </div>
+                        </>
+                    )}
+
+                    {tab === 'bot' && (
+                        <>
+                            <div className={css.subTitle}>
+                                DISCORD CONNECTED SUCCESSFULLY
+                            </div>
+                            <h1 className={css.title}>
+                                CONNECT DISCORD
+                            </h1>
+
+                            <ReactSelect
+                                value={discordSelected}
+                                classNamePrefix="rs"
+                                isSearchable={false}
+                                options={discordData.guildsInfo}
+                                onChange={(e: any) => {
+                                    dispatch(
+                                    changeSlectedDiscord({
+                                        selectedDiscord: discordData.memberGuilds[e?.value],
+                                    })
+                                    );
+                                    setDiscordSelected(e);
+                                }}
+                                styles={{
+                                    ...selectStyles,
+                                    valueContainer: (base, state) => ({
+                                    ...base,
+                                    ...selectStyles.valueContainer?.(base, state),
+                                    marginRight: 'auto',
+                                    paddingLeft: 8,
+                                    minWidth: '350px',
+                                    }),
+                                }}
+                                className={css.select}
+                                formatOptionLabel={({ value, label }) => (
+                                    <p style={{ color: 'white' }} className={styles.selectValue}>
+                                    {label}
+                                    </p>
+                                )}
+                                components={{
+                                    Control: ({ children, ...props }) => (
+                                    <components.Control {...props}>{children}</components.Control>
+                                    ),
+                                }}
+                            />
+
+                            <div className={css.hintMessage}>
+                                Add Samudai bot to your selected server.{' '}
+                                This is required to fetch your community activities{' '}
+                                and give you a wholesome experience on Samudai
+                            </div>
+
+                            <div className={css.controls}>
+                                <button
+                                    className={css.controls_discordBtn}
+                                    onClick={() => {
+                                        const host = encodeURIComponent(window.location.origin + '/bot');
+                                        window.open(discordBot(host, discordSelected.value), '_blank');
+                                        localStorage.setItem('daoId', 'fetching data...');
+                                        setTimeout(() => {
+                                            handleBotAdd();
+                                        }, 10000);
+                                    }}
+                                >
+                                    <Sprite url="/img/sprite.svg#inline-discord" />
+                                    <span>Add Samudai Bot</span>
+                                </button>
+                            </div>
+                        </>
+                    )}
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default Onboarding;

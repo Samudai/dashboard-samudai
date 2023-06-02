@@ -7,6 +7,7 @@ import { createEditor } from 'slate';
 import { withReact } from 'slate-react';
 import { EditorProps } from './types';
 import styles from './editor.module.scss';
+import { getRawText } from 'utils/utils';
 
 export const Editor: React.FC<EditorProps> = (props) => {
     const containerRef = useRef<HTMLDivElement>(null);
@@ -21,6 +22,9 @@ export const Editor: React.FC<EditorProps> = (props) => {
                     props.readOnly ? props.dataAnalyticsReadOnly : props.dataAnalyticsEditable
                 }
             >
+                {!!props.emptyText && !getRawText(props.value) && props.readOnly && (
+                    <div className={styles.emptyText}>{props.emptyText}</div>
+                )}
                 {props.readOnly === true ? (
                     <EditorReadonly {...props} />
                 ) : (

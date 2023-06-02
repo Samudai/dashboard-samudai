@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ITemporaryComment } from '../../types';
 import { Comment } from '@samudai_xyz/gateway-consumer-types';
 import dayjs from 'dayjs';
@@ -6,6 +6,11 @@ import { useAddCommentsMutation } from 'store/services/projects/totalProjects';
 import MessagePanel from 'components/message-panel';
 import { toast } from 'utils/toast';
 import css from './projects-comments.module.scss';
+import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
+import { getMemberId } from 'utils/utils';
+import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
+import { useTypedSelector } from 'hooks/useStore';
+import { selectMemberData } from 'store/features/common/slice';
 
 export enum CommentType {
   TASK = 'task',
@@ -21,11 +26,24 @@ interface ProjectsCommentsProps {
 
 export const ProjectsComments: React.FC<ProjectsCommentsProps> = ({ 
     taskId,
-    comments, 
+    comments: allComments, 
     updateDetails,
     access,
 }) => {
+    const [comments, setComments] = useState<Comment[]>(allComments || []);
+
+    const member_id = getMemberId();
+    const memberData = useTypedSelector(selectMemberData);
     const [addComment] = useAddCommentsMutation();
+
+    const myDetails = useMemo(() => {
+        return {
+            member_id,
+            name: memberData?.name || '',
+            profile_picture: memberData?.profile_picture || '',
+            username: memberData?.username || '',
+        }
+    }, [memberData, member_id])
 
     const onSubmit = (value: string) => {
         let text = value.trim();
@@ -33,9 +51,19 @@ export const ProjectsComments: React.FC<ProjectsCommentsProps> = ({
             toast('Failure', 5000, 'Input Field cannot be empty', '')();
             return;
         }
-        const localData = localStorage.getItem('signUp');
-        const parsedData = !!localData && JSON.parse(localData);
-        const member_id = !!parsedData && parsedData.member_id;
+        const payload = {
+            body: text,
+            type: CommentType.TASK,
+            link_id: taskId,
+            author: member_id,
+        }
+        const oldComments = [...comments];
+        setComments([...comments, {
+            ...payload,
+            id: '100',
+            author_member: myDetails,
+            created_at: Date.now().toString()
+        }])
         addComment({
             comment: {
                 body: text,
@@ -47,25 +75,15 @@ export const ProjectsComments: React.FC<ProjectsCommentsProps> = ({
             .unwrap()
             .then((res) => {
                 updateDetails();
-                // emptyText();
-                // setTimeout(() => {
-                //     getTaskDeatils();
-                //     getTaskDeatils();
-                // }, 1000);
-                // console.log(res);
-            });
-        // onChange([...comments, {
-        //     created_by: {
-        //         member_id: Date.now().toString(),
-        //         username: 'daymere',
-        //         name: 'Daymere',
-        //         profile_picture: '/img/icons/user-2.png'
-        //     },
-        //     text: value,
-        //     createdAt: new Date().toISOString(),
-        //     id: Date.now().toString()
-        // }])
+            })
+            .catch((err) => {
+                setComments(oldComments)
+            })
     };
+
+    useEffect(() => {
+        if (allComments?.length) setComments(allComments)
+    }, [allComments])
 
     return (
         <div className={css.comments}>

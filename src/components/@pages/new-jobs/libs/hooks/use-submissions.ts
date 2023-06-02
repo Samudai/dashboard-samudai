@@ -27,9 +27,9 @@ export const useSubmissions = (noFetch?: boolean) => {
   const [fetchBounties, {isLoading: firstLoading}] = useGetBountiesByDAOIdBulkMutation();
   const memberId = getMemberId();
   const [fetchBounty] = useLazyGetBountyByIdQuery();
-  const [fetchSubmissions] = useLazyGetSubmissionsByBountyIdQuery();
+  const [fetchSubmissions, {isLoading: submissionLoading}] = useLazyGetSubmissionsByBountyIdQuery();
   const [reviewSubmission] = useReviewSubmissionMutation();
-  const [fetchSubmissionsForMember] = useLazyGetSubmissionsByMemberIdQuery();
+  const [fetchSubmissionsForMember, {data: submissionData, isLoading: secondLoading}] = useLazyGetSubmissionsByMemberIdQuery();
   const accessList = useTypedSelector(selectAccessList);
 
   const getFilteredList = useCallback((search: string) => {
@@ -114,8 +114,10 @@ export const useSubmissions = (noFetch?: boolean) => {
   }, [accessList]);
 
   return {
-    isLoading: firstLoading,
+    isLoading: firstLoading || secondLoading,
     bountyList,
+    submissions: submissionData?.data.submissions,
+    submissionLoading,
     getFilteredList,
     getBountyDetails,
     getSubmissions,

@@ -150,6 +150,7 @@ const ProjectsBoard: React.FC = () => {
                                                 css.board_addNewJobActive
                                         )}
                                         onClick={handleOption.bind(null, 'create-job')}
+                                        isLoading={!tasks.length}
                                         data-analytics-click="project_board_post_as_job"
                                         color="green"
                                     >
@@ -162,6 +163,7 @@ const ProjectsBoard: React.FC = () => {
                                             optionActive === 'payout' && css.board_payoutBtnActive
                                         )}
                                         onClick={handleOption.bind(null, 'payout')}
+                                        isLoading={!tasks.length}
                                         data-analytics-click="project_board_payout"
                                         color="orange"
                                     >

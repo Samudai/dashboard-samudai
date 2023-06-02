@@ -5,3 +5,6 @@
 @include fontCreate("Lato", 900, "../assets/fonts/Lato-Black");
 @include fontCreate("Nunito", 400, "../assets/fonts/Nunito-Regular");
 @include fontCreate("Nunito", 600, "../assets/fonts/Nunito-SemiBold");
+
+@include fontCreate('Satoshi', 400, '../assets/fonts/Lato-Regular');
+@include fontCreate('Satoshi', 700, '../assets/fonts/Lato-Bold');

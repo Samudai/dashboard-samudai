@@ -11,6 +11,7 @@ import Menu from 'components/menu/menu';
 import listenNotification, { listenPushNotification } from 'utils/notification/listenNotification';
 import { getMemberId } from 'utils/utils';
 import { onClick as onClickAnalyticsHook } from 'utils/analytics';
+import Prompt from 'pages/onboarding/Prompts';
 const socket = store.getState().commonReducer.socket;
 
 const App = () => {
@@ -51,6 +52,7 @@ const App = () => {
             <Menu />
             <FastNotifications />
             <Routing />
+            <Prompt />
         </React.Fragment>
     );
 };

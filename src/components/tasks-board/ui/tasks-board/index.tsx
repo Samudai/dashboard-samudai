@@ -38,7 +38,7 @@ import css from './tasks-board.module.scss';
 
 interface TasksBoardProps {
     className?: string;
-    groupBy: BoardGroupByEnum;
+    groupBy?: BoardGroupByEnum;
     items: TaskResponse[];
     columns: ProjectColumn[];
     project: ProjectResponse;
@@ -290,6 +290,7 @@ function TasksBoardWrapper({
                         data={detailState.payload!}
                         columns={columns}
                         onClose={detailState.close}
+                        access={adminAccess || taskAccess}
                     />
                 }
             />
@@ -297,7 +298,12 @@ function TasksBoardWrapper({
                 active={assigneesState.active}
                 onClose={assigneesState.close}
                 effect="side"
-                children={<Assignees taskData={assigneesState.payload} />}
+                children={
+                    <Assignees
+                        taskData={assigneesState.payload}
+                        onClose={assigneesState.close}
+                    />
+                }
             />
             <PopupBox
                 active={payoutState.active}

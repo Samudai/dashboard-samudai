@@ -36,3 +36,23 @@
     justify-content: center;
   }
 }
+
+.addBtn {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  padding: 8px;
+
+  svg {
+    width: 14px;
+    height: 14px;
+    stroke: $clr-orange;
+  }
+
+  span {
+    margin-left: 8px;
+    font: 600 14px/1 $lato;
+    color: $clr-orange;
+    transform: translateY(.1em);
+  }
+}

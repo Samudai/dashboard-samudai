@@ -27,6 +27,7 @@ const ProjectAttachmentsItem: React.FC<ProjectAttachmentsItemProps> = ({
   id,
   access,
 }) => {
+  console.log(url);
   return (
     <li className={styles.attch}>
       <p className={styles.attch_topdate}>{dayjs(createdAt).format('DD MMM YYYY, h:mm A')}</p>
@@ -37,7 +38,7 @@ const ProjectAttachmentsItem: React.FC<ProjectAttachmentsItemProps> = ({
         <div className={styles.fileCol}>
           <File
             name={name}
-            url={'#'}
+            url={url}
             size={size}
             className={styles.file}
             download={false}

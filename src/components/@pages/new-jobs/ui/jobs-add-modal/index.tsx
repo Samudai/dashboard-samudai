@@ -26,7 +26,7 @@ import { AccessEnums, BountyResponse, JobsEnums, OpportunityResponse } from '@sa
 import { getMemberId, getRawText } from 'utils/utils';
 import { useBounty, useJobs } from '../../libs/hooks';
 import { useGetProjectByMemberIdMutation } from 'store/services/userProfile/userProfile';
-import { selectAccessList, selectDaoList, selectRoles } from 'store/features/common/slice';
+import { selectAccessList, selectDaoList, selectMemberData, selectRoles } from 'store/features/common/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { useLazyGetTasksByProjectIdQuery } from 'store/services/projects/totalProjects';
 import { updateSelectDao } from 'store/features/jobs/slice';
@@ -98,8 +98,17 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
     const [getTasks] = useLazyGetTasksByProjectIdQuery();
     const dispatch = useTypedDispatch();
     const {data: skillList} = useGetSkillListForJobQuery();
+    const memberData = useTypedSelector(selectMemberData);
 
-    console.log(state.associated_dao);
+    useEffect(() => {
+        const myDetails = {
+            member_id,
+            name: memberData?.name || '',
+            profile_picture: memberData?.profile_picture || '',
+            username: memberData?.username || '',
+        }
+        setState({ reviewer: myDetails })
+    }, [memberData, member_id])
 
     useEffect(() => {
         if (DAOList.length) {
@@ -153,30 +162,30 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
         }
     }, [state.associated_dao]);
 
-    useEffect(() => {
-        if (state.associated_project) {
-            getTasks(state.associated_project.value!)
-                .unwrap()
-                .then((res) => {
-                    setTaskList(
-                        res?.data?.map(task => ({label: task.title, value: task.task_id!})) || []
-                    );
-                    if (jobData?.project_id === state.associated_project?.value) {
-                        const currTask = res.data?.find(val => val.task_id === jobData?.task_id);
-                        if (currTask)
-                            setState({associated_task: { label: currTask.title, value: currTask.task_id! }})
-                    }
-                    if (bountyData?.project_id === state.associated_project?.value) {
-                        const currTask = res.data?.find(val => val.task_id === bountyData?.task_id);
-                        if (currTask)
-                            setState({associated_task: { label: currTask.title, value: currTask.task_id! }})
-                    }
-                })
-                .catch((err) => {
-                    console.error(err);
-                })
-        }
-    }, [state.associated_project]);
+    // useEffect(() => {
+    //     if (state.associated_project) {
+    //         getTasks(state.associated_project.value!)
+    //             .unwrap()
+    //             .then((res) => {
+    //                 setTaskList(
+    //                     res?.data?.map(task => ({label: task.title, value: task.task_id!})) || []
+    //                 );
+    //                 if (jobData?.project_id === state.associated_project?.value) {
+    //                     const currTask = res.data?.find(val => val.task_id === jobData?.task_id);
+    //                     if (currTask)
+    //                         setState({associated_task: { label: currTask.title, value: currTask.task_id! }})
+    //                 }
+    //                 if (bountyData?.project_id === state.associated_project?.value) {
+    //                     const currTask = res.data?.find(val => val.task_id === bountyData?.task_id);
+    //                     if (currTask)
+    //                         setState({associated_task: { label: currTask.title, value: currTask.task_id! }})
+    //                 }
+    //             })
+    //             .catch((err) => {
+    //                 console.error(err);
+    //             })
+    //     }
+    // }, [state.associated_project]);
 
     useEffect(() => {
         if (!!jobData) {
@@ -248,11 +257,20 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
         if (!state.reviewer) {
             return toast('Attention', 5000, 'Please add a reviewer', '')();
         };
+        if (!getRawText(state.description)) {
+            return toast('Attention', 5000, 'Please add description', '')();
+        };
+        if (!state.skills.length) {
+            return toast('Attention', 5000, 'Please add skills', '')();
+        };
         if (!state.associated_dao) {
             return toast('Attention', 5000, 'Please select an associated DAO', '')();
         };
         if (state.associated_dao && !state.associated_project) {
             return toast('Attention', 5000, 'Please select an associated project', '')();
+        };
+        if (!state.payout.length) {
+            return toast('Attention', 5000, 'Please add payout', '')();
         };
 
         if (type === 'task') {
@@ -289,7 +307,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
                     opportunity: {
                         dao_id: state.associated_dao.value,
                         project_id: state.associated_project?.value,
-                        task_id: state.associated_task?.value,
+                        // task_id: state.associated_task?.value,
                         type: JobsEnums.JobType.TASK,
                         title: state.title,
                         description: serialize(state.description),
@@ -322,9 +340,6 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
         }
 
         else {
-            if (state.countWinners < 1) {
-                return toast('Attention', 5000, 'Number of winners should be more than equal to 1', '')();
-            };
             if (state.countWinners < 1) {
                 return toast('Attention', 5000, 'Number of winners should be more than equal to 1', '')();
             };
@@ -363,7 +378,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
                     bounty: {
                         dao_id: state.associated_dao.value,
                         project_id: state.associated_project?.value,
-                        task_id: state.associated_task?.value,
+                        // task_id: state.associated_task?.value,
                         title: state.title,
                         description: serialize(state.description),
                         description_raw: getRawText(state.description),
@@ -400,6 +415,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
                     value={state.title}
                     onChange={(ev) => setState({ title: ev.target.value })}
                     placeholder="Add Job Title"
+                    autoFocus
                 />
                 <CloseButton onClick={onClose} />
             </div>
@@ -468,9 +484,10 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
                                 <h3 className={css.creator_title}>Number of Applicants</h3>
                                 <Input
                                     value={state.countApplicants}
-                                    onChange={(ev) =>
-                                        setState({ countApplicants: +ev.target.value || 0 })
-                                    }
+                                    onChange={(ev) => {
+                                        const num = +ev.target.value ? (+ev.target.value >= 10 ? 10 : +ev.target.value) : 0
+                                        setState({ countApplicants: num })
+                                    }}
                                     className={css.count_applicants}
                                     placeholder="Value..."
                                 />
@@ -488,9 +505,10 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
                                 <Input
                                     className={css.count_winners}
                                     value={state.countWinners}
-                                    onChange={(ev) =>
-                                        setState({ countWinners: +ev.target.value || 0 })
-                                    }
+                                    onChange={(ev) => {
+                                        const num = +ev.target.value ? (+ev.target.value >= 10 ? 10 : +ev.target.value) : 0
+                                        setState({ countWinners: num })
+                                    }}
                                     placeholder="Value..."
                                 />
 
@@ -568,7 +586,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
                 </div>
             )}
 
-            {Boolean(state.associated_project) && (
+            {/* {Boolean(state.associated_project) && (
                 <div className={css.creator_item}>
                     <h3 className={css.creator_title}>Associated Task</h3>
 
@@ -597,7 +615,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
                         </Select.List>
                     </Select>
                 </div>
-            )}
+            )} */}
 
             <div className={css.controls}>
                 <Button

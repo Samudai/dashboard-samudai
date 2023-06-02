@@ -2,10 +2,10 @@
     display: flex;
     flex-direction: column;
     flex-grow: 1;
-    overflow: auto;
+    // overflow: auto;
 }
 .board_wrapper {
-    // overflow: auto;
+    overflow: auto;
     padding-bottom: 16px;
     flex: 1;
     display: flex;
@@ -37,7 +37,7 @@
     padding: 4px 8px;
     background: rgba($clr-lavender, 0.1);
     border-radius: 6px;
-    font: 400 12px/1 $lato;
+    font: 400 14px/1 $lato;
     color: $clr-lavender;
 }
 .board_count {
@@ -45,7 +45,7 @@
     background: $clr-black;
     border-radius: 4px;
     padding: 3.5px 7.5px;
-    font: 700 12px/1 $lato;
+    font: 700 14px/1 $lato;
     color: $clr-lavender;
 }
 .board_addTask {
