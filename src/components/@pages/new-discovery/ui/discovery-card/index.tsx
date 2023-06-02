@@ -1,26 +1,26 @@
 import React, { useMemo, useState } from 'react';
 import { getDiscoveryStatus } from '../../lib/utils';
-import { UserTickIcon } from '../icons/user-tick-icon';
-import Button from 'ui/@buttons/Button/Button';
-import css from './discovery-card.module.scss';
+import { DaoTags } from '../dao-tags';
 import { IconsList } from '../icons-list';
+import { UserTickIcon } from '../icons/user-tick-icon';
+import { NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 import { useAddDiscoveryViewMutation } from 'store/services/Discovery/Discovery';
 import { DiscoveryViewRequest } from 'store/services/Discovery/model';
-import { getMemberId } from 'utils/utils';
-import { getAbbr } from 'utils/getAbbr';
-import { DaoTags } from '../dao-tags';
+import { useCreateConnectionMutation } from 'store/services/userProfile/userProfile';
 import usePopup from 'hooks/usePopup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import { SetupConnection } from 'components/@signup/ProfileSetup/steps';
-import { useCreateConnectionMutation } from 'store/services/userProfile/userProfile';
-import sendNotification from 'utils/notification/sendNotification';
-import { NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
+import Button from 'ui/@buttons/Button/Button';
+import { getAbbr } from 'utils/getAbbr';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
+import sendNotification from 'utils/notification/sendNotification';
 import { toast } from 'utils/toast';
+import { getMemberId } from 'utils/utils';
+import css from './discovery-card.module.scss';
 
 const enum DaoStatus {
     JOINED = 'joined',
-    NOT_JOINED = 'not-joined'
+    NOT_JOINED = 'not-joined',
 }
 
 const enum ContributorStatus {
@@ -28,7 +28,7 @@ const enum ContributorStatus {
     PENDING = 'pending',
     ACCEPTED = 'accepted',
     REJECTED = 'rejected',
-    NOT_CONNECTED = 'not-connected'
+    NOT_CONNECTED = 'not-connected',
 }
 
 interface DiscoveryCardProps {
@@ -56,7 +56,7 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
     status,
     pictures,
     totalPictures,
-    isMember
+    isMember,
 }) => {
     const [connect, setConnect] = useState<boolean>(false);
 
@@ -70,43 +70,43 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
         if (type === 'dao') {
             switch (isMember) {
                 case DaoStatus.JOINED:
-                    return 'Joined'
+                    return 'Joined';
                 case DaoStatus.NOT_JOINED:
-                    return 'Join'
+                    return 'Join';
             }
         }
         if (type === 'contributor') {
             switch (isMember) {
                 case ContributorStatus.ACCEPTED:
-                    return 'Connected'
+                    return 'Connected';
                 case ContributorStatus.NOT_CONNECTED:
-                    return 'Connect'
+                    return 'Connect';
                 case ContributorStatus.PENDING:
-                    return 'Pending'
+                    return 'Pending';
             }
         }
-    }, [type, isMember])
+    }, [type, isMember]);
 
     const buttonColor = useMemo(() => {
         if (type === 'dao') {
             switch (isMember) {
                 case DaoStatus.JOINED:
-                    return 'orange-outlined'
+                    return 'orange-outlined';
                 case DaoStatus.NOT_JOINED:
-                    return 'green'
+                    return 'green';
             }
         }
         if (type === 'contributor') {
             switch (isMember) {
                 case ContributorStatus.ACCEPTED:
-                    return 'orange-outlined'
+                    return 'orange-outlined';
                 case ContributorStatus.NOT_CONNECTED:
-                    return 'green'
+                    return 'green';
                 case ContributorStatus.PENDING:
-                    return 'green-outlined'
+                    return 'green-outlined';
             }
         }
-    }, [type, isMember])
+    }, [type, isMember]);
 
     const handleConnect = async (message: string) => {
         try {
@@ -142,9 +142,10 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
     };
 
     const nameAbbr = useMemo(
-        () => getAbbr(name, {
-            separator: '_'
-        }),
+        () =>
+            getAbbr(name, {
+                separator: '_',
+            }),
         [name]
     );
 
@@ -152,24 +153,24 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
         const payload: DiscoveryViewRequest = {
             newView: {
                 type,
-                link_id: id
-            }
-        }
+                link_id: id,
+            },
+        };
         await addView(payload)
             .unwrap()
             .catch((err) => console.log(err));
-    }
+    };
 
     return (
-        <div className={`${css.container} ${statusData?.className}`}>
+        <div
+            className={`${css.container} ${statusData?.className}`}
+            data-analytics-parent={
+                (type === 'contributor' ? 'contributor_card_' : 'dao_card_') + id
+            }
+        >
             <div className={`${css.card} ${css['card_' + type]}`}>
                 <div className={css.head}>
-                    <a
-                        href={href}
-                        rel="noreferrer"
-                        className={css.head_img}
-                        onClick={handleClick}
-                    >
+                    <a href={href} rel="noreferrer" className={css.head_img} onClick={handleClick}>
                         {type === 'contributor' && (
                             <img
                                 className="img-cover"
@@ -229,7 +230,11 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                         />
                     </div>
                     {memberId !== id && connect && (
-                        <Button className={css.footer_btn} color="gray" style={{ cursor: 'default' }}>
+                        <Button
+                            className={css.footer_btn}
+                            color="gray"
+                            style={{ cursor: 'default' }}
+                        >
                             <span>Request Sent</span>
                         </Button>
                     )}
@@ -237,13 +242,21 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                         <Button
                             className={css.footer_btn}
                             color={buttonColor}
-                            style={(isMember === DaoStatus.NOT_JOINED || isMember === ContributorStatus.NOT_CONNECTED)
-                                ? {} : { cursor: 'default' }}
+                            style={
+                                isMember === DaoStatus.NOT_JOINED ||
+                                isMember === ContributorStatus.NOT_CONNECTED
+                                    ? {}
+                                    : { cursor: 'default' }
+                            }
                             onClick={() => {
-                                if (type === 'contributor' && isMember === ContributorStatus.NOT_CONNECTED) {
-                                    connectionModal.open()
+                                if (
+                                    type === 'contributor' &&
+                                    isMember === ContributorStatus.NOT_CONNECTED
+                                ) {
+                                    connectionModal.open();
                                 }
                             }}
+                            data-analytics-click={buttonName + '_button'}
                         >
                             <span>{buttonName}</span>
                         </Button>
@@ -259,7 +272,7 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                             member_id: id,
                             username: '',
                             name: name,
-                            profile_picture: profilePicture
+                            profile_picture: profilePicture,
                         }}
                         onClose={connectionModal.close}
                         callback={handleConnect}

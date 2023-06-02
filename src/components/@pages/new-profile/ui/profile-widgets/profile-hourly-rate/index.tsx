@@ -2,18 +2,18 @@ import { BlockTitleSkeleton } from '../../profile-skeleton';
 import usePopup from 'hooks/usePopup';
 import { useProfile } from 'components/@pages/new-profile/providers';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import Sprite from 'components/sprite';
-import css from './profile-hourly-rate.module.scss';
 import { SetupHourlyRate } from 'components/@signup/ProfileSetup/steps';
+import Sprite from 'components/sprite';
 import Button from 'ui/@buttons/Button/Button';
 import { getMemberId } from 'utils/utils';
+import css from './profile-hourly-rate.module.scss';
 
 export const ProfileHourlyRate = () => {
     const { userData, loading, updateData } = useProfile();
     const hourlyRateModal = usePopup<{
-        type: 'add' | 'update',
-        amount?: number,
-        currency?: string,
+        type: 'add' | 'update';
+        amount?: number;
+        currency?: string;
     }>();
 
     const handleUpdate = (amount: string, currency: string) => {
@@ -22,10 +22,10 @@ export const ProfileHourlyRate = () => {
         updateData({
             ...userData,
             member: {
-              ...userData.member,
-              hourly_rate: amount,
-              currency,
-            }
+                ...userData.member,
+                hourly_rate: amount,
+                currency,
+            },
         });
     };
 
@@ -44,25 +44,30 @@ export const ProfileHourlyRate = () => {
                 {!memberData?.hourly_rate && isMyProfile ? (
                     <button
                         className={css.addBtn}
-                        onClick={() => hourlyRateModal.open({type: 'add'})}
+                        onClick={() => hourlyRateModal.open({ type: 'add' })}
+                        data-analytics-click="add_hourly_rate_button"
                     >
                         <Sprite url="/img/sprite.svg#plus" />
                         <span>Add hourly rate</span>
                     </button>
                 ) : (
-                    <p className={css.rate_value}>{memberData?.currency} {memberData?.hourly_rate}</p>
+                    <p className={css.rate_value}>
+                        {memberData?.currency} {memberData?.hourly_rate}
+                    </p>
                 )}
             </div>
             {!!memberData?.hourly_rate && isMyProfile && (
                 <div className={css.rate_button}>
                     <Button
                         color="orange-outlined"
-                        onClick={() => hourlyRateModal.open({
-                            type: 'update',
-                            amount: +memberData.hourly_rate,
-                            currency: memberData.currency
-                        })
-                    }
+                        onClick={() =>
+                            hourlyRateModal.open({
+                                type: 'update',
+                                amount: +memberData.hourly_rate,
+                                currency: memberData.currency,
+                            })
+                        }
+                        data-analytics-click="update_hourly_rate_button"
                     >
                         <span>Update Hourly Rate</span>
                     </Button>

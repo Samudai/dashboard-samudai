@@ -1,21 +1,27 @@
 import React from 'react';
+import {
+    DaoCollaborations,
+    DaoInformation,
+    DaoJobs,
+    DaoReviews,
+} from 'components/@pages/discovery-dao';
+import useFetchDao from 'components/@pages/new-discovery/lib/hooks/use-fetch-dao';
 import Sprite from 'components/sprite';
 import Button from 'ui/@buttons/Button/Button';
 import Head from 'ui/head';
 import css from './dao.module.scss';
-import { DaoCollaborations, DaoInformation, DaoJobs, DaoReviews } from 'components/@pages/discovery-dao';
-import useFetchDao from 'components/@pages/new-discovery/lib/hooks/use-fetch-dao';
 
 const Dao = () => {
     const { daoData, isMember } = useFetchDao();
     return (
-        <div className={css.dao}>
-            <Head 
+        <div className={css.dao} data-analytics-page="discovery_dao">
+            <Head
                 breadcrumbs={[
-                    { name: "Discovery" },
-                    { name: "DAO" },
+                    { name: 'Discovery' },
+                    { name: 'DAO' },
                     { name: daoData?.name || '' },
                 ]}
+                dataParentId="header"
             >
                 <div className={css.head_row}>
                     <Head.Title title={daoData?.name || ''} />
@@ -26,7 +32,11 @@ const Dao = () => {
                         </Button>
 
                         {isMember ? (
-                            <Button className={css.joinBtn} color="orange-outlined" style={{ cursor: 'default' }}>
+                            <Button
+                                className={css.joinBtn}
+                                color="orange-outlined"
+                                style={{ cursor: 'default' }}
+                            >
                                 <span>Joined</span>
                             </Button>
                         ) : (
@@ -34,7 +44,7 @@ const Dao = () => {
                                 <span>Join DAO</span>
                             </Button>
                         )}
-                        
+
                         {/* <button className={css.editBtn}>
                             <Sprite url="/img/sprite.svg#pen" />
                         </button> */}
@@ -43,7 +53,6 @@ const Dao = () => {
             </Head>
             <div className="container">
                 <div className={css.content}>
-                    
                     <div className={css.content_info}>
                         <DaoInformation />
                     </div>
@@ -61,11 +70,10 @@ const Dao = () => {
                             <DaoCollaborations />
                         </div>
                     </div>
-
                 </div>
             </div>
         </div>
     );
-}
+};
 
 export default Dao;

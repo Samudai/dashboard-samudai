@@ -1,20 +1,20 @@
 import { useMemo } from 'react';
-import { useProfile } from 'components/@pages/new-profile/providers';
-import { Skeleton } from 'components/new-skeleton';
-import { Stars } from 'ui/stars';
-import css from './profile-rating.module.scss';
-import Button from 'ui/@buttons/Button/Button';
-import { useTypedSelector } from 'hooks/useStore';
 import { useNavigate } from 'react-router-dom';
 import { selectActiveDao } from 'store/features/common/slice';
-import { useFetchReviews } from 'components/@pages/new-profile/lib/hooks';
-import AddReviewPopup from 'components/@pages/dashboard/elements/Reviews/popups/AddReviewPopup';
-import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import usePopup from 'hooks/usePopup';
+import { useTypedSelector } from 'hooks/useStore';
+import AddReviewPopup from 'components/@pages/dashboard/elements/Reviews/popups/AddReviewPopup';
+import { useFetchReviews } from 'components/@pages/new-profile/lib/hooks';
+import { useProfile } from 'components/@pages/new-profile/providers';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import { Skeleton } from 'components/new-skeleton';
+import Button from 'ui/@buttons/Button/Button';
+import { Stars } from 'ui/stars';
+import css from './profile-rating.module.scss';
 
 export const ProfileRating = () => {
     const { reviewList, isMyProfile, isLoading } = useFetchReviews();
-    const { userData} = useProfile();
+    const { userData } = useProfile();
     const navigate = useNavigate();
     const activeDao = useTypedSelector(selectActiveDao);
     const reviewAdd = usePopup();
@@ -23,7 +23,7 @@ export const ProfileRating = () => {
         if (!reviewList.length) return null;
         const total = reviewList.reduce((total, review) => total + review.rating, 0);
         return total / reviewList.length;
-    }, [reviewList])
+    }, [reviewList]);
 
     if (isLoading) {
         return (
@@ -62,9 +62,10 @@ export const ProfileRating = () => {
                                 </p>
 
                                 <Button
-                                    className={css.skel_btn} 
+                                    className={css.skel_btn}
                                     color="orange-outlined"
                                     onClick={() => navigate(`/${activeDao}/projects`)}
+                                    data-analytics-click="find_projects_button"
                                 >
                                     <span>Look for Projects</span>
                                 </Button>
@@ -76,9 +77,10 @@ export const ProfileRating = () => {
                                     Add a Rating for {userData?.member?.name}
                                 </p>
                                 <Button
-                                    className={css.skel_btn} 
+                                    className={css.skel_btn}
                                     color="orange-outlined"
                                     onClick={reviewAdd.open}
+                                    data-analytics-click="add_rating_button"
                                 >
                                     <span>Add a Rating</span>
                                 </Button>
@@ -87,10 +89,7 @@ export const ProfileRating = () => {
                     </div>
                 </div>
                 <PopupBox active={reviewAdd.active} onClose={reviewAdd.toggle}>
-                    <AddReviewPopup
-                        onClose={reviewAdd.close}
-                        user
-                    />
+                    <AddReviewPopup onClose={reviewAdd.close} user />
                 </PopupBox>
             </div>
         );
@@ -100,11 +99,7 @@ export const ProfileRating = () => {
         <div className={css.root}>
             <div className={css.addbtn_container}>
                 <h3 className={css.title}>Overall Rating</h3>
-                {!isMyProfile && (
-                    <Button onClick={reviewAdd.open}>
-                        Add Review
-                    </Button>
-                )}
+                {!isMyProfile && <Button onClick={reviewAdd.open}>Add Review</Button>}
             </div>
 
             <div className={css.content}>
@@ -118,12 +113,12 @@ export const ProfileRating = () => {
                     </div>
                 </div>
 
-                {reviewList.slice(0,2).map((item) => (
+                {reviewList.slice(0, 2).map((item) => (
                     <div className={css.item} key={item.id}>
                         <div className={css.item_head}>
                             <div className={css.item_picture}>
                                 <img
-                                    src={item.profile_picture || "/img/icons/user-2.png"}
+                                    src={item.profile_picture || '/img/icons/user-2.png'}
                                     alt="avatar"
                                     className="img-cover"
                                 />
@@ -131,22 +126,21 @@ export const ProfileRating = () => {
 
                             <h5 className={css.item_name}>{item.name}</h5>
 
-                            <Stars className={css.item_stars} rate={item.rating} colorActive="#E6CCFF" />
+                            <Stars
+                                className={css.item_stars}
+                                rate={item.rating}
+                                colorActive="#E6CCFF"
+                            />
                         </div>
 
-                        <p className={css.item_text}>
-                            {item.content}
-                        </p>
+                        <p className={css.item_text}>{item.content}</p>
 
                         {/* <Sprite className={css.item_note} url="/img/sprite.svg#note" /> */}
                     </div>
                 ))}
             </div>
             <PopupBox active={reviewAdd.active} onClose={reviewAdd.toggle}>
-                <AddReviewPopup
-                    onClose={reviewAdd.close}
-                    user
-                />
+                <AddReviewPopup onClose={reviewAdd.close} user />
             </PopupBox>
         </div>
     );

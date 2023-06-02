@@ -1,12 +1,12 @@
 import React from 'react';
+import { selectStreamId } from 'store/features/common/slice';
+import { useTypedSelector } from 'hooks/useStore';
 import { useFetchBadges } from 'components/@pages/new-profile/lib/hooks';
 import { Skeleton } from 'components/new-skeleton';
 import Sprite from 'components/sprite';
 import Button from 'ui/@buttons/Button/Button';
-import css from './profile-badges.module.scss';
-import { useTypedSelector } from 'hooks/useStore';
-import { selectStreamId } from 'store/features/common/slice';
 import { toast } from 'utils/toast';
+import css from './profile-badges.module.scss';
 
 export const ProfileBadges: React.FC = () => {
     const { data, isMyProfile, loading } = useFetchBadges();
@@ -21,11 +21,8 @@ export const ProfileBadges: React.FC = () => {
                 ''
             )();
         }
-        window.open(
-            'https://cerscan.com/mainnet/stream/' + streamId,
-            '_blank'
-        );
-    }
+        window.open('https://cerscan.com/mainnet/stream/' + streamId, '_blank');
+    };
 
     if (loading) {
         return (
@@ -55,7 +52,12 @@ export const ProfileBadges: React.FC = () => {
                                 <p>Your Badges Appear Here</p>
                             </li>
                             <li className={css.empty_btn}>
-                                <Button className={css.credentials_btn} color="orange" onClick={handleClick}>
+                                <Button
+                                    className={css.credentials_btn}
+                                    color="orange"
+                                    onClick={handleClick}
+                                    data-analytics-click="credentials_button"
+                                >
                                     <Sprite url="/img/sprite.svg#mark-border" />
                                     <span>Credentials</span>
                                 </Button>
@@ -78,10 +80,10 @@ export const ProfileBadges: React.FC = () => {
                     <li className={css.list_item} key={index}>
                         <div className={css.badge}>
                             <div className={css.badge_icon}>
-                                <img 
-                                    src={item.icon || "/mockup/img/badge.svg"} 
-                                    alt="icon" 
-                                    className="img-cover" 
+                                <img
+                                    src={item.icon || '/mockup/img/badge.svg'}
+                                    alt="icon"
+                                    className="img-cover"
                                 />
                             </div>
 
@@ -103,7 +105,12 @@ export const ProfileBadges: React.FC = () => {
                 )}
 
                 <li className={css.list_item}>
-                    <Button className={css.credentials_btn} color="orange" onClick={handleClick}>
+                    <Button
+                        className={css.credentials_btn}
+                        color="orange"
+                        onClick={handleClick}
+                        data-analytics-click="credentials_button"
+                    >
                         <Sprite url="/img/sprite.svg#mark-border" />
                         <span>Credentials</span>
                     </Button>

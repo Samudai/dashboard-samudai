@@ -130,7 +130,9 @@ const Buzzing: React.FC = () => {
                                         <li
                                             className={css.post_buzzing_item}
                                             key={id}
-                                            data-analytics-click={'forum_item_' + id}
+                                            data-analytics-click={
+                                                'forum_item_' + post.discussion_id
+                                            }
                                         >
                                             <ForumPost data={post} small />
                                         </li>

@@ -1,18 +1,18 @@
-import { ConnectionsItem } from 'components/@pages/connections';
-import { Skeleton } from 'components/new-skeleton';
-import Sprite from 'components/sprite'
 import { useCallback, useMemo, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { ConnectionsItem } from 'components/@pages/connections';
+import { useFetchProfileDaos } from 'components/@pages/new-profile';
+import { Skeleton } from 'components/new-skeleton';
+import Sprite from 'components/sprite';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import Head from 'ui/head';
 import css from './connections.module.scss';
-import { useFetchProfileDaos } from 'components/@pages/new-profile';
-import { useNavigate, useParams } from 'react-router-dom';
 
 const enum Status {
     MOST_ACTIVE = 'Most Active',
     MOST_VIEWED = 'Most Viewed',
-    FEATURED = 'Featured'
+    FEATURED = 'Featured',
 }
 
 const Connections = () => {
@@ -20,24 +20,29 @@ const Connections = () => {
 
     const { loading, connections, memberRequests, mostActive, mostViewed } = useFetchProfileDaos();
 
-    const {memberid} = useParams();
+    const { memberid } = useParams();
     const navigate = useNavigate();
 
     const filteredConnections = useMemo(() => {
         if (searchValue === '') return connections;
-        return connections.filter((member) => 
-            member.name?.toLowerCase().includes(searchValue.toLowerCase())
-            || member.username?.toLowerCase().includes(searchValue.toLowerCase()))
-    }, [searchValue, connections])
+        return connections.filter(
+            (member) =>
+                member.name?.toLowerCase().includes(searchValue.toLowerCase()) ||
+                member.username?.toLowerCase().includes(searchValue.toLowerCase())
+        );
+    }, [searchValue, connections]);
 
-    const getMemberStatus = useCallback((memberId: string) => {
-        if (mostActive === memberId) return Status.MOST_ACTIVE
-        if (mostViewed === memberId) return Status.MOST_VIEWED
-    }, [mostActive, mostViewed])
+    const getMemberStatus = useCallback(
+        (memberId: string) => {
+            if (mostActive === memberId) return Status.MOST_ACTIVE;
+            if (mostViewed === memberId) return Status.MOST_VIEWED;
+        },
+        [mostActive, mostViewed]
+    );
 
     return (
         <div className={css.con}>
-            <Head 
+            <Head
                 breadcrumbs={[
                     { name: 'Profile', href: `/${memberid}/profile` },
                     { name: 'Connections' },
@@ -49,10 +54,7 @@ const Connections = () => {
                             <span>Invite</span>
                         </button>
 
-                        <Button 
-                            className={css.customizeBtn} 
-                            color="orange"
-                        >
+                        <Button className={css.customizeBtn} color="orange">
                             <Sprite url="/img/sprite.svg#settings" />
                             <span>Customize</span>
                         </Button>
@@ -65,19 +67,19 @@ const Connections = () => {
                     <div className={css.head_row}>
                         <Head.Title title="Connections" />
 
-                        <button 
+                        <button
                             className={css.head_pendingBtn}
                             onClick={() => navigate(`/${memberid}/connections/requests`)}
                         >
                             <span>Pending Requests ({memberRequests?.length})</span>
                         </button>
 
-                        <Input 
+                        <Input
                             className={css.search}
                             value={searchValue}
-                            onChange={ev => setSearchValue(ev.target.value)}
+                            onChange={(ev) => setSearchValue(ev.target.value)}
                             icon={
-                                <Sprite 
+                                <Sprite
                                     className={css.search_icon}
                                     url="/img/sprite.svg#magnifier"
                                 />
@@ -94,34 +96,30 @@ const Connections = () => {
                 </div>
 
                 <ul className={css.list}>
-                    {!loading && filteredConnections.map((item) => (
-                        <li 
-                            className={css.list_item} 
-                            key={item.member_id}
-                        >
-                            <ConnectionsItem 
-                                data={item}
-                                status={getMemberStatus(item.member_id)}
-                            />
-                        </li>
-                    ))}
+                    {!loading &&
+                        filteredConnections.map((item) => (
+                            <li className={css.list_item} key={item.member_id}>
+                                <ConnectionsItem
+                                    data={item}
+                                    status={getMemberStatus(item.member_id)}
+                                />
+                            </li>
+                        ))}
 
-                    {loading && [1,2,3,4,5,6].map((index) => (
-                        <li 
-                            className={css.list_item}
-                            key={index}
-                        >
-                            <Skeleton 
-                                styles={{
-                                    height: 360
-                                }}
-                            />
-                        </li>
-                    ))}
+                    {loading &&
+                        [1, 2, 3, 4, 5, 6].map((index) => (
+                            <li className={css.list_item} key={index}>
+                                <Skeleton
+                                    styles={{
+                                        height: 360,
+                                    }}
+                                />
+                            </li>
+                        ))}
                 </ul>
             </div>
         </div>
     );
-}
+};
 
 export default Connections;

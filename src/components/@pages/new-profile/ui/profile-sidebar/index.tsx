@@ -1,34 +1,26 @@
 import React, { useMemo } from 'react';
-import { Skeleton } from 'components/new-skeleton';
 import { useFetchProfileDaos } from '../../lib/hooks';
+import { useProfile } from '../../providers';
 import { ProfileConnect } from '../profile-connect';
 import { ProfileDaos } from '../profile-daos';
 import { ProfileSocials } from '../profile-socials';
-import css from './profile-sidebar.module.scss';
-import { useProfile } from '../../providers';
 import { ProfileHourlyRate, ProfileMembers } from '../profile-widgets';
 import { ProfileSwitch } from '../profile-widgets/profile-switch';
+import { Skeleton } from 'components/new-skeleton';
 import { getMemberId } from 'utils/utils';
+import css from './profile-sidebar.module.scss';
 
 export const ProfileSidebar: React.FC = () => {
-    const {
-        subdomain,
-        code,
-        count,
-        userData,
-        loading
-    } = useProfile();
+    const { subdomain, code, count, userData, loading } = useProfile();
 
-    const {
-        daos,
-    } = useFetchProfileDaos();
+    const { daos } = useFetchProfileDaos();
 
     const isMyProfile = userData?.member.member_id === getMemberId();
 
     const socials = useMemo(() => {
         const obj: Record<string, string> = {};
 
-        if(!userData?.socials) return obj;
+        if (!userData?.socials) return obj;
 
         return userData?.socials.reduce((acc, item) => {
             // if(item.url) {
@@ -37,23 +29,23 @@ export const ProfileSidebar: React.FC = () => {
             acc[item.type] = item.url;
             return acc;
         }, obj);
-    }, [userData])
+    }, [userData]);
 
-    if(loading || !userData) {
+    if (loading || !userData) {
         return (
-            <Skeleton 
+            <Skeleton
                 styles={{
                     height: 740,
-                    borderRadius: 0
+                    borderRadius: 0,
                 }}
             />
-        )
+        );
     }
 
     const memberData = userData.member;
 
     return (
-        <div className={css.sidebar}>
+        <div className={css.sidebar} data-analytics-page="contributor_profile_page">
             {memberData.open_for_opportunity && (
                 <div className={css.sidebar_label}>
                     <span>OPEN FOR JOBS</span>
@@ -61,10 +53,10 @@ export const ProfileSidebar: React.FC = () => {
             )}
 
             <div className={css.avatar}>
-                <img 
-                    src={memberData.profile_picture || "/img/icons/user-5.png" }
-                    alt="avatar" 
-                    className="img-cover" 
+                <img
+                    src={memberData.profile_picture || '/img/icons/user-5.png'}
+                    alt="avatar"
+                    className="img-cover"
                 />
             </div>
 
@@ -72,9 +64,7 @@ export const ProfileSidebar: React.FC = () => {
 
             <p className={css.position}>{memberData.present_role}</p>
 
-            {memberData.about && (
-                <p className={css.about}>{memberData.about || ''}</p>
-            )}
+            {memberData.about && <p className={css.about}>{memberData.about || ''}</p>}
 
             {/* <p className={css.location}>
                 📍 Dubai | +4:00 GMT // design
@@ -84,14 +74,8 @@ export const ProfileSidebar: React.FC = () => {
                 <ProfileSocials {...socials} />
             </div>
 
-
             <div className={css.connect_btn}>
-                <ProfileConnect
-                    subdomain={subdomain}
-                    count={count} 
-                    code={code}
-                    data={memberData}
-                />
+                <ProfileConnect subdomain={subdomain} count={count} code={code} data={memberData} />
             </div>
 
             {isMyProfile && <ProfileMembers />}
@@ -101,11 +85,7 @@ export const ProfileSidebar: React.FC = () => {
             <div className={css.dao}>
                 <h4 className={css.dao_title}>DAO</h4>
 
-                <ProfileDaos 
-                    className={css.dao_list}
-                    daos={daos}
-                    maxShow={5}
-                />
+                <ProfileDaos className={css.dao_list} daos={daos} maxShow={5} />
             </div>
 
             {isMyProfile && <ProfileSwitch />}
