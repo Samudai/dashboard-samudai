@@ -100,7 +100,7 @@ export const useTasks = (project_id?: string) => {
                         type: NotificationsEnums.SocketEventsToServiceProject.TASK_STATUS_CHANGED,
                     });
 
-                    if (colNew.column_id === columns.length - 1) {
+                    if (colNew.column_id === columns[columns.length - 1].column_id) {
                         sendNotification({
                             to: [daoid!],
                             for: NotificationsEnums.NotificationFor.ADMIN_MEMBER,
@@ -137,9 +137,7 @@ export const useTasks = (project_id?: string) => {
                                 type: NotificationsEnums.SocketEventsToServiceProject.REVIEW_NUDGE_CONTRIBUTOR,
                             });
                         }
-                    }
 
-                    if (colNew.column_id === columns.length - 1) {
                         updateActivity({
                             dao_id: daoid!,
                             member_id: getMemberId(),

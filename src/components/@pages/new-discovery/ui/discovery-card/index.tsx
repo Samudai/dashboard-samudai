@@ -17,6 +17,7 @@ import sendNotification from 'utils/notification/sendNotification';
 import { NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
+import { useNavigate } from 'react-router-dom';
 
 const enum DaoStatus {
     JOINED = 'joined',
@@ -65,6 +66,7 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
     const connectionModal = usePopup();
     const [addView] = useAddDiscoveryViewMutation();
     const [createConnection] = useCreateConnectionMutation();
+    const navigate = useNavigate();
 
     const buttonName = useMemo(() => {
         if (type === 'dao') {
@@ -173,15 +175,14 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                 }
             })
             .catch((err) => console.log(err));
+        navigate(href);
     }
 
     return (
         <div className={`${css.container} ${statusData?.className}`}>
             <div className={`${css.card} ${css['card_' + type]}`}>
                 <div className={css.head}>
-                    <a
-                        href={href}
-                        rel="noreferrer"
+                    <div
                         className={css.head_img}
                         onClick={handleClick}
                     >
@@ -193,7 +194,7 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                             />
                         )}
                         {type === 'dao' && !profilePicture && <span>{nameAbbr}</span>}
-                    </a>
+                    </div>
 
                     <div className={css.head_content}>
                         <div style={{ height: '35px' }}>

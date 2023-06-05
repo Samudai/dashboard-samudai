@@ -65,6 +65,7 @@ const EditProfileSkills: React.FC<EditProfileSkillsProps> = ({
                     input: (base, state) => ({
                         ...selectStyles.input?.(base, state),
                         color: colors.white,
+                        gridArea: '1/1/2/3'
                     }),
                     dropdownIndicator: () => ({ display: 'none' }),
                 }}
