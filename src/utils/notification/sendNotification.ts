@@ -32,6 +32,7 @@ const sendNotification: {
     metaData: {
       id: data.metadata.id || '',
       extra: data.metadata.extra || '',
+      redirect_link : data.metadata.redirect_link || ''
     },
     timestamp: new Date().toISOString(),
   };

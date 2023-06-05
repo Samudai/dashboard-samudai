@@ -91,7 +91,11 @@ export const useTasks = (project_id?: string) => {
                         by: NotificationsEnums.NotificationCreatedby.MEMBER,
                         metadata: {
                             id: newTask?.task_id!,
-                            redirect_link: `/${daoid}/projects/${newTask.project_id}/board`
+                            redirect_link: `/${daoid}/projects/${newTask.project_id}/board`,
+                            extra: {
+                                projectName : project.title,
+                                status : colNew.name
+                            }
                         },
                         type: NotificationsEnums.SocketEventsToServiceProject.TASK_STATUS_CHANGED,
                     });
@@ -105,7 +109,7 @@ export const useTasks = (project_id?: string) => {
                             by: NotificationsEnums.NotificationCreatedby.MEMBER,
                             metadata: {
                                 id: newTask?.task_id!,
-                                redirect_link: `/${daoid}/projects/${newTask.project_id}/board`
+                                redirect_link: `/${daoid}/projects/${newTask.project_id}/board`,
                             },
                             type: NotificationsEnums.SocketEventsToServiceProject.TASK_STATUS_TO_COMPLETE,
                         });

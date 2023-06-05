@@ -45,7 +45,10 @@ export const useCreateTask = () => {
                         by: NotificationsEnums.NotificationCreatedby.MEMBER,
                         metadata: {
                             id: res.data?.task_id!,
-                            redirect_link: `/${daoid}/projects/${projectId}/board`
+                            redirect_link: `/${daoid}/projects/${projectId}/board`,
+                            extra : {
+                                projectName : project.title
+                            }
                         },
                         type: NotificationsEnums.SocketEventsToServiceProject.TASK_CREATED,
                     });

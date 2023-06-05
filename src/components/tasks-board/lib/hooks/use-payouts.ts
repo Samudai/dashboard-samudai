@@ -9,6 +9,8 @@ import { useTypedDispatch } from "hooks/useStore";
 import { updatePayoutList } from "store/features/projects/projectSlice";
 import sendNotification from "utils/notification/sendNotification";
 import { getMemberId } from "utils/utils";
+import { useParams } from "react-router-dom";
+
 
 interface IData {
     title: string;
@@ -77,7 +79,7 @@ export const usePayouts = (link?: {
           type: NotificationsEnums.SocketEventsToServiceProject.PAYOUT_ASSIGNED_CONTRIBUTOR,
         });
         sendNotification({
-          to: [daoid],
+          to: [daoid!],
           for: NotificationsEnums.NotificationFor.ADMIN,
           from: member_id,
           by: NotificationsEnums.NotificationCreatedby.MEMBER,
@@ -127,7 +129,4 @@ export const usePayouts = (link?: {
     removePayout,
 	};
 };
-function useParams<T>(): { daoid: any; projectId: any; } {
-  throw new Error("Function not implemented.");
-}
 

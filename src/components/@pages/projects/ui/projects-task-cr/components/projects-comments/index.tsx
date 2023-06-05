@@ -12,6 +12,7 @@ import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/
 import { useTypedSelector } from 'hooks/useStore';
 import { selectMemberData } from 'store/features/common/slice';
 import sendNotification from 'utils/notification/sendNotification';
+import { useParams } from 'react-router-dom';
 
 export enum CommentType {
   TASK = 'task',
@@ -81,7 +82,7 @@ export const ProjectsComments: React.FC<ProjectsCommentsProps> = ({
             .then((res) => {
                 updateDetails();
                 sendNotification({
-                    to: [daoid],
+                    to: [daoid!],
                     for: NotificationsEnums.NotificationFor.ADMIN_MEMBER,
                     from: member_id,
                     by: NotificationsEnums.NotificationCreatedby.MEMBER,
@@ -143,7 +144,4 @@ export const ProjectsComments: React.FC<ProjectsCommentsProps> = ({
         </div>
     );
 };
-function useParams<T>(): { daoid: any; projectId: any; } {
-    throw new Error('Function not implemented.');
-}
 

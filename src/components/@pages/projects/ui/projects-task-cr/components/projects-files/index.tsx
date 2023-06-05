@@ -10,6 +10,7 @@ import { FileUploadType, StorageType } from 'utils/types/FileUpload';
 import { uploadFile } from 'utils/fileupload/fileupload';
 import sendNotification from 'utils/notification/sendNotification';
 import { getMemberId } from 'utils/utils';
+import { useParams } from 'react-router-dom';
 
 interface ProjectsFilesProps {
     taskId: string;
@@ -49,7 +50,7 @@ export const ProjectsFiles: React.FC<ProjectsFilesProps> = ({ taskId, files, upd
                 toast('Success', 5000, 'File uploaded successfully', '')();
                 updateDetails();
                 sendNotification({
-                    to: [daoid],
+                    to: [daoid!],
                     for: NotificationsEnums.NotificationFor.ADMIN_MEMBER,
                     from: member_id,
                     by: NotificationsEnums.NotificationCreatedby.MEMBER,
@@ -94,7 +95,3 @@ export const ProjectsFiles: React.FC<ProjectsFilesProps> = ({ taskId, files, upd
         </div>
     );
 };
-function useParams<T>(): { daoid: any; projectId: any; } {
-    throw new Error('Function not implemented.');
-}
-
