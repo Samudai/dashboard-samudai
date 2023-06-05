@@ -4,12 +4,10 @@ import { useParams } from 'react-router-dom';
 import {
     ActivityEnums,
     NotificationsEnums,
-    ProjectEnums,
     Task,
 } from '@samudai_xyz/gateway-consumer-types';
 import { selectActiveDao } from 'store/features/common/slice';
 import { updateItem } from 'store/features/jobs/slice';
-import { useGetTaskForFormQuery } from 'store/services/projects/tasks';
 import {
     useGetTasksByProjectIdQuery,
     useUpdateColumnsMutation,
@@ -85,19 +83,56 @@ export const useTasks = (project_id?: string) => {
                         })
                     );
 
+                    sendNotification({
+                        to: [newTask?.poc_member_id!],
+                        for: NotificationsEnums.NotificationFor.MEMBER,
+                        from: member_id,
+                        origin: `projects/${newTask?.project_id}/updateTask/${newTask?.task_id}`,
+                        by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                        metadata: {
+                            id: newTask?.task_id!,
+                            redirect_link: `/${daoid}/projects/${newTask.project_id}/board`
+                        },
+                        type: NotificationsEnums.SocketEventsToServiceProject.TASK_STATUS_CHANGED,
+                    });
+
                     if (colNew.column_id === columns.length - 1) {
                         sendNotification({
-                            to: [newTask?.poc_member_id!],
-                            for: NotificationsEnums.NotificationFor.MEMBER,
+                            to: [daoid!],
+                            for: NotificationsEnums.NotificationFor.ADMIN_MEMBER,
                             from: member_id,
                             origin: `projects/${newTask?.project_id}/updateTask/${newTask?.task_id}`,
                             by: NotificationsEnums.NotificationCreatedby.MEMBER,
                             metadata: {
                                 id: newTask?.task_id!,
-                                // id: paymentMock.payment_id,
+                                redirect_link: `/${daoid}/projects/${newTask.project_id}/board`
                             },
-                            type: NotificationsEnums.SocketEventsToService.TASK_REVIEW,
+                            type: NotificationsEnums.SocketEventsToServiceProject.TASK_STATUS_TO_COMPLETE,
                         });
+                        sendNotification({
+                            to: [daoid!],
+                            for: NotificationsEnums.NotificationFor.ADMIN,
+                            from: member_id,
+                            by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                            metadata: {
+                                id: newTask?.task_id!,
+                                redirect_link: `/${daoid}/projects/${newTask.project_id}/board`
+                            },
+                            type: NotificationsEnums.SocketEventsToServiceProject.REVIEW_NUDGE_DAO,
+                        });
+                        if (newTask.assignee_member?.length) {
+                            sendNotification({
+                                to: newTask.assignee_member,
+                                for: NotificationsEnums.NotificationFor.MEMBER,
+                                from: member_id,
+                                by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                                metadata: {
+                                    id: daoid!,
+                                    redirect_link: `/${daoid}/projects/${newTask.project_id}/board`
+                                },
+                                type: NotificationsEnums.SocketEventsToServiceProject.REVIEW_NUDGE_CONTRIBUTOR,
+                            });
+                        }
                     }
 
                     if (colNew.column_id === columns.length - 1) {

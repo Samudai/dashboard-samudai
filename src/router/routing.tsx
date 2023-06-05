@@ -132,7 +132,7 @@ const Routing = () => {
           </Route>
         ))}
       </Route>
-      <Route path="*" element={<Navigate to="/signup" />} />
+      <Route path="*" element={<Navigate to="/login" />} />
     </Routes>
   );
 };

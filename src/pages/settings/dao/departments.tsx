@@ -30,12 +30,12 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
   const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
 
   const navigate = useNavigate();
-  useEffect(() => {
-    if (!access) {
-      !!activeDao && navigate(`/${getMemberId()}/settings/contributor`);
-      !activeDao && navigate(`/${getMemberId()}/profile`);
-    }
-  }, [activeDao]);
+  // useEffect(() => {
+  //   if (!access) {
+  //     !!activeDao && navigate(`/${getMemberId()}/settings/contributor`);
+  //     !activeDao && navigate(`/${getMemberId()}/profile`);
+  //   }
+  // }, [activeDao]);
 
   const fun = async () => {
     try {

@@ -157,6 +157,21 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
         }
         await addView(payload)
             .unwrap()
+            .then(() => {
+                if (type === 'contributor') {
+                    sendNotification({
+                        to: [id],
+                        for: NotificationsEnums.NotificationFor.MEMBER,
+                        from: getMemberId(),
+                        by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                        metadata: {
+                            id: '',
+                            redirect_link: `/${getMemberId()}/profile`
+                        },
+                        type: NotificationsEnums.SocketEventsToServiceDiscovery.PROFILE_VIEW_NOTIFICATION,
+                    });
+                }
+            })
             .catch((err) => console.log(err));
     }
 

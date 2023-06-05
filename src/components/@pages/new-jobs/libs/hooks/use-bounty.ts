@@ -1,4 +1,4 @@
-import { BountyResponse, JobsEnums } from "@samudai_xyz/gateway-consumer-types";
+import { BountyResponse, JobsEnums, NotificationsEnums } from "@samudai_xyz/gateway-consumer-types";
 import { useCallback, useEffect, useState } from "react";
 import { createBountyRequest, createSubmissionRequest, updateBountyStatusRequest } from "store/services/jobs/model";
 import {
@@ -9,6 +9,7 @@ import {
   useUpdateBountyStatusMutation,
   useDeleteBountyMutation
 } from "store/services/jobs/totalJobs";
+import sendNotification from "utils/notification/sendNotification";
 import { toast } from "utils/toast";
 import { getMemberId } from "utils/utils";
 
@@ -32,6 +33,17 @@ export const useBounty = (noFetch?: boolean) => {
         .unwrap()
         .then((res) => {
           toast('Success', 5000, 'Bounty is successfully created', '')();
+          sendNotification({
+            to: [],
+            for: NotificationsEnums.NotificationFor.MEMBER,
+            from: memberId,
+            by: NotificationsEnums.NotificationCreatedby.MEMBER,
+            metadata: {
+                id: res?.data?.bounty_id!,
+                redirect_link: `/jobs/bounty`
+            },
+            type: NotificationsEnums.SocketEventsToServicePayment.BOUNTY_POSTED_NOTIFICATION,
+          });
         })
         .catch(() => {
           toast('Failure', 5000, 'Failed to create bounty', '')();
@@ -108,6 +120,18 @@ export const useBounty = (noFetch?: boolean) => {
         .unwrap()
         .then((res) => {
           toast('Success', 5000, 'Successfully applied', '')();
+          const bounty = bountyList.find(i => i.bounty_id === data.submission.bounty_id);
+          sendNotification({
+            to: [bounty?.dao_id!],
+            for: NotificationsEnums.NotificationFor.ADMIN,
+            from: memberId,
+            by: NotificationsEnums.NotificationCreatedby.MEMBER,
+            metadata: {
+                id: res?.data?.submission_id!,
+                redirect_link: `/jobs/applicants/${data.submission.bounty_id}/bounty`
+            },
+            type: NotificationsEnums.SocketEventsToServiceJob.BOUNTY_SUBMITTED,
+          });
         })
         .catch(() => {
           toast('Failure', 5000, 'Failed to apply', '')();

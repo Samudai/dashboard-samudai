@@ -1,21 +1,42 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { NotificationsItem, getNotificationsTabs } from 'components/@pages/notifications';
 import Head from 'ui/head';
 import Tabs from 'ui/tabs/tabs';
 import css from './new-notifications.module.scss';
 import Button from 'ui/@buttons/Button/Button';
+import { useLazyFetchNotificationsQuery } from 'store/services/Notifications/Notifications';
+import { WebNotification } from '@samudai_xyz/gateway-consumer-types';
+import { getMemberId } from 'utils/utils';
+import { useNavigate } from 'react-router-dom';
 
 const tabs = getNotificationsTabs();
 
 const NewNotifications = () => {
     const [tab, setTab] = useState('Actionables');
+    const [notifications, setNotifications] = useState<WebNotification[]>([]);
     const isEmpty = false;
+
+    const [getNotifications] = useLazyFetchNotificationsQuery();
+    const navigate = useNavigate();
+
+    const currNotifications = useMemo(() => {
+        const currIndex = tabs.find(item => item.name === tab)?.value;
+        return notifications.filter(notification => notification.scope === currIndex).reverse()
+    }, [notifications, tab])
+
+    useEffect(() => {
+        getNotifications(getMemberId())
+            .unwrap()
+            .then((res) => {
+                setNotifications(res.data || [])
+            })
+    }, [])
 
     return (
         <div className={css.root}>
             <Head
                 classNameRoot={css.head}
-                breadcrumbs={[{ name: 'Notifications' }, { name: 'Reviews' }]}
+                breadcrumbs={[{ name: 'Notifications' }, { name: tab }]}
                 children={
                     <Tabs
                         className={css.tabs}
@@ -28,7 +49,7 @@ const NewNotifications = () => {
 
             <div className={css.content}>
                 <div className="container">
-                    {isEmpty && (
+                    {!currNotifications.length && (
                         <div className={css.empty}>
                             <img 
                                 className={css.empty_img} 
@@ -50,7 +71,24 @@ const NewNotifications = () => {
                         </div>
                     )}
 
-                    {!isEmpty && (
+                    {!!currNotifications.length &&
+                        currNotifications.map((notification) => (
+                            <div className={css.item}>
+                                <NotificationsItem
+                                    type="not-1"
+                                    date={new Date(notification.timestamp).toISOString()}
+                                    id={notification.notificationId}
+                                    text={notification.notificationContent.notificationBody}
+                                    tags={notification.notificationContent.tags}
+                                    user={notification.notificationContent.metaData?.member}
+                                    onView={notification.notificationContent.metaData?.redirect_link ?
+                                    () => navigate(notification.notificationContent.metaData?.redirect_link) : undefined}
+                                />
+                            </div>
+                        ))
+                    }
+
+                    {/* {!!currNotifications.length && (
                         <>
                             <div className={css.item}>
                                 <NotificationsItem
@@ -140,7 +178,7 @@ const NewNotifications = () => {
                                 />
                             </div>
                         </>
-                    )}
+                    )} */}
                 </div>
             </div>
         </div>

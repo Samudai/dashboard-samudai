@@ -187,18 +187,18 @@ const UpdateForm: React.FC<CreateFormProps> = ({
     try {
       setLoad(true);
       const res = await createResponse({ response: payload, daoId: daoid! }).unwrap();
-      sendNotification({
-        to: [daoid!],
-        for: NotificationsEnums.NotificationFor.ADMIN,
-        from: account!,
-        origin: 'deal-pipeline',
-        by: NotificationsEnums.NotificationCreatedby.MEMBER,
-        metadata: {
-          id: res?.data?.project_id,
-          // id: paymentMock.payment_id,
-        },
-        type: NotificationsEnums.SocketEventsToService.DEAL_FORM_RESPONSE,
-      });
+      // sendNotification({
+      //   to: [daoid!],
+      //   for: NotificationsEnums.NotificationFor.ADMIN,
+      //   from: account!,
+      //   origin: 'deal-pipeline',
+      //   by: NotificationsEnums.NotificationCreatedby.MEMBER,
+      //   metadata: {
+      //     id: res?.data?.project_id,
+      //     // id: paymentMock.payment_id,
+      //   },
+      //   type: NotificationsEnums.SocketEventsToService.DEAL_FORM_RESPONSE,
+      // });
       setLoad(false);
       navigate('/dashboard/1');
       console.log(res);

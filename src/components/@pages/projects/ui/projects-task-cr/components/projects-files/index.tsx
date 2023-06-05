@@ -1,6 +1,6 @@
 import React from 'react';
 import { ProjectsFilePreview } from '../projects-file-preview';
-import { TaskFile } from '@samudai_xyz/gateway-consumer-types';
+import { TaskFile, NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 import { useScrollbar } from 'hooks/useScrollbar';
 import FileInput from 'ui/@form/FileInput/FileInput';
 import UploadIcon from 'ui/SVG/UploadIcon';
@@ -8,6 +8,8 @@ import css from './projects-files.module.scss';
 import { toast } from 'utils/toast';
 import { FileUploadType, StorageType } from 'utils/types/FileUpload';
 import { uploadFile } from 'utils/fileupload/fileupload';
+import sendNotification from 'utils/notification/sendNotification';
+import { getMemberId } from 'utils/utils';
 
 interface ProjectsFilesProps {
     taskId: string;
@@ -20,6 +22,11 @@ const validExtensions = ['pdf', 'doc', 'csv', 'xlsx', 'docx', 'png', 'jpg', 'jpe
 
 export const ProjectsFiles: React.FC<ProjectsFilesProps> = ({ taskId, files, updateDetails, access }) => {
     const { ref: listRef, isScrollbar } = useScrollbar<HTMLUListElement>();
+    const { daoid, projectId } = useParams<{
+        daoid: string;
+        projectId: string;
+    }>();
+    const member_id = getMemberId();
 
     // const onRemove = (file: File) => {
     //     onChange(files.filter((f) => f !== file));
@@ -37,9 +44,25 @@ export const ProjectsFiles: React.FC<ProjectsFilesProps> = ({ taskId, files, upd
             FileUploadType.TASK, 
             StorageType.IPFS, 
             taskId
-        );
-        toast('Success', 5000, 'File uploaded successfully', '')();
-        updateDetails();
+        )
+            .then(() => {
+                toast('Success', 5000, 'File uploaded successfully', '')();
+                updateDetails();
+                sendNotification({
+                    to: [daoid],
+                    for: NotificationsEnums.NotificationFor.ADMIN_MEMBER,
+                    from: member_id,
+                    by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                    metadata: {
+                        id: taskId,
+                        redirect_link: `/${daoid}/projects/${projectId}/board`
+                    },
+                    type: NotificationsEnums.SocketEventsToServiceProject.ATTACHMENT_ADDED_TO_TASK,
+                });
+            })
+            .catch(() => {
+                toast('Failure', 5000, 'Failed to upload file', '')();
+            });
     };
 
     return (
@@ -71,3 +94,7 @@ export const ProjectsFiles: React.FC<ProjectsFilesProps> = ({ taskId, files, upd
         </div>
     );
 };
+function useParams<T>(): { daoid: any; projectId: any; } {
+    throw new Error('Function not implemented.');
+}
+

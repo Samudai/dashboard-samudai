@@ -1,11 +1,15 @@
-import React, { useState } from 'react';
-import { DiscussionEnums } from '@samudai_xyz/gateway-consumer-types';
+import React, { useState, useMemo } from 'react';
+import { DiscussionEnums, NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 import { useCreateMessageMutation } from 'store/services/Discussion/discussion';
 import { uploadFile } from 'utils/fileupload/fileupload';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
 import { FileUploadType, StorageType } from 'utils/types/FileUpload';
 import { useFetchDiscussion } from './useFetchDiscussion';
+import sendNotification from 'utils/notification/sendNotification';
+import { getMemberId } from 'utils/utils';
+import { useTypedSelector } from 'hooks/useStore';
+import { discussions } from 'store/features/discussion/slice';
 
 export const useCreateMessage = (dicussionId: string) => {
     const [createMessage] = useCreateMessageMutation();
@@ -15,6 +19,11 @@ export const useCreateMessage = (dicussionId: string) => {
     const [text, setText] = useState('');
     const member_id = locaData ? JSON.parse(locaData).member_id : '';
     const validExtensions = ['pdf', 'doc', 'csv', 'xlsx', 'docx', 'jpg', 'jpeg', 'png'];
+    const discussionItems = useTypedSelector(discussions);
+
+    const discussion = useMemo(() => {
+        return discussionItems.filter((item) => item.discussion_id === dicussionId)[0];
+    }, [dicussionId, discussionItems]);
 
     const handleSend = async () => {
         const payload = {
@@ -33,7 +42,29 @@ export const useCreateMessage = (dicussionId: string) => {
                 toast('Failure', 5000, "You can't send an empty message", '')();
                 return;
             }
-            const res = await createMessage(payload).unwrap();
+            await createMessage(payload).unwrap();
+            sendNotification({
+                to: [discussion.created_by.member_id],
+                for: NotificationsEnums.NotificationFor.MEMBER,
+                from: getMemberId(),
+                by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                metadata: {
+                    id: dicussionId,
+                    redirect_link: `/${discussion.dao_id}/forum/${dicussionId}`
+                },
+                type: NotificationsEnums.SocketEventsToServiceForum.COMMENT_ADDED_ON_DISCUSSION,
+            });
+            sendNotification({
+                to: [],
+                for: NotificationsEnums.NotificationFor.MEMBER,
+                from: getMemberId(),
+                by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                metadata: {
+                    id: dicussionId,
+                    redirect_link: `/${discussion.dao_id}/forum/${dicussionId}`
+                },
+                type: NotificationsEnums.SocketEventsToServiceForum.COLLECTED_COMMENTS_NOTIFICATION,
+            });
             mixpanel.track('create_discussion_message', {
                 discussion_id: dicussionId!,
                 created_by: member_id,
@@ -74,3 +105,4 @@ export const useCreateMessage = (dicussionId: string) => {
         handleFileLoad
     }
 };
+

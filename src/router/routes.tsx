@@ -210,36 +210,36 @@ const router: IRoute[] = [
         access: [],
         children: [],
     },
-    {
-        path: '/:daoid/old-notifications/*',
-        component: React.lazy(() => import('pages/notifications')),
-        sidebar: true,
-        access: [],
-        children: [
-            {
-                path: '',
-                component: React.lazy(
-                    () => import('components/@pages/notification/subpages/Payments')
-                ),
-            },
-            {
-                path: 'general',
-                component: React.lazy(
-                    () => import('components/@pages/notification/subpages/Reviews')
-                ),
-            },
-            {
-                path: 'messages',
-                component: React.lazy(
-                    () => import('components/@pages/notification/subpages/Messages')
-                ),
-            },
-            {
-                path: '*',
-                component: () => <Navigate to="" />,
-            },
-        ],
-    },
+    // {
+    //     path: '/:daoid/old-notifications/*',
+    //     component: React.lazy(() => import('pages/notifications')),
+    //     sidebar: true,
+    //     access: [],
+    //     children: [
+    //         {
+    //             path: '',
+    //             component: React.lazy(
+    //                 () => import('components/@pages/notification/subpages/Payments')
+    //             ),
+    //         },
+    //         {
+    //             path: 'general',
+    //             component: React.lazy(
+    //                 () => import('components/@pages/notification/subpages/Reviews')
+    //             ),
+    //         },
+    //         {
+    //             path: 'messages',
+    //             component: React.lazy(
+    //                 () => import('components/@pages/notification/subpages/Messages')
+    //             ),
+    //         },
+    //         {
+    //             path: '*',
+    //             component: () => <Navigate to="" />,
+    //         },
+    //     ],
+    // },
     {
         path: '/rewards',
         component: React.lazy(() => import('pages/rewards')),

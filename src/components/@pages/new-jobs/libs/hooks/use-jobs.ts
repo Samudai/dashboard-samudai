@@ -1,4 +1,4 @@
-import { JobsEnums, OpportunityResponse } from "@samudai_xyz/gateway-consumer-types";
+import { JobsEnums, OpportunityResponse, NotificationsEnums } from "@samudai_xyz/gateway-consumer-types";
 import { useCallback, useEffect, useState } from "react";
 import { createApplicantRequest, createOpportunityRequest, updateOpportunityStatusRequest } from "store/services/jobs/model";
 import {
@@ -9,6 +9,7 @@ import {
   useUpdateOpportunityMutation,
   useUpdateOpportunityStatusMutation
 } from "store/services/jobs/totalJobs";
+import sendNotification from "utils/notification/sendNotification";
 import { toast } from "utils/toast";
 import { getMemberId } from "utils/utils";
 
@@ -32,6 +33,17 @@ export const useJobs = (noFetch?: boolean) => {
         .unwrap()
         .then((res) => {
           toast('Success', 5000, 'Job is successfully created', '')();
+          sendNotification({
+            to: [],
+            for: NotificationsEnums.NotificationFor.MEMBER,
+            from: memberId,
+            by: NotificationsEnums.NotificationCreatedby.MEMBER,
+            metadata: {
+                id: res?.data?.job_id!,
+                redirect_link: `/jobs/tasks`
+            },
+            type: NotificationsEnums.SocketEventsToServicePayment.JOB_POSTED_NOTIFICATION,
+          });
         })
         .catch(() => {
           toast('Failure', 5000, 'Failed to create job', '')();
@@ -108,6 +120,18 @@ export const useJobs = (noFetch?: boolean) => {
         .unwrap()
         .then((res) => {
           toast('Success', 5000, 'Successfully applied', '')();
+          const opportunity = opportunities.find(i => i.job_id === data.applicant.job_id);
+          sendNotification({
+            to: [opportunity?.dao_id!],
+            for: NotificationsEnums.NotificationFor.ADMIN,
+            from: memberId,
+            by: NotificationsEnums.NotificationCreatedby.MEMBER,
+            metadata: {
+                id: res?.data?.applicant_id!,
+                redirect_link: `/jobs/applicants/${data.applicant.job_id}/tasks`
+            },
+            type: NotificationsEnums.SocketEventsToServiceJob.JOB_APPLICANT_SUBMITTED,
+          });
         })
         .catch(() => {
           toast('Failure', 5000, 'Failed to apply', '')();

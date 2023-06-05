@@ -1,4 +1,4 @@
-import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
+import { ActivityEnums, NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 import { selectActiveDao } from 'store/features/common/slice';
 import { useCreateDiscussionMutation, useUpdateDiscussionMutation } from 'store/services/Discussion/discussion';
 import store from 'store/store';
@@ -9,6 +9,7 @@ import { toast } from 'utils/toast';
 import { DiscussionType } from 'utils/types/Discussions';
 import { getMemberId } from 'utils/utils';
 import { creatDiscussionRequest } from 'store/services/Discussion/model';
+import sendNotification from 'utils/notification/sendNotification';
 
 interface IMember {
     member_id?: string;
@@ -96,6 +97,32 @@ export const useDiscussionCreate = (callback?: () => void, postId?: string) => {
                         origin: 'discussion',
                         timestamp: new Date().toUTCString(),
                     });
+                    if (!edit) {
+                        sendNotification({
+                            to: [activeDao],
+                            for: NotificationsEnums.NotificationFor.ADMIN,
+                            from: getMemberId(),
+                            by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                            metadata: {
+                                id: res?.data?.discussion_id,
+                                redirect_link: `/${activeDao}/forum/${res?.data?.discussion_id}`
+                            },
+                            type: NotificationsEnums.SocketEventsToServiceForum.DISCUSSION_CREATED,
+                        });
+                    }
+                    if (formData.participants?.length) {
+                        sendNotification({
+                            to: formData.participants?.map((m) => m.member_id!),
+                            for: NotificationsEnums.NotificationFor.MEMBER,
+                            from: getMemberId(),
+                            by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                            metadata: {
+                                id: res?.data?.discussion_id,
+                                redirect_link: `/${activeDao}/forum/${res?.data?.discussion_id}`
+                            },
+                            type: NotificationsEnums.SocketEventsToServiceForum.ADDED_TO_DISCUSSION,
+                        });
+                    }
                     updateActivity({
                         dao_id: activeDao,
                         member_id: getMemberId(),

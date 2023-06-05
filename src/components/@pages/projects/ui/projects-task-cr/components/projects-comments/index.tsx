@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ITemporaryComment } from '../../types';
-import { Comment } from '@samudai_xyz/gateway-consumer-types';
+import { Comment, NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 import dayjs from 'dayjs';
 import { useAddCommentsMutation } from 'store/services/projects/totalProjects';
 import MessagePanel from 'components/message-panel';
@@ -11,6 +11,7 @@ import { getMemberId } from 'utils/utils';
 import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
 import { useTypedSelector } from 'hooks/useStore';
 import { selectMemberData } from 'store/features/common/slice';
+import sendNotification from 'utils/notification/sendNotification';
 
 export enum CommentType {
   TASK = 'task',
@@ -32,6 +33,10 @@ export const ProjectsComments: React.FC<ProjectsCommentsProps> = ({
 }) => {
     const [comments, setComments] = useState<Comment[]>(allComments || []);
 
+    const { daoid, projectId } = useParams<{
+        daoid: string;
+        projectId: string;
+    }>();
     const member_id = getMemberId();
     const memberData = useTypedSelector(selectMemberData);
     const [addComment] = useAddCommentsMutation();
@@ -62,7 +67,7 @@ export const ProjectsComments: React.FC<ProjectsCommentsProps> = ({
             ...payload,
             id: '100',
             author_member: myDetails,
-            created_at: Date.now().toString()
+            created_at: new Date().toISOString()
         }])
         addComment({
             comment: {
@@ -75,11 +80,27 @@ export const ProjectsComments: React.FC<ProjectsCommentsProps> = ({
             .unwrap()
             .then((res) => {
                 updateDetails();
+                sendNotification({
+                    to: [daoid],
+                    for: NotificationsEnums.NotificationFor.ADMIN_MEMBER,
+                    from: member_id,
+                    by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                    metadata: {
+                        id: taskId,
+                        redirect_link: `/${daoid}/projects/${projectId}/board`
+                    },
+                    type: NotificationsEnums.SocketEventsToServiceProject.COMMENT_TASK_ON_NOTIFICATION,
+                });
             })
             .catch((err) => {
                 setComments(oldComments)
             })
     };
+
+    const getTime = (createdAt: string) => {
+        const date = new Date(Date.parse(createdAt));
+        return dayjs(date.toISOString()).fromNow()
+    }
 
     useEffect(() => {
         if (allComments?.length) setComments(allComments)
@@ -105,7 +126,7 @@ export const ProjectsComments: React.FC<ProjectsCommentsProps> = ({
                                 {comment.author_member?.name || 'Unknown'}
                             </p>
                             <p className={css.comments_item_createdAt}>
-                                {dayjs(comment.created_at).fromNow()}
+                                {comment.created_at && getTime(comment.created_at)}
                             </p>
                         </div>
                         <p className={css.comments_item_text}>{comment.body}</p>
@@ -122,3 +143,7 @@ export const ProjectsComments: React.FC<ProjectsCommentsProps> = ({
         </div>
     );
 };
+function useParams<T>(): { daoid: any; projectId: any; } {
+    throw new Error('Function not implemented.');
+}
+

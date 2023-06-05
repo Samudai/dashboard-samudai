@@ -27,53 +27,58 @@ export const NotificationsItem: React.FC<NotificationProps> = (props) => {
 
     return (
         <div className={css.root}>
-            <div className={css.row}>
+            <div className={css.row} style={props.type === 'not-1' ? { height: '60px' } : {}}>
                 {props.type === 'not-1' && (
                     <>
-                        <div className={css.col_main}>
-                            <div className={css.user}>
-                                <div className={css.user_picture}>
-                                    <img 
-                                        src={props.user.profile_picture || '/img/icons/user-4.png'} 
-                                        alt="picture" 
-                                        className="user"
-                                    />
-                                </div>
+                        <div className={css.user} style={{ width: '20%' }}>
+                            {!!props?.user?.profile_picture && (
+                                <div className={css.col_main} style={{ display: 'flex', alignItems: 'center' }}>
+                                    <div className={css.user_picture}>
+                                        <img 
+                                            src={props.user.profile_picture || '/img/icons/user-4.png'} 
+                                            alt="pictur" 
+                                            className="user"
+                                            style={{ borderRadius: '50%' }}
+                                        />
+                                    </div>
 
-                                <div className={css.user_content}>
-                                    <h4 className={css.user_name}>{props.user.name}</h4>
-                                    <p className={css.user_location}>{props.user.location}</p>
+                                    <div className={css.user_content}>
+                                        <h4 className={css.user_name}>{props.user.name}</h4>
+                                        <p className={css.user_location}>{props.user.location}</p>
+                                    </div>
                                 </div>
+                            )}
+                        </div>
+
+                        {!!props?.rating && (
+                            <div className={css.col_rating}>
+                                <p 
+                                    className={css.rating}
+                                    data-rating={props.rating.toLowerCase()}
+                                >
+                                    {props.rating}
+                                </p>
                             </div>
-                        </div>
+                        )}
 
-                        <div className={css.col_rating}>
-                            <p 
-                                className={css.rating}
-                                data-rating={props.rating.toLowerCase()}
-                            >
-                                {props.rating}
-                            </p>
-                        </div>
-
-                        <div className={css.col_text}>
+                        <div className={css.col_text} style={{ width: '50%' }}>
                             <p className={css.text}>
-                                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod...
+                                {props.text}
                             </p>
                         </div>
 
-                        <div className={css.col_date}>
+                        <div className={css.col_date} style={{ width: '20%' }}>
                             <p className={css.date}>
                                 {dayjs(props.date).format('DD MMM YYYY')}
                             </p>
                         </div>
 
-                        <div className={css.col_id}>
+                        {/* <div className={css.col_id}>
                             <span>@{props.id}</span>
-                        </div>
+                        </div> */}
 
-                        <div className={css.col_view}>
-                            <Button className={css.viewBtn} color="black">
+                        <div className={css.col_view} style={{ width: '10%' }}>
+                            <Button className={css.viewBtn} color="black" onClick={props.onView} disabled={!props.onView}>
                                 <span>View</span>
                             </Button>
                         </div>
@@ -87,7 +92,7 @@ export const NotificationsItem: React.FC<NotificationProps> = (props) => {
                                 <div className={css.user_picture}>
                                     <img 
                                         src={props.user.profile_picture || '/img/icons/user-4.png'} 
-                                        alt="picture" 
+                                        alt="pictur" 
                                         className="user"
                                     />
                                 </div>
@@ -271,7 +276,7 @@ export const NotificationsItem: React.FC<NotificationProps> = (props) => {
                 )}
             </div>
 
-            {tags}
+            {/* {tags} */}
         </div>
     );
 }

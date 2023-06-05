@@ -109,18 +109,18 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
       .unwrap()
       .then((res) => {
         toast('Success', 5000, 'Successfully Updated', 'Successfully Updated Access')();
-        sendNotification({
-          to: [daoid!],
-          for: NotificationsEnums.NotificationFor.ADMIN,
-          from: getMemberId(),
-          origin: '/access/updateProjectAccess',
-          by: NotificationsEnums.NotificationCreatedby.MEMBER,
-          metadata: {
-            id: daoid!,
-            // id: paymentMock.payment_id,
-          },
-          type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
-        });
+        // sendNotification({
+        //   to: [daoid!],
+        //   for: NotificationsEnums.NotificationFor.ADMIN,
+        //   from: getMemberId(),
+        //   origin: '/access/updateProjectAccess',
+        //   by: NotificationsEnums.NotificationCreatedby.MEMBER,
+        //   metadata: {
+        //     id: daoid!,
+        //     // id: paymentMock.payment_id,
+        //   },
+        //   type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
+        // });
         updateActivity({
           dao_id: daoid!,
           member_id: getMemberId(),

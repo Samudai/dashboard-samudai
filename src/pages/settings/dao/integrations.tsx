@@ -79,12 +79,12 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
     AccessEnums.AccessType.MANAGE_DAO;
 
   const navigate = useNavigate();
-  useEffect(() => {
-    if (!access) {
-      !!activeDao && navigate(`/${getMemberId()}/settings/contributor`);
-      !activeDao && navigate(`/${getMemberId()}/profile`);
-    }
-  }, [activeDao]);
+  // useEffect(() => {
+  //   if (!access) {
+  //     !!activeDao && navigate(`/${getMemberId()}/settings/contributor`);
+  //     !activeDao && navigate(`/${getMemberId()}/profile`);
+  //   }
+  // }, [activeDao]);
 
   const getConnectedApps = () => {
     getConnections(activeDao!)

@@ -13,7 +13,7 @@
     "@pushprotocol/restapi": "^1.2.4",
     "@pushprotocol/socket": "^0.4.2",
     "@reduxjs/toolkit": "^1.8.2",
-    "@samudai_xyz/gateway-consumer-types": "^0.8.24",
+    "@samudai_xyz/gateway-consumer-types": "^0.8.28",
     "@samudai_xyz/web3-sdk": "^0.0.48-alpha",
     "@testing-library/jest-dom": "^5.16.4",
     "@testing-library/react": "^13.3.0",

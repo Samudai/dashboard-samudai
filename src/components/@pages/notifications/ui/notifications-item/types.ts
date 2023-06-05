@@ -4,12 +4,12 @@ export interface NotificationBase {
 
 export interface Notification1 extends NotificationBase {
     type: "not-1";
-    user: {
+    user?: {
         name: string;
         profile_picture: string;
         location: string;
     }
-    rating: string;
+    rating?: string;
     text: string;
     date: string;
     id: string;
