@@ -193,7 +193,14 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                                 alt="dao"
                             />
                         )}
-                        {type === 'dao' && !profilePicture && <span>{nameAbbr}</span>}
+                        {type === 'dao' && profilePicture
+                            ? (
+                                <img
+                                    className="img-cover"
+                                    src={profilePicture}
+                                    alt="dao"
+                                />
+                            ) : <span>{nameAbbr}</span>}
                     </div>
 
                     <div className={css.head_content}>

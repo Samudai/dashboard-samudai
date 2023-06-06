@@ -6,7 +6,7 @@ import useDelayedSearch from './useDelayedSearch';
 import { useTypedSelector } from './useStore';
 import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
 
-export const useMembers = () => {
+export const useMembers = (daoId?: string) => {
     const [searchDaoMember] = useLazySearchMemberByDaoQuery();
     const activeDAO = useTypedSelector(selectActiveDao);
     const [inputValue, setInputValue, _, clearInputValue] = useInput('');
@@ -14,7 +14,7 @@ export const useMembers = () => {
 
     const searchDelay = useDelayedSearch(async (input: string) => {
         let value = input.toLowerCase().trim();
-        const res = await searchDaoMember({ daoId: activeDAO, value }).unwrap();
+        const res = await searchDaoMember({ daoId: daoId || activeDAO, value }).unwrap();
         setList(res?.data || []);
         // if (value !== '') {
         //     const res = await searchDaoMember({ daoId: activeDAO, value }).unwrap();

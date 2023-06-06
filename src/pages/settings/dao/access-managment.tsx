@@ -7,7 +7,7 @@ import {
 } from '@samudai_xyz/gateway-consumer-types';
 import { DAO } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import SettingsLayout from 'root/layouts/settings/settings.layout';
-import { selectAccess, selectActiveDao } from 'store/features/common/slice';
+import { selectAccess, selectAccessList, selectActiveDao } from 'store/features/common/slice';
 import { roles } from 'store/services/Settings/model';
 import {
   useCreateAccessMutation,
@@ -59,7 +59,8 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
   const activeDao = useTypedSelector(selectActiveDao);
   const [roles, setRoles] = useState<roles[]>([]);
   const [load, setLoad] = useState(false);
-  const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
+  const { daoid } = useParams();
+  const access = useTypedSelector(selectAccessList)[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
   const [formData, setFormData] = useState<FormDataType>({
     dao: {
       roles: [],
@@ -80,12 +81,11 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
   });
 
   const navigate = useNavigate();
-  // useEffect(() => {
-  //   if (!access) {
-  //     !!activeDao && navigate(`/${getMemberId()}/settings/contributor`);
-  //     !activeDao && navigate(`/${getMemberId()}/profile`);
-  //   }
-  // }, [activeDao]);
+  useEffect(() => {
+    if (!access) {
+      navigate(`/dashboard/1`)
+    }
+  }, [daoid]);
 
   useEffect(() => {
     const fun = async () => {

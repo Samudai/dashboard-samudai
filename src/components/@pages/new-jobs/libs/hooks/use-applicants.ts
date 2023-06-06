@@ -74,6 +74,8 @@ export const useApplicants = (noFetch?: boolean) => {
       },
       type: 'member'
     }
+
+    const opportunity = opportunities.find(i => i.job_id === data.job_id);
     
     return await updateApplicantStatus(payload)
       .unwrap()
@@ -85,10 +87,10 @@ export const useApplicants = (noFetch?: boolean) => {
           from: memberId,
           by: NotificationsEnums.NotificationCreatedby.MEMBER,
           metadata: {
-            id: data.applicant_id,
+            id: opportunity?.task_id!,
             redirect_link: `/jobs/applied`,
             extra: {
-              dao_id: opportunities.find(i => i.job_id === data.job_id)?.dao_id!,
+              dao_id: opportunity?.dao_id!,
             }
           },
           type: NotificationsEnums.SocketEventsToServiceJob.JOB_APPLICANT_ACCEPTED,
@@ -108,6 +110,8 @@ export const useApplicants = (noFetch?: boolean) => {
       },
       type: 'member'
     }
+
+    const opportunity = opportunities.find(i => i.job_id === data.job_id);
     
     return await updateApplicantStatus(payload)
       .unwrap()
@@ -119,10 +123,10 @@ export const useApplicants = (noFetch?: boolean) => {
           from: memberId,
           by: NotificationsEnums.NotificationCreatedby.MEMBER,
           metadata: {
-            id: data.applicant_id,
+            id: opportunity?.task_id!,
             redirect_link: `/jobs/applied`,
             extra: {
-              dao_id: opportunities.find(i => i.job_id === data.job_id)?.dao_id!,
+              dao_id: opportunity?.dao_id!,
             }
           },
           type: NotificationsEnums.SocketEventsToServiceJob.JOB_APPLICANT_REJECTED,

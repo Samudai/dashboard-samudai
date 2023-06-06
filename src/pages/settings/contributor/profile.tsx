@@ -470,6 +470,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
                             <EditProfileSkills
                                 className={css.skills}
                                 skills={formData.skills}
+                                hints={[]}
                                 onAddSkill={handleAddSkill}
                                 onRemoveSkill={handleRemoveSkill}
                             />
@@ -501,6 +502,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
                                     title="Open to Work"
                                     subtitle="Domains you’re open to work"
                                     skills={formData.domain_tags_for_work}
+                                    hints={[]}
                                     onAddSkill={handleAddJobTags}
                                     onRemoveSkill={handleRemoveJobTags}
                                 />

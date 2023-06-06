@@ -60,13 +60,16 @@ export const useTasks = (project_id?: string) => {
         const columns = project.columns || [];
         const colNew = columns.find((col) => col.column_id === newTask.col);
         if (!colNew) return;
-
         setTasks((tasks) =>
             tasks.map((task) => (task.task_id === newTask.task_id ? newTask : task))
         );
 
         const checkCol = oldTask?.col === newTask.col;
         const checkPos = oldTask?.position === newTask.position;
+
+        console.log(oldTask?.col, newTask.col)
+
+        console.log(oldTask?.position, newTask.position)
 
         if (!checkCol) {
             updateColumn({
@@ -224,6 +227,7 @@ export const useTasks = (project_id?: string) => {
                 });
         };
         if (!checkPos) {
+            console.log('check')
             updateRow({
                 task_id: newTask?.task_id!,
                 updated_by: member_id,
