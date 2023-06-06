@@ -20,29 +20,29 @@
 }
 
 .dropdown {
-    padding: 14px 12px;
-    border-radius: 16px;
-    
-    box-shadow: 0px 36px 36px rgba(15, 16, 17, 0.5);
+    padding: 7px 0px;
+    margin-top: 12px;
+    max-height: 160px;
+    overflow: auto;
     background: $clr-black-main;
+    box-shadow: 0px 36px 36px rgba(15, 16, 17, 0.5);
+    border-radius: 16px;
 
-    position: absolute;
-    left: 0;
-    top: calc(100% + 8px);
-    z-index: 100;
-
-    min-width: 100%;
+    &Scrollbar {
+        padding-left: 10px;
+    }
 
     &_item {
         padding: 8px 14px;
+        
         display: flex;
         align-items: center;
-        border-radius: 8px;
-
         cursor: pointer;
-
+        border-radius: 10px;
+        transition: background 0.1s ease-in-out;
+    
         &:hover {
-            background: $clr-black;
+            background: darken($clr-black, 4%);
         }
     }
 
@@ -62,4 +62,23 @@
             color: $clr-white;
         }
     }
+}
+
+.item_downIcon {
+    margin-left: 26px;
+    width: 14px;
+    flex-shrink: 0;
+    transition: transform 0.2s ease-in-out;
+
+    [data-stroke] {
+        stroke: #cbcbcb;
+    }
+}
+
+.item_downIcon_active {
+    transform: scaleY(-1);
+}
+
+.dropdown_item_Member {
+    background: $clr-black  ;
 }

@@ -5,9 +5,17 @@ import Head from 'ui/head';
 import css from './dao.module.scss';
 import { DaoCollaborations, DaoInformation, DaoJobs, DaoReviews } from 'components/@pages/discovery-dao';
 import useFetchDao from 'components/@pages/new-discovery/lib/hooks/use-fetch-dao';
+import Settings from 'ui/SVG/Settings';
+import { useNavigate } from 'react-router-dom';
+import { useTypedSelector } from 'hooks/useStore';
+import { selectAccessList } from 'store/features/common/slice';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 
 const Dao = () => {
     const { daoData, isMember } = useFetchDao();
+    const navigate = useNavigate();
+    const access = useTypedSelector(selectAccessList)[daoData?.dao_id!] === AccessEnums.AccessType.MANAGE_DAO;
+
     return (
         <div className={css.dao}>
             <Head 
@@ -34,10 +42,12 @@ const Dao = () => {
                                 <span>Join DAO</span>
                             </Button>
                         )}
-                        
-                        {/* <button className={css.editBtn}>
-                            <Sprite url="/img/sprite.svg#pen" />
-                        </button> */}
+
+                        {access && (
+                            <button className={css.editBtn} onClick={() => navigate(`/${daoData?.dao_id}/settings/dao/profile`)}>
+                                <Sprite url="/img/sprite.svg#edit" />
+                            </button>
+                        )}
                     </div>
                 </div>
             </Head>

@@ -116,18 +116,18 @@ export const useJobs = (noFetch?: boolean) => {
   }
 
   const createApplicant = async (data: createApplicantRequest) => {
+      const opportunity = opportunities.find(i => i.job_id === data.applicant.job_id);
       await addApplicant(data)
         .unwrap()
         .then((res) => {
           toast('Success', 5000, 'Successfully applied', '')();
-          const opportunity = opportunities.find(i => i.job_id === data.applicant.job_id);
           sendNotification({
             to: [opportunity?.dao_id!],
             for: NotificationsEnums.NotificationFor.ADMIN,
             from: memberId,
             by: NotificationsEnums.NotificationCreatedby.MEMBER,
             metadata: {
-                id: res?.data?.applicant_id!,
+                id: opportunity?.task_id!,
                 redirect_link: `/jobs/applicants/${data.applicant.job_id}/tasks`
             },
             type: NotificationsEnums.SocketEventsToServiceJob.JOB_APPLICANT_SUBMITTED,

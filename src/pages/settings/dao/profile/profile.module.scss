@@ -39,3 +39,16 @@
     padding: 18px;
     background: $clr-black-main;
 }
+
+.saveBtn {
+    padding: 14px;
+    min-width: 129px;
+    margin-top: 60px;
+    margin-left: auto;
+}
+
+.saveBtn_container {
+    display: flex;
+    justify-content: end;
+    margin-top: 60px;
+}
