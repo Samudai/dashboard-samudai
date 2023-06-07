@@ -3,7 +3,7 @@ import ReactPaginate from 'react-paginate';
 import { useParams } from 'react-router-dom';
 import { ProviderDetails } from './model/model';
 import AddProvider from './popups/AddProvider';
-import { Provider } from '@samudai_xyz/gateway-consumer-types';
+import { Provider, NotificationsEnums} from '@samudai_xyz/gateway-consumer-types';
 import { mockup_providers } from 'root/mockup/payments';
 import { selectActiveDao } from 'store/features/common/slice';
 import {
@@ -39,6 +39,7 @@ import { toast } from 'utils/toast';
 import { IPaymentProvider } from 'utils/types/Payments';
 import { getMemberId } from 'utils/utils';
 import './styles/PaymentsProviders.scss';
+import sendNotification from "utils/notification/sendNotification";
 
 const PaymentsProviders: React.FC = () => {
   const dispatch = useTypedDispatch();
@@ -108,6 +109,27 @@ const PaymentsProviders: React.FC = () => {
     // setData([...data, provider]);
   };
 
+  const changeDefaultProvider = (itemId : string) => {
+    changeDefault({
+      providerId: itemId!,
+      daoId: daoid!,
+    })
+    .unwrap()
+    .then(() => {
+      sendNotification({
+            to: [daoid!],
+            for: NotificationsEnums.NotificationFor.ADMIN,
+            from: getMemberId(),
+            by: NotificationsEnums.NotificationCreatedby.MEMBER,
+            metadata: {
+                id: itemId,
+                redirect_link: `/${daoid!}/payments`
+            },
+            type: NotificationsEnums.SocketEventsToServicePayment.DEFAULT_PROVIDER_CHANGED,
+        });
+    })
+  }
+
   const handleCopyToClipboard = (address: string) => {
     navigator.clipboard.writeText(address);
     return toast('Success', 2000, 'Wallet Address Copied', '')();
@@ -138,7 +160,7 @@ const PaymentsProviders: React.FC = () => {
                 page * MAX_ELEMENTS_PER_PAGE + MAX_ELEMENTS_PER_PAGE
               )
               .map((item) => (
-                <li className="payments-desk__item" key={item.id}>
+                <li className="payments-desk__item" key={item.provider_id}>
                     <div
                       style={{
                         display: 'flex',
@@ -158,23 +180,18 @@ const PaymentsProviders: React.FC = () => {
                           <SettingsDropdown.Item className="payments-desk__settings-item">
                             <span>Default</span>
                             <div
-                              onClick={() => {
-                                changeDefault({
-                                  providerId: item.id!,
-                                  daoId: daoid!,
-                                });
-                              }}
+                              onClick={() => {changeDefaultProvider(item.provider_id!)}}
                             >
                               <Switch
                                 className="payments-desk__settings-switch"
-                                active={main?.id === item.id}
+                                active={main?.provider_id === item.provider_id}
                               />
                             </div>
                           </SettingsDropdown.Item>
                           <SettingsDropdown.Item className="payments-desk__settings-item">
                             <span
                               onClick={() =>
-                                deleteProvider(item.id!.toString())
+                                deleteProvider(item.provider_id!.toString())
                                   .unwrap()
                                   .then((res) => console.log(res))
                                   .catch((err) => console.error(err))
@@ -188,7 +205,7 @@ const PaymentsProviders: React.FC = () => {
                             <span
                               style={{ cursor: 'pointer' }}
                               onClick={() => {
-                                setIs_default(main?.id === item.id);
+                                setIs_default(main?.provider_id === item.provider_id);
                                 setSelectedProvider({
                                   name: item.name,
                                   address: item.address,
@@ -217,7 +234,7 @@ const PaymentsProviders: React.FC = () => {
                     </button>
                   </Hint>
 
-                  <div className="payments-desk__settings">
+                  {/* <div className="payments-desk__settings">
                     <SettingsDropdown className="payments-desk__settings-dropdown">
                       <SettingsDropdown.Item className="payments-desk__settings-item">
                         <span>Default</span>
@@ -267,7 +284,7 @@ const PaymentsProviders: React.FC = () => {
                         </span>
                       </SettingsDropdown.Item>
                     </SettingsDropdown>
-                  </div>
+                  </div> */}
                 </li>
               ))
           )}

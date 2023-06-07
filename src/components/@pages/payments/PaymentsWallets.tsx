@@ -139,21 +139,21 @@ const PaymentsWallets: React.FC = () => {
                       <div
                         onClick={() => {
                           changeDefault({
-                            providerId: item.id!,
+                            providerId: item.provider_id!,
                             daoId: daoid!,
                           });
                         }}
                       >
                         <Switch
                           className="payments-desk__settings-switch"
-                          active={main?.id === item.id}
+                          active={main?.provider_id === item.provider_id}
                         />
                       </div>
                     </SettingsDropdown.Item>
                     <SettingsDropdown.Item className="payments-desk__settings-item">
                       <span
                         onClick={() =>
-                          deleteProvider(item.id!.toString())
+                          deleteProvider(item.provider_id!)
                             .unwrap()
                             .then((res) => console.log(res))
                             .catch((err) => console.error(err))
@@ -167,7 +167,7 @@ const PaymentsWallets: React.FC = () => {
                       <span
                         style={{ cursor: 'pointer' }}
                         onClick={() => {
-                          setIs_default(main?.id === item.id);
+                          setIs_default(main?.provider_id === item.provider_id);
                           setSelectedWallet({
                             id: item.id!,
                             name: item.name,
