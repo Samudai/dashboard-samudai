@@ -85,17 +85,3 @@ export const ProfileWorks = () => {
         </div>
     );
 };
-
-            <PopupBox 
-                active={worksModal.active}
-                onClose={worksModal.close}
-                children={
-                    <ProfileWorksModal 
-                        data={mockItems}
-                        onUpdate={() => {}}
-                    />
-                }
-            />
-        </div>
-    );
-}

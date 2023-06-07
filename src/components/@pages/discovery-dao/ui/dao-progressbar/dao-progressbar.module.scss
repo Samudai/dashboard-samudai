@@ -7,10 +7,11 @@
 
     &_item {
         border-top: 1px solid $clr-black;
+        background: #161819;
     }
 
     &_item + &_item {
-        margin-left: 3px;
+        padding-left: 3px;
     }
 
     &_itemActive &_line {
@@ -25,7 +26,8 @@
 
     &_content {
         color: $clr-white;
-
+        background: #161819;
+        height: 100%;
         width: 100%;
         transform: translateX(50%);
 
