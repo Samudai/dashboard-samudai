@@ -129,6 +129,7 @@ const Jobs: React.FC<JobsProps> = () => {
                         type="task"
                         jobData={editModal.payload?.data}
                         onClose={editModal.close}
+                        isEdit
                     />
                 }
             />

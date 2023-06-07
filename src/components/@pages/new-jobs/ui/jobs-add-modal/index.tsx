@@ -16,7 +16,7 @@ import Input from 'ui/@form/Input/Input';
 import Select from 'ui/@form/Select/Select';
 import { IMember } from 'utils/types/User';
 import css from './jobs-add-modal.module.scss';
-import { createPayoutDef, totalPayout } from 'components/payout/lib';
+import { createPayoutDef, getPositions, totalPayout } from 'components/payout/lib';
 import { PayoutAdd } from 'components/payout/ui/payout-add';
 import { toast } from 'utils/toast';
 import DatePicker from 'ui/@form/date-picker/date-picker';
@@ -31,11 +31,14 @@ import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { useLazyGetTasksByProjectIdQuery } from 'store/services/projects/totalProjects';
 import { updateSelectDao } from 'store/features/jobs/slice';
 import { useGetSkillListForJobQuery } from 'store/services/jobs/totalJobs';
+import { PayoutTotal } from 'components/payout';
+import viewModalCss from '../jobs-view-modal/jobs-view-modal.module.scss';
 
 interface JobsAddModalProps {
     type: 'task' | 'bounty';
     jobData?: OpportunityResponse;
     bountyData?: BountyResponse;
+    isEdit?: boolean;
     onClose: () => void;
 }
 
@@ -65,7 +68,7 @@ const optionApplicants = [
     { value: false, label: 'No' },
 ];
 
-export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bountyData, onClose }) => {
+export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bountyData, isEdit, onClose }) => {
     const [isPayout, setIsPayout] = useState(false);
     const [confirmedPayout, setConfirmedPayout] = useState(false);
     const [state, setState] = useObjectState<Inputs>({
@@ -99,6 +102,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
     const dispatch = useTypedDispatch();
     const {data: skillList} = useGetSkillListForJobQuery();
     const memberData = useTypedSelector(selectMemberData);
+    const positions = getPositions();
 
     useEffect(() => {
         const myDetails = {
@@ -207,6 +211,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
                 }),
             })
         } else if (!!bountyData) {
+            const newBountyPayout = [...(bountyData?.payout || [])]
             setState({
                 title: bountyData?.title,
                 reviewer: bountyData?.poc_member,
@@ -214,7 +219,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
                 skills: bountyData?.skills,
                 countWinners: bountyData?.winner_count,
                 associated_dao: {value: bountyData.dao_id, label: bountyData.dao_name},
-                bountyPayout: bountyData?.payout
+                bountyPayout: newBountyPayout
                                 ?.sort((payout1, payout2) => payout2.payout_amount - payout1.payout_amount)
                                 .map((payout, index) => {
                                     return {
@@ -269,13 +274,13 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
         if (state.associated_dao && !state.associated_project) {
             return toast('Attention', 5000, 'Please select an associated project', '')();
         };
-        if (!state.payout.length) {
-            return toast('Attention', 5000, 'Please add payout', '')();
-        };
 
         if (type === 'task') {
             if (state.multipleApplicants && state.countApplicants < 2) {
                 return toast('Attention', 5000, 'Number of applicants should be more than 2', '')();
+            };
+            if (!state.payout.length) {
+                return toast('Attention', 5000, 'Please add payout', '')();
             };
             if (jobData) {
                 const payload: createOpportunityRequest = {
@@ -346,6 +351,9 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
             if (state.deadline.diff(dayjs(), 'day') < 0) {
                 return toast('Attention', 5000, 'Deadline should be greater than or equal to today', '')();
             };
+            if (!state.bountyPayout.length) {
+                return toast('Attention', 5000, 'Please add payout', '')();
+            };
 
             if (bountyData) {
                 const payload: createBountyRequest = {
@@ -406,6 +414,8 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
             }
         }
     }
+
+    console.log(state.bountyPayout);
 
     return (
         <Popup className={css.creator}>
@@ -586,6 +596,33 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
                 </div>
             )}
 
+            {isEdit && (
+                <>
+                    {type === 'task' ? (
+                        <div className={css.creator_item}>
+                            <PayoutTotal 
+                                data={totalPayout(state.payout)}
+                                title='Total Payout'
+                            />
+                        </div>
+                    ) : (
+                        <div className={viewModalCss.view_item}>
+                            <p className={viewModalCss.deadline}>
+                                <span>Total Payout</span>
+                                {state.bountyPayout.map(item => item.transactions).flat()?.map((payout, i) => {
+                                    return (
+                                        <div className={viewModalCss.view_payout}>
+                                            <span>{positions[i].toLocaleUpperCase()} position</span>
+                                            <strong>{payout.currency} {payout.amount}</strong>
+                                        </div>
+                                    );
+                                })}
+                            </p>
+                        </div>
+                    )}
+                </>
+            )}
+
             {/* {Boolean(state.associated_project) && (
                 <div className={css.creator_item}>
                     <h3 className={css.creator_title}>Associated Task</h3>
@@ -618,19 +655,22 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
             )} */}
 
             <div className={css.controls}>
-                <Button
-                    className={css.controls_setupBtn}
-                    onClick={() => {
-                        if (!state.associated_dao) {
-                            toast('Attention', 5000, 'Please select dao', '')();
-                        } else {
-                            setIsPayout.bind(null, true)();
-                        }
-                    }}
-                    color="orange-outlined"
-                >
-                    <span>Set Up Payout</span>
-                </Button>
+                {isEdit && <div></div>}
+                {!isEdit && (
+                    <Button
+                        className={css.controls_setupBtn}
+                        onClick={() => {
+                            if (!state.associated_dao) {
+                                toast('Attention', 5000, 'Please select dao', '')();
+                            } else {
+                                setIsPayout.bind(null, true)();
+                            }
+                        }}
+                        color="orange-outlined"
+                    >
+                        <span>Set Up Payout</span>
+                    </Button>
+                )}
                 <Button
                     className={css.controls_setupBtn}
                     onClick={onSubmit}
@@ -720,6 +760,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
                             renderPayout={
                                 <PayoutBounty 
                                     payout={state.bountyPayout}
+                                    winners={state.countWinners}
                                     onChange={(bountyPayout) => setState({ bountyPayout })}
                                 />
                             }
