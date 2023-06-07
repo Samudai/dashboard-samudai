@@ -160,6 +160,7 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
         await addView(payload)
             .unwrap()
             .then(() => {
+                console.log(type === 'contributor');
                 if (type === 'contributor') {
                     sendNotification({
                         to: [id],
@@ -185,6 +186,7 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                     <div
                         className={css.head_img}
                         onClick={handleClick}
+                        style={{ cursor: 'pointer' }}
                     >
                         {type === 'contributor' && (
                             <img
@@ -211,14 +213,13 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                                 </p>
                             )}
                         </div>
-                        <a
-                            href={href}
-                            rel="noreferrer"
+                        <div
                             className={css.head_name}
                             onClick={handleClick}
+                            style={{ cursor: 'pointer' }}
                         >
                             {name}
-                        </a>
+                        </div>
                         {type === 'dao' && open && (
                             <button className={css.head_btn}>
                                 <UserTickIcon />

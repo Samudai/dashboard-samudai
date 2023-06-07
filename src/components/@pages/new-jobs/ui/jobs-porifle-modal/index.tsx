@@ -1,5 +1,5 @@
 import Popup from 'components/@popups/components/Popup/Popup';
-import React from 'react';
+import React, { useMemo } from 'react';
 import Button from 'ui/@buttons/Button/Button';
 import CloseButton from 'ui/@buttons/Close/Close';
 import TextArea from 'ui/@form/TextArea/TextArea';
@@ -7,10 +7,11 @@ import { Discord, Dribbble, LinkedIn, Website2 } from 'ui/SVG/socials';
 import { ChatIcon } from '../icons';
 import { JobsSkills } from '../jobs-skills';
 import css from './jobs-profile-modal.module.scss';
-import { Applicant } from '@samudai_xyz/gateway-consumer-types';
+import { Applicant, JobsEnums } from '@samudai_xyz/gateway-consumer-types';
 import { useApplicants } from '../../libs/hooks';
 import { deserialize } from 'components/editor';
 import { getRawText } from 'utils/utils';
+import { ProfileSocials } from 'components/@pages/new-profile';
 
 interface JobsProfileModalProps {
     jobId: string;
@@ -23,6 +24,20 @@ export const JobsProfileModal: React.FC<JobsProfileModalProps> = ({ onClose, job
     const {acceptApplicant, rejectApplicant} = useApplicants();
 
     const member = data?.member_details;
+
+    const socials = useMemo(() => {
+        const obj: Record<string, string> = {};
+
+        if(!data?.member_details?.socials) return obj;
+
+        return data?.member_details?.socials.reduce((acc, item) => {
+            // if(item.url) {
+            //     acc[item.type] = item.url;
+            // }
+            acc[item.type] = item.url;
+            return acc;
+        }, obj);
+    }, [data])
 
     const handleSelect = () => {
         acceptApplicant({
@@ -54,7 +69,7 @@ export const JobsProfileModal: React.FC<JobsProfileModalProps> = ({ onClose, job
 
                 <div className={css.user_content}>
                     <h3 className={css.user_name}>{member?.name}</h3>
-                    {/* <p className={css.user_position}>Product Design Manager</p> */}
+                    <p className={css.user_position}>{member?.present_role}</p>
                 </div>
 
                 <button className={css.user_messageBtn} onClick={onChatClick}>
@@ -70,27 +85,10 @@ export const JobsProfileModal: React.FC<JobsProfileModalProps> = ({ onClose, job
                 />
             </div>
 
-            {/* <div className={css.portfolio}>
+            <div className={css.socials}>
                 <h4 className={css.profile_title}>Portfolio</h4>
-                <div className={css.portfolio_list}>
-                    <a href="/" className={css.portfolio_item}>
-                        <Website2 />
-                    </a>
-                 
-                    <a href="/" className={css.portfolio_item}>
-                        <LinkedIn />
-                    </a>
-                
-                    <a href="/" className={css.portfolio_item}>
-                        <Discord />
-                    </a>
-
-                    
-                    <a href="/" className={css.portfolio_item}>
-                        <Dribbble />
-                    </a>
-                </div>
-            </div> */}
+                <ProfileSocials {...socials} />
+            </div>
 
             <div className={css.message}>
                 <h4 className={css.profile_title}>Messsage from the Contributor</h4>
@@ -127,22 +125,32 @@ export const JobsProfileModal: React.FC<JobsProfileModalProps> = ({ onClose, job
                 </ul>
             </div> */}
 
-            <div className={css.controls}>
-                <Button
-                    className={css.controls_rejectBtn}
-                    color="transparent"
-                    onClick={handleReject}
-                >
-                    <span>Reject</span>
-                </Button>
-                <Button
-                    className={css.controls_btn}
-                    color="green"
-                    onClick={handleSelect}
-                >
-                    <span>Select</span>
-                </Button>
-            </div>
+            {data.status !== JobsEnums.ApplicantStatusType.APPLIED &&  (
+                <div className={css.apply_status_controls}>
+                    <div className={css.apply_status} onClick={(e) => {e.stopPropagation()}} data-status={data.status.toLowerCase()}>
+                        <span>{data.status}</span>
+                    </div>
+                </div>
+            )}
+
+            {data.status === JobsEnums.ApplicantStatusType.APPLIED &&  (
+                <div className={css.controls}>
+                    <Button
+                        className={css.controls_rejectBtn}
+                        color="transparent"
+                        onClick={handleReject}
+                    >
+                        <span>Reject</span>
+                    </Button>
+                    <Button
+                        className={css.controls_btn}
+                        color="green"
+                        onClick={handleSelect}
+                    >
+                        <span>Select</span>
+                    </Button>
+                </div>
+            )}
         </Popup>
     );
 }

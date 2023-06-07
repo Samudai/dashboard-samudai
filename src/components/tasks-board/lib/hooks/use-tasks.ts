@@ -52,6 +52,8 @@ export const useTasks = (project_id?: string) => {
         }
     };
 
+    console.log(tasks);
+
     const updateTask = (newTask: Task, dropResult: DropResult) => {
         const oldTasks = tasks.slice();
         const oldTask = oldTasks.find(task => task.task_id === newTask.task_id);
@@ -66,10 +68,6 @@ export const useTasks = (project_id?: string) => {
 
         const checkCol = oldTask?.col === newTask.col;
         const checkPos = oldTask?.position === newTask.position;
-
-        console.log(oldTask?.col, newTask.col)
-
-        console.log(oldTask?.position, newTask.position)
 
         if (!checkCol) {
             updateColumn({
@@ -103,7 +101,9 @@ export const useTasks = (project_id?: string) => {
                         type: NotificationsEnums.SocketEventsToServiceProject.TASK_STATUS_CHANGED,
                     });
 
-                    if (colNew.column_id === columns[columns.length - 1].column_id) {
+                    const lastColumnId = columns.sort((a,b) => b.column_id - a.column_id)[0].column_id;
+
+                    if (colNew.column_id === lastColumnId) {
                         sendNotification({
                             to: [daoid!],
                             for: NotificationsEnums.NotificationFor.ADMIN_MEMBER,

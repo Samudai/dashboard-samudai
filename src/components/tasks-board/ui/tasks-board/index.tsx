@@ -74,10 +74,12 @@ function TasksBoardWrapper({
         daoAccess === AccessEnums.AccessType.MANAGE_PROJECT ||
         project.poc_member_id === memberId
     ), [daoid, project]);
+
     const taskAccess = useMemo(() => (
         daoAccess === AccessEnums.AccessType.CREATE_TASK ||
         project.poc_member_id === memberId
     ), [daoid, project]);
+
     const contributorAccess = project.contributors?.includes(memberId);
 
     const renderItems = useMemo(() => {
@@ -101,8 +103,9 @@ function TasksBoardWrapper({
         if (!(adminAccess || taskAccess || contributorAccess)) {
             return toast('Failure', 3000, `You don't have access for this action`, '')();
         };
-        if ((+destination.droppableId === columns[columns.length - 1].column_id ||
-                +source.droppableId === columns[columns.length - 1].column_id) && !adminAccess) {
+        const lastColumnId = columns.sort((a,b) => b.column_id - a.column_id)[0].column_id;
+        if ((+destination.droppableId === lastColumnId ||
+                +source.droppableId === lastColumnId) && !adminAccess) {
             return toast('Failure', 3000, `You don't have access for this action`, '')();
         }
 
@@ -138,9 +141,6 @@ function TasksBoardWrapper({
         } else if (nextItem) {
             position = nextItem.position / 2;
         }
-
-        console.log(sourceItem.col, sourceItem.position);
-        console.log(+destination.droppableId, position);
 
         onUpdate(
             {
