@@ -1,28 +1,36 @@
-import { JobsAddModal, JobsCard, JobsHeader, useBounty, useJobs } from 'components/@pages/new-jobs';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import css from 'pages/new-jobs/jobs.module.scss';
 import { useNavigate, useParams } from 'react-router-dom';
 import usePopup from 'hooks/usePopup';
-import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import css from 'pages/new-jobs/jobs.module.scss';
+import { JobsAddModal, JobsCard, JobsHeader, useBounty, useJobs } from 'components/@pages/new-jobs';
 import { JobsViewModal } from 'components/@pages/new-jobs/ui/jobs-view-modal';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Loader from 'components/Loader/Loader';
 
-interface ArchiveProps {
-
-}
+interface ArchiveProps {}
 
 const Archive: React.FC<ArchiveProps> = () => {
     const [search, setSearch] = useState('');
-    
+
     const { jobType } = useParams<{ jobType: string }>();
     const navigate = useNavigate();
-    const {archivedOpportunities, isLoading: taskLoading, unarchiveOpportunity, removeOpportunity} = useJobs();
-    const {archivedBounties, isLoading: bountyLoading, unarchiveBounty, removeBounty} = useBounty();
+    const {
+        archivedOpportunities,
+        isLoading: taskLoading,
+        unarchiveOpportunity,
+        removeOpportunity,
+    } = useJobs();
+    const {
+        archivedBounties,
+        isLoading: bountyLoading,
+        unarchiveBounty,
+        removeBounty,
+    } = useBounty();
     const editModal = usePopup<{
         type: 'task' | 'bounty';
         data: any;
     }>();
-    const viewModal = usePopup<{  
+    const viewModal = usePopup<{
         data: any;
         apply_tab: boolean;
         type: 'task' | 'bounty';
@@ -32,47 +40,49 @@ const Archive: React.FC<ArchiveProps> = () => {
     const title = type === 'tasks' ? 'Archived Tasks' : 'Archived Bounties';
 
     const getFilteredOpportunityList = useCallback(() => {
-        return archivedOpportunities
-            .filter(opportunity => opportunity.title.toLowerCase().includes(search.toLowerCase()))
-    }, [archivedOpportunities])
+        return archivedOpportunities.filter((opportunity) =>
+            opportunity.title.toLowerCase().includes(search.toLowerCase())
+        );
+    }, [archivedOpportunities]);
 
     const getFilteredBountyList = useCallback(() => {
-        return archivedBounties
-            .filter(bounty => bounty.title.toLowerCase().includes(search.toLowerCase()))
-    }, [archivedBounties])
+        return archivedBounties.filter((bounty) =>
+            bounty.title.toLowerCase().includes(search.toLowerCase())
+        );
+    }, [archivedBounties]);
 
     const jobTitle = useMemo(() => {
-        if (jobType === 'tasks') return 'Tasks'
-        if (jobType === 'bounty') return 'Bounty'
-        return ''
-    }, [jobType])
+        if (jobType === 'tasks') return 'Tasks';
+        if (jobType === 'bounty') return 'Bounty';
+        return '';
+    }, [jobType]);
 
     useEffect(() => {
-        if(type !== 'bounty' && type !== 'tasks') {
+        if (type !== 'bounty' && type !== 'tasks') {
             return navigate('/jobs/tasks');
         }
-    }, [jobType])
+    }, [jobType]);
 
     if ((type === 'tasks' && taskLoading) || (type === 'bounty' && bountyLoading)) {
-        return (<Loader />);
+        return <Loader />;
     }
 
     return (
-        <div className={css.jobs}>
+        <div className={css.jobs} data-analytics-page="jobs_archive">
             <JobsHeader
                 breadcrumbs={[
                     { name: jobTitle, href: `/jobs/${jobType}` },
-                    { name: title, disabled: true }
+                    { name: title, disabled: true },
                 ]}
                 currentLink={title}
                 title={title}
                 controls={{
-                    filter: true
+                    filter: true,
                 }}
                 search={search}
-                setSearch={data => setSearch(data)}
+                setSearch={(data) => setSearch(data)}
             />
-            <div className="container">
+            <div className="container" data-analytics-parent="archived_tasks">
                 <ul className={css.jobs_list}>
                     {type === 'tasks' ? (
                         <>
@@ -84,20 +94,28 @@ const Archive: React.FC<ArchiveProps> = () => {
                                         daoName={job?.dao_name}
                                         daoId={job.dao_id}
                                         reviewer={job.poc_member}
-                                        payout={job.payout?.map(payout => {
+                                        payout={job.payout?.map((payout) => {
                                             return {
                                                 currency: payout.payout_currency,
                                                 value: payout.payout_amount,
-                                                icon: '/img/tokens/ethereum-blue.png' 
+                                                icon: '/img/tokens/ethereum-blue.png',
                                             };
                                         })}
-                                        onView={() => viewModal.open({ data: job, apply_tab: false, type: 'task' })}
+                                        onView={() =>
+                                            viewModal.open({
+                                                data: job,
+                                                apply_tab: false,
+                                                type: 'task',
+                                            })
+                                        }
                                         tags={job.skills}
                                         settings={{
                                             onUnarchive: () => unarchiveOpportunity(job.job_id),
-                                            onEdit: () => editModal.open({data: job, type: 'task'}),
-                                            onRemove: () => removeOpportunity(job.job_id)
+                                            onEdit: () =>
+                                                editModal.open({ data: job, type: 'task' }),
+                                            onRemove: () => removeOpportunity(job.job_id),
                                         }}
+                                        data-analytics-click={job.dao_id}
                                     />
                                 </li>
                             ))}
@@ -113,19 +131,26 @@ const Archive: React.FC<ArchiveProps> = () => {
                                         daoId={bounty.dao_id}
                                         reviewer={bounty.poc_member}
                                         winners={bounty.winner_count}
-                                        payout={bounty.payout?.map(payout => {
+                                        payout={bounty.payout?.map((payout) => {
                                             return {
                                                 currency: payout.payout_currency,
                                                 value: payout.payout_amount,
-                                                icon: '/img/tokens/ethereum-blue.png' 
+                                                icon: '/img/tokens/ethereum-blue.png',
                                             };
                                         })}
-                                        onView={() => viewModal.open({ data: bounty, apply_tab: false, type: 'bounty' })}
+                                        onView={() =>
+                                            viewModal.open({
+                                                data: bounty,
+                                                apply_tab: false,
+                                                type: 'bounty',
+                                            })
+                                        }
                                         tags={bounty.skills}
                                         settings={{
                                             onUnarchive: () => unarchiveBounty(bounty.bounty_id),
-                                            onEdit: () => editModal.open({data: bounty, type: 'bounty'}),
-                                            onRemove: () => removeBounty(bounty.bounty_id)
+                                            onEdit: () =>
+                                                editModal.open({ data: bounty, type: 'bounty' }),
+                                            onRemove: () => removeBounty(bounty.bounty_id),
                                         }}
                                     />
                                 </li>
@@ -134,24 +159,24 @@ const Archive: React.FC<ArchiveProps> = () => {
                     )}
                 </ul>
             </div>
-            <PopupBox 
+            <PopupBox
                 active={editModal.active}
                 onClose={editModal.close}
                 effect="side"
                 children={
-                    <JobsAddModal 
+                    <JobsAddModal
                         type={editModal.payload?.type!}
                         jobData={editModal.payload?.data}
                         onClose={editModal.close}
                     />
                 }
             />
-            <PopupBox 
+            <PopupBox
                 active={viewModal.active}
                 onClose={viewModal.close}
                 effect="side"
                 children={
-                    <JobsViewModal 
+                    <JobsViewModal
                         type={viewModal.payload?.type!}
                         apply_tab={viewModal.payload?.apply_tab!}
                         data={viewModal.payload?.data!}
@@ -161,6 +186,6 @@ const Archive: React.FC<ArchiveProps> = () => {
             />
         </div>
     );
-}
+};
 
 export default Archive;

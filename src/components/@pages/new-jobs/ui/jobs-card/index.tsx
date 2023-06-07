@@ -2,16 +2,16 @@ import React, { useMemo } from 'react';
 import { NavLink } from 'react-router-dom';
 import { JobsCardPayout } from '../jobs-card-payout';
 import { JobsTags } from '../jobs-tags';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/jobs/types';
 import clsx from 'clsx';
+import { selectAccessList } from 'store/features/common/slice';
+import { useTypedSelector } from 'hooks/useStore';
 import TrashIcon2 from 'ui/SVG/TrashIcon';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
+import { getMemberId } from 'utils/utils';
 import { EditIcon, FolderIcon, SaveIcon, TrashIcon } from '../icons';
 import css from './jobs-card.module.scss';
-import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/jobs/types';
-import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
-import { useTypedSelector } from 'hooks/useStore';
-import { selectAccessList } from 'store/features/common/slice';
-import { getMemberId } from 'utils/utils';
 
 interface JobsCardProps {
     className?: string;
@@ -66,22 +66,26 @@ export const JobsCard: React.FC<JobsCardProps> = ({
     const daoAccessList = useTypedSelector(selectAccessList);
     const memberId = getMemberId();
 
-    const editAccess = useMemo(() => (
-        (daoId && daoAccessList[daoId] === AccessEnums.AccessType.MANAGE_DAO) ||
-        reviewer?.member_id === memberId
-    ), [daoAccessList, daoId]);
-    
+    const editAccess = useMemo(
+        () =>
+            (daoId && daoAccessList[daoId] === AccessEnums.AccessType.MANAGE_DAO) ||
+            reviewer?.member_id === memberId,
+        [daoAccessList, daoId]
+    );
+
     const onClick = (ev: React.MouseEvent<HTMLDivElement>) => {
         let target = ev.target as HTMLDivElement;
-        if(!target.closest('button') && !target.closest('[data-prevent]')) {
+        if (!target.closest('button') && !target.closest('[data-prevent]')) {
             onView?.();
-        }    
-    }
+        }
+    };
 
     return (
-        <div 
+        <div
             className={clsx(css.card, className)}
             onClick={onClick}
+            data-analytics-parent={title}
+            data-analytics-click={projectName}
         >
             <div className={css.card_main}>
                 {type && <h4 className={css.card_type}>{type}</h4>}
@@ -107,7 +111,7 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                         <>
                             <div className={css.info_image}>
                                 <img
-                                    src={reviewer?.profile_picture || "/img/icons/user-4.png"}
+                                    src={reviewer?.profile_picture || '/img/icons/user-4.png'}
                                     alt="user"
                                     className="img-cover"
                                 />
@@ -129,23 +133,25 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                                 {payout.length === 1 ? (
                                     <>
                                         <img
-                                            src='/img/tokens/ethereum-blue.png'
+                                            src="/img/tokens/ethereum-blue.png"
                                             className={css.info_tokens_img}
                                             alt={payout[0].currency}
                                             key={payout[0].currency}
                                         />
-                                        <span className={css.info_tokens_val}>{payout[0].value}</span>
-                                    </>   
+                                        <span className={css.info_tokens_val}>
+                                            {payout[0].value}
+                                        </span>
+                                    </>
                                 ) : (
                                     <>
                                         <img
-                                            src='/img/tokens/ethereum-blue.png'
+                                            src="/img/tokens/ethereum-blue.png"
                                             className={css.info_tokens_img}
                                             alt={payout[0].currency}
                                             key={payout[0].currency}
                                         />
                                         <img
-                                            src='/img/tokens/ethereum-blue.png'
+                                            src="/img/tokens/ethereum-blue.png"
                                             className={css.info_tokens_img}
                                             alt={payout[1].currency}
                                             key={payout[1].currency}
@@ -168,14 +174,15 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                         </JobsCardPayout>
                     )}
                 </li>
-                {!winners && (
-                    <li className={css.info_item} />
-                )}
-                
+                {!winners && <li className={css.info_item} />}
             </ul>
 
             {onApply && !closed && !applyStatus && (
-                <button className={css.big_button} onClick={() => onApply()}>
+                <button
+                    className={css.big_button}
+                    onClick={() => onApply()}
+                    data-analytics-click="apply_button"
+                >
                     <span>Apply</span>
                 </button>
             )}
@@ -193,7 +200,13 @@ export const JobsCard: React.FC<JobsCardProps> = ({
             )}
 
             {applyStatus !== undefined && !closed && (
-                <div className={css.apply_status} onClick={(e) => {e.stopPropagation()}} data-status={applyStatus.toLowerCase()}>
+                <div
+                    className={css.apply_status}
+                    onClick={(e) => {
+                        e.stopPropagation();
+                    }}
+                    data-status={applyStatus.toLowerCase()}
+                >
                     <span>{applyStatus}</span>
                 </div>
             )}
@@ -216,7 +229,7 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                         <SettingsDropdown.Item
                             className={css.settings_option}
                             onClick={(e) => {
-                                settings.onArchive?.()
+                                settings.onArchive?.();
                                 e.stopPropagation();
                             }}
                         >
@@ -228,7 +241,7 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                         <SettingsDropdown.Item
                             className={css.settings_option}
                             onClick={(e) => {
-                                settings.onUnarchive?.()
+                                settings.onUnarchive?.();
                                 e.stopPropagation();
                             }}
                         >
@@ -240,7 +253,7 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                         <SettingsDropdown.Item
                             className={css.settings_option}
                             onClick={(e) => {
-                                settings.onSave?.()
+                                settings.onSave?.();
                                 e.stopPropagation();
                             }}
                         >
@@ -252,7 +265,7 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                         <SettingsDropdown.Item
                             className={css.settings_option}
                             onClick={(e) => {
-                                settings.onRemove?.()
+                                settings.onRemove?.();
                                 e.stopPropagation();
                             }}
                         >

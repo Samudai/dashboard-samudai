@@ -59,7 +59,6 @@ const SettingsDropdown: React.FC<SettingsDropdownProps> = ({
         <div
             className={clsx('settings-dropdown', { '--dots': !button }, className)}
             style={{ cursor: 'pointer' }}
-            data-analytics-click="settings_dropdown_button"
         >
             <button
                 className="settings-dropdown__button"
@@ -67,6 +66,7 @@ const SettingsDropdown: React.FC<SettingsDropdownProps> = ({
                 onClick={onClickButton}
                 ref={buttonRef}
                 type="button"
+                data-analytics-click="settings_dropdown_button"
             >
                 {button || <DetailIcon type="vertical" />}
             </button>

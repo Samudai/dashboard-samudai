@@ -71,7 +71,11 @@ const MeetingCalendar: React.FC<MeetingCalendarProps> = ({
     const dispatch = useTypedDispatch();
     const eventPopupBool = useTypedSelector(selectEventPopUp);
     return (
-        <Block media={media} className={clsx('meeting-calendar', className)}>
+        <Block
+            media={media}
+            className={clsx('meeting-calendar', className)}
+            data-analytics-parent="meeting_calendar_widget"
+        >
             <Skeleton
                 loading={loading}
                 skeleton={<MeetingCalendarSkeleton />}

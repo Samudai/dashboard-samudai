@@ -437,9 +437,9 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
     };
 
     return (
-        <React.Fragment data-analytics-page="settings_dao_access_management">
+        <React.Fragment>
             {load ? (
-                <ul className={styles.root}>
+                <ul className={styles.root} data-analytics-parent="access_management">
                     <AccessManagmentItem title="Manage DAO">
                         <SelectRole
                             roles={roles || []}
@@ -460,6 +460,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
                             className={styles.saveBtn}
                             onClick={handleSaveDao}
                             disabled={formData.dao.roles.length === 0 || !access}
+                            data-analytics-click="save_dao_settings_button"
                         >
                             <span>Save</span>
                         </Button>
@@ -484,6 +485,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
                             className={styles.saveBtn}
                             onClick={handleSaveProject}
                             disabled={formData.project.roles.length === 0 || !access}
+                            data-analytics-click="save_project_settings_button"
                         >
                             <span>Save</span>
                         </Button>
@@ -508,6 +510,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
                             className={styles.saveBtn}
                             onClick={handleSaveTask}
                             disabled={formData.task.roles.length === 0 || !access}
+                            data-analytics-click="save_task_button"
                         >
                             <span>Save</span>
                         </Button>
@@ -532,6 +535,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
                             className={styles.saveBtn}
                             onClick={handleSaveView}
                             disabled={formData.view.roles.length === 0 || !access}
+                            data-analytics-click="save_view_button"
                         >
                             <span>Save</span>
                         </Button>

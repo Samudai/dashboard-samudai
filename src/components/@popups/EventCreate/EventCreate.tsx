@@ -29,255 +29,259 @@ import { PopupShowProps } from '../types';
 import styles from './EventCreate.module.scss';
 
 const EventCreate: React.FC<PopupShowProps> = ({
-  active,
-  onClose,
-  setGdata,
-  contributor,
-  googleData,
-  setGoogleData,
-  fetchDData,
+    active,
+    onClose,
+    setGdata,
+    contributor,
+    googleData,
+    setGoogleData,
+    fetchDData,
 }) => {
-  const { daoid } = useParams();
-  const [title, setTitle] = useInput('');
-  const [location, setLocation] = useInput('');
-  const [link, setLink] = useInput('');
-  const [emails, setEmails] = useInput('');
-  const [isOpen, setOpen] = useState(false);
-  const [time, setTime] = useInput('02:00 - 03:00 PM');
-  const [date, setDate] = useState<Dayjs | null>(null);
-  const [description, setDescription] = useInput<HTMLTextAreaElement>('');
-  const [member, setMember] = useState('');
-  const [memberList, setMemberList] = useState<IUser[]>([]);
-  const [timeFrom, setTimeFrom] = useState<Dayjs>(dayjs().set('h', 9).set('m', 0));
-  const [timeTo, setTimeTo] = useState<Dayjs>(dayjs().set('h', 9).set('m', 0));
-  // const [interval, setInterval] = useState<'AM' | 'PM'>('AM');
+    const { daoid } = useParams();
+    const [title, setTitle] = useInput('');
+    const [location, setLocation] = useInput('');
+    const [link, setLink] = useInput('');
+    const [emails, setEmails] = useInput('');
+    const [isOpen, setOpen] = useState(false);
+    const [time, setTime] = useInput('02:00 - 03:00 PM');
+    const [date, setDate] = useState<Dayjs | null>(null);
+    const [description, setDescription] = useInput<HTMLTextAreaElement>('');
+    const [member, setMember] = useState('');
+    const [memberList, setMemberList] = useState<IUser[]>([]);
+    const [timeFrom, setTimeFrom] = useState<Dayjs>(dayjs().set('h', 9).set('m', 0));
+    const [timeTo, setTimeTo] = useState<Dayjs>(dayjs().set('h', 9).set('m', 0));
+    // const [interval, setInterval] = useState<'AM' | 'PM'>('AM');
 
-  const handleInterval = (interval: 'AM' | 'PM') => setInterval(interval);
+    const handleInterval = (interval: 'AM' | 'PM') => setInterval(interval);
 
-  const handleAddItem = (user: IUser) => {
-    setMemberList([...memberList, user]);
-  };
+    const handleAddItem = (user: IUser) => {
+        setMemberList([...memberList, user]);
+    };
 
-  const handleRemoveItem = (user: IUser) => {
-    setMemberList(memberList.filter((m) => m.id !== user.id));
-  };
+    const handleRemoveItem = (user: IUser) => {
+        setMemberList(memberList.filter((m) => m.id !== user.id));
+    };
 
-  const handleChange = (value: string) => {
-    setMember(value);
-  };
+    const handleChange = (value: string) => {
+        setMember(value);
+    };
 
-  function validateEmail(email: string) {
-    var re = /\S+@\S+\.\S+/;
-    return re.test(email);
-  }
-
-  const handleSubmit = async () => {
-    const dateString = dayjs(date).toString();
-    const date1 = new Date(dateString);
-
-    const timeFromString = dayjs(timeFrom).toString();
-    const from = new Date(timeFromString);
-
-    const timeToString = dayjs(timeTo).toString();
-    const to = new Date(timeToString);
-    const dateFrom = new Date(
-      date1.getFullYear(),
-      date1.getMonth(),
-      date1.getDate(),
-      from.getHours(),
-      from.getMinutes(),
-      from.getSeconds()
-    );
-    var dateTo = new Date(
-      date1.getFullYear(),
-      date1.getMonth(),
-      date1.getDate(),
-      to.getHours(),
-      to.getMinutes(),
-      to.getSeconds()
-    );
-
-    console.log(dayjs().diff(timeFrom) + dayjs(date).valueOf());
-    const emails1 = emails.split(',');
-    const emailsArr = emails1.filter((email) => !!email);
-    const emailsValid =
-      (emailsArr.length > 0 && emailsArr.every((email) => validateEmail(email))) ||
-      emails === '';
-    if (!title) {
-      return toast('Failure', 5000, 'Please enter a title for the event', '')();
+    function validateEmail(email: string) {
+        var re = /\S+@\S+\.\S+/;
+        return re.test(email);
     }
 
-    if (!date) {
-      return toast('Failure', 5000, 'Please enter a date for the event', '')();
-    }
+    const handleSubmit = async () => {
+        const dateString = dayjs(date).toString();
+        const date1 = new Date(dateString);
 
-    if (!timeFrom || !timeTo) {
-      return toast('Failure', 5000, 'Please enter a time for the event', '')();
-    }
+        const timeFromString = dayjs(timeFrom).toString();
+        const from = new Date(timeFromString);
 
-    if (from > to) {
-      return toast('Failure', 5000, 'Please enter a valid time for the event', '')();
-    }
+        const timeToString = dayjs(timeTo).toString();
+        const to = new Date(timeToString);
+        const dateFrom = new Date(
+            date1.getFullYear(),
+            date1.getMonth(),
+            date1.getDate(),
+            from.getHours(),
+            from.getMinutes(),
+            from.getSeconds()
+        );
+        var dateTo = new Date(
+            date1.getFullYear(),
+            date1.getMonth(),
+            date1.getDate(),
+            to.getHours(),
+            to.getMinutes(),
+            to.getSeconds()
+        );
 
-    if (!emailsValid) {
-      return toast('Failure', 5000, 'Please enter valid email addresses', '')();
-    }
-    try {
-      const val = await gcalCreateEvent(
-        !!contributor ? getMemberId() : daoid,
-        emailsArr,
-        isOpen,
-        title,
-        dateFrom.toISOString(),
-        dateTo.toISOString(),
-        description + ' ' + location
-      );
-      console.log('new event', val);
-      // setGdata?.();
-      const res = {
-        title: val.summary,
-        date: dayjs(val.start.dateTime),
-        time: `${dayjs(val.start.dateTime).format('HH:mm')}`,
-        popup: {
-          name: textLengthFormatter(val.summary, 15),
-          scheduled_start_timestamp: dayjs(val.start.dateTime),
-          scheduled_end_timestamp: dayjs(val.end.dateTime),
-          id: val.id,
-          link:
-            val.conferenceData?.conferenceSolution?.name === 'Zoom Meeting'
-              ? val.conferenceData?.entryPoints[0].uri
-              : val.location || val.hangoutLink || '#',
-          location: {
-            entity_metadata: {
-              location: '',
-              platform: 'google',
-            },
-          },
-        },
-      };
-      console.log('new event', res);
-      setGoogleData?.([res.popup, ...googleData]);
-      fetchDData?.();
-      onClose?.();
-    } catch (err: any) {
-      toast(
-        'Failure',
-        5000,
-        'Event failed, Please check your Gcal integration in your DAO settings',
-        err?.data?.message
-      )();
-    }
-  };
+        console.log(dayjs().diff(timeFrom) + dayjs(date).valueOf());
+        const emails1 = emails.split(',');
+        const emailsArr = emails1.filter((email) => !!email);
+        const emailsValid =
+            (emailsArr.length > 0 && emailsArr.every((email) => validateEmail(email))) ||
+            emails === '';
+        if (!title) {
+            return toast('Failure', 5000, 'Please enter a title for the event', '')();
+        }
 
-  const filterMembers = member.trim()
-    ? mockup_users.filter((user) => {
-        if (memberList.includes(user)) return false;
-        if (user.fullname.toLowerCase().includes(member.toLowerCase())) return true;
-        return false;
-      })
-    : [];
+        if (!date) {
+            return toast('Failure', 5000, 'Please enter a date for the event', '')();
+        }
 
-  return (
-    <PopupBox className={styles.root} active={active} onClose={onClose}>
-      <Popup className={styles.popup}>
-        <PopupTitle
-          icon="/img/icons/wall-clock.png"
-          title={
-            <>
-              Create <strong>New</strong> Event
-            </>
-          }
-        />
-        <form className={styles.form}>
-          <div className={styles.formField}>
-            <PopupSubtitle text="Title" className={styles.formTitle} />
-            <Input
-              className={styles.input}
-              value={title}
-              placeholder="Enter Title"
-              onChange={setTitle}
-            />
-          </div>
+        if (!timeFrom || !timeTo) {
+            return toast('Failure', 5000, 'Please enter a time for the event', '')();
+        }
 
-          <div className={styles.formField}>
-            <PopupSubtitle text="Description" className={styles.formTitle} />
-            <TextArea
-              className={styles.textarea}
-              value={description}
-              onChange={setDescription}
-              placeholder="Enter Event Description"
-              cancelAutoHeight
-            />
-          </div>
+        if (from > to) {
+            return toast('Failure', 5000, 'Please enter a valid time for the event', '')();
+        }
 
-          <div className={clsx(styles.formField, styles.formFieldRow)}>
-            <div className={styles.col}>
-              <TimePicker
-                title="Start with"
-                time={timeFrom}
-                step={30}
-                from={0}
-                to={12}
-                onTimeChange={setTimeFrom}
-              />
-            </div>
-            <div className={styles.col}>
-              <TimePicker
-                title="End with"
-                time={timeTo}
-                step={30}
-                from={timeFrom?.get('h')}
-                to={12}
-                onTimeChange={setTimeTo}
-              />
-            </div>
-          </div>
+        if (!emailsValid) {
+            return toast('Failure', 5000, 'Please enter valid email addresses', '')();
+        }
+        try {
+            const val = await gcalCreateEvent(
+                !!contributor ? getMemberId() : daoid,
+                emailsArr,
+                isOpen,
+                title,
+                dateFrom.toISOString(),
+                dateTo.toISOString(),
+                description + ' ' + location
+            );
+            console.log('new event', val);
+            // setGdata?.();
+            const res = {
+                title: val.summary,
+                date: dayjs(val.start.dateTime),
+                time: `${dayjs(val.start.dateTime).format('HH:mm')}`,
+                popup: {
+                    name: textLengthFormatter(val.summary, 15),
+                    scheduled_start_timestamp: dayjs(val.start.dateTime),
+                    scheduled_end_timestamp: dayjs(val.end.dateTime),
+                    id: val.id,
+                    link:
+                        val.conferenceData?.conferenceSolution?.name === 'Zoom Meeting'
+                            ? val.conferenceData?.entryPoints[0].uri
+                            : val.location || val.hangoutLink || '#',
+                    location: {
+                        entity_metadata: {
+                            location: '',
+                            platform: 'google',
+                        },
+                    },
+                },
+            };
+            console.log('new event', res);
+            setGoogleData?.([res.popup, ...googleData]);
+            fetchDData?.();
+            onClose?.();
+        } catch (err: any) {
+            toast(
+                'Failure',
+                5000,
+                'Event failed, Please check your Gcal integration in your DAO settings',
+                err?.data?.message
+            )();
+        }
+    };
 
-          <div className={styles.formField}>
-            <PopupSubtitle text="Select Day" className={styles.formTitle} />
-            <DatePicker className={styles.input} value={date} onChange={setDate} />
-          </div>
+    const filterMembers = member.trim()
+        ? mockup_users.filter((user) => {
+              if (memberList.includes(user)) return false;
+              if (user.fullname.toLowerCase().includes(member.toLowerCase())) return true;
+              return false;
+          })
+        : [];
 
-          <div className={styles.formField}>
-            <PopupSubtitle text="To Invite" className={styles.formTitle} />
-
-            <Input
-              className={styles.input}
-              value={emails}
-              placeholder="Enter Comma separated emails"
-              onChange={setEmails}
-            />
-
-            <div
-              className={styles.formField}
-              style={{ display: 'flex', gap: '2rem', marginTop: '20px' }}
-            >
-              <PopupSubtitle text="Create Meet Link" className={styles.formTitle} />
-              <div className={styles.checkbox} onClick={() => setOpen(!isOpen)}>
-                <Checkbox
-                  value={isOpen}
-                  active={isOpen}
-                  className={styles.checkboxBlock}
+    return (
+        <PopupBox className={styles.root} active={active} onClose={onClose}>
+            <Popup className={styles.popup} dataParentId="event_create_modal">
+                <PopupTitle
+                    icon="/img/icons/wall-clock.png"
+                    title={
+                        <>
+                            Create <strong>New</strong> Event
+                        </>
+                    }
                 />
-              </div>
-            </div>
+                <form className={styles.form}>
+                    <div className={styles.formField}>
+                        <PopupSubtitle text="Title" className={styles.formTitle} />
+                        <Input
+                            className={styles.input}
+                            value={title}
+                            placeholder="Enter Title"
+                            onChange={setTitle}
+                            data-analytics-click="title_input"
+                        />
+                    </div>
 
-            {!isOpen && (
-              <div className={styles.formField}>
-                <PopupSubtitle
-                  text="Add your own meeting link"
-                  className={styles.formTitle}
-                />
-                <Input
-                  className={styles.input}
-                  value={location}
-                  placeholder="Enter your conference link..."
-                  onChange={setLocation}
-                />
-              </div>
-            )}
+                    <div className={styles.formField}>
+                        <PopupSubtitle text="Description" className={styles.formTitle} />
+                        <TextArea
+                            className={styles.textarea}
+                            value={description}
+                            onChange={setDescription}
+                            placeholder="Enter Event Description"
+                            cancelAutoHeight
+                            data-analytics-click="event_description"
+                        />
+                    </div>
 
-            {/* <div className={styles.members}>
+                    <div className={clsx(styles.formField, styles.formFieldRow)}>
+                        <div className={styles.col} data-analytics-parent="start_date">
+                            <TimePicker
+                                title="Start with"
+                                time={timeFrom}
+                                step={30}
+                                from={0}
+                                to={12}
+                                onTimeChange={setTimeFrom}
+                            />
+                        </div>
+                        <div className={styles.col} data-analytics-parent="end_date">
+                            <TimePicker
+                                title="End with"
+                                time={timeTo}
+                                step={30}
+                                from={timeFrom?.get('h')}
+                                to={12}
+                                onTimeChange={setTimeTo}
+                            />
+                        </div>
+                    </div>
+
+                    <div className={styles.formField} data-analytics-click="choose_date">
+                        <PopupSubtitle text="Select Day" className={styles.formTitle} />
+                        <DatePicker className={styles.input} value={date} onChange={setDate} />
+                    </div>
+
+                    <div className={styles.formField}>
+                        <PopupSubtitle text="To Invite" className={styles.formTitle} />
+
+                        <Input
+                            className={styles.input}
+                            value={emails}
+                            placeholder="Enter Comma separated emails"
+                            onChange={setEmails}
+                            data-analytics-click="email_input"
+                        />
+
+                        <div
+                            className={styles.formField}
+                            style={{ display: 'flex', gap: '2rem', marginTop: '20px' }}
+                        >
+                            <PopupSubtitle text="Create Meet Link" className={styles.formTitle} />
+                            <div className={styles.checkbox} onClick={() => setOpen(!isOpen)}>
+                                <Checkbox
+                                    value={isOpen}
+                                    active={isOpen}
+                                    className={styles.checkboxBlock}
+                                />
+                            </div>
+                        </div>
+
+                        {!isOpen && (
+                            <div className={styles.formField}>
+                                <PopupSubtitle
+                                    text="Add your own meeting link"
+                                    className={styles.formTitle}
+                                />
+                                <Input
+                                    className={styles.input}
+                                    value={location}
+                                    placeholder="Enter your conference link..."
+                                    onChange={setLocation}
+                                    data-analytics-click="link_input"
+                                />
+                            </div>
+                        )}
+
+                        {/* <div className={styles.members}>
               <ul className={styles.membersList}>
                 {memberList.map((member) => (
                   <li className={styles.membersItem}>
@@ -293,15 +297,19 @@ const EventCreate: React.FC<PopupShowProps> = ({
                 ))}
               </ul>
             </div> */}
-          </div>
+                    </div>
 
-          <Button className={styles.submit} onClick={handleSubmit}>
-            <span>Create</span>
-          </Button>
-        </form>
-      </Popup>
-    </PopupBox>
-  );
+                    <Button
+                        className={styles.submit}
+                        onClick={handleSubmit}
+                        data-analytics-click="submit_button"
+                    >
+                        <span>Create</span>
+                    </Button>
+                </form>
+            </Popup>
+        </PopupBox>
+    );
 };
 
 export default EventCreate;

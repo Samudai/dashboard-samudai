@@ -17,13 +17,16 @@ export const SidebarDaos: React.FC<SidebarDaosProps> = ({ extended, className, o
     const { ref, isScrollbar } = useScrollbar<HTMLDivElement>();
     const checkDaoActive = (daoId: string) => activeDAO.id === daoId;
 
-    const AddButton = useCallback(({ addDao }: { addDao: () => void }) => (
-        <button className={clsx(css.daos_item, css.daos_itemAdd)} onClick={addDao}>
-            <span className={css.daos_addBtn}>
-                <PlusIcon />
-            </span>
-        </button>
-    ), []);
+    const AddButton = useCallback(
+        ({ addDao }: { addDao: () => void }) => (
+            <button className={clsx(css.daos_item, css.daos_itemAdd)} onClick={addDao}>
+                <span className={css.daos_addBtn}>
+                    <PlusIcon />
+                </span>
+            </button>
+        ),
+        []
+    );
 
     return (
         <div
@@ -44,6 +47,7 @@ export const SidebarDaos: React.FC<SidebarDaosProps> = ({ extended, className, o
                         )}
                         onClick={!checkDaoActive(dao.id) ? () => handleChangeDao(dao) : undefined}
                         key={dao.id}
+                        data-analytics-click={dao.name}
                     >
                         <span className={css.daos_logo}>
                             <span>{getInitial(dao.name)}</span>
@@ -53,9 +57,13 @@ export const SidebarDaos: React.FC<SidebarDaosProps> = ({ extended, className, o
                         </span>
                     </button>
                 ))}
-                {!isScrollbar && <AddButton addDao={handleAddDao} />}
+                {!isScrollbar && (
+                    <AddButton addDao={handleAddDao} data-analytics-click="add_dao_button" />
+                )}
             </div>
-            {isScrollbar && <AddButton addDao={handleAddDao} />}
+            {isScrollbar && (
+                <AddButton addDao={handleAddDao} data-analytics-click="add_dao_button" />
+            )}
         </div>
     );
 };
