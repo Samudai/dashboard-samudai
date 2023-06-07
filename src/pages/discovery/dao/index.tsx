@@ -1,9 +1,15 @@
 import React from 'react';
+import {
+    DaoCollaborations,
+    DaoInformation,
+    DaoJobs,
+    DaoProgressbar,
+    DaoReviews,
+} from 'components/@pages/discovery-dao';
 import Sprite from 'components/sprite';
 import Button from 'ui/@buttons/Button/Button';
 import Head from 'ui/head';
 import css from './dao.module.scss';
-import { DaoCollaborations, DaoInformation, DaoJobs, DaoReviews } from 'components/@pages/discovery-dao';
 import useFetchDao from 'components/@pages/new-discovery/lib/hooks/use-fetch-dao';
 import Settings from 'ui/SVG/Settings';
 import { useNavigate } from 'react-router-dom';
@@ -53,7 +59,6 @@ const Dao = () => {
             </Head>
             <div className="container">
                 <div className={css.content}>
-                    
                     <div className={css.content_info}>
                         <DaoInformation />
                     </div>
@@ -71,11 +76,10 @@ const Dao = () => {
                             <DaoCollaborations />
                         </div>
                     </div>
-
                 </div>
             </div>
         </div>
     );
-}
+};
 
 export default Dao;

@@ -26,7 +26,6 @@ export const useFetchProfileDaos = () => {
     const sameMember = getMemberId() === memberid;
     const connections = useTypedSelector(selectMemberConnections);
 
-
     const fetchDao = async () => {
         if (!!memberid) {
             try {

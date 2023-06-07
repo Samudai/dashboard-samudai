@@ -2,7 +2,7 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { DAO, TeamMember, TeamMemberResponse } from '@samudai_xyz/gateway-consumer-types';
 import { string } from 'yup';
 import store from 'store/store';
-import { addDaoResponse, getDaoMembersResponse, getDaoResponse, getSingleDaoResponse, inviteDaoResponse } from './model';
+import { addDaoResponse, getDaoMembersResponse, getDaoProgressResponse, getDaoResponse, getSingleDaoResponse, inviteDaoResponse } from './model';
 
 
 require('dotenv').config();
@@ -77,6 +77,9 @@ export const daoApi = createApi({
         body,
       }),
     }),
+    getDaoProgress: builder.query<getDaoProgressResponse, string>({
+      query: (id) => `/api/progressbar/get/dao/${id}`,
+    }),
   }),
 });
 
@@ -90,5 +93,6 @@ export const {
   useUpdateDaoMutation,
   useCreateInviteMutation,
   useAddMemberToDaoMutation,
-  useUpdateDaoProfilePicMutation
+  useUpdateDaoProfilePicMutation,
+  useGetDaoProgressQuery,
 } = daoApi;

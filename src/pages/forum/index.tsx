@@ -36,7 +36,9 @@ const Forum = () => {
         if (tagList.length) {
             updateTags(tagList);
         }
-    },[tagList])
+    },[tagList]);
+
+    const discussionItems = useMemo(() => filterDiscussions(items), [items, filterDiscussions]);
 
     return (
         <div className={css.forum}>
@@ -85,11 +87,32 @@ const Forum = () => {
                         </ul>
 
                         <ul className={css.forum_list}>
-                            {filterDiscussions(items).map((post) => (
+                            {discussionItems.length > 0 && discussionItems.map((post) => (
                                 <li className={css.forum_post} key={post.discussion_id}>
                                     <ForumPost data={post} />
                                 </li>
                             ))}
+
+                            {discussionItems.length === 0 && (
+                                <div className={css.empty}>
+                                    <img 
+                                        src="/img/forum.svg" 
+                                        alt="forum" 
+                                        className={css.empty_img} 
+                                    />
+
+                                    <p className={css.empty_text}>
+                                        All your forums come here.
+                                    </p>
+
+                                    <Button 
+                                        className={css.empty_createBtn}
+                                        color="orange-outlined"
+                                    >
+                                        <span>Create a New Forum</span>
+                                    </Button>
+                                </div>
+                            )}
                         </ul>
                     </div>
                 </div>

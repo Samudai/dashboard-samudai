@@ -24,6 +24,7 @@ import { gcalDataArrange, gcalGetEvents } from 'utils/calendar/googleCal';
 import ExpectedEventsItem from './ExpectedEventsItem';
 import ExpectedEventsSkeleton from './ExpectedEventsSkeleton';
 import '../../styles/ExpectedEvents.scss';
+import Button from 'ui/@buttons/Button/Button';
 
 const ExpectedEvents: React.FC = () => {
   const eventPopup = usePopup();
@@ -83,6 +84,27 @@ const ExpectedEvents: React.FC = () => {
         <Block.Link onClick={() => dispatch(setEventPopUp({ eventPopUp: true }))} />
       </Block.Header>
       <Block.Scrollable>
+        {/* <div className="events-empty">
+            <img 
+                className="events-empty__img"
+                src="/img/events-calendar.svg"
+                alt="calendar"
+            />
+
+            <p className="events-empty__text">
+                You expected events and meetings
+                from Discord and Google Calendar
+                will appear here.
+            </p>
+
+            <Button
+                className="events-empty__addBtn"
+                color="orange-outlined"
+            >
+                <span>Connect Calendar</span>
+            </Button>
+        </div> */}
+        
         <Skeleton
           className="expected-events__list"
           component="ul"

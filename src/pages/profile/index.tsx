@@ -22,8 +22,10 @@ import Head from 'ui/head';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import styles from './profile.module.scss';
+import css from '../discovery/dao/dao.module.scss';
 import { getProfileNav } from 'components/new-header/lib/getHeaderNav';
 import { HeaderNav } from 'components/new-header/ui/header-nav';
+import { DaoProgressbar } from 'components/@pages/discovery-dao';
 
 // import styles from './Profile.module.scss';
 
@@ -44,6 +46,7 @@ const getProfileType = (type?: string) => {
 }
 
 const Profile = () => {
+    const progress = 2;
     const { type } = useParams<{ type?: string }>();
     const [fetchUserProfile, { isLoading }] = useGetMemberByIdMutation();
     const { isEditProfile } = useTypedSelector(selectPopups);
@@ -98,6 +101,99 @@ const Profile = () => {
         <Loader />
     ) : (
         <ContributorLayout className={isProfile && styles.withSidebar} hideSidebar={isProfile}>
+            <div className={css.dao_progress}>
+                <DaoProgressbar
+                    progress={progress}
+                    steps={[
+                        <div className={css.progress_item} data-active={(progress as any) === 0}>
+                            <div className={css.progress_icon}>
+                                {progress >= 1 && (
+                                    <div className={css.progress_circle}>
+                                        <img src="/img/icons/mark.png" alt="mark" />
+                                    </div>
+                                )}
+                            </div>
+
+                            <p className={css.progress_text}>DISCORD CONNECT</p>
+                        </div>,
+
+                        <div className={css.progress_item} data-active={(progress as any) === 1}>
+                            <div className={css.progress_icon}>
+                                {progress >= 2 && (
+                                    <div className={css.progress_circle}>
+                                        <img src="/img/icons/mark.png" alt="mark" />
+                                    </div>
+                                )}
+                            </div>
+
+                            <p className={css.progress_text}>COMPLETE PROFILE</p>
+                        </div>,
+
+                        <div className={css.progress_item} data-active={(progress as any) === 2}>
+                            <div className={css.progress_icon}>
+                                <div className={css.progress_circle}>
+                                    {progress >= 3 && <img src="/img/icons/mark.png" alt="mark" />}
+                                    {progress < 3 && (
+                                        <img src="/img/icons/lightning.png" alt="mark" />
+                                    )}
+                                </div>
+                            </div>
+
+                            <p className={css.progress_text}>INVITE YOUR FRIENDS</p>
+                            <a href="/" className={css.progress_link}>
+                                Get your Subdomain
+                            </a>
+                        </div>,
+
+                        <div className={css.progress_item} data-active={(progress as any) === 3}>
+                            <div className={css.progress_icon}>
+                                {progress >= 4 && (
+                                    <div className={css.progress_circle}>
+                                        <img src="/img/icons/mark.png" alt="mark" />
+                                    </div>
+                                )}
+                            </div>
+
+                            <p className={css.progress_text} data-sm>
+                                MAKE CONNECTIONS
+                            </p>
+                        </div>,
+
+                        <div className={css.progress_item} data-active={(progress as any) === 4}>
+                            <div className={css.progress_icon}>
+                                {progress >= 5 && (
+                                    <div className={css.progress_circle}>
+                                        <img src="/img/icons/mark.png" alt="mark" />
+                                    </div>
+                                )}
+                            </div>
+
+                            <p className={css.progress_text} data-sm>
+                                TIME TO EXPLORE WORK
+                            </p>
+                        </div>,
+
+                        <div className={css.progress_item} data-active={(progress as any) === 5}>
+                            <div className={css.progress_icon}>
+                                {progress < 6 && (
+                                    <div className={css.progress_square}>
+                                        <img 
+                                            src="/img/icons/exclusive-nft.png" 
+                                            alt="mark" 
+                                        />
+                                    </div>)}
+                                {progress >= 7 && (
+                                    <div className={css.progress_circle}>
+                                        <img src="/img/icons/mark.png" alt="mark" />
+                                    </div>
+                                )}
+                            </div>
+
+                            <p className={css.progress_collab} style={{ maxWidth: 55 }}>EXCLUSIVE NFT</p>
+                        </div>,
+                    ]}
+                />
+            </div>
             <Head
                 classNameRoot={clsx(styles.head, type && styles.headDefault)}
                 breadcrumbs={[{ name: 'Account' }, { name: 'Profile' }]}

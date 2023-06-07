@@ -82,3 +82,32 @@
 .projects_projects {
     margin-top: 38px;
 }
+
+// Empty
+.empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px;
+
+    &_img {
+        width: 100px;
+    }
+    
+    &_text {
+        margin-top: 12px;
+
+        font: 400 16px/1.5 $lato;
+        color: $clr-gray-dark;
+
+        text-align: center;
+
+        span {
+            display: block;
+        }
+    }
+    &_createBtn {
+        margin-top: 22px;
+        padding: 14px 32px;
+    }
+}

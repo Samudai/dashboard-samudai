@@ -55,14 +55,15 @@ const Sidebar: React.FC<SidebarProps> = ({
             'orange-scrollbar'
           )}
         >
-          {React.Children.map(children, (child) => {
+          {children}
+          {/* {React.Children.map(children, (child) => {
             if (React.isValidElement(child)) {
               if (child.type === Item) {
                 return child;
               }
             }
             return null;
-          })}
+          })} */}
         </ul>
       </div>
     </div>
