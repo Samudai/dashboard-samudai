@@ -83,30 +83,42 @@ const PaymentsProviders: React.FC = () => {
         }
     };
 
-    const handleAddProvider = (provider: {
-        provider_type: string;
-        chain_id: number;
-        address: string;
-        name: string;
-    }) => {
-        setIsDataLoaded(false);
-        const payload = {
-            ...provider,
-            dao_id: activeDao!,
-            created_by: getMemberId(),
-            is_default: providers.length === 0,
-        };
-        addProviderApi({ provider: payload })
-            .unwrap()
-            .then((res) => {
-                console.log(res);
-            })
-            .catch((err) => {
-                console.log(err);
-            });
-        // dispatch(providerList(res));
-        // setData([...data, provider]);
+  const handleAddProvider = (provider: {
+    provider_type: string;
+    chain_id: number;
+    address: string;
+    name: string;
+  }) => {
+    setIsDataLoaded(false);
+    const payload = {
+      ...provider,
+      dao_id: activeDao!,
+      created_by: getMemberId(),
+      is_default: providers.length === 0,
     };
+    addProviderApi({ provider: payload })
+      .unwrap()
+      .then((res) => {
+        console.log(res);
+
+        sendNotification({
+          to: [daoid!],
+          for: NotificationsEnums.NotificationFor.ADMIN,
+          from: getMemberId(),
+          by: NotificationsEnums.NotificationCreatedby.MEMBER,
+          metadata: {
+              id: res?.data?.provider_id!,
+              redirect_link: `/${daoid!}/payments`
+          },
+          type: NotificationsEnums.SocketEventsToServicePayment.PROVIDER_ADDED,
+        });
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+    // dispatch(providerList(res));
+    // setData([...data, provider]);
+  };
 
   const changeDefaultProvider = (itemId : string) => {
     changeDefault({
