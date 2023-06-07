@@ -4,8 +4,13 @@ import { IPayoutRequest } from "store/services/projects/model";
 import { useLazyGetSubTaskDetailsQuery, useLazyGetTaskDetailsQuery } from "store/services/projects/tasks";
 import { useEffect, useState } from "react";
 import { IMember } from "@samudai_xyz/gateway-consumer-types/dist/types/project/types";
+import { NotificationsEnums } from "@samudai_xyz/gateway-consumer-types"
 import { useTypedDispatch } from "hooks/useStore";
 import { updatePayoutList } from "store/features/projects/projectSlice";
+import sendNotification from "utils/notification/sendNotification";
+import { getMemberId } from "utils/utils";
+import { useParams } from "react-router-dom";
+
 
 interface IData {
     title: string;
@@ -21,12 +26,17 @@ export const usePayouts = (link?: {
     assignees: []
   });
 
+  const { daoid, projectId } = useParams<{
+    daoid: string;
+    projectId: string;
+  }>();
   const dispatch = useTypedDispatch();
 	const [ createPayout ] = useCreatePayoutMutation();
 	const [ updatePayout ] = useUpdatePayoutMutation();
   const [ deletePayout ] = useDeletePayoutMutation();
   const [ getTaskDetails ] = useLazyGetTaskDetailsQuery();
   const [ getSubTaskDetails ] = useLazyGetSubTaskDetailsQuery();
+  const member_id = getMemberId();
 
   const fetchData = async () => {
     if (link && link.type === 'task') {
@@ -57,6 +67,28 @@ export const usePayouts = (link?: {
 
 		try {
 				await createPayout(payload).unwrap();
+        sendNotification({
+          to: [payout.member_id],
+          for: NotificationsEnums.NotificationFor.MEMBER,
+          from: member_id,
+          by: NotificationsEnums.NotificationCreatedby.MEMBER,
+          metadata: {
+              id: payout.link_id,
+              redirect_link: `/${daoid}/projects/${projectId}/board`
+          },
+          type: NotificationsEnums.SocketEventsToServiceProject.PAYOUT_ASSIGNED_CONTRIBUTOR,
+        });
+        sendNotification({
+          to: [daoid!],
+          for: NotificationsEnums.NotificationFor.ADMIN,
+          from: member_id,
+          by: NotificationsEnums.NotificationCreatedby.MEMBER,
+          metadata: {
+              id: payout.link_id,
+              redirect_link: `/${daoid}/projects/${projectId}/board`
+          },
+          type: NotificationsEnums.SocketEventsToServiceProject.PAYOUT_ASSIGNED_DAO,
+        });
         fetchData();
         toast('Success', 5000, 'Payout added successfully', '')();
 		} catch (error) {
@@ -97,3 +129,4 @@ export const usePayouts = (link?: {
     removePayout,
 	};
 };
+

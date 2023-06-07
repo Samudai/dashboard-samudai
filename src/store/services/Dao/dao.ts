@@ -69,6 +69,14 @@ export const daoApi = createApi({
       }),
       invalidatesTags: ['member']
     }),
+    updateDaoProfilePic: builder.mutation<{ message: string; profilePicture: string }, FormData>({
+      query: (body) => ({
+        url: `/api/dao/update/profile_picture`,
+        // mode: 'no-cors',
+        method: 'POST',
+        body,
+      }),
+    }),
   }),
 });
 
@@ -82,4 +90,5 @@ export const {
   useUpdateDaoMutation,
   useCreateInviteMutation,
   useAddMemberToDaoMutation,
+  useUpdateDaoProfilePicMutation
 } = daoApi;

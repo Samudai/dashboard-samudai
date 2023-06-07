@@ -347,18 +347,18 @@ const TaskAdd: React.FC<TaskAddProps> = ({
         .unwrap()
         .then((res) => {
           console.log(res);
-          sendNotification({
-            to: payload.task.assignee_member,
-            for: NotificationsEnums.NotificationFor.MEMBER,
-            from: member_id,
-            origin: name,
-            by: NotificationsEnums.NotificationCreatedby.MEMBER,
-            metadata: {
-              id: res?.data!.task_id!,
-              // id: paymentMock.payment_id,
-            },
-            type: NotificationsEnums.SocketEventsToService.ADDED_TO_TASK,
-          });
+          // sendNotification({
+          //   to: payload.task.assignee_member,
+          //   for: NotificationsEnums.NotificationFor.MEMBER,
+          //   from: member_id,
+          //   origin: name,
+          //   by: NotificationsEnums.NotificationCreatedby.MEMBER,
+          //   metadata: {
+          //     id: res?.data!.task_id!,
+          //     // id: paymentMock.payment_id,
+          //   },
+          //   type: NotificationsEnums.SocketEventsToService.ADDED_TO_TASK,
+          // });
           updateActivity({
             dao_id: daoid!,
             member_id: getMemberId(),

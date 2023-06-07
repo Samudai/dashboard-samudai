@@ -1,4 +1,4 @@
-import { JobsEnums, OpportunityResponse } from "@samudai_xyz/gateway-consumer-types";
+import { JobsEnums, OpportunityResponse, NotificationsEnums } from "@samudai_xyz/gateway-consumer-types";
 import { useTypedSelector } from "hooks/useStore";
 import { useCallback, useEffect, useState } from "react";
 import { selectAccessList } from "store/features/common/slice";
@@ -10,6 +10,7 @@ import {
   useLazyGetOpportunityByIdQuery,
   useUpdateApplicantStatusMutation
 } from "store/services/jobs/totalJobs";
+import sendNotification from "utils/notification/sendNotification";
 import { toast } from "utils/toast";
 import { getMemberId } from "utils/utils";
 
@@ -73,11 +74,27 @@ export const useApplicants = (noFetch?: boolean) => {
       },
       type: 'member'
     }
+
+    const opportunity = opportunities.find(i => i.job_id === data.job_id);
     
     return await updateApplicantStatus(payload)
       .unwrap()
       .then((res) => {
         toast('Success', 5000, 'Applicant accepted', '')();
+        sendNotification({
+          to: [data.member_id],
+          for: NotificationsEnums.NotificationFor.MEMBER,
+          from: memberId,
+          by: NotificationsEnums.NotificationCreatedby.MEMBER,
+          metadata: {
+            id: opportunity?.task_id!,
+            redirect_link: `/jobs/applied`,
+            extra: {
+              dao_id: opportunity?.dao_id!,
+            }
+          },
+          type: NotificationsEnums.SocketEventsToServiceJob.JOB_APPLICANT_ACCEPTED,
+        });
       })
       .catch(() => {
         toast('Failure', 5000, 'Failed to accept applicant', '')();
@@ -93,11 +110,27 @@ export const useApplicants = (noFetch?: boolean) => {
       },
       type: 'member'
     }
+
+    const opportunity = opportunities.find(i => i.job_id === data.job_id);
     
     return await updateApplicantStatus(payload)
       .unwrap()
       .then((res) => {
         toast('Success', 5000, 'Applicant rejected', '')();
+        sendNotification({
+          to: [data.member_id],
+          for: NotificationsEnums.NotificationFor.MEMBER,
+          from: memberId,
+          by: NotificationsEnums.NotificationCreatedby.MEMBER,
+          metadata: {
+            id: opportunity?.task_id!,
+            redirect_link: `/jobs/applied`,
+            extra: {
+              dao_id: opportunity?.dao_id!,
+            }
+          },
+          type: NotificationsEnums.SocketEventsToServiceJob.JOB_APPLICANT_REJECTED,
+        });
       })
       .catch(() => {
         toast('Failure', 5000, 'Failed to reject applicant', '')();

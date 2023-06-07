@@ -163,17 +163,17 @@ const ProjectUpdate: React.FC<ProjectUpdateProps> = ({ values, onClose }) => {
         dispatch(updateExistingProject(state));
         toast('Success', 5000, 'Project updated successfully', '')();
         if (state.poc_member_id) {
-          sendNotification({
-            to: [state.poc_member_id],
-            for: NotificationsEnums.NotificationFor.ADMIN,
-            from: getMemberId(),
-            origin: state.title,
-            by: NotificationsEnums.NotificationCreatedby.MEMBER,
-            metadata: {
-              id: res.data.project_id!,
-            },
-            type: NotificationsEnums.SocketEventsToService.ADDED_TO_PROJECT,
-          });
+          // sendNotification({
+          //   to: [state.poc_member_id],
+          //   for: NotificationsEnums.NotificationFor.ADMIN,
+          //   from: getMemberId(),
+          //   origin: state.title,
+          //   by: NotificationsEnums.NotificationCreatedby.MEMBER,
+          //   metadata: {
+          //     id: res.data.project_id!,
+          //   },
+          //   type: NotificationsEnums.SocketEventsToService.ADDED_TO_PROJECT,
+          // });
         }
       updateActivity({
           dao_id: activeDAO,

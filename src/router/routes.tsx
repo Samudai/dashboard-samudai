@@ -204,35 +204,42 @@ const router: IRoute[] = [
         access: [],
     },
     {
-        path: '/:daoid/notifications/*',
-        component: React.lazy(() => import('pages/notifications')),
+        path: '/:daoid/notifications',
+        component: React.lazy(() => import('pages/new-notifications')),
         sidebar: true,
         access: [],
-        children: [
-            {
-                path: '',
-                component: React.lazy(
-                    () => import('components/@pages/notification/subpages/Payments')
-                ),
-            },
-            {
-                path: 'general',
-                component: React.lazy(
-                    () => import('components/@pages/notification/subpages/Reviews')
-                ),
-            },
-            {
-                path: 'messages',
-                component: React.lazy(
-                    () => import('components/@pages/notification/subpages/Messages')
-                ),
-            },
-            {
-                path: '*',
-                component: () => <Navigate to="" />,
-            },
-        ],
+        children: [],
     },
+    // {
+    //     path: '/:daoid/old-notifications/*',
+    //     component: React.lazy(() => import('pages/notifications')),
+    //     sidebar: true,
+    //     access: [],
+    //     children: [
+    //         {
+    //             path: '',
+    //             component: React.lazy(
+    //                 () => import('components/@pages/notification/subpages/Payments')
+    //             ),
+    //         },
+    //         {
+    //             path: 'general',
+    //             component: React.lazy(
+    //                 () => import('components/@pages/notification/subpages/Reviews')
+    //             ),
+    //         },
+    //         {
+    //             path: 'messages',
+    //             component: React.lazy(
+    //                 () => import('components/@pages/notification/subpages/Messages')
+    //             ),
+    //         },
+    //         {
+    //             path: '*',
+    //             component: () => <Navigate to="" />,
+    //         },
+    //     ],
+    // },
     {
         path: '/rewards',
         component: React.lazy(() => import('pages/rewards')),

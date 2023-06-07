@@ -74,17 +74,16 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
   const [getConnections, { isLoading }] = useLazyGetConnectedQuery();
   const gcalConnected = useTypedSelector(selectGcal);
   const twitterData = useTypedSelector(selectTwitterData);
-  const access =
-    useTypedSelector(selectAccessList)?.[activeDao!] ===
-    AccessEnums.AccessType.MANAGE_DAO;
+  const { daoid } = useParams();
+  const access = useTypedSelector(selectAccessList)[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
 
   const navigate = useNavigate();
+
   useEffect(() => {
     if (!access) {
-      !!activeDao && navigate(`/${getMemberId()}/settings/contributor`);
-      !activeDao && navigate(`/${getMemberId()}/profile`);
+      navigate(`/dashboard/1`)
     }
-  }, [activeDao]);
+  }, [daoid]);
 
   const getConnectedApps = () => {
     getConnections(activeDao!)

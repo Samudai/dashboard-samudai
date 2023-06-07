@@ -1,4 +1,4 @@
-import { BountyResponse, JobsEnums } from "@samudai_xyz/gateway-consumer-types";
+import { BountyResponse, JobsEnums, NotificationsEnums } from "@samudai_xyz/gateway-consumer-types";
 import { useTypedSelector } from "hooks/useStore";
 import { useCallback, useEffect, useState } from "react";
 import { selectAccessList } from "store/features/common/slice";
@@ -10,6 +10,7 @@ import {
   useReviewSubmissionMutation,
   useLazyGetSubmissionsByMemberIdQuery
 } from "store/services/jobs/totalJobs";
+import sendNotification from "utils/notification/sendNotification";
 import { toast } from "utils/toast";
 import { getMemberId } from "utils/utils";
 
@@ -79,6 +80,20 @@ export const useSubmissions = (noFetch?: boolean) => {
       .unwrap()
       .then((res) => {
         toast('Success', 5000, 'Submission accepted', '')();
+        sendNotification({
+          to: [data.member_id],
+          for: NotificationsEnums.NotificationFor.MEMBER,
+          from: memberId,
+          by: NotificationsEnums.NotificationCreatedby.MEMBER,
+          metadata: {
+              id: data.submission_id,
+              redirect_link: `/jobs/applied`,
+              extra: {
+                dao_id: bountyList.find(i => i.bounty_id === data.bounty_id)?.dao_id!,
+              }
+          },
+          type: NotificationsEnums.SocketEventsToServiceJob.BOUNTY_REWARDED,
+        });
       })
       .catch(() => {
         toast('Failure', 5000, 'Failed to accept submission', '')();
@@ -98,6 +113,20 @@ export const useSubmissions = (noFetch?: boolean) => {
       .unwrap()
       .then((res) => {
         toast('Success', 5000, 'Submission rejected', '')();
+        sendNotification({
+          to: [data.member_id],
+          for: NotificationsEnums.NotificationFor.MEMBER,
+          from: memberId,
+          by: NotificationsEnums.NotificationCreatedby.MEMBER,
+          metadata: {
+            id: data.submission_id,
+            redirect_link: `/jobs/applied`,
+            extra: {
+              dao_id: bountyList.find(i => i.bounty_id === data.bounty_id)?.dao_id!,
+            }
+          },
+          type: NotificationsEnums.SocketEventsToServiceJob.BOUNTY_SUBMISSION_REJECTED,
+        });
       })
       .catch(() => {
         toast('Failure', 5000, 'Failed to reject submission', '')();

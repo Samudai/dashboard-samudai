@@ -17,6 +17,7 @@ import sendNotification from 'utils/notification/sendNotification';
 import { NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
+import { useNavigate } from 'react-router-dom';
 
 const enum DaoStatus {
     JOINED = 'joined',
@@ -65,6 +66,7 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
     const connectionModal = usePopup();
     const [addView] = useAddDiscoveryViewMutation();
     const [createConnection] = useCreateConnectionMutation();
+    const navigate = useNavigate();
 
     const buttonName = useMemo(() => {
         if (type === 'dao') {
@@ -157,18 +159,34 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
         }
         await addView(payload)
             .unwrap()
+            .then(() => {
+                console.log(type === 'contributor');
+                if (type === 'contributor') {
+                    sendNotification({
+                        to: [id],
+                        for: NotificationsEnums.NotificationFor.MEMBER,
+                        from: getMemberId(),
+                        by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                        metadata: {
+                            id: '',
+                            redirect_link: `/${getMemberId()}/profile`
+                        },
+                        type: NotificationsEnums.SocketEventsToServiceDiscovery.PROFILE_VIEW_NOTIFICATION,
+                    });
+                }
+            })
             .catch((err) => console.log(err));
+        navigate(href);
     }
 
     return (
         <div className={`${css.container} ${statusData?.className}`}>
             <div className={`${css.card} ${css['card_' + type]}`}>
                 <div className={css.head}>
-                    <a
-                        href={href}
-                        rel="noreferrer"
+                    <div
                         className={css.head_img}
                         onClick={handleClick}
+                        style={{ cursor: 'pointer' }}
                     >
                         {type === 'contributor' && (
                             <img
@@ -177,8 +195,15 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                                 alt="dao"
                             />
                         )}
-                        {type === 'dao' && !profilePicture && <span>{nameAbbr}</span>}
-                    </a>
+                        {type === 'dao' && profilePicture
+                            ? (
+                                <img
+                                    className="img-cover"
+                                    src={profilePicture}
+                                    alt="dao"
+                                />
+                            ) : <span>{nameAbbr}</span>}
+                    </div>
 
                     <div className={css.head_content}>
                         <div style={{ height: '35px' }}>
@@ -188,14 +213,13 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                                 </p>
                             )}
                         </div>
-                        <a
-                            href={href}
-                            rel="noreferrer"
+                        <div
                             className={css.head_name}
                             onClick={handleClick}
+                            style={{ cursor: 'pointer' }}
                         >
                             {name}
-                        </a>
+                        </div>
                         {type === 'dao' && open && (
                             <button className={css.head_btn}>
                                 <UserTickIcon />

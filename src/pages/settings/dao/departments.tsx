@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
-import { selectAccess, selectActiveDao } from 'store/features/common/slice';
+import { selectAccess, selectAccessList, selectActiveDao } from 'store/features/common/slice';
 import {
   useCreateDepartmentMutation,
   useDeleteDepartmentsMutation,
@@ -27,15 +27,17 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
   const activeDao = useTypedSelector(selectActiveDao);
   const [load, setLoad] = useState(false);
   const [formData, setFormData] = useState<{ name: string; department_id: string }[]>([]);
-  const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
+  const { daoid } = useParams();
+  const access = useTypedSelector(selectAccessList)[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
 
   const navigate = useNavigate();
+  
   useEffect(() => {
     if (!access) {
-      !!activeDao && navigate(`/${getMemberId()}/settings/contributor`);
-      !activeDao && navigate(`/${getMemberId()}/profile`);
+      navigate(`/dashboard/1`)
     }
-  }, [activeDao]);
+  }, [daoid]);
+
 
   const fun = async () => {
     try {

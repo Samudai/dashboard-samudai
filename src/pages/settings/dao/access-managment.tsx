@@ -7,7 +7,7 @@ import {
 } from '@samudai_xyz/gateway-consumer-types';
 import { DAO } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import SettingsLayout from 'root/layouts/settings/settings.layout';
-import { selectAccess, selectActiveDao } from 'store/features/common/slice';
+import { selectAccess, selectAccessList, selectActiveDao } from 'store/features/common/slice';
 import { roles } from 'store/services/Settings/model';
 import {
   useCreateAccessMutation,
@@ -59,7 +59,8 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
   const activeDao = useTypedSelector(selectActiveDao);
   const [roles, setRoles] = useState<roles[]>([]);
   const [load, setLoad] = useState(false);
-  const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
+  const { daoid } = useParams();
+  const access = useTypedSelector(selectAccessList)[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
   const [formData, setFormData] = useState<FormDataType>({
     dao: {
       roles: [],
@@ -82,10 +83,9 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
   const navigate = useNavigate();
   useEffect(() => {
     if (!access) {
-      !!activeDao && navigate(`/${getMemberId()}/settings/contributor`);
-      !activeDao && navigate(`/${getMemberId()}/profile`);
+      navigate(`/dashboard/1`)
     }
-  }, [activeDao]);
+  }, [daoid]);
 
   useEffect(() => {
     const fun = async () => {
@@ -152,24 +152,24 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
       .unwrap()
       .then((res) => {
         toast('Success', 5000, 'Updated Access', 'Successfully updated Dao Access')();
-        sendNotification({
-          to: [activeDao!],
-          for: NotificationsEnums.NotificationFor.ADMIN,
-          from: getMemberId(),
-          origin: '/access/updateDao',
-          by: NotificationsEnums.NotificationCreatedby.MEMBER,
-          metadata: {
-            id: activeDao!,
-            extra: {
-              header: 'Dao Access Updated',
-              body: `${
-                store.getState().commonReducer.userName
-              } updated dao access`,
-            },
-            // id: paymentMock.payment_id,
-          },
-          type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
-        });
+        // sendNotification({
+        //   to: [activeDao!],
+        //   for: NotificationsEnums.NotificationFor.ADMIN,
+        //   from: getMemberId(),
+        //   origin: '/access/updateDao',
+        //   by: NotificationsEnums.NotificationCreatedby.MEMBER,
+        //   metadata: {
+        //     id: activeDao!,
+        //     extra: {
+        //       header: 'Dao Access Updated',
+        //       body: `${
+        //         store.getState().commonReducer.userName
+        //       } updated dao access`,
+        //     },
+        //     // id: paymentMock.payment_id,
+        //   },
+        //   type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
+        // });
         updateActivity({
           dao_id: activeDao!,
           member_id: getMemberId(),
@@ -226,24 +226,24 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
       .unwrap()
       .then((res) => {
         toast('Success', 5000, 'Updated Access', 'Successfully updated Project Access')();
-        sendNotification({
-          to: [activeDao!],
-          for: NotificationsEnums.NotificationFor.ADMIN,
-          from: getMemberId(),
-          origin: '/access/updateProject',
-          by: NotificationsEnums.NotificationCreatedby.MEMBER,
-          metadata: {
-            id: activeDao!,
-            extra: {
-              header: 'Project Access Updated',
-              body: `${
-                store.getState().commonReducer.userName
-              } updated project access for DAO`,
-            },
-            // id: paymentMock.payment_id,
-          },
-          type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
-        });
+        // sendNotification({
+        //   to: [activeDao!],
+        //   for: NotificationsEnums.NotificationFor.ADMIN,
+        //   from: getMemberId(),
+        //   origin: '/access/updateProject',
+        //   by: NotificationsEnums.NotificationCreatedby.MEMBER,
+        //   metadata: {
+        //     id: activeDao!,
+        //     extra: {
+        //       header: 'Project Access Updated',
+        //       body: `${
+        //         store.getState().commonReducer.userName
+        //       } updated project access for DAO`,
+        //     },
+        //     // id: paymentMock.payment_id,
+        //   },
+        //   type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
+        // });
         updateActivity({
           dao_id: activeDao!,
           member_id: getMemberId(),
@@ -300,24 +300,24 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
       .unwrap()
       .then((res) => {
         toast('Success', 5000, 'Updated Access', 'Successfully updated Task Access')();
-        sendNotification({
-          to: [activeDao!],
-          for: NotificationsEnums.NotificationFor.ADMIN,
-          from: getMemberId(),
-          origin: '/access/updateTask',
-          by: NotificationsEnums.NotificationCreatedby.MEMBER,
-          metadata: {
-            id: activeDao!,
-            extra: {
-              header: 'Task Access Updated',
-              body: `${
-                store.getState().commonReducer.userName
-              } updated task access for DAO`,
-            },
-            // id: paymentMock.payment_id,
-          },
-          type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
-        });
+        // sendNotification({
+        //   to: [activeDao!],
+        //   for: NotificationsEnums.NotificationFor.ADMIN,
+        //   from: getMemberId(),
+        //   origin: '/access/updateTask',
+        //   by: NotificationsEnums.NotificationCreatedby.MEMBER,
+        //   metadata: {
+        //     id: activeDao!,
+        //     extra: {
+        //       header: 'Task Access Updated',
+        //       body: `${
+        //         store.getState().commonReducer.userName
+        //       } updated task access for DAO`,
+        //     },
+        //     // id: paymentMock.payment_id,
+        //   },
+        //   type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
+        // });
         updateActivity({
           dao_id: activeDao!,
           member_id: getMemberId(),
@@ -374,24 +374,24 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
       .unwrap()
       .then((res) => {
         toast('Success', 5000, 'Updated Access', 'Successfully updated View Access')();
-        sendNotification({
-          to: [activeDao!],
-          for: NotificationsEnums.NotificationFor.ADMIN,
-          from: getMemberId(),
-          origin: '/access/updateView',
-          by: NotificationsEnums.NotificationCreatedby.MEMBER,
-          metadata: {
-            id: activeDao!,
-            extra: {
-              header: 'View Access Updated',
-              body: `${
-                store.getState().commonReducer.userName
-              } updated view access for DAO`,
-            },
-            // id: paymentMock.payment_id,
-          },
-          type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
-        });
+        // sendNotification({
+        //   to: [activeDao!],
+        //   for: NotificationsEnums.NotificationFor.ADMIN,
+        //   from: getMemberId(),
+        //   origin: '/access/updateView',
+        //   by: NotificationsEnums.NotificationCreatedby.MEMBER,
+        //   metadata: {
+        //     id: activeDao!,
+        //     extra: {
+        //       header: 'View Access Updated',
+        //       body: `${
+        //         store.getState().commonReducer.userName
+        //       } updated view access for DAO`,
+        //     },
+        //     // id: paymentMock.payment_id,
+        //   },
+        //   type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
+        // });
         updateActivity({
           dao_id: activeDao!,
           member_id: getMemberId(),

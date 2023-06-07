@@ -52,7 +52,7 @@ const Buzzing: React.FC = () => {
 
     const discussion = useMemo(() => {
         return discussionItems.filter((item) => item.discussion_id === discussionId)[0];
-    }, [discussionItems]);
+    }, [discussionItems, discussionId]);
 
     const buzzing = useMemo(() => {
         return discussionItems.filter((item) => item.discussion_id !== discussionId);
