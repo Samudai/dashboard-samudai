@@ -101,6 +101,18 @@ const PaymentsProviders: React.FC = () => {
       .unwrap()
       .then((res) => {
         console.log(res);
+
+        sendNotification({
+          to: [daoid!],
+          for: NotificationsEnums.NotificationFor.ADMIN,
+          from: getMemberId(),
+          by: NotificationsEnums.NotificationCreatedby.MEMBER,
+          metadata: {
+              id: res?.data?.provider_id!,
+              redirect_link: `/${daoid!}/payments`
+          },
+          type: NotificationsEnums.SocketEventsToServicePayment.PROVIDER_ADDED,
+        });
       })
       .catch((err) => {
         console.log(err);
