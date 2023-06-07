@@ -98,10 +98,12 @@ function TasksBoardWrapper({
         if (source.droppableId === destination.droppableId && source.index === destination.index) {
             return null;
         }
-        if (!(adminAccess || taskAccess || contributorAccess)) return null;
+        if (!(adminAccess || taskAccess || contributorAccess)) {
+            return toast('Failure', 3000, `You don't have access for this action`, '')();
+        };
         if ((+destination.droppableId === columns[columns.length - 1].column_id ||
                 +source.droppableId === columns[columns.length - 1].column_id) && !adminAccess) {
-            return toast('Failure', 3000, `You don't have access for this action`, '')();;
+            return toast('Failure', 3000, `You don't have access for this action`, '')();
         }
 
         let sourceItem: TaskResponse | undefined;
@@ -136,6 +138,9 @@ function TasksBoardWrapper({
         } else if (nextItem) {
             position = nextItem.position / 2;
         }
+
+        console.log(sourceItem.col, sourceItem.position);
+        console.log(+destination.droppableId, position);
 
         onUpdate(
             {
