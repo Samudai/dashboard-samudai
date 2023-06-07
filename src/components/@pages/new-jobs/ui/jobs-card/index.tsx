@@ -200,7 +200,7 @@ export const JobsCard: React.FC<JobsCardProps> = ({
 
             {settings && Object.keys(settings).length > 1 && (
                 <SettingsDropdown className={css.settings}>
-                    {settings.onEdit && (
+                    {settings.onEdit && editAccess && (
                         <SettingsDropdown.Item
                             className={css.settings_option}
                             onClick={(e) => {
