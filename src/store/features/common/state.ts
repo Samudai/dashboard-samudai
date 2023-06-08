@@ -1,5 +1,6 @@
 import { AccessEnums, Connection, MemberResponse } from '@samudai_xyz/gateway-consumer-types';
 import { WebNotification } from '@samudai_xyz/gateway-consumer-types';
+import { ContributorItems, DAOItems } from '@samudai_xyz/gateway-consumer-types/dist/types/activity/enums';
 import { ethers } from 'ethers';
 import { DAOType } from 'root/mockup/daos';
 
@@ -59,6 +60,8 @@ export interface CommonSliceState {
     [key: string]: AccessEnums.AccessType;
   };
   tokenCurrency: number | null;
+  daoProgress: {[key in DAOItems]: boolean};
+  contributorProgress: {[key in ContributorItems]: boolean};
 }
 
 export const initialState: CommonSliceState = {
@@ -115,4 +118,17 @@ export const initialState: CommonSliceState = {
   pinnedProjects: [],
   accessList: {},
   tokenCurrency: null,
+  daoProgress: {
+    complete_profile: false,
+    explore_dashboard: false,
+    invite_members: false,
+    start_new_project: false,
+    post_a_job: false
+  },
+  contributorProgress: {
+    complete_profile: false,
+    invite_members: false,
+    connect_with_contributors: false,
+    apply_for_job: false,
+  }
 };

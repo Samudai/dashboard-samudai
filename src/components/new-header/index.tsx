@@ -5,9 +5,9 @@ import { HeaderNav } from './ui/header-nav';
 import { HeaderSearch } from './ui/header-search';
 import { HeaderUser } from './ui/header-user';
 import clsx from 'clsx';
-import { selectAccess, selectActiveDao, selectMember } from 'store/features/common/slice';
+import { changeDaoProgress, selectAccess, selectActiveDao, selectMember } from 'store/features/common/slice';
 import usePopup from 'hooks/usePopup';
-import { useTypedSelector } from 'hooks/useStore';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import FeedSoon from 'components/@popups/feed-soon';
 import NotificationIcon from 'ui/SVG/Notification';
@@ -27,6 +27,7 @@ const Header: React.FC = () => {
     const activeDao = useTypedSelector(selectActiveDao);
     const accessDao = useTypedSelector(selectAccess);
     const accountData = useTypedSelector(selectMember);
+    const dispatch = useTypedDispatch();
     const location = useLocation();
     const [activeLink, setActiveLink] = useState(
         getActiveNav(location.pathname, { daoId: activeDao, accountId: accountData?.data?.member_id })
@@ -51,6 +52,13 @@ const Header: React.FC = () => {
             })
         }
         return level;
+    }, [data])
+
+    useEffect(() => {
+        const daoProgress = data?.data?.items;
+        if (daoProgress) {
+            dispatch(changeDaoProgress({daoProgress}))
+        }
     }, [data])
 
     useEffect(() => {
@@ -214,7 +222,7 @@ const Header: React.FC = () => {
                                     )}
                                 </div>
 
-                                <p className={daoCss.progress_text} data-sm>
+                                <p className={daoCss.progress_text}>
                                     MAKE CONNECTIONS
                                 </p>
                             </div>,

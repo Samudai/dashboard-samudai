@@ -16,6 +16,7 @@ import {
   updateMemberReq,
   updateOpenForOpportunity
 } from './model';
+import { ContributorItems } from '@samudai_xyz/gateway-consumer-types/dist/types/activity/enums';
 
 
 require('dotenv').config();
@@ -34,7 +35,7 @@ export const userProfileApi = createApi({
       return headers;
     },
   }),
-  tagTypes: ['Project', 'Member', 'Connections'],
+  tagTypes: ['Project', 'Member', 'Connections', 'progress'],
   endpoints: (builder) => ({
     getConnectionsByReceiverId: builder.query<getConnectionsById, string>({
       query: (id) => `/api/member/connection/receiver/${id}`,
@@ -173,6 +174,15 @@ export const userProfileApi = createApi({
     }),
     getContributorProgress: builder.query<getContributorProgressResponse, string>({
       query: (id) => `/api/progressbar/get/contributor/${id}`,
+      providesTags: ['progress'],
+    }),
+    updateContributorProgress: builder.mutation<getContributorProgressResponse, {memberId: string, itemId: ContributorItems}>({
+      query: (body) => ({
+        url: `/api/progressbar/contributor/update`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['progress'],
     }),
     getDiscordGuilds: builder.query<getDiscordGuilds, string>({
       query: (id) => `/api/discord/get/guilds/${id}`,
@@ -203,4 +213,5 @@ export const {
   useLazyGetMemberWorkProgressQuery,
   useGetContributorProgressQuery,
   useLazyGetDiscordGuildsQuery,
+  useUpdateContributorProgressMutation,
 } = userProfileApi;

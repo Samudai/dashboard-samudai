@@ -5,6 +5,7 @@ import { ethers } from 'ethers';
 import { Socket } from 'socket.io-client';
 import { CommonSliceState } from './state';
 import { DAOType } from 'root/mockup/daos';
+import { ContributorItems, DAOItems } from '@samudai_xyz/gateway-consumer-types/dist/types/activity/enums';
 
 const reducers = {
   changeActiveDao: (
@@ -269,6 +270,18 @@ const reducers = {
     { payload }: PayloadAction<{ tokenCurrency: number }>
   ) => {
     state.tokenCurrency = payload.tokenCurrency;
+  },
+  changeDaoProgress: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ daoProgress: {[key in DAOItems]: boolean} }>
+  ) => {
+    state.daoProgress = payload.daoProgress;
+  },
+  changeContributorProgress: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ contributorProgress: {[key in ContributorItems]: boolean} }>
+  ) => {
+    state.contributorProgress = payload.contributorProgress;
   },
 };
 

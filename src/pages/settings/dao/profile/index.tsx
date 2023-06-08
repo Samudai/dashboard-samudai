@@ -9,13 +9,13 @@ import Switch from 'ui/Switch/Switch';
 import { IMember } from 'utils/types/User';
 import css from './profile.module.scss';
 import { InputEditable } from 'ui/@form/input-editable';
-import { useLazyGetDaoByDaoIdQuery, useUpdateDaoMutation, useUpdateDaoProfilePicMutation } from 'store/services/Dao/dao';
+import { useLazyGetDaoByDaoIdQuery, useUpdateDaoMutation, useUpdateDaoProfilePicMutation, useUpdateDaoProgressMutation } from 'store/services/Dao/dao';
 import { useNavigate, useParams } from 'react-router-dom';
 import Button from 'ui/@buttons/Button/Button';
 import { toast } from 'utils/toast';
-import { useTypedSelector } from 'hooks/useStore';
-import { selectAccessList } from 'store/features/common/slice';
-import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import { changeDaoProgress, selectAccessList, selectDaoProgress } from 'store/features/common/slice';
+import { AccessEnums, ActivityEnums, DAO, DAOView } from '@samudai_xyz/gateway-consumer-types';
 
 const getDefaultLinks = () => ({
     twitter: '',
@@ -38,6 +38,18 @@ interface Inputs {
     NFT: string | null;
     profile_picture: string;
 }
+
+const checkFields = [
+    'profile_picture',
+    'about',
+    'join_dao_link',
+    'poc_member_id',
+    'tags'
+] as const
+
+function getValues<T, K extends keyof T>(obj: T, key: K): T[K] {
+  return obj[key];
+}
  
 const Profile: React.FC = () => {
     const [state, setState] = useObjectState<Inputs>({
@@ -58,7 +70,10 @@ const Profile: React.FC = () => {
     const [getDaoDetails, {data: daoData}] = useLazyGetDaoByDaoIdQuery();
     const [updateDaoDetails] = useUpdateDaoMutation();
     const [uploadProfilePic] = useUpdateDaoProfilePicMutation();
+    const [updateDaoProgress] = useUpdateDaoProgressMutation();
     const navigate = useNavigate();
+    const dispatch = useTypedDispatch();
+    const daoProgress = useTypedSelector(selectDaoProgress);
     
     useEffect(() => {
         if (!access) {
@@ -123,6 +138,31 @@ const Profile: React.FC = () => {
                 .unwrap()
                 .then(() => {
                     toast('Success', 5000, 'Updated Successfuly', '')();
+                    if (!daoProgress.complete_profile) {
+                        let check = true;
+                        let socialsCheck = false;
+                        checkFields.forEach(item => {
+                            if (!getValues(payload.daoProfile, item)) {
+                                check = false;
+                            }
+                        })
+                        payload.socials.forEach(item => {
+                            if (item.url) {
+                                socialsCheck = true;
+                                return;
+                            }
+                        })
+                        if (check && socialsCheck) {
+                            updateDaoProgress({daoId: daoid!, itemId: ActivityEnums.DAOItems.COMPLETE_PROFILE})
+                                .unwrap()
+                                .then(() => {
+                                    dispatch(changeDaoProgress({
+                                        daoProgress: {...daoProgress, complete_profile: true}
+                                    }))
+                                })
+                                .catch((err) => console.log(err))
+                        }
+                    }
                 })
                 .catch(() => {
                     toast('Failure', 5000, 'Failed to update DAO details', '')();
