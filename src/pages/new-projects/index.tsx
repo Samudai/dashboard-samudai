@@ -19,6 +19,7 @@ import { projectsList } from 'store/features/projects/projectSlice';
 import { selectAccessList } from 'store/features/common/slice';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import { useParams } from 'react-router-dom';
+import IncreaseIcon from 'ui/SVG/chart/IncreaseIcon';
 
 const Projects: React.FC = () => {
     const { isLoading, fetchProjects } = useFetchProjects();
@@ -51,7 +52,7 @@ const Projects: React.FC = () => {
                 <div className={css.projects_header}>
                     <Head.Title title="Projects Summary" />
 
-                    {/* <div className={css.projects_center}>
+                    <div className={css.projects_center}>
                         <p className={css.projects_center_rate}>
                             <span>On time completed rate</span> <strong>90%</strong>
                         </p>
@@ -59,7 +60,7 @@ const Projects: React.FC = () => {
                             <IncreaseIcon />
                             <span>3.1%</span>
                         </p>
-                    </div> */}
+                    </div>
 
                     {access && (
                         <div className={css.projects_controls}>
@@ -80,6 +81,16 @@ const Projects: React.FC = () => {
                                 <span>Import Project</span>
                             </Button>
                         </div>
+                    )}
+
+                    {!access && (
+                        <Head.Title 
+                            style={{ 
+                                opacity: 0,
+                                visibility: "hidden"
+                            }} 
+                            title="Projects Summary" 
+                        />
                     )}
                 </div>
             </Head>
@@ -117,7 +128,11 @@ const Projects: React.FC = () => {
                             />
                         
                             <div className={css.projects_projects}>
-                                <ProjectsList projects={projects} maxShow={6} isBoard />
+                                <ProjectsList 
+                                    projects={projects} 
+                                    maxShow={6} 
+                                    isBoard 
+                                />
                             </div>
                         </>
                     )}

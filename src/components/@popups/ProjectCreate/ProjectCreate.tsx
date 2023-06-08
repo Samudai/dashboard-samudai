@@ -104,7 +104,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ onClose }) => {
   };
 
   return (
-    <Popup className={styles.root}>
+    <Popup className={styles.root} onClose={onClose}>
       <PopupTitle
         icon="/img/icons/line-star.png"
         className={styles.mainTitle}

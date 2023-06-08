@@ -859,5 +859,24 @@
       stroke-linecap="round"
       stroke-linejoin="round"
     />
+  <symbol id="wallet" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path 
+            d="M2 12L2 17C2 20 4 22 7 22L17 22C20 22 22 20 22 17L22 12C22 9.28 20.36 7.38 17.81 7.06C17.55 7.02 17.28 7 17 7L7 7C6.74 7 6.49 7.00999 6.25 7.04999C3.67 7.34999 2 9.26 2 12Z" 
+            stroke-width="1.5" 
+            stroke-linecap="round" 
+            stroke-linejoin="round"
+        />
+        <path 
+            d="M6.24859 7.05C6.48859 7.01 6.73859 7.00001 6.99859 7.00001L16.9986 7.00001C17.2786 7.00001 17.5486 7.02001 17.8086 7.06001C17.6686 6.78001 17.4686 6.52001 17.2286 6.28001L13.9786 3.02C12.6086 1.66 10.3886 1.66 9.01859 3.02L7.26859 4.79002C6.62859 5.42002 6.28859 6.22 6.24859 7.05Z" 
+            stroke-width="1.5" 
+            stroke-linecap="round" 
+            stroke-linejoin="round"
+        />
+        <path 
+            d="M2 12.5L5 12.5C6.1 12.5 7 13.4 7 14.5C7 15.6 6.1 16.5 5 16.5L2 16.5"  
+            stroke-width="1.5" 
+            stroke-linecap="round" 
+            stroke-linejoin="round"
+        />
   </symbol>
 </svg>

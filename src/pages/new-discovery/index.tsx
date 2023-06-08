@@ -114,6 +114,16 @@ const Discovery: React.FC = () => {
                         title={`Discovery ${role === 'dao' ? 'DAO' : 'Contributor'}`}
                     />
 
+                    <div className={css.sort}>
+                        <DiscoverySort
+                            value={filter.sort}
+                            onChange={(sort) => setFilter({ sort })}
+                            onClear={() =>
+                                setFilter({ sort: getDiscoverySort()['Team Members'][0] })
+                            }
+                        />
+                    </div>
+
                     <Input
                         placeholder="Search Job"
                         value={filter.search}

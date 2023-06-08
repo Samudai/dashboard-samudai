@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import clsx from 'clsx';
 import { useClickOutside } from 'hooks/useClickOutside';
 import CloseButton from 'ui/@buttons/Close/Close';
@@ -18,6 +18,7 @@ interface MultiSelectProps<T extends BaseObject> {
     addLabel?: string;
     voidLabel?: React.ReactNode;
     maxOptions?: number;
+    maxShow?: number;
     disabled?: boolean;
     formatOption?: (item: T) => JSX.Element;
     onChange: (data: T[]) => void;
@@ -35,7 +36,7 @@ function MultiSelect<T extends BaseObject>({
     addLabel,
     voidLabel,
     disabled,
-    maxOptions
+    maxOptions,
 }: MultiSelectProps<T>) {
     const inputRef = useRef<HTMLInputElement>(null);
     const [inputValue, setInputValue] = useState('');
@@ -110,7 +111,7 @@ function MultiSelect<T extends BaseObject>({
                                 />}
                             </li>
                         );
-                    })}
+                    })}X
                     {!isInput && isNotMaximumOptions && !disabled && (
                         <li className={clsx(
                             `${css.minput_item} ${css.minput_itemTag}`,

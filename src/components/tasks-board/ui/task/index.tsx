@@ -9,6 +9,7 @@ import ProjectProgress from 'ui/project-progress';
 import css from './task.module.scss';
 import { ProjectsMember } from 'components/@pages/projects/ui/projects-member';
 import Members from 'ui/new-members';
+import Sprite from 'components/sprite';
 
 interface TaskProps {
     data: TaskResponse;
@@ -38,25 +39,45 @@ export const Task: React.FC<TaskProps> = ({ data, fields, shaking, cancelShaking
 
     return (
         <div className={clsx(css.card, shaking !== null && css.cardShaking)} onClick={handleOpen}>
-            {fields.includes('department') && (
-                <MultiSelect
-                    className={css.card_departments}
-                    classNameItem={css.card_departments_item}
-                    data={[]}
-                    onChange={() => {}}
-                    disabled
-                />
-            )}
-            <h3 className={css.card_title}>{data.title}</h3>
-            {fields.includes('person') && (
-                <div className={css.card_person}>
-                    <Members
-                        maxShow={4}
-                        members={data.assignees || []}
-                        size={30}
-                    />
+            <div className={css.card_main}>
+                <div className={css.card_left}>
+                    {fields.includes('department') && (
+                        <MultiSelect
+                            className={css.card_departments}
+                            classNameItem={css.card_departments_item}
+                            data={[]}
+                            onChange={() => {}}
+                            disabled
+                        />
+                    )}
+                    <h3 className={css.card_title}>{data.title}</h3>
+                    {fields.includes('person') && (
+                        <div className={css.card_person}>
+                            {(data.assignees || []).length > 0 && (
+                                <Members
+                                    maxShow={4}
+                                    members={data.assignees || []}
+                                    size={30}
+                                />
+                            )}
+
+                            {(data.assignees || []).length === 0 && (
+                                <ProjectsMember 
+                                    values={[]}
+                                    size={30}
+                                />
+                            )}
+                        </div>
+                    )}
                 </div>
-            )}
+                <div className={css.card_right}>
+                    <button className={css.card_removeBtn}>
+                        <Sprite 
+                            url="/img/sprite.svg#cross-box"
+                        />
+                    </button>
+                </div>
+            </div>
             <div className={css.card_controls}>
                 <button 
                     className={css.card_subtaskBtn} 

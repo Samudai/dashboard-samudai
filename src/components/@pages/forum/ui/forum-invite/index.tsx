@@ -12,13 +12,8 @@ import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Input from 'ui/@form/Input/Input';
 import Magnifier from 'ui/SVG/Magnifier';
 import css from './forum-invite.module.scss';
+import { type IMember } from 'utils/types/User';
 
-interface IMember {
-    member_id?: string;
-    profile_picture?: string | null;
-    username: string;
-    name?: string;
-}
 interface ForumInviteProps {
     members: IMember[];
     onClose: () => void;
@@ -30,7 +25,7 @@ export const ForumInvite: React.FC<ForumInviteProps> = ({ members, onMemberChang
     const [searchDaoMember] = useLazySearchMemberByDaoQuery();
     const activeDAO = useTypedSelector(selectActiveDao);
     const [searchValue, setSearchValue] = useState('');
-    const [list, setList] = useState<IMember[]>([]);
+    const [list, setList] = useState<IMember[]>([]); 
     const { ref, isScrollbar } = useScrollbar<HTMLUListElement>();
 
     const searchDelay = useDelayedSearch(async (input: string) => {

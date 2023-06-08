@@ -103,6 +103,9 @@ const ProjectsBoard: React.FC = () => {
                         disabled: true,
                     }
                 ]}
+                breadcrumbsComp={
+                    <p className={css.lastUpdated}>Last Updated <span>6 min ago</span></p>
+                }
             >
                 <div className={css.board_head}>
                     <div className={css.board_head_up}>

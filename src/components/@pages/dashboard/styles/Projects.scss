@@ -1,5 +1,5 @@
 .projects {
-    padding: 23px 21px 12.5px 35px;
+    padding: 23px 21px 24px 35px;
 }
 .projects__tabs {
     margin-top: 23px;
@@ -36,7 +36,8 @@
 .projects-item {
     display: flex;
     justify-content: space-between;
-    padding: 13.25px 0 22.75px;
+    // padding: 13.25px 0 22.75px;
+    padding-block: 16px;
     min-width: 680px;
 
     &:not(:last-child, &_title) {
@@ -97,10 +98,9 @@
 }
 .projects-item__title {
     color: $clr-gray-dark;
-    padding-left: 4px;
 }
 .projects-item__name {
-    margin-left: 12px;
+    // margin-left: 12px;
 }
 .projects-item__date {
 }

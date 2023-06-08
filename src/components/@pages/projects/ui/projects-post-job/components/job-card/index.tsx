@@ -20,6 +20,7 @@ import { BountyRequest, OpportunityRequest } from 'store/services/jobs/model';
 import { useCreateOpportunityMutation, useCreateBountyMutation } from 'store/services/jobs/totalJobs';
 import { toast } from 'utils/toast';
 import sendNotification from 'utils/notification/sendNotification';
+import Sprite from 'components/sprite';
 
 interface JobCardProps {
     data: ITaskJob;
@@ -51,8 +52,8 @@ export const JobCard: React.FC<JobCardProps> = ({
     taskData, data, onChange, edit = true
 }) => {
     const [localData, setLocalData] = useState<ITaskJob>(CloneObject(data));
-    const [countWinners, setCountWinners] = useState<number>();
-    const [countContributors, setCountContributors] = useState<number>();
+    const [countWinners, setCountWinners] = useState<number>(1);
+    const [countContributors, setCountContributors] = useState<number>(1);
     const [payoutIndex, setPayoutIndex] = useState(0);
     const [isEdit, setIdEdit] = useState(edit);
 
@@ -281,14 +282,22 @@ export const JobCard: React.FC<JobCardProps> = ({
         <ProjectsAccordeon
             className={css.item}
             classNameActive={css.itemActive}
-            onClose={() => setLocalData({...data})}
+            // onClose={() => setLocalData({...data})}
             button={
-                <div className={css.item_button}>
-                    <Checkbox className={css.item_checkbox} active={false} />
-                    <h4 className={css.item_title}>{taskData.title}</h4>
-                    <p className={css.item_postJobTitle}>Post as Job</p>
-                    <ArrowDownIcon className={css.item_downIcon} />
-                </div>
+                (active) => (
+                    <div className={css.item_button}>
+                        <Checkbox className={css.item_checkbox} active={false} />
+                        <h4 className={css.item_title}>{taskData.title}</h4>
+                        {/* <p className={css.item_postJobTitle}>Post as Job</p> */}
+                        {!active && (
+                            <p className={css.details}>
+                                <Sprite url="/img/sprite.svg#plus" />
+                                <span>Add Details</span>
+                            </p>
+                        )}
+                        <ArrowDownIcon className={css.item_downIcon} />
+                    </div>
+                )
             }
             content={
                 <div
@@ -355,6 +364,10 @@ export const JobCard: React.FC<JobCardProps> = ({
                                 {localData.payouts.length}
                             </p>
                         )}
+                        {/* <button className={css.connectWalletBtn}>
+                            <Sprite url="/img/sprite.svg#wallet" />
+                            <span>Set Up Wallet</span>
+                        </button> */}
                         {payoutList.map((payout, key) => (
                             <div className={css.item_row} key={key}>
                                 <Payout
@@ -396,7 +409,7 @@ export const JobCard: React.FC<JobCardProps> = ({
                                     onClick={onSave}
                                     color="green" 
                                 >
-                                    <span>Save Job</span>
+                                    <span>Save {localData.type === 'Task' ? "Task" : "Bounty"}</span>
                                 </Button>
                             </div>
                         )}

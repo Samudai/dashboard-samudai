@@ -11,8 +11,19 @@
 // Item
 .transactions-item {
     padding: 12.5px;
+    border-radius: 12px;
     display: flex;
     align-items: center;
+
+    cursor: pointer;
+
+    transition: .15s ease-in-out;
+    transition-property: background, box-shadow;
+
+    &:hover {
+        background: $clr-black;
+        box-shadow: 0px 25px 50px rgba(13, 13, 14, 0.25);
+    }
 }
 .transactions-item__col {
     display: flex;
@@ -176,18 +187,18 @@
 }
 
 .trn-empty__text {
-  margin-top: 45px;
+    margin-top: 45px;
 
-  max-width: 162px;
+    max-width: 162px;
 
-  font: 400 16px/1.5 $lato;
-  color: $clr-gray-dark;
-  text-align: center;
+    font: 400 16px/1.5 $lato;
+    color: $clr-gray-dark;
+    text-align: center;
 }
 
 .trn-empty__connectBtn {
-  margin-top: 22px;
-  padding: 14px 34px;
+    margin-top: 22px;
+    padding: 14px 34px;
 }
 
 @media (max-width: $laptop_small) {

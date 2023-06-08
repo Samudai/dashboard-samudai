@@ -17,30 +17,31 @@ import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import './styles/ClaimSubdomain.scss';
+import css from './styles/invitemembers.module.scss';
 
 interface IProps {
-  onClose: () => void;
+    onClose: () => void;
 }
 const InviteMembersPopUp: React.FC<IProps> = ({ onClose }) => {
-  const [list, setList] = useState<any[]>([]);
-  const [invite, setInvite] = useState<string>('');
-  const [link, setLink] = useState<string>('');
-  const [createInvite] = useCreateInviteMutation();
-  const activeDAO = useTypedSelector(selectActiveDao);
+    const [list, setList] = useState<any[]>([]);
+    const [invite, setInvite] = useState<string>('');
+    const [link, setLink] = useState<string>('');
+    const [createInvite] = useCreateInviteMutation();
+    const activeDAO = useTypedSelector(selectActiveDao);
 
-  useEffect(() => {
-    createInvite({
-      dao_id: activeDAO!,
-      created_by: getMemberId(),
-    })
-      .unwrap()
-      .then((res) => {
-        setLink(window.location.origin + '/i/dm/' + res.data?.dao_invite);
-      })
-      .catch((err) => {
-        console.error(err);
-      });
-  }, [activeDAO]);
+    useEffect(() => {
+        createInvite({
+            dao_id: activeDAO!,
+            created_by: getMemberId(),
+        })
+            .unwrap()
+            .then((res) => {
+                setLink(window.location.origin + '/i/dm/' + res.data?.dao_invite);
+            })
+            .catch((err) => {
+                console.error(err);
+            });
+    }, [activeDAO]);
 
   const handleCopyToClipboard = () => {
     navigator.clipboard.writeText(link);
@@ -85,15 +86,29 @@ const InviteMembersPopUp: React.FC<IProps> = ({ onClose }) => {
                   style={{ width: '100px' }}
                   onClick={handleCopyToClipboard}
                 >
-                  <span>Copy</span>
-                </Button>
-              </div>
-            </>
-          )}
-        </Popup>
-      }
-    </>
-  );
+                    <PopupTitle
+                        className="add-payments__title"
+                        icon="/img/icons/complete.png"
+                        title={'Invite Members to DAO'}
+                    />
+                    {!!link && (
+                        <>
+                            <div className={css.input}>
+                                <span>{link}</span>
+                            </div>
+                            <Button
+                                className={css.button}
+                                onClick={handleCopyToClipboard}
+                                color="green"
+                            >
+                                <span>Сomplete</span>
+                            </Button>
+                        </>
+                    )}
+                </Popup>
+            }
+        </>
+    );
 };
 
 export default InviteMembersPopUp;

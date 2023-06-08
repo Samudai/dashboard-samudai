@@ -76,6 +76,7 @@ const Projects: React.FC = () => {
         <Block media={media} className="projects">
             <Block.Header>
                 <Block.Title>Projects</Block.Title>
+                <Block.Link />
             </Block.Header>
             <div className="projects__tabs">
                 <button
@@ -94,7 +95,7 @@ const Projects: React.FC = () => {
                     disabled={isLoading && type !== ProjectStatuses.Completed}
                     onClick={setType.bind(null, ProjectStatuses.Completed)}
                 >
-                    Completed
+                    Upcoming
                 </button>
             </div>
             <Block.Scrollable>
