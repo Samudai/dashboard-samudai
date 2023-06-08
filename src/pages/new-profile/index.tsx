@@ -18,11 +18,15 @@ import PersonAddIcon from 'ui/SVG/PersonAddIcon';
 import Head from 'ui/head';
 import css from './profile.module.scss';
 import { getMemberId } from 'utils/utils';
+import usePopup from 'hooks/usePopup';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import Invite from 'components/UserProfile/InvitePopUp';
 
 const Profile: React.FC = () => {
     const { userData, contributorProgress } = useProfile();
 
     const isMyProfile = userData?.member.member_id === getMemberId();
+    const inviteModal = usePopup();
 
     return (
         <ProfileLayout
@@ -34,7 +38,7 @@ const Profile: React.FC = () => {
                         { name: isMyProfile ? 'Your Profile' : (userData?.member.username || "Loading...") }
                     ]}
                     breadcrumbsComp={
-                        <button className={css.contributor_inviteBtn}>
+                        <button className={css.contributor_inviteBtn} onClick={inviteModal.open}>
                             <PersonAddIcon />
                             <span>Invite</span>
                         </button>
@@ -44,6 +48,7 @@ const Profile: React.FC = () => {
         >
             <ProfileProgress
                 progress={contributorProgress}
+                openInviteModal={inviteModal.open}
             />
             {!isMyProfile && (
                 <>
@@ -127,6 +132,13 @@ const Profile: React.FC = () => {
                     </div>
                 </>
             )}
+            <PopupBox active={inviteModal.active} onClose={inviteModal.toggle}>
+                <Invite
+                    code={userData?.member?.invite_code || null}
+                    count={userData?.member?.invite_count || 0}
+                    onClose={inviteModal.close}
+                />
+            </PopupBox>
         </ProfileLayout>
     );
 };

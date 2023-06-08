@@ -61,8 +61,9 @@ export const selectPinnedProjects = (state: RootState) =>
 export const selectAccessList = (state: RootState) => state.commonReducer.accessList;
 export const selectCreateEvent = (state: RootState) => state.commonReducer.createEvent;
 export const selectProjectDao = (state: RootState) => state.commonReducer.projectDao;
-export const selectTokenCurrency = (state: RootState) =>
-  state.commonReducer.tokenCurrency;
+export const selectTokenCurrency = (state: RootState) => state.commonReducer.tokenCurrency;
+export const selectDaoProgress = (state: RootState) => state.commonReducer.daoProgress;
+export const selectContributorProgress = (state: RootState) => state.commonReducer.contributorProgress;
 export const {
   changeActiveDao,
   changeActiveDaoName,
@@ -105,7 +106,9 @@ export const {
   createEventPopUp,
   changeProjectDao,
   addPinnedProjectBulk,
-  changeTokenCurrency
+  changeTokenCurrency,
+  changeDaoProgress,
+  changeContributorProgress
 } = commonSlice.actions;
 
 export default commonSlice.reducer;

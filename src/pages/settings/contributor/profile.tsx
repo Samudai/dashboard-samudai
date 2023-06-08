@@ -1,13 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { MemberResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
-import { changeProfilePicture } from 'store/features/common/slice';
+import { changeContributorProgress, changeProfilePicture, selectContributorProgress } from 'store/features/common/slice';
 import { useLazyCheckUserNameQuery, useUpdateProfilePicMutation } from 'store/services/Login/login';
 import {
     useGetMemberByIdMutation,
+    useUpdateContributorProgressMutation,
     useUpdateMemberMutation,
 } from 'store/services/userProfile/userProfile';
-import { useTypedDispatch } from 'hooks/useStore';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import EditProfileSkills from 'components/@pages/profile/popups/EditProfileSkills';
 import PorfolioLinks, { FormDataLinksType } from 'components/@pages/profile/popups/PorfolioLinks';
 import ProfilePicture from 'components/@pages/profile/popups/ProfilePicture';
@@ -23,6 +24,7 @@ import Switch from 'ui/Switch/Switch';
 import Select from 'ui/@form/Select/Select';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import { getMemberByIdResponse } from 'store/services/userProfile/model';
+import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 
 interface ProfileProps {}
 
@@ -50,6 +52,15 @@ const getDefaultLinks = () => ({
     github: '',
 });
 
+const checkFields: (keyof MemberResponse)[] = [
+    'profile_picture',
+    'present_role',
+    'about',
+    'skills',
+    'domain_tags_for_work',
+    'hourly_rate'
+]
+
 const Profile: React.FC<ProfileProps> = (props) => {
     const [tab, setTab] = useState(ContributorTabs.ABOUT_YOU);
     const memberId = getMemberId();
@@ -58,6 +69,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
     });
     const [memberUpdate] = useUpdateMemberMutation();
     const [checkUserName] = useLazyCheckUserNameQuery();
+    const [updateContributorProgress] = useUpdateContributorProgressMutation();
     const [isValid, setIsValid] = useState<boolean>(true);
     const [load, setLoad] = useState<boolean>(true);
     const [defaultUserName, setDefaultUserName] = useState<string>('');
@@ -65,6 +77,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
     const [data, setData] = useState<MemberResponse>();
     const [uploadProfilePic] = useUpdateProfilePicMutation();
     const dispatch = useTypedDispatch();
+    const contributorProgress = useTypedSelector(selectContributorProgress);
 
     const [userLinks, setUserLinks] = useState(getDefaultLinks());
     const [subDomain, setSubDomain] = useState<string>('');
@@ -287,6 +300,32 @@ const Profile: React.FC<ProfileProps> = (props) => {
             getMemberDetails({
                 member: { type: 'member_id', value: memberId },
             }).unwrap();
+
+            if (!contributorProgress.complete_profile) {
+                let check = true;
+                let socialsCheck = false;
+                checkFields.forEach(item => {
+                    if (!payload.member[item]) {
+                        check = false;
+                    }
+                })
+                payload.socials.forEach(item => {
+                    if (item.url) {
+                        socialsCheck = true;
+                        return;
+                    }
+                })
+                if (check && socialsCheck) {
+                    updateContributorProgress({memberId, itemId: ActivityEnums.ContributorItems.COMPLETE_PROFILE})
+                        .unwrap()
+                        .then(() => {
+                            dispatch(changeContributorProgress({
+                                contributorProgress: {...contributorProgress, complete_profile: true}
+                            }))
+                        })
+                        .catch((err) => console.log(err))
+                }
+            }
             toast('Success', 5000, 'Updated Successfuly', '')();
         } catch (err: any) {
             setLoad(true);

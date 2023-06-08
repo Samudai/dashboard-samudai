@@ -8,7 +8,7 @@ import TextArea from 'ui/@form/TextArea/TextArea';
 import { LinkIcon } from '../icons';
 import css from './jobs-submission-modal.module.scss';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
-import { BountyResponse, Submission } from '@samudai_xyz/gateway-consumer-types';
+import { BountyResponse, JobsEnums, Submission } from '@samudai_xyz/gateway-consumer-types';
 import { useSubmissions } from '../../libs/hooks';
 import { indexes } from 'components/@pages/projects/ui/projects-post-job/components/job-card';
 import sideBarCss from 'components/new-sidebar/ui/sidebar-daos/sidebar-daos.module.scss'
@@ -168,46 +168,56 @@ export const JobsSubmissionModal: React.FC<JobsSubmissionModalProps> = ({
                 </div>
             )}
 
-            <div className={css.controls}>
-                {tab === 'main' && (
-                    <>
-                        <Button
-                            className={css.controls_rejectBtn}
-                            onClick={setTab.bind(null, 'rejection')}
-                            color="transparent"
-                        >
-                            <span>Reject</span>
-                        </Button>
+            {data.status !== JobsEnums.ApplicantStatusType.APPLIED &&  (
+                <div className={css.apply_status_controls}>
+                    <div className={css.apply_status} onClick={(e) => {e.stopPropagation()}} data-status={data.status.toLowerCase()}>
+                        <span>{data.status}</span>
+                    </div>
+                </div>
+            )}
+
+            {data.status === JobsEnums.ApplicantStatusType.APPLIED && (
+                <div className={css.controls}>
+                    {tab === 'main' && (
+                        <>
+                            <Button
+                                className={css.controls_rejectBtn}
+                                onClick={setTab.bind(null, 'rejection')}
+                                color="transparent"
+                            >
+                                <span>Reject</span>
+                            </Button>
+                            <Button
+                                className={css.controls_btn}
+                                onClick={setTab.bind(null, 'award')}
+                                color="green"
+                            >
+                                <span>Award</span>
+                            </Button>
+                        </>
+                    )}
+
+                    {tab === 'award' && (
                         <Button
                             className={css.controls_btn}
-                            onClick={setTab.bind(null, 'award')}
                             color="green"
+                            onClick={handleAward}    
                         >
-                            <span>Award</span>
+                            <span>Confirm Award</span>
                         </Button>
-                    </>
-                )}
+                    )}
 
-                {tab === 'award' && (
-                    <Button
-                        className={css.controls_btn}
-                        color="green"
-                        onClick={handleAward}    
-                    >
-                        <span>Confirm Award</span>
-                    </Button>
-                )}
-
-                {tab === 'rejection' && (
-                    <Button
-                        className={css.controls_btn}
-                        color="green"
-                        onClick={handleReject}    
-                    >
-                        <span>Confirm Rejection</span>
-                    </Button>
-                )}
-            </div>
+                    {tab === 'rejection' && (
+                        <Button
+                            className={css.controls_btn}
+                            color="green"
+                            onClick={handleReject}    
+                        >
+                            <span>Confirm Rejection</span>
+                        </Button>
+                    )}
+                </div>
+            )}
         </Popup>
     );
 };

@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { changeProfilePicture } from 'store/features/common/slice';
+import { changeContributorProgress, changeProfilePicture } from 'store/features/common/slice';
 import { getMemberByIdResponse } from 'store/services/userProfile/model';
-import { useGetContributorProgressQuery, useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
+import { useGetContributorProgressQuery, useGetMemberByIdMutation, useUpdateContributorProgressMutation } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch } from 'hooks/useStore';
 import { getMemberId } from 'utils/utils';
 import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
+import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 
 export const useFetchProfile = () => {
     const { memberid } = useParams();
@@ -13,6 +14,7 @@ export const useFetchProfile = () => {
     const [fetchUserProfile, { data: memberData, isLoading }] = useGetMemberByIdMutation({
         fixedCacheKey: memberid,
     });
+    const [updateContributorProgress] = useUpdateContributorProgressMutation();
     const {data: ContributorProgressResponse} = useGetContributorProgressQuery(memberid!, {skip: !memberid});
     const [loading, setLoading] = useState(false);
     const [getDao] = useLazyGetDaoQuery();
@@ -61,6 +63,32 @@ export const useFetchProfile = () => {
             }
         }
     };
+
+    useEffect(() => {
+        if (memberid === getMemberId()) {
+            const contributorProgress = ContributorProgressResponse?.data?.items;
+            const memberData = userData.data?.member;
+            if (contributorProgress && memberData) {
+                if (!contributorProgress.invite_members && memberData.invite_count >= 2) {
+                    updateContributorProgress({memberId: getMemberId(), itemId: ActivityEnums.ContributorItems.INVITE_MEMBERS})
+                        .unwrap()
+                        .then(() => {
+                            dispatch(changeContributorProgress({
+                                contributorProgress: {...contributorProgress, invite_members: true}
+                            }))
+                        })
+                        .catch((err) => console.log(err))
+                }
+            }
+        }
+    }, [ContributorProgressResponse, userData])
+
+    useEffect(() => {
+        const contributorProgress = ContributorProgressResponse?.data?.items;
+        if (contributorProgress) {
+            dispatch(changeContributorProgress({contributorProgress}))
+        }
+    }, [ContributorProgressResponse])
 
     useEffect(() => {
         if (memberData) {
