@@ -14,7 +14,6 @@ const tabs = getNotificationsTabs();
 const NewNotifications = () => {
     const [tab, setTab] = useState('Actionables');
     const [notifications, setNotifications] = useState<WebNotification[]>([]);
-    const isEmpty = false;
 
     const [getNotifications] = useLazyFetchNotificationsQuery();
     const navigate = useNavigate();
