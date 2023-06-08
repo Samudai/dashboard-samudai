@@ -25,7 +25,7 @@ export const NotificationsItemMini: React.FC<NotificationProps> = (props) => {
             {(props.type === 'not-8' || props.type === 'not-9') && (
                 <div className={css.profile_picture}>
                     <img 
-                        src={props.user.profile_picture} 
+                        src={props.user.profile_picture || '/img/icons/user-4.png'} 
                         alt={props.user.name} 
                         className="img-cover"
                     />
@@ -69,7 +69,7 @@ export const NotificationsItemMini: React.FC<NotificationProps> = (props) => {
                         <h3 className={css.title}>{props.title}</h3>
                         <p className={css.info}>
                             <span>{dayjs(props.date).fromNow()}</span>
-                            <span>Heads Up</span>
+                            {/* <span>Heads Up</span> */}
                         </p>
                     
                     </>

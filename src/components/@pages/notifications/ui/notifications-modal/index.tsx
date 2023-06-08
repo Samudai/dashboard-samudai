@@ -1,10 +1,13 @@
 import Sprite from 'components/sprite';
-import React, { useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import React, { useEffect, useMemo, useState } from 'react';
+import { NavLink, useNavigate } from 'react-router-dom';
 import Tabs from 'ui/tabs/tabs';
 import { getNotificationsTabs } from '../../lib';
 import { NotificationsItemMini } from '../notifications-item-mini';
 import css from './notifications-modal.module.scss';
+import { useLazyFetchNotificationsQuery } from 'store/services/Notifications/Notifications';
+import { WebNotification } from '@samudai_xyz/gateway-consumer-types';
+import { getMemberId } from 'utils/utils';
 
 const tabs = getNotificationsTabs();
 
@@ -18,6 +21,23 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
     onClose,
 }) => {
     const [tab, setTab] = useState(tabs[0].name);
+    const [notifications, setNotifications] = useState<WebNotification[]>([]);
+
+    const [getNotifications] = useLazyFetchNotificationsQuery();
+    const navigate = useNavigate();
+
+    const currNotifications = useMemo(() => {
+        const currIndex = tabs.find(item => item.name === tab)?.value;
+        return notifications.filter(notification => notification.scope === currIndex).reverse()
+    }, [notifications, tab])
+
+    useEffect(() => {
+        getNotifications(getMemberId())
+            .unwrap()
+            .then((res) => {
+                setNotifications(res.data || [])
+            })
+    }, [])
 
     return (
         <div className={css.root}>
@@ -50,43 +70,23 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
                     onChange={tab => setTab(tab.name)}
                 />
 
-                <button className={css.settingsBtn}>
+                {/* <button className={css.settingsBtn}>
                     <Sprite url="/img/sprite.svg#gear" />
-                </button>
+                </button> */}
             </div>
 
             <ul className={css.list}>
-                <li 
-                    className={css.list_item}
-                >
-                    <NotificationsItemMini 
-                        type="not-8"
-                        date='2023-05-24T00:42:36.224Z'
-                        title='New task task name created by user name - Get started now!'
-                        user={{
-                            name: 'dsadas',
-                            profile_picture: '/img/icons/user-4.png'
-                        }}
-                        text='Fund Protocol Guild 1-year vesting contract with 10 ETH'
-                        onAccept={() => {}}
-                        onDelete={() => {}}
-                        tags={['Task', 'Project']}
-                    />
-                </li>
-                {[1,2].map((index) => (
+                {currNotifications.map((notification) => (
                     <li 
                         className={css.list_item}
-                        key={index}
+                        key={notification.notificationId}
                     >
                         <NotificationsItemMini 
                             type="not-9"
-                            date='2023-05-24T00:42:36.224Z'
-                            title='New task task name created by user name - Get started now!'
-                            user={{
-                                name: 'dsadas',
-                                profile_picture: '/img/icons/user-4.png'
-                            }}
-                            tags={['Task', 'Project']}
+                            date={new Date(notification.timestamp).toISOString()}
+                            title={notification.notificationContent.notificationBody}
+                            user={notification.notificationContent.metaData?.member}
+                            tags={notification.notificationContent.tags}
                         />
                     </li>
                 ))}
