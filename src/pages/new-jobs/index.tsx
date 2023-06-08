@@ -1,16 +1,21 @@
-import { JobsAddModal, JobsCard, JobsHeader, useApplicants, useFavourites, useJobs } from 'components/@pages/new-jobs';
+import React, { useCallback, useEffect, useState } from 'react';
+import { Applicant, JobsEnums } from '@samudai_xyz/gateway-consumer-types';
+import usePopup from 'hooks/usePopup';
+import {
+    JobsAddModal,
+    JobsCard,
+    JobsHeader,
+    useApplicants,
+    useFavourites,
+    useJobs,
+} from 'components/@pages/new-jobs';
 import { JobsViewModal } from 'components/@pages/new-jobs/ui/jobs-view-modal';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import usePopup from 'hooks/usePopup';
-import React, { useCallback, useEffect, useState } from 'react';
-import css from './jobs.module.scss';
-import { Applicant, JobsEnums } from '@samudai_xyz/gateway-consumer-types';
-import { getMemberId } from 'utils/utils';
 import Loader from 'components/Loader/Loader';
+import { getMemberId } from 'utils/utils';
+import css from './jobs.module.scss';
 
-interface JobsProps {
-
-}
+interface JobsProps {}
 
 const Jobs: React.FC<JobsProps> = () => {
     const [search, setSearch] = useState('');
@@ -25,82 +30,84 @@ const Jobs: React.FC<JobsProps> = () => {
     const editModal = usePopup<{
         data: any;
     }>();
-    const viewModal = usePopup<{  
+    const viewModal = usePopup<{
         data: any;
         apply_tab: boolean;
         type: 'task' | 'bounty';
-        status?: JobsEnums.ApplicantStatusType; 
+        status?: JobsEnums.ApplicantStatusType;
     }>();
 
     const fetchApplicants = async () => {
-        await getApplicantsForMember(memberId)
+        await getApplicantsForMember(memberId);
     };
 
     useEffect(() => {
         if (newApplicants?.length) {
-            setApplicants(newApplicants)
+            setApplicants(newApplicants);
         }
-    }, [newApplicants])
+    }, [newApplicants]);
 
     useEffect(() => {
         if (memberId) {
             fetchApplicants();
         }
-    }, [memberId])
+    }, [memberId]);
 
-    const getApplicantDetails = useCallback((jobId: string) => {
-        return applicants.find(applicant => applicant.job_id === jobId);
-    }, [applicants]);
+    const getApplicantDetails = useCallback(
+        (jobId: string) => {
+            return applicants.find((applicant) => applicant.job_id === jobId);
+        },
+        [applicants]
+    );
 
     if (isLoading) {
-        return (<Loader />);
+        return <Loader />;
     }
 
     return (
-        <div className={css.jobs}>
+        <div className={css.jobs} data-analytics-page="jobs_tasks">
             <JobsHeader
-                breadcrumbs={[
-                    { name: 'Tasks', disabled: true }
-                ]}
-                currentLink='Tasks'
+                breadcrumbs={[{ name: 'Tasks', disabled: true }]}
+                currentLink="Tasks"
                 title="Tasks"
                 onCreator={() => addModal.open()}
                 search={search}
-                setSearch={data => setSearch(data)}
+                setSearch={(data) => setSearch(data)}
             />
             <div className="container">
                 <ul className={css.jobs_list}>
                     {getFilteredList(search).map((job) => (
-                        <li 
-                            className={css.jobs_item}
-                            key={job.job_id}
-                        >
-                            <JobsCard 
+                        <li className={css.jobs_item} key={job.job_id}>
+                            <JobsCard
                                 title={job.title}
                                 projectName={job?.project_name}
                                 daoName={job?.dao_name}
                                 daoId={job.dao_id}
                                 reviewer={job.poc_member}
-                                payout={job.payout?.map(payout => {
+                                payout={job.payout?.map((payout) => {
                                     return {
                                         currency: payout.payout_currency,
                                         value: payout.payout_amount,
-                                        icon: '/img/tokens/ethereum-blue.png' 
+                                        icon: '/img/tokens/ethereum-blue.png',
                                     };
                                 })}
                                 tags={job.skills}
-                                onApply={() => viewModal.open({ data: job, apply_tab: true, type: 'task' })}
-                                onView={() => viewModal.open({
-                                    data: job,
-                                    apply_tab: false,
-                                    type: 'task',
-                                    status: getApplicantDetails(job.job_id)?.status
-                                })}
+                                onApply={() =>
+                                    viewModal.open({ data: job, apply_tab: true, type: 'task' })
+                                }
+                                onView={() =>
+                                    viewModal.open({
+                                        data: job,
+                                        apply_tab: false,
+                                        type: 'task',
+                                        status: getApplicantDetails(job.job_id)?.status,
+                                    })
+                                }
                                 settings={{
                                     onArchive: () => archiveOpportunity(job.job_id),
                                     onSave: () => FavouriteOpportunity(job.job_id),
-                                    onEdit: () => editModal.open({data: job}),
-                                    onRemove: () => removeOpportunity(job.job_id)
+                                    onEdit: () => editModal.open({ data: job }),
+                                    onRemove: () => removeOpportunity(job.job_id),
                                 }}
                                 closed={job.status === 'closed'}
                                 applyStatus={getApplicantDetails(job.job_id)?.status}
@@ -109,35 +116,30 @@ const Jobs: React.FC<JobsProps> = () => {
                     ))}
                 </ul>
             </div>
-            <PopupBox 
+            <PopupBox
                 active={addModal.active}
                 onClose={addModal.close}
                 effect="side"
-                children={
-                    <JobsAddModal 
-                        type="task"
-                        onClose={addModal.close}
-                    />
-                }
+                children={<JobsAddModal type="task" onClose={addModal.close} />}
             />
-            <PopupBox 
+            <PopupBox
                 active={editModal.active}
                 onClose={editModal.close}
                 effect="side"
                 children={
-                    <JobsAddModal 
+                    <JobsAddModal
                         type="task"
                         jobData={editModal.payload?.data}
                         onClose={editModal.close}
                     />
                 }
             />
-            <PopupBox 
+            <PopupBox
                 active={viewModal.active}
                 onClose={viewModal.close}
                 effect="side"
                 children={
-                    <JobsViewModal 
+                    <JobsViewModal
                         type={viewModal.payload?.type!}
                         apply_tab={viewModal.payload?.apply_tab!}
                         data={viewModal.payload?.data!}
@@ -152,14 +154,14 @@ const Jobs: React.FC<JobsProps> = () => {
                                 answers: {},
                                 status: JobsEnums.ApplicantStatusType.APPLIED,
                                 application: '',
-                            }
-                            setApplicants([...applicants, newApplicant])
+                            };
+                            setApplicants([...applicants, newApplicant]);
                         }}
                     />
                 }
             />
         </div>
     );
-}
+};
 
 export default Jobs;

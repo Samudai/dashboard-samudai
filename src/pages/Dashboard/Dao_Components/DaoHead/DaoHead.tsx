@@ -63,8 +63,9 @@ const DaoHead: React.FC = () => {
                     },
                     { name: activeDaoName },
                 ]}
+                data-analytics-page="dao_dashboard"
             >
-                <div className="page-dao__header">
+                <div className="page-dao__header" data-analytics-parent="dashboard_header">
                     <Head.Title title={`${daoName} Activity Dashboard`} />
                     {access && (
                         <div className="page-dao__header-left">
@@ -76,7 +77,11 @@ const DaoHead: React.FC = () => {
                     )}
                     <div className="page-dao__header-right">
                         {access && (
-                            <button className="page-dao-header-collaborate" onClick={share.open}>
+                            <button
+                                className="page-dao-header-collaborate"
+                                onClick={share.open}
+                                data-analytics-click="invite_button"
+                            >
                                 <PersonAddIcon />
                                 <span>Invite</span>
                             </button>
@@ -88,6 +93,7 @@ const DaoHead: React.FC = () => {
                                         id="addwidget-btn"
                                         className="page-dao__widget-btn"
                                         onClick={addWidget.toggle}
+                                        data-analytics-click="customize_button"
                                     >
                                         <SettingsIcon />
                                         Customize
@@ -100,11 +106,8 @@ const DaoHead: React.FC = () => {
                                 </>
                             )}
                         </div>
-                        <NavLink
-                            to={`/discovery/dao/${daoid}`}
-                            className="page-dao__go-to-profile"
-                        >
-                            <span>Go to Profile</span>
+                        <NavLink to={`/discovery/dao/${daoid}`} className="page-dao__go-to-profile">
+                            <span data-analytics-click="go_to_profile_button">Go to Profile</span>
                             <ArrowLeftIcon />
                         </NavLink>
                     </div>

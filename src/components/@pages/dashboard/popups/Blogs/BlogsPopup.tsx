@@ -36,6 +36,7 @@ const BlogsPopup: React.FC<BlogsPopupProps> = ({ blogs, fetchData, onClose1 }) =
             className={styles.root}
             onClose={onClose1}
             data-analytics-parent="blogs_widget_modal"
+            dataParentId="blogs_widget_modal"
         >
             <div className={styles.head}>
                 <h2 className={styles.headTitle}>Latest Blogs</h2>

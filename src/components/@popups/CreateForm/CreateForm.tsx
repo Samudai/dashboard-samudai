@@ -14,131 +14,134 @@ import CreateFormItem from './CreateFormItem';
 import styles from './styles/CreateForm.module.scss';
 
 interface CreateFormProps {
-  onClose?: () => void;
-  editFormClick: () => Promise<void>;
+    onClose?: () => void;
+    editFormClick: () => Promise<void>;
 }
 
 const MAX_QUESTIONS_LENGTH = 10;
 
 const CreateForm: React.FC<CreateFormProps> = ({ onClose, editFormClick }) => {
-  const [createForm] = useCreateFormMutation();
-  const activeDAO = useTypedSelector(selectActiveDao);
+    const [createForm] = useCreateFormMutation();
+    const activeDAO = useTypedSelector(selectActiveDao);
 
-  const [data, setData] = useState<GetFormDataItemType[]>([
-    getFormDataItem(1, AnswerType.TEXT),
-  ]);
+    const [data, setData] = useState<GetFormDataItemType[]>([getFormDataItem(1, AnswerType.TEXT)]);
 
-  const handleAddItem = (type: AnswerType) => {
-    if (data.length < MAX_QUESTIONS_LENGTH) {
-      setData([...data, getFormDataItem(data.length + 1, type)]);
-    }
-  };
-
-  const handleRemoveItem = (id: number) => {
-    setData(
-      data.filter((item) => item.id !== id).map((item, idx) => ({ ...item, id: idx + 1 }))
-    );
-  };
-
-  const handleChangeItem = (id: number, newData: GetFormDataItemType) => {
-    setData(data.map((item) => (item.id === id ? newData : item)));
-  };
-
-  const taostCall = (message: string) => {
-    toast('Failure', 5000, 'Something went wrong', message)();
-  };
-
-  const handlePublish = async () => {
-    if (data.length === 0) {
-      taostCall('Please add at least one question');
-      return;
-    }
-    if (data.some((item) => item.question === '')) {
-      taostCall('Please fill all questions');
-      return;
-    }
-    const optionsValid = data.every((item) => {
-      if (item.type !== 'Text' && item.type !== 'Attachment')
-        return item.options.length > 0;
-      return true;
-    });
-
-    if (!optionsValid) {
-      taostCall('Please fill all options');
-      return;
-    }
-
-    const payload = {
-      form: {
-        dao_id: activeDAO,
-        type: FormEnums.FormType.DEAL,
-        questions: data.map((item) => ({
-          question: item.question,
-          type:
-            item.type === AnswerType.TEXT
-              ? FormEnums.QuestionType.TEXT
-              : item.type === AnswerType.SINGLE_SELECT
-              ? FormEnums.QuestionType.SELECT
-              : item.type === AnswerType.MULTI_SELECT
-              ? FormEnums.QuestionType.MULTISELECT
-              : FormEnums.QuestionType.ATTACHMENT,
-          select: item.options.map((item) => item.value),
-        })),
-        created_by: getMemberId(),
-      },
+    const handleAddItem = (type: AnswerType) => {
+        if (data.length < MAX_QUESTIONS_LENGTH) {
+            setData([...data, getFormDataItem(data.length + 1, type)]);
+        }
     };
 
-    try {
-      const res = createForm(payload).unwrap();
-      await editFormClick();
-      await editFormClick();
-      onClose?.();
-      console.log(res);
-    } catch (err: any) {
-      toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
-    }
-  };
-  return (
-    <React.Fragment>
-      {/* prettier-ignore */}
-      <PopupTitle
+    const handleRemoveItem = (id: number) => {
+        setData(
+            data.filter((item) => item.id !== id).map((item, idx) => ({ ...item, id: idx + 1 }))
+        );
+    };
+
+    const handleChangeItem = (id: number, newData: GetFormDataItemType) => {
+        setData(data.map((item) => (item.id === id ? newData : item)));
+    };
+
+    const taostCall = (message: string) => {
+        toast('Failure', 5000, 'Something went wrong', message)();
+    };
+
+    const handlePublish = async () => {
+        if (data.length === 0) {
+            taostCall('Please add at least one question');
+            return;
+        }
+        if (data.some((item) => item.question === '')) {
+            taostCall('Please fill all questions');
+            return;
+        }
+        const optionsValid = data.every((item) => {
+            if (item.type !== 'Text' && item.type !== 'Attachment') return item.options.length > 0;
+            return true;
+        });
+
+        if (!optionsValid) {
+            taostCall('Please fill all options');
+            return;
+        }
+
+        const payload = {
+            form: {
+                dao_id: activeDAO,
+                type: FormEnums.FormType.DEAL,
+                questions: data.map((item) => ({
+                    question: item.question,
+                    type:
+                        item.type === AnswerType.TEXT
+                            ? FormEnums.QuestionType.TEXT
+                            : item.type === AnswerType.SINGLE_SELECT
+                            ? FormEnums.QuestionType.SELECT
+                            : item.type === AnswerType.MULTI_SELECT
+                            ? FormEnums.QuestionType.MULTISELECT
+                            : FormEnums.QuestionType.ATTACHMENT,
+                    select: item.options.map((item) => item.value),
+                })),
+                created_by: getMemberId(),
+            },
+        };
+
+        try {
+            const res = createForm(payload).unwrap();
+            await editFormClick();
+            await editFormClick();
+            onClose?.();
+            console.log(res);
+        } catch (err: any) {
+            toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+        }
+    };
+    return (
+        <React.Fragment>
+            {/* prettier-ignore */}
+            <PopupTitle
         icon="/img/icons/create-form.png"
         title={<><strong>Create</strong> Form</>}
       />
-      <ul className={styles.body}>
-        {data.map((item, index) => (
-          <CreateFormItem
-            data={item}
-            onItemAdd={() => handleAddItem(item.type)}
-            onDataRemove={handleRemoveItem.bind(null, item.id)}
-            onDataChange={handleChangeItem.bind(null, item.id)}
-            isFirst={index === 0}
-            key={index}
-          />
-        ))}
+            <ul className={styles.body}>
+                {data.map((item, index) => (
+                    <CreateFormItem
+                        data={item}
+                        onItemAdd={() => handleAddItem(item.type)}
+                        onDataRemove={handleRemoveItem.bind(null, item.id)}
+                        onDataChange={handleChangeItem.bind(null, item.id)}
+                        isFirst={index === 0}
+                        key={index}
+                    />
+                ))}
 
-        <button
-          className={styles.headAddItem}
-          onClick={() => {
-            handleAddItem(AnswerType.TEXT);
-          }}
-          style={{ marginTop: '20px' }}
-        >
-          <span style={{ color: '#b2ffc3', font: '600 17px/1 "Lato", sans-serif' }}>
-            Add Question
-          </span>
-        </button>
-      </ul>
-      <footer className={styles.controls}>
-        {/* <Button color="green" className={styles.controlsBtn}>
+                <button
+                    className={styles.headAddItem}
+                    onClick={() => {
+                        handleAddItem(AnswerType.TEXT);
+                    }}
+                    style={{ marginTop: '20px' }}
+                    data-analytics-click="add_question_button"
+                >
+                    <span style={{ color: '#b2ffc3', font: '600 17px/1 "Lato", sans-serif' }}>
+                        Add Question
+                    </span>
+                </button>
+            </ul>
+            <footer className={styles.controls}>
+                {/* <Button color="green" className={styles.controlsBtn}>
           <span>Save</span>
         </Button> */}
-        <Button color="orange" className={styles.controlsBtn} onClick={handlePublish}>
-          <span>Publish</span>
-        </Button>
-      </footer>
-    </React.Fragment>
-  );
+                <Button
+                    color="orange"
+                    className={styles.controlsBtn}
+                    onClick={handlePublish}
+                    data-analytics-click="publish_button"
+                >
+                    <span>Publish</span>
+                </Button>
+            </footer>
+        </React.Fragment>
+    );
 };
 
 export default CreateForm;
