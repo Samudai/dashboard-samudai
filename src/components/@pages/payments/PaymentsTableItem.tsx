@@ -44,6 +44,7 @@ const PaymentsTableItem: React.FC<ownProps> = ({ data, upcoming, updateStat }) =
   const [isOwnerVar, setIsOwnerVar] = useState<boolean>(false);
   const [isExecutable, setIsExecutable] = useState<boolean>(false);
   const [transactionHash, setTransactionHash] = useState<string>('');
+  const [safeOwners, setSafeOwners] = useState<string[]>([]);
   const [payIds, setPayIds] = useState<any>({});
   const { daoid } = useParams();
   // console.log(currency);
@@ -64,7 +65,7 @@ const PaymentsTableItem: React.FC<ownProps> = ({ data, upcoming, updateStat }) =
 
   const handlePayOnClick = async () => {
     if (pay === 'confirm') {
-      try {
+      try {        
         const res = await sdkVal?.confirmTransaction(
           data?.safeTxHash,
           data?.amountDetails?.from
@@ -83,10 +84,10 @@ const PaymentsTableItem: React.FC<ownProps> = ({ data, upcoming, updateStat }) =
       }
       // setTemp(!temp);
     } else if (pay === 'pay') {
-      try {
+      try { 
         await sdkVal?.executeTransaction(data?.safeTxHash, data?.amountDetails?.from);
         toast('Success', 5000, 'Payment Successful', '')();
-        sendNotification({
+       sendNotification({
           to: data?.amountDetails?.to,
           for: NotificationsEnums.NotificationFor.MEMBER,
           from: getMemberId(),
@@ -148,17 +149,24 @@ const PaymentsTableItem: React.FC<ownProps> = ({ data, upcoming, updateStat }) =
 
   useEffect(() => {
     const fn = async () => {
+
+      const headers = {
+          authorization: 'Bearer ' + localStorage.getItem('jwt'),
+          daoId: daoid!,
+      };
+
       const payments = await axios.get(
-        `${process.env.REACT_APP_GATEWAY}/api/payment/get/dao/:daoId`
+        `${process.env.REACT_APP_GATEWAY}api/payment/get/dao/${daoid}`, {
+          headers
+        }
       );
       const a: any = {};
-      payments.data.forEach((payment: any) => {
+      payments.data.data.data.forEach((payment: any) => {
         a[payment.transaction_hash] = payment.payment_id;
       });
-      setPayIds(a);
+      setPayIds(a);      
     };
 
-    console.log();
   }, [payIds, daoid]);
 
   useEffect(() => {
@@ -191,7 +199,6 @@ const PaymentsTableItem: React.FC<ownProps> = ({ data, upcoming, updateStat }) =
           //error toast
           // toast('Failure', 5000, 'Something went wrong', 'error')();
         });
-      console.log('!!here');
       sdk
         ?.getTransactionDetails(data.safeTxHash)
         .then((res) => {
@@ -208,9 +215,18 @@ const PaymentsTableItem: React.FC<ownProps> = ({ data, upcoming, updateStat }) =
           console.error(err);
           // toast('Failure', 5000, 'Something went wrong', 'error')();
         });
+      sdk
+        ?.getSafeOwners(data.safeAddress)
+        .then((res) => {
+          setSafeOwners(res as string[])
+        })
     }
   }, [data, providerEth]);
 
+  // useEffect(() => {
+  //   console.log("THIS ONE : ", payIds[data?.safeTxHash]);
+  // })
+  
   return (
     <li className="payments-table__row">
       <div className="payments-table__row-content">

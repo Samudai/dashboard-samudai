@@ -361,7 +361,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
     try {
       let chainId: number = await providerEth!
         .getNetwork()
-        .then((network) => network.chainId);
+        .then((network: any) => network.chainId);
       let transaction_hash:
         | GnosisTypes.SafeTransactionResponse
         | GnosisTypes.ErrorResponse = {} as GnosisTypes.SafeTransactionResponse;
@@ -446,6 +446,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                 : provider.name === 'parcel'
                 ? safeParcelData.name
                 : connectedWallet!,
+            sender_safe_owner : safeOwners,
             receiver: address, //TODO fetch UUID of receive from backend
             value: {
               currency: currency.currency,
