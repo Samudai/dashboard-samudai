@@ -22,14 +22,15 @@ import { toast } from 'utils/toast';
 import { IPayment } from 'utils/types/Payments';
 
 interface ownProps {
-    upcoming?: boolean;
-    setTemp?: Dispatch<SetStateAction<boolean>>;
-    temp?: boolean;
-    updateStat: (txHash: string, status: string) => void;
-    data: any;
+  upcoming?: boolean;
+  setTemp?: Dispatch<SetStateAction<boolean>>;
+  temp?: boolean;
+  updateStat: (txHash: string, status: string) => void;
+  data: any;
+  payIds : any;
 }
 
-const PaymentsTableItem: React.FC<ownProps> = ({ data, upcoming, updateStat }) => {
+const PaymentsTableItem: React.FC<ownProps> = ({ data, upcoming, updateStat, payIds }) => {
   const objDate = data.executionDate
     ? dayjs(data.executionDate)
     : dayjs(data.submissionDate);
@@ -45,7 +46,7 @@ const PaymentsTableItem: React.FC<ownProps> = ({ data, upcoming, updateStat }) =
   const [isExecutable, setIsExecutable] = useState<boolean>(false);
   const [transactionHash, setTransactionHash] = useState<string>('');
   const [safeOwners, setSafeOwners] = useState<string[]>([]);
-  const [payIds, setPayIds] = useState<any>({});
+  // const [payIds, setPayIds] = useState<any>({});
   const { daoid } = useParams();
   // console.log(currency);
 
@@ -87,18 +88,31 @@ const PaymentsTableItem: React.FC<ownProps> = ({ data, upcoming, updateStat }) =
       try { 
         await sdkVal?.executeTransaction(data?.safeTxHash, data?.amountDetails?.from);
         toast('Success', 5000, 'Payment Successful', '')();
+        
        sendNotification({
-          to: data?.amountDetails?.to,
+          to: [daoid!],
+          for: NotificationsEnums.NotificationFor.ADMIN,
+          from: getMemberId(),
+          origin: '/payments/complete',
+          by: NotificationsEnums.NotificationCreatedby.MEMBER,
+          metadata: {
+            id: payIds[data?.safeTxHash] || '',
+            redirect_link: `/${daoid!}/payments`
+          },
+          type: NotificationsEnums.SocketEventsToServicePayment.PAYMENT_COMPLETED_NOTIFICATION, 
+        });
+
+        sendNotification({
+          to: [data?.amountDetails?.to],
           for: NotificationsEnums.NotificationFor.MEMBER,
           from: getMemberId(),
           origin: '/payments/complete',
           by: NotificationsEnums.NotificationCreatedby.MEMBER,
           metadata: {
             id: payIds[data?.safeTxHash] || '',
-            // id: paymentMock.payment_id,
+            redirect_link: `/${daoid!}/payments`
           },
-          type: NotificationsEnums.SocketEventsToServicePayment.PAYMENT_CREATED_NOTIFICATION, // Uncomment
-          // type: NotificationsEnums.SocketEventsToService.PAYMENT_COMPLETED_NOTIFICATION,
+          type: NotificationsEnums.SocketEventsToServicePayment.CONTRIBUTOR_PAYMENT_RECEIVED, 
         });
         // updateActivity({
         //   dao_id: daoid!,
@@ -146,28 +160,6 @@ const PaymentsTableItem: React.FC<ownProps> = ({ data, upcoming, updateStat }) =
       }
     }
   };
-
-  useEffect(() => {
-    const fn = async () => {
-
-      const headers = {
-          authorization: 'Bearer ' + localStorage.getItem('jwt'),
-          daoId: daoid!,
-      };
-
-      const payments = await axios.get(
-        `${process.env.REACT_APP_GATEWAY}api/payment/get/dao/${daoid}`, {
-          headers
-        }
-      );
-      const a: any = {};
-      payments.data.data.data.forEach((payment: any) => {
-        a[payment.transaction_hash] = payment.payment_id;
-      });
-      setPayIds(a);      
-    };
-
-  }, [payIds, daoid]);
 
   useEffect(() => {
     // setAmount(!!value && value?.reduce((acc, curr) => acc + Number(curr.amount), 0));
@@ -222,10 +214,7 @@ const PaymentsTableItem: React.FC<ownProps> = ({ data, upcoming, updateStat }) =
         })
     }
   }, [data, providerEth]);
-
-  // useEffect(() => {
-  //   console.log("THIS ONE : ", payIds[data?.safeTxHash]);
-  // })
+  
   
   return (
     <li className="payments-table__row">
