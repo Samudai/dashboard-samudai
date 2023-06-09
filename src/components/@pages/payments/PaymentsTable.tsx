@@ -1,10 +1,12 @@
-import { Dispatch, SetStateAction } from 'react';
+import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import clsx from 'clsx';
 import { daoPaymentObject } from 'store/services/payments/model';
 import { IPayment } from 'utils/types/Payments';
 import PaymentsTableItem from './PaymentsTableItem';
 import './styles/PaymentsTable.scss';
+import { useParams } from 'react-router-dom';
+import axios from 'axios';
 
 interface PaymentsTableProps {
   className?: string;
@@ -23,6 +25,34 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
   temp,
   updateStatus,
 }) => {
+
+  const { daoid } = useParams();
+  const [payIds, setPayIds] = useState<any>({});
+
+  useEffect(() => {
+    const fn = async () => {
+      const headers = {
+          authorization: 'Bearer ' + localStorage.getItem('jwt'),
+          daoId: daoid!,
+      };
+
+      const payments = await axios.get(
+        `${process.env.REACT_APP_GATEWAY}api/payment/get/dao/${daoid}`, {
+          headers
+        }
+      );
+
+      console.log("payment_data" , payments);
+      
+      const a: any = {};
+      payments.data.data.data.forEach((payment: any) => {
+        a[payment.transaction_hash] = payment.payment_id;
+      });
+      setPayIds(a);
+    };
+    fn();
+  }, [daoid]);
+
   return (
     <div className={clsx('payments-table', className)}>
       <div className="payments-table__row payments-table__row_title">
@@ -48,6 +78,7 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
                 setTemp={setTemp}
                 updateStat={updateStatus}
                 temp={temp}
+                payIds={payIds}
               />
             </CSSTransition>
           ))}
