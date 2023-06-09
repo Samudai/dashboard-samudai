@@ -5,7 +5,7 @@ import { HeaderNav } from './ui/header-nav';
 import { HeaderSearch } from './ui/header-search';
 import { HeaderUser } from './ui/header-user';
 import clsx from 'clsx';
-import { changeDaoProgress, selectAccess, selectActiveDao, selectMember } from 'store/features/common/slice';
+import { changeContributorProgress, changeDaoProgress, selectAccess, selectActiveDao, selectMember } from 'store/features/common/slice';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
@@ -19,6 +19,9 @@ import { DaoProgressbar } from 'components/@pages/discovery-dao';
 import daoCss from 'pages/discovery/dao/dao.module.scss';
 import { useGetDaoProgressQuery } from 'store/services/Dao/dao';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import { useGetContributorProgressQuery } from 'store/services/userProfile/userProfile';
+import { getMemberId } from 'utils/utils';
+import { ClaimSubdomainModal } from 'components/@pages/new-onboarding';
 
 const nav = getHeaderNav();
 const profileNav = getProfileNav();
@@ -36,30 +39,65 @@ const Header: React.FC = () => {
         getActiveNav(location.pathname, { daoId: activeDao, accountId: accountData?.data?.member_id })
     );
     const firstRender = useRef(false);
-    const feedModal = usePopup();
     const navigate = useNavigate();
-    const {data} = useGetDaoProgressQuery(activeDao!, {skip: !activeDao && accessDao !== AccessEnums.AccessType.MANAGE_DAO});
+    const memberid = getMemberId();
+    const {data: daoProgressResponse} = useGetDaoProgressQuery(activeDao!, {skip: !activeDao && accessDao !== AccessEnums.AccessType.MANAGE_DAO});
+    const {data: contributorProgressResponse} = useGetContributorProgressQuery(memberid!, {skip: !memberid});
+    const memberType = localStorage.getItem('account_type');
 
-    const progress = useMemo(() => {
+    const feedModal = usePopup();
+    const subdomainModal = usePopup<{
+        type: 'dao' | 'contributor'
+    }>();
+
+    const daoProgress = useMemo(() => {
         let level = 0;
-        const daoProgress = data?.data?.items;
-        if (daoProgress) {
-            Object.values(daoProgress).forEach(item => {
+        const daoProgressData = daoProgressResponse?.data?.items;
+        if (daoProgressData) {
+            if (daoProgressData.invite_members
+                && memberType === 'admin'
+                && !!activeDao && accessDao === AccessEnums.AccessType.MANAGE_DAO
+                && accountData
+                && !accountData.data?.subdomain
+            ) {
+                subdomainModal.open({
+                    type: 'dao'
+                });
+            }
+            dispatch(changeDaoProgress({daoProgress: daoProgressData}))
+            Object.values(daoProgressData).forEach(item => {
                 if (item) {
                     level = level + 1;
                 }
                 else return;
             })
         }
-        return level;
-    }, [data])
+        return level + 1;
+    }, [daoProgressResponse, accountData, memberType])
 
-    useEffect(() => {
-        const daoProgress = data?.data?.items;
-        if (daoProgress) {
-            dispatch(changeDaoProgress({daoProgress}))
+    const contributorProgress = useMemo(() => {
+        let level = 0;
+        const contributorProgressData = contributorProgressResponse?.data?.items;
+        if (contributorProgressData) {
+            if (contributorProgressData.invite_members
+                && memberType === 'contributor'
+                && accountData
+                && !accountData.data?.subdomain
+            ) {
+                subdomainModal.open({
+                    type: 'contributor'
+                });
+            }
+            dispatch(changeContributorProgress({contributorProgress: contributorProgressData}))
+            Object.values(contributorProgressData).forEach(item => {
+                if (item) {
+                    level = level + 1;
+                }
+                else return;
+            })
         }
-    }, [data])
+        return level + 1;
+    }, [contributorProgressResponse, accountData, memberType])
 
     useEffect(() => {
         if (!firstRender.current) {
@@ -168,14 +206,14 @@ const Header: React.FC = () => {
                 accountId={accountData?.data?.member_id || ''}
                 links={currLink.links}
             />
-            {!!activeDao && accessDao === AccessEnums.AccessType.MANAGE_DAO && (
+            {memberType === 'contributor' && (
                 <div className={daoCss.dao_progress}>
                     <DaoProgressbar
-                        progress={progress}
+                        progress={contributorProgress}
                         steps={[
-                            <div className={daoCss.progress_item} data-active={(progress as any) === 0}>
+                            <div className={daoCss.progress_item} data-active={(contributorProgress as any) === 0}>
                                 <div className={daoCss.progress_icon}>
-                                    {progress >= 1 && (
+                                    {contributorProgress >= 1 && (
                                         <div className={daoCss.progress_circle}>
                                             <img src="/img/icons/mark.png" alt="mark" />
                                         </div>
@@ -185,72 +223,103 @@ const Header: React.FC = () => {
                                 <p className={daoCss.progress_text}>DISCORD CONNECT</p>
                             </div>,
 
-                            <div className={daoCss.progress_item} data-active={(progress as any) === 1}>
+                            <div className={daoCss.progress_item} data-active={(contributorProgress as any) === 1}>
                                 <div className={daoCss.progress_icon}>
-                                    {progress >= 2 && (
+                                    {contributorProgress >= 2 && (
                                         <div className={daoCss.progress_circle}>
                                             <img src="/img/icons/mark.png" alt="mark" />
                                         </div>
                                     )}
                                 </div>
 
-                                <p className={daoCss.progress_text}>COMPLETE PROFILE</p>
+                                <button
+                                    className={daoCss.progress_text}
+                                    onClick={() => navigate(`/${getMemberId()}/settings/contributor`)}
+                                    disabled={(contributorProgress as any) !== 1}
+                                    style={(contributorProgress as any) !== 1 ? { cursor: 'default' } : {}}
+                                >
+                                    COMPLETE PROFILE
+                                </button>
                             </div>,
 
-                            <div className={daoCss.progress_item} data-active={(progress as any) === 2}>
+                            <div className={daoCss.progress_item} data-active={(contributorProgress as any) === 2}>
                                 <div className={daoCss.progress_icon}>
                                     <div className={daoCss.progress_circle}>
-                                        {progress >= 3 && <img src="/img/icons/mark.png" alt="mark" />}
-                                        {progress < 3 && (
+                                        {contributorProgress >= 3 && <img src="/img/icons/mark.png" alt="mark" />}
+                                        {contributorProgress < 3 && (
                                             <img src="/img/icons/lightning.png" alt="mark" />
                                         )}
                                     </div>
                                 </div>
 
-                                <p className={daoCss.progress_text}>INVITE YOUR FRIENDS</p>
-                                <a href="/" className={daoCss.progress_link}>
+                                <button
+                                    className={daoCss.progress_text}
+                                    onClick={() => {}}
+                                    disabled={(contributorProgress as any) !== 2}
+                                    style={(contributorProgress as any) !== 2 ? { cursor: 'default' } : {}}
+                                >
+                                    INVITE 2 MEMBERS
+                                </button>
+                                <button
+                                    className={daoCss.progress_link}
+                                    onClick={() => subdomainModal.open({
+                                        type: 'contributor'
+                                    })}
+                                    disabled={(daoProgress as any) < 3}
+                                    style={(daoProgress as any) < 3 ? { cursor: 'default' } : {}}
+                                >
                                     Get your Subdomain
-                                </a>
+                                </button>
                             </div>,
 
-                            <div className={daoCss.progress_item} data-active={(progress as any) === 3}>
+                            <div className={daoCss.progress_item} data-active={(contributorProgress as any) === 3}>
                                 <div className={daoCss.progress_icon}>
-                                    {progress >= 4 && (
+                                    {contributorProgress >= 4 && (
                                         <div className={daoCss.progress_circle}>
                                             <img src="/img/icons/mark.png" alt="mark" />
                                         </div>
                                     )}
                                 </div>
 
-                                <p className={daoCss.progress_text}>
-                                    MAKE CONNECTIONS
-                                </p>
+                                <button
+                                    className={daoCss.progress_text}
+                                    onClick={() => navigate(`/discovery/contributor`)}
+                                    disabled={(contributorProgress as any) !== 3}
+                                    style={(contributorProgress as any) !== 3 ? { cursor: 'default' } : {}}
+                                >
+                                    CONNECT WITH 2 CONTRIBUTORS
+                                </button>
                             </div>,
 
-                            <div className={daoCss.progress_item} data-active={(progress as any) === 4}>
+                            <div className={daoCss.progress_item} data-active={(contributorProgress as any) === 4}>
                                 <div className={daoCss.progress_icon}>
-                                    {progress >= 5 && (
+                                    {contributorProgress >= 5 && (
                                         <div className={daoCss.progress_circle}>
                                             <img src="/img/icons/mark.png" alt="mark" />
                                         </div>
                                     )}
                                 </div>
 
-                                <p className={daoCss.progress_text} data-sm>
-                                    TIME TO EXPLORE WORK
-                                </p>
+                                <button
+                                    className={daoCss.progress_text}
+                                    onClick={() => navigate(`/jobs/tasks`)}
+                                    disabled={(contributorProgress as any) !== 3}
+                                    style={(contributorProgress as any) !== 3 ? { cursor: 'default' } : {}}
+                                >
+                                    APPLY FOR A JOB
+                                </button>
                             </div>,
 
-                            <div className={daoCss.progress_item} data-active={(progress as any) === 5}>
+                            <div className={daoCss.progress_item} data-active={(contributorProgress as any) === 5}>
                                 <div className={daoCss.progress_icon}>
-                                    {progress < 6 && (
+                                    {contributorProgress < 6 && (
                                         <div className={daoCss.progress_square}>
                                             <img 
                                                 src="/img/icons/exclusive-nft.png" 
                                                 alt="mark" 
                                             />
                                         </div>)}
-                                    {progress >= 7 && (
+                                    {contributorProgress >= 7 && (
                                         <div className={daoCss.progress_circle}>
                                             <img src="/img/icons/mark.png" alt="mark" />
                                         </div>
@@ -263,10 +332,165 @@ const Header: React.FC = () => {
                     />
                 </div>
             )}
+            {!!activeDao && accessDao === AccessEnums.AccessType.MANAGE_DAO && (
+                <div className={daoCss.dao_progress}>
+                    <DaoProgressbar
+                        progress={daoProgress}
+                        steps={[
+                            <div className={daoCss.progress_item} data-active={(daoProgress as any) === 0}>
+                                <div className={daoCss.progress_icon}>
+                                    {daoProgress >= 1 && (
+                                        <div className={daoCss.progress_circle}>
+                                            <img src="/img/icons/mark.png" alt="mark" />
+                                        </div>
+                                    )}
+                                </div>
+
+                                <p className={daoCss.progress_text}>DISCORD CONNECT</p>
+                            </div>,
+
+                            <div className={daoCss.progress_item} data-active={(daoProgress as any) === 1}>
+                                <div className={daoCss.progress_icon}>
+                                    {daoProgress >= 2 && (
+                                        <div className={daoCss.progress_circle}>
+                                            <img src="/img/icons/mark.png" alt="mark" />
+                                        </div>
+                                    )}
+                                </div>
+
+                                <button
+                                    className={daoCss.progress_text}
+                                    onClick={() => navigate(`/${activeDao}/settings/dao/profile`)}
+                                    disabled={(daoProgress as any) !== 1}
+                                    style={(daoProgress as any) !== 1 ? { cursor: 'default' } : {}}
+                                >
+                                    COMPLETE PROFILE
+                                </button>
+                            </div>,
+
+                            <div className={daoCss.progress_item} data-active={(daoProgress as any) === 2}>
+                                <div className={daoCss.progress_icon}>
+                                    {daoProgress >= 3 && (
+                                        <div className={daoCss.progress_circle}>
+                                            <img src="/img/icons/mark.png" alt="mark" />
+                                        </div>
+                                    )}
+                                </div>
+
+                                <button
+                                    className={daoCss.progress_text}
+                                    onClick={() => navigate(`/${activeDao}/dashboard/1`)}
+                                    disabled={(daoProgress as any) !== 2}
+                                    style={(daoProgress as any) !== 2 ? { cursor: 'default' } : {}}
+                                >
+                                    EXPLORE YOUR NEW WORKSPACE
+                                </button>
+                            </div>,
+
+                            <div className={daoCss.progress_item} data-active={(daoProgress as any) === 3}>
+                                <div className={daoCss.progress_icon}>
+                                    <div className={daoCss.progress_circle}>
+                                        {daoProgress >= 4 && <img src="/img/icons/mark.png" alt="mark" />}
+                                        {daoProgress < 4 && (
+                                            <img src="/img/icons/lightning.png" alt="mark" />
+                                        )}
+                                    </div>
+                                </div>
+
+                                <button
+                                    className={daoCss.progress_text}
+                                    onClick={() => {}}
+                                    disabled={(daoProgress as any) !== 3}
+                                    style={(daoProgress as any) !== 3 ? { cursor: 'default' } : {}}
+                                >
+                                    INVITE YOUR FRIENDS
+                                </button>
+                                <button
+                                    className={daoCss.progress_link}
+                                    onClick={() => subdomainModal.open({
+                                        type: 'dao'
+                                    })}
+                                    disabled={(daoProgress as any) < 4}
+                                    style={(daoProgress as any) < 4 ? { cursor: 'default' } : {}}
+                                >
+                                    Get your Subdomain
+                                </button>
+                            </div>,
+
+                            <div className={daoCss.progress_item} data-active={(daoProgress as any) === 4}>
+                                <div className={daoCss.progress_icon}>
+                                    {daoProgress >= 5 && (
+                                        <div className={daoCss.progress_circle}>
+                                            <img src="/img/icons/mark.png" alt="mark" />
+                                        </div>
+                                    )}
+                                </div>
+
+                                <button
+                                    className={daoCss.progress_text}
+                                    onClick={() => navigate(`/${activeDao}/projects`)}
+                                    disabled={(daoProgress as any) !== 4}
+                                    style={(daoProgress as any) !== 4 ? { cursor: 'default' } : {}}
+                                >
+                                    LET'S CREATE A PROJECT
+                                </button>
+                            </div>,
+
+                            <div className={daoCss.progress_item} data-active={(daoProgress as any) === 5}>
+                                <div className={daoCss.progress_icon}>
+                                    {daoProgress >= 6 && (
+                                        <div className={daoCss.progress_circle}>
+                                            <img src="/img/icons/mark.png" alt="mark" />
+                                        </div>
+                                    )}
+                                </div>
+
+                                <button
+                                    className={daoCss.progress_text}
+                                    onClick={() => navigate(`/jobs/tasks`)}
+                                    disabled={(daoProgress as any) !== 5}
+                                    style={(daoProgress as any) !== 5 ? { cursor: 'default' } : {}}
+                                >
+                                    LET'S PUT A JOB
+                                </button>
+                            </div>,
+
+                            <div className={daoCss.progress_item} data-active={(daoProgress as any) === 6}>
+                                <div className={daoCss.progress_icon}>
+                                    {daoProgress < 7 && (
+                                        <div className={daoCss.progress_square}>
+                                            <img 
+                                                src="/img/icons/handshake.png" 
+                                                alt="mark" 
+                                            />
+                                        </div>)}
+                                    {daoProgress >= 8 && (
+                                        <div className={daoCss.progress_circle}>
+                                            <img src="/img/icons/mark.png" alt="mark" />
+                                        </div>
+                                    )}
+                                </div>
+
+                                <p className={daoCss.progress_collab} style={{ maxWidth: 55 }}>Collaboration Pass</p>
+                            </div>,
+                        ]}
+                    />
+                </div>
+            )}
             <PopupBox
                 active={feedModal.active}
                 onClose={feedModal.close}
                 children={<FeedSoon onClose={feedModal.close} />}
+            />
+            <PopupBox
+                active={subdomainModal.active}
+                onClose={subdomainModal.close}
+                children={
+                    <ClaimSubdomainModal
+                        type={subdomainModal.payload?.type}
+                        onClose={subdomainModal.close}
+                    />
+                }
             />
         </header>
     );

@@ -74,7 +74,7 @@ const Payments: React.FC = (props) => {
                         id: res.data!.payment_id!,
                         // id: paymentMock.payment_id,
                     },
-                    type: NotificationsEnums.SocketEventsToService.PAYMENT_CREATED_NOTIFICATION,
+                    type: NotificationsEnums.SocketEventsToServicePayment.PAYMENT_CREATED_NOTIFICATION,
                 });
             });
     };

@@ -119,7 +119,7 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
                         id: daoid!,
                         // id: paymentMock.payment_id,
                     },
-                    type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
+                    type: NotificationsEnums.SocketEventsToServiceGeneral.GENERAL_NOTIFICATION,
                 });
                 updateActivity({
                     dao_id: daoid!,
@@ -161,62 +161,6 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
                 console.log(err);
             });
     };
-    updateAccess(payload)
-      .unwrap()
-      .then((res) => {
-        toast('Success', 5000, 'Successfully Updated', 'Successfully Updated Access')();
-        // sendNotification({
-        //   to: [daoid!],
-        //   for: NotificationsEnums.NotificationFor.ADMIN,
-        //   from: getMemberId(),
-        //   origin: '/access/updateProjectAccess',
-        //   by: NotificationsEnums.NotificationCreatedby.MEMBER,
-        //   metadata: {
-        //     id: daoid!,
-        //     // id: paymentMock.payment_id,
-        //   },
-        //   type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
-        // });
-        updateActivity({
-          dao_id: daoid!,
-          member_id: getMemberId(),
-          project_id: project.project_id!,
-          task_id: '',
-          discussion_id: '',
-          job_id: '',
-          payment_id: '',
-          bounty_id: '',
-          action_type: ActivityEnums.ActionType.PROJECT_ACCESS_UPDATED,
-          visibility: ActivityEnums.Visibility.PUBLIC,
-          member: {
-            username: store.getState().commonReducer?.member?.data.username || '',
-            profile_picture:
-              store.getState().commonReducer?.member?.data.profile_picture || '',
-          },
-          dao: {
-            dao_name: store.getState().commonReducer?.activeDaoName || '',
-            profile_picture: store.getState().commonReducer?.profilePicture || '',
-          },
-          project: {
-            project_name: project.title,
-          },
-          task: {
-            task_name: '',
-          },
-          action: {
-            message: '',
-          },
-          metadata: {
-            title: project.title,
-          },
-        });
-        console.log(res);
-      })
-      .catch((err) => {
-        toast('Failure', 5000, 'Error Updating', 'Error Updating')();
-        console.log(err);
-      });
-  };
 
     useEffect(() => {
         const fun = async () => {

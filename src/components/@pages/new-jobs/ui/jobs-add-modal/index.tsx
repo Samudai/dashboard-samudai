@@ -22,17 +22,18 @@ import { toast } from 'utils/toast';
 import DatePicker from 'ui/@form/date-picker/date-picker';
 import dayjs, { Dayjs } from 'dayjs';
 import { createBountyRequest, createOpportunityRequest } from 'store/services/jobs/model';
-import { AccessEnums, BountyResponse, JobsEnums, OpportunityResponse } from '@samudai_xyz/gateway-consumer-types';
+import { AccessEnums, ActivityEnums, BountyResponse, JobsEnums, OpportunityResponse } from '@samudai_xyz/gateway-consumer-types';
 import { getMemberId, getRawText } from 'utils/utils';
 import { useBounty, useJobs } from '../../libs/hooks';
 import { useGetProjectByMemberIdMutation } from 'store/services/userProfile/userProfile';
-import { selectAccessList, selectDaoList, selectMemberData, selectRoles } from 'store/features/common/slice';
+import { changeDaoProgress, selectAccessList, selectDaoList, selectDaoProgress, selectMemberData, selectRoles } from 'store/features/common/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { useLazyGetTasksByProjectIdQuery } from 'store/services/projects/totalProjects';
 import { updateSelectDao } from 'store/features/jobs/slice';
 import { useGetSkillListForJobQuery } from 'store/services/jobs/totalJobs';
 import { PayoutTotal } from 'components/payout';
 import viewModalCss from '../jobs-view-modal/jobs-view-modal.module.scss';
+import { useUpdateDaoProgressMutation } from 'store/services/Dao/dao';
 
 interface JobsAddModalProps {
     type: 'task' | 'bounty';
@@ -103,6 +104,8 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
     const {data: skillList} = useGetSkillListForJobQuery();
     const memberData = useTypedSelector(selectMemberData);
     const positions = getPositions();
+    const [updateDaoProgress] = useUpdateDaoProgressMutation();
+    const daoProgress = useTypedSelector(selectDaoProgress);
 
     useEffect(() => {
         const myDetails = {
@@ -340,7 +343,19 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
                     }
                 }
 
-                createOpportunity(payload).then(() => onClose());
+                createOpportunity(payload).then(() => {
+                    if (!daoProgress.post_a_job) {
+                        updateDaoProgress({daoId: payload.opportunity.dao_id!, itemId: ActivityEnums.DAOItems.POST_A_JOB})
+                            .unwrap()
+                            .then(() => {
+                                dispatch(changeDaoProgress({
+                                    daoProgress: {...daoProgress, post_a_job: true}
+                                }))
+                            })
+                            .catch((err) => console.log(err))
+                    }
+                    onClose()
+                });
             }
         }
 
@@ -410,7 +425,19 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
                     }
                 }
 
-                createBounty(payload).then(() => onClose());
+                createBounty(payload).then(() => {
+                    if (!daoProgress.post_a_job) {
+                        updateDaoProgress({daoId: payload.bounty.dao_id!, itemId: ActivityEnums.DAOItems.POST_A_JOB})
+                            .unwrap()
+                            .then(() => {
+                                dispatch(changeDaoProgress({
+                                    daoProgress: {...daoProgress, post_a_job: true}
+                                }))
+                            })
+                            .catch((err) => console.log(err))
+                    }
+                    onClose()
+                });
             }
         }
     }
