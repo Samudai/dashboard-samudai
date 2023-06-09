@@ -14,8 +14,9 @@ interface HeadProps {
 const Title: React.FC<{ 
     title: string;
     className?: string; 
-}> = ({ title, className }) => (
-    <h2 className={clsx(css.head_title, className)}>{title}</h2>
+    style?: React.CSSProperties;
+}> = ({ title, className, style }) => (
+    <h2 style={style} className={clsx(css.head_title, className)}>{title}</h2>
 );
 
 const Head: React.FC<HeadProps> = ({ 
@@ -23,7 +24,7 @@ const Head: React.FC<HeadProps> = ({
     classNameRoot, 
     breadcrumbs, 
     breadcrumbsComp, 
-    children 
+    children,
 }) => {
     return (
         <header className={clsx(css.head, classNameRoot)}>

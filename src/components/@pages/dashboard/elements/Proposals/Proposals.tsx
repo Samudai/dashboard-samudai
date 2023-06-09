@@ -65,25 +65,6 @@ const Proposals: React.FC = () => {
                 <Block.Header className="proposals__header">
                     <Block.Title>Recent Proposals</Block.Title>
                 </Block.Header>
-                {/* <div className="prop-empty">
-                    <img 
-                        className="prop-empty__img" 
-                        src="/img/poll.svg" 
-                        alt="snapshot" 
-                    />
-
-                    <p className="prop-empty__text">
-                      <span>You have no recent proposals.</span>
-                      <span>Connect your Snapshot.</span>
-                    </p>
-
-                    <Button 
-                        className="prop-empty__connectBtn"
-                        color="orange-outlined"
-                    >
-                        <span>Connect Snapshot</span>
-                    </Button>
-                </div> */}
                 {data.length > 0 && !loading1 ? (
                     <ul className="orange-scrollbar ul">
                         {data.map((item, index) => {
@@ -106,15 +87,24 @@ const Proposals: React.FC = () => {
                         })}
                     </ul>
                 ) : !access && data.length === 0 ? (
-                    <div
-                        style={{
-                            marginTop: '20px',
-                            color: '#fdc087',
-                            padding: '90px 0',
-                            textAlign: 'center',
-                        }}
-                    >
-                        <span>No Proposals to fetch</span>
+                    <div className="prop-empty">
+                        <img 
+                            className="prop-empty__img" 
+                            src="/img/poll.svg" 
+                            alt="snapshot" 
+                        />
+
+                        <p className="prop-empty__text">
+                        <span>You have no recent proposals.</span>
+                        <span>Connect your Snapshot.</span>
+                        </p>
+
+                        <Button 
+                            className="prop-empty__connectBtn"
+                            color="orange-outlined"
+                        >
+                            <span>Connect Snapshot</span>
+                        </Button>
                     </div>
                 ) : access ? (
                     <button className={styles.reviewsPreviewBtn} onClick={connectSnapshot.open}>

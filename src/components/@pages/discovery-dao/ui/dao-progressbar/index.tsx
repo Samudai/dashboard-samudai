@@ -14,7 +14,7 @@ export const DaoProgressbar: React.FC<DaoProgressbarProps> = ({
     return (
         <div className={css.progress}>
             {steps.map((step, index) => {
-                const isActive = ( index + 1 ) <= progress;
+                const isActive = ( index ) <= progress;
 
                 return (
                     <div 

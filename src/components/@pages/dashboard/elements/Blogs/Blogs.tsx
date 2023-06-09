@@ -14,11 +14,11 @@ import BlogsAdd from 'components/@popups/BlogsAdd/BlogsAdd';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
+import Button from 'ui/@buttons/Button/Button';
 import { IBlog } from 'utils/types/Blogs';
 import BlogsItem from './BlogsItem';
 import BlogsSkeleton from './BlogsSkeleton';
 import '../../styles/Blogs.scss';
-import Button from 'ui/@buttons/Button/Button';
 
 const Blogs: React.FC = (props = {}) => {
     const blogsPopup = usePopup();
@@ -52,39 +52,6 @@ const Blogs: React.FC = (props = {}) => {
                 <Block.Title>Websites / Blogs</Block.Title>
                 <Block.Link onClick={blogsPopup.open} />
             </Block.Header>
-            {/* <div className="blogs-empty">
-                <ul className="blogs-empty__list">
-                    <li className="blogs-empty__item">
-                        <div className="blogs-empty__data">
-                            <img 
-                                src="/img/blog.svg" 
-                                alt="blogs" 
-                                className="blogs-empty__img" 
-                            />
-
-                            <p className="blogs-empty__text">
-                                Connect your Mirror or Medium!
-                            </p>
-
-                            <Button
-                                className='blogs-empty__linkBtn'
-                                color="orange-outlined"
-                            >
-                                <span>Add a link</span>
-                            </Button>
-                        </div>
-                    </li>
-                    {[1, 2].map((index) => (
-                        <li className="blogs-empty__item" key={index}>
-                            <div className="blogs-empty__content">
-                                <span className="blogs-empty__bigBlock" />
-                                <span className="blogs-empty__blockTitle" />
-                                <span className="blogs-empty__blockText" />
-                            </div>
-                        </li>
-                    ))}
-                </ul>
-            </div> */}
             {data.length > 0 && (
                 <Block.Scrollable>
                     <div className="blogs__wrapper">
@@ -107,16 +74,29 @@ const Blogs: React.FC = (props = {}) => {
                 </button>
             )}
             {data.length === 0 && !access && (
-                <div
-                    className="transactions__header"
-                    style={{
-                        marginTop: '20px',
-                        color: '#fdc087',
-                        padding: '70px 0',
-                        textAlign: 'center',
-                    }}
-                >
-                    No Blogs Added
+                <div className="blogs-empty">
+                    <ul className="blogs-empty__list">
+                        <li className="blogs-empty__item">
+                            <div className="blogs-empty__data">
+                                <img src="/img/blog.svg" alt="blogs" className="blogs-empty__img" />
+
+                                <p className="blogs-empty__text">Connect your Mirror or Medium!</p>
+
+                                <Button className="blogs-empty__linkBtn" color="orange-outlined">
+                                    <span>Add a link</span>
+                                </Button>
+                            </div>
+                        </li>
+                        {[1, 2].map((index) => (
+                            <li className="blogs-empty__item" key={index}>
+                                <div className="blogs-empty__content">
+                                    <span className="blogs-empty__bigBlock" />
+                                    <span className="blogs-empty__blockTitle" />
+                                    <span className="blogs-empty__blockText" />
+                                </div>
+                            </li>
+                        ))}
+                    </ul>
                 </div>
             )}
             <PopupBox active={blogsPopup.active} onClose={blogsPopup.close}>

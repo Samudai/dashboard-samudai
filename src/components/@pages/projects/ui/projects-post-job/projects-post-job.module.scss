@@ -5,6 +5,11 @@
     flex-grow: 1;
 }
 
+.title {
+    font: $fontMedium;
+    color: $clr-gray-dark;
+}
+
 .creator_head {
     display: flex;
     align-items: center;
@@ -29,7 +34,7 @@
 }
 
 .creator_content_list {
-    margin-top: 16px;
+    margin-top: 8px;
 }
 
 .creator_content_list + .creator_content_title {

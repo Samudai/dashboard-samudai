@@ -91,13 +91,6 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
     provider.name === 'gnosis' ? funGnosis() : funParcel();
   }, [provider.name, providerEth]);
 
-  const handleChangeProvider = (provider: IProviderList) => {
-    setProvider(provider);
-  };
-  const handleChangeChain = (chain: IChainList) => {
-    setChain(chain);
-  };
-
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!addressValue.value || !nameValue || !chainId) {
@@ -143,7 +136,7 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
   return (
     <React.Fragment>
       {!complete ? (
-        <Popup className="add-payments">
+        <Popup className="add-payments" onClose={onClose}>
           <PopupTitle
             className="add-payments__title"
             icon="/img/icons/magnifier.png"
@@ -168,7 +161,7 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
               className="add-payments__address"
               value={name}
               title="Name"
-              placeholder="Type the name of the provider..."
+              placeholder="Type link here..."
               name="address"
               onChange={setName}
               autoComplete="off"
@@ -185,6 +178,7 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
               formatOptionLabel={(data: { value: string }) => (
                 <div style={{ color: 'white' }}>{data.value}</div>
               )}
+              placeholder="Choose Wallet"
               isMulti={false}
               isSearchable={false}
               styles={paymentsSelectStyles}
@@ -223,7 +217,7 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
           </form>
         </Popup>
       ) : (
-        <Popup className="add-payments add-payments_complete">
+        <Popup className="add-payments add-payments_complete" onClose={onClose}>
           <PopupTitle
             className="add-payments__title"
             icon="/img/icons/complete.png"

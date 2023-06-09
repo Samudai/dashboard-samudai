@@ -15,6 +15,7 @@ import { useTypedSelector } from 'hooks/useStore';
 import { selectAccessList } from 'store/features/common/slice';
 import { useParams } from 'react-router-dom';
 import { getMemberId } from 'utils/utils';
+import { ProjectsMember } from '../projects-member';
 
 interface ProjectsCardProps {
     className?: string;
@@ -77,14 +78,22 @@ export const ProjectsCard: React.FC<ProjectsCardProps> = ({
                         </header>
                         <ul className={css.card_info}>
                             <li className={css.card_info_item}>
-                                <h4 className={css.card_info_title}>Contributors:</h4>
+                                <h4 className={css.card_info_title}>Reviewer:</h4>
                                 <div className={css.card_info_value}>
                                     <div className={css.card_members}>
-                                        <Members
-                                            maxShow={4}
-                                            members={data.contributor_list || []}
-                                            size={30}
-                                        />
+                                        {(data.contributor_list || []).length > 0 && (
+                                            <Members
+                                                maxShow={4}
+                                                members={data.contributor_list || []}
+                                                size={30}
+                                            />
+                                        )}
+                                        {(data.contributor_list || []).length === 0 && (
+                                            <ProjectsMember
+                                                values={[]} 
+                                                size={30}
+                                            />
+                                        )}
                                     </div>
                                 </div>
                             </li>

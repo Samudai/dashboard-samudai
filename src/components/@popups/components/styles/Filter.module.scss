@@ -11,7 +11,7 @@
 
   &:global(.popup-box-enter) {
     .popup {
-      transform: translateX(-100%);
+      transform: translateX(100%);
     }
   }
   &:global(.popup-box-enter-active) {
@@ -28,7 +28,7 @@
   &:global(.popup-box-exit-active) {
     .popup {
       transition: transform $popup-duration;
-      transform: translateX(-100%);
+      transform: translateX(100%);
     }
   }
 
@@ -41,6 +41,7 @@
   border-radius: 0;
   border: none;
   margin: 0;
+  margin-left: auto;
   max-width: 280px;
   background: $clr-black-main;
   opacity: 1;

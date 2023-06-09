@@ -85,7 +85,7 @@ const AddNewFolder: React.FC<AddNewFolderProps> = ({ onClose, setFolders, projec
       {/* prettier-ignore */}
       <PopupTitle
         icon={<FolderIcon />}
-        title={<>Add <strong>New</strong> Folder</>}
+        title={<>Add <strong>New</strong> Folders</>}
       />
       <Input
         title="Folder name"

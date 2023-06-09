@@ -4,6 +4,24 @@
     flex-direction: column;
     flex-grow: 1;
 }
+.lastUpdated {
+    font: $fontSmall;
+    color: $clr-gray-dark;
+
+    span {
+        color: $clr-white;
+    }
+
+    &::before {
+        content: "";
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: $clr-orange;
+        margin-right: 8px;
+    }
+}
 .board_headComponent {
     padding-bottom: 0;
 }

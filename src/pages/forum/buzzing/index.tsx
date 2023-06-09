@@ -23,13 +23,7 @@ import { useTypedSelector } from 'hooks/useStore';
 import { useLazyUpdateViewQuery } from 'store/services/Discussion/discussion';
 import { AccessEnums, DiscussionResponse } from '@samudai_xyz/gateway-consumer-types';
 import { selectAccessList } from 'store/features/common/slice';
-
-interface IMember {
-    member_id?: string;
-    profile_picture?: string | null;
-    username: string;
-    name?: string;
-}
+import { IMember } from 'utils/types/User';
 
 const Buzzing: React.FC = () => {
     const { daoid, discussionId } = useParams<{ daoid: string; discussionId: string }>();

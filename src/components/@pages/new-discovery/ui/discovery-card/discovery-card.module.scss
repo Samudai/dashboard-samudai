@@ -20,6 +20,28 @@
     padding: 24px 22px 20px;
     background: $clr-black-main;
     border-radius: 25px;
+    border: 2px solid transparent;
+
+    &:global(.featured-gradient-color) {
+        @include strokeGradient(
+            linear-gradient($clr-black-main, $clr-black-main),
+            linear-gradient(90deg, #6cffb1 -0.05%, #ffc266 99.99%)
+        );
+    }
+
+    &:global(.most-active-color) {
+        @include strokeGradient(
+            linear-gradient($clr-black-main, $clr-black-main),
+            linear-gradient(90deg, #ffc700 -0.05%, #fff500 99.99%)
+        );
+    }
+
+    &:global(.most-viewed-color) {
+        @include strokeGradient(
+            linear-gradient($clr-black-main, $clr-black-main),
+            linear-gradient(90deg, #ffa16c -0.05%, #ff6666 99.99%)
+        );
+    }
 
     &_dao {
         .head_img {
@@ -75,28 +97,26 @@
 
     font: 600 12px/1.67 $lato;
 
-    &:global(.featured-gradient-color) span {
+    &:global(.featured-gradient-color) {
         background: linear-gradient(90deg, #6cffb1 -0.05%, #ffc266 99.99%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        text-fill-color: transparent;
+        // -webkit-background-clip: text;
+        // -webkit-text-fill-color: transparent;
+        // background-clip: text;
+        // text-fill-color: transparent;
     }
-
-    &:global(.most-active-color) span {
+    &:global(.most-active-color) {
         background: linear-gradient(90deg, #ffc700 -0.05%, #fff500 99.99%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        text-fill-color: transparent;
+        // -webkit-background-clip: text;
+        // -webkit-text-fill-color: transparent;
+        // background-clip: text;
+        // text-fill-color: transparent;
     }
-
-    &:global(.most-viewed-color) span {
+    &:global(.most-viewed-color) {
         background: linear-gradient(90deg, #ffa16c -0.05%, #ff6666 99.99%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        text-fill-color: transparent;
+        // -webkit-background-clip: text;
+        // -webkit-text-fill-color: transparent;
+        // background-clip: text;
+        // text-fill-color: transparent;
     }
 }
 

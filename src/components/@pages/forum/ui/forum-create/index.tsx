@@ -17,13 +17,8 @@ import { useTypedSelector } from 'hooks/useStore';
 import { tags } from 'store/features/discussion/slice';
 import { DiscussionType } from 'utils/types/Discussions';
 import { getRawText } from 'utils/utils';
-
-interface IMember {
-    member_id?: string;
-    profile_picture?: string | null;
-    username: string;
-    name?: string;
-}
+import { ProjectsMember } from 'components/@pages/projects/ui/projects-member';
+import { IMember } from 'utils/types/User';
 
 interface ForumCreateProps {
     edit?: InputsEdit;
@@ -78,7 +73,7 @@ export const ForumCreate: React.FC<ForumCreateProps> = ({ edit, onClose, refetch
               }
     );
 
-    const onSubmit = (ev: React.FormEvent<HTMLFormElement>) => {
+    const onSubmit = (ev: React.FormEvent<HTMLFormElement>) => { 
         ev.preventDefault();
         handleCreate({
             ...state,
@@ -99,7 +94,7 @@ export const ForumCreate: React.FC<ForumCreateProps> = ({ edit, onClose, refetch
                             </>
                         ) : (
                             <>
-                                Create <strong>New</strong> Forum
+                                Create <strong>New</strong> Forums
                             </>
                         )
                     }
@@ -137,13 +132,12 @@ export const ForumCreate: React.FC<ForumCreateProps> = ({ edit, onClose, refetch
                             </div>
                             {state.participants && (
                                 <div className={css.create_participants_list}>
-                                    {state.participants.map((p) => (
-                                        <img
-                                            className={css.create_participants_item}
-                                            src={p.profile_picture || '/img/icons/user-4.png'}
-                                            alt="participants"
-                                        />
-                                    ))}
+                                    <ProjectsMember 
+                                        values={state.participants}
+                                        maxShow={4}
+                                        size={30}
+                                        disabled
+                                    />
                                 </div>
                             )}
                         </div>
