@@ -105,6 +105,7 @@ export interface daoPaymentObject {
 export interface addPaymentsRequest {
   payment: {
     sender: string;
+    sender_safe_owner : string[];
     receiver: string;
     dao_id: string;
     value: {
