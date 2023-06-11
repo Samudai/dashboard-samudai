@@ -128,7 +128,7 @@ const Onboarding = () => {
                             onboarding: true,
                             member_id: getMemberId(),
                             updated_by: getMemberId(),
-                            member_type: member_type!,
+                            memberOnboarded : false,
                         })
                     })
                 localStorage.setItem('daoId', daoid);

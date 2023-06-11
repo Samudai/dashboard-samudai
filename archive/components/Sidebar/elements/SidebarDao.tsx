@@ -312,7 +312,7 @@ const SidebarDao: React.FC<{ mini?: boolean }> = ({ mini }) => {
                             localStorage.removeItem('daoId');
                             localStorage.removeItem('google calendar');
                             localStorage.removeItem('gcal');
-                            localStorage.setItem('account_type', 'admin');
+                            // localStorage.setItem('account_type', 'admin');
                             navigate('/adddao');
                         }}
                     >

@@ -136,7 +136,8 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({
             onboarding: true,
             member_id: member_id,
             updated_by: member_id,
-            member_type: account_type!,
+            memberOnboarded : true
+            ,
           })
             .unwrap()
             .then(() => {
@@ -189,7 +190,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({
                       onboarding: true,
                       member_id: member_id,
                       updated_by: member_id,
-                      member_type: account_type!,
+                      memberOnboarded : true,
                     })
                       .unwrap()
                       .then(() => {
@@ -232,7 +233,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({
                   onboarding: true,
                   member_id: member_id,
                   updated_by: member_id,
-                  member_type: account_type!,
+                  memberOnboarded : true,
                 })
                   .unwrap()
                   .then(() => {
