@@ -332,7 +332,7 @@ const Header: React.FC = () => {
                     />
                 </div>
             )}
-            {!!activeDao && accessDao === AccessEnums.AccessType.MANAGE_DAO && (
+            {memberType === 'admin' && !!activeDao && accessDao === AccessEnums.AccessType.MANAGE_DAO && (
                 <div className={daoCss.dao_progress}>
                     <DaoProgressbar
                         progress={daoProgress}

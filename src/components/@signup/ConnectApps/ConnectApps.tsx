@@ -75,6 +75,8 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
   const [connectApps] = useConnectAppsSendMutation();
   const [onboardingUpdate] = useOnboardingUpdateMutation();
   const [discordSelected, setDiscordSelected] = useState<dropdown>({} as dropdown);
+  const [adminOboarded] = useOnboardingUpdateAdminMutation();
+  const memberId = getMemberId();
 
   const navigate = useNavigate();
 
@@ -174,6 +176,44 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
       }
     }
   };
+
+  const handleAdd = async () => {
+    try {
+      adminOboarded({
+        daoId: localStorage.getItem('daoId') || '',
+        onboarding: true,
+        member_id: memberId,
+        updated_by: memberId,
+        member_type: id!,
+      })
+        .unwrap()
+        .then(() => {
+          mixpanel.track('connected_apps_admin', {
+            member_id: memberId,
+            dao_id: localStorage.getItem('daoId') || '',
+            apps: sessionStorage.getItem('apps') || '',
+          });
+          mixpanel.track('signup', {
+            member_id: memberId,
+            dao_id: localStorage.getItem('daoId') || '',
+            account_type: id,
+          });
+          sessionStorage.removeItem('new');
+          sessionStorage.removeItem('apps');
+          navigate('/' + localStorage.getItem('daoId') + '/dashboard/1');
+          // onNextModal?.();
+          toast(
+            'Success',
+            10000,
+            'Initial onboarding successful. Please navigate to settings to complete your profile.',
+            ''
+          )();
+        });
+    } catch (err) {
+      toast('Failure', 5000, 'Please Try Again', '')();
+      console.log(err);
+    }
+  }
 
   useEffect(() => {
     if (!!discordSelected.value) {
@@ -530,13 +570,13 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
       {((id !== 'admin' && !!discordId) || (id !== 'admin' && next)) && (
         <div className="modal-controls connect-apps__controls">
           <ControlButton
-            title="Next"
+            title="Add"
             onClick={() => {
               mixpanel.track('start_as', {
                 user_type: id,
               });
               mixpanel.time_event('connected_apps_contributor');
-              onNextModal?.();
+              handleAdd();
             }}
           />
         </div>
@@ -545,13 +585,13 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
         (!selectedDiscordInfo.isOnboarded && !!selectedDiscordInfo.dao_id)) && (
         <div className="modal-controls connect-apps__controls">
           <ControlButton
-            title="Next"
+            title="Add"
             onClick={() => {
               mixpanel.track('start_as', {
                 user_type: id,
               });
               mixpanel.time_event('connected_apps_admin');
-              onNextModal?.();
+              handleAdd();
             }}
           />
         </div>
