@@ -2,6 +2,10 @@
     + * {
         margin-top: 16px;
     }
+
+    position: sticky;
+    top: 0;
+    background: #161819;
 }
 .header_list {
     display: flex;

@@ -242,7 +242,7 @@ const TaskAddColumn: React.FC<ColumnAddProps> = ({
     };
 
     return (
-        <Popup className={styles.root} dataParentId="task_add_column_modal">
+        <Popup className={styles.root} dataParentId="task_add_column_modal" onClose={onClose}>
             <PopupTitle
                 icon="/img/icons/file.png"
                 title={
@@ -255,12 +255,12 @@ const TaskAddColumn: React.FC<ColumnAddProps> = ({
             <Input
                 className={styles.firstInput}
                 value={name}
-                placeholder="Column Name"
+                placeholder="Name of the Column"
                 onChange={setName}
                 data-analytics-click="column_name_input"
             />
             <div style={{ marginBottom: '10px' }}>
-                <PopupSubtitle text="Select Position to add" className={styles.subtitle} />
+                <PopupSubtitle text="Select Position" className={styles.subtitle} />
             </div>
             <div style={{ display: 'flex', color: 'white' }}>
                 <div style={{ marginRight: '10px' }} data-analytics-click="before_radio_button">
@@ -307,7 +307,7 @@ const TaskAddColumn: React.FC<ColumnAddProps> = ({
                 isLoading={isLoading}
                 data-analytics-click="add_column_button"
             >
-                <span>Add Column</span>
+                <span>Add</span>
             </Button>
         </Popup>
     );

@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { DropResult } from 'react-beautiful-dnd';
 import { useParams } from 'react-router-dom';
 import { SubtasksBoard } from '../subtasks-board';
+import { TaskAccordeon } from '../task-accordeon';
 import {
     AccessEnums,
     Task as ITask,
@@ -27,6 +28,7 @@ import { ProjectsTaskDetails } from 'components/@pages/projects/ui/projects-task
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import { useCreateTask } from 'components/tasks-board/lib/hooks';
 import { WithSubtasks, useSubtaskState } from 'components/tasks-board/providers/withSubtasks';
+import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import { Assignees } from '../assignees';
@@ -35,7 +37,6 @@ import { Creator } from '../creator';
 import { Head } from '../head';
 import { Task } from '../task';
 import css from './tasks-board.module.scss';
-import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 
 interface TasksBoardProps {
     className?: string;
@@ -213,77 +214,111 @@ function TasksBoardWrapper({
                             item.data.length > 0 ? (
                                 <div
                                     className={css.board_box}
-                                    key={index}
+                                    key={item.type + index}
                                     data-analytics-click={item.type}
                                 >
-                                    {['contributor', 'department'].includes(item.type) && (
-                                        <div className={css.board_heading}>
-                                            {item.type === 'department' && (
-                                                <p className={css.board_department}>
-                                                    {item.department}
-                                                </p>
-                                            )}
-                                            {item.type === 'contributor' && item.contributor && (
-                                                <div className={css.board_contributor}>
-                                                    <div className={css.board_contributor_img}>
-                                                        <img
-                                                            src={
-                                                                item.contributor.profile_picture ||
-                                                                '/img/icons/user-4.png'
-                                                            }
-                                                            className="img-cover"
-                                                            alt="contributor"
-                                                        />
+                                    <TaskAccordeon
+                                        disabled={item.type !== 'contributor'}
+                                        button={
+                                            <>
+                                                {['contributor', 'department'].includes(
+                                                    item.type
+                                                ) && (
+                                                    <div className={css.board_heading}>
+                                                        {item.type === 'department' && (
+                                                            <p className={css.board_department}>
+                                                                {item.department}
+                                                            </p>
+                                                        )}
+                                                        {item.type === 'contributor' &&
+                                                            item.contributor && (
+                                                                <div
+                                                                    className={
+                                                                        css.board_contributor
+                                                                    }
+                                                                >
+                                                                    <div
+                                                                        className={
+                                                                            css.board_contributor_img
+                                                                        }
+                                                                    >
+                                                                        <img
+                                                                            src={
+                                                                                item.contributor
+                                                                                    .profile_picture ||
+                                                                                '/img/icons/user-4.png'
+                                                                            }
+                                                                            className="img-cover"
+                                                                            alt="contributor"
+                                                                        />
+                                                                    </div>
+                                                                    <p
+                                                                        className={
+                                                                            css.board_contributor_name
+                                                                        }
+                                                                    >
+                                                                        {item.contributor.name ||
+                                                                            'Unknown'}
+                                                                    </p>
+                                                                </div>
+                                                            )}
+                                                        <p className={css.board_count}>
+                                                            {countAllTasks(item.data)}
+                                                        </p>
+                                                        <SettingsDropdown
+                                                            className={css.board_settings}
+                                                        >
+                                                            <SettingsDropdown.Item>
+                                                                Option 1
+                                                            </SettingsDropdown.Item>
+                                                            <SettingsDropdown.Item>
+                                                                Option 2
+                                                            </SettingsDropdown.Item>
+                                                            <SettingsDropdown.Item>
+                                                                Option 3
+                                                            </SettingsDropdown.Item>
+                                                        </SettingsDropdown>
                                                     </div>
-                                                    <p className={css.board_contributor_name}>
-                                                        {item.contributor.name || 'Unknown'}
-                                                    </p>
-                                                </div>
-                                            )}
-                                            <p className={css.board_count}>
-                                                {countAllTasks(item.data)}
-                                            </p>
-                                            <SettingsDropdown className={css.board_settings}>
-                                                <SettingsDropdown.Item>Option 1</SettingsDropdown.Item>
-                                                <SettingsDropdown.Item>Option 2</SettingsDropdown.Item>
-                                                <SettingsDropdown.Item>Option 3</SettingsDropdown.Item>
-                                            </SettingsDropdown>
-                                        </div>
-                                    )}
-                                    <Board
-                                        data={item.data}
-                                        onChange={handleChange.bind(null, index)}
-                                        renderElement={(data, shaking) => (
-                                            <Task
-                                                data={data}
-                                                shaking={option}
-                                                cancelShaking={() => onChangeOption(null)}
-                                                deleteTask={adminAccess ? onDelete : undefined}
-                                                fields={
-                                                    groupBy === BoardGroupByEnum.DEPARTMENT
-                                                        ? ['person']
-                                                        : groupBy === BoardGroupByEnum.CONTRIBUTOR
-                                                        ? ['department']
-                                                        : ['department', 'person']
+                                                )}
+                                            </>
+                                        }
+                                        children={
+                                            <Board
+                                                data={item.data}
+                                                className={css.board_board}
+                                                onChange={handleChange.bind(null, index)}
+                                                renderElement={(data, shaking) => (
+                                                    <Task
+                                                        data={data}
+                                                        shaking={option}
+                                                        cancelShaking={() => onChangeOption(null)}
+                                                        fields={
+                                                            groupBy === BoardGroupByEnum.DEPARTMENT
+                                                                ? ['person']
+                                                                : groupBy ===
+                                                                  BoardGroupByEnum.CONTRIBUTOR
+                                                                ? ['department']
+                                                                : ['department', 'person']
+                                                        }
+                                                    />
+                                                )}
+                                                renderCreator={
+                                                    adminAccess || taskAccess
+                                                        ? (columnId) => (
+                                                            <Creator
+                                                                columnId={columnId}
+                                                                onSubmit={handleCreateTask}
+                                                                dataClickIds={{
+                                                                    createButton:
+                                                                        'task_card_create_button',
+                                                                    titleInput: 'task_card_title_input',
+                                                                    submitButton:
+                                                                        'task_card_create_submit',
+                                                                }}
+                                                            />
+                                                        ) : undefined
                                                 }
                                             />
-                                        )}
-                                        renderCreator={
-                                            adminAccess || taskAccess
-                                                ? (columnId) => (
-                                                      <Creator
-                                                          columnId={columnId}
-                                                          onSubmit={handleCreateTask}
-                                                          dataClickIds={{
-                                                              createButton:
-                                                                  'task_card_create_button',
-                                                              titleInput: 'task_card_title_input',
-                                                              submitButton:
-                                                                  'task_card_create_submit',
-                                                          }}
-                                                      />
-                                                  )
-                                                : undefined
                                         }
                                     />
                                 </div>
