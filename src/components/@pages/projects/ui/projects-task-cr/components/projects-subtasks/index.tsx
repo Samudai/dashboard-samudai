@@ -16,6 +16,7 @@ import { toast } from 'utils/toast';
 import { IMember } from 'utils/types/User';
 import { getMemberId } from 'utils/utils';
 import css from './projects-subtasks.module.scss';
+import Sprite from 'components/sprite';
 
 interface ProjectsSubtasksProps {
     columns: ProjectColumn[];
@@ -141,6 +142,12 @@ export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({
                                 data-analytics-click="task_details_subtask_add_contributor"
                                 closeOnClick 
                             />
+                        </div>
+
+                        <div className={css.subtasks_col_4}>
+                            <button className={css.deleteBtn}>
+                                <Sprite url="/img/sprite.svg#cross-box" />
+                            </button>
                         </div>
                     </li>
                 ))}

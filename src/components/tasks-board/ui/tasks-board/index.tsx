@@ -35,6 +35,7 @@ import { Creator } from '../creator';
 import { Head } from '../head';
 import { Task } from '../task';
 import css from './tasks-board.module.scss';
+import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 
 interface TasksBoardProps {
     className?: string;
@@ -242,6 +243,11 @@ function TasksBoardWrapper({
                                             <p className={css.board_count}>
                                                 {countAllTasks(item.data)}
                                             </p>
+                                            <SettingsDropdown className={css.board_settings}>
+                                                <SettingsDropdown.Item>Option 1</SettingsDropdown.Item>
+                                                <SettingsDropdown.Item>Option 2</SettingsDropdown.Item>
+                                                <SettingsDropdown.Item>Option 3</SettingsDropdown.Item>
+                                            </SettingsDropdown>
                                         </div>
                                     )}
                                     <Board

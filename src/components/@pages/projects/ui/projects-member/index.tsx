@@ -132,7 +132,7 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
                                 else setIsDropdown(true)
                             }}
                         >
-                            {single ? <PenIcon style={{ width: '50%', height: '50%'}} /> : <PlusIcon />}
+                            {icon || (single ? <PenIcon style={{ width: '50%', height: '50%'}} /> : <PlusIcon />)}
                         </button>
                     </li>
                 )}
@@ -144,7 +144,7 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
                 unmountOnExit
                 mountOnEnter
             >
-                <div className={css.members_dropdown}>
+                <div className={css.members_dropdown} data-class="dropdown">
                     <Input
                         className={css.members_search}
                         value={inputValue}

@@ -1,6 +1,25 @@
+.head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
 .title {
     font: $font24;
     color: $clr-white;
+}
+
+.addBtn {
+    svg {
+        width: 16px;
+        height: 16px;
+        stroke: $clr-orange;
+    }
+
+    span {
+        font: 600 14px/1 $lato;
+        color: $clr-orange;
+    }
 }
 
 .content {

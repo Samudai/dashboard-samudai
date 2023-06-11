@@ -78,7 +78,11 @@ const AddReview: React.FC<AddReviewProps> = ({ onClose, data, changeSkills }) =>
     };
 
     return (
-        <Popup className={styles.root} dataParentId="add_skills_modal">
+        <Popup 
+            className={styles.root}
+            dataParentId="add_skills_modal"
+            onClose={onClose}
+        >
             <PopupTitle
                 icon="/img/icons/setup.png"
                 title={
@@ -95,8 +99,17 @@ const AddReview: React.FC<AddReviewProps> = ({ onClose, data, changeSkills }) =>
         className={styles.textArea}
       /> */}
             <PopupSubtitle text="Your Skills" className={styles.rateSubtitle} />
+
+            {skills.length === 0 ? (
+                <p className={styles.empty}>Simply Search and add your skills</p>
+            ) : (
+                <SetupSkillsSelected skills={skills} onRemoveSkill={onRemoveSkills} />
+            )}
+
             <SetupSkillsSelected skills={skills} onRemoveSkill={onRemoveSkills} />
+
             <PopupSubtitle text="Add more Skills" className={styles.reviewSubtitle} />
+
             <TextArea
                 placeholder="Type text..."
                 className={styles.textarea}
@@ -122,7 +135,7 @@ const AddReview: React.FC<AddReviewProps> = ({ onClose, data, changeSkills }) =>
                 data-analytics-click="skills_input"
             />
             <Button
-                color="green"
+                color="orange"
                 className={styles.postBtn}
                 disabled={!computedForm.isValid}
                 onClick={handleSkills}

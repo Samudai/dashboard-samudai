@@ -12,6 +12,7 @@ import css from './profile-featured.module.scss';
 import { selectTrialDashboard } from 'store/features/Onboarding/slice';
 import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
 import { useTypedSelector } from 'hooks/useStore';
+import Sprite from 'components/sprite';
 
 export const ProfileFeatured: React.FC = () => {
     const { userData, loading, isMyProfile, updateData } = useProfile();
@@ -41,7 +42,16 @@ export const ProfileFeatured: React.FC = () => {
     if (featured_projects.length === 0) {
         return (
             <div className={css.projects}>
-                <h3 className={css.title}>Featured Projects</h3>
+                <div className={css.head}>
+                    <h3 className={css.title}>Featured Projects</h3>
+                    <Button 
+                        className={css.addBtn}
+                        color="transparent"
+                    >
+                        <Sprite url="/img/sprite.svg#plus" />
+                        <span>Add New</span>
+                    </Button>
+                </div>
 
                 <div className={css.skel_content}>
                     <div className={css.skel_container}>

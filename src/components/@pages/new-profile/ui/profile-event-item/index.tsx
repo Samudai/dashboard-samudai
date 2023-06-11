@@ -1,37 +1,37 @@
-import { ProjectsMember } from 'components/@pages/projects/ui/projects-member';
-import dayjs from 'dayjs';
 import React from 'react';
-import css from './profile-event-item.module.scss';
 import { useNavigate } from 'react-router-dom';
+import dayjs from 'dayjs';
+import { ProjectsMember } from 'components/@pages/projects/ui/projects-member';
 import { openUrl } from 'utils/linkOpen';
+import css from './profile-event-item.module.scss';
 
 interface ProfileEventItemProps {
     data: any;
 }
 
-export const ProfileEventItem: React.FC<ProfileEventItemProps> = ({data}) => {
+export const ProfileEventItem: React.FC<ProfileEventItemProps> = ({ data }) => {
     const navigate = useNavigate();
 
     const httpRegex =
-    /^https?:\/\/(?:www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b(?:[-a-zA-Z0-9()@:%_\+.~#?&\/=]*)$/;
+        /^https?:\/\/(?:www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b(?:[-a-zA-Z0-9()@:%_\+.~#?&\/=]*)$/;
 
     const handleClick = () => {
         const href = !!data.link
-                ? openUrl(data.link)
-                : !!data?.entity_metadata?.location && httpRegex.test(data?.entity_metadata?.location)
-                    ? openUrl(data?.entity_metadata?.location)
-                    : '#'
+            ? openUrl(data.link)
+            : !!data?.entity_metadata?.location && httpRegex.test(data?.entity_metadata?.location)
+            ? openUrl(data?.entity_metadata?.location)
+            : '#';
         navigate(href);
-    }
+    };
 
     return (
         <div className={css.root} onClick={handleClick}>
-            <h4 className={css.title}>{data.name}</h4>
+            <h4 className={css.title}>{data.name}dsads</h4>
             <p className={css.location}>Discord</p>
             <p className={css.date}>
                 {dayjs(data.scheduled_start_timestamp).format('MMM DD | H:mm')}
             </p>
-            {/* <div className={css.row}>
+            <div className={css.row}>
                 <ProjectsMember 
                     className={css.members}
                     values={[
@@ -47,7 +47,7 @@ export const ProfileEventItem: React.FC<ProfileEventItemProps> = ({data}) => {
                     maxShow={4}
                 />
                 <p className={css.attending}>attending</p>
-            </div> */}
+            </div>
         </div>
     );
-}
+};

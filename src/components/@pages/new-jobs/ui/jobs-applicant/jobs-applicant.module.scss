@@ -45,7 +45,6 @@
     padding: 15px;
     min-width: 152px;
     border-radius: 20px;
-    margin-left: 16px;
 }
 
 .controls_chatBtn {
@@ -58,4 +57,8 @@
         height: 18px;
         transform: translateY(1px);
     }
+}
+
+.controls_chatBtn {
+    margin-left: 16px;
 }

@@ -56,6 +56,16 @@ export const ProfileHourlyRate = () => {
                     </p>
                 )}
             </div>
+            {!memberData?.hourly_rate && isMyProfile && (
+                <div className={css.rate_button}>
+                    <Button
+                        color="orange-outlined"
+                        onClick={() => hourlyRateModal.open({type: 'add'})}
+                    >
+                        <span>Add Hourly Rate</span>
+                    </Button>
+                </div>
+            )}
             {!!memberData?.hourly_rate && isMyProfile && (
                 <div className={css.rate_button}>
                     <Button
