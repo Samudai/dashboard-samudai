@@ -82,16 +82,16 @@ const SignUp: React.FC = () => {
             )}
             {getActiveModal(
               SignUpModals.ConnectApps,
-              <ConnectApps onNextModal={() => onNextModal(SignUpModals.ProfileSetup)} />
+              <ConnectApps onNextModal={() => onNextModal(SignUpModals.Complete)} />
             )}
-            {getActiveModal(
+            {/* {getActiveModal(
               SignUpModals.ProfileSetup,
               <ProfileSetup
                 state={state}
                 setState={setState}
                 onNextModal={() => onNextModal(SignUpModals.Complete)}
               />
-            )}
+            )} */}
             {getActiveModal(
               SignUpModals.Complete,
               <Complete state={state} setState={setState} />

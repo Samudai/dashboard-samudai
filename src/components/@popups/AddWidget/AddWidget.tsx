@@ -8,6 +8,10 @@ import Switch from 'ui/Switch/Switch';
 import { PopupShowProps } from '../types';
 import './AddWidget.scss';
 import CloseButton from 'ui/@buttons/Close/Close';
+import { changeDaoProgress, selectDaoProgress } from 'store/features/common/slice';
+import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
+import { useUpdateDaoProgressMutation } from 'store/services/Dao/dao';
+import { useParams } from 'react-router-dom';
 
 interface AddWidgetProps extends PopupShowProps {
   className?: string;
@@ -15,7 +19,10 @@ interface AddWidgetProps extends PopupShowProps {
 
 const AddWidget: React.FC<AddWidgetProps> = ({ className, active, onClose }) => {
   const { id, widgets } = useTypedSelector(selectDaoViewActive);
+  const { daoid } = useParams();
   const dispatch = useTypedDispatch();
+  const daoProgress = useTypedSelector(selectDaoProgress);
+  const [updateDaoProgress] = useUpdateDaoProgressMutation();
 
   const toggleWidgetActivity = (widgetId: number) => {
     dispatch(
@@ -24,6 +31,16 @@ const AddWidget: React.FC<AddWidgetProps> = ({ className, active, onClose }) => 
         widgetId,
       })
     );
+    if (!daoProgress.explore_dashboard) {
+      updateDaoProgress({daoId: daoid!, itemId: ActivityEnums.DAOItems.EXPLORE_DASHBOARD})
+          .unwrap()
+          .then(() => {
+              dispatch(changeDaoProgress({
+                  daoProgress: {...daoProgress, explore_dashboard: true}
+              }))
+          })
+          .catch((err) => console.log(err))
+    }
   };
 
   const onClickOutside = (event: MouseEvent) => {

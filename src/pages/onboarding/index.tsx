@@ -47,6 +47,7 @@ const Onboarding = () => {
     const goto = useTypedSelector(selectGoTo);
     const discordData = useTypedSelector(selectDiscord);
     const { checkAuth } = useLogin();
+    const member_type = localStorage.getItem('account_type');
 
     const [typeOfMember] = useTypeOfMemberMutation();
     const [getDiscordGuilds] = useLazyGetDiscordGuildsQuery();
@@ -127,6 +128,7 @@ const Onboarding = () => {
                             onboarding: true,
                             member_id: getMemberId(),
                             updated_by: getMemberId(),
+                            member_type: member_type!,
                         })
                     })
                 localStorage.setItem('daoId', daoid);
