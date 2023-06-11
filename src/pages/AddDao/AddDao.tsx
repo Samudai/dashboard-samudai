@@ -56,7 +56,7 @@ const AddDao: React.FC = () => {
                 localStorage.removeItem('discord');
                 localStorage.removeItem('notion');
                 localStorage.removeItem('github');
-                localStorage.setItem('account_type', 'admin');
+                // localStorage.setItem('account_type', 'admin');
                 dispatch(changeGcal({ gcal: false }));
                 dispatch(changeSnapshot({ snapshot: false }));
                 dispatch(

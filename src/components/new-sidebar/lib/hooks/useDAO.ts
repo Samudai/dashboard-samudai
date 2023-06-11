@@ -278,7 +278,7 @@ export const useDAO = (callback?: () => void) => {
         localStorage.removeItem('daoId');
         localStorage.removeItem('google calendar');
         localStorage.removeItem('gcal');
-        localStorage.setItem('account_type', 'admin');
+        // localStorage.setItem('account_type', 'admin');
         navigate('/adddao');
         callback?.();
     };

@@ -184,7 +184,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
         onboarding: true,
         member_id: memberId,
         updated_by: memberId,
-        member_type: id!,
+        memberOnboarded : true,
       })
         .unwrap()
         .then(() => {
@@ -314,13 +314,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
       <ModalTitle
         icon="/img/icons/apps.png"
         title="Connect to different Apps"
-        subtitle={
-          connected && !content && id === 'admin'
-            ? 'Please add Samudai Bot and other tools you are using to pre-populate the dashbaord for incoming users'
-            : connected && !content && id === 'contributor'
-            ? 'Connecting Discord will help us in identifying the guilds you are a part of to make onboarding easier'
-            : ''
-        }
+        subtitle="Please add Samudai Bot and other tools you are using to pre-populate the dashbaord for incoming users"
       />
       <ConnectList className="connect-apps__list">
         {!dbot && (
@@ -340,7 +334,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
             disabled={connected}
           />
         )}
-        {connected && !content && id === 'admin' && (
+        {connected && !content && (
           <ConnectList.Children>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
               <div style={{ color: 'white', padding: '10px' }}>
@@ -386,7 +380,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
             </div>
           </ConnectList.Children>
         )}
-        {id === 'admin' && !!discordSelected.value && (
+        {!!discordSelected.value && (
           <ConnectList.Bot
             title="Discord Bot"
             icon={<SocialIcons.Discord />}
@@ -405,7 +399,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
           />
         )}
 
-        {((!selectedDiscordInfo.isOnboarded && !!selectedDiscordInfo.name) ||
+        {/* {((!selectedDiscordInfo.isOnboarded && !!selectedDiscordInfo.name) ||
           (id !== 'admin' && !!discordId) ||
           (id !== 'admin' && connected)) && (
           <>
@@ -565,9 +559,9 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
               </>
             )}
           </>
-        )}
+        )} */}
       </ConnectList>
-      {((id !== 'admin' && !!discordId) || (id !== 'admin' && next)) && (
+      {/* {((id !== 'admin' && !!discordId) || (id !== 'admin' && next)) && (
         <div className="modal-controls connect-apps__controls">
           <ControlButton
             title="Add"
@@ -580,8 +574,8 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
             }}
           />
         </div>
-      )}
-      {((id === 'admin' && !!discordId && !!daoId) ||
+      )} */}
+      {((!!discordId && !!daoId) ||
         (!selectedDiscordInfo.isOnboarded && !!selectedDiscordInfo.dao_id)) && (
         <div className="modal-controls connect-apps__controls">
           <ControlButton
@@ -596,7 +590,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
           />
         </div>
       )}
-      {id === 'admin' && selectedDiscordInfo.isOnboarded && (
+      {selectedDiscordInfo.isOnboarded && (
         <div className="modal-controls connect-apps__controls">
           <ControlButton
             title="Next"
