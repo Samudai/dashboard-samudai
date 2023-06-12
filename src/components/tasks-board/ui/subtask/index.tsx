@@ -28,6 +28,7 @@ export const Subtask: React.FC<SubtaskProps> = ({ data }) => {
                 className={css.card} 
                 onClick={handleOpen}
                 data-card
+                data-analytics-click='subtask_card_click'
             >
                 <h3 className={css.card_title}>{data.title}</h3>
                 <div className={css.card_row}>
@@ -39,7 +40,7 @@ export const Subtask: React.FC<SubtaskProps> = ({ data }) => {
                         />
                     </div>
 
-                    <button className={css.card_commentsBtn} onClick={assigneesState.open}>
+                    <button className={css.card_commentsBtn} onClick={assigneesState.open} data-analytics-click='subtask_card_chat'>
                         <CommentsIcon />
                         <span>Chat</span>
                     </button>

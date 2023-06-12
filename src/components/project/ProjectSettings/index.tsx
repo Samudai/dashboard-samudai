@@ -27,7 +27,7 @@ const ProjectSettings: React.FC<ProjectSettingsProps> = ({ onClose, project, mem
     const deletePopUp = usePopup();
 
     return (
-        <Popup className={styles.root} onClose={onClose}>
+        <Popup className={styles.root} onClose={onClose} dataParentId="project_settings_modal">
             <h2 className={styles.title}>Settings</h2>
             <div className={styles.container}>
                 <div className={styles.left}>
@@ -38,6 +38,7 @@ const ProjectSettings: React.FC<ProjectSettingsProps> = ({ onClose, project, mem
                                 data-active={tab === currentTab}
                                 onClick={() => setCurrentTab(tab)}
                                 key={tab}
+                                data-analytics-click={tab}
                             >
                                 {tab}
                             </li>

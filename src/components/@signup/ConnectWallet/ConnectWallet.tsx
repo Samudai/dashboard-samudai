@@ -7,11 +7,11 @@ import { ethers } from 'ethers';
 import Web3Modal from 'web3modal';
 import { changeDiscordData, changeSlectedDiscord } from 'store/features/Onboarding/slice';
 import {
-  changeAccount,
-  changeJwt,
-  changeProvider,
-  changeUrl,
-  changeWeb3ModalProvider,
+    changeAccount,
+    changeJwt,
+    changeProvider,
+    changeUrl,
+    changeWeb3ModalProvider,
 } from 'store/features/common/slice';
 import { useLoginMutation } from 'store/services/Login/login';
 import { useTypedDispatch } from 'hooks/useStore';
@@ -24,19 +24,16 @@ import { ConnectList, ControlButton, ModalTitle } from '../elements';
 import { ConnectWalletProps } from '../types';
 import './ConnectWallet.scss';
 
-const ConnectWallet: React.FC<ConnectWalletProps> = ({
-  onNextModal,
-  onNextModalSkip,
-}) => {
-  const dispatch = useTypedDispatch();
-  // const [domain, setDomain] = useState<string>(window.location.host);
-  // const [cookies, setCookie] = useCookies(['walletSignature']);
-  const [login] = useLoginMutation();
-  const web3modal = new Web3Modal({ cacheProvider: true });
-  const navigate = useNavigate();
-  const search = useLocation().search;
-  const inviteCode = localStorage.getItem('inviteCode');
-  const daomember = localStorage.getItem('daomember');
+const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal, onNextModalSkip }) => {
+    const dispatch = useTypedDispatch();
+    // const [domain, setDomain] = useState<string>(window.location.host);
+    // const [cookies, setCookie] = useCookies(['walletSignature']);
+    const [login] = useLoginMutation();
+    const web3modal = new Web3Modal({ cacheProvider: true });
+    const navigate = useNavigate();
+    const search = useLocation().search;
+    const inviteCode = localStorage.getItem('inviteCode');
+    const daomember = localStorage.getItem('daomember');
 
   const ConnectWalletHandler = async () => {
     localStorage.removeItem('discord bot');
@@ -121,65 +118,76 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({
                       account_type: res?.data?.member_type!,
                     })
                   );
-                    
+                  localStorage.setItem('account_type', res?.data?.member_type!);
 
-                  step === 3 && onNextModalSkip?.(SignUpModals.ConnectApps);
-                  step === 4 && onNextModalSkip?.(SignUpModals.ProfileSetup);
-                  step === 5 && onNextModalSkip?.(SignUpModals.ProfileSetup);
+                                    step === 3 && onNextModalSkip?.(SignUpModals.ConnectApps);
+                                    step === 4 && onNextModalSkip?.(SignUpModals.ProfileSetup);
+                                    step === 5 && onNextModalSkip?.(SignUpModals.ProfileSetup);
+                                }
+                            } else {
+                                localStorage.setItem(
+                                    'signUp',
+                                    JSON.stringify({
+                                        walletAddress: accounts,
+                                        member_id: res?.data?.member?.member_id || 'test',
+                                    })
+                                );
+                                const isContributor = res?.data?.member_type === 'contributor';
+                                dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
+                                localStorage.setItem('jwt', `${res?.data?.jwt}`);
+                                window.analytics.identify(`${res?.data?.member?.member_id}`, {
+                                    email: res?.data.member?.email,
+                                    id: res?.data.member?.member_id,
+                                    name: res?.data.member?.name,
+                                    username: res?.data.member?.username,
+                                    wallet_address: res?.data.member?.default_wallet_address,
+                                });
+                                dispatch(
+                                    changeUrl({
+                                        url: !isContributor
+                                            ? '/dashboard/1'
+                                            : `/${getMemberId()}/profile`,
+                                    })
+                                );
+                                navigate(
+                                    !isContributor ? '/dashboard/1' : `/${getMemberId()}/profile`
+                                );
+                            }
+
+                            // mixpanel.track('Login', {
+                            //   'Wallet Address': accounts,
+                            //   member_id: res?.data?.member?.member_id || 'test',
+                            // })
+                            console.log('triggering connect wallet event');
+                            mixpanel.time_event('signup');
+                            mixpanel.time_event('connect_wallet');
+                            console.log('triggered connect wallet event');
+                        })
+                        .catch((err) => {
+                            toast('Failure', 1000, 'Something went wrong', '');
+                        });
                 }
-              } else {
-                localStorage.setItem(
-                  'signUp',
-                  JSON.stringify({
-                    walletAddress: accounts,
-                    member_id: res?.data?.member?.member_id || 'test',
-                  })
-                );
-                const isContributor = res?.data?.member_type === 'contributor';
-                dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
-                localStorage.setItem('jwt', `${res?.data?.jwt}`);
-                dispatch(
-                  changeUrl({
-                    url: !isContributor ? '/dashboard/1' : `/${getMemberId()}/profile`,
-                  })
-                );
-                navigate(!isContributor ? '/dashboard/1' : `/${getMemberId()}/profile`);
-              }
+            }
 
-              // mixpanel.track('Login', {
-              //   'Wallet Address': accounts,
-              //   member_id: res?.data?.member?.member_id || 'test',
-              // })
-              console.log('triggering connect wallet event');
-              mixpanel.time_event('signup');
-              mixpanel.time_event('connect_wallet');
-              console.log('triggered connect wallet event');
-            })
-            .catch((err) => {
-              toast('Failure', 1000, 'Something went wrong', '');
-            });
+            // console.log(res);
+        } catch (err) {
+            console.error(err);
         }
-      }
-
-      // console.log(res);
-    } catch (err) {
-      console.error(err);
-    }
-  };
-  return (
-    <Modal>
-      <ModalTitle icon="/img/icons/wallet.png" title="Connect Wallet" />
-      {/* <h4 className="connect-wallet__subtitle">Sign in with:</h4> */}
-      <ConnectList className="connect-wallet__connects">
-        <ConnectList.Wallet
-          className="connect-wallet__connects-item"
-          icon="/img/tokens/eth.svg"
-          title="Ethereum"
-          onClick={() => {
-            ConnectWalletHandler();
-          }}
-        />
-        {/* <ConnectList.Item
+    };
+    return (
+        <Modal>
+            <ModalTitle icon="/img/icons/wallet.png" title="Connect Wallet" />
+            {/* <h4 className="connect-wallet__subtitle">Sign in with:</h4> */}
+            <ConnectList className="connect-wallet__connects">
+                <ConnectList.Wallet
+                    className="connect-wallet__connects-item"
+                    icon="/img/tokens/eth.svg"
+                    title="Ethereum"
+                    onClick={() => {
+                        ConnectWalletHandler();
+                    }}
+                />
+                {/* <ConnectList.Item
           className="connect-wallet__connects-item"
           icon="/img/tokens/polygon.svg"
           title="Polygon"
@@ -191,12 +199,12 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({
           title="Solana"
           onClick={() => {}}
         /> */}
-      </ConnectList>
-      {/* <div className="modal-controls connect-wallet__controls">
+            </ConnectList>
+            {/* <div className="modal-controls connect-wallet__controls">
         <ControlButton title="Next" onClick={onNextModal} />
       </div> */}
-    </Modal>
-  );
+        </Modal>
+    );
 };
 
 export default ConnectWallet;

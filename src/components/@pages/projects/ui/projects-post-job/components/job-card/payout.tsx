@@ -188,6 +188,7 @@ export const Payout: React.FC<PayoutProps> = ({data, onChange, disabled}) => {
           pattern="[0-9]*"
           disabled={disabled}
           placeholder='Amount'
+          
       />
     </>
   );

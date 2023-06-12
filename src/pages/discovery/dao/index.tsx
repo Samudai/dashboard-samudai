@@ -1,4 +1,8 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import { selectAccessList } from 'store/features/common/slice';
+import { useTypedSelector } from 'hooks/useStore';
 import {
     DaoCollaborations,
     DaoInformation,
@@ -6,30 +10,28 @@ import {
     DaoProgressbar,
     DaoReviews,
 } from 'components/@pages/discovery-dao';
+import useFetchDao from 'components/@pages/new-discovery/lib/hooks/use-fetch-dao';
 import Sprite from 'components/sprite';
 import Button from 'ui/@buttons/Button/Button';
+import Settings from 'ui/SVG/Settings';
 import Head from 'ui/head';
 import css from './dao.module.scss';
-import useFetchDao from 'components/@pages/new-discovery/lib/hooks/use-fetch-dao';
-import Settings from 'ui/SVG/Settings';
-import { useNavigate } from 'react-router-dom';
-import { useTypedSelector } from 'hooks/useStore';
-import { selectAccessList } from 'store/features/common/slice';
-import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 
 const Dao = () => {
     const { daoData, isMember } = useFetchDao();
     const navigate = useNavigate();
-    const access = useTypedSelector(selectAccessList)[daoData?.dao_id!] === AccessEnums.AccessType.MANAGE_DAO;
+    const access =
+        useTypedSelector(selectAccessList)[daoData?.dao_id!] === AccessEnums.AccessType.MANAGE_DAO;
 
     return (
-        <div className={css.dao}>
-            <Head 
+        <div className={css.dao} data-analytics-page="discovery_dao">
+            <Head
                 breadcrumbs={[
-                    { name: "Discovery" },
-                    { name: "DAO" },
+                    { name: 'Discovery' },
+                    { name: 'DAO' },
                     { name: daoData?.name || '' },
                 ]}
+                dataParentId="header"
             >
                 <div className={css.head_row}>
                     <Head.Title title={daoData?.name || ''} />
@@ -40,7 +42,11 @@ const Dao = () => {
                         </Button>
 
                         {isMember ? (
-                            <Button className={css.joinBtn} color="orange-outlined" style={{ cursor: 'default' }}>
+                            <Button
+                                className={css.joinBtn}
+                                color="orange-outlined"
+                                style={{ cursor: 'default' }}
+                            >
                                 <span>Joined</span>
                             </Button>
                         ) : (
@@ -50,7 +56,10 @@ const Dao = () => {
                         )}
 
                         {access && (
-                            <button className={css.editBtn} onClick={() => navigate(`/${daoData?.dao_id}/settings/dao/profile`)}>
+                            <button
+                                className={css.editBtn}
+                                onClick={() => navigate(`/${daoData?.dao_id}/settings/dao/profile`)}
+                            >
                                 <Sprite url="/img/sprite.svg#edit" />
                             </button>
                         )}

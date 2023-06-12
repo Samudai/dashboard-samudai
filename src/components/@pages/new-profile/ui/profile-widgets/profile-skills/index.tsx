@@ -4,9 +4,9 @@ import { useProfile } from 'components/@pages/new-profile/providers';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import SkillsAdd from 'components/@signup/ProfileSetup/steps/SetupSkills/SkillsAdd';
 import Sprite from 'components/sprite';
+import Button from 'ui/@buttons/Button/Button';
 import UserSkill from 'ui/UserSkill/UserSkill';
 import css from './profile-skills.module.scss';
-import Button from 'ui/@buttons/Button/Button';
 
 export const ProfileSkills = () => {
     const { userData, loading, updateData, isMyProfile } = useProfile();
@@ -31,7 +31,7 @@ export const ProfileSkills = () => {
     }
 
     return (
-        <div className={css.block}>
+        <div className={css.block} data-analytics-parent="profile_main_content">
             <h3 className={css.title}>Skills / Tech Stack</h3>
 
             <div className={css.content}>
@@ -44,10 +44,13 @@ export const ProfileSkills = () => {
                         )}
                         {isMyProfile && (
                             <>
-                                <p className={css.skel_text}>
-                                    Skills/Tech Stack Not Added.
-                                </p>
-                                <Button className={css.skel_btn} color='orange-outlined' onClick={skillsModal.open}>
+                                <p className={css.skel_text}>Skills/Tech Stack Not Added.</p>
+                                <Button
+                                    className={css.skel_btn}
+                                    color="orange-outlined"
+                                    onClick={skillsModal.open}
+                                    data-analytics-click="add_skills_button"
+                                >
                                     Add Your Skills
                                 </Button>
                             </>
@@ -62,7 +65,11 @@ export const ProfileSkills = () => {
                         ))}
                         {isMyProfile && (
                             <li className={css.skills_item}>
-                                <button className={css.addBtn} onClick={skillsModal.open}>
+                                <button
+                                    className={css.addBtn}
+                                    onClick={skillsModal.open}
+                                    data-analytics-click="add_more_skills_button"
+                                >
                                     <Sprite url="/img/sprite.svg#plus" />
                                     <span>Add more</span>
                                 </button>

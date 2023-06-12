@@ -51,7 +51,7 @@ const Collaboration: React.FC<CollaborationProps> = () => {
     };
 
     return (
-        <div className={clsx(styles.chat, activeChat !== null && styles.chat_active)}>
+        <div className={clsx(styles.chat, activeChat !== null && styles.chat_active)} data-analytics-page="messages_collaboration">
             <Sidebar
                 title="Requests"
                 className={styles.sidebar}

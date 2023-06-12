@@ -2,11 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import clsx from 'clsx';
 import routes from 'root/router/routes';
-import {
-    changeProfilePicture,
-    changeStreamId,
-    changeUserName,
-} from 'store/features/common/slice';
+import { changeProfilePicture, changeStreamId, changeUserName } from 'store/features/common/slice';
 import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch } from 'hooks/useStore';
 import { getMemberId } from 'utils/utils';
@@ -59,6 +55,7 @@ export const HeaderUser: React.FC<{ className?: string }> = ({ className }) => {
         <NavLink
             className={clsx(css.user, className)}
             to={routes.profile.replace(':memberid', getMemberId())}
+            data-analytics-click="header_profile_click"
         >
             <span className={css.user_img}>
                 <img

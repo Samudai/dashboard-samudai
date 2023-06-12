@@ -99,12 +99,14 @@ const About: React.FC = () => {
 
     return (
         <React.Fragment>
-            <Block className="about-dao">
+            <Block className="about-dao" data-analytics-parent="about_dao_widget">
                 <Block.Header>
                     <Block.Title>About DAO</Block.Title>
                     {access && (
                         <button
                             className="dashboard-skills__edit"
+                            // onClick={aboutPopup.open}
+                            data-analytics-click="about_dao_edit_pencil_button"
                             onClick={aboutPopup.open}
                             style={{ marginLeft: '20px' }}
                         >
@@ -133,6 +135,7 @@ const About: React.FC = () => {
                                     value={textLengthFormatter(value, 200)}
                                     // onChange={onChange}
                                     extraText={'Read More'}
+                                    analyticsId="about_dao_read_more"
                                     onClickPass={showText.open}
                                     disabled={true}
                                     changeColor
@@ -145,12 +148,12 @@ const About: React.FC = () => {
                     <>
                         <div className="about-dao__line" />
                         <div className="about-dao__line" />
-                        <Button 
+                        <Button
                             onClick={aboutPopup.open}
                             color="orange-outlined"
                             className="about-dao__addBtn"
                         >
-                                <span>Add About DAO</span>
+                            <span>Add About DAO</span>
                         </Button>
                     </>
                 ) : (
@@ -169,7 +172,7 @@ const About: React.FC = () => {
                 )}
             </Block>
             <PopupBox active={aboutPopup.active} onClose={aboutPopup.close}>
-                <Popup className={styles1.popup}>
+                <Popup className={styles1.popup} dataParentId="add_about_dao_modal">
                     <AddAbout
                         daoData={daoData!}
                         setValue={setValue}
@@ -179,7 +182,7 @@ const About: React.FC = () => {
                 </Popup>
             </PopupBox>
             <PopupBox active={showText.active} onClose={showText.close}>
-                <Popup className={styles1.popup}>
+                <Popup className={styles1.popup} dataParentId="about_dao_expanded_modal">
                     <ShowText text={value || ''} title={'About DAO'} />
                 </Popup>
             </PopupBox>

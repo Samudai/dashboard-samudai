@@ -58,7 +58,7 @@ const Profiles: React.FC = () => {
     );
 
     return (
-        <Block className="cb-profiles">
+        <Block className="cb-profiles" data-analytics-parent="contributor_profiles_widget">
             <Block.Header>
                 <Block.Title>Contributor Profiles</Block.Title>
                 <div className="cb-profiles__controls">

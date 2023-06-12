@@ -1,9 +1,9 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
 import clsx from 'clsx';
 import { useClickOutside } from 'hooks/useClickOutside';
-import React, { useEffect, useRef, useState } from 'react';
 import PersonAddIcon from 'ui/SVG/PersonAddIcon';
 import css from './payout-add-contributor.module.scss';
-import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
 
 interface PayoutAddContributorProps {
     contributors: IMember[];
@@ -14,7 +14,7 @@ interface PayoutAddContributorProps {
 export const PayoutAddContributor: React.FC<PayoutAddContributorProps> = ({
     contributors,
     onChange,
-    access
+    access,
 }) => {
     const [active, setActive] = useState(false);
     const targetRef = useClickOutside<HTMLDivElement>(() => setActive(false));
@@ -22,7 +22,7 @@ export const PayoutAddContributor: React.FC<PayoutAddContributorProps> = ({
     const dropdownRef = useRef<HTMLDivElement>(null);
 
     const positioned = () => {
-        if(!buttonRef.current || !dropdownRef.current) return;
+        if (!buttonRef.current || !dropdownRef.current) return;
         const buttonEl = buttonRef.current;
         const dropdownEl = dropdownRef.current;
         const coordsBtn = buttonEl.getBoundingClientRect();
@@ -34,33 +34,31 @@ export const PayoutAddContributor: React.FC<PayoutAddContributorProps> = ({
 
         Object.assign(dropdownEl.style, {
             position,
-            top, 
+            top,
             left,
-            width
+            width,
         });
-    }
+    };
 
     const handleClick = (member: IMember) => {
         onChange(member);
         setActive(false);
-    }
+    };
 
     useEffect(() => {
         positioned();
         window.addEventListener('resize', positioned);
-        return () => window.removeEventListener('resize', positioned)
+        return () => window.removeEventListener('resize', positioned);
     }, [active]);
 
     return (
-        <div 
+        <div
             ref={targetRef}
-            className={clsx(
-                css.creator,
-                active && css.creatorActive
-            )} 
+            className={clsx(css.creator, active && css.creatorActive)}
+            data-analytics-click="payout_add_contributor"
         >
             {access && (
-                <div 
+                <div
                     className={css.creator_button}
                     onClick={setActive.bind(null, !active)}
                     ref={buttonRef}
@@ -70,24 +68,37 @@ export const PayoutAddContributor: React.FC<PayoutAddContributorProps> = ({
                 </div>
             )}
             <div className={css.creator_dropdown} ref={dropdownRef}>
-                {!contributors.length && <div className={clsx(css.creator_item, css.creator_item_name)}>No Contributors added</div>}
-                {contributors.map(member => (
-                    <div 
-                        className={css.creator_item} 
+                {!contributors.length && (
+                    <div className={clsx(css.creator_item, css.creator_item_name)}>
+                        No Contributors added
+                    </div>
+                )}
+                {contributors.map((member) => (
+                    <div
+                        className={css.creator_item}
                         onClick={handleClick.bind(null, member)}
                         key={member.member_id}
+                        data-analytics-click="payout_add_contributor_item"
                     >
-                        <div className={css.creator_item_img}>
-                            <img 
-                                src={member.profile_picture || '/img/icons/user-4.png'} 
+                        <div
+                            className={css.creator_item_img}
+                            data-analytics-click="payout_add_contributor_item"
+                        >
+                            <img
+                                src={member.profile_picture || '/img/icons/user-4.png'}
                                 className="img-cover"
-                                alt="contributor" 
+                                alt="contributor"
                             />
                         </div>
-                        <h4 className={css.creator_item_name}>{member.name || "Unknown"}</h4>
+                        <h4
+                            className={css.creator_item_name}
+                            data-analytics-click="payout_add_contributor_item"
+                        >
+                            {member.name || 'Unknown'}
+                        </h4>
                     </div>
                 ))}
             </div>
         </div>
     );
-}
+};

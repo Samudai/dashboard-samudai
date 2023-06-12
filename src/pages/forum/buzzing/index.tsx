@@ -1,7 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import { AccessEnums, DiscussionResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
+import { selectAccessList } from 'store/features/common/slice';
+import { comments, discussions, optIn } from 'store/features/discussion/slice';
+import { useLazyUpdateViewQuery } from 'store/services/Discussion/discussion';
 import usePopup from 'hooks/usePopup';
+import { useTypedSelector } from 'hooks/useStore';
 import {
     ForumCommentsPanel,
     ForumInvite,
@@ -17,32 +22,24 @@ import Loader from 'components/Loader/Loader';
 import Button from 'ui/@buttons/Button/Button';
 import UserAddIcon from 'ui/SVG/UserAddIcon';
 import Head from 'ui/head';
-import css from './buzzing.module.scss';
-import { comments, discussions, optIn } from 'store/features/discussion/slice';
-import { useTypedSelector } from 'hooks/useStore';
-import { useLazyUpdateViewQuery } from 'store/services/Discussion/discussion';
-import { AccessEnums, DiscussionResponse } from '@samudai_xyz/gateway-consumer-types';
-import { selectAccessList } from 'store/features/common/slice';
 import { IMember } from 'utils/types/User';
+import css from './buzzing.module.scss';
 
 const Buzzing: React.FC = () => {
     const { daoid, discussionId } = useParams<{ daoid: string; discussionId: string }>();
-    const {
-        loading,
-        fetchComments,
-        addParticipants,
-    } = useFetchDiscussion(discussionId);
+    const { loading, fetchComments, addParticipants } = useFetchDiscussion(discussionId);
     const [updateView] = useLazyUpdateViewQuery();
     const [participants, setParticipants] = useState<IMember[]>([]);
     const inviteModal = usePopup();
-    const access = useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
+    const access =
+        useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
     const messages = useTypedSelector(comments);
     const discussionItems = useTypedSelector(discussions);
     const showControl = useTypedSelector(optIn);
 
     const handleAddParticipant = () => {
-        addParticipants(participants.map(member => member.member_id!)).then(inviteModal.close);
-    }
+        addParticipants(participants.map((member) => member.member_id!)).then(inviteModal.close);
+    };
 
     const discussion = useMemo(() => {
         return discussionItems.filter((item) => item.discussion_id === discussionId)[0];
@@ -50,7 +47,7 @@ const Buzzing: React.FC = () => {
 
     const buzzing = useMemo(() => {
         return discussionItems.filter((item) => item.discussion_id !== discussionId);
-    }, [discussionItems])
+    }, [discussionItems]);
 
     useEffect(() => {
         if (discussion?.participants) setParticipants(discussion?.participants);
@@ -62,7 +59,7 @@ const Buzzing: React.FC = () => {
     }, [discussionId]);
 
     return (
-        <div className={css.post}>
+        <div className={css.post} data-analytics-page="forum_details">
             {loading && <Loader />}
             {!loading && discussion && (
                 <>
@@ -73,11 +70,16 @@ const Buzzing: React.FC = () => {
                             { name: 'Forum', href: `/${daoid}/forum` },
                             { name: 'Buzzing', href: `/${daoid}/forum/${discussionId}` },
                         ]}
+                        dataParentId={'forum_item_' + discussion.discussion_id}
                     >
                         <div className={css.post_head}>
                             <Head.Title title={discussion.topic} />
                             {access && (
-                                <Button className={css.post_head_addBtn} onClick={inviteModal.open}>
+                                <Button
+                                    className={css.post_head_addBtn}
+                                    onClick={inviteModal.open}
+                                    data-analytics-click="add_participants_button"
+                                >
                                     <UserAddIcon />
                                     <span>Add</span>
                                 </Button>
@@ -98,7 +100,7 @@ const Buzzing: React.FC = () => {
                                     <ForumComments comments={messages} />
                                     {showControl && (
                                         <div className={css.post_comments_panel}>
-                                            <ForumCommentsPanel 
+                                            <ForumCommentsPanel
                                                 discussionId={discussion.discussion_id}
                                             />
                                         </div>
@@ -114,9 +116,18 @@ const Buzzing: React.FC = () => {
                                     lastUpdated={discussion.updated_at}
                                 />
                                 <h3 className={css.post_buzzing_title}>Buzzing</h3>
-                                <ul className={css.post_buzzing_list}>
+                                <ul
+                                    className={css.post_buzzing_list}
+                                    data-analytics-parent="buzzing_forums"
+                                >
                                     {buzzing.slice(0, 5).map((post, id) => (
-                                        <li className={css.post_buzzing_item} key={id}>
+                                        <li
+                                            className={css.post_buzzing_item}
+                                            key={id}
+                                            data-analytics-click={
+                                                'forum_item_' + post.discussion_id
+                                            }
+                                        >
                                             <ForumPost data={post} small />
                                         </li>
                                     ))}
@@ -130,11 +141,11 @@ const Buzzing: React.FC = () => {
                 active={inviteModal.active}
                 onClose={inviteModal.close}
                 children={
-                    <ForumInvite 
-                        members={ participants }
-                        onClose={ inviteModal.close } 
+                    <ForumInvite
+                        members={participants}
+                        onClose={inviteModal.close}
                         onMemberChange={(participants) => setParticipants(participants)}
-                        onSubmit={ handleAddParticipant }
+                        onSubmit={handleAddParticipant}
                     />
                 }
             />

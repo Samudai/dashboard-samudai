@@ -35,7 +35,7 @@ const SettingsLayout: React.FC<SettingsLayoutProps> = ({ routes, children, class
     return !currentRoute ? null : (
         <div className={clsx(styles.root, className)}>
             <Head breadcrumbs={[{ name: 'Settings' }, { name: currentRoute.name }]}>
-                {/* <div className={styles.root_head}>
+                {/* <div className={styles.root_head} data-analytics-parent="settings_header">
                     <TabNavigation className={styles.pages}>
                         {router.map((route) => (
                             <TabNavigation.Button
@@ -58,6 +58,7 @@ const SettingsLayout: React.FC<SettingsLayoutProps> = ({ routes, children, class
                                         navigate(route.baseUrl + route.initial);
                                     }
                                 }}
+                                data-analytics-click={route.name}
                             >
                                 <span>
                                     {route.name !== 'DAO'
@@ -71,7 +72,10 @@ const SettingsLayout: React.FC<SettingsLayoutProps> = ({ routes, children, class
                     </TabNavigation>
                 </div> */}
             </Head>
-            <div className={clsx('container', styles.container)}>
+            <div
+                className={clsx('container', styles.container)}
+                data-analytics-parent="settings_sidebar"
+            >
                 <div className={styles.layout}>
                     <div className={styles.tabs}>
                         <h1 className={styles.title}>Settings</h1>
@@ -86,6 +90,7 @@ const SettingsLayout: React.FC<SettingsLayoutProps> = ({ routes, children, class
                                         }
                                         className={styles.tabsLink}
                                         end
+                                        data-analytics-click={name}
                                     >
                                         {name}
                                     </NavLink>

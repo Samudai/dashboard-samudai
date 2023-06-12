@@ -1,8 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { MemberResponse } from '@samudai_xyz/gateway-consumer-types';
+import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
-import { changeContributorProgress, changeProfilePicture, selectContributorProgress } from 'store/features/common/slice';
+import {
+    changeContributorProgress,
+    changeProfilePicture,
+    selectContributorProgress,
+} from 'store/features/common/slice';
 import { useLazyCheckUserNameQuery, useUpdateProfilePicMutation } from 'store/services/Login/login';
+import { getMemberByIdResponse } from 'store/services/userProfile/model';
 import {
     useGetMemberByIdMutation,
     useUpdateContributorProgressMutation,
@@ -15,16 +21,14 @@ import ProfilePicture from 'components/@pages/profile/popups/ProfilePicture';
 import { ContributorTabs, SettingsProfileSkeleton } from 'components/@pages/settings';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
+import Select from 'ui/@form/Select/Select';
+import TextArea from 'ui/@form/TextArea/TextArea';
+import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
+import Switch from 'ui/Switch/Switch';
 import ShowIf from 'ui/show-if';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import css from 'scss/pages/settings-profile.module.scss';
-import TextArea from 'ui/@form/TextArea/TextArea';
-import Switch from 'ui/Switch/Switch';
-import Select from 'ui/@form/Select/Select';
-import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
-import { getMemberByIdResponse } from 'store/services/userProfile/model';
-import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 
 interface ProfileProps {}
 
@@ -58,8 +62,8 @@ const checkFields: (keyof MemberResponse)[] = [
     'about',
     'skills',
     'domain_tags_for_work',
-    'hourly_rate'
-]
+    'hourly_rate',
+];
 
 const Profile: React.FC<ProfileProps> = (props) => {
     const [tab, setTab] = useState(ContributorTabs.ABOUT_YOU);
@@ -304,26 +308,34 @@ const Profile: React.FC<ProfileProps> = (props) => {
             if (!contributorProgress.complete_profile) {
                 let check = true;
                 let socialsCheck = false;
-                checkFields.forEach(item => {
+                checkFields.forEach((item) => {
                     if (!payload.member[item]) {
                         check = false;
                     }
-                })
-                payload.socials.forEach(item => {
+                });
+                payload.socials.forEach((item) => {
                     if (item.url) {
                         socialsCheck = true;
                         return;
                     }
-                })
+                });
                 if (check && socialsCheck) {
-                    updateContributorProgress({memberId, itemId: ActivityEnums.ContributorItems.COMPLETE_PROFILE})
+                    updateContributorProgress({
+                        memberId,
+                        itemId: ActivityEnums.ContributorItems.COMPLETE_PROFILE,
+                    })
                         .unwrap()
                         .then(() => {
-                            dispatch(changeContributorProgress({
-                                contributorProgress: {...contributorProgress, complete_profile: true}
-                            }))
+                            dispatch(
+                                changeContributorProgress({
+                                    contributorProgress: {
+                                        ...contributorProgress,
+                                        complete_profile: true,
+                                    },
+                                })
+                            );
                         })
-                        .catch((err) => console.log(err))
+                        .catch((err) => console.log(err));
                 }
             }
             toast('Success', 5000, 'Updated Successfuly', '')();
@@ -379,7 +391,11 @@ const Profile: React.FC<ProfileProps> = (props) => {
     console.log(formData);
 
     return (
-        <div className={css.main}>
+        <div
+            className={css.main}
+            data-analytics-page="settings_contributor_profile"
+            data-analytics-parent="profile_settings"
+        >
             <div className={css.tabs}>
                 {Object.values(ContributorTabs).map((item) => (
                     <button
@@ -392,7 +408,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
             </div>
 
             <div className={css.root}>
-                <ShowIf 
+                <ShowIf
                     condition={tab === ContributorTabs.ABOUT_YOU}
                     children={
                         <div className={css.item}>
@@ -422,6 +438,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
                                         value={formData.name}
                                         onChange={handleChange('name')}
                                         className={css.input}
+                                        data-analytics-click="name_input"
                                     />
                                 </div>
                             </div>
@@ -435,6 +452,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
                                         onChange={handleChange('username')}
                                         className={css.input}
                                         error={!isValid && 'Please enter a different username'}
+                                        data-analytics-click="username_input"
                                     />
                                 </div>
                             </div>
@@ -460,7 +478,9 @@ const Profile: React.FC<ProfileProps> = (props) => {
                                     <TextArea
                                         placeholder="BIO"
                                         value={formData.bio}
-                                        onChange={ev => setFormData({ ...formData, bio: ev.target.value })}
+                                        onChange={(ev) =>
+                                            setFormData({ ...formData, bio: ev.target.value })
+                                        }
                                         className={css.textarea}
                                     />
                                 </div>
@@ -482,14 +502,11 @@ const Profile: React.FC<ProfileProps> = (props) => {
 
                 <ShowIf
                     condition={
-                        tab === ContributorTabs.ABOUT_YOU || 
-                        tab === ContributorTabs.PORTFOLIO_LINKS
+                        tab === ContributorTabs.ABOUT_YOU || tab === ContributorTabs.PORTFOLIO_LINKS
                     }
                     children={
-                        <div className={css.item}> 
-                            <h3 className={css.inputTitle}>
-                                Portfolio links
-                            </h3>
+                        <div className={css.item}>
+                            <h3 className={css.inputTitle}>Portfolio links</h3>
                             <PorfolioLinks
                                 className={css.portfolioLinks}
                                 links={formData.links}
@@ -499,11 +516,8 @@ const Profile: React.FC<ProfileProps> = (props) => {
                         </div>
                     }
                 />
-                <ShowIf 
-                    condition={
-                        tab === ContributorTabs.ABOUT_YOU ||
-                        tab === ContributorTabs.SKILLS
-                    }
+                <ShowIf
+                    condition={tab === ContributorTabs.ABOUT_YOU || tab === ContributorTabs.SKILLS}
                     children={
                         <div className={css.item}>
                             <EditProfileSkills
@@ -517,21 +531,23 @@ const Profile: React.FC<ProfileProps> = (props) => {
                     }
                 />
 
-                <ShowIf 
+                <ShowIf
                     condition={tab === ContributorTabs.ABOUT_YOU}
                     children={
                         <>
                             <div className={css.item}>
                                 <div className={css.openFor}>
-                                    <h3 className={css.openFor_title}>
-                                        Open for Jobs
-                                    </h3>
-                                    <Switch 
+                                    <h3 className={css.openFor_title}>Open for Jobs</h3>
+                                    <Switch
                                         className={css.openFor_switch}
                                         active={formData.open_for_opportunity}
-                                        onClick={() => setFormData(
-                                            {...formData, open_for_opportunity: !formData.open_for_opportunity}
-                                        )}
+                                        onClick={() =>
+                                            setFormData({
+                                                ...formData,
+                                                open_for_opportunity:
+                                                    !formData.open_for_opportunity,
+                                            })
+                                        }
                                     />
                                 </div>
                             </div>
@@ -550,10 +566,9 @@ const Profile: React.FC<ProfileProps> = (props) => {
                     }
                 />
 
-                <ShowIf 
+                <ShowIf
                     condition={
-                        tab === ContributorTabs.ABOUT_YOU ||
-                        tab === ContributorTabs.HOURLY_RATE
+                        tab === ContributorTabs.ABOUT_YOU || tab === ContributorTabs.HOURLY_RATE
                     }
                     children={
                         <div className={css.item}>
@@ -566,20 +581,29 @@ const Profile: React.FC<ProfileProps> = (props) => {
                                     </Select.Button>
 
                                     <Select.List className={css.rate_select_list}>
-                                        <Select.Item className={css.rate_select_item}>BNB</Select.Item>
-                                        <Select.Item className={css.rate_select_item}>BUSD</Select.Item>
-                                        <Select.Item className={css.rate_select_item}>ETH</Select.Item>
+                                        <Select.Item className={css.rate_select_item}>
+                                            BNB
+                                        </Select.Item>
+                                        <Select.Item className={css.rate_select_item}>
+                                            BUSD
+                                        </Select.Item>
+                                        <Select.Item className={css.rate_select_item}>
+                                            ETH
+                                        </Select.Item>
                                     </Select.List>
                                 </Select>
 
-                                <Input 
+                                <Input
                                     className={css.rate_input}
                                     placeholder="Amount"
                                     value={formData.hourly_rate || ''}
-                                    onChange={e => {
+                                    onChange={(e) => {
                                         const re = /^\d+(\.\d+)*$/;
                                         if (e.target.value === '' || re.test(e.target.value)) {
-                                            setFormData({...formData, hourly_rate: +e.target.value})
+                                            setFormData({
+                                                ...formData,
+                                                hourly_rate: +e.target.value,
+                                            });
                                         }
                                     }}
                                 />
@@ -593,11 +617,12 @@ const Profile: React.FC<ProfileProps> = (props) => {
                         </div>
                     }
                 />
-        
-                <Button 
-                    color="green" 
-                    className={css.saveBtn} 
+
+                <Button
+                    color="green"
+                    className={css.saveBtn}
                     onClick={handleSave}
+                    data-analytics-click="save_button"
                 >
                     <span>Save</span>
                 </Button>

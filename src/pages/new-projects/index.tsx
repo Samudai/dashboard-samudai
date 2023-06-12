@@ -47,8 +47,8 @@ const Projects: React.FC = () => {
     if(isLoading) return <Loader />
 
     return (
-        <div className={css.projects}>
-            <Head breadcrumbs={[{ name: 'Workspace' }, { name: 'Projects' }]}>
+        <div className={css.projects} data-analytics-page="dao_projects">
+            <Head breadcrumbs={[{ name: 'Workspace' }, { name: 'Projects' }]} dataParentId='dao_projects_page_header'>
                 <div className={css.projects_header}>
                     <Head.Title title="Projects Summary" />
 
@@ -68,18 +68,20 @@ const Projects: React.FC = () => {
                                 className={css.projects_controls_btn}
                                 onClick={createModal.open}
                                 color="green"
+                                data-analytics-click='new_project_button'
                             >
                                 <PlusIcon />
                                 <span>New Project</span>
                             </Button>
-                            <Button
+                            {/* <Button
                                 className={css.projects_controls_btn}
                                 onClick={onImport}
                                 color="orange"
+                                data-analytics-click='import_project_button'
                             >
                                 <ImportIcon />
                                 <span>Import Project</span>
-                            </Button>
+                            </Button> */}
                         </div>
                     )}
 
@@ -94,7 +96,7 @@ const Projects: React.FC = () => {
                     )}
                 </div>
             </Head>
-            <div className={css.projects_content}>
+            <div className={css.projects_content} data-analytics-parent='dao_projects_page_content'>
                 <div className="container">
                     {projects.length === 0 && (
                         <div className={css.empty}>

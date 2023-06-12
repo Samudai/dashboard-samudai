@@ -123,7 +123,7 @@ const TokenGating: React.FC<TokenGatingProps> = () => {
 
   return editable ? (
     <React.Fragment>
-      <div className={styles.root}>
+      <div className={styles.root} data-analytics-page="settings_dao_token_gating">
         <TokenGatingList>
           <TokenGatingList.Item active>
             <div className={styles.gatting} onClick={handleTokenGating}>

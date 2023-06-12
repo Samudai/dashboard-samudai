@@ -3,7 +3,14 @@ import { useParams } from 'react-router-dom';
 import ProposalsDetails from '../../popups/Proposal/ProposalsDetails';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import { Snapshot } from '@samudai_xyz/web3-sdk';
-import { selectAccessList, selectActiveDao, selectProvider } from 'store/features/common/slice';
+import axios from 'axios';
+import clsx from 'clsx';
+import {
+    selectAccess,
+    selectAccessList,
+    selectActiveDao,
+    selectProvider,
+} from 'store/features/common/slice';
 import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
@@ -18,6 +25,7 @@ import { toast } from 'utils/toast';
 import ProposalView from './ProposalView';
 import '../../styles/Proposals.scss';
 import styles from '../../styles/Reviews.module.scss';
+import { id } from 'ethers/lib/utils';
 
 const Proposals: React.FC = () => {
     const proposalsPopup = usePopup();
@@ -61,7 +69,7 @@ const Proposals: React.FC = () => {
 
     return (
         <React.Fragment>
-            <Block className="proposals orange-scrollbar">
+            <Block className="proposals orange-scrollbar" data-analytics-parent="recent_proposals_widget">
                 <Block.Header className="proposals__header">
                     <Block.Title>Recent Proposals</Block.Title>
                 </Block.Header>
@@ -72,6 +80,7 @@ const Proposals: React.FC = () => {
                                 <ProposalView
                                     key={index}
                                     title={`${item.title}`}
+                                    id={item.id}
                                     status={
                                         item.state === 'pending'
                                             ? 'Pending'
@@ -107,7 +116,7 @@ const Proposals: React.FC = () => {
                         </Button>
                     </div>
                 ) : access ? (
-                    <button className={styles.reviewsPreviewBtn} onClick={connectSnapshot.open}>
+                    <button className={styles.reviewsPreviewBtn} onClick={connectSnapshot.open} data-analytics-click='connect_snapshot'>
                         <span>Connect Snapshot</span>
                     </button>
                 ) : (
@@ -132,7 +141,7 @@ const Proposals: React.FC = () => {
                 data={data.length > 0 ? data : []}
             />
             <PopupBox active={connectSnapshot.active} onClose={connectSnapshot.close}>
-                <Popup className={styles1.popup}>
+                <Popup className={styles1.popup} dataParentId='connect_snapshot_modal'>
                     <ConnectSnapshot fetch1={fetchData} onCloseModal={connectSnapshot.close} />
                 </Popup>
             </PopupBox>

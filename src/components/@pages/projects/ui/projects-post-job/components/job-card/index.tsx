@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+
 import { ITaskJob, ITaskPayout } from '../..';
 import { ProjectsAccordeon } from '../../../projects-accordeon';
 import clsx from 'clsx';
@@ -48,9 +49,7 @@ const createPayout = (): ITaskPayout => ({
     provider: {} as Provider,
 });
 
-export const JobCard: React.FC<JobCardProps> = ({
-    taskData, data, onChange, edit = true
-}) => {
+export const JobCard: React.FC<JobCardProps> = ({ taskData, data, onChange, edit = true }) => {
     const [localData, setLocalData] = useState<ITaskJob>(CloneObject(data));
     const [countWinners, setCountWinners] = useState<number>(1);
     const [countContributors, setCountContributors] = useState<number>(1);
@@ -123,7 +122,7 @@ export const JobCard: React.FC<JobCardProps> = ({
                 experience: 0,
                 open_to: Object.values(JobsEnums.OpportunityOpenTo),
                 job_format: JobsEnums.JobFormat.FREELANCE,
-                payout: localData.payouts.map(payout => {
+                payout: localData.payouts.map((payout) => {
                     return {
                         link_type: 'task',
                         link_id: taskData.task_id!,
@@ -132,9 +131,9 @@ export const JobCard: React.FC<JobCardProps> = ({
                         payout_currency: payout.currency,
                         completed: false,
                         status: JobsEnums.JobPayoutStatus.UNASSIGNED,
-                    }
+                    };
                 }),
-            }
+            };
 
             try {
                 createOpportunity({ opportunity: payload })
@@ -168,9 +167,7 @@ export const JobCard: React.FC<JobCardProps> = ({
             } catch (err: any) {
                 toast('Failure', 3000, 'Failed to create job', '')();
             }
-        }
-
-        else if (localData.type === 'Bounties') {
+        } else if (localData.type === 'Bounties') {
             const payload: BountyRequest = {
                 dao_id: daoid!,
                 project_id: projectId!,
@@ -182,7 +179,7 @@ export const JobCard: React.FC<JobCardProps> = ({
                 status: JobsEnums.JobStatus.OPEN,
                 tags: taskData.tags!,
                 skills: localData.skills,
-                payout: localData.payouts.map(payout => {
+                payout: localData.payouts.map((payout) => {
                     return {
                         link_type: 'task',
                         link_id: taskData.task_id!,
@@ -191,9 +188,9 @@ export const JobCard: React.FC<JobCardProps> = ({
                         payout_currency: payout.currency,
                         completed: false,
                         status: JobsEnums.JobPayoutStatus.UNASSIGNED,
-                    }
+                    };
                 }),
-            }
+            };
 
             try {
                 createBounty({ bounty: payload })
@@ -228,7 +225,7 @@ export const JobCard: React.FC<JobCardProps> = ({
                 toast('Failure', 3000, 'Failed to create job', '')();
             }
         }
-    }
+    };
 
     const payoutList = useMemo(() => {
         if (localData.type === 'Task') {
@@ -240,7 +237,7 @@ export const JobCard: React.FC<JobCardProps> = ({
 
     useEffect(() => {
         setLocalData(CloneObject(data));
-    }, [data])
+    }, [data]);
 
     useEffect(() => {
         if (localData.type === 'Bounties' && countWinners) {
@@ -258,14 +255,17 @@ export const JobCard: React.FC<JobCardProps> = ({
 
     useEffect(() => {
         if (localData.type === 'Task' && countContributors !== undefined) {
-            console.log('check1')
+            console.log('check1');
             if (countContributors === 0) {
-                console.log('check2')
-                setLocalData({...localData, payouts: []})
+                console.log('check2');
+                setLocalData({ ...localData, payouts: [] });
                 return;
             }
             if (countContributors < localData.payouts.length) {
-                setLocalData({ ...localData, payouts: localData.payouts.slice(0, countContributors) });
+                setLocalData({
+                    ...localData,
+                    payouts: localData.payouts.slice(0, countContributors),
+                });
                 return;
             }
             const payouts = localData.payouts.slice(0, countContributors);
@@ -307,14 +307,22 @@ export const JobCard: React.FC<JobCardProps> = ({
                     )}
                 >
                     <div className={css.item_type}>
-                        <div className={css.item_type_btn} onClick={() => isEdit && onChangeType('Task')}>
+                        <div
+                            className={css.item_type_btn}
+                            onClick={() => isEdit && onChangeType('Task')}
+                            data-analytics-click="job_type_radio_task"
+                        >
                             <Radio
                                 className={css.item_type_radio}
                                 checked={localData.type === 'Task'}
                             />
                             <span>Task</span>
                         </div>
-                        <div className={css.item_type_btn} onClick={() => isEdit && onChangeType('Bounties')}>
+                        <div
+                            className={css.item_type_btn}
+                            onClick={() => isEdit && onChangeType('Bounties')}
+                            data-analytics-click="job_type_radio_bounty"
+                        >
                             <Radio
                                 className={css.item_type_radio}
                                 checked={localData.type === 'Bounties'}
@@ -332,6 +340,7 @@ export const JobCard: React.FC<JobCardProps> = ({
                         classNameAdd={css.item_skills_add}
                         title="Skills"
                         addLabel="Add Skill"
+                        dataClickId="job_card_skills"
                         disabled={!isEdit}
                     />
                     {localData.type === 'Bounties' && (
@@ -342,6 +351,7 @@ export const JobCard: React.FC<JobCardProps> = ({
                                 value={countWinners}
                                 onChange={onChangeWinners}
                                 disabled={!isEdit}
+                                data-analytics-click="job_card_winners_input"
                             />
                         </div>
                     )}
@@ -353,6 +363,7 @@ export const JobCard: React.FC<JobCardProps> = ({
                                 value={countContributors}
                                 onChange={onChangeContributors}
                                 disabled={!isEdit}
+                                data-analytics-click="job_card_contributors_input"
                             />
                         </div>
                     )}
@@ -369,7 +380,11 @@ export const JobCard: React.FC<JobCardProps> = ({
                             <span>Set Up Wallet</span>
                         </button> */}
                         {payoutList.map((payout, key) => (
-                            <div className={css.item_row} key={key}>
+                            <div
+                                className={css.item_row}
+                                key={key}
+                                data-analytics-click="job_card_payout_row"
+                            >
                                 <Payout
                                     data={payout}
                                     onChange={(payout) => onChangePayout(payout, key)}
@@ -382,6 +397,7 @@ export const JobCard: React.FC<JobCardProps> = ({
                                             className={css.item_prevBtn}
                                             disabled={payoutIndex === 0}
                                             onClick={onPrevIndex}
+                                            data-analytics-click="job_card_bounty_amount_prev"
                                         >
                                             <ArrowDownIcon />
                                         </button>
@@ -389,6 +405,7 @@ export const JobCard: React.FC<JobCardProps> = ({
                                             className={css.item_nextBtn}
                                             disabled={payoutIndex === localData.payouts.length - 1}
                                             onClick={onNextIndex}
+                                            data-analytics-click="job_card_bounty_amount_next"
                                         >
                                             <ArrowDownIcon />
                                         </button>
@@ -404,10 +421,11 @@ export const JobCard: React.FC<JobCardProps> = ({
                         )} */}
                         {localData.payouts.length > 0 && isEdit && (
                             <div className={css.item_footer}>
-                                <Button 
-                                    className={css.item_submitBtn} 
+                                <Button
+                                    className={css.item_submitBtn}
                                     onClick={onSave}
-                                    color="green" 
+                                    color="green"
+                                    data-analytics-click='job_card_save_payout_button'
                                 >
                                     <span>Save {localData.type === 'Task' ? "Task" : "Bounty"}</span>
                                 </Button>

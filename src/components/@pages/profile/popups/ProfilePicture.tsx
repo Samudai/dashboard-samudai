@@ -9,11 +9,11 @@ import styles from '../styles/ProfilePicture.module.scss';
 import Sprite from 'components/sprite';
 
 interface ProfilePictureProps {
-    avatar: File | string | null;
-    className?: string;
+      avatar: File | string | null;
+      className?: string;
     title?: string;
-    onChange: (file: File) => void;
-    handleNFT: (file: string) => void;
+      onChange: (file: File) => void;
+      handleNFT: (file: string) => void;
 }
 
 const ProfilePicture: React.FC<ProfilePictureProps> = ({

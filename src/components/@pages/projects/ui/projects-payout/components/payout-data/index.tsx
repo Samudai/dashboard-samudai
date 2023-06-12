@@ -192,6 +192,7 @@ export const PayoutData: React.FC<PayoutDataProps> = ({
                 )}
                 isDisabled={!editMode}
                 placeholder='Provider'
+                data-analytics-click='payout_add_transaction_provider'
             />
 
             <ReactSelect
@@ -206,6 +207,7 @@ export const PayoutData: React.FC<PayoutDataProps> = ({
                 )}
                 isDisabled={!editMode}
                 placeholder='Currency'
+                data-analytics-click='payout_add_transaction_currency'
             />
 
             <Input 
@@ -215,6 +217,7 @@ export const PayoutData: React.FC<PayoutDataProps> = ({
                 pattern="[0-9]*"
                 disabled={!editMode}
                 placeholder='Amount'
+                data-analytics-click='payout_add_transaction_amount'
             />
 
             <div className={css.data_controls}>
@@ -245,6 +248,7 @@ export const PayoutData: React.FC<PayoutDataProps> = ({
                         <button 
                             className={css.data_submitBtn}
                             onClick={onSubmit}
+                            data-analytics-click='payout_add_transaction_submit'
                         >
                             <MarkIcon />
                         </button>

@@ -1,15 +1,15 @@
 import React, { useEffect, useState } from 'react';
+import * as PushAPI from '@pushprotocol/restapi';
+import { ENV } from '@pushprotocol/restapi/src/lib/constants';
+import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
+import { changeChatKey, selectChatKey } from 'store/features/chats/slice';
+import { selectAccount } from 'store/features/common/slice';
+import store from 'store/store';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Popup from 'components/@popups/components/Popup/Popup';
+import { Chat } from 'components/tasks-board/ui/chat';
 import CloseButton from 'ui/@buttons/Close/Close';
 import css from './jobs-chat.module.scss';
-import { Chat } from 'components/tasks-board/ui/chat';
-import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
-import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import { ENV } from '@pushprotocol/restapi/src/lib/constants';
-import { selectAccount } from 'store/features/common/slice';
-import * as PushAPI from '@pushprotocol/restapi';
-import store from 'store/store';
-import { changeChatKey, selectChatKey } from 'store/features/chats/slice';
 
 interface JobsChatProps {
     member: IMember;
@@ -38,33 +38,28 @@ export const JobsChat: React.FC<JobsChatProps> = ({ member, onClose }) => {
             });
         }
         const newPgpDecryptedPvtKey = await PushAPI.chat.decryptPGPKey({
-            encryptedPGPPrivateKey: user ? user.encryptedPrivateKey : newUser?.encryptedPrivateKey, 
-            signer: _signer
+            encryptedPGPPrivateKey: user ? user.encryptedPrivateKey : newUser?.encryptedPrivateKey,
+            signer: _signer,
         });
         dispatch(changeChatKey({ chatKey: newPgpDecryptedPvtKey }));
         setPgpDecryptedKey(newPgpDecryptedPvtKey);
-    }
+    };
 
     useEffect(() => {
         if (pgpDecryptedPvtKey) {
             setPgpDecryptedKey(pgpDecryptedPvtKey);
-        }
-        else if (account && !pgpDecryptedKey) {
+        } else if (account && !pgpDecryptedKey) {
             initializePush(account);
-        };
+        }
     }, [account, pgpDecryptedPvtKey]);
 
     return (
-        <Popup className={css.assignees}>
+        <Popup className={css.assignees} dataParentId="chat_modal">
             <div className={css.assignees_head}>
                 <h2 className={css.assignees_title}>Chats</h2>
                 <CloseButton className={css.assignees_closeBtn} onClick={() => onClose?.()} />
             </div>
-            <Chat
-                data={member}
-                pgpDecryptedPvtKey={pgpDecryptedKey}
-                account={account}
-            />
+            <Chat data={member} pgpDecryptedPvtKey={pgpDecryptedKey} account={account} />
         </Popup>
     );
 };

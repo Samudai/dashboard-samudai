@@ -1,16 +1,17 @@
 import React from 'react';
+import { useParams } from 'react-router-dom';
 import { ProjectsFilePreview } from '../projects-file-preview';
-import { TaskFile, NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
+import { NotificationsEnums, TaskFile } from '@samudai_xyz/gateway-consumer-types';
 import { useScrollbar } from 'hooks/useScrollbar';
 import FileInput from 'ui/@form/FileInput/FileInput';
 import UploadIcon from 'ui/SVG/UploadIcon';
-import css from './projects-files.module.scss';
-import { toast } from 'utils/toast';
-import { FileUploadType, StorageType } from 'utils/types/FileUpload';
 import { uploadFile } from 'utils/fileupload/fileupload';
 import sendNotification from 'utils/notification/sendNotification';
+import { toast } from 'utils/toast';
+import { FileUploadType, StorageType } from 'utils/types/FileUpload';
 import { getMemberId } from 'utils/utils';
-import { useParams } from 'react-router-dom';
+import css from './projects-files.module.scss';
+
 
 interface ProjectsFilesProps {
     taskId: string;
@@ -21,7 +22,12 @@ interface ProjectsFilesProps {
 
 const validExtensions = ['pdf', 'doc', 'csv', 'xlsx', 'docx', 'png', 'jpg', 'jpeg'];
 
-export const ProjectsFiles: React.FC<ProjectsFilesProps> = ({ taskId, files, updateDetails, access }) => {
+export const ProjectsFiles: React.FC<ProjectsFilesProps> = ({
+    taskId,
+    files,
+    updateDetails,
+    access,
+}) => {
     const { ref: listRef, isScrollbar } = useScrollbar<HTMLUListElement>();
     const { daoid, projectId } = useParams<{
         daoid: string;
@@ -75,6 +81,7 @@ export const ProjectsFiles: React.FC<ProjectsFilesProps> = ({ taskId, files, upd
                         name="media"
                         onChange={handleFileLoad}
                         className={css.files_uploadBtn}
+                        dataAnalyticsId="task_upload_file_button"
                     >
                         <UploadIcon />
                         <span>Upload Files</span>
@@ -85,9 +92,7 @@ export const ProjectsFiles: React.FC<ProjectsFilesProps> = ({ taskId, files, upd
                 <ul className={css.files_list}>
                     {files.map((file) => (
                         <li className={css.files_item} key={file.task_file_id}>
-                            <ProjectsFilePreview 
-                                file={file} 
-                            />
+                            <ProjectsFilePreview file={file} />
                         </li>
                     ))}
                 </ul>

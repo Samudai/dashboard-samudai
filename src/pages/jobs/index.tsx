@@ -129,7 +129,7 @@ const Jobs: React.FC = () => {
     }, [jobType, jobsList]);
 
     return (
-        <div className={styles.root}>
+        <div className={styles.root} data-analytics-page="jobs">
             <div className={clsx('container', styles.container)}>
                 <Breadcrumbs 
                     className={styles.root_breadcrumbs}

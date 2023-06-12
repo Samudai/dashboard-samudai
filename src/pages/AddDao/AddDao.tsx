@@ -94,7 +94,7 @@ const AddDao: React.FC = () => {
 
     return !load ? (
         <>
-            <div className="sign-up" style={{ minHeight: '80vh' }}>
+            <div className="sign-up" style={{ minHeight: '80vh' }} data-analytics-page="add_new_dao">
                 <SwitchTransition mode="out-in">
                     <CSSTransition key={modal} classNames="modal" timeout={500}>
                         <div className="sign-up__modal">

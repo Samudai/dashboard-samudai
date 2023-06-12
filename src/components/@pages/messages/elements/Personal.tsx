@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useParams } from 'react-router-dom';
+import { ContentSkeleton } from '../content-skeleton';
 import { SidebarSkeleton } from '../sidebar-skeleton';
 import * as PushAPI from '@pushprotocol/restapi';
 import { ENV } from '@pushprotocol/restapi/src/lib/constants';
@@ -56,7 +57,6 @@ import {
 import { data as messagesData } from '../temp_data';
 import Attachments from './Attachments';
 import styles from '../styles/Personal.module.scss';
-import { ContentSkeleton } from '../content-skeleton';
 
 enum Tabs {
     Conversations = 'Conversations',
@@ -399,7 +399,10 @@ const Personal: React.FC = (props) => {
     };
 
     return (
-        <div className={clsx(styles.chat, activeChat !== null && styles.chat_active)}>
+        <div
+            className={clsx(styles.chat, activeChat !== null && styles.chat_active)}
+            data-analytics-page="messages_personal"
+        >
             {/* {activeChat && (
         <button className={styles.allMessagesBtn} onClick={() => setActiveChat(null)}>
           <ArrowLeftIcon />
@@ -421,13 +424,17 @@ const Personal: React.FC = (props) => {
               <PlusIcon />
               <span>Create New</span>
             </Button> */}
-                        <div className={styles.sidebarControls}>
+                        <div
+                            className={styles.sidebarControls}
+                            data-analytics-parent="navigation_sidebar"
+                        >
                             {Object.values(Tabs).map((tab) => (
                                 <button
                                     onClick={() => setActiveTab(tab)}
                                     className={styles.sidebarControlsBtn}
                                     data-active={tab === activeTab}
                                     key={tab}
+                                    data-analytics-click={tab}
                                 >
                                     {tab}
                                 </button>

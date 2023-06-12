@@ -41,7 +41,7 @@ const Twitter: React.FC = () => {
     }, [daoid]);
 
     return (
-        <Block media={media} className={styles.root}>
+        <Block media={media} className={styles.root} data-analytics-parent="twitter_widget">
             {data.length > 0 && false && (
                 <Block.Header>
                     <Block.Title>

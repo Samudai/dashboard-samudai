@@ -3,12 +3,12 @@ import React from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import SettingsLayout from 'root/layouts/settings/settings.layout';
-import { 
-  selectAccessList, 
-  selectActiveDao, 
-  selectGcal, 
-  selectNotion, 
-  selectTwitterData,
+import {
+    selectAccessList,
+    selectActiveDao,
+    selectGcal,
+    selectNotion,
+    selectTwitterData,
 } from 'store/features/common/slice';
 import { useLazyGetConnectedQuery } from 'store/services/Settings/settings';
 import { useTypedSelector } from 'hooks/useStore';
@@ -23,249 +23,249 @@ import styles from 'styles/pages/integrations.module.scss';
 interface IntegrationsProps {}
 
 interface connectedList {
-  discord: {
-    connected: boolean;
-    value: string;
-  };
-  twitter: {
-    connected: boolean;
-    value: string;
-  };
-  snapshot: {
-    connected: boolean;
-    value: string;
-  };
-  gcal: {
-    connected: boolean;
-    value: string;
-  };
-  gnosis: {
-    connected: boolean;
-    value: string;
-  };
+    discord: {
+        connected: boolean;
+        value: string;
+    };
+    twitter: {
+        connected: boolean;
+        value: string;
+    };
+    snapshot: {
+        connected: boolean;
+        value: string;
+    };
+    gcal: {
+        connected: boolean;
+        value: string;
+    };
+    gnosis: {
+        connected: boolean;
+        value: string;
+    };
 }
 
 const Integrations: React.FC<IntegrationsProps> = (props) => {
-  const [list, setList] = useState<connectedList>({
-    discord: {
-      connected: false,
-      value: '',
-    },
-    twitter: {
-      connected: false,
-      value: '',
-    },
-    snapshot: {
-      connected: false,
-      value: '',
-    },
-    gcal: {
-      connected: false,
-      value: '',
-    },
-    gnosis: {
-      connected: false,
-      value: '',
-    },
-  });
+    const [list, setList] = useState<connectedList>({
+        discord: {
+            connected: false,
+            value: '',
+        },
+        twitter: {
+            connected: false,
+            value: '',
+        },
+        snapshot: {
+            connected: false,
+            value: '',
+        },
+        gcal: {
+            connected: false,
+            value: '',
+        },
+        gnosis: {
+            connected: false,
+            value: '',
+        },
+    });
 
-  const activeDao = useTypedSelector(selectActiveDao);
-  const [notionConnected, setNotionConnected] = useState(false);
-  const [getConnections, { isLoading }] = useLazyGetConnectedQuery();
-  const gcalConnected = useTypedSelector(selectGcal);
-  const twitterData = useTypedSelector(selectTwitterData);
-  const { daoid } = useParams();
-  const access = useTypedSelector(selectAccessList)[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
+    const activeDao = useTypedSelector(selectActiveDao);
+    const [notionConnected, setNotionConnected] = useState(false);
+    const [getConnections, { isLoading }] = useLazyGetConnectedQuery();
+    const gcalConnected = useTypedSelector(selectGcal);
+    const twitterData = useTypedSelector(selectTwitterData);
+    const { daoid } = useParams();
+    const access = useTypedSelector(selectAccessList)[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
 
-  const navigate = useNavigate();
+    const navigate = useNavigate();
 
-  useEffect(() => {
-    if (!access) {
-      navigate(`/dashboard/1`)
-    }
-  }, [daoid]);
+    useEffect(() => {
+        if (!access) {
+            navigate(`/dashboard/1`);
+        }
+    }, [daoid]);
 
-  const getConnectedApps = () => {
-    getConnections(activeDao!)
-      .unwrap()
-      .then((res) => {
-        res?.data?.forEach((item) => {
-          switch (item.pluginType) {
-            case 'gnosis':
-              setList((prev) => ({
-                ...prev,
-                gnosis: {
-                  connected: item.connected,
-                  value: item.connected ? item.value! : '',
-                },
-              }));
-              break;
-            case 'discord':
-              setList((prev) => ({
-                ...prev,
-                discord: {
-                  connected: item.connected,
-                  value: item.connected ? item.value! : '',
-                },
-              }));
-              break;
-            case 'twitter':
-              setList((prev) => ({
-                ...prev,
-                twitter: {
-                  connected: item.connected,
-                  value: item.connected ? item.value! : '',
-                },
-              }));
-              break;
-            case 'snapshot':
-              setList((prev) => ({
-                ...prev,
-                snapshot: {
-                  connected: item.connected,
-                  value: item.connected ? item.value! : '',
-                },
-              }));
-              break;
-            case 'gcal':
-              setList((prev) => ({
-                ...prev,
-                gcal: {
-                  connected: item.connected,
-                  value: item.connected ? item.value! : '',
-                },
-              }));
-              break;
-          }
-        });
-        console.log(list);
-      })
-      .catch(() => {
-        console.log('error');
-      });
-  };
-
-  useEffect(() => {
-    getConnections(activeDao!, true)
-      .unwrap()
-      .then((res) => {
-        res?.data?.forEach((item) => {
-          switch (item.pluginType) {
-            case 'gnosis':
-              setList((prev) => ({
-                ...prev,
-                gnosis: {
-                  connected: item.connected,
-                  value: item.connected ? item.value! : '',
-                },
-              }));
-              break;
-            case 'discord':
-              setList((prev) => ({
-                ...prev,
-                discord: {
-                  connected: item.connected,
-                  value: item.connected ? item.value! : '',
-                },
-              }));
-              break;
-            case 'twitter':
-              setList((prev) => ({
-                ...prev,
-                twitter: {
-                  connected: item.connected,
-                  value: item.connected ? item.value! : '',
-                },
-              }));
-              break;
-            case 'snapshot':
-              setList((prev) => ({
-                ...prev,
-                snapshot: {
-                  connected: item.connected,
-                  value: item.connected ? item.value! : '',
-                },
-              }));
-              break;
-            case 'gcal':
-              setList((prev) => ({
-                ...prev,
-                gcal: {
-                  connected: item.connected,
-                  value: item.connected ? item.value! : '',
-                },
-              }));
-              break;
-          }
-        });
-        console.log(list);
-      })
-      .catch(() => {
-        console.log('error');
-      });
-  }, [activeDao]);
-
-  useEffect(() => {
-    function checkUserData() {
-      const connectedApp = 'notion';
-      const localData = localStorage.getItem(connectedApp);
-      if (!!localData) {
-        setNotionConnected(localData === 'true');
-      }
-    }
-    window.addEventListener('storage', checkUserData);
-    return () => {
-      window.removeEventListener('storage', checkUserData);
+    const getConnectedApps = () => {
+        getConnections(activeDao!)
+            .unwrap()
+            .then((res) => {
+                res?.data?.forEach((item) => {
+                    switch (item.pluginType) {
+                        case 'gnosis':
+                            setList((prev) => ({
+                                ...prev,
+                                gnosis: {
+                                    connected: item.connected,
+                                    value: item.connected ? item.value! : '',
+                                },
+                            }));
+                            break;
+                        case 'discord':
+                            setList((prev) => ({
+                                ...prev,
+                                discord: {
+                                    connected: item.connected,
+                                    value: item.connected ? item.value! : '',
+                                },
+                            }));
+                            break;
+                        case 'twitter':
+                            setList((prev) => ({
+                                ...prev,
+                                twitter: {
+                                    connected: item.connected,
+                                    value: item.connected ? item.value! : '',
+                                },
+                            }));
+                            break;
+                        case 'snapshot':
+                            setList((prev) => ({
+                                ...prev,
+                                snapshot: {
+                                    connected: item.connected,
+                                    value: item.connected ? item.value! : '',
+                                },
+                            }));
+                            break;
+                        case 'gcal':
+                            setList((prev) => ({
+                                ...prev,
+                                gcal: {
+                                    connected: item.connected,
+                                    value: item.connected ? item.value! : '',
+                                },
+                            }));
+                            break;
+                    }
+                });
+                console.log(list);
+            })
+            .catch(() => {
+                console.log('error');
+            });
     };
-  }, []);
 
-  return (
-    <React.Fragment>
-      {isLoading ? (
-        <Loader />
-      ) : (
-        <ul className={styles.list}>
-          <IntegrationsConnectItem
-            name="Discord"
-            icon="/img/socials/discord.svg"
-            isConnected
-            value={list.discord.value}
-            getConnections={getConnectedApps}
-            component='dao'
-          />
-          <IntegrationsConnectItem
-            name="Safe"
-            icon="/img/icons/gnosis.png"
-            isConnected={list.gnosis.connected}
-            value={list.gnosis.value}
-            getConnections={getConnectedApps}
-          />
-          <IntegrationsConnectItem
-            name="Snapshot"
-            icon={'/img/icons/snapshot.png'}
-            contentModal={<ConnectSnapshot />}
-            isConnected={list.snapshot.connected}
-            value={list.snapshot.value}
-            getConnections={getConnectedApps}
-          />
-          <GcalIntegration
-            name="Google Calendar"
-            icon="/img/socials/google-calendar.svg"
-            isConnected={list.gcal.connected || gcalConnected}
-            value={list.gcal.value}
-          />
-          <IntegrationsConnectItem
-            name="Twitter"
-            icon="/img/socials/twitter.svg"
-            contentModal={<ConnectTwitter />}
-            isConnected={list.twitter.connected || twitterData.connected}
-            value={list.twitter.value || twitterData.value}
-            getConnections={getConnectedApps}
-          />
-        </ul>
-      )}
-    </React.Fragment>
-  );
+    useEffect(() => {
+        getConnections(activeDao!, true)
+            .unwrap()
+            .then((res) => {
+                res?.data?.forEach((item) => {
+                    switch (item.pluginType) {
+                        case 'gnosis':
+                            setList((prev) => ({
+                                ...prev,
+                                gnosis: {
+                                    connected: item.connected,
+                                    value: item.connected ? item.value! : '',
+                                },
+                            }));
+                            break;
+                        case 'discord':
+                            setList((prev) => ({
+                                ...prev,
+                                discord: {
+                                    connected: item.connected,
+                                    value: item.connected ? item.value! : '',
+                                },
+                            }));
+                            break;
+                        case 'twitter':
+                            setList((prev) => ({
+                                ...prev,
+                                twitter: {
+                                    connected: item.connected,
+                                    value: item.connected ? item.value! : '',
+                                },
+                            }));
+                            break;
+                        case 'snapshot':
+                            setList((prev) => ({
+                                ...prev,
+                                snapshot: {
+                                    connected: item.connected,
+                                    value: item.connected ? item.value! : '',
+                                },
+                            }));
+                            break;
+                        case 'gcal':
+                            setList((prev) => ({
+                                ...prev,
+                                gcal: {
+                                    connected: item.connected,
+                                    value: item.connected ? item.value! : '',
+                                },
+                            }));
+                            break;
+                    }
+                });
+                console.log(list);
+            })
+            .catch(() => {
+                console.log('error');
+            });
+    }, [activeDao]);
+
+    useEffect(() => {
+        function checkUserData() {
+            const connectedApp = 'notion';
+            const localData = localStorage.getItem(connectedApp);
+            if (!!localData) {
+                setNotionConnected(localData === 'true');
+            }
+        }
+        window.addEventListener('storage', checkUserData);
+        return () => {
+            window.removeEventListener('storage', checkUserData);
+        };
+    }, []);
+
+    return (
+        <React.Fragment data-analytics-page="settings_dao_integrations">
+            {isLoading ? (
+                <Loader />
+            ) : (
+                <ul className={styles.list} data-analytics-parent="dao_integrations">
+                    <IntegrationsConnectItem
+                        name="Discord"
+                        icon="/img/socials/discord.svg"
+                        isConnected
+                        value={list.discord.value}
+                        getConnections={getConnectedApps}
+                        component="dao"
+                    />
+                    <IntegrationsConnectItem
+                        name="Safe"
+                        icon="/img/icons/gnosis.png"
+                        isConnected={list.gnosis.connected}
+                        value={list.gnosis.value}
+                        getConnections={getConnectedApps}
+                    />
+                    <IntegrationsConnectItem
+                        name="Snapshot"
+                        icon={'/img/icons/snapshot.png'}
+                        contentModal={<ConnectSnapshot />}
+                        isConnected={list.snapshot.connected}
+                        value={list.snapshot.value}
+                        getConnections={getConnectedApps}
+                    />
+                    <GcalIntegration
+                        name="Google Calendar"
+                        icon="/img/socials/google-calendar.svg"
+                        isConnected={list.gcal.connected || gcalConnected}
+                        value={list.gcal.value}
+                    />
+                    <IntegrationsConnectItem
+                        name="Twitter"
+                        icon="/img/socials/twitter.svg"
+                        contentModal={<ConnectTwitter />}
+                        isConnected={list.twitter.connected || twitterData.connected}
+                        value={list.twitter.value || twitterData.value}
+                        getConnections={getConnectedApps}
+                    />
+                </ul>
+            )}
+        </React.Fragment>
+    );
 };
 
 export default Integrations;

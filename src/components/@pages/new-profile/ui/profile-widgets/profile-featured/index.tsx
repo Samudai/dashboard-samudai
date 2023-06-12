@@ -1,14 +1,14 @@
 import React from 'react';
-import clsx from 'clsx';
-import { useProfile } from 'components/@pages/new-profile/providers';
 import { ProjectsSkeleton } from '../../profile-skeleton';
-import { useScrollbar } from 'hooks/useScrollbar';
-import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import { ProfileFeaturedModal } from '../profile-featured-modal';
-import css from './profile-featured.module.scss';
-import Button from 'ui/@buttons/Button/Button';
-import usePopup from 'hooks/usePopup';
 import { FeaturedProjects } from '@samudai_xyz/gateway-consumer-types';
+import clsx from 'clsx';
+import usePopup from 'hooks/usePopup';
+import { useScrollbar } from 'hooks/useScrollbar';
+import { useProfile } from 'components/@pages/new-profile/providers';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import Button from 'ui/@buttons/Button/Button';
+import css from './profile-featured.module.scss';
 
 export const ProfileFeatured: React.FC = () => {
     const { userData, loading, isMyProfile, updateData } = useProfile();
@@ -23,55 +23,48 @@ export const ProfileFeatured: React.FC = () => {
         updateData({
             ...userData,
             member: {
-              ...userData.member,
-              featured_projects
-            }
+                ...userData.member,
+                featured_projects,
+            },
         });
     };
 
-    if(loading) {
-        return <ProjectsSkeleton />
+    if (loading) {
+        return <ProjectsSkeleton />;
     }
 
-    if(featured_projects.length === 0) {
+    if (featured_projects.length === 0) {
         return (
             <div className={css.projects}>
                 <h3 className={css.title}>Featured Projects</h3>
 
                 <div className={css.skel_content}>
                     <div className={css.skel_container}>
-
-                        <img 
-                            className={css.skel_icon}
-                            src="/img/oction.svg"
-                            alt="icon"
-                        />
+                        <img className={css.skel_icon} src="/img/oction.svg" alt="icon" />
 
                         {isMyProfile ? (
                             <>
                                 <p className={css.skel_text}>
-                                    No Featured Projects.
-                                    Flaunt some Right Now!
+                                    No Featured Projects. Flaunt some Right Now!
                                 </p>
 
                                 <Button
                                     className={css.skel_btn}
                                     color="orange-outlined"
                                     onClick={featuredProjectsModal.open}
+                                    data-analytics-click="add_featured_project_button"
                                 >
                                     <span>Add Featured Project</span>
                                 </Button>
                             </>
                         ) : (
                             <p className={css.skel_text}>
-                                No Featured Projects.
-                                Working on some right now!
+                                No Featured Projects. Working on some right now!
                             </p>
                         )}
-
                     </div>
                 </div>
-                <PopupBox 
+                <PopupBox
                     active={featuredProjectsModal.active}
                     onClose={featuredProjectsModal.toggle}
                     children={
@@ -83,7 +76,7 @@ export const ProfileFeatured: React.FC = () => {
                     }
                 />
             </div>
-        )
+        );
     }
 
     return (
@@ -103,7 +96,7 @@ export const ProfileFeatured: React.FC = () => {
                             <div className={css.item}>
                                 <div className={css.item_img}>
                                     <img
-                                        src={"/mockup/img/project.jpg"}
+                                        src={'/mockup/img/project.jpg'}
                                         alt="img"
                                         className="img-cover"
                                     />
@@ -124,7 +117,7 @@ export const ProfileFeatured: React.FC = () => {
                 </ul>
             </div>
 
-            <PopupBox 
+            <PopupBox
                 active={featuredProjectsModal.active}
                 onClose={featuredProjectsModal.toggle}
                 children={
@@ -132,7 +125,8 @@ export const ProfileFeatured: React.FC = () => {
                         data={featured_projects}
                         onClose={featuredProjectsModal.close}
                         callback={handleUpdate}
-                    />}
+                    />
+                }
             />
         </div>
     );

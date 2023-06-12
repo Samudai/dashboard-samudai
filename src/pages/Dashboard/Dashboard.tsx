@@ -75,10 +75,6 @@ const Dao = () => {
                             widgets: res.data?.dashboards?.[0]?.widgets || widgets,
                         })
                     );
-                    mixpanel.track('Page Visit', {
-                        daoId: daoid,
-                        daoName: activeDaoName,
-                    });
                     sendDaoAnalytics({
                         dao_id: daoid,
                         member_id: getMemberId() || '',
@@ -159,6 +155,7 @@ const Dao = () => {
                 flexDirection: 'column',
                 height: '100vh',
             }}
+            data-analytics-page="dao_dashboard"
         >
             <div style={{ color: 'white', marginBottom: '20px' }}>
                 {activeDaoName} has been token gated, please verify
@@ -172,7 +169,7 @@ const Dao = () => {
             {isFetching ? (
                 <Loader />
             ) : (
-                <div className="page-dao">
+                <div className="page-dao" data-analytics-page="dao_dashboard">
                     <DaoHead />
                     <div className="container page-dao__container">
                         <div className="page-dao__dashboard">

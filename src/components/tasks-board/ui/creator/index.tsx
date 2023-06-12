@@ -1,52 +1,57 @@
-
 import React, { useEffect, useRef, useState } from 'react';
 import Button from 'ui/@buttons/Button/Button';
 import CloseButton from 'ui/@buttons/Close/Close';
 import TextArea from 'ui/@form/TextArea/TextArea';
-import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import PlusIcon from 'ui/SVG/PlusIcon';
+import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import css from './creator.module.scss';
 
 interface CreatorProps {
     columnId?: number;
     onSubmit?: (title: string, columnId: number) => Promise<void>;
+    dataClickIds?: {
+        createButton: string;
+        titleInput: string;
+        submitButton: string;
+    };
 }
 
 const useFocus = () => {
-    const htmlElRef = useRef<HTMLTextAreaElement>(null)
-    const setFocus = () => {htmlElRef.current &&  htmlElRef.current.focus()}
+    const htmlElRef = useRef<HTMLTextAreaElement>(null);
+    const setFocus = () => {
+        htmlElRef.current && htmlElRef.current.focus();
+    };
 
-    return [ htmlElRef, setFocus ] 
-}
+    return [htmlElRef, setFocus];
+};
 
-export const Creator: React.FC<CreatorProps> = ({ columnId, onSubmit }) => {
+export const Creator: React.FC<CreatorProps> = ({ columnId, onSubmit, dataClickIds }) => {
     const [inputValue, setInputValue] = useState('');
     const [isCreate, setIsCreate] = useState(false);
 
     const handleSubmit = async () => {
         let title = inputValue.trim();
-        if(
-            columnId !== undefined && 
-            onSubmit !== undefined &&
-            title.length > 0
-        ) {
+        if (columnId !== undefined && onSubmit !== undefined && title.length > 0) {
             onSubmit(title, columnId).then(() => {
                 setIsCreate(false);
                 setInputValue('');
             });
         }
-    }
+    };
 
     return (
         <div className={css.creator} data-card>
             {!isCreate && (
-                <button 
-                    className={css.creator_createBtn}
-                    onClick={setIsCreate.bind(null, true)}
-                >
-                    <PlusIcon />
-                    <span>Add Card</span>
-                </button>
+                <div data-analytics-parent={dataClickIds?.createButton}>
+                    <button
+                        className={css.creator_createBtn}
+                        onClick={setIsCreate.bind(null, true)}
+                        data-analytics-click="add_card_button"
+                    >
+                        <PlusIcon />
+                        <span>Add Card</span>
+                    </button>
+                </div>
             )}
             {isCreate && (
                 <>
@@ -56,22 +61,24 @@ export const Creator: React.FC<CreatorProps> = ({ columnId, onSubmit }) => {
                         value={inputValue}
                         onChange={(ev) => setInputValue(ev.target.value)}
                         placeholder="Enter a title for this card..."
-                        onKeyDown={e => {
+                        onKeyDown={(e) => {
                             if (e.key === 'Enter') {
                                 handleSubmit();
                             }
                         }}
+                        data-analytics-click={dataClickIds?.titleInput}
                     />
                     <div className={css.creator_controls}>
-                        <Button 
-                            className={css.creator_submitBtn} 
-                            onClick={handleSubmit}  
+                        <Button
+                            className={css.creator_submitBtn}
+                            onClick={handleSubmit}
                             color="orange"
+                            data-analytics-click={dataClickIds?.submitButton}
                         >
                             <span>Add Card</span>
                         </Button>
 
-                        <CloseButton 
+                        <CloseButton
                             className={css.creator_cancelBtn}
                             onClick={setIsCreate.bind(null, false)}
                         />
@@ -86,4 +93,4 @@ export const Creator: React.FC<CreatorProps> = ({ columnId, onSubmit }) => {
             )}
         </div>
     );
-}
+};

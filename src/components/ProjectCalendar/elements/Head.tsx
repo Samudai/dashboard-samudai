@@ -54,6 +54,7 @@ const Head: React.FC<HeadProps> = ({ month, activeTab, onChangeMonth, onChangeTa
               className={styles.tabItem}
               data-active={tab === activeTab}
               onClick={() => onChangeTab(tab)}
+              data-analytics-click={`project_calendar_tab_${tab}`}
             >
               <span>{tab}</span>
             </li>

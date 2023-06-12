@@ -49,7 +49,7 @@ const Connections: React.FC = () => {
 
     return (
         <ContributorLayout>
-            <div className={styles.container}>
+            <div className={styles.container} data-analytics-page="contributor_connections">
                 <RouteHeader className={styles.routeHeader} title="Connections">
                     <BackButton
                         className={styles.back}

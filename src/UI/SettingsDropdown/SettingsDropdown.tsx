@@ -49,7 +49,9 @@ const SettingsDropdown: React.FC<SettingsDropdownProps> = ({
 
     useEffect(() => {
         if (selectRef.current) {
-            selectRef.current.addEventListener('click', function () {setActive(!active)});
+            selectRef.current.addEventListener('click', function () {
+                setActive(!active);
+            });
         }
     });
 
@@ -64,6 +66,7 @@ const SettingsDropdown: React.FC<SettingsDropdownProps> = ({
                 onClick={onClickButton}
                 ref={buttonRef}
                 type="button"
+                data-analytics-click="settings_dropdown_button"
             >
                 {button || <DetailIcon type="vertical" />}
             </button>

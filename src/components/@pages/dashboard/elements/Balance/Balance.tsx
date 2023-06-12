@@ -6,6 +6,7 @@ import { GnosisTypes } from '@samudai_xyz/web3-sdk';
 import { ethers } from 'ethers';
 import {
     changeTokenCurrency,
+    selectAccess,
     selectAccessList,
     selectActiveDao,
     selectProvider,
@@ -63,7 +64,7 @@ const Balance: React.FC = (props = {}) => {
     }, [daoid]);
     const tokenCurrency = useTypedSelector(selectTokenCurrency);
     return (
-        <Block className="total-balance">
+        <Block className="total-balance" data-analytics-parent="wallet_widget">
             <Block.Header>
                 <Block.Title type="h4">Total Wallet Balance</Block.Title>
             </Block.Header>

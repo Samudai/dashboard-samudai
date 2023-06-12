@@ -264,6 +264,7 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
                             data-active={visibility === vis}
                             onClick={() => setVisibility(vis)}
                             key={vis}
+                            data-analytics-click={vis + '_checkbox'}
                         >
                             <Checkbox
                                 active={visibility === vis}
@@ -285,6 +286,7 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
                 className={styles.saveBtn}
                 onClick={handleSave}
                 disabled={disabled}
+                data-analytics-click="save_button"
             >
                 <span>Save</span>
             </Button>

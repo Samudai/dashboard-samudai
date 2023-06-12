@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useUpdateDomainTagsForWorkMutation } from 'store/services/userProfile/userProfile';
 import useInput from 'hooks/useInput';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
@@ -6,10 +7,9 @@ import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import SetupSkillsSelected from 'components/@signup/ProfileSetup/steps/SetupSkills/elements/SetupSkillsSelected';
 import Button from 'ui/@buttons/Button/Button';
 import TextArea from 'ui/@form/TextArea/TextArea';
-import css from './profile-works-modal.module.scss';
 import { toast } from 'utils/toast';
-import { useUpdateDomainTagsForWorkMutation } from 'store/services/userProfile/userProfile';
 import { getMemberId } from 'utils/utils';
+import css from './profile-works-modal.module.scss';
 
 interface ProfileWorksModalProps {
     data: string[];
@@ -17,7 +17,11 @@ interface ProfileWorksModalProps {
     onClose?: () => void;
 }
 
-export const ProfileWorksModal: React.FC<ProfileWorksModalProps> = ({ data, onUpdate, onClose }) => {
+export const ProfileWorksModal: React.FC<ProfileWorksModalProps> = ({
+    data,
+    onUpdate,
+    onClose,
+}) => {
     const [link, setLink, _, clearlink] = useInput<HTMLTextAreaElement>('');
     const [works, setWorks] = useState<string[]>(data || []);
 
@@ -45,13 +49,13 @@ export const ProfileWorksModal: React.FC<ProfileWorksModalProps> = ({ data, onUp
             .catch(() => {
                 onUpdate(data);
                 toast('Failure', 5000, 'Add Work tags failed', '')();
-            })
+            });
     };
 
     console.log(works);
 
     return (
-        <Popup className={css.works}>
+        <Popup className={css.works} dataParentId="profile_works_modal">
             <PopupTitle icon="/img/icons/setup.png" title="Open to Work" />
             <PopupSubtitle text="Select relevant roles" className={css.subtitle} />
             <SetupSkillsSelected skills={works} onRemoveSkill={onRemoveTags} />
@@ -68,18 +72,19 @@ export const ProfileWorksModal: React.FC<ProfileWorksModalProps> = ({ data, onUp
                         if (validate(link.trim())) {
                             setWorks([...works, link]);
                         } else {
-                            toast(
-                                'Failure',
-                                5000,
-                                'Tags cannot contain special characters',
-                                ''
-                            )();
+                            toast('Failure', 5000, 'Tags cannot contain special characters', '')();
                         }
                         clearlink();
                     }
                 }}
+                data-analytics-click="add_new_roles_input"
             />
-            <Button color="green" className={css.postBtn} onClick={handleTags}>
+            <Button
+                color="green"
+                className={css.postBtn}
+                onClick={handleTags}
+                data-analytics-click="done_button"
+            >
                 <span>Done</span>
             </Button>
         </Popup>

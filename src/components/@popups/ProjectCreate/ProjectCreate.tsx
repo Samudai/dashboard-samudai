@@ -1,15 +1,11 @@
 import Popup from '../components/Popup/Popup';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
-import {
-  ActivityEnums,
-  ProjectEnums,
-} from '@samudai_xyz/gateway-consumer-types';
+import { ActivityEnums, ProjectEnums } from '@samudai_xyz/gateway-consumer-types';
 import { changeDaoProgress, selectActiveDao, selectDaoProgress, selectRoles } from 'store/features/common/slice';
 import { addSingleProject } from 'store/features/projects/projectSlice';
+import { useUpdateDaoProgressMutation } from 'store/services/Dao/dao';
 import { getProjectByMemberIdQRequest } from 'store/services/projects/model';
-import {
-  useAddProjectsByMemberMutation, useGetProjectByMemberIdMutation,
-} from 'store/services/userProfile/userProfile';
+import { useAddProjectsByMemberMutation, useGetProjectByMemberIdMutation } from 'store/services/userProfile/userProfile';
 import store from 'store/store';
 import useInput from 'hooks/useInput';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
@@ -19,12 +15,11 @@ import { updateActivity } from 'utils/activity/updateActivity';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import styles from './ProjectCreate.module.scss';
-import { useUpdateDaoProgressMutation } from 'store/services/Dao/dao';
 
 
 interface ProjectCreateProps {
-  fetch1?: (arg0: getProjectByMemberIdQRequest) => void;
-  onClose?: () => void;
+    fetch1?: (arg0: getProjectByMemberIdQRequest) => void;
+    onClose?: () => void;
 }
 
 const ProjectCreate: React.FC<ProjectCreateProps> = ({ onClose }) => {
@@ -35,16 +30,16 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ onClose }) => {
   const roles = useTypedSelector(selectRoles);
   const [ addProjectApi ] = useAddProjectsByMemberMutation();
   const [ getProjects ] = useGetProjectByMemberIdMutation();
-  const [updateDaoProgress] = useUpdateDaoProgressMutation();
-  const daoProgress = useTypedSelector(selectDaoProgress);
+const [updateDaoProgress] = useUpdateDaoProgressMutation();
+const daoProgress = useTypedSelector(selectDaoProgress);
 
-  const handleAddProject = () => {
+const handleAddProject = () => {
     const localData = localStorage.getItem('signUp');
     const parsedData = !!localData && JSON.parse(localData);
     const member_id = !!parsedData && parsedData.member_id;
 
     if (!title || title === '')
-      return toast('Failure', 5000, 'Invalid Title', 'Title cannot be empty')();
+        return toast('Failure', 5000, 'Invalid Title', 'Title cannot be empty')();
 
     const payload = {
       member_id: member_id,
@@ -116,30 +111,36 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ onClose }) => {
       });
   };
 
-  return (
-    <Popup className={styles.root} onClose={onClose}>
-      <PopupTitle
-        icon="/img/icons/line-star.png"
-        className={styles.mainTitle}
-        title={
-          <>
-            Create <strong>New</strong> Project on Samudai
-          </>
-        }
-      />
+    return (
+        <Popup className={styles.root} onClose={onClose} dataParentId="new_project_modal">
+            <PopupTitle
+                icon="/img/icons/line-star.png"
+                className={styles.mainTitle}
+                title={
+                    <>
+                        Create <strong>New</strong> Project on Samudai
+                    </>
+                }
+            />
 
-      <Input
-        value={title}
-        className={styles.inputTitle}
-        placeholder="Title of project"
-        onChange={setTitle}
-      />
+            <Input
+                value={title}
+                className={styles.inputTitle}
+                placeholder="Title of project"
+                onChange={setTitle}
+                data-analytics-click="project_title_input"
+            />
 
-      <Button color="orange" className={styles.submit} onClick={handleAddProject}>
-        <span>Create Project</span>
-      </Button>
-    </Popup>
-  );
+            <Button
+                color="orange"
+                className={styles.submit}
+                onClick={handleAddProject}
+                data-analytics-click="create_project_button"
+            >
+                <span>Create Project</span>
+            </Button>
+        </Popup>
+    );
 };
 
 export default ProjectCreate;

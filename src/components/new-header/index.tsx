@@ -116,12 +116,13 @@ const Header: React.FC = () => {
 
     useEffect(() => {
         setCurrLink(activeLink);
-    }, [activeLink])
+    }, [activeLink]);
 
     return (
         <header
             className={clsx(css.header, currLink.groupName === '' && css.headerNone)}
-            onMouseLeave={() => setCurrLink(activeLink)}   
+            onMouseLeave={() => setCurrLink(activeLink)}
+            data-analytics-parent="header"
         >
             <div className="container">
                 <div className={css.header_content}>
@@ -133,20 +134,25 @@ const Header: React.FC = () => {
                                         groupName: item.name,
                                         links: item.sublinks.slice(),
                                     });
-                                    navigate(item.sublinks[0].getHref({
-                                        daoId: activeDao,
-                                        accountId: accountData?.data?.member_id || '',
-                                    }));
+                                    navigate(
+                                        item.sublinks[0].getHref({
+                                            daoId: activeDao,
+                                            accountId: accountData?.data?.member_id || '',
+                                        })
+                                    );
                                 }}
+                                data-analytics-click={`header_item_${item.name}`}
                                 className={clsx(
                                     css.header_nav_item,
                                     currLink.groupName === item.name && css.header_nav_itemActive
                                 )}
                                 key={item.name}
-                                onMouseEnter={() => setCurrLink({
-                                    groupName: item.name,
-                                    links: item.sublinks.slice(),
-                                })}
+                                onMouseEnter={() =>
+                                    setCurrLink({
+                                        groupName: item.name,
+                                        links: item.sublinks.slice(),
+                                    })
+                                }
                             >
                                 {<item.icon />}
                                 <span>{item.name}</span>
@@ -154,7 +160,11 @@ const Header: React.FC = () => {
                         ))}
                     </nav>
 
-                    <button className={css.header_feedBtn} onClick={feedModal.open}>
+                    <button
+                        className={css.header_feedBtn}
+                        onClick={feedModal.open}
+                        data-analytics-click={`header_item_feed`}
+                    >
                         <span>Feed</span>
                         <img src="/img/icons/stars.png" alt="✦" />
                     </button>
@@ -165,6 +175,7 @@ const Header: React.FC = () => {
                         {/* <NavLink 
                             to={`/${activeDao}/notifications`}
                             className={css.header_controls_btn}
+                            data-analytics-click="header_notifications_button"
                         >
                             <NotificationIcon />
                         </NavLink> */}
@@ -198,7 +209,6 @@ const Header: React.FC = () => {
                     >
                         <HeaderUser />
                     </div>
-
                 </div>
             </div>
             <HeaderNav

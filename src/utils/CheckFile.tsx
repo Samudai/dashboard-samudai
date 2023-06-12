@@ -131,6 +131,14 @@ const ConnectWalletComp: React.FC = () => {
               dao_id: activeDAO !== '' ? activeDAO : null,
               timestamp: new Date().toUTCString(),
             });
+
+            window.analytics.identify(`${res?.data?.member?.data.member_id}`, {
+                email: res?.data?.member?.data.email,
+                id: res?.data?.member?.data.member_id,
+                name: res?.data?.member?.data.name,
+                username: res?.data?.member?.data.username,
+                wallet_address: res?.data?.member?.data.default_wallet_address,
+            });
             // store.dispatch({ type: 'socket/connect' });
 
             return res;

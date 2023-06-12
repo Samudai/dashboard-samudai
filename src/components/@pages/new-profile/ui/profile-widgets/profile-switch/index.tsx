@@ -1,10 +1,10 @@
 import { BlockTitleSkeleton } from '../../profile-skeleton';
-import { useProfile } from 'components/@pages/new-profile/providers';
-import css from './profile-switch.module.scss';
-import Switch from 'ui/Switch/Switch';
 import { useUpdateOpenForOpportunityMutation } from 'store/services/userProfile/userProfile';
+import { useProfile } from 'components/@pages/new-profile/providers';
+import Switch from 'ui/Switch/Switch';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
+import css from './profile-switch.module.scss';
 
 export const ProfileSwitch = () => {
     const { userData, loading, updateData } = useProfile();
@@ -15,26 +15,26 @@ export const ProfileSwitch = () => {
     const handleUpdate = async () => {
         if (!userData) return;
 
-        const oldData = {...userData};
+        const oldData = { ...userData };
         const newData = {
             ...userData,
             member: {
-              ...userData.member,
-              open_for_opportunity: !userData.member.open_for_opportunity
-            }
-        }
+                ...userData.member,
+                open_for_opportunity: !userData.member.open_for_opportunity,
+            },
+        };
 
         updateData(newData);
 
         await updateOpenForOpportunity({
-          member_id: memberId,
-          open_for_opportunity: !userData.member.open_for_opportunity
+            member_id: memberId,
+            open_for_opportunity: !userData.member.open_for_opportunity,
         })
             .unwrap()
             .catch((err) => {
                 toast('Failure', 3000, 'Failed to update Open for Jobs', '')();
                 updateData(oldData);
-            })
+            });
     };
 
     if (loading || !userData) {
@@ -47,9 +47,10 @@ export const ProfileSwitch = () => {
         <div className={css.openJobs}>
             <p className={css.openJobs_title}>Open for Jobs</p>
             <Switch
-              active={memberData.open_for_opportunity}
-              className={css.openJobs_switch}
-              onClick={handleUpdate}
+                active={memberData.open_for_opportunity}
+                className={css.openJobs_switch}
+                onClick={handleUpdate}
+                data-analytics-click="open_for_jobs_toggle"
             />
         </div>
     );

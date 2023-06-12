@@ -2,6 +2,7 @@ import React from 'react';
 import { useRef } from 'react';
 import clsx from 'clsx';
 import styles from './FileInput.module.scss';
+import data from '../../../components/@popups/EventCreate/data';
 
 interface FileInputProps {
   children?: React.ReactNode;
@@ -13,6 +14,7 @@ interface FileInputProps {
   onDragOver?: (event: React.DragEvent<HTMLDivElement>) => void;
   onDragLeave?: (event: React.DragEvent<HTMLDivElement>) => void;
   onDrop?: (event: React.DragEvent<HTMLDivElement>) => void;
+  dataAnalyticsId?: string;
 }
 
 const FileInput: React.FC<FileInputProps> = ({
@@ -25,6 +27,7 @@ const FileInput: React.FC<FileInputProps> = ({
   onDragLeave,
   onDragOver,
   onDrop,
+  dataAnalyticsId,
 }) => {
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -49,6 +52,8 @@ const FileInput: React.FC<FileInputProps> = ({
       onDrop={onDrop}
       onDragOver={onDragOver}
       onDragLeave={onDragLeave}
+      data-analytics-click={dataAnalyticsId}
+      
     >
       <input
         ref={inputRef}

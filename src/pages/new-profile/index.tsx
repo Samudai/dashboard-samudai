@@ -16,8 +16,8 @@ import {
 } from 'components/@pages/new-profile';
 import PersonAddIcon from 'ui/SVG/PersonAddIcon';
 import Head from 'ui/head';
-import css from './profile.module.scss';
 import { getMemberId } from 'utils/utils';
+import css from './profile.module.scss';
 import usePopup from 'hooks/usePopup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Invite from 'components/UserProfile/InvitePopUp';
@@ -34,8 +34,12 @@ const Profile: React.FC = () => {
             head={
                 <Head
                     breadcrumbs={[
-                        { name: 'Profile' }, 
-                        { name: isMyProfile ? 'Your Profile' : (userData?.member.username || "Loading...") }
+                        { name: 'Profile' },
+                        {
+                            name: isMyProfile
+                                ? 'Your Profile'
+                                : userData?.member.username || 'Loading...',
+                        },
                     ]}
                     breadcrumbsComp={
                         <button className={css.contributor_inviteBtn} onClick={inviteModal.open}>
@@ -53,7 +57,6 @@ const Profile: React.FC = () => {
             {!isMyProfile && (
                 <>
                     <div className={css.row}>
-
                         <div className={css.col}>
                             <div className={css.col_item}>
                                 <ProfileWorks />
@@ -65,11 +68,9 @@ const Profile: React.FC = () => {
                         </div>
 
                         <div className={css.col}>
-
                             <div className={css.col_item}>
                                 <ProfileFeatured />
                             </div>
-
                         </div>
                     </div>
 
@@ -86,13 +87,12 @@ const Profile: React.FC = () => {
                     </div>
                 </>
             )}
-            
+
             {isMyProfile && (
                 <>
                     {/* {true && <ProfileProgress />} */}
 
-                     <div className={css.row} data-mt>
-
+                    <div className={css.row} data-mt data-analytics-parent="profile_main_content">
                         <div className={css.col}>
                             <div className={css.col_item}>
                                 <ProfileWorks />
@@ -101,12 +101,12 @@ const Profile: React.FC = () => {
                             <div className={css.col_item}>
                                 <ProfileSkills />
                             </div>
-                            
+
                             <div className={css.col_item}>
                                 <ProfileProjects />
                             </div>
                         </div>
-                      
+
                         <div className={css.col}>
                             <div className={css.col_item}>
                                 <ProfileFeatured />
@@ -116,18 +116,17 @@ const Profile: React.FC = () => {
                                 <ProfileConnections />
                             </div>
                         </div>
-                   
                     </div>
 
-                    <div className={css.row} data-mt>
+                    <div className={css.row} data-mt data-analytics-parent="profile_main_content">
                         <ProfileEvents />
                     </div>
 
-                    <div className={css.row} data-mt>
+                    <div className={css.row} data-mt data-analytics-parent="profile_main_content">
                         <ProfileRating />
                     </div>
 
-                    <div className={css.row} data-mt>
+                    <div className={css.row} data-mt data-analytics-parent="profile_main_content">
                         <ProfileBadges />
                     </div>
                 </>

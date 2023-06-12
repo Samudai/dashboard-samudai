@@ -4,9 +4,9 @@ import usePopup from 'hooks/usePopup';
 import { useProfile } from 'components/@pages/new-profile';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Sprite from 'components/sprite';
+import Button from 'ui/@buttons/Button/Button';
 import UserSkill from 'ui/UserSkill/UserSkill';
 import css from './profile-works.module.scss';
-import Button from 'ui/@buttons/Button/Button';
 
 export const ProfileWorks = () => {
     const { userData, loading, isMyProfile, updateData } = useProfile();
@@ -46,7 +46,12 @@ export const ProfileWorks = () => {
                                 <p className={css.skel_text}>
                                     Add things that you’re Open to Work for.
                                 </p>
-                                <Button className={css.skel_btn} color='orange-outlined' onClick={worksModal.open}>
+                                <Button
+                                    className={css.skel_btn}
+                                    color="orange-outlined"
+                                    onClick={worksModal.open}
+                                    data-analytics-click="add_open_to_work_button"
+                                >
                                     Add Open to work
                                 </Button>
                             </>
@@ -61,7 +66,11 @@ export const ProfileWorks = () => {
                         ))}
                         {isMyProfile && (
                             <li className={css.list_item}>
-                                <button className={css.addBtn} onClick={worksModal.open}>
+                                <button
+                                    className={css.addBtn}
+                                    onClick={worksModal.open}
+                                    data-analytics-click="add_more_work_button"
+                                >
                                     <Sprite url="/img/sprite.svg#plus" />
                                     <span>Add more</span>
                                 </button>

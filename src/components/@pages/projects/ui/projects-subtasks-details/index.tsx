@@ -1,31 +1,31 @@
 import React, { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
+import { useFetchProject } from '../../lib/hooks/use-fetch-project';
 import { ProjectsMember } from '../projects-member';
+import { PayoutItem } from '../projects-payout/components';
+import { ActivityEnums, SubTask } from '@samudai_xyz/gateway-consumer-types';
+import clsx from 'clsx';
 import dayjs from 'dayjs';
+import { useLazyGetSubTaskDetailsQuery } from 'store/services/projects/tasks';
+import { useUpdateSubTaskMutation } from 'store/services/projects/totalProjects';
+import store from 'store/store';
+import { useObjectState } from 'hooks/use-object-state';
 import Popup from 'components/@popups/components/Popup/Popup';
 import { useSubtaskState } from 'components/tasks-board/providers/withSubtasks';
+import Button from 'ui/@buttons/Button/Button';
 import CloseButton from 'ui/@buttons/Close/Close';
+import Input from 'ui/@form/Input/Input';
+import TextArea from 'ui/@form/TextArea/TextArea';
+import DatePicker from 'ui/@form/date-picker/date-picker';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import CalendarIcon from 'ui/SVG/CalendarIcon';
 import PenIcon from 'ui/SVG/PenIcon';
-import css from './projects-subtasks-details.module.scss';
-import Button from 'ui/@buttons/Button/Button';
-import { ActivityEnums, SubTask } from '@samudai_xyz/gateway-consumer-types';
-import { useLazyGetSubTaskDetailsQuery } from 'store/services/projects/tasks';
-import Input from 'ui/@form/Input/Input';
-import { useObjectState } from 'hooks/use-object-state';
-import DatePicker from 'ui/@form/date-picker/date-picker';
-import { IMember } from 'utils/types/User';
-import TextArea from 'ui/@form/TextArea/TextArea';
-import { useUpdateSubTaskMutation } from 'store/services/projects/totalProjects';
-import { toast } from 'utils/toast';
-import { getMemberId } from 'utils/utils';
-import clsx from 'clsx';
-import { PayoutItem } from '../projects-payout/components';
-import createrCss from '../projects-task-cr/projects-task-details.module.scss';
 import { updateActivity } from 'utils/activity/updateActivity';
-import store from "store/store";
-import { useParams } from 'react-router-dom';
-import { useFetchProject } from '../../lib/hooks/use-fetch-project';
+import { toast } from 'utils/toast';
+import { IMember } from 'utils/types/User';
+import { getMemberId } from 'utils/utils';
+import createrCss from '../projects-task-cr/projects-task-details.module.scss';
+import css from './projects-subtasks-details.module.scss';
 import { useTypedSelector } from 'hooks/useStore';
 import { selectProjectid } from 'store/features/common/slice';
 
@@ -37,7 +37,11 @@ interface ProjectsSubtasksDetailsProps {
 
 type TaskTabs = 'payouts';
 
-export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = ({ data, access, personal }) => {
+export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = ({
+    data,
+    access, 
+    personal,
+}) => {
     const [editMode, setEditMode] = useState(false);
     const [subTaskData, setSubTaskData] = useObjectState<SubTask>(data);
     const [reviewer, setReviewer] = useState<IMember | null>();
@@ -61,7 +65,7 @@ export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = (
                 setSubTaskData(res.data!);
                 setReviewer(res.data?.poc_member);
                 setContributors(res.data?.assignees);
-            })
+            });
     };
 
     const onSave = () => {
@@ -76,11 +80,12 @@ export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = (
                 position: subTaskData.position,
                 updated_by: getMemberId(),
                 poc_member_id: reviewer?.member_id || '',
-                assignee_member: contributors?.map(i => i.member_id)
+                assignee_member: contributors?.map((i) => i.member_id),
             },
         };
 
-        updateSubTask(payload).unwrap()
+        updateSubTask(payload)
+            .unwrap()
             .then((res) => {
                 updateActivity({
                     dao_id: daoid!,
@@ -91,26 +96,26 @@ export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = (
                     action_type: ActivityEnums.ActionType.SUBTASK_UPDATED,
                     visibility: projectData?.project.visibility!,
                     member: {
-                            username: store.getState().commonReducer?.member?.data.username || '',
-                            profile_picture:
-                                    store.getState().commonReducer?.member?.data.profile_picture || '',
+                        username: store.getState().commonReducer?.member?.data.username || '',
+                        profile_picture:
+                            store.getState().commonReducer?.member?.data.profile_picture || '',
                     },
                     dao: {
-                            dao_name: store.getState().commonReducer?.activeDaoName || '',
-                            profile_picture: store.getState().commonReducer?.profilePicture || '',
+                        dao_name: store.getState().commonReducer?.activeDaoName || '',
+                        profile_picture: store.getState().commonReducer?.profilePicture || '',
                     },
                     project: {
-                            project_name: projectData?.project.title!,
+                        project_name: projectData?.project.title!,
                     },
                     subtask: {
-                            subtask_name: subTaskData.title,
+                        subtask_name: subTaskData.title,
                     },
                     action: {
-                            message: '',
+                        message: '',
                     },
                     metadata: {
-                            id: subTaskData.subtask_id!,
-                            title: subTaskData.title,
+                        id: subTaskData.subtask_id!,
+                        title: subTaskData.title,
                     },
                 });
                 setEditMode(false);
@@ -119,17 +124,21 @@ export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = (
             })
             .catch((err) => {
                 toast('Failure', 5000, 'Failed to update subtask', err?.data?.message)();
-            })
+            });
     };
 
     useEffect(() => {
         if (data?.subtask_id) fetchDetails();
-    }, [data?.subtask_id])
+    }, [data?.subtask_id]);
 
     return (
-        <Popup className={css.subtask}>
+        <Popup className={css.subtask} dataParentId="subtask_details_sidebar">
             <div className={css.subtask_header}>
-                <button className={css.subtask_header_closeBtn} onClick={subtaskDetailState.close}>
+                <button
+                    className={css.subtask_header_closeBtn}
+                    onClick={subtaskDetailState.close}
+                    data-analytics-click="back_button"
+                >
                     <ArrowLeftIcon />
                     <span>Back</span>
                 </button>
@@ -137,12 +146,15 @@ export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = (
                 <h4 className={css.subtask_header_title}>Subtask</h4>
 
                 <div className={css.subtask_header_controls}>
-                    {!editMode && access && (<button
-                        className={css.subtask_header_editBtn}
-                        onClick={setEditMode.bind(null, true)}
-                    >
-                        <PenIcon />
-                    </button>)}
+                    {!editMode && access && (
+                        <button
+                            className={css.subtask_header_editBtn}
+                            onClick={setEditMode.bind(null, true)}
+                            data-analytics-click="edit_subtask_pencil_button"
+                        >
+                            <PenIcon />
+                        </button>
+                    )}
                     <CloseButton
                         className={css.subtask_header_crossBtn}
                         onClick={subtaskDetailState.close}
@@ -156,6 +168,7 @@ export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = (
                         value={subTaskData.title}
                         onChange={(ev) => setSubTaskData({ title: ev.target.value })}
                         placeholder="Type title..."
+                        data-analytics-click="edit_subtask_title_input"
                     />
                 )}
                 {!editMode && <h3 className={css.subtask_header_title}>{subTaskData.title}</h3>}
@@ -172,7 +185,10 @@ export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = (
                         <DatePicker
                             className={css.subtask_deadline_picker}
                             value={subTaskData.deadline ? dayjs(subTaskData.deadline) : null}
-                            onChange={(deadline) => deadline && setSubTaskData({ deadline: deadline.toISOString() })}
+                            onChange={(deadline) =>
+                                deadline && setSubTaskData({ deadline: deadline.toISOString() })
+                            }
+                            dataClickId="edit_subtask_deadline_input"
                         />
                     )}
                     {!editMode && (
@@ -197,7 +213,7 @@ export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = (
                         </div>
                         <div className={css.subtask_members_col}>
                             <ProjectsMember
-                                values={contributors|| []}
+                                values={contributors || []}
                                 onChange={(contributors) => setContributors(contributors)}
                                 disabled={!editMode}
                                 title="Contributors"
@@ -223,16 +239,15 @@ export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = (
                     <h4 className={css.subtask_description_title}>Description</h4>
                     {editMode && (
                         <TextArea
-                           value={subTaskData.description}
-                           onChange={e => setSubTaskData({ description: e.target.value })}
-                           placeholder='Enter description'
-                           className={css.subtask_description_input}
+                            value={subTaskData.description}
+                            onChange={(e) => setSubTaskData({ description: e.target.value })}
+                            placeholder="Enter description"
+                            data-analytics-click="edit_subtask_description"
+                            className={css.subtask_description_input}
                         />
                     )}
                     {!editMode && (
-                        <p className={css.subtask_description_editor}>
-                            {subTaskData.description}
-                        </p>
+                        <p className={css.subtask_description_editor}>{subTaskData.description}</p>
                     )}
                 </div>
 
@@ -272,7 +287,12 @@ export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = (
 
                 {editMode && (
                     <div className={css.creator_controls}>
-                        <Button className={css.creator_submitBtn} color="green" onClick={onSave}>
+                        <Button
+                            className={css.creator_submitBtn}
+                            color="green"
+                            onClick={onSave}
+                            data-analytics-click="save_subtask_edits"
+                        >
                             <span>Save</span>
                         </Button>
                     </div>

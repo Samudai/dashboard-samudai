@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { DropResult } from 'react-beautiful-dnd';
+import { useParams } from 'react-router-dom';
 import { SubtasksBoard } from '../subtasks-board';
 import {
     AccessEnums,
@@ -9,8 +10,12 @@ import {
     TaskResponse,
 } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
+import { selectAccessList } from 'store/features/common/slice';
+import { createTaskRequest } from 'store/services/projects/model';
 import { useHorizontalScroll } from 'hooks/useHorizontalScroll';
 import { useScrollbar } from 'hooks/useScrollbar';
+import { useTypedSelector } from 'hooks/useStore';
+import { ProjectsPayout, ProjectsPostJob } from 'components/@pages/projects';
 import {
     countAllTasks,
     groupByContributor,
@@ -22,19 +27,14 @@ import { ProjectsTaskDetails } from 'components/@pages/projects/ui/projects-task
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import { useCreateTask } from 'components/tasks-board/lib/hooks';
 import { WithSubtasks, useSubtaskState } from 'components/tasks-board/providers/withSubtasks';
+import { toast } from 'utils/toast';
+import { getMemberId } from 'utils/utils';
+import { Assignees } from '../assignees';
 import { Board } from '../board';
 import { Creator } from '../creator';
 import { Head } from '../head';
 import { Task } from '../task';
 import css from './tasks-board.module.scss';
-import { Assignees } from '../assignees';
-import { ProjectsPayout, ProjectsPostJob } from 'components/@pages/projects';
-import { useTypedSelector } from 'hooks/useStore';
-import { selectAccessList } from 'store/features/common/slice';
-import { getMemberId } from 'utils/utils';
-import { useParams } from 'react-router-dom';
-import { toast } from 'utils/toast';
-import { createTaskRequest } from 'store/services/projects/model';
 
 interface TasksBoardProps {
     className?: string;
@@ -55,11 +55,12 @@ function TasksBoardWrapper({
     project,
     onUpdate,
     option,
-    onChangeOption
+    onChangeOption,
 }: TasksBoardProps) {
     const [taskData, setTaskData] = useState(items);
 
-    const { subtaskState, detailState, assigneesState, payoutState, postJobState } = useSubtaskState();
+    const { subtaskState, detailState, assigneesState, payoutState, postJobState } =
+        useSubtaskState();
     const { targetRef } = useHorizontalScroll<HTMLDivElement>({
         ignoreElements: '[data-card]',
     });
@@ -69,16 +70,19 @@ function TasksBoardWrapper({
     const memberId = getMemberId();
     const daoAccess = useTypedSelector(selectAccessList)?.[daoid!];
 
-    const adminAccess = useMemo(() => (
-        daoAccess === AccessEnums.AccessType.MANAGE_DAO ||
-        daoAccess === AccessEnums.AccessType.MANAGE_PROJECT ||
-        project.poc_member_id === memberId
-    ), [daoid, project]);
+    const adminAccess = useMemo(
+        () =>
+            daoAccess === AccessEnums.AccessType.MANAGE_DAO ||
+            daoAccess === AccessEnums.AccessType.MANAGE_PROJECT ||
+            project.poc_member_id === memberId,
+        [daoid, project]
+    );
 
-    const taskAccess = useMemo(() => (
-        daoAccess === AccessEnums.AccessType.CREATE_TASK ||
-        project.poc_member_id === memberId
-    ), [daoid, project]);
+    const taskAccess = useMemo(
+        () =>
+            daoAccess === AccessEnums.AccessType.CREATE_TASK || project.poc_member_id === memberId,
+        [daoid, project]
+    );
 
     const contributorAccess = project.contributors?.includes(memberId);
 
@@ -102,10 +106,12 @@ function TasksBoardWrapper({
         }
         if (!(adminAccess || taskAccess || contributorAccess)) {
             return toast('Failure', 3000, `You don't have access for this action`, '')();
-        };
-        const lastColumnId = columns.sort((a,b) => b.column_id - a.column_id)[0].column_id;
-        if ((+destination.droppableId === lastColumnId ||
-                +source.droppableId === lastColumnId) && !adminAccess) {
+        }
+        const lastColumnId = columns.sort((a, b) => b.column_id - a.column_id)[0].column_id;
+        if (
+            (+destination.droppableId === lastColumnId || +source.droppableId === lastColumnId) &&
+            !adminAccess
+        ) {
             return toast('Failure', 3000, `You don't have access for this action`, '')();
         }
 
@@ -153,11 +159,12 @@ function TasksBoardWrapper({
     };
 
     const handleCreateTask = (title: string, columnId: number) => {
-        const currTasks = taskData.filter(task => task.col === columnId)
-                            .sort((task1, task2) => task1.position - task2.position);
+        const currTasks = taskData
+            .filter((task) => task.col === columnId)
+            .sort((task1, task2) => task1.position - task2.position);
 
         const oldTasks = [...taskData];
-        
+
         const newTask: createTaskRequest = {
             task: {
                 project_id: project.project_id!,
@@ -165,16 +172,15 @@ function TasksBoardWrapper({
                 created_by: memberId as string,
                 poc_member_id: memberId as string,
                 col: columnId,
-                position: currTasks.length ? currTasks[currTasks.length-1].position + 65536 : 65536,
-            }
+                position: currTasks.length
+                    ? currTasks[currTasks.length - 1].position + 65536
+                    : 65536,
+            },
         };
 
         setTaskData([...taskData, newTask.task as TaskResponse]);
 
-        return onSubmit(
-            newTask,
-            project
-        ).catch(() => setTaskData(oldTasks));
+        return onSubmit(newTask, project).catch(() => setTaskData(oldTasks));
     };
 
     useEffect(() => {
@@ -197,11 +203,16 @@ function TasksBoardWrapper({
                             renderItems[0]?.data || columns.map((column) => ({ column, items: [] }))
                         }
                         menu={adminAccess}
+                        data-analytics-parent="task_board_header"
                     />
                     <div ref={ref} className={`orange-scrollbar ${css.board_container}`}>
                         {renderItems.map((item, index) =>
                             item.data.length > 0 ? (
-                                <div className={css.board_box} key={index}>
+                                <div
+                                    className={css.board_box}
+                                    key={index}
+                                    data-analytics-click={item.type}
+                                >
                                     {['contributor', 'department'].includes(item.type) && (
                                         <div className={css.board_heading}>
                                             {item.type === 'department' && (
@@ -248,12 +259,23 @@ function TasksBoardWrapper({
                                                 }
                                             />
                                         )}
-                                        renderCreator={(adminAccess || taskAccess) ? (columnId) => (
-                                            <Creator
-                                                columnId={columnId}
-                                                onSubmit={handleCreateTask}
-                                            />
-                                        ) : undefined}
+                                        renderCreator={
+                                            adminAccess || taskAccess
+                                                ? (columnId) => (
+                                                      <Creator
+                                                          columnId={columnId}
+                                                          onSubmit={handleCreateTask}
+                                                          dataClickIds={{
+                                                              createButton:
+                                                                  'task_card_create_button',
+                                                              titleInput: 'task_card_title_input',
+                                                              submitButton:
+                                                                  'task_card_create_submit',
+                                                          }}
+                                                      />
+                                                  )
+                                                : undefined
+                                        }
                                     />
                                 </div>
                             ) : null
@@ -281,18 +303,15 @@ function TasksBoardWrapper({
                     />
                 }
             />
-            <PopupBox 
+            <PopupBox
                 active={assigneesState.active}
                 onClose={assigneesState.close}
                 effect="side"
                 children={
-                    <Assignees
-                        taskData={assigneesState.payload}
-                        onClose={assigneesState.close}
-                    />
+                    <Assignees taskData={assigneesState.payload} onClose={assigneesState.close} />
                 }
             />
-            <PopupBox 
+            <PopupBox
                 active={payoutState.active}
                 onClose={payoutState.close}
                 effect="side"
@@ -301,21 +320,18 @@ function TasksBoardWrapper({
                         onClose={payoutState.close}
                         link={{
                             type: 'task',
-                            id: payoutState.payload!
+                            id: payoutState.payload!,
                         }}
-                        taskData={items.find(i => i.task_id === payoutState.payload)!}
+                        taskData={items.find((i) => i.task_id === payoutState.payload)!}
                     />
                 }
             />
-            <PopupBox 
+            <PopupBox
                 active={postJobState.active}
                 onClose={postJobState.close}
                 effect="side"
                 children={
-                    <ProjectsPostJob 
-                        data={postJobState.payload!} 
-                        onClose={postJobState.close}
-                    />
+                    <ProjectsPostJob data={postJobState.payload!} onClose={postJobState.close} />
                 }
             />
         </>

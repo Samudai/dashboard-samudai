@@ -1,39 +1,52 @@
 import React, { useEffect, useState } from 'react';
 import { CSSTransition } from 'react-transition-group';
+import { useBounty, useJobs } from '../../libs/hooks';
 import { JobsPayout } from '../jobs-payout';
 import { JobsSkills } from '../jobs-skills';
+import {
+    AccessEnums,
+    ActivityEnums,
+    BountyResponse,
+    JobsEnums,
+    OpportunityResponse,
+} from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
+import dayjs, { Dayjs } from 'dayjs';
 import { Descendant } from 'slate';
+import {
+    changeDaoProgress,
+    selectAccessList,
+    selectDaoList,
+    selectDaoProgress,
+    selectMemberData,
+    selectRoles,
+} from 'store/features/common/slice';
+import { updateSelectDao } from 'store/features/jobs/slice';
+import { useUpdateDaoProgressMutation } from 'store/services/Dao/dao';
+import { createBountyRequest, createOpportunityRequest } from 'store/services/jobs/model';
+import { useGetSkillListForJobQuery } from 'store/services/jobs/totalJobs';
+import { useLazyGetTasksByProjectIdQuery } from 'store/services/projects/totalProjects';
+import { useGetProjectByMemberIdMutation } from 'store/services/userProfile/userProfile';
 import { useObjectState } from 'hooks/use-object-state';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { ProjectsMember } from 'components/@pages/projects/ui/projects-member';
 import Popup from 'components/@popups/components/Popup/Popup';
 import { Editor, deserialize, serialize } from 'components/editor';
 import { PayoutBounty, PayoutMultiple, PayoutSingle } from 'components/payout';
+import { PayoutTotal } from 'components/payout';
+import { createPayoutDef, getPositions, totalPayout } from 'components/payout/lib';
 import { IBountyPayout, IPayout } from 'components/payout/types';
+import { PayoutAdd } from 'components/payout/ui/payout-add';
 import Button from 'ui/@buttons/Button/Button';
 import CloseButton from 'ui/@buttons/Close/Close';
 import Input from 'ui/@form/Input/Input';
 import Select from 'ui/@form/Select/Select';
-import { IMember } from 'utils/types/User';
-import css from './jobs-add-modal.module.scss';
-import { createPayoutDef, getPositions, totalPayout } from 'components/payout/lib';
-import { PayoutAdd } from 'components/payout/ui/payout-add';
-import { toast } from 'utils/toast';
 import DatePicker from 'ui/@form/date-picker/date-picker';
-import dayjs, { Dayjs } from 'dayjs';
-import { createBountyRequest, createOpportunityRequest } from 'store/services/jobs/model';
-import { AccessEnums, ActivityEnums, BountyResponse, JobsEnums, OpportunityResponse } from '@samudai_xyz/gateway-consumer-types';
+import { toast } from 'utils/toast';
+import { IMember } from 'utils/types/User';
 import { getMemberId, getRawText } from 'utils/utils';
-import { useBounty, useJobs } from '../../libs/hooks';
-import { useGetProjectByMemberIdMutation } from 'store/services/userProfile/userProfile';
-import { changeDaoProgress, selectAccessList, selectDaoList, selectDaoProgress, selectMemberData, selectRoles } from 'store/features/common/slice';
-import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import { useLazyGetTasksByProjectIdQuery } from 'store/services/projects/totalProjects';
-import { updateSelectDao } from 'store/features/jobs/slice';
-import { useGetSkillListForJobQuery } from 'store/services/jobs/totalJobs';
-import { PayoutTotal } from 'components/payout';
 import viewModalCss from '../jobs-view-modal/jobs-view-modal.module.scss';
-import { useUpdateDaoProgressMutation } from 'store/services/Dao/dao';
+import css from './jobs-add-modal.module.scss';
 
 interface JobsAddModalProps {
     type: 'task' | 'bounty';
@@ -69,7 +82,13 @@ const optionApplicants = [
     { value: false, label: 'No' },
 ];
 
-export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bountyData, isEdit, onClose }) => {
+export const JobsAddModal: React.FC<JobsAddModalProps> = ({
+    type,
+    jobData,
+    bountyData,
+    isEdit,
+    onClose,
+}) => {
     const [isPayout, setIsPayout] = useState(false);
     const [confirmedPayout, setConfirmedPayout] = useState(false);
     const [state, setState] = useObjectState<Inputs>({
@@ -97,11 +116,11 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
     const DAOList = useTypedSelector(selectDaoList);
     const DAOAccessList = useTypedSelector(selectAccessList);
     const roles = useTypedSelector(selectRoles);
-    const member_id = getMemberId()
+    const member_id = getMemberId();
     const [getProjects] = useGetProjectByMemberIdMutation();
     const [getTasks] = useLazyGetTasksByProjectIdQuery();
     const dispatch = useTypedDispatch();
-    const {data: skillList} = useGetSkillListForJobQuery();
+    const { data: skillList } = useGetSkillListForJobQuery();
     const memberData = useTypedSelector(selectMemberData);
     const positions = getPositions();
     const [updateDaoProgress] = useUpdateDaoProgressMutation();
@@ -113,27 +132,27 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
             name: memberData?.name || '',
             profile_picture: memberData?.profile_picture || '',
             username: memberData?.username || '',
-        }
-        setState({ reviewer: myDetails })
-    }, [memberData, member_id])
+        };
+        setState({ reviewer: myDetails });
+    }, [memberData, member_id]);
 
     useEffect(() => {
         if (DAOList.length) {
             setDaoList(
-                DAOList
-                    .filter(dao => DAOAccessList[dao.id] === AccessEnums.AccessType.MANAGE_DAO)
-                    .map(dao => ({
-                        label: dao.name,
-                        value: dao.id
-                    }))
-            )
+                DAOList.filter(
+                    (dao) => DAOAccessList[dao.id] === AccessEnums.AccessType.MANAGE_DAO
+                ).map((dao) => ({
+                    label: dao.name,
+                    value: dao.id,
+                }))
+            );
         }
-    }, [DAOList, DAOAccessList])
+    }, [DAOList, DAOAccessList]);
 
     useEffect(() => {
         if (state.associated_dao) {
-            if (!daoList.map(dao => dao.value).includes(state.associated_dao.value)) {
-                setDaoList([...daoList, state.associated_dao])
+            if (!daoList.map((dao) => dao.value).includes(state.associated_dao.value)) {
+                setDaoList([...daoList, state.associated_dao]);
             }
             dispatch(updateSelectDao(state.associated_dao.value));
             const payload = {
@@ -149,23 +168,41 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
                 .unwrap()
                 .then((res) => {
                     setProjectList(
-                        res?.data.filter((val) => val.access !== 'hidden')
-                            .map(project => ({ label: project.title, value: project.project_id! }))
+                        res?.data
+                            .filter((val) => val.access !== 'hidden')
+                            .map((project) => ({
+                                label: project.title,
+                                value: project.project_id!,
+                            }))
                     );
                     if (jobData?.dao_id === state.associated_dao?.value) {
-                        const currProject = res.data.find(val => val.project_id === jobData?.project_id);
-                        if (currProject) 
-                            setState({ associated_project: {label: currProject?.title, value: currProject?.project_id!}})
+                        const currProject = res.data.find(
+                            (val) => val.project_id === jobData?.project_id
+                        );
+                        if (currProject)
+                            setState({
+                                associated_project: {
+                                    label: currProject?.title,
+                                    value: currProject?.project_id!,
+                                },
+                            });
                     }
                     if (bountyData?.dao_id === state.associated_dao?.value) {
-                        const currProject = res.data.find(val => val.project_id === bountyData?.project_id);
-                        if (currProject) 
-                            setState({ associated_project: {label: currProject?.title, value: currProject?.project_id!}})
+                        const currProject = res.data.find(
+                            (val) => val.project_id === bountyData?.project_id
+                        );
+                        if (currProject)
+                            setState({
+                                associated_project: {
+                                    label: currProject?.title,
+                                    value: currProject?.project_id!,
+                                },
+                            });
                     }
                 })
                 .catch((err) => {
                     console.error(err);
-                })
+                });
         }
     }, [state.associated_dao]);
 
@@ -203,8 +240,8 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
                 skills: jobData?.skills,
                 multipleApplicants: jobData?.req_people_count > 1,
                 countApplicants: jobData?.req_people_count,
-                associated_dao: {value: jobData.dao_id, label: jobData.dao_name},
-                payout: jobData?.payout?.map(payout => {
+                associated_dao: { value: jobData.dao_id, label: jobData.dao_name },
+                payout: jobData?.payout?.map((payout) => {
                     return {
                         id: payout.payout_id,
                         provider: payout.provider_id,
@@ -212,79 +249,81 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
                         currency: payout.payout_currency,
                     };
                 }),
-            })
+            });
         } else if (!!bountyData) {
-            const newBountyPayout = [...(bountyData?.payout || [])]
+            const newBountyPayout = [...(bountyData?.payout || [])];
             setState({
                 title: bountyData?.title,
                 reviewer: bountyData?.poc_member,
                 description: deserialize(bountyData?.description || ''),
                 skills: bountyData?.skills,
                 countWinners: bountyData?.winner_count,
-                associated_dao: {value: bountyData.dao_id, label: bountyData.dao_name},
+                associated_dao: { value: bountyData.dao_id, label: bountyData.dao_name },
                 bountyPayout: newBountyPayout
-                                ?.sort((payout1, payout2) => payout2.payout_amount - payout1.payout_amount)
-                                .map((payout, index) => {
-                                    return {
-                                        id: payout.payout_id,
-                                        position: index+1,
-                                        transactions: [{
-                                            id: payout.payout_id,
-                                            provider: payout.provider_id,
-                                            amount: payout.payout_amount,
-                                            currency: payout.payout_currency,
-                                        }]
-                                    }
-                                }),
+                    ?.sort((payout1, payout2) => payout2.payout_amount - payout1.payout_amount)
+                    .map((payout, index) => {
+                        return {
+                            id: payout.payout_id,
+                            position: index + 1,
+                            transactions: [
+                                {
+                                    id: payout.payout_id,
+                                    provider: payout.provider_id,
+                                    amount: payout.payout_amount,
+                                    currency: payout.payout_currency,
+                                },
+                            ],
+                        };
+                    }),
                 deadline: dayjs(bountyData?.end_date),
-            })
+            });
         }
-    }, [jobData, bountyData, daoList])
+    }, [jobData, bountyData, daoList]);
 
     const changePayout = (payout: IPayout) => {
-        setState({ payout: state.payout.map(p => p.id === payout.id ? payout : p) });
-    }
+        setState({ payout: state.payout.map((p) => (p.id === payout.id ? payout : p)) });
+    };
 
     const removePayout = (payout: IPayout) => {
-        setState({ payout: state.payout.filter(p => p.id !== payout.id) });
-    }
+        setState({ payout: state.payout.filter((p) => p.id !== payout.id) });
+    };
 
     const addPayout = () => {
-        setState({ payout: [...state.payout, createPayoutDef()] })
-    }
+        setState({ payout: [...state.payout, createPayoutDef()] });
+    };
 
     const confirmPayout = () => {
         setConfirmedPayout(true);
         setIsPayout(false);
-    }
+    };
 
     const onSubmit = async () => {
         if (state.title === '') {
             return toast('Attention', 5000, 'Please enter a valid title', '')();
-        };
+        }
         if (!state.reviewer) {
             return toast('Attention', 5000, 'Please add a reviewer', '')();
-        };
+        }
         if (!getRawText(state.description)) {
             return toast('Attention', 5000, 'Please add description', '')();
-        };
+        }
         if (!state.skills.length) {
             return toast('Attention', 5000, 'Please add skills', '')();
-        };
+        }
         if (!state.associated_dao) {
             return toast('Attention', 5000, 'Please select an associated DAO', '')();
-        };
+        }
         if (state.associated_dao && !state.associated_project) {
             return toast('Attention', 5000, 'Please select an associated project', '')();
-        };
+        }
 
         if (type === 'task') {
             if (state.multipleApplicants && state.countApplicants < 2) {
                 return toast('Attention', 5000, 'Number of applicants should be more than 2', '')();
-            };
+            }
             if (!state.payout.length) {
                 return toast('Attention', 5000, 'Please add payout', '')();
-            };
+            }
             if (jobData) {
                 const payload: createOpportunityRequest = {
                     opportunity: {
@@ -295,7 +334,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
                         created_by: jobData.created_by.member_id,
                         updated_by: memberId,
                         req_people_count: state.multipleApplicants ? state.countApplicants : 1,
-                        payout: state.payout.map(payout => {
+                        payout: state.payout.map((payout) => {
                             return {
                                 payout_amount: +payout.amount,
                                 payout_currency: payout.currency,
@@ -306,8 +345,8 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
                         }),
                         poc_member_id: state.reviewer?.member_id,
                         skills: state.skills,
-                    }
-                }
+                    },
+                };
 
                 updateOpportunity(payload).then(() => onClose());
             } else {
@@ -324,7 +363,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
                         visibility: JobsEnums.Visibility.PUBLIC,
                         status: JobsEnums.JobStatus.OPEN,
                         req_people_count: state.multipleApplicants ? state.countApplicants : 1,
-                        payout: state.payout.map(payout => {
+                        payout: state.payout.map((payout) => {
                             return {
                                 payout_amount: +payout.amount,
                                 payout_currency: payout.currency,
@@ -339,36 +378,49 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
                         captain: false,
                         experience: 0,
                         open_to: Object.values(JobsEnums.OpportunityOpenTo),
-                        job_format: JobsEnums.JobFormat.FREELANCE
-                    }
-                }
+                        job_format: JobsEnums.JobFormat.FREELANCE,
+                    },
+                };
 
                 createOpportunity(payload).then(() => {
                     if (!daoProgress.post_a_job) {
-                        updateDaoProgress({daoId: payload.opportunity.dao_id!, itemId: ActivityEnums.DAOItems.POST_A_JOB})
+                        updateDaoProgress({
+                            daoId: payload.opportunity.dao_id!,
+                            itemId: ActivityEnums.DAOItems.POST_A_JOB,
+                        })
                             .unwrap()
                             .then(() => {
-                                dispatch(changeDaoProgress({
-                                    daoProgress: {...daoProgress, post_a_job: true}
-                                }))
+                                dispatch(
+                                    changeDaoProgress({
+                                        daoProgress: { ...daoProgress, post_a_job: true },
+                                    })
+                                );
                             })
-                            .catch((err) => console.log(err))
+                            .catch((err) => console.log(err));
                     }
-                    onClose()
+                    onClose();
                 });
             }
-        }
-
-        else {
+        } else {
             if (state.countWinners < 1) {
-                return toast('Attention', 5000, 'Number of winners should be more than equal to 1', '')();
-            };
+                return toast(
+                    'Attention',
+                    5000,
+                    'Number of winners should be more than equal to 1',
+                    ''
+                )();
+            }
             if (state.deadline.diff(dayjs(), 'day') < 0) {
-                return toast('Attention', 5000, 'Deadline should be greater than or equal to today', '')();
-            };
+                return toast(
+                    'Attention',
+                    5000,
+                    'Deadline should be greater than or equal to today',
+                    ''
+                )();
+            }
             if (!state.bountyPayout.length) {
                 return toast('Attention', 5000, 'Please add payout', '')();
-            };
+            }
 
             if (bountyData) {
                 const payload: createBountyRequest = {
@@ -381,7 +433,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
                         created_by: bountyData.created_by.member_id,
                         updated_by: memberId,
                         end_date: state.deadline.toISOString(),
-                        payout: state.bountyPayout.map(payout => {
+                        payout: state.bountyPayout.map((payout) => {
                             return {
                                 payout_amount: +payout.transactions[0].amount,
                                 payout_currency: payout.transactions[0].currency,
@@ -392,10 +444,10 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
                         }),
                         poc_member_id: state.reviewer?.member_id,
                         skills: state.skills,
-                    }
-                }
+                    },
+                };
 
-                updateBounty(payload).then(() => onClose())
+                updateBounty(payload).then(() => onClose());
             } else {
                 const payload: createBountyRequest = {
                     bounty: {
@@ -410,7 +462,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
                         visibility: JobsEnums.Visibility.PUBLIC,
                         status: JobsEnums.JobStatus.OPEN,
                         end_date: state.deadline.toISOString(),
-                        payout: state.bountyPayout.map(payout => {
+                        payout: state.bountyPayout.map((payout) => {
                             return {
                                 payout_amount: +payout.transactions[0].amount,
                                 payout_currency: payout.transactions[0].currency,
@@ -422,30 +474,16 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
                         poc_member_id: state.reviewer?.member_id,
                         skills: state.skills,
                         tags: [],
-                    }
-                }
+                    },
+                };
 
-                createBounty(payload).then(() => {
-                    if (!daoProgress.post_a_job) {
-                        updateDaoProgress({daoId: payload.bounty.dao_id!, itemId: ActivityEnums.DAOItems.POST_A_JOB})
-                            .unwrap()
-                            .then(() => {
-                                dispatch(changeDaoProgress({
-                                    daoProgress: {...daoProgress, post_a_job: true}
-                                }))
-                            })
-                            .catch((err) => console.log(err))
-                    }
-                    onClose()
-                });
+                createBounty(payload).then(() => onClose());
             }
         }
-    }
-
-    console.log(state.bountyPayout);
+    };
 
     return (
-        <Popup className={css.creator}>
+        <Popup className={css.creator} dataParentId="jobs_add_modal">
             <div className={css.head}>
                 <Input
                     className={css.head_input}
@@ -453,6 +491,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
                     onChange={(ev) => setState({ title: ev.target.value })}
                     placeholder="Add Job Title"
                     autoFocus
+                    data-analytics-click="job_title_input"
                 />
                 <CloseButton onClick={onClose} />
             </div>
@@ -473,6 +512,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
                     className={css.editor}
                     value={state.description}
                     onChange={(value) => setState({ description: value })}
+                    dataAnalyticsEditable="jobs_description"
                 />
             </div>
 
@@ -522,11 +562,16 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
                                 <Input
                                     value={state.countApplicants}
                                     onChange={(ev) => {
-                                        const num = +ev.target.value ? (+ev.target.value >= 10 ? 10 : +ev.target.value) : 0
-                                        setState({ countApplicants: num })
+                                        const num = +ev.target.value
+                                            ? +ev.target.value >= 10
+                                                ? 10
+                                                : +ev.target.value
+                                            : 0;
+                                        setState({ countApplicants: num });
                                     }}
                                     className={css.count_applicants}
                                     placeholder="Value..."
+                                    data-analytics-click="number_of_applicants_input"
                                 />
                             </div>
                         )}
@@ -538,25 +583,28 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
                 <div className={css.creator_item}>
                     <div className={css.creator_row} data-spacer>
                         <div className={css.creator_col}>
-                                <h3 className={css.creator_title}>Number of Winners</h3>
-                                <Input
-                                    className={css.count_winners}
-                                    value={state.countWinners}
-                                    onChange={(ev) => {
-                                        const num = +ev.target.value ? (+ev.target.value >= 10 ? 10 : +ev.target.value) : 0
-                                        setState({ countWinners: num })
-                                    }}
-                                    placeholder="Value..."
-                                />
-
+                            <h3 className={css.creator_title}>Number of Winners</h3>
+                            <Input
+                                className={css.count_winners}
+                                value={state.countWinners}
+                                onChange={(ev) => {
+                                    const num = +ev.target.value
+                                        ? +ev.target.value >= 10
+                                            ? 10
+                                            : +ev.target.value
+                                        : 0;
+                                    setState({ countWinners: num });
+                                }}
+                                placeholder="Value..."
+                            />
                         </div>
                         <div className={css.creator_col}>
                             <h3 className={css.creator_title}>Deadline</h3>
-                            <DatePicker 
+                            <DatePicker
                                 position="right"
                                 className={css.deadline}
                                 value={state.deadline}
-                                onChange={deadline => deadline && setState({ deadline })}
+                                onChange={(deadline) => deadline && setState({ deadline })}
                             />
                         </div>
                     </div>
@@ -627,23 +675,27 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
                 <>
                     {type === 'task' ? (
                         <div className={css.creator_item}>
-                            <PayoutTotal 
-                                data={totalPayout(state.payout)}
-                                title='Total Payout'
-                            />
+                            <PayoutTotal data={totalPayout(state.payout)} title="Total Payout" />
                         </div>
                     ) : (
                         <div className={viewModalCss.view_item}>
                             <p className={viewModalCss.deadline}>
                                 <span>Total Payout</span>
-                                {state.bountyPayout.map(item => item.transactions).flat()?.map((payout, i) => {
-                                    return (
-                                        <div className={viewModalCss.view_payout}>
-                                            <span>{positions[i].toLocaleUpperCase()} position</span>
-                                            <strong>{payout.currency} {payout.amount}</strong>
-                                        </div>
-                                    );
-                                })}
+                                {state.bountyPayout
+                                    .map((item) => item.transactions)
+                                    .flat()
+                                    ?.map((payout, i) => {
+                                        return (
+                                            <div className={viewModalCss.view_payout}>
+                                                <span>
+                                                    {positions[i].toLocaleUpperCase()} position
+                                                </span>
+                                                <strong>
+                                                    {payout.currency} {payout.amount}
+                                                </strong>
+                                            </div>
+                                        );
+                                    })}
                             </p>
                         </div>
                     )}
@@ -694,6 +746,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
                             }
                         }}
                         color="orange-outlined"
+                        data-analytics-click="setup_payout_button"
                     >
                         <span>Set Up Payout</span>
                     </Button>
@@ -702,8 +755,9 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
                     className={css.controls_setupBtn}
                     onClick={onSubmit}
                     color="green"
+                    data-analytics-click={jobData || bountyData ? 'Update' : 'Create'}
                 >
-                    <span>{(jobData || bountyData) ? 'Update' : 'Create'}</span>
+                    <span>{jobData || bountyData ? 'Update' : 'Create'}</span>
                 </Button>
                 {/* {!confirmedPayout && (
                     <Button
@@ -725,31 +779,22 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
                 )} */}
             </div>
 
-            <CSSTransition 
-                classNames={css} 
-                in={isPayout} 
-                timeout={350} 
-                mountOnEnter 
-                unmountOnExit
-            >
+            <CSSTransition classNames={css} in={isPayout} timeout={350} mountOnEnter unmountOnExit>
                 <div className={css.payout}>
                     {type === 'task' && state.multipleApplicants && (
-                        <JobsPayout 
+                        <JobsPayout
                             onClose={setIsPayout.bind(null, false)}
                             onConfirm={confirmPayout}
                             totalPayout={totalPayout(state.payout)}
-                            renderPayout={ 
+                            renderPayout={
                                 <>
-                                    {state.payout.map(p => (
-                                        <div 
-                                            className={css.payout_multipleItem} 
-                                            key={p.id}
-                                        >
+                                    {state.payout.map((p) => (
+                                        <div className={css.payout_multipleItem} key={p.id}>
                                             <PayoutMultiple
                                                 countApplicants={state.countApplicants}
                                                 payout={p}
                                                 onChange={changePayout}
-                                                onRemove={removePayout}        
+                                                onRemove={removePayout}
                                             />
                                         </div>
                                     ))}
@@ -762,11 +807,11 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
                     )}
 
                     {type === 'task' && !state.multipleApplicants && (
-                        <JobsPayout 
+                        <JobsPayout
                             onClose={setIsPayout.bind(null, false)}
                             onConfirm={confirmPayout}
                             totalPayout={totalPayout(state.payout)}
-                            renderPayout={ 
+                            renderPayout={
                                 <PayoutSingle
                                     payout={state.payout}
                                     onChange={(payout) => setState({ payout })}
@@ -776,16 +821,14 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
                     )}
 
                     {type === 'bounty' && (
-                        <JobsPayout 
+                        <JobsPayout
                             onClose={setIsPayout.bind(null, false)}
                             onConfirm={confirmPayout}
-                            totalPayout={
-                                totalPayout(
-                                    state.bountyPayout.map(item => item.transactions).flat()
-                                )
-                            }
+                            totalPayout={totalPayout(
+                                state.bountyPayout.map((item) => item.transactions).flat()
+                            )}
                             renderPayout={
-                                <PayoutBounty 
+                                <PayoutBounty
                                     payout={state.bountyPayout}
                                     winners={state.countWinners}
                                     onChange={(bountyPayout) => setState({ bountyPayout })}
@@ -798,4 +841,3 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({ type, jobData, bount
         </Popup>
     );
 };
-

@@ -12,7 +12,7 @@ const Rewards: React.FC = () => {
     const [page, setPage] = React.useState(RewardsPages.MAIN);
 
     return (
-        <div className={styles.rewards}>
+        <div className={styles.rewards} data-analytics-page="rewards">
             {page === RewardsPages.MAIN && (
                 <RewardsMain changePage={() => setPage(RewardsPages.CONFIG)} />
             )}

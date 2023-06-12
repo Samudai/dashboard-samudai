@@ -202,6 +202,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
                     className={styles.inputTitle}
                     placeholder="Title of project"
                     onChange={setTitle}
+                    data-analytics-click="title_project_input"
                 />
             </AccessManagmentItem>
             <AccessManagmentItem className={styles.centerItem} title="Description">
@@ -210,6 +211,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
                     className={styles.textarea}
                     value={text}
                     onChange={setText}
+                    data-analytics-click="description_input"
                 />
             </AccessManagmentItem>
             {!connected ? (
@@ -222,6 +224,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
                                     localStorage.setItem('active', daoid!);
                                     window.open(gitHubAdmin());
                                 }}
+                                data-analytics-click="github_button"
                             >
                                 <img src="/img/socials/github.svg" alt="icon" />
                                 <span>GitHub</span>
@@ -268,14 +271,14 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
                 </div>
             )}
             <AccessManagmentItem className={styles.centerItem} title="Start Date">
-                <ul className={styles.row}>
+                <ul className={styles.row} data-analytics-click="select_start_date">
                     <li className={styles.colLeft}>
                         <DatePicker value={startDate || null} onChange={setStartDate || null} />
                     </li>
                 </ul>
             </AccessManagmentItem>
             <AccessManagmentItem className={styles.centerItem} title="End Date">
-                <ul className={styles.row}>
+                <ul className={styles.row} data-analytics-click="select_end_date">
                     <li className={styles.colRight}>
                         <DatePicker value={deadline} onChange={setDeadline} />
                     </li>
@@ -322,13 +325,33 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
             </AccessManagmentItem>
 
             <AccessManagmentItem className={styles.centerItem} title="Share Project">
-                <Button color="lavender" className={styles.shareBtn} onClick={sharePopUp.open}>
-                    <span>Share</span>
-                </Button>
+                <div className={styles.buttons}>
+                    <Button
+                        color="lavender"
+                        className={styles.shareBtn}
+                        onClick={sharePopUp.open}
+                        data-analytics-click="share_button"
+                    >
+                        <span>Share</span>
+                    </Button>
+                    <Button
+                        color="green"
+                        className={styles.shareBtn}
+                        onClick={handleSave}
+                        data-analytics-click="save_button"
+                    >
+                        <span>Save</span>
+                    </Button>
+                </div>
             </AccessManagmentItem>
 
             <div className={styles.controls}>
-                <Button color="orange" className={styles.saveBtn} onClick={handleSave}>
+                <Button
+                    color="orange"
+                    className={styles.saveBtn}
+                    onClick={handleSave}
+                    data-analytics-click="save_project_button"
+                >
                     <span>Save Project</span>
                 </Button>
             </div>

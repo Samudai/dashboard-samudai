@@ -47,10 +47,10 @@ const Blogs: React.FC = (props = {}) => {
     }, [daoid, activeDAO]);
 
     return (
-        <Block {...props} className="blogs">
+        <Block {...props} className="blogs" data-analytics-parent='blogs_websites_widget'>
             <Block.Header className="blogs__header">
                 <Block.Title>Websites / Blogs</Block.Title>
-                <Block.Link onClick={blogsPopup.open} />
+                <Block.Link onClick={blogsPopup.open} data-analytics-click='blogs_widget_expand'/>
             </Block.Header>
             {data.length > 0 && (
                 <Block.Scrollable>
@@ -69,7 +69,7 @@ const Blogs: React.FC = (props = {}) => {
                 </Block.Scrollable>
             )}
             {data.length === 0 && access && (
-                <button className={styles.reviewsPreviewBtn} onClick={blogsAdd.open}>
+                <button className={styles.reviewsPreviewBtn} onClick={blogsAdd.open} data-analytics-click='add_website_blog'>
                     <span>Create a Blog</span>
                 </button>
             )}

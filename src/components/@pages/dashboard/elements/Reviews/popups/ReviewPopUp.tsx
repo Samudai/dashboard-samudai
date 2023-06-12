@@ -22,6 +22,7 @@ interface ReviewPopupProps {
     total: number;
     sameProfile?: boolean;
     contributor?: boolean;
+    dataParentId?: string;
 }
 
 const ReviewPopup: React.FC<ReviewPopupProps> = ({
@@ -33,6 +34,7 @@ const ReviewPopup: React.FC<ReviewPopupProps> = ({
     sameProfile,
     contributor,
     onClose,
+    dataParentId,
 }) => {
     const [page, setPage] = useState(0);
     const MAX_ELEMENTS_PER_PAGE = 10;
@@ -68,6 +70,7 @@ const ReviewPopup: React.FC<ReviewPopupProps> = ({
         <Popup
             className={clsx(styles.root, renderReviews.length < 3 && styles.rootSmall)}
             onClose={onClose}
+            dataParentId={dataParentId}
         >
             <div className={styles.head}>
                 <h2 className={styles.headTitle}> Reviews</h2>
@@ -89,7 +92,11 @@ const ReviewPopup: React.FC<ReviewPopupProps> = ({
                     </div>
                 </div>
                 {!access && (!contributor || !sameProfile) && (
-                    <button className={styles.controlsBtn} onClick={openAddPopup}>
+                    <button
+                        className={styles.controlsBtn}
+                        onClick={openAddPopup}
+                        data-analytics-click="post_review_button"
+                    >
                         <FavoriteIcon />
                         <span>Post a Review</span>
                     </button>

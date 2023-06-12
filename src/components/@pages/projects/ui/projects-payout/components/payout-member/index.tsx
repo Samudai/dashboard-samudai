@@ -85,7 +85,7 @@ export const PayoutMember: React.FC<PayoutMemberProps> = ({ memberData, link, ac
             className={css.item}
             classNameActive={css.itemActive}
             button={(active) => (
-                <div className={css.item_button}>
+                <div className={css.item_button} data-analytics-click='payout_selected_contributor_item'>
                     <div className={css.item_user_img}>
                         <img
                             src={memberData.profile_picture || '/img/icons/user-4.png'}
@@ -115,7 +115,7 @@ export const PayoutMember: React.FC<PayoutMemberProps> = ({ memberData, link, ac
                         ))}
                     </div>
                     {access && (
-                        <button className={css.item_addTransaction} onClick={addTransaction}>
+                        <button className={css.item_addTransaction} onClick={addTransaction} data-analytics-click='payout_selected_contributor_add_transaction'>
                             <PlusIcon />
                             <span>Add a New Transaction</span>
                         </button>

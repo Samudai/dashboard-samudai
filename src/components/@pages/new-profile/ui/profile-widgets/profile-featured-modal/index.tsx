@@ -1,17 +1,17 @@
+import React from 'react';
+import { FeaturedProjects } from '@samudai_xyz/gateway-consumer-types';
+import { updateFeaturedProjectsRequest } from 'store/services/userProfile/model';
+import { useUpdateFeaturedProjectsMutation } from 'store/services/userProfile/userProfile';
+import { useObjectState } from 'hooks/use-object-state';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
-import { useObjectState } from 'hooks/use-object-state';
-import React from 'react';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import TextArea from 'ui/@form/TextArea/TextArea';
-import css from './profile-featured-modal.module.scss';
-import { FeaturedProjects } from '@samudai_xyz/gateway-consumer-types';
-import { useUpdateFeaturedProjectsMutation } from 'store/services/userProfile/userProfile';
-import { updateFeaturedProjectsRequest } from 'store/services/userProfile/model';
-import { getMemberId } from 'utils/utils';
 import { toast } from 'utils/toast';
+import { getMemberId } from 'utils/utils';
+import css from './profile-featured-modal.module.scss';
 
 interface ProfileFeaturedModalProps {
     data: FeaturedProjects[];
@@ -25,7 +25,9 @@ interface Inputs {
 }
 
 export const ProfileFeaturedModal: React.FC<ProfileFeaturedModalProps> = ({
-    data, onClose, callback
+    data,
+    onClose,
+    callback,
 }) => {
     const [state, setState] = useObjectState<Inputs>({
         link: '',
@@ -42,65 +44,59 @@ export const ProfileFeaturedModal: React.FC<ProfileFeaturedModalProps> = ({
             return toast('Attention', 5000, 'Please add about the project', '')();
         }
 
-        const newData = [...data, {url: state.link, about: state.about}];
+        const newData = [...data, { url: state.link, about: state.about }];
         const payload: updateFeaturedProjectsRequest = {
             member_id: getMemberId(),
-            featured_projects: newData
-        }
+            featured_projects: newData,
+        };
 
         await updateFeaturedProjects(payload)
             .unwrap()
             .then(() => {
                 toast('Success', 5000, 'Featured projects successfully updated', '')();
                 callback?.(newData);
-                onClose?.()
+                onClose?.();
             })
             .catch(() => {
                 toast('Failure', 5000, 'Failed to update featured projects', '')();
-            })
-    }
+            });
+    };
 
     return (
-        <Popup className={css.root}>
-            <PopupTitle 
-                icon="/img/icons/setup.png" 
-                title="Featured Projects" 
-            />
+        <Popup className={css.root} dataParentId="add_projects_modal">
+            <PopupTitle icon="/img/icons/setup.png" title="Featured Projects" />
 
             <div className={css.spacer} />
 
-            <PopupSubtitle 
-                className={css.subtitle}
-                text="Add Link to the Projects"
-            />
+            <PopupSubtitle className={css.subtitle} text="Add Link to the Projects" />
 
-            <Input 
+            <Input
                 value={state.link}
-                onChange={ev => setState({ link: ev.target.value })}
+                onChange={(ev) => setState({ link: ev.target.value })}
                 placeholder="behance/dribbble/github"
+                data-analytics-click="link_input"
             />
 
             <div className={css.spacer_less} />
 
-            <PopupSubtitle 
-                className={css.subtitle}
-                text="Add About"
-            />
+            <PopupSubtitle className={css.subtitle} text="Add About" />
 
-            <TextArea 
+            <TextArea
                 className={css.textarea}
                 value={state.about}
-                onChange={ev => setState({ about: ev.target.value })}
+                onChange={(ev) => setState({ about: ev.target.value })}
                 placeholder="About the project"
+                data-analytics-click="about_project_input"
             />
 
-            <Button 
+            <Button
                 className={css.submit_btn}
                 color="orange"
                 onClick={handleSubmit}
+                data-analytics-click="submit_button"
             >
                 <span>Done</span>
             </Button>
         </Popup>
     );
-}
+};
