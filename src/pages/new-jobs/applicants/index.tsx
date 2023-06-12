@@ -1,13 +1,23 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { JobsAddModal, JobsCard, JobsHeader, JobsStat, JobsTabs, useApplicants, useBounty, useJobs, useSubmissions } from 'components/@pages/new-jobs';
-import SidebarIcons from 'ui/SVG/sidebar';
-import css from './applicants.module.scss';
-import usePopup from 'hooks/usePopup';
-import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import { JobsViewModal } from 'components/@pages/new-jobs/ui/jobs-view-modal';
 import { Applicant, JobsEnums, Submission } from '@samudai_xyz/gateway-consumer-types';
-import { getMemberId } from 'utils/utils';
+import usePopup from 'hooks/usePopup';
+import {
+    JobsAddModal,
+    JobsCard,
+    JobsHeader,
+    JobsStat,
+    JobsTabs,
+    useApplicants,
+    useBounty,
+    useJobs,
+    useSubmissions,
+} from 'components/@pages/new-jobs';
+import { JobsViewModal } from 'components/@pages/new-jobs/ui/jobs-view-modal';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Loader from 'components/Loader/Loader';
+import SidebarIcons from 'ui/SVG/sidebar';
+import { getMemberId } from 'utils/utils';
+import css from './applicants.module.scss';
 
 const Applicants: React.FC = () => {
     const [activeTab, setActiveTab] = useState('tasks');
@@ -18,13 +28,22 @@ const Applicants: React.FC = () => {
     const memberId = getMemberId();
     const { archiveOpportunity, removeOpportunity } = useJobs(true);
     const { archiveBounty, removeBounty } = useBounty(true);
-    const { opportunities: jobsList, isLoading, getFilteredList: getFilteredOpportunityList, getApplicantsForMember } = useApplicants();
-    const { bountyList, getFilteredList: getFilteredBountyList, getSubmissionsForMember } = useSubmissions();
-    const viewModal = usePopup<{  
+    const {
+        opportunities: jobsList,
+        isLoading,
+        getFilteredList: getFilteredOpportunityList,
+        getApplicantsForMember,
+    } = useApplicants();
+    const {
+        bountyList,
+        getFilteredList: getFilteredBountyList,
+        getSubmissionsForMember,
+    } = useSubmissions();
+    const viewModal = usePopup<{
         data: any;
         apply_tab: boolean;
         type: 'task' | 'bounty';
-        status?: JobsEnums.ApplicantStatusType; 
+        status?: JobsEnums.ApplicantStatusType;
     }>();
     const editModal = usePopup<{
         type: 'task' | 'bounty';
@@ -32,45 +51,49 @@ const Applicants: React.FC = () => {
     }>();
 
     const fetchApplicants = async () => {
-        await getApplicantsForMember(memberId).then(res => setApplicants(res));
+        await getApplicantsForMember(memberId).then((res) => setApplicants(res));
     };
 
     const fetchSubmissions = () => {
-        getSubmissionsForMember(memberId).then(res => setSubmissions(res));
-    }
+        getSubmissionsForMember(memberId).then((res) => setSubmissions(res));
+    };
 
     useEffect(() => {
         if (memberId) {
             fetchApplicants();
             fetchSubmissions();
         }
-    }, [memberId])
+    }, [memberId]);
 
-    const getApplicantDetails = useCallback((jobId: string) => {
-        return applicants.find(applicant => applicant.job_id === jobId);
-    }, [applicants]);
+    const getApplicantDetails = useCallback(
+        (jobId: string) => {
+            return applicants.find((applicant) => applicant.job_id === jobId);
+        },
+        [applicants]
+    );
 
-    const getSubmissionDetails = useCallback((bountyId: string) => {
-        return submissions.find(submission => submission.bounty_id === bountyId);
-    }, [submissions]);
+    const getSubmissionDetails = useCallback(
+        (bountyId: string) => {
+            return submissions.find((submission) => submission.bounty_id === bountyId);
+        },
+        [submissions]
+    );
 
     if (isLoading) {
-        return (<Loader />);
+        return <Loader />;
     }
 
     return (
-        <div className={css.applicants}>
+        <div className={css.applicants} data-analytics-page="jobs_applicants">
             <JobsHeader
-                breadcrumbs={[
-                    { name: 'Applicants', disabled: true }
-                ]}
+                breadcrumbs={[{ name: 'Applicants', disabled: true }]}
                 title="Applicants"
                 currentLink="Applicants"
                 controls={{
                     filter: true,
                 }}
                 search={search}
-                setSearch={data => setSearch(data)}
+                setSearch={(data) => setSearch(data)}
             />
             <div className="container">
                 <div className={css.stats}>
@@ -97,13 +120,13 @@ const Applicants: React.FC = () => {
                     <JobsTabs
                         activeTab={activeTab}
                         tabs={[
-                            { 
-                                name: 'tasks', 
-                                count: getFilteredOpportunityList(search).length
+                            {
+                                name: 'tasks',
+                                count: getFilteredOpportunityList(search).length,
                             },
-                            { 
-                                name: 'bounty', 
-                                count: getFilteredBountyList(search).length
+                            {
+                                name: 'bounty',
+                                count: getFilteredBountyList(search).length,
                             },
                         ]}
                         onChange={(tab) => setActiveTab(tab.name)}
@@ -122,26 +145,31 @@ const Applicants: React.FC = () => {
                                             reviewer={job.poc_member}
                                             applicants={{
                                                 count: job.total_applicant_count,
-                                                href: `/jobs/applicants/${job.job_id}/${activeTab.toLowerCase()}`
+                                                href: `/jobs/applicants/${
+                                                    job.job_id
+                                                }/${activeTab.toLowerCase()}`,
                                             }}
-                                            payout={job.payout?.map(payout => {
+                                            payout={job.payout?.map((payout) => {
                                                 return {
                                                     currency: payout.payout_currency,
                                                     value: payout.payout_amount,
-                                                    icon: '/img/tokens/ethereum-blue.png' 
+                                                    icon: '/img/tokens/ethereum-blue.png',
                                                 };
                                             })}
                                             tags={job.skills}
-                                            onView={() => viewModal.open({ 
-                                                data: job, 
-                                                apply_tab: false, 
-                                                type: 'task',
-                                                status: getApplicantDetails(job.job_id)?.status,
-                                            })}
+                                            onView={() =>
+                                                viewModal.open({
+                                                    data: job,
+                                                    apply_tab: false,
+                                                    type: 'task',
+                                                    status: getApplicantDetails(job.job_id)?.status,
+                                                })
+                                            }
                                             settings={{
                                                 onArchive: () => archiveOpportunity(job.job_id),
-                                                onEdit: () => editModal.open({data: job, type: 'task'}),
-                                                onRemove: () => removeOpportunity(job.job_id)
+                                                onEdit: () =>
+                                                    editModal.open({ data: job, type: 'task' }),
+                                                onRemove: () => removeOpportunity(job.job_id),
                                             }}
                                         />
                                     </li>
@@ -159,27 +187,36 @@ const Applicants: React.FC = () => {
                                             reviewer={bounty.poc_member}
                                             applicants={{
                                                 count: bounty.total_applicant_count,
-                                                href: `/jobs/applicants/${bounty.bounty_id}/${activeTab.toLowerCase()}`
+                                                href: `/jobs/applicants/${
+                                                    bounty.bounty_id
+                                                }/${activeTab.toLowerCase()}`,
                                             }}
                                             winners={bounty.winner_count}
-                                            payout={bounty.payout?.map(payout => {
+                                            payout={bounty.payout?.map((payout) => {
                                                 return {
                                                     currency: payout.payout_currency,
                                                     value: payout.payout_amount,
-                                                    icon: '/img/tokens/ethereum-blue.png' 
+                                                    icon: '/img/tokens/ethereum-blue.png',
                                                 };
                                             })}
                                             tags={bounty.skills}
-                                            onView={() => viewModal.open({ 
-                                                data: bounty, 
-                                                apply_tab: false, 
-                                                type: 'bounty',
-                                                status: getSubmissionDetails(bounty.bounty_id)?.status,
-                                            })}
+                                            onView={() =>
+                                                viewModal.open({
+                                                    data: bounty,
+                                                    apply_tab: false,
+                                                    type: 'bounty',
+                                                    status: getSubmissionDetails(bounty.bounty_id)
+                                                        ?.status,
+                                                })
+                                            }
                                             settings={{
                                                 onArchive: () => archiveBounty(bounty.bounty_id),
-                                                onEdit: () => editModal.open({data: bounty, type: 'bounty'}),
-                                                onRemove: () => removeBounty(bounty.bounty_id)
+                                                onEdit: () =>
+                                                    editModal.open({
+                                                        data: bounty,
+                                                        type: 'bounty',
+                                                    }),
+                                                onRemove: () => removeBounty(bounty.bounty_id),
                                             }}
                                         />
                                     </li>
@@ -189,32 +226,31 @@ const Applicants: React.FC = () => {
                     </ul>
                 </div>
             </div>
-            <PopupBox 
+            <PopupBox
                 active={editModal.active}
                 onClose={editModal.close}
                 effect="side"
                 children={
-                    <JobsAddModal 
+                    <JobsAddModal
                         type={editModal.payload?.type!}
                         jobData={editModal.payload?.data}
                         onClose={editModal.close}
                     />
                 }
             />
-            <PopupBox 
+            <PopupBox
                 active={viewModal.active}
                 onClose={viewModal.close}
                 effect="side"
                 children={
-                    <JobsViewModal 
+                    <JobsViewModal
                         type={viewModal.payload?.type!}
                         apply_tab={viewModal.payload?.apply_tab!}
                         data={viewModal.payload?.data!}
                         applicantStatus={viewModal.payload?.status}
                         onClose={viewModal.close}
                         callback={() => {
-                            if (viewModal.payload?.type === 'task')
-                                fetchApplicants();
+                            if (viewModal.payload?.type === 'task') fetchApplicants();
                             else fetchSubmissions();
                         }}
                     />

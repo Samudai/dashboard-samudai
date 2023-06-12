@@ -199,11 +199,16 @@ function TasksBoardWrapper({
                             renderItems[0]?.data || columns.map((column) => ({ column, items: [] }))
                         }
                         menu={adminAccess}
+                        data-analytics-parent="task_board_header"
                     />
                     <div ref={ref} className={`orange-scrollbar ${css.board_container}`}>
                         {renderItems.map((item, index) =>
                             item.data.length > 0 ? (
-                                <div className={css.board_box} key={index}>
+                                <div
+                                    className={css.board_box}
+                                    key={index}
+                                    data-analytics-click={item.type}
+                                >
                                     {['contributor', 'department'].includes(item.type) && (
                                         <div className={css.board_heading}>
                                             {item.type === 'department' && (
@@ -299,10 +304,7 @@ function TasksBoardWrapper({
                 onClose={assigneesState.close}
                 effect="side"
                 children={
-                    <Assignees
-                        taskData={assigneesState.payload}
-                        onClose={assigneesState.close}
-                    />
+                    <Assignees taskData={assigneesState.payload} onClose={assigneesState.close} />
                 }
             />
             <PopupBox

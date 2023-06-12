@@ -167,6 +167,7 @@ const DaoSocialsPopup: React.FC<PorfolioLinksProps> = ({
                                 },
                             ])
                         }
+                        data-analytics-click="add_social_button"
                     >
                         <span>Add Social</span>
                     </Button>
@@ -190,6 +191,7 @@ const DaoSocialsPopup: React.FC<PorfolioLinksProps> = ({
                                 item.placeholder.toLowerCase() + item.username.toLowerCase()
                             }
                             className={styles.input}
+                            data-analytics-click={item.name + '_input'}
                         />
                     </li>
                 ))}

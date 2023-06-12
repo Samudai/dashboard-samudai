@@ -31,8 +31,9 @@ export const Head: React.FC<HeadProps> = ({ data, menu, project_id }) => {
     });
 
     const { projectId } = useParams();
-    const { data: subTasksData} = 
-        useGetSubTasksByProjectIdQuery((project_id || projectId)!, {skip: !(project_id || projectId)});
+    const { data: subTasksData } = useGetSubTasksByProjectIdQuery((project_id || projectId)!, {
+        skip: !(project_id || projectId),
+    });
     const selectRef = useRef<HTMLDivElement>(null);
     const [updateColumn] = useUpdateColumnHeadsMutation();
     const [bulkTaskPositionUpdate] = useBulkTaskPositionUpdateMutation();
@@ -168,6 +169,7 @@ export const Head: React.FC<HeadProps> = ({ data, menu, project_id }) => {
                                                 renameColumn();
                                             }
                                         }}
+                                        data-analytics-click={'edit_column_name'}
                                     />
                                 </span>
                             )}

@@ -1,31 +1,30 @@
-import React, { useEffect, useState } from "react";
-import Button from "ui/@buttons/Button/Button";
-import Input from "ui/@form/Input/Input";
-import TextArea from "ui/@form/TextArea/TextArea";
-import PopupSubtitle from "../components/PopupSubtitle/PopupSubtitle";
-import styles from './MessageCreate.module.scss';
-import clsx from "clsx";
-import Radio from "ui/@form/Radio/Radio";
-import PlusIcon from "ui/SVG/PlusIcon";
-import CloseButton from "ui/@buttons/Close/Close";
-import { selectChatKey } from "store/features/chats/slice";
-import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import { createGroup } from "components/@pages/messages/chatUtils";
-import { selectAccount } from "store/features/common/slice";
-import { currActiveChat, mode, setReloadChats } from "store/features/messages/slice";
-import { Mode } from "store/features/messages/state";
-import Switch from "ui/Switch/Switch";
-import * as Yup from 'yup';
-import { useForm } from "react-hook-form";
-import { ChatCreateGroupType } from "@pushprotocol/restapi/src/lib/chat";
+import React, { useEffect, useState } from 'react';
+import { useForm } from 'react-hook-form';
+import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import { yupResolver } from '@hookform/resolvers/yup';
-import SearchMember from "./SearchMember";
-
+import { ChatCreateGroupType } from '@pushprotocol/restapi/src/lib/chat';
+import clsx from 'clsx';
+import * as Yup from 'yup';
+import { selectChatKey } from 'store/features/chats/slice';
+import { selectAccount } from 'store/features/common/slice';
+import { currActiveChat, mode, setReloadChats } from 'store/features/messages/slice';
+import { Mode } from 'store/features/messages/state';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import { createGroup } from 'components/@pages/messages/chatUtils';
+import Button from 'ui/@buttons/Button/Button';
+import CloseButton from 'ui/@buttons/Close/Close';
+import Input from 'ui/@form/Input/Input';
+import Radio from 'ui/@form/Radio/Radio';
+import TextArea from 'ui/@form/TextArea/TextArea';
+import PlusIcon from 'ui/SVG/PlusIcon';
+import Switch from 'ui/Switch/Switch';
+import SearchMember from './SearchMember';
+import styles from './MessageCreate.module.scss';
 
 enum GroupTypeEnum {
-  PUBLIC = 'Public',
-  PRIVATE = 'Private',
-};
+    PUBLIC = 'Public',
+    PRIVATE = 'Private',
+}
 
 interface GroupCreateFormProps {
     onClose?: () => void;
@@ -49,9 +48,9 @@ const initialValues: ChatCreateGroupType = {
     isPublic: true,
 };
 
-const GroupCreateForm: React.FC<GroupCreateFormProps> = ({onClose}) => {
+const GroupCreateForm: React.FC<GroupCreateFormProps> = ({ onClose }) => {
     const [groupType, setGroupType] = useState<GroupTypeEnum>(GroupTypeEnum.PUBLIC);
-    const [wallets, setWallets] = useState<Array<{wallet: string, isAdmin: boolean}>>([]);
+    const [wallets, setWallets] = useState<Array<{ wallet: string; isAdmin: boolean }>>([]);
     const [defaultValues, setDefaultValues] = useState<ChatCreateGroupType>();
 
     const chatKey = useTypedSelector(selectChatKey);
@@ -66,14 +65,16 @@ const GroupCreateForm: React.FC<GroupCreateFormProps> = ({onClose}) => {
             setDefaultValues({
                 groupName: data.groupName,
                 groupDescription: data.groupDescription || '',
-                members: data.members.map(member => member.wallet.slice(7)),
+                members: data.members.map((member) => member.wallet.slice(7)),
                 groupImage: data.groupImage || '',
-                admins: data.members.filter(member => member.isAdmin).map(member => member.wallet.slice(7)),
+                admins: data.members
+                    .filter((member) => member.isAdmin)
+                    .map((member) => member.wallet.slice(7)),
                 isPublic: data.isPublic,
             });
             setWallets(data.members);
         }
-    }, [currMode, activeChat])
+    }, [currMode, activeChat]);
 
     console.log(defaultValues);
 
@@ -83,7 +84,7 @@ const GroupCreateForm: React.FC<GroupCreateFormProps> = ({onClose}) => {
         reset,
         setValue,
         watch,
-        formState: { errors }
+        formState: { errors },
     } = useForm<ChatCreateGroupType>({
         mode: 'all',
         defaultValues: initialValues,
@@ -91,9 +92,10 @@ const GroupCreateForm: React.FC<GroupCreateFormProps> = ({onClose}) => {
     });
 
     const onSubmit = (data: ChatCreateGroupType) => {
-        createGroup({...data, account: account || undefined, pgpPrivateKey: chatKey})
-            .then(() => dispatch(setReloadChats(true)));
-    }
+        createGroup({ ...data, account: account || undefined, pgpPrivateKey: chatKey }).then(() =>
+            dispatch(setReloadChats(true))
+        );
+    };
 
     const description = watch('groupDescription');
 
@@ -103,31 +105,38 @@ const GroupCreateForm: React.FC<GroupCreateFormProps> = ({onClose}) => {
         setWallets((wallets) => {
             const newWallets = [...wallets];
             newWallets[index].wallet = value;
-            return newWallets
-        })
-    }
+            return newWallets;
+        });
+    };
 
     useEffect(() => {
         defaultValues && reset(defaultValues);
-    }, [defaultValues])
+    }, [defaultValues]);
 
     useEffect(() => {
-        setValue('isPublic', groupType === GroupTypeEnum.PUBLIC)
-    }, [groupType])
+        setValue('isPublic', groupType === GroupTypeEnum.PUBLIC);
+    }, [groupType]);
 
     useEffect(() => {
-        const newWallets = wallets.filter(wallet => wallet.wallet)
-        const newAdmins = newWallets.filter(wallet => wallet.isAdmin === true)
-        setValue('members', newWallets.map(wallet => wallet.wallet))
-        setValue('admins', newAdmins.map(wallet => wallet.wallet))
-    }, [wallets])
+        const newWallets = wallets.filter((wallet) => wallet.wallet);
+        const newAdmins = newWallets.filter((wallet) => wallet.isAdmin === true);
+        setValue(
+            'members',
+            newWallets.map((wallet) => wallet.wallet)
+        );
+        setValue(
+            'admins',
+            newAdmins.map((wallet) => wallet.wallet)
+        );
+    }, [wallets]);
 
     return (
-        <form onSubmit={handleSubmit(onSubmit)}> 
+        <form onSubmit={handleSubmit(onSubmit)}>
             <Input
                 className={styles.inputTitle}
                 placeholder="Group Name"
                 {...register('groupName')}
+                data-analytics-click="group_name_input"
             />
             <>
                 <PopupSubtitle className={styles.subtitle} text="Group Description" />
@@ -136,69 +145,85 @@ const GroupCreateForm: React.FC<GroupCreateFormProps> = ({onClose}) => {
                     placeholder="Enter description."
                     className={styles.textArea}
                     onChange={(e) => setValue('groupDescription', e.target.value)}
+                    data-analytics-click="group_description_input"
                 />
             </>
             <>
                 <PopupSubtitle className={styles.subtitle} text="Group Type" />
                 <ul className={styles.type}>
                     {Object.values(GroupTypeEnum).map((type) => (
-                    <li
-                        className={clsx(
-                            styles.typeItem,
-                            type === groupType && styles.typeItemActive
-                        )}
-                        onClick={() => setGroupType(type)}
-                        key={type}
-                    >
-                        <Radio checked={type === groupType} className={styles.typeRadio} />
-                        <p className={styles.typeName}>{type}</p>
-                    </li>
+                        <li
+                            className={clsx(
+                                styles.typeItem,
+                                type === groupType && styles.typeItemActive
+                            )}
+                            onClick={() => setGroupType(type)}
+                            key={type}
+                            data-analytics-click={'group_type_' + type}
+                        >
+                            <Radio checked={type === groupType} className={styles.typeRadio} />
+                            <p className={styles.typeName}>{type}</p>
+                        </li>
                     ))}
                 </ul>
             </>
             <>
                 <PopupSubtitle className={styles.subtitle} text="Group Members" />
-                {
-                    wallets.map((wallet, index) => (
-                        <div className={styles.addWallet}>
-                            <SearchMember value={wallets[index].wallet} setValue={(value) => handleChange(value, index)} />
-                            <div className={styles.switchContainer}>
-                                <PopupSubtitle className={styles.isAdmin} text="Admin" />
-                                <Switch
-                                    className={styles.switch}
-                                    active={wallets[index].isAdmin}
-                                    onClick={() => setWallets((wallets) => {
+                {wallets.map((wallet, index) => (
+                    <div className={styles.addWallet}>
+                        <SearchMember
+                            value={wallets[index].wallet}
+                            setValue={(value) => handleChange(value, index)}
+                        />
+                        <div className={styles.switchContainer}>
+                            <PopupSubtitle className={styles.isAdmin} text="Admin" />
+                            <Switch
+                                className={styles.switch}
+                                active={wallets[index].isAdmin}
+                                onClick={() =>
+                                    setWallets((wallets) => {
                                         const newWallets = [...wallets];
                                         newWallets[index].isAdmin = !newWallets[index].isAdmin;
                                         return newWallets;
-                                    })}
-                                />
-                            </div>
-                            <CloseButton
-                                className={styles.removeBtn}
-                                onClick={() => setWallets((wallets) => {
+                                    })
+                                }
+                                data-analytics-click="isAdmin_toggle"
+                            />
+                        </div>
+                        <CloseButton
+                            className={styles.removeBtn}
+                            onClick={() =>
+                                setWallets((wallets) => {
                                     const newWallets = [...wallets];
                                     newWallets.splice(index, 1);
                                     return newWallets;
-                                })}
-                            />
-                        </div>
-                    ))
-                }
+                                })
+                            }
+                        />
+                    </div>
+                ))}
                 <Button
                     color="green"
-                    onClick={() => setWallets((wallets) => [...wallets, {wallet: '', isAdmin: false}])}
+                    onClick={() =>
+                        setWallets((wallets) => [...wallets, { wallet: '', isAdmin: false }])
+                    }
                     className={styles.addBtn}
+                    data-analytics-click="add_wallet_button"
                 >
                     <PlusIcon />
                     <span>Add Wallet</span>
                 </Button>
             </>
-            <Button color="orange" className={styles.submit} type="submit">
+            <Button
+                color="orange"
+                className={styles.submit}
+                type="submit"
+                data-analytics-click="create_group_button"
+            >
                 <span>{currMode === Mode.EDIT ? 'Update Group' : 'Create Group'}</span>
             </Button>
         </form>
     );
-}
+};
 
 export default GroupCreateForm;

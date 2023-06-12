@@ -1,30 +1,32 @@
-import React, { useState } from "react";
-import useInput from "hooks/useInput";
-import Button from "ui/@buttons/Button/Button";
-import TextArea from "ui/@form/TextArea/TextArea";
-import Popup from "../components/Popup/Popup";
-import PopupSubtitle from "../components/PopupSubtitle/PopupSubtitle";
-import PopupTitle from "../components/PopupTitle/PopupTitle";
+import React, { useState } from 'react';
+import Popup from '../components/Popup/Popup';
+import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
+import PopupTitle from '../components/PopupTitle/PopupTitle';
+import { mode, setReloadChats } from 'store/features/messages/slice';
+import { Mode } from 'store/features/messages/state';
+import useInput from 'hooks/useInput';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import Button from 'ui/@buttons/Button/Button';
+import TextArea from 'ui/@form/TextArea/TextArea';
+import TabNavigation from 'ui/TabNavigation/TabNavigation';
+import GroupCreateForm from './GroupCreateForm';
+import SearchMember from './SearchMember';
 import styles from './MessageCreate.module.scss';
-import TabNavigation from "ui/TabNavigation/TabNavigation";
-import GroupCreateForm from "./GroupCreateForm";
-import { useTypedDispatch, useTypedSelector } from "hooks/useStore";
-import { mode, setReloadChats } from "store/features/messages/slice";
-import { Mode } from "store/features/messages/state";
-import SearchMember from "./SearchMember";
 
 enum TabsEnum {
-  PERSONAL = 'Personal',
-  GROUP = 'Group',
-};
+    PERSONAL = 'Personal',
+    GROUP = 'Group',
+}
 
 interface MessageCreateProps {
-    sendRequest: (walletAddress: string) => (content: string, type: 'Text' | 'Image' | 'File' | 'GIF') => Promise<void>;
+    sendRequest: (
+        walletAddress: string
+    ) => (content: string, type: 'Text' | 'Image' | 'File' | 'GIF') => Promise<void>;
     onClose?: () => void;
 }
 
 const MessageCreate: React.FC<MessageCreateProps> = ({ sendRequest, onClose }) => {
-    const [ currTab, setCurrTab ] = useState(TabsEnum.PERSONAL);
+    const [currTab, setCurrTab] = useState(TabsEnum.PERSONAL);
     const [walletAddress, setWalletAddress] = useState<string>('');
     const [message, setMessage] = useInput<HTMLTextAreaElement>('');
 
@@ -35,10 +37,10 @@ const MessageCreate: React.FC<MessageCreateProps> = ({ sendRequest, onClose }) =
         sendRequest(walletAddress)(message, 'Text').then(() => {
             onClose?.();
             dispatch(setReloadChats(true));
-        })
-    }
+        });
+    };
 
-    console.log(walletAddress)
+    console.log(walletAddress);
 
     const createForm = (
         <>
@@ -50,9 +52,16 @@ const MessageCreate: React.FC<MessageCreateProps> = ({ sendRequest, onClose }) =
                     className={styles.textArea}
                     value={message}
                     onChange={setMessage}
-                    />
+                    data-analytics-click="message_description"
+                />
             </>
-            <Button color="orange" className={styles.submit} type="submit" onClick={handleSendRequest}>
+            <Button
+                color="orange"
+                className={styles.submit}
+                type="submit"
+                onClick={handleSendRequest}
+                data-analytics-click="send_request_button"
+            >
                 <span>Send Request</span>
             </Button>
         </>
@@ -64,11 +73,7 @@ const MessageCreate: React.FC<MessageCreateProps> = ({ sendRequest, onClose }) =
                 <PopupTitle
                     icon="/img/icons/write.png"
                     className={styles.mainTitle}
-                    title={
-                        <>
-                            Edit Group Info
-                        </>
-                    }
+                    title={<>Edit Group Info</>}
                 />
                 <GroupCreateForm />
             </Popup>
@@ -76,7 +81,7 @@ const MessageCreate: React.FC<MessageCreateProps> = ({ sendRequest, onClose }) =
     }
 
     return (
-        <Popup className={styles.root}>
+        <Popup className={styles.root} dataParentId="create_message_request_modal">
             <PopupTitle
                 icon="/img/icons/line-star.png"
                 className={styles.mainTitle}
@@ -93,17 +98,16 @@ const MessageCreate: React.FC<MessageCreateProps> = ({ sendRequest, onClose }) =
                             key={tab}
                             active={currTab === tab}
                             onClick={() => setCurrTab(tab)}
+                            data-analytics-click={tab}
                         >
                             <span>{tab}</span>
                         </TabNavigation.Button>
                     ))}
                 </TabNavigation>
             </div>
-            {
-                currTab === TabsEnum.PERSONAL ? createForm : <GroupCreateForm />
-            }
+            {currTab === TabsEnum.PERSONAL ? createForm : <GroupCreateForm />}
         </Popup>
     );
-}
+};
 
 export default MessageCreate;

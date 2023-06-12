@@ -1,24 +1,28 @@
 import React, { useMemo, useState } from 'react';
+import { useBounty, useJobs } from '../../libs/hooks';
 import { JobsSkills } from '../jobs-skills';
+import {
+    BountyResponse,
+    JobsEnums,
+    OpportunityResponse,
+} from '@samudai_xyz/gateway-consumer-types';
+import clsx from 'clsx';
 import dayjs from 'dayjs';
+import { createApplicantRequest, createSubmissionRequest } from 'store/services/jobs/model';
 import { useObjectState } from 'hooks/use-object-state';
 import { ProjectsMember } from 'components/@pages/projects/ui/projects-member';
 import Popup from 'components/@popups/components/Popup/Popup';
 import { Editor, deserialize, serialize } from 'components/editor';
+import sideBarCss from 'components/new-sidebar/ui/sidebar-daos/sidebar-daos.module.scss';
 import { PayoutTotal } from 'components/payout';
+import { getPositions } from 'components/payout/lib';
 import Button from 'ui/@buttons/Button/Button';
 import CloseButton from 'ui/@buttons/Close/Close';
 import Input from 'ui/@form/Input/Input';
-import css from './jobs-view-modal.module.scss';
-import { BountyResponse, JobsEnums, OpportunityResponse } from '@samudai_xyz/gateway-consumer-types';
-import { createApplicantRequest, createSubmissionRequest } from 'store/services/jobs/model';
-import { getInitial, getMemberId, getRawText } from 'utils/utils';
-import { useBounty, useJobs } from '../../libs/hooks';
 import { toast } from 'utils/toast';
+import { getInitial, getMemberId, getRawText } from 'utils/utils';
 import jobsCardCss from '../jobs-card/jobs-card.module.scss';
-import clsx from 'clsx';
-import { getPositions } from 'components/payout/lib';
-import sideBarCss from 'components/new-sidebar/ui/sidebar-daos/sidebar-daos.module.scss'
+import css from './jobs-view-modal.module.scss';
 
 interface JobsViewModalProps {
     data: OpportunityResponse & BountyResponse;
@@ -44,8 +48,8 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
     });
 
     const memberId = getMemberId();
-    const {createApplicant} = useJobs();
-    const {createSubmission} = useBounty();
+    const { createApplicant } = useJobs();
+    const { createSubmission } = useBounty();
     const positions = getPositions();
 
     const totalPayout = useMemo(() => {
@@ -53,7 +57,9 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
 
         for (let { payout_currency, payout_amount } of data?.payout || []) {
             if (!+payout_amount) continue;
-            total[payout_currency] = total[payout_amount] ? total[payout_currency] + +payout_amount : +payout_amount;
+            total[payout_currency] = total[payout_amount]
+                ? total[payout_currency] + +payout_amount
+                : +payout_amount;
         }
 
         return Object.entries(total);
@@ -65,7 +71,7 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                 toast('Attention', 5000, 'Please add description', '')();
                 return;
             }
-            
+
             const payload: createApplicantRequest = {
                 applicant: {
                     job_id: data.job_id,
@@ -74,15 +80,13 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                     status: JobsEnums.ApplicantStatusType.APPLIED,
                 },
                 type: JobsEnums.ApplicantType.MEMBER,
-            }
+            };
 
             createApplicant(payload).then(() => {
                 onClose();
                 callback?.(data.job_id);
             });
-        }
-
-        else {
+        } else {
             if (!state.projectLink) {
                 toast('Attention', 5000, 'Please add project link', '')();
                 return;
@@ -99,27 +103,26 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                     member_id: memberId,
                     submission: serialize(state.description),
                     status: JobsEnums.ApplicantStatusType.APPLIED,
-                    file: state.projectLink
+                    file: state.projectLink,
                 },
                 type: JobsEnums.ApplicantType.MEMBER,
-            }
+            };
 
             createSubmission(payload).then(() => {
                 onClose();
                 callback?.(data.bounty_id);
             });
         }
-    }
+    };
 
     return (
-        <Popup className={css.view}>
+        <Popup className={css.view} dataParentId="jobs_view_modal">
             <div className={css.head}>
                 <h3 className={css.head_title}>{data?.title}</h3>
                 <CloseButton onClick={onClose} />
             </div>
             <p className={css.lastupdated}>
-                <span>Posted</span>{' '}
-                <strong>{dayjs(data.created_at).format('MMM DD, YYYY')}</strong>
+                <span>Posted</span> <strong>{dayjs(data.created_at).format('MMM DD, YYYY')}</strong>
             </p>
             <ProjectsMember
                 className={css.reviewer}
@@ -188,8 +191,12 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                                     {data?.payout?.map((payout, i) => {
                                         return (
                                             <div className={css.view_payout}>
-                                                <span>{positions[i].toLocaleUpperCase()} position</span>
-                                                <strong>{payout.payout_currency} {payout.payout_amount}</strong>
+                                                <span>
+                                                    {positions[i].toLocaleUpperCase()} position
+                                                </span>
+                                                <strong>
+                                                    {payout.payout_currency} {payout.payout_amount}
+                                                </strong>
                                             </div>
                                         );
                                     })}
@@ -210,6 +217,7 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                                 className={css.project_link}
                                 onChange={(ev) => setState({ projectLink: ev.target.value })}
                                 placeholder="https://rachitxdesign.eth"
+                                data-analytics-click="project_link_input"
                             />
                         </div>
                     )}
@@ -223,6 +231,7 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                             onChange={(description) => setState({ description })}
                             className={css.description}
                             placeholder="Enter your text"
+                            dataAnalyticsEditable="jobs_description"
                         />
                     </div>
                 </>
@@ -231,14 +240,15 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
             <div className={css.foot}>
                 {!isApply && type === 'task' && (
                     <>
-                        {totalPayout.length > 0 && totalPayout.map(([currency, count]) => (
-                            <PayoutTotal
-                                title='Total Expected Payout'
-                                data={{
-                                    [currency]: count,
-                                }}
-                            />
-                        ))}
+                        {totalPayout.length > 0 &&
+                            totalPayout.map(([currency, count]) => (
+                                <PayoutTotal
+                                    title="Total Expected Payout"
+                                    data={{
+                                        [currency]: count,
+                                    }}
+                                />
+                            ))}
                     </>
                 )}
 
@@ -257,11 +267,17 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                                 className={css.foot_applyBtn}
                                 onClick={setIsApply.bind(null, true)}
                                 color="green"
+                                data-analytics-click="apply_button"
                             >
                                 <span>Apply</span>
                             </Button>
                         ) : (
-                            <Button className={css.foot_applyBtn} onClick={() => handleSubmit()} color="green">
+                            <Button
+                                className={css.foot_applyBtn}
+                                onClick={() => handleSubmit()}
+                                color="green"
+                                data-analytics-click="submit_button"
+                            >
                                 <span>Submit</span>
                             </Button>
                         )}
@@ -270,7 +286,10 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
 
                 {applicantStatus && (
                     <div className={css.foot_row}>
-                        <div className={clsx(jobsCardCss.apply_status, css.foot_applyBtn)} data-status={applicantStatus.toLowerCase()}>
+                        <div
+                            className={clsx(jobsCardCss.apply_status, css.foot_applyBtn)}
+                            data-status={applicantStatus.toLowerCase()}
+                        >
                             <span>{applicantStatus}</span>
                         </div>
                     </div>

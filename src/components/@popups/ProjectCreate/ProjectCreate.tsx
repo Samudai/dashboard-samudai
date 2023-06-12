@@ -1,14 +1,12 @@
 import Popup from '../components/Popup/Popup';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
-import {
-  ActivityEnums,
-  ProjectEnums,
-} from '@samudai_xyz/gateway-consumer-types';
+import { ActivityEnums, ProjectEnums } from '@samudai_xyz/gateway-consumer-types';
 import { selectActiveDao, selectRoles } from 'store/features/common/slice';
 import { addSingleProject } from 'store/features/projects/projectSlice';
 import { getProjectByMemberIdQRequest } from 'store/services/projects/model';
 import {
-  useAddProjectsByMemberMutation, useGetProjectByMemberIdMutation,
+    useAddProjectsByMemberMutation,
+    useGetProjectByMemberIdMutation,
 } from 'store/services/userProfile/userProfile';
 import store from 'store/store';
 import useInput from 'hooks/useInput';
@@ -20,113 +18,118 @@ import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import styles from './ProjectCreate.module.scss';
 
-
 interface ProjectCreateProps {
-  fetch1?: (arg0: getProjectByMemberIdQRequest) => void;
-  onClose?: () => void;
+    fetch1?: (arg0: getProjectByMemberIdQRequest) => void;
+    onClose?: () => void;
 }
 
 const ProjectCreate: React.FC<ProjectCreateProps> = ({ onClose }) => {
-  const [title, setTitle] = useInput('');
-  
-  const dispatch = useTypedDispatch();
-  const activeDAO = useTypedSelector(selectActiveDao);
-  const roles = useTypedSelector(selectRoles);
-  const [ addProjectApi ] = useAddProjectsByMemberMutation();
-  const [ getProjects ] = useGetProjectByMemberIdMutation();
+    const [title, setTitle] = useInput('');
 
-  const handleAddProject = () => {
-    const localData = localStorage.getItem('signUp');
-    const parsedData = !!localData && JSON.parse(localData);
-    const member_id = !!parsedData && parsedData.member_id;
+    const dispatch = useTypedDispatch();
+    const activeDAO = useTypedSelector(selectActiveDao);
+    const roles = useTypedSelector(selectRoles);
+    const [addProjectApi] = useAddProjectsByMemberMutation();
+    const [getProjects] = useGetProjectByMemberIdMutation();
 
-    if (!title || title === '')
-      return toast('Failure', 5000, 'Invalid Title', 'Title cannot be empty')();
+    const handleAddProject = () => {
+        const localData = localStorage.getItem('signUp');
+        const parsedData = !!localData && JSON.parse(localData);
+        const member_id = !!parsedData && parsedData.member_id;
 
-    const payload = {
-      member_id: member_id,
-      daos: [
-        {
-          dao_id: activeDAO,
-          roles,
-        },
-      ],
+        if (!title || title === '')
+            return toast('Failure', 5000, 'Invalid Title', 'Title cannot be empty')();
+
+        const payload = {
+            member_id: member_id,
+            daos: [
+                {
+                    dao_id: activeDAO,
+                    roles,
+                },
+            ],
+        };
+
+        addProjectApi({
+            project: {
+                title,
+                poc_member_id: member_id,
+                created_by: member_id,
+                link_id: activeDAO,
+                type: ProjectEnums.LinkType.DAO,
+                project_type: ProjectEnums.ProjectType.DEFAULT,
+            },
+        })
+            .unwrap() //TODO: add back to reducer
+            .then((res) => {
+                console.log(res.data);
+                dispatch(addSingleProject(res.data));
+                toast('Success', 3000, 'Project created successfully', '')();
+                updateActivity({
+                    dao_id: activeDAO,
+                    member_id: getMemberId(),
+                    project_id: res.data.project_id!,
+                    action_type: ActivityEnums.ActionType.PROJECT_CREATED,
+                    visibility: ActivityEnums.Visibility.PRIVATE,
+                    member: {
+                        username: store.getState().commonReducer?.member?.data.username || '',
+                        profile_picture:
+                            store.getState().commonReducer?.member?.data.profile_picture || '',
+                    },
+                    dao: {
+                        dao_name: store.getState().commonReducer?.activeDaoName || '',
+                        profile_picture: store.getState().commonReducer?.profilePicture || '',
+                    },
+                    project: {
+                        project_name: title,
+                    },
+                    action: {
+                        message: '',
+                    },
+                    metadata: {
+                        title: title,
+                        id: res.data.project_id,
+                    },
+                });
+                getProjects(payload);
+                onClose?.();
+            })
+            .catch((err) => {
+                toast('Failure', 3000, 'Failed to create project', '')();
+                console.log(err);
+            });
     };
-      
-    addProjectApi({
-      project: {
-        title,
-        poc_member_id: member_id,
-        created_by: member_id,
-        link_id: activeDAO,
-        type: ProjectEnums.LinkType.DAO,
-        project_type: ProjectEnums.ProjectType.DEFAULT,
-      },
-    })
-      .unwrap() //TODO: add back to reducer
-      .then((res) => {
-        console.log(res.data);
-        dispatch(addSingleProject(res.data));
-        toast('Success', 3000, 'Project created successfully', '')();
-        updateActivity({
-          dao_id: activeDAO,
-          member_id: getMemberId(),
-          project_id: res.data.project_id!,
-          action_type: ActivityEnums.ActionType.PROJECT_CREATED,
-          visibility: ActivityEnums.Visibility.PRIVATE,
-          member: {
-            username: store.getState().commonReducer?.member?.data.username || '',
-            profile_picture:
-              store.getState().commonReducer?.member?.data.profile_picture || '',
-          },
-          dao: {
-            dao_name: store.getState().commonReducer?.activeDaoName || '',
-            profile_picture: store.getState().commonReducer?.profilePicture || '',
-          },
-          project: {
-            project_name: title,
-          },
-          action: {
-            message: '',
-          },
-          metadata: {
-            title: title,
-            id: res.data.project_id,
-          },
-        });
-        getProjects(payload)
-        onClose?.();
-      })
-      .catch((err) => {
-        toast('Failure', 3000, 'Failed to create project', '')();
-        console.log(err);
-      });
-  };
 
-  return (
-    <Popup className={styles.root}>
-      <PopupTitle
-        icon="/img/icons/line-star.png"
-        className={styles.mainTitle}
-        title={
-          <>
-            Create <strong>New</strong> Project on Samudai
-          </>
-        }
-      />
+    return (
+        <Popup className={styles.root} dataParentId="new_project_modal">
+            <PopupTitle
+                icon="/img/icons/line-star.png"
+                className={styles.mainTitle}
+                title={
+                    <>
+                        Create <strong>New</strong> Project on Samudai
+                    </>
+                }
+            />
 
-      <Input
-        value={title}
-        className={styles.inputTitle}
-        placeholder="Title of project"
-        onChange={setTitle}
-      />
+            <Input
+                value={title}
+                className={styles.inputTitle}
+                placeholder="Title of project"
+                onChange={setTitle}
+                data-analytics-click="project_title_input"
+            />
 
-      <Button color="orange" className={styles.submit} onClick={handleAddProject}>
-        <span>Create Project</span>
-      </Button>
-    </Popup>
-  );
+            <Button
+                color="orange"
+                className={styles.submit}
+                onClick={handleAddProject}
+                data-analytics-click="create_project_button"
+            >
+                <span>Create Project</span>
+            </Button>
+        </Popup>
+    );
 };
 
 export default ProjectCreate;

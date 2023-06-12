@@ -1,13 +1,29 @@
-import { JobsCard, JobsHeader, JobsTabs, useApplicants, useFavourites, useSubmissions } from 'components/@pages/new-jobs';
 import React, { useCallback, useEffect, useState } from 'react';
-import css from './applied.module.scss';
-import { getMemberId } from 'utils/utils';
-import { Applicant, BountyResponse, JobsEnums, OpportunityResponse, Submission } from '@samudai_xyz/gateway-consumer-types';
-import { useGetOpenBountiesQuery, useGetPublicOpportunitiesQuery } from 'store/services/jobs/totalJobs';
-import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import { JobsViewModal } from 'components/@pages/new-jobs/ui/jobs-view-modal';
+import {
+    Applicant,
+    BountyResponse,
+    JobsEnums,
+    OpportunityResponse,
+    Submission,
+} from '@samudai_xyz/gateway-consumer-types';
+import {
+    useGetOpenBountiesQuery,
+    useGetPublicOpportunitiesQuery,
+} from 'store/services/jobs/totalJobs';
 import usePopup from 'hooks/usePopup';
+import {
+    JobsCard,
+    JobsHeader,
+    JobsTabs,
+    useApplicants,
+    useFavourites,
+    useSubmissions,
+} from 'components/@pages/new-jobs';
+import { JobsViewModal } from 'components/@pages/new-jobs/ui/jobs-view-modal';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Loader from 'components/Loader/Loader';
+import { getMemberId } from 'utils/utils';
+import css from './applied.module.scss';
 
 interface AppliedOpportunityDetails extends OpportunityResponse {
     applicantStatus: JobsEnums.ApplicantStatusType;
@@ -30,132 +46,148 @@ const Applied: React.FC = () => {
     const memberId = getMemberId();
     const { getApplicantsForMember, isLoading: applicantLoading } = useApplicants(true);
     const { getSubmissionsForMember } = useSubmissions(true);
-    const { getFilteredList: getFilteredFavouriteList, DeleteOpportunity, DeleteBounty } = useFavourites();
+    const {
+        getFilteredList: getFilteredFavouriteList,
+        DeleteOpportunity,
+        DeleteBounty,
+    } = useFavourites();
 
-    const viewModal = usePopup<{  
+    const viewModal = usePopup<{
         data: any;
         apply_tab: boolean;
         type: 'task' | 'bounty';
         status?: JobsEnums.ApplicantStatusType;
     }>();
 
-    const getFilteredJobsList = useCallback((search: string) => {
-      if (!appliedOpportunityList?.length) {
-        return [];
-      }
-      if (search === '') {
-        return appliedOpportunityList;
-      }
-      return appliedOpportunityList.filter(item => item.job_details?.title.toLowerCase().includes(search.toLowerCase()));
-    }, [appliedOpportunityList])
+    const getFilteredJobsList = useCallback(
+        (search: string) => {
+            if (!appliedOpportunityList?.length) {
+                return [];
+            }
+            if (search === '') {
+                return appliedOpportunityList;
+            }
+            return appliedOpportunityList.filter((item) =>
+                item.job_details?.title.toLowerCase().includes(search.toLowerCase())
+            );
+        },
+        [appliedOpportunityList]
+    );
 
-    const getFilteredBountyList = useCallback((search: string) => {
-        if (!appliedBountyList?.length) {
-            return [];
-        }
-        if (search === '') {
-            return appliedBountyList;
-        }
-        return appliedBountyList.filter(item => item.bounty_details?.title.toLowerCase().includes(search.toLowerCase()));
-    }, [appliedBountyList])
+    const getFilteredBountyList = useCallback(
+        (search: string) => {
+            if (!appliedBountyList?.length) {
+                return [];
+            }
+            if (search === '') {
+                return appliedBountyList;
+            }
+            return appliedBountyList.filter((item) =>
+                item.bounty_details?.title.toLowerCase().includes(search.toLowerCase())
+            );
+        },
+        [appliedBountyList]
+    );
 
     useEffect(() => {
         if (memberId && opportunityList && bountyList) {
-            getApplicantsForMember(memberId)
-                .then((res) => {
-                    const OpportunityMap = new Map(opportunityList.data.opportunities
-                        .map(opportunity => [opportunity.job_id, opportunity]));
-                    const list: AppliedOpportunityDetails[] = [];
-                    res.map(applicant => {
-                        const opportunityDetails = OpportunityMap.get(applicant.job_id);
-                        if (opportunityDetails) {
-                            list.push({
-                                ...opportunityDetails,
-                                applicant_id: applicant.applicant_id,
-                                applicantStatus: applicant.status
-                            })
-                        }
-                    })
-                    setAppliedOpportunityList(res);
+            getApplicantsForMember(memberId).then((res) => {
+                const OpportunityMap = new Map(
+                    opportunityList.data.opportunities.map((opportunity) => [
+                        opportunity.job_id,
+                        opportunity,
+                    ])
+                );
+                const list: AppliedOpportunityDetails[] = [];
+                res.map((applicant) => {
+                    const opportunityDetails = OpportunityMap.get(applicant.job_id);
+                    if (opportunityDetails) {
+                        list.push({
+                            ...opportunityDetails,
+                            applicant_id: applicant.applicant_id,
+                            applicantStatus: applicant.status,
+                        });
+                    }
                 });
-            getSubmissionsForMember(memberId)
-                .then((res) => {
-                    const BountyMap = new Map(bountyList.data.bounty
-                        .map(bounty => [bounty.bounty_id, bounty]));
-                    const list: AppliedBountyDetails[] = [];
-                    res.map(submission => {
-                        const bountyDetails = BountyMap.get(submission.bounty_id);
-                        if (bountyDetails) {
-                            list.push({
-                                ...bountyDetails,
-                                submission_id: submission.submission_id,
-                                submissionStatus: submission.status
-                            })
-                        }
-                    })
-                    setAppliedBountyList(res);
+                setAppliedOpportunityList(res);
+            });
+            getSubmissionsForMember(memberId).then((res) => {
+                const BountyMap = new Map(
+                    bountyList.data.bounty.map((bounty) => [bounty.bounty_id, bounty])
+                );
+                const list: AppliedBountyDetails[] = [];
+                res.map((submission) => {
+                    const bountyDetails = BountyMap.get(submission.bounty_id);
+                    if (bountyDetails) {
+                        list.push({
+                            ...bountyDetails,
+                            submission_id: submission.submission_id,
+                            submissionStatus: submission.status,
+                        });
+                    }
                 });
+                setAppliedBountyList(res);
+            });
         }
     }, [memberId, opportunityList, bountyList]);
 
     if (applicantLoading || isLoading) {
-        return (<Loader />)
+        return <Loader />;
     }
 
     return (
-        <div className={css.applied}>
+        <div className={css.applied} data-analytics-page="jobs_applied">
             <JobsHeader
-                breadcrumbs={[
-                    { name: 'Applied Jobs', disabled: true }
-                ]}
-                title='Applied Jobs'
+                breadcrumbs={[{ name: 'Applied Jobs', disabled: true }]}
+                title="Applied Jobs"
                 currentLink="Applied Jobs"
                 controls={{
-                    filter: true
+                    filter: true,
                 }}
                 search={search}
-                setSearch={data => setSearch(data)}
+                setSearch={(data) => setSearch(data)}
             />
             <div className="container">
                 <div className={css.content}>
-                    <JobsTabs 
+                    <JobsTabs
                         activeTab={activeTab}
                         tabs={[
                             { name: 'tasks', count: getFilteredJobsList(search).length },
                             { name: 'bounty', count: getFilteredBountyList(search).length },
                             { name: 'saved', count: getFilteredFavouriteList(search).length },
                         ]}
-                        onChange={tab => setActiveTab(tab.name)}
+                        onChange={(tab) => setActiveTab(tab.name)}
                     />
                 </div>
                 <ul className={css.list}>
                     {activeTab === 'tasks' && (
                         <>
-                            {getFilteredJobsList(search).map(opportunity => (
-                                <li 
-                                    className={css.list_item}
-                                    key={opportunity.applicant_id}
-                                >
-                                    <JobsCard 
+                            {getFilteredJobsList(search).map((opportunity) => (
+                                <li className={css.list_item} key={opportunity.applicant_id}>
+                                    <JobsCard
                                         title={opportunity?.job_details?.title || ''}
                                         projectName={opportunity?.job_details?.project_name}
                                         daoName={opportunity?.job_details?.dao_name}
                                         daoId={opportunity?.job_details?.dao_id}
                                         className={css.list_item_titleRed}
                                         reviewer={opportunity?.job_details?.poc_member}
-                                        payout={opportunity?.job_details?.payout?.map(payout => {
+                                        payout={opportunity?.job_details?.payout?.map((payout) => {
                                             return {
                                                 currency: payout.payout_currency,
                                                 value: payout.payout_amount,
-                                                icon: '/img/tokens/ethereum-blue.png' 
+                                                icon: '/img/tokens/ethereum-blue.png',
                                             };
                                         })}
-                                        onView={() => viewModal.open({
-                                            data: opportunity.job_details, 
-                                            apply_tab: false, 
-                                            type: 'task',
-                                            status: appliedOpportunityList.find(item => item.job_id === opportunity.job_id)?.status,
-                                        })}
+                                        onView={() =>
+                                            viewModal.open({
+                                                data: opportunity.job_details,
+                                                apply_tab: false,
+                                                type: 'task',
+                                                status: appliedOpportunityList.find(
+                                                    (item) => item.job_id === opportunity.job_id
+                                                )?.status,
+                                            })
+                                        }
                                         applyStatus={opportunity.status}
                                     />
                                 </li>
@@ -164,31 +196,32 @@ const Applied: React.FC = () => {
                     )}
                     {activeTab === 'bounty' && (
                         <>
-                            {getFilteredBountyList(search).map(bounty => (
-                                <li 
-                                    className={css.list_item}
-                                    key={bounty.submission_id}
-                                >
-                                    <JobsCard 
+                            {getFilteredBountyList(search).map((bounty) => (
+                                <li className={css.list_item} key={bounty.submission_id}>
+                                    <JobsCard
                                         title={bounty?.bounty_details?.title || ''}
                                         projectName={bounty?.bounty_details?.project_name}
                                         daoName={bounty?.bounty_details?.dao_name}
                                         daoId={bounty?.bounty_details?.dao_id}
                                         className={css.list_item_titleRed}
                                         reviewer={bounty?.bounty_details?.poc_member}
-                                        payout={bounty?.bounty_details?.payout?.map(payout => {
+                                        payout={bounty?.bounty_details?.payout?.map((payout) => {
                                             return {
                                                 currency: payout.payout_currency,
                                                 value: payout.payout_amount,
-                                                icon: '/img/tokens/ethereum-blue.png' 
+                                                icon: '/img/tokens/ethereum-blue.png',
                                             };
                                         })}
-                                        onView={() => viewModal.open({
-                                            data: bounty.bounty_details, 
-                                            apply_tab: false, 
-                                            type: 'bounty',
-                                            status: appliedBountyList.find(item => item.bounty_id === bounty.bounty_id)?.status,
-                                        })}
+                                        onView={() =>
+                                            viewModal.open({
+                                                data: bounty.bounty_details,
+                                                apply_tab: false,
+                                                type: 'bounty',
+                                                status: appliedBountyList.find(
+                                                    (item) => item.bounty_id === bounty.bounty_id
+                                                )?.status,
+                                            })
+                                        }
                                         winners={bounty?.bounty_details?.winner_count}
                                         applyStatus={bounty.status}
                                     />
@@ -199,11 +232,8 @@ const Applied: React.FC = () => {
                     {activeTab === 'saved' && (
                         <>
                             {getFilteredFavouriteList(search).map((favourite, index) => (
-                                <li 
-                                    className={css.list_item}
-                                    key={index}
-                                >
-                                    <JobsCard 
+                                <li className={css.list_item} key={index}>
+                                    <JobsCard
                                         title={favourite.title}
                                         projectName={favourite?.project_name}
                                         daoName={favourite?.dao_name}
@@ -214,36 +244,61 @@ const Applied: React.FC = () => {
                                             return {
                                                 currency: payout.payout_currency,
                                                 value: payout.payout_amount,
-                                                icon: '/img/tokens/ethereum-blue.png' 
+                                                icon: '/img/tokens/ethereum-blue.png',
                                             };
-                                        })}                            
-                                        winners={favourite.type === 'bounty' ? favourite.winner_count : undefined}
+                                        })}
+                                        winners={
+                                            favourite.type === 'bounty'
+                                                ? favourite.winner_count
+                                                : undefined
+                                        }
                                         tags={favourite.skills}
-                                        onApply={() => viewModal.open({ 
-                                            data: favourite, 
-                                            apply_tab: true, 
-                                            type: favourite.type === 'bounty' ? 'bounty' : 'task' 
-                                        })}
-                                        onView={() => viewModal.open({
-                                            data: favourite, 
-                                            apply_tab: false, 
-                                            type: favourite.type === 'bounty' ? 'bounty' : 'task',
-                                            status: favourite.type === 'bounty'
-                                                ? appliedBountyList.find(item => item.bounty_id === favourite.bounty_id)?.status
-                                                : appliedOpportunityList.find(item => item.job_id === favourite.job_id)?.status
-                                        })}
+                                        onApply={() =>
+                                            viewModal.open({
+                                                data: favourite,
+                                                apply_tab: true,
+                                                type:
+                                                    favourite.type === 'bounty' ? 'bounty' : 'task',
+                                            })
+                                        }
+                                        onView={() =>
+                                            viewModal.open({
+                                                data: favourite,
+                                                apply_tab: false,
+                                                type:
+                                                    favourite.type === 'bounty' ? 'bounty' : 'task',
+                                                status:
+                                                    favourite.type === 'bounty'
+                                                        ? appliedBountyList.find(
+                                                              (item) =>
+                                                                  item.bounty_id ===
+                                                                  favourite.bounty_id
+                                                          )?.status
+                                                        : appliedOpportunityList.find(
+                                                              (item) =>
+                                                                  item.job_id === favourite.job_id
+                                                          )?.status,
+                                            })
+                                        }
                                         settings={{
                                             onRemove: () => {
                                                 if (favourite.type === 'bounty') {
-                                                    DeleteBounty(favourite.bounty_id)
+                                                    DeleteBounty(favourite.bounty_id);
                                                 } else {
-                                                    DeleteOpportunity(favourite.job_id)
+                                                    DeleteOpportunity(favourite.job_id);
                                                 }
-                                            }
+                                            },
                                         }}
-                                        applyStatus={favourite.type === 'bounty'
-                                            ? appliedBountyList.find(item => item.bounty_id === favourite.bounty_id)?.status
-                                            : appliedOpportunityList.find(item => item.job_id === favourite.job_id)?.status}
+                                        applyStatus={
+                                            favourite.type === 'bounty'
+                                                ? appliedBountyList.find(
+                                                      (item) =>
+                                                          item.bounty_id === favourite.bounty_id
+                                                  )?.status
+                                                : appliedOpportunityList.find(
+                                                      (item) => item.job_id === favourite.job_id
+                                                  )?.status
+                                        }
                                     />
                                 </li>
                             ))}
@@ -251,12 +306,12 @@ const Applied: React.FC = () => {
                     )}
                 </ul>
             </div>
-            <PopupBox 
+            <PopupBox
                 active={viewModal.active}
                 onClose={viewModal.close}
                 effect="side"
                 children={
-                    <JobsViewModal 
+                    <JobsViewModal
                         type={viewModal.payload?.type!}
                         apply_tab={viewModal.payload?.apply_tab!}
                         data={viewModal.payload?.data!}
@@ -267,6 +322,6 @@ const Applied: React.FC = () => {
             />
         </div>
     );
-}
+};
 
 export default Applied;
