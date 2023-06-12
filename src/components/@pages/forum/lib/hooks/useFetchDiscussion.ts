@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import {
     MessageResponse,
@@ -17,8 +17,9 @@ import mixpanel from 'utils/mixpanel/mixpanelInit';
 import sendNotification from 'utils/notification/sendNotification';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
-import { bookmarkCount, bookmarkedDiscussions, changeOptIn, updateBookmarkCount, updateBookmarkedDiscussions, updateComments } from 'store/features/discussion/slice';
+import { bookmarkCount, bookmarkedDiscussions, changeOptIn, discussions, updateBookmarkCount, updateBookmarkedDiscussions, updateComments } from 'store/features/discussion/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import { selectActiveDao } from 'store/features/common/slice';
 
 interface IMember {
     member_id: string;
@@ -40,6 +41,12 @@ export const useFetchDiscussion = (postId?: string) => {
     const pinnedCount = useTypedSelector(bookmarkCount);
     const pinnedDiscussions = useTypedSelector(bookmarkedDiscussions);
     const dispatch = useTypedDispatch();
+    const activeDao = useTypedSelector(selectActiveDao);
+    const discussionItems = useTypedSelector(discussions);
+
+    const discussion = useMemo(() => {
+        return discussionItems.filter((item) => item.discussion_id === postId)[0];
+    }, [postId, discussionItems]);
 
     const fetchComments = async () => {
         setLoading(true);
@@ -67,6 +74,17 @@ export const useFetchDiscussion = (postId?: string) => {
                 member_id: getMemberId(),
                 timestamp: new Date().toUTCString(),
             });
+            sendNotification({
+                to: [discussion.created_by.member_id],
+                for: NotificationsEnums.NotificationFor.MEMBER,
+                from: getMemberId(),
+                by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                metadata: {
+                    id: postId!,
+                    redirect_link: `/${activeDao}/forum/${postId}`
+                },
+                type: NotificationsEnums.SocketEventsToServiceForum.MEMBER_JOINED,
+            });
             // setShowControl(true);
             dispatch(changeOptIn(true));
         } catch (error: any) {
@@ -83,6 +101,17 @@ export const useFetchDiscussion = (postId?: string) => {
                 discussion_id: postId!,
                 member_id: getMemberId(),
                 timestamp: new Date().toUTCString(),
+            });
+            sendNotification({
+                to: [discussion.created_by.member_id],
+                for: NotificationsEnums.NotificationFor.MEMBER,
+                from: getMemberId(),
+                by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                metadata: {
+                    id: postId!,
+                    redirect_link: `/${activeDao}/forum/${postId}`
+                },
+                type: NotificationsEnums.SocketEventsToServiceForum.MEMBER_LEFT,
             });
             // setShowControl(false);
             dispatch(changeOptIn(false));
@@ -102,23 +131,6 @@ export const useFetchDiscussion = (postId?: string) => {
         }
     };
 
-    const handleAddLead = (user: IMember) => {
-        toast('Success', 3000, 'Invitation Sent', '')();
-        sendNotification({
-            to: [user?.member_id],
-            for: NotificationsEnums.NotificationFor.MEMBER,
-            from: getMemberId(),
-            origin: '/discussions',
-            by: NotificationsEnums.NotificationCreatedby.MEMBER,
-            metadata: {
-                id: postId!,
-                // id: paymentMock.payment_id,
-            },
-            type: NotificationsEnums.SocketEventsToService.INVITED_TO_DISCUSSION,
-        });
-        setLeads([]);
-    };
-
     const closeForum = async () => {
         try {
             await archiveForum({
@@ -127,6 +139,17 @@ export const useFetchDiscussion = (postId?: string) => {
                 updated_by: getMemberId(),
             }).unwrap();
             toast('Success', 5000, 'Forum Archived successfully', '')();
+            sendNotification({
+                to: [],
+                for: NotificationsEnums.NotificationFor.MEMBER,
+                from: getMemberId(),
+                by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                metadata: {
+                    id: postId!,
+                    redirect_link: `/${activeDao}/forum`
+                },
+                type: NotificationsEnums.SocketEventsToServiceForum.DISCUSSION_CLOSED,
+            });
         } catch (error: any) {
             toast('Failure', 5000, 'Error while archiving forum', error?.data?.message)();
         }
@@ -165,6 +188,17 @@ export const useFetchDiscussion = (postId?: string) => {
                 }
             }).unwrap();
             toast('Success', 5000, 'Participants added successfully', '')();
+            sendNotification({
+                to: members,
+                for: NotificationsEnums.NotificationFor.MEMBER,
+                from: getMemberId(),
+                by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                metadata: {
+                    id: postId!,
+                    redirect_link: `/${activeDao}/forum/${postId}`
+                },
+                type: NotificationsEnums.SocketEventsToServiceForum.ADDED_TO_DISCUSSION,
+            });
         } catch (error: any) {
             toast('Failure', 5000, 'Error while adding participants', error?.data?.message)();
         }
@@ -177,7 +211,6 @@ export const useFetchDiscussion = (postId?: string) => {
     return {
         loading,
         leads,
-        handleAddLead,
         handleOptIn,
         handleOptOut,
         fetchComments,

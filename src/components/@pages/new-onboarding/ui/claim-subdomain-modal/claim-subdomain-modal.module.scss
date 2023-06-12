@@ -52,4 +52,17 @@
 
 .input {
     margin-top: 14px;
+    margin-right: 14px;
+    width: 300px;
+}
+
+.input_container {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+}
+
+.input_text {
+    color: $clr-green;
+    font: 600 18px / 1.43 Lato, sans-serif;
 }

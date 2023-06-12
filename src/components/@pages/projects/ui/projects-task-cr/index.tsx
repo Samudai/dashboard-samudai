@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { ProjectsMember } from '../projects-member';
-import { PayoutItem } from '../projects-payout/components';
 import {
     AccessEnums,
     ActivityEnums,
@@ -10,12 +9,12 @@ import {
     ProjectResponse,
     SubTask,
     TaskResponse,
+    NotificationsEnums
 } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import dayjs, { Dayjs } from 'dayjs';
 import { Descendant } from 'slate';
 import { selectAccessList } from 'store/features/common/slice';
-import { useLazyGetDepartmentsQuery } from 'store/services/Settings/settings';
 import { useLazyGetTaskDetailsQuery } from 'store/services/projects/tasks';
 import { useGetPRsMutation, useTaskUpdateMutation } from 'store/services/projects/totalProjects';
 import store from 'store/store';
@@ -31,12 +30,15 @@ import DatePicker from 'ui/@form/date-picker/date-picker';
 import CalendarIcon from 'ui/SVG/CalendarIcon';
 import PenIcon from 'ui/SVG/PenIcon';
 import ProjectProgress from 'ui/project-progress';
-import { updateActivity } from 'utils/activity/updateActivity';
 import { toast } from 'utils/toast';
 import { IMember } from 'utils/types/User';
 import { getMemberId, getRawText } from 'utils/utils';
 import { ProjectsComments, ProjectsFiles, ProjectsSubtasks } from './components';
 import css from './projects-task-details.module.scss';
+import { PayoutItem } from '../projects-payout/components';
+import { updateActivity } from 'utils/activity/updateActivity';
+import { useLazyGetDepartmentsQuery } from 'store/services/Settings/settings';
+import sendNotification from 'utils/notification/sendNotification';
 
 interface ProjectsTaskDetailsProps {
     data?: TaskResponse;
@@ -184,6 +186,56 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
         updateTask(payload)
             .unwrap()
             .then((res) => {
+                const oldContributors = taskData.assignee_member?.filter(i => !payload.task.assignee_member.includes(i));
+                const newContributors = payload.task.assignee_member?.filter(i => !taskData.assignee_member?.includes(i));
+                if (oldContributors?.length) {
+                    sendNotification({
+                        to: oldContributors,
+                        for: NotificationsEnums.NotificationFor.MEMBER,
+                        from: memberId,
+                        by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                        metadata: {
+                            id: taskData?.task_id!,
+                            redirect_link: `/${daoid}/projects/${projectId}/board`
+                        },
+                        type: NotificationsEnums.SocketEventsToServiceProject.CONTRIBUTOR_REMOVED_FROM_TASK_CONTRIBUTOR,
+                    });
+                    sendNotification({
+                        to: [daoid!],
+                        for: NotificationsEnums.NotificationFor.ADMIN,
+                        from: memberId,
+                        by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                        metadata: {
+                            id: taskData?.task_id!,
+                            redirect_link: `/${daoid}/projects/${projectId}/board`
+                        },
+                        type: NotificationsEnums.SocketEventsToServiceProject.CONTRIBUTOR_REMOVED_FROM_TASK_DAO,
+                    });
+                }
+                if (newContributors?.length) {
+                    sendNotification({
+                        to: newContributors,
+                        for: NotificationsEnums.NotificationFor.MEMBER,
+                        from: memberId,
+                        by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                        metadata: {
+                            id: taskData?.task_id!,
+                            redirect_link: `/${daoid}/projects/${projectId}/board`
+                        },
+                        type: NotificationsEnums.SocketEventsToServiceProject.TASK_ASSIGNED_TO_CONTRIBUTOR,
+                    });
+                }
+                sendNotification({
+                    to: [daoid!],
+                    for: NotificationsEnums.NotificationFor.ADMIN_MEMBER,
+                    from: memberId,
+                    by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                    metadata: {
+                        id: taskData?.task_id!,
+                        redirect_link: `/${daoid}/projects/${projectId}/board`
+                    },
+                    type: NotificationsEnums.SocketEventsToServiceProject.EDIT_IN_TASK,
+                });
                 updateActivity({
                     dao_id: daoid!,
                     member_id: memberId,

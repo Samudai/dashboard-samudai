@@ -2,7 +2,8 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { DAO, TeamMember, TeamMemberResponse } from '@samudai_xyz/gateway-consumer-types';
 import { string } from 'yup';
 import store from 'store/store';
-import { addDaoResponse, getDaoMembersResponse, getDaoResponse, getSingleDaoResponse, inviteDaoResponse } from './model';
+import { addDaoResponse, getDaoMembersResponse, getDaoProgressResponse, getDaoResponse, getSingleDaoResponse, inviteDaoResponse } from './model';
+import { DAOItems } from '@samudai_xyz/gateway-consumer-types/dist/types/activity/enums';
 
 
 require('dotenv').config();
@@ -20,7 +21,7 @@ export const daoApi = createApi({
       return headers;
     },
   }),
-  tagTypes: ['dao', 'member'],
+  tagTypes: ['dao', 'member', 'progress'],
   endpoints: (builder) => ({
     getDao: builder.query<getDaoResponse, string>({
       query: (memberId) => `/api/dao/getformember/${memberId}`,
@@ -69,6 +70,26 @@ export const daoApi = createApi({
       }),
       invalidatesTags: ['member']
     }),
+    updateDaoProfilePic: builder.mutation<{ message: string; profilePicture: string }, FormData>({
+      query: (body) => ({
+        url: `/api/dao/update/profile_picture`,
+        // mode: 'no-cors',
+        method: 'POST',
+        body,
+      }),
+    }),
+    getDaoProgress: builder.query<getDaoProgressResponse, string>({
+      query: (id) => `/api/progressbar/get/dao/${id}`,
+      providesTags: ['progress'],
+    }),
+    updateDaoProgress: builder.mutation<getDaoProgressResponse, {daoId: string, itemId: DAOItems}>({
+      query: (body) => ({
+        url: `/api/progressbar/dao/update`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['progress'],
+    }),
   }),
 });
 
@@ -82,4 +103,7 @@ export const {
   useUpdateDaoMutation,
   useCreateInviteMutation,
   useAddMemberToDaoMutation,
+  useUpdateDaoProfilePicMutation,
+  useGetDaoProgressQuery,
+  useUpdateDaoProgressMutation
 } = daoApi;

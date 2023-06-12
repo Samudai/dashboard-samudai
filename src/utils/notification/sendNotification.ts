@@ -11,10 +11,10 @@ const sendNotification: {
     to: string[];
     for: NotificationsEnums.NotificationFor;
     from: string;
-    origin: string;
+    origin?: string;
     by: NotificationsEnums.NotificationCreatedby;
     metadata: NotificationPartialData['metaData'];
-    type: NotificationsEnums.SocketEventsToService;
+    type: string;
   }): void;
 } = async (data: any) => {
   const notificationsSocket = store.getState().commonReducer.socket;
@@ -26,12 +26,13 @@ const sendNotification: {
     },
     from: {
       from: data.from,
-      origin: data.origin,
+      origin: data.origin || '',
       by: data.by,
     },
     metaData: {
       id: data.metadata.id || '',
       extra: data.metadata.extra || '',
+      redirect_link : data.metadata.redirect_link || ''
     },
     timestamp: new Date().toISOString(),
   };

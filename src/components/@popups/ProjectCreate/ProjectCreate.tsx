@@ -1,13 +1,11 @@
 import Popup from '../components/Popup/Popup';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
 import { ActivityEnums, ProjectEnums } from '@samudai_xyz/gateway-consumer-types';
-import { selectActiveDao, selectRoles } from 'store/features/common/slice';
+import { changeDaoProgress, selectActiveDao, selectDaoProgress, selectRoles } from 'store/features/common/slice';
 import { addSingleProject } from 'store/features/projects/projectSlice';
+import { useUpdateDaoProgressMutation } from 'store/services/Dao/dao';
 import { getProjectByMemberIdQRequest } from 'store/services/projects/model';
-import {
-    useAddProjectsByMemberMutation,
-    useGetProjectByMemberIdMutation,
-} from 'store/services/userProfile/userProfile';
+import { useAddProjectsByMemberMutation, useGetProjectByMemberIdMutation } from 'store/services/userProfile/userProfile';
 import store from 'store/store';
 import useInput from 'hooks/useInput';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
@@ -18,90 +16,103 @@ import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import styles from './ProjectCreate.module.scss';
 
+
 interface ProjectCreateProps {
     fetch1?: (arg0: getProjectByMemberIdQRequest) => void;
     onClose?: () => void;
 }
 
 const ProjectCreate: React.FC<ProjectCreateProps> = ({ onClose }) => {
-    const [title, setTitle] = useInput('');
+  const [title, setTitle] = useInput('');
+  
+  const dispatch = useTypedDispatch();
+  const activeDAO = useTypedSelector(selectActiveDao);
+  const roles = useTypedSelector(selectRoles);
+  const [ addProjectApi ] = useAddProjectsByMemberMutation();
+  const [ getProjects ] = useGetProjectByMemberIdMutation();
+const [updateDaoProgress] = useUpdateDaoProgressMutation();
+const daoProgress = useTypedSelector(selectDaoProgress);
 
-    const dispatch = useTypedDispatch();
-    const activeDAO = useTypedSelector(selectActiveDao);
-    const roles = useTypedSelector(selectRoles);
-    const [addProjectApi] = useAddProjectsByMemberMutation();
-    const [getProjects] = useGetProjectByMemberIdMutation();
+const handleAddProject = () => {
+    const localData = localStorage.getItem('signUp');
+    const parsedData = !!localData && JSON.parse(localData);
+    const member_id = !!parsedData && parsedData.member_id;
 
-    const handleAddProject = () => {
-        const localData = localStorage.getItem('signUp');
-        const parsedData = !!localData && JSON.parse(localData);
-        const member_id = !!parsedData && parsedData.member_id;
+    if (!title || title === '')
+        return toast('Failure', 5000, 'Invalid Title', 'Title cannot be empty')();
 
-        if (!title || title === '')
-            return toast('Failure', 5000, 'Invalid Title', 'Title cannot be empty')();
-
-        const payload = {
-            member_id: member_id,
-            daos: [
-                {
-                    dao_id: activeDAO,
-                    roles,
-                },
-            ],
-        };
-
-        addProjectApi({
-            project: {
-                title,
-                poc_member_id: member_id,
-                created_by: member_id,
-                link_id: activeDAO,
-                type: ProjectEnums.LinkType.DAO,
-                project_type: ProjectEnums.ProjectType.DEFAULT,
-            },
-        })
-            .unwrap() //TODO: add back to reducer
-            .then((res) => {
-                console.log(res.data);
-                dispatch(addSingleProject(res.data));
-                toast('Success', 3000, 'Project created successfully', '')();
-                updateActivity({
-                    dao_id: activeDAO,
-                    member_id: getMemberId(),
-                    project_id: res.data.project_id!,
-                    action_type: ActivityEnums.ActionType.PROJECT_CREATED,
-                    visibility: ActivityEnums.Visibility.PRIVATE,
-                    member: {
-                        username: store.getState().commonReducer?.member?.data.username || '',
-                        profile_picture:
-                            store.getState().commonReducer?.member?.data.profile_picture || '',
-                    },
-                    dao: {
-                        dao_name: store.getState().commonReducer?.activeDaoName || '',
-                        profile_picture: store.getState().commonReducer?.profilePicture || '',
-                    },
-                    project: {
-                        project_name: title,
-                    },
-                    action: {
-                        message: '',
-                    },
-                    metadata: {
-                        title: title,
-                        id: res.data.project_id,
-                    },
-                });
-                getProjects(payload);
-                onClose?.();
-            })
-            .catch((err) => {
-                toast('Failure', 3000, 'Failed to create project', '')();
-                console.log(err);
-            });
+    const payload = {
+      member_id: member_id,
+      daos: [
+        {
+          dao_id: activeDAO,
+          roles,
+        },
+      ],
     };
+      
+    addProjectApi({
+      project: {
+        title,
+        poc_member_id: member_id,
+        created_by: member_id,
+        link_id: activeDAO,
+        type: ProjectEnums.LinkType.DAO,
+        project_type: ProjectEnums.ProjectType.DEFAULT,
+      },
+    })
+      .unwrap() //TODO: add back to reducer
+      .then((res) => {
+        console.log(res.data);
+        dispatch(addSingleProject(res.data));
+        toast('Success', 3000, 'Project created successfully', '')();
+        updateActivity({
+          dao_id: activeDAO,
+          member_id: getMemberId(),
+          project_id: res.data.project_id!,
+          action_type: ActivityEnums.ActionType.PROJECT_CREATED,
+          visibility: ActivityEnums.Visibility.PRIVATE,
+          member: {
+            username: store.getState().commonReducer?.member?.data.username || '',
+            profile_picture:
+              store.getState().commonReducer?.member?.data.profile_picture || '',
+          },
+          dao: {
+            dao_name: store.getState().commonReducer?.activeDaoName || '',
+            profile_picture: store.getState().commonReducer?.profilePicture || '',
+          },
+          project: {
+            project_name: title,
+          },
+          action: {
+            message: '',
+          },
+          metadata: {
+            title: title,
+            id: res.data.project_id,
+          },
+        });
+        getProjects(payload)
+        if (!daoProgress.start_new_project) {
+          updateDaoProgress({daoId: activeDAO!, itemId: ActivityEnums.DAOItems.START_NEW_PROJECT})
+            .unwrap()
+            .then(() => {
+                dispatch(changeDaoProgress({
+                    daoProgress: {...daoProgress, start_new_project: true}
+                }))
+            })
+            .catch((err) => console.log(err))
+        }
+        onClose?.();
+      })
+      .catch((err) => {
+        toast('Failure', 3000, 'Failed to create project', '')();
+        console.log(err);
+      });
+  };
 
     return (
-        <Popup className={styles.root} dataParentId="new_project_modal">
+        <Popup className={styles.root} onClose={onClose} dataParentId="new_project_modal">
             <PopupTitle
                 icon="/img/icons/line-star.png"
                 className={styles.mainTitle}

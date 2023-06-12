@@ -31,16 +31,11 @@ const Reviews: React.FC<ReviewsProps> = (props) => {
 
         setData(
           [...(res?.data || [])]
-            ?.reverse()
-            ?.filter(
-              (item) => item.scope === NotificationsEnums.NotificationScope.REVIEWS
-            ) || ([] as WebNotification[])
+            ?.reverse() || ([] as WebNotification[])
         );
         console.log(
           'payment:',
-          res?.data?.filter(
-            (item) => item.scope === NotificationsEnums.NotificationScope.PAYMENT
-          )
+          res?.data
         );
       } catch (err) {
         toast('Failure', 5000, 'Unable to fetch reviews notifications', 'Please retry')();
@@ -53,7 +48,7 @@ const Reviews: React.FC<ReviewsProps> = (props) => {
     <>
       {data?.map((item) => {
         switch (item.notificationContent.type) {
-          case NotificationsEnums.NotificationType.Actionable:
+          case NotificationsEnums.NotificationType.ACT_FAST:
             return (
               <NfItem type="actions">
                 <NfTitle>
@@ -64,7 +59,7 @@ const Reviews: React.FC<ReviewsProps> = (props) => {
               </NfItem>
             );
 
-          case NotificationsEnums.NotificationType.Alert:
+          case NotificationsEnums.NotificationType.HEADS_UP:
             return (
               <NfItem type="alert">
                 <NfTitle>
@@ -74,7 +69,17 @@ const Reviews: React.FC<ReviewsProps> = (props) => {
                 <NfRequest type="connection" data={item} />
               </NfItem>
             );
-          case NotificationsEnums.NotificationType.Information:
+          case NotificationsEnums.NotificationType.KUDOS:
+            return (
+              <NfItem type="information">
+                <NfTitle>
+                  {item?.notificationContent.notificationBody}
+                  {/* <span className="--clr-green">Product Designer</span>" */}
+                </NfTitle>
+                <NfRequest type="connection" data={item} />
+              </NfItem>
+            );
+          case NotificationsEnums.NotificationType.TRACTION:
             return (
               <NfItem type="information">
                 <NfTitle>

@@ -1,18 +1,28 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import { selectAccessList } from 'store/features/common/slice';
+import { useTypedSelector } from 'hooks/useStore';
 import {
     DaoCollaborations,
     DaoInformation,
     DaoJobs,
+    DaoProgressbar,
     DaoReviews,
 } from 'components/@pages/discovery-dao';
 import useFetchDao from 'components/@pages/new-discovery/lib/hooks/use-fetch-dao';
 import Sprite from 'components/sprite';
 import Button from 'ui/@buttons/Button/Button';
+import Settings from 'ui/SVG/Settings';
 import Head from 'ui/head';
 import css from './dao.module.scss';
 
 const Dao = () => {
     const { daoData, isMember } = useFetchDao();
+    const navigate = useNavigate();
+    const access =
+        useTypedSelector(selectAccessList)[daoData?.dao_id!] === AccessEnums.AccessType.MANAGE_DAO;
+
     return (
         <div className={css.dao} data-analytics-page="discovery_dao">
             <Head
@@ -45,9 +55,14 @@ const Dao = () => {
                             </Button>
                         )}
 
-                        {/* <button className={css.editBtn}>
-                            <Sprite url="/img/sprite.svg#pen" />
-                        </button> */}
+                        {access && (
+                            <button
+                                className={css.editBtn}
+                                onClick={() => navigate(`/${daoData?.dao_id}/settings/dao/profile`)}
+                            >
+                                <Sprite url="/img/sprite.svg#edit" />
+                            </button>
+                        )}
                     </div>
                 </div>
             </Head>

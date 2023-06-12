@@ -16,6 +16,7 @@ import BlockTwitterItem from './TwitterItem';
 import TwitterPreview from './TwitterPreview';
 import BlockTwitterSkeleton from './TwitterSkeleton';
 import styles from './styles/Twitter.module.scss';
+import Button from 'ui/@buttons/Button/Button';
 
 const Twitter: React.FC = () => {
     const connectTwitterPopup = usePopup();
@@ -65,21 +66,50 @@ const Twitter: React.FC = () => {
                             {data.length > 0 && data?.slice(0, 2).map(BlockTwitterItem)}
                         </ul>
                     ) : (
-                        <div className={styles.preview}>
-                            <h2 className={styles.previewTitle}>Twitter</h2>
-                            {access && (
-                                <button
-                                    className={styles.previewConnectBtn}
-                                    onClick={() =>
-                                        navigate(`/${activeDAO}/settings/dao/integrations`)
-                                    }
-                                    data-analytics-click="add_twitter_button"
-                                >
-                                    <span>Add Twitter</span>
-                                </button>
-                            )}
-                            <TwitterPreview className={styles.previewPreview} />
+                        <div className={styles.empty}>
+                            <img 
+                                className={styles.empty_img} 
+                                src="/img/twitter.svg" 
+                                alt="twitter" 
+                            />
+
+                            <p className={styles.empty_text}>
+                                Your Twitter Activity will appear here, connect Twitter now!
+                            </p>
+
+                            <Button 
+                                className={styles.empty_connectBtn}
+                                color="orange-outlined"
+                            >
+                                <span>Connect Twitter</span>
+                            </Button>
+
+                            <div className={styles.empty_item}>
+                                <span className={styles.empty_bigBlock} />
+                                <span className={styles.empty_bigBlock} />
+                                <span className={styles.empty_textBlock} />
+
+                                <div className={styles.empty_row}>
+                                    <span className={styles.empty_soc} />
+                                    <span className={styles.empty_soc} />
+                                    <span className={styles.empty_soc} />
+                                </div>
+                            </div>
                         </div>
+                        // <div className={styles.preview}>
+                        //     <h2 className={styles.previewTitle}>Twitter</h2>
+                        //     {access && (
+                        //         <button
+                        //             className={styles.previewConnectBtn}
+                        //             onClick={() =>
+                        //                 navigate(`/${activeDAO}/settings/dao/integrations`)
+                        //             }
+                        //         >
+                        //             <span>Add Twitter</span>
+                        //         </button>
+                        //     )}
+                        //     <TwitterPreview className={styles.previewPreview} />
+                        // </div>
                     )}
                 </Skeleton>
             </Block.Scrollable>

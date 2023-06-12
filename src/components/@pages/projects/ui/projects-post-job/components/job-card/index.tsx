@@ -1,15 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { useParams } from 'react-router-dom';
+
 import { ITaskJob, ITaskPayout } from '../..';
 import { ProjectsAccordeon } from '../../../projects-accordeon';
-import { Provider, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
-import { JobsEnums } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
-import { BountyRequest, OpportunityRequest } from 'store/services/jobs/model';
-import {
-    useCreateBountyMutation,
-    useCreateOpportunityMutation,
-} from 'store/services/jobs/totalJobs';
 import { ArrowDownIcon } from 'components/editor/ui/icons';
 import MultiSelect from 'components/multi-select';
 import Button from 'ui/@buttons/Button/Button';
@@ -18,10 +11,17 @@ import Input from 'ui/@form/Input/Input';
 import Radio from 'ui/@form/Radio/Radio';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import { CloneObject } from 'utils/clone-object';
-import { toast } from 'utils/toast';
-import { getMemberId } from 'utils/utils';
-import { Payout } from './payout';
 import css from './job-card.module.scss';
+import { Provider, TaskResponse, NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
+import { Payout } from './payout';
+import { useParams } from 'react-router-dom';
+import { JobsEnums } from '@samudai_xyz/gateway-consumer-types';
+import { getMemberId } from 'utils/utils';
+import { BountyRequest, OpportunityRequest } from 'store/services/jobs/model';
+import { useCreateOpportunityMutation, useCreateBountyMutation } from 'store/services/jobs/totalJobs';
+import { toast } from 'utils/toast';
+import sendNotification from 'utils/notification/sendNotification';
+import Sprite from 'components/sprite';
 
 interface JobCardProps {
     data: ITaskJob;
@@ -51,14 +51,15 @@ const createPayout = (): ITaskPayout => ({
 
 export const JobCard: React.FC<JobCardProps> = ({ taskData, data, onChange, edit = true }) => {
     const [localData, setLocalData] = useState<ITaskJob>(CloneObject(data));
-    const [countWinners, setCountWinners] = useState<number>();
-    const [countContributors, setCountContributors] = useState<number>();
+    const [countWinners, setCountWinners] = useState<number>(1);
+    const [countContributors, setCountContributors] = useState<number>(1);
     const [payoutIndex, setPayoutIndex] = useState(0);
     const [isEdit, setIdEdit] = useState(edit);
 
     const { daoid, projectId } = useParams();
     const [createOpportunity] = useCreateOpportunityMutation();
     const [createBounty] = useCreateBountyMutation();
+    const member_id = getMemberId();
 
     const onChangeWinners = (ev: React.ChangeEvent<HTMLInputElement>) => {
         let value = +ev.target.value.replaceAll(/\D+/g, '');
@@ -140,7 +141,29 @@ export const JobCard: React.FC<JobCardProps> = ({ taskData, data, onChange, edit
                     .then((res) => {
                         setIdEdit(false);
                         toast('Success', 3000, 'Job created successfully', '')();
-                    });
+                        sendNotification({
+                            to: [daoid!],
+                            for: NotificationsEnums.NotificationFor.ADMIN_MEMBER,
+                            from: member_id,
+                            by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                            metadata: {
+                                id: taskData.task_id!,
+                                redirect_link: `/${daoid}/projects/${projectId}/board`
+                            },
+                            type: NotificationsEnums.SocketEventsToServiceProject.TASK_POSTED_AS_JOB_OR_BOUNTY,
+                        });
+                        sendNotification({
+                            to: [],
+                            for: NotificationsEnums.NotificationFor.MEMBER,
+                            from: member_id,
+                            by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                            metadata: {
+                                id: res?.data?.job_id!,
+                                redirect_link: `/jobs/tasks`
+                            },
+                            type: NotificationsEnums.SocketEventsToServicePayment.JOB_POSTED_NOTIFICATION,
+                        });
+                    })
             } catch (err: any) {
                 toast('Failure', 3000, 'Failed to create job', '')();
             }
@@ -175,7 +198,29 @@ export const JobCard: React.FC<JobCardProps> = ({ taskData, data, onChange, edit
                     .then((res) => {
                         setIdEdit(false);
                         toast('Success', 3000, 'Job created successfully', '')();
-                    });
+                        sendNotification({
+                            to: [daoid!],
+                            for: NotificationsEnums.NotificationFor.ADMIN_MEMBER,
+                            from: member_id,
+                            by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                            metadata: {
+                                id: taskData.task_id!,
+                                redirect_link: `/${daoid}/projects/${projectId}/board`
+                            },
+                            type: NotificationsEnums.SocketEventsToServiceProject.TASK_POSTED_AS_JOB_OR_BOUNTY,
+                        });
+                        sendNotification({
+                            to: [],
+                            for: NotificationsEnums.NotificationFor.MEMBER,
+                            from: member_id,
+                            by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                            metadata: {
+                                id: res?.data?.bounty_id!,
+                                redirect_link: `/jobs/bounty`
+                            },
+                            type: NotificationsEnums.SocketEventsToServicePayment.BOUNTY_POSTED_NOTIFICATION,
+                        });
+                    })
             } catch (err: any) {
                 toast('Failure', 3000, 'Failed to create job', '')();
             }
@@ -237,14 +282,22 @@ export const JobCard: React.FC<JobCardProps> = ({ taskData, data, onChange, edit
         <ProjectsAccordeon
             className={css.item}
             classNameActive={css.itemActive}
-            onClose={() => setLocalData({ ...data })}
+            // onClose={() => setLocalData({...data})}
             button={
-                <div className={css.item_button} data-analytics-click="job_card">
-                    <Checkbox className={css.item_checkbox} active={false} />
-                    <h4 className={css.item_title}>{taskData.title}</h4>
-                    <p className={css.item_postJobTitle}>Post as Job</p>
-                    <ArrowDownIcon className={css.item_downIcon} />
-                </div>
+                (active) => (
+                    <div className={css.item_button}>
+                        <Checkbox className={css.item_checkbox} active={false} />
+                        <h4 className={css.item_title}>{taskData.title}</h4>
+                        {/* <p className={css.item_postJobTitle}>Post as Job</p> */}
+                        {!active && (
+                            <p className={css.details}>
+                                <Sprite url="/img/sprite.svg#plus" />
+                                <span>Add Details</span>
+                            </p>
+                        )}
+                        <ArrowDownIcon className={css.item_downIcon} />
+                    </div>
+                )
             }
             content={
                 <div
@@ -322,6 +375,10 @@ export const JobCard: React.FC<JobCardProps> = ({ taskData, data, onChange, edit
                                 {localData.payouts.length}
                             </p>
                         )}
+                        {/* <button className={css.connectWalletBtn}>
+                            <Sprite url="/img/sprite.svg#wallet" />
+                            <span>Set Up Wallet</span>
+                        </button> */}
                         {payoutList.map((payout, key) => (
                             <div
                                 className={css.item_row}
@@ -370,7 +427,7 @@ export const JobCard: React.FC<JobCardProps> = ({ taskData, data, onChange, edit
                                     color="green"
                                     data-analytics-click='job_card_save_payout_button'
                                 >
-                                    <span>Save Job</span>
+                                    <span>Save {localData.type === 'Task' ? "Task" : "Bounty"}</span>
                                 </Button>
                             </div>
                         )}

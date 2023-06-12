@@ -1,32 +1,17 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { defaultProviderData } from '../../../store/services/Dashboard/model';
-import { getMemberIdfromAddress } from '../../../utils/utils';
+import { PaymentsItemSkeleton } from './payments-item-skeleton';
 import { alchemy } from './utils/Alchemy';
-import { NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 import { Gnosis, GnosisFetch } from '@samudai_xyz/web3-sdk';
-import { TokenMetadataResponse } from 'alchemy-sdk';
-import dayjs from 'dayjs';
 import { BigNumber, ethers } from 'ethers';
 import { selectActiveDao, selectProvider } from 'store/features/common/slice';
 import { providerList } from 'store/features/payments/paymentsSlice';
-import { addPaymentsRequest, daoPaymentObject } from 'store/services/payments/model';
+import { daoPaymentObject } from 'store/services/payments/model';
 import { useLazyGetDefaultProviderQuery } from 'store/services/payments/payments';
-import {
-    useAddPaymentsMutation,
-    useGetPaymentByDaoQuery,
-    useLazyGetPaymentByDaoQuery,
-} from 'store/services/payments/payments';
-import usePopup from 'hooks/usePopup';
+import { useGetPaymentByDaoQuery } from 'store/services/payments/payments';
 import { useTypedSelector } from 'hooks/useStore';
-import AddPayment from 'components/@pages/payments/popups/AddPayment';
-import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Button from 'ui/@buttons/Button/Button';
-import PlusIcon from 'ui/SVG/PlusIcon';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
-import sendNotification from 'utils/notification/sendNotification';
-import { IPayment } from 'utils/types/Payments';
-import { getMemberId } from 'utils/utils';
 import PaymentsTable from './PaymentsTable';
 import './styles/PaymentsHistory.scss';
 
@@ -39,44 +24,17 @@ const PaymentsHistory: React.FC = () => {
     const { daoid } = useParams();
     const activeDao = useTypedSelector(selectActiveDao);
     const providerEth: any = useTypedSelector(selectProvider);
-    const [addPaymentTrigger, { isLoading }] = useAddPaymentsMutation();
-    const member_id = getMemberId();
     const {
         data: paymentsData,
         isSuccess,
-        refetch,
-        isFetching,
+        isLoading: isLoadingData,
     } = useGetPaymentByDaoQuery(daoid!, { skip: !daoid });
     const [paymentsRes, setPaymentsRes] = useState<daoPaymentObject[]>([]);
-    const addPayment = usePopup();
     const [paymentTab, setPaymentTab] = useState<string>(Tabs['Past Transactions']);
     const [temp, setTemp] = useState<boolean>(false);
     const providers: any = useTypedSelector(providerList);
     const [getDefaultProvider] = useLazyGetDefaultProviderQuery();
     const [payments, setPayments] = useState<any>([]);
-
-    // console.log('payment history', providers);
-
-    const handleAddPayment = (payment: any) => {
-        addPaymentTrigger(payment)
-            .unwrap()
-            .then(async (res) => {
-                console.log(res);
-                // const receiver = await getMemberIdfromAddress(res.data!.receiver);
-                sendNotification({
-                    to: [activeDao],
-                    for: NotificationsEnums.NotificationFor.ADMIN,
-                    from: member_id,
-                    origin: '/payments',
-                    by: NotificationsEnums.NotificationCreatedby.MEMBER,
-                    metadata: {
-                        id: res.data!.payment_id!,
-                        // id: paymentMock.payment_id,
-                    },
-                    type: NotificationsEnums.SocketEventsToService.PAYMENT_CREATED_NOTIFICATION,
-                });
-            });
-    };
 
     const transactionData = (
         gnosisTransactions: any,
@@ -421,27 +379,19 @@ const PaymentsHistory: React.FC = () => {
             paymentData.push(paymentObj);
         });
 
-        //{
-        //  "MULTISIG_TRANSACTION": "item",
-        //  "ETHEREUM_TRANSACTION": "item"
-        // console.log('payment types', a);
-        // console.log('payment data', paymentData);
         return paymentData;
     };
 
     const getTransactions = async () => {
         const defaultProviderData: any = await getDefaultProvider(daoid!, true).unwrap();
-        // console.log('payment provider', defaultProviderData);
         if (defaultProviderData.data) {
             const gnosis = new GnosisFetch(
                 defaultProviderData.data.address,
                 defaultProviderData.data.chain_id
             );
             const gnosisTransactions = await gnosis.getRecentTransactions();
-            console.log('payment gnosis transactions', gnosisTransactions);
 
             const pendingTransactions = await gnosis.getPendingTransactions();
-            console.log('payment gnosis pending transactions', pendingTransactions);
 
             const paymentData = transactionData(
                 gnosisTransactions,
@@ -457,10 +407,8 @@ const PaymentsHistory: React.FC = () => {
                 providers?.[0].data.chain_id
             );
             const gnosisTransactions = await gnosis.getRecentTransactions();
-            console.log('payment gnosis transactions', gnosisTransactions);
 
             const pendingTransactions = await gnosis.getPendingTransactions();
-            console.log('payment gnosis pending transactions', pendingTransactions);
 
             const paymentData = transactionData(
                 gnosisTransactions,
@@ -488,114 +436,44 @@ const PaymentsHistory: React.FC = () => {
     useEffect(() => {
         const fn = async () => {
             const transactionData = await getTransactions();
-            console.log('payment pending', transactionData);
-
             setPaymentsRes(transactionData || []);
-            // setPaymentsRes([
-            //   {
-            //     amount: '100',
-            //     chain_id: 1,
-            //     completed_at: '2022-12-17',
-            //     created_at: '2022-12-17',
-            //     created_by: 'Daymere',
-            //     currency: 'USDT',
-            //     dao: 'qwe',
-            //     id: '1',
-            //     initiated_at: 'initated',
-            //     payment_id: 'pid',
-            //     payment_type: 'paid',
-            //     receiver: 'receiver',
-            //     sender: 'sender',
-            //     status: 'paid',
-            //     task_id: 'w',
-            //     transaction_hash: 'dqwdv12v',
-            //     updated_at: '2022-12-17',
-            //     value: {
-            //       amount: '242',
-            //       contract_address: 'd21d21',
-            //       currency: 'USDT',
-            //       logo: '/img/icons/eth.svg',
-            //       name: 'asdas',
-            //     },
-            //   },
-            // ]);
-            // const alchemyObj = alchemy(transactionData?.txn?.[0].chain_id);
-            // console.log('payment alchemy', alchemyObj);
         };
         fn();
     }, [providers]);
 
     useEffect(() => {
-        // refetch();
-        // setPaymentsRes(paymentsData?.data || []);
         const payments = paymentsRes?.filter((item) => item.status === paymentTab);
-        console.log('payment payments', payments, paymentsRes);
         setPayments(payments || []);
-        // console.log('payment pend', paymentsData?.data);
     }, [paymentsData, isSuccess, daoid, activeDao, temp, paymentsRes, paymentTab]);
-
-    // const pr: daoPaymentObject[] = [
-    //   {
-    //     amount: '100',
-    //     chain_id: 1,
-    //     completed_at: '2022-12-19',
-    //     created_at: '2022-12-19',
-    //     created_by: 'vano',
-    //     currency: 'USDT',
-    //     dao: '1',
-    //     id: '1',
-    //     initiated_at: '2022-12-19',
-    //     payment_id: '1',
-    //     payment_type: 'type',
-    //     receiver: 'not vano',
-    //     sender: 'vano',
-    //     status: 'paid',
-    //     task_id: '1',
-    //     transaction_hash: 'saddsa',
-    //     updated_at: '2022-12-19',
-    //     value: {
-    //       amount: '100',
-    //       contract_address: 'sdq13d c21c',
-    //       currency: 'USDT',
-    //       logo: '/img/icons/user-1.png',
-    //       name: 'Transaction',
-    //     },
-    //   },
-    // ];
 
     return (
         <>
             <div className="payments-history">
-                <header
-                    className="payments-history__header"
-                    data-analytics-parent="payments_history_header"
-                >
+                <header className="payments-history__header">
                     <TabNavigation className="payments-history__header-nav">
                         {Object.entries(Tabs).map(([name, tab]) => (
                             <TabNavigation.Button
                                 key={tab}
                                 active={paymentTab === tab}
                                 onClick={() => setPaymentTab(tab)}
-                                data-analytics-click={tab + '_tab'}
                             >
                                 {name}
                             </TabNavigation.Button>
                         ))}
                     </TabNavigation>
-                    <Button
-                        className="payments-history__header-btn"
-                        color="green"
-                        // onClick={handleAddPayment}
-                        onClick={addPayment.toggle}
-                        data-analytics-click="new_payment_button"
-                    >
-                        <PlusIcon />
-                        <span>New Payment</span>
-                    </Button>
                 </header>
-                {isSuccess && (
+                {isLoadingData && (
+                    <ul className="payments-loading">
+                        {[1, 2, 3, 4, 5].map((index) => (
+                            <li className="payments-loading__item" key={index}>
+                                <PaymentsItemSkeleton />
+                            </li>
+                        ))}
+                    </ul>
+                )}
+
+                {isSuccess && payments.length > 0 && (
                     <PaymentsTable
-                        data-analytics-parent="payments_table"
                         className="payments-history__table"
                         data={payments}
                         updateStatus={updateStatus}
@@ -605,9 +483,19 @@ const PaymentsHistory: React.FC = () => {
                     />
                 )}
 
-                <PopupBox active={addPayment.active} onClose={addPayment.toggle}>
-                    <AddPayment onSubmit={handleAddPayment} onClose={addPayment.toggle} />
-                </PopupBox>
+                {payments.length === 0 && (
+                    <div className="payments-empty">
+                        <img src="/img/wallet.svg" alt="wallet" className="payments-empty__img" />
+
+                        <p className="payments-empty__text">
+                            Connect a wallet to track your transactions.
+                        </p>
+
+                        <Button className="payments-empty__connectBtn" color="orange-outlined">
+                            <span>Connect Wallet</span>
+                        </Button>
+                    </div>
+                )}
             </div>
         </>
     );

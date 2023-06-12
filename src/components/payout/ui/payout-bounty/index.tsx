@@ -9,18 +9,19 @@ import css from './payout-bounty.module.scss';
 
 interface PayoutBountyProps {
     payout: IBountyPayout[];
+    winners: number;
     onChange: (payout: IBountyPayout[]) => void;
 }
 
 const positions = getPositions();
 
-export const PayoutBounty: React.FC<PayoutBountyProps> = ({ payout, onChange }) => {
+export const PayoutBounty: React.FC<PayoutBountyProps> = ({ payout, winners, onChange }) => {
     const [countWinners, setCountWinners] = useState(0);
     const [activePosition, setActivePosition] = useState(0);
 
     const correctPayout = () => {
-        const payoutList = payout.slice(0, countWinners);
-        for (let i = payoutList.length; i < countWinners; i++) {
+        const payoutList = payout.slice(0, winners);
+        for (let i = payoutList.length; i < winners; i++) {
             payoutList.push({
                 id: uuidv4(),
                 position: i + 1,
@@ -68,8 +69,8 @@ export const PayoutBounty: React.FC<PayoutBountyProps> = ({ payout, onChange }) 
 
     useEffect(() => {
         correctPayout();
-        setActivePosition(Math.min(activePosition || 1, countWinners));
-    }, [countWinners]);
+        setActivePosition(Math.min(activePosition || 1, winners));
+    }, [winners]);
 
     const selectedPayout = payout[activePosition - 1];
 
@@ -77,17 +78,18 @@ export const PayoutBounty: React.FC<PayoutBountyProps> = ({ payout, onChange }) 
         <div className={css.bounty}>
             <h3 className={css.bounty_title}>Number of Winners</h3>
             <Input
-                value={countWinners}
+                value={winners}
                 onChange={(ev) => setCountWinners(+ev.target.value || 0)}
                 placeholder="Value"
                 className={css.winners}
+                disabled
             />
             <h3 className={css.bounty_title} data-margin-top>
                 Payout
             </h3>
             <p className={css.bounty_pos}>
                 {positions[activePosition - 1]} Position <span>{activePosition}</span>/
-                {countWinners}
+                {winners}
             </p>
             <ul className={css.transactions}>
                 {!!selectedPayout && (

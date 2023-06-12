@@ -86,8 +86,13 @@ export const ProjectsPostJob: React.FC<ProjectsPostJobProps> = ({ data, onClose 
                 <CloseButton className={css.creator_closeBtn} onClick={onClose} />
             </div>
             <div className={css.creator_content}>
+                <h3 className={css.title}>Task</h3>
                 <ul className={css.creator_content_list}>
-                    <JobCard taskData={taskData} data={jobs[0]} onChange={onChangeJob} />
+                    <JobCard 
+                        taskData={taskData} 
+                        data={jobs[0]} 
+                        onChange={onChangeJob} 
+                    />
                 </ul>
             </div>
             <div className={css.creator_total}>

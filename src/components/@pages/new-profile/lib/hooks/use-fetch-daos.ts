@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { selectMemberConnections, selectMemberData, setMemberData } from 'store/features/common/slice';
+import { changeContributorProgress, selectContributorProgress, selectMemberConnections, selectMemberData, setMemberData } from 'store/features/common/slice';
 import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
-import { useLazyGetConnectionsByMemberIdQuery, useLazyGetConnectionsByReceiverIdQuery, useUpdateConnectionMutation } from 'store/services/userProfile/userProfile';
+import { useLazyGetConnectionsByMemberIdQuery, useLazyGetConnectionsByReceiverIdQuery, useUpdateConnectionMutation, useUpdateContributorProgressMutation } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
-import { MemberResponse, MembersEnums } from '@samudai_xyz/gateway-consumer-types';
+import { ActivityEnums, MemberResponse, MembersEnums } from '@samudai_xyz/gateway-consumer-types';
 import { useLazyGetMostActiveContributorQuery, useLazyGetMostViewedContributorQuery } from 'store/services/Discovery/Discovery';
 
 export const useFetchProfileDaos = () => {
@@ -18,6 +18,7 @@ export const useFetchProfileDaos = () => {
     
     const [getDao] = useLazyGetDaoQuery();
     const { memberid } = useParams();
+    const dispatch = useTypedDispatch();
     const [getConnections, {isLoading}] = useLazyGetConnectionsByMemberIdQuery();
     const [getRequests] = useLazyGetConnectionsByReceiverIdQuery();
     const [updateConnection] = useUpdateConnectionMutation();
@@ -25,7 +26,8 @@ export const useFetchProfileDaos = () => {
     const [getMostViewedContributor] = useLazyGetMostViewedContributorQuery();
     const sameMember = getMemberId() === memberid;
     const connections = useTypedSelector(selectMemberConnections);
-
+    const contributorProgress = useTypedSelector(selectContributorProgress);
+    const [updateContributorProgress] = useUpdateContributorProgressMutation();
 
     const fetchDao = async () => {
         if (!!memberid) {
@@ -132,6 +134,19 @@ export const useFetchProfileDaos = () => {
                 });
         }
     }, [memberid]);
+
+    useEffect(() => {
+        if (!contributorProgress.connect_with_contributors && memberConnections.length >= 2) {
+            updateContributorProgress({memberId: getMemberId(), itemId: ActivityEnums.ContributorItems.CONNECT_WITH_CONTRIBUTORS})
+                .unwrap()
+                .then(() => {
+                    dispatch(changeContributorProgress({
+                        contributorProgress: {...contributorProgress, connect_with_contributors: true}
+                    }))
+                })
+                .catch((err) => console.log(err))
+        }
+    }, [memberConnections, contributorProgress])
 
     useEffect(() => {
         fetchStatusDetails();

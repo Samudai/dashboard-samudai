@@ -24,7 +24,13 @@ import './ProfileSetup.scss';
 const step_titles1 = ['Profile Set-up', 'Add Portfolio Links'];
 const step_titles2 = ['Your Departments', 'Your Departments'];
 
-const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModal, dbot }) => {
+const ProfileSetup: React.FC<ProfileSetupProps> = ({
+    state,
+    noDepartment,
+    setState,
+    onNextModal,
+    dbot,
+}) => {
     const dispatch = useTypedDispatch();
     const navigate = useNavigate();
     const [step, setStep] = useState<number>(1);
@@ -123,7 +129,43 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
                     type_of_work: [],
                 },
             } as unknown as onboardingUpdateRequest;
-            if (account_type === 'admin' && !!state.department) {
+            if (account_type === 'admin' && noDepartment) {
+                try {
+                    adminOboarded({
+                        daoId: localStorage.getItem('daoId') || '',
+                        onboarding: true,
+                        member_id: member_id,
+                        updated_by: member_id,
+                        memberOnboarded: true,
+                    })
+                        .unwrap()
+                        .then(() => {
+                            mixpanel.track('connected_apps_admin', {
+                                member_id: member_id,
+                                dao_id: localStorage.getItem('daoId') || '',
+                                apps: sessionStorage.getItem('apps') || '',
+                            });
+                            mixpanel.track('signup', {
+                                member_id: member_id,
+                                dao_id: localStorage.getItem('daoId') || '',
+                                account_type: account_type,
+                            });
+                            sessionStorage.removeItem('new');
+                            sessionStorage.removeItem('apps');
+                            navigate('/' + localStorage.getItem('daoId') + '/dashboard/1');
+                            toast(
+                                'Success',
+                                10000,
+                                'Initial onboarding successful. Please navigate to settings to complete your profile.',
+                                ''
+                            )();
+                        });
+                } catch (err) {
+                    setLoading(false);
+                    toast('Failure', 5000, 'Please Try Again', '')();
+                    console.log(err);
+                }
+            } else if (account_type === 'admin' && !!state.department) {
                 setLoading(true);
                 createDepartment({
                     daoId: localStorage.getItem('daoId')!,
@@ -146,6 +188,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
                                             onboarding: true,
                                             member_id: member_id,
                                             updated_by: member_id,
+                                            memberOnboarded: true,
                                         })
                                             .unwrap()
                                             .then(() => {
@@ -188,6 +231,7 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({ state, setState, onNextModa
                                     onboarding: true,
                                     member_id: member_id,
                                     updated_by: member_id,
+                                    memberOnboarded: true,
                                 })
                                     .unwrap()
                                     .then(() => {

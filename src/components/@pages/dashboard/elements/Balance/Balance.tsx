@@ -12,7 +12,6 @@ import {
     selectProvider,
     selectTokenCurrency,
 } from 'store/features/common/slice';
-import { selectUserData } from 'store/features/user/slice';
 import { useLazyGetDefaultProviderQuery } from 'store/services/payments/payments';
 import useRequest from 'hooks/useRequest';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
@@ -21,6 +20,7 @@ import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
 import TotalBalanceSkeleton from './BalanceSkeleton';
 import '../../styles/Balance.scss';
+import Button from 'ui/@buttons/Button/Button';
 
 const Balance: React.FC = (props = {}) => {
     const navigate = useNavigate();
@@ -68,7 +68,7 @@ const Balance: React.FC = (props = {}) => {
             <Block.Header>
                 <Block.Title type="h4">Total Wallet Balance</Block.Title>
             </Block.Header>
-            {!!data ? (
+            {!data ? (
                 <Block.Scrollable>
                     <Skeleton
                         className="total-balance__content"
@@ -79,41 +79,55 @@ const Balance: React.FC = (props = {}) => {
                             <h2 className="total-balance__sum-token">
                                 {!!fiatBalance && fiatBalance.toLocaleString('en-US')}
                             </h2>
-                            {/* <h2 className="total-balance__sum-token">{!!data && data}</h2> */}
-                            {/* <h3 className="total-balance__sum-dollar">
-                ${!!fiatBalance && fiatBalance.toLocaleString('en-US')}
-              </h3> */}
                         </div>
                         <div className="total-balance__token">{'USD'}</div>
                     </Skeleton>
                 </Block.Scrollable>
             ) : (
-                <>
-                    {access && (
-                        <button
-                            className={styles.reviewsPreviewBtn}
-                            onClick={() => {
-                                navigate(`/${daoid}/payments`);
-                            }}
-                            data-analytics-click="add_wallet_button"
+                <div className="total-empty">
+                    <div className="total-empty__content">
+                        <p className="total-empty__text">
+                          Your Total Balance will come in here.
+                        </p>
+
+                        <Button
+                            className="total-empty__connectBtn"
+                            color="orange-outlined"
                         >
-                            <span>Add a wallet</span>
-                        </button>
-                    )}
-                    {!access && (
-                        <div
-                            style={{
-                                color: '#fdc087',
-                                margin: '20px 0',
-                                padding: '10px 0',
-                                textAlign: 'center',
-                            }}
-                        >
-                            <span>No Balance to show</span>
-                        </div>
-                    )}
-                    <div></div>
-                </>
+                            <span>Connect Wallet</span>
+                        </Button>
+                    </div>
+
+                    <img 
+                        src="/img/wallet.svg" 
+                        alt="wallet" 
+                        className="total-empty__img" 
+                    />
+                </div>
+                // <>
+                //     {access && (
+                //         <button
+                //             className={styles.reviewsPreviewBtn}
+                //             onClick={() => {
+                //                 navigate(`/${daoid}/payments`);
+                //             }}
+                //         >
+                //             <span>Add a wallet</span>
+                //         </button>
+                //     )}
+                //     {!access && (
+                //         <div
+                //             style={{
+                //                 color: '#fdc087',
+                //                 margin: '20px 0',
+                //                 padding: '10px 0',
+                //                 textAlign: 'center',
+                //             }}
+                //         >
+                //             <span>No Balance to show</span>
+                //         </div>
+                //     )}
+                // </>
             )}
         </Block>
     );

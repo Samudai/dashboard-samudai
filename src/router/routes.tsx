@@ -291,50 +291,42 @@ const router: IRoute[] = [
         access: [],
     },
     {
-        path: '/:daoid/notifications/*',
-        component: React.lazy(() => import('pages/notifications')),
+        path: '/:daoid/notifications',
+        component: React.lazy(() => import('pages/new-notifications')),
         sidebar: true,
         access: [],
-        meta: {
-            name: 'Notification Centre',
-        },
-        children: [
-            {
-                path: '',
-                component: React.lazy(
-                    () => import('components/@pages/notification/subpages/Payments')
-                ),
-                meta: {
-                    name: 'Payment Notifications',
-                },
-            },
-            {
-                path: 'general',
-                component: React.lazy(
-                    () => import('components/@pages/notification/subpages/Reviews')
-                ),
-                meta: {
-                    name: 'General Notifications',
-                },
-            },
-            {
-                path: 'messages',
-                component: React.lazy(
-                    () => import('components/@pages/notification/subpages/Messages')
-                ),
-                meta: {
-                    name: 'Messages Notifications',
-                },
-            },
-            {
-                path: '*',
-                component: () => <Navigate to="" />,
-                meta: {
-                    name: '',
-                },
-            },
-        ],
+        children: [],
     },
+    // {
+    //     path: '/:daoid/old-notifications/*',
+    //     component: React.lazy(() => import('pages/notifications')),
+    //     sidebar: true,
+    //     access: [],
+    //     children: [
+    //         {
+    //             path: '',
+    //             component: React.lazy(
+    //                 () => import('components/@pages/notification/subpages/Payments')
+    //             ),
+    //         },
+    //         {
+    //             path: 'general',
+    //             component: React.lazy(
+    //                 () => import('components/@pages/notification/subpages/Reviews')
+    //             ),
+    //         },
+    //         {
+    //             path: 'messages',
+    //             component: React.lazy(
+    //                 () => import('components/@pages/notification/subpages/Messages')
+    //             ),
+    //         },
+    //         {
+    //             path: '*',
+    //             component: () => <Navigate to="" />,
+    //         },
+    //     ],
+    // },
     {
         path: '/rewards',
         component: React.lazy(() => import('pages/rewards')),

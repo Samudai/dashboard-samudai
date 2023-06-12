@@ -15,12 +15,12 @@ import Popup from 'components/@popups/components/Popup/Popup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
+import Button from 'ui/@buttons/Button/Button';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import PenIcon from 'ui/SVG/PenIcon';
 import { toast } from 'utils/toast';
 import AboutSkeleton from './AboutSkeleton';
 import '../../styles/About.scss';
-import styles from '../../styles/Reviews.module.scss';
 
 const About: React.FC = () => {
     const { daoid } = useParams();
@@ -145,9 +145,17 @@ const About: React.FC = () => {
                         </Skeleton>
                     </Block.Scrollable>
                 ) : access ? (
-                    <button className={styles.reviewsPreviewBtn} onClick={aboutPopup.open}>
-                        <span>Add About</span>
-                    </button>
+                    <>
+                        <div className="about-dao__line" />
+                        <div className="about-dao__line" />
+                        <Button
+                            onClick={aboutPopup.open}
+                            color="orange-outlined"
+                            className="about-dao__addBtn"
+                        >
+                            <span>Add About DAO</span>
+                        </Button>
+                    </>
                 ) : (
                     // <button
                     //   className={styles.reviewsPreviewBtn}
@@ -164,7 +172,7 @@ const About: React.FC = () => {
                 )}
             </Block>
             <PopupBox active={aboutPopup.active} onClose={aboutPopup.close}>
-                <Popup className={styles1.popup} dataParentId='add_about_dao_modal'>
+                <Popup className={styles1.popup} dataParentId="add_about_dao_modal">
                     <AddAbout
                         daoData={daoData!}
                         setValue={setValue}
@@ -174,7 +182,7 @@ const About: React.FC = () => {
                 </Popup>
             </PopupBox>
             <PopupBox active={showText.active} onClose={showText.close}>
-                <Popup className={styles1.popup} dataParentId='about_dao_expanded_modal'>
+                <Popup className={styles1.popup} dataParentId="about_dao_expanded_modal">
                     <ShowText text={value || ''} title={'About DAO'} />
                 </Popup>
             </PopupBox>

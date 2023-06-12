@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import ReactPaginate from 'react-paginate';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types/';
 import clsx from 'clsx';
@@ -59,8 +59,19 @@ const ReviewPopup: React.FC<ReviewPopupProps> = ({
         }
     };
 
+    const renderReviews = useMemo(() => {
+        return reviews.slice(
+            page * MAX_ELEMENTS_PER_PAGE,
+            page * MAX_ELEMENTS_PER_PAGE + MAX_ELEMENTS_PER_PAGE
+        );
+    }, [reviews, page]);
+
     return (
-        <Popup className={styles.root} onClose={onClose} dataParentId={dataParentId}>
+        <Popup
+            className={clsx(styles.root, renderReviews.length < 3 && styles.rootSmall)}
+            onClose={onClose}
+            dataParentId={dataParentId}
+        >
             <div className={styles.head}>
                 <h2 className={styles.headTitle}> Reviews</h2>
                 <button
@@ -93,20 +104,15 @@ const ReviewPopup: React.FC<ReviewPopupProps> = ({
             </div>
             <ul className={clsx(styles.list, 'orange-scrollbar')}>
                 {/* {reviews.slice(page, MAX_ELEMENTS_PER_PAGE).map((review) => ( */}
-                {reviews
-                    .slice(
-                        page * MAX_ELEMENTS_PER_PAGE,
-                        page * MAX_ELEMENTS_PER_PAGE + MAX_ELEMENTS_PER_PAGE
-                    )
-                    .map((review) => (
-                        <ReviewsPopupItem
-                            review={review}
-                            content={(review as any).content}
-                            rating={(review as any).rating}
-                            createdAt={review.created_at}
-                            key={review.id}
-                        />
-                    ))}
+                {renderReviews.map((review) => (
+                    <ReviewsPopupItem
+                        review={review}
+                        content={(review as any).content}
+                        rating={(review as any).rating}
+                        createdAt={review.created_at}
+                        key={review.id}
+                    />
+                ))}
             </ul>
             <ReactPaginate
                 className={styles.paginate}

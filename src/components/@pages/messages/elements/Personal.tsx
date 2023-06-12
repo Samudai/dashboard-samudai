@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useParams } from 'react-router-dom';
+import { ContentSkeleton } from '../content-skeleton';
+import { SidebarSkeleton } from '../sidebar-skeleton';
 import * as PushAPI from '@pushprotocol/restapi';
 import { ENV } from '@pushprotocol/restapi/src/lib/constants';
 import { DiscussionEnums } from '@samudai_xyz/gateway-consumer-types';
@@ -441,97 +443,106 @@ const Personal: React.FC = (props) => {
                     </React.Fragment>
                 }
             >
+                <SidebarSkeleton />
                 {renderChats()}
             </Sidebar>
-            <Content className={styles.content}>
-                {isAttachments && <Attachments onClickBack={() => setAttachments(false)} />}
-                {!isAttachments && (
-                    <React.Fragment>
-                        <Hat className={styles.hat}>
-                            <div className={styles.hatLeft}>
-                                {memberImg(activeChat?.wallets) || (
-                                    <img src={`/img/icons/user-4.png`} alt="img" />
-                                )}
-                                <HatTitle
-                                    text={memberName(activeChat?.wallets) || ''}
-                                    className={styles.hatTitle}
-                                />
-                            </div>
-                            <Settings>
-                                <Settings.Item
-                                    icon="/img/icons/off-notifications.svg"
-                                    title="Turn off notifications"
-                                />
-                                <Settings.Item
-                                    icon="/img/icons/change-colors.svg"
-                                    title="Change colors"
-                                    onClick={() => setPalette(!isPalette)}
-                                    popup={
-                                        isPalette && (
-                                            <ColorPalette onClose={() => setPalette(false)} />
-                                        )
-                                    }
-                                />
-                                <Settings.Item
-                                    icon="/img/icons/view-attachments.svg"
-                                    title="View Attachments"
-                                    onClick={() => setAttachments(true)}
-                                />
-                                <Settings.Item
-                                    icon="/img/icons/delete-history.svg"
-                                    title="Delete history"
-                                />
-                                {activeChat?.groupInformation && (
-                                    <Settings.Item
-                                        icon="/img/icons/information.svg"
-                                        title="Group Info"
-                                        onClick={() => {
-                                            dispatch(setOpenMessagePopup(true));
-                                            dispatch(setMode(Mode.EDIT));
-                                        }}
+            {activeMessages.length > 0 && (
+                <Content className={styles.content}>
+                    {isAttachments && <Attachments onClickBack={() => setAttachments(false)} />}
+                    {!isAttachments && (
+                        <React.Fragment>
+                            <Hat className={styles.hat}>
+                                <div className={styles.hatLeft}>
+                                    {memberImg(activeChat?.wallets) || (
+                                        <img src={`/img/icons/user-4.png`} alt="img" />
+                                    )}
+                                    <HatTitle
+                                        text={memberName(activeChat?.wallets) || ''}
+                                        className={styles.hatTitle}
                                     />
+                                </div>
+                                <Settings>
+                                    <Settings.Item
+                                        icon="/img/icons/off-notifications.svg"
+                                        title="Turn off notifications"
+                                    />
+                                    <Settings.Item
+                                        icon="/img/icons/change-colors.svg"
+                                        title="Change colors"
+                                        onClick={() => setPalette(!isPalette)}
+                                        popup={
+                                            isPalette && (
+                                                <ColorPalette onClose={() => setPalette(false)} />
+                                            )
+                                        }
+                                    />
+                                    <Settings.Item
+                                        icon="/img/icons/view-attachments.svg"
+                                        title="View Attachments"
+                                        onClick={() => setAttachments(true)}
+                                    />
+                                    <Settings.Item
+                                        icon="/img/icons/delete-history.svg"
+                                        title="Delete history"
+                                    />
+                                    {activeChat?.groupInformation && (
+                                        <Settings.Item
+                                            icon="/img/icons/information.svg"
+                                            title="Group Info"
+                                            onClick={() => {
+                                                dispatch(setOpenMessagePopup(true));
+                                                dispatch(setMode(Mode.EDIT));
+                                            }}
+                                        />
+                                    )}
+                                </Settings>
+                            </Hat>
+                            <Workspace className={styles.workspace}>
+                                {isPrevChatLoading && <Loader removeBg size={30} />}
+                                {isLoading ? (
+                                    <Loader />
+                                ) : (
+                                    <ul
+                                        className={clsx(styles.messages, 'orange-scrollbar')}
+                                        ref={listRef}
+                                        onScroll={handleScroll}
+                                    >
+                                        {activeMessages &&
+                                            activeMessages.map((message, id, arr) => (
+                                                <Message
+                                                    showAvatar
+                                                    key={id}
+                                                    me={message.sender_id === `eip155:${account}`}
+                                                    data={message}
+                                                    members={getActiveMembers}
+                                                />
+                                            ))}
+                                        <div ref={bottomRef}></div>
+                                    </ul>
                                 )}
-                            </Settings>
-                        </Hat>
-                        <Workspace className={styles.workspace}>
-                            {isPrevChatLoading && <Loader removeBg size={30} />}
-                            {isLoading ? (
-                                <Loader />
-                            ) : (
-                                <ul
-                                    className={clsx(styles.messages, 'orange-scrollbar')}
-                                    ref={listRef}
-                                    onScroll={handleScroll}
-                                >
-                                    {activeMessages &&
-                                        activeMessages.map((message, id, arr) => (
-                                            <Message
-                                                showAvatar
-                                                key={id}
-                                                me={message.sender_id === `eip155:${account}`}
-                                                data={message}
-                                                members={getActiveMembers}
-                                            />
-                                        ))}
-                                    <div ref={bottomRef}></div>
-                                </ul>
-                            )}
-                            <ControlPanel
-                                className={styles.panel}
-                                value={value}
-                                onChange={setValue}
-                                onSend={sendMessage(
-                                    activeChat?.wallets
-                                        ? activeChat?.wallets
-                                        : activeChat?.groupInformation?.chatId!
-                                )}
-                                clear={clearValue}
-                                push
-                            />
-                        </Workspace>
-                    </React.Fragment>
-                )}
-            </Content>
+                                <ControlPanel
+                                    className={styles.panel}
+                                    value={value}
+                                    onChange={setValue}
+                                    onSend={sendMessage(
+                                        activeChat?.wallets
+                                            ? activeChat?.wallets
+                                            : activeChat?.groupInformation?.chatId!
+                                    )}
+                                    clear={clearValue}
+                                    push
+                                />
+                            </Workspace>
+                        </React.Fragment>
+                    )}
+                </Content>
+            )}
+
+            {activeMessages.length === 0 && (
+                <div className={styles.cnt}>
+                    <ContentSkeleton />
+                </div>
+            )}
             <PopupBox active={messageCreate.active} onClose={handleCloseMessageCreate}>
                 <MessageCreate sendRequest={sendMessage} onClose={handleCloseMessageCreate} />
             </PopupBox>

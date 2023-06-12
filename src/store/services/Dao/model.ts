@@ -1,4 +1,5 @@
 import { DAOEnums, DAOView, AccessEnums, TeamMember } from '@samudai_xyz/gateway-consumer-types';
+import { DAOItems } from '@samudai_xyz/gateway-consumer-types/dist/types/activity/enums';
 
 export interface getDaoResponse {
   message: string;
@@ -54,5 +55,15 @@ export interface addDaoResponse {
 export interface getDaoMembersResponse {
   message: string;
   data?: TeamMember[];
+  error?: string;
+}
+
+export interface getDaoProgressResponse {
+  message: string;
+  data?: {
+    items: {
+      [key in DAOItems]: boolean;
+    }
+  };
   error?: string;
 }

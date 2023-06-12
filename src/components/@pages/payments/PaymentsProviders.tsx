@@ -119,17 +119,10 @@ const PaymentsProviders: React.FC = () => {
 
     return (
         <React.Fragment>
-            <div
-                className="payments-desk payments-desk_providers"
-                data-analytics-parent="payments_provider"
-            >
+            <div className="payments-desk payments-desk_providers">
                 <div className="payments-desk__header">
                     <h3 className="payments-desk__header-title">Added Providers</h3>
-                    <Button
-                        className="payments-desk__header-btn"
-                        onClick={addProvider.open}
-                        data-analytics-click="add_provider_button"
-                    >
+                    <Button className="payments-desk__header-btn" onClick={addProvider.open}>
                         <PlusIcon />
                         <span>Add Provider</span>
                     </Button>
@@ -144,11 +137,7 @@ const PaymentsProviders: React.FC = () => {
                                 page * MAX_ELEMENTS_PER_PAGE + MAX_ELEMENTS_PER_PAGE
                             )
                             .map((item) => (
-                                <li
-                                    className="payments-desk__item"
-                                    key={item.id}
-                                    data-analytics-parent={'payments_provider_' + item.provider_id}
-                                >
+                                <li className="payments-desk__item" key={item.id}>
                                     <div
                                         style={{
                                             display: 'flex',
@@ -165,17 +154,9 @@ const PaymentsProviders: React.FC = () => {
                                                 {cutText(item.name, 15)}
                                             </p>
                                         </div>
-                                        <div
-                                            className="payments-desk__settings"
-                                            data-analytics-parent={
-                                                'provider_dropdown_' + item.provider_id
-                                            }
-                                        >
+                                        <div className="payments-desk__settings">
                                             <SettingsDropdown className="payments-desk__settings-dropdown">
-                                                <SettingsDropdown.Item
-                                                    className="payments-desk__settings-item"
-                                                    data-analytics-click="toggle_default"
-                                                >
+                                                <SettingsDropdown.Item className="payments-desk__settings-item">
                                                     <span>Default</span>
                                                     <div
                                                         onClick={() => {
@@ -191,10 +172,7 @@ const PaymentsProviders: React.FC = () => {
                                                         />
                                                     </div>
                                                 </SettingsDropdown.Item>
-                                                <SettingsDropdown.Item
-                                                    className="payments-desk__settings-item"
-                                                    data-analytics-click="delete_provider"
-                                                >
+                                                <SettingsDropdown.Item className="payments-desk__settings-item">
                                                     <span
                                                         onClick={() =>
                                                             deleteProvider(item.id!.toString())
@@ -207,10 +185,7 @@ const PaymentsProviders: React.FC = () => {
                                                         Delete Provider
                                                     </span>
                                                 </SettingsDropdown.Item>
-                                                <SettingsDropdown.Item
-                                                    className="payments-desk__settings-item"
-                                                    data-analytics-click="change_address"
-                                                >
+                                                <SettingsDropdown.Item className="payments-desk__settings-item">
                                                     <span
                                                         style={{ cursor: 'pointer' }}
                                                         onClick={() => {
@@ -240,7 +215,6 @@ const PaymentsProviders: React.FC = () => {
                                         <button
                                             className="payments-desk__address"
                                             onClick={() => handleCopyToClipboard(item.address)}
-                                            data-analytics-click="payments_desk_address_copy"
                                         >
                                             <CopyIcon />
                                             <span>

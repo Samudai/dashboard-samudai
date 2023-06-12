@@ -1,0 +1,95 @@
+.root {
+    display: flex;
+}
+
+.profile_picture {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.tags {
+    margin-top: 16px;
+
+    &_list {
+        margin: -8px -4px 0;
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    &_item {
+        margin: 8px 4px 0;
+        padding: 4px 10px;
+
+        font: 700 10px/1.2 $lato;
+        text-transform: uppercase;
+        border-radius: 4px;
+
+        &:nth-child(2n + 1) {
+            background: #7896ff;
+            border: 1px solid #2555ff;
+            color: #2555ff;
+        }
+
+        &:nth-child(2n + 2) {
+            background: #fff7ac;
+            border: 1px solid #a29100;
+            color: #a29100;
+        }
+    }
+}
+
+.content {
+    padding-left: 16px;
+}
+
+.title {
+    font: $fontMedium;
+    color: $clr-white;
+}
+
+.info {
+    margin-top: 8px;
+    font: 400 12px/1.5 $lato;
+    color: $clr-gray-dark;
+
+    span + span::before {
+        content: ' • ';
+    }
+}
+
+.text {
+    margin-top: 16px;
+
+    padding: 13px;
+    border-radius: 6px;
+
+    background: $clr-black;
+
+    font: $fontMedium;
+    color: $clr-white;
+}
+
+.controls {
+    margin-top: 12px;
+    display: flex;
+
+    &_btn {
+        padding: 4px;
+        min-width: 72px;
+
+        border: 1px solid $clr-green;
+        border-radius: 5px;
+
+        font: 600 14px/1.25 $lato;
+        color: $clr-green;
+
+        &:last-child {
+            margin-left: 12px;
+            background: $clr-green;
+        
+            color: $clr-black-main;
+        }
+    }
+}

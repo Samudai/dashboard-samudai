@@ -14,7 +14,8 @@ export interface ChartTabType {
   color: string;
   gradient: ChartGradientType[];
   value: string | number;
-  icon: (props: React.SVGProps<SVGSVGElement>) => JSX.Element;
+  // icon: (props: React.SVGProps<SVGSVGElement>) => JSX.Element;
+  icon: string;
 }
 
 export interface ChartTooltipProps {

@@ -182,3 +182,44 @@
     max-width: 173px;
     width: 100%;
 }
+
+.apply_status {
+    &_controls {
+        margin-top: auto;
+        padding-top: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+    }
+
+    padding: 15px;
+    max-width: 173px;
+    background: $clr-black;
+    width: 100%;
+
+    border: 1px solid #f9f9f9;
+    border-radius: 20px;
+
+    text-align: center;
+
+    font: 600 14px/1 $lato;
+    color: #f9f9f9;
+    text-transform: capitalize;
+    cursor: default;
+
+    &[data-status='applied'] {}
+
+    &[data-status='accepted'] {
+        color: $clr-green;
+        border-color: $clr-green;
+    }
+
+    &[data-status='rejected'] {
+        color: $clr-red;
+        border-color: $clr-red;
+    }
+}
+
+.socials {
+    margin-top: 32px;
+}

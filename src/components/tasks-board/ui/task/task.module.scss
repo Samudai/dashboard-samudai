@@ -12,6 +12,22 @@
         cursor: grabbing;
     }
 }
+.card_main {
+    display: flex;
+}
+.card_left {
+    flex-grow: 1;
+}
+.card_removeBtn {
+    width: 24px;
+    height: 24px;
+
+    svg {
+        width: 100%;
+        height: 100%;
+        stroke: $clr-gray-dark;
+    }
+}
 .card_title {
     font: $font16;
     color: $clr-white;

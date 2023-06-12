@@ -5,6 +5,7 @@ import { JobsPayout } from '../jobs-payout';
 import { JobsSkills } from '../jobs-skills';
 import {
     AccessEnums,
+    ActivityEnums,
     BountyResponse,
     JobsEnums,
     OpportunityResponse,
@@ -13,12 +14,15 @@ import clsx from 'clsx';
 import dayjs, { Dayjs } from 'dayjs';
 import { Descendant } from 'slate';
 import {
+    changeDaoProgress,
     selectAccessList,
     selectDaoList,
+    selectDaoProgress,
     selectMemberData,
     selectRoles,
 } from 'store/features/common/slice';
 import { updateSelectDao } from 'store/features/jobs/slice';
+import { useUpdateDaoProgressMutation } from 'store/services/Dao/dao';
 import { createBountyRequest, createOpportunityRequest } from 'store/services/jobs/model';
 import { useGetSkillListForJobQuery } from 'store/services/jobs/totalJobs';
 import { useLazyGetTasksByProjectIdQuery } from 'store/services/projects/totalProjects';
@@ -29,7 +33,8 @@ import { ProjectsMember } from 'components/@pages/projects/ui/projects-member';
 import Popup from 'components/@popups/components/Popup/Popup';
 import { Editor, deserialize, serialize } from 'components/editor';
 import { PayoutBounty, PayoutMultiple, PayoutSingle } from 'components/payout';
-import { createPayoutDef, totalPayout } from 'components/payout/lib';
+import { PayoutTotal } from 'components/payout';
+import { createPayoutDef, getPositions, totalPayout } from 'components/payout/lib';
 import { IBountyPayout, IPayout } from 'components/payout/types';
 import { PayoutAdd } from 'components/payout/ui/payout-add';
 import Button from 'ui/@buttons/Button/Button';
@@ -40,12 +45,14 @@ import DatePicker from 'ui/@form/date-picker/date-picker';
 import { toast } from 'utils/toast';
 import { IMember } from 'utils/types/User';
 import { getMemberId, getRawText } from 'utils/utils';
+import viewModalCss from '../jobs-view-modal/jobs-view-modal.module.scss';
 import css from './jobs-add-modal.module.scss';
 
 interface JobsAddModalProps {
     type: 'task' | 'bounty';
     jobData?: OpportunityResponse;
     bountyData?: BountyResponse;
+    isEdit?: boolean;
     onClose: () => void;
 }
 
@@ -79,6 +86,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
     type,
     jobData,
     bountyData,
+    isEdit,
     onClose,
 }) => {
     const [isPayout, setIsPayout] = useState(false);
@@ -114,6 +122,9 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
     const dispatch = useTypedDispatch();
     const { data: skillList } = useGetSkillListForJobQuery();
     const memberData = useTypedSelector(selectMemberData);
+    const positions = getPositions();
+    const [updateDaoProgress] = useUpdateDaoProgressMutation();
+    const daoProgress = useTypedSelector(selectDaoProgress);
 
     useEffect(() => {
         const myDetails = {
@@ -240,6 +251,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                 }),
             });
         } else if (!!bountyData) {
+            const newBountyPayout = [...(bountyData?.payout || [])];
             setState({
                 title: bountyData?.title,
                 reviewer: bountyData?.poc_member,
@@ -247,7 +259,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                 skills: bountyData?.skills,
                 countWinners: bountyData?.winner_count,
                 associated_dao: { value: bountyData.dao_id, label: bountyData.dao_name },
-                bountyPayout: bountyData?.payout
+                bountyPayout: newBountyPayout
                     ?.sort((payout1, payout2) => payout2.payout_amount - payout1.payout_amount)
                     .map((payout, index) => {
                         return {
@@ -304,13 +316,13 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
         if (state.associated_dao && !state.associated_project) {
             return toast('Attention', 5000, 'Please select an associated project', '')();
         }
-        if (!state.payout.length) {
-            return toast('Attention', 5000, 'Please add payout', '')();
-        }
 
         if (type === 'task') {
             if (state.multipleApplicants && state.countApplicants < 2) {
                 return toast('Attention', 5000, 'Number of applicants should be more than 2', '')();
+            }
+            if (!state.payout.length) {
+                return toast('Attention', 5000, 'Please add payout', '')();
             }
             if (jobData) {
                 const payload: createOpportunityRequest = {
@@ -370,7 +382,24 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                     },
                 };
 
-                createOpportunity(payload).then(() => onClose());
+                createOpportunity(payload).then(() => {
+                    if (!daoProgress.post_a_job) {
+                        updateDaoProgress({
+                            daoId: payload.opportunity.dao_id!,
+                            itemId: ActivityEnums.DAOItems.POST_A_JOB,
+                        })
+                            .unwrap()
+                            .then(() => {
+                                dispatch(
+                                    changeDaoProgress({
+                                        daoProgress: { ...daoProgress, post_a_job: true },
+                                    })
+                                );
+                            })
+                            .catch((err) => console.log(err));
+                    }
+                    onClose();
+                });
             }
         } else {
             if (state.countWinners < 1) {
@@ -388,6 +417,9 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                     'Deadline should be greater than or equal to today',
                     ''
                 )();
+            }
+            if (!state.bountyPayout.length) {
+                return toast('Attention', 5000, 'Please add payout', '')();
             }
 
             if (bountyData) {
@@ -639,6 +671,37 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                 </div>
             )}
 
+            {isEdit && (
+                <>
+                    {type === 'task' ? (
+                        <div className={css.creator_item}>
+                            <PayoutTotal data={totalPayout(state.payout)} title="Total Payout" />
+                        </div>
+                    ) : (
+                        <div className={viewModalCss.view_item}>
+                            <p className={viewModalCss.deadline}>
+                                <span>Total Payout</span>
+                                {state.bountyPayout
+                                    .map((item) => item.transactions)
+                                    .flat()
+                                    ?.map((payout, i) => {
+                                        return (
+                                            <div className={viewModalCss.view_payout}>
+                                                <span>
+                                                    {positions[i].toLocaleUpperCase()} position
+                                                </span>
+                                                <strong>
+                                                    {payout.currency} {payout.amount}
+                                                </strong>
+                                            </div>
+                                        );
+                                    })}
+                            </p>
+                        </div>
+                    )}
+                </>
+            )}
+
             {/* {Boolean(state.associated_project) && (
                 <div className={css.creator_item}>
                     <h3 className={css.creator_title}>Associated Task</h3>
@@ -671,20 +734,23 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
             )} */}
 
             <div className={css.controls}>
-                <Button
-                    className={css.controls_setupBtn}
-                    onClick={() => {
-                        if (!state.associated_dao) {
-                            toast('Attention', 5000, 'Please select dao', '')();
-                        } else {
-                            setIsPayout.bind(null, true)();
-                        }
-                    }}
-                    color="orange-outlined"
-                    data-analytics-click="setup_payout_button"
-                >
-                    <span>Set Up Payout</span>
-                </Button>
+                {isEdit && <div></div>}
+                {!isEdit && (
+                    <Button
+                        className={css.controls_setupBtn}
+                        onClick={() => {
+                            if (!state.associated_dao) {
+                                toast('Attention', 5000, 'Please select dao', '')();
+                            } else {
+                                setIsPayout.bind(null, true)();
+                            }
+                        }}
+                        color="orange-outlined"
+                        data-analytics-click="setup_payout_button"
+                    >
+                        <span>Set Up Payout</span>
+                    </Button>
+                )}
                 <Button
                     className={css.controls_setupBtn}
                     onClick={onSubmit}
@@ -764,6 +830,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                             renderPayout={
                                 <PayoutBounty
                                     payout={state.bountyPayout}
+                                    winners={state.countWinners}
                                     onChange={(bountyPayout) => setState({ bountyPayout })}
                                 />
                             }

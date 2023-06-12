@@ -6,15 +6,15 @@ import useDelayedSearch from './useDelayedSearch';
 import { useTypedSelector } from './useStore';
 import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
 
-export const useMembers = () => {
+export const useMembers = (daoId?: string) => {
     const [searchDaoMember] = useLazySearchMemberByDaoQuery();
     const activeDAO = useTypedSelector(selectActiveDao);
-    const [inputValue, setInputValue] = useInput('');
+    const [inputValue, setInputValue, _, clearInputValue] = useInput('');
     const [list, setList] = useState<IMember[]>([]);
 
     const searchDelay = useDelayedSearch(async (input: string) => {
         let value = input.toLowerCase().trim();
-        const res = await searchDaoMember({ daoId: activeDAO, value }).unwrap();
+        const res = await searchDaoMember({ daoId: daoId || activeDAO, value }).unwrap();
         setList(res?.data || []);
         // if (value !== '') {
         //     const res = await searchDaoMember({ daoId: activeDAO, value }).unwrap();
@@ -32,10 +32,18 @@ export const useMembers = () => {
     useEffect(() => {
         searchDelay('');
     }, [])
+    
+    const clearData = () => {
+        setList([]);
+        clearInputValue();
+    }
 
     return {
         list,
+        setList,
+        setInputValue,
         inputValue,
         handleChange,
+        clearData
     };
 };

@@ -2,6 +2,7 @@ import { useParams } from 'react-router-dom';
 import {
     ActivityEnums,
     ProjectResponse,
+    NotificationsEnums
 } from '@samudai_xyz/gateway-consumer-types';
 import { useCreateTaskMutation } from 'store/services/projects/totalProjects';
 import store from 'store/store';
@@ -9,6 +10,7 @@ import { updateActivity } from 'utils/activity/updateActivity';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import { createTaskRequest } from 'store/services/projects/model';
+import sendNotification from 'utils/notification/sendNotification';
 
 interface Inputs {
     title: string;
@@ -22,6 +24,7 @@ export const useCreateTask = () => {
         daoid: string;
         projectId: string;
     }>();
+    const member_id = getMemberId();
 
     const onSubmit = async (payload: createTaskRequest, project: ProjectResponse) => {
         if (!payload.task.title)
@@ -34,6 +37,21 @@ export const useCreateTask = () => {
                 .unwrap()
                 .then((res) => {
                     toast('Success', 5000, 'Task added successfully', '')();
+                    sendNotification({
+                        to: [daoid!],
+                        for: NotificationsEnums.NotificationFor.ADMIN,
+                        from: member_id,
+                        origin: `projects/${projectId}/createTask`,
+                        by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                        metadata: {
+                            id: res.data?.task_id!,
+                            redirect_link: `/${daoid}/projects/${projectId}/board`,
+                            extra : {
+                                projectName : project.title
+                            }
+                        },
+                        type: NotificationsEnums.SocketEventsToServiceProject.TASK_CREATED,
+                    });
                     updateActivity({
                         dao_id: daoid!,
                         member_id: getMemberId(),

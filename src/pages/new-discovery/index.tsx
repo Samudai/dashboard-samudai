@@ -116,6 +116,17 @@ const Discovery: React.FC = () => {
                         title={`Discovery ${role === 'dao' ? 'DAO' : 'Contributor'}`}
                     />
 
+                     <div className={css.sort}>
+                        <DiscoverySort
+                            type={role}
+                            value={sort}
+                            onChange={(sort) => setSort(sort)}
+                            onClear={() =>
+                                setSort({name: '', value: ''})
+                            }
+                        />
+                    </div>
+
                     <Input
                         placeholder="Search Job"
                         value={filter.search}
@@ -134,15 +145,6 @@ const Discovery: React.FC = () => {
                         <SettingsIcon />
                         <span>Filter</span>
                     </Button>
-
-                    <div className={css.sort}>
-                        <DiscoverySort
-                            type={role}
-                            value={sort}
-                            onChange={(sort) => setSort(sort)}
-                            onClear={() => setSort({ name: '', value: '' })}
-                        />
-                    </div>
                 </div>
             </Head>
 

@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import ClanBadges from '../../../profile/elements/clan/ClanBadges';
 import ProposalsDetails from '../../popups/Proposal/ProposalsDetails';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import { Snapshot } from '@samudai_xyz/web3-sdk';
@@ -14,7 +13,6 @@ import {
 } from 'store/features/common/slice';
 import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
 import usePopup from 'hooks/usePopup';
-import useRequest from 'hooks/useRequest';
 import { useTypedSelector } from 'hooks/useStore';
 import ProposalsPopup from 'components/@pages/dashboard/popups/Proposal/ProposalsPopup';
 import ConnectSnapshot from 'components/@pages/settings/connects/ConnectSnapshot';
@@ -22,13 +20,9 @@ import styles1 from 'components/@pages/settings/styles/IntegrationsConnectItem.m
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Block from 'components/Block/Block';
-import Skeleton from 'components/Skeleton/Skeleton';
 import Button from 'ui/@buttons/Button/Button';
-import PlusIcon from 'ui/SVG/PlusIcon';
 import { toast } from 'utils/toast';
 import ProposalView from './ProposalView';
-import ProposalsItem from './ProposalsItem';
-import ProposalsSkeleton from './ProposalsSkeleton';
 import '../../styles/Proposals.scss';
 import styles from '../../styles/Reviews.module.scss';
 import { id } from 'ethers/lib/utils';
@@ -75,22 +69,9 @@ const Proposals: React.FC = () => {
 
     return (
         <React.Fragment>
-            <Block
-                className="proposals orange-scrollbar"
-                data-analytics-parent="recent_proposals_widget"
-            >
+            <Block className="proposals orange-scrollbar" data-analytics-parent="recent_proposals_widget">
                 <Block.Header className="proposals__header">
                     <Block.Title>Recent Proposals</Block.Title>
-                    <div className="proposals__header-right">
-                        {/* <Button color="orange" className="proposals__header-add">
-              <PlusIcon />
-              <span>Add new</span>
-            </Button> */}
-                        {/* <Block.Link
-              className="proposals__header-link"
-              onClick={proposalsPopup.open}
-            /> */}
-                    </div>
                 </Block.Header>
                 {data.length > 0 && !loading1 ? (
                     <ul className="orange-scrollbar ul">
@@ -115,15 +96,24 @@ const Proposals: React.FC = () => {
                         })}
                     </ul>
                 ) : !access && data.length === 0 ? (
-                    <div
-                        style={{
-                            marginTop: '20px',
-                            color: '#fdc087',
-                            padding: '90px 0',
-                            textAlign: 'center',
-                        }}
-                    >
-                        <span>No Proposals to fetch</span>
+                    <div className="prop-empty">
+                        <img 
+                            className="prop-empty__img" 
+                            src="/img/poll.svg" 
+                            alt="snapshot" 
+                        />
+
+                        <p className="prop-empty__text">
+                        <span>You have no recent proposals.</span>
+                        <span>Connect your Snapshot.</span>
+                        </p>
+
+                        <Button 
+                            className="prop-empty__connectBtn"
+                            color="orange-outlined"
+                        >
+                            <span>Connect Snapshot</span>
+                        </Button>
                     </div>
                 ) : access ? (
                     <button className={styles.reviewsPreviewBtn} onClick={connectSnapshot.open} data-analytics-click='connect_snapshot'>

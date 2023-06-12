@@ -86,42 +86,42 @@ const SocialPortfolio: React.FC<IProps> = () => {
 
     // console.log('formData', formData.links);
 
-    return (
-        <Block className="social-portfolio" data-analytics-parent="socials_widget">
-            <div style={{ marginTop: '0' }}>
-                <Block.Scrollable className="social-portfolio__content">
-                    <div
-                        style={{
-                            marginBottom: '30px',
-                            display: 'flex',
-                            justifyContent: 'space-between',
-                        }}
-                    >
-                        <Block.Title>Socials</Block.Title>
-                        {access && (
-                            <button
+      return (
+            <Block className="social-portfolio" data-analytics-parent="socials_widget">
+                  <div style={{ marginTop: '0' }}>
+                        <Block.Scrollable className="social-portfolio__content">
+                              <div
+                                    style={{
+                                          marginBottom: '30px',
+                                          display: 'flex',
+                                          justifyContent: 'space-between',
+                                    }}
+                              >
+                                    <Block.Title>Socials</Block.Title>
+                                    {access && (
+                                          <button
                                 className="dashboard-skills__edit"
                                 onClick={popup.open}
                                 data-analytics-click="socials_widget_edit"
                             >
-                                <Block.Link />
-                                {/* <PenIcon /> */}
-                            </button>
-                        )}
-                    </div>
-                    <Socials social={formData?.links} />
-                </Block.Scrollable>
-            </div>
-            <PopupBox active={popup.active} onClose={popup.close}>
-                <DaoSocialsPopup
-                    links={formData.links || []}
-                    onClose={popup.close}
-                    setFormData={setFormData}
-                    dataParentId="socials_widget_modal"
+                                                <Block.Link />
+                                                {/* <PenIcon /> */}
+                                          </button>
+                                    )}
+                              </div>
+                              <Socials social={formData?.links} />
+                        </Block.Scrollable>
+                  </div>
+                  <PopupBox active={popup.active} onClose={popup.close}>
+                        <DaoSocialsPopup
+                              links={formData.links || []}
+                              onClose={popup.close}
+                              setFormData={setFormData}
+                            dataParentId="socials_widget_modal"
                 />
-            </PopupBox>
-        </Block>
-    );
+                  </PopupBox>
+            </Block>
+      );
 };
 
 export default SocialPortfolio;

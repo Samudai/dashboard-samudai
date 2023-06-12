@@ -60,89 +60,89 @@ const PaymentsTableItem: React.FC<ownProps> = ({ data, upcoming, updateStat }) =
         });
     };
 
-    const handlePayOnClick = async () => {
-        if (pay === 'confirm') {
-            try {
-                const res = await sdkVal?.confirmTransaction(
-                    data?.safeTxHash,
-                    data?.amountDetails?.from
-                );
-                console.log(res);
-                toast('Success', 5000, 'Payment Successful', '')();
-                updateStat(data.safeTxHash, 'paid');
-            } catch (e) {
-                console.error(e);
-                toast('Failure', 5000, 'Payment Failed', '')();
-            }
-            try {
-                updateStatus('pending');
-            } catch (e) {
-                console.error(e);
-            }
-            // setTemp(!temp);
-        } else if (pay === 'pay') {
-            try {
-                await sdkVal?.executeTransaction(data?.safeTxHash, data?.amountDetails?.from);
-                toast('Success', 5000, 'Payment Successful', '')();
-                sendNotification({
-                    to: data?.amountDetails?.to,
-                    for: NotificationsEnums.NotificationFor.MEMBER,
-                    from: getMemberId(),
-                    origin: '/payments/complete',
-                    by: NotificationsEnums.NotificationCreatedby.MEMBER,
-                    metadata: {
-                        id: payIds[data?.safeTxHash] || '',
-                        // id: paymentMock.payment_id,
-                    },
-                    type: NotificationsEnums.SocketEventsToService.PAYMENT_CREATED_NOTIFICATION, // Uncomment
-                    // type: NotificationsEnums.SocketEventsToService.PAYMENT_COMPLETED_NOTIFICATION,
-                });
-                // updateActivity({
-                //   dao_id: daoid!,
-                //   member_id: getMemberId(),
-                //   project_id: '',
-                //   task_id: '',
-                //   discussion_id: '',
-                //   job_id: '',
-                //   payment_id: payIds[data?.safeTxHash] || '',
-                //   bounty_id: '',
-                //   action_type: ActivityEnums.ActionType.,
-                //   visibility: ActivityEnums.Visibility.PUBLIC,
-                //   member: {
-                //     username: store.getState().commonReducer?.member?.data.username || '',
-                //     profile_picture:
-                //       store.getState().commonReducer?.member?.data.profile_picture || '',
-                //   },
-                //   dao: {
-                //     dao_name: store.getState().commonReducer?.activeDaoName || '',
-                //     profile_picture: store.getState().commonReducer?.profilePicture || '',
-                //   },
-                //   project: {
-                //     project_name: '',
-                //   },
-                //   task: {
-                //     task_name: name,
-                //   },
-                //   action: {
-                //     message: '',
-                //   },
-                //   metadata: {
-                //     id: res?.data!.task_id!,
-                //     title: name,
-                //   },
-                // });
-                // setTemp(!temp);
-            } catch (err) {
-                console.error('payment failed', err);
-                toast('Failure', 5000, 'Payment Failed', '')();
-            }
-            try {
-                updateStatus('paid');
-            } catch (e) {
-                console.error(e);
-            }
-        }
-    };
+  const handlePayOnClick = async () => {
+    if (pay === 'confirm') {
+      try {
+        const res = await sdkVal?.confirmTransaction(
+          data?.safeTxHash,
+          data?.amountDetails?.from
+        );
+        console.log(res);
+        toast('Success', 5000, 'Payment Successful', '')();
+        updateStat(data.safeTxHash, 'paid');
+      } catch (e) {
+        console.error(e);
+        toast('Failure', 5000, 'Payment Failed', '')();
+      }
+      try {
+        updateStatus('pending');
+      } catch (e) {
+        console.error(e);
+      }
+      // setTemp(!temp);
+    } else if (pay === 'pay') {
+      try {
+        await sdkVal?.executeTransaction(data?.safeTxHash, data?.amountDetails?.from);
+        toast('Success', 5000, 'Payment Successful', '')();
+        sendNotification({
+          to: data?.amountDetails?.to,
+          for: NotificationsEnums.NotificationFor.MEMBER,
+          from: getMemberId(),
+          origin: '/payments/complete',
+          by: NotificationsEnums.NotificationCreatedby.MEMBER,
+          metadata: {
+            id: payIds[data?.safeTxHash] || '',
+            // id: paymentMock.payment_id,
+          },
+          type: NotificationsEnums.SocketEventsToServicePayment.PAYMENT_CREATED_NOTIFICATION, // Uncomment
+          // type: NotificationsEnums.SocketEventsToService.PAYMENT_COMPLETED_NOTIFICATION,
+        });
+        // updateActivity({
+        //   dao_id: daoid!,
+        //   member_id: getMemberId(),
+        //   project_id: '',
+        //   task_id: '',
+        //   discussion_id: '',
+        //   job_id: '',
+        //   payment_id: payIds[data?.safeTxHash] || '',
+        //   bounty_id: '',
+        //   action_type: ActivityEnums.ActionType.,
+        //   visibility: ActivityEnums.Visibility.PUBLIC,
+        //   member: {
+        //     username: store.getState().commonReducer?.member?.data.username || '',
+        //     profile_picture:
+        //       store.getState().commonReducer?.member?.data.profile_picture || '',
+        //   },
+        //   dao: {
+        //     dao_name: store.getState().commonReducer?.activeDaoName || '',
+        //     profile_picture: store.getState().commonReducer?.profilePicture || '',
+        //   },
+        //   project: {
+        //     project_name: '',
+        //   },
+        //   task: {
+        //     task_name: name,
+        //   },
+        //   action: {
+        //     message: '',
+        //   },
+        //   metadata: {
+        //     id: res?.data!.task_id!,
+        //     title: name,
+        //   },
+        // });
+        // setTemp(!temp);
+      } catch (err) {
+        console.error('payment failed', err);
+        toast('Failure', 5000, 'Payment Failed', '')();
+      }
+      try {
+        updateStatus('paid');
+      } catch (e) {
+        console.error(e);
+      }
+    }
+  };
 
     useEffect(() => {
         const fn = async () => {

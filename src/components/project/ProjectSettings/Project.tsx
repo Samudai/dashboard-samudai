@@ -26,7 +26,6 @@ import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import AccessManagmentItem from 'components/@pages/settings/AccessManagmentItem';
 import styles1 from 'components/@pages/settings/styles/SelectRole.module.scss';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import DeletePopUp from 'components/UserProfile/DeleteTaskPopUp';
 import ShareProject from 'components/UserProfile/ShareProjectPopUp';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
@@ -194,7 +193,6 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
         };
     }, []);
     const sharePopUp = usePopup();
-    const deletePopUp = usePopup();
 
     return (
         <div className={styles.root}>
@@ -326,7 +324,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
                 </ul>
             </AccessManagmentItem>
 
-            <AccessManagmentItem className={styles.centerItem} title="">
+            <AccessManagmentItem className={styles.centerItem} title="Share Project">
                 <div className={styles.buttons}>
                     <Button
                         color="lavender"
@@ -347,23 +345,18 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
                 </div>
             </AccessManagmentItem>
 
-            <AccessManagmentItem className={styles.centerItem} title="">
-                <div className={styles.controls}>
-                    <Button
-                        color="orange"
-                        className={styles.shareBtn}
-                        onClick={deletePopUp.open}
-                        data-analytics-click="delete_project_button"
-                    >
-                        <span>Delete</span>
-                    </Button>
-                </div>
-            </AccessManagmentItem>
+            <div className={styles.controls}>
+                <Button
+                    color="orange"
+                    className={styles.saveBtn}
+                    onClick={handleSave}
+                    data-analytics-click="save_project_button"
+                >
+                    <span>Save Project</span>
+                </Button>
+            </div>
             <PopupBox active={sharePopUp.active} onClose={sharePopUp.close}>
                 <ShareProject onClose={sharePopUp.close} projectId={project?.project_id!} />
-            </PopupBox>
-            <PopupBox active={deletePopUp.active} onClose={deletePopUp.close}>
-                <DeletePopUp onClose={deletePopUp.close} id={project?.project_id!} project />
             </PopupBox>
         </div>
     );

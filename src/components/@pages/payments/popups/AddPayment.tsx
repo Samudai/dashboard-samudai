@@ -1,20 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import Select from 'react-select';
-import AsyncSelect from 'react-select/async';
-import sendNotification from '../../../../utils/notification/sendNotification';
 import { IProviderList, providerValues } from '../utils/constants';
 import { GnosisChainValues, IChainList, ParcelChainValues } from '../utils/providerConstants';
 import { paymentsSelectStyles } from '../utils/selectStyles';
 import { currencyAdd } from '../utils/util';
-import { Auth, IMember, Member, NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
-import { NotificationPartialData } from '@samudai_xyz/gateway-consumer-types';
+import { Auth, IMember, Member } from '@samudai_xyz/gateway-consumer-types';
 import { Gnosis, GnosisTypes, UserTokenBalance } from '@samudai_xyz/web3-sdk';
 import { UserTokenBalanceResponse } from '@samudai_xyz/web3-sdk/dist/types/tokenBalance/utils/types';
 import axios from 'axios';
 import clsx from 'clsx';
 import { ethers } from 'ethers';
-import { connect } from 'http2';
 import { selectAccount, selectActiveDao, selectProvider } from 'store/features/common/slice';
 import { selectSocket } from 'store/features/common/slice';
 import { useLazySearchMemberQuery } from 'store/services/Search/Search';
@@ -31,10 +27,8 @@ import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import Complete from 'ui/Complete/Complete';
 import Highlighter from 'ui/Highlighter/Highlighter';
-import { debounceFunction } from 'utils/helperFunctions';
 import { parcelSign } from 'utils/parcelUtils';
 import { toast } from 'utils/toast';
-import { tokenTransaction } from 'utils/tokenTransaction/tokentransaction';
 import { IPaymentCurrency } from 'utils/types/Payments';
 import { getMemberId } from 'utils/utils';
 import PaymentsCustomControl from '../PaymentsCustomControl';
@@ -470,7 +464,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
     return (
         <React.Fragment>
             {!complete ? (
-                <Popup className={styles.root} dataParentId="new_payment_modal">
+                <Popup className={styles.root} onClose={onClose}>
                     <PopupTitle
                         icon="/img/icons/file.png"
                         title={
@@ -485,7 +479,6 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                             className={styles.providerTitle}
                         />
                         <Select
-                            data-analytics-click="select_payment_method"
                             value={provider}
                             className={styles.select}
                             options={providerValues
@@ -497,66 +490,63 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                             classNamePrefix="rs"
                             styles={paymentsSelectStyles}
                         />
-                        <PopupSubtitle
-                            text="Select a Safe Address"
-                            className={styles.providerTitle}
-                        />
-                        {provider.name === 'gnosis' && (
-                            <Select
-                                value={safeGnosisData}
-                                className={styles.select}
-                                options={safeGnosis
-                                    .map((item) => ({ ...item, value: item.id }))
-                                    .filter((i) => i.id !== safeGnosisData.id && i.id !== 0)}
-                                onChange={(value) => setSafeGnosisData(value as IProviderList)}
-                                formatOptionLabel={PaymentsCustomControl}
-                                isSearchable={false}
-                                classNamePrefix="rs"
-                                styles={paymentsSelectStyles}
-                                data-analytics-click="select_safe_address"
-                            />
-                        )}
-                        {provider.name === 'parcel' && (
-                            <Select
-                                value={safeParcelData}
-                                className={styles.select}
-                                options={safeParcel
-                                    .map((item) => ({ ...item, value: item.id }))
-                                    .filter((i) => i.id !== safeParcelData.id && i.id !== 0)}
-                                onChange={(value) => setSafeParcelData(value as IProviderList)}
-                                formatOptionLabel={PaymentsCustomControl}
-                                isSearchable={false}
-                                classNamePrefix="rs"
-                                styles={paymentsSelectStyles}
-                            />
-                        )}
-                        {provider.name === 'wallet' && (
-                            <>
-                                <Input
-                                    value={connectedWallet!}
-                                    className={styles.input}
-                                    placeholder="Wallet Address"
-                                />
-                                <PopupSubtitle
-                                    text="Chain"
-                                    className="add-payments__chain-subtitle"
-                                />
+                        <div className={styles.item}>
+                            {provider.name === 'gnosis' && (
                                 <Select
+                                    value={safeGnosisData}
+                                    className={styles.select}
+                                    options={safeGnosis
+                                        .map((item) => ({ ...item, value: item.id }))
+                                        .filter((i) => i.id !== safeGnosisData.id && i.id !== 0)}
+                                    onChange={(value) => setSafeGnosisData(value as IProviderList)}
                                     formatOptionLabel={PaymentsCustomControl}
                                     isSearchable={false}
+                                    classNamePrefix="rs"
                                     styles={paymentsSelectStyles}
-                                    options={GnosisChainValues.filter(
-                                        (i) => i.chain_id === chainId
-                                    )}
-                                    value={GnosisChainValues.find((i) => i.chain_id === chainId)}
-                                    onChange={(value) => setChain(value as IChainList)}
                                 />
-                            </>
-                        )}
-                        <PopupSubtitle text="Select Receiver" className={styles.providerTitle} />
-                        <div style={{ marginTop: '20px' }}>
+                            )}
+                            {provider.name === 'parcel' && (
+                                <Select
+                                    value={safeParcelData}
+                                    className={styles.select}
+                                    options={safeParcel
+                                        .map((item) => ({ ...item, value: item.id }))
+                                        .filter((i) => i.id !== safeParcelData.id && i.id !== 0)}
+                                    onChange={(value) => setSafeParcelData(value as IProviderList)}
+                                    formatOptionLabel={PaymentsCustomControl}
+                                    isSearchable={false}
+                                    classNamePrefix="rs"
+                                    styles={paymentsSelectStyles}
+                                />
+                            )}
+                            {provider.name === 'wallet' && (
+                                <>
+                                    <Input
+                                        value={connectedWallet!}
+                                        className={styles.input}
+                                        placeholder="Wallet Address"
+                                    />
+                                    <PopupSubtitle
+                                        text="Chain"
+                                        className="add-payments__chain-subtitle"
+                                    />
+                                    <Select
+                                        formatOptionLabel={PaymentsCustomControl}
+                                        isSearchable={false}
+                                        styles={paymentsSelectStyles}
+                                        options={GnosisChainValues.filter(
+                                            (i) => i.chain_id === chainId
+                                        )}
+                                        value={GnosisChainValues.find(
+                                            (i) => i.chain_id === chainId
+                                        )}
+                                        onChange={(value) => setChain(value as IChainList)}
+                                    />
+                                </>
+                            )}
+                        </div>
+                        <div className={styles.item}>
                             <Select
-                                data-analytics-click="select_receiver_dropdown"
                                 classNamePrefix="rs"
                                 inputValue={search}
                                 isSearchable
@@ -568,84 +558,70 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                                     value: item.member_id,
                                     label: item.username,
                                 }))}
-                                placeholder="Type to search"
+                                placeholder="Address of the recipient"
                                 styles={selectRoleStyles}
                                 formatOptionLabel={(user: IMember) => (
-                                    <div>
-                                        {/* <div className={styles1.contentImg} data-select-avatar>
-                    <img
-                      src={user.profile_picture || '/mockup/img/header-avatar.png'}
-                      alt="avatar"
-                      className="img-cover"
-                    />
-                  </div> */}
-                                        <p data-select-name style={{ color: 'white' }}>
+                                    <div className={styles.content}>
+                                        <p
+                                            className={styles.contentName}
+                                            data-select-name
+                                            style={{ color: 'white' }}
+                                        >
                                             <Highlighter search={search} text={user.username} />
                                         </p>
                                     </div>
                                 )}
                             />
                         </div>
-                        {/* <PopupSubtitle text="Select Receiver" className={styles.mSuptitle} />
-            <Select
-              value={selectedReceiver}
-              options={receiversData
-                .map((item) => ({ ...item, value: item.member_id }))
-                .filter((i) => i.member_id !== currency.currency)}
-              onChange={(value) =>{
-                setReceiver(value.)
-                setSelectedReceiver(value as Member)}}
-              isSearchable={false}
-              className={styles.currency}
-              classNamePrefix="rs"
-              formatOptionLabel={({ username }: Member) => (
-                <div className={styles.currencyName}>{username}</div>
-              )}
-              styles={paymentsSelectStyles}
-            /> */}
-                        <div className={styles.row}>
-                            <div className={styles.col}>
-                                <PopupSubtitle text="Bounty/Payout" className={styles.mSuptitle} />
-                                <Input
-                                    value={bounty}
-                                    className={styles.mInput}
-                                    placeholder={
-                                        !currency.balance ? '$amount' : currency.balance.slice(0, 4)
-                                    }
-                                    onChange={setBounty}
-                                    data-analytics-click={'amount_' + currency.currency}
-                                />
-                            </div>
-                            <div className={styles.col}>
-                                <PopupSubtitle text="Currency" className={styles.mSuptitle} />
-                                <Select
-                                    value={currency}
-                                    options={currencyList
-                                        .map((item) => ({ ...item, value: item.currency }))
-                                        .filter((i) => i.currency !== currency.currency)}
-                                    onChange={(value) => setCurrency(value as IPaymentCurrency)}
-                                    isSearchable={false}
-                                    className={styles.currency}
-                                    classNamePrefix="rs"
-                                    formatOptionLabel={({ currency }: IPaymentCurrency) => (
-                                        <div className={styles.currencyName}>{currency}</div>
-                                    )}
-                                    styles={paymentsSelectStyles}
-                                    data-analytics-click="select_currency"
-                                />
+                        <div className={styles.item}>
+                            <div className={styles.row}>
+                                <div className={styles.col}>
+                                    <PopupSubtitle
+                                        text="Bounty/Payout"
+                                        className={styles.mSuptitle}
+                                    />
+                                    <Input
+                                        value={bounty}
+                                        className={styles.mInput}
+                                        placeholder={
+                                            !currency.balance
+                                                ? '$amount'
+                                                : currency.balance.slice(0, 4)
+                                        }
+                                        onChange={setBounty}
+                                    />
+                                </div>
+                                <div className={styles.col}>
+                                    <PopupSubtitle text="Currency" className={styles.mSuptitle} />
+                                    <Select
+                                        value={currency}
+                                        options={currencyList
+                                            .map((item) => ({ ...item, value: item.currency }))
+                                            .filter((i) => i.currency !== currency.currency)}
+                                        onChange={(value) => setCurrency(value as IPaymentCurrency)}
+                                        isSearchable={false}
+                                        className={styles.currency}
+                                        classNamePrefix="rs"
+                                        formatOptionLabel={({ currency }: IPaymentCurrency) => (
+                                            <div className={styles.currencyName}>{currency}</div>
+                                        )}
+                                        styles={paymentsSelectStyles}
+                                    />
+                                </div>
                             </div>
                         </div>
-                        {allowButton && (
-                            // TODO: Add on click
-                            <Button type="submit" color="orange" className={styles.submitBtn}>
-                                {' '}
-                                <span>Pay</span>
-                            </Button>
-                        )}
+                        <Button
+                            className={styles.submitBtn}
+                            disabled={!allowButton}
+                            type="submit"
+                            color="orange"
+                        >
+                            <span>Pay</span>
+                        </Button>
                     </form>
                 </Popup>
             ) : (
-                <Popup className={styles.root}>
+                <Popup className={styles.root} onClose={onClose}>
                     <PopupTitle icon="/img/icons/wallet.png" title="Done" />
                     <div className={styles.center}>
                         <Complete />

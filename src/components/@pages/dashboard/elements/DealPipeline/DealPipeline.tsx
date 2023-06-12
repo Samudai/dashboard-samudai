@@ -93,10 +93,10 @@ const DealPipeline: React.FC<DealPipelineProps> = (props) => {
         editFormClick();
     }, [tempData]);
 
-    return (
-        <Block className={styles.root} data-analytics-parent="deal_pipeline_widget">
-            <Block.Header className={styles.marginRight20}>
-                <Block.Title>Deal Pipeline</Block.Title>
+      return (
+            <Block className={styles.root} data-analytics-parent="deal_pipeline_widget">
+                  <Block.Header className={styles.marginRight20}>
+                        <Block.Title>Deal Pipeline</Block.Title>
 
                 <div style={{ display: 'flex' }}>
                     {!!formId && (
@@ -114,72 +114,87 @@ const DealPipeline: React.FC<DealPipelineProps> = (props) => {
                         </div>
                     )}
 
-                    {access && (
-                        <Button
-                            color="orange"
-                            className={styles.applyBtn}
-                            onClick={!!formId ? updateFormPopup.open : createFormPopup.open}
+                              {access && (
+                                    <Button
+                                          color="orange"
+                                          className={styles.applyBtn}
+                                          onClick={!!formId ? updateFormPopup.open : createFormPopup.open}
                             data-analytics-click="create_button"
-                        >
-                            <div className={styles.markIcon}>
-                                <MarkIcon />
-                            </div>
-                            <span>{!!formId ? 'Edit' : 'Create'} Form</span>
-                        </Button>
-                    )}
-                </div>
-            </Block.Header>
-            <Block.Scrollable>
-                <ul className={styles.list}>
-                    {tempData?.length > 0 &&
-                        access &&
-                        tempData
-                            .slice(0, 3)
-                            .map((item, id) => (
-                                <DealPipelineItem
-                                    name={walletFormatter(item?.wallet)}
-                                    date={item.created_at}
-                                    key={item.response_id}
-                                    item={item.responses}
-                                    form_id={item.form_id}
-                                    response_id={item.response_id}
-                                />
-                            ))}
-                    {tempData.length === 0 && access && (
-                        <div
-                            style={{
-                                color: '#fdc087',
-                                margin: '20px 0',
-                                padding: '90px 0',
-                                textAlign: 'center',
-                            }}
-                        >
-                            <p className="dao-discussions__empty">No Submissions yet</p>
+                                    >
+                                          <div className={styles.markIcon}>
+                                                <MarkIcon />
+                                          </div>
+                                          <span>{!!formId ? 'Edit' : 'Create'} Form</span>
+                                    </Button>
+                              )}
                         </div>
-                    )}
-                </ul>
+                  </Block.Header>
+                  <Block.Scrollable>
+                        <ul className={styles.list}>
+                              {tempData?.length > 0 &&
+                                    access &&
+                                    tempData
+                                          .slice(0, 3)
+                                          .map((item, id) => (
+                                                <DealPipelineItem
+                                                      name={walletFormatter(item?.wallet)}
+                                                      date={item.created_at}
+                                                      key={item.response_id}
+                                                      item={item.responses}
+                                                      form_id={item.form_id}
+                                                      response_id={item.response_id}
+                                                />
+                                          ))}
+                              {tempData.length === 0 && access && (
+                                    <div
+                                          style={{
+                                                color: '#fdc087',
+                                                margin: '20px 0',
+                                                padding: '90px 0',
+                                                textAlign: 'center',
+                                          }}
+                                    >
+                                          <p className="dao-discussions__empty">No Submissions yet</p>
+                                    </div>
+                              )}
+                        </ul>
+      
+                {/* <div className={styles.empty}>
+                    <span className={styles.empty_block} />
+                    
+                    <p className={styles.empty_text}>
+                        Create a New Deel Pipeline using the Form
+                    </p>
+
+                    <Button
+                        className={styles.empty_formBtn}
+                        color="orange-outlined"
+                    >
+                        <span>Deel Pipeline Form</span>
+                    </Button>
+                </div> */}
             </Block.Scrollable>
-            <PopupBox active={createFormPopup.active} onClose={createFormPopup.close}>
-                <Popup
+                  <PopupBox active={createFormPopup.active} onClose={createFormPopup.close}>
+                        <Popup
                     className={styles.createForm}
                     onClose={createFormPopup.close}
                     dataParentId="create_form_modal"
                 >
-                    <CreateForm onClose={createFormPopup.close} editFormClick={editFormClick} />
-                </Popup>
-            </PopupBox>
-            <PopupBox active={updateFormPopup.active} onClose={updateFormPopup.close}>
-                <UpdateForm
-                    onClose={updateFormPopup.close}
-                    retreivedData={data}
-                    form_id={formId}
-                    isResponse={false}
-                    editFormClick={editFormClick}
-                    type={type}
-                />
-            </PopupBox>
-        </Block>
-    );
+                              <CreateForm onClose={createFormPopup.close} editFormClick={editFormClick} />
+                        </Popup>
+                  </PopupBox>
+                  <PopupBox active={updateFormPopup.active} onClose={updateFormPopup.close}>
+                        <UpdateForm
+                              onClose={updateFormPopup.close}
+                              retreivedData={data}
+                              form_id={formId}
+                              isResponse={false}
+                              editFormClick={editFormClick}
+                              type={type}
+                        />
+                  </PopupBox>
+            </Block>
+      );
 };
 
 export default DealPipeline;

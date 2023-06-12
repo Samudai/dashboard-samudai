@@ -12,19 +12,23 @@ interface HeadProps {
     dataParentId?: string;
 }
 
-const Title: React.FC<{ 
+const Title: React.FC<{
     title: string;
-    className?: string; 
-}> = ({ title, className }) => (
-    <h2 className={clsx(css.head_title, className)}>{title}</h2>
+    className?: string;
+    style?: React.CSSProperties;
+}> = ({ title, className, style }) => (
+    <h2 style={style} className={clsx(css.head_title, className)}>
+        {title}
+    </h2>
 );
 
-const Head: React.FC<HeadProps> = ({ 
-    className, 
-    classNameRoot, 
-    breadcrumbs, 
-    breadcrumbsComp, 
-    children, dataParentId 
+const Head: React.FC<HeadProps> = ({
+    className,
+    classNameRoot,
+    breadcrumbs,
+    breadcrumbsComp,
+    children,
+    dataParentId,
 }) => {
     return (
         <header className={clsx(css.head, classNameRoot)} data-analytics-parent={dataParentId}>
@@ -35,11 +39,7 @@ const Head: React.FC<HeadProps> = ({
                         {breadcrumbsComp}
                     </div>
                 )}
-                {children && (
-                    <div className={clsx(css.head_content, className)}>
-                        {children}
-                    </div>
-                )}
+                {children && <div className={clsx(css.head_content, className)}>{children}</div>}
             </div>
         </header>
     );

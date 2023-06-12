@@ -1,5 +1,87 @@
 .dao {
     padding-bottom: 50px;
+    position: relative;
+    z-index: 1;
+}
+
+.progress {
+    &_item {
+        margin-top: -33px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        z-index: 10;
+    }
+
+    &_item[data-active="true"] &_text {
+        color: $clr-white;
+    }
+
+    &_icon {
+        width: 52px;
+        height: 52px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &_circle {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        box-shadow: 0px 1px 4px rgba(0, 0, 0, 0.25);
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        @include strokeGradient(
+            linear-gradient($clr-black, $clr-black),
+            linear-gradient(90deg, #6cffb1 -0.05%, #ffc266 99.99%)
+        );
+    }
+
+    &_square {
+        width: 52px;
+        height: 52px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        @include strokeGradient(
+            linear-gradient($clr-black, $clr-black),
+            linear-gradient(90deg, #6cffb1 -0.05%, #ffc266 99.99%)
+        );
+    }
+
+    &_text {
+        text-align: center;
+        margin-top: 12px;
+
+        font: 400 10px/1.75 $lato;
+        color: $clr-gray-dark;
+
+        &[data-sm] {
+            max-width: 95px;
+        }
+    }
+
+    &_link {
+        margin-top: 8px;
+        font: 400 10px/1.8 $lato;
+        color: $clr-green;
+    }
+
+    &_collab {
+        margin-top: 12px;
+        font: 400 10px/1.75 $lato;
+        color: $clr-green;
+        max-width: 75px;
+        text-align: center;
+    }
 }
 
 .head_row {
@@ -33,9 +115,10 @@
 }
 
 .editBtn {
-    width: 24px;
-    height: 24px;
+    width: 38px;
+    height: 38px;
     padding: 5px;
+    margin-left: 16px !important;
 
     svg {
         width: 100%;

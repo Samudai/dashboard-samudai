@@ -6,7 +6,6 @@ import { selectAccess } from 'store/features/common/slice';
 import { setOpenMessagePopup } from 'store/features/messages/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import useTabs from 'hooks/useTabs';
-import Header from 'components/Header/Header';
 import Button from 'ui/@buttons/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';

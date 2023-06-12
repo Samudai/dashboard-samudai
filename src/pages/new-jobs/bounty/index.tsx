@@ -139,6 +139,7 @@ const Bounty: React.FC = () => {
                         type="bounty"
                         onClose={editModal.close}
                         bountyData={editModal.payload?.data}
+                        isEdit
                     />
                 }
             />

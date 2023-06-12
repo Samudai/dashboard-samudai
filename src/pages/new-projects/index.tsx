@@ -19,6 +19,7 @@ import { projectsList } from 'store/features/projects/projectSlice';
 import { selectAccessList } from 'store/features/common/slice';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import { useParams } from 'react-router-dom';
+import IncreaseIcon from 'ui/SVG/chart/IncreaseIcon';
 
 const Projects: React.FC = () => {
     const { isLoading, fetchProjects } = useFetchProjects();
@@ -51,7 +52,7 @@ const Projects: React.FC = () => {
                 <div className={css.projects_header}>
                     <Head.Title title="Projects Summary" />
 
-                    {/* <div className={css.projects_center}>
+                    <div className={css.projects_center}>
                         <p className={css.projects_center_rate}>
                             <span>On time completed rate</span> <strong>90%</strong>
                         </p>
@@ -59,7 +60,7 @@ const Projects: React.FC = () => {
                             <IncreaseIcon />
                             <span>3.1%</span>
                         </p>
-                    </div> */}
+                    </div>
 
                     {access && (
                         <div className={css.projects_controls}>
@@ -83,20 +84,60 @@ const Projects: React.FC = () => {
                             </Button> */}
                         </div>
                     )}
+
+                    {!access && (
+                        <Head.Title 
+                            style={{ 
+                                opacity: 0,
+                                visibility: "hidden"
+                            }} 
+                            title="Projects Summary" 
+                        />
+                    )}
                 </div>
             </Head>
             <div className={css.projects_content} data-analytics-parent='dao_projects_page_content'>
                 <div className="container">
-                    <ProjectsList
-                        projects={projects.filter((p) => p.pinned)}
-                        maxShow={3}
-                        isBoard
-                        version="lite"
-                    />
+                    {projects.length === 0 && (
+                        <div className={css.empty}>
+                            <img 
+                                className={css.empty_img} 
+                                src="/img/roadmap.svg" 
+                                alt="projects" 
+                            />
 
-                    <div className={css.projects_projects}>
-                        <ProjectsList projects={projects.filter((p) => !p.pinned)} maxShow={6} isBoard />
-                    </div>
+                            <p className={css.empty_text}>
+                                <span>Your Projects appear in here.</span>
+                                <span>Create a project and track.</span>
+                            </p>
+
+                            <Button
+                                className={css.empty_createBtn}
+                                color="orange-outlined"
+                            >
+                                <span>Create a Project</span>
+                            </Button>
+                        </div>
+                    )}
+
+                    {projects.length > 0 && (
+                        <>
+                            <ProjectsList
+                                projects={projects.filter((p) => p.pinned)}
+                                maxShow={3}
+                                isBoard
+                                version="lite"
+                            />
+                        
+                            <div className={css.projects_projects}>
+                                <ProjectsList 
+                                    projects={projects} 
+                                    maxShow={6} 
+                                    isBoard 
+                                />
+                            </div>
+                        </>
+                    )}
 
                     <Calendar projects={projects} />
                 </div>

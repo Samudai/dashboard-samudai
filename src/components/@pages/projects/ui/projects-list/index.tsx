@@ -59,6 +59,19 @@ export const ProjectsList: React.FC<ProjectsListProps> = ({
                     </div>
 
                     <div className={css.projects_right}>
+
+                        <button
+                            className={clsx(
+                                css.projects_allBtn,
+                                state.all && css.projects_allBtnAll
+                            )}
+                            onClick={onAll}
+                            data-analytics-click="project_view_show_all"
+                        >
+                            <span>{state.all ? 'Show Less' : 'View All'}</span>
+                            <ArrowDownIcon />
+                        </button>
+
                         <button
                             className={clsx(
                                 css.projects_viewBtn,
@@ -81,18 +94,6 @@ export const ProjectsList: React.FC<ProjectsListProps> = ({
                             <LayoutGridIcon />
                         </button>
 
-                        <button
-                            className={clsx(
-                                css.projects_allBtn,
-                                state.all && css.projects_allBtnAll
-                            )}
-                            onClick={onAll}
-                            data-analytics-click="project_view_show_all"
-                        >
-                            <span>{state.all ? 'Show Less' : 'View All'}</span>
-                            <ArrowDownIcon />
-                        </button>
-
                         {/* <button
                             className={css.projects_filterBtn}
                             onClick={() => {}}
@@ -104,7 +105,7 @@ export const ProjectsList: React.FC<ProjectsListProps> = ({
                 </header>
             )}
 
-            <ul className={css.projects_list}>
+            <ul className={`orange-scrollbar ${css.projects_list}`}>
                 {renderProjects.map((project) => (
                     <li className={css.projects_item} key={project.project_id}>
                         <ProjectsCard variant={state.view} data={project} isBoard={isBoard} />

@@ -36,10 +36,10 @@ const ProjectsItem: React.FC<{ project: ProjectResponse }> = ({ project }) => {
             data-analytics-click={project.title}
         >
             <div className="projects-item__col projects-item__col_name">
-                <div className="projects-item__icon">
-                    <RoundBorder />
+                {/* <div className="projects-item__icon"> */}
+                    {/* <RoundBorder /> */}
                     {/* <img src={''} alt="icon" /> */}
-                </div>
+                {/* </div> */}
                 <h4 className="projects-item__name">{project.title}</h4>
             </div>
             <div className="projects-item__col projects-item__col_start-date">

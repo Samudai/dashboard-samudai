@@ -109,6 +109,9 @@ const ProjectsBoard: React.FC = () => {
                         disabled: true,
                     },
                 ]}
+                breadcrumbsComp={
+                    <p className={css.lastUpdated}>Last Updated <span>6 min ago</span></p>
+                }
             >
                 <div className={css.board_head} data-analytics-parent="project_board_header">
                     <div className={css.board_head_up}>

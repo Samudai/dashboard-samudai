@@ -119,7 +119,7 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
                         id: daoid!,
                         // id: paymentMock.payment_id,
                     },
-                    type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
+                    type: NotificationsEnums.SocketEventsToServiceGeneral.GENERAL_NOTIFICATION,
                 });
                 updateActivity({
                     dao_id: daoid!,

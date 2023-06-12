@@ -22,14 +22,8 @@ import Loader from 'components/Loader/Loader';
 import Button from 'ui/@buttons/Button/Button';
 import UserAddIcon from 'ui/SVG/UserAddIcon';
 import Head from 'ui/head';
+import { IMember } from 'utils/types/User';
 import css from './buzzing.module.scss';
-
-interface IMember {
-    member_id?: string;
-    profile_picture?: string | null;
-    username: string;
-    name?: string;
-}
 
 const Buzzing: React.FC = () => {
     const { daoid, discussionId } = useParams<{ daoid: string; discussionId: string }>();
@@ -49,7 +43,7 @@ const Buzzing: React.FC = () => {
 
     const discussion = useMemo(() => {
         return discussionItems.filter((item) => item.discussion_id === discussionId)[0];
-    }, [discussionItems]);
+    }, [discussionItems, discussionId]);
 
     const buzzing = useMemo(() => {
         return discussionItems.filter((item) => item.discussion_id !== discussionId);

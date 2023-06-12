@@ -33,16 +33,12 @@ const Notifications = () => {
                 setPaymentData(
                     [...(res?.data || [])]
                         ?.reverse()
-                        ?.filter(
-                            (item) => item.scope === NotificationsEnums.NotificationScope.PAYMENT
-                        ) || ([] as WebNotification[])
+                        || ([] as WebNotification[])
                 );
                 setReviewsData(
                     [...(res?.data || [])]
                         ?.reverse()
-                        ?.filter(
-                            (item) => item.scope === NotificationsEnums.NotificationScope.REVIEWS
-                        ) || ([] as WebNotification[])
+                        || ([] as WebNotification[])
                 );
                 dispatch(changeReviewsData({ reviewsData: reviewsData }));
                 dispatch(changePaymentsData({ paymentsData: paymentData }));
