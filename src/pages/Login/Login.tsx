@@ -1,7 +1,7 @@
+import { useTypedDispatch } from 'hooks/useStore';
 import React, { ChangeEvent, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { fetchUser } from 'store/features/user/async';
-import { useTypedDispatch } from 'hooks/useStore';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import { toast } from 'utils/toast';

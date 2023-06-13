@@ -10,10 +10,7 @@
   height: 1em;
   min-height: 2em;
   max-height: 100px;
-
-  &[data-task='comment'] {
-    overflow-y: 'scroll';
-  }
+  overflow-y: 'scroll';
 }
 .controls {
   display: flex;
