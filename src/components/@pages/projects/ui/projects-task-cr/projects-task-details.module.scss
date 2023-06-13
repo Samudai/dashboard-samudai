@@ -77,7 +77,7 @@
     margin-left: 16px;
     font: $fontSmall;
     color: $clr-white;
-    transform: translateY(.15em);
+    transform: translateY(0.15em);
 }
 .creator_departments {
     margin-top: 18px;
@@ -237,6 +237,12 @@
     width: 100%;
 }
 .emptyText {
-    color: #FDC087;
+    color: #fdc087;
     font: 600 14px/1.22 $lato;
+}
+.payoutItem {
+    [data-class="title"],
+    [data-class="arrow"] {
+        display: none;
+    }
 }

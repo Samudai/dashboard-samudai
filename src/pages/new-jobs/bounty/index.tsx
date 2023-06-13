@@ -14,6 +14,9 @@ import { JobsViewModal } from 'components/@pages/new-jobs/ui/jobs-view-modal';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Loader from 'components/Loader/Loader';
 import { getMemberId } from 'utils/utils';
+import { selectTrialDashboard } from 'store/features/Onboarding/slice';
+import { useTypedSelector } from 'hooks/useStore';
+import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
 
 const Bounty: React.FC = () => {
     const [search, setSearch] = useState('');
@@ -38,6 +41,8 @@ const Bounty: React.FC = () => {
         type: 'task' | 'bounty';
         status?: JobsEnums.ApplicantStatusType;
     }>();
+    const discordModal = usePopup();
+    const trialDashboard = useTypedSelector(selectTrialDashboard);
 
     const fetchSubmissions = () => {
         getSubmissionsForMember(memberId).then((res) => setSubmissions(res));
@@ -72,7 +77,10 @@ const Bounty: React.FC = () => {
                 breadcrumbs={[{ name: 'Bounty', disabled: true }]}
                 currentLink="Bounty"
                 title="Bounty"
-                onCreator={addModal.open}
+                onCreator={() => {
+                    if (trialDashboard) discordModal.open()
+                    else addModal.open()
+                }}
                 search={search}
                 setSearch={(data) => setSearch(data)}
             />
@@ -169,6 +177,9 @@ const Bounty: React.FC = () => {
                     />
                 }
             />
+            <PopupBox active={discordModal.active} onClose={discordModal.toggle}>
+                <ConnectDiscordModal onClose={discordModal.close}/>
+            </PopupBox>
         </div>
     );
 };

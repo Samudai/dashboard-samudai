@@ -381,6 +381,20 @@ export const projectApi = createApi({
       query: (id) => `/api/payout/get/${id}`,
       providesTags: ['Task', 'SubTask', 'Payout'],
     }),
+    DeleteTask: builder.mutation<any, string>({
+      query: (id) => ({
+        url: `/api/task/${id}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['Task'],
+    }),
+    DeleteSubTask: builder.mutation<any, string>({
+      query: (id) => ({
+        url: `/api/subtask/${id}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['Task', 'SubTask'],
+    }),
   }),
 });
 
@@ -437,4 +451,6 @@ export const {
   useUpdatePayoutMutation,
   useUpdateSubTaskMutation,
   useDeletePayoutMutation,
+  useDeleteTaskMutation,
+  useDeleteSubTaskMutation
 } = projectApi;

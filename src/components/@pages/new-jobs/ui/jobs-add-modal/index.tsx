@@ -5,10 +5,10 @@ import { JobsPayout } from '../jobs-payout';
 import { JobsSkills } from '../jobs-skills';
 import {
     AccessEnums,
-    ActivityEnums,
     BountyResponse,
     JobsEnums,
     OpportunityResponse,
+    ActivityEnums
 } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import dayjs, { Dayjs } from 'dayjs';
@@ -37,11 +37,14 @@ import { PayoutTotal } from 'components/payout';
 import { createPayoutDef, getPositions, totalPayout } from 'components/payout/lib';
 import { IBountyPayout, IPayout } from 'components/payout/types';
 import { PayoutAdd } from 'components/payout/ui/payout-add';
+import Sprite from 'components/sprite';
 import Button from 'ui/@buttons/Button/Button';
 import CloseButton from 'ui/@buttons/Close/Close';
+import FileInput from 'ui/@form/FileInput/FileInput';
 import Input from 'ui/@form/Input/Input';
 import Select from 'ui/@form/Select/Select';
 import DatePicker from 'ui/@form/date-picker/date-picker';
+import Tabs from 'ui/tabs/tabs';
 import { toast } from 'utils/toast';
 import { IMember } from 'utils/types/User';
 import { getMemberId, getRawText } from 'utils/utils';
@@ -89,6 +92,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
     isEdit,
     onClose,
 }) => {
+    const [tab, setTab] = useState('File');
     const [isPayout, setIsPayout] = useState(false);
     const [confirmedPayout, setConfirmedPayout] = useState(false);
     const [state, setState] = useObjectState<Inputs>({
@@ -733,11 +737,30 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                 </div>
             )} */}
 
+            {type === 'bounty' && (
+                <div className={css.extra}>
+                    <Tabs
+                        className={css.extra_tabs}
+                        activeTab={tab}
+                        tabs={[{ name: 'File' }]}
+                        onChange={(tab) => setTab(tab.name)}
+                    />
+                    {tab === 'File' && (
+                        <div className={css.files}>
+                            <FileInput className={css.files_input}>
+                                <Sprite url="/img/sprite.svg#plus" />
+                                <span>Add a File</span>
+                            </FileInput>
+                        </div>
+                    )}
+                </div>
+            )}
+
             <div className={css.controls}>
-                {isEdit && <div></div>}
                 {!isEdit && (
                     <Button
                         className={css.controls_setupBtn}
+                        data-analytics-click="setup_payout_button"
                         onClick={() => {
                             if (!state.associated_dao) {
                                 toast('Attention', 5000, 'Please select dao', '')();
@@ -745,20 +768,27 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                                 setIsPayout.bind(null, true)();
                             }
                         }}
-                        color="orange-outlined"
-                        data-analytics-click="setup_payout_button"
+                        color={
+                            state.bountyPayout.length > 0 || state.payout.length > 0
+                                ? 'orange-outlined'
+                                : 'green'
+                        }
+                        // color="orange-outlined"
                     >
                         <span>Set Up Payout</span>
                     </Button>
                 )}
-                <Button
-                    className={css.controls_setupBtn}
-                    onClick={onSubmit}
-                    color="green"
-                    data-analytics-click={jobData || bountyData ? 'Update' : 'Create'}
-                >
-                    <span>{jobData || bountyData ? 'Update' : 'Create'}</span>
-                </Button>
+                {(isEdit ||
+                    (!isEdit && (state.bountyPayout.length > 0 || state.payout.length > 0))) && (
+                    <Button
+                        className={css.controls_setupBtn}
+                        data-analytics-click={jobData || bountyData ? 'Update' : 'Create'}
+                        onClick={onSubmit}
+                        color="green"
+                    >
+                        <span>{jobData || bountyData ? 'Update' : 'Create'}</span>
+                    </Button>
+                )}
                 {/* {!confirmedPayout && (
                     <Button
                         className={css.controls_setupBtn}

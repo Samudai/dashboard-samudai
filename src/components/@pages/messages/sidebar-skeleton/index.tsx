@@ -14,12 +14,13 @@ export const SidebarSkeleton: React.FC = () => {
 
             <p className={css.empty_text}>
                 <span>Connect and meet new people in discovery.</span>
-                <span>Connect Now!</span>
+                {/* <span>Connect Now!</span> */}
             </p>
 
             <Button
                 className={css.empty_discoverBtn}
                 color="orange-outlined"
+
             >
                 <span>Connect Now!</span>
             </Button>

@@ -224,18 +224,20 @@ const Onboarding = () => {
                             <h1 className={css.title}>CONNECT DISCORD</h1>
                             <p className={css.text}>Get your DAO onboarded to Samudai.</p>
 
-                            <div className={css.controls}>
-                                <DiscordConnectButton />
+                            {!trialCheck && (
+                                <div className={css.controls}>
+                                    <DiscordConnectButton />
 
-                                <button
-                                    className={css.controls_tryBtn}
-                                    onClick={handleTrialClick}
-                                    disabled={trialCheck}
-                                    data-analytics-click="trial_button"
-                                >
-                                    <span>I want to try</span>
-                                </button>
-                            </div>
+                                    <button
+                                        className={css.controls_tryBtn}
+                                        onClick={handleTrialClick}
+                                        disabled={trialCheck}
+                                        data-analytics-click="trial_button"
+                                    >
+                                        <span>I want to try</span>
+                                    </button>
+                                </div>
+                            )}
                         </>
                     )}
 

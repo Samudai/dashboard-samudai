@@ -38,30 +38,30 @@ const ActivityLogs: React.FC<ActivityLogsProps> = (activity) => {
 
     // dayjs(timestamp).format('YYYY-MM-DD')
     return (
-        <div className={styles.root}>
-            {activity?.activity?.length > 0 ? (
-                Object.keys(data)?.map((day) => {
-                    return (
-                        <PeriodList date={day}>
-                            {data[day].map((item: any) => {
-                                return <LogMerge data={item} />;
-                            })}
-                        </PeriodList>
-                    );
-                })
-            ) : (
-                <p>No Activity</p>
-            )}
-            {/* <PeriodList date="2022-09-17">
-        <LogTask />
-        <LogFiles />
-        <LogMerge />
-        <LogConcepts />
-      </PeriodList>
-      <PeriodList date="2022-09-10">
-        <LogMerge />
-      </PeriodList> */}
-        </div>
+      <div className={styles.root}>
+        {activity?.activity?.length > 0 ? (
+          Object.keys(data)?.map((day) => {
+            return (
+              <PeriodList date={day}>
+                {data[day].map((item: any) => {
+                  return <LogMerge data={item} />;
+                })}
+              </PeriodList>
+            );
+          })
+        ) : (
+          <p>No Activity</p>
+        )}
+        <PeriodList date="2022-09-17">
+          <LogTask />
+          <LogFiles />
+          {/* <LogMerge /> */}
+          <LogConcepts />
+        </PeriodList>
+        <PeriodList date="2022-09-10">
+          {/* <LogMerge /> */}
+        </PeriodList>
+      </div>
     );
 };
 

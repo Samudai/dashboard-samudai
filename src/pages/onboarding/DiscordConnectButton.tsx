@@ -35,11 +35,11 @@ const DiscordConnectButton: React.FC<DiscordConnectButtonProps> = ({ isTrialComp
                     }).catch((err) => console.log(err));
                 }
                 if (isContributor) {
-                    dispatch(changeUrl({ url: `/${memberId}/profile` }));
-                    navigate(`/${memberId}/profile`);
+                    window.location.reload();
+                    window.location.href = `/${memberId}/profile`;
                 } else {
-                    dispatch(changeGoTo({ goTo: 5 }));
-                    navigate(`/signup`);
+                    window.location.reload();
+                    window.location.href = `/signup`;
                 }
             }
         }

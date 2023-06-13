@@ -9,11 +9,17 @@ import { useProfile } from 'components/@pages/new-profile/providers';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Button from 'ui/@buttons/Button/Button';
 import css from './profile-featured.module.scss';
+import { selectTrialDashboard } from 'store/features/Onboarding/slice';
+import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
+import { useTypedSelector } from 'hooks/useStore';
+import Sprite from 'components/sprite';
 
 export const ProfileFeatured: React.FC = () => {
     const { userData, loading, isMyProfile, updateData } = useProfile();
     const { ref, isScrollbar } = useScrollbar<HTMLDivElement>();
     const featuredProjectsModal = usePopup();
+    const discordModal = usePopup();
+    const trialDashboard = useTypedSelector(selectTrialDashboard);
 
     const featured_projects = userData?.member?.featured_projects || [];
 
@@ -36,7 +42,16 @@ export const ProfileFeatured: React.FC = () => {
     if (featured_projects.length === 0) {
         return (
             <div className={css.projects}>
-                <h3 className={css.title}>Featured Projects</h3>
+                <div className={css.head}>
+                    <h3 className={css.title}>Featured Projects</h3>
+                    <Button 
+                        className={css.addBtn}
+                        color="transparent"
+                    >
+                        <Sprite url="/img/sprite.svg#plus" />
+                        <span>Add New</span>
+                    </Button>
+                </div>
 
                 <div className={css.skel_content}>
                     <div className={css.skel_container}>
@@ -51,8 +66,10 @@ export const ProfileFeatured: React.FC = () => {
                                 <Button
                                     className={css.skel_btn}
                                     color="orange-outlined"
-                                    onClick={featuredProjectsModal.open}
                                     data-analytics-click="add_featured_project_button"
+                                    onClick={() => {
+                                        trialDashboard ? discordModal.open() : featuredProjectsModal.open()
+                                    }}
                                 >
                                     <span>Add Featured Project</span>
                                 </Button>
@@ -75,6 +92,9 @@ export const ProfileFeatured: React.FC = () => {
                         />
                     }
                 />
+                <PopupBox active={discordModal.active} onClose={discordModal.toggle}>
+                    <ConnectDiscordModal onClose={discordModal.close}/>
+                </PopupBox>
             </div>
         );
     }

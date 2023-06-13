@@ -4,6 +4,12 @@ import { HeaderView } from '../header-view';
 import { useDaoType } from 'hooks/useDaoType';
 import { HeaderNavSubLink } from 'components/new-header/lib/getHeaderNav';
 import css from './header-nav.module.scss';
+import { useTypedSelector } from 'hooks/useStore';
+import { selectTrialDashboard } from 'store/features/Onboarding/slice';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
+import usePopup from 'hooks/usePopup';
+import clsx from 'clsx';
 
 interface HeaderNavProps {
     daoId: string;
@@ -13,12 +19,14 @@ interface HeaderNavProps {
 
 export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links }) => {
     const daoType = useDaoType();
+    const trialDashboard = useTypedSelector(selectTrialDashboard);
+    const discordModal = usePopup();
 
     if (!links.length) return null;
 
     return (
         <div className={css.nav}>
-            <div className="container">
+            <div className={clsx("container", css.nav_container)}>
                 <div className={css.nav_list}>
                     {links.map((link) => {
                         if (link.daoType && link.daoType !== daoType) return null;
@@ -45,6 +53,18 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links })
                         );
                     })}
                 </div>
+                {trialDashboard && (
+                    <button
+                        className={css.controls_discordBtn}
+                        onClick={discordModal.open}
+                    >
+                        <img src="/img/discord-connect.png" alt="discord-connect" />
+                        <span>Connect</span>
+                    </button>
+                )}
+                <PopupBox active={discordModal.active} onClose={discordModal.toggle}>
+                    <ConnectDiscordModal onClose={discordModal.close}/>
+                </PopupBox>
             </div>
         </div>
     );

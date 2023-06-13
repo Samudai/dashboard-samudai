@@ -136,7 +136,7 @@ export const Chat: React.FC<ChatProps> = ({
                 {onClose && <CloseButton onClick={onClose} />}
             </div>
 
-            <div className={css.chat_content}>
+            <div className={css.chat_content} data-role="content">
                 <div className={css.chat_messagesWrapper}>
                     {isPrevChatLoading && <Loader removeBg size={30} />}
                     {isLoading ? <Loader /> : (

@@ -7,10 +7,15 @@ import Sprite from 'components/sprite';
 import Button from 'ui/@buttons/Button/Button';
 import UserSkill from 'ui/UserSkill/UserSkill';
 import css from './profile-works.module.scss';
+import { selectTrialDashboard } from 'store/features/Onboarding/slice';
+import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
+import { useTypedSelector } from 'hooks/useStore';
 
 export const ProfileWorks = () => {
     const { userData, loading, isMyProfile, updateData } = useProfile();
     const worksModal = usePopup();
+    const discordModal = usePopup();
+    const trialDashboard = useTypedSelector(selectTrialDashboard);
 
     const tags = userData?.member.domain_tags_for_work || [];
 
@@ -48,9 +53,11 @@ export const ProfileWorks = () => {
                                 </p>
                                 <Button
                                     className={css.skel_btn}
-                                    color="orange-outlined"
-                                    onClick={worksModal.open}
+                                    color='orange-outlined'
                                     data-analytics-click="add_open_to_work_button"
+                                    onClick={() => {
+                                        trialDashboard ? discordModal.open() : worksModal.open()
+                                    }}
                                 >
                                     Add Open to work
                                 </Button>
@@ -91,6 +98,10 @@ export const ProfileWorks = () => {
                     />
                 }
             />
+
+            <PopupBox active={discordModal.active} onClose={discordModal.toggle}>
+                <ConnectDiscordModal onClose={discordModal.close}/>
+            </PopupBox>
         </div>
     );
 };

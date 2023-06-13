@@ -23,6 +23,8 @@ import ReviewsSkeleton from './ReviewsSkeleton';
 import styles from '../../styles/Reviews.module.scss';
 import styles1 from '../Reviews/styles/ReviewPopup.module.scss';
 import { Stars } from 'ui/stars';
+import { selectTrialDashboard } from 'store/features/Onboarding/slice';
+import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
 
 interface ReviewsProps {
     className?: string;
@@ -40,6 +42,8 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
     const [totalRatings, setTotalRatings] = useState(0);
     const access =
         useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
+    const discordModal = usePopup();
+    const trialDashboard = useTypedSelector(selectTrialDashboard);
 
     const fetchData = () => {
         setLoading(true);
@@ -72,7 +76,10 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
                               <Block.Title>Reviews</Block.Title>
                               {data.length > 0 && !access && (
                                     <Button
-                            onClick={reviewAdd.open}
+                            onClick={() => {
+                                if (trialDashboard) discordModal.open()
+                                else reviewAdd.open()
+                            }}
                             className={styles.root_open}
                             data-analytics-click="post_review_button"
                         >
@@ -192,9 +199,12 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
                               onClose1={reviewAdd.close}
                             dataParentId={'add_review_popup'}
                 />
-                  </PopupBox>
-            </Block>
-      );
+            </PopupBox>
+            <PopupBox active={discordModal.active} onClose={discordModal.toggle}>
+                <ConnectDiscordModal onClose={discordModal.close}/>
+            </PopupBox>
+        </Block>
+    );
 };
 
 export default Reviews;

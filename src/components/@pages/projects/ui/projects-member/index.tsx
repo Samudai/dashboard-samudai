@@ -28,6 +28,7 @@ interface ProjectsMemberProps {
     size?: number;
     icon?: React.ReactNode;
     edgeSide?: 'left' | 'right';
+    onClick?: () => void;
     onChange?: (value: IMember[]) => void;
 }
 
@@ -36,6 +37,7 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
     title,
     single,
     values,
+    onClick,
     onChange,
     closeOnClick,
     disabled,
@@ -121,13 +123,16 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
                     </li>
                 )}
                 {!disabled && (
-                    <li className={css.members_item} style={style} data-class="item">
+                    <li data-class="item" className={css.members_item} style={style}>
                         <button
                             className={css.members_btn}
-                            onClick={() => setIsDropdown(true)}
                             data-analytics-click="add_contributor_icon"
+                            onClick={() => {
+                                if (onClick) onClick?.();
+                                else setIsDropdown(true)
+                            }}
                         >
-                            {single ? <PenIcon style={{ width: '50%', height: '50%'}} /> : <PlusIcon />}
+                            {icon || (single ? <PenIcon style={{ width: '50%', height: '50%'}} /> : <PlusIcon />)}
                         </button>
                     </li>
                 )}
@@ -139,7 +144,7 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
                 unmountOnExit
                 mountOnEnter
             >
-                <div className={css.members_dropdown}>
+                <div className={css.members_dropdown} data-class="dropdown">
                     <Input
                         className={css.members_search}
                         value={inputValue}

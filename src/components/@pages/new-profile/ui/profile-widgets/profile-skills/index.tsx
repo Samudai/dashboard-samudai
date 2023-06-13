@@ -7,10 +7,15 @@ import Sprite from 'components/sprite';
 import Button from 'ui/@buttons/Button/Button';
 import UserSkill from 'ui/UserSkill/UserSkill';
 import css from './profile-skills.module.scss';
+import { selectTrialDashboard } from 'store/features/Onboarding/slice';
+import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
+import { useTypedSelector } from 'hooks/useStore';
 
 export const ProfileSkills = () => {
     const { userData, loading, updateData, isMyProfile } = useProfile();
     const skillsModal = usePopup();
+    const discordModal = usePopup();
+    const trialDashboard = useTypedSelector(selectTrialDashboard);
 
     const skills = userData?.member.skills || [];
 
@@ -44,12 +49,16 @@ export const ProfileSkills = () => {
                         )}
                         {isMyProfile && (
                             <>
-                                <p className={css.skel_text}>Skills/Tech Stack Not Added.</p>
+                                <p className={css.skel_text}>
+                                    Skills/Tech Stack Not Added.
+                                </p>
                                 <Button
                                     className={css.skel_btn}
-                                    color="orange-outlined"
-                                    onClick={skillsModal.open}
+                                    color='orange-outlined'
                                     data-analytics-click="add_skills_button"
+                                    onClick={() => {
+                                        trialDashboard ? discordModal.open() : skillsModal.open()
+                                    }}
                                 >
                                     Add Your Skills
                                 </Button>
@@ -90,6 +99,10 @@ export const ProfileSkills = () => {
                     />
                 }
             />
+
+            <PopupBox active={discordModal.active} onClose={discordModal.toggle}>
+                <ConnectDiscordModal onClose={discordModal.close}/>
+            </PopupBox>
         </div>
     );
 };

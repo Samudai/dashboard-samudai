@@ -12,6 +12,10 @@ import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import { getMemberId } from 'utils/utils';
 import { EditIcon, FolderIcon, SaveIcon, TrashIcon } from '../icons';
 import css from './jobs-card.module.scss';
+import usePopup from 'hooks/usePopup';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
+import { selectTrialDashboard } from 'store/features/Onboarding/slice';
 
 interface JobsCardProps {
     className?: string;
@@ -65,6 +69,8 @@ export const JobsCard: React.FC<JobsCardProps> = ({
 }) => {
     const daoAccessList = useTypedSelector(selectAccessList);
     const memberId = getMemberId();
+    const discordModal = usePopup();
+    const trialDashboard = useTypedSelector(selectTrialDashboard);
 
     const editAccess = useMemo(
         () =>
@@ -180,7 +186,9 @@ export const JobsCard: React.FC<JobsCardProps> = ({
             {onApply && !closed && !applyStatus && (
                 <button
                     className={css.big_button}
-                    onClick={() => onApply()}
+                    onClick={() => {
+                        trialDashboard ? discordModal.open() : onApply()
+                    }}
                     data-analytics-click="apply_button"
                 >
                     <span>Apply</span>
@@ -253,7 +261,8 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                         <SettingsDropdown.Item
                             className={css.settings_option}
                             onClick={(e) => {
-                                settings.onSave?.();
+                                if (trialDashboard) discordModal.open()
+                                else settings.onSave?.()
                                 e.stopPropagation();
                             }}
                         >
@@ -294,6 +303,10 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                     {settings.onUnarchive && <FolderIcon />}
                 </button>
             )}
+            
+            <PopupBox active={discordModal.active} onClose={discordModal.toggle}>
+                <ConnectDiscordModal onClose={discordModal.close}/>
+            </PopupBox>
         </div>
     );
 };
