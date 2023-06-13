@@ -52,7 +52,7 @@ const Projects: React.FC = () => {
                 <div className={css.projects_header}>
                     <Head.Title title="Projects Summary" />
 
-                    <div className={css.projects_center}>
+                    {/* <div className={css.projects_center}>
                         <p className={css.projects_center_rate}>
                             <span>On time completed rate</span> <strong>90%</strong>
                         </p>
@@ -60,7 +60,7 @@ const Projects: React.FC = () => {
                             <IncreaseIcon />
                             <span>3.1%</span>
                         </p>
-                    </div>
+                    </div> */}
 
                     {access && (
                         <div className={css.projects_controls}>

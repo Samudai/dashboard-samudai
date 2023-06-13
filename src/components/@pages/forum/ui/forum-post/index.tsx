@@ -11,6 +11,11 @@ import ArchiveIcon from 'ui/SVG/ArchiveIcon';
 import CommentsIcon from 'ui/SVG/CommentsIcon';
 import EyeIcon from 'ui/SVG/EyeIcon';
 import css from './forum-post.module.scss';
+import { useLazyUpdateViewQuery } from 'store/services/Discussion/discussion';
+import { selectTrialDashboard } from 'store/features/Onboarding/slice';
+import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
+import usePopup from 'hooks/usePopup';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 
 interface ForumPostProps {
     small?: boolean;
@@ -25,16 +30,20 @@ export const ForumPost: React.FC<ForumPostProps> = ({ className, data, small = f
     const { optedIn, handleOptIn } = useOptIn(data);
     const navigate = useNavigate();
     const { updateForum } = useFetchDiscussion(data.discussion_id);
+     const [updateView] = useLazyUpdateViewQuery();
 
     const linkHref = `/${daoid}/forum/${data.discussion_id}`;
     const access =
         useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
+    const discordModal = usePopup();
+    const trialDashboard = useTypedSelector(selectTrialDashboard);
 
     const openLink = (ev: React.MouseEvent<HTMLAnchorElement>) => {
         ev.preventDefault();
         let target = ev.target as HTMLDivElement;
         if (!target.closest('button')) {
             navigate(linkHref);
+            updateView(data.discussion_id);
         }
     };
 
@@ -115,7 +124,10 @@ export const ForumPost: React.FC<ForumPostProps> = ({ className, data, small = f
                         <Button
                             className={css.post_controlsBtn}
                             color="green"
-                            onClick={handleOptIn}
+                            onClick={() => {
+                                if (trialDashboard) discordModal.open()
+                                else handleOptIn();
+                            }}
                         >
                             <span>Join</span>
                         </Button>
@@ -134,6 +146,10 @@ export const ForumPost: React.FC<ForumPostProps> = ({ className, data, small = f
                     <ArchiveIcon />
                 </button>
             )}
+
+            <PopupBox active={discordModal.active} onClose={discordModal.toggle}>
+                <ConnectDiscordModal onClose={discordModal.close}/>
+            </PopupBox>
         </a>
     );
 };

@@ -276,7 +276,7 @@ export const NotificationsItem: React.FC<NotificationProps> = (props) => {
                 )}
             </div>
 
-            {/* {tags} */}
+            {tags}
         </div>
     );
 }

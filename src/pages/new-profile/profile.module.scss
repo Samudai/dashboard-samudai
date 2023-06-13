@@ -2,6 +2,11 @@
     padding-bottom: 50px;
 }
 
+.contributor_btn_container {
+    display: flex;
+    align-items: center;
+}
+
 .contributor_inviteBtn {
     display: flex;
     align-items: center;
@@ -18,6 +23,17 @@
         padding-left: 8px;
         font: 600 14px/1 $lato;
         color: $clr-green;
+    }
+}
+
+.contributor_editBtn {
+    margin-left: 20px;
+
+    svg {
+        width: 20px;
+        height: 20px;
+        stroke: $clr-white;
+        border-bottom: 1.5px solid #FFFFFF;
     }
 }
 

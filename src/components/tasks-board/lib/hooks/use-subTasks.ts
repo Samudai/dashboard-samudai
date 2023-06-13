@@ -4,7 +4,8 @@ import {
 	useCreateSubTaskMutation,
 	useGetSubTasksByProjectIdQuery,
 	useUpdateSubTaskColumnMutation,
-	useUpdateSubTaskRowMutation
+	useUpdateSubTaskRowMutation,
+	useDeleteSubTaskMutation
 } from "store/services/projects/totalProjects";
 import { toast } from "utils/toast";
 import { useParams } from "react-router-dom";
@@ -37,6 +38,7 @@ export const useSubTasks = (taskId: string, project_id?: string) => {
 	const [createSubtask] = useCreateSubTaskMutation();
 	const [updateColumn] = useUpdateSubTaskColumnMutation();
 	const [updatePosition] = useUpdateSubTaskRowMutation();
+	const [removeSubTask] = useDeleteSubTaskMutation();
 
 	const getSubTasksByTaskId = (subTasks: SubTask[]) => {
 		return subTasks.filter(subtask => subtask.task_id === taskId);
@@ -134,6 +136,22 @@ export const useSubTasks = (taskId: string, project_id?: string) => {
 		};
 	};
 
+	const deleteSubTask = async (subtask_id: string, callback?: () => void) => {
+		const oldSubTasks = [...subTasks];
+		setSubTasks(subTasks.filter(subTask => subTask.subtask_id !== subtask_id))
+		await removeSubTask(subtask_id)
+			.unwrap()
+			.then(() => {
+					toast('Success', 5000, 'SubTask deleted successfully', '')();
+					callback?.();
+			})
+			.catch((err) => {
+					toast('Success', 5000, 'Failed to delete task', '')();
+					setSubTasks(oldSubTasks);
+					console.log(err);
+			})
+	}
+
 	useEffect(() => {
         fetchSubTasks();
     }, [taskId, subTasksData]);
@@ -150,6 +168,7 @@ export const useSubTasks = (taskId: string, project_id?: string) => {
 		projectData,
 		createSubTask,
 		updateSubTask,
-		setSubTasks
+		setSubTasks,
+		deleteSubTask
 	};
 };

@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { AccessEnums, DiscussionResponse } from '@samudai_xyz/gateway-consumer-types';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { selectAccessList } from 'store/features/common/slice';
 import { comments, discussions, optIn } from 'store/features/discussion/slice';
@@ -28,7 +28,7 @@ import css from './buzzing.module.scss';
 const Buzzing: React.FC = () => {
     const { daoid, discussionId } = useParams<{ daoid: string; discussionId: string }>();
     const { loading, fetchComments, addParticipants } = useFetchDiscussion(discussionId);
-    const [updateView] = useLazyUpdateViewQuery();
+    const { loaded, fetchDiscussions } = useForum();
     const [participants, setParticipants] = useState<IMember[]>([]);
     const inviteModal = usePopup();
     const access =
@@ -36,6 +36,7 @@ const Buzzing: React.FC = () => {
     const messages = useTypedSelector(comments);
     const discussionItems = useTypedSelector(discussions);
     const showControl = useTypedSelector(optIn);
+    const [updateView] = useLazyUpdateViewQuery();
 
     const handleAddParticipant = () => {
         addParticipants(participants.map((member) => member.member_id!)).then(inviteModal.close);
@@ -55,13 +56,20 @@ const Buzzing: React.FC = () => {
 
     useEffect(() => {
         fetchComments();
-        updateView(discussionId!);
+        // updateView(discussionId!);
     }, [discussionId]);
+
+     useEffect(() => {
+        if (!discussionItems.length) {
+            fetchDiscussions();
+            updateView(discussionId!);
+        };
+    }, [discussionItems]);
 
     return (
         <div className={css.post} data-analytics-page="forum_details">
-            {loading && <Loader />}
-            {!loading && discussion && (
+            {(loading || loaded) && <Loader />}
+            {!(loading || loaded) && discussion && (
                 <>
                     <Head
                         breadcrumbs={[

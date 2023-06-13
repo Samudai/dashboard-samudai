@@ -266,7 +266,7 @@ const Profile: React.FC = () => {
                     <h3 className={css.title}>Type of work</h3>
 
                     <MultiSelect 
-                        data={state.works.map(item => ({value: item, label: item}))}
+                        data={(state.works || []).map(item => ({value: item, label: item}))}
                         onChange={works => setState({ works: works.map(item => item.label) })}
                         addLabel="Add Tag"
                     />

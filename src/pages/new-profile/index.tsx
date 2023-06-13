@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import ProfileLayout from 'root/layouts/profile-layout';
 import {
     ProfileBadges,
@@ -21,12 +21,15 @@ import css from './profile.module.scss';
 import usePopup from 'hooks/usePopup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Invite from 'components/UserProfile/InvitePopUp';
+import Sprite from 'components/sprite';
+import { useNavigate } from 'react-router-dom';
 
 const Profile: React.FC = () => {
     const { userData, contributorProgress } = useProfile();
 
     const isMyProfile = userData?.member.member_id === getMemberId();
     const inviteModal = usePopup();
+    const navigate = useNavigate();
 
     return (
         <ProfileLayout
@@ -42,18 +45,23 @@ const Profile: React.FC = () => {
                         },
                     ]}
                     breadcrumbsComp={
-                        <button className={css.contributor_inviteBtn} onClick={inviteModal.open}>
-                            <PersonAddIcon />
-                            <span>Invite</span>
-                        </button>
+                        <div className={css.contributor_btn_container }>
+                            <button className={css.contributor_inviteBtn} onClick={inviteModal.open}>
+                                <PersonAddIcon />
+                                <span>Invite</span>
+                            </button>
+                            <button className={css.contributor_editBtn} onClick={() => navigate('/' + getMemberId() + '/settings/contributor')}>
+                                <Sprite url="/img/sprite.svg#pen" />
+                            </button>
+                        </div>
                     }
                 />
             }
         >
-            <ProfileProgress
+            {/* <ProfileProgress
                 progress={contributorProgress}
                 openInviteModal={inviteModal.open}
-            />
+            /> */}
             {!isMyProfile && (
                 <>
                     <div className={css.row}>

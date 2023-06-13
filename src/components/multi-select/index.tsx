@@ -117,7 +117,6 @@ function MultiSelect<T extends BaseObject>({
                             </li>
                         );
                     })}
-                    X
                     {!isInput && isNotMaximumOptions && !disabled && (
                         <li
                             className={clsx(

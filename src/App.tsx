@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { selectAccount, selectPushSDKSocket, selectSocket } from './store/features/common/slice';
-import connectSocket, { connectPushSDKSocket } from './utils/notification/connectSocket';
+import connectSocket, { connectPushSDKSocket }  from './utils/notification/connectSocket';
+import { selectAccount, selectPushSDKSocket } from './store/features/common/slice';
 import Routing from 'root/router/routing';
 import store from 'store/store';
 import { useTypedSelector } from 'hooks/useStore';

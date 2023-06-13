@@ -55,6 +55,11 @@
             color: $clr-gray-dark;
         }
     }
+
+    strong {
+        font: $fontSmall;
+        color: $clr-gray-dark;
+    }
 }
 .input {
     margin-left: 24px;
