@@ -68,8 +68,8 @@ export const useDAO = (callback?: () => void) => {
                     if (activeDAO.id === daoid) newPath = path.slice(0, 8).join('/')
                     else newPath = path.slice(0, 3).join('/')
                 }
-                else newPath = path.slice(0, 3).join('/');
-                // const newPath = path.join('/');
+                else newPath = path.join('/');
+                // else newPath = path.slice(0, 3).join('/');
                 navigate(`${newPath}`);
             }
         } else {
