@@ -21,8 +21,8 @@ interface TaskProps {
     deleteTask?: (task_id: string) => void;
 }
 
-export const Task: React.FC<TaskProps> = ({ data, fields, shaking, cancelShaking }) => {
-    const { subtaskState, detailState, assigneesState, payoutState, postJobState, deleteTask } =
+export const Task: React.FC<TaskProps> = ({ data, fields, shaking, deleteTask, cancelShaking }) => {
+    const { subtaskState, detailState, assigneesState, payoutState, postJobState } =
         useSubtaskState();
 
     const handleOpen = (ev: React.MouseEvent<HTMLDivElement>) => {
