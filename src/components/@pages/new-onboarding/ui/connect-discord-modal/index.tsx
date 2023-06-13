@@ -14,12 +14,12 @@ export const ConnectDiscordModal: React.FC<ConnectDiscordModalProps> = ({onClose
     return (
         <Popup className={css.connect} onClose={onClose}>
             <PopupTitle 
-                icon="/img/icons/create-form.png"
+                icon="/img/discord-connect.png"
                 title="Connect Discord"
             />
 
             <p className={css.text}>
-                Get samudai sub-domain ENS free when you connect your DAOs discord
+                Onboard your DAO and it’s time to unlock the <strong>Future of Work</strong>.
             </p>
 
             <div className={css.blocks}>

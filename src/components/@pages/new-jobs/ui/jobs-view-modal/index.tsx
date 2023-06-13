@@ -23,12 +23,18 @@ import { toast } from 'utils/toast';
 import { getInitial, getMemberId, getRawText } from 'utils/utils';
 import jobsCardCss from '../jobs-card/jobs-card.module.scss';
 import css from './jobs-view-modal.module.scss';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import { selectTrialDashboard } from 'store/features/Onboarding/slice';
+import { useTypedSelector } from 'hooks/useStore';
+import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
+import usePopup from 'hooks/usePopup';
 
 interface JobsViewModalProps {
     data: OpportunityResponse & BountyResponse;
     apply_tab: boolean;
     type: 'task' | 'bounty';
     applicantStatus?: JobsEnums.ApplicantStatusType;
+    closed?: boolean;
     onClose: () => void;
     callback?: (id?: string) => void;
 }
@@ -37,6 +43,7 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
     apply_tab,
     data,
     applicantStatus,
+    closed,
     onClose,
     callback,
     type,
@@ -51,6 +58,8 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
     const { createApplicant } = useJobs();
     const { createSubmission } = useBounty();
     const positions = getPositions();
+    const discordModal = usePopup();
+    const trialDashboard = useTypedSelector(selectTrialDashboard);
 
     const totalPayout = useMemo(() => {
         const total: Record<string, number> = {};
@@ -122,7 +131,8 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                 <CloseButton onClick={onClose} />
             </div>
             <p className={css.lastupdated}>
-                <span>Posted</span> <strong>{dayjs(data.created_at).format('MMM DD, YYYY')}</strong>
+                <span>Posted</span>{' '}
+                <strong>{dayjs(data?.created_at).format('MMM DD, YYYY')}</strong>
             </p>
             <ProjectsMember
                 className={css.reviewer}
@@ -252,7 +262,7 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                     </>
                 )}
 
-                {!applicantStatus && data.status !== 'archived' && (
+                {!applicantStatus && !closed && data.status !== 'archived' && (
                     <div className={css.foot_row}>
                         {/* <ProjectsMember
                             values={contributors}
@@ -265,7 +275,10 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                         {!isApply ? (
                             <Button
                                 className={css.foot_applyBtn}
-                                onClick={setIsApply.bind(null, true)}
+                                onClick={() => {
+                                    if (trialDashboard) discordModal.open()
+                                    else setIsApply(true)
+                                }}
                                 color="green"
                                 data-analytics-click="apply_button"
                             >
@@ -284,7 +297,7 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                     </div>
                 )}
 
-                {applicantStatus && (
+                {applicantStatus && !closed && (
                     <div className={css.foot_row}>
                         <div
                             className={clsx(jobsCardCss.apply_status, css.foot_applyBtn)}
@@ -294,7 +307,17 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                         </div>
                     </div>
                 )}
+                {closed && (
+                    <div className={css.foot_row}>
+                        <div className={jobsCardCss.closed_label}>
+                            <span>Job Closed</span>
+                        </div>
+                    </div>
+                )}
             </div>
+            <PopupBox active={discordModal.active} onClose={discordModal.toggle}>
+                <ConnectDiscordModal onClose={discordModal.close}/>
+            </PopupBox>
         </Popup>
     );
 };

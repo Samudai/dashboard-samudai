@@ -29,6 +29,16 @@ import ShowIf from 'ui/show-if';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import css from 'scss/pages/settings-profile.module.scss';
+import TextArea from 'ui/@form/TextArea/TextArea';
+import Switch from 'ui/Switch/Switch';
+import Select from 'ui/@form/Select/Select';
+import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
+import { getMemberByIdResponse } from 'store/services/userProfile/model';
+import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
+import { selectTrialDashboard } from 'store/features/Onboarding/slice';
+import usePopup from 'hooks/usePopup';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
 
 interface ProfileProps {}
 
@@ -56,15 +66,6 @@ const getDefaultLinks = () => ({
     github: '',
 });
 
-const checkFields: (keyof MemberResponse)[] = [
-    'profile_picture',
-    'present_role',
-    'about',
-    'skills',
-    'domain_tags_for_work',
-    'hourly_rate',
-];
-
 const Profile: React.FC<ProfileProps> = (props) => {
     const [tab, setTab] = useState(ContributorTabs.ABOUT_YOU);
     const memberId = getMemberId();
@@ -82,6 +83,8 @@ const Profile: React.FC<ProfileProps> = (props) => {
     const [uploadProfilePic] = useUpdateProfilePicMutation();
     const dispatch = useTypedDispatch();
     const contributorProgress = useTypedSelector(selectContributorProgress);
+    const trialDashboard = useTypedSelector(selectTrialDashboard);
+    const discordModal = usePopup();
 
     const [userLinks, setUserLinks] = useState(getDefaultLinks());
     const [subDomain, setSubDomain] = useState<string>('');
@@ -201,7 +204,15 @@ const Profile: React.FC<ProfileProps> = (props) => {
         };
     };
 
+    const hasNonEmptyStringValue = (links: FormDataLinksType) => {
+        const values = Object.values(links);
+        return values.some((value) => typeof value === 'string' && value.trim() !== '');
+    };
+
     const handleSave = async () => {
+        if (trialDashboard) {
+            return discordModal.open();
+        }
         if (!formData.name.trim()) return toast('Failure', 5000, 'Name is required', '')();
         if (!!formData.name.trim()) {
             const regex = new RegExp('^(?=.{2,20}$)[a-zA-Z]+(?: [a-zA-Z]+)?$');
@@ -214,6 +225,10 @@ const Profile: React.FC<ProfileProps> = (props) => {
         const regex = new RegExp('^(?=[a-z0-9._]{3,18}$)(?!.*[_.]{2})[^_.].*[^_.]$');
         if (!regex.test(formData.username.trim().toLowerCase()))
             return toast('Failure', 5000, 'Please Enter a Valid Username', '')();
+        if (!formData.bio) return toast('Failure', 5000, 'Bio is required', '')();
+        if (!hasNonEmptyStringValue(formData.links)) return toast('Failure', 5000, 'Atleast 1 portfolio link is required', '')();
+        if (!formData.skills.length) return toast('Failure', 5000, 'Skills are required', '')();
+        if (!formData.domain_tags_for_work.length) return toast('Failure', 5000, 'Domain tags are required', '')();
 
         try {
             setLoad(false);
@@ -306,37 +321,14 @@ const Profile: React.FC<ProfileProps> = (props) => {
             }).unwrap();
 
             if (!contributorProgress.complete_profile) {
-                let check = true;
-                let socialsCheck = false;
-                checkFields.forEach((item) => {
-                    if (!payload.member[item]) {
-                        check = false;
-                    }
-                });
-                payload.socials.forEach((item) => {
-                    if (item.url) {
-                        socialsCheck = true;
-                        return;
-                    }
-                });
-                if (check && socialsCheck) {
-                    updateContributorProgress({
-                        memberId,
-                        itemId: ActivityEnums.ContributorItems.COMPLETE_PROFILE,
+                updateContributorProgress({memberId, itemId: ActivityEnums.ContributorItems.COMPLETE_PROFILE})
+                    .unwrap()
+                    .then(() => {
+                        dispatch(changeContributorProgress({
+                            contributorProgress: {...contributorProgress, complete_profile: true}
+                        }))
                     })
-                        .unwrap()
-                        .then(() => {
-                            dispatch(
-                                changeContributorProgress({
-                                    contributorProgress: {
-                                        ...contributorProgress,
-                                        complete_profile: true,
-                                    },
-                                })
-                            );
-                        })
-                        .catch((err) => console.log(err));
-                }
+                    .catch((err) => console.log(err))
             }
             toast('Success', 5000, 'Updated Successfuly', '')();
         } catch (err: any) {
@@ -432,7 +424,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
 
                             <div className={css.item}>
                                 <div className={css.inputWrapper}>
-                                    <h3 className={css.inputTitle}>Name</h3>
+                                    <h3 className={css.inputTitle}>Name*</h3>
                                     <Input
                                         placeholder="Name"
                                         value={formData.name}
@@ -445,7 +437,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
 
                             <div className={css.item}>
                                 <div className={css.inputWrapper}>
-                                    <h3 className={css.inputTitle}>Username</h3>
+                                    <h3 className={css.inputTitle}>Username*</h3>
                                     <Input
                                         placeholder="Username"
                                         value={formData.username}
@@ -461,7 +453,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
                                 <div className={css.inputWrapper}>
                                     <h3 className={css.inputTitle}>Present Role</h3>
                                     <Input
-                                        placeholder="Senior Frontend Developer"
+                                        placeholder="Example: Frontend Developer"
                                         value={formData.present_role}
                                         onChange={handleChange('present_role')}
                                         className={css.input}
@@ -472,7 +464,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
                             <div className={css.item}>
                                 <div className={css.inputWrapper}>
                                     <h3 className={css.inputTitle}>
-                                        <span>Bio</span>
+                                        <span>Bio*</span>
                                         <span data-gray>(120 characters)</span>
                                     </h3>
                                     <TextArea
@@ -505,8 +497,10 @@ const Profile: React.FC<ProfileProps> = (props) => {
                         tab === ContributorTabs.ABOUT_YOU || tab === ContributorTabs.PORTFOLIO_LINKS
                     }
                     children={
-                        <div className={css.item}>
-                            <h3 className={css.inputTitle}>Portfolio links</h3>
+                        <div className={css.item}> 
+                            <h3 className={css.inputTitle}>
+                                Portfolio links* <strong>(atleast 1)</strong>
+                            </h3>
                             <PorfolioLinks
                                 className={css.portfolioLinks}
                                 links={formData.links}
@@ -521,6 +515,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
                     children={
                         <div className={css.item}>
                             <EditProfileSkills
+                                title="Add new skills*"
                                 className={css.skills}
                                 skills={formData.skills}
                                 hints={[]}
@@ -554,12 +549,13 @@ const Profile: React.FC<ProfileProps> = (props) => {
 
                             <div className={css.item}>
                                 <EditProfileSkills
-                                    title="Open to Work"
+                                    title="Open to Work*"
                                     subtitle="Domains you’re open to work"
                                     skills={formData.domain_tags_for_work}
                                     hints={[]}
                                     onAddSkill={handleAddJobTags}
                                     onRemoveSkill={handleRemoveJobTags}
+                                    placeholder='Input domain tags'
                                 />
                             </div>
                         </>
@@ -627,6 +623,9 @@ const Profile: React.FC<ProfileProps> = (props) => {
                     <span>Save</span>
                 </Button>
             </div>
+            <PopupBox active={discordModal.active} onClose={discordModal.toggle}>
+                <ConnectDiscordModal onClose={discordModal.close}/>
+            </PopupBox>
         </div>
     );
 };

@@ -29,7 +29,7 @@ interface SubtasksBoardProps {
 
 export const SubtasksBoard: React.FC<SubtasksBoardProps> = ({ columns, taskData }) => {
     const {
-        subTasks, projectData, createSubTask, updateSubTask, setSubTasks
+        subTasks, projectData, createSubTask, updateSubTask, setSubTasks, deleteSubTask
     } = useSubTasks(taskData.task_id!);
     const { ref, isScrollbar } = useScrollbar<HTMLDivElement>();
     const { subtaskDetailState } = useSubtaskState();

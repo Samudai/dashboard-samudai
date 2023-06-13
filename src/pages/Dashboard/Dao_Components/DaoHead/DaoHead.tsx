@@ -67,14 +67,14 @@ const DaoHead: React.FC = () => {
             >
                 <div className="page-dao__header" data-analytics-parent="dashboard_header">
                     <Head.Title title={`${daoName} Activity Dashboard`} />
-                    {access && (
+                    {/* {access && (
                         <div className="page-dao__header-left">
                             <button className="page-dao__header-private">
                                 <span>Private</span>
                                 <Switch className="page-dao__header-private-switch" active={true} />
                             </button>
                         </div>
-                    )}
+                    )} */}
                     <div className="page-dao__header-right">
                         {access && (
                             <button

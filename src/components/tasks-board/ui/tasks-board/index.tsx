@@ -45,6 +45,7 @@ interface TasksBoardProps {
     option: ProjectOption;
     onChangeOption: (option: ProjectOption) => void;
     onUpdate: (task: ITask, dropResult: DropResult) => void;
+    onDelete: (task_id: string) => void;
 }
 
 function TasksBoardWrapper({
@@ -56,6 +57,7 @@ function TasksBoardWrapper({
     onUpdate,
     option,
     onChangeOption,
+    onDelete
 }: TasksBoardProps) {
     const [taskData, setTaskData] = useState(items);
 
@@ -250,6 +252,7 @@ function TasksBoardWrapper({
                                                 data={data}
                                                 shaking={option}
                                                 cancelShaking={() => onChangeOption(null)}
+                                                deleteTask={adminAccess ? onDelete : undefined}
                                                 fields={
                                                     groupBy === BoardGroupByEnum.DEPARTMENT
                                                         ? ['person']

@@ -22,6 +22,7 @@ import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import { useGetContributorProgressQuery } from 'store/services/userProfile/userProfile';
 import { getMemberId } from 'utils/utils';
 import { ClaimSubdomainModal } from 'components/@pages/new-onboarding';
+import { selectTrialDashboard } from 'store/features/Onboarding/slice';
 
 const nav = getHeaderNav();
 const profileNav = getProfileNav();
@@ -44,6 +45,7 @@ const Header: React.FC = () => {
     const {data: daoProgressResponse} = useGetDaoProgressQuery(activeDao!, {skip: !activeDao && accessDao !== AccessEnums.AccessType.MANAGE_DAO});
     const {data: contributorProgressResponse} = useGetContributorProgressQuery(memberid!, {skip: !memberid});
     const memberType = localStorage.getItem('account_type');
+    const trialDashboard = useTypedSelector(selectTrialDashboard);
 
     const feedModal = usePopup();
     const subdomainModal = usePopup<{
@@ -216,7 +218,7 @@ const Header: React.FC = () => {
                 accountId={accountData?.data?.member_id || ''}
                 links={currLink.links}
             />
-            {memberType === 'contributor' && (
+            {memberType === 'contributor' && !trialDashboard && (
                 <div className={daoCss.dao_progress}>
                     <DaoProgressbar
                         progress={contributorProgress}
@@ -342,7 +344,7 @@ const Header: React.FC = () => {
                     />
                 </div>
             )}
-            {memberType === 'admin' && !!activeDao && accessDao === AccessEnums.AccessType.MANAGE_DAO && (
+            {memberType === 'admin' && !trialDashboard && !!activeDao && accessDao === AccessEnums.AccessType.MANAGE_DAO && (
                 <div className={daoCss.dao_progress}>
                     <DaoProgressbar
                         progress={daoProgress}
@@ -393,7 +395,7 @@ const Header: React.FC = () => {
                                     disabled={(daoProgress as any) !== 2}
                                     style={(daoProgress as any) !== 2 ? { cursor: 'default' } : {}}
                                 >
-                                    EXPLORE YOUR NEW WORKSPACE
+                                    EXPLORE WORKSPACE
                                 </button>
                             </div>,
 

@@ -9,11 +9,16 @@ import { useProfile } from 'components/@pages/new-profile/providers';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Button from 'ui/@buttons/Button/Button';
 import css from './profile-featured.module.scss';
+import { selectTrialDashboard } from 'store/features/Onboarding/slice';
+import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
+import { useTypedSelector } from 'hooks/useStore';
 
 export const ProfileFeatured: React.FC = () => {
     const { userData, loading, isMyProfile, updateData } = useProfile();
     const { ref, isScrollbar } = useScrollbar<HTMLDivElement>();
     const featuredProjectsModal = usePopup();
+    const discordModal = usePopup();
+    const trialDashboard = useTypedSelector(selectTrialDashboard);
 
     const featured_projects = userData?.member?.featured_projects || [];
 
@@ -51,8 +56,10 @@ export const ProfileFeatured: React.FC = () => {
                                 <Button
                                     className={css.skel_btn}
                                     color="orange-outlined"
-                                    onClick={featuredProjectsModal.open}
                                     data-analytics-click="add_featured_project_button"
+                                    onClick={() => {
+                                        trialDashboard ? discordModal.open() : featuredProjectsModal.open()
+                                    }}
                                 >
                                     <span>Add Featured Project</span>
                                 </Button>
@@ -75,6 +82,9 @@ export const ProfileFeatured: React.FC = () => {
                         />
                     }
                 />
+                <PopupBox active={discordModal.active} onClose={discordModal.toggle}>
+                    <ConnectDiscordModal onClose={discordModal.close}/>
+                </PopupBox>
             </div>
         );
     }

@@ -38,7 +38,7 @@ const ProjectsBoard: React.FC = () => {
     const [check, setCheck] = useState(false);
 
     const { daoid, projectId } = useParams();
-    const { projectData, tasks, isLoading, updateTask, contributors } = useTasks();
+    const { projectData, tasks, isLoading, updateTask, contributors, deleteTask } = useTasks();
     const { data: subTasksData } = useGetSubTasksByProjectIdQuery(projectId!);
     const attachmentsPopup = usePopup();
     const settingsPopup = usePopup();
@@ -220,6 +220,7 @@ const ProjectsBoard: React.FC = () => {
                             option={optionActive}
                             onChangeOption={handleOption}
                             onUpdate={updateTask}
+                            onDelete={deleteTask}
                         />
                     )}
                 </div>

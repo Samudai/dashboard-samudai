@@ -27,8 +27,8 @@ const Dao = () => {
         <div className={css.dao} data-analytics-page="discovery_dao">
             <Head
                 breadcrumbs={[
-                    { name: 'Discovery' },
-                    { name: 'DAO' },
+                    { name: "Discovery" },
+                    { name: "DAO", href: '/discovery/dao' },
                     { name: daoData?.name || '' },
                 ]}
                 dataParentId="header"

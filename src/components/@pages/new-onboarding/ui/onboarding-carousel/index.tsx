@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 import Sprite from 'components/sprite';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { CSSTransition, SwitchTransition } from 'react-transition-group';
 import css from './onboarding-carousel.module.scss';
 
@@ -22,6 +22,16 @@ export const OnboardingCarousel: React.FC<OnboardingCarouselProps> = ({ items })
             setActiveIndex(activeIndex + 1);
         }
     }
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            onClickNext();
+        }, 2000);
+
+        return () => {
+            clearInterval(interval);
+        };
+    }, []);
 
     if(items.length === 0) return null;
 

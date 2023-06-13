@@ -12,6 +12,7 @@ import {
     useGetTasksByProjectIdQuery,
     useUpdateColumnsMutation,
     useUpdateRowMutation,
+    useDeleteTaskMutation,
 } from 'store/services/projects/totalProjects';
 import store from 'store/store';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
@@ -20,6 +21,7 @@ import { updateActivity } from 'utils/activity/updateActivity';
 import sendNotification from 'utils/notification/sendNotification';
 import { IMember } from 'utils/types/User';
 import { getMemberId } from 'utils/utils';
+import { toast } from 'utils/toast';
 
 export interface ITaskData extends Omit<Task, 'created_by'> {
     created_by: IMember;
@@ -29,6 +31,7 @@ export const useTasks = (project_id?: string) => {
     const { projectData, isSuccess: projectSuccess, isLoading: projectLoading } = useFetchProject();
     const [updateColumn] = useUpdateColumnsMutation();
     const [updateRow] = useUpdateRowMutation();
+    const [removeTask] = useDeleteTaskMutation();
     const member_id = getMemberId();
     const dispatch = useTypedDispatch();
 
@@ -51,8 +54,6 @@ export const useTasks = (project_id?: string) => {
             setContributors(taskData?.contributors || [])
         }
     };
-
-    console.log(tasks);
 
     const updateTask = (newTask: Task, dropResult: DropResult) => {
         const oldTasks = tasks.slice();
@@ -249,6 +250,33 @@ export const useTasks = (project_id?: string) => {
         };
     };
 
+    const deleteTask = async (task_id: string, callback?: () => void) => {
+        const oldTasks = [...tasks];
+        setTasks(tasks.filter(task => task.task_id !== task_id))
+        await removeTask(task_id)
+            .unwrap()
+            .then(() => {
+                toast('Success', 5000, 'Task deleted successfully', '')();
+                callback?.();
+                sendNotification({
+                    to: [daoid!],
+                    for: NotificationsEnums.NotificationFor.ADMIN_MEMBER,
+                    from: member_id,
+                    by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                    metadata: {
+                        id: task_id!,
+                        redirect_link: `/${daoid}/projects/${project_id || projectId}/board`,
+                    },
+                    type: NotificationsEnums.SocketEventsToServiceProject.TASK_DELETED,
+                });
+            })
+            .catch((err) => {
+                toast('Success', 5000, 'Failed to delete task', '')();
+                setTasks(oldTasks);
+                console.log(err);
+            })
+    }
+
     useEffect(() => {
         fetchTasks();
     }, [daoid, (project_id || projectId), taskData, activeDAO, projectData]);
@@ -259,5 +287,6 @@ export const useTasks = (project_id?: string) => {
         contributors,
         projectData,
         tasks,
+        deleteTask
     };
 };

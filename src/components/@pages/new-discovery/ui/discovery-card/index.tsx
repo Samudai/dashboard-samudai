@@ -18,6 +18,9 @@ import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import css from './discovery-card.module.scss';
 import { useNavigate } from 'react-router-dom';
+import { selectTrialDashboard } from 'store/features/Onboarding/slice';
+import { useTypedSelector } from 'hooks/useStore';
+import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
 
 const enum DaoStatus {
     JOINED = 'joined',
@@ -64,9 +67,11 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
     const statusData = status ? getDiscoveryStatus(status) : null;
     const memberId = getMemberId();
     const connectionModal = usePopup();
+    const discordModal = usePopup();
     const [addView] = useAddDiscoveryViewMutation();
     const [createConnection] = useCreateConnectionMutation();
     const navigate = useNavigate();
+    const trialDashboard = useTypedSelector(selectTrialDashboard);
 
     const buttonName = useMemo(() => {
         if (type === 'dao') {
@@ -282,7 +287,8 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                                     type === 'contributor' &&
                                     isMember === ContributorStatus.NOT_CONNECTED
                                 ) {
-                                    connectionModal.open();
+                                    if (trialDashboard) discordModal.open()
+                                    else connectionModal.open()
                                 }
                             }}
                             data-analytics-click={buttonName + '_button'}
@@ -308,6 +314,9 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                     />
                 }
             />
+            <PopupBox active={discordModal.active} onClose={discordModal.toggle}>
+                <ConnectDiscordModal onClose={discordModal.close}/>
+            </PopupBox>
         </div>
     );
 };
