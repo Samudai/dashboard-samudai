@@ -4,9 +4,11 @@ import Button from 'ui/@buttons/Button/Button';
 import NavButton from 'ui/@buttons/NavButton/NavButton';
 import { getCells } from 'utils/calendar';
 import styles from './styles/date-picker-calendar.module.scss';
+import clsx from 'clsx';
 
 interface DatePickerCalendarProps {
   selected: Dayjs | null;
+  position?: "left" | "center" | "right";
   onDone: () => void;
   onRemove: () => void;
   onChange: (date: Dayjs) => void;
@@ -19,6 +21,7 @@ const DatePickerCalendar: React.FC<DatePickerCalendarProps> = ({
   onChange,
   onDone,
   onRemove,
+  position = "center"
 }) => {
   const [month, setMonth] = useState(selected || dayjs());
   const isCurrentMonth = dayjs().isSame(month, 'M');
@@ -33,7 +36,10 @@ const DatePickerCalendar: React.FC<DatePickerCalendarProps> = ({
     setMonth(month.add(1, 'M'));
   };
   return (
-    <div className={styles.calendar} data-role="calendar">
+    <div className={clsx(
+      styles.calendar,
+      styles['calendar_' + position]
+    )} data-role="calendar">
       <header className={styles.calendarHead}>
         <NavButton type="button" onClick={handlePrevMonth} disabled={isCurrentMonth} />
         <p className={styles.calendarDate}>

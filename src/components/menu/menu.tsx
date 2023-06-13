@@ -3,7 +3,7 @@ import { CSSTransition } from 'react-transition-group';
 import { selectMenu, toggleMenu } from 'store/features/app/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import styles from './menu.module.scss';
-import Sidebar from 'components/Sidebar/Sidebar';
+// import Sidebar from 'components/Sidebar/Sidebar';
 
 interface MenuProps {}
 
@@ -30,7 +30,7 @@ const Menu: React.FC<MenuProps> = (props) => {
             onClick={() => dispatch(toggleMenu(false))}
           />
         </header>
-        <Sidebar className={styles.menu_sidebar} />
+        {/* <Sidebar className={styles.menu_sidebar} /> */}
       </div>
     </CSSTransition>
   );

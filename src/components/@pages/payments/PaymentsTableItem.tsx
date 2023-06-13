@@ -22,45 +22,43 @@ import { toast } from 'utils/toast';
 import { IPayment } from 'utils/types/Payments';
 
 interface ownProps {
-  upcoming?: boolean;
-  setTemp?: Dispatch<SetStateAction<boolean>>;
-  temp?: boolean;
-  updateStat: (txHash: string, status: string) => void;
-  data: any;
+    upcoming?: boolean;
+    setTemp?: Dispatch<SetStateAction<boolean>>;
+    temp?: boolean;
+    updateStat: (txHash: string, status: string) => void;
+    data: any;
 }
 
 const PaymentsTableItem: React.FC<ownProps> = ({ data, upcoming, updateStat }) => {
-  const objDate = data.executionDate
-    ? dayjs(data.executionDate)
-    : dayjs(data.submissionDate);
-  const [sdkVal, setSdkVal] = useState<Gnosis | null>(null);
-  const [approvers, setApprovers] = useState<number>(0);
-  const [confirmationReq, setConfirmationReq] = useState<number>(0);
-  const providerEth = useTypedSelector(selectProvider);
-  const [pay, setPay] = useState<'confirm' | 'pay' | 'pending' | 'nope' | ''>('');
-  const [updatePaymentStatus] = useUpdatePaymentStatusMutation();
-  const [amount, setAmount] = useState<string>('');
-  const [isConfirmed, setIsConfirmed] = useState<boolean>(false);
-  const [isOwnerVar, setIsOwnerVar] = useState<boolean>(false);
-  const [isExecutable, setIsExecutable] = useState<boolean>(false);
-  const [transactionHash, setTransactionHash] = useState<string>('');
-  const [payIds, setPayIds] = useState<any>({});
-  const { daoid } = useParams();
-  // console.log(currency);
+    const objDate = data.executionDate ? dayjs(data.executionDate) : dayjs(data.submissionDate);
+    const [sdkVal, setSdkVal] = useState<Gnosis | null>(null);
+    const [approvers, setApprovers] = useState<number>(0);
+    const [confirmationReq, setConfirmationReq] = useState<number>(0);
+    const providerEth = useTypedSelector(selectProvider);
+    const [pay, setPay] = useState<'confirm' | 'pay' | 'pending' | 'nope' | ''>('');
+    const [updatePaymentStatus] = useUpdatePaymentStatusMutation();
+    const [amount, setAmount] = useState<string>('');
+    const [isConfirmed, setIsConfirmed] = useState<boolean>(false);
+    const [isOwnerVar, setIsOwnerVar] = useState<boolean>(false);
+    const [isExecutable, setIsExecutable] = useState<boolean>(false);
+    const [transactionHash, setTransactionHash] = useState<string>('');
+    const [payIds, setPayIds] = useState<any>({});
+    const { daoid } = useParams();
+    // console.log(currency);
 
-  const updateStatus = async (status: string) => {
-    const safeTxHash: string = data?.safeTxHash;
-    const pId: string = payIds[safeTxHash] || '';
-    await updatePaymentStatus({
-      paymentId: pId || '',
-      status:
-        status === 'pending'
-          ? PaymentEnums.PaymentStatus.PENDING
-          : PaymentEnums.PaymentStatus.PAID,
-      completedAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-    });
-  };
+    const updateStatus = async (status: string) => {
+        const safeTxHash: string = data?.safeTxHash;
+        const pId: string = payIds[safeTxHash] || '';
+        await updatePaymentStatus({
+            paymentId: pId || '',
+            status:
+                status === 'pending'
+                    ? PaymentEnums.PaymentStatus.PENDING
+                    : PaymentEnums.PaymentStatus.PAID,
+            completedAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString(),
+        });
+    };
 
   const handlePayOnClick = async () => {
     if (pay === 'confirm') {
@@ -96,7 +94,7 @@ const PaymentsTableItem: React.FC<ownProps> = ({ data, upcoming, updateStat }) =
             id: payIds[data?.safeTxHash] || '',
             // id: paymentMock.payment_id,
           },
-          type: NotificationsEnums.SocketEventsToService.PAYMENT_CREATED_NOTIFICATION, // Uncomment
+          type: NotificationsEnums.SocketEventsToServicePayment.PAYMENT_CREATED_NOTIFICATION, // Uncomment
           // type: NotificationsEnums.SocketEventsToService.PAYMENT_COMPLETED_NOTIFICATION,
         });
         // updateActivity({
@@ -146,160 +144,160 @@ const PaymentsTableItem: React.FC<ownProps> = ({ data, upcoming, updateStat }) =
     }
   };
 
-  useEffect(() => {
-    const fn = async () => {
-      const payments = await axios.get(
-        `${process.env.REACT_APP_GATEWAY}/api/payment/get/dao/:daoId`
-      );
-      const a: any = {};
-      payments.data.forEach((payment: any) => {
-        a[payment.transaction_hash] = payment.payment_id;
-      });
-      setPayIds(a);
-    };
+    useEffect(() => {
+        const fn = async () => {
+            const payments = await axios.get(
+                `${process.env.REACT_APP_GATEWAY}/api/payment/get/dao/:daoId`
+            );
+            const a: any = {};
+            payments.data.forEach((payment: any) => {
+                a[payment.transaction_hash] = payment.payment_id;
+            });
+            setPayIds(a);
+        };
 
-    console.log();
-  }, [payIds, daoid]);
+        console.log();
+    }, [payIds, daoid]);
 
-  useEffect(() => {
-    // setAmount(!!value && value?.reduce((acc, curr) => acc + Number(curr.amount), 0));
-    setAmount(data.amountDetails.amount);
-    if (data.paymentType === 'gnosis' && data.status === 'pending') {
-      const sdk = new Gnosis(providerEth!, data.chainId);
-      setSdkVal(sdk);
-      sdk
-        ?.isTransactionExecutable(data.safeTxHash, data.safeAddress)
-        .then((res) => {
-          const { isConfirmation, isOwner, isExecutable } =
-            res as GnosisTypes.SafeExecutionStatus;
-          console.log(res);
-          setIsConfirmed(isConfirmation || false);
-          setIsOwnerVar(isOwner || false);
-          setIsExecutable(isExecutable || false);
-          if (isOwner && isExecutable) {
-            setPay('pay');
-          } else if (!isConfirmation && isOwner) {
-            setPay('confirm');
-          } else if (!isOwner) {
-            setPay('pending');
-          } else {
-            setPay('nope');
-          }
-        })
-        .catch((err) => {
-          console.error(err);
-          //error toast
-          // toast('Failure', 5000, 'Something went wrong', 'error')();
-        });
-      console.log('!!here');
-      sdk
-        ?.getTransactionDetails(data.safeTxHash)
-        .then((res) => {
-          const val = res as GnosisTypes.TransactionDetails;
-          const {
-            safeMultisigTransactionResponse: { confirmations },
-          } = res as GnosisTypes.TransactionDetails;
-          setApprovers((confirmations || [])?.length || 0);
-          setConfirmationReq(val?.confirmation);
+    useEffect(() => {
+        // setAmount(!!value && value?.reduce((acc, curr) => acc + Number(curr.amount), 0));
+        setAmount(data.amountDetails.amount);
+        if (data.paymentType === 'gnosis' && data.status === 'pending') {
+            const sdk = new Gnosis(providerEth!, data.chainId);
+            setSdkVal(sdk);
+            sdk?.isTransactionExecutable(data.safeTxHash, data.safeAddress)
+                .then((res) => {
+                    const { isConfirmation, isOwner, isExecutable } =
+                        res as GnosisTypes.SafeExecutionStatus;
+                    console.log(res);
+                    setIsConfirmed(isConfirmation || false);
+                    setIsOwnerVar(isOwner || false);
+                    setIsExecutable(isExecutable || false);
+                    if (isOwner && isExecutable) {
+                        setPay('pay');
+                    } else if (!isConfirmation && isOwner) {
+                        setPay('confirm');
+                    } else if (!isOwner) {
+                        setPay('pending');
+                    } else {
+                        setPay('nope');
+                    }
+                })
+                .catch((err) => {
+                    console.error(err);
+                    //error toast
+                    // toast('Failure', 5000, 'Something went wrong', 'error')();
+                });
+            console.log('!!here');
+            sdk?.getTransactionDetails(data.safeTxHash)
+                .then((res) => {
+                    const val = res as GnosisTypes.TransactionDetails;
+                    const {
+                        safeMultisigTransactionResponse: { confirmations },
+                    } = res as GnosisTypes.TransactionDetails;
+                    setApprovers((confirmations || [])?.length || 0);
+                    setConfirmationReq(val?.confirmation);
 
-          setTransactionHash(val?.safeMultisigTransactionResponse?.transactionHash);
-        })
-        .catch((err) => {
-          console.error(err);
-          // toast('Failure', 5000, 'Something went wrong', 'error')();
-        });
-    }
-  }, [data, providerEth]);
+                    setTransactionHash(val?.safeMultisigTransactionResponse?.transactionHash);
+                })
+                .catch((err) => {
+                    console.error(err);
+                    // toast('Failure', 5000, 'Something went wrong', 'error')();
+                });
+        }
+    }, [data, providerEth]);
 
-  return (
-    <li className="payments-table__row">
-      <div className="payments-table__row-content">
-        <div className="payments-table__col payments-table__col_type">
-          <div className="payments-table__type">
-            <div className="payments-table__type-icon">
-              <img src={'/img/providers/gnosis.svg'} alt="icon" />
-            </div>
-            <p className="payments-table__type-name">{data.paymentType}</p>
-          </div>
-        </div>
-        <div className="payments-table__col payments-table__col_date">
-          <p className="payments-table__date">
-            <span className="payments-table__date-date">
-              {objDate.format('MMM D, YYYY')}
-            </span>
-            <span className="payments-table__date-time">{objDate.format('HH:mm A')}</span>
-          </p>
-        </div>
-        <div className="payments-table__col payments-table__col_amount">
-          <span>{Number(amount).toFixed(2)}</span>
-        </div>
-        <div className="payments-table__col payments-table__col_currency">
-          {/* <span>{`${data?.t} ` || 'ETH '}</span> */}
-          <span>{`${data?.amountDetails?.tokenInfo?.symbol} ` || 'ETH '}</span>
-          {/* {value.length > 1 && <span>+{value.length - 1}</span>} */}
-        </div>
-        <div className="payments-table__col payments-table__col_request">
-          <div className="payments-table__user">
-            <span className="payments-table__user-name">
-              {data?.amountDetails?.to?.slice(0, 7) || ''}
-            </span>
-            <span className="payments-table__user-id">
-              @{data?.amountDetails?.to?.slice(0, 7) || ''}
-            </span>
-          </div>
-        </div>
-        <div className="payments-table__col payments-table__col_approved">
-          <p className="payments-table__approve">
-            <strong>
-              {data.received ? '' : approvers || data?.confirmations?.length}{' '}
-            </strong>
-            {data.received ? '' : 'of '}
-            {data.received ? '' : confirmationReq || data?.confirmationsRequired}
-            {data.received ? '' : <VerifyIcon />}
-          </p>
-        </div>
-        <div className="payments-table__col payments-table__col_status">
-          <div className={clsx('payments-table__status', `--${data.status}`)}>
-            <span
-              className="payments-table__status-label"
-              style={{ cursor: pay === 'pay' || 'confirm' ? 'pointer' : '' }}
-              onClick={data.status === 'pending' ? handlePayOnClick : () => {}}
-            >
-              {data.status === 'paid' ? (
-                data.received ? (
-                  <span style={{ color: '#b2ffc3' }}>Received</span>
-                ) : (
-                  <span style={{ color: '#b2ffc3' }}>Paid</span>
-                )
-              ) : pay === 'pay' ? (
-                ' Execute'
-              ) : pay === 'confirm' ? (
-                'Confirm'
-              ) : (
-                'Pending'
-              )}
-              {/* {upcoming && data.paymentType !== 'parcel' && pay}
+    return (
+        <li className="payments-table__row">
+            <div className="payments-table__row-content">
+                <div className="payments-table__col payments-table__col_type">
+                    <div className="payments-table__type">
+                        <div className="payments-table__type-icon">
+                            <img src={'/img/providers/gnosis.svg'} alt="icon" />
+                        </div>
+                        <p className="payments-table__type-name">{data.paymentType}</p>
+                    </div>
+                </div>
+                <div className="payments-table__col payments-table__col_date">
+                    <p className="payments-table__date">
+                        <span className="payments-table__date-date">
+                            {objDate.format('MMM D, YYYY')}
+                        </span>
+                        <span className="payments-table__date-time">
+                            {objDate.format('HH:mm A')}
+                        </span>
+                    </p>
+                </div>
+                <div className="payments-table__col payments-table__col_amount">
+                    <span>{Number(amount).toFixed(2)}</span>
+                </div>
+                <div className="payments-table__col payments-table__col_currency">
+                    {/* <span>{`${data?.t} ` || 'ETH '}</span> */}
+                    <span>{`${data?.amountDetails?.tokenInfo?.symbol} ` || 'ETH '}</span>
+                    {/* {value.length > 1 && <span>+{value.length - 1}</span>} */}
+                </div>
+                <div className="payments-table__col payments-table__col_request">
+                    <div className="payments-table__user">
+                        <span className="payments-table__user-name">
+                            {data?.amountDetails?.to?.slice(0, 7) || ''}
+                        </span>
+                        <span className="payments-table__user-id">
+                            @{data?.amountDetails?.to?.slice(0, 7) || ''}
+                        </span>
+                    </div>
+                </div>
+                <div className="payments-table__col payments-table__col_approved">
+                    <p className="payments-table__approve">
+                        <strong>
+                            {data.received ? '' : approvers || data?.confirmations?.length}{' '}
+                        </strong>
+                        {data.received ? '' : 'of '}
+                        {data.received ? '' : confirmationReq || data?.confirmationsRequired}
+                        {data.received ? '' : <VerifyIcon />}
+                    </p>
+                </div>
+                <div className="payments-table__col payments-table__col_status">
+                    <div className={clsx('payments-table__status', `--${data.status}`)}>
+                        <span
+                            className="payments-table__status-label"
+                            style={{ cursor: pay === 'pay' || 'confirm' ? 'pointer' : '' }}
+                            onClick={data.status === 'pending' ? handlePayOnClick : () => {}}
+                        >
+                            {data.status === 'paid' ? (
+                                data.received ? (
+                                    <span style={{ color: '#b2ffc3' }}>Received</span>
+                                ) : (
+                                    <span style={{ color: '#b2ffc3' }}>Paid</span>
+                                )
+                            ) : pay === 'pay' ? (
+                                ' Execute'
+                            ) : pay === 'confirm' ? (
+                                'Confirm'
+                            ) : (
+                                'Pending'
+                            )}
+                            {/* {upcoming && data.paymentType !== 'parcel' && pay}
               {!upcoming && data.paymentType && 'paid'}
               {upcoming && data.paymentType === 'parcel' && 'pending'}
               {upcoming && pay} */}
-            </span>
-          </div>
-        </div>
-        {data.paymentType !== 'parcel' && (
-          <div
-            className="payments-table__col payments-table__col_link"
-            onClick={() => {
-              window.open(goToURL(data.chainId, data.transactionHash), '_blank');
-            }}
-          >
-            <button className="claimBtn">
-              <LinkIcon />
-            </button>
-          </div>
-        )}
-      </div>
-    </li>
-  );
+                        </span>
+                    </div>
+                </div>
+                {data.paymentType !== 'parcel' && (
+                    <div
+                        className="payments-table__col payments-table__col_link"
+                        onClick={() => {
+                            window.open(goToURL(data.chainId, data.transactionHash), '_blank');
+                        }}
+                    >
+                        <button className="claimBtn" data-analytics-click="link_button">
+                            <LinkIcon />
+                        </button>
+                    </div>
+                )}
+            </div>
+        </li>
+    );
 };
 
 export default PaymentsTableItem;

@@ -11,6 +11,7 @@ const PenIcon = (props: React.SVGProps<SVGSVGElement>) => {
         strokeMiterlimit="10"
         strokeLinecap="round"
         strokeLinejoin="round"
+        data-full
       />
       <path
         d="M11.8611 6.40137C12.5311 8.79137 14.4011 10.6614 16.8011 11.3414"
@@ -20,6 +21,7 @@ const PenIcon = (props: React.SVGProps<SVGSVGElement>) => {
         strokeMiterlimit="10"
         strokeLinecap="round"
         strokeLinejoin="round"
+        data-full
       />
     </svg>
   );

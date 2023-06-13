@@ -1,11 +1,11 @@
-import { getMemberByIdResponse } from '../../services/userProfile/model';
 import { PayloadAction } from '@reduxjs/toolkit';
-import { Member } from '@samudai_xyz/gateway-consumer-types';
 import { WebNotification } from '@samudai_xyz/gateway-consumer-types';
 import { AccessEnums, Connection } from '@samudai_xyz/gateway-consumer-types/';
 import { ethers } from 'ethers';
 import { Socket } from 'socket.io-client';
 import { CommonSliceState } from './state';
+import { DAOType } from 'root/mockup/daos';
+import { ContributorItems, DAOItems } from '@samudai_xyz/gateway-consumer-types/dist/types/activity/enums';
 
 const reducers = {
   changeActiveDao: (
@@ -20,11 +20,23 @@ const reducers = {
   ) => {
     state.activeDaoName = payload.activeDaoName;
   },
+  changeDaoList: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ list: DAOType[] }>
+  ) => {
+    state.daoList = payload.list;
+  },
   changeProvider: (
     state: CommonSliceState,
     { payload }: PayloadAction<{ provider: ethers.providers.Web3Provider }>
   ) => {
     state.provider = payload.provider;
+  },
+  changeWallet: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ wallet: ethers.Wallet }>
+  ) => {
+    state.wallet = payload.wallet;
   },
   changeAccount: (
     state: CommonSliceState,
@@ -143,6 +155,12 @@ const reducers = {
   ) => {
     state.socket = payload.socket;
   },
+  setPushNotificationSocket: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ pushSDKSocket: Socket }>
+  ) => {
+    state.pushSDKSocket = payload.pushSDKSocket;
+  },
   changeUrl: (state: CommonSliceState, { payload }: PayloadAction<{ url: string }>) => {
     state.url = payload.url;
   },
@@ -170,7 +188,7 @@ const reducers = {
       payload,
     }: PayloadAction<{
       member: any;
-      connections: { total: number; connections: Connection[] };
+      connections: { total?: number; connections: any[] };
     }>
   ) => {
     const member = {
@@ -252,6 +270,18 @@ const reducers = {
     { payload }: PayloadAction<{ tokenCurrency: number }>
   ) => {
     state.tokenCurrency = payload.tokenCurrency;
+  },
+  changeDaoProgress: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ daoProgress: {[key in DAOItems]: boolean} }>
+  ) => {
+    state.daoProgress = payload.daoProgress;
+  },
+  changeContributorProgress: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ contributorProgress: {[key in ContributorItems]: boolean} }>
+  ) => {
+    state.contributorProgress = payload.contributorProgress;
   },
 };
 

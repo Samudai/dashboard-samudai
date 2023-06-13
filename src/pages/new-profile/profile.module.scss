@@ -1,0 +1,46 @@
+.contributor {
+    padding-bottom: 50px;
+}
+
+.contributor_inviteBtn {
+    display: flex;
+    align-items: center;
+
+    svg {
+        width: 22px;
+        height: 22px;
+        [data-stroke] {
+            stroke: $clr-green;
+        }
+    }
+
+    span {
+        padding-left: 8px;
+        font: 600 14px/1 $lato;
+        color: $clr-green;
+    }
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+
+    .row {
+        margin-top: 32px;
+    }
+
+    &[data-mt] {
+        margin-top: 32px;
+    }
+}
+
+.col {
+    width: calc(50% - 40px);
+}
+
+.col_item {
+
+    + .col_item {
+        margin-top: 32px;
+    }
+}

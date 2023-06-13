@@ -39,7 +39,7 @@ const BlogsPopupItem: React.FC<BlogsPopupItemProps> = ({
     <div className={styles.root}>
       <li className={styles.blogItem} key={item.id}>
         <div className={styles.blogWrapper}>
-          <div className={styles.blogImage}>
+          <div className={styles.blogImage} data-analytics-click={`blogs_item_click_${item.id}`}>
             <div className="blogs-item__img">
               <img
                 src={item?.metadata?.ogImage?.url || ''}
@@ -54,7 +54,7 @@ const BlogsPopupItem: React.FC<BlogsPopupItemProps> = ({
             <p className="blogs-item__text">{cutText(item.metadata.ogDescription, 52)}</p>
             {access && (
               <SettingsDropdown className={styles.settings}>
-                <SettingsDropdown.Item onClick={handleDelete}>
+                <SettingsDropdown.Item onClick={handleDelete} data-analytics-click={`delete_blogs_item_${item.id}`}>
                   Delete
                 </SettingsDropdown.Item>
                 {/* <SettingsDropdown.Item>Item 2</SettingsDropdown.Item>

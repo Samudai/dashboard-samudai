@@ -6,8 +6,8 @@ import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { selectActiveDao } from 'store/features/common/slice';
 import {
-  useAddReviewsMutation,
-  useAddUserReviewsMutation,
+    useAddReviewsMutation,
+    useAddUserReviewsMutation,
 } from 'store/services/Dashboard/dashboard';
 import { useUpdateSkillsMutation } from 'store/services/userProfile/userProfile';
 import useInput from 'hooks/useInput';
@@ -26,110 +26,112 @@ import { getMemberId } from 'utils/utils';
 import styles from './SkillsAdd.module.scss';
 
 interface AddReviewProps {
-  onClose: () => void;
-  data?: string[];
-  changeSkills: Dispatch<SetStateAction<string[] | undefined>>;
+    onClose: () => void;
+    data?: string[];
+    changeSkills: (data: string[]) => void;
 }
 
 const AddReview: React.FC<AddReviewProps> = ({ onClose, data, changeSkills }) => {
-  const [addReview] = useAddReviewsMutation();
-  const [addUserReview] = useAddUserReviewsMutation();
-  const [updateSkills] = useUpdateSkillsMutation();
-  const { daoid } = useParams();
-  const activeDAO = useTypedSelector(selectActiveDao);
-  const [stars, setStars] = useState(0);
-  const [link, setLink, _, clearlink] = useInput<HTMLTextAreaElement>('');
+    const [addReview] = useAddReviewsMutation();
+    const [addUserReview] = useAddUserReviewsMutation();
+    const [updateSkills] = useUpdateSkillsMutation();
+    const { daoid } = useParams();
+    const activeDAO = useTypedSelector(selectActiveDao);
+    const [stars, setStars] = useState(0);
+    const [link, setLink, _, clearlink] = useInput<HTMLTextAreaElement>('');
 
-  const [skills, setSkills] = useState<string[]>(data || []);
+    const [skills, setSkills] = useState<string[]>(data || []);
 
-  const computedForm = useMemo(() => {
-    let starsValue = stars;
-    let linkValue = link.trim();
-    let isValid = starsValue > 0 && starsValue < 6 && linkValue !== '';
+    const computedForm = useMemo(() => {
+        let starsValue = stars;
+        let linkValue = link.trim();
+        let isValid = starsValue > 0 && starsValue < 6 && linkValue !== '';
 
-    return {
-      isValid,
-      starsValue,
-      linkValue,
+        return {
+            isValid,
+            starsValue,
+            linkValue,
+        };
+    }, [stars, link]);
+
+    const onRemoveSkills = (name: string) => {
+        const filteredValues = skills.filter((skillName) => skillName !== name);
+        setSkills(filteredValues);
     };
-  }, [stars, link]);
 
-  const onRemoveSkills = (name: string) => {
-    const filteredValues = skills.filter((skillName) => skillName !== name);
-    setSkills(filteredValues);
-  };
-
-  const handleSkills = async () => {
-    try {
-      const res = await updateSkills({
-        memberId: getMemberId(),
-        skills: skills,
-      }).unwrap();
-      changeSkills(skills);
-      onClose();
-    } catch (err) {
-      toast('Failure', 5000, 'Add skills failed', '')();
-    }
-  };
-
-  const validate = (text: string) => {
-    let reg = /^[A-Za-z- ]+$/; // valid alphabet with space
-    return reg.test(text);
-  };
-
-  return (
-    <Popup className={styles.root}>
-      <PopupTitle
-        icon="/img/icons/setup.png"
-        title={
-          <>
-            <strong>Add</strong> Skills
-          </>
+    const handleSkills = async () => {
+        try {
+            const res = await updateSkills({
+                memberId: getMemberId(),
+                skills: skills,
+            }).unwrap();
+            changeSkills(skills);
+            onClose();
+        } catch (err) {
+            toast('Failure', 5000, 'Add skills failed', '')();
         }
-      />
+    };
 
-      {/* <TextArea
+    const validate = (text: string) => {
+        let reg = /^[A-Za-z- ]+$/; // valid alphabet with space
+        return reg.test(text);
+    };
+
+    return (
+        <Popup className={styles.root} dataParentId="add_skills_modal">
+            <PopupTitle
+                icon="/img/icons/setup.png"
+                title={
+                    <>
+                        <strong>Add</strong> Skills
+                    </>
+                }
+            />
+
+            {/* <TextArea
         placeholder="Write your review"
         value={link}
         onChange={setLink}
         className={styles.textArea}
       /> */}
-      <PopupSubtitle text="Your Skills" className={styles.rateSubtitle} />
-      <SetupSkillsSelected skills={skills} onRemoveSkill={onRemoveSkills} />
-      <PopupSubtitle text="Add more Skills" className={styles.reviewSubtitle} />
-      <TextArea
-        placeholder="Type text..."
-        className={styles.textarea}
-        value={link}
-        onChange={setLink}
-        onKeyDown={(event) => {
-          if (event.key === 'Enter') {
-            event.preventDefault();
-            if (link.trim() === '') return;
-            if (validate(link.trim())) {
-              setSkills([...skills, link]);
-            } else {
-              toast(
-                'Failure',
-                5000,
-                'Skill name cannot contain special characters',
-                ''
-              )();
-            }
-            clearlink();
-          }
-        }}
-      />
-      <Button
-        color="green"
-        className={styles.postBtn}
-        disabled={!computedForm.isValid}
-        onClick={handleSkills}
-      >
-        <span>Done</span>
-      </Button>
-    </Popup>
-  );
+            <PopupSubtitle text="Your Skills" className={styles.rateSubtitle} />
+            <SetupSkillsSelected skills={skills} onRemoveSkill={onRemoveSkills} />
+            <PopupSubtitle text="Add more Skills" className={styles.reviewSubtitle} />
+            <TextArea
+                placeholder="Type text..."
+                className={styles.textarea}
+                value={link}
+                onChange={setLink}
+                onKeyDown={(event) => {
+                    if (event.key === 'Enter') {
+                        event.preventDefault();
+                        if (link.trim() === '') return;
+                        if (validate(link.trim())) {
+                            setSkills([...skills, link]);
+                        } else {
+                            toast(
+                                'Failure',
+                                5000,
+                                'Skill name cannot contain special characters',
+                                ''
+                            )();
+                        }
+                        clearlink();
+                    }
+                }}
+                data-analytics-click="skills_input"
+            />
+            <Button
+                color="green"
+                className={styles.postBtn}
+                disabled={!computedForm.isValid}
+                onClick={handleSkills}
+                data-analytics-click="done_button"
+            >
+                <span>Done</span>
+            </Button>
+        </Popup>
+    );
 };
 
 export default AddReview;

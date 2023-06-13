@@ -12,7 +12,9 @@ export const commonSlice = createSlice({
 export const selectActiveDao = (state: RootState) => state.commonReducer.activeDao;
 export const selectActiveDaoName = (state: RootState) =>
   state.commonReducer.activeDaoName;
+export const selectDaoList = (state: RootState) => state.commonReducer.daoList;
 export const selectProvider = (state: RootState) => state.commonReducer.provider;
+export const selectWallet = (state: RootState) => state.commonReducer.provider;
 export const selectAccount = (state: RootState) => state.commonReducer.account;
 export const selectJwt = (state: RootState) => state.commonReducer.jwt;
 export const selectRoles = (state: RootState) => state.commonReducer.roles;
@@ -34,6 +36,7 @@ export const selectShowSettings = (state: RootState) => state.commonReducer.show
 export const selectStreamId = (state: RootState) => state.commonReducer.streamId;
 export const selectGuildId = (state: RootState) => state.commonReducer.guildId;
 export const selectSocket = (state: RootState) => state.commonReducer.socket;
+export const selectPushSDKSocket = (state: RootState) => state.commonReducer.pushSDKSocket;
 export const selectUrl = (state: RootState) => state.commonReducer.url;
 export const selectDiscordLoader = (state: RootState) =>
   state.commonReducer.discordLoader;
@@ -58,12 +61,15 @@ export const selectPinnedProjects = (state: RootState) =>
 export const selectAccessList = (state: RootState) => state.commonReducer.accessList;
 export const selectCreateEvent = (state: RootState) => state.commonReducer.createEvent;
 export const selectProjectDao = (state: RootState) => state.commonReducer.projectDao;
-export const selectTokenCurrency = (state: RootState) =>
-  state.commonReducer.tokenCurrency;
+export const selectTokenCurrency = (state: RootState) => state.commonReducer.tokenCurrency;
+export const selectDaoProgress = (state: RootState) => state.commonReducer.daoProgress;
+export const selectContributorProgress = (state: RootState) => state.commonReducer.contributorProgress;
 export const {
   changeActiveDao,
   changeActiveDaoName,
+  changeDaoList,
   changeProvider,
+  changeWallet,
   changeAccount,
   changeJwt,
   changeRoles,
@@ -83,6 +89,7 @@ export const {
   changeStreamId,
   changeGuildId,
   setNotificationSocket,
+  setPushNotificationSocket,
   changeUrl,
   changeDiscordLoader,
   changeWeb3ModalProvider,
@@ -100,6 +107,8 @@ export const {
   changeProjectDao,
   addPinnedProjectBulk,
   changeTokenCurrency,
+  changeDaoProgress,
+  changeContributorProgress
 } = commonSlice.actions;
 
 export default commonSlice.reducer;

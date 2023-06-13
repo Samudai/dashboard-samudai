@@ -19,79 +19,85 @@ import { getMemberId } from 'utils/utils';
 import './styles/ClaimSubdomain.scss';
 
 interface IProps {
-  onClose: () => void;
+    onClose: () => void;
 }
 const InviteMembersPopUp: React.FC<IProps> = ({ onClose }) => {
-  const [list, setList] = useState<any[]>([]);
-  const [invite, setInvite] = useState<string>('');
-  const [link, setLink] = useState<string>('');
-  const [createInvite] = useCreateInviteMutation();
-  const activeDAO = useTypedSelector(selectActiveDao);
+    const [list, setList] = useState<any[]>([]);
+    const [invite, setInvite] = useState<string>('');
+    const [link, setLink] = useState<string>('');
+    const [createInvite] = useCreateInviteMutation();
+    const activeDAO = useTypedSelector(selectActiveDao);
 
-  useEffect(() => {
-    createInvite({
-      dao_id: activeDAO!,
-      created_by: getMemberId(),
-    })
-      .unwrap()
-      .then((res) => {
-        setLink(window.location.origin + '/i/dm/' + res.data?.dao_invite);
-      })
-      .catch((err) => {
-        console.error(err);
-      });
-  }, [activeDAO]);
+    useEffect(() => {
+        createInvite({
+            dao_id: activeDAO!,
+            created_by: getMemberId(),
+        })
+            .unwrap()
+            .then((res) => {
+                setLink(window.location.origin + '/i/dm/' + res.data?.dao_invite);
+            })
+            .catch((err) => {
+                console.error(err);
+            });
+    }, [activeDAO]);
 
-  const handleCopyToClipboard = () => {
-    navigator.clipboard.writeText(link);
-    toast('Success', 2000, 'Invite Link Copied', '')();
-    mixpanel.track('dao_invite', {
-      member_id: getMemberId(),
-      timestamp: new Date().toUTCString(),
-      dao_id: activeDAO,
-      invite_link: link,
-    });
-    onClose?.();
-  };
-  return (
-    <>
-      {
-        <Popup className="add-payments add-payments_complete">
-          <PopupTitle
-            className="add-payments__title"
-            icon="/img/icons/complete.png"
-            title={'Invite Members to DAO'}
-          />
-          {!!link && (
-            <>
-              <div
-                style={{
-                  width: '98%',
-                  marginTop: '20px',
-                  textAlign: 'center',
-                  background: '#1f2123',
-                  height: '40px',
-                  lineHeight: 2.4,
-                  borderRadius: '15px',
-                }}
-              >
-                <span style={{ color: 'white', padding: '15px' }}>{link}</span>
-              </div>
-              <div style={{ marginTop: '30px', minWidth: '30px' }}>
-                <Button
-                  color="green"
-                  style={{ width: '100px' }}
-                  onClick={handleCopyToClipboard}
+    const handleCopyToClipboard = () => {
+        navigator.clipboard.writeText(link);
+        toast('Success', 2000, 'Invite Link Copied', '')();
+        mixpanel.track('dao_invite', {
+            member_id: getMemberId(),
+            timestamp: new Date().toUTCString(),
+            dao_id: activeDAO,
+            invite_link: link,
+        });
+        onClose?.();
+    };
+    return (
+        <>
+            {
+                <Popup
+                    className="add-payments add-payments_complete"
+                    dataParentId="invite_members_modal"
                 >
-                  <span>Copy</span>
-                </Button>
-              </div>
-            </>
-          )}
-        </Popup>
-      }
-    </>
-  );
+                    <PopupTitle
+                        className="add-payments__title"
+                        icon="/img/icons/complete.png"
+                        title={'Invite Members to DAO'}
+                    />
+                    {!!link && (
+                        <>
+                            <div
+                                style={{
+                                    width: '98%',
+                                    marginTop: '20px',
+                                    background: '#1f2123',
+                                    height: '60px',
+                                    lineHeight: 2.4,
+                                    borderRadius: '15px',
+                                    display: 'flex',
+                                    justifyContent: 'center',
+                                    alignItems: 'center',
+                                }}
+                            >
+                                <span style={{ color: '#52585e', padding: '15px' }}>{link}</span>
+                            </div>
+                            <div style={{ marginTop: '30px', minWidth: '30px' }}>
+                                <Button
+                                    color="green"
+                                    style={{ width: '100px' }}
+                                    onClick={handleCopyToClipboard}
+                                    data-analytics-click="copy_button"
+                                >
+                                    <span>Copy</span>
+                                </Button>
+                            </div>
+                        </>
+                    )}
+                </Popup>
+            }
+        </>
+    );
 };
 
 export default InviteMembersPopUp;

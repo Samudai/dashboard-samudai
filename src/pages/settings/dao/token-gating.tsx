@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import Select from 'react-select';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import { ethers } from 'ethers';
 import SettingsLayout from 'root/layouts/settings/settings.layout';
-import { selectAccess, selectActiveDao } from 'store/features/common/slice';
+import { selectAccess, selectAccessList, selectActiveDao } from 'store/features/common/slice';
 import { useLazyGetTokenGatingQuery } from 'store/services/Settings/settings';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
@@ -60,15 +60,16 @@ const TokenGating: React.FC<TokenGatingProps> = () => {
   const [contractAddress, setContractAddress] = useState<string>('');
   const [value, setValue] = useState<string>('');
   const [type, setType] = useState<string>('');
-  const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
+  const { daoid } = useParams();
+  const access = useTypedSelector(selectAccessList)[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
   const activeDao = useTypedSelector(selectActiveDao);
   const navigate = useNavigate();
+
   useEffect(() => {
     if (!access) {
-      !!activeDao && navigate(`/${getMemberId()}/settings/contributor`);
-      !activeDao && navigate(`/${getMemberId()}/profile`);
+      navigate(`/dashboard/1`)
     }
-  }, [activeDao]);
+  }, [daoid]);
 
   useEffect(() => {
     const fun = async () => {
@@ -122,7 +123,7 @@ const TokenGating: React.FC<TokenGatingProps> = () => {
 
   return editable ? (
     <React.Fragment>
-      <div className={styles.root}>
+      <div className={styles.root} data-analytics-page="settings_dao_token_gating">
         <TokenGatingList>
           <TokenGatingList.Item active>
             <div className={styles.gatting} onClick={handleTokenGating}>

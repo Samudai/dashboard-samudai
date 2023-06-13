@@ -1,8 +1,6 @@
 import { PayloadAction, createSlice } from '@reduxjs/toolkit';
-import { ProjectResponse, Task, Opportunity } from '@samudai_xyz/gateway-consumer-types';
-import update from 'immutability-helper';
+import { Task, Opportunity } from '@samudai_xyz/gateway-consumer-types';
 import { RootState } from 'store/store';
-import { IProject, ITask } from 'utils/types/Project';
 import { fetchProjects } from './async';
 
 // Temp slice
@@ -15,11 +13,13 @@ type UpdateItemType = {
 export interface JobsSliceState {
   data: Opportunity[];
   isLoading: boolean;
+  dao: string;
 }
 
 const initialState: JobsSliceState = {
   data: [],
   isLoading: false,
+  dao: '',
 };
 
 export const jobsSlice = createSlice({
@@ -77,6 +77,9 @@ export const jobsSlice = createSlice({
       //   return project;
       // });
     },
+    updateSelectDao: (state: JobsSliceState, {payload}: PayloadAction<string>) => {
+      state.dao = payload;
+    }
   },
   extraReducers: (builder) => {
     builder.addCase(fetchProjects.pending, (state) => {
@@ -97,5 +100,6 @@ export const jobsSlice = createSlice({
 export const selectProjectById = (id: string) => (state: RootState) =>
   state.projects.data.find((project) => project.project_id === id);
 export const selectProjects = (state: RootState) => state.projects;
-export const { updateItem, updateInvestmentItem } = jobsSlice.actions;
+export const selectDao = (state: RootState) => state.jobs.dao;
+export const { updateItem, updateInvestmentItem, updateSelectDao } = jobsSlice.actions;
 export default jobsSlice.reducer;

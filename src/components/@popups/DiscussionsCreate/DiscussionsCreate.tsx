@@ -31,7 +31,7 @@ import { toast } from 'utils/toast';
 import { DiscussionType } from 'utils/types/Discussions';
 import { IUser } from 'utils/types/User';
 import { getMemberId } from 'utils/utils';
-import styles1 from 'styles/pages/discovery.module.scss';
+import styles1 from 'pages/discovery/discovery.module.scss';
 import ParticipantsAdd from './ParticipantsAdd';
 import styles from './styles/DiscussionsCreate.module.scss';
 

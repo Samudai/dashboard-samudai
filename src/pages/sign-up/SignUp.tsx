@@ -61,7 +61,7 @@ const SignUp: React.FC = () => {
   }, []);
 
   return (
-    <div className="sign-up">
+    <div className="sign-up" data-analytics-page="sign-up">
       <SwitchTransition mode="out-in">
         <CSSTransition key={modal} classNames="modal" timeout={500}>
           <div className="sign-up__modal">
@@ -82,16 +82,16 @@ const SignUp: React.FC = () => {
             )}
             {getActiveModal(
               SignUpModals.ConnectApps,
-              <ConnectApps onNextModal={() => onNextModal(SignUpModals.ProfileSetup)} />
+              <ConnectApps onNextModal={() => onNextModal(SignUpModals.Complete)} />
             )}
-            {getActiveModal(
+            {/* {getActiveModal(
               SignUpModals.ProfileSetup,
               <ProfileSetup
                 state={state}
                 setState={setState}
                 onNextModal={() => onNextModal(SignUpModals.Complete)}
               />
-            )}
+            )} */}
             {getActiveModal(
               SignUpModals.Complete,
               <Complete state={state} setState={setState} />

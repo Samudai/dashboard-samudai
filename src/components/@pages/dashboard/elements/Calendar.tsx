@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import {
-  selectEventPopUp,
-  selectGuildId,
-  setEventPopUp,
+    selectEventPopUp,
+    selectGuildId,
+    setEventPopUp,
 } from '../../../../store/features/common/slice';
 import { gcalDataArrange } from '../../../../utils/calendar/googleCal';
 import axios from 'axios';
@@ -19,73 +19,95 @@ import Block from 'components/Block/Block';
 import MeetingCalendar from 'components/MeetingCalendar/MeetingCalendar';
 import { gcalGetEvents } from 'utils/calendar/googleCal';
 import '../styles/Calendar.scss';
+import Button from 'ui/@buttons/Button/Button';
 
 const Calendar: React.FC = () => {
-  const { daoid } = useParams();
-  const localData = localStorage.getItem('signUp');
-  const parsedData = !!localData && JSON.parse(localData);
-  const member_id = !!parsedData && parsedData.member_id;
-  const [data, setData] = useState<any[]>([]);
-  const [currentMonth, setCurrentMonth] = useState<dayjs.Dayjs>(dayjs());
-  const activeDAO = useTypedSelector(selectActiveDao);
-  const eventPopup = usePopup();
-  const [fetchData, loading] = useRequest(async function () {
-    const data = await gcalGetEvents(
-      daoid!,
-      new Date(new Date().setDate(new Date().getDate() - 30)).toISOString(),
-      new Date(new Date().setDate(new Date().getDate() + 30)).toISOString()
-    );
-    const output = gcalDataArrange(data);
-    // console.log('calendar output', output);
-    setData(output);
-  });
+    const { daoid } = useParams();
+    const localData = localStorage.getItem('signUp');
+    const parsedData = !!localData && JSON.parse(localData);
+    const member_id = !!parsedData && parsedData.member_id;
+    const [data, setData] = useState<any[]>([]);
+    const [currentMonth, setCurrentMonth] = useState<dayjs.Dayjs>(dayjs());
+    const activeDAO = useTypedSelector(selectActiveDao);
+    const eventPopup = usePopup();
+    const [fetchData, loading] = useRequest(async function () {
+        const data = await gcalGetEvents(
+            daoid!,
+            new Date(new Date().setDate(new Date().getDate() - 30)).toISOString(),
+            new Date(new Date().setDate(new Date().getDate() + 30)).toISOString()
+        );
+        const output = gcalDataArrange(data);
+        setData(output);
+    });
 
-  const guildId = useTypedSelector(selectGuildId);
-  const [getDiscordEvents] = useLazyGetGuildEventsQuery();
-  const dispatch = useTypedDispatch();
-  const eventPopupBool = useTypedSelector(selectEventPopUp);
-  const [dData, setDData] = useState<any[]>([]);
-  const [fetchDData, loading1] = useRequest(async function () {
-    const response = await getDiscordEvents(guildId!,true).unwrap();
-    setDData(response?.data || []);
-  });
+    const guildId = useTypedSelector(selectGuildId);
+    const [getDiscordEvents] = useLazyGetGuildEventsQuery();
+    const dispatch = useTypedDispatch();
+    const eventPopupBool = useTypedSelector(selectEventPopUp);
+    const [dData, setDData] = useState<any[]>([]);
+    const [fetchDData, loading1] = useRequest(async function () {
+        const response = await getDiscordEvents(guildId!, true).unwrap();
+        setDData(response?.data || []);
+    });
 
-  const media = { '< 400': 'small' };
+    const media = { '< 400': 'small' };
 
-  useEffect(() => {
-    fetchData();
-  }, [currentMonth, daoid]);
+    useEffect(() => {
+        fetchData();
+    }, [currentMonth, daoid]);
 
-  return (
-    <Block media={media} className="block-calendar">
-      <Block.Header className="block-calendar__header">
-        <Block.Title className="block-calendar__header-title">Calendar</Block.Title>
-        <Block.Link className="block-calendar__header-link" onClick={() => dispatch(setEventPopUp({ eventPopUp: true }))} />
-      </Block.Header>
-      <MeetingCalendar
-        data={data}
-        month={currentMonth}
-        loading={loading}
-        onChangeMonth={setCurrentMonth}
-        className="block-calendar__calendar"
-      />
-      <PopupBox
-        active={eventPopupBool}
-        onClose={() => dispatch(setEventPopUp({ eventPopUp: false }))}
-      >
-        <EventPopup
-          onClose={() => dispatch(setEventPopUp({ eventPopUp: false }))}
-          dData={dData}
-          gData={data}
-          contributor={false}
-          fetchDData={fetchDData}
-        />
-      </PopupBox>
-      {/* <PopupBox active={eventPopup.active} onClose={eventPopup.close}>
+    return (
+        <Block media={media} className="block-calendar" data-analytics-parent="calendar_widget">
+            <Block.Header className="block-calendar__header">
+                <Block.Title className="block-calendar__header-title">Calendar</Block.Title>
+                <Block.Link
+                    className="block-calendar__header-link"
+                    onClick={() => dispatch(setEventPopUp({ eventPopUp: true }))}
+                />
+            </Block.Header>
+            <MeetingCalendar
+                data={data}
+                month={currentMonth}
+                loading={loading}
+                onChangeMonth={setCurrentMonth}
+                className="block-calendar__calendar"
+            />
+            {/* <div className="cal-empty">
+                <img 
+                    src="/img/events-calendar.svg" 
+                    alt="calendar" 
+                    className="cal-empty__img" 
+                />
+
+                <p className="cal-empty__text">
+                    Connect your Calendar to have all your calendars.
+                </p>
+
+                <Button
+                    className="cal-empty__connectBtn"
+                    color="orange-outlined"
+                >
+                    <span>Connect Calendar</span>
+                </Button>
+            </div> */}
+
+            <PopupBox
+                active={eventPopupBool}
+                onClose={() => dispatch(setEventPopUp({ eventPopUp: false }))}
+            >
+                <EventPopup
+                    onClose={() => dispatch(setEventPopUp({ eventPopUp: false }))}
+                    dData={dData}
+                    gData={data}
+                    contributor={false}
+                    fetchDData={fetchDData}
+                />
+            </PopupBox>
+            {/* <PopupBox active={eventPopup.active} onClose={eventPopup.close}>
         <EventPopup onClose={eventPopup.close} gData={data} dData={dData} />
       </PopupBox> */}
-    </Block>
-  );
+        </Block>
+    );
 };
 
 export default Calendar;

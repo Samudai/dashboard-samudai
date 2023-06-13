@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import axios from 'axios';
 import { changeDiscordData } from 'store/features/Onboarding/slice';
-import { useDiscordMutation } from 'store/services/Login/login';
+import { useDiscordMutation, useCompleteTrialDashboardMutation } from 'store/services/Login/login';
 import { discordRequest } from 'store/services/Login/model';
 import { useTypedDispatch } from 'hooks/useStore';
 import Loader from 'components/Loader/Loader';
@@ -14,8 +14,10 @@ require('dotenv').config();
 
 function DiscordTemp() {
   const [discordUpdate] = useDiscordMutation();
+  const [completeTrial] = useCompleteTrialDashboardMutation();
   const navigate = useNavigate();
   const jwt = localStorage.getItem('jwt');
+  const memberType = localStorage.getItem('account_type');
   const dispatch = useTypedDispatch();
   const [searchParams, setSearchParams] = useSearchParams();
   useEffect(() => {
@@ -27,6 +29,7 @@ function DiscordTemp() {
         code: code,
         memberId: getMemberId(),
         redirectUri: window.location.origin + '/discord',
+        type_of_member: memberType,
       } as unknown as discordRequest;
       discordUpdate(payload)
         .unwrap()
@@ -76,11 +79,12 @@ function DiscordTemp() {
             'Failed to link discord, please close this tab and retry again',
             ''
           )();
-          setTimeout(() => {
-            window.opener = null;
-            window.open('', '_self');
-            window.close();
-          }, 10000);
+          console.log(err);
+          // setTimeout(() => {
+          //   window.opener = null;
+          //   window.open('', '_self');
+          //   window.close();
+          // }, 10000);
         });
     }
   }, []);

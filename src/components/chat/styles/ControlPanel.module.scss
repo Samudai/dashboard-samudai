@@ -22,6 +22,7 @@
   align-items: center;
   justify-content: flex-end;
 }
+
 .controlItem {
   width: 24px;
 
@@ -33,11 +34,26 @@
     width: 100%;
   }
 
+  svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+
+    [data-fill] {
+      fill: $clr-gray-dark;
+    }
+
+    [data-stroke] {
+      stroke: $clr-gray-dark;
+    }
+  }
+
   + .controlItem {
-    margin-left: 17px;
+    padding-top: 3px;
+    margin-left: 10px;
   }
   + .controlItemSend {
-    margin-left: 30px;
+    margin-left: 15px;
   }
 }
 .controlItemSend {

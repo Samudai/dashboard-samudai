@@ -32,14 +32,15 @@ import { parcelSign } from 'utils/parcelUtils';
 import { toast } from 'utils/toast';
 import { IPaymentCurrency } from 'utils/types/Payments';
 import styles from './TaskAdd.module.scss';
+import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
 
-interface IMember {
-  member_id: string;
-  profile_picture: string | null;
-  username: string;
-  name: string;
-  default_wallet_address?: string;
-}
+// interface IMember {
+//   member_id: string;
+//   profile_picture: string | null;
+//   username: string;
+//   name: string;
+//   default_wallet_address?: string;
+// }
 interface IProviderList {
   id: string;
   provider: Provider;
@@ -118,7 +119,7 @@ const Bounty: React.FC<props> = ({
       ...providerList,
       {
         id: uuidv4(),
-        receiver_address: user?.default_wallet_address || '',
+        receiver_address: '',
         provider: activeProvider,
         payout_amount: Number(bounty),
         payout_currency: currency?.symbol || '',

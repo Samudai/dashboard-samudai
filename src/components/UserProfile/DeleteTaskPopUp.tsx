@@ -15,80 +15,80 @@ import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import './styles/ClaimSubdomain.scss';
 
-
 interface IProps {
-  onClose: () => void;
-  project?: boolean;
-  id: string;
-  pid?: string;
+    onClose: () => void;
+    project?: boolean;
+    id: string;
+    pid?: string;
 }
 const DeleteTask: React.FC<IProps> = ({ onClose, project, id, pid }) => {
-  const [load, setLoad] = useState<boolean>(false);
-  const navigate = useNavigate();
-  const { daoid } = useParams();
-  const roles = useTypedSelector(selectRoles);
-  const activeDAO = useTypedSelector(selectActiveDao);
-  const [deleteTask] = useDeleteTaskMutation();
-  const [deleteProject] = useDeleteProjectMutation();
+    const [load, setLoad] = useState<boolean>(false);
+    const navigate = useNavigate();
+    const { daoid } = useParams();
+    const roles = useTypedSelector(selectRoles);
+    const activeDAO = useTypedSelector(selectActiveDao);
+    const [deleteTask] = useDeleteTaskMutation();
+    const [deleteProject] = useDeleteProjectMutation();
 
-  const [getProjects] = useGetProjectByMemberIdMutation({
-      fixedCacheKey: activeDAO,
+    const [getProjects] = useGetProjectByMemberIdMutation({
+        fixedCacheKey: activeDAO,
     });
 
-  const handleCreateDiscussion = async () => {
-      const localData = localStorage.getItem('signUp');
-      const parsedData = !!localData && JSON.parse(localData);
-      const member_id = !!parsedData && parsedData.member_id;
-    const payload = {
-      member_id: member_id,
-      daos: [
-        {
-          dao_id: daoid!,
-          roles,
-        },
-      ],
+    const handleCreateDiscussion = async () => {
+        const localData = localStorage.getItem('signUp');
+        const parsedData = !!localData && JSON.parse(localData);
+        const member_id = !!parsedData && parsedData.member_id;
+        const payload = {
+            member_id: member_id,
+            daos: [
+                {
+                    dao_id: daoid!,
+                    roles,
+                },
+            ],
+        };
+
+        try {
+            if (project) {
+                await deleteProject(id).unwrap();
+                getProjects(payload);
+                navigate(`/${daoid}/projects`);
+                onClose();
+            } else {
+                await deleteTask(id).unwrap();
+                navigate(`/${daoid}/projects`);
+                onClose();
+            }
+        } catch (err) {
+            toast('Failure', 5000, 'Unable to delete', '')();
+        }
     };
 
-    try {
-      if (project) {
-        await deleteProject(id).unwrap();
-        getProjects(payload);
-        navigate(`/${daoid}/projects`);
-        onClose();
-      } else {
-        await deleteTask(id).unwrap();
-        navigate(`/${daoid}/projects`);
-        onClose();
-      }
-    } catch (err) {
-      toast('Failure', 5000, 'Unable to delete', '')();
-    }
-  };
+    return (
+        <>
+            {
+                <Popup className="add-payments add-payments_complete" dataParentId="delete_modal">
+                    <PopupTitle
+                        className="add-payments__title"
+                        icon="/img/icons/complete.png"
+                        title={`Do you want to delete this ${project ? 'project' : 'Task'}?`}
+                    />
 
-  return (
-    <>
-      {
-        <Popup className="add-payments add-payments_complete">
-          <PopupTitle
-            className="add-payments__title"
-            icon="/img/icons/complete.png"
-            title={`Do you want to delete this ${project ? 'project' : 'Task'}?`}
-          />
-
-          <div style={{ marginTop: '50px', minWidth: '30px' }}>
-            <Button
-              color="orange"
-              style={{ width: '100px' }}
-              onClick={handleCreateDiscussion}
-            >
-              <span>Delete</span>
-            </Button>
-          </div>
-        </Popup>
-      }
-      {load && <Loader />}
-    </>
-  );
+                    <div style={{ marginTop: '50px', minWidth: '30px' }}>
+                        <Button
+                            color="orange"
+                            style={{ width: '100px' }}
+                            onClick={handleCreateDiscussion}
+                            data-analytics-click="delete_button"
+                        >
+                            <span>Delete</span>
+                        </Button>
+                    </div>
+                </Popup>
+            }
+            {load && <Loader />}
+        </>
+    );
 };
 
 export default DeleteTask;

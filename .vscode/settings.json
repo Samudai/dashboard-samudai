@@ -1,20 +1,20 @@
 {
-  "path-intellisense.mappings": {
-    "components/": "${workspaceRoot}/src/components",
-    "images/": "${workspaceRoot}/src/assets/images",
-    "fonts/": "${workspaceRoot}/src/assets/fonts",
-    "media/": "${workspaceRoot}/src/assets/media",
-    "hooks/": "${workspaceRoot}/src/hooks",
-    "pages/": "${workspaceRoot}/src/pages",
-    "utils/": "${workspaceRoot}/src/utils",
-    "styles/": "${workspaceRoot}/src/scss",
-    "store/": "${workspaceRoot}/src/store",
-    "ui/": "${workspaceRoot}/src/UI",
-    "root/": "${workspaceRoot}/src"
-  },
-  "javascript.updateImportsOnFileMove.enabled": "always",
-  "prettier.jsxSingleQuote": true,
-  "prettier.singleQuote": true,
-  "editor.formatOnSave": true,
-  "editor.formatOnPaste": true
+    "path-intellisense.mappings": {
+        "components/": "${workspaceRoot}/src/components",
+        "images/": "${workspaceRoot}/src/assets/images",
+        "fonts/": "${workspaceRoot}/src/assets/fonts",
+        "media/": "${workspaceRoot}/src/assets/media",
+        "hooks/": "${workspaceRoot}/src/hooks",
+        "pages/": "${workspaceRoot}/src/pages",
+        "utils/": "${workspaceRoot}/src/utils",
+        "styles/": "${workspaceRoot}/src/scss",
+        "store/": "${workspaceRoot}/src/store",
+        "ui/": "${workspaceRoot}/src/UI",
+        "root/": "${workspaceRoot}/src"
+    },
+    "javascript.updateImportsOnFileMove.enabled": "always",
+    "prettier.jsxSingleQuote": true,
+    "prettier.singleQuote": true,
+    "editor.formatOnSave": true,
+    "editor.formatOnPaste": true
 }

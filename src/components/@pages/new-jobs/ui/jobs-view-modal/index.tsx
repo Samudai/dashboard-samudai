@@ -1,0 +1,300 @@
+import React, { useMemo, useState } from 'react';
+import { useBounty, useJobs } from '../../libs/hooks';
+import { JobsSkills } from '../jobs-skills';
+import {
+    BountyResponse,
+    JobsEnums,
+    OpportunityResponse,
+} from '@samudai_xyz/gateway-consumer-types';
+import clsx from 'clsx';
+import dayjs from 'dayjs';
+import { createApplicantRequest, createSubmissionRequest } from 'store/services/jobs/model';
+import { useObjectState } from 'hooks/use-object-state';
+import { ProjectsMember } from 'components/@pages/projects/ui/projects-member';
+import Popup from 'components/@popups/components/Popup/Popup';
+import { Editor, deserialize, serialize } from 'components/editor';
+import sideBarCss from 'components/new-sidebar/ui/sidebar-daos/sidebar-daos.module.scss';
+import { PayoutTotal } from 'components/payout';
+import { getPositions } from 'components/payout/lib';
+import Button from 'ui/@buttons/Button/Button';
+import CloseButton from 'ui/@buttons/Close/Close';
+import Input from 'ui/@form/Input/Input';
+import { toast } from 'utils/toast';
+import { getInitial, getMemberId, getRawText } from 'utils/utils';
+import jobsCardCss from '../jobs-card/jobs-card.module.scss';
+import css from './jobs-view-modal.module.scss';
+
+interface JobsViewModalProps {
+    data: OpportunityResponse & BountyResponse;
+    apply_tab: boolean;
+    type: 'task' | 'bounty';
+    applicantStatus?: JobsEnums.ApplicantStatusType;
+    onClose: () => void;
+    callback?: (id?: string) => void;
+}
+
+export const JobsViewModal: React.FC<JobsViewModalProps> = ({
+    apply_tab,
+    data,
+    applicantStatus,
+    onClose,
+    callback,
+    type,
+}) => {
+    const [isApply, setIsApply] = useState(apply_tab);
+    const [state, setState] = useObjectState({
+        projectLink: '',
+        description: deserialize(''),
+    });
+
+    const memberId = getMemberId();
+    const { createApplicant } = useJobs();
+    const { createSubmission } = useBounty();
+    const positions = getPositions();
+
+    const totalPayout = useMemo(() => {
+        const total: Record<string, number> = {};
+
+        for (let { payout_currency, payout_amount } of data?.payout || []) {
+            if (!+payout_amount) continue;
+            total[payout_currency] = total[payout_amount]
+                ? total[payout_currency] + +payout_amount
+                : +payout_amount;
+        }
+
+        return Object.entries(total);
+    }, [data]);
+
+    const handleSubmit = () => {
+        if (type === 'task') {
+            if (!getRawText(state.description)) {
+                toast('Attention', 5000, 'Please add description', '')();
+                return;
+            }
+
+            const payload: createApplicantRequest = {
+                applicant: {
+                    job_id: data.job_id,
+                    member_id: memberId,
+                    application: serialize(state.description),
+                    status: JobsEnums.ApplicantStatusType.APPLIED,
+                },
+                type: JobsEnums.ApplicantType.MEMBER,
+            };
+
+            createApplicant(payload).then(() => {
+                onClose();
+                callback?.(data.job_id);
+            });
+        } else {
+            if (!state.projectLink) {
+                toast('Attention', 5000, 'Please add project link', '')();
+                return;
+            }
+
+            if (!getRawText(state.description)) {
+                toast('Attention', 5000, 'Please add description', '')();
+                return;
+            }
+
+            const payload: createSubmissionRequest = {
+                submission: {
+                    bounty_id: data.bounty_id,
+                    member_id: memberId,
+                    submission: serialize(state.description),
+                    status: JobsEnums.ApplicantStatusType.APPLIED,
+                    file: state.projectLink,
+                },
+                type: JobsEnums.ApplicantType.MEMBER,
+            };
+
+            createSubmission(payload).then(() => {
+                onClose();
+                callback?.(data.bounty_id);
+            });
+        }
+    };
+
+    return (
+        <Popup className={css.view} dataParentId="jobs_view_modal">
+            <div className={css.head}>
+                <h3 className={css.head_title}>{data?.title}</h3>
+                <CloseButton onClick={onClose} />
+            </div>
+            <p className={css.lastupdated}>
+                <span>Posted</span> <strong>{dayjs(data.created_at).format('MMM DD, YYYY')}</strong>
+            </p>
+            <ProjectsMember
+                className={css.reviewer}
+                title="Reviewer"
+                values={data.poc_member ? [data.poc_member] : []}
+                size={44}
+                onChange={() => {}}
+                single
+                disabled
+            />
+
+            <div className={css.view_item}>
+                <div className={css.view_row} data-size="205">
+                    <div className={css.view_col}>
+                        <h4 className={css.view_subtitle}>Associated Project</h4>
+                        <p className={css.project}>{data.project_name}</p>
+                    </div>
+                    <div className={css.view_col}>
+                        <h4 className={css.view_subtitle}>DAO</h4>
+                        <div className={css.dao}>
+                            <span className={clsx(sideBarCss.daos_logo)}>
+                                <span>{getInitial(data.dao_name || '')}</span>
+                            </span>
+                            <p className={css.dao_name}>{data.dao_name}</p>
+                        </div>
+                    </div>
+                </div>
+                <div className={clsx(css.view_row, css.task_row)} data-size="205">
+                    {Boolean(data.task_id) && (
+                        <div className={css.view_col}>
+                            <h4 className={css.view_subtitle}>Associated Task</h4>
+                            <p className={css.project}>{data.task_name}</p>
+                        </div>
+                    )}
+                </div>
+            </div>
+
+            {!isApply && (
+                <>
+                    <div className={css.view_item}>
+                        <h4 className={css.view_subtitle}>Description</h4>
+                        <Editor
+                            className={css.editor}
+                            classNameEditor={css.editor_field}
+                            value={deserialize(data.description)}
+                            readOnly
+                        />
+                    </div>
+
+                    <div className={css.view_item}>
+                        <JobsSkills values={data.skills} onChange={() => {}} readOnly />
+                    </div>
+
+                    {type === 'bounty' && (
+                        <>
+                            <div className={css.view_item}>
+                                <p className={css.deadline}>
+                                    <span>Due Deadline</span>{' '}
+                                    <strong>{dayjs(data.end_date).format('MMM DD, YYYY')}</strong>
+                                </p>
+                            </div>
+
+                            <div className={css.view_item}>
+                                <p className={css.deadline}>
+                                    <span>Bounty Winners and Payout</span>
+                                    {data?.payout?.map((payout, i) => {
+                                        return (
+                                            <div className={css.view_payout}>
+                                                <span>
+                                                    {positions[i].toLocaleUpperCase()} position
+                                                </span>
+                                                <strong>
+                                                    {payout.payout_currency} {payout.payout_amount}
+                                                </strong>
+                                            </div>
+                                        );
+                                    })}
+                                </p>
+                            </div>
+                        </>
+                    )}
+                </>
+            )}
+
+            {isApply && (
+                <>
+                    {type === 'bounty' && (
+                        <div className={css.view_item}>
+                            <h4 className={css.view_subtitle}>Link to the Project</h4>
+                            <Input
+                                value={state.projectLink}
+                                className={css.project_link}
+                                onChange={(ev) => setState({ projectLink: ev.target.value })}
+                                placeholder="https://rachitxdesign.eth"
+                                data-analytics-click="project_link_input"
+                            />
+                        </div>
+                    )}
+
+                    <div className={css.view_item}>
+                        <h4 className={css.view_subtitle}>
+                            {type === 'task' ? 'Anything you’d like to mention:' : 'Description'}
+                        </h4>
+                        <Editor
+                            value={state.description}
+                            onChange={(description) => setState({ description })}
+                            className={css.description}
+                            placeholder="Enter your text"
+                            dataAnalyticsEditable="jobs_description"
+                        />
+                    </div>
+                </>
+            )}
+
+            <div className={css.foot}>
+                {!isApply && type === 'task' && (
+                    <>
+                        {totalPayout.length > 0 &&
+                            totalPayout.map(([currency, count]) => (
+                                <PayoutTotal
+                                    title="Total Expected Payout"
+                                    data={{
+                                        [currency]: count,
+                                    }}
+                                />
+                            ))}
+                    </>
+                )}
+
+                {!applicantStatus && data.status !== 'archived' && (
+                    <div className={css.foot_row}>
+                        {/* <ProjectsMember
+                            values={contributors}
+                            onChange={() => {}}
+                            size={44}
+                            maxShow={4}
+                            disabled
+                        />
+                        <p className={css.foot_label}>have submitted the bounty</p> */}
+                        {!isApply ? (
+                            <Button
+                                className={css.foot_applyBtn}
+                                onClick={setIsApply.bind(null, true)}
+                                color="green"
+                                data-analytics-click="apply_button"
+                            >
+                                <span>Apply</span>
+                            </Button>
+                        ) : (
+                            <Button
+                                className={css.foot_applyBtn}
+                                onClick={() => handleSubmit()}
+                                color="green"
+                                data-analytics-click="submit_button"
+                            >
+                                <span>Submit</span>
+                            </Button>
+                        )}
+                    </div>
+                )}
+
+                {applicantStatus && (
+                    <div className={css.foot_row}>
+                        <div
+                            className={clsx(jobsCardCss.apply_status, css.foot_applyBtn)}
+                            data-status={applicantStatus.toLowerCase()}
+                        >
+                            <span>{applicantStatus}</span>
+                        </div>
+                    </div>
+                )}
+            </div>
+        </Popup>
+    );
+};
