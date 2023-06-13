@@ -132,12 +132,12 @@ const ConnectWalletComp: React.FC = () => {
               timestamp: new Date().toUTCString(),
             });
 
-            window.analytics.identify(`${res?.data?.member?.data.member_id}`, {
-                email: res?.data?.member?.data.email,
-                id: res?.data?.member?.data.member_id,
-                name: res?.data?.member?.data.name,
-                username: res?.data?.member?.data.username,
-                wallet_address: res?.data?.member?.data.default_wallet_address,
+            window.analytics.identify(`${res?.data?.member?.member_id}`, {
+                email: res?.data?.member?.email,
+                id: res?.data?.member?.member_id,
+                name: res?.data?.member?.data?.name,
+                username: res?.data?.member?.username,
+                wallet_address: res?.data?.member?.default_wallet_address,
             });
             // store.dispatch({ type: 'socket/connect' });
 
