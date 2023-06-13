@@ -10,6 +10,7 @@ import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import usePopup from 'hooks/usePopup';
 import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
 import { useFetchProfileDaos } from 'components/@pages/new-profile';
+import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 
 interface ConnectionsItemProps {
     data: MemberResponse;
@@ -123,11 +124,14 @@ export const ConnectionsItem: React.FC<ConnectionsItemProps> = ({
                                 <Sprite url="/img/sprite.svg#message" />
                             </button>
 
-                            {/* <SettingsDropdown className={css.footer_settings}>
+                            <SettingsDropdown 
+                                className={css.footer_settings}
+                                button={<Sprite url="/img/sprite.svg#dots" className={css.settingsSvg} />}
+                            >
                                 <SettingsDropdown.Item>Option 1</SettingsDropdown.Item>
                                 <SettingsDropdown.Item>Option 2</SettingsDropdown.Item>
                                 <SettingsDropdown.Item>Option 3</SettingsDropdown.Item>
-                            </SettingsDropdown> */}
+                            </SettingsDropdown>
                         </div>
                     )}
                 </div>

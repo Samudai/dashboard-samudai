@@ -1,23 +1,23 @@
-import React, { useEffect, useState } from "react";
-import ReactSelect, { StylesConfig } from "react-select";
-import { selectStyles } from 'root/constants/selectStyles';
-import { Provider, Auth } from "@samudai_xyz/gateway-consumer-types";
-import css from './payout-field.module.scss';
-import { IPaymentCurrency } from 'utils/types/Payments';
-import { useTypedSelector } from "hooks/useStore";
-import { selectProvider } from "store/features/common/slice";
+import React, { useEffect, useState } from 'react';
+import ReactSelect, { StylesConfig } from 'react-select';
+import { Auth, Provider } from '@samudai_xyz/gateway-consumer-types';
 import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
+import { selectStyles } from 'root/constants/selectStyles';
+import { selectProvider } from 'store/features/common/slice';
+import { useGetParcelBalanceMutation } from 'store/services/payments/payments';
+import { useTypedSelector } from 'hooks/useStore';
 import { parcelSign } from 'utils/parcelUtils';
-import { useGetParcelBalanceMutation } from "store/services/payments/payments";
+import { IPaymentCurrency } from 'utils/types/Payments';
+import css from './payout-field.module.scss';
 
 interface CurrencyFieldProps {
-  value: string;
-  daoid: string;
-  provider: Provider;
-  onChange?: (currency: string) => void;
-  className?: string;
-  disabled?: boolean;
-  placeholder?: string;
+    value: string;
+    daoid: string;
+    provider: Provider;
+    onChange?: (currency: string) => void;
+    className?: string;
+    disabled?: boolean;
+    placeholder?: string;
 }
 
 const styles: StylesConfig<any> = {
@@ -37,120 +37,132 @@ const styles: StylesConfig<any> = {
         ...selectStyles.option?.(base, props),
         padding: '2px 14px',
     }),
+    valueContainer: (base, props) => ({
+        ...selectStyles.valueContainer?.(base, props),
+        display: 'flex'
+    })
 };
 
 const CurrencyField: React.FC<CurrencyFieldProps> = (props) => {
-  const { value, daoid, onChange, provider, className, disabled, placeholder } = props;
+    const { value, daoid, onChange, provider, className, disabled, placeholder } = props;
 
-  const [currencyList, setCurrencyList] = useState<IPaymentCurrency[]>(
-    [] as IPaymentCurrency[]
-  );
-  
-  const providerEth = useTypedSelector(selectProvider);
-  const [getParcelBalance] = useGetParcelBalanceMutation();
+    const [currencyList, setCurrencyList] = useState<IPaymentCurrency[]>([] as IPaymentCurrency[]);
 
-  const handleChange = (item: any) => {
-    onChange?.(item.value);
-  }
+    const providerEth = useTypedSelector(selectProvider);
+    const [getParcelBalance] = useGetParcelBalanceMutation();
 
-  useEffect(() => {
-    const getCurrency = async () => {
-      setCurrencyList([] as IPaymentCurrency[]);
-      let value;
-      let currencyVal: IPaymentCurrency[] = [];
-      if (provider.provider_type === 'gnosis') {
-        if (!!providerEth && !!provider.chain_id) {
-          value = new Gnosis(providerEth, provider.chain_id);
-          const res = (await value.getSafeBalance(
-            provider.address!
-          )) as GnosisTypes.SafeBalanceUsdResponse[];
-          console.log(value, res);
-          if (res.length > 0) {
-            res.forEach((item: GnosisTypes.SafeBalanceUsdResponse, id: number) => {
-              currencyVal.push({
-                currency: !!item.token
-                ? item.token.name
-                : provider.chain_id === 1 || provider.chain_id === 5
-                ? 'ETH'
-                : 'MATIC',
-                symbol: !!item.token
-                ? item.token.name
-                : provider.chain_id === 1 || provider.chain_id === 5
-                ? 'ETH'
-                : 'MATIC',
-                balance: item.balance,
-                token_address: item.tokenAddress,
-                value: !!item.token
-                ? item.token.name
-                : provider.chain_id === 1 || provider.chain_id === 5
-                ? 'ETH'
-                : 'MATIC',
-              });
-            });
-            setCurrencyList(currencyVal);
-          }
-        }
-      } else if (provider.provider_type === 'parcel') {
-        if (!!provider.chain_id) {
-          // setCurrency({} as IPaymentCurrency);
-          setCurrencyList([] as IPaymentCurrency[]);
-          const auth: Auth = await parcelSign(providerEth!);
-          const payload = {
-            auth,
-            chainId: provider.chain_id,
-            safeAddress: provider.address,
-          };
-          getParcelBalance(payload)
-            .unwrap()
-            .then((res) => {
-              if ((res?.data?.balances as GnosisTypes.SafeBalanceUsdResponse[]).length > 0) {
-                res.data?.balances.forEach((item: GnosisTypes.SafeBalanceUsdResponse) => {
-                  currencyVal.push({
-                    currency: !!item.token
-                    ? item.token.name
-                    : provider.chain_id === 1 || provider.chain_id === 5
-                    ? 'ETH'
-                    : 'MATIC',
-                    symbol: !!item.token
-                    ? item.token.name
-                    : provider.chain_id === 1 || provider.chain_id === 5
-                    ? 'ETH'
-                    : 'MATIC',
-                    balance: item.balance,
-                    token_address: item.tokenAddress,
-                    value: !!item.token
-                    ? item.token.name
-                    : provider.chain_id === 1 || provider.chain_id === 5
-                    ? 'ETH'
-                    : 'MATIC',
-                  });
-                });
-                setCurrencyList(currencyVal);
-              }
-            });
-        }
-      } else if (provider.provider_type === 'wallet') {
-        console.log(providerEth?._network.name);
-      }
+    const handleChange = (item: any) => {
+        onChange?.(item.value);
     };
-    getCurrency();
-  }, [provider, daoid, providerEth]);
 
-  return (
-    <ReactSelect
-      className={className}
-      options={currencyList.map(currency => ({ value: currency.value, label: currency.value }))}
-      value={{ value: value, label: value }}
-      classNamePrefix="rs"
-      onChange={handleChange}
-      styles={styles}
-      formatOptionLabel={(data: { label: string; value: string }) => (
-          <p className={css.payout_label}>{data.label}</p>
-      )}
-      isDisabled={disabled}
-      placeholder={placeholder}
-    />
-  );
+    useEffect(() => {
+        const getCurrency = async () => {
+            setCurrencyList([] as IPaymentCurrency[]);
+            let value;
+            let currencyVal: IPaymentCurrency[] = [];
+            if (provider.provider_type === 'gnosis') {
+                if (!!providerEth && !!provider.chain_id) {
+                    value = new Gnosis(providerEth, provider.chain_id);
+                    const res = (await value.getSafeBalance(
+                        provider.address!
+                    )) as GnosisTypes.SafeBalanceUsdResponse[];
+                    console.log(value, res);
+                    if (res.length > 0) {
+                        res.forEach((item: GnosisTypes.SafeBalanceUsdResponse, id: number) => {
+                            currencyVal.push({
+                                currency: !!item.token
+                                    ? item.token.name
+                                    : provider.chain_id === 1 || provider.chain_id === 5
+                                    ? 'ETH'
+                                    : 'MATIC',
+                                symbol: !!item.token
+                                    ? item.token.name
+                                    : provider.chain_id === 1 || provider.chain_id === 5
+                                    ? 'ETH'
+                                    : 'MATIC',
+                                balance: item.balance,
+                                token_address: item.tokenAddress,
+                                value: !!item.token
+                                    ? item.token.name
+                                    : provider.chain_id === 1 || provider.chain_id === 5
+                                    ? 'ETH'
+                                    : 'MATIC',
+                            });
+                        });
+                        setCurrencyList(currencyVal);
+                    }
+                }
+            } else if (provider.provider_type === 'parcel') {
+                if (!!provider.chain_id) {
+                    // setCurrency({} as IPaymentCurrency);
+                    setCurrencyList([] as IPaymentCurrency[]);
+                    const auth: Auth = await parcelSign(providerEth!);
+                    const payload = {
+                        auth,
+                        chainId: provider.chain_id,
+                        safeAddress: provider.address,
+                    };
+                    getParcelBalance(payload)
+                        .unwrap()
+                        .then((res) => {
+                            if (
+                                (res?.data?.balances as GnosisTypes.SafeBalanceUsdResponse[])
+                                    .length > 0
+                            ) {
+                                res.data?.balances.forEach(
+                                    (item: GnosisTypes.SafeBalanceUsdResponse) => {
+                                        currencyVal.push({
+                                            currency: !!item.token
+                                                ? item.token.name
+                                                : provider.chain_id === 1 || provider.chain_id === 5
+                                                ? 'ETH'
+                                                : 'MATIC',
+                                            symbol: !!item.token
+                                                ? item.token.name
+                                                : provider.chain_id === 1 || provider.chain_id === 5
+                                                ? 'ETH'
+                                                : 'MATIC',
+                                            balance: item.balance,
+                                            token_address: item.tokenAddress,
+                                            value: !!item.token
+                                                ? item.token.name
+                                                : provider.chain_id === 1 || provider.chain_id === 5
+                                                ? 'ETH'
+                                                : 'MATIC',
+                                        });
+                                    }
+                                );
+                                setCurrencyList(currencyVal);
+                            }
+                        });
+                }
+            } else if (provider.provider_type === 'wallet') {
+                console.log(providerEth?._network.name);
+            }
+        };
+        getCurrency();
+    }, [provider, daoid, providerEth]);
+
+    return (
+        <ReactSelect
+            className={className}
+            options={currencyList.map((currency) => ({
+                value: currency.value,
+                label: currency.value,
+            }))}
+            value={{ value: value, label: value }}
+            classNamePrefix="rs"
+            onChange={handleChange}
+            styles={styles}
+            isMulti={false}
+            isSearchable={false}
+            formatOptionLabel={(data: { label: string; value: string }) => (
+                <p className={css.payout_label}>{data.label}</p>
+            )}
+            isDisabled={disabled}
+            placeholder={placeholder}
+        />
+    );
 };
 
 export default CurrencyField;

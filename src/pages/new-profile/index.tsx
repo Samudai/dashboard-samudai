@@ -21,6 +21,7 @@ import css from './profile.module.scss';
 import usePopup from 'hooks/usePopup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Invite from 'components/UserProfile/InvitePopUp';
+import Button from 'ui/@buttons/Button/Button';
 import Sprite from 'components/sprite';
 import { useNavigate } from 'react-router-dom';
 
@@ -50,9 +51,14 @@ const Profile: React.FC = () => {
                                 <PersonAddIcon />
                                 <span>Invite</span>
                             </button>
-                            <button className={css.contributor_editBtn} onClick={() => navigate('/' + getMemberId() + '/settings/contributor')}>
-                                <Sprite url="/img/sprite.svg#pen" />
-                            </button>
+                            <Button 
+                                className={css.customizeBtn}
+                                onClick={() => navigate( `/${userData?.member.member_id}/settings/contributor`)}
+                                color="orange"
+                            >
+                                <Sprite url="/img/sprite.svg#edit-pen" />
+                                <span>Customize</span>
+                            </Button>
                         </div>
                     }
                 />

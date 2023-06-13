@@ -1,8 +1,9 @@
 .works {
-    padding: 45px 30px 30px;
+    padding: 35px 30px 30px;
 }
 .subtitle {
     margin-top: 36px;
+    font: $fontSmall;
 }
 .textarea {
     max-height: 105px;
@@ -11,6 +12,13 @@
     border-radius: 15px;
     height: 1em;
     background: $clr-black-main;
+}
+.empty {
+    margin-top: 24px;
+    max-width: 342px;
+
+    font: $font16;
+    color: $clr-gray-dark;
 }
 .postBtn {
     margin-top: 48px;

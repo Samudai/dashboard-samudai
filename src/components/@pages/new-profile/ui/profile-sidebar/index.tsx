@@ -23,9 +23,6 @@ export const ProfileSidebar: React.FC = () => {
         if (!userData?.socials) return obj;
 
         return userData?.socials.reduce((acc, item) => {
-            // if(item.url) {
-            //     acc[item.type] = item.url;
-            // }
             acc[item.type] = item.url;
             return acc;
         }, obj);

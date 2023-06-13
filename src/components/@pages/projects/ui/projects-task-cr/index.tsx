@@ -500,6 +500,7 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                                         type: 'task',
                                         id: taskData?.task_id!,
                                     }}
+                                    className={css.payoutItem}
                                     title={taskData.title}
                                     access={access}
                                 />

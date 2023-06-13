@@ -78,9 +78,9 @@
 }
 .members_dropdown {
     position: absolute;
-    top: calc(100% + 26px);
+    top: calc(100% + 8px);
     z-index: 300;
-    padding: 14px 12px;
+    padding: 12px 8px;
     background: $clr-black-main;
     border-radius: 16px;
     width: 260px;
@@ -98,8 +98,10 @@
 
     [data-role='input'] {
         padding-inline: 8px;
-        min-height: 43px;
+        min-height: 53px;
         transform: translateY(0.1em);
+
+        color: $clr-green;
     }
 }
 .members_dropdown_list {

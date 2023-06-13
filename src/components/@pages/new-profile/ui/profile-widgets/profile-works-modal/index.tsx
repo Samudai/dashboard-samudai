@@ -52,14 +52,20 @@ export const ProfileWorksModal: React.FC<ProfileWorksModalProps> = ({
             });
     };
 
-    console.log(works);
-
     return (
-        <Popup className={css.works} dataParentId="profile_works_modal">
+        <Popup className={css.works} dataParentId="profile_works_modal" onClose={onClose}>
             <PopupTitle icon="/img/icons/setup.png" title="Open to Work" />
+
             <PopupSubtitle text="Select relevant roles" className={css.subtitle} />
-            <SetupSkillsSelected skills={works} onRemoveSkill={onRemoveTags} />
+
+            {works.length === 0 ? (
+                <p className={css.empty}>Simply Search and add what you’re open to work for.</p>
+            ) : (
+                <SetupSkillsSelected skills={works} onRemoveSkill={onRemoveTags} />
+            )}
+
             <PopupSubtitle text="Add new roles" className={css.subtitle} />
+
             <TextArea
                 placeholder="Type text..."
                 className={css.textarea}
@@ -80,7 +86,7 @@ export const ProfileWorksModal: React.FC<ProfileWorksModalProps> = ({
                 data-analytics-click="add_new_roles_input"
             />
             <Button
-                color="green"
+                color="orange"
                 className={css.postBtn}
                 onClick={handleTags}
                 data-analytics-click="done_button"

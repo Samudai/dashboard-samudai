@@ -10,17 +10,24 @@ import { usePayouts } from 'components/tasks-board/lib/hooks/use-payouts';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import css from './payout-item.module.scss';
+import clsx from 'clsx';
 
 interface PayoutItemProps {
     link: {
-        type: 'task' | 'subtask';
-        id: string;
-    };
-    title?: string;
-    access?: boolean;
+        type: 'task' | 'subtask',
+        id: string
+    },
+    className?: string;
+    title?: string,
+    access?: boolean,
 }
 
-export const PayoutItem: React.FC<PayoutItemProps> = ({ link, title, access }) => {
+export const PayoutItem: React.FC<PayoutItemProps> = ({
+    link,
+    title,
+    access,
+    className
+}) => {
     const [selectedContributors, setSelectedContributors] = useState<IMember[]>([]);
     const payoutList = useTypedSelector(payoutsList);
     const { data } = usePayouts(link);
@@ -66,16 +73,16 @@ export const PayoutItem: React.FC<PayoutItemProps> = ({ link, title, access }) =
 
     return (
         <ProjectsAccordeon
-            className={css.item}
+            className={clsx(css.item, className)}
             classNameActive={css.itemActive}
             dataAnalyticsId="payout_item"
             button={
                 <div className={css.item_button}>
-                    <Checkbox
+                    {/* <Checkbox
                         className={css.item_checkbox}
                         active={(stats && stats.count === stats.done) || false}
-                    />
-                    <h4 className={css.item_title}>{title || data.title}</h4>
+                    /> */}
+                    <h4 className={css.item_title} data-class="title">{title || data.title}</h4>
                     {stats === null && access && (
                         <button className={css.item_addPayoutBtn}>
                             <PlusIcon />
@@ -87,7 +94,7 @@ export const PayoutItem: React.FC<PayoutItemProps> = ({ link, title, access }) =
                             {stats.done} of {stats.count} Payout Set
                         </p>
                     )}
-                    <ArrowDownIcon className={css.item_downIcon} />
+                    <ArrowDownIcon data-class="arrow" className={css.item_downIcon} />
                 </div>
             }
             content={

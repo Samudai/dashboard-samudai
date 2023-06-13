@@ -54,7 +54,7 @@ export const JobsSkills: React.FC<JobsSkillsProps> = ({
 
     return (
         <div className={css.skills}>
-            <h4 className={css.skills_title}>Skills</h4>
+            {/* <h4 className={css.skills_title}>Skills</h4> */}
 
             {!readOnly && (
                 <div className={css.field_wrapper} ref={fieldRef}>

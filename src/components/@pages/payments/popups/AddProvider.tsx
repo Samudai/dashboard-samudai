@@ -91,16 +91,23 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
         provider.name === 'gnosis' ? funGnosis() : funParcel();
     }, [provider.name, providerEth]);
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (!addressValue.value || !nameValue || !chainId) {
-      toast('Failure', 5000, 'Input Field cannot be empty', '')();
-      return;
-    }
-    if (addressValue.value && onSubmit) {
-      if (!!providerEth && provider.value === 'gnosis') {
-        // const gnosis = new Gnosis(providerEth, chain.chain_id);
-        // const result = await gnosis.verifySafe(addressValue.value);
+    const handleChangeProvider = (provider: IProviderList) => {
+        setProvider(provider);
+    };
+    const handleChangeChain = (chain: IChainList) => {
+        setChain(chain);
+    };
+
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        if (!addressValue.value || !nameValue || !chainId) {
+            toast('Failure', 5000, 'Input Field cannot be empty', '')();
+            return;
+        }
+        if (addressValue.value && onSubmit) {
+            if (!!providerEth && provider.value === 'gnosis') {
+                // const gnosis = new Gnosis(providerEth, chain.chain_id);
+                // const result = await gnosis.verifySafe(addressValue.value);
 
                 try {
                     const res = await onSubmit({
@@ -160,13 +167,13 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
                         />
                         <Input
                             className="add-payments__address"
+                            data-analytics-click="provider_name_input"
                             value={name}
                             title="Name"
-                            placeholder="Type link here..."
+                            placeholder="Type the name of the provider..."
                             name="address"
                             onChange={setName}
                             autoComplete="off"
-                            data-analytics-click="provider_name_input"
                         />
                         <Select
                             className="add-payments__provider-select"
@@ -180,7 +187,7 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
                             formatOptionLabel={(data: { value: string }) => (
                                 <div style={{ color: 'white' }}>{data.value}</div>
                             )}
-              placeholder="Choose Wallet"
+                            placeholder="Choose Wallet"
                             isMulti={false}
                             isSearchable={false}
                             styles={paymentsSelectStyles}

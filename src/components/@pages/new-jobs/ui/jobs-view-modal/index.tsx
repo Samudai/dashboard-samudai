@@ -160,14 +160,14 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                         </div>
                     </div>
                 </div>
-                <div className={clsx(css.view_row, css.task_row)} data-size="205">
+                {/* <div className={clsx(css.view_row, css.task_row)} data-size="205">
                     {Boolean(data.task_id) && (
                         <div className={css.view_col}>
                             <h4 className={css.view_subtitle}>Associated Task</h4>
                             <p className={css.project}>{data.task_name}</p>
                         </div>
                     )}
-                </div>
+                </div> */}
             </div>
 
             {!isApply && (
