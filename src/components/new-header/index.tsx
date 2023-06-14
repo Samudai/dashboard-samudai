@@ -109,9 +109,8 @@ const Header: React.FC = () => {
             Object.values(contributorProgressData).forEach(item => {
                 if (item) {
                     level = level + 1;
-                }
-                else return;
-            })
+                } else return;
+            });
         }
         return level + 1;
     }, [contributorProgressResponse, accountData, memberType])
