@@ -32,6 +32,10 @@
         padding: 0;
         flex: 1 0 auto;
         position: relative;
+        max-width: 100%;
+
+        display: flex;
+        justify-content: flex-start;
     }
 
     &Void {
@@ -70,6 +74,20 @@
     color: $clr-white;
     padding: 8px 0;
     width: 100%;
+
+    &Box {
+        padding: 8px;
+        background: $clr-black;
+        border-radius: 4px;
+        font: 600 14px/1 $lato;
+        color: $clr-white;
+        width: auto;
+        max-width: 100%;
+        overflow: hidden;
+        width: 20px;
+
+        caret-color: $clr-green;
+    }
 }
 .minput_hint_list {
     width: 210px;

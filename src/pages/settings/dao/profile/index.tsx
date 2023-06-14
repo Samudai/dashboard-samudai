@@ -221,7 +221,7 @@ const Profile: React.FC = () => {
                 </div>
 
                 <div className={css.item}>
-                    <h3 className={css.title}>Configure Join Dao</h3>
+                    <h3 className={css.title}>New Member Application Link</h3>
 
                     <InputEditable 
                         input={state.member_application}
@@ -240,7 +240,7 @@ const Profile: React.FC = () => {
                 </div>
 
                 <div className={css.item}>
-                    <h3 className={css.title}>Add POC for DAO</h3>
+                    <h3 className={css.title}>Select Point of Contact for DAOs</h3>
 
                     <SettingsPoc 
                         value={state.poc}

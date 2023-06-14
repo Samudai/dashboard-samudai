@@ -372,248 +372,169 @@ const Profile: React.FC<ProfileProps> = (props) => {
         setFormData({ ...formData, NFT: file, avatar: null });
     };
 
-    // return <SettingsProfileSkeleton />
-
-    console.log(formData);
-
     return (
         <div
             className={css.main}
             data-analytics-page="settings_contributor_profile"
             data-analytics-parent="profile_settings"
         >
-            <div className={css.tabs}>
-                {Object.values(ContributorTabs).map((item) => (
-                    <button
-                        className={clsx(css.tabs_item, item === tab && css.tabs_itemActive)}
-                        onClick={() => setTab(item)}
-                    >
-                        <span>{item}</span>
-                    </button>
-                ))}
-            </div>
 
             <div className={css.root}>
-                <ShowIf
-                    condition={tab === ContributorTabs.ABOUT_YOU}
-                    children={
-                        <div className={css.item}>
-                            <h3 className={css.aboutTitle}>About You</h3>
+                <div className={css.item} id="about">
+                    <ProfilePicture
+                        className={css.avatar}
+                        avatar={formData.avatar || formData.NFT}
+                        onChange={handleAvatar}
+                        handleNFT={handleNFT}
+                    />
+                </div>
+
+                <div className={css.item}>
+                    <div className={css.inputWrapper}>
+                        <h3 className={css.inputTitle}>Name*</h3>
+                        <Input
+                            placeholder="Name"
+                            value={formData.name}
+                            onChange={handleChange('name')}
+                            className={css.input}
+                            data-analytics-click="name_input"
+                        />
+                    </div>
+                </div>
+
+                <div className={css.item}>
+                    <div className={css.inputWrapper}>
+                        <h3 className={css.inputTitle}>Username*</h3>
+                        <Input
+                            placeholder="Username"
+                            value={formData.username}
+                            onChange={handleChange('username')}
+                            className={css.input}
+                            error={!isValid && 'Please enter a different username'}
+                            data-analytics-click="username_input"
+                        />
+                    </div>
+                </div>
+
+                <div className={css.item}>
+                    <div className={css.inputWrapper}>
+                        <h3 className={css.inputTitle}>Present Role</h3>
+                        <Input
+                            placeholder="Senior Frontend Developer"
+                            value={formData.present_role}
+                            onChange={handleChange('present_role')}
+                            className={css.input}
+                        />
+                    </div>
+                </div>
+
+                <div className={css.item}>
+                    <div className={css.inputWrapper}>
+                        <h3 className={css.inputTitle}>
+                            <span>Bio*</span>
+                            <span data-gray>(120 characters)</span>
+                        </h3>
+                        <TextArea
+                            placeholder="BIO"
+                            value={formData.bio}
+                            onChange={(ev) => setFormData({ ...formData, bio: ev.target.value })}
+                            className={css.textarea}
+                        />
+                    </div>
+                </div>
+
+                {subDomain && (
+                    <div className={css.item}>
+                        <div className={css.inputWrapper}>
+                            <h3 className={css.inputTitle}>Subdomain</h3>
+                            <p className={css.subdomain} style={{ color: '#b2ffc3' }}>
+                                {subDomain}
+                            </p>
                         </div>
-                    }
-                />
+                    </div>
+                )}
 
-                <ShowIf
-                    condition={tab === ContributorTabs.ABOUT_YOU}
-                    children={
-                        <>
-                            <div className={css.item}>
-                                <ProfilePicture
-                                    className={css.avatar}
-                                    avatar={formData.avatar || formData.NFT}
-                                    onChange={handleAvatar}
-                                    handleNFT={handleNFT}
-                                />
-                            </div>
+                <div className={css.item} id="links">
+                    <h3 className={css.inputTitle}>Portfolio links* <strong>(atleast 1)</strong></h3>
+                    <PorfolioLinks
+                        className={css.portfolioLinks}
+                        links={formData.links}
+                        filledLinks={userLinks}
+                        onChange={handleLinks}
+                    />
+                </div>
 
-                            <div className={css.item}>
-                                <div className={css.inputWrapper}>
-                                    <h3 className={css.inputTitle}>Name*</h3>
-                                    <Input
-                                        placeholder="Name"
-                                        value={formData.name}
-                                        onChange={handleChange('name')}
-                                        className={css.input}
-                                        data-analytics-click="name_input"
-                                    />
-                                </div>
-                            </div>
+                <div className={css.item} id="skills">
+                    <EditProfileSkills
+                        className={css.skills}
+                        skills={formData.skills}
+                        hints={[]}
+                        onAddSkill={handleAddSkill}
+                        onRemoveSkill={handleRemoveSkill}
+                    />
+                </div>
 
-                            <div className={css.item}>
-                                <div className={css.inputWrapper}>
-                                    <h3 className={css.inputTitle}>Username*</h3>
-                                    <Input
-                                        placeholder="Username"
-                                        value={formData.username}
-                                        onChange={handleChange('username')}
-                                        className={css.input}
-                                        error={!isValid && 'Please enter a different username'}
-                                        data-analytics-click="username_input"
-                                    />
-                                </div>
-                            </div>
+                <div className={css.item}>
+                    <div className={css.openFor}>
+                        <h3 className={css.openFor_title}>Open for Jobs</h3>
+                        <Switch
+                            className={css.openFor_switch}
+                            active={formData.open_for_opportunity}
+                            onClick={() =>
+                                setFormData({
+                                    ...formData,
+                                    open_for_opportunity: !formData.open_for_opportunity,
+                                })
+                            }
+                        />
+                    </div>
+                </div>
 
-                            <div className={css.item}>
-                                <div className={css.inputWrapper}>
-                                    <h3 className={css.inputTitle}>Present Role</h3>
-                                    <Input
-                                        placeholder="Example: Frontend Developer"
-                                        value={formData.present_role}
-                                        onChange={handleChange('present_role')}
-                                        className={css.input}
-                                    />
-                                </div>
-                            </div>
+                <div className={css.item}>
+                    <EditProfileSkills
+                        title="Open to Work"
+                        subtitle="Domains you’re open to work"
+                        skills={formData.domain_tags_for_work}
+                        hints={[]}
+                        onAddSkill={handleAddJobTags}
+                        onRemoveSkill={handleRemoveJobTags}
+                    />
+                </div>
 
-                            <div className={css.item}>
-                                <div className={css.inputWrapper}>
-                                    <h3 className={css.inputTitle}>
-                                        <span>Bio*</span>
-                                        <span data-gray>(120 characters)</span>
-                                    </h3>
-                                    <TextArea
-                                        placeholder="BIO"
-                                        value={formData.bio}
-                                        onChange={(ev) =>
-                                            setFormData({ ...formData, bio: ev.target.value })
-                                        }
-                                        className={css.textarea}
-                                    />
-                                </div>
-                            </div>
+                <div className={css.item} id="rate">
+                    <h3 className={css.itemTitle}>Hourly Rate</h3>
 
-                            {subDomain && (
-                                <div className={css.item}>
-                                    <div className={css.inputWrapper}>
-                                        <h3 className={css.inputTitle}>Subdomain</h3>
-                                        <p className={css.subdomain} style={{ color: '#b2ffc3' }}>
-                                            {subDomain}
-                                        </p>
-                                    </div>
-                                </div>
-                            )}
-                        </>
-                    }
-                />
+                    <div className={css.rate}>
+                        <Select className={css.rate_select} closeClickOuside>
+                            <Select.Button className={css.rate_select_btn} disabled arrow>
+                                USDT
+                            </Select.Button>
 
-                <ShowIf
-                    condition={
-                        tab === ContributorTabs.ABOUT_YOU || tab === ContributorTabs.PORTFOLIO_LINKS
-                    }
-                    children={
-                        <div className={css.item}> 
-                            <h3 className={css.inputTitle}>
-                                Portfolio links* <strong>(atleast 1)</strong>
-                            </h3>
-                            <PorfolioLinks
-                                className={css.portfolioLinks}
-                                links={formData.links}
-                                filledLinks={userLinks}
-                                onChange={handleLinks}
-                            />
-                        </div>
-                    }
-                />
-                <ShowIf
-                    condition={tab === ContributorTabs.ABOUT_YOU || tab === ContributorTabs.SKILLS}
-                    children={
-                        <div className={css.item}>
-                            <EditProfileSkills
-                                title="Add new skills*"
-                                className={css.skills}
-                                skills={formData.skills}
-                                hints={[]}
-                                onAddSkill={handleAddSkill}
-                                onRemoveSkill={handleRemoveSkill}
-                            />
-                        </div>
-                    }
-                />
+                            <Select.List className={css.rate_select_list}>
+                                <Select.Item className={css.rate_select_item}>BNB</Select.Item>
+                                <Select.Item className={css.rate_select_item}>BUSD</Select.Item>
+                                <Select.Item className={css.rate_select_item}>ETH</Select.Item>
+                            </Select.List>
+                        </Select>
 
-                <ShowIf
-                    condition={tab === ContributorTabs.ABOUT_YOU}
-                    children={
-                        <>
-                            <div className={css.item}>
-                                <div className={css.openFor}>
-                                    <h3 className={css.openFor_title}>Open for Jobs</h3>
-                                    <Switch
-                                        className={css.openFor_switch}
-                                        active={formData.open_for_opportunity}
-                                        onClick={() =>
-                                            setFormData({
-                                                ...formData,
-                                                open_for_opportunity:
-                                                    !formData.open_for_opportunity,
-                                            })
-                                        }
-                                    />
-                                </div>
-                            </div>
+                        <Input
+                            className={css.rate_input}
+                            placeholder="Amount"
+                            value={formData.hourly_rate || ''}
+                            onChange={(e) => {
+                                const re = /^\d+(\.\d+)*$/;
+                                if (e.target.value === '' || re.test(e.target.value)) {
+                                    setFormData({
+                                        ...formData,
+                                        hourly_rate: +e.target.value,
+                                    });
+                                }
+                            }}
+                        />
+                    </div>
+                </div>
 
-                            <div className={css.item}>
-                                <EditProfileSkills
-                                    title="Open to Work*"
-                                    subtitle="Domains you’re open to work"
-                                    skills={formData.domain_tags_for_work}
-                                    hints={[]}
-                                    onAddSkill={handleAddJobTags}
-                                    onRemoveSkill={handleRemoveJobTags}
-                                    placeholder='Input domain tags'
-                                />
-                            </div>
-                        </>
-                    }
-                />
-
-                <ShowIf
-                    condition={
-                        tab === ContributorTabs.ABOUT_YOU || tab === ContributorTabs.HOURLY_RATE
-                    }
-                    children={
-                        <div className={css.item}>
-                            <h3 className={css.itemTitle}>Hourly Rate</h3>
-
-                            <div className={css.rate}>
-                                <Select className={css.rate_select} closeClickOuside>
-                                    <Select.Button className={css.rate_select_btn} disabled arrow>
-                                        USDT
-                                    </Select.Button>
-
-                                    <Select.List className={css.rate_select_list}>
-                                        <Select.Item className={css.rate_select_item}>
-                                            BNB
-                                        </Select.Item>
-                                        <Select.Item className={css.rate_select_item}>
-                                            BUSD
-                                        </Select.Item>
-                                        <Select.Item className={css.rate_select_item}>
-                                            ETH
-                                        </Select.Item>
-                                    </Select.List>
-                                </Select>
-
-                                <Input
-                                    className={css.rate_input}
-                                    placeholder="Amount"
-                                    value={formData.hourly_rate || ''}
-                                    onChange={(e) => {
-                                        const re = /^\d+(\.\d+)*$/;
-                                        if (e.target.value === '' || re.test(e.target.value)) {
-                                            setFormData({
-                                                ...formData,
-                                                hourly_rate: +e.target.value,
-                                            });
-                                        }
-                                    }}
-                                />
-
-                                {/* <SettingsDropdown className={css.rate_settings}>
-                                    <SettingsDropdown.Item>Option 1</SettingsDropdown.Item>
-                                    <SettingsDropdown.Item>Option 2</SettingsDropdown.Item>
-                                    <SettingsDropdown.Item>Option 3</SettingsDropdown.Item>
-                                </SettingsDropdown> */}
-                            </div>
-                        </div>
-                    }
-                />
-
-                <Button
-                    color="green"
-                    className={css.saveBtn}
-                    onClick={handleSave}
-                    data-analytics-click="save_button"
-                >
+                <Button color="green" className={css.saveBtn} onClick={handleSave}>
                     <span>Save</span>
                 </Button>
             </div>

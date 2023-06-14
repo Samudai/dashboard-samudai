@@ -18,6 +18,7 @@ interface HeaderNavProps {
 }
 
 export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links }) => {
+    const { daoid: currentDaoId } = useParams();
     const daoType = useDaoType();
     const trialDashboard = useTypedSelector(selectTrialDashboard);
     const discordModal = usePopup();
@@ -35,13 +36,13 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links })
                                 {link.type === 'dashboard-dash' && (
                                     <HeaderView
                                         name={link.name}
-                                        href={link.getHref({ daoId, accountId })}
+                                        href={link.getHref({ daoId, accountId, currentDaoId })}
                                         data-analytics-click={`header_nav_dashboard`}
                                     />
                                 )}
                                 {link.type === 'link' && (
                                     <NavLink
-                                        to={link.getHref({ daoId, accountId })}
+                                        to={link.getHref({ daoId, accountId, currentDaoId })}
                                         className={css.nav_item}
                                         end={link.exact}
                                         data-analytics-click={`header_nav_${link.name}`}

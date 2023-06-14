@@ -20,6 +20,7 @@ interface MultiSelectProps<T extends BaseObject> {
     maxOptions?: number;
     maxShow?: number;
     disabled?: boolean;
+    box?: boolean;
     formatOption?: (item: T) => JSX.Element;
     onChange: (data: T[]) => void;
     dataClickId?: string;
@@ -39,6 +40,7 @@ function MultiSelect<T extends BaseObject>({
     disabled,
     maxOptions,
     dataClickId,
+    box,
 }: MultiSelectProps<T>) {
     const inputRef = useRef<HTMLInputElement>(null);
     const [inputValue, setInputValue] = useState('');
@@ -83,6 +85,13 @@ function MultiSelect<T extends BaseObject>({
     //         inputRef.current.onkeydown();
     //     }
     // }, [inputRef]);
+
+    useEffect(() => {
+        if (!box || !inputRef.current) return;
+        const input = inputRef.current;
+        input.style.width = '';
+        input.style.width = Math.max(inputRef.current?.scrollWidth, 20) + 'px';
+    }, [box, inputValue]);
 
     useEffect(() => {
         getHints();
@@ -149,7 +158,10 @@ function MultiSelect<T extends BaseObject>({
                                 }}
                                 data-analytics-click={`${dataClickId}_add_input`}
                                 placeholder={`Select or Add ${title}`}
-                                className={css.minput_input}
+                                className={clsx(
+                                    css.minput_input,
+                                    box && inputValue.length > 0 && css.minput_inputBox
+                                )}
                             />
                             {!!hints.length && (
                                 <ul className={css.minput_hint_list}>

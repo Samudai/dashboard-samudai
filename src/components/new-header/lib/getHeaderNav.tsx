@@ -2,8 +2,9 @@ import SearchStatusIcon from 'ui/SVG/SearchStatusIcon';
 import SidebarIcons from 'ui/SVG/sidebar';
 
 export type HeaderNavItem = {
-    name: string;
-    icon: () => JSX.Element;
+    name?: string;
+    icon?: () => JSX.Element;
+    onlyNav?: boolean;
     sublinks: HeaderNavSubLink[];
 };
 
@@ -17,6 +18,7 @@ export type HeaderNavSubLink = {
 
 export type HeaderNavSubLinkPayload = {
     daoId?: string;
+    currentDaoId?: string;
     accountId?: string;
 };
 
@@ -24,12 +26,29 @@ export const getProfileNav = (): HeaderNavItem => ({
     name: 'Account',
     icon: () => <SidebarIcons.Sms />,
     sublinks: [
-        { type: 'link', name: 'Profile', getHref: (payload) => `/${payload?.accountId}/profile`, exact: true},
-        { type: 'link', name: 'Projects', getHref: (payload) => `/${payload?.accountId}/profile/projects` },
-        { type: 'link', name: 'Connections', getHref: (payload) => `/${payload?.accountId}/connections` },
-        { type: 'link', name: 'Settings', getHref: (payload) => `/${payload?.accountId}/settings/contributor` },
+        {
+            type: 'link',
+            name: 'Profile',
+            getHref: (payload) => `/${payload?.accountId}/profile`,
+            exact: true,
+        },
+        {
+            type: 'link',
+            name: 'Projects',
+            getHref: (payload) => `/${payload?.accountId}/profile/projects`,
+        },
+        {
+            type: 'link',
+            name: 'Connections',
+            getHref: (payload) => `/${payload?.accountId}/connections`,
+        },
+        {
+            type: 'link',
+            name: 'Settings',
+            getHref: (payload) => `/${payload?.accountId}/settings/contributor`,
+        },
     ],
-})
+});
 
 export const getHeaderNav = (): HeaderNavItem[] => [
     {
@@ -41,25 +60,6 @@ export const getHeaderNav = (): HeaderNavItem[] => [
                 name: 'Dashboard',
                 getHref: (payload) => `/${payload?.daoId}/dashboard/1`,
             },
-            // {
-            //     daoType: 'Contributor',
-            //     type: 'link',
-            //     name: 'Profile',
-            //     getHref: (payload) => `/${payload?.accountId}/profile`,
-            //     exact: true
-            // },
-            // {
-            //     daoType: 'Contributor',
-            //     type: 'link',
-            //     name: 'Projects',
-            //     getHref: (payload) => `/${payload?.accountId}/profile/projects`,
-            // },
-            // {
-            //     daoType: 'Contributor',
-            //     type: 'link',
-            //     name: 'Clans',
-            //     getHref: (payload) => `/${payload?.accountId}/profile/clans`,
-            // },
             {
                 type: 'link',
                 name: 'Projects',
@@ -103,7 +103,45 @@ export const getHeaderNav = (): HeaderNavItem[] => [
             { type: 'link', name: 'Task', getHref: () => '/jobs/tasks' },
             { type: 'link', name: 'Bounty', getHref: () => '/jobs/bounty' },
             { type: 'link', name: 'Applicants', getHref: () => '/jobs/applicants' },
-            { type: 'link', name: 'Applied Job', getHref: () => '/jobs/applied' }
+            { type: 'link', name: 'Applied Job', getHref: () => '/jobs/applied' },
+        ],
+    },
+    {
+        name: 'Settings',
+        onlyNav: true,
+        sublinks: [
+            { 
+                type: 'link', 
+                name: 'DAO', 
+                getHref: (payload) => `/${payload?.currentDaoId}/settings/dao/profile` 
+            },
+            {
+                type: 'link',
+                name: 'Contributor',
+                getHref: (payload) => `/${payload?.currentDaoId}/settings/contributor`,
+            },
+        ],
+    },
+    {
+        name: 'Account',
+        onlyNav: true,
+        sublinks: [
+            {
+                type: 'link',
+                name: 'Profile',
+                getHref: (payload) => `/${payload?.accountId}/profile`,
+                exact: true,
+            },
+            {
+                type: 'link',
+                name: 'Projects',
+                getHref: (payload) => `/${payload?.accountId}/profile/projects`,
+            },
+            {
+                type: 'link',
+                name: 'Connections',
+                getHref: (payload) => `/${payload?.accountId}/connections`,
+            },
         ],
     },
 ];
