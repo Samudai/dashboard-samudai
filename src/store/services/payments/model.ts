@@ -53,6 +53,7 @@ export interface addProviderResponse {
   };
   data?: {
     id: string;
+    provider_id : string;
     dao_id: string;
     provider_type: string;
     address: string;
@@ -104,6 +105,7 @@ export interface daoPaymentObject {
 export interface addPaymentsRequest {
   payment: {
     sender: string;
+    sender_safe_owner : string[];
     receiver: string;
     dao_id: string;
     value: {
@@ -128,7 +130,9 @@ export interface addPaymentsResponse {
     message: string;
     error: string;
   };
-  data?: paymentResObj;
+  data: {
+    data : paymentResObj;
+  } 
 }
 
 interface paymentResObj {

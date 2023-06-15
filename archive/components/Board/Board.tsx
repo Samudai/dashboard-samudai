@@ -102,10 +102,11 @@ const Board: React.FC<BoardProps> = ({ project, newTask, setNewTask, onUpdate })
                     origin: '/payments',
                     by: NotificationsEnums.NotificationCreatedby.MEMBER,
                     metadata: {
-                        id: res.data!.payment_id!,
+                        id: res.data.data.payment_id!,
+                        redirect_link: `/${daoid!}/payments`
                         // id: paymentMock.payment_id,
                     },
-                    type: NotificationsEnums.SocketEventsToService.PAYMENT_CREATED_NOTIFICATION,
+                    type: NotificationsEnums.SocketEventsToServicePayment.PAYMENT_CREATED_NOTIFICATION,
                 });
             });
     };

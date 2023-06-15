@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { ProviderDetails } from './model/model';
 import { ProviderType } from '@samudai_xyz/gateway-consumer-types/dist/types/payment/enums';
-import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types/payment/types';
+import { Provider, NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { selectActiveDao } from 'store/features/common/slice';
 import { walletList } from 'store/features/payments/paymentsSlice';
@@ -27,6 +27,7 @@ import Hint from 'ui/hint/hint';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import './styles/PaymentsWallets.scss';
+import sendNotification from "utils/notification/sendNotification";
 
 const PaymentsWallets: React.FC = () => {
   const addWallet = usePopup();
@@ -66,6 +67,17 @@ const PaymentsWallets: React.FC = () => {
       .unwrap()
       .then((res) => {
         console.log(res);
+        sendNotification({
+          to: [daoid!],
+          for: NotificationsEnums.NotificationFor.ADMIN,
+          from: getMemberId(),
+          by: NotificationsEnums.NotificationCreatedby.MEMBER,
+          metadata: {
+              id: res?.data?.provider_id!,
+              redirect_link: `/${daoid!}/payments`
+          },
+          type: NotificationsEnums.SocketEventsToServicePayment.PROVIDER_ADDED,
+        });
       })
       .catch((err) => {
         console.log(err);
@@ -139,21 +151,21 @@ const PaymentsWallets: React.FC = () => {
                       <div
                         onClick={() => {
                           changeDefault({
-                            providerId: item.id!,
+                            providerId: item.provider_id!,
                             daoId: daoid!,
                           });
                         }}
                       >
                         <Switch
                           className="payments-desk__settings-switch"
-                          active={main?.id === item.id}
+                          active={main?.provider_id === item.provider_id}
                         />
                       </div>
                     </SettingsDropdown.Item>
                     <SettingsDropdown.Item className="payments-desk__settings-item">
                       <span
                         onClick={() =>
-                          deleteProvider(item.id!.toString())
+                          deleteProvider(item.provider_id!)
                             .unwrap()
                             .then((res) => console.log(res))
                             .catch((err) => console.error(err))
@@ -167,7 +179,7 @@ const PaymentsWallets: React.FC = () => {
                       <span
                         style={{ cursor: 'pointer' }}
                         onClick={() => {
-                          setIs_default(main?.id === item.id);
+                          setIs_default(main?.provider_id === item.provider_id);
                           setSelectedWallet({
                             id: item.id!,
                             name: item.name,

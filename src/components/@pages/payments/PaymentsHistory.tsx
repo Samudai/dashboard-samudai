@@ -36,18 +36,57 @@ const PaymentsHistory: React.FC = () => {
     const [getDefaultProvider] = useLazyGetDefaultProviderQuery();
     const [payments, setPayments] = useState<any>([]);
 
-    const transactionData = (
-        gnosisTransactions: any,
-        pendingTransactions: any,
-        paymentType: any,
-        chainId: any,
-        safeAddress: any
-    ) => {
-        const a: any = {};
-        // const b: any = {};
-        console.log('payment trns', gnosisTransactions);
-        const paymentData: any = [];
-        const alchemyObj = alchemy(chainId);
+  // console.log('payment history', providers);
+
+  const handleAddPayment = (payment: any) => {
+    addPaymentTrigger(payment)
+      .unwrap()
+      .then(async (res) => {
+        console.log(res);
+        // const receiver = await getMemberIdfromAddress(res.data!.receiver);
+        sendNotification({
+          to: [activeDao],
+          for: NotificationsEnums.NotificationFor.ADMIN,
+          from: member_id,
+          origin: '/payments',
+          by: NotificationsEnums.NotificationCreatedby.MEMBER,
+          metadata: {
+            id: res.data!.data.payment_id!,
+            redirect_link: `/${daoid!}/payments`
+            // id: paymentMock.payment_id,
+          },
+          type: NotificationsEnums.SocketEventsToServicePayment.PAYMENT_CREATED_NOTIFICATION,
+        });
+        
+
+        sendNotification({
+          to: payment.payment.sender_safe_owner,
+          for: NotificationsEnums.NotificationFor.ADMIN,
+          from: member_id,
+          origin: '/payments',
+          by: NotificationsEnums.NotificationCreatedby.MEMBER,
+          metadata: {
+            id: res.data!.data.payment_id!,
+            redirect_link: `/${daoid!}/payments`
+            // id: paymentMock.payment_id,
+          },
+          type: NotificationsEnums.SocketEventsToServicePayment.FIRST_SIGNING_PAYMENT,
+        })
+      });
+  };
+
+  const transactionData = (
+    gnosisTransactions: any,
+    pendingTransactions: any,
+    paymentType: any,
+    chainId: any,
+    safeAddress: any
+  ) => {
+    const a: any = {};
+    // const b: any = {};
+    console.log('payment trns', gnosisTransactions);
+    const paymentData: any = [];
+    const alchemyObj = alchemy(chainId);
 
         const sdk = new Gnosis(providerEth!, chainId);
 
