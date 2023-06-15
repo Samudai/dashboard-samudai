@@ -82,7 +82,7 @@ const Blogs: React.FC = (props = {}) => {
 
                                 <p className="blogs-empty__text">Connect your Mirror or Medium!</p>
 
-                                <Button className="blogs-empty__linkBtn" color="orange-outlined">
+                                <Button className="blogs-empty__linkBtn" color="orange-outlined" onClick={blogsAdd.open}>
                                     <span>Add a link</span>
                                 </Button>
                             </div>

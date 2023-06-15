@@ -77,12 +77,15 @@ const Twitter: React.FC = () => {
                                 Your Twitter Activity will appear here, connect Twitter now!
                             </p>
 
-                            <Button 
-                                className={styles.empty_connectBtn}
-                                color="orange-outlined"
-                            >
-                                <span>Connect Twitter</span>
-                            </Button>
+                            {access && (
+                                <Button 
+                                    className={styles.empty_connectBtn}
+                                    color="orange-outlined"
+                                    onClick={() => navigate(`/${daoid}/settings/dao/profile`)}
+                                >
+                                    <span>Connect Twitter</span>
+                                </Button>
+                            )}
 
                             <div className={styles.empty_item}>
                                 <span className={styles.empty_bigBlock} />

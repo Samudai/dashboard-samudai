@@ -34,6 +34,8 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links })
             <div className={clsx("container", css.nav_container)}>
                 <div className={css.nav_list}>
                     {links.map((link) => {
+                        const path = link.getHref({ daoId, accountId, currentDaoId }).split('/');
+                        const checkDaoSettings = (path[2] === 'settings') && (path[3] === 'dao')
                         if (link.daoType && link.daoType !== daoType) return null;
                         return (
                             <React.Fragment key={link.name}>
@@ -44,7 +46,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links })
                                         data-analytics-click={`header_nav_dashboard`}
                                     />
                                 )}
-                                {link.type === 'link' && link.name !== 'DAO' && (
+                                {link.type === 'link' && !checkDaoSettings && (
                                     <NavLink
                                         to={link.getHref({ daoId, accountId, currentDaoId })}
                                         className={css.nav_item}
@@ -54,7 +56,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links })
                                         <span>{link.name}</span>
                                     </NavLink>
                                 )}
-                                {link.type === 'link' && link.name === 'DAO' && currentAccess === AccessEnums.AccessType.MANAGE_DAO && (
+                                {link.type === 'link' && checkDaoSettings && currentAccess === AccessEnums.AccessType.MANAGE_DAO && (
                                     <NavLink
                                         to={link.getHref({ daoId, accountId, currentDaoId })}
                                         className={css.nav_item}
