@@ -63,12 +63,13 @@ const BlogsPopup: React.FC<BlogsPopupProps> = ({ blogs, fetchData, onClose1 }) =
                             <Button
                                 className={css.empty_linkBtn}
                                 color="orange-outlined"
+                                onClick={blogsAdd.open}
                             >
                                 <span>Add a link</span>
                             </Button>
                         </div>
 
-                        <div className={css.empty_skeleton}>
+                        {/* <div className={css.empty_skeleton}>
                             <Skeleton 
                                 styles={{
                                     borderRadius: 15,
@@ -92,7 +93,7 @@ const BlogsPopup: React.FC<BlogsPopupProps> = ({ blogs, fetchData, onClose1 }) =
                                     maxWidth: 156,
                                 }}
                             />
-                        </div>
+                        </div> */}
                     </div>
                 )}
                 {blogs.length > 0 && blogs.map((blog) => (

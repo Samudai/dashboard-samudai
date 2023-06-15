@@ -353,7 +353,8 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                                 )}
                             </p>
                         }
-                        title="Departments"
+                        title='Departments'
+                        box
                     />
                 )}
 

@@ -82,10 +82,10 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
 
     const navigate = useNavigate();
     useEffect(() => {
-        if (!access) {
-            navigate(`/dashboard/1`);
+        if (!access && !!activeDao) {
+            navigate(`${activeDao}/dashboard/1`);
         }
-    }, [daoid]);
+    }, [activeDao]);
 
     useEffect(() => {
         const fun = async () => {
@@ -456,17 +456,16 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
                             formData={formData}
                         />
                     </AccessManagmentItem>
-                    <li className={styles.controls}>
+                    {/* <li className={styles.controls}>
                         <Button
                             color="green"
                             className={styles.saveBtn}
                             onClick={handleSaveDao}
                             disabled={formData.dao.roles.length === 0 || !access}
-                            data-analytics-click="save_dao_settings_button"
                         >
                             <span>Save</span>
                         </Button>
-                    </li>
+                    </li> */}
                     <AccessManagmentItem title="Manage project" className={styles.irow}>
                         <SelectRole
                             roles={roles || []}
@@ -481,17 +480,16 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
                             formData={formData}
                         />
                     </AccessManagmentItem>
-                    <li className={styles.controls}>
+                    {/* <li className={styles.controls}>
                         <Button
                             color="green"
                             className={styles.saveBtn}
                             onClick={handleSaveProject}
                             disabled={formData.project.roles.length === 0 || !access}
-                            data-analytics-click="save_project_settings_button"
                         >
                             <span>Save</span>
                         </Button>
-                    </li>
+                    </li> */}
                     <AccessManagmentItem title="Create Task" className={styles.irow}>
                         <SelectRole
                             roles={roles || []}
@@ -506,17 +504,16 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
                             formData={formData}
                         />
                     </AccessManagmentItem>
-                    <li className={styles.controls}>
+                    {/* <li className={styles.controls}>
                         <Button
                             color="green"
                             className={styles.saveBtn}
                             onClick={handleSaveTask}
                             disabled={formData.task.roles.length === 0 || !access}
-                            data-analytics-click="save_task_button"
                         >
                             <span>Save</span>
                         </Button>
-                    </li>
+                    </li> */}
                     <AccessManagmentItem title="View" className={styles.irow}>
                         <SelectRole
                             roles={roles || []}

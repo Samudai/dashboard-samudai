@@ -29,7 +29,7 @@ const ProposalsDetails: React.FC<ProposalsDetailsProps> = ({ createAvailable, on
     const providerEth = useTypedSelector(selectProvider);
     const navigate = useNavigate();
     const [getDiscussionId] = useLazyGetDiscussionsByProposalQuery();
-    const [author, setAuthor] = useState(data.author);
+    const [author, setAuthor] = useState(data?.author);
     console.log('proposalData', data);
     const getENS = async () => {
         const name = await providerEth!.lookupAddress(data.author);

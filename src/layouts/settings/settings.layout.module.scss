@@ -1,12 +1,18 @@
 .root {
     padding-bottom: 80px;
 }
+.breadcrumbs {
+    position: sticky;
+    top: 0;
+    background: #161819;
+    z-index: 2;
+}
 .container {
     // padding-top: 45px;
 }
 .root_head {
-  display: flex;
-  justify-content: flex-start;
+    display: flex;
+    justify-content: flex-start;
 }
 .pages {
     display: inline-block;
@@ -19,11 +25,11 @@
         display: flex;
 
         span {
-          width: 100%;
-          max-width: 100%;
-          white-space: nowrap;
-          text-overflow: ellipsis;
-          overflow: hidden;
+            width: 100%;
+            max-width: 100%;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            overflow: hidden;
         }
     }
 }
@@ -36,10 +42,14 @@
     padding-top: 30px;
     display: flex;
 }
-.tabs {
+.tabs_wrapper {
     max-width: 323px;
     flex-grow: 1;
     border-right: 1px solid $clr-black;
+}
+.tabs {
+    position: sticky;
+    top: 100px;
 }
 .tabsList {
     margin-top: 30px;

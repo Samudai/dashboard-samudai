@@ -10,6 +10,8 @@ import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
 import usePopup from 'hooks/usePopup';
 import clsx from 'clsx';
+import { selectAccess, selectActiveDao } from 'store/features/common/slice';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 
 interface HeaderNavProps {
     daoId: string;
@@ -18,6 +20,9 @@ interface HeaderNavProps {
 }
 
 export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links }) => {
+    // const { daoid: currentDaoId } = useParams();
+    const currentDaoId = useTypedSelector(selectActiveDao);
+    const currentAccess = useTypedSelector(selectAccess);
     const daoType = useDaoType();
     const trialDashboard = useTypedSelector(selectTrialDashboard);
     const discordModal = usePopup();
@@ -29,19 +34,31 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links })
             <div className={clsx("container", css.nav_container)}>
                 <div className={css.nav_list}>
                     {links.map((link) => {
+                        const path = link.getHref({ daoId, accountId, currentDaoId }).split('/');
+                        const checkDaoSettings = (path[2] === 'settings') && (path[3] === 'dao')
                         if (link.daoType && link.daoType !== daoType) return null;
                         return (
                             <React.Fragment key={link.name}>
                                 {link.type === 'dashboard-dash' && (
                                     <HeaderView
                                         name={link.name}
-                                        href={link.getHref({ daoId, accountId })}
+                                        href={link.getHref({ daoId, accountId, currentDaoId })}
                                         data-analytics-click={`header_nav_dashboard`}
                                     />
                                 )}
-                                {link.type === 'link' && (
+                                {link.type === 'link' && !checkDaoSettings && (
                                     <NavLink
-                                        to={link.getHref({ daoId, accountId })}
+                                        to={link.getHref({ daoId, accountId, currentDaoId })}
+                                        className={css.nav_item}
+                                        end={link.exact}
+                                        data-analytics-click={`header_nav_${link.name}`}
+                                    >
+                                        <span>{link.name}</span>
+                                    </NavLink>
+                                )}
+                                {link.type === 'link' && checkDaoSettings && currentAccess === AccessEnums.AccessType.MANAGE_DAO && (
+                                    <NavLink
+                                        to={link.getHref({ daoId, accountId, currentDaoId })}
                                         className={css.nav_item}
                                         end={link.exact}
                                         data-analytics-click={`header_nav_${link.name}`}

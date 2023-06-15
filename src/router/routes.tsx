@@ -1,7 +1,7 @@
 import React from 'react';
 import { Navigate } from 'react-router-dom';
 import { redirectRoutes } from './routes/redirects';
-import { settingRoutes } from './routes/settings';
+import { daoSettingRoutes, contributorSettingRoutes } from './routes/settings';
 import { IRoute } from './types';
 
 require('dotenv').config();
@@ -371,7 +371,7 @@ router.push({
         name: 'Feed',
     },
 });
-router.push(...settingRoutes, ...redirectRoutes);
+router.push(...daoSettingRoutes, ...contributorSettingRoutes, ...redirectRoutes);
 
 enum routes {
     login = '/login',

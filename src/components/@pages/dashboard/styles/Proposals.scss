@@ -9,10 +9,15 @@
 }
 
 .proposals__header {
+    margin-bottom: 10px;
 }
 .proposals__header-right {
     display: flex;
     align-items: center;
+}
+.proposals__header-link {
+    position: relative;
+    z-index: 2;
 }
 .proposals__header-btn {
     svg .svg-stroke {
@@ -230,5 +235,18 @@
                 stroke-width: 2px;
             }
         }
+    }
+}
+
+.addBtn {
+    svg {
+        width: 16px;
+        height: 16px;
+        stroke: $clr-orange;
+    }
+
+    span {
+        font: 600 14px/1 $lato;
+        color: $clr-orange;
     }
 }
