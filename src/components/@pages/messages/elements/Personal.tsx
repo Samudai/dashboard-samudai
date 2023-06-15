@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useParams } from 'react-router-dom';
 import { ContentSkeleton } from '../content-skeleton';
 import { SidebarSkeleton } from '../sidebar-skeleton';
+import { EmptyState } from '../sidebar-skeleton/EmptyState';
 import * as PushAPI from '@pushprotocol/restapi';
 import { ENV } from '@pushprotocol/restapi/src/lib/constants';
 import { DiscussionEnums } from '@samudai_xyz/gateway-consumer-types';
@@ -85,6 +86,7 @@ const Personal: React.FC = (props) => {
         [] as MessageResponse[]
     );
     const [lastThreadHash, setLastThreadHash] = useState<string | null>(null);
+    const [initialLoading, setInitialLoading] = useState<boolean>(false);
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const [isPrevChatLoading, setIsPrevChatLoading] = useState<boolean>(false);
 
@@ -184,8 +186,9 @@ const Personal: React.FC = (props) => {
 
     useEffect(() => {
         (async () => {
+            setInitialLoading(true);
             const { chats, chatRequests } =
-                ((await initializePush(account!, chatEnv, chatKey, dispatch)) as {
+                ((await initializePush(account!, chatEnv, chatKey, dispatch).finally(() => setInitialLoading(false))) as {
                     chats: IFeedsNew[];
                     chatRequests: IFeedsNew[];
                 }) || {};
@@ -312,7 +315,7 @@ const Personal: React.FC = (props) => {
                           onClick={() => dispatch(setActiveChat(item.original!))}
                       />
                   ))
-            : null;
+            : <EmptyState />;
     }, [activeTab, chatData, chatRequestData]);
 
     const memberName = useCallback(
@@ -443,10 +446,9 @@ const Personal: React.FC = (props) => {
                     </React.Fragment>
                 }
             >
-                <SidebarSkeleton />
-                {renderChats()}
+                {initialLoading ? <SidebarSkeleton /> : renderChats()}
             </Sidebar>
-            {activeMessages.length > 0 && (
+            {(isLoading || activeMessages.length > 0) && (
                 <Content className={styles.content}>
                     {isAttachments && <Attachments onClickBack={() => setAttachments(false)} />}
                     {!isAttachments && (
@@ -538,7 +540,7 @@ const Personal: React.FC = (props) => {
                 </Content>
             )}
 
-            {activeMessages.length === 0 && (
+            {!isLoading && activeMessages.length === 0 && (
                 <div className={styles.cnt}>
                     <ContentSkeleton />
                 </div>

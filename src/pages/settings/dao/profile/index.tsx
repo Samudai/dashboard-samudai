@@ -14,7 +14,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import Button from 'ui/@buttons/Button/Button';
 import { toast } from 'utils/toast';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import { changeDaoProgress, selectAccessList, selectDaoProgress } from 'store/features/common/slice';
+import { changeDaoProgress, selectAccessList, selectActiveDao, selectDaoProgress } from 'store/features/common/slice';
 import { AccessEnums, ActivityEnums, DAO, DAOView } from '@samudai_xyz/gateway-consumer-types';
 
 const getDefaultLinks = () => ({
@@ -74,12 +74,13 @@ const Profile: React.FC = () => {
     const navigate = useNavigate();
     const dispatch = useTypedDispatch();
     const daoProgress = useTypedSelector(selectDaoProgress);
+    const currentDaoId = useTypedSelector(selectActiveDao);
     
     useEffect(() => {
-        if (!access) {
-        navigate(`/dashboard/1`)
+        if (!access && !!currentDaoId) {
+            navigate(`${currentDaoId}/dashboard/1`)
         }
-    }, [daoid]);
+    }, [currentDaoId, access]);
 
     const handleAvatar = (file: File) => {
         if (file!.size > 1000000) {
@@ -221,7 +222,7 @@ const Profile: React.FC = () => {
                 </div>
 
                 <div className={css.item}>
-                    <h3 className={css.title}>Configure Join Dao</h3>
+                    <h3 className={css.title}>New Member Application Link</h3>
 
                     <InputEditable 
                         input={state.member_application}
@@ -240,7 +241,7 @@ const Profile: React.FC = () => {
                 </div>
 
                 <div className={css.item}>
-                    <h3 className={css.title}>Add POC for DAO</h3>
+                    <h3 className={css.title}>Select Point of Contact for DAOs</h3>
 
                     <SettingsPoc 
                         value={state.poc}

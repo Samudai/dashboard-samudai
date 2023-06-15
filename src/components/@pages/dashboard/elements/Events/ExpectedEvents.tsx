@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import ReviewsSkeleton from '../Reviews/ReviewsSkeleton';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
 import {
+    selectAccess,
     selectActiveDao,
     selectEventPopUp,
     selectGuildId,
@@ -24,6 +25,7 @@ import CalendarIcon from 'ui/SVG/CalendarIcon';
 import { gcalDataArrange, gcalGetEvents } from 'utils/calendar/googleCal';
 import ExpectedEventsItem from './ExpectedEventsItem';
 import ExpectedEventsSkeleton from './ExpectedEventsSkeleton';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import '../../styles/ExpectedEvents.scss';
 
 const ExpectedEvents: React.FC = () => {
@@ -32,6 +34,8 @@ const ExpectedEvents: React.FC = () => {
     const dispatch = useTypedDispatch();
     const [getDiscordEvents] = useLazyGetGuildEventsQuery();
     const activeDAO = useTypedSelector(selectActiveDao);
+    const access = useTypedSelector(selectAccess);
+    const navigate = useNavigate();
     const eventPopupBool = useTypedSelector(selectEventPopUp);
     const guildId = useTypedSelector(selectGuildId);
     const [data, setData] = useState<DiscordEvent[]>([]);
@@ -103,9 +107,15 @@ const ExpectedEvents: React.FC = () => {
                                 will appear here.
                             </p>
 
-                            <Button className="events-empty__addBtn" color="orange-outlined">
-                                <span>Connect Calendar</span>
-                            </Button>
+                            {access === AccessEnums.AccessType.MANAGE_DAO && (
+                                <Button
+                                    className="events-empty__addBtn"
+                                    color="orange-outlined"
+                                    onClick={() => navigate(`/${daoid}/settings/dao/integrations`)}
+                                >
+                                    <span>Connect Calendar</span>
+                                </Button>
+                            )}
                         </div>
                     )}
                     {finalEvents.length > 0 &&

@@ -20,6 +20,7 @@ import PlusIcon from 'ui/SVG/PlusIcon';
 import Switch from 'ui/Switch/Switch';
 import SearchMember from './SearchMember';
 import styles from './MessageCreate.module.scss';
+import { toast } from 'utils/toast';
 
 enum GroupTypeEnum {
     PUBLIC = 'Public',
@@ -92,9 +93,11 @@ const GroupCreateForm: React.FC<GroupCreateFormProps> = ({ onClose }) => {
     });
 
     const onSubmit = (data: ChatCreateGroupType) => {
-        createGroup({ ...data, account: account || undefined, pgpPrivateKey: chatKey }).then(() =>
+        createGroup({ ...data, account: account || undefined, pgpPrivateKey: chatKey }).then(() => {
+            const message = currMode === Mode.EDIT ? 'Group Updated' : 'Group Created'
+            toast('Success', 5000, message, '')();
             dispatch(setReloadChats(true))
-        );
+        });
     };
 
     const description = watch('groupDescription');
@@ -211,7 +214,7 @@ const GroupCreateForm: React.FC<GroupCreateFormProps> = ({ onClose }) => {
                     data-analytics-click="add_wallet_button"
                 >
                     <PlusIcon />
-                    <span>Add Wallet</span>
+                    <span>Add Member</span>
                 </Button>
             </>
             <Button

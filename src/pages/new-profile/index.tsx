@@ -27,10 +27,10 @@ import { useNavigate } from 'react-router-dom';
 
 const Profile: React.FC = () => {
     const { userData, contributorProgress } = useProfile();
+    const navigate = useNavigate();
 
     const isMyProfile = userData?.member.member_id === getMemberId();
     const inviteModal = usePopup();
-    const navigate = useNavigate();
 
     return (
         <ProfileLayout

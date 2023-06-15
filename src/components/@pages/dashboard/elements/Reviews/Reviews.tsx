@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import React from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import AddReviewPopup from './popups/AddReviewPopup';
 import ReviewPopup from './popups/ReviewPopUp';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
@@ -36,6 +36,7 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
     const reviewAdd = usePopup();
     const { daoid } = useParams();
 
+    const navigate = useNavigate();
     const activeDAO = useTypedSelector(selectActiveDao);
     const [loading, setLoading] = useState(false);
     const [getReview] = useLazyGetReviewQuery();
@@ -156,6 +157,7 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
                                 <Button
                                     className={styles.preview_addBtn}
                                     color="orange-outlined"
+                                    onClick={() => navigate(`/${daoid}/projects`)}
                                 >
                                     <span>Start a Project</span>
                                 </Button>

@@ -7,11 +7,9 @@ export const getActiveNav = (pathname: string, payload?: HeaderNavSubLinkPayload
             let similar = link.exact ? pathname === href : pathname.startsWith(href);
             if (similar) {
                 let groupName = group.name;
-                let links = group.sublinks.slice()
-                return {
-                    groupName,
-                    links,
-                };
+                let links = group.sublinks.slice();
+
+                return { groupName, links };
             }
         }
     }

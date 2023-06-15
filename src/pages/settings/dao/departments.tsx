@@ -11,6 +11,7 @@ import useInput from 'hooks/useInput';
 import { useTypedSelector } from 'hooks/useStore';
 import SetUpDepartments from 'components/@signup/ProfileSetup/steps/SetupSkills/elements/setupDepartments';
 import Loader from 'components/Loader/Loader';
+import Sprite from 'components/sprite';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import { toast } from 'utils/toast';
@@ -33,10 +34,10 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
     const navigate = useNavigate();
 
     useEffect(() => {
-        if (!access) {
-            navigate(`/dashboard/1`);
+        if (!access && !!activeDao) {
+            navigate(`${activeDao}/dashboard/1`);
         }
-    }, [daoid]);
+    }, [activeDao]);
 
     const fun = async () => {
         try {
@@ -102,7 +103,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
                         <p className={styles.noDepartments}>No departments.</p>
                     )}
                     <form className={styles.form} onSubmit={handleAddDepartment}>
-                        <h2 className={styles.title}>Add new Department</h2>
+                        <h2 className={styles.title}>Add New Departments</h2>
 
                         <Input
                             placeholder="Deparment name"
@@ -110,6 +111,13 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
                             value={text}
                             onChange={setText}
                             data-analytics-click="department_name_input"
+                            controls={
+                                text.length > 0 ? (
+                                    <button className={styles.input_cross}>
+                                        <Sprite url="/img/sprite.svg#cross-box" />
+                                    </button>
+                                ) : undefined
+                            }
                         />
 
                         <Button

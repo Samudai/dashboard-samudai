@@ -9,15 +9,13 @@ import store from 'store/store';
 import { ChatCreateGroupType } from '@pushprotocol/restapi/src/lib/chat';
 import { DiscussionEnums, MessageResponse } from '@samudai_xyz/gateway-consumer-types';
 
-const provider = store.getState().commonReducer.provider;
-const _signer = provider?.getSigner();
-const chatEnv = ENV?.PROD;
-
 export const sendMessage = async (
   content: string,
   activeChat: PushAPI.IFeeds,
   chatKey: string
 ) => {
+  const provider = store.getState().commonReducer.provider;
+  const _signer = provider?.getSigner();
   const response = await PushAPI.chat.send({
     messageContent: content,
     messageType: 'Text', // can be "Text" | "Image" | "File" | "GIF"
@@ -30,6 +28,8 @@ export const sendMessage = async (
 };
 
 export const decryptKey = async (user: PushAPI.IUser, dispatch: any): Promise<string> => {
+  const provider = store.getState().commonReducer.provider;
+  const _signer = provider?.getSigner();
   const decryptedPvtKey = await PushAPI.chat.decryptPGPKey({
     encryptedPGPPrivateKey: user.encryptedPrivateKey,
     signer: _signer,

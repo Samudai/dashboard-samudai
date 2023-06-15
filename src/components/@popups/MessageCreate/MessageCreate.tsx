@@ -12,6 +12,7 @@ import TabNavigation from 'ui/TabNavigation/TabNavigation';
 import GroupCreateForm from './GroupCreateForm';
 import SearchMember from './SearchMember';
 import styles from './MessageCreate.module.scss';
+import { toast } from 'utils/toast';
 
 enum TabsEnum {
     PERSONAL = 'Personal',
@@ -36,6 +37,7 @@ const MessageCreate: React.FC<MessageCreateProps> = ({ sendRequest, onClose }) =
     const handleSendRequest = () => {
         sendRequest(walletAddress)(message, 'Text').then(() => {
             onClose?.();
+            toast('Success', 5000, 'Message Request Sent', '')();
             dispatch(setReloadChats(true));
         });
     };

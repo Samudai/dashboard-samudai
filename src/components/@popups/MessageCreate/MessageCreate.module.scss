@@ -137,3 +137,47 @@
   margin: 0 !important;
   width: 100%;
 }
+
+.setup__select {
+  position: absolute;
+  left: 0;
+  z-index: 50;
+  top: calC(100% + 11px);
+  padding: 10px 0px 10px 5px !important;
+}
+
+.profile_setup {
+  display: flex;
+  align-items: center;
+  padding: 8px 0;
+  padding-left: 10px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background $app-transition;
+
+  &:hover {
+    background: rgba($clr-gray-dark, 0.1);
+  }
+}
+
+.selectItemImg {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.img_cover {
+  @include imgCover;
+}
+
+.selectItemName {
+  padding-left: 16px;
+  white-space: nowrap;
+  font: 500 16px/1.25 $lato;
+  color: $clr-gray-dark;
+
+  span {
+    color: $clr-white;
+  }
+}
+

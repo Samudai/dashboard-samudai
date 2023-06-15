@@ -2,23 +2,29 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { NavLink, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { HeaderNavItem, getProfileNav } from './lib/getHeaderNav';
 import { HeaderNav } from './ui/header-nav';
+import { HeaderNotifications } from './ui/header-notifications';
 import { HeaderSearch } from './ui/header-search';
 import { HeaderUser } from './ui/header-user';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
-import { changeContributorProgress, changeDaoProgress, selectAccess, selectActiveDao, selectMember } from 'store/features/common/slice';
+import {
+    changeContributorProgress,
+    changeDaoProgress,
+    selectAccess,
+    selectActiveDao,
+    selectMember,
+} from 'store/features/common/slice';
+import { useGetDaoProgressQuery } from 'store/services/Dao/dao';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import daoCss from 'pages/discovery/dao/dao.module.scss';
+import { DaoProgressbar } from 'components/@pages/discovery-dao';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import FeedSoon from 'components/@popups/feed-soon';
 import NotificationIcon from 'ui/SVG/Notification';
 import SidebarIcons from 'ui/SVG/sidebar';
 import { getActiveNav, getHeaderNav } from './lib';
 import css from './header.module.scss';
-import { HeaderNotifications } from './ui/header-notifications';
-import { DaoProgressbar } from 'components/@pages/discovery-dao';
-import daoCss from 'pages/discovery/dao/dao.module.scss';
-import { useGetDaoProgressQuery } from 'store/services/Dao/dao';
-import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import { useGetContributorProgressQuery } from 'store/services/userProfile/userProfile';
 import { getMemberId } from 'utils/utils';
 import { ClaimSubdomainModal } from 'components/@pages/new-onboarding';
@@ -28,16 +34,26 @@ const nav = getHeaderNav();
 const profileNav = getProfileNav();
 
 const Header: React.FC = () => {
+    const { daoid } = useParams();
+
     const activeDao = useTypedSelector(selectActiveDao);
     const accessDao = useTypedSelector(selectAccess);
     const accountData = useTypedSelector(selectMember);
     const dispatch = useTypedDispatch();
     const location = useLocation();
     const [activeLink, setActiveLink] = useState(
-        getActiveNav(location.pathname, { daoId: activeDao, accountId: accountData?.data?.member_id })
+        getActiveNav(location.pathname, {
+            daoId: activeDao,
+            accountId: accountData?.data?.member_id,
+            currentDaoId: daoid
+        })
     );
     const [currLink, setCurrLink] = useState(
-        getActiveNav(location.pathname, { daoId: activeDao, accountId: accountData?.data?.member_id })
+        getActiveNav(location.pathname, {
+            daoId: activeDao,
+            accountId: accountData?.data?.member_id,
+            currentDaoId: daoid
+        })
     );
     const firstRender = useRef(false);
     const navigate = useNavigate();
@@ -70,9 +86,8 @@ const Header: React.FC = () => {
             Object.values(daoProgressData).forEach(item => {
                 if (item) {
                     level = level + 1;
-                }
-                else return;
-            })
+                } else return;
+            });
         }
         return level + 1;
     }, [daoProgressResponse, accountData, memberType])
@@ -106,15 +121,22 @@ const Header: React.FC = () => {
             firstRender.current = true;
             return;
         }
-        setActiveLink(getActiveNav(location.pathname, { 
-            daoId: activeDao,
-            accountId: accountData?.data?.member_id
-        }));
-        setCurrLink(getActiveNav(location.pathname, { 
-            daoId: activeDao,
-            accountId: accountData?.data?.member_id
-        }));
-    }, [activeDao, location.pathname, accountData]);
+
+        setActiveLink(
+            getActiveNav(location.pathname, {
+                daoId: activeDao,
+                accountId: accountData?.data?.member_id,
+                currentDaoId: daoid
+            })
+        );
+        setCurrLink(
+            getActiveNav(location.pathname, {
+                daoId: activeDao,
+                accountId: accountData?.data?.member_id,
+                currentDaoId: daoid
+            })
+        );
+    }, [activeDao, location.pathname, accountData, daoid]);
 
     useEffect(() => {
         setCurrLink(activeLink);
@@ -129,7 +151,7 @@ const Header: React.FC = () => {
             <div className="container">
                 <div className={css.header_content}>
                     <nav className={css.header_nav}>
-                        {nav.map((item) => (
+                        {nav.filter(item => item.name !== 'Settings').map((item) => (
                             <button
                                 onClick={() => {
                                     setActiveLink({
@@ -140,6 +162,7 @@ const Header: React.FC = () => {
                                         item.sublinks[0].getHref({
                                             daoId: activeDao,
                                             accountId: accountData?.data?.member_id || '',
+                                            currentDaoId: activeDao,
                                         })
                                     );
                                 }}
@@ -156,7 +179,7 @@ const Header: React.FC = () => {
                                     })
                                 }
                             >
-                                {<item.icon />}
+                                {item.icon && <item.icon />}
                                 <span>{item.name}</span>
                             </button>
                         ))}
@@ -181,10 +204,11 @@ const Header: React.FC = () => {
                         >
                             <NotificationIcon />
                         </NavLink> */}
-                        <HeaderNotifications 
-                            activeDao={activeDao}
-                        />
-                        <button className={css.header_controls_btn} onClick={() => navigate('/messages')}>
+                        <HeaderNotifications activeDao={activeDao} />
+                        <button
+                            className={css.header_controls_btn}
+                            onClick={() => navigate('/messages')}
+                        >
                             <SidebarIcons.Sms />
                         </button>
                     </div>
@@ -195,19 +219,22 @@ const Header: React.FC = () => {
                             currLink.groupName === profileNav.name && css.header_nav_itemActive
                         )}
                         onClick={() => {
-                            setActiveLink({
-                                groupName: profileNav.name,
-                                links: profileNav.sublinks.slice(),
-                            });
-                            navigate(profileNav.sublinks[0].getHref({
-                                daoId: activeDao,
-                                accountId: accountData?.data?.member_id || '',
-                            }));
+                            navigate(
+                                profileNav.sublinks[0].getHref({
+                                    daoId: activeDao,
+                                    accountId: accountData?.data?.member_id || '',
+                                })
+                            );
                         }}
-                        onMouseEnter={() => setCurrLink({
-                            groupName: profileNav.name,
-                            links: profileNav.sublinks.slice(),
-                        })}
+                        onMouseEnter={() =>
+                            {
+                                // const links = nav.find(route => route?.name === 'Account')!
+                                setCurrLink({
+                                    groupName: profileNav.name || '',
+                                    links: profileNav.sublinks
+                                })
+                            }
+                        }
                     >
                         <HeaderUser />
                     </div>
@@ -338,7 +365,9 @@ const Header: React.FC = () => {
                                     )}
                                 </div>
 
-                                <p className={daoCss.progress_collab} style={{ maxWidth: 55 }}>EXCLUSIVE NFT</p>
+                                <p className={daoCss.progress_collab} style={{ maxWidth: 55 }}>
+                                    EXCLUSIVE NFT
+                                </p>
                             </div>,
                         ]}
                     />
