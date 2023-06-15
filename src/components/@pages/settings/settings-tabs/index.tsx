@@ -3,16 +3,18 @@ import { NavLink, useLocation, useParams } from 'react-router-dom';
 import { getSettingRoutes } from '../utils/routes';
 import clsx from 'clsx';
 import css from './settings-tabs.module.scss';
+import { getMemberId } from 'utils/utils';
 
 interface SettingsTabsProps {}
 
 export const SettingsTabs: React.FC<SettingsTabsProps> = () => {
     const { daoid } = useParams();
     const [activeAnchor, setActiveAnchor] = useState('');
+    const memberId = getMemberId();
     const loc = useLocation();
 
     const route = useMemo(() => {
-        const router = getSettingRoutes(daoid!);
+        const router = getSettingRoutes(daoid!, memberId);
 
         const routes = router.find((r) => loc.pathname.startsWith(r.baseURL));
         if (!routes) return null;

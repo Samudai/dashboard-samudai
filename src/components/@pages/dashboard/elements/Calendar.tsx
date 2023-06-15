@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
+    selectAccess,
     selectEventPopUp,
     selectGuildId,
     setEventPopUp,
@@ -20,6 +21,7 @@ import MeetingCalendar from 'components/MeetingCalendar/MeetingCalendar';
 import { gcalGetEvents } from 'utils/calendar/googleCal';
 import '../styles/Calendar.scss';
 import Button from 'ui/@buttons/Button/Button';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 
 const Calendar: React.FC = () => {
     const { daoid } = useParams();
@@ -29,6 +31,8 @@ const Calendar: React.FC = () => {
     const [data, setData] = useState<any[]>([]);
     const [currentMonth, setCurrentMonth] = useState<dayjs.Dayjs>(dayjs());
     const activeDAO = useTypedSelector(selectActiveDao);
+    const access = useTypedSelector(selectAccess);
+    const navigate = useNavigate();
     const eventPopup = usePopup();
     const [fetchData, loading] = useRequest(async function () {
         const data = await gcalGetEvents(
@@ -65,31 +69,37 @@ const Calendar: React.FC = () => {
                     onClick={() => dispatch(setEventPopUp({ eventPopUp: true }))}
                 />
             </Block.Header>
-            <MeetingCalendar
-                data={data}
-                month={currentMonth}
-                loading={loading}
-                onChangeMonth={setCurrentMonth}
-                className="block-calendar__calendar"
-            />
-            {/* <div className="cal-empty">
-                <img 
-                    src="/img/events-calendar.svg" 
-                    alt="calendar" 
-                    className="cal-empty__img" 
+            {!!data.length ? (
+                <MeetingCalendar
+                    data={data}
+                    month={currentMonth}
+                    loading={loading}
+                    onChangeMonth={setCurrentMonth}
+                    className="block-calendar__calendar"
                 />
+            ) : (
+                <div className="cal-empty">
+                    <img 
+                        src="/img/events-calendar.svg" 
+                        alt="calendar" 
+                        className="cal-empty__img" 
+                    />
 
-                <p className="cal-empty__text">
-                    Connect your Calendar to have all your calendars.
-                </p>
+                    <p className="cal-empty__text">
+                        Connect your Calendar to have all your calendars.
+                    </p>
 
-                <Button
-                    className="cal-empty__connectBtn"
-                    color="orange-outlined"
-                >
-                    <span>Connect Calendar</span>
-                </Button>
-            </div> */}
+                    {access === AccessEnums.AccessType.MANAGE_DAO && (
+                        <Button
+                            className="cal-empty__connectBtn"
+                            color="orange-outlined"
+                            onClick={() => navigate(`/${daoid}/settings/dao/integrations`)}
+                        >
+                            <span>Connect Calendar</span>
+                        </Button>
+                    )}
+                </div>
+            )}
 
             <PopupBox
                 active={eventPopupBool}
@@ -104,8 +114,8 @@ const Calendar: React.FC = () => {
                 />
             </PopupBox>
             {/* <PopupBox active={eventPopup.active} onClose={eventPopup.close}>
-        <EventPopup onClose={eventPopup.close} gData={data} dData={dData} />
-      </PopupBox> */}
+                <EventPopup onClose={eventPopup.close} gData={data} dData={dData} />
+            </PopupBox> */}
         </Block>
     );
 };

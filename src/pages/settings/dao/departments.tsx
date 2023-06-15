@@ -34,10 +34,10 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
     const navigate = useNavigate();
 
     useEffect(() => {
-        if (!access) {
-            navigate(`/dashboard/1`);
+        if (!access && !!activeDao) {
+            navigate(`${activeDao}/dashboard/1`);
         }
-    }, [daoid]);
+    }, [activeDao]);
 
     const fun = async () => {
         try {

@@ -151,7 +151,7 @@ const Header: React.FC = () => {
             <div className="container">
                 <div className={css.header_content}>
                     <nav className={css.header_nav}>
-                        {nav.map((item) => (
+                        {nav.filter(item => item.name !== 'Settings').map((item) => (
                             <button
                                 onClick={() => {
                                     setActiveLink({
@@ -162,6 +162,7 @@ const Header: React.FC = () => {
                                         item.sublinks[0].getHref({
                                             daoId: activeDao,
                                             accountId: accountData?.data?.member_id || '',
+                                            currentDaoId: activeDao,
                                         })
                                     );
                                 }}
@@ -178,7 +179,7 @@ const Header: React.FC = () => {
                                     })
                                 }
                             >
-                                {<item.icon />}
+                                {item.icon && <item.icon />}
                                 <span>{item.name}</span>
                             </button>
                         ))}
@@ -227,10 +228,10 @@ const Header: React.FC = () => {
                         }}
                         onMouseEnter={() =>
                             {
-                                const links = nav.find(route => route?.name === 'Account')!
+                                // const links = nav.find(route => route?.name === 'Account')!
                                 setCurrLink({
-                                    groupName: links.name || '',
-                                    links: links.sublinks
+                                    groupName: profileNav.name || '',
+                                    links: profileNav.sublinks
                                 })
                             }
                         }

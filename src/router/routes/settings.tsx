@@ -3,14 +3,14 @@ import { Navigate } from 'react-router-dom';
 import SettingsPage from 'pages/settings';
 import { IRoute } from '../types';
 
-export const settingRoutes: IRoute[] = [
+export const daoSettingRoutes: IRoute[] = [
   {
     path: '/:daoid/settings/*',
     access: [],
     sidebar: true,
     component: () => <SettingsPage />,
     meta: {
-      name: 'Settings',
+      name: 'DaoSettings',
     },
     children: [
       {
@@ -46,6 +46,27 @@ export const settingRoutes: IRoute[] = [
         },
       },
       {
+        path: '*',
+        component: () => <Navigate to="dao/profile" />,
+        meta: {
+          name: '',
+        },
+      },
+    ],
+  },
+];
+
+export const contributorSettingRoutes: IRoute[] = [
+  {
+    path: '/:memberid/settings/*',
+    access: [],
+    sidebar: true,
+    component: () => <SettingsPage />,
+    meta: {
+      name: 'ContributorSettings',
+    },
+    children: [
+      {
         path: 'contributor',
         component: React.lazy(() => import('pages/settings/contributor/profile')),
         meta: {
@@ -61,7 +82,7 @@ export const settingRoutes: IRoute[] = [
       },
       {
         path: '*',
-        component: () => <Navigate to="dao/access-managment" />,
+        component: () => <Navigate to="contributor" />,
         meta: {
           name: '',
         },

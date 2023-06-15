@@ -31,7 +31,6 @@ const Profile: React.FC = () => {
 
     const isMyProfile = userData?.member.member_id === getMemberId();
     const inviteModal = usePopup();
-    const navigate = useNavigate();
 
     return (
         <ProfileLayout

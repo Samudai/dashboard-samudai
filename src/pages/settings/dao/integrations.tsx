@@ -80,10 +80,10 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
     const navigate = useNavigate();
 
     useEffect(() => {
-        if (!access) {
-            navigate(`/dashboard/1`);
+        if (!access && !!activeDao) {
+            navigate(`${activeDao}/dashboard/1`);
         }
-    }, [daoid]);
+    }, [activeDao]);
 
     const getConnectedApps = () => {
         getConnections(activeDao!)

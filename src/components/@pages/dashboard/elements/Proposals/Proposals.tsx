@@ -11,7 +11,7 @@ import {
     selectActiveDao,
     selectProvider,
 } from 'store/features/common/slice';
-import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
+import { useLazyGetDaoByDaoIdQuery } from 'store/services/Dao/dao';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
 import ProposalsPopup from 'components/@pages/dashboard/popups/Proposal/ProposalsPopup';
@@ -26,12 +26,13 @@ import ProposalView from './ProposalView';
 import '../../styles/Proposals.scss';
 import styles from '../../styles/Reviews.module.scss';
 import { id } from 'ethers/lib/utils';
+import Sprite from 'components/sprite';
 
 const Proposals: React.FC = () => {
     const proposalsPopup = usePopup();
     const connectSnapshot = usePopup();
     const detailsPopup = usePopup();
-    const [getDao] = useLazyGetDaoQuery();
+    const [getDao] = useLazyGetDaoByDaoIdQuery();
     const { daoid } = useParams();
     const activeDAO = useTypedSelector(selectActiveDao);
     const providerEth = useTypedSelector(selectProvider);
@@ -46,11 +47,11 @@ const Proposals: React.FC = () => {
         setLoading1(true);
         let chainId: number = await providerEth!.getNetwork().then((network) => network.chainId);
 
-        const localData = localStorage.getItem('signUp');
-        const parsedData = !!localData && JSON.parse(localData);
-        const member_id = !!parsedData && parsedData.member_id;
-        const response = await getDao(member_id).unwrap();
-        const daoData = response?.data?.find((val) => val.dao_id === daoid);
+        // const localData = localStorage.getItem('signUp');
+        // const parsedData = !!localData && JSON.parse(localData);
+        // const member_id = !!parsedData && parsedData.member_id;
+        const response = await getDao(daoid!).unwrap();
+        const daoData = response?.data?.dao;
         const snap = new Snapshot(daoData?.snapshot || '');
         localStorage.setItem('daoData', daoData?.snapshot!);
         const recentVal = await snap.getRecentProposals();
@@ -72,8 +73,14 @@ const Proposals: React.FC = () => {
             <Block className="proposals orange-scrollbar" data-analytics-parent="recent_proposals_widget">
                 <Block.Header className="proposals__header">
                     <Block.Title>Recent Proposals</Block.Title>
+                    <div style={{ display: 'flex' }}>
+                        <Block.Link
+                            className="proposals__header-link"
+                            onClick={proposalsPopup.open}
+                        />
+                    </div>
                 </Block.Header>
-                {data.length > 0 && !loading1 ? (
+                {data.length > 0 ? (
                     <ul className="orange-scrollbar ul">
                         {data.map((item, index) => {
                             return (
@@ -95,7 +102,7 @@ const Proposals: React.FC = () => {
                             );
                         })}
                     </ul>
-                ) : !access && data.length === 0 ? (
+                ) : access ? (
                     <div className="prop-empty">
                         <img 
                             className="prop-empty__img" 
@@ -110,29 +117,26 @@ const Proposals: React.FC = () => {
 
                         <Button 
                             className="prop-empty__connectBtn"
+                            data-analytics-click='connect_snapshot'
                             color="orange-outlined"
+                            onClick={connectSnapshot.open}
                         >
                             <span>Connect Snapshot</span>
                         </Button>
                     </div>
-                ) : access ? (
-                    <button className={styles.reviewsPreviewBtn} onClick={connectSnapshot.open} data-analytics-click='connect_snapshot'>
-                        <span>Connect Snapshot</span>
-                    </button>
                 ) : (
-                    <button
-                        className={styles.reviewsPreviewBtn}
-                        onClick={() =>
-                            toast(
-                                'Attention',
-                                5000,
-                                'Access Error',
-                                `You don't have access to edit this page. Please contact the Admin to edit or give you access`
-                            )()
-                        }
-                    >
-                        <span>Contact Admin to connect Snapshot</span>
-                    </button>
+                    <div className="prop-empty">
+                        <img 
+                            className="prop-empty__img" 
+                            src="/img/poll.svg" 
+                            alt="snapshot" 
+                        />
+
+                        <p className="prop-empty__text">
+                        <span>You have no recent proposals.</span>
+                        <span>Ask your Admin to Connect Snapshot.</span>
+                        </p>
+                    </div>
                 )}
             </Block>
             <ProposalsPopup

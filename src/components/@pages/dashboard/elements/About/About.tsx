@@ -5,7 +5,7 @@ import { AccessEnums, DAO } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { DAOType } from 'root/mockup/daos';
 import { selectAccess, selectAccessList, selectActiveDao } from 'store/features/common/slice';
-import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
+import { useLazyGetDaoByDaoIdQuery } from 'store/services/Dao/dao';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
 import ShowText from 'components/@pages/dashboard/popups/ShowText/ShowText';
@@ -24,7 +24,7 @@ import '../../styles/About.scss';
 
 const About: React.FC = () => {
     const { daoid } = useParams();
-    const [getDao] = useLazyGetDaoQuery();
+    const [getDao] = useLazyGetDaoByDaoIdQuery();
     const activeDAO = useTypedSelector(selectActiveDao);
     const ref = useRef<HTMLTextAreaElement>(null);
     const wrapperRef = useRef<HTMLDivElement>(null);
@@ -58,8 +58,8 @@ const About: React.FC = () => {
 
         if (!!member_id) {
             try {
-                const response = await getDao(member_id).unwrap();
-                const data = response?.data?.find((val) => val.dao_id === activeDAO);
+                const response = await getDao(activeDAO).unwrap();
+                const data = response?.data?.dao;
                 setDaoData({
                     dao_id: data!.dao_id,
                     name: data!.name,
@@ -115,7 +115,7 @@ const About: React.FC = () => {
                     )}
                     {/* {access && <Block.Link onClick={aboutPopup.open} />} */}
                 </Block.Header>
-                {value ? (
+                {!value ? (
                     <Block.Scrollable>
                         <Skeleton
                             className="about-dao__content"
@@ -157,18 +157,11 @@ const About: React.FC = () => {
                         </Button>
                     </>
                 ) : (
-                    // <button
-                    //   className={styles.reviewsPreviewBtn}
-                    //   onClick={toast(
-                    //     'Attention',
-                    //     5000,
-                    //     'Access Error',
-                    //     `You don't have access to edit this page. Please contact the Admin to edit or give you access`
-                    //   )}
-                    // >
-                    //   <span>Add About</span>
-                    // </button>
-                    <div></div>
+                    <>
+                        <div className="about-dao__line" />
+                        <div className="about-dao__line" />
+                        <div className="about-dao__line" />
+                    </>
                 )}
             </Block>
             <PopupBox active={aboutPopup.active} onClose={aboutPopup.close}>

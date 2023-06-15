@@ -11,7 +11,7 @@ interface SettingsRoute {
     };
 }
 
-export function getSettingRoutes(daoid: string): SettingsRoute[] {
+export function getSettingRoutes(daoid: string, memberId: string): SettingsRoute[] {
     return [
         {
             baseURL: `/${daoid}/settings/dao`,
@@ -35,7 +35,7 @@ export function getSettingRoutes(daoid: string): SettingsRoute[] {
             },
         },
         {
-            baseURL: `/${daoid}/settings/contributor`,
+            baseURL: `/${memberId}/settings/contributor`,
             links: {
                 Profile: {
                     path: '',

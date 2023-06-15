@@ -10,6 +10,8 @@ import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
 import usePopup from 'hooks/usePopup';
 import clsx from 'clsx';
+import { selectAccess, selectActiveDao } from 'store/features/common/slice';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 
 interface HeaderNavProps {
     daoId: string;
@@ -18,7 +20,9 @@ interface HeaderNavProps {
 }
 
 export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links }) => {
-    const { daoid: currentDaoId } = useParams();
+    // const { daoid: currentDaoId } = useParams();
+    const currentDaoId = useTypedSelector(selectActiveDao);
+    const currentAccess = useTypedSelector(selectAccess);
     const daoType = useDaoType();
     const trialDashboard = useTypedSelector(selectTrialDashboard);
     const discordModal = usePopup();
@@ -40,7 +44,17 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links })
                                         data-analytics-click={`header_nav_dashboard`}
                                     />
                                 )}
-                                {link.type === 'link' && (
+                                {link.type === 'link' && link.name !== 'DAO' && (
+                                    <NavLink
+                                        to={link.getHref({ daoId, accountId, currentDaoId })}
+                                        className={css.nav_item}
+                                        end={link.exact}
+                                        data-analytics-click={`header_nav_${link.name}`}
+                                    >
+                                        <span>{link.name}</span>
+                                    </NavLink>
+                                )}
+                                {link.type === 'link' && link.name === 'DAO' && currentAccess === AccessEnums.AccessType.MANAGE_DAO && (
                                     <NavLink
                                         to={link.getHref({ daoId, accountId, currentDaoId })}
                                         className={css.nav_item}

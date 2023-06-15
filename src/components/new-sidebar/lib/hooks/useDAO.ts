@@ -52,7 +52,16 @@ export const useDAO = (callback?: () => void) => {
 
     const routesFun = (bool?: true) => {
         const path = window.location.pathname.split('/');
-        if (!!path[1] && checkIfValidUUID(path[1])) {
+        if (!!path[1] && bool && path[1] === getMemberId()) {
+            let newPath: string;
+            if (path[2] === 'settings') {
+                path[3] = 'contributor';
+                newPath = path.slice(0, 4).join('/');
+            }
+            else newPath = path.join('/');
+            navigate(`${newPath}`);
+        }
+        else if (!!path[1] && checkIfValidUUID(path[1])) {
             if (!!path[2] && path[2] === 'profile') {
                 const newPath = path.join('/');
                 navigate(newPath);
@@ -63,7 +72,11 @@ export const useDAO = (callback?: () => void) => {
                 path[1] = bool ? activeDAO.id : daoid!;
                 let newPath: string;
                 if (path[2] === 'dashboard') newPath = path.slice(0, 4).join('/');
-                else if (path[2] === 'settings') newPath = path.slice(0, 6).join('/');
+                else if (path[2] === 'settings') {
+                    path[1] = getMemberId();
+                    path[3] = 'contributor';
+                    newPath = path.slice(0, 4).join('/');
+                }
                 else if (path[2] === 'projects') {
                     if (activeDAO.id === daoid) newPath = path.slice(0, 8).join('/')
                     else newPath = path.slice(0, 3).join('/')

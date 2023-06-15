@@ -77,14 +77,14 @@ const SearchMember: React.FC<SearchMemberProps> = ({ value, setValue }) => {
                 data-analytics-click="wallet_address_input"
             />
             <Select.List
-                className="profile-setup__select"
+                className={styles.setup__select}
                 active={activeSelect}
                 onClickOutside={handleClickOutside}
                 maxShow={3}
             >
                 {searchResults.map((item) => (
                     <Select.Item
-                        className="profile-setup-si"
+                        className={styles.profile_setup}
                         key={item.default_wallet_address}
                         onClick={() => handleClickSkill(item.default_wallet_address)}
                     >
@@ -96,14 +96,14 @@ const SearchMember: React.FC<SearchMemberProps> = ({ value, setValue }) => {
                                 width: '100%',
                             }}
                         >
-                            <div className="sidebar__selectItemImg">
+                            <div className={styles.selectItemImg}>
                                 <img
                                     src={item?.profile_picture || '/img/icons/user-4.png'}
                                     alt="avatar"
-                                    className="img-cover"
+                                    className={styles.img_cover}
                                 />
                             </div>
-                            <p className="sidebar__selectItemName">
+                            <p className={styles.selectItemName}>
                                 <Highlighter search={value} text={cutText(item.name!, 30)} />
                             </p>
                         </div>

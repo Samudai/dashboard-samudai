@@ -8,6 +8,9 @@ import { FileHelper } from 'utils/helpers/FileHelper';
 import { IMessage } from 'utils/types/Chat';
 import { StorageType } from 'utils/types/FileUpload';
 import styles from '../styles/Message.module.scss';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import Popup from 'components/@popups/components/Popup/Popup';
+import usePopup from 'hooks/usePopup';
 
 interface Member {
   wallet: string;
@@ -40,6 +43,7 @@ const MessageComp: React.FC<MessageProps> = ({
   const [imageUrl, setImageUrl] = useState('');
 
   const checkDecryptMessage = data.content === 'Unable to decrypt message';
+  const previewModal = usePopup();
 
   const getInfo = useMemo(() => {
     return members.find((member) => member.wallet === data.sender_id);
@@ -91,44 +95,68 @@ const MessageComp: React.FC<MessageProps> = ({
             {/* Attachments */}
 
             {data.type === 'gif' && (
-              <ul className={styles.attachments}>
-                <li className={styles.attachmentsItem} key={data.attachment_link}>
-                  <div className={styles.attachmentsItemContent}>
-                    <p className={styles.attachmentsItemName} style={{ cursor: 'pointer' }}>
-                      <div className={styles.imageContainer} data-role="container">
-                        <img src={data.content} alt="img" className="img-cover" />
-                        {
-                          // <p className={styles.imageText} data-role="text">
-                          //   <span>.{fileExt}</span>
-                          // </p>
-                        }
-                      </div>
-                    </p>
-                  </div>
-                </li>
-              </ul>
+              <div style={{ width: '200px' }}>
+                <img src={data.content} alt="img" className="img-cover" />
+              </div>
+              // <ul className={styles.attachments}>
+              //   <li className={styles.attachmentsItem} key={data.attachment_link}>
+              //     <div className={styles.attachmentsItemContent}>
+              //       <p className={styles.attachmentsItemName} style={{ cursor: 'pointer' }}>
+              //         <div className={styles.imageContainer} data-role="container">
+              //           <img src={data.content} alt="img" className="img-cover" />
+              //           {
+              //             // <p className={styles.imageText} data-role="text">
+              //             //   <span>.{fileExt}</span>
+              //             // </p>
+              //           }
+              //         </div>
+              //       </p>
+              //     </div>
+              //   </li>
+              // </ul>
             )}
             {data.type === 'file' && (
-              <ul className={styles.attachments}>
-                <li className={styles.attachmentsItem} key={data.attachment_link}>
-                  <div className={styles.attachmentsItemContent}>
-                    <p className={styles.attachmentsItemName} style={{ cursor: 'pointer' }}>
-                      <div className={styles.imageContainer} data-role="container">
-                        <img
-                          src={JSON.parse(data.content || '').content}
-                          alt="img"
-                          className="img-cover"
-                        />
-                        {
-                          // <p className={styles.imageText} data-role="text">
-                          //   <span>.{fileExt}</span>
-                          // </p>
-                        }
-                      </div>
-                    </p>
-                  </div>
-                </li>
-              </ul>
+              <>
+                <div style={{ width: '300px' }}>
+                  <img
+                    src={JSON.parse(data.content || '').content}
+                    alt="img"
+                    className="img-cover"
+                    />
+                </div>
+                {/* <PopupBox active={previewModal.active} onClose={previewModal.toggle}>
+                  <Popup>
+                    <div>
+                      <img
+                        src={JSON.parse(data.content || '').content}
+                        alt="img"
+                        className="img-cover"
+                      />
+                    </div>
+                  </Popup>
+                </PopupBox> */}
+              </>
+              
+              // <ul className={styles.attachments}>
+              //   <li className={styles.attachmentsItem} key={data.attachment_link}>
+              //     <div className={styles.attachmentsItemContent}>
+              //       <p className={styles.attachmentsItemName} style={{ cursor: 'pointer' }}>
+              //         <div className={styles.imageContainer} data-role="container">
+              //           <img
+              //             src={JSON.parse(data.content || '').content}
+              //             alt="img"
+              //             className="img-cover"
+              //           />
+              //           {
+              //             // <p className={styles.imageText} data-role="text">
+              //             //   <span>.{fileExt}</span>
+              //             // </p>
+              //           }
+              //         </div>
+              //       </p>
+              //     </div>
+              //   </li>
+              // </ul>
             )}
           </div>
         )}
