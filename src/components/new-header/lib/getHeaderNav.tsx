@@ -113,7 +113,7 @@ export const getHeaderNav = (): HeaderNavItem[] => [
         onlyNav: true,
         sublinks: [
             { 
-                type: 'link', 
+                type: 'link',
                 name: 'DAO', 
                 getHref: (payload) => `/${payload?.currentDaoId}/settings/dao/profile` 
             },
