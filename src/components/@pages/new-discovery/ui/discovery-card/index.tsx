@@ -47,6 +47,7 @@ interface DiscoveryCardProps {
     totalPictures?: number;
     isMember?: string;
     profilePicture?: string | null;
+    joinDaoLink?: string;
 }
 
 export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
@@ -61,6 +62,7 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
     pictures,
     totalPictures,
     isMember,
+    joinDaoLink,
 }) => {
     const [connect, setConnect] = useState<boolean>(false);
 
@@ -192,28 +194,40 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                 (type === 'contributor' ? 'contributor_card_' : 'dao_card_') + id
             }
         >
-            <div className={`${css.card} ${css['card_' + type]}`}>
+            <div
+                className={`${css.card} ${css['card_' + type]}`}
+                onClick={handleClick}
+                style={{ cursor: 'pointer' }}
+            >
                 <div className={css.head}>
                     <div
                         className={css.head_img}
-                        onClick={handleClick}
+                        // onClick={handleClick}
                         style={{ cursor: 'pointer' }}
                     >
-                        {type === 'contributor' && (
+                        {type === 'contributor' ? (
                             <img
                                 className="img-cover"
                                 src={profilePicture ? profilePicture : '/img/icons/user-5.png'}
+                                alt="contributor"
+                            />
+                        ) : profilePicture ? (
+                            <img
+                                className="img-cover"
+                                src={profilePicture}
                                 alt="dao"
                             />
+                        ) : (
+                            <span>{nameAbbr}</span>
                         )}
-                        {type === 'dao' && profilePicture
+                        {/* {type === 'dao' && profilePicture
                             ? (
                                 <img
                                     className="img-cover"
                                     src={profilePicture}
                                     alt="dao"
                                 />
-                            ) : <span>{nameAbbr}</span>}
+                            ) : <span>{nameAbbr}</span>} */}
                     </div>
 
                     <div className={css.head_content}>
@@ -226,7 +240,7 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                         </div>
                         <div
                             className={css.head_name}
-                            onClick={handleClick}
+                            // onClick={handleClick}
                             style={{ cursor: 'pointer' }}
                         >
                             {name}
@@ -282,14 +296,17 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                                     ? {}
                                     : { cursor: 'default' }
                             }
-                            onClick={() => {
-                                if (
-                                    type === 'contributor' &&
-                                    isMember === ContributorStatus.NOT_CONNECTED
-                                ) {
-                                    if (trialDashboard) discordModal.open()
-                                    else connectionModal.open()
+                            onClick={(e) => {
+                                if (isMember === ContributorStatus.NOT_CONNECTED) {
+                                    discordModal.open()
                                 }
+                                else if (type === 'contributor') {
+                                    connectionModal.open()
+                                }
+                                else if (type === 'dao') {
+                                    joinDaoLink && navigate(joinDaoLink);
+                                }
+                                e.stopPropagation()
                             }}
                             data-analytics-click={buttonName + '_button'}
                         >

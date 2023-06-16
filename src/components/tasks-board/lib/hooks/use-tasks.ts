@@ -102,7 +102,7 @@ export const useTasks = (project_id?: string) => {
                         type: NotificationsEnums.SocketEventsToServiceProject.TASK_STATUS_CHANGED,
                     });
 
-                    const lastColumnId = columns.sort((a,b) => b.column_id - a.column_id)[0].column_id;
+                    const lastColumnId = [...columns].sort((a,b) => b.column_id - a.column_id)[0].column_id;
 
                     if (colNew.column_id === lastColumnId) {
                         sendNotification({

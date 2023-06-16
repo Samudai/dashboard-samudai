@@ -297,7 +297,7 @@ const Header: React.FC = () => {
                                     disabled={(contributorProgress as any) !== 2}
                                     style={(contributorProgress as any) !== 2 ? { cursor: 'default' } : {}}
                                 >
-                                    INVITE 2 MEMBERS
+                                    INVITE YOUR FRIENDS
                                 </button>
                                 <button
                                     className={daoCss.progress_link}

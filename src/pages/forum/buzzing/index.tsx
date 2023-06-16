@@ -24,6 +24,7 @@ import UserAddIcon from 'ui/SVG/UserAddIcon';
 import Head from 'ui/head';
 import { IMember } from 'utils/types/User';
 import css from './buzzing.module.scss';
+import { getMemberId } from 'utils/utils';
 
 const Buzzing: React.FC = () => {
     const { daoid, discussionId } = useParams<{ daoid: string; discussionId: string }>();
@@ -31,8 +32,7 @@ const Buzzing: React.FC = () => {
     const { loaded, fetchDiscussions } = useForum();
     const [participants, setParticipants] = useState<IMember[]>([]);
     const inviteModal = usePopup();
-    const access =
-        useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
+    const daoAccess = useTypedSelector(selectAccessList)?.[daoid!];
     const messages = useTypedSelector(comments);
     const discussionItems = useTypedSelector(discussions);
     const showControl = useTypedSelector(optIn);
@@ -49,6 +49,11 @@ const Buzzing: React.FC = () => {
     const buzzing = useMemo(() => {
         return discussionItems.filter((item) => item.discussion_id !== discussionId);
     }, [discussionItems]);
+
+    const access = useMemo(() => (
+        daoAccess === AccessEnums.AccessType.MANAGE_DAO ||
+        discussion?.created_by?.member_id === getMemberId()
+    ), [daoAccess, discussion])
 
     useEffect(() => {
         if (discussion?.participants) setParticipants(discussion?.participants);
@@ -102,7 +107,7 @@ const Buzzing: React.FC = () => {
                                     data={discussion}
                                     optIn={showControl}
                                     discussionId={discussionId!}
-                                    access
+                                    access={access}
                                 />
                                 <div className={css.post_comments}>
                                     <ForumComments comments={messages} />

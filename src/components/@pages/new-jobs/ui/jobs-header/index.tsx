@@ -67,7 +67,7 @@ export const JobsHeader: React.FC<JobsHeaderProps> = ({
                     placeholder="Search Job"
                     data-analytics-click="job_search_bar"
                 />
-                {controls.filter && (
+                {/* {controls.filter && (
                     <Button
                         className={css.filter_btn}
                         color="transparent"
@@ -76,7 +76,7 @@ export const JobsHeader: React.FC<JobsHeaderProps> = ({
                         <SettingsIcon />
                         <span>Filter</span>
                     </Button>
-                )}
+                )} */}
                 {controls.archive && (
                     <NavLink
                         className={css.archive_btn}
