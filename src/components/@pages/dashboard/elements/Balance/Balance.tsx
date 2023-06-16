@@ -46,6 +46,7 @@ const Balance: React.FC = (props = {}) => {
                 const bal = await gnosis.getSafeBalance();
                 const balance = bal as GnosisTypes.SafeBalanceUsdResponse[];
                 dispatch(changeTokenCurrency({ tokenCurrency: res?.data?.chain_id || 0 }));
+                console.log(balance, 'Check');
                 if (balance[0] && balance[0].balance && balance[0].fiatBalance) {
                     let totalBal = 0;
                     balance.map((item) => (totalBal += parseFloat(item.fiatBalance)));
@@ -68,7 +69,7 @@ const Balance: React.FC = (props = {}) => {
             <Block.Header>
                 <Block.Title type="h4">Total Wallet Balance</Block.Title>
             </Block.Header>
-            {!data ? (
+            {!!data ? (
                 <Block.Scrollable>
                     <Skeleton
                         className="total-balance__content"
@@ -90,12 +91,15 @@ const Balance: React.FC = (props = {}) => {
                           Your Total Balance will come in here.
                         </p>
 
-                        <Button
-                            className="total-empty__connectBtn"
-                            color="orange-outlined"
-                        >
-                            <span>Connect Wallet</span>
-                        </Button>
+                        {access && (
+                            <Button
+                                className="total-empty__connectBtn"
+                                color="orange-outlined"
+                                onClick={() => navigate(`/${daoid}/payments`)}
+                            >
+                                <span>Add a Provider</span>
+                            </Button>
+                        )}
                     </div>
 
                     <img 

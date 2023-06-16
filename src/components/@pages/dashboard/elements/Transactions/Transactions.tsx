@@ -74,11 +74,22 @@ const Transactions: React.FC = () => {
                         <span />
                     </div>
 
-                    <p className="trn-empty__text">Connect your Wallet to know your Tokens.</p>
-
-                    <Button className="trn-empty__connectBtn" color="orange-outlined">
-                        <span>Connect Wallet</span>
-                    </Button>
+                    {access ? (
+                        <>
+                            <p className="trn-empty__text">Connect your Wallet to know your Tokens.</p>
+                            <Button
+                                className="trn-empty__connectBtn"
+                                color="orange-outlined"
+                                onClick={() => navigate(`/${daoid}/payments`)}
+                            >
+                                <span>Connect Wallet</span>
+                            </Button>
+                        </>
+                    ) : (
+                        <p className="token-empty__text">
+                            Ask your Admin add a Provider.
+                        </p>
+                    )}
                 </div>
             )}
         </Block>
