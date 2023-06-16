@@ -244,7 +244,6 @@ const Personal: React.FC = (props) => {
                     (wallet) => wallet.wallet_address === walletAddress.slice(7)
                 );
             });
-            console.log(memberDetails);
             if (activeTab === Tabs.Requests) {
                 approveRequest({
                     status: 'Approved',

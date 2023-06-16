@@ -48,11 +48,11 @@ export const listenPushNotification = () => {
     pushSDKSocket.on(EVENTS.CHAT_RECEIVED_MESSAGE, (message: any) => {
       if (message?.messageOrigin !== 'self') {
         store.dispatch(setReloadChats(true));
-        toast(
-          'Success',
-          5000,
-          'New message received', ''
-        )();
+        // toast(
+        //   'Success',
+        //   5000,
+        //   'New message received', ''
+        // )();
       }
     });
   }
