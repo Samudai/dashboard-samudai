@@ -13,6 +13,9 @@ import GroupCreateForm from './GroupCreateForm';
 import SearchMember from './SearchMember';
 import styles from './MessageCreate.module.scss';
 import { toast } from 'utils/toast';
+import { NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
+import { getMemberId } from 'utils/utils';
+import sendNotification from 'utils/notification/sendNotification';
 
 enum TabsEnum {
     PERSONAL = 'Personal',
@@ -29,6 +32,7 @@ interface MessageCreateProps {
 const MessageCreate: React.FC<MessageCreateProps> = ({ sendRequest, onClose }) => {
     const [currTab, setCurrTab] = useState(TabsEnum.PERSONAL);
     const [walletAddress, setWalletAddress] = useState<string>('');
+    const [memberId, setMemberId] = useState('');
     const [message, setMessage] = useInput<HTMLTextAreaElement>('');
 
     const currMode = useTypedSelector(mode);
@@ -36,6 +40,19 @@ const MessageCreate: React.FC<MessageCreateProps> = ({ sendRequest, onClose }) =
 
     const handleSendRequest = () => {
         sendRequest(walletAddress)(message, 'Text').then(() => {
+            if (memberId) {
+                sendNotification({
+                    to: [memberId],
+                    for: NotificationsEnums.NotificationFor.MEMBER,
+                    from: getMemberId(),
+                    by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                    metadata: {
+                        id: memberId,
+                        redirect_link: `/messages`,
+                    },
+                    type: NotificationsEnums.SocketEventsToServiceChat.CHAT_REQUESTED_NOTIFICATION,
+                });
+            }
             onClose?.();
             toast('Success', 5000, 'Message Request Sent', '')();
             dispatch(setReloadChats(true));
@@ -46,7 +63,7 @@ const MessageCreate: React.FC<MessageCreateProps> = ({ sendRequest, onClose }) =
 
     const createForm = (
         <>
-            <SearchMember value={walletAddress} setValue={setWalletAddress} />
+            <SearchMember value={walletAddress} setValue={setWalletAddress} setMemberId={setMemberId} />
             <>
                 <PopupSubtitle className={styles.subtitle} text="Message" />
                 <TextArea
