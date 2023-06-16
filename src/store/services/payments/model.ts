@@ -131,7 +131,7 @@ export interface addPaymentsResponse {
     error: string;
   };
   data: {
-    data : paymentResObj;
+    data: paymentResObj;
   } 
 }
 

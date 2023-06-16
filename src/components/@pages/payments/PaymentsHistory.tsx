@@ -7,13 +7,16 @@ import { BigNumber, ethers } from 'ethers';
 import { selectActiveDao, selectProvider } from 'store/features/common/slice';
 import { providerList } from 'store/features/payments/paymentsSlice';
 import { daoPaymentObject } from 'store/services/payments/model';
-import { useLazyGetDefaultProviderQuery } from 'store/services/payments/payments';
+import { useAddPaymentsMutation, useLazyGetDefaultProviderQuery } from 'store/services/payments/payments';
 import { useGetPaymentByDaoQuery } from 'store/services/payments/payments';
 import { useTypedSelector } from 'hooks/useStore';
 import Button from 'ui/@buttons/Button/Button';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
 import PaymentsTable from './PaymentsTable';
 import './styles/PaymentsHistory.scss';
+import { NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
+import sendNotification from 'utils/notification/sendNotification';
+import { getMemberId } from 'utils/utils';
 
 const Tabs = {
     'Past Transactions': 'paid',
@@ -35,6 +38,8 @@ const PaymentsHistory: React.FC = () => {
     const providers: any = useTypedSelector(providerList);
     const [getDefaultProvider] = useLazyGetDefaultProviderQuery();
     const [payments, setPayments] = useState<any>([]);
+    const [addPaymentTrigger] = useAddPaymentsMutation();
+    const member_id = getMemberId();
 
   // console.log('payment history', providers);
 
