@@ -58,6 +58,8 @@ const getDefaultLinks = () => ({
     fiverr: '',
     linkedIn: '',
     github: '',
+    discord: '',
+    website: '',
 });
 
 const Profile: React.FC<ProfileProps> = (props) => {
@@ -466,6 +468,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
 
                 <div className={css.item} id="skills">
                     <EditProfileSkills
+                        title="Add new skills*"
                         className={css.skills}
                         skills={formData.skills}
                         hints={[]}
@@ -492,7 +495,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
 
                 <div className={css.item}>
                     <EditProfileSkills
-                        title="Open to Work"
+                        title="Open to work*"
                         subtitle="Domains you’re open to work"
                         skills={formData.domain_tags_for_work}
                         hints={[]}

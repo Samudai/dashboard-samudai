@@ -25,6 +25,8 @@ const getDefaultLinks = () => ({
     fiverr: '',
     linkedIn: '',
     github: '',
+    discord: '',
+    website: '',
 });
 
 interface Inputs {
@@ -38,14 +40,6 @@ interface Inputs {
     NFT: string | null;
     profile_picture: string;
 }
-
-const checkFields = [
-    'profile_picture',
-    'about',
-    'join_dao_link',
-    'poc_member_id',
-    'tags'
-] as const
 
 function getValues<T, K extends keyof T>(obj: T, key: K): T[K] {
   return obj[key];
@@ -114,7 +108,16 @@ const Profile: React.FC = () => {
         };
     };
 
+    const hasNonEmptyStringValue = (links: FormDataLinksType) => {
+        const values = Object.values(links);
+        return values.some((value) => typeof value === 'string' && value.trim() !== '');
+    };
+
     const handleSubmit = async () => {
+        if (!state.bio) return toast('Failure', 5000, 'Bio is required', '')();
+        if (!hasNonEmptyStringValue(state.links)) return toast('Failure', 5000, 'Atleast 1 social link is required', '')();
+        if (!state.poc?.member_id) return toast('Failure', 5000, 'Point of contact for DAO is required', '')();
+        if (!state.works.length) return toast('Failure', 5000, 'Type of work is required', '')();
         const { roles, socials, onboarding, members_count, poc_member, created_at, updated_at, ...restDaoData } = daoData?.data?.dao!;
         try { 
             const payload = {
@@ -140,29 +143,14 @@ const Profile: React.FC = () => {
                 .then(() => {
                     toast('Success', 5000, 'Updated Successfuly', '')();
                     if (!daoProgress.complete_profile) {
-                        let check = true;
-                        let socialsCheck = false;
-                        checkFields.forEach(item => {
-                            if (!getValues(payload.daoProfile, item)) {
-                                check = false;
-                            }
-                        })
-                        payload.socials.forEach(item => {
-                            if (item.url) {
-                                socialsCheck = true;
-                                return;
-                            }
-                        })
-                        if (check && socialsCheck) {
-                            updateDaoProgress({daoId: daoid!, itemId: ActivityEnums.DAOItems.COMPLETE_PROFILE})
-                                .unwrap()
-                                .then(() => {
-                                    dispatch(changeDaoProgress({
-                                        daoProgress: {...daoProgress, complete_profile: true}
-                                    }))
-                                })
-                                .catch((err) => console.log(err))
-                        }
+                        updateDaoProgress({daoId: daoid!, itemId: ActivityEnums.DAOItems.COMPLETE_PROFILE})
+                            .unwrap()
+                            .then(() => {
+                                dispatch(changeDaoProgress({
+                                    daoProgress: {...daoProgress, complete_profile: true}
+                                }))
+                            })
+                            .catch((err) => console.log(err))
                     }
                 })
                 .catch(() => {
@@ -211,7 +199,7 @@ const Profile: React.FC = () => {
                 </div>
 
                 <div className={css.item}>
-                    <h3 className={css.title}>BIO</h3>
+                    <h3 className={css.title}>BIO*</h3>
                     
                     <TextArea
                         placeholder="BIO"
@@ -232,6 +220,7 @@ const Profile: React.FC = () => {
                 </div>
 
                 <div className={css.item}>
+                    <h3 className={css.title}>Social links* (atleast 1)</h3>
                     <PorfolioLinks
                         className={css.portfolioLinks}
                         links={state.links}
@@ -241,7 +230,7 @@ const Profile: React.FC = () => {
                 </div>
 
                 <div className={css.item}>
-                    <h3 className={css.title}>Select Point of Contact for DAOs</h3>
+                    <h3 className={css.title}>Select Point of Contact for DAO*</h3>
 
                     <SettingsPoc 
                         value={state.poc}
@@ -264,7 +253,7 @@ const Profile: React.FC = () => {
                 </div>
 
                 <div className={css.item}>
-                    <h3 className={css.title}>Type of work</h3>
+                    <h3 className={css.title}>Type of work*</h3>
 
                     <MultiSelect 
                         data={(state.works || []).map(item => ({value: item, label: item}))}
