@@ -16,6 +16,9 @@ import RecentActivityItem from './ActivityItem';
 import ActivitySkeleton from './ActivitySkeleton';
 import '../../styles/Activity.scss';
 import Button from 'ui/@buttons/Button/Button';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import { useTypedSelector } from 'hooks/useStore';
+import { selectAccessList } from 'store/features/common/slice';
 
 const Activity: React.FC = (props = {}) => {
     const { active, open, close } = usePopup();
@@ -27,6 +30,8 @@ const Activity: React.FC = (props = {}) => {
     const navigate = useNavigate();
     const [getActivity, { isLoading }] = useLazyGetActivityQuery();
     const [projects, setProject] = useState<any[]>([]);
+    const access =
+        useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
     // const [fetchData, loading] = useRequest(async function () {
     //   const { data } = await axios.get<any[]>('/mockup/activity.json');
     //   setData(data);
@@ -148,15 +153,17 @@ const Activity: React.FC = (props = {}) => {
                               Your Recent Activities will appear here.
                           </p>
                       </div>
-                      <div className="act-empty__item">
-                          <Button
-                            className="act-empty__addBtn"
-                            color="orange-outlined"
-                            onClick={() => navigate(`/${daoid}/projects`)}
-                          >
-                              <span>Create a Project</span>
-                          </Button>
-                      </div>
+                      {access && (
+                        <div className="act-empty__item">
+                            <Button
+                                className="act-empty__addBtn"
+                                color="orange-outlined"
+                                onClick={() => navigate(`/${daoid}/projects`)}
+                            >
+                                <span>Create a Project</span>
+                            </Button>
+                        </div>
+                      )}
                     </div>
                 )}
             </Block.Scrollable>

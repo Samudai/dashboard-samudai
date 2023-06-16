@@ -31,7 +31,7 @@ export const NotificationsItem: React.FC<NotificationProps> = (props) => {
                 {props.type === 'not-1' && (
                     <>
                         <div className={css.user} style={{ width: '20%' }}>
-                            {!!props?.user?.profile_picture && (
+                            {props.user && (
                                 <div className={css.col_main} style={{ display: 'flex', alignItems: 'center' }}>
                                     <div className={css.user_picture}>
                                         <img 

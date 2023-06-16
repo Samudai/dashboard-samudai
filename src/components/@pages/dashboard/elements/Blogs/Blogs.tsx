@@ -68,23 +68,27 @@ const Blogs: React.FC = (props = {}) => {
                     </div>
                 </Block.Scrollable>
             )}
-            {data.length === 0 && access && (
+            {/* {data.length > 0 && access && (
                 <button className={styles.reviewsPreviewBtn} onClick={blogsAdd.open} data-analytics-click='add_website_blog'>
                     <span>Create a Blog</span>
                 </button>
-            )}
-            {data.length === 0 && !access && (
+            )} */}
+            {data.length === 0 && (
                 <div className="blogs-empty">
                     <ul className="blogs-empty__list">
                         <li className="blogs-empty__item">
                             <div className="blogs-empty__data">
                                 <img src="/img/blog.svg" alt="blogs" className="blogs-empty__img" />
-
-                                <p className="blogs-empty__text">Connect your Mirror or Medium!</p>
-
-                                <Button className="blogs-empty__linkBtn" color="orange-outlined" onClick={blogsAdd.open}>
-                                    <span>Add a link</span>
-                                </Button>
+                                {access ? (
+                                    <>
+                                        <p className="blogs-empty__text">Connect your Mirror or Medium!</p>
+                                        <Button className="blogs-empty__linkBtn" color="orange-outlined" onClick={blogsAdd.open}>
+                                            <span>Add a link</span>
+                                        </Button>
+                                    </>
+                                ) : (
+                                    <p className="blogs-empty__text">Ask your admin to connect Mirror or Medium!</p>
+                                )}
                             </div>
                         </li>
                         {[1, 2].map((index) => (

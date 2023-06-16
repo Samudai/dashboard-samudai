@@ -115,7 +115,7 @@ const About: React.FC = () => {
                     )}
                     {/* {access && <Block.Link onClick={aboutPopup.open} />} */}
                 </Block.Header>
-                {!value ? (
+                {!!value ? (
                     <Block.Scrollable>
                         <Skeleton
                             className="about-dao__content"

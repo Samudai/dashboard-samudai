@@ -86,6 +86,9 @@ const Forum = () => {
                     )}
                 </div>
             </Head>
+            {loaded && (
+                <Loader />
+            )}
             {!loaded && !items.length && (
                 <img src="/img/loader.png" alt="loader" className={css.forum_logo} />
             )}
