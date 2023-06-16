@@ -3,7 +3,6 @@ import { setNotificationSocket } from 'store/features/common/slice';
 import store from 'store/store';
 import { toast } from 'utils/toast';
 import { EVENTS } from '@pushprotocol/socket';
-import { useTypedDispatch } from 'hooks/useStore';
 import { setReloadChats } from 'store/features/messages/slice';
 
 const listenNotification = () => {

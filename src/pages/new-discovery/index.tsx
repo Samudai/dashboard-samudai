@@ -101,8 +101,6 @@ const Discovery: React.FC = () => {
         return <DiscoveryLoadState role={role} />;
     }
 
-    console.log(role, 'check');
-
     return (
         <div className={css.discovery} data-analytics-page={'discovery_' + role}>
             <Head

@@ -35,11 +35,11 @@ const App = () => {
         listenNotification();
     }, [socket]);
 
-    useEffect(() => {
-        if (account && !pushSDKSocket) connectPushSDKSocket(account);
+    // useEffect(() => {
+    //     if (account && !pushSDKSocket) connectPushSDKSocket(account);
 
-        listenPushNotification();
-    }, [account, pushSDKSocket]);
+    //     listenPushNotification();
+    // }, [account, pushSDKSocket]);
 
     // useEffect(() => {
     //     window.addEventListener('click', (e) => {
