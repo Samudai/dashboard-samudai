@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import ActivityPopup from '../../popups/Activity/ActivityPopup';
 import axios from 'axios';
 import clsx from 'clsx';
@@ -24,6 +24,7 @@ const Activity: React.FC = (props = {}) => {
         {} as activityResponse
     );
     const { daoid } = useParams();
+    const navigate = useNavigate();
     const [getActivity, { isLoading }] = useLazyGetActivityQuery();
     const [projects, setProject] = useState<any[]>([]);
     // const [fetchData, loading] = useRequest(async function () {
@@ -151,6 +152,7 @@ const Activity: React.FC = (props = {}) => {
                           <Button
                             className="act-empty__addBtn"
                             color="orange-outlined"
+                            onClick={() => navigate(`/${daoid}/projects`)}
                           >
                               <span>Create a Project</span>
                           </Button>
