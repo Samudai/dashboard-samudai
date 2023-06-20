@@ -183,6 +183,7 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                     </div>
 
                     <div className={css.view_item}>
+                        <h4 className={css.view_subtitle}>Skills</h4>
                         <JobsSkills values={data.skills} onChange={() => {}} readOnly />
                     </div>
 

@@ -521,6 +521,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
             </div>
 
             <div className={css.creator_item}>
+                <h3 className={css.creator_title}>Skills</h3>
                 <JobsSkills
                     values={state.skills}
                     onChange={(skills) => setState({ skills })}
