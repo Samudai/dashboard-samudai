@@ -145,7 +145,7 @@ const DealPipeline: React.FC<DealPipelineProps> = (props) => {
                                                       response_id={item.response_id}
                                                 />
                                           ))}
-                              {tempData.length === 0 && access && (
+                              {tempData.length === 0 && (
                                     <div
                                           style={{
                                                 color: '#fdc087',
@@ -154,7 +154,7 @@ const DealPipeline: React.FC<DealPipelineProps> = (props) => {
                                                 textAlign: 'center',
                                           }}
                                     >
-                                          <p className="dao-discussions__empty">No Submissions yet</p>
+                                          <p className="dao-discussions__empty">There are no Deal Pipeline Forms.</p>
                                     </div>
                               )}
                         </ul>

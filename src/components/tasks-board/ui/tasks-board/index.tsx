@@ -111,7 +111,7 @@ function TasksBoardWrapper({
         if (!(adminAccess || taskAccess || contributorAccess)) {
             return toast('Failure', 3000, `You don't have access for this action`, '')();
         }
-        const lastColumnId = columns.sort((a, b) => b.column_id - a.column_id)[0].column_id;
+        const lastColumnId = [...columns].sort((a, b) => b.column_id - a.column_id)[0].column_id;
         if (
             (+destination.droppableId === lastColumnId || +source.droppableId === lastColumnId) &&
             !adminAccess

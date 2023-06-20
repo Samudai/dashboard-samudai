@@ -11,9 +11,10 @@ import styles from './MessageCreate.module.scss';
 interface SearchMemberProps {
     value: string;
     setValue: (value: string) => void;
+    setMemberId?: (value: string) => void;
 }
 
-const SearchMember: React.FC<SearchMemberProps> = ({ value, setValue }) => {
+const SearchMember: React.FC<SearchMemberProps> = ({ value, setValue, setMemberId }) => {
     const [searchResults, setSearchResults] = useState<MemberResponse[]>([]);
     const [activeSelect, setActiveSelect] = useState<boolean>(false);
     const wrapperRef = useRef<HTMLDivElement>(null);
@@ -36,6 +37,7 @@ const SearchMember: React.FC<SearchMemberProps> = ({ value, setValue }) => {
     const handleChangeValue = (e: React.ChangeEvent<HTMLInputElement>) => {
         let value = e.target.value;
         setValue(value);
+        setMemberId?.('');
         if (!searchResults.length) {
             setActiveSelect(false);
         } else if (value.trim() && !activeSelect) {
@@ -43,9 +45,10 @@ const SearchMember: React.FC<SearchMemberProps> = ({ value, setValue }) => {
         }
     };
 
-    const handleClickSkill = (walletAddress: string) => {
-        if (!walletAddress) return;
-        setValue(walletAddress);
+    const handleClickSkill = (member: MemberResponse) => {
+        if (!member?.default_wallet_address) return;
+        setValue(member.default_wallet_address);
+        setMemberId?.(member.member_id);
         setActiveSelect(false);
     };
 
@@ -86,7 +89,7 @@ const SearchMember: React.FC<SearchMemberProps> = ({ value, setValue }) => {
                     <Select.Item
                         className={styles.profile_setup}
                         key={item.default_wallet_address}
-                        onClick={() => handleClickSkill(item.default_wallet_address)}
+                        onClick={() => handleClickSkill(item)}
                     >
                         <div
                             style={{

@@ -5,7 +5,7 @@ import { SidebarSkeleton } from '../sidebar-skeleton';
 import { EmptyState } from '../sidebar-skeleton/EmptyState';
 import * as PushAPI from '@pushprotocol/restapi';
 import { ENV } from '@pushprotocol/restapi/src/lib/constants';
-import { DiscussionEnums } from '@samudai_xyz/gateway-consumer-types';
+import { DiscussionEnums, NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 import { MessageResponse } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
@@ -58,6 +58,8 @@ import {
 import { data as messagesData } from '../temp_data';
 import Attachments from './Attachments';
 import styles from '../styles/Personal.module.scss';
+import sendNotification from 'utils/notification/sendNotification';
+import { getMemberId } from 'utils/utils';
 
 enum Tabs {
     Conversations = 'Conversations',
@@ -237,12 +239,31 @@ const Personal: React.FC = (props) => {
 
     const sendMessage = (walletAddress: string) => {
         return async (content: string, type: 'Text' | 'Image' | 'File' | 'GIF') => {
+            const memberDetails = allMembersDetail.find((member) => {
+                return member.wallets.find(
+                    (wallet) => wallet.wallet_address === walletAddress.slice(7)
+                );
+            });
             if (activeTab === Tabs.Requests) {
                 approveRequest({
                     status: 'Approved',
                     account: account || '',
                     senderAddress: walletAddress,
                     signer: _signer,
+                }).then(() => {
+                    if (memberDetails) {
+                        sendNotification({
+                            to: [memberDetails.member_id],
+                            for: NotificationsEnums.NotificationFor.MEMBER,
+                            from: getMemberId(),
+                            by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                            metadata: {
+                                id: memberDetails.member_id,
+                                redirect_link: `/messages`,
+                            },
+                            type: NotificationsEnums.SocketEventsToServiceChat.CHAT_REQUEST_ACCEPT_NOTIFICATION,
+                        });
+                    }
                 });
             }
             try {
@@ -252,6 +273,21 @@ const Personal: React.FC = (props) => {
                     receiverAddress: walletAddress,
                     signer: _signer,
                     pgpPrivateKey: chatKey,
+                }).then((res) => {
+                    if (memberDetails) {
+                        sendNotification({
+                            to: [memberDetails.member_id],
+                            for: NotificationsEnums.NotificationFor.MEMBER,
+                            from: getMemberId(),
+                            by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                            metadata: {
+                                id: memberDetails.member_id,
+                                redirect_link: `/messages`,
+                            },
+                            type: NotificationsEnums.SocketEventsToServiceChat.MESSAGE_RECIEVED_NOTIFICATION,
+                        });
+                    }
+                    return res;
                 });
                 response.messageContent = content;
                 const messageList = convertMessageToType([response]);

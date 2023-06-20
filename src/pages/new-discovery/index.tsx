@@ -165,6 +165,7 @@ const Discovery: React.FC = () => {
                                         open={item.open_to_collaboration}
                                         status={getDaoStatus(item.dao_id)}
                                         isMember={item.ismember}
+                                        joinDaoLink={item.join_dao_link}
                                     />
                                 </li>
                             ))}

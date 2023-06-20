@@ -86,9 +86,12 @@ const Forum = () => {
                     )}
                 </div>
             </Head>
-            {!loaded && !items.length && (
-                <img src="/img/loader.png" alt="loader" className={css.forum_logo} />
+            {loaded && (
+                <Loader />
             )}
+            {/* {!loaded && !items.length && (
+                <img src="/img/loader.png" alt="loader" className={css.forum_logo} />
+            )} */}
             {!loaded && (
                 <div className={css.forum_content} data-analytics-parent="forum_content">
                     <div className="container">

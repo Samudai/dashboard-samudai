@@ -230,7 +230,7 @@ export const projectApi = createApi({
         method: 'POST',
         body,
       }),
-      invalidatesTags: ['Task'],
+      // invalidatesTags: ['Task'],
     }),
     updateInvestmentColumns: builder.mutation<any, updateInvestmentColumnsRequest>({
       query: (body) => ({
@@ -262,7 +262,7 @@ export const projectApi = createApi({
         method: 'POST',
         body,
       }),
-      invalidatesTags: ['Task'],
+      // invalidatesTags: ['Task'],
     }),
     updateInvestmentRow: builder.mutation<any, updateInvestmentPositionRequest>({
       query: (body) => ({

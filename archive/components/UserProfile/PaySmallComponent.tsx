@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { Auth, Payout } from '@samudai_xyz/gateway-consumer-types';
+import { Auth, Payout, NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import axios from 'axios';
 import { ethers } from 'ethers';
@@ -13,6 +13,7 @@ import { cutText } from 'utils/format';
 import { parcelSign } from 'utils/parcelUtils';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
+import sendNotification from "utils/notification/sendNotification";
 
 interface props {
   payout: Payout;
@@ -91,7 +92,22 @@ const PaySmallComponent: React.FC<props> = ({ payout, state, setState, taskId })
           amount: payout?.payout_amount!,
           currency: payout?.payout_currency,
         },
-      }).unwrap();
+      }).unwrap()
+      .then((res) => {
+        sendNotification({
+          to: [daoid],
+          for: NotificationsEnums.NotificationFor.ADMIN,
+          from: getMemberId(),
+          origin: '/payments',
+          by: NotificationsEnums.NotificationCreatedby.MEMBER,
+          metadata: {
+            id: res.data.data.payment_id!,
+            redirect_link: `/${daoid!}/payments`
+            // id: paymentMock.payment_id,
+          },
+          type: NotificationsEnums.SocketEventsToServicePayment.PAYMENT_CREATED_NOTIFICATION,
+        });
+      })
       setLoading(false);
     } catch (err) {
       setLoading(false);

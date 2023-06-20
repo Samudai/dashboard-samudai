@@ -71,7 +71,7 @@ const Payments: React.FC = (props) => {
                     origin: '/payments',
                     by: NotificationsEnums.NotificationCreatedby.MEMBER,
                     metadata: {
-                        id: res.data!.payment_id!,
+                        id: res.data?.data?.payment_id!,
                         // id: paymentMock.payment_id,
                     },
                     type: NotificationsEnums.SocketEventsToServicePayment.PAYMENT_CREATED_NOTIFICATION,

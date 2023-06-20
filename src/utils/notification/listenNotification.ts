@@ -3,7 +3,6 @@ import { setNotificationSocket } from 'store/features/common/slice';
 import store from 'store/store';
 import { toast } from 'utils/toast';
 import { EVENTS } from '@pushprotocol/socket';
-import { useTypedDispatch } from 'hooks/useStore';
 import { setReloadChats } from 'store/features/messages/slice';
 
 const listenNotification = () => {
@@ -49,11 +48,11 @@ export const listenPushNotification = () => {
     pushSDKSocket.on(EVENTS.CHAT_RECEIVED_MESSAGE, (message: any) => {
       if (message?.messageOrigin !== 'self') {
         store.dispatch(setReloadChats(true));
-        toast(
-          'Success',
-          5000,
-          'New message received', ''
-        )();
+        // toast(
+        //   'Success',
+        //   5000,
+        //   'New message received', ''
+        // )();
       }
     });
   }

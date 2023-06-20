@@ -77,6 +77,7 @@ const Discussions: React.FC = () => {
                             <Button
                                 className="forum-empty__visitBtn"
                                 color="orange-outlined"
+                                onClick={() => navigate(`/${daoid}/forum`)}
                             >
                                 <span>Visit Forums</span>
                             </Button>

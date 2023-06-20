@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { GnosisFetch } from '@samudai_xyz/web3-sdk';
 import { GnosisTypes } from '@samudai_xyz/web3-sdk';
 import { useLazyGetDefaultProviderQuery } from 'store/services/payments/payments';
@@ -8,11 +8,17 @@ import Skeleton from 'components/Skeleton/Skeleton';
 import TokensItem from './TokensItem';
 import '../../styles/Tokens.scss';
 import Button from 'ui/@buttons/Button/Button';
+import { useTypedSelector } from 'hooks/useStore';
+import { selectAccessList } from 'store/features/common/slice';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 
 const Tokens: React.FC = () => {
     const [defaultProvider] = useLazyGetDefaultProviderQuery();
     const [loading, setLoading] = useState<boolean>(false);
     const { daoid } = useParams();
+    const navigate = useNavigate();
+    const access =
+        useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
 
     const [data, setData] = useState<any[]>([]);
 
@@ -60,25 +66,35 @@ const Tokens: React.FC = () => {
                     </Skeleton>
                 </Block.Scrollable>
             ) : (
-              <div className='token-empty'>
-                  <p className="token-empty__block">
-                    <span />
-                    <span />
-                    <span />
-                    <span />
-                  </p>
+                <div className='token-empty'>
+                    <p className="token-empty__block">
+                        <span />
+                        <span />
+                        <span />
+                        <span />
+                    </p>
 
-                  <p className="token-empty__text">
-                      Connect your Wallet to know your Tokens.
-                  </p>
+                    {access ? (
+                        <>
+                            <p className="token-empty__text">
+                            Connect your Wallet to know your Tokens.
+                            </p>
 
-                  <Button
-                      className="token-empty__connectBtn"
-                      color="orange-outlined"
-                  >
-                      <span>Connect Wallet</span>
-                  </Button>
-              </div>
+                            <Button
+                                className="token-empty__connectBtn"
+                                color="orange-outlined"
+                                onClick={() => navigate(`/${daoid}/payments`)}
+                            >
+                                <span>Add a Provider</span>
+                            </Button>
+                        </>
+                    ) : (
+                        <p className="token-empty__text">
+                            Ask your Admin add a Provider.
+                        </p>
+
+                    )}
+                </div>
             )}
         </Block>
     );
