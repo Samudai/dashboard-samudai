@@ -24,6 +24,7 @@ import { getMemberId } from 'utils/utils';
 import css from './applicants.module.scss';
 import Button from 'ui/@buttons/Button/Button';
 import { useJobsFilter } from 'components/@pages/new-jobs/libs/hooks/use-jobs-filter';
+import { useNavigate } from 'react-router-dom';
 
 const Applicants: React.FC = () => {
     const [activeTab, setActiveTab] = useState('tasks');
@@ -31,6 +32,7 @@ const Applicants: React.FC = () => {
     const [submissions, setSubmissions] = useState<Submission[]>([]);
 
     const { filter, setFilter } = useJobsFilter();
+    const navigate = useNavigate();
     const memberId = getMemberId();
     const { archiveOpportunity, removeOpportunity } = useJobs(true);
     const { archiveBounty, removeBounty } = useBounty(true);
@@ -60,8 +62,8 @@ const Applicants: React.FC = () => {
         await getApplicantsForMember(memberId).then((res) => setApplicants(res));
     };
 
-    const fetchSubmissions = () => {
-        getSubmissionsForMember(memberId).then((res) => setSubmissions(res));
+    const fetchSubmissions = async () => {
+        await getSubmissionsForMember(memberId).then((res) => setSubmissions(res));
     };
 
     useEffect(() => {
