@@ -9,6 +9,7 @@ interface JobsPayoutProps {
     renderPayout: React.ReactNode;
     onClose: () => void;
     onConfirm: () => void;
+    type: string;
 }
 
 export const JobsPayout: React.FC<JobsPayoutProps> = ({
@@ -16,6 +17,7 @@ export const JobsPayout: React.FC<JobsPayoutProps> = ({
     onConfirm,
     totalPayout,
     renderPayout,
+    type,
 }) => {
     return (
         <div className={css.payout} data-analytics-parent="jobs_payout_modal">
@@ -36,7 +38,7 @@ export const JobsPayout: React.FC<JobsPayoutProps> = ({
                         color="green"
                         data-analytics-click="confirm_payout_button"
                     >
-                        <span>Confirm Payout</span>
+                        <span>{type === 'task' ? 'Post Job' : 'Post Bounty' }</span>
                     </Button>
                 </div>
             </footer>
