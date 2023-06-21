@@ -51,14 +51,16 @@ const Profile: React.FC = () => {
                                 <PersonAddIcon />
                                 <span>Invite</span>
                             </button>
-                            <Button 
-                                className={css.customizeBtn}
-                                onClick={() => navigate( `/${userData?.member.member_id}/settings/contributor`)}
-                                color="orange"
-                            >
-                                <Sprite url="/img/sprite.svg#edit-pen" />
-                                <span>Customize</span>
-                            </Button>
+                            {isMyProfile && (
+                                <Button 
+                                    className={css.customizeBtn}
+                                    onClick={() => navigate( `/${userData?.member.member_id}/settings/contributor`)}
+                                    color="orange"
+                                >
+                                    <Sprite url="/img/sprite.svg#edit-pen" />
+                                    <span>Customize</span>
+                                </Button>
+                            )}
                         </div>
                     }
                 />

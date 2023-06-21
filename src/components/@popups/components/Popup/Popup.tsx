@@ -24,7 +24,7 @@ const Popup: React.FC<PopupProps> = ({
   return (
     <div className={clsx('popup', className)} ref={ref} data-role="popup" data-analytics-parent={`${dataParentId}`}>
       <header className="popup__header">
-        {header}
+        <div>{header}</div>
         {onClose && <CloseButton className="popup__close" onClick={onClose} />}
       </header>
       <div className="popup__body">{children}</div>

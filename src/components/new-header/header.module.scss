@@ -129,17 +129,19 @@
         }
     }
 
-    &::after {
-        content: '';
-        display: block;
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: $clr-orange;
-        position: absolute;
-        left: 100%;
-        bottom: 100%;
-        transform: translate(-40%, 40%);
+    &_active {
+        &::after {
+            content: '';
+            display: block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: $clr-orange;
+            position: absolute;
+            left: 100%;
+            bottom: 100%;
+            transform: translate(-40%, 40%);
+        }
     }
 }
 .header_user {

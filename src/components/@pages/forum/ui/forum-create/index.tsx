@@ -144,7 +144,7 @@ export const ForumCreate: React.FC<ForumCreateProps> = ({ edit, onClose, refetch
                                             values={state.participants}
                                             maxShow={4}
                                             size={30}
-                                            disabled
+                                            // disabled
                                         />
                                         </div>
                                 )}

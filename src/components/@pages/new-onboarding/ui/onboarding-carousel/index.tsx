@@ -23,15 +23,15 @@ export const OnboardingCarousel: React.FC<OnboardingCarouselProps> = ({ items })
         }
     }
 
-    useEffect(() => {
-        const interval = setInterval(() => {
-            onClickNext();
-        }, 2000);
+    // useEffect(() => {
+    //     const interval = setInterval(() => {
+    //         onClickNext();
+    //     }, 2000);
 
-        return () => {
-            clearInterval(interval);
-        };
-    }, []);
+    //     return () => {
+    //         clearInterval(interval);
+    //     };
+    // }, []);
 
     if(items.length === 0) return null;
 

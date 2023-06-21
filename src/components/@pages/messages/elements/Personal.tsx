@@ -500,7 +500,7 @@ const Personal: React.FC = (props) => {
                                     />
                                 </div>
                                 <Settings>
-                                    <Settings.Item
+                                    {/* <Settings.Item
                                         icon="/img/icons/off-notifications.svg"
                                         title="Turn off notifications"
                                     />
@@ -513,16 +513,16 @@ const Personal: React.FC = (props) => {
                                                 <ColorPalette onClose={() => setPalette(false)} />
                                             )
                                         }
-                                    />
+                                    /> */}
                                     <Settings.Item
                                         icon="/img/icons/view-attachments.svg"
                                         title="View Attachments"
                                         onClick={() => setAttachments(true)}
                                     />
-                                    <Settings.Item
+                                    {/* <Settings.Item
                                         icon="/img/icons/delete-history.svg"
                                         title="Delete history"
-                                    />
+                                    /> */}
                                     {activeChat?.groupInformation && (
                                         <Settings.Item
                                             icon="/img/icons/information.svg"

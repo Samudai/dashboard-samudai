@@ -29,6 +29,7 @@ import { useGetContributorProgressQuery } from 'store/services/userProfile/userP
 import { getMemberId } from 'utils/utils';
 import { ClaimSubdomainModal } from 'components/@pages/new-onboarding';
 import { selectTrialDashboard } from 'store/features/Onboarding/slice';
+import { selectNewMessage } from 'store/features/notifications/slice';
 
 const nav = getHeaderNav();
 const profileNav = getProfileNav();
@@ -62,6 +63,7 @@ const Header: React.FC = () => {
     const {data: contributorProgressResponse} = useGetContributorProgressQuery(memberid!, {skip: !memberid});
     const memberType = localStorage.getItem('account_type');
     const trialDashboard = useTypedSelector(selectTrialDashboard);
+    const newMessageStatus = useTypedSelector(selectNewMessage);
 
     const feedModal = usePopup();
     const subdomainModal = usePopup<{
@@ -205,7 +207,7 @@ const Header: React.FC = () => {
                         </NavLink> */}
                         <HeaderNotifications activeDao={activeDao} />
                         <button
-                            className={css.header_controls_btn}
+                            className={clsx(css.header_controls_btn, newMessageStatus && css.header_controls_btn_active)}
                             onClick={() => navigate('/messages')}
                         >
                             <SidebarIcons.Sms />

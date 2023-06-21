@@ -106,7 +106,7 @@ const AddReview: React.FC<AddReviewProps> = ({ onClose, data, changeSkills }) =>
                 <SetupSkillsSelected skills={skills} onRemoveSkill={onRemoveSkills} />
             )}
 
-            <SetupSkillsSelected skills={skills} onRemoveSkill={onRemoveSkills} />
+            {/* <SetupSkillsSelected skills={skills} onRemoveSkill={onRemoveSkills} /> */}
 
             <PopupSubtitle text="Add more Skills" className={styles.reviewSubtitle} />
 
@@ -137,7 +137,7 @@ const AddReview: React.FC<AddReviewProps> = ({ onClose, data, changeSkills }) =>
             <Button
                 color="orange"
                 className={styles.postBtn}
-                disabled={!computedForm.isValid}
+                // disabled={!computedForm.isValid}
                 onClick={handleSkills}
                 data-analytics-click="done_button"
             >
