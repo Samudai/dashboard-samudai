@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { useApplicants } from '../../libs/hooks';
 import { JobsSkills } from '../jobs-skills';
-import { Applicant, JobsEnums } from '@samudai_xyz/gateway-consumer-types';
+import { OpportunityResponse ,Applicant, JobsEnums } from '@samudai_xyz/gateway-consumer-types';
 import { ProfileSocials } from 'components/@pages/new-profile';
 import Popup from 'components/@popups/components/Popup/Popup';
 import { deserialize } from 'components/editor';
@@ -14,7 +14,7 @@ import { ChatIcon } from '../icons';
 import css from './jobs-profile-modal.module.scss';
 
 interface JobsProfileModalProps {
-    jobId: string;
+    jobData: OpportunityResponse;
     data: Applicant;
     onClose: () => void;
     onChatClick?: () => void;
@@ -22,7 +22,7 @@ interface JobsProfileModalProps {
 
 export const JobsProfileModal: React.FC<JobsProfileModalProps> = ({
     onClose,
-    jobId,
+    jobData,
     data,
     onChatClick,
 }) => {
@@ -46,7 +46,7 @@ export const JobsProfileModal: React.FC<JobsProfileModalProps> = ({
 
     const handleSelect = () => {
         acceptApplicant({
-            job_id: jobId,
+            jobData: jobData,
             member_id: data.member_id,
             applicant_id: data.applicant_id,
         }).then(() => onClose());
@@ -54,7 +54,7 @@ export const JobsProfileModal: React.FC<JobsProfileModalProps> = ({
 
     const handleReject = () => {
         rejectApplicant({
-            job_id: jobId,
+            jobData: jobData,
             member_id: data.member_id,
             applicant_id: data.applicant_id,
         }).then(() => onClose());
@@ -166,7 +166,7 @@ export const JobsProfileModal: React.FC<JobsProfileModalProps> = ({
                         <span>Reject</span>
                     </Button>
                     <Button className={css.controls_btn} color="green" onClick={handleSelect}>
-                        <span>Select</span>
+                        <span>Accept</span>
                     </Button>
                 </div>
             )}

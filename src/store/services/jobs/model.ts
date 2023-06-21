@@ -147,6 +147,7 @@ export interface updateBountyStatusRequest {
 }
 
 export interface updateApplicantStatusRequest {
+  jobAssociatedTaskId : string,
   applicant: {
     job_id: string;
     member_id: string;

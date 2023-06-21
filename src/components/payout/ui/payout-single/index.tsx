@@ -37,7 +37,7 @@ export const PayoutSingle: React.FC<PayoutSingleProps> = ({ payout, onChange }) 
                 className={css.single_accordeon}
                 button={(active) => (
                     <button className={clsx(css.single_btn, active && css.single_btnActive)}>
-                        <span>For contributor</span>
+                        <span>Payout details</span>
                         <ArrowDownIcon />
                     </button>
                 )}

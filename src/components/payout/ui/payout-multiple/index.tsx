@@ -27,7 +27,7 @@ export const PayoutMultiple: React.FC<PayoutMultipleProps> = ({
                 <button
                     className={clsx(signleCss.single_btn, active && signleCss.single_btnActive)}
                 >
-                    <span>For contributor</span>
+                    <span>Payout details</span>
                     <ArrowDownIcon />
                 </button>
             )}
