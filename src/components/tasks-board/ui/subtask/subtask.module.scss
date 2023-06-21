@@ -55,3 +55,18 @@
         color: $clr-white;
     }
 }
+.card_top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.card_removeBtn {
+    width: 24px;
+    height: 24px;
+
+    svg {
+        width: 100%;
+        height: 100%;
+        stroke: $clr-gray-dark;
+    }
+}

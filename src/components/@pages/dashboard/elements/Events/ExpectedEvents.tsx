@@ -103,7 +103,7 @@ const ExpectedEvents: React.FC = () => {
                             />
 
                             <p className="events-empty__text">
-                                You expected events and meetings from Discord and Google Calendar
+                                Your expected events and meetings from Discord and Google Calendar
                                 will appear here.
                             </p>
 

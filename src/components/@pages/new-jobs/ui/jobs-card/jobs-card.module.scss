@@ -140,7 +140,8 @@
     }
 
     [data-role='select-box'] {
-        padding: 15px 17px 24px;
+        // padding: 15px 17px 24px;
+        padding: 5px;
         border: 0.6px solid $clr-black;
         box-shadow: 0px 22.5px 22.5px rgba(15, 16, 17, 0.35);
         border-radius: 15.5px;
@@ -158,9 +159,9 @@
         }
     }
 
-    &_option + &_option {
-        margin-top: 12px;
-    }
+    // &_option + &_option {
+    //     margin-top: 12px;
+    // }
 }
 
 .apply_status {

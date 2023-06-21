@@ -81,7 +81,7 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
     const style = { width: `${size}px`, height: `${size}px` };
 
     return (
-        <div className={clsx(css.members, css[`members_` + edgeSide], className)} ref={ref}>
+        <div className={clsx(css.members, css[`members_` + edgeSide], className)}>
             {title && <h3 className={css.members_title}>{title}</h3>}
             <ul className={css.members_list} data-class="list">
                 {renderValues.map((member) => {
@@ -116,7 +116,7 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
                 {!renderValues.length && disabled && (
                     <li
                         data-class="item"
-                        className={clsx(css.members_item, css.members_itemRest)}
+                        className={clsx(css.members_item)}
                         style={style}
                     >
                         <div className={css.members_btn}><PlusIcon /></div>
@@ -129,7 +129,7 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
                             data-analytics-click="add_contributor_icon"
                             onClick={() => {
                                 if (onClick) onClick?.();
-                                else setIsDropdown(true)
+                                else setIsDropdown(true);
                             }}
                         >
                             {icon || (single ? <PenIcon style={{ width: '50%', height: '50%'}} /> : <PlusIcon />)}
@@ -144,7 +144,7 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
                 unmountOnExit
                 mountOnEnter
             >
-                <div className={css.members_dropdown} data-class="dropdown">
+                <div className={css.members_dropdown} data-class="dropdown" ref={ref}>
                     <Input
                         className={css.members_search}
                         value={inputValue}

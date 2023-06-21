@@ -40,7 +40,7 @@ export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({
     const [subTasks, setSubTasks] = useState<SubTaskResponse[]>(values);
 
     const member_id = getMemberId();
-    const { createSubTask, subTasks: newSubTasks } = useSubTasks(taskData.task_id!);
+    const { createSubTask, subTasks: newSubTasks, deleteSubTask } = useSubTasks(taskData.task_id!);
     const [updateSubTask] = useUpdateSubTaskMutation()
 
     const onClear = () => {
@@ -97,10 +97,10 @@ export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({
             .then(() => {
                 setSubTasks(newSubtasks);
                 onChange(newSubtasks);
-                toast('Success', 3000, 'Contributor added successfully', '')();
+                toast('Success', 3000, 'Contributor updated successfully', '')();
             })
             .catch(() => {
-                toast('Success', 3000, 'Failed to add contributor', '')();
+                toast('Success', 3000, 'Failed to update contributor', '')();
             });
     };
 
@@ -145,7 +145,15 @@ export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({
                         </div>
 
                         <div className={css.subtasks_col_4}>
-                            <button className={css.deleteBtn}>
+                            <button
+                                className={css.deleteBtn}
+                                onClick={() => {
+                                    if (!subtask.subtask_id) {
+                                        toast('Failure', 5000, 'Failed to delete subtask. Please Try Again', '')();
+                                    }
+                                    else deleteSubTask(subtask.subtask_id)
+                                }}
+                            >
                                 <Sprite url="/img/sprite.svg#cross-box" />
                             </button>
                         </div>

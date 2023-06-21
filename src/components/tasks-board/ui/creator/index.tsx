@@ -30,11 +30,14 @@ export const Creator: React.FC<CreatorProps> = ({ columnId, onSubmit, dataClickI
     const [isCreate, setIsCreate] = useState(false);
 
     const handleSubmit = async () => {
+        const oldInputValue = inputValue;
+        setIsCreate(false);
+        setInputValue('');
         let title = inputValue.trim();
         if (columnId !== undefined && onSubmit !== undefined && title.length > 0) {
-            onSubmit(title, columnId).then(() => {
-                setIsCreate(false);
-                setInputValue('');
+            onSubmit(title, columnId).catch(() => {
+                setIsCreate(true);
+                setInputValue(oldInputValue);
             });
         }
     };
