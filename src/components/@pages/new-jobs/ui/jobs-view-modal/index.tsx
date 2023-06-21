@@ -4,6 +4,7 @@ import { JobsSkills } from '../jobs-skills';
 import {
     BountyResponse,
     JobsEnums,
+    NotificationsEnums,
     OpportunityResponse,
 } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
@@ -28,6 +29,8 @@ import { selectTrialDashboard } from 'store/features/Onboarding/slice';
 import { useTypedSelector } from 'hooks/useStore';
 import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
 import usePopup from 'hooks/usePopup';
+import { selectContributorProgress } from 'store/features/common/slice';
+import sendNotification from 'utils/notification/sendNotification';
 
 interface JobsViewModalProps {
     data: OpportunityResponse & BountyResponse;
@@ -60,6 +63,8 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
     const positions = getPositions();
     const discordModal = usePopup();
     const trialDashboard = useTypedSelector(selectTrialDashboard);
+    const contributorProgress = useTypedSelector(selectContributorProgress);
+
 
     const totalPayout = useMemo(() => {
         const total: Record<string, number> = {};
@@ -277,6 +282,20 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                                 className={css.foot_applyBtn}
                                 onClick={() => {
                                     if (trialDashboard) discordModal.open()
+                                    else if(!contributorProgress.complete_profile){
+                                        sendNotification({
+                                            to: [memberId],
+                                            for: NotificationsEnums.NotificationFor.MEMBER,
+                                            from: memberId,
+                                            origin: '',
+                                            by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                                            metadata: {
+                                                id: '',
+                                                redirect_link: `/${memberId}/settings/contributor`
+                                            },
+                                            type: NotificationsEnums.SocketEventsToServiceContributorProfile.CONTRIBUTOR_COMPLETE_PROFILE,
+                                        });
+                                    }
                                     else setIsApply(true)
                                 }}
                                 color="green"
