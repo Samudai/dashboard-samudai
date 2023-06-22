@@ -52,6 +52,8 @@ export const PayoutItem: React.FC<PayoutItemProps> = ({
         setSelectedContributors(existing);
     }, [payoutList, data.assignees]);
 
+    console.log(payoutList, data);
+
     // const handleChangePayout = (payout: IPayout) => {
     //     onChangePayout(
     //         payoutList.map((oldPayout) => (oldPayout.id === payout.id ? payout : oldPayout))

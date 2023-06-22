@@ -96,8 +96,8 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
             reviewer: task?.poc_member || null,
             contributors: task?.assignees || [],
             description: deserialize(task?.description || ''),
-            subtasks: task.subtasks || [],
-            comments: task.comments || [],
+            subtasks: task?.subtasks || [],
+            comments: task?.comments || [],
         };
     };
     const [state, setState] = useObjectState<Inputs>(getInputs(data!));

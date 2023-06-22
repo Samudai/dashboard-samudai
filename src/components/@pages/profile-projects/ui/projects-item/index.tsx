@@ -105,7 +105,7 @@ export const ProjectsItem: React.FC<ProjectsItemProps> = ({data}) => {
                 </button>
             </div>
 
-            <Select className={`${css.col} ${css.col_5}`} closeClickOuside>
+            <Select className={`${css.col} ${css.col_5}`} closeClickOuside closeClickItem>
                 <Select.Button className={clsx(css.label, css.select_button, getColor(selectedColumn))}>
                     {getColumnName(selectedColumn)}
                 </Select.Button>
