@@ -127,7 +127,8 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
                         <button
                             className={css.members_btn}
                             data-analytics-click="add_contributor_icon"
-                            onClick={() => {
+                            onClick={(e) => {
+                                e.preventDefault();
                                 if (onClick) onClick?.();
                                 else setIsDropdown(true);
                             }}
