@@ -118,11 +118,15 @@ export const PayoutData: React.FC<PayoutDataProps> = ({
                         : 'MATIC',
                         balance: item.balance,
                         token_address: item.tokenAddress,
-                        value: !!item.token
+                        name: !!item.token
                         ? item.token.name
                         : activeProvider.chain_id === 1 || activeProvider.chain_id === 5
                         ? 'ETH'
                         : 'MATIC',
+                        decimal: !!item.token
+                            ? item.token.decimals : 0,
+                        logo_uri: !!item.token
+                            ? item.token.logoUri : "",
                     });
                     });
                     // setCurrency(currencyVal[0]);
@@ -159,11 +163,15 @@ export const PayoutData: React.FC<PayoutDataProps> = ({
                             : 'MATIC',
                             balance: item.balance,
                             token_address: item.tokenAddress,
-                            value: !!item.token
+                            name: !!item.token
                             ? item.token.name
                             : activeProvider.chain_id === 1 || activeProvider.chain_id === 5
                             ? 'ETH'
                             : 'MATIC',
+                             decimal: !!item.token
+                                ? item.token.decimals : 0,
+                            logo_uri: !!item.token
+                                ? item.token.logoUri : "",
                         });
                         });
                         // setCurrency(currencyVal[0]);
@@ -197,7 +205,7 @@ export const PayoutData: React.FC<PayoutDataProps> = ({
 
             <ReactSelect
                 className={css.data_currency}
-                options={currencyList.map(currency => ({ value: currency.value, label: currency.value }))}
+                options={currencyList.map(currency => ({ value: currency.name, label: currency.name }))}
                 value={{ value: localData.payout_currency, label: localData.payout_currency }}
                 classNamePrefix="rs"
                 onChange={(item: any) => setLocalData({ ...localData, payout_currency: item.value })}

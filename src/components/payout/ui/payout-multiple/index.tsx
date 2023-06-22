@@ -43,7 +43,7 @@ export const PayoutMultiple: React.FC<PayoutMultipleProps> = ({
                     <ul className={css.stats}>
                         <li className={css.stats_item}>
                             <span>Total Amount</span>
-                            <span>{payout.currency} {payout.amount}</span>
+                            <span>{payout.currency.name} {payout.amount}</span>
                         </li>
                         
                         <li className={css.stats_item}>

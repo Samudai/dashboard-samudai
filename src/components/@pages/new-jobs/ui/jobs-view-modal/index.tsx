@@ -71,8 +71,8 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
 
         for (let { payout_currency, payout_amount } of data?.payout || []) {
             if (!+payout_amount) continue;
-            total[payout_currency] = total[payout_amount]
-                ? total[payout_currency] + +payout_amount
+            total[payout_currency.name] = total[payout_amount]
+                ? total[payout_currency.name] + +payout_amount
                 : +payout_amount;
         }
 
@@ -142,7 +142,7 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
             <ProjectsMember
                 className={css.reviewer}
                 title="Reviewer"
-                values={data.poc_member ? [data.poc_member] : []}
+                values={data?.poc_member ? [data.poc_member] : []}
                 size={44}
                 onChange={() => {}}
                 single
@@ -210,7 +210,7 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                                                     {positions[i].toLocaleUpperCase()} position
                                                 </span>
                                                 <strong>
-                                                    {payout.payout_currency} {payout.payout_amount}
+                                                    {payout.payout_currency.name} {payout.payout_amount}
                                                 </strong>
                                             </div>
                                         );

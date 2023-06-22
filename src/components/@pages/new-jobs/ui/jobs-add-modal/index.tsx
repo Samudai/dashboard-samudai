@@ -695,7 +695,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                                                     {positions[i].toLocaleUpperCase()} position
                                                 </span>
                                                 <strong>
-                                                    {payout.currency} {payout.amount}
+                                                    {payout.currency.name} {payout.amount}
                                                 </strong>
                                             </div>
                                         );

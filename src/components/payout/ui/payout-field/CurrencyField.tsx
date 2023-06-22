@@ -9,12 +9,13 @@ import { useTypedSelector } from 'hooks/useStore';
 import { parcelSign } from 'utils/parcelUtils';
 import { IPaymentCurrency } from 'utils/types/Payments';
 import css from './payout-field.module.scss';
+import { PayoutCurrency } from 'components/payout/types';
 
 interface CurrencyFieldProps {
     value: string;
     daoid: string;
     provider: Provider;
-    onChange?: (currency: string) => void;
+    onChange?: (currency: PayoutCurrency) => void;
     className?: string;
     disabled?: boolean;
     placeholder?: string;
@@ -52,7 +53,9 @@ const CurrencyField: React.FC<CurrencyFieldProps> = (props) => {
     const [getParcelBalance] = useGetParcelBalanceMutation();
 
     const handleChange = (item: any) => {
-        onChange?.(item.value);
+        console.log(item.data);
+        
+        onChange?.(item.data);
     };
 
     useEffect(() => {
@@ -82,11 +85,15 @@ const CurrencyField: React.FC<CurrencyFieldProps> = (props) => {
                                     : 'MATIC',
                                 balance: item.balance,
                                 token_address: item.tokenAddress,
-                                value: !!item.token
+                                name: !!item.token
                                     ? item.token.name
                                     : provider.chain_id === 1 || provider.chain_id === 5
                                     ? 'ETH'
                                     : 'MATIC',
+                                decimal: !!item.token
+                                    ? item.token.decimals : 0,
+                                logo_uri: !!item.token
+                                    ? item.token.logoUri : "",
                             });
                         });
                         setCurrencyList(currencyVal);
@@ -124,11 +131,15 @@ const CurrencyField: React.FC<CurrencyFieldProps> = (props) => {
                                                 : 'MATIC',
                                             balance: item.balance,
                                             token_address: item.tokenAddress,
-                                            value: !!item.token
+                                            name: !!item.token
                                                 ? item.token.name
                                                 : provider.chain_id === 1 || provider.chain_id === 5
                                                 ? 'ETH'
                                                 : 'MATIC',
+                                            decimal: !!item.token
+                                                ? item.token.decimals : 0,
+                                            logo_uri: !!item.token
+                                                ? item.token.logoUri : "",
                                         });
                                     }
                                 );
@@ -147,8 +158,9 @@ const CurrencyField: React.FC<CurrencyFieldProps> = (props) => {
         <ReactSelect
             className={className}
             options={currencyList.map((currency) => ({
-                value: currency.value,
-                label: currency.value,
+                data : currency,
+                value: currency.name,
+                label: currency.name,
             }))}
             value={{ value: value, label: value }}
             classNamePrefix="rs"

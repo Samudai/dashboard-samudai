@@ -18,7 +18,9 @@ export interface IPaymentCurrency {
   symbol?: string;
   balance: string;
   token_address: string;
-  value: string;
+  name: string;
+  decimal: number;
+  logo_uri: string;
 }
 
 export interface IPayment {
