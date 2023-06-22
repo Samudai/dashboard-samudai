@@ -86,6 +86,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
                     onChange={handleChangeDate}
                     onRemove={handleRemoveDate}
                     onDone={handleDone}
+                    footer={false}
                 />
             )}
         </div>

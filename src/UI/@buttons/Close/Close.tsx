@@ -9,7 +9,7 @@ interface CloseButtonProps {
 
 const CloseButton: React.FC<CloseButtonProps> = ({ className, onClick }) => {
     return (
-        <div data-analytics-click="close_button">
+        <div className="analytics-close-btn-wrapper" data-analytics-click="close_button">
             <button
                 type="button"
                 className={clsx('close-button', className)}

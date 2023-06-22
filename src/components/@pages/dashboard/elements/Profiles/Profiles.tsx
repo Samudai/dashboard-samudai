@@ -89,13 +89,10 @@ const Profiles: React.FC = () => {
                             ))}
                         </Swiper>
                     ) : (
-                        <div className='prof-empty'>
-                          {[1,2,3,4,5].map((index) => (
-                            <span 
-                                className='prof-empty__block' 
-                                key={index} 
-                            />
-                          ))}
+                        <div className="prof-empty">
+                            {[1, 2, 3, 4, 5].map((index) => (
+                                <span className="prof-empty__block" key={index} />
+                            ))}
                         </div>
                     )}
                 </div>

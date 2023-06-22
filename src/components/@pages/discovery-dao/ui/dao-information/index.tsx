@@ -199,7 +199,7 @@ export const DaoInformation: React.FC<DaoInformationProps> = (props) => {
                 </ul>
             </div>
 
-            <div className={css.item}>
+            {/* <div className={css.item}>
                 <div className={css.item_row}>
                     
                     <div className={css.avg}>
@@ -231,7 +231,7 @@ export const DaoInformation: React.FC<DaoInformationProps> = (props) => {
                     </div>
 
                 </div>
-            </div>
+            </div> */}
             <PopupBox active={share.active} onClose={share.toggle}>
                 <SharePopUp onClose={share.close} />
             </PopupBox>

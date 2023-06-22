@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import React from 'react';
 import { useParams } from 'react-router-dom';
 import { ProjectsMember } from '../../../projects-member';
 import { createSubTaskRequest } from 'store/services/projects/model';
-import { useUpdateSubTaskMutation } from 'store/services/projects/totalProjects';
+import { useUpdateSubTaskColumnMutation, useUpdateSubTaskMutation } from 'store/services/projects/totalProjects';
 import { useObjectState } from 'hooks/use-object-state';
 import { useSubTasks } from 'components/tasks-board/lib/hooks/use-subTasks';
 import Button from 'ui/@buttons/Button/Button';
@@ -17,6 +17,8 @@ import { IMember } from 'utils/types/User';
 import { getMemberId } from 'utils/utils';
 import css from './projects-subtasks.module.scss';
 import Sprite from 'components/sprite';
+import Select from 'ui/@form/Select/Select';
+import clsx from 'clsx';
 
 interface ProjectsSubtasksProps {
     columns: ProjectColumn[];
@@ -40,8 +42,9 @@ export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({
     const [subTasks, setSubTasks] = useState<SubTaskResponse[]>(values);
 
     const member_id = getMemberId();
-    const { createSubTask, subTasks: newSubTasks } = useSubTasks(taskData.task_id!);
+    const { createSubTask, subTasks: newSubTasks, deleteSubTask } = useSubTasks(taskData.task_id!);
     const [updateSubTask] = useUpdateSubTaskMutation()
+    const [updateColumn] = useUpdateSubTaskColumnMutation();
 
     const onClear = () => {
         setState({ title: '' });
@@ -97,12 +100,53 @@ export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({
             .then(() => {
                 setSubTasks(newSubtasks);
                 onChange(newSubtasks);
-                toast('Success', 3000, 'Contributor added successfully', '')();
+                toast('Success', 3000, 'Contributor updated successfully', '')();
             })
             .catch(() => {
-                toast('Success', 3000, 'Failed to add contributor', '')();
+                toast('Failure', 3000, 'Failed to update contributor', '')();
             });
     };
+
+    const getColumnName = useCallback((col: number) => {
+        return (columns || []).find(column => column.column_id === col)?.name
+    }, [columns])
+
+    const getColor = (col: number) => {
+        if (col % 3 === 1) return css.label_lavender;
+        if (col % 3 === 2) return css.label_yellow;
+        return css.label_green;
+    }
+
+    const getSelectColor = (col: number) => {
+        if (col % 3 === 1) return css.select_label_lavender;
+        if (col % 3 === 2) return css.select_label_yellow;
+        return css.select_label_green;
+    }
+
+    const handleColumnChange = useCallback((subtask: SubTaskResponse, columnId: number) => {
+        if (subtask.col === columnId) {
+            return;
+        }
+        const oldSubtasks = [...subTasks];
+        setSubTasks((subtasks) => subtasks.map((item) => {
+            if (subtask.subtask_id === item.subtask_id) return {...item, col: columnId}
+            else return item;
+        }))
+        updateColumn({
+            subtaskId: subtask.subtask_id!,
+            col: columnId,
+            updated_by: member_id as string,
+        })
+            .unwrap()
+            .then(() => {
+                toast('Success', 3000, 'Status updated successfully', '')();
+            })
+            .catch((err) => {
+                toast('Failure', 3000, 'Failed to update status', '')();
+                setSubTasks(oldSubtasks);
+                console.log(err)
+            })
+    }, [])
 
     useEffect(() => {
         if (newSubTasks.length) {
@@ -125,10 +169,30 @@ export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({
                             <h3 className={css.subtasks_item_title}>{subtask.title}</h3>
                         </div>
 
-                        <div className={css.subtasks_col_2}>
+                        {/* <div className={css.subtasks_col_2}>
                             <p className={css.subtasks_item_column}>
                                 {columns.find((col) => col.column_id === subtask.col)?.name}
                             </p>
+                        </div> */}
+
+                        <div className={css.subtasks_col_2}>
+                            <Select className={`${css.col} ${css.col_5}`} closeClickOuside closeClickItem>
+                                <Select.Button className={clsx(css.label, css.select_button, getColor(subtask.col!))}>
+                                    {getColumnName(subtask.col!)}
+                                </Select.Button>
+                                
+                                <Select.List className={css.select_list}>
+                                    {(columns || []).map(column => (
+                                        <Select.Item
+                                            className={clsx(css.select_label, css.select_item, getSelectColor(column.column_id))}
+                                            onClick={() => handleColumnChange(subtask, column.column_id)}
+                                            key={column.column_id}
+                                        >
+                                            {column.name}
+                                        </Select.Item>
+                                    ))}
+                                </Select.List>
+                            </Select>
                         </div>
 
                         <div className={css.subtasks_col_3}>
@@ -145,7 +209,15 @@ export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({
                         </div>
 
                         <div className={css.subtasks_col_4}>
-                            <button className={css.deleteBtn}>
+                            <button
+                                className={css.deleteBtn}
+                                onClick={() => {
+                                    if (!subtask.subtask_id) {
+                                        toast('Failure', 5000, 'Failed to delete subtask. Please Try Again', '')();
+                                    }
+                                    else deleteSubTask(subtask.subtask_id)
+                                }}
+                            >
                                 <Sprite url="/img/sprite.svg#cross-box" />
                             </button>
                         </div>

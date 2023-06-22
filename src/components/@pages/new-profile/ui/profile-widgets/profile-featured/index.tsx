@@ -44,13 +44,15 @@ export const ProfileFeatured: React.FC = () => {
             <div className={css.projects}>
                 <div className={css.head}>
                     <h3 className={css.title}>Featured Projects</h3>
-                    <Button 
-                        className={css.addBtn}
-                        color="transparent"
-                    >
-                        <Sprite url="/img/sprite.svg#plus" />
-                        <span>Add New</span>
-                    </Button>
+                    {isMyProfile && (
+                        <Button 
+                            className={css.addBtn}
+                            color="transparent"
+                        >
+                            <Sprite url="/img/sprite.svg#plus" />
+                            <span>Add New</span>
+                        </Button>
+                    )}
                 </div>
 
                 <div className={css.skel_content}>
@@ -101,7 +103,18 @@ export const ProfileFeatured: React.FC = () => {
 
     return (
         <div className={css.projects}>
-            <h3 className={css.title}>Featured Projects</h3>
+            <div className={css.head}>
+                <h3 className={css.title}>Featured Projects</h3>
+                {isMyProfile && (
+                    <Button 
+                        className={css.addBtn}
+                        color="transparent"
+                    >
+                        <Sprite url="/img/sprite.svg#plus" />
+                        <span>Add New</span>
+                    </Button>
+                )}
+            </div>
             <div
                 ref={ref}
                 className={clsx(

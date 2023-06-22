@@ -62,8 +62,19 @@ export const ProfileConnect: React.FC<ProfileConnectProps> = ({data}) => {
                     }}
                 >
                     <Sprite url="/img/sprite.svg#profile-add" />
-                    <span>Request Sent</span>
+                    <span>Pending</span>
                 </Button>
+               // <Button 
+                //     className={css.sent_btn} 
+                //     color="transparent"
+                //     style={{
+                //         cursor: 'default',
+                //         opacity: connectInProccess ? 0.5 : '',
+                //     }}
+                // >
+                //     <Sprite url="/img/sprite.svg#profile-add" />
+                //     <span>Request Sent</span>
+                // </Button>
             )}
             <PopupBox
                 active={connectionModal.active}

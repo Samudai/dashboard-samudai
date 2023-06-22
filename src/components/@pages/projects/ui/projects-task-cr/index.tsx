@@ -47,6 +47,7 @@ interface ProjectsTaskDetailsProps {
     onClose?: () => void;
     access?: boolean;
     personal?: boolean;
+    isEdit?: boolean;
 }
 
 interface Inputs {
@@ -76,12 +77,13 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
     onClose, 
     access, 
     personal,
+    isEdit = false,
 }) => {
     const { daoid, projectId } = useParams<{ daoid: string, projectId: string }>();
     const [activeTab, setActiveTab] = useState<TaskTabs>('subtasks');
     const [taskData, setTaskData] = useState<TaskResponse>(data!);
     const [getDetails] = useLazyGetTaskDetailsQuery();
-    const [editMode, setEditMode] = useState(false);
+    const [editMode, setEditMode] = useState(isEdit);
 
     const getInputs = (task: TaskResponse): Inputs => {
         return {
@@ -91,11 +93,11 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                     return { value: i, label: i };
                 }) || [],
             deadline: task?.deadline ? dayjs(task.deadline) : null,
-            reviewer: task.poc_member || null,
-            contributors: task.assignees || [],
+            reviewer: task?.poc_member || null,
+            contributors: task?.assignees || [],
             description: deserialize(task?.description || ''),
-            subtasks: task.subtasks || [],
-            comments: task.comments || [],
+            subtasks: task?.subtasks || [],
+            comments: task?.comments || [],
         };
     };
     const [state, setState] = useObjectState<Inputs>(getInputs(data!));

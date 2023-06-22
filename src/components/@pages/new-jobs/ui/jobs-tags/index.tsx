@@ -1,5 +1,6 @@
 import React from 'react';
 import clsx from 'clsx';
+import UserSkill from 'ui/UserSkill/UserSkill';
 import css from './jobs-tags.module.scss';
 
 interface JobsTagsProps {
@@ -13,7 +14,8 @@ export const JobsTags: React.FC<JobsTagsProps> = ({ tags, className }) => {
             <ul className={css.tags_list}>
                 {tags.slice(0, 3).map((tag) => (
                     <li className={css.tags_item} key={tag}>
-                        <span>{tag}</span>
+                        {/* <span>{tag}</span> */}
+                        <UserSkill skill={tag} className={css.tags_skill} hideCross />
                     </li>
                 ))}
                 {tags.length > 3 && (

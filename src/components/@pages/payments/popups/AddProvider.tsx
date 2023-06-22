@@ -41,10 +41,7 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
     const [provider, setProvider] = useState<IProviderList>(providerValues[0]);
     const [chain, setChain] = useState<IChainList>(GnosisChainValues[0]);
     const [complete, setComplete] = useState<boolean>(false);
-    const [addressValue, setAddressValue] = useState<{ label: string; value: string }>({
-        label: '',
-        value: '',
-    });
+    const [addressValue, setAddressValue] = useState<{ label: string; value: string } | undefined>(undefined);
     const [name, setName, nameValue] = useInput('');
     const [chainId, setChainId] = useState<number | null>(null);
     const [safes, setSafes] = useState<{ label: string; value: string }[]>([]);
@@ -58,7 +55,7 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
 
     useEffect(() => {
         // getSafes();
-        setAddressValue({ label: '', value: '' });
+        setAddressValue(undefined);
         setSafes([]);
         const funGnosis = async () => {
             let chainId: number = await providerEth!
@@ -100,7 +97,7 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        if (!addressValue.value || !nameValue || !chainId) {
+        if (!addressValue?.value || !nameValue || !chainId) {
             toast('Failure', 5000, 'Input Field cannot be empty', '')();
             return;
         }
@@ -191,7 +188,7 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
                             isMulti={false}
                             isSearchable={false}
                             styles={paymentsSelectStyles}
-                            options={safes.filter((safe) => safe.value !== addressValue.value)}
+                            options={safes.filter((safe) => safe.value !== addressValue?.value)}
                             value={addressValue}
                             isClearable={false}
                             onChange={(value) => {

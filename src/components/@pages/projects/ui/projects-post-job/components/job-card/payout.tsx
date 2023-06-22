@@ -148,7 +148,6 @@ export const Payout: React.FC<PayoutProps> = ({data, onChange, disabled}) => {
       };
       getCurrency();
   }, [data.provider, providerEth]);
-
   return (
     <>
       <ReactSelect
@@ -190,7 +189,7 @@ export const Payout: React.FC<PayoutProps> = ({data, onChange, disabled}) => {
           onChange={(ev) =>
               onChange({
                   ...data,
-                  amount: +ev.target.value,
+                  amount: ev.target.value,
               })
           }
           pattern="[0-9]*"

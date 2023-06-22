@@ -1,17 +1,17 @@
 import React from 'react';
 import { NavLink, useParams } from 'react-router-dom';
 import { HeaderView } from '../header-view';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import clsx from 'clsx';
+import { selectTrialDashboard } from 'store/features/Onboarding/slice';
+import { selectAccess, selectActiveDao } from 'store/features/common/slice';
 import { useDaoType } from 'hooks/useDaoType';
+import usePopup from 'hooks/usePopup';
+import { useTypedSelector } from 'hooks/useStore';
+import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import { HeaderNavSubLink } from 'components/new-header/lib/getHeaderNav';
 import css from './header-nav.module.scss';
-import { useTypedSelector } from 'hooks/useStore';
-import { selectTrialDashboard } from 'store/features/Onboarding/slice';
-import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
-import usePopup from 'hooks/usePopup';
-import clsx from 'clsx';
-import { selectAccess, selectActiveDao } from 'store/features/common/slice';
-import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 
 interface HeaderNavProps {
     daoId: string;
@@ -31,11 +31,11 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links })
 
     return (
         <div className={css.nav}>
-            <div className={clsx("container", css.nav_container)}>
+            <div className={clsx('container', css.nav_container)}>
                 <div className={css.nav_list}>
                     {links.map((link) => {
                         const path = link.getHref({ daoId, accountId, currentDaoId }).split('/');
-                        const checkDaoSettings = (path[2] === 'settings') && (path[3] === 'dao')
+                        const checkDaoSettings = path[2] === 'settings' && path[3] === 'dao';
                         if (link.daoType && link.daoType !== daoType) return null;
                         return (
                             <React.Fragment key={link.name}>
@@ -56,16 +56,18 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links })
                                         <span>{link.name}</span>
                                     </NavLink>
                                 )}
-                                {link.type === 'link' && checkDaoSettings && currentAccess === AccessEnums.AccessType.MANAGE_DAO && (
-                                    <NavLink
-                                        to={link.getHref({ daoId, accountId, currentDaoId })}
-                                        className={css.nav_item}
-                                        end={link.exact}
-                                        data-analytics-click={`header_nav_${link.name}`}
-                                    >
-                                        <span>{link.name}</span>
-                                    </NavLink>
-                                )}
+                                {link.type === 'link' &&
+                                    checkDaoSettings &&
+                                    currentAccess === AccessEnums.AccessType.MANAGE_DAO && (
+                                        <NavLink
+                                            to={link.getHref({ daoId, accountId, currentDaoId })}
+                                            className={css.nav_item}
+                                            end={link.exact}
+                                            data-analytics-click={`header_nav_${link.name}`}
+                                        >
+                                            <span>{link.name}</span>
+                                        </NavLink>
+                                    )}
                             </React.Fragment>
                         );
                     })}
@@ -74,13 +76,14 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links })
                     <button
                         className={css.controls_discordBtn}
                         onClick={discordModal.open}
+                        data-analytics-click="connect_discord_button"
                     >
                         <img src="/img/discord-connect.png" alt="discord-connect" />
                         <span>Connect</span>
                     </button>
                 )}
                 <PopupBox active={discordModal.active} onClose={discordModal.toggle}>
-                    <ConnectDiscordModal onClose={discordModal.close}/>
+                    <ConnectDiscordModal onClose={discordModal.close} />
                 </PopupBox>
             </div>
         </div>

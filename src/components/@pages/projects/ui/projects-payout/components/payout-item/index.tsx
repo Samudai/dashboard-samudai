@@ -11,6 +11,10 @@ import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import css from './payout-item.module.scss';
 import clsx from 'clsx';
+import Sprite from 'components/sprite';
+import SetupWallet from 'components/@pages/payments/SetupWallet';
+import { selectAccess } from 'store/features/common/slice';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 
 interface PayoutItemProps {
     link: {
@@ -31,6 +35,7 @@ export const PayoutItem: React.FC<PayoutItemProps> = ({
     const [selectedContributors, setSelectedContributors] = useState<IMember[]>([]);
     const payoutList = useTypedSelector(payoutsList);
     const { data } = usePayouts(link);
+    const daoAccess = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
 
     const handleAddContributor = (data: IMember) => {
         setSelectedContributors([...selectedContributors, data]);
@@ -46,6 +51,8 @@ export const PayoutItem: React.FC<PayoutItemProps> = ({
         });
         setSelectedContributors(existing);
     }, [payoutList, data.assignees]);
+
+    console.log(payoutList, data);
 
     // const handleChangePayout = (payout: IPayout) => {
     //     onChangePayout(
@@ -116,6 +123,7 @@ export const PayoutItem: React.FC<PayoutItemProps> = ({
                             />
                         ))}
                     </div>
+                    {daoAccess && (<SetupWallet />)}
                 </div>
             }
         />

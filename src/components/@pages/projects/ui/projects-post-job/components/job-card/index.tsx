@@ -12,7 +12,7 @@ import Radio from 'ui/@form/Radio/Radio';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import { CloneObject } from 'utils/clone-object';
 import css from './job-card.module.scss';
-import { Provider, TaskResponse, NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
+import { Provider, TaskResponse, NotificationsEnums, AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import { Payout } from './payout';
 import { useParams } from 'react-router-dom';
 import { JobsEnums } from '@samudai_xyz/gateway-consumer-types';
@@ -22,6 +22,9 @@ import { useCreateOpportunityMutation, useCreateBountyMutation } from 'store/ser
 import { toast } from 'utils/toast';
 import sendNotification from 'utils/notification/sendNotification';
 import Sprite from 'components/sprite';
+import SetupWallet from 'components/@pages/payments/SetupWallet';
+import { useTypedSelector } from 'hooks/useStore';
+import { selectAccess } from 'store/features/common/slice';
 
 interface JobCardProps {
     data: ITaskJob;
@@ -68,6 +71,7 @@ export const JobCard: React.FC<JobCardProps> = ({ taskData, data, onChange, edit
     const [createOpportunity] = useCreateOpportunityMutation();
     const [createBounty] = useCreateBountyMutation();
     const member_id = getMemberId();
+    const daoAccess = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
 
     const onChangeWinners = (ev: React.ChangeEvent<HTMLInputElement>) => {
         let value = +ev.target.value.replaceAll(/\D+/g, '');
@@ -104,15 +108,55 @@ export const JobCard: React.FC<JobCardProps> = ({ taskData, data, onChange, edit
     };
 
     const onChangePayout = (payout: ITaskPayout, key: number) => {
-        setLocalData({
-            ...localData,
-            payouts: localData.payouts.map((item, index) => (index === key ? payout : item)),
-        });
+        if (localData.type === 'Task') {
+            setLocalData({
+                ...localData,
+                payouts: localData.payouts.map((item, index) => (index === key ? payout : item)),
+            });
+        } else {
+            setLocalData({
+                ...localData,
+                payouts: localData.payouts.map((item, index) => (index === payoutIndex ? payout : item)),
+            });
+        }
     };
+
+    const checkPayoutList = (payouts: ITaskPayout[]) => {
+        let check = true;
+        payouts.forEach(payout => {
+            if (!payout.currency || !payout.amount) {
+                check = false;
+            } else if (!payout.provider?.provider_id) {
+                check = false;
+            }
+        })
+        return check;
+    }
+
+    const checkPayoutAmount = (payouts: ITaskPayout[]) => {
+        let check = true;
+        payouts.forEach(payout => {
+            if (isNaN(+payout.amount)) {
+                check = false;
+            } else if (+payout.amount < 0) {
+                check = false;
+            }
+        })
+        return check;
+    }
 
     const onSave = () => {
         onChange(localData);
         if (localData.type === 'Task') {
+            if (!localData.payouts.length) {
+                return toast('Attention', 5000, 'Number of contributors should be greater than equal to 1', '')();
+            }
+            if (!checkPayoutList(localData.payouts)) {
+                return toast('Attention', 5000, 'Please fill all the payout details', '')();
+            }
+            if (!checkPayoutAmount(localData.payouts)) {
+                return toast('Attention', 5000, 'Please enter valid payout amount', '')();
+            }
             const payload: OpportunityRequest = {
                 dao_id: daoid!,
                 project_id: projectId!,
@@ -176,6 +220,15 @@ export const JobCard: React.FC<JobCardProps> = ({ taskData, data, onChange, edit
                 toast('Failure', 3000, 'Failed to create job', '')();
             }
         } else if (localData.type === 'Bounties') {
+            if (!localData.payouts.length) {
+                return toast('Attention', 5000, 'Number of winners should be greater than equal to 1', '')();
+            }
+            if (!checkPayoutList(localData.payouts)) {
+                return toast('Attention', 5000, 'Please fill payout for all the positions', '')();
+            }
+            if (!checkPayoutAmount(localData.payouts)) {
+                return toast('Attention', 5000, 'Please enter valid payout amount', '')();
+            }
             const payload: BountyRequest = {
                 dao_id: daoid!,
                 project_id: projectId!,
@@ -284,7 +337,7 @@ export const JobCard: React.FC<JobCardProps> = ({ taskData, data, onChange, edit
         }
     }, [localData.type, countContributors]);
 
-    console.log(countContributors, localData);
+    console.log(localData.payouts, payoutList)
 
     return (
         <ProjectsAccordeon
@@ -427,6 +480,11 @@ export const JobCard: React.FC<JobCardProps> = ({ taskData, data, onChange, edit
                                 <span>Add a New Transaction</span>
                             </button>
                         )} */}
+                        {daoAccess && (
+                            <div style={{ marginTop: '24px'}}>
+                                <SetupWallet />
+                            </div>
+                        )}
                         {localData.payouts.length > 0 && isEdit && (
                             <div className={css.item_footer}>
                                 <Button

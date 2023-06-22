@@ -8,11 +8,11 @@ import { useTypedSelector } from 'hooks/useStore';
 import BlogsAdd from 'components/@popups/BlogsAdd/BlogsAdd';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import { Skeleton } from 'components/new-skeleton';
 import Button from 'ui/@buttons/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import BlogsPopupItem from './BlogsPopupItem';
 import css from '../../styles/popups/BlogsPopup.module.scss';
-import { Skeleton } from 'components/new-skeleton';
 
 interface BlogsPopupProps {
     blogs: blogData[];
@@ -26,44 +26,45 @@ const BlogsPopup: React.FC<BlogsPopupProps> = ({ blogs, fetchData, onClose1 }) =
     const access =
         useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
 
-      return (
-            <Popup
+    return (
+        <Popup
             className={css.root}
             onClose={onClose1}
             data-analytics-parent="blogs_widget_modal"
             dataParentId="blogs_widget_modal"
         >
-                  <div className={css.head}>
-                        <h2 className={css.headTitle}>Latest Blogs</h2>
-                        {access && (
-                              <Button
+            <div className={css.head}>
+                <h2 className={css.headTitle}>Latest Blogs</h2>
+                {access && (
+                    <Button
                         color="orange"
                         onClick={blogsAdd.open}
                         data-analytics-click="add_website_blog_expanded_button"
                     >
-                                    <PlusIcon />
-                                    <span>Add Post</span>
-                              </Button>
-                        )}
-                  </div>
-                  <ul className={clsx(css.blogs, blogs.length === 0 && css.blogsEmpty, 'orange-scrollbar')}>
-                        {blogs.length === 0 && (
+                        <PlusIcon />
+                        <span>Add Post</span>
+                    </Button>
+                )}
+            </div>
+            <ul
+                className={clsx(
+                    css.blogs,
+                    blogs.length === 0 && css.blogsEmpty,
+                    'orange-scrollbar'
+                )}
+            >
+                {blogs.length === 0 && (
                     <div className={css.empty}>
                         <div className={css.empty_content}>
-                            <img 
-                                className={css.empty_img} 
-                                src="/img/blog.svg" 
-                                alt="blog" 
-                            />
+                            <img className={css.empty_img} src="/img/blog.svg" alt="blog" />
 
-                            <p className={css.empty_text}>
-                                Connect your Mirror or Medium!
-                            </p>
+                            <p className={css.empty_text}>Connect your Mirror or Medium!</p>
 
                             <Button
                                 className={css.empty_linkBtn}
                                 color="orange-outlined"
                                 onClick={blogsAdd.open}
+                                data-analytics-click="add_link_button"
                             >
                                 <span>Add a link</span>
                             </Button>
@@ -96,20 +97,21 @@ const BlogsPopup: React.FC<BlogsPopupProps> = ({ blogs, fetchData, onClose1 }) =
                         </div> */}
                     </div>
                 )}
-                {blogs.length > 0 && blogs.map((blog) => (
-                              <BlogsPopupItem
-                                    blog={blog}
-                                    key={blog.id}
-                                    access={access}
-                                    fetchData={fetchData}
-                              />
-                        ))}
-                  </ul>
-                  <PopupBox active={blogsAdd.active} onClose={blogsAdd.close}>
-                        <BlogsAdd onClose={onClose1} fetchData={fetchData} onClose1={blogsAdd.close} />
-                  </PopupBox>
-            </Popup>
-      );
+                {blogs.length > 0 &&
+                    blogs.map((blog) => (
+                        <BlogsPopupItem
+                            blog={blog}
+                            key={blog.id}
+                            access={access}
+                            fetchData={fetchData}
+                        />
+                    ))}
+            </ul>
+            <PopupBox active={blogsAdd.active} onClose={blogsAdd.close}>
+                <BlogsAdd onClose={onClose1} fetchData={fetchData} onClose1={blogsAdd.close} />
+            </PopupBox>
+        </Popup>
+    );
 };
 
 export default BlogsPopup;

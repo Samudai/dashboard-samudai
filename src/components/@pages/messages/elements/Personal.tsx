@@ -1,20 +1,17 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useLocation, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { ContentSkeleton } from '../content-skeleton';
 import { SidebarSkeleton } from '../sidebar-skeleton';
 import { EmptyState } from '../sidebar-skeleton/EmptyState';
 import * as PushAPI from '@pushprotocol/restapi';
 import { ENV } from '@pushprotocol/restapi/src/lib/constants';
-import { DiscussionEnums, NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
+import { NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 import { MessageResponse } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import clsx from 'clsx';
-import dayjs from 'dayjs';
 import {
     changeChatKey,
-    changeChatUser,
     selectChatKey,
     selectChats,
-    setChats,
 } from 'store/features/chats/slice';
 import { selectAccount, selectProvider } from 'store/features/common/slice';
 import { addMember, membersDetail } from 'store/features/members/slice';
@@ -36,7 +33,6 @@ import MessageCreate from 'components/@popups/MessageCreate/MessageCreate';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Loader from 'components/Loader/Loader';
 import Message from 'components/chat/elements/ChatMessage';
-import ColorPalette from 'components/chat/elements/ColorPalette';
 import { HatAvatar, HatTitle } from 'components/chat/elements/Components';
 import Content from 'components/chat/elements/Content';
 import ControlPanel from 'components/chat/elements/ControlPanel';
@@ -48,6 +44,8 @@ import Workspace from 'components/chat/elements/Workspace';
 import Button from 'ui/@buttons/Button/Button';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
+import sendNotification from 'utils/notification/sendNotification';
+import { getMemberId } from 'utils/utils';
 import {
     approveRequest,
     convertMessageToType,
@@ -55,11 +53,8 @@ import {
     fetchHistory,
     initializePush,
 } from '../chatUtils';
-import { data as messagesData } from '../temp_data';
 import Attachments from './Attachments';
 import styles from '../styles/Personal.module.scss';
-import sendNotification from 'utils/notification/sendNotification';
-import { getMemberId } from 'utils/utils';
 
 enum Tabs {
     Conversations = 'Conversations',
@@ -190,7 +185,9 @@ const Personal: React.FC = (props) => {
         (async () => {
             setInitialLoading(true);
             const { chats, chatRequests } =
-                ((await initializePush(account!, chatEnv, chatKey, dispatch).finally(() => setInitialLoading(false))) as {
+                ((await initializePush(account!, chatEnv, chatKey, dispatch).finally(() => 
+                    setInitialLoading(false)
+                )) as {
                     chats: IFeedsNew[];
                     chatRequests: IFeedsNew[];
                 }) || {};
@@ -261,34 +258,38 @@ const Personal: React.FC = (props) => {
                                 id: memberDetails.member_id,
                                 redirect_link: `/messages`,
                             },
-                            type: NotificationsEnums.SocketEventsToServiceChat.CHAT_REQUEST_ACCEPT_NOTIFICATION,
+                            type: NotificationsEnums.SocketEventsToServiceChat
+                                .CHAT_REQUEST_ACCEPT_NOTIFICATION,
                         });
                     }
                 });
             }
             try {
-                const response = await PushAPI.chat.send({
-                    messageContent: content,
-                    messageType: type, // can be "Text" | "Image" | "File" | "GIF"
-                    receiverAddress: walletAddress,
-                    signer: _signer,
-                    pgpPrivateKey: chatKey,
-                }).then((res) => {
-                    if (memberDetails) {
-                        sendNotification({
-                            to: [memberDetails.member_id],
-                            for: NotificationsEnums.NotificationFor.MEMBER,
-                            from: getMemberId(),
-                            by: NotificationsEnums.NotificationCreatedby.MEMBER,
-                            metadata: {
-                                id: memberDetails.member_id,
-                                redirect_link: `/messages`,
-                            },
-                            type: NotificationsEnums.SocketEventsToServiceChat.MESSAGE_RECIEVED_NOTIFICATION,
-                        });
-                    }
-                    return res;
-                });
+                const response = await PushAPI.chat
+                    .send({
+                        messageContent: content,
+                        messageType: type, // can be "Text" | "Image" | "File" | "GIF"
+                        receiverAddress: walletAddress,
+                        signer: _signer,
+                        pgpPrivateKey: chatKey,
+                    })
+                    .then((res) => {
+                        if (memberDetails) {
+                            sendNotification({
+                                to: [memberDetails.member_id],
+                                for: NotificationsEnums.NotificationFor.MEMBER,
+                                from: getMemberId(),
+                                by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                                metadata: {
+                                    id: memberDetails.member_id,
+                                    redirect_link: `/messages`,
+                                },
+                                type: NotificationsEnums.SocketEventsToServiceChat
+                                    .MESSAGE_RECIEVED_NOTIFICATION,
+                            });
+                        }
+                        return res;
+                    });
                 response.messageContent = content;
                 const messageList = convertMessageToType([response]);
                 setActiveMessages([...activeMessages, ...messageList]);
@@ -336,22 +337,24 @@ const Personal: React.FC = (props) => {
         } else if (chatRequestData) {
             data.push(...chatRequestData);
         }
-        return data.length
-            ? data
-                  .sort(
-                      (i1, i2) =>
-                          new Date(i2.original!.intentTimestamp).valueOf() -
-                          new Date(i1.original!.intentTimestamp).valueOf()
-                  )
-                  .map((item) => (
-                      <Sidebar.Item
-                          type={item?.original?.wallets ? 'person' : 'clan'}
-                          key={item?.original?.did}
-                          data={item}
-                          onClick={() => dispatch(setActiveChat(item.original!))}
-                      />
-                  ))
-            : <EmptyState />;
+        return data.length ? (
+            data
+                .sort(
+                    (i1, i2) =>
+                        new Date(i2.original!.intentTimestamp).valueOf() -
+                        new Date(i1.original!.intentTimestamp).valueOf()
+                )
+                .map((item) => (
+                    <Sidebar.Item
+                        type={item?.original?.wallets ? 'person' : 'clan'}
+                        key={item?.original?.did}
+                        data={item}
+                        onClick={() => dispatch(setActiveChat(item.original!))}
+                    />
+                ))
+        ) : (
+            <EmptyState />
+        );
     }, [activeTab, chatData, chatRequestData]);
 
     const memberName = useCallback(
@@ -500,7 +503,7 @@ const Personal: React.FC = (props) => {
                                     />
                                 </div>
                                 <Settings>
-                                    <Settings.Item
+                                    {/* <Settings.Item
                                         icon="/img/icons/off-notifications.svg"
                                         title="Turn off notifications"
                                     />
@@ -513,16 +516,16 @@ const Personal: React.FC = (props) => {
                                                 <ColorPalette onClose={() => setPalette(false)} />
                                             )
                                         }
-                                    />
+                                    /> */}
                                     <Settings.Item
                                         icon="/img/icons/view-attachments.svg"
                                         title="View Attachments"
                                         onClick={() => setAttachments(true)}
                                     />
-                                    <Settings.Item
+                                    {/* <Settings.Item
                                         icon="/img/icons/delete-history.svg"
                                         title="Delete history"
-                                    />
+                                    /> */}
                                     {activeChat?.groupInformation && (
                                         <Settings.Item
                                             icon="/img/icons/information.svg"

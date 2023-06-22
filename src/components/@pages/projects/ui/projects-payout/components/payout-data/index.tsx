@@ -82,6 +82,12 @@ export const PayoutData: React.FC<PayoutDataProps> = ({
     }
 
     useEffect(() => {
+        if (data) {
+            setLocalData(data);
+        }
+    }, [data]);
+
+    useEffect(() => {
         // const opt = filteredOptions();
         const data = providerData?.data?.data;
         if (data && data.length) {

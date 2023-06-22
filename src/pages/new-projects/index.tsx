@@ -114,6 +114,7 @@ const Projects: React.FC = () => {
                             <Button
                                 className={css.empty_createBtn}
                                 color="orange-outlined"
+                                onClick={createModal.open}
                             >
                                 <span>Create a Project</span>
                             </Button>
@@ -131,7 +132,7 @@ const Projects: React.FC = () => {
                         
                             <div className={css.projects_projects}>
                                 <ProjectsList 
-                                    projects={projects} 
+                                    projects={projects.filter((p) => !p.pinned)} 
                                     maxShow={6} 
                                     isBoard 
                                 />

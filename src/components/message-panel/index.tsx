@@ -55,9 +55,9 @@ const MessagePanel: React.FC<MessagePanelProps> = ({
                 data-analytics-click="message-panel"
             />
             <div className={css.panel_controls}>
-                <button className={css.panel_smileBtn} data-analytics-click="emoji_button">
+                {/* <button className={css.panel_smileBtn} data-analytics-click="emoji_button">
                     <SmileIcon />
-                </button>
+                </button> */}
                 <button
                     className={css.panel_sendBtn}
                     onClick={onSubmit}

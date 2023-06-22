@@ -131,7 +131,7 @@ const Reviews: React.FC<ReviewsProps> = ({ className }) => {
                                     <div className={styles.preview}>
                             <div className={styles.preview_head}>
                                 <Block.Title>Reviews</Block.Title>
-                                <Block.Link />
+                                {/* <Block.Link /> */}
                             </div>
 
                                           <h4 

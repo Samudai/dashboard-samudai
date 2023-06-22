@@ -344,7 +344,7 @@ export const projectApi = createApi({
         method: 'POST',
         body,
       }),
-      invalidatesTags: ['SubTask'],
+      invalidatesTags: ['SubTask', 'Task'],
     }),
     updateSubTaskRow: builder.mutation<any, updateSubTaskRowRequest>({
       query: (body) => ({

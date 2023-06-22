@@ -278,12 +278,9 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                         />
                     </div>
                     {memberId !== id && connect && (
-                        <Button
-                            className={css.footer_btn}
-                            color="gray"
-                            style={{ cursor: 'default' }}
-                        >
-                            <span>Request Sent</span>
+                        <Button className={css.footer_btn} color="green-outlined" style={{ cursor: 'default' }}>
+                            {/* <span>Request Sent</span> */}
+                            <span>Pending</span>
                         </Button>
                     )}
                     {isMember && memberId !== id && !connect && (

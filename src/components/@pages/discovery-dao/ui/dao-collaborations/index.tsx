@@ -6,6 +6,7 @@ import css from './dao-collaborations.module.scss';
 import Sprite from 'components/sprite';
 import useLoading from 'hooks/use-loading';
 import { Skeleton } from 'components/new-skeleton';
+import { useNavigate } from 'react-router-dom';
 
 interface DaoCollaborationsProps {
 
@@ -25,6 +26,8 @@ export const DaoCollaborations: React.FC<DaoCollaborationsProps> = (props) => {
     const isEmpty = true;
     const loading = useLoading(3000);
     const [swiperCore, setSwiperCore] = useState<SwiperCore>();
+
+    const navigate = useNavigate();
 
     const swiperOptions: SwiperOptions = {
         slidesPerView: 5,
@@ -83,6 +86,7 @@ export const DaoCollaborations: React.FC<DaoCollaborationsProps> = (props) => {
                             <Button 
                                 className={css.empty_btn}
                                 color="orange-outlined"
+                                onClick={() => navigate(`/discovery/dao`)}
                             >
                                 <span>Explore DAOs</span>
                             </Button>

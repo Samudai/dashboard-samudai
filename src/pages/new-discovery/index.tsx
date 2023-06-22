@@ -17,6 +17,7 @@ import Magnifier from 'ui/SVG/Magnifier';
 import SettingsIcon from 'ui/SVG/SettingsIcon';
 import Head from 'ui/head';
 import css from './discovery.module.scss';
+
 const enum Status {
     MOST_ACTIVE = 'Most Active',
     MOST_VIEWED = 'Most Viewed',

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { MemberResponse } from '@samudai_xyz/gateway-consumer-types';
 import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
+import { selectTrialDashboard } from 'store/features/Onboarding/slice';
 import {
     changeContributorProgress,
     changeProfilePicture,
@@ -14,11 +15,14 @@ import {
     useUpdateContributorProgressMutation,
     useUpdateMemberMutation,
 } from 'store/services/userProfile/userProfile';
+import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
 import EditProfileSkills from 'components/@pages/profile/popups/EditProfileSkills';
 import PorfolioLinks, { FormDataLinksType } from 'components/@pages/profile/popups/PorfolioLinks';
 import ProfilePicture from 'components/@pages/profile/popups/ProfilePicture';
 import { ContributorTabs, SettingsProfileSkeleton } from 'components/@pages/settings';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import Select from 'ui/@form/Select/Select';
@@ -29,10 +33,6 @@ import ShowIf from 'ui/show-if';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import css from 'scss/pages/settings-profile.module.scss';
-import { selectTrialDashboard } from 'store/features/Onboarding/slice';
-import usePopup from 'hooks/usePopup';
-import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
 
 interface ProfileProps {}
 
@@ -222,9 +222,11 @@ const Profile: React.FC<ProfileProps> = (props) => {
         if (!regex.test(formData.username.trim().toLowerCase()))
             return toast('Failure', 5000, 'Please Enter a Valid Username', '')();
         if (!formData.bio) return toast('Failure', 5000, 'Bio is required', '')();
-        if (!hasNonEmptyStringValue(formData.links)) return toast('Failure', 5000, 'Atleast 1 portfolio link is required', '')();
+        if (!hasNonEmptyStringValue(formData.links))
+            return toast('Failure', 5000, 'Atleast 1 portfolio link is required', '')();
         if (!formData.skills.length) return toast('Failure', 5000, 'Skills are required', '')();
-        if (!formData.domain_tags_for_work.length) return toast('Failure', 5000, 'Domain tags are required', '')();
+        if (!formData.domain_tags_for_work.length)
+            return toast('Failure', 5000, 'Domain tags are required', '')();
 
         try {
             setLoad(false);
@@ -317,14 +319,22 @@ const Profile: React.FC<ProfileProps> = (props) => {
             }).unwrap();
 
             if (!contributorProgress.complete_profile) {
-                updateContributorProgress({memberId, itemId: ActivityEnums.ContributorItems.COMPLETE_PROFILE})
+                updateContributorProgress({
+                    memberId,
+                    itemId: ActivityEnums.ContributorItems.COMPLETE_PROFILE,
+                })
                     .unwrap()
                     .then(() => {
-                        dispatch(changeContributorProgress({
-                            contributorProgress: {...contributorProgress, complete_profile: true}
-                        }))
+                        dispatch(
+                            changeContributorProgress({
+                                contributorProgress: {
+                                    ...contributorProgress,
+                                    complete_profile: true,
+                                },
+                            })
+                        );
                     })
-                    .catch((err) => console.log(err))
+                    .catch((err) => console.log(err));
             }
             toast('Success', 5000, 'Updated Successfuly', '')();
         } catch (err: any) {
@@ -380,7 +390,6 @@ const Profile: React.FC<ProfileProps> = (props) => {
             data-analytics-page="settings_contributor_profile"
             data-analytics-parent="profile_settings"
         >
-
             <div className={css.root}>
                 <div className={css.item} id="about">
                     <ProfilePicture
@@ -426,6 +435,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
                             value={formData.present_role}
                             onChange={handleChange('present_role')}
                             className={css.input}
+                            data-analytics-click="present_role_input"
                         />
                     </div>
                 </div>
@@ -441,6 +451,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
                             value={formData.bio}
                             onChange={(ev) => setFormData({ ...formData, bio: ev.target.value })}
                             className={css.textarea}
+                            data-analytics-click="bio_input"
                         />
                     </div>
                 </div>
@@ -457,7 +468,9 @@ const Profile: React.FC<ProfileProps> = (props) => {
                 )}
 
                 <div className={css.item} id="links">
-                    <h3 className={css.inputTitle}>Portfolio links* <strong>(atleast 1)</strong></h3>
+                    <h3 className={css.inputTitle}>
+                        Portfolio links* <strong>(atleast 1)</strong>
+                    </h3>
                     <PorfolioLinks
                         className={css.portfolioLinks}
                         links={formData.links}
@@ -533,16 +546,22 @@ const Profile: React.FC<ProfileProps> = (props) => {
                                     });
                                 }
                             }}
+                            data-analytics-click="amount_input"
                         />
                     </div>
                 </div>
 
-                <Button color="green" className={css.saveBtn} onClick={handleSave}>
+                <Button
+                    color="green"
+                    className={css.saveBtn}
+                    onClick={handleSave}
+                    data-analytics-click="save_button"
+                >
                     <span>Save</span>
                 </Button>
             </div>
             <PopupBox active={discordModal.active} onClose={discordModal.toggle}>
-                <ConnectDiscordModal onClose={discordModal.close}/>
+                <ConnectDiscordModal onClose={discordModal.close} />
             </PopupBox>
         </div>
     );
