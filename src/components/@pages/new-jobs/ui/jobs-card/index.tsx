@@ -143,8 +143,8 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                                         <img
                                             src="/img/tokens/ethereum-blue.png"
                                             className={css.info_tokens_img}
-                                            alt={payout[0].currency.name}
-                                            key={payout[0].currency.name}
+                                            alt={payout[0].currency?.name}
+                                            key={payout[0].currency?.name}
                                         />
                                         <span className={css.info_tokens_val}>
                                             {payout[0].value}
@@ -155,14 +155,14 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                                         <img
                                             src="/img/tokens/ethereum-blue.png"
                                             className={css.info_tokens_img}
-                                            alt={payout[0].currency.name}
-                                            key={payout[0].currency.name}
+                                            alt={payout[0].currency?.name}
+                                            key={payout[0].currency?.name}
                                         />
                                         <img
                                             src="/img/tokens/ethereum-blue.png"
                                             className={css.info_tokens_img}
-                                            alt={payout[1].currency.name}
-                                            key={payout[1].currency.name}
+                                            alt={payout[1].currency?.name}
+                                            key={payout[1].currency?.name}
                                         />
                                     </>
                                 )}
