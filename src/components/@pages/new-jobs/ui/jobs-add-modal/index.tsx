@@ -331,6 +331,9 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
             if (!state.payout.length) {
                 return toast('Attention', 5000, 'Please add payout', '')();
             }
+            if(!state.payout[0].amount && !state.payout[0].currency.name){
+                return toast('Attention', 5000, 'Please add a valid payout', '')();
+            }
             if (jobData) {
                 const payload: createOpportunityRequest = {
                     opportunity: {
@@ -772,6 +775,21 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                             else if (!state.associated_dao) {
                                 toast('Attention', 5000, 'Please select dao', '')();                                
                             } 
+                            else if (state.title === '') {
+                                return toast('Attention', 5000, 'Please enter a valid title', '')();
+                            }
+                            else if (!state.reviewer) {
+                                return toast('Attention', 5000, 'Please add a reviewer', '')();
+                            }
+                            else if (!getRawText(state.description)) {
+                                return toast('Attention', 5000, 'Please add description', '')();
+                            }
+                            else if (!state.skills.length) {
+                                return toast('Attention', 5000, 'Please add skills', '')();
+                            }
+                            else if (state.associated_dao && !state.associated_project) {
+                                return toast('Attention', 5000, 'Please select an associated project', '')();
+                            }
                             else {
                                 setIsPayout.bind(null, true)();
                             }
