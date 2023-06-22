@@ -7,6 +7,7 @@ import Popup from 'components/@popups/components/Popup/Popup';
 import CloseButton from 'ui/@buttons/Close/Close';
 import { JobCard } from './components';
 import css from './projects-post-job.module.scss';
+import { PayoutCurrency } from 'components/payout/types';
 
 interface ProjectsPostJobProps {
     data: Task;
@@ -17,7 +18,7 @@ interface ProjectsPostJobProps {
 
 export interface ITaskPayout {
     provider: Provider;
-    currency: string;
+    currency: PayoutCurrency;
     amount: string | number;
 }
 
@@ -103,7 +104,7 @@ export const ProjectsPostJob: React.FC<ProjectsPostJobProps> = ({ data, onClose,
         for (let { payouts } of jobs) {
             for (let { currency, amount } of payouts) {
                 if (!+amount) continue;
-                total[currency] = total[amount] ? total[currency] + +amount : +amount;
+                total[currency.name] = total[amount] ? total[currency.name] + +amount : +amount;
             }
         }
 

@@ -1,8 +1,18 @@
 export interface IPayout {
     id: string;
     provider: string;
-    currency: string;
+    currency: PayoutCurrency;
     amount: string | number; 
+}
+
+export interface PayoutCurrency {
+    currency: string;
+    symbol?: string;
+    balance: string;
+    token_address: string;
+    name: string;
+    decimal: number;
+    logo_uri: string;
 }
 
 export interface IBountyPayout {

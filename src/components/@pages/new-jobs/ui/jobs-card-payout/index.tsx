@@ -3,10 +3,11 @@ import { useClickOutside } from 'hooks/useClickOutside';
 import React, { useState } from 'react';
 import { CSSTransition } from 'react-transition-group';
 import css from './jobs-card-payout.module.scss';
+import { PayoutCurrency } from 'components/payout/types';
 
 interface JobsCardPayoutProps {
     data: {
-        currency: string;
+        currency: PayoutCurrency;
         icon: string;
         value: number;
     }[];
@@ -49,9 +50,9 @@ export const JobsCardPayout: React.FC<JobsCardPayoutProps> = ({
                     <h3 className={css.payout_title}>Multiple Payouts:</h3>
                     <ul className={css.payout_list}>
                         {data.map(payout => (
-                            <li className={css.payout_item} key={payout.currency}>
+                            <li className={css.payout_item} key={payout.currency.name}>
                                 <img src={payout.icon} alt="payout" />
-                                <span>{payout.value} {payout.currency}</span>
+                                <span>{payout.value} {payout.currency.name}</span>
                             </li>
                         ))}
                     </ul>

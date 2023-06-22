@@ -25,8 +25,8 @@ export const NotificationsItemMini: React.FC<NotificationProps> = (props) => {
             {(props.type === 'not-8' || props.type === 'not-9') && (
                 <div className={css.profile_picture}>
                     <img 
-                        src={props.user.profile_picture || '/img/icons/user-4.png'} 
-                        alt={props.user.name} 
+                        src={props.user?.profile_picture || '/img/icons/user-4.png'} 
+                        alt={props.user?.name} 
                         className="img-cover"
                     />
                 </div>

@@ -15,7 +15,7 @@ import { toast } from "utils/toast";
 import { getMemberId } from "utils/utils";
 
 export interface ApplicantStatusRequest {
-  job_id: string;
+  jobData : OpportunityResponse;
   member_id: string;
   applicant_id: string
 }
@@ -67,15 +67,18 @@ export const useApplicants = (noFetch?: boolean) => {
 
   const acceptApplicant = async (data: ApplicantStatusRequest) => {
     const payload: updateApplicantStatusRequest = {
+      jobAssociatedTaskId : data.jobData.task_id!,
       applicant: {
-        ...data,
+        job_id: data.jobData.job_id,
+        member_id: data.member_id,
+        applicant_id: data.applicant_id,
         status: JobsEnums.ApplicantStatusType.ACCEPTED,
         updated_by: memberId,
       },
       type: 'member'
     }
 
-    const opportunity = opportunities.find(i => i.job_id === data.job_id);
+    const opportunity = opportunities.find(i => i.job_id === data.jobData.job_id);
     
     return await updateApplicantStatus(payload)
       .unwrap()
@@ -103,15 +106,18 @@ export const useApplicants = (noFetch?: boolean) => {
 
   const rejectApplicant = async (data: ApplicantStatusRequest) => {
     const payload: updateApplicantStatusRequest = {
+      jobAssociatedTaskId : data.jobData.task_id!,
       applicant: {
-        ...data,
+        job_id: data.jobData.job_id,
+        member_id: data.member_id,
+        applicant_id: data.applicant_id,
         status: JobsEnums.ApplicantStatusType.REJECTED,
         updated_by: memberId,
       },
       type: 'member'
     }
 
-    const opportunity = opportunities.find(i => i.job_id === data.job_id);
+    const opportunity = opportunities.find(i => i.job_id === data.jobData.job_id);
     
     return await updateApplicantStatus(payload)
       .unwrap()

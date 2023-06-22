@@ -142,7 +142,7 @@ export const JobsSubmissionModal: React.FC<JobsSubmissionModalProps> = ({
                                     onClick={() => setRank(index+1)}
                                 >
                                     <span>{indexes[index]} Position</span>
-                                    <span>{payout.payout_currency} {payout.payout_amount}</span>
+                                    <span>{payout.payout_currency.name} {payout.payout_amount}</span>
                                     <Checkbox
                                         className={css.position_checkbox}
                                         active={rank === index+1}

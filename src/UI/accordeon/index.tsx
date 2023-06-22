@@ -19,7 +19,7 @@ const Accordeon: React.FC<AccordeonProps> = ({
     content,
     onClose
 }) => {
-    const [active, setActive] = useState(false);
+    const [active, setActive] = useState(true);
     const contentRef = useRef<HTMLDivElement>(null);
 
     const toggle = () => {

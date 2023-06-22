@@ -48,7 +48,15 @@ export const indexes = [
 
 const createPayout = (): ITaskPayout => ({
     amount: '',
-    currency: '',
+    currency: {
+        currency: '',
+        symbol: '',
+        balance: '',
+        token_address: '',
+        name: '',
+        decimal: 0,
+        logo_uri: '',
+    },
     provider: {} as Provider,
 });
 
