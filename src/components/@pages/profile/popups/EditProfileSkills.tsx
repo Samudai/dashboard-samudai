@@ -4,10 +4,10 @@ import clsx from 'clsx';
 import colors from 'root/constants/colors';
 import { selectStyles } from 'root/constants/selectStyles';
 import useDelayedSearch from 'hooks/useDelayedSearch';
-import UserSkill from 'ui/UserSkill/UserSkill';
-import styles from '../styles/EditProfileSkills.module.scss';
-import { toast } from 'utils/toast';
 import Input from 'ui/@form/Input/Input';
+import UserSkill from 'ui/UserSkill/UserSkill';
+import { toast } from 'utils/toast';
+import styles from '../styles/EditProfileSkills.module.scss';
 
 interface EditProfileSkillsProps {
     className?: string;
@@ -48,12 +48,12 @@ const EditProfileSkills: React.FC<EditProfileSkillsProps> = ({
     const handleChange = (value: string) => {
         setInputvalue(value);
         let newValue = value.toLowerCase().trim();
-        if(newValue.length === 0) {
+        if (newValue.length === 0) {
             setList(hints || []);
             return;
         }
-        const newHints = hints?.filter(h => h.toLowerCase().trim().includes(newValue)) || [];
-        if(value.length <= 2) setList(newHints);
+        const newHints = hints?.filter((h) => h.toLowerCase().trim().includes(newValue)) || [];
+        if (value.length <= 2) setList(newHints);
         else setList([...newHints, newValue]);
         // getSkills(value);
     };
@@ -88,6 +88,7 @@ const EditProfileSkills: React.FC<EditProfileSkillsProps> = ({
                         setInputvalue('');
                     }
                 }}
+                data-analytics-click="add_skills_input"
             />
             {/* <Select
                 value={null}
