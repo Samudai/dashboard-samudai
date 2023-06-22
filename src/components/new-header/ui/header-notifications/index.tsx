@@ -3,6 +3,9 @@ import { useClickOutside } from 'hooks/useClickOutside';
 import React, { useState } from 'react';
 import NotificationIcon from 'ui/SVG/Notification';
 import css from './header-notifications.module.scss';
+import clsx from 'clsx';
+import { useTypedSelector } from 'hooks/useStore';
+import { selectNewNotification } from 'store/features/notifications/slice';
 
 interface HeaderNotificationsProps {
     activeDao: string
@@ -13,6 +16,7 @@ export const HeaderNotifications: React.FC<HeaderNotificationsProps> = ({
 }) => {
     const [active, setActive] = useState(false);
     const ref = useClickOutside<HTMLDivElement>(() => setActive(false));
+    const newNotificationStatus = useTypedSelector(selectNewNotification);
 
     return (
         <div 
@@ -21,7 +25,7 @@ export const HeaderNotifications: React.FC<HeaderNotificationsProps> = ({
         >
             <button 
                 // to={`/${activeDao}/notifications`} 
-                className={css.ntf_btn}
+                className={clsx(css.ntf_btn, newNotificationStatus && css.ntf_btn_active)}
                 onClick={setActive.bind(null, !active)}
             >
                 <NotificationIcon />

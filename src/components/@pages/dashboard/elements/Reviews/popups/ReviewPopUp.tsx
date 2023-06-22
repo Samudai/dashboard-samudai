@@ -66,6 +66,8 @@ const ReviewPopup: React.FC<ReviewPopupProps> = ({
         );
     }, [reviews, page]);
 
+    console.log(reviews, renderReviews)
+
     return (
         <Popup
             className={clsx(styles.root, renderReviews.length < 3 && styles.rootSmall)}

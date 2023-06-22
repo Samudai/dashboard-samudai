@@ -129,14 +129,14 @@ export const ForumCreate: React.FC<ForumCreateProps> = ({ edit, onClose, refetch
                             <div className={css.create_participants}>
                                 <div className={css.create_participants_row}>
                                     <p className={css.create_participants_title}>Participants</p>
-                                    <Button
+                                    {/* <Button
                                         className={css.create_participants_addBtn}
                                         onClick={inviteModal.open}
                                         data-analytics-click="add_participant_button"
                                     >
                                         <PlusIcon />
                                         <span>Add</span>
-                                    </Button>
+                                    </Button> */}
                                 </div>
                                 {state.participants && (
                                     <div className={css.create_participants_list}>
@@ -144,9 +144,10 @@ export const ForumCreate: React.FC<ForumCreateProps> = ({ edit, onClose, refetch
                                             values={state.participants}
                                             maxShow={4}
                                             size={30}
-                                            disabled
+                                            onChange={(members) => setState({ participants: members })}
+                                            // disabled
                                         />
-                                        </div>
+                                    </div>
                                 )}
                             </div>
                         </div>
@@ -173,7 +174,7 @@ export const ForumCreate: React.FC<ForumCreateProps> = ({ edit, onClose, refetch
                     </Button>
                 </form>
             </Popup>
-            <PopupBox
+            {/* <PopupBox
                 active={inviteModal.active}
                 onClose={inviteModal.close}
                 enableScrollOnActive
@@ -185,7 +186,7 @@ export const ForumCreate: React.FC<ForumCreateProps> = ({ edit, onClose, refetch
                         onClose={inviteModal.close}
                     />
                 }
-            />
+            /> */}
         </>
     );
 };

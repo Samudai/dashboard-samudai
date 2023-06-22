@@ -49,7 +49,7 @@ export const Task: React.FC<TaskProps> = ({ data, fields, shaking, deleteTask, c
         >
             <div className={css.card_main}>
                 <div className={css.card_left}>
-                    {/* {!!fields.includes('department') && (
+                    {!!fields.includes('department') && (
                         <MultiSelect
                             className={css.card_departments}
                             classNameItem={css.card_departments_item}
@@ -58,7 +58,7 @@ export const Task: React.FC<TaskProps> = ({ data, fields, shaking, deleteTask, c
                             maxShow={1}
                             disabled
                         />
-                    )} */}
+                    )}
                     <h3 className={css.card_title}>{data.title}</h3>
                     {fields.includes('person') && (
                         <div className={css.card_person}>
@@ -67,7 +67,7 @@ export const Task: React.FC<TaskProps> = ({ data, fields, shaking, deleteTask, c
                             )}
 
                             {(data.assignees || []).length === 0 && (
-                                <ProjectsMember values={[]} size={30} />
+                                <ProjectsMember values={[]} size={30} disabled />
                             )}
                         </div>
                     )}

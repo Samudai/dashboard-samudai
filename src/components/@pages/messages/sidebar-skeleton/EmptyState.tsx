@@ -1,8 +1,11 @@
 import React from 'react';
 import Button from 'ui/@buttons/Button/Button';
 import css from './sidebar-skeleton.module.scss';
+import { useNavigate } from 'react-router-dom';
 
 export const EmptyState: React.FC = () => {
+    const navigate = useNavigate();
+
     return (
         <div className={css.empty}>
             <img 
@@ -19,7 +22,7 @@ export const EmptyState: React.FC = () => {
             <Button
                 className={css.empty_discoverBtn}
                 color="orange-outlined"
-
+                onClick={() => navigate(`/discovery/contributor`)}
             >
                 <span>Connect Now!</span>
             </Button>

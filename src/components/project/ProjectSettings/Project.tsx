@@ -106,7 +106,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
             start_date: startDate?.toISOString(),
             end_date: deadline?.toISOString(),
             updated_by: getMemberId(),
-            github_repos: searchedRepos,
+            // github_repos: searchedRepos,
         };
 
         try {
@@ -214,7 +214,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
                     data-analytics-click="description_input"
                 />
             </AccessManagmentItem>
-            {!connected ? (
+            {/* {!connected ? (
                 <AccessManagmentItem title="Integrate">
                     <ul className={styles.integrations}>
                         <li className={styles.integrationsItem}>
@@ -269,7 +269,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
                         />
                     </AccessManagmentItem>
                 </div>
-            )}
+            )} */}
             <AccessManagmentItem className={styles.centerItem} title="Start Date">
                 <ul className={styles.row} data-analytics-click="select_start_date">
                     <li className={styles.colLeft}>
@@ -334,14 +334,14 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
                     >
                         <span>Share</span>
                     </Button>
-                    <Button
+                    {/* <Button
                         color="green"
                         className={styles.shareBtn}
                         onClick={handleSave}
                         data-analytics-click="save_button"
                     >
                         <span>Save</span>
-                    </Button>
+                    </Button> */}
                 </div>
             </AccessManagmentItem>
 

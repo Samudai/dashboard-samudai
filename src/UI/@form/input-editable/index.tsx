@@ -3,6 +3,8 @@ import Sprite from 'components/sprite';
 import React, { useMemo, useState } from 'react';
 import Input from '../Input/Input';
 import css from './input-editable.module.scss';
+import isURL from 'validator/lib/isURL';
+import { toast } from 'utils/toast';
 
 interface InputEditableProps {
     input: string;
@@ -22,6 +24,9 @@ export const InputEditable: React.FC<InputEditableProps> = ({
     const [isEditable, setIsEditable] = useState(initialEdit);
 
     const onSubmit = () => {
+        if (!isURL(localValue)) {
+            return toast('Failure', 5000, 'Please enter valid url', '')();
+        }
         onChange(localValue);
         setIsEditable(false);
     }

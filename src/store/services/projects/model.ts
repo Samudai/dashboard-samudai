@@ -10,10 +10,10 @@ import {
   SubTask,
   SubTaskResponse,
   Task,
-  TaskFormResponse,
   TaskResponse,
   Token 
 } from '@samudai_xyz/gateway-consumer-types';
+import { IMember as ProjectIMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
 
 export interface getTokenRes {
   message: string;
@@ -122,8 +122,10 @@ export interface createTaskRequest {
     poc_member_id: string;
     deadline?: string;
     assignee_member?: string[];
+    assignees?: ProjectIMember[];
     github_issue?: any;
     github_pr?: GithubPR;
+    tags?: string[];
     payout?: {
       payout_amount: number;
       payout_currency: string;

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Task, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
+import { BountyResponse, OpportunityResponse, Task, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
 import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import { v4 as uuidv4 } from 'uuid';
 import { useLazyGetTaskDetailsQuery } from 'store/services/projects/tasks';
@@ -11,6 +11,8 @@ import css from './projects-post-job.module.scss';
 interface ProjectsPostJobProps {
     data: Task;
     onClose: () => void;
+    opportunity?: OpportunityResponse;
+    bounty?: BountyResponse;
 }
 
 export interface ITaskPayout {
@@ -33,10 +35,11 @@ const getDefaultJob = (): ITaskJob => ({
     payouts: [],
 });
 
-export const ProjectsPostJob: React.FC<ProjectsPostJobProps> = ({ data, onClose }) => {
+export const ProjectsPostJob: React.FC<ProjectsPostJobProps> = ({ data, onClose, opportunity, bounty }) => {
     const [jobs, setJobs] = useState<ITaskJob[]>([getDefaultJob()]);
     const [taskData, setTaskData] = useState<TaskResponse>(data!);
     const [getDetails] = useLazyGetTaskDetailsQuery();
+    const [isEdit, setIsEdit] = useState(true);
 
     const fetchTask = async () => {
         localStorage.setItem('_taskid', data.task_id!);
@@ -66,6 +69,34 @@ export const ProjectsPostJob: React.FC<ProjectsPostJobProps> = ({ data, onClose 
         fetchTask();
     }, []);
 
+    useEffect(() => {
+        if (opportunity) {
+            setJobs([{
+                id: opportunity.job_id,
+                type: 'Task',
+                skills: opportunity.skills,
+                payouts: opportunity?.payout?.map(item => ({
+                    amount: String(item.payout_amount),
+                    currency: item.payout_currency,
+                    provider: {} as Provider
+                })) || []
+            }]);
+            setIsEdit(false);
+        } else if (bounty) {
+            setJobs([{
+                id: bounty.bounty_id,
+                type: 'Bounties',
+                skills: bounty?.skills || [],
+                payouts: bounty?.payout?.map(item => ({
+                    amount: String(item.payout_amount),
+                    currency: item.payout_currency,
+                    provider: {} as Provider
+                })) || []
+            }]);
+            setIsEdit(false);
+        }
+    }, [opportunity, bounty])
+
     const totalPayout = useMemo(() => {
         const total: Record<string, number> = {};
 
@@ -91,7 +122,8 @@ export const ProjectsPostJob: React.FC<ProjectsPostJobProps> = ({ data, onClose 
                     <JobCard 
                         taskData={taskData} 
                         data={jobs[0]} 
-                        onChange={onChangeJob} 
+                        onChange={onChangeJob}
+                        edit={isEdit}
                     />
                 </ul>
             </div>

@@ -64,10 +64,10 @@ export const ProfileRating = () => {
                                 <Button
                                     className={css.skel_btn}
                                     color="orange-outlined"
-                                    onClick={() => navigate(`/${activeDao}/projects`)}
+                                    onClick={() => navigate(`/jobs/tasks`)}
                                     data-analytics-click="find_projects_button"
                                 >
-                                    <span>Look for Projects</span>
+                                    <span>Look for Jobs/Bounties</span>
                                 </Button>
                             </>
                         )}
