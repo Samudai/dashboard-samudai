@@ -50,9 +50,9 @@ export const JobsCardPayout: React.FC<JobsCardPayoutProps> = ({
                     <h3 className={css.payout_title}>Multiple Payouts:</h3>
                     <ul className={css.payout_list}>
                         {data.map(payout => (
-                            <li className={css.payout_item} key={payout.currency.name}>
+                            <li className={css.payout_item} key={payout.currency?.name}>
                                 <img src={payout.icon} alt="payout" />
-                                <span>{payout.value} {payout.currency.name}</span>
+                                <span>{payout.value} {payout.currency?.name}</span>
                             </li>
                         ))}
                     </ul>
