@@ -214,7 +214,7 @@ const GroupCreateForm: React.FC<GroupCreateFormProps> = ({ onClose }) => {
                     data-analytics-click="add_wallet_button"
                 >
                     <PlusIcon />
-                    <span>Add Member</span>
+                    <span>Add Wallet</span>
                 </Button>
             </>
             <Button

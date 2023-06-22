@@ -10,6 +10,7 @@ import Button from 'ui/@buttons/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
 import styles from './messages.module.scss';
+import Head from 'ui/head';
 
 const Tabs = {
     Personal: '',
@@ -26,29 +27,39 @@ const Messages: React.FC = () => {
     return (
         <div className={styles.root} data-analytics-page="messages">
             {/* <Header hello /> */}
+            <Head 
+                breadcrumbs={[
+                    { name: 'Messages' }, 
+                    { name: 'Personal' }
+                ]}
+                dataParentId="messages_header"
+                children={
+                    <div className={styles.head}>
+                        <TabNavigation className={styles.headerTabs}>
+                            {Object.values(Tabs).map((tab) => (
+                                <TabNavigation.Button
+                                    key={tab}
+                                    active={activeTab === tab}
+                                    onClick={() => navigate(tab)}
+                                >
+                                    <span>{tab || 'personal'}</span>
+                                </TabNavigation.Button>
+                            ))}
+                        </TabNavigation>
+
+                        <Button
+                            color="green"
+                            className={styles.headerBtn}
+                            onClick={() => dispatch(setOpenMessagePopup(true))}
+                            data-analytics-click="create_new_button"
+                        >
+                            <PlusIcon />
+                            <span>Create New</span>
+                        </Button>
+                    </div>
+                }
+            />
             <div className={clsx(styles.container, 'container')}>
-                <header className={styles.header} data-analytics-parent="messages_header">
-                    <TabNavigation className={styles.headerTabs}>
-                        {Object.values(Tabs).map((tab) => (
-                            <TabNavigation.Button
-                                key={tab}
-                                active={activeTab === tab}
-                                onClick={() => navigate(tab)}
-                            >
-                                <span>{tab || 'personal'}</span>
-                            </TabNavigation.Button>
-                        ))}
-                    </TabNavigation>
-                    <Button
-                        color="green"
-                        className={styles.headerBtn}
-                        onClick={() => dispatch(setOpenMessagePopup(true))}
-                        data-analytics-click="create_new_button"
-                    >
-                        <PlusIcon />
-                        <span>Create New</span>
-                    </Button>
-                </header>
                 <div className={styles.chat}>
                     <Outlet />
                 </div>
