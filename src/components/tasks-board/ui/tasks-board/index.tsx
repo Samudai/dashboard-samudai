@@ -38,6 +38,7 @@ import { Head } from '../head';
 import { Task } from '../task';
 import css from './tasks-board.module.scss';
 import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
+import { useBounty, useJobs } from 'components/@pages/new-jobs';
 
 interface TasksBoardProps {
     className?: string;
@@ -74,6 +75,9 @@ function TasksBoardWrapper({
     const { daoid } = useParams();
     const memberId = getMemberId();
     const daoAccess = useTypedSelector(selectAccessList)?.[daoid!];
+
+    const { allOpportunities } = useJobs();
+    const { allBounties } = useBounty();
 
     const adminAccess = useMemo(
         () =>
@@ -397,7 +401,12 @@ function TasksBoardWrapper({
                 onClose={postJobState.close}
                 effect="side"
                 children={
-                    <ProjectsPostJob data={postJobState.payload!} onClose={postJobState.close} />
+                    <ProjectsPostJob
+                        data={postJobState.payload!}
+                        onClose={postJobState.close}
+                        opportunity={allOpportunities.find(item => item.task_id === postJobState.payload?.task_id)}
+                        bounty={allBounties.find(item => item.task_id === postJobState.payload?.task_id)}
+                    />
                 }
             />
         </>

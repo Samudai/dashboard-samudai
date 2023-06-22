@@ -140,6 +140,7 @@ export const useBounty = (noFetch?: boolean) => {
 
   return {
     isLoading: firstLoading,
+    allBounties: bountyList,
     bountyList: bountyList.filter(item => item.status === 'open'),
     archivedBounties: bountyList.filter(item => item.status === 'archived'),
     getFilteredList,
