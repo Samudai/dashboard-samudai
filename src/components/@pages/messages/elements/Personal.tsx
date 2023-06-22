@@ -48,6 +48,8 @@ import Workspace from 'components/chat/elements/Workspace';
 import Button from 'ui/@buttons/Button/Button';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
+import sendNotification from 'utils/notification/sendNotification';
+import { getMemberId } from 'utils/utils';
 import {
     approveRequest,
     convertMessageToType,
@@ -58,8 +60,6 @@ import {
 import { data as messagesData } from '../temp_data';
 import Attachments from './Attachments';
 import styles from '../styles/Personal.module.scss';
-import sendNotification from 'utils/notification/sendNotification';
-import { getMemberId } from 'utils/utils';
 
 enum Tabs {
     Conversations = 'Conversations',
@@ -190,7 +190,9 @@ const Personal: React.FC = (props) => {
         (async () => {
             setInitialLoading(true);
             const { chats, chatRequests } =
-                ((await initializePush(account!, chatEnv, chatKey, dispatch).finally(() => setInitialLoading(false))) as {
+                ((await initializePush(account!, chatEnv, chatKey, dispatch).finally(() =>
+                    setInitialLoading(false)
+                )) as {
                     chats: IFeedsNew[];
                     chatRequests: IFeedsNew[];
                 }) || {};
@@ -261,34 +263,38 @@ const Personal: React.FC = (props) => {
                                 id: memberDetails.member_id,
                                 redirect_link: `/messages`,
                             },
-                            type: NotificationsEnums.SocketEventsToServiceChat.CHAT_REQUEST_ACCEPT_NOTIFICATION,
+                            type: NotificationsEnums.SocketEventsToServiceChat
+                                .CHAT_REQUEST_ACCEPT_NOTIFICATION,
                         });
                     }
                 });
             }
             try {
-                const response = await PushAPI.chat.send({
-                    messageContent: content,
-                    messageType: type, // can be "Text" | "Image" | "File" | "GIF"
-                    receiverAddress: walletAddress,
-                    signer: _signer,
-                    pgpPrivateKey: chatKey,
-                }).then((res) => {
-                    if (memberDetails) {
-                        sendNotification({
-                            to: [memberDetails.member_id],
-                            for: NotificationsEnums.NotificationFor.MEMBER,
-                            from: getMemberId(),
-                            by: NotificationsEnums.NotificationCreatedby.MEMBER,
-                            metadata: {
-                                id: memberDetails.member_id,
-                                redirect_link: `/messages`,
-                            },
-                            type: NotificationsEnums.SocketEventsToServiceChat.MESSAGE_RECIEVED_NOTIFICATION,
-                        });
-                    }
-                    return res;
-                });
+                const response = await PushAPI.chat
+                    .send({
+                        messageContent: content,
+                        messageType: type, // can be "Text" | "Image" | "File" | "GIF"
+                        receiverAddress: walletAddress,
+                        signer: _signer,
+                        pgpPrivateKey: chatKey,
+                    })
+                    .then((res) => {
+                        if (memberDetails) {
+                            sendNotification({
+                                to: [memberDetails.member_id],
+                                for: NotificationsEnums.NotificationFor.MEMBER,
+                                from: getMemberId(),
+                                by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                                metadata: {
+                                    id: memberDetails.member_id,
+                                    redirect_link: `/messages`,
+                                },
+                                type: NotificationsEnums.SocketEventsToServiceChat
+                                    .MESSAGE_RECIEVED_NOTIFICATION,
+                            });
+                        }
+                        return res;
+                    });
                 response.messageContent = content;
                 const messageList = convertMessageToType([response]);
                 setActiveMessages([...activeMessages, ...messageList]);
@@ -336,22 +342,24 @@ const Personal: React.FC = (props) => {
         } else if (chatRequestData) {
             data.push(...chatRequestData);
         }
-        return data.length
-            ? data
-                  .sort(
-                      (i1, i2) =>
-                          new Date(i2.original!.intentTimestamp).valueOf() -
-                          new Date(i1.original!.intentTimestamp).valueOf()
-                  )
-                  .map((item) => (
-                      <Sidebar.Item
-                          type={item?.original?.wallets ? 'person' : 'clan'}
-                          key={item?.original?.did}
-                          data={item}
-                          onClick={() => dispatch(setActiveChat(item.original!))}
-                      />
-                  ))
-            : <EmptyState />;
+        return data.length ? (
+            data
+                .sort(
+                    (i1, i2) =>
+                        new Date(i2.original!.intentTimestamp).valueOf() -
+                        new Date(i1.original!.intentTimestamp).valueOf()
+                )
+                .map((item) => (
+                    <Sidebar.Item
+                        type={item?.original?.wallets ? 'person' : 'clan'}
+                        key={item?.original?.did}
+                        data={item}
+                        onClick={() => dispatch(setActiveChat(item.original!))}
+                    />
+                ))
+        ) : (
+            <EmptyState />
+        );
     }, [activeTab, chatData, chatRequestData]);
 
     const memberName = useCallback(

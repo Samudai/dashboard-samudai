@@ -17,34 +17,34 @@ import { getInitial } from 'utils/utils';
 import styles from './ShowText.module.scss';
 
 interface ShowTextProps {
-  onCloseModal?: () => void;
-  title?: string;
-  text: string;
+    onCloseModal?: () => void;
+    title?: string;
+    text: string;
 }
 
 const ShowText: React.FC<ShowTextProps> = ({ onCloseModal, text, title }) => {
-  const [snapshotAuth] = useSnapshotAuthMutation();
-  const { daoid } = useParams();
-  const [spaceId, setSpaceId] = useInput('');
-  const daoName = useTypedSelector(selectActiveDaoName);
-  const initial = getInitial(daoName);
+    const [snapshotAuth] = useSnapshotAuthMutation();
+    const { daoid } = useParams();
+    const [spaceId, setSpaceId] = useInput('');
+    const daoName = useTypedSelector(selectActiveDaoName);
+    const initial = getInitial(daoName);
 
-  return (
-    <React.Fragment>
-      <PopupTitle icon={'/img/icons/about.png'} title={title || ''} />
-      <TextArea
-        title=""
-        disabled
-        value={text}
-        // onChange={setSpaceId}
-        className={styles.input}
-        style={{ color: '#a0a0a0e0' }}
-      />
-      {/* <Button color="green" className={styles.doneBtn}>
+    return (
+        <React.Fragment>
+            <PopupTitle icon={'/img/icons/about.png'} title={title || ''} />
+            <TextArea
+                title=""
+                disabled
+                value={text}
+                // onChange={setSpaceId}
+                className={styles.input}
+                style={{ color: '#a0a0a0e0' }}
+            />
+            {/* <Button color="green" className={styles.doneBtn}>
         <span>Done</span>
       </Button> */}
-    </React.Fragment>
-  );
+        </React.Fragment>
+    );
 };
 
 export default ShowText;

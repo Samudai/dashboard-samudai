@@ -5,17 +5,17 @@ import { JobsTags } from '../jobs-tags';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/jobs/types';
 import clsx from 'clsx';
+import { selectTrialDashboard } from 'store/features/Onboarding/slice';
 import { selectAccessList } from 'store/features/common/slice';
+import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
+import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import TrashIcon2 from 'ui/SVG/TrashIcon';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import { getMemberId } from 'utils/utils';
 import { EditIcon, FolderIcon, SaveIcon, TrashIcon } from '../icons';
 import css from './jobs-card.module.scss';
-import usePopup from 'hooks/usePopup';
-import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
-import { selectTrialDashboard } from 'store/features/Onboarding/slice';
 
 interface JobsCardProps {
     className?: string;
@@ -187,7 +187,7 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                 <button
                     className={css.big_button}
                     onClick={() => {
-                        trialDashboard ? discordModal.open() : onApply()
+                        trialDashboard ? discordModal.open() : onApply();
                     }}
                     data-analytics-click="apply_button"
                 >
@@ -261,8 +261,8 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                         <SettingsDropdown.Item
                             className={css.settings_option}
                             onClick={(e) => {
-                                if (trialDashboard) discordModal.open()
-                                else settings.onSave?.()
+                                if (trialDashboard) discordModal.open();
+                                else settings.onSave?.();
                                 e.stopPropagation();
                             }}
                         >
@@ -303,9 +303,9 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                     {settings.onUnarchive && <FolderIcon />}
                 </button>
             )}
-            
+
             <PopupBox active={discordModal.active} onClose={discordModal.toggle}>
-                <ConnectDiscordModal onClose={discordModal.close}/>
+                <ConnectDiscordModal onClose={discordModal.close} />
             </PopupBox>
         </div>
     );

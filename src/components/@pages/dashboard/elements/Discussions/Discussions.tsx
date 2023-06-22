@@ -10,10 +10,10 @@ import useRequest from 'hooks/useRequest';
 import { useTypedSelector } from 'hooks/useStore';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
+import Button from 'ui/@buttons/Button/Button';
 import DiscussionsItem from './DiscussionsItem';
 import DiscussionsSkeleton from './DiscussionsSkeleton';
 import '../../styles/Discussions.scss';
-import Button from 'ui/@buttons/Button/Button';
 
 const Discussions: React.FC = () => {
     const activeDao = useTypedSelector(selectActiveDao);
@@ -38,10 +38,10 @@ const Discussions: React.FC = () => {
         fetchData();
     }, [daoid]);
     return (
-        <Block className="dao-discussions">
+        <Block className="dao-discussions" data-analytics-parent="forum_widget">
             <Block.Header>
                 <Block.Title>Forum</Block.Title>
-                <Block.Link onClick={handleLink} />
+                <Block.Link onClick={handleLink} data-analytics-click="visit_forums_button" />
             </Block.Header>
             <Block.Scrollable className="dao-discussions__content">
                 <Skeleton
@@ -78,6 +78,7 @@ const Discussions: React.FC = () => {
                                 className="forum-empty__visitBtn"
                                 color="orange-outlined"
                                 onClick={() => navigate(`/${daoid}/forum`)}
+                                data-analytics-click="visit_forums_button"
                             >
                                 <span>Visit Forums</span>
                             </Button>
