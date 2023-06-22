@@ -16,10 +16,6 @@ import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import { getMemberId } from 'utils/utils';
 import { EditIcon, FolderIcon, SaveIcon, TrashIcon } from '../icons';
 import css from './jobs-card.module.scss';
-import usePopup from 'hooks/usePopup';
-import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
-import { selectTrialDashboard } from 'store/features/Onboarding/slice';
 import { PayoutCurrency } from 'components/payout/types';
 
 
