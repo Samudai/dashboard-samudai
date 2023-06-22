@@ -72,8 +72,14 @@ export const SubtasksBoard: React.FC<SubtasksBoardProps> = ({ columns, taskData 
             return null;
         }
 
-        if (!(adminAccess || contributorAccess)) return null;
-        if (+destination.droppableId === columns[columns.length - 1].column_id && !adminAccess) {
+        if (!(adminAccess || contributorAccess)) {
+            return toast('Failure', 3000, `You don't have access for this action`, '')();
+        };
+        const lastColumnId = [...columns].sort((a, b) => b.column_id - a.column_id)[0].column_id;
+        if (
+            (+destination.droppableId === lastColumnId || +source.droppableId === lastColumnId) &&
+            !adminAccess
+        ) {
             return toast('Failure', 3000, `You don't have access for this action`, '')();;
         }
 
@@ -166,7 +172,7 @@ export const SubtasksBoard: React.FC<SubtasksBoardProps> = ({ columns, taskData 
                                         <Board
                                             data={item.data}
                                             onChange={handleChange.bind(null, index)}
-                                            renderElement={(item) => <Subtask data={item} />}
+                                            renderElement={(item) => <Subtask data={item} deleteSubTask={deleteSubTask} />}
                                             renderCreator={adminAccess ? (columnId) => (
                                                 <Creator
                                                     columnId={columnId}

@@ -5,10 +5,16 @@ import clsx from 'clsx';
 import { useClickOutside } from 'hooks/useClickOutside';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import css from './sidebar.module.scss';
+import { useTypedSelector } from 'hooks/useStore';
+import { selectActiveDao } from 'store/features/common/slice';
+import { useNavigate } from 'react-router-dom';
+import { getMemberId } from 'utils/utils';
 
 const Sidebar: React.FC = () => {
     const [isExpanded, setIsExpanded] = useState(false);
     const sidebarRef = useClickOutside<HTMLElement>(() => setIsExpanded(false));
+    const activeDao = useTypedSelector(selectActiveDao);
+    const navigate = useNavigate();
 
     const toggleSidebar = () => setIsExpanded(!isExpanded);
 
@@ -22,7 +28,13 @@ const Sidebar: React.FC = () => {
                 <header className={css.sidebar_head} data-analytics-parent="sidebar_header">
                     <button
                         className={css.sidebar_logoBtn}
-                        onClick={() => window.open('https://www.samudai.xyz', '_blank')}
+                        onClick={() => {
+                            if (activeDao) {
+                                navigate(`/${activeDao}/dashboard/1`)
+                            } else {
+                                navigate(`/${getMemberId()}/profile`)
+                            }
+                        }}
                         data-analytics-click="samudai_button"
                     >
                         <img src={require('images/logo.png')} alt="logo" />

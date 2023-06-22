@@ -9,11 +9,10 @@
   flex-direction: column;
   flex-grow: 1;
 }
-.header {
+.head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: 30px 0;
 }
 .headerTabs {
   [data-role='button'] {
@@ -24,6 +23,7 @@
 }
 
 .chat {
+  padding-top: 40px;
   display: flex;
   flex-grow: 1;
 }

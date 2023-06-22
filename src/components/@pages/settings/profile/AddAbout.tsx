@@ -92,6 +92,7 @@ const AddAbout: React.FC<AddAboutProps> = ({ onCloseModal, daoData, setValue, va
                     onChange={setText}
                     className={clsx(styles.textArea, 'orange-scrollbar')}
                     style={{ minHeight: '300px', overflowY: 'scroll' }}
+                    data-analytics-click="add_about_dao_input"
                 />
             </div>
             <Button

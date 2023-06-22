@@ -15,6 +15,7 @@ import dayjs, { Dayjs } from 'dayjs';
 import { Descendant } from 'slate';
 import {
     changeDaoProgress,
+    selectAccess,
     selectAccessList,
     selectDaoList,
     selectDaoProgress,
@@ -50,6 +51,7 @@ import { IMember } from 'utils/types/User';
 import { getMemberId, getRawText } from 'utils/utils';
 import viewModalCss from '../jobs-view-modal/jobs-view-modal.module.scss';
 import css from './jobs-add-modal.module.scss';
+import SetupWallet from 'components/@pages/payments/SetupWallet';
 
 interface JobsAddModalProps {
     type: 'task' | 'bounty';
@@ -129,6 +131,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
     const positions = getPositions();
     const [updateDaoProgress] = useUpdateDaoProgressMutation();
     const daoProgress = useTypedSelector(selectDaoProgress);
+    const daoAccess = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
 
     useEffect(() => {
         const myDetails = {
@@ -298,7 +301,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
 
     const confirmPayout = () => {
         setConfirmedPayout(true);
-        setIsPayout(false);
+        onSubmit();
     };
 
     const onSubmit = async () => {
@@ -521,6 +524,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
             </div>
 
             <div className={css.creator_item}>
+                <h3 className={css.creator_title}>Skills</h3>
                 <JobsSkills
                     values={state.skills}
                     onChange={(skills) => setState({ skills })}
@@ -695,7 +699,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                                                     {positions[i].toLocaleUpperCase()} position
                                                 </span>
                                                 <strong>
-                                                    {payout.currency} {payout.amount}
+                                                    {payout.currency.name} {payout.amount}
                                                 </strong>
                                             </div>
                                         );
@@ -737,7 +741,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                 </div>
             )} */}
 
-            {type === 'bounty' && (
+            {/* {type === 'bounty' && (
                 <div className={css.extra}>
                     <Tabs
                         className={css.extra_tabs}
@@ -754,7 +758,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                         </div>
                     )}
                 </div>
-            )}
+            )} */}
 
             <div className={css.controls}>
                 {!isEdit && (
@@ -762,9 +766,13 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                         className={css.controls_setupBtn}
                         data-analytics-click="setup_payout_button"
                         onClick={() => {
-                            if (!state.associated_dao) {
-                                toast('Attention', 5000, 'Please select dao', '')();
-                            } else {
+                            if (state.multipleApplicants && state.countApplicants == 0) {
+                                toast('Attention', 5000, 'Number of Applicants cant be 0', '')();
+                            } 
+                            else if (!state.associated_dao) {
+                                toast('Attention', 5000, 'Please select dao', '')();                                
+                            } 
+                            else {
                                 setIsPayout.bind(null, true)();
                             }
                         }}
@@ -813,6 +821,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                 <div className={css.payout}>
                     {type === 'task' && state.multipleApplicants && (
                         <JobsPayout
+                            type='task'
                             onClose={setIsPayout.bind(null, false)}
                             onConfirm={confirmPayout}
                             totalPayout={totalPayout(state.payout)}
@@ -831,6 +840,11 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                                     <div className={css.payout_addItem}>
                                         <PayoutAdd onAdd={addPayout} />
                                     </div>
+                                    {daoAccess && (
+                                        <div style={{ marginTop: '16px'}}>
+                                            <SetupWallet />
+                                        </div>
+                                    )}
                                 </>
                             }
                         />
@@ -838,31 +852,47 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
 
                     {type === 'task' && !state.multipleApplicants && (
                         <JobsPayout
+                            type='task'
                             onClose={setIsPayout.bind(null, false)}
                             onConfirm={confirmPayout}
                             totalPayout={totalPayout(state.payout)}
                             renderPayout={
-                                <PayoutSingle
-                                    payout={state.payout}
-                                    onChange={(payout) => setState({ payout })}
-                                />
+                                <>
+                                    <PayoutSingle
+                                        payout={state.payout}
+                                        onChange={(payout) => setState({ payout })}
+                                    />
+                                    {daoAccess && (
+                                        <div style={{ marginTop: '16px'}}>
+                                            <SetupWallet />
+                                        </div>
+                                    )}
+                                </>
                             }
                         />
                     )}
 
                     {type === 'bounty' && (
                         <JobsPayout
+                            type='bounty'
                             onClose={setIsPayout.bind(null, false)}
                             onConfirm={confirmPayout}
                             totalPayout={totalPayout(
                                 state.bountyPayout.map((item) => item.transactions).flat()
                             )}
                             renderPayout={
-                                <PayoutBounty
-                                    payout={state.bountyPayout}
-                                    winners={state.countWinners}
-                                    onChange={(bountyPayout) => setState({ bountyPayout })}
-                                />
+                                <>
+                                    <PayoutBounty
+                                        payout={state.bountyPayout}
+                                        winners={state.countWinners}
+                                        onChange={(bountyPayout) => setState({ bountyPayout })}
+                                    />
+                                    {daoAccess && (
+                                        <div style={{ marginTop: '16px'}}>
+                                            <SetupWallet />
+                                        </div>
+                                    )}
+                                </>
                             }
                         />
                     )}

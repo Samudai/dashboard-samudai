@@ -4,6 +4,7 @@ import { JobsSkills } from '../jobs-skills';
 import {
     BountyResponse,
     JobsEnums,
+    NotificationsEnums,
     OpportunityResponse,
 } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
@@ -28,6 +29,8 @@ import { selectTrialDashboard } from 'store/features/Onboarding/slice';
 import { useTypedSelector } from 'hooks/useStore';
 import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
 import usePopup from 'hooks/usePopup';
+import { selectContributorProgress } from 'store/features/common/slice';
+import sendNotification from 'utils/notification/sendNotification';
 
 interface JobsViewModalProps {
     data: OpportunityResponse & BountyResponse;
@@ -60,14 +63,16 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
     const positions = getPositions();
     const discordModal = usePopup();
     const trialDashboard = useTypedSelector(selectTrialDashboard);
+    const contributorProgress = useTypedSelector(selectContributorProgress);
+
 
     const totalPayout = useMemo(() => {
         const total: Record<string, number> = {};
 
         for (let { payout_currency, payout_amount } of data?.payout || []) {
             if (!+payout_amount) continue;
-            total[payout_currency] = total[payout_amount]
-                ? total[payout_currency] + +payout_amount
+            total[payout_currency.name] = total[payout_amount]
+                ? total[payout_currency.name] + +payout_amount
                 : +payout_amount;
         }
 
@@ -137,7 +142,7 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
             <ProjectsMember
                 className={css.reviewer}
                 title="Reviewer"
-                values={data.poc_member ? [data.poc_member] : []}
+                values={data?.poc_member ? [data.poc_member] : []}
                 size={44}
                 onChange={() => {}}
                 single
@@ -183,6 +188,7 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                     </div>
 
                     <div className={css.view_item}>
+                        <h4 className={css.view_subtitle}>Skills</h4>
                         <JobsSkills values={data.skills} onChange={() => {}} readOnly />
                     </div>
 
@@ -205,7 +211,7 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                                                     {positions[i].toLocaleUpperCase()} position
                                                 </span>
                                                 <strong>
-                                                    {payout.payout_currency} {payout.payout_amount}
+                                                    {payout.payout_currency.name} {payout.payout_amount}
                                                 </strong>
                                             </div>
                                         );
@@ -277,6 +283,20 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                                 className={css.foot_applyBtn}
                                 onClick={() => {
                                     if (trialDashboard) discordModal.open()
+                                    else if(!contributorProgress.complete_profile){
+                                        sendNotification({
+                                            to: [memberId],
+                                            for: NotificationsEnums.NotificationFor.MEMBER,
+                                            from: memberId,
+                                            origin: '',
+                                            by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                                            metadata: {
+                                                id: '',
+                                                redirect_link: `/${memberId}/settings/contributor`
+                                            },
+                                            type: NotificationsEnums.SocketEventsToServiceContributorProfile.CONTRIBUTOR_COMPLETE_PROFILE,
+                                        });
+                                    }
                                     else setIsApply(true)
                                 }}
                                 color="green"

@@ -84,11 +84,15 @@ export const Payout: React.FC<PayoutProps> = ({data, onChange, disabled}) => {
                       : 'MATIC',
                       balance: item.balance,
                       token_address: item.tokenAddress,
-                      value: !!item.token
+                      name: !!item.token
                       ? item.token.name
                       : provider.chain_id === 1 || provider.chain_id === 5
                       ? 'ETH'
                       : 'MATIC',
+                      decimal: !!item.token
+                      ? item.token.decimals : 0,
+                      logo_uri: !!item.token
+                      ? item.token.logoUri : "",
                   });
                   });
                   setCurrencyList(currencyVal);
@@ -123,11 +127,15 @@ export const Payout: React.FC<PayoutProps> = ({data, onChange, disabled}) => {
                           : 'MATIC',
                           balance: item.balance,
                           token_address: item.tokenAddress,
-                          value: !!item.token
+                          name: !!item.token
                           ? item.token.name
                           : provider.chain_id === 1 || provider.chain_id === 5
                           ? 'ETH'
                           : 'MATIC',
+                          decimal: !!item.token
+                          ? item.token.decimals : 0,
+                          logo_uri: !!item.token
+                          ? item.token.logoUri : "",
                       });
                       });
                       setCurrencyList(currencyVal);
@@ -140,7 +148,6 @@ export const Payout: React.FC<PayoutProps> = ({data, onChange, disabled}) => {
       };
       getCurrency();
   }, [data.provider, providerEth]);
-
   return (
     <>
       <ReactSelect
@@ -164,8 +171,8 @@ export const Payout: React.FC<PayoutProps> = ({data, onChange, disabled}) => {
 
       <ReactSelect
           className={css.item_currency}
-          options={currencyList.map(currency => ({ value: currency.value, label: currency.value }))}
-          value={data.currency ? { value: data.currency, label: data.currency } : undefined}
+          options={currencyList.map(currency => ({ value: currency.name, label: currency.name }))}
+          value={data.currency.name ? { value: data.currency.name, label: data.currency.name } : undefined}
           classNamePrefix="rs"
           onChange={(item: any) => onChange({...data, currency: item.value})}
           styles={styles}
@@ -182,7 +189,7 @@ export const Payout: React.FC<PayoutProps> = ({data, onChange, disabled}) => {
           onChange={(ev) =>
               onChange({
                   ...data,
-                  amount: +ev.target.value,
+                  amount: ev.target.value,
               })
           }
           pattern="[0-9]*"

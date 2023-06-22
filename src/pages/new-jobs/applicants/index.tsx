@@ -18,13 +18,14 @@ import Loader from 'components/Loader/Loader';
 import SidebarIcons from 'ui/SVG/sidebar';
 import { getMemberId } from 'utils/utils';
 import css from './applicants.module.scss';
+import { useNavigate } from 'react-router-dom';
 
 const Applicants: React.FC = () => {
     const [activeTab, setActiveTab] = useState('tasks');
     const [search, setSearch] = useState('');
     const [applicants, setApplicants] = useState<Applicant[]>([]);
     const [submissions, setSubmissions] = useState<Submission[]>([]);
-
+    const navigate = useNavigate();
     const memberId = getMemberId();
     const { archiveOpportunity, removeOpportunity } = useJobs(true);
     const { archiveBounty, removeBounty } = useBounty(true);
@@ -54,8 +55,8 @@ const Applicants: React.FC = () => {
         await getApplicantsForMember(memberId).then((res) => setApplicants(res));
     };
 
-    const fetchSubmissions = () => {
-        getSubmissionsForMember(memberId).then((res) => setSubmissions(res));
+    const fetchSubmissions = async () => {
+        await getSubmissionsForMember(memberId).then((res) => setSubmissions(res));
     };
 
     useEffect(() => {
@@ -157,14 +158,9 @@ const Applicants: React.FC = () => {
                                                 };
                                             })}
                                             tags={job.skills}
-                                            onView={() =>
-                                                viewModal.open({
-                                                    data: job,
-                                                    apply_tab: false,
-                                                    type: 'task',
-                                                    status: getApplicantDetails(job.job_id)?.status,
-                                                })
-                                            }
+                                            onView={() => {
+                                                navigate(`/jobs/applicants/${job.job_id }/${activeTab.toLowerCase()}`)
+                                            }}
                                             settings={{
                                                 onArchive: () => archiveOpportunity(job.job_id),
                                                 onEdit: () =>
@@ -200,15 +196,9 @@ const Applicants: React.FC = () => {
                                                 };
                                             })}
                                             tags={bounty.skills}
-                                            onView={() =>
-                                                viewModal.open({
-                                                    data: bounty,
-                                                    apply_tab: false,
-                                                    type: 'bounty',
-                                                    status: getSubmissionDetails(bounty.bounty_id)
-                                                        ?.status,
-                                                })
-                                            }
+                                            onView={() => {
+                                                navigate(`/jobs/applicants/${bounty.bounty_id}/${activeTab.toLowerCase()}`)
+                                            }}
                                             settings={{
                                                 onArchive: () => archiveBounty(bounty.bounty_id),
                                                 onEdit: () =>

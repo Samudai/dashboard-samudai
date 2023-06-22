@@ -21,18 +21,18 @@ export const DaoJobsItem: React.FC<DaoJobsItemProps> = ({data}) => {
             <div className={css.body}>
                 <div className={css.body_item}>
                     <p className={css.body_label}>Payout</p>
-                    <p className={css.body_value}>{data.payout?.[0]?.payout_amount} {data.payout?.[0]?.payout_currency}</p>
+                    <p className={css.body_value}>{data.payout?.[0]?.payout_amount} {data.payout?.[0]?.payout_currency.name}</p>
                 </div>
 
                 <div className={css.body_item}>
-                    <p className={css.body_label}>Min of people</p>
+                    <p className={css.body_label}>People required</p>
                     <p className={css.body_value}>{data.req_people_count}</p>
                 </div>
                 
-                <div className={css.body_item}>
+                {/* <div className={css.body_item}>
                     <p className={css.body_label}>Open to</p>
                     <p className={css.body_value}>{data.open_to?.join(', ')}</p>
-                </div>
+                </div> */}
             </div>
 
             <div className={css.tags}>

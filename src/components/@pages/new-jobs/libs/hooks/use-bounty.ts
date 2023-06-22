@@ -62,14 +62,14 @@ export const useBounty = (noFetch?: boolean) => {
   }
 
   const getFilteredList = useCallback((search: string) => {
-    const list = bountyData?.data.bounty.filter(item => item.status !== 'archived');
+    const list = bountyData?.data?.bounty?.filter(item => item.status !== 'archived');
       if (!list?.length) {
         return [];
       }
       if (search === '') {
         return list;
       }
-      return list.filter(item => item.title.toLowerCase().includes(search.toLowerCase()));
+      return list?.filter(item => item.title.toLowerCase().includes(search.toLowerCase()));
   }, [bountyData])
 
   const archiveBounty = async (bountyId: string) => {
@@ -140,6 +140,7 @@ export const useBounty = (noFetch?: boolean) => {
 
   return {
     isLoading: firstLoading,
+    allBounties: bountyList,
     bountyList: bountyList.filter(item => item.status === 'open'),
     archivedBounties: bountyList.filter(item => item.status === 'archived'),
     getFilteredList,

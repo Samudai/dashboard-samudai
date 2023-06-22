@@ -156,6 +156,7 @@ export const useJobs = (noFetch?: boolean) => {
 
   return {
     isLoading: firstLoading,
+    allOpportunities: opportunities,
     opportunities: opportunities.filter(item => item.status === 'open'),
     archivedOpportunities: opportunities.filter(item => item.status === 'archived'),
     getFilteredList,

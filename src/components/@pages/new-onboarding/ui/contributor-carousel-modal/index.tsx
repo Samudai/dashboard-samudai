@@ -1,32 +1,33 @@
-import Popup from 'components/@popups/components/Popup/Popup';
 import React from 'react';
 import { ContributorScreens } from '../contributor-screens';
 import { OnboardingCarousel } from '../onboarding-carousel';
-import css from './contributor-carousel-modal.module.scss';
-import DiscordConnectButton from 'pages/onboarding/DiscordConnectButton';
-import usePopup from 'hooks/usePopup';
-import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import { SurveyModal } from '../survey-modal';
+import usePopup from 'hooks/usePopup';
+import DiscordConnectButton from 'pages/onboarding/DiscordConnectButton';
+import Popup from 'components/@popups/components/Popup/Popup';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import css from './contributor-carousel-modal.module.scss';
 
 interface ContributorCarouselModalProps {
     onClose?: () => void;
 }
 
-export const ContributorCarouselModal: React.FC<ContributorCarouselModalProps> = ({onClose}) => {
+export const ContributorCarouselModal: React.FC<ContributorCarouselModalProps> = ({ onClose }) => {
     const surveyPopup = usePopup();
 
     return (
         <>
-            <Popup className={css.root}>
+            <Popup className={css.root} dataParentId="contributor_carousel_modal">
                 <h2 className={css.title}>What all can you do?</h2>
 
                 <p className={css.text}>
-                    You will never have to switch tabs<br/>anything DAO, it’s Samudai{' '}
-                    <img src="/img/icons/handlove.png" alt="handlove" />
+                    You will never have to switch tabs
+                    <br />
+                    anything DAO, it’s Samudai <img src="/img/icons/handlove.png" alt="handlove" />
                 </p>
 
                 <div className={css.carousel}>
-                    <OnboardingCarousel 
+                    <OnboardingCarousel
                         items={[
                             <ContributorScreens screen={0} />,
                             <ContributorScreens screen={1} />,
@@ -42,6 +43,7 @@ export const ContributorCarouselModal: React.FC<ContributorCarouselModalProps> =
                         onClick={() => {
                             surveyPopup.open();
                         }}
+                        data-anlaytics-click="dont_feel_like_button"
                     >
                         <span>I don't feel like</span>
                     </button>
@@ -50,8 +52,8 @@ export const ContributorCarouselModal: React.FC<ContributorCarouselModalProps> =
                 </div>
             </Popup>
             <PopupBox active={surveyPopup.active} onClose={surveyPopup.close}>
-                <SurveyModal type='contributor' onClose={surveyPopup.close} callback={onClose} />
+                <SurveyModal type="contributor" onClose={surveyPopup.close} callback={onClose} />
             </PopupBox>
         </>
     );
-}
+};

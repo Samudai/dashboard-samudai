@@ -98,7 +98,7 @@ export const PayoutField: React.FC<PayoutFieldProps> = ({
             />
             <CurrencyField
                 className={css.payout_currency}
-                value={data.currency}
+                value={data.currency.name}
                 daoid={currDao}
                 provider={activeProvider}
                 onChange={(currency) => setData({ ...data, currency })}

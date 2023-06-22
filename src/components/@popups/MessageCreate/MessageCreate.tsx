@@ -88,7 +88,7 @@ const MessageCreate: React.FC<MessageCreateProps> = ({ sendRequest, onClose }) =
 
     if (currMode === Mode.EDIT) {
         return (
-            <Popup className={styles.root}>
+            <Popup className={styles.root} onClose={onClose}>
                 <PopupTitle
                     icon="/img/icons/write.png"
                     className={styles.mainTitle}
@@ -100,7 +100,7 @@ const MessageCreate: React.FC<MessageCreateProps> = ({ sendRequest, onClose }) =
     }
 
     return (
-        <Popup className={styles.root} dataParentId="create_message_request_modal">
+        <Popup className={styles.root} onClose={onClose} dataParentId="create_message_request_modal">
             <PopupTitle
                 icon="/img/icons/line-star.png"
                 className={styles.mainTitle}

@@ -152,6 +152,7 @@ const About: React.FC = () => {
                             onClick={aboutPopup.open}
                             color="orange-outlined"
                             className="about-dao__addBtn"
+                            data-analytics-click="add_about_dao_button"
                         >
                             <span>Add About DAO</span>
                         </Button>

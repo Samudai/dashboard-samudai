@@ -10,7 +10,7 @@
   z-index: 50;
 }
 .settings-dropdown__select-container {
-  padding: 8px 14px 11px;
+  // padding: 8px 14px 11px;
   background: $clr-black;
   box-shadow: -10px 20px 50px rgba(29, 31, 33, 0.5);
   border-radius: 10px;
@@ -47,9 +47,16 @@
   display: flex;
   align-items: center;
 
+  border-radius: 10px;
+  padding: 10px;
+
   > span {
     font: $fontMedium;
     color: $clr-white;
+  }
+
+  &:hover {
+    background: $clr-gray-dark;
   }
 }
 // Animation

@@ -37,6 +37,8 @@ import { Creator } from '../creator';
 import { Head } from '../head';
 import { Task } from '../task';
 import css from './tasks-board.module.scss';
+import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
+import { useBounty, useJobs } from 'components/@pages/new-jobs';
 
 interface TasksBoardProps {
     className?: string;
@@ -73,6 +75,9 @@ function TasksBoardWrapper({
     const { daoid } = useParams();
     const memberId = getMemberId();
     const daoAccess = useTypedSelector(selectAccessList)?.[daoid!];
+
+    const { allOpportunities } = useJobs();
+    const { allBounties } = useBounty();
 
     const adminAccess = useMemo(
         () =>
@@ -139,6 +144,14 @@ function TasksBoardWrapper({
 
         if (!sourceItem || !destinationCol) return;
 
+        if (
+            (+destination.droppableId === lastColumnId && !!sourceItem.subtasks?.length)
+        ) {
+            if (sourceItem.completed_subtask_count !== sourceItem.subtasks.length) {
+                return toast('Failure', 3000, `Please complete all subtasks for this task`, '')();
+            }
+        }
+
         let prevItem = destinationCol[destination.index - 1];
         let nextItem = destinationCol[destination.index];
 
@@ -162,7 +175,7 @@ function TasksBoardWrapper({
         );
     };
 
-    const handleCreateTask = (title: string, columnId: number) => {
+    const handleCreateTask = (title: string, columnId: number, department?: string, contributor?: IMember) => {
         const currTasks = taskData
             .filter((task) => task.col === columnId)
             .sort((task1, task2) => task1.position - task2.position);
@@ -176,6 +189,9 @@ function TasksBoardWrapper({
                 created_by: memberId as string,
                 poc_member_id: memberId as string,
                 col: columnId,
+                tags: department ? [department] : undefined,
+                assignee_member: contributor ? [contributor.member_id] : undefined,
+                assignees: contributor ? [contributor] : undefined,
                 position: currTasks.length
                     ? currTasks[currTasks.length - 1].position + 65536
                     : 65536,
@@ -218,7 +234,7 @@ function TasksBoardWrapper({
                                     data-analytics-click={item.type}
                                 >
                                     <TaskAccordeon
-                                        disabled={item.type !== 'contributor'}
+                                        disabled={item.type === 'status'}
                                         button={
                                             <>
                                                 {['contributor', 'department'].includes(
@@ -265,7 +281,7 @@ function TasksBoardWrapper({
                                                         <p className={css.board_count}>
                                                             {countAllTasks(item.data)}
                                                         </p>
-                                                        <SettingsDropdown
+                                                        {/* <SettingsDropdown
                                                             className={css.board_settings}
                                                         >
                                                             <SettingsDropdown.Item>
@@ -277,7 +293,7 @@ function TasksBoardWrapper({
                                                             <SettingsDropdown.Item>
                                                                 Option 3
                                                             </SettingsDropdown.Item>
-                                                        </SettingsDropdown>
+                                                        </SettingsDropdown> */}
                                                     </div>
                                                 )}
                                             </>
@@ -300,6 +316,7 @@ function TasksBoardWrapper({
                                                                 ? ['department']
                                                                 : ['department', 'person']
                                                         }
+                                                        deleteTask={adminAccess ? onDelete : undefined}
                                                     />
                                                 )}
                                                 renderCreator={
@@ -307,7 +324,15 @@ function TasksBoardWrapper({
                                                         ? (columnId) => (
                                                             <Creator
                                                                 columnId={columnId}
-                                                                onSubmit={handleCreateTask}
+                                                                onSubmit={async (title, column_id) => {
+                                                                    if (item.type === 'department') {
+                                                                        handleCreateTask(title, column_id, item.department)
+                                                                    } else if (item.type === 'contributor') {
+                                                                        handleCreateTask(title, column_id, undefined, item.contributor)
+                                                                    } else {
+                                                                        handleCreateTask(title, column_id)
+                                                                    }
+                                                                }}
                                                                 dataClickIds={{
                                                                     createButton:
                                                                         'task_card_create_button',
@@ -344,6 +369,7 @@ function TasksBoardWrapper({
                         columns={columns}
                         onClose={detailState.close}
                         access={adminAccess || taskAccess}
+                        isEdit={detailState.payload?.created_at === detailState.payload?.updated_at}
                     />
                 }
             />
@@ -375,7 +401,12 @@ function TasksBoardWrapper({
                 onClose={postJobState.close}
                 effect="side"
                 children={
-                    <ProjectsPostJob data={postJobState.payload!} onClose={postJobState.close} />
+                    <ProjectsPostJob
+                        data={postJobState.payload!}
+                        onClose={postJobState.close}
+                        opportunity={allOpportunities.find(item => item.task_id === postJobState.payload?.task_id)}
+                        bounty={allBounties.find(item => item.task_id === postJobState.payload?.task_id)}
+                    />
                 }
             />
         </>
