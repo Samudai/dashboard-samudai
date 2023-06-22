@@ -52,6 +52,7 @@ const ProjectSettings: React.FC<ProjectSettingsProps> = ({ onClose, project, mem
                                     className={styles.remove_btn}
                                     onClick={deletePopUp.open}
                                     color="red"
+                                    data-analytics-click="delete_button"
                                 >
                                     <span>Delete</span>
                                 </Button>

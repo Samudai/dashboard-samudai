@@ -47,10 +47,10 @@ const Blogs: React.FC = (props = {}) => {
     }, [daoid, activeDAO]);
 
     return (
-        <Block {...props} className="blogs" data-analytics-parent='blogs_websites_widget'>
+        <Block {...props} className="blogs" data-analytics-parent="blogs_websites_widget">
             <Block.Header className="blogs__header">
                 <Block.Title>Websites / Blogs</Block.Title>
-                <Block.Link onClick={blogsPopup.open} data-analytics-click='blogs_widget_expand'/>
+                <Block.Link onClick={blogsPopup.open} data-analytics-click="blogs_widget_expand" />
             </Block.Header>
             {data.length > 0 && (
                 <Block.Scrollable>
@@ -81,13 +81,22 @@ const Blogs: React.FC = (props = {}) => {
                                 <img src="/img/blog.svg" alt="blogs" className="blogs-empty__img" />
                                 {access ? (
                                     <>
-                                        <p className="blogs-empty__text">Connect your Mirror or Medium!</p>
-                                        <Button className="blogs-empty__linkBtn" color="orange-outlined" onClick={blogsAdd.open}>
+                                        <p className="blogs-empty__text">
+                                            Connect your Mirror or Medium!
+                                        </p>
+                                        <Button
+                                            className="blogs-empty__linkBtn"
+                                            color="orange-outlined"
+                                            onClick={blogsAdd.open}
+                                            data-analytics-click="add_link_button"
+                                        >
                                             <span>Add a link</span>
                                         </Button>
                                     </>
                                 ) : (
-                                    <p className="blogs-empty__text">Ask your admin to connect Mirror or Medium!</p>
+                                    <p className="blogs-empty__text">
+                                        Ask your admin to connect Mirror or Medium!
+                                    </p>
                                 )}
                             </div>
                         </li>

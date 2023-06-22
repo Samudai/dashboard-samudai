@@ -41,6 +41,11 @@ import { ChatData } from 'components/chat/elements/Item';
 import Settings from 'components/chat/elements/Settings';
 import Sidebar from 'components/chat/elements/Sidebar';
 import Workspace from 'components/chat/elements/Workspace';
+import Button from 'ui/@buttons/Button/Button';
+import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
+import PlusIcon from 'ui/SVG/PlusIcon';
+import sendNotification from 'utils/notification/sendNotification';
+import { getMemberId } from 'utils/utils';
 import {
     approveRequest,
     convertMessageToType,
@@ -50,8 +55,6 @@ import {
 } from '../chatUtils';
 import Attachments from './Attachments';
 import styles from '../styles/Personal.module.scss';
-import sendNotification from 'utils/notification/sendNotification';
-import { getMemberId } from 'utils/utils';
 
 enum Tabs {
     Conversations = 'Conversations',
@@ -269,7 +272,8 @@ const Personal: React.FC = (props) => {
                         receiverAddress: walletAddress,
                         signer: _signer,
                         pgpPrivateKey: chatKey,
-                    }).then((res) => {
+                    })
+                    .then((res) => {
                         if (memberDetails) {
                             sendNotification({
                                 to: [memberDetails.member_id],

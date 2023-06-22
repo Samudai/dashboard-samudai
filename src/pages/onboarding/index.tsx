@@ -306,6 +306,7 @@ const Onboarding = () => {
                                             handleBotAdd();
                                         }, 10000);
                                     }}
+                                    data-analytics-click="add_samudai_bot_button"
                                 >
                                     <Sprite url="/img/sprite.svg#inline-discord" />
                                     <span>Add Samudai Bot</span>
