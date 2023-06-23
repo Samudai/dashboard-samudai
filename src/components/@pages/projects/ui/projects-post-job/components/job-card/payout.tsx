@@ -171,10 +171,10 @@ export const Payout: React.FC<PayoutProps> = ({data, onChange, disabled}) => {
 
       <ReactSelect
           className={css.item_currency}
-          options={currencyList.map(currency => ({ value: currency.name, label: currency.name }))}
+          options={currencyList.map(currency => ({ data: currency, value: currency.name, label: currency.name }))}
           value={data.currency.name ? { value: data.currency.name, label: data.currency.name } : undefined}
           classNamePrefix="rs"
-          onChange={(item: any) => onChange({...data, currency: item.value})}
+          onChange={(item: any) => onChange({...data, currency: item.data})}
           styles={styles}
           formatOptionLabel={(data: { label: string; value: string }) => (
               <p className={css.item_label}>{data.label}</p>
