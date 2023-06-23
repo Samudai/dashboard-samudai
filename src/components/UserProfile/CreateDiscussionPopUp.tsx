@@ -56,7 +56,7 @@ const CreateDiscussion: React.FC<IProps> = ({ onClose, data }) => {
                 closedStatus: false,
                 timestamp: new Date().toUTCString(),
             });
-            res?.data && navigate(`/${daoid}/discussions/${res?.data?.discussion_id}`);
+            res?.data && navigate(`/${daoid}/forum/${res?.data?.discussion_id}`);
         } catch (err) {
             setLoad(false);
             toast('Failure', 5000, 'Creating discussion failed', '')();
