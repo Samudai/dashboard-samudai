@@ -65,38 +65,6 @@ const CreateDiscussion: React.FC<IProps> = ({ onClose, data }) => {
                 setLoad(false);
                 toast('Failure', 5000, 'Creating discussion failed', '')();
             })
-        try {
-            const res = await CreateDiscussion({
-                discussion: {
-                    dao_id: daoid!,
-                    topic: data?.title,
-                    description: cutText(data?.body, 200),
-                    created_by: getMemberId(),
-                    category: 'proposal',
-                    category_id: undefined,
-                    closed: false,
-                    proposal_id: data?.id,
-                },
-                participants: [],
-            }).unwrap();
-            console.log(data);
-            setLoad(false);
-            mixpanel.track('create_discussion', {
-                discussion_id: res.data.discussion_id,
-                dao_id: daoid,
-                topic: data?.title,
-                created_by: getMemberId(),
-                category: 'proposal',
-                id: data?.id,
-                origin: 'dashboard',
-                closedStatus: false,
-                timestamp: new Date().toUTCString(),
-            });
-            res?.data && navigate(`/${daoid}/forum/${res?.data?.discussion_id}`);
-        } catch (err) {
-            setLoad(false);
-            toast('Failure', 5000, 'Creating discussion failed', '')();
-        }
     };
 
     return (
