@@ -24,6 +24,8 @@ import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Loader from 'components/Loader/Loader';
 import { getMemberId } from 'utils/utils';
 import css from './applied.module.scss';
+import { useJobsFilter } from 'components/@pages/new-jobs/libs/hooks/use-jobs-filter';
+import { JobsFilterInputs } from 'components/@pages/new-jobs/ui/types';
 
 interface AppliedOpportunityDetails extends OpportunityResponse {
     applicantStatus: JobsEnums.ApplicantStatusType;
@@ -39,8 +41,8 @@ const Applied: React.FC = () => {
     const [activeTab, setActiveTab] = useState('tasks');
     const [appliedOpportunityList, setAppliedOpportunityList] = useState<Applicant[]>([]);
     const [appliedBountyList, setAppliedBountyList] = useState<Submission[]>([]);
-    const [search, setSearch] = useState('');
-
+   
+    const { filter, setFilter } = useJobsFilter();
     const { data: opportunityList, isLoading } = useGetPublicOpportunitiesQuery();
     const { data: bountyList } = useGetOpenBountiesQuery();
     const memberId = getMemberId();
@@ -60,31 +62,55 @@ const Applied: React.FC = () => {
     }>();
 
     const getFilteredJobsList = useCallback(
-        (search: string) => {
-            if (!appliedOpportunityList?.length) {
+        (filter: JobsFilterInputs) => {
+            let list = [...appliedOpportunityList]
+            if (!list?.length) {
                 return [];
             }
-            if (search === '') {
-                return appliedOpportunityList;
+            if (filter.search) {
+                list = list.filter(item => item?.job_details?.title.toLowerCase().includes(filter.search.toLowerCase()));
             }
-            return appliedOpportunityList.filter((item) =>
-                item.job_details?.title.toLowerCase().includes(search.toLowerCase())
-            );
+            if (filter.dao_names.length) {
+                list = list.filter(item => filter.dao_names.includes(item?.job_details?.dao_name || ''));
+            }
+            if (filter.tags.length) {
+                let check = false;
+                list = list.filter(item => {
+                    if (!item?.job_details?.skills?.length) return false
+                        item?.job_details?.skills.forEach((skill: string) => {
+                            if (filter.tags.includes(skill)) check = true;
+                        })
+                    return check;
+                });
+            }
+            return list;
         },
         [appliedOpportunityList]
     );
 
     const getFilteredBountyList = useCallback(
-        (search: string) => {
-            if (!appliedBountyList?.length) {
+        (filter: JobsFilterInputs) => {
+            let list = [...appliedBountyList]
+            if (!list?.length) {
                 return [];
             }
-            if (search === '') {
-                return appliedBountyList;
+            if (filter.search) {
+                list = list.filter(item => item?.bounty_details?.title.toLowerCase().includes(filter.search.toLowerCase()));
             }
-            return appliedBountyList.filter((item) =>
-                item.bounty_details?.title.toLowerCase().includes(search.toLowerCase())
-            );
+            if (filter.dao_names.length) {
+                list = list.filter(item => filter.dao_names.includes(item?.bounty_details?.dao_name || ''));
+            }
+            if (filter.tags.length) {
+                let check = false;
+                list = list.filter(item => {
+                    if (!item?.bounty_details?.skills?.length) return false
+                        item?.bounty_details?.skills.forEach((skill: string) => {
+                            if (filter.tags.includes(skill)) check = true;
+                        })
+                    return check;
+                });
+            }
+            return list;
         },
         [appliedBountyList]
     );
@@ -144,17 +170,17 @@ const Applied: React.FC = () => {
                 controls={{
                     filter: true,
                 }}
-                search={search}
-                setSearch={(data) => setSearch(data)}
+                filter={filter}
+                setFilter={setFilter}
             />
             <div className="container">
                 <div className={css.content}>
                     <JobsTabs
                         activeTab={activeTab}
                         tabs={[
-                            { name: 'tasks', count: getFilteredJobsList(search).length },
-                            { name: 'bounty', count: getFilteredBountyList(search).length },
-                            { name: 'saved', count: getFilteredFavouriteList(search).length },
+                            { name: 'tasks', count: getFilteredJobsList(filter).length },
+                            { name: 'bounty', count: getFilteredBountyList(filter).length },
+                            { name: 'saved', count: getFilteredFavouriteList(filter).length },
                         ]}
                         onChange={(tab) => setActiveTab(tab.name)}
                     />
@@ -162,7 +188,7 @@ const Applied: React.FC = () => {
                 <ul className={css.list}>
                     {activeTab === 'tasks' && (
                         <>
-                            {getFilteredJobsList(search).map((opportunity) => (
+                            {getFilteredJobsList(filter).map((opportunity) => (
                                 <li className={css.list_item} key={opportunity.applicant_id}>
                                     <JobsCard
                                         title={opportunity?.job_details?.title || ''}
@@ -196,7 +222,7 @@ const Applied: React.FC = () => {
                     )}
                     {activeTab === 'bounty' && (
                         <>
-                            {getFilteredBountyList(search).map((bounty) => (
+                            {getFilteredBountyList(filter).map((bounty) => (
                                 <li className={css.list_item} key={bounty.submission_id}>
                                     <JobsCard
                                         title={bounty?.bounty_details?.title || ''}
@@ -231,7 +257,7 @@ const Applied: React.FC = () => {
                     )}
                     {activeTab === 'saved' && (
                         <>
-                            {getFilteredFavouriteList(search).map((favourite, index) => (
+                            {getFilteredFavouriteList(filter).map((favourite, index) => (
                                 <li className={css.list_item} key={index}>
                                     <JobsCard
                                         title={favourite.title}

@@ -13,6 +13,7 @@ import {
 import sendNotification from "utils/notification/sendNotification";
 import { toast } from "utils/toast";
 import { getMemberId } from "utils/utils";
+import { JobsFilterInputs } from "../../ui/types";
 
 export interface ApplicantStatusRequest {
   jobData : OpportunityResponse;
@@ -31,14 +32,28 @@ export const useApplicants = (noFetch?: boolean) => {
   const [updateApplicantStatus] = useUpdateApplicantStatusMutation();
   const accessList = useTypedSelector(selectAccessList)
 
-  const getFilteredList = useCallback((search: string) => {
-      if (!opportunities?.length) {
-        return [];
-      }
-      if (search === '') {
-        return opportunities;
-      }
-      return opportunities.filter(item => item.title.toLowerCase().includes(search.toLowerCase()));
+  const getFilteredList = useCallback((filter: JobsFilterInputs) => {
+    let list = [...opportunities]
+    if (!list?.length) {
+      return [];
+    }
+    if (filter.search) {
+      list = list.filter(item => item.title.toLowerCase().includes(filter.search.toLowerCase()));
+    }
+    if (filter.dao_names.length) {
+      list = list.filter(item => filter.dao_names.includes(item.dao_name));
+    }
+    if (filter.tags.length) {
+      let check = false;
+      list = list.filter(item => {
+        if (!item.skills?.length) return false
+        item.skills.forEach(skill => {
+          if (filter.tags.includes(skill)) check = true;
+        })
+        return check;
+      });
+    }
+    return list;
   }, [opportunities])
 
   const getOpportunityDetails = async (jobId: string) => {
