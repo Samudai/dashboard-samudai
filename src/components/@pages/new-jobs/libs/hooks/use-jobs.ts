@@ -68,7 +68,7 @@ export const useJobs = (noFetch?: boolean) => {
   }
 
   const getFilteredList = useCallback((search: string) => {
-    const list = jobData?.data.opportunities.filter(item => item.status !== 'archived')
+    const list = jobData?.data?.opportunities?.filter(item => item.status !== 'archived')
       if (!list?.length) {
         return [];
       }
