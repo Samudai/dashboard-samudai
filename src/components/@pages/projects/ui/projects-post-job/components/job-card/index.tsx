@@ -160,6 +160,7 @@ export const JobCard: React.FC<JobCardProps> = ({ taskData, data, onChange, edit
             const payload: OpportunityRequest = {
                 dao_id: daoid!,
                 project_id: projectId!,
+                task_id: taskData.task_id!,
                 type: JobsEnums.JobType.TASK,
                 title: taskData.title,
                 description: '',
