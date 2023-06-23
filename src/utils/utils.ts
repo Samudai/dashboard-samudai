@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { Descendant, Node } from 'slate';
 import store from 'store/store';
 
 export const getMemberId = () => {
@@ -78,3 +79,37 @@ export const getTime = (timestamp: number) => {
   if (diff * 60 < 1000 * 24 * 60 * 60) return `${hours}:${mins} ${am}`;
   return `${time.getDate()}/${time.getMonth() + 1}/${time.getFullYear()}`;
 };
+
+export const getRawText = (data: Descendant[]) => {
+    return data.map((item) => Node.string(item)).join(' ').trim();
+}
+
+export const getQueryParam = (obj: Record<string, any>): string => {
+  const queryParams: string[] = [];
+
+  for (let key in obj) {
+    if (obj.hasOwnProperty(key)) {
+      const value = obj[key];
+
+      if (Array.isArray(value) && value.length === 0) {
+        continue; // Skip empty arrays
+      }
+
+      if (value === '' || value === null || value === undefined) {
+        continue; // Skip empty strings and null/undefined values
+      }
+
+      if (Array.isArray(value)) {
+        const encodedKey = encodeURIComponent(key);
+        const encodedValue = value.map(item => encodeURIComponent(item)).join(',');
+        queryParams.push(`${encodedKey}=${encodedValue}`);
+      } else {
+        const encodedKey = encodeURIComponent(key);
+        const encodedValue = encodeURIComponent(value);
+        queryParams.push(`${encodedKey}=${encodedValue}`);
+      }
+    }
+  }
+
+  return queryParams.join('&');
+}

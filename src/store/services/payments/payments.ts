@@ -62,7 +62,7 @@ export const paymentsApi = createApi({
       }),
       invalidatesTags: ['Provider'],
     }),
-    changeDefault: builder.mutation<any, { daoId: string; providerId: number }>({
+    changeDefault: builder.mutation<any, { daoId: string; providerId: string }>({
       query: (body) => ({
         url: `/api/provider/update/default`,
         method: 'POST',

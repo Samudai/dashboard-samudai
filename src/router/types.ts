@@ -16,4 +16,7 @@ export interface IRoute {
 export interface IRouteChild {
   path: string;
   component: RouteComponent;
+  meta?: {
+    [key: string]: string;
+  }
 }

@@ -25,7 +25,7 @@ export function useScrollbar<E extends HTMLElement>(wHeight?: boolean) {
 
   useEffect(() => {
     handleCheckScrollbar();
-  }, []);
+  });
 
   return { ref, isScrollbar };
 }

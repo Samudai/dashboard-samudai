@@ -1,5 +1,8 @@
 .root {
   position: relative;
+  :hover {
+    cursor: pointer;
+  }
 
   &.rootActive {
     z-index: 300;

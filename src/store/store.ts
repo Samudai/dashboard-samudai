@@ -1,5 +1,6 @@
 import onboardingReducer from './features/Onboarding/slice';
 import appReducer from './features/app/slice';
+import chatReducer from './features/chats/slice';
 import commonReducer from './features/common/slice';
 import daoReducer from './features/dao/slice';
 import jobsSlice from './features/jobs/jobsSlice';
@@ -10,6 +11,9 @@ import popupReducer from './features/popup/slice';
 import projectSlice from './features/projects/projectSlice';
 import projectsReducer from './features/projects/slice';
 import userReducer from './features/user/slice';
+import discussionReducer from './features/discussion/slice';
+import messageReducer from './features/messages/slice';
+import memberReducer from './features/members/slice';
 import { daoApi } from './services/Dao/dao';
 import { daoAnalyticsApi } from './services/DaoAnalytics/daoAnalytics';
 import { dashboardApi } from './services/Dashboard/dashboard';
@@ -27,6 +31,7 @@ import { searchApi } from 'store/services/Search/Search';
 import { settingsApi } from 'store/services/Settings/settings';
 import { jobsApi } from 'store/services/jobs/totalJobs';
 import { projectApi } from 'store/services/projects/totalProjects';
+import { gifApi } from 'store/services/Gif/gif';
 
 
 require('dotenv').config();
@@ -42,9 +47,13 @@ const store = configureStore({
     jobsSlice: jobsSlice,
     dao: daoReducer,
     commonReducer: commonReducer,
+    chatReducer: chatReducer,
     onboardingReducer: onboardingReducer,
     payments: paymentsSlice,
     notifications: notificationReducer,
+    discussion: discussionReducer,
+    messages: messageReducer,
+    members: memberReducer,
     [projectApi.reducerPath]: projectApi.reducer,
     [jobsApi.reducerPath]: jobsApi.reducer,
     [paymentsApi.reducerPath]: paymentsApi.reducer,
@@ -60,6 +69,7 @@ const store = configureStore({
     [notificationsApi.reducerPath]: notificationsApi.reducer,
     [discoveryApi.reducerPath]: discoveryApi.reducer,
     [searchApi.reducerPath]: searchApi.reducer,
+    [gifApi.reducerPath]: gifApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
@@ -81,6 +91,7 @@ const store = configureStore({
       notificationsApi.middleware,
       discoveryApi.middleware,
       searchApi.middleware,
+      gifApi.middleware,
     ]),
   devTools: process.env.NODE_ENV !== 'production',
 });

@@ -7,17 +7,17 @@ import styles from '../styles/logs/LogTask.module.scss';
 interface LogTaskProps {}
 
 const LogTask: React.FC<LogTaskProps> = (props) => {
-  return (
-    <LogItem icon="/img/icons/activity-doc.svg">
-      <LogHead user={mockup_users[0]} addedAt="2022-09-18T10:12:58.391Z">
-        There are 2 new tasks for you in "Fitness app project":
-      </LogHead>
-      <ul className={styles.tasks}>
-        <LogTaskItem />
-        <LogTaskItem />
-      </ul>
-    </LogItem>
-  );
+    return (
+        <LogItem icon="/img/icons/activity-doc.svg">
+            <LogHead user={mockup_users[0]} data={mockup_users[0]} addedAt="2022-09-18T10:12:58.391Z">
+                There are 2 new tasks for you in "Fitness app project":
+            </LogHead>
+            <ul className={styles.tasks}>
+                <LogTaskItem />
+                <LogTaskItem />
+            </ul>
+        </LogItem>
+    );
 };
 
 export default LogTask;

@@ -5,6 +5,7 @@ import DangerIcon from 'ui/SVG/DangerIcon';
 import { SkillHelper } from 'utils/helpers/SkillHelper';
 import { ISkill } from 'utils/types/User';
 import './UserSkill.scss';
+import Sprite from 'components/sprite';
 
 interface Departments {
   name: string;
@@ -57,7 +58,8 @@ const UserDepartment: React.FC<UserSkillProps> = ({
             className="ui-user-skill__closeBtn"
             onClick={() => onRemove(skill.department_id)}
           >
-            <CloseButton />
+            {/* <CloseButton /> */}
+            <Sprite url="/img/sprite.svg#cross-box" />
           </div>
         )}
         {props.children}

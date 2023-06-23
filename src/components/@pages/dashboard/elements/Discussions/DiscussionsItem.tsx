@@ -39,7 +39,7 @@ const DiscussionsItem: React.FC<any> = ({ topic, discussion_id, messages = [] })
           <span className="dao-discussions-item__btn-circle"></span>
           <p
             className="dao-discussions-item__btn-topic"
-            onClick={() => navigate(`/${daoid}/discussions/${discussion_id}`)}
+            onClick={() => navigate(`/${daoid}/forum/${discussion_id}`)}
           >
             {topic}
           </p>

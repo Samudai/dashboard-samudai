@@ -10,8 +10,12 @@ export type PushNoticationType = Omit<NotificationType, 'id'>;
 
 export type NotificationsSlice = {
   data: NotificationType[];
+  newNotification: boolean;
+  newMessage: boolean;
 }
 
 export const notificationsState: NotificationsSlice = {
   data: [],
+  newNotification: false,
+  newMessage: false,
 };

@@ -10,11 +10,15 @@ export const notificationSlice = createSlice({
 });
 
 export const selectNotifications = (state: RootState) => state.notifications.data;
+export const selectNewNotification = (state: RootState) => state.notifications.newNotification;
+export const selectNewMessage = (state: RootState) => state.notifications.newMessage;
 
 export const {
   notificationPush,
   notificationRemove,
   notificationRemoveAll,
+  updateNewMessage,
+  updateNewNotification
 } = notificationSlice.actions;
 
 export default notificationSlice.reducer;

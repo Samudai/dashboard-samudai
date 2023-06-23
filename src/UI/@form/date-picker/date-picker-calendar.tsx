@@ -4,9 +4,12 @@ import Button from 'ui/@buttons/Button/Button';
 import NavButton from 'ui/@buttons/NavButton/NavButton';
 import { getCells } from 'utils/calendar';
 import styles from './styles/date-picker-calendar.module.scss';
+import clsx from 'clsx';
 
 interface DatePickerCalendarProps {
   selected: Dayjs | null;
+  position?: "left" | "center" | "right";
+  footer?: boolean;
   onDone: () => void;
   onRemove: () => void;
   onChange: (date: Dayjs) => void;
@@ -19,6 +22,8 @@ const DatePickerCalendar: React.FC<DatePickerCalendarProps> = ({
   onChange,
   onDone,
   onRemove,
+  footer = true,
+  position = "center"
 }) => {
   const [month, setMonth] = useState(selected || dayjs());
   const isCurrentMonth = dayjs().isSame(month, 'M');
@@ -33,7 +38,10 @@ const DatePickerCalendar: React.FC<DatePickerCalendarProps> = ({
     setMonth(month.add(1, 'M'));
   };
   return (
-    <div className={styles.calendar} data-role="calendar">
+    <div className={clsx(
+      styles.calendar,
+      styles['calendar_' + position]
+    )} data-role="calendar">
       <header className={styles.calendarHead}>
         <NavButton type="button" onClick={handlePrevMonth} disabled={isCurrentMonth} />
         <p className={styles.calendarDate}>
@@ -68,19 +76,21 @@ const DatePickerCalendar: React.FC<DatePickerCalendarProps> = ({
           </li>
         ))}
       </ul>
-      <footer className={styles.controls}>
-        <Button
-          color="orange-outlined"
-          className={styles.removeBtn}
-          onClick={onRemove}
-          type="button"
-        >
-          <span>Remove</span>
-        </Button>
-        <Button color="green" className={styles.doneBtn} onClick={onDone} type="button">
-          <span>Done</span>
-        </Button>
-      </footer>
+      {footer && (
+        <footer className={styles.controls}>
+          <Button
+            color="orange-outlined"
+            className={styles.removeBtn}
+            onClick={onRemove}
+            type="button"
+          >
+            <span>Remove</span>
+          </Button>
+          <Button color="green" className={styles.doneBtn} onClick={onDone} type="button">
+            <span>Done</span>
+          </Button>
+        </footer>
+      )}
     </div>
   );
 };

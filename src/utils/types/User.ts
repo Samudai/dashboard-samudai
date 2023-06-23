@@ -45,3 +45,9 @@ export interface ISkill {
   name: string;
   icon: string | null;
 }
+export interface IMember {
+  member_id: string;
+  username: string;
+  name?: string;
+  profile_picture?: string | null;
+}

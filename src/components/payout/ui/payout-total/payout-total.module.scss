@@ -1,0 +1,20 @@
+.total_title {
+    font: $fontMedium;
+    color: $clr-gray-dark;
+}
+.total_list {
+    margin-top: 16px;
+}
+.total_item {
+    font: $font16;
+    color: $clr-white;
+    padding-bottom: 16px;
+    border-bottom: 1px solid $clr-black;
+
+    display: flex;
+    justify-content: space-between;
+
+    + .total_item {
+        margin-top: 16px;
+    }
+}

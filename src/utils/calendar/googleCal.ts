@@ -109,14 +109,12 @@ export const gcalDataArrange = (data: any) => {
                 val.conferenceData?.conferenceSolution?.name === 'Zoom Meeting'
                   ? val.conferenceData?.entryPoints[0].uri
                   : val.location || val.hangoutLink || '#',
-              location: {
-                entity_metadata: {
-                  location:
-                    val.conferenceData?.conferenceSolution?.name === 'Zoom Meeting'
-                      ? val.conferenceData?.entryPoints[0].uri
-                      : val.location || '',
-                  platform: val.conferenceData ? 'zoom' : 'google',
-                },
+              entity_metadata: {
+                location:
+                  val.conferenceData?.conferenceSolution?.name === 'Zoom Meeting'
+                    ? val.conferenceData?.entryPoints[0].uri
+                    : val.location || '',
+                platform: val.conferenceData ? 'zoom' : 'google',
               },
             },
           });

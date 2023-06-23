@@ -5,6 +5,7 @@ import { previewFile } from 'utils/fileupload/fileupload';
 import { FileHelper } from 'utils/helpers/FileHelper';
 import { openUrl } from 'utils/linkOpen';
 import styles from './styles/File.module.scss';
+import { FileIcon } from 'components/@pages/forum/ui/icons/file-icon';
 
 
 interface FileProps {
@@ -48,7 +49,7 @@ const File: React.FC<FileProps> = ({
       rel="noreferrer"
     >
       <div className={styles.icon} data-class="icon">
-        <img src={imageUrl} alt="file" />
+        <FileIcon color='#fdc087' />
       </div>
       <div className={styles.info} data-role="info">
         <h4 className={styles.name} data-role="name">

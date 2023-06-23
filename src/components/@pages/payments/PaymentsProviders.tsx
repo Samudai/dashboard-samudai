@@ -3,21 +3,21 @@ import ReactPaginate from 'react-paginate';
 import { useParams } from 'react-router-dom';
 import { ProviderDetails } from './model/model';
 import AddProvider from './popups/AddProvider';
-import { Provider } from '@samudai_xyz/gateway-consumer-types';
+import { Provider, NotificationsEnums} from '@samudai_xyz/gateway-consumer-types';
 import { mockup_providers } from 'root/mockup/payments';
 import { selectActiveDao } from 'store/features/common/slice';
 import {
-  addProvider as addProviderDispatch,
-  providerList,
+    addProvider as addProviderDispatch,
+    providerList,
 } from 'store/features/payments/paymentsSlice';
 import {
-  useAddProviderMutation,
-  useGetProviderQuery,
-  useUpdateProviderMutation,
+    useAddProviderMutation,
+    useGetProviderQuery,
+    useUpdateProviderMutation,
 } from 'store/services/payments/payments';
 import {
-  useChangeDefaultMutation,
-  useDeleteProviderMutation,
+    useChangeDefaultMutation,
+    useDeleteProviderMutation,
 } from 'store/services/payments/payments';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
@@ -39,49 +39,49 @@ import { toast } from 'utils/toast';
 import { IPaymentProvider } from 'utils/types/Payments';
 import { getMemberId } from 'utils/utils';
 import './styles/PaymentsProviders.scss';
+import sendNotification from "utils/notification/sendNotification";
 
 const PaymentsProviders: React.FC = () => {
-  const dispatch = useTypedDispatch();
-  const { daoid } = useParams();
-  const addProvider = usePopup();
-  const changeAddress = usePopup();
+    const dispatch = useTypedDispatch();
+    const { daoid } = useParams();
+    const addProvider = usePopup();
+    const changeAddress = usePopup();
 
-  const [changeDefault, { isLoading: providerLoader2 }] = useChangeDefaultMutation();
-  const [selectedProvider, setSelectedProvider] = useState<ProviderDetails>(
-    {} as ProviderDetails
-  );
+    const [changeDefault, { isLoading: providerLoader2 }] = useChangeDefaultMutation();
+    const [selectedProvider, setSelectedProvider] = useState<ProviderDetails>(
+        {} as ProviderDetails
+    );
 
-  const [deleteProvider, { isLoading: providerLoader1 }] = useDeleteProviderMutation();
-  const providers = useTypedSelector(providerList);
-  const activeDao = useTypedSelector(selectActiveDao);
-  const [addProviderApi, { isSuccess, isLoading: providerLoader3 }] =
-    useAddProviderMutation();
-  const mainProvider = (providers: Provider[]) =>
-    providers.filter((item) => item.is_default === true)[0];
-  const [main, setMain] = useState<Provider>({} as Provider);
-  const [data, setData] = useState<Provider[]>([]);
-  const [is_default, setIs_default] = useState<boolean>(false);
-  const [isDataLoaded, setIsDataLoaded] = useState<boolean>(false);
+    const [deleteProvider, { isLoading: providerLoader1 }] = useDeleteProviderMutation();
+    const providers = useTypedSelector(providerList);
+    const activeDao = useTypedSelector(selectActiveDao);
+    const [addProviderApi, { isSuccess, isLoading: providerLoader3 }] = useAddProviderMutation();
+    const mainProvider = (providers: Provider[]) =>
+        providers.filter((item) => item.is_default === true)[0];
+    const [main, setMain] = useState<Provider>({} as Provider);
+    const [data, setData] = useState<Provider[]>([]);
+    const [is_default, setIs_default] = useState<boolean>(false);
+    const [isDataLoaded, setIsDataLoaded] = useState<boolean>(false);
 
-  const [page, setPage] = useState(0);
-  const MAX_ELEMENTS_PER_PAGE = 4;
-  const [COUNT_SHOW_PAGES, SET_COUNT_SHOW_PAGES] = useState(
-    Math.ceil(data?.length / MAX_ELEMENTS_PER_PAGE)
-  );
-  const handleNavPage = (next: number) => {
-    let nextPage = page + next;
-    if (nextPage <= 0 || nextPage >= COUNT_SHOW_PAGES) return;
+    const [page, setPage] = useState(0);
+    const MAX_ELEMENTS_PER_PAGE = 4;
+    const [COUNT_SHOW_PAGES, SET_COUNT_SHOW_PAGES] = useState(
+        Math.ceil(data?.length / MAX_ELEMENTS_PER_PAGE)
+    );
+    const handleNavPage = (next: number) => {
+        let nextPage = page + next;
+        if (nextPage <= 0 || nextPage >= COUNT_SHOW_PAGES) return;
 
-    if (nextPage !== 0) {
-      setPage(nextPage);
-    }
-  };
+        if (nextPage !== 0) {
+            setPage(nextPage);
+        }
+    };
 
-  const handleChangePage = (page?: number) => {
-    if (page !== undefined) {
-      setPage(page);
-    }
-  };
+    const handleChangePage = (page?: number) => {
+        if (page !== undefined) {
+            setPage(page);
+        }
+    };
 
   const handleAddProvider = (provider: {
     provider_type: string;
@@ -100,6 +100,18 @@ const PaymentsProviders: React.FC = () => {
       .unwrap()
       .then((res) => {
         console.log(res);
+
+        sendNotification({
+          to: [daoid!],
+          for: NotificationsEnums.NotificationFor.ADMIN,
+          from: getMemberId(),
+          by: NotificationsEnums.NotificationCreatedby.MEMBER,
+          metadata: {
+              id: res?.data?.provider_id!,
+              redirect_link: `/${daoid!}/payments`
+          },
+          type: NotificationsEnums.SocketEventsToServicePayment.PROVIDER_ADDED,
+        });
       })
       .catch((err) => {
         console.log(err);
@@ -107,6 +119,27 @@ const PaymentsProviders: React.FC = () => {
     // dispatch(providerList(res));
     // setData([...data, provider]);
   };
+
+  const changeDefaultProvider = (itemId : string) => {
+    changeDefault({
+      providerId: itemId!,
+      daoId: daoid!,
+    })
+    .unwrap()
+    .then(() => {
+      sendNotification({
+            to: [daoid!],
+            for: NotificationsEnums.NotificationFor.ADMIN,
+            from: getMemberId(),
+            by: NotificationsEnums.NotificationCreatedby.MEMBER,
+            metadata: {
+                id: itemId,
+                redirect_link: `/${daoid!}/payments`
+            },
+            type: NotificationsEnums.SocketEventsToServicePayment.DEFAULT_PROVIDER_CHANGED,
+        });
+    })
+  }
 
   const handleCopyToClipboard = (address: string) => {
     navigator.clipboard.writeText(address);
@@ -138,7 +171,7 @@ const PaymentsProviders: React.FC = () => {
                 page * MAX_ELEMENTS_PER_PAGE + MAX_ELEMENTS_PER_PAGE
               )
               .map((item) => (
-                <li className="payments-desk__item" key={item.id}>
+                <li className="payments-desk__item" key={item.provider_id}>
                     <div
                       style={{
                         display: 'flex',
@@ -158,23 +191,18 @@ const PaymentsProviders: React.FC = () => {
                           <SettingsDropdown.Item className="payments-desk__settings-item">
                             <span>Default</span>
                             <div
-                              onClick={() => {
-                                changeDefault({
-                                  providerId: item.id!,
-                                  daoId: daoid!,
-                                });
-                              }}
+                              onClick={() => {changeDefaultProvider(item.provider_id!)}}
                             >
                               <Switch
                                 className="payments-desk__settings-switch"
-                                active={main?.id === item.id}
+                                active={main?.provider_id === item.provider_id}
                               />
                             </div>
                           </SettingsDropdown.Item>
                           <SettingsDropdown.Item className="payments-desk__settings-item">
                             <span
                               onClick={() =>
-                                deleteProvider(item.id!.toString())
+                                deleteProvider(item.provider_id!.toString())
                                   .unwrap()
                                   .then((res) => console.log(res))
                                   .catch((err) => console.error(err))
@@ -188,7 +216,7 @@ const PaymentsProviders: React.FC = () => {
                             <span
                               style={{ cursor: 'pointer' }}
                               onClick={() => {
-                                setIs_default(main?.id === item.id);
+                                setIs_default(main?.provider_id === item.provider_id);
                                 setSelectedProvider({
                                   name: item.name,
                                   address: item.address,
@@ -217,7 +245,7 @@ const PaymentsProviders: React.FC = () => {
                     </button>
                   </Hint>
 
-                  <div className="payments-desk__settings">
+                  {/* <div className="payments-desk__settings">
                     <SettingsDropdown className="payments-desk__settings-dropdown">
                       <SettingsDropdown.Item className="payments-desk__settings-item">
                         <span>Default</span>
@@ -267,7 +295,7 @@ const PaymentsProviders: React.FC = () => {
                         </span>
                       </SettingsDropdown.Item>
                     </SettingsDropdown>
-                  </div>
+                  </div> */}
                 </li>
               ))
           )}

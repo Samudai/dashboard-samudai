@@ -1,0 +1,16 @@
+.stars {
+    display: flex;
+    align-items: center;
+}
+
+.stars_item {
+    fill: $clr-gray-dark;
+    
+    &Active {
+        fill: $clr-green;
+    } 
+
+    + .stars_item {
+        margin-left: 1px;
+    }
+}

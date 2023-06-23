@@ -9,13 +9,13 @@ import Loader from 'components/Loader/Loader';
 interface SettingsProps {}
 
 const Settings: React.FC<SettingsProps> = (props) => {
-  return (
-    <SettingsLayout routes={getSettingsRoutes}>
-      <React.Suspense fallback={<Loader />}>
-        <Outlet />
-      </React.Suspense>
-    </SettingsLayout>
-  );
+    return (
+        <SettingsLayout routes={getSettingsRoutes}>
+            <React.Suspense fallback={<Loader />}>
+                <Outlet />
+            </React.Suspense>
+        </SettingsLayout>
+    );
 };
 
 export default Settings;

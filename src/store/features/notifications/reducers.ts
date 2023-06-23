@@ -20,4 +20,10 @@ export const notificationReducers = {
   notificationRemoveAll: (state: NotificationsSlice) => {
     state.data = [];
   },
+  updateNewNotification: (state: NotificationsSlice, {payload}: PayloadAction<boolean>) => {
+    state.newNotification = payload;
+  },
+  updateNewMessage: (state: NotificationsSlice, {payload}: PayloadAction<boolean>) => {
+    state.newMessage = payload;
+  },
 };

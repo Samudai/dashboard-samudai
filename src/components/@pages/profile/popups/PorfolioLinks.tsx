@@ -22,6 +22,8 @@ export interface FormDataLinksType {
   fiverr?: string;
   linkedIn?: string;
   github?: string;
+  discord?: string;
+  website?: string;
 }
 
 type OrderType = {
@@ -66,6 +68,14 @@ const order: OrderType[] = [
     name: 'github',
     icon: <Socials.Github2 />,
   },
+  {
+    name: 'discord',
+    icon: <Socials.Discord />,
+  },
+  {
+    name: 'website',
+    icon: <Socials.Website />,
+  },
 ];
 
 const order2: OrderType2 = {
@@ -103,6 +113,16 @@ const order2: OrderType2 = {
     icon: <Socials.Mirror />,
     placeholder: 'https://mirror.xyz/username',
     checkValue: 'https://mirror.xyz/',
+  },
+  discord: {
+    icon: <Socials.Discord />,
+    placeholder: 'https://discord.com/users/username',
+    checkValue: 'https://discord.com/',
+  },
+  website: {
+    icon: <Socials.Website />,
+    placeholder: 'https://website.com/',
+    checkValue: '',
   },
 };
 

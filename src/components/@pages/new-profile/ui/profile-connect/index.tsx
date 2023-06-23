@@ -1,0 +1,92 @@
+import React from 'react';
+import { useConnect } from '../../lib/hooks';
+import Sprite from 'components/sprite';
+import Button from 'ui/@buttons/Button/Button';
+import css from './profile-connect.module.scss';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import { MemberResponse } from '@samudai_xyz/gateway-consumer-types';
+import usePopup from 'hooks/usePopup';
+import { SetupConnection } from 'components/@signup/ProfileSetup/steps';
+
+interface ProfileConnectProps {
+    subdomain: string | null;
+    code: string | null;
+    count: number;
+    data: MemberResponse;
+}
+
+export const ProfileConnect: React.FC<ProfileConnectProps> = ({data}) => {
+    const { 
+        showConnect, 
+        connect, 
+        status,
+        handleConnect, 
+    } = useConnect();
+    const connectionModal = usePopup();
+
+    const connectInProccess = status === 'pending' || status === 'accepted';
+
+    return (
+        <>
+            {showConnect && !connect && (
+                <Button
+                    onClick={() => status === 'Connect' && connectionModal.open()}
+                    className={css.connect_btn}
+                    style={{
+                        cursor: status === 'Connect' ? '' : 'default',
+                        opacity: connectInProccess ? 0.5 : '',
+                    }}
+                    color="green"
+                >
+                    <Sprite url="/img/sprite.svg#profile-add" />
+                    <span>
+                        {
+                            status === 'pending'
+                                ? 'Pending'
+                                : status === 'accepted'
+                                ? 'Connected'
+                                : status === 'declined'
+                                ? 'Connect'
+                                : 'Connect' //conenction status === 'revoked'
+                        }
+                    </span>
+                </Button>
+            )}
+            {showConnect && connect && (
+                <Button 
+                    className={css.sent_btn} 
+                    color="transparent"
+                    style={{
+                        cursor: 'default',
+                        opacity: connectInProccess ? 0.5 : '',
+                    }}
+                >
+                    <Sprite url="/img/sprite.svg#profile-add" />
+                    <span>Pending</span>
+                </Button>
+               // <Button 
+                //     className={css.sent_btn} 
+                //     color="transparent"
+                //     style={{
+                //         cursor: 'default',
+                //         opacity: connectInProccess ? 0.5 : '',
+                //     }}
+                // >
+                //     <Sprite url="/img/sprite.svg#profile-add" />
+                //     <span>Request Sent</span>
+                // </Button>
+            )}
+            <PopupBox
+                active={connectionModal.active}
+                onClose={connectionModal.close}
+                children={
+                    <SetupConnection
+                        data={data}
+                        onClose={connectionModal.close}
+                        callback={handleConnect}
+                    />
+                }
+            />
+        </>
+    );
+};

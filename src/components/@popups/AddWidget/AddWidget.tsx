@@ -8,14 +8,21 @@ import Switch from 'ui/Switch/Switch';
 import { PopupShowProps } from '../types';
 import './AddWidget.scss';
 import CloseButton from 'ui/@buttons/Close/Close';
+import { changeDaoProgress, selectDaoProgress } from 'store/features/common/slice';
+import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
+import { useUpdateDaoProgressMutation } from 'store/services/Dao/dao';
+import { useParams } from 'react-router-dom';
 
 interface AddWidgetProps extends PopupShowProps {
-  className?: string;
+    className?: string;
 }
 
 const AddWidget: React.FC<AddWidgetProps> = ({ className, active, onClose }) => {
   const { id, widgets } = useTypedSelector(selectDaoViewActive);
+  const { daoid } = useParams();
   const dispatch = useTypedDispatch();
+  const daoProgress = useTypedSelector(selectDaoProgress);
+  const [updateDaoProgress] = useUpdateDaoProgressMutation();
 
   const toggleWidgetActivity = (widgetId: number) => {
     dispatch(
@@ -24,54 +31,63 @@ const AddWidget: React.FC<AddWidgetProps> = ({ className, active, onClose }) => 
         widgetId,
       })
     );
-  };
-
-  const onClickOutside = (event: MouseEvent) => {
-    const target = event.target as Element;
-    let isCurrentPopup = target.closest('#addwidget-popup');
-    let isOpenButton = target.closest('#addwidget-btn');
-    if (!isCurrentPopup && !isOpenButton && active) {
-      onClose();
+    if (!daoProgress.explore_dashboard) {
+      updateDaoProgress({daoId: daoid!, itemId: ActivityEnums.DAOItems.EXPLORE_DASHBOARD})
+          .unwrap()
+          .then(() => {
+              dispatch(changeDaoProgress({
+                  daoProgress: {...daoProgress, explore_dashboard: true}
+              }))
+          })
+          .catch((err) => console.log(err))
     }
   };
 
-  useEffect(() => {
-    if (!active) return;
-    window.addEventListener('click', onClickOutside);
-    return () => window.removeEventListener('click', onClickOutside);
-  });
+    const onClickOutside = (event: MouseEvent) => {
+        const target = event.target as Element;
+        let isCurrentPopup = target.closest('#addwidget-popup');
+        let isOpenButton = target.closest('#addwidget-btn');
+        if (!isCurrentPopup && !isOpenButton && active) {
+            onClose();
+        }
+    };
 
-  return (
-    <CSSTransition
-      timeout={400}
-      in={active}
-      classNames="addwidget"
-      mountOnEnter
-      unmountOnExit
-    >
-      <div id="addwidget-popup" className={clsx('addwidget', className)}>
-        <CloseButton className="addwidget__close" onClick={onClose} />
-        <h3 className="addwidget__title">Add Widget</h3>
-        <ul className="addwidget__list">
-          {getPopupLayoutWidgets(widgets).map((widget) => (
-            <li
-              className={clsx('addwidget__item', { inactive: !widget.active })}
-              key={widget.name}
+    useEffect(() => {
+        if (!active) return;
+        window.addEventListener('click', onClickOutside);
+        return () => window.removeEventListener('click', onClickOutside);
+    });
+
+    return (
+        <CSSTransition timeout={400} in={active} classNames="addwidget" mountOnEnter unmountOnExit>
+            <div
+                id="addwidget-popup"
+                className={clsx('addwidget', className)}
+                data-analytics-parent="add_widget_dropdown"
             >
-              <button
-                className="addwidget__btn"
-                type="button"
-                onClick={() => toggleWidgetActivity(widget.id)}
-              >
-                <span>{widget.name}</span>
-                <Switch component="div" active={widget.active} />
-              </button>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </CSSTransition>
-  );
+                <CloseButton className="addwidget__close" onClick={onClose} />
+                <h3 className="addwidget__title">Add Widget</h3>
+                <ul className="addwidget__list">
+                    {getPopupLayoutWidgets(widgets).map((widget) => (
+                        <li
+                            className={clsx('addwidget__item', { inactive: !widget.active })}
+                            key={widget.name}
+                        >
+                            <button
+                                className="addwidget__btn"
+                                type="button"
+                                onClick={() => toggleWidgetActivity(widget.id)}
+                                data-analytics-click={widget.name + '_toggle'}
+                            >
+                                <span>{widget.name}</span>
+                                <Switch component="div" active={widget.active} />
+                            </button>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        </CSSTransition>
+    );
 };
 
 export default AddWidget;

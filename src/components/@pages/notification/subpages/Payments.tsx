@@ -22,15 +22,11 @@ const Payments: React.FC<PaymentsProps> = (props) => {
         setData(
           [...(res?.data || [])]
             ?.reverse()
-            ?.filter(
-              (item) => item.scope === NotificationsEnums.NotificationScope.PAYMENT
-            ) || ([] as WebNotification[])
+            || ([] as WebNotification[])
         );
         console.log(
           'payment:',
-          res?.data?.filter(
-            (item) => item.scope === NotificationsEnums.NotificationScope.PAYMENT
-          )
+          res?.data
         );
       } catch (err) {
         toast(
@@ -49,7 +45,7 @@ const Payments: React.FC<PaymentsProps> = (props) => {
       {(data || []).length > 0 &&
         data?.map((item) => {
           switch (item.notificationContent.type) {
-            case NotificationsEnums.NotificationType.Actionable:
+            case NotificationsEnums.NotificationType.ACT_FAST:
               return (
                 <NfItem type="actions">
                   <NfTitle>Payment Pending</NfTitle>
@@ -60,7 +56,7 @@ const Payments: React.FC<PaymentsProps> = (props) => {
                   />
                 </NfItem>
               );
-            case NotificationsEnums.NotificationType.Information:
+            case NotificationsEnums.NotificationType.HEADS_UP:
               return (
                 <NfItem type="information">
                   <NfTitle>{item?.notificationContent.notificationBody}</NfTitle>

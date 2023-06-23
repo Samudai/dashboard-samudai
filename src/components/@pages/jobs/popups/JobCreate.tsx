@@ -9,7 +9,7 @@ import {
 import { contactsSelectStyles, departmentSelectStyles } from '../utils/job-select.styles';
 import JobSubmitted from './job-submitted';
 import { JobsEnums } from '@samudai_xyz/gateway-consumer-types';
-import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/notifications/types';
+// import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/notifications/types';
 import clsx from 'clsx';
 import { v4 as uuidv4 } from 'uuid';
 // import { members } from 'root/members';
@@ -52,6 +52,7 @@ import JobSkills from '../JobSkills';
 import JobTags, { TagType } from '../JobTags';
 import JobTask from '../JobTask';
 import styles from '../styles/JobCreate.module.scss';
+import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
 
 
 interface JobCreateProps {
@@ -137,6 +138,7 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
               : JobsEnums.JobType.TASK,
           title: data.title,
           description: data.description,
+          description_raw: '',
           created_by: getMemberId(),
           visibility: JobsEnums.Visibility.PUBLIC,
           status: JobStatus.OPEN,
@@ -153,8 +155,7 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
           experience: 0,
           open_to: data.openTo,
           job_format: JobsEnums.JobFormat.FREELANCE,
-          payout_amount: data.payoutAmount,
-          payout_currency: data.payoutCurrency,
+          payout: [],
         },
       };
       console.log(payload, attachments);
@@ -190,6 +191,7 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
         bounty: {
           bounty_id: '',
           dao_id: daoid,
+          task_id: '',
           title: data.title,
           description: data.description,
           created_by: getMemberId(),
@@ -202,8 +204,7 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
           department: data.department ? data.department.id : undefined,
           skills: skills.map((s) => s.name),
           tags: tags.map((t) => t.name),
-          payout_amount: data.payoutAmount,
-          payout_currency: data.payoutCurrency,
+          payout: [],
         },
       };
       await createBounty(payload)

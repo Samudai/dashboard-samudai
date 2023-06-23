@@ -2,13 +2,17 @@ import {
   Member,
   MemberResponse,
   ProjectEnums,
+  FeaturedProjects,
 } from '@samudai_xyz/gateway-consumer-types';
+import { ContributorItems } from '@samudai_xyz/gateway-consumer-types/dist/types/activity/enums';
+import { discordData } from 'store/features/Onboarding/state';
 
 export interface getMemberByIdResponse {
   message: string;
   data?: {
     member: MemberResponse;
     socials: {
+      member_id: string;
       type: string;
       url: string;
     }[];
@@ -23,11 +27,11 @@ export interface updateMemberReq {
     did: string;
     open_for_opportunity: boolean;
     captain: boolean;
-    name: string;
-    email: string;
-    about: string;
+    name?: string;
+    email?: string;
+    about?: string;
     skills: string[];
-    profile_picture: string;
+    profile_picture?: string;
     ceramic_stream?: string;
   };
   socials: {
@@ -153,9 +157,64 @@ export interface searchMemberRes {
 
 export interface updateConnectionReq {
   connection: {
-    id: string;
+    id?: string;
     sender_id: string;
     receiver_id: string;
     status: string;
   };
+}
+
+export interface updateHourlyRate {
+  member_id: string;
+  currency: string;
+  hourly_rate: string;
+}
+
+export interface updateOpenForOpportunity {
+  member_id: string;
+  open_for_opportunity: boolean;
+}
+
+export interface getConnectionsById {
+  message: string;
+  data?: {
+    connections: MemberResponse[]
+  }
+  error?: string;
+}
+
+export interface updateFeaturedProjectsRequest {
+  member_id: string;
+  featured_projects: FeaturedProjects[]
+}
+
+export interface MemberWorkProgress {
+  overdue_tasks_count: number;
+  ongoing_tasks_count: number;
+  total_tasks_taken: number;
+  pending_admin_reviews: number;
+}
+
+export interface getMemberWorkProgress {
+  message: string;
+  data?: {
+    member_work_progress: MemberWorkProgress;
+  };
+  error?: string;
+}
+
+export interface getContributorProgressResponse {
+  message: string;
+  data?: {
+    items: {
+      [key in ContributorItems]: boolean;
+    }
+  };
+  error?: string;
+}
+
+export interface getDiscordGuilds {
+  message: string;
+  data?: discordData;
+  error?: string;
 }

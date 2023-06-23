@@ -27,9 +27,10 @@ interface ownProps {
   temp?: boolean;
   updateStat: (txHash: string, status: string) => void;
   data: any;
+  payIds : any;
 }
 
-const PaymentsTableItem: React.FC<ownProps> = ({ data, upcoming, updateStat }) => {
+const PaymentsTableItem: React.FC<ownProps> = ({ data, upcoming, updateStat, payIds }) => {
   const objDate = data.executionDate
     ? dayjs(data.executionDate)
     : dayjs(data.submissionDate);
@@ -44,27 +45,28 @@ const PaymentsTableItem: React.FC<ownProps> = ({ data, upcoming, updateStat }) =
   const [isOwnerVar, setIsOwnerVar] = useState<boolean>(false);
   const [isExecutable, setIsExecutable] = useState<boolean>(false);
   const [transactionHash, setTransactionHash] = useState<string>('');
-  const [payIds, setPayIds] = useState<any>({});
+  const [safeOwners, setSafeOwners] = useState<string[]>([]);
+  // const [payIds, setPayIds] = useState<any>({});
   const { daoid } = useParams();
   // console.log(currency);
 
-  const updateStatus = async (status: string) => {
-    const safeTxHash: string = data?.safeTxHash;
-    const pId: string = payIds[safeTxHash] || '';
-    await updatePaymentStatus({
-      paymentId: pId || '',
-      status:
-        status === 'pending'
-          ? PaymentEnums.PaymentStatus.PENDING
-          : PaymentEnums.PaymentStatus.PAID,
-      completedAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-    });
-  };
+    const updateStatus = async (status: string) => {
+        const safeTxHash: string = data?.safeTxHash;
+        const pId: string = payIds[safeTxHash] || '';
+        await updatePaymentStatus({
+            paymentId: pId || '',
+            status:
+                status === 'pending'
+                    ? PaymentEnums.PaymentStatus.PENDING
+                    : PaymentEnums.PaymentStatus.PAID,
+            completedAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString(),
+        });
+    };
 
   const handlePayOnClick = async () => {
     if (pay === 'confirm') {
-      try {
+      try {        
         const res = await sdkVal?.confirmTransaction(
           data?.safeTxHash,
           data?.amountDetails?.from
@@ -83,21 +85,34 @@ const PaymentsTableItem: React.FC<ownProps> = ({ data, upcoming, updateStat }) =
       }
       // setTemp(!temp);
     } else if (pay === 'pay') {
-      try {
+      try { 
         await sdkVal?.executeTransaction(data?.safeTxHash, data?.amountDetails?.from);
         toast('Success', 5000, 'Payment Successful', '')();
+        
+       sendNotification({
+          to: [daoid!],
+          for: NotificationsEnums.NotificationFor.ADMIN,
+          from: getMemberId(),
+          origin: '/payments/complete',
+          by: NotificationsEnums.NotificationCreatedby.MEMBER,
+          metadata: {
+            id: payIds[data?.safeTxHash] || '',
+            redirect_link: `/${daoid!}/payments`
+          },
+          type: NotificationsEnums.SocketEventsToServicePayment.PAYMENT_COMPLETED_NOTIFICATION, 
+        });
+
         sendNotification({
-          to: data?.amountDetails?.to,
+          to: [data?.amountDetails?.to],
           for: NotificationsEnums.NotificationFor.MEMBER,
           from: getMemberId(),
           origin: '/payments/complete',
           by: NotificationsEnums.NotificationCreatedby.MEMBER,
           metadata: {
             id: payIds[data?.safeTxHash] || '',
-            // id: paymentMock.payment_id,
+            redirect_link: `/${daoid!}/payments`
           },
-          type: NotificationsEnums.SocketEventsToService.PAYMENT_CREATED_NOTIFICATION, // Uncomment
-          // type: NotificationsEnums.SocketEventsToService.PAYMENT_COMPLETED_NOTIFICATION,
+          type: NotificationsEnums.SocketEventsToServicePayment.CONTRIBUTOR_PAYMENT_RECEIVED, 
         });
         // updateActivity({
         //   dao_id: daoid!,
@@ -147,21 +162,6 @@ const PaymentsTableItem: React.FC<ownProps> = ({ data, upcoming, updateStat }) =
   };
 
   useEffect(() => {
-    const fn = async () => {
-      const payments = await axios.get(
-        `${process.env.REACT_APP_GATEWAY}/api/payment/get/dao/:daoId`
-      );
-      const a: any = {};
-      payments.data.forEach((payment: any) => {
-        a[payment.transaction_hash] = payment.payment_id;
-      });
-      setPayIds(a);
-    };
-
-    console.log();
-  }, [payIds, daoid]);
-
-  useEffect(() => {
     // setAmount(!!value && value?.reduce((acc, curr) => acc + Number(curr.amount), 0));
     setAmount(data.amountDetails.amount);
     if (data.paymentType === 'gnosis' && data.status === 'pending') {
@@ -191,7 +191,6 @@ const PaymentsTableItem: React.FC<ownProps> = ({ data, upcoming, updateStat }) =
           //error toast
           // toast('Failure', 5000, 'Something went wrong', 'error')();
         });
-      console.log('!!here');
       sdk
         ?.getTransactionDetails(data.safeTxHash)
         .then((res) => {
@@ -208,9 +207,15 @@ const PaymentsTableItem: React.FC<ownProps> = ({ data, upcoming, updateStat }) =
           console.error(err);
           // toast('Failure', 5000, 'Something went wrong', 'error')();
         });
+      sdk
+        ?.getSafeOwners(data.safeAddress)
+        .then((res) => {
+          setSafeOwners(res as string[])
+        })
     }
   }, [data, providerEth]);
-
+  
+  
   return (
     <li className="payments-table__row">
       <div className="payments-table__row-content">
@@ -282,24 +287,24 @@ const PaymentsTableItem: React.FC<ownProps> = ({ data, upcoming, updateStat }) =
               {!upcoming && data.paymentType && 'paid'}
               {upcoming && data.paymentType === 'parcel' && 'pending'}
               {upcoming && pay} */}
-            </span>
-          </div>
-        </div>
-        {data.paymentType !== 'parcel' && (
-          <div
-            className="payments-table__col payments-table__col_link"
-            onClick={() => {
-              window.open(goToURL(data.chainId, data.transactionHash), '_blank');
-            }}
-          >
-            <button className="claimBtn">
-              <LinkIcon />
-            </button>
-          </div>
-        )}
-      </div>
-    </li>
-  );
+                        </span>
+                    </div>
+                </div>
+                {data.paymentType !== 'parcel' && (
+                    <div
+                        className="payments-table__col payments-table__col_link"
+                        onClick={() => {
+                            window.open(goToURL(data.chainId, data.transactionHash), '_blank');
+                        }}
+                    >
+                        <button className="claimBtn" data-analytics-click="link_button">
+                            <LinkIcon />
+                        </button>
+                    </div>
+                )}
+            </div>
+        </li>
+    );
 };
 
 export default PaymentsTableItem;

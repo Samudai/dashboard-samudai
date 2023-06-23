@@ -1,53 +1,68 @@
-import { NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
+import { NotificationsEnums, WebNotification } from '@samudai_xyz/gateway-consumer-types';
 import { setNotificationSocket } from 'store/features/common/slice';
 import store from 'store/store';
 import { toast } from 'utils/toast';
+import { EVENTS } from '@pushprotocol/socket';
+import { setReloadChats } from 'store/features/messages/slice';
+import { updateNewMessage, updateNewNotification } from 'store/features/notifications/slice';
 
 const listenNotification = () => {
   const socket = store.getState().commonReducer.socket;
   const provider = store.getState().commonReducer.provider;
+
   if (socket) {
-    socket.on('memberCreated', (member: any) => {
-      console.log(member);
-      store.dispatch(setNotificationSocket({ socket }));
+    socket.on(NotificationsEnums.SocketEventsFromService.HEADS_UP, (notification: WebNotification) => {
+      store.dispatch(updateNewNotification(true))
+      if (notification.notificationContent.popup) {
+        toast('Attention', 5000, notification.notificationContent.notificationBody, '')();
+      }
     });
 
-    socket.on('memberConnected', (member: any) => {
-      console.log(member);
-      store.dispatch(setNotificationSocket({ socket }));
+    socket.on(NotificationsEnums.SocketEventsFromService.ACT_FAST, (notification: WebNotification) => {
+      store.dispatch(updateNewNotification(true))
+      if (notification.notificationContent.tags.includes('Chat')) {
+        store.dispatch(updateNewMessage(true))
+      }
+      if (notification.notificationContent.popup) {
+        toast('Attention', 5000, notification.notificationContent.notificationBody, '')();
+      }
+    });
+    
+    socket.on(NotificationsEnums.SocketEventsFromService.KUDOS, (notification: WebNotification) => {
+      store.dispatch(updateNewNotification(true))
+      if (notification.notificationContent.popup) {
+        toast('Attention', 5000, notification.notificationContent.notificationBody, '')();
+      }
     });
 
-    socket.on(
-      NotificationsEnums.SocketEventsFromService.PAYMENT_NOTIFICATION,
-      (payment: any) => {
-        console.log(payment);
-        toast(
-          'Attention',
-          5000,
-          'New Incoming Payment',
-          'A new Payment has been initiated for you'
-        )();
-        // store.dispatch(setNotificationSocket({ socket }));
+    socket.on(NotificationsEnums.SocketEventsFromService.TRACTION, (notification: WebNotification) => {
+      store.dispatch(updateNewNotification(true))
+      if (notification.notificationContent.popup) {
+        toast('Attention', 5000, notification.notificationContent.notificationBody, '')();
       }
-    );
+    });
 
-    // socket.on(
-    //   NotificationsEnums.SocketEventsFromService.MEMBER_CONNECTED,
-    //   (payment: any) => {
-    //     console.log(payment);
-    //     toast('Attention', 5000, 'Success', 'Member Connected')();
-    //     // store.dispatch(setNotificationSocket({ socket }));
-    //   }
-    // );
+    socket.on(NotificationsEnums.SocketEventsFromService.MEMBER_CONNECTED, (notification: WebNotification) => {
+      console.log(notification);
+      store.dispatch(setNotificationSocket({ socket }));
+    });
+  }
+};
 
-    socket.on(
-      NotificationsEnums.SocketEventsFromService.REVIEW_NOTIFICATION,
-      (payment: any) => {
-        console.log(payment);
-        toast('Attention', 5000, 'You have new notifications', '')();
-        // store.dispatch(setNotificationSocket({ socket }));
+export const listenPushNotification = () => {
+  const pushSDKSocket = store.getState().commonReducer.pushSDKSocket;
+  
+  if (pushSDKSocket) {
+    pushSDKSocket.on(EVENTS.CHAT_RECEIVED_MESSAGE, (message: any) => {
+      if (message?.messageOrigin !== 'self') {
+        store.dispatch(setReloadChats(true));
+        // toast(
+        //   'Success',
+        //   5000,
+        //   'New message received', ''
+        // )();
       }
-    );
+    });
   }
 };
 

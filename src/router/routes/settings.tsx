@@ -3,40 +3,89 @@ import { Navigate } from 'react-router-dom';
 import SettingsPage from 'pages/settings';
 import { IRoute } from '../types';
 
-export const settingRoutes: IRoute[] = [
+export const daoSettingRoutes: IRoute[] = [
   {
     path: '/:daoid/settings/*',
     access: [],
     sidebar: true,
     component: () => <SettingsPage />,
+    meta: {
+      name: 'DaoSettings',
+    },
     children: [
+      {
+        path: 'dao/profile',
+        component: React.lazy(() => import('pages/settings/dao/profile')), 
+      },
       {
         path: 'dao/access-managment',
         component: React.lazy(() => import('pages/settings/dao/access-managment')),
+        meta: {
+          name: 'Access Management',
+        },
       },
       {
         path: 'dao/token-gating',
         component: React.lazy(() => import('pages/settings/dao/token-gating')),
+        meta: {
+          name: 'Token Gating',
+        },
       },
       {
         path: 'dao/integrations',
         component: React.lazy(() => import('pages/settings/dao/integrations')),
+        meta: {
+          name: 'DAO Integrations',
+        },
       },
       {
         path: 'dao/departments',
         component: React.lazy(() => import('pages/settings/dao/departments')),
+        meta: {
+          name: 'DAO Departments',
+        },
       },
+      {
+        path: '*',
+        component: () => <Navigate to="dao/profile" />,
+        meta: {
+          name: '',
+        },
+      },
+    ],
+  },
+];
+
+export const contributorSettingRoutes: IRoute[] = [
+  {
+    path: '/:memberid/settings/*',
+    access: [],
+    sidebar: true,
+    component: () => <SettingsPage />,
+    meta: {
+      name: 'ContributorSettings',
+    },
+    children: [
       {
         path: 'contributor',
         component: React.lazy(() => import('pages/settings/contributor/profile')),
+        meta: {
+          name: 'Contribuitor Profile',
+        },
       },
       {
         path: 'contributor/apps',
         component: React.lazy(() => import('pages/settings/contributor/connected-apps')),
+        meta: {
+          name: 'Contributor Connected Apps',
+        },
       },
       {
         path: '*',
-        component: () => <Navigate to="dao/access-managment" />,
+        component: () => <Navigate to="contributor" />,
+        meta: {
+          name: '',
+        },
       },
     ],
   },

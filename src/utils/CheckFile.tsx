@@ -14,6 +14,7 @@ import Loader from 'components/Loader/Loader';
 import checkIfValidUUID from './checkIfValidUUID';
 import { toast } from './toast';
 import { getMemberId } from './utils';
+import { changeGoTo } from 'store/features/Onboarding/slice';
 
 
 require('dotenv').config();
@@ -115,6 +116,7 @@ const ConnectWalletComp: React.FC = () => {
                 discord: discord,
               })
             );
+            localStorage.setItem('account_type', res?.data?.member_type!);
 
             store.dispatch(changeActiveDao({ activeDao: activeDAO }));
             store.dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
@@ -129,14 +131,21 @@ const ConnectWalletComp: React.FC = () => {
               dao_id: activeDAO !== '' ? activeDAO : null,
               timestamp: new Date().toUTCString(),
             });
+
+            window.analytics.identify(`${res?.data?.member?.member_id}`, {
+                email: res?.data?.member?.email,
+                id: res?.data?.member?.member_id,
+                name: res?.data?.member?.data?.name,
+                username: res?.data?.member?.username,
+                wallet_address: res?.data?.member?.default_wallet_address,
+            });
             // store.dispatch({ type: 'socket/connect' });
 
             return res;
           })
           .then((res: any) => {
             if (!res?.data?.isOnboarded) {
-              console.log(res);
-              // localStorage.clear()
+              dispatch(changeGoTo({goTo: res?.data?.goTo?.step}))
               navigate('/signup');
             } else if (url === '' || url === '/' || '/check' || '/jobs') {
               store.dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
@@ -145,7 +154,7 @@ const ConnectWalletComp: React.FC = () => {
               console.log(provider);
               // routesFun();
               if (!!loadUrl) {
-                loadUrl !== ('/check' || '/' || '/signup' || '/jobs')
+                loadUrl !== ('/check' || '/' || '/signup' || '/jobs' || '/login')
                   ? navigate(loadUrl)
                   : navigate('/dashboard/1');
               }
@@ -157,12 +166,12 @@ const ConnectWalletComp: React.FC = () => {
           .catch((err) => {
             console.error(err);
 
-            navigate('/signup');
+            navigate('/login');
           });
     } catch (err) {
       // console.log(res);
       console.error(err);
-      navigate('/signup');
+      navigate('/login');
     }
   };
 

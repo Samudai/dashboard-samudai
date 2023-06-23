@@ -1,359 +1,570 @@
 import React, { useEffect, useState } from 'react';
 import { MemberResponse } from '@samudai_xyz/gateway-consumer-types';
+import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
-import { changeProfilePicture } from 'store/features/common/slice';
+import { selectTrialDashboard } from 'store/features/Onboarding/slice';
 import {
-  useLazyCheckUserNameQuery,
-  useUpdateProfilePicMutation,
-  useUploadProfilePicMutation,
-} from 'store/services/Login/login';
-import { member } from 'store/services/userProfile/model';
+    changeContributorProgress,
+    changeProfilePicture,
+    selectContributorProgress,
+} from 'store/features/common/slice';
+import { useLazyCheckUserNameQuery, useUpdateProfilePicMutation } from 'store/services/Login/login';
+import { getMemberByIdResponse } from 'store/services/userProfile/model';
 import {
-  useGetMemberByIdMutation,
-  useUpdateMemberMutation,
+    useGetMemberByIdMutation,
+    useUpdateContributorProgressMutation,
+    useUpdateMemberMutation,
 } from 'store/services/userProfile/userProfile';
-import { useTypedDispatch } from 'hooks/useStore';
+import usePopup from 'hooks/usePopup';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
 import EditProfileSkills from 'components/@pages/profile/popups/EditProfileSkills';
-import PorfolioLinks, {
-  FormDataLinksType,
-} from 'components/@pages/profile/popups/PorfolioLinks';
+import PorfolioLinks, { FormDataLinksType } from 'components/@pages/profile/popups/PorfolioLinks';
 import ProfilePicture from 'components/@pages/profile/popups/ProfilePicture';
+import { ContributorTabs, SettingsProfileSkeleton } from 'components/@pages/settings';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
+import Select from 'ui/@form/Select/Select';
+import TextArea from 'ui/@form/TextArea/TextArea';
+import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
+import Switch from 'ui/Switch/Switch';
+import ShowIf from 'ui/show-if';
 import { toast } from 'utils/toast';
-import { ISkill } from 'utils/types/User';
 import { getMemberId } from 'utils/utils';
-import styles from 'styles/pages/settings-profile.module.scss';
+import css from 'scss/pages/settings-profile.module.scss';
 
 interface ProfileProps {}
 
 interface FormDataType {
-  name: string;
-  username: string;
-  links: FormDataLinksType;
-  skills: string[];
-  avatar: File | null;
-  NFT: string | null;
+    name: string;
+    username: string;
+    links: FormDataLinksType;
+    skills: string[];
+    avatar: File | null;
+    NFT: string | null;
+    bio: string;
+    present_role: string;
+    open_for_opportunity: boolean;
+    domain_tags_for_work: string[];
+    hourly_rate: number | null;
 }
 
 const getDefaultLinks = () => ({
-  twitter: '',
-  behance: '',
-  dribbble: '',
-  mirror: '',
-  fiverr: '',
-  linkedIn: '',
-  github: '',
+    twitter: '',
+    behance: '',
+    dribbble: '',
+    mirror: '',
+    fiverr: '',
+    linkedIn: '',
+    github: '',
+    discord: '',
+    website: '',
 });
 
 const Profile: React.FC<ProfileProps> = (props) => {
-  const memberId = getMemberId();
-  const [getMemberDetails, {data: memberData}] = useGetMemberByIdMutation({
-    fixedCacheKey: memberId,
-  });
-  const [memberUpdate] = useUpdateMemberMutation();
-  const [checkUserName] = useLazyCheckUserNameQuery();
-  const [isValid, setIsValid] = useState<boolean>(true);
-  const [load, setLoad] = useState<boolean>(true);
-  const [defaultUserName, setDefaultUserName] = useState<string>('');
-  const [picUrl, setPicUrl] = useState<string>('');
-  const [data, setData] = useState<MemberResponse>();
-  const [uploadProfilePic] = useUpdateProfilePicMutation();
-  const dispatch = useTypedDispatch();
-
-  const [userLinks, setUserLinks] = useState(getDefaultLinks());
-  const [subDomain, setSubDomain] = useState<string>('');
-
-  interface IData {
-    id: number;
-    img: string;
-  }
-
-  const order = {
-    behance: {
-      placeholder: 'https://www.behance.net/username',
-      checkValue: 'https://www.behance.net/',
-    },
-    twitter: {
-      placeholder: 'https://twitter.com/username',
-      checkValue: 'https://twitter.com/',
-    },
-    dribbble: {
-      placeholder: 'https://dribbble.com/username',
-      checkValue: 'https://dribbble.com/',
-    },
-    fiverr: {
-      placeholder: 'https://fiverr.com/username',
-      checkValue: 'https://fiverr.com/',
-    },
-    github: {
-      placeholder: 'https://github.com/username',
-      checkValue: 'https://github.com/',
-    },
-    linkedIn: {
-      placeholder: 'https://linkedin.com/username',
-      checkValue: 'https://linkedin.com/',
-    },
-    mirror: {
-      placeholder: 'https://mirror.xyz/username',
-      checkValue: 'https://mirror.xyz/',
-    },
-  };
-
-  const [formData, setFormData] = useState<FormDataType>({
-    NFT: null,
-    name: '',
-    username: '',
-    skills: [],
-    avatar: null,
-    links: getDefaultLinks(),
-  });
-
-  const AfterFetch = (res:any) => {
-    setData(res?.data?.member);
-    setDefaultUserName(res.data?.member?.username || '');
-    const socials = getDefaultLinks();
-    res.data?.socials?.forEach(
-      (val:any) => (socials[val.type as keyof FormDataLinksType] = val.url)
-    );
-    setSubDomain(res.data?.member?.subdomain || '');
-    const data: FormDataType = {
-      name: res.data?.member?.name || '',
-      username: res.data?.member?.username || '',
-      skills: res?.data?.member?.skills || [],
-      avatar: null,
-      NFT: null,
-      links: socials,
-    };
-    setFormData(data);
-    setUserLinks(socials);
-  }
-
-  useEffect(() => {
-    const fun = async () => {
-      try {
-        if(memberData){
-          AfterFetch(memberData);
-        }
-        else{
-          getMemberDetails({
-            member: { type: 'member_id', value: memberId },
-          }).unwrap()
-          .then((res)=> {
-            AfterFetch(res);
-          })
-        }
-      } catch (err: any) {
-        toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
-      }
-    };
-    fun();
-  }, []);
-
-  const handleChange = (name: keyof Omit<FormDataType, 'links'>) => {
-    return (e: React.ChangeEvent<HTMLInputElement>) => {
-      if (name === 'username') {
-        checkUserName(e.target.value.trim().toLowerCase())
-          .unwrap()
-          .then((res) => {
-            setFormData({ ...formData, [name]: e.target.value });
-            if (!res.data?.exist) setIsValid(true);
-            else if (defaultUserName === e.target.value.toLowerCase()) setIsValid(true);
-            else setIsValid(false);
-          });
-      }
-
-      setFormData({ ...formData, [name]: e.target.value });
-    };
-  };
-
-  const handleSave = async () => {
-    if (!formData.name.trim()) return toast('Failure', 5000, 'Name is required', '')();
-    if (!!formData.name.trim()) {
-      const regex = new RegExp('^(?=.{2,20}$)[a-zA-Z]+(?: [a-zA-Z]+)?$');
-      // if (!regex.test(formData.name.trim().toLowerCase()))
-      //Will allow all unicode values
-      if (!formData.name.trim().normalize)
-        return toast('Failure', 5000, 'Please Enter a Valid Name', '')();
-    }
-    if (!formData.username.trim())
-      return toast('Failure', 5000, 'Username is required', '')();
-    const regex = new RegExp('^(?=[a-z0-9._]{3,18}$)(?!.*[_.]{2})[^_.].*[^_.]$');
-    if (!regex.test(formData.username.trim().toLowerCase()))
-      return toast('Failure', 5000, 'Please Enter a Valid Username', '')();
-
-    try {
-      setLoad(false);
-      if (formData.avatar) {
-        const member_id = getMemberId();
-        let imageData = new FormData();
-        imageData.append('file', formData.avatar!);
-        imageData.append('memberId', member_id);
-        imageData.append('typeOfProfilePicture', !!formData.NFT ? '1' : '0');
-        imageData.append('nftProfilePicture', !!formData.NFT ? formData.NFT : '');
-        uploadProfilePic(imageData)
-          .unwrap()
-          .then((res) => {
-            console.log(res);
-            setPicUrl(!!res?.data ? res?.data : picUrl);
-            dispatch(
-              changeProfilePicture({ profilePicture: !!res?.data ? res?.data : picUrl })
-            );
-          })
-          .catch((err) => {
-            setLoad(true);
-            toast('Failure', 5000, 'Profile Picture update failed', '')();
-          });
-      }
-
-      const payload = {
-        member: {
-          member_id: getMemberId(),
-          username: formData.username.toLowerCase().trim(),
-          did: data?.did || '',
-          open_for_opportunity: data?.open_for_opportunity || false,
-          captain: data?.captain || false,
-          name: formData.name,
-          email: data?.email || '',
-          about: data?.about || '',
-          skills: data?.skills || [],
-          profile_picture: picUrl || data?.profile_picture || '',
-          ceramin_stream: data?.ceramic_stream || '',
-        },
-        socials: [
-          {
-            member_id: getMemberId(),
-            type: 'twitter',
-            url: formData.links.twitter,
-          },
-          {
-            member_id: getMemberId(),
-            type: 'behance',
-            url: formData.links.behance,
-          },
-          {
-            member_id: getMemberId(),
-            type: 'dribbble',
-            url: formData.links.dribbble,
-          },
-          {
-            member_id: getMemberId(),
-            type: 'mirror',
-            url: formData.links.mirror,
-          },
-          {
-            member_id: getMemberId(),
-            type: 'linkedIn',
-            url: formData.links.linkedIn!,
-          },
-          {
-            member_id: getMemberId(),
-            type: 'fiverr',
-            url: formData.links.fiverr!,
-          },
-          {
-            member_id: getMemberId(),
-            type: 'github',
-            url: formData.links.github!,
-          },
-        ],
-      };
-
-      const res = await memberUpdate(payload).unwrap();
-      setLoad(true);
-      getMemberDetails({
-        member: { type: 'member_id', value: memberId },
-      }).unwrap()
-      toast('Success', 5000, 'Updated Successfuly', '')();
-    } catch (err: any) {
-      setLoad(true);
-      toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
-    }
-  };
-
-  const handleLinks = (name: keyof FormDataLinksType) => {
-    return (value: string) => {
-      setFormData({ ...formData, links: { ...formData.links, [name]: value } });
-    };
-  };
-
-  const handleAddSkill = (skill: string) => {
-    setFormData({ ...formData, skills: [...formData.skills, skill] });
-  };
-
-  const handleRemoveSkill = (skill: string) => {
-    setFormData({
-      ...formData,
-      skills: formData.skills.filter((s) => s !== skill),
+    const [tab, setTab] = useState(ContributorTabs.ABOUT_YOU);
+    const memberId = getMemberId();
+    const [getMemberDetails, { data: memberData }] = useGetMemberByIdMutation({
+        fixedCacheKey: memberId,
     });
-  };
+    const [memberUpdate] = useUpdateMemberMutation();
+    const [checkUserName] = useLazyCheckUserNameQuery();
+    const [updateContributorProgress] = useUpdateContributorProgressMutation();
+    const [isValid, setIsValid] = useState<boolean>(true);
+    const [load, setLoad] = useState<boolean>(true);
+    const [defaultUserName, setDefaultUserName] = useState<string>('');
+    const [picUrl, setPicUrl] = useState<string>('');
+    const [data, setData] = useState<MemberResponse>();
+    const [uploadProfilePic] = useUpdateProfilePicMutation();
+    const dispatch = useTypedDispatch();
+    const contributorProgress = useTypedSelector(selectContributorProgress);
+    const trialDashboard = useTypedSelector(selectTrialDashboard);
+    const discordModal = usePopup();
 
-  const handleAvatar = (file: File) => {
-    if (file!.size > 1000000) {
-      toast('Failure', 5000, 'Please Select an Image less than 1MB', '')();
-      return;
+    const [userLinks, setUserLinks] = useState(getDefaultLinks());
+    const [subDomain, setSubDomain] = useState<string>('');
+
+    interface IData {
+        id: number;
+        img: string;
     }
-    setFormData({ ...formData, avatar: file, NFT: null });
-  };
 
-  const handleNFT = (file: string) => {
-    setPicUrl(file);
-    setFormData({ ...formData, NFT: file, avatar: null });
-  };
+    const order = {
+        behance: {
+            placeholder: 'https://www.behance.net/username',
+            checkValue: 'https://www.behance.net/',
+        },
+        twitter: {
+            placeholder: 'https://twitter.com/username',
+            checkValue: 'https://twitter.com/',
+        },
+        dribbble: {
+            placeholder: 'https://dribbble.com/username',
+            checkValue: 'https://dribbble.com/',
+        },
+        fiverr: {
+            placeholder: 'https://fiverr.com/username',
+            checkValue: 'https://fiverr.com/',
+        },
+        github: {
+            placeholder: 'https://github.com/username',
+            checkValue: 'https://github.com/',
+        },
+        linkedIn: {
+            placeholder: 'https://linkedin.com/username',
+            checkValue: 'https://linkedin.com/',
+        },
+        mirror: {
+            placeholder: 'https://mirror.xyz/username',
+            checkValue: 'https://mirror.xyz/',
+        },
+    };
 
-  return (
-    <div className={styles.root}>
-      <ProfilePicture
-        className={styles.avatar}
-        avatar={formData.avatar || formData.NFT}
-        onChange={handleAvatar}
-        handleNFT={handleNFT}
-      />
-      <div className={styles.inputWrapper}>
-        <h3 className={styles.inputTitle}>Name</h3>
-        <Input
-          placeholder="Name"
-          value={formData.name}
-          onChange={handleChange('name')}
-          className={styles.input}
-        />
-      </div>
-      <div className={styles.inputWrapper}>
-        <h3 className={styles.inputTitle}>Username</h3>
-        <Input
-          placeholder="Username"
-          value={formData.username}
-          onChange={handleChange('username')}
-          className={styles.input}
-          error={!isValid && 'Please enter a different username'}
-        />
-      </div>
-      {subDomain && (
-        <div className={styles.inputWrapper}>
-          <h3 className={styles.inputTitle}>Subdomain</h3>
-          <p className={styles.subdomain} style={{ color: '#b2ffc3' }}>
-            {subDomain}
-          </p>
+    const [formData, setFormData] = useState<FormDataType>({
+        NFT: null,
+        name: '',
+        username: '',
+        skills: [],
+        avatar: null,
+        links: getDefaultLinks(),
+        bio: '',
+        present_role: '',
+        open_for_opportunity: false,
+        domain_tags_for_work: [],
+        hourly_rate: null,
+    });
+
+    const AfterFetch = (res: getMemberByIdResponse) => {
+        setData(res?.data?.member);
+        setDefaultUserName(res.data?.member?.username || '');
+        const socials = getDefaultLinks();
+        res.data?.socials?.forEach(
+            (val: any) => (socials[val.type as keyof FormDataLinksType] = val.url)
+        );
+        setSubDomain(res.data?.member?.subdomain || '');
+        const member = res?.data?.member;
+        console.log(member);
+        const data: FormDataType = {
+            name: member?.name || '',
+            username: member?.username || '',
+            skills: member?.skills || [],
+            avatar: null,
+            NFT: null,
+            links: socials,
+            bio: member?.about || '',
+            present_role: member?.present_role || '',
+            open_for_opportunity: member?.open_for_opportunity || false,
+            domain_tags_for_work: member?.domain_tags_for_work || [],
+            hourly_rate: member?.hourly_rate ? Number(member?.hourly_rate) : null,
+        };
+        setFormData(data);
+        setUserLinks(socials);
+    };
+
+    useEffect(() => {
+        const fun = async () => {
+            try {
+                if (memberData) {
+                    AfterFetch(memberData);
+                } else {
+                    getMemberDetails({
+                        member: { type: 'member_id', value: memberId },
+                    })
+                        .unwrap()
+                        .then((res) => {
+                            AfterFetch(res);
+                        });
+                }
+            } catch (err: any) {
+                toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+            }
+        };
+        fun();
+    }, []);
+
+    const handleChange = (name: keyof Omit<FormDataType, 'links'>) => {
+        return (e: React.ChangeEvent<HTMLInputElement>) => {
+            if (name === 'username') {
+                checkUserName(e.target.value.trim().toLowerCase())
+                    .unwrap()
+                    .then((res) => {
+                        setFormData({ ...formData, [name]: e.target.value });
+                        if (!res.data?.exist) setIsValid(true);
+                        else if (defaultUserName === e.target.value.toLowerCase()) setIsValid(true);
+                        else setIsValid(false);
+                    });
+            }
+
+            setFormData({ ...formData, [name]: e.target.value });
+        };
+    };
+
+    const hasNonEmptyStringValue = (links: FormDataLinksType) => {
+        const values = Object.values(links);
+        return values.some((value) => typeof value === 'string' && value.trim() !== '');
+    };
+
+    const handleSave = async () => {
+        if (trialDashboard) {
+            return discordModal.open();
+        }
+        if (!formData.name.trim()) return toast('Failure', 5000, 'Name is required', '')();
+        if (!!formData.name.trim()) {
+            const regex = new RegExp('^(?=.{2,20}$)[a-zA-Z]+(?: [a-zA-Z]+)?$');
+            // if (!regex.test(formData.name.trim().toLowerCase()))
+            //Will allow all unicode values
+            if (!formData.name.trim().normalize)
+                return toast('Failure', 5000, 'Please Enter a Valid Name', '')();
+        }
+        if (!formData.username.trim()) return toast('Failure', 5000, 'Username is required', '')();
+        const regex = new RegExp('^(?=[a-z0-9._]{3,18}$)(?!.*[_.]{2})[^_.].*[^_.]$');
+        if (!regex.test(formData.username.trim().toLowerCase()))
+            return toast('Failure', 5000, 'Please Enter a Valid Username', '')();
+        if (!formData.bio) return toast('Failure', 5000, 'Bio is required', '')();
+        if (!hasNonEmptyStringValue(formData.links))
+            return toast('Failure', 5000, 'Atleast 1 portfolio link is required', '')();
+        if (!formData.skills.length) return toast('Failure', 5000, 'Skills are required', '')();
+        if (!formData.domain_tags_for_work.length)
+            return toast('Failure', 5000, 'Domain tags are required', '')();
+
+        try {
+            setLoad(false);
+            if (formData.avatar) {
+                const member_id = getMemberId();
+                let imageData = new FormData();
+                imageData.append('file', formData.avatar!);
+                imageData.append('memberId', member_id);
+                imageData.append('typeOfProfilePicture', !!formData.NFT ? '1' : '0');
+                imageData.append('nftProfilePicture', !!formData.NFT ? formData.NFT : '');
+                uploadProfilePic(imageData)
+                    .unwrap()
+                    .then((res) => {
+                        console.log(res);
+                        setPicUrl(!!res?.data ? res?.data : picUrl);
+                        dispatch(
+                            changeProfilePicture({
+                                profilePicture: !!res?.data ? res?.data : picUrl,
+                            })
+                        );
+                    })
+                    .catch((err) => {
+                        setLoad(true);
+                        toast('Failure', 5000, 'Profile Picture update failed', '')();
+                    });
+            }
+
+            const payload = {
+                member: {
+                    ...data,
+                    member_id: getMemberId(),
+                    username: formData.username.toLowerCase().trim(),
+                    did: data?.did || '',
+                    open_for_opportunity: formData?.open_for_opportunity,
+                    captain: data?.captain || false,
+                    name: formData.name,
+                    email: data?.email || '',
+                    about: formData?.bio,
+                    skills: formData?.skills,
+                    profile_picture: picUrl || data?.profile_picture || '',
+                    ceramin_stream: data?.ceramic_stream || '',
+                    present_role: formData?.present_role,
+                    domain_tags_for_work: formData?.domain_tags_for_work,
+                    hourly_rate: String(formData?.hourly_rate),
+                    currency: data?.currency || 'USDT',
+                },
+                socials: [
+                    {
+                        member_id: getMemberId(),
+                        type: 'twitter',
+                        url: formData.links.twitter,
+                    },
+                    {
+                        member_id: getMemberId(),
+                        type: 'behance',
+                        url: formData.links.behance,
+                    },
+                    {
+                        member_id: getMemberId(),
+                        type: 'dribbble',
+                        url: formData.links.dribbble,
+                    },
+                    {
+                        member_id: getMemberId(),
+                        type: 'mirror',
+                        url: formData.links.mirror,
+                    },
+                    {
+                        member_id: getMemberId(),
+                        type: 'linkedIn',
+                        url: formData.links.linkedIn!,
+                    },
+                    {
+                        member_id: getMemberId(),
+                        type: 'fiverr',
+                        url: formData.links.fiverr!,
+                    },
+                    {
+                        member_id: getMemberId(),
+                        type: 'github',
+                        url: formData.links.github!,
+                    },
+                ],
+            };
+
+            const res = await memberUpdate(payload).unwrap();
+            setLoad(true);
+            getMemberDetails({
+                member: { type: 'member_id', value: memberId },
+            }).unwrap();
+
+            if (!contributorProgress.complete_profile) {
+                updateContributorProgress({
+                    memberId,
+                    itemId: ActivityEnums.ContributorItems.COMPLETE_PROFILE,
+                })
+                    .unwrap()
+                    .then(() => {
+                        dispatch(
+                            changeContributorProgress({
+                                contributorProgress: {
+                                    ...contributorProgress,
+                                    complete_profile: true,
+                                },
+                            })
+                        );
+                    })
+                    .catch((err) => console.log(err));
+            }
+            toast('Success', 5000, 'Updated Successfuly', '')();
+        } catch (err: any) {
+            setLoad(true);
+            toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+        }
+    };
+
+    const handleLinks = (name: keyof FormDataLinksType) => {
+        return (value: string) => {
+            setFormData({ ...formData, links: { ...formData.links, [name]: value } });
+        };
+    };
+
+    const handleAddSkill = (skill: string) => {
+        setFormData({ ...formData, skills: [...formData.skills, skill] });
+    };
+
+    const handleRemoveSkill = (skill: string) => {
+        setFormData({
+            ...formData,
+            skills: formData.skills.filter((s) => s !== skill),
+        });
+    };
+
+    const handleAddJobTags = (tag: string) => {
+        setFormData({ ...formData, domain_tags_for_work: [...formData.domain_tags_for_work, tag] });
+    };
+
+    const handleRemoveJobTags = (tag: string) => {
+        setFormData({
+            ...formData,
+            domain_tags_for_work: formData.domain_tags_for_work.filter((s) => s !== tag),
+        });
+    };
+
+    const handleAvatar = (file: File) => {
+        if (file!.size > 1000000) {
+            toast('Failure', 5000, 'Please Select an Image less than 1MB', '')();
+            return;
+        }
+        setFormData({ ...formData, avatar: file, NFT: null });
+    };
+
+    const handleNFT = (file: string) => {
+        setPicUrl(file);
+        setFormData({ ...formData, NFT: file, avatar: null });
+    };
+
+    return (
+        <div
+            className={css.main}
+            data-analytics-page="settings_contributor_profile"
+            data-analytics-parent="profile_settings"
+        >
+            <div className={css.root}>
+                <div className={css.item} id="about">
+                    <ProfilePicture
+                        className={css.avatar}
+                        avatar={formData.avatar || formData.NFT}
+                        onChange={handleAvatar}
+                        handleNFT={handleNFT}
+                    />
+                </div>
+
+                <div className={css.item}>
+                    <div className={css.inputWrapper}>
+                        <h3 className={css.inputTitle}>Name*</h3>
+                        <Input
+                            placeholder="Name"
+                            value={formData.name}
+                            onChange={handleChange('name')}
+                            className={css.input}
+                            data-analytics-click="name_input"
+                        />
+                    </div>
+                </div>
+
+                <div className={css.item}>
+                    <div className={css.inputWrapper}>
+                        <h3 className={css.inputTitle}>Username*</h3>
+                        <Input
+                            placeholder="Username"
+                            value={formData.username}
+                            onChange={handleChange('username')}
+                            className={css.input}
+                            error={!isValid && 'Please enter a different username'}
+                            data-analytics-click="username_input"
+                        />
+                    </div>
+                </div>
+
+                <div className={css.item}>
+                    <div className={css.inputWrapper}>
+                        <h3 className={css.inputTitle}>Present Role</h3>
+                        <Input
+                            placeholder="Senior Frontend Developer"
+                            value={formData.present_role}
+                            onChange={handleChange('present_role')}
+                            className={css.input}
+                            data-analytics-click="present_role_input"
+                        />
+                    </div>
+                </div>
+
+                <div className={css.item}>
+                    <div className={css.inputWrapper}>
+                        <h3 className={css.inputTitle}>
+                            <span>Bio*</span>
+                            <span data-gray>(120 characters)</span>
+                        </h3>
+                        <TextArea
+                            placeholder="BIO"
+                            value={formData.bio}
+                            onChange={(ev) => setFormData({ ...formData, bio: ev.target.value })}
+                            className={css.textarea}
+                            data-analytics-click="bio_input"
+                        />
+                    </div>
+                </div>
+
+                {subDomain && (
+                    <div className={css.item}>
+                        <div className={css.inputWrapper}>
+                            <h3 className={css.inputTitle}>Subdomain</h3>
+                            <p className={css.subdomain} style={{ color: '#b2ffc3' }}>
+                                {subDomain}
+                            </p>
+                        </div>
+                    </div>
+                )}
+
+                <div className={css.item} id="links">
+                    <h3 className={css.inputTitle}>
+                        Portfolio links* <strong>(atleast 1)</strong>
+                    </h3>
+                    <PorfolioLinks
+                        className={css.portfolioLinks}
+                        links={formData.links}
+                        filledLinks={userLinks}
+                        onChange={handleLinks}
+                    />
+                </div>
+
+                <div className={css.item} id="skills">
+                    <EditProfileSkills
+                        title="Add new skills*"
+                        className={css.skills}
+                        skills={formData.skills}
+                        hints={[]}
+                        onAddSkill={handleAddSkill}
+                        onRemoveSkill={handleRemoveSkill}
+                    />
+                </div>
+
+                <div className={css.item}>
+                    <div className={css.openFor}>
+                        <h3 className={css.openFor_title}>Open for Jobs</h3>
+                        <Switch
+                            className={css.openFor_switch}
+                            active={formData.open_for_opportunity}
+                            onClick={() =>
+                                setFormData({
+                                    ...formData,
+                                    open_for_opportunity: !formData.open_for_opportunity,
+                                })
+                            }
+                        />
+                    </div>
+                </div>
+
+                <div className={css.item}>
+                    <EditProfileSkills
+                        title="Open to work*"
+                        subtitle="Domains you’re open to work"
+                        skills={formData.domain_tags_for_work}
+                        hints={[]}
+                        onAddSkill={handleAddJobTags}
+                        onRemoveSkill={handleRemoveJobTags}
+                    />
+                </div>
+
+                <div className={css.item} id="rate">
+                    <h3 className={css.itemTitle}>Hourly Rate</h3>
+
+                    <div className={css.rate}>
+                        <Select className={css.rate_select} closeClickOuside>
+                            <Select.Button className={css.rate_select_btn} disabled arrow>
+                                USDT
+                            </Select.Button>
+
+                            <Select.List className={css.rate_select_list}>
+                                <Select.Item className={css.rate_select_item}>BNB</Select.Item>
+                                <Select.Item className={css.rate_select_item}>BUSD</Select.Item>
+                                <Select.Item className={css.rate_select_item}>ETH</Select.Item>
+                            </Select.List>
+                        </Select>
+
+                        <Input
+                            className={css.rate_input}
+                            placeholder="Amount"
+                            value={formData.hourly_rate || ''}
+                            onChange={(e) => {
+                                const re = /^\d+(\.\d+)*$/;
+                                if (e.target.value === '' || re.test(e.target.value)) {
+                                    setFormData({
+                                        ...formData,
+                                        hourly_rate: +e.target.value,
+                                    });
+                                }
+                            }}
+                            data-analytics-click="amount_input"
+                        />
+                    </div>
+                </div>
+
+                <Button
+                    color="green"
+                    className={css.saveBtn}
+                    onClick={handleSave}
+                    data-analytics-click="save_button"
+                >
+                    <span>Save</span>
+                </Button>
+            </div>
+            <PopupBox active={discordModal.active} onClose={discordModal.toggle}>
+                <ConnectDiscordModal onClose={discordModal.close} />
+            </PopupBox>
         </div>
-      )}
-      <h3 className={clsx(styles.inputTitle, styles.inputTitleLinks)}>Portfolio links</h3>
-      <PorfolioLinks
-        className={styles.portfolioLinks}
-        links={formData.links}
-        filledLinks={userLinks}
-        onChange={handleLinks}
-      />
-      {/* <EditProfileSkills
-        className={styles.skills}
-        skills={formData.skills}
-        onAddSkill={handleAddSkill}
-        onRemoveSkill={handleRemoveSkill}
-      /> */}
-      <Button color="green" className={styles.saveBtn} onClick={handleSave}>
-        <span>Save</span>
-      </Button>
-    </div>
-  );
+    );
 };
 
 export default Profile;

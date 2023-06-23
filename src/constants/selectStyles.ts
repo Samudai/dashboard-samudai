@@ -30,7 +30,7 @@ export const selectStyles: StylesConfig<any> = {
     height: '100%',
     maxWidth: '300px',
     flexGrow: 1,
-    display: 'flex',
+    display: 'grid',
     flexWrap: 'wrap',
     alignItems: 'center',
     // overflow: 'hidden auto',

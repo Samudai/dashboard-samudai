@@ -1,51 +1,60 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import React from 'react';
-import { useTypedDispatch } from './hooks/useStore';
-import { selectSocket } from './store/features/common/slice';
-import connectSocket from './utils/notification/connectSocket';
-import { Socket } from 'socket.io-client';
+import { useNavigate } from 'react-router-dom';
+import connectSocket, { connectPushSDKSocket }  from './utils/notification/connectSocket';
+import { selectAccount, selectPushSDKSocket } from './store/features/common/slice';
 import Routing from 'root/router/routing';
-import { setNotificationSocket } from 'store/features/common/slice';
-import { selectPopupsActive } from 'store/features/popup/slice';
 import store from 'store/store';
 import { useTypedSelector } from 'hooks/useStore';
 import FastNotifications from 'components/FastNotifications';
-import listenNotification from 'utils/notification/listenNotification';
-import { toggleScroll } from 'utils/use';
-import { getMemberId } from 'utils/utils';
 import Menu from 'components/menu/menu';
-import { useNavigate } from 'react-router-dom';
-
-
+import listenNotification, { listenPushNotification } from 'utils/notification/listenNotification';
+import { getMemberId } from 'utils/utils';
+import { onClick as onClickAnalyticsHook } from 'utils/analytics';
+import Prompt from 'pages/onboarding/Prompts';
 const socket = store.getState().commonReducer.socket;
-const provider = store.getState().commonReducer.provider;
 
 const App = () => {
-  const dispatch = useTypedDispatch();
-  const activePopups = useTypedSelector(selectPopupsActive);
-  const navigate = useNavigate();
+    const navigate = useNavigate();
+    const account = useTypedSelector(selectAccount);
+    const pushSDKSocket = useTypedSelector(selectPushSDKSocket);
 
-  (window as any).navigate = navigate;
+    (window as any).navigate = navigate;
 
-  // useEffect(() => {
-  //   const isShowPopup = activePopups > 0;
-  //   toggleScroll(!isShowPopup);
-  // }, [activePopups]);
 
-  useEffect(() => {
-    const member_id = getMemberId();
-    if (member_id) connectSocket(member_id);
+    useEffect(() => {
+        window.addEventListener('click', onClickAnalyticsHook);
 
-    listenNotification();
-  }, [socket]);
+        return () => window.removeEventListener('click', onClickAnalyticsHook);
+    }, []);
 
-  return (
-    <React.Fragment>
-      <Menu />
-      <FastNotifications />
-      <Routing />
-    </React.Fragment>
-  );
+    useEffect(() => {
+        const member_id = getMemberId();
+        if (member_id) connectSocket(member_id);
+
+        listenNotification();
+    }, [socket]);
+
+    useEffect(() => {
+        if (account && !pushSDKSocket) connectPushSDKSocket(account);
+
+        listenPushNotification();
+    }, [account, pushSDKSocket]);
+
+    // useEffect(() => {
+    //     window.addEventListener('click', (e) => {
+    //         console.log('click', e);
+    //     });
+    // }, []);
+
+    return (
+        <React.Fragment>
+            <Menu />
+            <FastNotifications />
+            <Routing />
+            <Prompt />
+        </React.Fragment>
+    );
 };
 
 export default App;

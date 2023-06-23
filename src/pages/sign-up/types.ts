@@ -22,6 +22,7 @@ export interface SignUpState {
 
 export interface SignUpStateGetSet {
   state: SignUpState;
+  noDepartment?: boolean;
   setState: React.Dispatch<React.SetStateAction<SignUpState>>;
   setEnableNext?: React.Dispatch<React.SetStateAction<boolean>>;
 }

@@ -2,7 +2,21 @@ import { addProjectsByMemberResponse, getProjectByMemberIdQRequest, getProjectBy
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { Project } from '@samudai_xyz/gateway-consumer-types';
 import store from 'store/store';
-import { createConnectionReq, getClanByMemberIdRequest, getMemberByIdResponse, searchMemberRes, updateConnectionReq, updateMemberReq } from './model';
+import { 
+  createConnectionReq, 
+  getConnectionsById, 
+  getContributorProgressResponse, 
+  getDiscordGuilds, 
+  getMemberByIdResponse, 
+  getMemberWorkProgress, 
+  searchMemberRes, 
+  updateConnectionReq, 
+  updateFeaturedProjectsRequest, 
+  updateHourlyRate,
+  updateMemberReq,
+  updateOpenForOpportunity
+} from './model';
+import { ContributorItems } from '@samudai_xyz/gateway-consumer-types/dist/types/activity/enums';
 
 
 require('dotenv').config();
@@ -21,13 +35,13 @@ export const userProfileApi = createApi({
       return headers;
     },
   }),
-  tagTypes: ['Project', 'Member', 'Connections'],
+  tagTypes: ['Project', 'Member', 'Connections', 'progress'],
   endpoints: (builder) => ({
-    getConnectionsByReceiverId: builder.query<any, string>({
+    getConnectionsByReceiverId: builder.query<getConnectionsById, string>({
       query: (id) => `/api/member/connection/receiver/${id}`,
       providesTags: ['Connections'],
     }),
-    getConnectionsByMemberId: builder.query<any, string>({
+    getConnectionsByMemberId: builder.query<getConnectionsById, string>({
       query: (id) => `/api/member/connection/list/${id}`,
       providesTags: ['Connections'],
     }),
@@ -38,6 +52,9 @@ export const userProfileApi = createApi({
     getConnectionStatus: builder.query<{ data: null | { status: string } }, string>({
       query: (id) => `/api/member/connection/status/${id}`,
       providesTags: ['Connections'],
+    }),
+    getMemberWorkProgress: builder.query<getMemberWorkProgress, string>({
+      query: (id) => `/api/member/get/workprogress/${id}`,
     }),
 
     updateConnection: builder.mutation<any, updateConnectionReq>({
@@ -81,7 +98,7 @@ export const userProfileApi = createApi({
       }),
       invalidatesTags: ['Project'],
     }),
-    getMemberById: builder.mutation<getMemberByIdResponse, getClanByMemberIdRequest>({
+    getMemberById: builder.mutation<getMemberByIdResponse, { member: {type: string, value: string}}>({
       query: (body) => ({
         url: `/api/member/fetch`,
         method: 'POST',
@@ -120,8 +137,55 @@ export const userProfileApi = createApi({
         body,
       }),
     }),
+    updateHourlyRate: builder.mutation<any, updateHourlyRate>({
+      query: (body) => ({
+        url: `/api/member/rate/update`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Member'],
+    }),
     searchMember: builder.query<searchMemberRes, string>({
       query: (value) => `/api/search/member/${value}`,
+    }),
+    updateOpenForOpportunity: builder.mutation<any, updateOpenForOpportunity>({
+      query: (body) => ({
+        url: `/api/member/update/opportunitystatus`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Member'],
+    }),
+    updateDomainTagsForWork: builder.mutation<any, { member_id: string; domain_tags_for_work: string[] }>({
+      query: (body) => ({
+        url: `/api/member/update/domaintags`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Member'],
+    }),
+    updateFeaturedProjects: builder.mutation<any, updateFeaturedProjectsRequest>({
+      query: (body) => ({
+        url: `/api/member/update/featuredprojects`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Member'],
+    }),
+    getContributorProgress: builder.query<getContributorProgressResponse, string>({
+      query: (id) => `/api/progressbar/get/contributor/${id}`,
+      providesTags: ['progress'],
+    }),
+    updateContributorProgress: builder.mutation<getContributorProgressResponse, {memberId: string, itemId: ContributorItems}>({
+      query: (body) => ({
+        url: `/api/progressbar/contributor/update`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['progress'],
+    }),
+    getDiscordGuilds: builder.query<getDiscordGuilds, string>({
+      query: (id) => `/api/discord/get/guilds/${id}`,
     }),
   }),
 });
@@ -141,4 +205,13 @@ export const {
   useUpdateSubDomainMutation,
   useUpdateSkillsMutation,
   useUpdateConnectionMutation,
+  useUpdateHourlyRateMutation,
+  useUpdateOpenForOpportunityMutation,
+  useUpdateDomainTagsForWorkMutation,
+  useUpdateFeaturedProjectsMutation,
+  useGetMemberWorkProgressQuery,
+  useLazyGetMemberWorkProgressQuery,
+  useGetContributorProgressQuery,
+  useLazyGetDiscordGuildsQuery,
+  useUpdateContributorProgressMutation,
 } = userProfileApi;
