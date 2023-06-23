@@ -15,6 +15,7 @@ import { useUpdateContributorProgressMutation } from "store/services/userProfile
 import sendNotification from "utils/notification/sendNotification";
 import { toast } from "utils/toast";
 import { getMemberId } from "utils/utils";
+import { JobsFilterInputs } from "../../ui/types";
 
 export const useJobs = (noFetch?: boolean) => {
   const [opportunities, setOpportunities] = useState<OpportunityResponse[]>([]);
@@ -67,15 +68,28 @@ export const useJobs = (noFetch?: boolean) => {
         });
   }
 
-  const getFilteredList = useCallback((search: string) => {
-    const list = jobData?.data?.opportunities?.filter(item => item.status !== 'archived')
-      if (!list?.length) {
-        return [];
-      }
-      if (search === '') {
-        return list;
-      }
-      return list.filter(item => item.title.toLowerCase().includes(search.toLowerCase()));
+  const getFilteredList = useCallback((filter: JobsFilterInputs) => {
+    let list = jobData?.data?.opportunities?.filter(item => item.status !== 'archived')
+    if (!list?.length) {
+      return [];
+    }
+    if (filter.search) {
+      list = list.filter(item => item.title.toLowerCase().includes(filter.search.toLowerCase()));
+    }
+    if (filter.dao_names.length) {
+      list = list.filter(item => filter.dao_names.includes(item.dao_name));
+    }
+    if (filter.tags.length) {
+      let check = false;
+      list = list.filter(item => {
+        if (!item.skills.length) return false
+        item.skills.forEach(skill => {
+          if (filter.tags.includes(skill)) check = true;
+        })
+        return check;
+      });
+    }
+    return list;
   }, [jobData])
 
   const archiveOpportunity = async (jobId: string) => {

@@ -19,12 +19,14 @@ import SidebarIcons from 'ui/SVG/sidebar';
 import { getMemberId } from 'utils/utils';
 import css from './applicants.module.scss';
 import { useNavigate } from 'react-router-dom';
+import { useJobsFilter } from 'components/@pages/new-jobs/libs/hooks/use-jobs-filter';
 
 const Applicants: React.FC = () => {
     const [activeTab, setActiveTab] = useState('tasks');
-    const [search, setSearch] = useState('');
     const [applicants, setApplicants] = useState<Applicant[]>([]);
     const [submissions, setSubmissions] = useState<Submission[]>([]);
+
+    const { filter, setFilter } = useJobsFilter();
     const navigate = useNavigate();
     const memberId = getMemberId();
     const { archiveOpportunity, removeOpportunity } = useJobs(true);
@@ -93,8 +95,8 @@ const Applicants: React.FC = () => {
                 controls={{
                     filter: true,
                 }}
-                search={search}
-                setSearch={(data) => setSearch(data)}
+                filter={filter}
+                setFilter={setFilter}
             />
             <div className="container">
                 <div className={css.stats}>
@@ -123,11 +125,11 @@ const Applicants: React.FC = () => {
                         tabs={[
                             {
                                 name: 'tasks',
-                                count: getFilteredOpportunityList(search).length,
+                                count: getFilteredOpportunityList(filter).length,
                             },
                             {
                                 name: 'bounty',
-                                count: getFilteredBountyList(search).length,
+                                count: getFilteredBountyList(filter).length,
                             },
                         ]}
                         onChange={(tab) => setActiveTab(tab.name)}
@@ -136,7 +138,7 @@ const Applicants: React.FC = () => {
                     <ul className={css.content_list}>
                         {activeTab === 'tasks' ? (
                             <>
-                                {getFilteredOpportunityList(search).map((job) => (
+                                {getFilteredOpportunityList(filter).map((job) => (
                                     <li className={css.content_item} key={job.job_id}>
                                         <JobsCard
                                             title={job.title}
@@ -173,7 +175,7 @@ const Applicants: React.FC = () => {
                             </>
                         ) : (
                             <>
-                                {getFilteredBountyList(search).map((bounty) => (
+                                {getFilteredBountyList(filter).map((bounty) => (
                                     <li className={css.content_item} key={bounty.bounty_id}>
                                         <JobsCard
                                             title={bounty.title}

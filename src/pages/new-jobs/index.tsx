@@ -17,13 +17,14 @@ import css from './jobs.module.scss';
 import { selectTrialDashboard } from 'store/features/Onboarding/slice';
 import { useTypedSelector } from 'hooks/useStore';
 import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
+import { useJobsFilter } from 'components/@pages/new-jobs/libs/hooks/use-jobs-filter';
 
 interface JobsProps {}
 
 const Jobs: React.FC<JobsProps> = () => {
-    const [search, setSearch] = useState('');
     const [applicants, setApplicants] = useState<Applicant[]>([]);
 
+    const { filter, setFilter } = useJobsFilter();
     const { getFilteredList, archiveOpportunity, removeOpportunity } = useJobs();
     const { FavouriteOpportunity } = useFavourites(true);
     const { applicants: newApplicants, isLoading, getApplicantsForMember } = useApplicants(true);
@@ -80,12 +81,12 @@ const Jobs: React.FC<JobsProps> = () => {
                     if (trialDashboard) discordModal.open()
                     else addModal.open()
                 }}
-                search={search}
-                setSearch={(data) => setSearch(data)}
+                filter={filter}
+                setFilter={setFilter}
             />
             <div className="container">
                 <ul className={css.jobs_list}>
-                    {getFilteredList(search).map((job) => (
+                    {getFilteredList(filter).map((job) => (
                         <li className={css.jobs_item} key={job.job_id}>
                             <JobsCard
                                 title={job.title}

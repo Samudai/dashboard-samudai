@@ -6,11 +6,12 @@ import { JobsAddModal, JobsCard, JobsHeader, useBounty, useJobs } from 'componen
 import { JobsViewModal } from 'components/@pages/new-jobs/ui/jobs-view-modal';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Loader from 'components/Loader/Loader';
+import { useJobsFilter } from 'components/@pages/new-jobs/libs/hooks/use-jobs-filter';
 
 interface ArchiveProps {}
 
 const Archive: React.FC<ArchiveProps> = () => {
-    const [search, setSearch] = useState('');
+    const { filter, setFilter } = useJobsFilter();
 
     const { jobType } = useParams<{ jobType: string }>();
     const navigate = useNavigate();
@@ -40,16 +41,52 @@ const Archive: React.FC<ArchiveProps> = () => {
     const title = type === 'tasks' ? 'Archived Tasks' : 'Archived Bounties';
 
     const getFilteredOpportunityList = useCallback(() => {
-        return archivedOpportunities.filter((opportunity) =>
-            opportunity.title.toLowerCase().includes(search.toLowerCase())
-        );
-    }, [archivedOpportunities]);
+        let list = [...archivedOpportunities]
+        if (!list?.length) {
+            return [];
+        }
+        if (filter.search) {
+            list = list.filter(item => item.title.toLowerCase().includes(filter.search.toLowerCase()));
+        }
+        if (filter.dao_names.length) {
+            list = list.filter(item => filter.dao_names.includes(item.dao_name));
+        }
+        if (filter.tags.length) {
+            let check = false;
+            list = list.filter(item => {
+                if (!item.skills?.length) return false
+                    item.skills.forEach((skill: string) => {
+                        if (filter.tags.includes(skill)) check = true;
+                    })
+                return check;
+            });
+        }
+        return list;
+    }, [archivedOpportunities, filter]);
 
     const getFilteredBountyList = useCallback(() => {
-        return archivedBounties.filter((bounty) =>
-            bounty.title.toLowerCase().includes(search.toLowerCase())
-        );
-    }, [archivedBounties]);
+        let list = [...archivedBounties]
+        if (!list?.length) {
+            return [];
+        }
+        if (filter.search) {
+            list = list.filter(item => item.title.toLowerCase().includes(filter.search.toLowerCase()));
+        }
+        if (filter.dao_names.length) {
+            list = list.filter(item => filter.dao_names.includes(item.dao_name));
+        }
+        if (filter.tags.length) {
+            let check = false;
+            list = list.filter(item => {
+                if (!item.skills?.length) return false
+                    item.skills.forEach((skill: string) => {
+                        if (filter.tags.includes(skill)) check = true;
+                    })
+                return check;
+            });
+        }
+        return list;
+    }, [archivedBounties, filter]);
 
     const jobTitle = useMemo(() => {
         if (jobType === 'tasks') return 'Tasks';
@@ -79,8 +116,8 @@ const Archive: React.FC<ArchiveProps> = () => {
                 controls={{
                     filter: true,
                 }}
-                search={search}
-                setSearch={(data) => setSearch(data)}
+                filter={filter}
+                setFilter={setFilter}
             />
             <div className="container" data-analytics-parent="archived_tasks">
                 <ul className={css.jobs_list}>
