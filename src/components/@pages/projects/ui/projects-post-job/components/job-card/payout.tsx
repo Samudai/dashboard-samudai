@@ -38,16 +38,30 @@ const styles: StylesConfig<any> = {
     }),
 };
 
-export const Payout: React.FC<PayoutProps> = ({data, onChange, disabled}) => {
+export const Payout: React.FC<PayoutProps> = ({data: payoutData, onChange, disabled}) => {
   const [options, setOptions] = useState<Provider[]>([]);
   const [currencyList, setCurrencyList] = useState<IPaymentCurrency[]>(
     [] as IPaymentCurrency[]
   );
+  const [data, setData] = useState(payoutData);
 
   const { daoid } = useParams();
   const { data: providerData } = useGetProviderQuery(daoid!);
   const providerEth = useTypedSelector(selectProvider);
   const [getParcelBalance] = useGetParcelBalanceMutation();
+
+  useEffect(() => {
+    setData(payoutData);
+  }, [payoutData])
+
+  useEffect(() => {
+    if (!!data.providerId && !!options.length) {
+        const provider = options.find(item => item.provider_id === data.providerId);
+        if (provider) {
+            setData(({...payoutData, provider: provider, providerId: undefined}))
+        }
+    }
+  }, [data, options])
 
   useEffect(() => {
       // const opt = filteredOptions();
