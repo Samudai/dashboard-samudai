@@ -17,6 +17,7 @@ interface ProjectsPostJobProps {
 }
 
 export interface ITaskPayout {
+    providerId?: string;
     provider: Provider;
     currency: PayoutCurrency;
     amount: string | number;
@@ -79,7 +80,8 @@ export const ProjectsPostJob: React.FC<ProjectsPostJobProps> = ({ data, onClose,
                 payouts: opportunity?.payout?.map(item => ({
                     amount: String(item.payout_amount),
                     currency: item.payout_currency,
-                    provider: {} as Provider
+                    provider: {} as Provider,
+                    providerId: item.provider_id,
                 })) || []
             }]);
             setIsEdit(false);
@@ -91,7 +93,8 @@ export const ProjectsPostJob: React.FC<ProjectsPostJobProps> = ({ data, onClose,
                 payouts: bounty?.payout?.map(item => ({
                     amount: String(item.payout_amount),
                     currency: item.payout_currency,
-                    provider: {} as Provider
+                    provider: {} as Provider,
+                    providerId: item.provider_id,
                 })) || []
             }]);
             setIsEdit(false);
