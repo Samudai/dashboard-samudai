@@ -90,7 +90,7 @@ export const useCreateMessage = (dicussionId: string) => {
             if (file?.size > 1e7) return toast('Failure', 5000, 'Upload a smaller file', '')();
             setLoad(true);
             toast('Attention', 5000, 'Uploading file', '')();
-            await uploadFile(file, FileUploadType.DISCUSSIONS, StorageType.IPFS, dicussionId!);
+            await uploadFile(file, FileUploadType.DISCUSSIONS, StorageType.SPACES, dicussionId!);
             await fetchComments();
             setLoad(false);
         } catch (err: any) {

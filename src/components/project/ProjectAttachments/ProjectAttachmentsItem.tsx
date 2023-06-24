@@ -57,7 +57,7 @@ const ProjectAttachmentsItem: React.FC<ProjectAttachmentsItemProps> = ({
             <button
               className={styles.downloadBtn}
               onClick={() => {
-                downloadFile(url, StorageType.IPFS, name);
+                downloadFile(url, StorageType.SPACES, name);
               }}
             >
               <DownloadIcon />

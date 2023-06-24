@@ -55,8 +55,7 @@ const MessageComp: React.FC<MessageProps> = ({
         const imageUrl = window.URL || window.webkitURL;
       }
       if (!!data.attachment_link) {
-        const imageurl = await previewFile(data.attachment_link!, data.content!);
-        setImageUrl(imageurl);
+        setImageUrl(data.attachment_link);
       }
     })();
   }, []);

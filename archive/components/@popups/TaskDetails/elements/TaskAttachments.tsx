@@ -47,7 +47,7 @@ const TaskAttachments: React.FC<TaskAttachmentsProps> = ({ task, getTaskDeatils 
         if (!file) return toast('Failure', 5000, 'Invalid file type', '')();
         if (file?.size > 1e7) return toast('Failure', 5000, 'File size too large', '')();
         toast('Attention', 5000, 'Uploading file...', '')();
-        const res = await uploadFile(file, FileUploadType.TASK, StorageType.IPFS, task.task_id);
+        const res = await uploadFile(file, FileUploadType.TASK, StorageType.SPACES, task.task_id);
         setAttachments((prev) => [...prev, res as TaskFile]);
         setTimeout(() => {
             getTaskDeatils();
@@ -92,7 +92,7 @@ const TaskAttachments: React.FC<TaskAttachmentsProps> = ({ task, getTaskDeatils 
                                 <SwiperSlide className={styles.item} key={id}>
                                     <div
                                         onClick={() => {
-                                            downloadFile(file.url, StorageType.IPFS, file.name);
+                                            downloadFile(file.url, StorageType.SPACES, file.name);
                                         }}
                                         style={{ cursor: 'pointer' }}
                                     >
