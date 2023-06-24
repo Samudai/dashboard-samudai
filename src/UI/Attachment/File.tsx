@@ -6,6 +6,7 @@ import { FileHelper } from 'utils/helpers/FileHelper';
 import { openUrl } from 'utils/linkOpen';
 import styles from './styles/File.module.scss';
 import { FileIcon } from 'components/@pages/forum/ui/icons/file-icon';
+import { StorageType } from 'utils/types/FileUpload';
 
 
 interface FileProps {
@@ -30,7 +31,7 @@ const File: React.FC<FileProps> = ({
   useEffect(() => {
     (async () => {
       if(!url.startsWith('blob')){
-        const imageurl = await previewFile(url, name);
+        const imageurl = await previewFile(url, StorageType.IPFS, name);
         setImageUrl(imageurl);
       }
       else{
