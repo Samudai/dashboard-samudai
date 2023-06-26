@@ -4,7 +4,7 @@ import './Highlighter.scss';
 
 interface HighlighterProps {
   highlightClass?: string;
-  text: string;
+  text: string | null;
   search: string | RegExp;
 }
 
@@ -13,7 +13,7 @@ const Highlighter: React.FC<HighlighterProps> = ({
   search,
   highlightClass,
 }) => {
-  const { partials, highlight } = splitter(text, search);
+  const { partials, highlight } = splitter(text || '', search);
 
   return (
     <React.Fragment>

@@ -48,9 +48,7 @@ const SelectMembers: React.FC<SelectMembersProps> = ({
     //     });
     //   }
     // });
-    console.log('defaultOptions', formData[id]['members']);
     setDefaultOptions(formData[id]['members']);
-    console.log({ defaultOptions });
   }, [defaultOptions, formData, id, daoid]);
 
   const [search, setSearch] = useState('');
