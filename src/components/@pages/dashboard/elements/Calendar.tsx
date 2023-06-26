@@ -85,18 +85,23 @@ const Calendar: React.FC = () => {
                         className="cal-empty__img" 
                     />
 
-                    <p className="cal-empty__text">
-                        Connect your Calendar to have all your calendars.
-                    </p>
-
-                    {access === AccessEnums.AccessType.MANAGE_DAO && (
-                        <Button
-                            className="cal-empty__connectBtn"
-                            color="orange-outlined"
-                            onClick={() => navigate(`/${daoid}/settings/dao/integrations`)}
-                        >
-                            <span>Connect Calendar</span>
-                        </Button>
+                    {access === AccessEnums.AccessType.MANAGE_DAO ? (
+                        <>
+                            <p className="cal-empty__text">
+                                Connect your Calendar to have all your calendars.
+                            </p>
+                            <Button
+                                className="cal-empty__connectBtn"
+                                color="orange-outlined"
+                                onClick={() => navigate(`/${daoid}/settings/dao/integrations`)}
+                            >
+                                <span>Connect Calendar</span>
+                            </Button>
+                        </>
+                    ) : (
+                        <p className="cal-empty__text">
+                            Ask your admin to connect Calendar.
+                        </p>
                     )}
                 </div>
             )}

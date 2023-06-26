@@ -68,7 +68,6 @@ const SelectRole: React.FC<SelectRoleProps> = ({ roles, setFormData, id, formDat
     // );
     // console.log('list', list);
     // console.log('formData[id].roles', formData[id].roles);
-    console.log('defaultOptions', defaultOptions);
 
     return (
         <div className={styles.root}>
