@@ -33,6 +33,14 @@ interface ownProps {
     data: any;
     awaitingData?: any;
     payIds: any;
+    upcoming?: boolean;
+    awaiting?: boolean;
+    setTemp?: Dispatch<SetStateAction<boolean>>;
+    temp?: boolean;
+    updateStat: (txHash: string, status: string) => void;
+    data: any;
+    awaitingData?: any;
+    payIds: any;
 }
 
 const PaymentsTableItem: React.FC<ownProps> = ({
