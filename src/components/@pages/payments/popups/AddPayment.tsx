@@ -10,7 +10,7 @@ import { Gnosis, GnosisTypes, UserTokenBalance } from '@samudai_xyz/web3-sdk';
 import { UserTokenBalanceResponse } from '@samudai_xyz/web3-sdk/dist/types/tokenBalance/utils/types';
 import axios from 'axios';
 import clsx from 'clsx';
-import { ethers } from 'ethers';
+import { BigNumber, ethers } from 'ethers';
 import { selectAccount, selectActiveDao, selectProvider } from 'store/features/common/slice';
 import { selectSocket } from 'store/features/common/slice';
 import { useLazySearchMemberQuery } from 'store/services/Search/Search';
@@ -165,6 +165,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                     const res = (await value.getSafeBalance(
                         safeGnosisData.name
                     )) as GnosisTypes.SafeBalanceUsdResponse[];
+                    console.log(res);
                     if (res.length > 0) {
                         res.forEach((item: GnosisTypes.SafeBalanceUsdResponse, id: number) => {
                             currencyVal.push({
@@ -173,7 +174,12 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                                     : safeGnosisData.chain_id === 1 || safeGnosisData.chain_id === 5
                                     ? 'ETH'
                                     : 'MATIC',
-                                balance: ethers.utils.formatEther(item.balance),
+                                balance: item.token
+                                    ? ethers.utils.formatUnits(
+                                          BigNumber.from(item.balance),
+                                          item.token.decimals
+                                      )
+                                    : ethers.utils.formatEther(item.balance),
                                 token_address: item.tokenAddress,
                                 value: !!item.token
                                     ? item.token.name
@@ -187,6 +193,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                         setCurrencyList(currencyVal);
                     }
                 }
+                console.log(currencyVal);
             } else if (provider.name === 'parcel') {
                 if (!!safeParcelData.chain_id) {
                     setCurrency({} as IPaymentCurrency);
@@ -213,7 +220,12 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                                                   safeParcelData.chain_id === 5
                                                 ? 'ETH'
                                                 : 'MATIC',
-                                            balance: ethers.utils.formatEther(item.balance),
+                                            balance: item.token
+                                                ? ethers.utils.formatUnits(
+                                                      BigNumber.from(item.balance),
+                                                      item.token.decimals
+                                                  )
+                                                : ethers.utils.formatEther(item.balance),
                                             token_address: item.tokenAddress,
                                             value: !!item.token
                                                 ? item.token.name
@@ -229,7 +241,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                             }
                         });
                 }
-            } else if (provider.name === 'wallet') {
+            } else if (provider.name === 'wallet') { // TODO: Commented for now
                 setCurrency({} as IPaymentCurrency);
                 setCurrencyList([] as IPaymentCurrency[]);
                 const tokenBalance = new UserTokenBalance();
