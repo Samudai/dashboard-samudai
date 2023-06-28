@@ -1,7 +1,7 @@
-import { HeaderNavSubLinkPayload, getHeaderNav } from './getHeaderNav';
+import { HeaderNavSubLinkPayload, getHeaderNav, getProfileNav } from './getHeaderNav';
 
 export const getActiveNav = (pathname: string, payload?: HeaderNavSubLinkPayload) => {
-    for (let group of [...getHeaderNav()]) {
+    for (let group of [...getHeaderNav(), getProfileNav()]) {
         for (let link of group.sublinks) {
             let href = link.getHref(payload);
             let similar = link.exact ? pathname === href : pathname.startsWith(href);
