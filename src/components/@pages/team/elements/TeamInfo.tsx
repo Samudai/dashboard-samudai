@@ -8,7 +8,7 @@ import { selectActiveDao, selectRoles } from 'store/features/common/slice';
 import { useLazyGetDaoMemberInfoQuery } from 'store/services/Dao/dao';
 import { useGetProjectByMemberIdMutation } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import { returnData } from 'components/@pages/dashboard/popups/Activity/logs/LogMerge';
+import { returnData } from 'components/@pages/dashboard/ui/activity/logs/logs-merge';
 import ProjectActive from 'components/project/elements/ProjectActive';
 import NavButton from 'ui/@buttons/NavButton/NavButton';
 import SkillList from 'ui/SkillList/SkillList';

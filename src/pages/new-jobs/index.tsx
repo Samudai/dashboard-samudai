@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Applicant, JobsEnums } from '@samudai_xyz/gateway-consumer-types';
+import { selectTrialDashboard } from 'store/features/Onboarding/slice';
 import usePopup from 'hooks/usePopup';
+import { useTypedSelector } from 'hooks/useStore';
 import {
     JobsAddModal,
     JobsCard,
@@ -10,13 +12,11 @@ import {
     useJobs,
 } from 'components/@pages/new-jobs';
 import { JobsViewModal } from 'components/@pages/new-jobs/ui/jobs-view-modal';
+import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Loader from 'components/Loader/Loader';
 import { getMemberId } from 'utils/utils';
 import css from './jobs.module.scss';
-import { selectTrialDashboard } from 'store/features/Onboarding/slice';
-import { useTypedSelector } from 'hooks/useStore';
-import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
 import { useJobsFilter } from 'components/@pages/new-jobs/libs/hooks/use-jobs-filter';
 
 interface JobsProps {}
@@ -71,6 +71,8 @@ const Jobs: React.FC<JobsProps> = () => {
         return <Loader />;
     }
 
+    const jobs = getFilteredList(search);
+
     return (
         <div className={css.jobs} data-analytics-page="jobs_tasks">
             <JobsHeader
@@ -78,8 +80,8 @@ const Jobs: React.FC<JobsProps> = () => {
                 currentLink="Tasks"
                 title="Tasks"
                 onCreator={() => {
-                    if (trialDashboard) discordModal.open()
-                    else addModal.open()
+                    if (trialDashboard) discordModal.open();
+                    else addModal.open();
                 }}
                 filter={filter}
                 setFilter={setFilter}
@@ -102,14 +104,18 @@ const Jobs: React.FC<JobsProps> = () => {
                                     };
                                 })}
                                 tags={job.skills}
-                                onApply={() => viewModal.open({ data: job, apply_tab: true, type: 'task' })}
-                                onView={() => viewModal.open({
-                                    data: job,
-                                    apply_tab: false,
-                                    type: 'task',
-                                    status: getApplicantDetails(job.job_id)?.status,
-                                    closed: job.status === 'closed',
-                                })}
+                                onApply={() =>
+                                    viewModal.open({ data: job, apply_tab: true, type: 'task' })
+                                }
+                                onView={() =>
+                                    viewModal.open({
+                                        data: job,
+                                        apply_tab: false,
+                                        type: 'task',
+                                        status: getApplicantDetails(job.job_id)?.status,
+                                        closed: job.status === 'closed',
+                                    })
+                                }
                                 settings={{
                                     onArchive: () => archiveOpportunity(job.job_id),
                                     onSave: () => FavouriteOpportunity(job.job_id),
@@ -170,7 +176,7 @@ const Jobs: React.FC<JobsProps> = () => {
                 }
             />
             <PopupBox active={discordModal.active} onClose={discordModal.toggle}>
-                <ConnectDiscordModal onClose={discordModal.close}/>
+                <ConnectDiscordModal onClose={discordModal.close} />
             </PopupBox>
         </div>
     );
