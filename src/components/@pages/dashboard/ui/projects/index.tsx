@@ -7,8 +7,9 @@ import { useGetProjectByMemberIdMutation } from 'store/services/userProfile/user
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
-import { ProjectsItem, ProjectsSkeleton } from './components';
 import './projects.scss';
+import ProjectsSkeleton from '../../elements/Projects/ProjectsSkeleton';
+import ProjectsItem from '../../elements/Projects/ProjectsItem';
 
 enum ProjectStatuses {
     Progress = 'progress',

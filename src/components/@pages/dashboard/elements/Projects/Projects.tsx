@@ -8,7 +8,8 @@ import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
 import '../../styles/Projects.scss';
-import { ProjectsItem, ProjectsSkeleton } from '../../ui/projects/components';
+import ProjectsSkeleton from './ProjectsSkeleton';
+import ProjectsItem from './ProjectsItem';
 
 enum ProjectStatuses {
     Progress = 'progress',
