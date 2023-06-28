@@ -8,7 +8,7 @@ import { selectActiveDao, selectRoles } from 'store/features/common/slice';
 import { useLazyGetDaoMemberInfoQuery } from 'store/services/Dao/dao';
 import { useGetProjectByMemberIdMutation } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import { returnData } from 'components/@pages/dashboard/popups/Activity/logs/LogMerge';
+import { returnData } from 'components/@pages/dashboard/ui/activity/logs/logs-merge';
 import ProjectActive from 'components/project/elements/ProjectActive';
 import NavButton from 'ui/@buttons/NavButton/NavButton';
 import SkillList from 'ui/SkillList/SkillList';
@@ -92,11 +92,11 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
 
     return (
         <ul className={css.root}>
-            <li>
+            {/* <li>
                 <p className={css.departments}>
                     Department <span>Design</span>
                 </p>
-            </li>
+            </li> */}
             {/* Tasks */}
             <li className={css.tasks}>
                 <div className={css.block}>
@@ -104,9 +104,7 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
                         Closed Tasks
                     </h4>
                     <p className={css.block_value}>
-                        {selectedMember?.projects
-                            ?.filter((val) => val.access !== 'hidden')
-                            ?.reduce((a, b) => a + (b?.completed_task_count || 0), 0)}
+                        {user?.closed_task || ''}
                     </p>
                 </div>
                 <div className={css.block}>
@@ -114,9 +112,7 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
                         Open Tasks
                     </h4>
                     <p className={css.block_value}>
-                        {selectedMember?.projects
-                            ?.filter((val) => val.access !== 'hidden')
-                            ?.reduce((a, b) => a + (b?.task_count || 0), 0)}
+                        {user?.open_task || ''}
                     </p>
                 </div>
             </li>
@@ -183,7 +179,6 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
                     <Swiper className={css.projectsSwiper} {...sliderSettings}>
                         {data?.data
                             ?.filter((project) => project.completed === false)
-                            .slice(0, 3)
                             .map((project) => (
                                 <SwiperSlide className={css.projectsSlide} key={project.project_id}>
                                     <ProjectActive project={project} />

@@ -4,6 +4,7 @@ import usePopup from 'hooks/usePopup';
 import {
     JobsAddModal,
     JobsCard,
+    JobsEmpty,
     JobsHeader,
     JobsStat,
     JobsTabs,
@@ -12,13 +13,16 @@ import {
     useJobs,
     useSubmissions,
 } from 'components/@pages/new-jobs';
+import { FilterIcon } from 'components/@pages/new-jobs/ui/icons';
 import { JobsViewModal } from 'components/@pages/new-jobs/ui/jobs-view-modal';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Loader from 'components/Loader/Loader';
+import Sprite from 'components/sprite';
+import EyeIcon from 'ui/SVG/EyeIcon';
 import SidebarIcons from 'ui/SVG/sidebar';
 import { getMemberId } from 'utils/utils';
 import css from './applicants.module.scss';
-import { useNavigate } from 'react-router-dom';
+import Button from 'ui/@buttons/Button/Button';
 import { useJobsFilter } from 'components/@pages/new-jobs/libs/hooks/use-jobs-filter';
 
 const Applicants: React.FC = () => {
@@ -27,7 +31,6 @@ const Applicants: React.FC = () => {
     const [submissions, setSubmissions] = useState<Submission[]>([]);
 
     const { filter, setFilter } = useJobsFilter();
-    const navigate = useNavigate();
     const memberId = getMemberId();
     const { archiveOpportunity, removeOpportunity } = useJobs(true);
     const { archiveBounty, removeBounty } = useBounty(true);
@@ -57,8 +60,8 @@ const Applicants: React.FC = () => {
         await getApplicantsForMember(memberId).then((res) => setApplicants(res));
     };
 
-    const fetchSubmissions = async () => {
-        await getSubmissionsForMember(memberId).then((res) => setSubmissions(res));
+    const fetchSubmissions = () => {
+        getSubmissionsForMember(memberId).then((res) => setSubmissions(res));
     };
 
     useEffect(() => {
@@ -86,6 +89,9 @@ const Applicants: React.FC = () => {
         return <Loader />;
     }
 
+    const taskListRender = getFilteredOpportunityList(filter);
+    const bountyListRender = getFilteredBountyList(filter);
+
     return (
         <div className={css.applicants} data-analytics-page="jobs_applicants">
             <JobsHeader
@@ -110,12 +116,12 @@ const Applicants: React.FC = () => {
                     {/* <div className={css.stats_item}>
                         <JobsStat
                             icon={<EyeIcon className={css.stats_icon_orange} />}
-                            value={0}
+                            value="NaN"
                             title="Total Views"
                         />
                     </div>
                     <div className={css.stats_item}>
-                        <JobsStat icon={<FilterIcon />} value="25" title="CTR %" />
+                        <JobsStat icon={<FilterIcon />} value="NaN" title="CTR %" />
                     </div> */}
                 </div>
 
@@ -125,97 +131,144 @@ const Applicants: React.FC = () => {
                         tabs={[
                             {
                                 name: 'tasks',
-                                count: getFilteredOpportunityList(filter).length,
+                                count: taskListRender.length,
                             },
                             {
                                 name: 'bounty',
-                                count: getFilteredBountyList(filter).length,
+                                count: bountyListRender.length,
                             },
                         ]}
                         onChange={(tab) => setActiveTab(tab.name)}
                     />
 
-                    <ul className={css.content_list}>
-                        {activeTab === 'tasks' ? (
-                            <>
-                                {getFilteredOpportunityList(filter).map((job) => (
-                                    <li className={css.content_item} key={job.job_id}>
-                                        <JobsCard
-                                            title={job.title}
-                                            projectName={job?.project_name}
-                                            daoName={job?.dao_name}
-                                            daoId={job.dao_id}
-                                            reviewer={job.poc_member}
-                                            applicants={{
-                                                count: job.total_applicant_count,
-                                                href: `/jobs/applicants/${
-                                                    job.job_id
-                                                }/${activeTab.toLowerCase()}`,
-                                            }}
-                                            payout={job.payout?.map((payout) => {
-                                                return {
-                                                    currency: payout.payout_currency,
-                                                    value: payout.payout_amount,
-                                                    icon: '/img/tokens/ethereum-blue.png',
-                                                };
-                                            })}
-                                            tags={job.skills}
-                                            onView={() => {
-                                                navigate(`/jobs/applicants/${job.job_id }/${activeTab.toLowerCase()}`)
-                                            }}
-                                            settings={{
-                                                onArchive: () => archiveOpportunity(job.job_id),
-                                                onEdit: () =>
-                                                    editModal.open({ data: job, type: 'task' }),
-                                                onRemove: () => removeOpportunity(job.job_id),
-                                            }}
-                                        />
-                                    </li>
-                                ))}
-                            </>
-                        ) : (
-                            <>
-                                {getFilteredBountyList(filter).map((bounty) => (
-                                    <li className={css.content_item} key={bounty.bounty_id}>
-                                        <JobsCard
-                                            title={bounty.title}
-                                            projectName={bounty?.project_name}
-                                            daoName={bounty?.dao_name}
-                                            daoId={bounty.dao_id}
-                                            reviewer={bounty.poc_member}
-                                            applicants={{
-                                                count: bounty.total_applicant_count,
-                                                href: `/jobs/applicants/${
-                                                    bounty.bounty_id
-                                                }/${activeTab.toLowerCase()}`,
-                                            }}
-                                            winners={bounty.winner_count}
-                                            payout={bounty.payout?.map((payout) => {
-                                                return {
-                                                    currency: payout.payout_currency,
-                                                    value: payout.payout_amount,
-                                                    icon: '/img/tokens/ethereum-blue.png',
-                                                };
-                                            })}
-                                            tags={bounty.skills}
-                                            onView={() => {
-                                                navigate(`/jobs/applicants/${bounty.bounty_id}/${activeTab.toLowerCase()}`)
-                                            }}
-                                            settings={{
-                                                onArchive: () => archiveBounty(bounty.bounty_id),
-                                                onEdit: () =>
-                                                    editModal.open({
+                    {activeTab === 'tasks' ? (
+                        <>
+                            {taskListRender.length > 0 ? (
+                                <ul className={css.content_list}>
+                                    {taskListRender.map((job) => (
+                                        <li className={css.content_item} key={job.job_id}>
+                                            <JobsCard
+                                                title={job.title}
+                                                projectName={job?.project_name}
+                                                daoName={job?.dao_name}
+                                                daoId={job.dao_id}
+                                                reviewer={job.poc_member}
+                                                applicants={{
+                                                    count: job.total_applicant_count,
+                                                    href: `/jobs/applicants/${
+                                                        job.job_id
+                                                    }/${activeTab.toLowerCase()}`,
+                                                }}
+                                                payout={job.payout?.map((payout) => {
+                                                    return {
+                                                        currency: payout.payout_currency,
+                                                        value: payout.payout_amount,
+                                                        icon: '/img/tokens/ethereum-blue.png',
+                                                    };
+                                                })}
+                                                tags={job.skills}
+                                                onView={() =>
+                                                    viewModal.open({
+                                                        data: job,
+                                                        apply_tab: false,
+                                                        type: 'task',
+                                                        status: getApplicantDetails(job.job_id)
+                                                            ?.status,
+                                                    })
+                                                }
+                                                settings={{
+                                                    onArchive: () => archiveOpportunity(job.job_id),
+                                                    onEdit: () =>
+                                                        editModal.open({
+                                                            data: job,
+                                                            type: 'task',
+                                                        }),
+                                                    onRemove: () => removeOpportunity(job.job_id),
+                                                }}
+                                            />
+                                        </li>
+                                    ))}
+                                </ul>
+                            ) : (
+                                <div className={css.empty}>
+                                    <JobsEmpty 
+                                        title="You have no tasks created! Create a Task."
+                                    />
+                                    <Button 
+                                        className={css.empty_btn}
+                                        color="orange-outlined"
+                                    >
+                                        <span>Post a Job</span>
+                                    </Button>
+                                </div>
+                            )}
+                        </>
+                    ) : (
+                        <>
+                            {bountyListRender.length > 0 ? (
+                                <ul className={css.content_list}>
+                                    {bountyListRender.map((bounty) => (
+                                        <li className={css.content_item} key={bounty.bounty_id}>
+                                            <JobsCard
+                                                title={bounty.title}
+                                                projectName={bounty?.project_name}
+                                                daoName={bounty?.dao_name}
+                                                daoId={bounty.dao_id}
+                                                reviewer={bounty.poc_member}
+                                                applicants={{
+                                                    count: bounty.total_applicant_count,
+                                                    href: `/jobs/applicants/${
+                                                        bounty.bounty_id
+                                                    }/${activeTab.toLowerCase()}`,
+                                                }}
+                                                winners={bounty.winner_count}
+                                                payout={bounty.payout?.map((payout) => {
+                                                    return {
+                                                        currency: payout.payout_currency,
+                                                        value: payout.payout_amount,
+                                                        icon: '/img/tokens/ethereum-blue.png',
+                                                    };
+                                                })}
+                                                tags={bounty.skills}
+                                                onView={() =>
+                                                    viewModal.open({
                                                         data: bounty,
+                                                        apply_tab: false,
                                                         type: 'bounty',
-                                                    }),
-                                                onRemove: () => removeBounty(bounty.bounty_id),
-                                            }}
-                                        />
-                                    </li>
-                                ))}
-                            </>
-                        )}
-                    </ul>
+                                                        status: getSubmissionDetails(
+                                                            bounty.bounty_id
+                                                        )?.status,
+                                                    })
+                                                }
+                                                settings={{
+                                                    onArchive: () =>
+                                                        archiveBounty(bounty.bounty_id),
+                                                    onEdit: () =>
+                                                        editModal.open({
+                                                            data: bounty,
+                                                            type: 'bounty',
+                                                        }),
+                                                    onRemove: () => removeBounty(bounty.bounty_id),
+                                                }}
+                                            />
+                                        </li>
+                                    ))}
+                                </ul>
+                            ) : (
+                                <div className={css.empty}>
+                                    <JobsEmpty 
+                                        title="You have no tasks created! Create a Task."
+                                    />
+                                    <Button 
+                                        className={css.empty_btn}
+                                        color="orange-outlined"
+                                    >
+                                        <span>Post a Job</span>
+                                    </Button>
+                                </div>
+                            )}
+                        </>
+                    )}
                 </div>
             </div>
             <PopupBox
