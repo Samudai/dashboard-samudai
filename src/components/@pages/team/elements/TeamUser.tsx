@@ -1,14 +1,6 @@
-import { Member, TeamMemberResponse } from '@samudai_xyz/gateway-consumer-types';
+import { TeamMemberResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
-import Sprite from 'components/sprite';
-import Rating from 'ui/Rating/Rating';
-import LocationIcon from 'ui/SVG/LocationIcon';
-import MedalIcon from 'ui/SVG/MedalIcon';
-import ChartIcons from 'ui/SVG/chart';
-import SkillList from 'ui/SkillList/SkillList';
-import { IUser } from 'utils/types/User';
-import styles1 from '../styles/TeamInfo.module.scss';
 import styles from '../styles/TeamUser.module.scss';
 
 interface TeamUserProps {
@@ -20,7 +12,7 @@ const TeamUser: React.FC<TeamUserProps> = ({ user }) => {
     return (
         <div className={styles.root}>
             <p className={styles.date}>
-                Member since {dayjs(user.member_since).format('DD, MMM YYYY')}
+                Member since {dayjs(user.member?.created_at).format('DD, MMM YYYY')}
             </p>
             <div className={styles.user}>
                 <div className={styles.userImg}>
@@ -34,11 +26,11 @@ const TeamUser: React.FC<TeamUserProps> = ({ user }) => {
                     <h5 className={styles.userName}>
                         {user?.member?.name || user?.member?.username}
                     </h5>
-                    <p className={styles.userProf}>Senior UI Designer</p>
-                    <p className={styles.userLocation}>
+                    <p className={styles.userProf}>{user.member?.present_role || ''}</p>
+                    {/* <p className={styles.userLocation}>
                         <Sprite url="/img/sprite.svg#location" />
                         <span>San Francisco, California</span>
-                    </p>
+                    </p> */}
                     <p className={styles.userId}>@{user?.member?.username}</p>
                 </div>
             </div>
@@ -54,7 +46,7 @@ const TeamUser: React.FC<TeamUserProps> = ({ user }) => {
         </div> */}
                 <div className={styles.dataRight}>
                     <p className={styles.dataTask}>
-                        {user?.projects?.filter((val) => val.access !== 'hidden')?.length}
+                        {user?.projects?.length}
                     </p>
                     <p className={styles.dataSubtitle}>Projects</p>
                 </div>
