@@ -1,23 +1,25 @@
+import { Skeleton } from 'components/new-skeleton';
+import Sprite from 'components/sprite';
 import React, { useMemo } from 'react';
+import Button from 'ui/@buttons/Button/Button';
+import { Stars } from 'ui/stars';
 import { DaoReviewsItem } from '../dao-reviews-item';
 import { DaoBlockSkeleton } from '../dao-skeleton';
-import clsx from 'clsx';
-import usePopup from 'hooks/usePopup';
-import { ReviewsAddPopup } from 'components/@pages/dashboard';
+import css from './dao-reviews.module.scss';
 import useFetchDao from 'components/@pages/new-discovery/lib/hooks/use-fetch-dao';
+import clsx from 'clsx';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
-import { Skeleton } from 'components/new-skeleton';
-import Sprite from 'components/sprite';
-import Button from 'ui/@buttons/Button/Button';
-import { Stars } from 'ui/stars';
-import css from './dao-reviews.module.scss';
+import usePopup from 'hooks/usePopup';
+import AddReviewPopup from 'components/@pages/dashboard/elements/Reviews/popups/AddReviewPopup';
 
-interface DaoReviewsProps {}
+interface DaoReviewsProps {
+
+}
 
 export const DaoReviews: React.FC<DaoReviewsProps> = (props) => {
-    const { reviewList, reviewLoading, daoData } = useFetchDao();
+    const {reviewList, reviewLoading, daoData} = useFetchDao()
     const reviewsModal = usePopup();
     const reviewAdd = usePopup();
 
@@ -25,27 +27,28 @@ export const DaoReviews: React.FC<DaoReviewsProps> = (props) => {
         if (!reviewList.length) return null;
         const total = reviewList.reduce((total: number, review: any) => total + review.rating, 0);
         return total / reviewList.length;
-    }, [reviewList]);
+    }, [reviewList])
 
-    if (reviewLoading) {
+    if(reviewLoading) {
         return (
             <>
-                <Skeleton
+                <Skeleton 
                     styles={{
                         maxWidth: 155,
                         height: 33,
                         borderRadius: 5,
-                        marginBottom: 16,
+                        marginBottom: 16,  
                     }}
                 />
 
                 <DaoBlockSkeleton />
             </>
-        );
+        )
     }
 
     return (
         <div className={css.reviews}>
+            
             <div className={css.head}>
                 <h3 className={css.head_title}>Reviews</h3>
                 <div className={css.head_btn_container}>
@@ -54,10 +57,7 @@ export const DaoReviews: React.FC<DaoReviewsProps> = (props) => {
                             Add Review
                         </Button>
                     )}
-                    <button
-                        className={css.head_link}
-                        onClick={() => reviewList.length && reviewsModal.open()}
-                    >
+                    <button className={css.head_link} onClick={() => reviewList.length && reviewsModal.open()}>
                         <Sprite url="/img/sprite.svg#arrow-send" />
                     </button>
                 </div>
@@ -66,13 +66,14 @@ export const DaoReviews: React.FC<DaoReviewsProps> = (props) => {
             <div className={css.content}>
                 {overallRating === null && (
                     <div className={css.empty}>
+
                         <div className={css.empty_left}>
                             <div className={css.empty_rating}>
                                 <span>4.2</span>
                             </div>
 
-                            <Stars
-                                className={css.empty_stars}
+                            <Stars 
+                                className={css.empty_stars} 
                                 rate={3}
                                 size={17}
                                 colorActive="#1F2123"
@@ -93,6 +94,7 @@ export const DaoReviews: React.FC<DaoReviewsProps> = (props) => {
                                 <span>Add Rating</span>
                             </Button>
                         </div>
+
                     </div>
                 )}
                 {overallRating !== null && (
@@ -105,7 +107,7 @@ export const DaoReviews: React.FC<DaoReviewsProps> = (props) => {
                         </div>
 
                         <ul className={css.list}>
-                            {reviewList.slice(0, 2).map((item) => (
+                            {reviewList.slice(0,2).map((item) => (
                                 <li className={css.list_item} key={item.id}>
                                     <DaoReviewsItem data={item} />
                                 </li>
@@ -115,15 +117,13 @@ export const DaoReviews: React.FC<DaoReviewsProps> = (props) => {
                 )}
             </div>
             <PopupBox active={reviewAdd.active} onClose={reviewAdd.toggle}>
-                <ReviewsAddPopup onClose={reviewAdd.close} />
+                <AddReviewPopup
+                    onClose={reviewAdd.close}
+                />
             </PopupBox>
             <PopupBox active={reviewsModal.active} onClose={reviewsModal.toggle}>
                 <Popup className={css.popup_root}>
-                    <PopupTitle
-                        className={css.popup_title}
-                        title="Reviews"
-                        icon="/img/icons/file.png"
-                    />
+                    <PopupTitle className={css.popup_title} title='Reviews' icon="/img/icons/file.png" />
                     <ul className={clsx(css.list, css.popup_list)}>
                         {reviewList.map((item) => (
                             <li className={css.list_item} key={item.id}>
@@ -135,4 +135,4 @@ export const DaoReviews: React.FC<DaoReviewsProps> = (props) => {
             </PopupBox>
         </div>
     );
-};
+}

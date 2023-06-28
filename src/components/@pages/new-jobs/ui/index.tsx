@@ -7,4 +7,3 @@ export { JobsAddModal } from './jobs-add-modal';
 export { JobsProfileModal } from './jobs-porifle-modal';
 export { JobsSubmissionModal } from './jobs-submission-modal';
 export { JobsChat } from './jobs-chat';
-export { JobsEmpty } from './jobs-empty';

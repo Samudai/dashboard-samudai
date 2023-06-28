@@ -160,19 +160,6 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
     };
 
     const onSave = () => {
-        if (!state.title) {
-            return toast('Attention', 5000, 'Title is required', '')();
-        }
-        if (!state.departments.length) {
-            return toast('Attention', 5000, 'Please add Departments', '')();
-        }
-        if (!state.reviewer) {
-            return toast('Attention', 5000, 'Please add Reviewer', '')();
-        }
-        if (!state.contributors.length) {
-            return toast('Attention', 5000, 'Please add Contributors', '')();
-        }
-
         const payload = {
             task: {
                 task_id: taskData?.task_id!,
@@ -352,9 +339,9 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                         maxOptions={3}
                         addLabel="Add Department"
                         data-analytics-click={
-                            editMode ? 'task_details_edit_department' : 'task_details_department'
-                        }
-                        offerHints={departmentList}
+                        editMode ? 'task_details_edit_department' : 'task_details_department'
+                    }
+                    offerHints={departmentList}
                         disabled={!editMode}
                         voidLabel={
                             <p className={css.creator_departments_void}>
@@ -368,6 +355,7 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                                 )}
                             </p>
                         }
+                        title='Departments'
                         box
                     />
                 )}
@@ -404,7 +392,7 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                     <div className={css.creator_members}>
                         <div className={css.creator_members_col}>
                             <ProjectsMember
-                                title="Reviewer*"
+                                title="Reviewer"
                                 values={state.reviewer ? [state.reviewer] : []}
                                 onChange={([reviewer]) => setState({ reviewer: reviewer || null })}
                                 single
@@ -419,7 +407,7 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                                 setState({ contributors: contributors || null })
                             }
                                 disabled={!editMode}
-                                title="Contributors*"
+                                title="Contributors"
                             />
                         </div>
                     </div>

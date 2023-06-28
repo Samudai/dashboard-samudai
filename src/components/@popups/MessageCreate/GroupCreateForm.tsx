@@ -77,6 +77,8 @@ const GroupCreateForm: React.FC<GroupCreateFormProps> = ({ onClose }) => {
         }
     }, [currMode, activeChat]);
 
+    console.log(defaultValues);
+
     const {
         register,
         handleSubmit,

@@ -3,7 +3,6 @@ import { useClickOutside } from 'hooks/useClickOutside';
 import React, { useState } from 'react';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import css from './TeamFilter.module.scss';
-import clsx from 'clsx';
 
 interface TeamFilterProps {
     departments: string[];
@@ -14,7 +13,6 @@ interface TeamFilterProps {
 export const TeamFilter: React.FC<TeamFilterProps> = ({
     departments,
     selected,
-    onChange,
 }) => {
     const [activeDropdown, setActiveDropdown] = useState(false);
     const ref = useClickOutside<HTMLDivElement>(() => setActiveDropdown(false));
@@ -36,7 +34,7 @@ export const TeamFilter: React.FC<TeamFilterProps> = ({
             </button>
 
             {activeDropdown && (
-                <ul className={clsx('orange-scrollbar', css.dropdown)}>
+                <ul className={css.dropdown}>
                     {departments.map((item) => (
                         <li 
                             className={css.dropdown_item} 
@@ -45,13 +43,6 @@ export const TeamFilter: React.FC<TeamFilterProps> = ({
                             <Checkbox 
                                 className={css.checkbox} 
                                 active={isSelected(item)} 
-                                onClick={() => {
-                                    if (selected.includes(item)) {
-                                        onChange(selected.filter(skill => skill !== item))
-                                    } else {
-                                        onChange([...selected, item])
-                                    }
-                                }}
                             />
                             <span
                                 className={css.name}

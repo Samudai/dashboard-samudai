@@ -23,46 +23,6 @@
 
 .list_item {
     margin: 8px 4px 0;
-
-    &:nth-child(4n + 1) {
-        [data-role='us-container'] {
-            background: #fdc087;
-
-            p {
-                color: #944700;
-            }
-        }
-    }
-
-    &:nth-child(4n + 2) {
-        [data-role='us-container'] {
-            background: #b2ffc3;
-
-            p {
-                color: #00a925;
-            }
-        }
-    }
-
-    &:nth-child(4n + 3) {
-        [data-role='us-container'] {
-            background: #ddc3f5;
-
-            p {
-                color: #aa52ff;
-            }
-        }
-    }
-
-    &:nth-child(4n + 3) {
-        [data-role='us-container'] {
-            background: #9cdbff;
-
-            p {
-                color: #0aa7ff;
-            }
-        }
-    }
 }
 
 .addBtn {
@@ -81,7 +41,7 @@
         margin-left: 8px;
         font: 600 14px/1 $lato;
         color: $clr-orange;
-        transform: translateY(0.1em);
+        transform: translateY(.1em);
     }
 }
 
@@ -89,21 +49,11 @@
     display: flex;
     flex-direction: column;
     width: 100%;
-}
-
-.skel_list {
-    display: flex;
-    flex-wrap: wrap;
-    margin: -16px -4px 0;
-}
-
-.skel_item {
-    margin: 16px 4px 0;
+    align-items: center;
 }
 
 .skel_text {
-    margin-top: 10px;
-
+    width: 160px;
     text-align: center;
     font: 400 16px/1.25 $lato;
     color: $clr-gray-dark;
