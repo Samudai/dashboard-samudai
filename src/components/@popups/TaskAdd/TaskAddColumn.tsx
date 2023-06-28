@@ -291,11 +291,11 @@ const TaskAddColumn: React.FC<ColumnAddProps> = ({
                 formatOptionLabel={(data: any) => (
                     <>
                         <div
-                            className={styles.payments_select__content}
+                            className="payments-select__content"
                             style={{ color: 'white' }}
                             data-analytics-click={'select_' + data.label}
                         >
-                            <p className={styles.payments_select__text}>{data.label}</p>
+                            <p className="payments-select__text">{data.label}</p>
                         </div>
                     </>
                 )}

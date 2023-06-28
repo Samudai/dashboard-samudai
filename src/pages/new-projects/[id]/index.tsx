@@ -129,7 +129,7 @@ const ProjectsBoard: React.FC = () => {
                                         setReviewer(member);
                                         setCheck(true);
                                     }}
-                                    // icon={<PersonAddIcon style={{ width: '55%', height: '55%' }} />}
+                                    icon={<PersonAddIcon style={{ width: '55%', height: '55%' }} />}
                                     disabled={!access}
                                 />
                             </div>

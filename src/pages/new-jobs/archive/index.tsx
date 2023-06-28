@@ -2,14 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import usePopup from 'hooks/usePopup';
 import css from 'pages/new-jobs/jobs.module.scss';
-import {
-    JobsAddModal,
-    JobsCard,
-    JobsEmpty,
-    JobsHeader,
-    useBounty,
-    useJobs,
-} from 'components/@pages/new-jobs';
+import { JobsAddModal, JobsCard, JobsHeader, useBounty, useJobs } from 'components/@pages/new-jobs';
 import { JobsViewModal } from 'components/@pages/new-jobs/ui/jobs-view-modal';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Loader from 'components/Loader/Loader';
@@ -111,9 +104,6 @@ const Archive: React.FC<ArchiveProps> = () => {
         return <Loader />;
     }
 
-    const tasksList = getFilteredOpportunityList();
-    const bountyList = getFilteredBountyList();
-
     return (
         <div className={css.jobs} data-analytics-page="jobs_archive">
             <JobsHeader
@@ -130,97 +120,81 @@ const Archive: React.FC<ArchiveProps> = () => {
                 setFilter={setFilter}
             />
             <div className="container" data-analytics-parent="archived_tasks">
-                {type === 'tasks' && (
-                    <>
-                        {tasksList.length > 0 ? (
-                            <ul className={css.jobs_list}>
-                                {tasksList.map((job) => (
-                                    <li className={css.jobs_item} key={job.job_id}>
-                                        <JobsCard
-                                            title={job.title}
-                                            projectName={job?.project_name}
-                                            daoName={job?.dao_name}
-                                            daoId={job.dao_id}
-                                            reviewer={job.poc_member}
-                                            payout={job.payout?.map((payout) => {
-                                                return {
-                                                    currency: payout.payout_currency,
-                                                    value: payout.payout_amount,
-                                                    icon: '/img/tokens/ethereum-blue.png',
-                                                };
-                                            })}
-                                            onView={() =>
-                                                viewModal.open({
-                                                    data: job,
-                                                    apply_tab: false,
-                                                    type: 'task',
-                                                })
-                                            }
-                                            tags={job.skills}
-                                            settings={{
-                                                onUnarchive: () => unarchiveOpportunity(job.job_id),
-                                                onEdit: () =>
-                                                    editModal.open({ data: job, type: 'task' }),
-                                                onRemove: () => removeOpportunity(job.job_id),
-                                            }}
-                                            data-analytics-click={job.dao_id}
-                                        />
-                                    </li>
-                                ))}
-                            </ul>
-                        ) : (
-                            <JobsEmpty title="You have no archived tasks yet!" />
-                        )}
-                    </>
-                )}
-
-                {type === 'bounty' && (
-                    <>
-                        {bountyList.length > 0 ? (
-                            <ul className={css.jobs_list}>
-                                {bountyList.map((bounty) => (
-                                    <li className={css.content_item} key={bounty.bounty_id}>
-                                        <JobsCard
-                                            title={bounty.title}
-                                            projectName={bounty?.project_name}
-                                            daoName={bounty?.dao_name}
-                                            daoId={bounty.dao_id}
-                                            reviewer={bounty.poc_member}
-                                            winners={bounty.winner_count}
-                                            payout={bounty.payout?.map((payout) => {
-                                                return {
-                                                    currency: payout.payout_currency,
-                                                    value: payout.payout_amount,
-                                                    icon: '/img/tokens/ethereum-blue.png',
-                                                };
-                                            })}
-                                            onView={() =>
-                                                viewModal.open({
-                                                    data: bounty,
-                                                    apply_tab: false,
-                                                    type: 'bounty',
-                                                })
-                                            }
-                                            tags={bounty.skills}
-                                            settings={{
-                                                onUnarchive: () =>
-                                                    unarchiveBounty(bounty.bounty_id),
-                                                onEdit: () =>
-                                                    editModal.open({
-                                                        data: bounty,
-                                                        type: 'bounty',
-                                                    }),
-                                                onRemove: () => removeBounty(bounty.bounty_id),
-                                            }}
-                                        />
-                                    </li>
-                                ))}
-                            </ul>
-                        ) : (
-                            <JobsEmpty title="You have no archived tasks yet!" />
-                        )}
-                    </>
-                )}
+                <ul className={css.jobs_list}>
+                    {type === 'tasks' ? (
+                        <>
+                            {getFilteredOpportunityList().map((job) => (
+                                <li className={css.jobs_item} key={job.job_id}>
+                                    <JobsCard
+                                        title={job.title}
+                                        projectName={job?.project_name}
+                                        daoName={job?.dao_name}
+                                        daoId={job.dao_id}
+                                        reviewer={job.poc_member}
+                                        payout={job.payout?.map((payout) => {
+                                            return {
+                                                currency: payout.payout_currency,
+                                                value: payout.payout_amount,
+                                                icon: '/img/tokens/ethereum-blue.png',
+                                            };
+                                        })}
+                                        onView={() =>
+                                            viewModal.open({
+                                                data: job,
+                                                apply_tab: false,
+                                                type: 'task',
+                                            })
+                                        }
+                                        tags={job.skills}
+                                        settings={{
+                                            onUnarchive: () => unarchiveOpportunity(job.job_id),
+                                            onEdit: () =>
+                                                editModal.open({ data: job, type: 'task' }),
+                                            onRemove: () => removeOpportunity(job.job_id),
+                                        }}
+                                        data-analytics-click={job.dao_id}
+                                    />
+                                </li>
+                            ))}
+                        </>
+                    ) : (
+                        <>
+                            {getFilteredBountyList().map((bounty) => (
+                                <li className={css.content_item} key={bounty.bounty_id}>
+                                    <JobsCard
+                                        title={bounty.title}
+                                        projectName={bounty?.project_name}
+                                        daoName={bounty?.dao_name}
+                                        daoId={bounty.dao_id}
+                                        reviewer={bounty.poc_member}
+                                        winners={bounty.winner_count}
+                                        payout={bounty.payout?.map((payout) => {
+                                            return {
+                                                currency: payout.payout_currency,
+                                                value: payout.payout_amount,
+                                                icon: '/img/tokens/ethereum-blue.png',
+                                            };
+                                        })}
+                                        onView={() =>
+                                            viewModal.open({
+                                                data: bounty,
+                                                apply_tab: false,
+                                                type: 'bounty',
+                                            })
+                                        }
+                                        tags={bounty.skills}
+                                        settings={{
+                                            onUnarchive: () => unarchiveBounty(bounty.bounty_id),
+                                            onEdit: () =>
+                                                editModal.open({ data: bounty, type: 'bounty' }),
+                                            onRemove: () => removeBounty(bounty.bounty_id),
+                                        }}
+                                    />
+                                </li>
+                            ))}
+                        </>
+                    )}
+                </ul>
             </div>
             <PopupBox
                 active={editModal.active}

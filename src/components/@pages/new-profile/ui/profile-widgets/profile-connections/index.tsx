@@ -11,7 +11,6 @@ import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Sprite from 'components/sprite';
 import css from './profile-connections.module.scss';
-import Button from 'ui/@buttons/Button/Button';
 
 export const ProfileConnections = () => {
     const { connections } = useFetchProfileDaos();
@@ -28,10 +27,7 @@ export const ProfileConnections = () => {
     return (
         <div className={css.root}>
             <h3 className={css.title}>
-                <span className={css.title_text}>
-                    Recent Connections
-                </span>
-                
+                <span className={css.title_text}>Recent Connections</span>
                 <button
                     className={css.title_btn}
                     onClick={() => connections.length && connectionModal.open()}
@@ -42,49 +38,25 @@ export const ProfileConnections = () => {
             </h3>
 
             <div className={css.content}>
-                {connections.length > 0 && (
-                    <ul className={css.list}>
-                        {connections.slice(0, 5).map((item) => (
-                            <li className={css.list_item} key={item.member_id}>
-                                <ProfileConnectionItem
-                                    data={item}
-                                    onChatClick={() =>
-                                        assigneesState.open({
-                                            member: {
-                                                member_id: item?.member_id!,
-                                                username: item?.username!,
-                                                profile_picture: item?.profile_picture,
-                                                name: item?.name,
-                                            },
-                                        })
-                                    }
-                                />
-                            </li>
-                        ))}
-                    </ul>
-                )}
-
-                {connections.length === 0 && (
-                    <div className={css.empty}>
-                        <img
-                            className={css.empty_img} 
-                            src="/img/add-friend.svg"
-                            alt=""
-                        />
-
-                        <p className={css.empty_text}>
-                            <span>No Recent Connections.</span>
-                            <span>Let's look for some.</span>
-                        </p>
-
-                        <Button
-                            className={css.empty_btn}
-                            color="orange-outlined"
-                        >
-                            <span>Discover Contributors</span>
-                        </Button>
-                    </div>
-                )}
+                <ul className={css.list}>
+                    {connections.slice(0, 5).map((item) => (
+                        <li className={css.list_item} key={item.member_id}>
+                            <ProfileConnectionItem
+                                data={item}
+                                onChatClick={() =>
+                                    assigneesState.open({
+                                        member: {
+                                            member_id: item?.member_id!,
+                                            username: item?.username!,
+                                            profile_picture: item?.profile_picture,
+                                            name: item?.name,
+                                        },
+                                    })
+                                }
+                            />
+                        </li>
+                    ))}
+                </ul>
             </div>
 
             <PopupBox

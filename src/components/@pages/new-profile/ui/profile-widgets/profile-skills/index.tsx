@@ -10,7 +10,6 @@ import css from './profile-skills.module.scss';
 import { selectTrialDashboard } from 'store/features/Onboarding/slice';
 import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
 import { useTypedSelector } from 'hooks/useStore';
-import { Skeleton } from 'components/new-skeleton';
 
 export const ProfileSkills = () => {
     const { userData, loading, updateData, isMyProfile } = useProfile();
@@ -43,22 +42,10 @@ export const ProfileSkills = () => {
             <div className={css.content}>
                 {!skills.length ? (
                     <div className={css.skel}>
-                        <ul className={css.skel_list}>
-                            <li className={css.skel_item}>
-                                <Skeleton styles={{ borderRadius: 20, height: 30, width: 143 }} />
-                            </li>
-                            <li className={css.skel_item}>
-                                <Skeleton styles={{ borderRadius: 20, height: 30, width: 143 }} />
-                            </li>
-                            <li className={css.skel_item}>
-                                <Skeleton styles={{ borderRadius: 20, height: 30, width: 89 }} />
-                            </li>
-                            <li className={css.skel_item}>
-                                <Skeleton styles={{ borderRadius: 20, height: 30, width: 140 }} />
-                            </li>
-                        </ul>
                         {!isMyProfile && (
-                            <p className={css.skel_text}>{`Skills/Tech Stack is not added.`}</p>
+                            <p className={css.skel_text} style={{ width: '200px' }}>
+                                {`Skills/Tech Stack Not Added for ${userData?.member?.name}`}
+                            </p>
                         )}
                         {isMyProfile && (
                             <>

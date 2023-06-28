@@ -147,10 +147,10 @@ export const DaoInformation: React.FC<DaoInformationProps> = (props) => {
                         />
                     </button>
 
-                    {/* <button className={css.controls_collaborateBtn}>
+                    <button className={css.controls_collaborateBtn}>
                         <Sprite url="/img/sprite.svg#collaborate" />
                         <span>Collaborate</span>
-                    </button> */}
+                    </button>
 
                     {/* <button className={css.controls_inviteBtn}>
                         <Sprite url="/img/sprite.svg#user-add" />
