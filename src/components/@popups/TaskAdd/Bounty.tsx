@@ -195,11 +195,15 @@ const Bounty: React.FC<props> = ({
                   : 'MATIC',
                 balance: item.balance,
                 token_address: item.tokenAddress,
-                value: !!item.token
+                name: !!item.token
                   ? item.token.name
                   : activeProvider.chain_id === 1 || activeProvider.chain_id === 5
                   ? 'ETH'
                   : 'MATIC',
+                  decimal: !!item.token
+                  ? item.token.decimals : 0,
+                  logo_uri: !!item.token
+                  ? item.token.logoUri : "",
               });
             });
             setCurrency(currencyVal[0]);
@@ -236,11 +240,15 @@ const Bounty: React.FC<props> = ({
                       : 'MATIC',
                     balance: item.balance,
                     token_address: item.tokenAddress,
-                    value: !!item.token
+                    name: !!item.token
                       ? item.token.name
                       : activeProvider.chain_id === 1 || activeProvider.chain_id === 5
                       ? 'ETH'
                       : 'MATIC',
+                    decimal: !!item.token
+                    ? item.token.decimals : 0,
+                    logo_uri: !!item.token
+                    ? item.token.logoUri : "",
                   });
                 });
                 setCurrency(currencyVal[0]);

@@ -96,8 +96,8 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
             reviewer: task?.poc_member || null,
             contributors: task?.assignees || [],
             description: deserialize(task?.description || ''),
-            subtasks: task.subtasks || [],
-            comments: task.comments || [],
+            subtasks: task?.subtasks || [],
+            comments: task?.comments || [],
         };
     };
     const [state, setState] = useObjectState<Inputs>(getInputs(data!));
@@ -372,7 +372,7 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                             onChange={(deadline) => {
                                 if (deadline) {
                                     if (deadline.isBefore(dayjs())) {
-                                        return toast('Attention', 5000, `Deadline can't be less than today`, '')()
+                                        return toast('Attention', 5000, `Invalid date selected. Please choose a future date.`, '')()
                                     }
                                     else setState({ deadline })
                                 }

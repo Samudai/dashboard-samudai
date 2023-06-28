@@ -33,8 +33,7 @@ const MessageComp: React.FC<MessageProps> = ({
   useEffect(() => {
     (async () => {
       if (!!data.attachment_link) {
-        const imageurl = await previewFile(data.attachment_link!, data.content!);
-        setImageUrl(imageurl);
+        setImageUrl(data.attachment_link);
       }
     })();
   }, []);
@@ -82,7 +81,7 @@ const MessageComp: React.FC<MessageProps> = ({
                     className={styles.attachmentsItemName}
                     style={{ cursor: 'pointer' }}
                     onClick={() =>
-                      downloadFile(data.attachment_link!, StorageType.IPFS, data.content!)
+                      downloadFile(data.attachment_link!, StorageType.SPACES, data.content!)
                     }
                   >
                     <div className={styles.imageContainer} data-role="container">

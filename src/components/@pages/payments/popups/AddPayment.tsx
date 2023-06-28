@@ -181,11 +181,15 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                                       )
                                     : ethers.utils.formatEther(item.balance),
                                 token_address: item.tokenAddress,
-                                value: !!item.token
+                                name: !!item.token
                                     ? item.token.name
                                     : safeGnosisData.chain_id === 1 || safeGnosisData.chain_id === 5
                                     ? 'ETH'
                                     : 'MATIC',
+                                decimal: !!item.token
+                                        ? item.token.decimals : 0,
+                                logo_uri: !!item.token
+                                    ? item.token.logoUri : "",
                             });
                         });
 
@@ -227,12 +231,16 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                                                   )
                                                 : ethers.utils.formatEther(item.balance),
                                             token_address: item.tokenAddress,
-                                            value: !!item.token
+                                            name: !!item.token
                                                 ? item.token.name
                                                 : safeParcelData.chain_id === 1 ||
                                                   safeParcelData.chain_id === 5
                                                 ? 'ETH'
                                                 : 'MATIC',
+                                            decimal: !!item.token
+                                                ? item.token.decimals : 0,
+                                            logo_uri: !!item.token
+                                                ? item.token.logoUri : "",
                                         });
                                     }
                                 );
@@ -258,7 +266,9 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                         currency: item.symbol || 'ETH',
                         balance: item.balance || '0',
                         token_address: item.contractAddress || '',
-                        value: item.symbol || 'ETH',
+                        name: item.symbol || 'ETH',
+                        decimal : 0,
+                        logo_uri : "",
                     });
                 });
 
@@ -334,7 +344,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
             return;
         }
 
-    if (Number(bounty) > Number(currency.value)) {
+    if (Number(bounty) > Number(currency.name)) {
       return toast('Failure', 5000, 'Insufficient Balance', '')();
     }
     if (provider.name === 'gnosis') {

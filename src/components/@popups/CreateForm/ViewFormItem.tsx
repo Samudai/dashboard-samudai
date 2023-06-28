@@ -91,7 +91,7 @@ const ViewFormItem: React.FC<CreateFormItemProps> = ({ data, isFirst, id, formTy
               onClick={() => {
                 downloadFile(
                   data.attachment,
-                  formType !== 'support' ? StorageType.IPFS : StorageType.SPACES,
+                  StorageType.SPACES,
                   data?.answer[0]
                 );
               }}

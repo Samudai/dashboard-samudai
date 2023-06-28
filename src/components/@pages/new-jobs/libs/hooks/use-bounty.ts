@@ -12,6 +12,7 @@ import {
 import sendNotification from "utils/notification/sendNotification";
 import { toast } from "utils/toast";
 import { getMemberId } from "utils/utils";
+import { JobsFilterInputs } from "../../ui/types";
 
 export const useBounty = (noFetch?: boolean) => {
   const [bountyList, setBountyList] = useState<BountyResponse[]>([]);
@@ -61,15 +62,28 @@ export const useBounty = (noFetch?: boolean) => {
         });
   }
 
-  const getFilteredList = useCallback((search: string) => {
-    const list = bountyData?.data.bounty.filter(item => item.status !== 'archived');
-      if (!list?.length) {
-        return [];
-      }
-      if (search === '') {
-        return list;
-      }
-      return list.filter(item => item.title.toLowerCase().includes(search.toLowerCase()));
+  const getFilteredList = useCallback((filter: JobsFilterInputs) => {
+    let list = bountyData?.data?.bounty?.filter(item => item.status !== 'archived');
+    if (!list?.length) {
+      return [];
+    }
+    if (filter.search) {
+      list = list.filter(item => item.title.toLowerCase().includes(filter.search.toLowerCase()));
+    }
+    if (filter.dao_names.length) {
+      list = list.filter(item => filter.dao_names.includes(item.dao_name));
+    }
+    if (filter.tags.length) {
+      let check = false;
+      list = list.filter(item => {
+        if (!item.skills?.length) return false
+        item.skills.forEach(skill => {
+          if (filter.tags.includes(skill)) check = true;
+        })
+        return check;
+      });
+    }
+    return list;
   }, [bountyData])
 
   const archiveBounty = async (bountyId: string) => {

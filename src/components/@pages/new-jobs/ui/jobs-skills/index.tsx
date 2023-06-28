@@ -32,6 +32,17 @@ export const JobsSkills: React.FC<JobsSkillsProps> = ({
         };
     };
 
+    const handleKeyUp = (e : any) => {
+        console.log(e.key, inputValue);
+
+        if (e.key === "Enter") {
+                onChange([...values, inputValue]);
+                setHintsList([]);
+                setInputValue('');
+                setActiveDropdown(false);
+        }
+    };
+
     const onValueRemove = (idx: number) => {
         return () => onChange(values.filter((_, id) => id !== idx));
     };
@@ -67,6 +78,7 @@ export const JobsSkills: React.FC<JobsSkillsProps> = ({
                             onBlur={() => setActiveDropdown(false)}
                             placeholder="Search and add skills"
                             data-analytics-click="add_skills_input"
+                            onKeyUp={handleKeyUp}
                         />
                         <button
                             className={css.field_addBtn}

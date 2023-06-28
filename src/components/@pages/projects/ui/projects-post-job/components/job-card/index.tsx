@@ -48,7 +48,15 @@ export const indexes = [
 
 const createPayout = (): ITaskPayout => ({
     amount: '',
-    currency: '',
+    currency: {
+        currency: '',
+        symbol: '',
+        balance: '',
+        token_address: '',
+        name: '',
+        decimal: 0,
+        logo_uri: '',
+    },
     provider: {} as Provider,
 });
 
@@ -152,6 +160,7 @@ export const JobCard: React.FC<JobCardProps> = ({ taskData, data, onChange, edit
             const payload: OpportunityRequest = {
                 dao_id: daoid!,
                 project_id: projectId!,
+                task_id: taskData.task_id!,
                 type: JobsEnums.JobType.TASK,
                 title: taskData.title,
                 description: '',
@@ -289,6 +298,10 @@ export const JobCard: React.FC<JobCardProps> = ({ taskData, data, onChange, edit
     }, [payoutIndex, localData]);
 
     useEffect(() => {
+        setIdEdit(edit);
+    }, [edit])
+
+    useEffect(() => {
         setLocalData(CloneObject(data));
     }, [data]);
 
@@ -342,10 +355,15 @@ export const JobCard: React.FC<JobCardProps> = ({ taskData, data, onChange, edit
                         <Checkbox className={css.item_checkbox} active={false} />
                         <h4 className={css.item_title}>{taskData.title}</h4>
                         {/* <p className={css.item_postJobTitle}>Post as Job</p> */}
-                        {!active && (
+                        {!active && edit && (
                             <p className={css.details}>
                                 <Sprite url="/img/sprite.svg#plus" />
                                 <span>Add Details</span>
+                            </p>
+                        )}
+                        {!edit && (
+                            <p className={css.details_1}>
+                                <span>Job Posted</span>
                             </p>
                         )}
                         <ArrowDownIcon className={css.item_downIcon} />
@@ -472,7 +490,7 @@ export const JobCard: React.FC<JobCardProps> = ({ taskData, data, onChange, edit
                                 <span>Add a New Transaction</span>
                             </button>
                         )} */}
-                        {daoAccess && (
+                        {daoAccess && edit && (
                             <div style={{ marginTop: '24px'}}>
                                 <SetupWallet />
                             </div>

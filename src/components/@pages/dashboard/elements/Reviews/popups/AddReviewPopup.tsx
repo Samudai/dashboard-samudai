@@ -48,7 +48,7 @@ const AddReview: React.FC<AddReviewProps> = ({
 }) => {
     const [addReview] = useAddReviewsMutation();
     const [addUserReview] = useAddUserReviewsMutation();
-    const { daoid, memberid } = useParams();
+    const { id, memberid } = useParams();
     const activeDAO = useTypedSelector(selectActiveDao);
     const [stars, setStars] = useState(0);
     const [link, setLink, _, clearlink] = useInput<HTMLTextAreaElement>('');
@@ -73,7 +73,7 @@ const AddReview: React.FC<AddReviewProps> = ({
         !user &&
             addReview({
                 review: {
-                    dao_id: daoid!,
+                    dao_id: id!,
                     content: computedForm.linkValue,
                     member_id: getMemberId(),
                     rating: computedForm.starsValue,
@@ -83,7 +83,7 @@ const AddReview: React.FC<AddReviewProps> = ({
                 .then((res) => {
                     console.log(res);
                     updateActivity({
-                        dao_id: daoid!,
+                        dao_id: id!,
                         member_id: getMemberId(),
                         action_type: ActivityEnums.ActionType.REVIEW_ADDED,
                         visibility: ActivityEnums.Visibility.PUBLIC,
@@ -124,13 +124,14 @@ const AddReview: React.FC<AddReviewProps> = ({
                     content: computedForm.linkValue,
                     member_id: getMemberId(),
                     rating: computedForm.starsValue,
+                    dao_id: id!,
                 },
             })
                 .unwrap()
                 .then((res) => {
                     console.log('add review', res);
                     updateActivity({
-                        dao_id: daoid!,
+                        dao_id: id!,
                         member_id: getMemberId(),
                         action_type: ActivityEnums.ActionType.REVIEW_ADDED,
                         visibility: ActivityEnums.Visibility.PUBLIC,

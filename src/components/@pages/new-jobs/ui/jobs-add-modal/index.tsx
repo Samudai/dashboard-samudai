@@ -301,7 +301,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
 
     const confirmPayout = () => {
         setConfirmedPayout(true);
-        setIsPayout(false);
+        onSubmit();
     };
 
     const onSubmit = async () => {
@@ -330,6 +330,9 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
             }
             if (!state.payout.length) {
                 return toast('Attention', 5000, 'Please add payout', '')();
+            }
+            if(!state.payout[0].amount && !state.payout[0].currency.name){
+                return toast('Attention', 5000, 'Please add a valid payout', '')();
             }
             if (jobData) {
                 const payload: createOpportunityRequest = {
@@ -699,7 +702,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                                                     {positions[i].toLocaleUpperCase()} position
                                                 </span>
                                                 <strong>
-                                                    {payout.currency} {payout.amount}
+                                                    {payout.currency.name} {payout.amount}
                                                 </strong>
                                             </div>
                                         );
@@ -766,9 +769,28 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                         className={css.controls_setupBtn}
                         data-analytics-click="setup_payout_button"
                         onClick={() => {
-                            if (!state.associated_dao) {
-                                toast('Attention', 5000, 'Please select dao', '')();
-                            } else {
+                            if (state.multipleApplicants && state.countApplicants == 0) {
+                                toast('Attention', 5000, 'Number of Applicants cant be 0', '')();
+                            } 
+                            else if (!state.associated_dao) {
+                                toast('Attention', 5000, 'Please select dao', '')();                                
+                            } 
+                            else if (state.title === '') {
+                                return toast('Attention', 5000, 'Please enter a valid title', '')();
+                            }
+                            else if (!state.reviewer) {
+                                return toast('Attention', 5000, 'Please add a reviewer', '')();
+                            }
+                            else if (!getRawText(state.description)) {
+                                return toast('Attention', 5000, 'Please add description', '')();
+                            }
+                            else if (!state.skills.length) {
+                                return toast('Attention', 5000, 'Please add skills', '')();
+                            }
+                            else if (state.associated_dao && !state.associated_project) {
+                                return toast('Attention', 5000, 'Please select an associated project', '')();
+                            }
+                            else {
                                 setIsPayout.bind(null, true)();
                             }
                         }}
@@ -817,6 +839,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                 <div className={css.payout}>
                     {type === 'task' && state.multipleApplicants && (
                         <JobsPayout
+                            type='task'
                             onClose={setIsPayout.bind(null, false)}
                             onConfirm={confirmPayout}
                             totalPayout={totalPayout(state.payout)}
@@ -847,6 +870,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
 
                     {type === 'task' && !state.multipleApplicants && (
                         <JobsPayout
+                            type='task'
                             onClose={setIsPayout.bind(null, false)}
                             onConfirm={confirmPayout}
                             totalPayout={totalPayout(state.payout)}
@@ -868,6 +892,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
 
                     {type === 'bounty' && (
                         <JobsPayout
+                            type='bounty'
                             onClose={setIsPayout.bind(null, false)}
                             onConfirm={confirmPayout}
                             totalPayout={totalPayout(

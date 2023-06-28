@@ -153,6 +153,7 @@ export interface addUserReviewReq {
     reviewer_id: string;
     content: string;
     rating: number;
+    dao_id: string;
   };
 }
 

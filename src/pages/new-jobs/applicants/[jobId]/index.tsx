@@ -12,7 +12,7 @@ import usePopup from 'hooks/usePopup';
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import css from './applicants-job.module.scss';
-import { Applicant, BountyResponse, Submission } from '@samudai_xyz/gateway-consumer-types';
+import { OpportunityResponse,Applicant, BountyResponse, Submission } from '@samudai_xyz/gateway-consumer-types';
 import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
 import Loader from 'components/Loader/Loader';
 
@@ -22,13 +22,14 @@ interface ApplicantsJobProps {
 
 const ApplicantsJob: React.FC<ApplicantsJobProps> = (props) => {
     const [jobTitle, setJobTitle] = useState<string>('');
+    const [jobDetails, setJobDetails] = useState<OpportunityResponse>();
     const [bountyDetails, setBountyDetails] = useState<BountyResponse>();
     const [applicants, setApplicants] = useState<Applicant[]>([]);
     const [submissions, setSubmissions] = useState<Submission[]>([]);
 
     const { jobId, jobType } = useParams();
     const profileModal = usePopup<{
-        jobId: string;
+        jobData: OpportunityResponse;
         applicantDetails: Applicant;
         onChatClick: () => void;
     }>();
@@ -50,7 +51,10 @@ const ApplicantsJob: React.FC<ApplicantsJobProps> = (props) => {
             return navigate('/jobs/applicants')
         }
         if (type === 'tasks') {
-            getOpportunityDetails(jobId!).then((res) => setJobTitle(res.title));
+            getOpportunityDetails(jobId!).then((res) => {
+                setJobTitle(res.title);
+                setJobDetails(res)
+            });
             getApplicants(jobId!).then((res) => setApplicants(res));
         }
         else {
@@ -75,9 +79,7 @@ const ApplicantsJob: React.FC<ApplicantsJobProps> = (props) => {
                 ]}
                 title={jobTitle}
                 currentLink={["Applicants", jobTitle]}
-                controls={{
-                    filter: true,
-                }}
+                controls={{}}
             />
 
             <div className="container">
@@ -89,7 +91,7 @@ const ApplicantsJob: React.FC<ApplicantsJobProps> = (props) => {
                                     <JobsApplicant
                                         data={applicant?.member_details}
                                         onViewProfile={() => profileModal.open({
-                                            jobId: jobId!,
+                                            jobData: jobDetails!,
                                             applicantDetails: applicant,
                                             onChatClick: () => assigneesState.open({
                                                 member: {
@@ -144,7 +146,7 @@ const ApplicantsJob: React.FC<ApplicantsJobProps> = (props) => {
                 effect="side"
                 children={
                     <JobsProfileModal
-                        jobId={profileModal.payload?.jobId!}
+                        jobData={profileModal.payload?.jobData!}
                         data={profileModal.payload?.applicantDetails!}
                         onClose={profileModal.close}
                         onChatClick={profileModal.payload?.onChatClick}

@@ -228,7 +228,9 @@ const TaskAdd: React.FC<TaskAddProps> = ({
                 symbol: !!item.token ? item.token.symbol : 'ETH',
                 balance: item.balance,
                 token_address: item.tokenAddress,
-                value: !!item.token ? item.token.name : 'ETH',
+                name: !!item.token ? item.token.name : 'ETH',
+                decimal: !!item.token ? item.token.decimals : 0,
+                logo_uri: !!item.token ? item.token.logoUri : "",
               });
             });
             setCurrency(currencyVal[0]);
@@ -257,7 +259,9 @@ const TaskAdd: React.FC<TaskAddProps> = ({
                     symbol: !!item.token ? item.token.symbol : 'ETH',
                     balance: item.balance,
                     token_address: item.tokenAddress,
-                    value: !!item.token ? item.token.name : 'ETH',
+                    name: !!item.token ? item.token.name : 'ETH',
+                    decimal: !!item.token ? item.token.decimals : 0,
+                    logo_uri: !!item.token ? item.token.logoUri : "",
                   });
                 });
                 setCurrency(currencyVal[0]);

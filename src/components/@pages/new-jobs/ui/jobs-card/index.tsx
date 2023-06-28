@@ -16,6 +16,8 @@ import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import { getMemberId } from 'utils/utils';
 import { EditIcon, FolderIcon, SaveIcon, TrashIcon } from '../icons';
 import css from './jobs-card.module.scss';
+import { PayoutCurrency } from 'components/payout/types';
+
 
 interface JobsCardProps {
     className?: string;
@@ -27,7 +29,7 @@ interface JobsCardProps {
     winners?: number;
     payout?: {
         icon: string; // temp
-        currency: string;
+        currency: PayoutCurrency;
         value: number;
     }[];
     closed?: boolean;
@@ -141,8 +143,8 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                                         <img
                                             src="/img/tokens/ethereum-blue.png"
                                             className={css.info_tokens_img}
-                                            alt={payout[0].currency}
-                                            key={payout[0].currency}
+                                            alt={payout[0].currency?.name}
+                                            key={payout[0].currency?.name}
                                         />
                                         <span className={css.info_tokens_val}>
                                             {payout[0].value}
@@ -153,14 +155,14 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                                         <img
                                             src="/img/tokens/ethereum-blue.png"
                                             className={css.info_tokens_img}
-                                            alt={payout[0].currency}
-                                            key={payout[0].currency}
+                                            alt={payout[0].currency?.name}
+                                            key={payout[0].currency?.name}
                                         />
                                         <img
                                             src="/img/tokens/ethereum-blue.png"
                                             className={css.info_tokens_img}
-                                            alt={payout[1].currency}
-                                            key={payout[1].currency}
+                                            alt={payout[1].currency?.name}
+                                            key={payout[1].currency?.name}
                                         />
                                     </>
                                 )}
