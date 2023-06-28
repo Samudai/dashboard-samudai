@@ -1,8 +1,15 @@
-import { TeamMemberResponse } from '@samudai_xyz/gateway-consumer-types';
+import { Member, TeamMemberResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
-import styles from '../styles/TeamUser.module.scss';
 import Sprite from 'components/sprite';
+import Rating from 'ui/Rating/Rating';
+import LocationIcon from 'ui/SVG/LocationIcon';
+import MedalIcon from 'ui/SVG/MedalIcon';
+import ChartIcons from 'ui/SVG/chart';
+import SkillList from 'ui/SkillList/SkillList';
+import { IUser } from 'utils/types/User';
+import styles1 from '../styles/TeamInfo.module.scss';
+import styles from '../styles/TeamUser.module.scss';
 
 interface TeamUserProps {
     user: TeamMemberResponse;
