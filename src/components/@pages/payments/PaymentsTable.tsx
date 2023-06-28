@@ -31,7 +31,7 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
 }) => {
     const { daoid } = useParams();
     const [payIds, setPayIds] = useState<any>({});
-
+    
     useEffect(() => {
         const fn = async () => {
             const headers = {
@@ -83,6 +83,8 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
                                   <PaymentsTableItem
                                       data={item}
                                       upcoming={upcoming}
+                                      awaitingData={item}
+                                      awaiting={awaiting}
                                       setTemp={setTemp}
                                       updateStat={updateStatus}
                                       temp={temp}

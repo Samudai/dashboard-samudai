@@ -150,6 +150,7 @@ export interface addPaymentsRequest {
         chain_id: number;
     };
     reward?: any;
+    payout_id?: string;
 }
 
 export interface addPaymentsResponse {
