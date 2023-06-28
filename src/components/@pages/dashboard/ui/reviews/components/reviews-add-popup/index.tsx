@@ -173,7 +173,7 @@ export const ReviewsAddPopup: React.FC<AddReviewProps> = ({
                 value={stars}
                 onChange={(value: number) => setStars(value)}
             />
-            <PopupSubtitle text="Your Rewiew" className={styles.reviewSubtitle} />
+            <PopupSubtitle text="Your Review" className={styles.reviewSubtitle} />
             <TextArea
                 placeholder="Write your review"
                 value={link}

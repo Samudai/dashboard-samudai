@@ -89,7 +89,7 @@ export const ReviewsPopup: React.FC<ReviewPopupProps> = ({
                     <div className={styles.controlsDown}>
                         <p className={styles.controlsNumber}>{average.toFixed(2)}</p>
                         <Rating className={styles.controlsRating} rate={average} />
-                        <p className={styles.controlsBased}>Based on {total} rewiews</p>
+                        <p className={styles.controlsBased}>Based on {total} reviews</p>
                     </div>
                 </div>
                 {!access && (!contributor || !sameProfile) && (

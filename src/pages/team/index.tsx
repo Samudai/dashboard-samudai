@@ -1,14 +1,27 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { TeamMember, TeamMemberResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { useLazyGetDaoMemberInfoQuery, useLazyGetDaoMembersQuery } from 'store/services/Dao/dao';
 import { useScrollbar } from 'hooks/useScrollbar';
 import TeamInfo from 'components/@pages/team/elements/TeamInfo';
 import TeamSidebar from 'components/@pages/team/elements/TeamSidebar';
-import TeamUser from 'components/@pages/team/elements/TeamUser';
+import TeamUser, { TeamMemberResponse } from 'components/@pages/team/elements/TeamUser';
 import Loader from 'components/Loader/Loader';
 import styles from './team.module.scss';
+import { DAORole } from '@samudai_xyz/gateway-consumer-types';
+
+export interface TeamMember {
+    member_id: string;
+    name?: string;
+    username: string;
+    profile_picture?: string;
+    dao_id: string;
+    roles?: DAORole[];
+    access?: string;
+    task_count: number;
+    member_joined?: string;
+    skills?: string[];
+};
 
 const Team: React.FC = () => {
     const [candidatActive, setCandidatActive] = useState({} as TeamMember); // On change
